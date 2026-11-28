@@ -460,16 +460,19 @@ _PAGES = []
 
 
 def status():
-    """erwachsene/tools/status.json: {"public": 공개 여부, "ohne_audio": [음성을 아직 만들지 않은 단계]}"""
+    """erwachsene/tools/status.json: {"public": 공개 여부(true/false 또는 공개한 교재 폴더 목록), "ohne_audio": [음성을 아직 만들지 않은 단계]}"""
     try:
         return json.load(open(os.path.join(T, 'status.json'), encoding='utf-8'))
     except (OSError, ValueError):
         return {}
 
 
-def is_public():
-    """성인 교재 두 권의 공개 여부. 비공개이면 화면마다 noindex 를 넣는다."""
-    return bool(status().get('public', True))
+def is_public(bid=None):
+    """성인 교재의 공개 여부. public 은 true/false(세 권 모두) 또는 공개한 교재 폴더 목록(예: ["basis"]). 비공개이면 화면마다 noindex 를 넣는다."""
+    v = status().get('public', True)
+    if isinstance(v, list):
+        return bid in v if bid else bool(v)
+    return bool(v)
 
 
 def ohne_audio(lv_id):
@@ -1659,7 +1662,7 @@ class Page:
                 body = body.replace(alt, neu)
             hinweis = '<p class="na-hinweis">음성은 준비 중이에요. 듣기 단추와 받아쓰기는 음성이 올라오면 쓸 수 있어요. 그동안은 글을 읽으면서 공부해요.</p>'
         rep = {
-            '__ROBOTS__': '' if is_public() else '<meta name="robots" content="noindex">\n',
+            '__ROBOTS__': '' if is_public(book['id']) else '<meta name="robots" content="noindex">\n',
             '__NA__': ' data-na="1"' if (self.na and self.nan) else '', '__HINWEIS__': hinweis,
             '__ALT__': ' data-alt="1"' if self.wahl else '',          # 공통 과정: 두 교재에 따로 있던 때의 기록을 옮겨 온다 (lektion.js)
             '__TITLE__': E(title), '__DESC__': E(desc), '__URL__': url, '__ID__': self.pid, '__LEVEL__': lv['hid'], '__TYP__': p['typ'],

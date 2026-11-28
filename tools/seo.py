@@ -139,17 +139,26 @@ if not JUGEND_PUBLIC:
     PAGES = [x for x in PAGES if not x[0].startswith('jugend/')]
     NOINDEX = NOINDEX + ['jugend/index.html']
 
-# 성인 교재 세 권(basis/, studium/, beruf/)은 erwachsene/tools/status.json 의 public 이 false 이면 비공개: 검색 태그와 사이트맵에서 빼고 noindex 를 넣습니다.
+# 성인 교재 세 권(basis/, studium/, beruf/)은 erwachsene/tools/status.json 의 public 으로 정합니다.
+# true/false 는 세 권 모두, 목록(예: ["basis"])은 그 교재만 공개. 비공개 교재는 검색 태그와 사이트맵에서 빼고 noindex 를 넣습니다.
+ERWACHSENE_BOOKS = ('basis', 'studium', 'beruf')
+
+
 def _erwachsene_public():
     try:
-        return bool(json.load(open(os.path.join(ROOT, 'erwachsene', 'tools', 'status.json'), encoding='utf-8')).get('public', True))
+        v = json.load(open(os.path.join(ROOT, 'erwachsene', 'tools', 'status.json'), encoding='utf-8')).get('public', True)
     except (OSError, ValueError):
-        return True
+        v = True
+    if isinstance(v, list):
+        return [b for b in ERWACHSENE_BOOKS if b in v]
+    return list(ERWACHSENE_BOOKS) if v else []
 
 
-if not _erwachsene_public():
-    PAGES = [x for x in PAGES if not x[0].startswith(('basis/', 'studium/', 'beruf/'))]
-    NOINDEX = NOINDEX + ['basis/index.html', 'studium/index.html', 'beruf/index.html']
+ERWACHSENE_PUBLIC = _erwachsene_public()
+_closed = [b for b in ERWACHSENE_BOOKS if b not in ERWACHSENE_PUBLIC]
+if _closed:
+    PAGES = [x for x in PAGES if x[0].split('/')[0] not in _closed]
+    NOINDEX = NOINDEX + ['%s/index.html' % b for b in _closed]
 
 BEGIN = '<!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->'
 END = '<!-- seo:end -->'
@@ -261,6 +270,13 @@ def main():
     if os.path.exists(opn) and JUGEND_PUBLIC:
         for pid in json.load(open(opn))['open']:
             p = 'jugend/%s/index.html' % pid
+            if os.path.exists(os.path.join(ROOT, p)):
+                urls.append((url_of(p), lastmod(p), '0.6'))
+    # 성인 교재에서 공개한 교재의 과 화면 (erwachsene/tools/lektion.py site 가 적어 둔 목록. 과 화면은 모두 basis/ 에 있습니다)
+    opn = os.path.join(ROOT, 'erwachsene', 'tools', 'open.json')
+    if os.path.exists(opn) and 'basis' in ERWACHSENE_PUBLIC:
+        for pid in json.load(open(opn))['open']:
+            p = 'basis/%s/index.html' % pid
             if os.path.exists(os.path.join(ROOT, p)):
                 urls.append((url_of(p), lastmod(p), '0.6'))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',

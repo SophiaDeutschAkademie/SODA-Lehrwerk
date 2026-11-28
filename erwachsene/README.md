@@ -1,6 +1,6 @@
 # 성인 교재 세 권: SODA Basis, SODA Studium, SODA Beruf
 
-성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 지금은 세 권의 목차와 「성인 독일어」 본문 58화면(과 40개, 복습 12개, 단계 평가 6개)이 있고, 모두 비공개입니다. 음성은 58화면 모두에 있습니다(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄).
+성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 지금은 세 권의 목차와 「성인 독일어」 본문 58화면(과 40개, 복습 12개, 단계 평가 6개)이 있습니다. 「성인 독일어」는 2026.11.29에 공개했고(`tools/status.json` 의 `public` 이 `["basis"]`), 「대학생 독일어」「직장인 독일어」는 목차만 있고 비공개입니다. 음성은 58화면 모두에 있습니다(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄).
 
 | 교재 | 이름 | 대상 | 범위 | 목차 주소 |
 |---|---|---|---|---|
@@ -187,11 +187,14 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 
 ## 공개할 때
 
-1. `tools/status.json` 의 `public` 을 `true` 로 바꿉니다.
-2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드를 다시 실행합니다. 목차와 과 화면에서 noindex 가 빠지고 `tools/seo.py` 가 목차 세 곳에 검색 태그를 넣고 사이트맵에 세 주소를 넣습니다.
-3. 과 화면 주소는 `tools/seo.py` 가 아직 사이트맵에 넣지 않습니다. 공개할 때 어린이 교재처럼 과 주소를 사이트맵에 넣는 부분을 `tools/seo.py` 에 더합니다.
-4. 루트 `index.html` 의 세 칸을 `<a class="tile buch" href="basis/">`, `<a class="tile buch" href="studium/">`, `<a class="tile buch" href="beruf/">` 로 바꾸고, 「작업 중」 표시 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년 칸과 같은 모양). 본문이 있는 교재부터 하나씩 열어도 됩니다.
-5. `notices.json` 에 공지를 올립니다.
+`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis"]` 입니다.
+
+1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium"]`).
+2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. `basis` 가 공개이면 `tools/open.json` 의 과 화면 주소(58개)도 사이트맵에 들어갑니다.
+3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="studium/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인 칸과 같은 모양).
+4. `notices.json` 에 공지를 올립니다.
+
+비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon buch" aria-disabled="true">` 와 `<span class="meta st">작업 중</span>` 으로 되돌립니다.
 
 ## 본문
 
