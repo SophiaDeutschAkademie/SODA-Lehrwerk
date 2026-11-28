@@ -63,8 +63,8 @@ html[data-theme="dark"] .hero .a2hs-btn{color:var(--ink2)}
 .stufen .hint{margin-top:2px;font-size:calc(14px*var(--fz));color:var(--ink2)}
 .stairs,.groups{max-width:calc(var(--n)*76px + (var(--n) - 1)*4px)}      /* 단계가 적은 교재에서 계단 한 칸이 너무 넓어지지 않게 */
 .stairs{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;align-items:end;height:150px;margin-top:16px}
-.step{height:var(--h);min-width:0;padding:8px 0 0;border:1.5px solid var(--line);border-radius:10px 10px 4px 4px;background:var(--soft);color:var(--ink);font-family:var(--de);font-weight:800;font-size:11.5px/*고정*/;line-height:1.15;letter-spacing:-.02em;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;transform-origin:50% 100%;transition:background-color .15s,border-color .15s,color .15s}
-.step span{display:block}
+.step{height:var(--h);min-width:0;padding:8px 0 0;border:1.5px solid var(--line);border-radius:10px 10px 4px 4px;background:var(--soft);color:var(--ink);font-family:var(--de);font-weight:800;font-size:13px/*고정*/;line-height:1.15;letter-spacing:-.02em;text-align:center;white-space:nowrap;display:flex;flex-direction:row;align-items:flex-start;justify-content:center;transform-origin:50% 100%;transition:background-color .15s,border-color .15s,color .15s}
+.step span{display:inline}       /* A1 과 .1 을 한 줄에 */
 .step:hover{border-color:var(--accent)}
 .step[aria-selected="true"]{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
 .groups{display:grid;gap:4px;margin-top:8px}
