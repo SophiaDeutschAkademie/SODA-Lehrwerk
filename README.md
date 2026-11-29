@@ -48,7 +48,7 @@ notices.json      목차 「공지사항」에 나오는 공지 (아래 「공�
 manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
-assets/           표지와 목차에 쓰는 로고, 글꼴, 홈 화면 아이콘(assets/icons/)
+assets/           표지와 목차에 쓰는 로고, 글꼴, 홈 화면 아이콘(assets/icons/), 제출 버튼의 학습 포탈 로그인 확인(portal-login.js, 아래 「선생님께 제출하기와 학습 포탈 로그인」)
 grammatik/        SODA-Lehrwerk-Grammatik 저장소의 내용
 grammatik-pdf/    Syntalab 문법 교재와 문법 연습의 인쇄용 PDF — 교재 39개, 문법 연습 42개, C1 문법 21개(교재 10개·연습 11개) (grammatik/tools/pdf-build.py가 만듦, 아래 「Syntalab 인쇄용 PDF」)
 lesetraining/     SODA-Lehrwerk-Lesetraining 저장소의 내용
@@ -134,7 +134,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 - 챕터 내용은 `schreibtraining/data/chapters.js` 하나에 있습니다. 맨 위 설명에 챕터 구조(구성, 표현, 연습, 과제, 점검, 모범답안)가 적혀 있어요. 새 챕터는 같은 형식의 객체를 배열에 더하면 레벨 목록에 바로 나옵니다.
 - 고친 뒤에는 `schreibtraining/index.html`의 `chapters.js?v=` 값을 바꿔야 학생 기기에 새 내용이 나와요.
-- 「선생님께 제출하기」는 Lesetraining·Hörtraining과 같은 Apps Script 주소로 보냅니다. 메일 제목은 「[SODA 학습 기록] Schreibtraining B1-01 · 학생 이름」으로 오고, 학생 글 전체가 본문과 txt 첨부에 들어 있습니다.
+- 「선생님께 제출하기」는 Lesetraining·Hörtraining과 같은 Apps Script 주소로 보냅니다. 학습 포탈에 로그인해야 눌리고(아래 「선생님께 제출하기와 학습 포탈 로그인」), 메일 제목은 「[SODA 학습 기록] Schreibtraining B1-01 · 포탈 아이디」로 오고, 학생 글 전체가 본문과 txt 첨부에 들어 있습니다.
 - 학생이 쓴 글은 학생 기기의 브라우저(localStorage `soda-schreib-draft:<챕터 id>`)에 입력할 때마다 자동 저장됩니다. 저장 이름에 챕터 `id`가 들어가므로, 이미 올린 챕터의 `id`(예: `b1-01`)는 바꾸지 않습니다. 새 챕터는 새 `id`로 더합니다.
 - 한국어 설명과 해석은 해요체로 씁니다. B1 이상 격식 편지의 해석만 합니다체로 씁니다.
 - 레벨 화면의 제목과 소개 문장은 `schreibtraining/assets/app.js` 맨 위 `LEVELS`에 있습니다. 챕터 구성이 바뀌면 함께 고칩니다.
@@ -164,7 +164,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 다시 만든 뒤에는 `diktattraining/index.html`의 `saetze.js?v=` 값을 바꿔야 학생 기기에 새 내용이 나와요. 음성 파일을 바꿨다면 `assets/app.js`의 `AUDIO_V`도 올립니다.
 - 채점 규칙은 `assets/grade.js` 맨 위 설명에 있습니다. 문장부호와 문장 첫 글자의 대소문자는 보지 않고, 숫자는 글자와 숫자를 모두 받고, 둘 다 쓰는 표기(Tschüs·Tschüss, geht's·gehts, zu Hause·zuhause)는 모두 맞게 처리합니다. 틀린 곳은 어미, 관사·대명사, 대소문자, 움라우트·ß, 철자, 띄어쓰기, 빠진 단어, 더 쓴 단어, 다른 단어로 나눕니다.
 - 학생의 기록은 학생 기기의 브라우저(localStorage `soda-diktat-v1`)에 저장됩니다. 끝낸 세트, 하던 연습, 다시 쓸 문장(1차에서 틀린 문장), 연습 기록이 들어 있어요.
-- 「선생님께 기록 보내기」는 Lesetraining·Hörtraining·Schreibtraining과 같은 Apps Script 주소로 보냅니다. 앱 이름은 `Diktattraining`으로 가고, 본문에 끝낸 세트, 1차·최종 정확도, 틀린 종류, 1차에서 틀린 문장(정답과 학생이 쓴 문장)이 들어 있습니다.
+- 「선생님께 기록 보내기」는 Lesetraining·Hörtraining·Schreibtraining과 같은 Apps Script 주소로 보냅니다. 학습 포탈에 로그인해야 눌리고, 이름은 포탈 아이디로 갑니다. 앱 이름은 `Diktattraining`으로 가고, 본문에 끝낸 세트, 1차·최종 정확도, 틀린 종류, 1차에서 틀린 문장(정답과 학생이 쓴 문장)이 들어 있습니다.
 - 한국어 설명은 해요체로 씁니다.
 
 ## 비즈니스 독일어 표현(`business-deutsch/`) 고치기
@@ -186,6 +186,17 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - Grammatik 교재(`#/L01` …)의 확인 문제도 이제 고른 선지를 저장합니다. 연습문제와 같은 저장 이름(`sda-lehrwerk-grammatik-ueb-v1`)의 `l` 안에, 문제 글로 정한 이름 아래에 들어갑니다.
 - VOKALAB은 이 스크립트를 쓰지 않고 아래 「VOKALAB 학습 기록 자동 저장」의 코드로 따로 주고받습니다(`sync.js`는 `voka-`로 시작하는 키를 올리지 않습니다).
 - 자세한 동작과 서버는 SODA-LERNPORTAL README의 「학습 기록 자동 저장」에 있습니다.
+
+## 선생님께 제출하기와 학습 포탈 로그인
+
+2026.11.30부터 이 저장소의 모든 제출 버튼은 학습 포탈(`SODA-LERNPORTAL`)에 로그인한 브라우저에서만 눌리고, 보내는 이름은 학습 포탈 아이디입니다. 이름 칸은 없앴습니다.
+
+- **대상.** Lesetraining(「학습 결과 내보내기」 창의 「메일로 보내기」), Hörtraining(「선생님께 기록 보내기」 칸의 「메일로 보내기」), Schreibtraining(쓰기 탭의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Diktattraining(결과·나의 기록 화면의 「선생님께 기록 보내기」와 창의 「메일로 보내기」), Vokalab(주차 「기록」 탭의 「선생님께 제출하기」). 「복사」·「파일로 저장」은 로그인 없이 그대로 씁니다.
+- **확인 방법.** `assets/portal-login.js`가 같은 주소의 localStorage `soda-portal:session`(포탈이 12시간 남기는 로그인 정보)을 읽어 `v`·`sid`·`k`가 있고 유효 시각(`exp`)이 지나지 않았으면 로그인으로 봅니다. 보내는 이름은 그 값의 `id`(학생이 포탈에서 입력한 아이디)이고, 관리자 화면에서 남긴 선생님 통과 로그인(`t:1`)이면 「관리자」입니다. 값을 읽기만 하고 서버에 확인하지 않습니다.
+- **화면.** 로그인하지 않았으면 버튼이 꺼지고 아래에 「학습 포탈에 로그인해야 제출할 수 있어요. 학습 포탈에서 로그인」이 나옵니다. 링크는 `/SODA-LERNPORTAL/?next=지금 주소`이고, 로그인하면 보던 화면으로 돌아옵니다. 로그인했으면 「제출 이름 ○○ · 학습 포탈 아이디로 제출돼요.」가 나옵니다(Hörtraining은 합니다체). Vokalab은 사이드바와 휴대폰 위쪽의 이름 칸에 포탈 아이디가 들어가고 고칠 수 없습니다.
+- **바로 반영.** 다른 탭에서 로그인·로그아웃하거나 화면으로 돌아오면(1분마다도 확인) 이미 그려진 안내 줄(`data-portal-line`)과 버튼(`data-portal-gate`)을 바로 바꿉니다. 보낼 내용이 있는 버튼에만 `data-portal-gate`를 붙입니다.
+- **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 다섯 앱의 `?v=` 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
+- 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC) 제출은 이 규칙에 들어 있지 않습니다.
 
 ## VOKALAB 파일 구성과 단어 번호(`vokalab/`)
 

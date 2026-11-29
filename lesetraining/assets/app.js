@@ -106,7 +106,7 @@
     var sm = exportSummary();
     return JSON.stringify({
       app: 'lesetraining', format: 1, title: 'SODA LESETRAINING',
-      student: store(NAME_KEY) || '', exportedAt: new Date().toISOString(),
+      student: (portalUser() || {}).id || store(NAME_KEY) || '', exportedAt: new Date().toISOString(),
       summary: { done: sm.done, total: sm.total, bestRate: sm.rate, byLevel: sm.byLevel },
       results: sm.results, records: readLog()
     });
@@ -141,12 +141,13 @@
     var b = o.join('\n');
     return b.length > 140000 ? b.slice(0, 140000) + '\n…(이하 생략)' : b;
   }
+  /* 제출은 학습 포탈에 로그인한 학생만 할 수 있고, 이름은 포탈 아이디로 갑니다 (../assets/portal-login.js) */
+  function portalUser() { return window.SODAPortal ? window.SODAPortal.user() : null; }
+  function portalLine() { return window.SODAPortal ? window.SODAPortal.lineHtml() : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있어요.</p>'; }
   function sendMail() {
-    var nm = String(store(NAME_KEY) || '').replace(/\s+/g, ' ').trim(), bt = document.querySelector('#xp [data-act="xpmail"]');
+    var u = portalUser(), nm = u ? u.id : '', bt = document.querySelector('#xp [data-act="xpmail"]');
     if (!nm) {
-      xpMsg('이름을 입력하세요.', 'no');
-      var f = document.querySelector('#xp [data-xp-name]');
-      if (f) f.focus();
+      xpMsg('학습 포탈에 로그인해야 제출할 수 있어요.', 'no');
       return;
     }
     var done = false, now = Date.now();
@@ -189,8 +190,8 @@
       (has ? '<p class="xp-sum">완료한 텍스트 <b>' + sm.done + '</b>개 · 채점 <b>' + log.length + '</b>회 · 최고 점수 기준 정답률 <b>' + sm.rate + '%</b></p>' +
         '<ul class="xp-lv">' + lv + '</ul>' :
         '<p class="xp-sum">아직 채점한 텍스트가 없어요. 문제를 풀고 채점하면 결과가 쌓여요.</p>') +
-      '<label class="xp-name"><span>이름</span><input type="text" data-xp-name placeholder="이름" autocomplete="name" value="' + esc(store(NAME_KEY) || '') + '"></label>' +
-      '<button class="btn pri xp-mail" data-act="xpmail"' + (has ? '' : ' disabled') + '>' + ICON.mail + '메일로 보내기</button>' +
+      portalLine() +
+      '<button class="btn pri xp-mail" data-act="xpmail"' + (has ? ' data-portal-gate' : '') + (has && portalUser() ? '' : ' disabled') + '>' + ICON.mail + '메일로 보내기</button>' +
       '<p class="xp-msg" aria-live="polite">' + (store(SENT_KEY) ? '마지막으로 보낸 시각: ' + dstr(+store(SENT_KEY)) : '메일 보내기는 소피아 독일어학원 수강생 전용이에요.') + '</p>' +
       '<div class="xp-b"><button class="btn sec" data-act="xpcopy"' + (has ? '' : ' disabled') + '>결과 복사</button>' +
       '<button class="btn sec" data-act="xpfile"' + (has ? '' : ' disabled') + '>파일로 저장</button></div>' +
@@ -199,7 +200,8 @@
       '<button class="xp-x" data-act="xpclose" aria-label="닫기">닫기</button></div>';
     document.body.appendChild(box);
     xpFrom = document.activeElement;
-    var f = box.querySelector('[data-xp-name]');
+    var f = box.querySelector('#xp-t');
+    if (f) f.setAttribute('tabindex', '-1');
     if (f) try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
   }
   var xpFrom = null;
@@ -237,7 +239,7 @@
     try {
       var b = new Blob([txt], { type: 'application/json' }), u = URL.createObjectURL(b), a = document.createElement('a');
       a.href = u;
-      a.download = (store(NAME_KEY) || 'student').replace(/[\\/:*?"<>|_]+/g, ' ').trim() + ' Lesetraining ' + today() + '.json';
+      a.download = ((portalUser() || {}).id || store(NAME_KEY) || 'student').replace(/[\\/:*?"<>|_]+/g, ' ').trim() + ' Lesetraining ' + today() + '.json';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
       xpMsg('파일을 저장했어요. 이 파일을 선생님께 보내세요.', 'ok');

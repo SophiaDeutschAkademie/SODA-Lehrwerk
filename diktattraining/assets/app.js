@@ -77,7 +77,13 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(S)); saveOk = true; } catch (e) { saveOk = false; }
   }
+  /* 기록 보내기는 학습 포탈에 로그인한 학생만 할 수 있고, 이름은 포탈 아이디로 갑니다 (../assets/portal-login.js) */
+  function portalUser() { return window.SODAPortal ? window.SODAPortal.user() : null; }
+  function portalLine() { return window.SODAPortal ? window.SODAPortal.lineHtml() : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있어요.</p>'; }
+  function gateAttr() { return ' data-portal-gate' + (portalUser() ? '' : ' disabled'); }
   function defaultName() {
+    var u = portalUser();
+    if (u) return u.id;
     var keys = [NAME_KEY, 'soda-schreib-name', 'soda-lese-name', 'soda-hoer-name'];
     for (var i = 0; i < keys.length; i++) { var v = store(keys[i]); if (v) return v; }
     return '';
@@ -631,9 +637,9 @@
       (wrongN ? '<p class="dk-note">어미와 관사가 많으면 단어의 끝소리를, 빠진 단어가 많으면 짧은 단어(전치사, 대명사, nicht)를 다시 들어 보세요.</p>' : '') + '</section>' +
       '<section class="dk-box"><h2 class="dk-h">문장별 결과</h2><ol class="dk-list">' + rows + '</ol></section>' +
       '<div class="actions dk-res-act">' + acts + '</div>' +
-      '<div class="actions dk-links"><button type="button" class="btn sec" data-act="submit">' + ICON.mail + '선생님께 기록 보내기</button>' +
-      '<a class="btn sec" href="#/record">' + ICON.chart + '나의 기록</a></div>' +
-      (saveOk ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않아요. 창을 닫기 전에 「선생님께 기록 보내기」에서 기록을 복사하세요.</p>') +
+      '<div class="actions dk-links"><button type="button" class="btn sec" data-act="submit"' + gateAttr() + '>' + ICON.mail + '선생님께 기록 보내기</button>' +
+      '<a class="btn sec" href="#/record">' + ICON.chart + '나의 기록</a>' + portalLine() + '</div>' +
+      (saveOk ? '' : '<p class="notice">이 브라우저에서는 기록이 저장되지 않아요. 창을 닫기 전에 「선생님께 기록 보내기」(학습 포탈 로그인 필요)에서 기록을 복사하세요.</p>') +
       '</main>';
   }
 
@@ -670,7 +676,7 @@
         '<section class="dk-box"><h2 class="dk-h">레벨별</h2><div class="dk-tw"><table class="dk-table"><thead><tr><th>레벨</th><th>끝낸 세트</th><th>1차</th><th>최종</th><th>다시 쓸 문장</th></tr></thead><tbody>' + lvRows + '</tbody></table></div></section>' +
         '<section class="dk-box"><h2 class="dk-h">1차에서 자주 틀린 종류</h2>' + typeBars(T.errs) + '</section>' +
         '<section class="dk-box"><h2 class="dk-h">최근 연습</h2><ul class="dk-recent">' + recent + '</ul></section>' +
-        '<div class="actions dk-links"><button type="button" class="btn pri" data-act="submit">' + ICON.mail + '선생님께 기록 보내기</button></div>' +
+        '<div class="actions dk-links"><button type="button" class="btn pri" data-act="submit"' + gateAttr() + '>' + ICON.mail + '선생님께 기록 보내기</button>' + portalLine() + '</div>' +
         '<div class="actions dk-links"><button type="button" class="btn sec dk-del" data-act="wipe">이 기기의 기록 지우기</button></div>'
         : '<p class="empty">아직 기록이 없어요. 세트 하나를 끝까지 하면 여기에 쌓여요.</p>') +
       '<div class="actions dk-links"><a class="btn sec" href="#/guide">' + ICON.book + '이렇게 공부하세요</a></div></main>';
@@ -751,7 +757,7 @@
   }
   var NOTICE = '<div class="dk-only"><span class="dk-only-i">' + ICON.info + '</span><div>' +
     '<b>소피아 독일어학원 수강생을 위한 기능이에요.</b>' +
-    '<p>보낸 기록은 소피아 독일어학원 선생님 메일로 바로 가고, 선생님이 틀린 종류를 보고 피드백해요. 메일 제목에 적힌 이름으로 수강생인지 확인하니 이름을 정확히 적어 주세요.</p>' +
+    '<p>보낸 기록은 소피아 독일어학원 선생님 메일로 바로 가고, 선생님이 틀린 종류를 보고 피드백해요. 학습 포탈에 로그인해야 보낼 수 있고, 학습 포탈 아이디로 보내져요.</p>' +
     '<p>수강생이 아니어도 받아쓰기와 기록 보기는 모두 자유롭게 쓸 수 있어요. 기록은 「기록 복사」나 「파일로 저장」으로 보관하세요.</p>' +
     '</div></div>';
   function unsent() {
@@ -765,8 +771,8 @@
       '<li><span>1차 정확도</span><b>' + (has ? T.a1 + '%' : '–') + '</b><small>전체 평균</small></li>' +
       '<li><span>최종 정확도</span><b>' + (has ? T.a2 + '%' : '–') + '</b><small>전체 평균</small></li></ul>' +
       (has ? '' : '<p class="dk-warn">아직 끝낸 연습이 없어요. 세트 하나를 끝까지 한 뒤 보내세요.</p>') + '</div>' +
-      '<label class="xp-name"><span>이름</span><input type="text" data-xp-name placeholder="이름" autocomplete="name" value="' + esc(defaultName()) + '"></label>' +
-      '<button type="button" class="btn pri xp-mail" data-act="send"' + (has ? '' : ' disabled') + '>' + ICON.mail + '메일로 보내기</button>' +
+      portalLine() +
+      '<button type="button" class="btn pri xp-mail" data-act="send"' + (has ? ' data-portal-gate' : '') + (has && portalUser() ? '' : ' disabled') + '>' + ICON.mail + '메일로 보내기</button>' +
       '<p class="xp-msg" aria-live="polite">' + (S.sentAt ? '마지막으로 보낸 때: ' + dstr(S.sentAt) : '') + '</p>' +
       '<div class="xp-b"><button type="button" class="btn sec" data-act="copyrec"' + (has ? '' : ' disabled') + '>기록 복사</button>' +
       '<button type="button" class="btn sec" data-act="saverec"' + (has ? '' : ' disabled') + '>파일로 저장</button></div>' +
@@ -807,15 +813,10 @@
     });
     return o.join('\n');
   }
-  function nameFromModal() {
-    var f = document.querySelector('#xp [data-xp-name]');
-    return String(f ? f.value : '').replace(/\s+/g, ' ').trim();
-  }
   function sendMail() {
-    var f = document.querySelector('#xp [data-xp-name]'), nm = nameFromModal();
+    var u = portalUser(), nm = u ? u.id : '';
     var bt = document.querySelector('#xp [data-act="send"]');
-    if (!nm) { xpMsg('이름을 입력하세요.', 'no'); if (f) f.focus(); return; }
-    store(NAME_KEY, nm);
+    if (!nm) { xpMsg('학습 포탈에 로그인해야 보낼 수 있어요.', 'no'); return; }
     if (!S.hist.length) { xpMsg('보낼 기록이 없어요.', 'no'); return; }
     var done = false, now = Date.now(), list = unsent();
     var tm = setTimeout(function () { fail('응답이 없어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }, 60000);
@@ -848,7 +849,7 @@
     var ta = document.querySelector('#xp [data-xp-text]');
     if (ta) { ta.hidden = false; ta.value = txt; ta.focus(); ta.select(); xpMsg('아래 내용을 길게 눌러 복사하세요.'); }
   }
-  function recText() { return reportText(nameFromModal() || defaultName() || '학생', Date.now(), S.hist.slice(-30)); }
+  function recText() { return reportText(defaultName() || '학생', Date.now(), S.hist.slice(-30)); }
   function copyRec() {
     var txt = recText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -856,8 +857,7 @@
     } else fallbackCopy(txt);
   }
   function saveRec() {
-    var nm = nameFromModal() || defaultName() || '학생', txt = recText();
-    if (nameFromModal()) store(NAME_KEY, nm);
+    var nm = defaultName() || '학생', txt = recText();
     try {
       var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a'), dd = new Date();
       a.href = u;

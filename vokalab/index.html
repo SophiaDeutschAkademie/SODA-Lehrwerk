@@ -1631,6 +1631,7 @@ var d=null!=c&&c.hydratedSources||null,e=!1,f="",g=aj;null!==c&&void 0!==c&&(!0=
 function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmountComponentAtNode=function(a){if(!Vd(a))throw Error(m(40));return a._reactRootContainer?(yb(function(){Wd(null,null,a,!1,function(){a._reactRootContainer=null;a[Ja]=null})}),!0):!1};Q.unstable_batchedUpdates=Tf;Q.unstable_renderSubtreeIntoContainer=function(a,b,c,d){if(!Vd(c))throw Error(m(200));if(null==a||void 0===a._reactInternals)throw Error(m(38));return Wd(a,b,c,!1,d)};Q.version="18.3.1-next-f1338f8080-20240426"});
 })();
 </script>
+<script id="soda-portal-login" src="../assets/portal-login.js?v=20261130a"></script>
 <script src="data/words.js?v=e0f7b68f1b"></script>
 <script id="voka-data-js">
 /* 단어 데이터(data/words.js 의 window.VOKA_DATA) → 다른 코드가 쓰는 window.LEVELS · window.EXAM_SETS
@@ -2810,6 +2811,13 @@ function fmtFull(ts) {
 // ===== 제출 설정 =====
 const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbyMynAAQa05tgf27DFvb0lRIXmXjemr4FJN-Up94N8_pAwoszcZQZQLqDd8_0neZ_cn/exec';
 const SUBMIT_CODE = 'SODA-VOKA';
+// 제출은 학습 포탈에 로그인한 학생만 할 수 있고, 이름은 포탈 아이디로 간다 (../assets/portal-login.js)
+function readPortalUser() { return window.SODAPortal ? window.SODAPortal.user() : null; }
+function usePortalUser() {
+  const [u, setU] = useState(readPortalUser);
+  useEffect(() => window.SODAPortal ? window.SODAPortal.onChange((x) => setU(x)) : undefined, []);
+  return u;
+}
 // =====================
 const REPORT_TITLE = typeof document !== 'undefined' && document.title ?
 document.title.replace(/\s*[—–]\s*Interactive\s*$/, '').trim() : 'VOKA';
@@ -2965,7 +2973,7 @@ React.createElement("ol", null,
     React.createElement("li", null, React.createElement("b", null, "기록"), " 점검 → 리포트 제출")
     );
 
-function Sidebar({ day, setDay, mode, dir, results, name, setName, studyProg, testProg, revDone, revTotal }) {
+function Sidebar({ day, setDay, mode, dir, results, name, setName, locked, studyProg, testProg, revDone, revTotal }) {
   return (
     React.createElement("aside", { className: "side" },
     React.createElement("div", { className: "side-hd" },
@@ -2973,8 +2981,8 @@ function Sidebar({ day, setDay, mode, dir, results, name, setName, studyProg, te
     React.createElement("div", { className: "side-title", style: { fontSize: '18px', letterSpacing: 0, whiteSpace: 'nowrap', color: '#9CC3FF' } }, (window.__CFG.label || 'VOKA') + " · " + WEEK_NO + "주차")
     ),
     React.createElement("div", { className: "side-name-box" },
-    React.createElement("input", { type: "text", className: "side-name-input", value: name, onChange: (e) => setName(e.target.value),
-      placeholder: "이름을 입력하세요" })
+    React.createElement("input", { type: "text", className: "side-name-input", value: name, onChange: (e) => { if (!locked) setName(e.target.value); },
+      readOnly: !!locked, title: locked ? '학습 포탈 아이디' : undefined, placeholder: "이름을 입력하세요" })
     )
     ),
 
@@ -3013,7 +3021,7 @@ function Sidebar({ day, setDay, mode, dir, results, name, setName, studyProg, te
 
 }
 
-function MobileNav({ full, name, setName, studyProg, testProg, revDone, revTotal }) {
+function MobileNav({ full, name, setName, locked, studyProg, testProg, revDone, revTotal }) {
   const guide = React.createElement("details", { className: "mnav-guide" },
     React.createElement("summary", null, full ? "9단계 안내" : "안내"),
     GUIDE_LIST
@@ -3021,7 +3029,7 @@ function MobileNav({ full, name, setName, studyProg, testProg, revDone, revTotal
   return (
     React.createElement("div", { className: "mnav" + (full ? "" : " mnav-slim") },
     full && React.createElement("div", { className: "mnav-top" },
-    React.createElement("input", { type: "text", className: "mnav-name", value: name, onChange: (e) => setName(e.target.value), placeholder: "이름을 입력하세요 (리포트에 표시)" }),
+    React.createElement("input", { type: "text", className: "mnav-name", value: name, onChange: (e) => { if (!locked) setName(e.target.value); }, readOnly: !!locked, title: locked ? '학습 포탈 아이디' : undefined, placeholder: "이름을 입력하세요 (리포트에 표시)" }),
     guide
     ),
     React.createElement("div", { className: "mnav-prog" },
@@ -3079,7 +3087,7 @@ function sessionSummary(log) {
 }
 const PER_WORD_LOG = /^(오답|수정 정답|정답 인정|학습 중|학습됨|학습 필요|복습 통과|복습 오답) /;
 
-function LogView({ log, name, studyProg, testProg, results, reviewPool, reviewCleared, wrongMap, mastery, onImportCarry, onBackup }) {
+function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, reviewCleared, wrongMap, mastery, onImportCarry, onBackup }) {
   const [copyMsg, setCopyMsg] = useState('');
   const [showAllLog, setShowAllLog] = useState(false);
   const [subState, setSubState] = useState('');
@@ -3199,12 +3207,13 @@ function LogView({ log, name, studyProg, testProg, results, reviewPool, reviewCl
 
   const submitReport = () => {
     if (subState === 'sending') return;
+    if (!portal) {setSubState('nologin');return;}
     if (!name || !String(name).trim()) {setSubState('noname');return;}
     if (!SUBMIT_URL || SUBMIT_URL.indexOf('http') !== 0) {setSubState('nourl');return;}
     if (subState === 'sent' && !window.confirm('이미 제출했습니다. 다시 제출할까요?')) return;
     setSubState('sending');
     const payload = JSON.stringify({
-      code: SUBMIT_CODE, name: String(name).trim(), week: WEEK_NO || '', title: REPORT_TITLE,
+      code: SUBMIT_CODE, name: String(portal.id).trim(), week: WEEK_NO || '', title: REPORT_TITLE,
       overall: overall, study: studyProg + '/' + TOTAL, test: testProg + '/' + TOTAL,
       accuracy: accPct, report: buildReport()
     });
@@ -3264,14 +3273,19 @@ function LogView({ log, name, studyProg, testProg, results, reviewPool, reviewCl
     React.createElement("div", { style: { minWidth: 0 } },
     React.createElement("div", { style: { fontSize: '14px', fontWeight: 700, color: '#102A57' } }, "선생님께 바로 제출"),
     React.createElement("div", { style: { fontSize: '11.5px', color: '#8a948f', marginTop: '3px', lineHeight: 1.5 } }, "버튼을 누르면 학습 리포트가 선생님께 자동 전송됩니다. 인터넷 연결이 필요합니다.",
-    React.createElement("br", null), "전송되는 정보: 이름, 학습 기록, 점수 (학원 수업 관리 목적으로만 사용)"
+    React.createElement("br", null), "전송되는 정보: 학습 포탈 아이디, 학습 기록, 점수 (학원 수업 관리 목적으로만 사용)",
+    React.createElement("br", null), portal ?
+      React.createElement("span", { style: { color: '#102A57', fontWeight: 600 } }, "제출 이름 ", React.createElement("b", null, portal.id), " · 학습 포탈 아이디로 제출됩니다.") :
+      React.createElement("span", { style: { color: '#B5382C', fontWeight: 600 } }, "학습 포탈에 로그인해야 제출할 수 있습니다. ",
+        React.createElement("a", { href: window.SODAPortal ? window.SODAPortal.loginUrl() : '/SODA-LERNPORTAL/', style: { color: 'inherit', textDecoration: 'underline', whiteSpace: 'nowrap' } }, "학습 포탈에서 로그인"))
     )
     ),
-    React.createElement("button", { style: { ...btnStyle, opacity: subState === 'sending' ? 0.6 : 1 }, disabled: subState === 'sending', onClick: submitReport }, subState === 'sending' ? '제출 중...' : subState === 'sent' ? '제출 완료 (다시 제출)' : '선생님께 제출하기')
+    React.createElement("button", { style: { ...btnStyle, opacity: subState === 'sending' || !portal ? 0.45 : 1, cursor: portal ? 'pointer' : 'not-allowed' }, disabled: subState === 'sending' || !portal, onClick: submitReport }, subState === 'sending' ? '제출 중...' : subState === 'sent' ? '제출 완료 (다시 제출)' : '선생님께 제출하기')
     ),
     subState === 'sent' && React.createElement("div", { style: { margin: '-8px 0 16px', padding: '10px 14px', background: '#E8F5E9', borderRadius: '8px', fontSize: '12.5px', color: '#2E7D32', fontWeight: 600, lineHeight: 1.5, textAlign: 'center' } }, "✅ 제출되었습니다. 선생님께 리포트가 전달되었어요."),
     subState === 'fail' && React.createElement("div", { style: { margin: '-8px 0 16px', padding: '10px 14px', background: '#FDECEA', borderRadius: '8px', fontSize: '12.5px', color: '#B5382C', fontWeight: 600, lineHeight: 1.5, textAlign: 'center' } }, "⚠️ 제출에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 선생님께 알려 주세요."),
     subState === 'nourl' && React.createElement("div", { style: { margin: '-8px 0 16px', padding: '10px 14px', background: '#FDECEA', borderRadius: '8px', fontSize: '12.5px', color: '#B5382C', fontWeight: 600, lineHeight: 1.5, textAlign: 'center' } }, "⚠️ 제출 주소가 설정되지 않았습니다. 선생님께 알려 주세요."),
+    subState === 'nologin' && !portal && React.createElement("div", { style: { margin: '-8px 0 16px', padding: '10px 14px', background: '#FDECEA', borderRadius: '8px', fontSize: '12.5px', color: '#B5382C', fontWeight: 600, lineHeight: 1.5, textAlign: 'center' } }, "⚠️ 학습 포탈에 로그인해야 제출할 수 있습니다."),
     subState === 'noname' && React.createElement("div", { style: { margin: '-8px 0 16px', padding: '10px 14px', background: '#FDECEA', borderRadius: '8px', fontSize: '12.5px', color: '#B5382C', fontWeight: 600, lineHeight: 1.5, textAlign: 'center' } }, "⚠️ 학생 이름이 비어 있습니다. 이름을 입력한 뒤 다시 제출해 주세요."),
 
 
@@ -3566,6 +3580,8 @@ function App() {
   const [results, setResults] = useState(saved.results || {});
   const [mastery, setMastery] = useState(saved.mastery || {});
   const [name, setName] = useState(saved.name || '');
+  const portalUser = usePortalUser();
+  const shownName = portalUser ? portalUser.id : name;   // 학습 포탈에 로그인하면 이름 칸은 포탈 아이디(고칠 수 없음)
   // 객관식 보기를 섞는 번호. Day·유형·방향마다 따로 두고 저장한다: 「다시 풀기」를 누른 Day 의 보기만 새로 섞이고,
   // 다른 Day 의 이미 푼 문항과 다음에 다시 열었을 때의 보기 순서는 답할 때 그대로다 (저장된 답은 보기 번호라서 순서가 바뀌면 어긋난다).
   const [mcSeeds, setMcSeeds] = useState(() => saved.mcSeeds && typeof saved.mcSeeds === 'object' ? saved.mcSeeds : {});
@@ -3849,10 +3865,10 @@ function App() {
   return (
     React.createElement("div", { className: "app" },
     React.createElement(Sidebar, { day: day, setDay: setDay, mode: mode, dir: dir, results: results,
-      name: name, setName: setName, studyProg: studyProg, testProg: testProg,
+      name: shownName, setName: setName, locked: !!portalUser, studyProg: studyProg, testProg: testProg,
       revDone: Object.keys(reviewCleared).length, revTotal: Object.keys(reviewCleared).length + reviewPool.length }),
     React.createElement("main", { className: "main" },
-    React.createElement(ProgressHeader, { studyProg: studyProg, testProg: testProg, name: name }),
+    React.createElement(ProgressHeader, { studyProg: studyProg, testProg: testProg, name: shownName }),
     React.createElement("div", { className: "mhd" },
     React.createElement("div", { className: "mhd-left" },
     React.createElement("h1", { className: "mhd-day" }, "Day ", day + 1),
@@ -3868,7 +3884,7 @@ function App() {
     )
     ),
     React.createElement("div", { className: "mcontent" },
-    React.createElement(MobileNav, { full: tab === 'log', name: name, setName: setName, studyProg: studyProg, testProg: testProg,
+    React.createElement(MobileNav, { full: tab === 'log', name: shownName, setName: setName, locked: !!portalUser, studyProg: studyProg, testProg: testProg,
       revDone: Object.keys(reviewCleared).length, revTotal: Object.keys(reviewCleared).length + reviewPool.length }),
     React.createElement(TtsPanel, null),
     tab === 'study' ?
@@ -3889,7 +3905,7 @@ function App() {
       answers: answers, results: results, onAnswer: setAnswer, onResult: setResult, onRetry: retryOne,
       onAccept: acceptOne, accepted: accepted, onPass: reviewPass, onFail: reviewFail }) :
 
-    React.createElement(LogView, { log: log, name: name, studyProg: studyProg, testProg: testProg, results: results, reviewPool: reviewPool, reviewCleared: reviewCleared,
+    React.createElement(LogView, { log: log, name: shownName, portal: portalUser, studyProg: studyProg, testProg: testProg, results: results, reviewPool: reviewPool, reviewCleared: reviewCleared,
       wrongMap: wrongMap, mastery: mastery, onImportCarry: importCarry, onBackup: () => buildBackup(stateRef.current, log) })
 
     )

@@ -77,7 +77,12 @@
   }
   function sentMap() { return jget(SENT_KEY, {}) || {}; }
   function uebMap() { return jget(UEB_KEY, {}) || {}; }
+  /* 제출은 학습 포탈에 로그인한 학생만 할 수 있고, 이름은 포탈 아이디로 갑니다 (../assets/portal-login.js) */
+  function portalUser() { return window.SODAPortal ? window.SODAPortal.user() : null; }
+  function portalLine() { return window.SODAPortal ? window.SODAPortal.lineHtml() : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있어요.</p>'; }
   function defaultName() {
+    var u = portalUser();
+    if (u) return u.id;
     var n = store(NAME_KEY);
     if (n) return n;
     var keys = ['soda-lese-name', 'soda-hoer-name'];
@@ -483,10 +488,11 @@
         return '<li><label><input type="checkbox" data-act="chk" data-i="' + i + '"' + (d.check[i] ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';
       }).join('') + '</ul></div>' +
       '<div class="st-submit">' +
-      '<button class="btn pri" data-act="submit">' + ICON.mail + '선생님께 제출하기</button>' +
+      '<button class="btn pri" data-act="submit" data-portal-gate' + (portalUser() ? '' : ' disabled') + '>' + ICON.mail + '선생님께 제출하기</button>' +
       '<button class="btn sec" data-act="copytext">' + ICON.copy + '글 복사</button>' +
       '<p class="st-sent" id="st-sent">' + (sent ? '마지막 제출: ' + dstr(sent) : '') + '</p>' +
-      '<p class="st-note">' + ICON.info + '<span>제출하기는 소피아 독일어학원 수강생을 위한 기능이에요. 누르면 안내가 먼저 나와요.</span></p></div>' +
+      portalLine() +
+      '<p class="st-note">' + ICON.info + '<span>제출하기는 소피아 독일어학원 수강생을 위한 기능이에요. 학습 포탈에 로그인하면 누를 수 있어요.</span></p></div>' +
       '<div class="actions"><button class="btn sec" data-act="clear">글 지우기</button>' +
       '<button class="btn pri" data-act="go" data-tab="muster">모범답안과 비교하기' + ICON.arrowR + '</button></div>';
   }
@@ -614,12 +620,12 @@
   }
   var NOTICE = '<div class="st-only"><span class="st-only-i">' + ICON.info + '</span><div>' +
     '<b>소피아 독일어학원 수강생을 위한 기능이에요.</b>' +
-    '<p>제출한 글은 소피아 독일어학원 선생님 메일로 바로 가고, 선생님이 읽고 첨삭해요. 메일 제목에 적힌 이름으로 수강생인지 확인하니 이름을 정확히 적어 주세요.</p>' +
+    '<p>제출한 글은 소피아 독일어학원 선생님 메일로 바로 가고, 선생님이 읽고 첨삭해요. 학습 포탈에 로그인해야 제출할 수 있고, 학습 포탈 아이디로 제출돼요.</p>' +
     '<p>수강생이 아니어도 구성, 표현, 연습, 쓰기, 모범답안은 모두 자유롭게 쓸 수 있어요. 쓴 글은 「글 복사」나 「파일로 저장」으로 보관하세요.</p>' +
     '</div></div>';
   function openInfo() {
     openModal('<h2 id="xp-t">선생님께 제출하기 안내</h2>' + NOTICE +
-      '<ol class="st-how"><li>챕터의 「쓰기」 탭에서 글을 써요.</li><li>「선생님께 제출하기」를 누르고 이름을 적어요.</li><li>「메일로 제출하기」를 누르면 글, 단어 수, 쓴 시간, 스스로 점검 결과가 함께 가요.</li></ol>' +
+      '<ol class="st-how"><li>챕터의 「쓰기」 탭에서 글을 써요.</li><li>학습 포탈에 로그인한 뒤 「선생님께 제출하기」를 눌러요.</li><li>「메일로 제출하기」를 누르면 글, 단어 수, 쓴 시간, 스스로 점검 결과가 함께 가요.</li></ol>' +
       '<button class="btn pri xp-mail" data-act="xpclose">확인</button>');
   }
   function openSubmit() {
@@ -636,8 +642,8 @@
       '<li><span>스스로 점검</span><b>' + ck + ' / ' + c.check.length + '</b><small>항목</small></li></ul>' +
       (!has ? '<p class="st-warn">아직 쓴 글이 없어요. 「쓰기」 탭에서 글을 쓴 뒤 제출하세요.</p>' :
         n < c.words[0] ? '<p class="st-warn">권장 단어 수보다 적어요. 그대로 제출해도 돼요.</p>' : '') + '</div>' +
-      '<label class="xp-name"><span>이름</span><input type="text" data-xp-name placeholder="이름" autocomplete="name" value="' + esc(defaultName()) + '"></label>' +
-      '<button class="btn pri xp-mail" data-act="send"' + (has ? '' : ' disabled') + '>' + ICON.mail + '메일로 제출하기</button>' +
+      portalLine() +
+      '<button class="btn pri xp-mail" data-act="send"' + (has ? ' data-portal-gate' : '') + (has && portalUser() ? '' : ' disabled') + '>' + ICON.mail + '메일로 제출하기</button>' +
       '<p class="xp-msg" aria-live="polite">' + (sent ? '마지막 제출: ' + dstr(sent) : '') + '</p>' +
       '<div class="xp-b"><button class="btn sec" data-act="copytext"' + (has ? '' : ' disabled') + '>글 복사</button>' +
       '<button class="btn sec" data-act="savefile"' + (has ? '' : ' disabled') + '>파일로 저장</button></div>' +
@@ -676,10 +682,9 @@
   function sendMail() {
     var c = cur();
     if (!c) return;
-    var f = document.querySelector('#xp [data-xp-name]'), nm = String(f ? f.value : '').replace(/\s+/g, ' ').trim();
+    var u = portalUser(), nm = u ? u.id : '';
     var bt = document.querySelector('#xp [data-act="send"]');
-    if (!nm) { xpMsg('이름을 입력하세요.', 'no'); if (f) f.focus(); return; }
-    store(NAME_KEY, nm);
+    if (!nm) { xpMsg('학습 포탈에 로그인해야 제출할 수 있어요.', 'no'); return; }
     var d = draft(c.id);
     if (!d.text.trim()) { xpMsg('보낼 글이 없어요.', 'no'); return; }
     var done = false, now = Date.now();
@@ -740,8 +745,7 @@
   function saveFile() {
     var c = cur();
     if (!c) return;
-    var f = document.querySelector('#xp [data-xp-name]'), nm = String(f ? f.value : '').replace(/\s+/g, ' ').trim() || defaultName() || '학생';
-    if (f && f.value.trim()) store(NAME_KEY, nm);
+    var nm = defaultName() || '학생';
     var txt = reportText(c, nm, Date.now());
     try {
       var b = new Blob([txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a');
