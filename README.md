@@ -196,7 +196,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **화면.** 로그인하지 않았으면 버튼이 꺼지고 아래에 「학습 포탈에 로그인해야 제출할 수 있어요. 학습 포탈에서 로그인」이 나옵니다. 링크는 `/SODA-LERNPORTAL/?next=지금 주소`이고, 로그인하면 보던 화면으로 돌아옵니다. 로그인했으면 「제출 이름 ○○ · 학습 포탈 아이디로 제출돼요.」가 나옵니다(Hörtraining은 합니다체). Vokalab은 사이드바와 휴대폰 위쪽의 이름 칸에 포탈 아이디가 들어가고 고칠 수 없습니다.
 - **바로 반영.** 다른 탭에서 로그인·로그아웃하거나 화면으로 돌아오면(1분마다도 확인) 이미 그려진 안내 줄(`data-portal-line`)과 버튼(`data-portal-gate`)을 바로 바꿉니다. 보낼 내용이 있는 버튼에만 `data-portal-gate`를 붙입니다.
 - **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 다섯 앱의 `?v=` 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
-- 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC) 제출은 이 규칙에 들어 있지 않습니다.
+- 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC)도 같은 규칙입니다(디지털 시험 결과·자동 제출, 페이퍼 시험 풀이 PDF 제출, 작문 연습). 두 저장소의 `assets/portal-login.js`는 이 파일의 사본이므로 고칠 때 세 곳을 함께 바꿉니다. 자세한 내용은 각 저장소 README 「선생님께 제출하기」.
 
 ## VOKALAB 파일 구성과 단어 번호(`vokalab/`)
 
