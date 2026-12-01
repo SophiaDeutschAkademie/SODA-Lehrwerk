@@ -322,29 +322,30 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 .tile .upd span:first-child{font-size:9.5px}
 }
 /* ── Training 타일 ──
-   윗줄: 분류(왼쪽) + 업데이트 날짜(오른쪽), 분류는 두 줄짜리 날짜의 가운데 높이에 놓입니다.
-   아랫줄: 제목(왼쪽) + 화살표(오른쪽 아래), 제목은 화살표의 가운데 높이에 놓입니다.
-   분류와 제목은 같은 왼쪽 선에, 날짜와 화살표는 같은 오른쪽 선에 놓입니다.
+   분류(독일어)와 제목(한국어)은 왼쪽 위에 붙여 놓습니다. 분류는 두 줄짜리 날짜의 가운데 높이에 놓입니다.
+   업데이트 날짜는 오른쪽 위, 화살표는 오른쪽 아래에 놓고, 둘은 같은 오른쪽 선에 섭니다.
+   칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
    옆 Lehrbuch 타일 다섯 개와 위아래 선, 분류·날짜 줄, 화살표 줄, 제목 크기가 맞습니다. */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(8px,1fr) auto;padding:14px 18px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .lab{grid-area:1/1/2/2;align-self:center;line-height:1.3;white-space:nowrap}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .upd{grid-area:1/1/2/2;justify-self:end;align-self:start;position:static}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{grid-area:3/1/4/2;align-self:center;margin:0;padding-right:calc(var(--go) + 10px)}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{grid-area:3/1/4/2;justify-self:end;align-self:end;margin:0;padding:0!important}
+#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;min-height:102px;padding:18px 18px 14px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{padding-right:calc(var(--go) + 10px)}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{position:absolute;right:18px;bottom:14px;margin:0;padding:0!important}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .go{width:var(--go);height:var(--go)}
 @media (min-width:1001px){
 #inhalt .cat[aria-labelledby="cat-training"] .grid{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{container-type:inline-size}
-#inhalt .cat[aria-labelledby="cat-training"] .tile{padding-bottom:18px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{bottom:18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{font-size:21px}
 }
 @supports (width:1cqw){@media (min-width:1001px){#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{font-size:clamp(20px,7.3cqw,25px)}}}
 /* 한 줄로 쌓이는 화면(700px 이하)에서는 칸 높이를 내용에 맞춥니다(621–700px에서 칸이 220px로 늘어나던 것을 막음) */
 @media (max-width:700px){#inhalt .cat[aria-labelledby="cat-training"] .grid li{flex:0 0 auto}}
 @media (max-width:620px){
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:26px;grid-template-rows:auto minmax(6px,1fr) auto;padding:9px 13px 10px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:26px;min-height:79px;padding:13px 13px 10px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:13px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:13px;bottom:10px}
 }
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
