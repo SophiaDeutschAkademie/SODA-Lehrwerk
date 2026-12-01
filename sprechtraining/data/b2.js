@@ -395,5 +395,47 @@ window.DIALOG_DATA.B2 = [
         { de: "Damit Sie die Angebote in Ruhe vergleichen können.", ko: "차분히 상품을 비교하실 수 있도록요." }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "B2",
+    title: "Die Schadensmeldung", titleKo: "보험사에 누수 피해 신고하기", type: "Versicherung", typeKo: "보험",
+    intro: "휴가에서 돌아와 누수 피해를 발견한 사람이 보험사에 전화해 경위를 설명하고 처리 절차를 묻는 대화예요.",
+    focus: ["Plusquamperfekt", "je … desto", "Versicherungsdeutsch"],
+    roles: { A: "Sachbearbeiter", B: "Kundin" },
+    turns: [
+      { r: "A", de: "Schadensabteilung, Bauer am Apparat. Was kann ich für Sie tun?", ko: "사고 접수팀 바우어입니다. 무엇을 도와드릴까요?" },
+      { r: "B", de: "Guten Tag, hier spricht Kim. Ich möchte einen Wasserschaden melden. Meine Versicherungsnummer habe ich zur Hand, falls Sie sie brauchen.", ko: "안녕하세요, 김이라고 합니다. 누수 사고를 신고하고 싶어요. 보험 번호가 필요하시면 바로 알려 드릴 수 있어요." },
+      { r: "A", de: "Sehr gut, die nehme ich gleich auf. Erzählen Sie mir aber zuerst bitte, was genau passiert ist und wann Sie den Schaden bemerkt haben.", ko: "좋습니다, 바로 받아 적을게요. 그런데 먼저 정확히 무슨 일이 있었는지, 언제 피해를 알게 되셨는지 말씀해 주세요." },
+      { r: "B", de: "Als ich am Sonntagabend aus dem Urlaub zurückkam, stand das ganze Badezimmer unter Wasser. Offenbar war der Schlauch der Waschmaschine geplatzt, während ich weg war.", ko: "일요일 저녁에 휴가에서 돌아와 보니 욕실 전체가 물바다였어요. 제가 없는 사이에 세탁기 호스가 터졌던 것 같아요." },
+      { r: "A", de: "Das ist wirklich ärgerlich, das tut mir leid. Ist das Wasser auch in andere Räume oder in die Wohnung darunter gelaufen?", ko: "정말 속상하시겠어요. 물이 다른 방이나 아래층 집으로도 흘러갔나요?" },
+      { r: "B", de: "Leider ja. Der Nachbar unter mir hat inzwischen einen großen Wasserfleck an der Decke, und bei mir sind sowohl der Teppich im Flur als auch mein Laptop beschädigt worden.", ko: "안타깝게도 네. 아래층 이웃집 천장에 벌써 큰 물 얼룩이 생겼고, 저희 집은 복도 카펫과 노트북이 모두 망가졌어요." },
+      { r: "A", de: "Dann müssen wir unterscheiden: Für Ihre eigenen Sachen ist Ihre Hausratversicherung zuständig. Um die Decke Ihres Nachbarn kümmert sich in der Regel die Gebäudeversicherung, deshalb sollten Sie Ihren Vermieter umgehend informieren.", ko: "그럼 구분해서 봐야 해요. 고객님 물건은 가재도구 보험에서 처리해요. 이웃집 천장은 보통 건물 보험이 맡으니 집주인에게 바로 알리셔야 해요." },
+      { r: "B", de: "Das habe ich gleich am Sonntag gemacht. Wie geht es jetzt weiter? Muss ich auf einen Gutachter warten, bevor ich den Teppich entsorgen darf?", ko: "그건 일요일에 바로 했어요. 이제 어떻게 진행되나요? 카펫을 버리기 전에 손해 사정인을 기다려야 하나요?" },
+      { r: "A", de: "Heben Sie die beschädigten Sachen bitte vorerst auf und machen Sie möglichst viele Fotos. Je genauer Sie den Schaden dokumentieren, desto schneller können wir ihn bearbeiten.", ko: "손상된 물건은 일단 보관해 두시고 사진을 최대한 많이 찍어 주세요. 피해를 자세히 기록하실수록 저희도 더 빨리 처리할 수 있어요." },
+      { r: "B", de: "Verstanden. Und was ist mit meinem Laptop? Die Rechnung habe ich noch, er ist erst ein Jahr alt.", ko: "알겠습니다. 노트북은 어떻게 되나요? 영수증도 아직 있고, 산 지 1년밖에 안 됐어요." },
+      { r: "A", de: "Dann schicken Sie uns die Rechnung zusammen mit den Fotos. Ich lege jetzt eine Schadensnummer an und schicke Ihnen alle Unterlagen per E-Mail. Beachten Sie bitte, dass eine Selbstbeteiligung von 150 Euro anfällt.", ko: "그럼 영수증을 사진과 함께 보내 주세요. 지금 사고 번호를 만들고 모든 서류를 이메일로 보내 드릴게요. 자기 부담금 150유로가 있다는 점은 참고해 주세요." },
+      { r: "B", de: "Das ist in Ordnung. Vielen Dank, Sie haben mir sehr weitergeholfen.", ko: "괜찮아요. 감사합니다, 덕분에 많은 도움이 됐어요." }
+    ],
+    redemittel: [
+      { group: "Einen Schaden melden", items: [
+        { de: "Ich möchte einen Wasserschaden melden.", ko: "누수 사고를 신고하고 싶어요." },
+        { de: "Meine Versicherungsnummer habe ich zur Hand.", ko: "보험 번호를 바로 알려 드릴 수 있어요." }
+      ] },
+      { group: "Den Hergang schildern", items: [
+        { de: "Als ich zurückkam, stand das ganze Badezimmer unter Wasser.", ko: "돌아와 보니 욕실 전체가 물바다였어요." },
+        { de: "Offenbar war der Schlauch geplatzt, während ich weg war.", ko: "제가 없는 사이에 호스가 터졌던 것 같아요." }
+      ] },
+      { group: "Den Schaden beschreiben", items: [
+        { de: "Sowohl der Teppich als auch mein Laptop sind beschädigt worden.", ko: "카펫과 노트북이 모두 망가졌어요." }
+      ] },
+      { group: "Zuständigkeiten klären", items: [
+        { de: "Für Ihre eigenen Sachen ist die Hausratversicherung zuständig.", ko: "고객님 물건은 가재도구 보험에서 처리해요." },
+        { de: "Wie geht es jetzt weiter?", ko: "이제 어떻게 진행되나요?" }
+      ] },
+      { group: "Anweisungen geben", items: [
+        { de: "Heben Sie die beschädigten Sachen bitte vorerst auf.", ko: "손상된 물건은 일단 보관해 두세요." },
+        { de: "Je genauer Sie den Schaden dokumentieren, desto schneller können wir ihn bearbeiten.", ko: "피해를 자세히 기록하실수록 더 빨리 처리할 수 있어요." }
+      ] }
+    ]
   }
 ];

@@ -377,5 +377,47 @@ window.DIALOG_DATA.A2 = [
         { de: "Prüfen Sie bitte, ob alles da ist.", ko: "모두 있는지 확인해 주세요." }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "A2",
+    title: "Ein Paket nach Korea", titleKo: "한국으로 소포 보내기", type: "Post", typeKo: "우체국",
+    intro: "한국에 계신 어머니께 생일 선물을 보내려고 우체국에서 배송 방법과 요금을 묻는 대화예요.",
+    focus: ["Komparativ: teurer", "Dauer und Preis", "Zollformular"],
+    roles: { A: "Postmitarbeiter", B: "Kundin" },
+    turns: [
+      { r: "A", de: "Guten Tag. Was kann ich für Sie tun?", ko: "안녕하세요. 무엇을 도와드릴까요?" },
+      { r: "B", de: "Guten Tag. Ich möchte dieses Paket nach Südkorea schicken.", ko: "안녕하세요. 이 소포를 한국으로 보내고 싶어요." },
+      { r: "A", de: "Gern. Stellen Sie das Paket bitte hier auf die Waage. So, es wiegt genau drei Kilo.", ko: "네. 소포를 여기 저울에 올려 주세요. 자, 딱 3킬로그램이네요." },
+      { r: "B", de: "Wie lange dauert es bis nach Korea? Es ist ein Geburtstagsgeschenk für meine Mutter.", ko: "한국까지 얼마나 걸려요? 어머니께 드릴 생일 선물이에요." },
+      { r: "A", de: "Als normales Paket braucht es ungefähr zwei Wochen. Mit Express sind es nur drei bis vier Tage, aber das ist teurer.", ko: "일반 소포로는 2주 정도 걸려요. 특급으로는 3~4일이면 되지만 더 비싸요." },
+      { r: "B", de: "Und wie viel kostet das?", ko: "그럼 가격은 얼마예요?" },
+      { r: "A", de: "Das normale Paket kostet 45 Euro, mit Express sind es 80 Euro.", ko: "일반 소포는 45유로이고, 특급은 80유로예요." },
+      { r: "B", de: "Der Geburtstag ist erst in drei Wochen. Dann nehme ich das normale Paket.", ko: "생일은 3주 뒤예요. 그럼 일반 소포로 할게요." },
+      { r: "A", de: "Gut. Sie müssen noch dieses Formular für den Zoll ausfüllen. Was ist denn im Paket?", ko: "좋아요. 그리고 세관 신고서를 작성하셔야 해요. 소포 안에 뭐가 들어 있어요?" },
+      { r: "B", de: "Ein Schal, Schokolade und zwei Bücher. Muss ich auch den Wert angeben?", ko: "목도리랑 초콜릿, 책 두 권이요. 가격도 적어야 하나요?" },
+      { r: "A", de: "Ja, schreiben Sie den Wert bitte hier unten hin. Danach bekommen Sie eine Sendungsnummer. Damit können Sie online sehen, wo Ihr Paket gerade ist.", ko: "네, 여기 아래에 가격을 적어 주세요. 그다음 송장 번호를 받으실 거예요. 그 번호로 소포가 지금 어디 있는지 온라인에서 확인할 수 있어요." },
+      { r: "B", de: "Super, das ist praktisch. Vielen Dank für Ihre Hilfe!", ko: "좋네요, 편리하네요. 도와주셔서 감사합니다!" }
+    ],
+    redemittel: [
+      { group: "Anliegen nennen", items: [
+        { de: "Ich möchte dieses Paket nach Südkorea schicken.", ko: "이 소포를 한국으로 보내고 싶어요." }
+      ] },
+      { group: "Nach Dauer und Preis fragen", items: [
+        { de: "Wie lange dauert es bis nach Korea?", ko: "한국까지 얼마나 걸려요?" },
+        { de: "Und wie viel kostet das?", ko: "그럼 가격은 얼마예요?" }
+      ] },
+      { group: "Vergleichen und entscheiden", items: [
+        { de: "Mit Express sind es nur drei bis vier Tage, aber das ist teurer.", ko: "특급으로는 3~4일이면 되지만 더 비싸요." },
+        { de: "Dann nehme ich das normale Paket.", ko: "그럼 일반 소포로 할게요." }
+      ] },
+      { group: "Das Zollformular", items: [
+        { de: "Sie müssen noch dieses Formular für den Zoll ausfüllen.", ko: "세관 신고서를 작성하셔야 해요." },
+        { de: "Muss ich auch den Wert angeben?", ko: "가격도 적어야 하나요?" }
+      ] },
+      { group: "Die Sendung verfolgen", items: [
+        { de: "Danach bekommen Sie eine Sendungsnummer.", ko: "그다음 송장 번호를 받으실 거예요." },
+        { de: "Damit können Sie online sehen, wo Ihr Paket gerade ist.", ko: "그 번호로 소포가 지금 어디 있는지 온라인에서 확인할 수 있어요." }
+      ] }
+    ]
   }
 ];

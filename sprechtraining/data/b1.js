@@ -383,5 +383,47 @@ window.DIALOG_DATA.B1 = [
         { de: "Ich freue mich schon auf Samstag.", ko: "벌써 토요일이 기대돼." }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "B1",
+    title: "Die Anmeldung im Bürgeramt", titleKo: "관청에서 전입 신고하기", type: "Behörde", typeKo: "관공서",
+    intro: "라이프치히로 이사 온 사람이 관청(Bürgeramt)에서 전입 신고를 하고 다음 절차를 묻는 대화예요.",
+    focus: ["ob · dass · weil", "Passiv: wird zugeschickt", "Behördendeutsch"],
+    roles: { A: "Sachbearbeiterin", B: "Antragsteller" },
+    turns: [
+      { r: "A", de: "Guten Morgen. Sie haben um neun Uhr einen Termin, richtig? Worum geht es denn?", ko: "안녕하세요. 9시에 예약하셨죠? 무슨 일로 오셨어요?" },
+      { r: "B", de: "Guten Morgen. Ja, genau. Ich bin vor Kurzem nach Leipzig gezogen und möchte meinen Wohnsitz anmelden.", ko: "안녕하세요. 네, 맞아요. 얼마 전에 라이프치히로 이사 와서 전입 신고를 하고 싶어요." },
+      { r: "A", de: "Gut. Dann brauche ich Ihren Reisepass, das ausgefüllte Anmeldeformular und die Wohnungsgeberbestätigung von Ihrem Vermieter.", ko: "네. 그럼 여권과 작성하신 전입 신고서, 그리고 집주인이 써 준 입주 확인서가 필요해요." },
+      { r: "B", de: "Hier sind alle Unterlagen. Ich war mir nur nicht sicher, ob ich das Formular richtig ausgefüllt habe.", ko: "여기 서류 다 있어요. 다만 신고서를 제대로 작성했는지 잘 모르겠어요." },
+      { r: "A", de: "Mal sehen. Das sieht gut aus. Aber hier steht, dass Sie schon am ersten Oktober eingezogen sind. Das ist mehr als drei Wochen her.", ko: "어디 볼게요. 잘 쓰셨네요. 그런데 여기 보니 10월 1일에 이미 입주하셨네요. 3주도 더 지났어요." },
+      { r: "B", de: "Ja, das stimmt. Ich habe mich sofort um einen Termin gekümmert, aber es war leider vorher keiner frei.", ko: "네, 맞아요. 바로 예약하려고 했는데, 아쉽게도 그전에는 빈자리가 없었어요." },
+      { r: "A", de: "Das kommt leider oft vor. Eigentlich muss man sich innerhalb von zwei Wochen anmelden. Weil Sie sich aber rechtzeitig um einen Termin bemüht haben, ist das kein Problem.", ko: "그런 일이 자주 있어요. 원래는 2주 안에 신고해야 해요. 하지만 제때 예약하려고 애쓰셨으니 괜찮아요." },
+      { r: "B", de: "Da bin ich aber erleichtert. Bekomme ich heute eine Bestätigung? Meine Bank möchte nämlich einen Nachweis über meine neue Adresse.", ko: "정말 다행이에요. 오늘 확인서를 받을 수 있나요? 은행에서 새 주소를 증명할 서류를 달라고 해서요." },
+      { r: "A", de: "Ja, ich drucke Ihnen gleich die Meldebescheinigung aus. Damit können Sie Ihre Adresse bei der Bank und bei anderen Stellen nachweisen.", ko: "네, 지금 바로 거주 등록 증명서를 출력해 드릴게요. 그걸로 은행이나 다른 기관에 주소를 증명하실 수 있어요." },
+      { r: "B", de: "Prima. Muss ich mich sonst noch um etwas kümmern?", ko: "좋네요. 그 밖에 제가 더 처리해야 할 게 있나요?" },
+      { r: "A", de: "Ihre Steuer-ID wird Ihnen in den nächsten Wochen per Post zugeschickt. Heben Sie den Brief gut auf, denn Ihr Arbeitgeber braucht die Nummer.", ko: "세금 번호(Steuer-ID)는 몇 주 안에 우편으로 발송될 거예요. 고용주가 그 번호를 필요로 하니 편지를 잘 보관하세요." },
+      { r: "B", de: "Alles klar, das mache ich. Vielen Dank für Ihre Hilfe und noch einen schönen Tag!", ko: "알겠습니다, 그렇게 할게요. 도와주셔서 감사해요. 좋은 하루 보내세요!" }
+    ],
+    redemittel: [
+      { group: "Ein Anliegen erklären", items: [
+        { de: "Ich bin vor Kurzem nach Leipzig gezogen.", ko: "얼마 전에 라이프치히로 이사 왔어요." },
+        { de: "Ich möchte meinen Wohnsitz anmelden.", ko: "전입 신고를 하고 싶어요." }
+      ] },
+      { group: "Unsicherheit ausdrücken", items: [
+        { de: "Ich war mir nicht sicher, ob ich das Formular richtig ausgefüllt habe.", ko: "신고서를 제대로 작성했는지 잘 모르겠어요." }
+      ] },
+      { group: "Sich rechtfertigen", items: [
+        { de: "Ich habe mich sofort um einen Termin gekümmert.", ko: "바로 예약하려고 했어요." },
+        { de: "Es war leider vorher kein Termin frei.", ko: "아쉽게도 그전에는 빈 예약이 없었어요." }
+      ] },
+      { group: "Nachfragen", items: [
+        { de: "Bekomme ich heute eine Bestätigung?", ko: "오늘 확인서를 받을 수 있나요?" },
+        { de: "Muss ich mich sonst noch um etwas kümmern?", ko: "그 밖에 더 처리해야 할 게 있나요?" }
+      ] },
+      { group: "Auskunft geben", items: [
+        { de: "Ihre Steuer-ID wird Ihnen per Post zugeschickt.", ko: "세금 번호는 우편으로 발송될 거예요." },
+        { de: "Heben Sie den Brief gut auf.", ko: "편지를 잘 보관하세요." }
+      ] }
+    ]
   }
 ];

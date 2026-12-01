@@ -398,5 +398,48 @@ window.DIALOG_DATA.C1 = [
         { de: "Lassen Sie uns einen Entwicklungsplan aufsetzen.", ko: "성장 계획을 함께 세워요." }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "C1",
+    title: "Die Masterarbeit besprechen", titleKo: "석사 논문 지도 면담", type: "Studium", typeKo: "학업",
+    intro: "석사 과정 학생이 지도 교수와 논문 계획서(Exposé)를 놓고 연구 질문과 연구 방법을 다듬는 대화예요.",
+    focus: ["Einwände formulieren", "Vorsichtig formulieren", "Wissenschaftssprache"],
+    roles: { A: "Professor", B: "Studentin" },
+    turns: [
+      { r: "A", de: "Kommen Sie herein, Frau Lee. Ich habe Ihr Exposé gelesen und finde das Thema durchaus vielversprechend. Allerdings habe ich ein paar grundsätzliche Anmerkungen.", ko: "들어오세요, 이 씨. 연구 계획서를 읽어 봤는데 주제가 꽤 유망하다고 생각해요. 다만 몇 가지 근본적인 의견이 있어요." },
+      { r: "B", de: "Vielen Dank, dass Sie sich die Zeit nehmen. Ich bin für jede Kritik dankbar, zumal ich mit meiner Fragestellung selbst noch nicht ganz zufrieden bin.", ko: "시간 내 주셔서 감사해요. 어떤 비판이든 감사히 들을게요. 저도 아직 연구 질문이 썩 만족스럽지 않거든요." },
+      { r: "A", de: "Genau da setzt meine Kritik an. Mehrsprachigkeit in koreanisch-deutschen Familien – das ist für eine Masterarbeit viel zu breit gefasst. Was genau ist Ihr Erkenntnisinteresse?", ko: "바로 그 부분이 제가 지적하고 싶은 점이에요. '한독 가정의 다언어 사용'은 석사 논문 주제로는 너무 넓어요. 정확히 무엇을 밝히고 싶은 거예요?" },
+      { r: "B", de: "Mich interessiert vor allem, wann und warum Kinder im Gespräch zwischen den beiden Sprachen wechseln. Soweit ich sehe, ist das für Koreanisch und Deutsch bisher kaum untersucht worden.", ko: "저는 특히 아이들이 대화 중에 언제, 왜 두 언어를 오가는지가 궁금해요. 제가 아는 한 한국어와 독일어에 대해서는 지금까지 거의 연구되지 않았어요." },
+      { r: "A", de: "Damit hätten Sie eine Forschungslücke, und das ist ein starkes Argument. Ich würde Ihnen aber raten, sich auf eine Altersgruppe zu beschränken, etwa auf Grundschulkinder, und auch den Kontext einzugrenzen, zum Beispiel auf Gespräche beim Abendessen.", ko: "그렇다면 연구 공백이 있는 셈이고, 그건 설득력 있는 논거예요. 다만 연령대를 하나로 좁히라고 조언하고 싶어요. 예를 들어 초등학생으로요. 상황도 한정하는 게 좋아요. 이를테면 저녁 식사 때의 대화로요." },
+      { r: "B", de: "Das leuchtet mir ein. Methodisch hatte ich an einen Fragebogen gedacht, um möglichst viele Familien zu erreichen.", ko: "납득이 가요. 방법으로는 최대한 많은 가정에 닿을 수 있게 설문지를 생각하고 있었어요." },
+      { r: "A", de: "Da gebe ich zu bedenken, dass ein Fragebogen nur erfasst, was Eltern über das Sprachverhalten ihrer Kinder berichten, nicht aber, wie die Kinder tatsächlich sprechen. Für Ihre Fragestellung wären Aufnahmen echter Gespräche weitaus aussagekräftiger.", ko: "그 점은 다시 생각해 보세요. 설문지는 부모가 아이의 언어 사용에 대해 말하는 내용만 담을 뿐, 아이가 실제로 어떻게 말하는지는 담지 못해요. 이 연구 질문에는 실제 대화를 녹음한 자료가 훨씬 의미 있을 거예요." },
+      { r: "B", de: "Das ist ein berechtigter Einwand, daran hatte ich nicht gedacht. Allerdings frage ich mich, ob ich mit Aufnahmen von nur fünf oder sechs Familien überhaupt zu belastbaren Ergebnissen komme.", ko: "타당한 지적이에요. 그건 생각하지 못했어요. 하지만 대여섯 가정의 녹음만으로 신뢰할 만한 결과가 나올지 의문이에요." },
+      { r: "A", de: "Repräsentativ wird das nicht, das muss es aber auch nicht sein. Bei einer qualitativen Studie kommt es darauf an, dass Sie die Fälle sorgfältig auswählen und Ihre Analyse nachvollziehbar begründen.", ko: "대표성은 없겠지만 꼭 그럴 필요도 없어요. 질적 연구에서는 사례를 신중하게 고르고 분석의 근거를 납득할 수 있게 제시하는 것이 중요해요." },
+      { r: "B", de: "Gut, dann überarbeite ich das Exposé entsprechend. Bis wann sollte ich Ihnen die neue Fassung schicken?", ko: "좋아요, 그럼 그에 맞춰 계획서를 수정할게요. 새 버전은 언제까지 보내 드리면 될까요?" },
+      { r: "A", de: "Wenn Sie es bis Ende des Monats schaffen, können Sie die Arbeit noch in diesem Semester anmelden. Und denken Sie daran, die Einwilligung der Eltern einzuholen, bevor Sie mit den Aufnahmen beginnen.", ko: "이달 말까지 해 오면 이번 학기 안에 논문 등록을 할 수 있어요. 그리고 녹음을 시작하기 전에 꼭 부모님들의 동의를 받으세요." },
+      { r: "B", de: "Das mache ich. Vielen Dank, das Gespräch hat mir sehr geholfen, meine Gedanken zu ordnen.", ko: "그렇게 할게요. 감사합니다. 덕분에 생각을 정리하는 데 큰 도움이 됐어요." }
+    ],
+    redemittel: [
+      { group: "Kritik einleiten", items: [
+        { de: "Allerdings habe ich ein paar grundsätzliche Anmerkungen.", ko: "다만 몇 가지 근본적인 의견이 있어요." },
+        { de: "Das ist für eine Masterarbeit viel zu breit gefasst.", ko: "석사 논문 주제로는 너무 넓어요." }
+      ] },
+      { group: "Das Forschungsinteresse darlegen", items: [
+        { de: "Mich interessiert vor allem, wann und warum Kinder zwischen den Sprachen wechseln.", ko: "특히 아이들이 언제, 왜 두 언어를 오가는지가 궁금해요." },
+        { de: "Soweit ich sehe, ist das bisher kaum untersucht worden.", ko: "제가 아는 한 지금까지 거의 연구되지 않았어요." }
+      ] },
+      { group: "Raten und einwenden", items: [
+        { de: "Ich würde Ihnen raten, sich auf eine Altersgruppe zu beschränken.", ko: "연령대를 하나로 좁히라고 조언하고 싶어요." },
+        { de: "Da gebe ich zu bedenken, dass ein Fragebogen nur die Aussagen der Eltern erfasst.", ko: "설문지는 부모의 말만 담는다는 점을 생각해 보세요." }
+      ] },
+      { group: "Zustimmen und Zweifel äußern", items: [
+        { de: "Das leuchtet mir ein.", ko: "납득이 가요." },
+        { de: "Allerdings frage ich mich, ob ich zu belastbaren Ergebnissen komme.", ko: "하지만 신뢰할 만한 결과가 나올지 의문이에요." }
+      ] },
+      { group: "Das weitere Vorgehen vereinbaren", items: [
+        { de: "Dann überarbeite ich das Exposé entsprechend.", ko: "그럼 그에 맞춰 계획서를 수정할게요." },
+        { de: "Bis wann sollte ich Ihnen die neue Fassung schicken?", ko: "새 버전은 언제까지 보내 드리면 될까요?" }
+      ] }
+    ]
   }
 ];

@@ -539,5 +539,72 @@ window.DIALOG_DATA.MZ = [
         { de: "Das wär der Hammer!", ko: "그럼 최고지!" }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "MZ",
+    title: "Hilfst du mir beim Umzug?", titleKo: "이사 좀 도와줄래?", type: "Freunde", typeKo: "친구",
+    intro: "이사를 앞둔 친구가 도움을 부탁하고, 함께 할 일과 시간을 정하는 대화예요.",
+    focus: ["e 탈락: zieh · helf · nehm", "'n · 'nen · was = etwas", "Abgemacht · Geht klar"],
+    roles: { A: "Tim", B: "Lisa" },
+    turns: [
+      { r: "A", de: "Sag mal, hast du am Samstag schon was vor?", ko: "있잖아, 토요일에 벌써 무슨 계획 있어?" },
+      { r: "B", de: "Bis jetzt nicht. Wieso fragst du? Das klingt verdächtig.", ko: "아직 없어. 왜 물어? 뭔가 수상한데." },
+      { r: "A", de: "Haha, erwischt. Ich zieh endlich um und könnte echt jede Hilfe gebrauchen.", ko: "하하, 들켰네. 나 드디어 이사하는데, 도움이 진짜 필요해." },
+      { r: "B", de: "Ach, stimmt ja, die neue Wohnung! Klar helf ich dir. Wie viel Zeug hast du denn?", ko: "아, 맞다, 새집! 당연히 도와주지. 근데 짐이 얼마나 돼?" },
+      { r: "A", de: "So zwanzig Kisten, 'n Sofa und mein Bett. Die Waschmaschine nehm ich nicht mit, die ist eh kaputt.", ko: "상자 스무 개쯤이랑 소파, 침대. 세탁기는 안 가져가. 어차피 고장 났거든." },
+      { r: "B", de: "Zwanzig Kisten? Boah, du hast echt viel Kram. Hast du schon 'nen Transporter?", ko: "상자가 스무 개라고? 와, 너 진짜 짐 많다. 이삿짐 차는 벌써 구했어?" },
+      { r: "A", de: "Jep, den hol ich Samstag früh ab. Mein Bruder fährt, und Jonas kommt auch mit.", ko: "응, 토요일 아침 일찍 가지러 갈 거야. 형이 운전하고, 요나스도 같이 와." },
+      { r: "B", de: "Super, zu viert geht das ruck, zuck. Um wie viel Uhr soll ich da sein?", ko: "좋네, 넷이면 금방 끝나겠다. 몇 시까지 가면 돼?" },
+      { r: "A", de: "So um neun? Und keine Sorge, Pizza und Getränke gehen auf mich.", ko: "9시쯤? 그리고 걱정 마, 피자랑 음료는 내가 쏠게." },
+      { r: "B", de: "Na dann bin ich dabei! Aber ich trag keine Bücherkisten, die sind immer so schwer.", ko: "그럼 나도 낄게! 근데 책 상자는 안 날라. 그건 항상 너무 무겁거든." },
+      { r: "A", de: "Abgemacht, die schleppen wir. Kannst du dich dafür ums Geschirr kümmern? Da muss man echt aufpassen.", ko: "좋아, 그건 우리가 나를게. 대신 넌 그릇 좀 맡아 줄래? 그건 진짜 조심해야 하거든." },
+      { r: "B", de: "Geht klar. Aber beim nächsten Umzug sagst du früher Bescheid, ja? Nicht wieder drei Tage vorher!", ko: "알았어. 근데 다음 이사 땐 좀 더 일찍 말해 줘, 알았지? 또 사흘 전에 말하지 말고!" }
+    ],
+    umg: [
+      { de: "Sag mal", t: 1, ko: "있잖아, 근데 (질문을 꺼낼 때)", std: "Sag mir bitte,", reg: "추임새" },
+      { de: "was vor", t: 1, ko: "무슨 계획 (was = etwas, vorhaben)", std: "etwas vor", reg: "축약" },
+      { de: "Wieso", t: 2, ko: "왜 (warum의 구어)", std: "Warum", reg: "구어" },
+      { de: "erwischt", t: 3, ko: "들켰네 (직역: 붙잡혔다)", std: "Du hast mich durchschaut.", reg: "구어" },
+      { de: "zieh", t: 3, ko: "ziehe의 e 탈락", std: "ziehe", reg: "축약" },
+      { de: "echt", t: [3, 6, 11], ko: "진짜, 정말", std: "wirklich", reg: "구어" },
+      { de: "stimmt ja", t: 4, ko: "아 맞다 (생각났을 때)", std: "Ach ja, richtig", reg: "구어" },
+      { de: "Klar", t: 4, ko: "물론, 당연하지", std: "Natürlich", reg: "구어" },
+      { de: "helf ich", t: 4, ko: "helfe의 e 탈락", std: "helfe ich", reg: "축약" },
+      { de: "Zeug", t: 4, ko: "짐, 물건 (막연하게 가리키는 말)", std: "Sachen", reg: "구어" },
+      { de: "So zwanzig", t: 5, ko: "스무 개쯤 (so = 대략)", std: "Ungefähr zwanzig", reg: "구어" },
+      { de: "'n Sofa", t: 5, ko: "ein Sofa의 축약", std: "ein Sofa", reg: "축약" },
+      { de: "nehm ich", t: 5, ko: "nehme의 e 탈락", std: "nehme ich", reg: "축약" },
+      { de: "eh kaputt", t: 5, ko: "어차피 고장 났어 (eh = 어차피)", std: "sowieso kaputt", reg: "구어" },
+      { de: "Boah", t: 6, ko: "와 (놀랐을 때)", std: "Oh", reg: "추임새" },
+      { de: "Kram", t: 6, ko: "잡동사니, 짐", std: "Sachen", reg: "구어" },
+      { de: "'nen", t: 6, ko: "einen의 구어 축약", std: "einen", reg: "축약" },
+      { de: "Jep", t: 7, ko: "응 (Ja의 구어)", std: "Ja", reg: "구어" },
+      { de: "hol ich", t: 7, ko: "hole의 e 탈락", std: "hole ich", reg: "축약" },
+      { de: "Samstag früh", t: 7, ko: "토요일 아침 일찍 (am이 빠짐)", std: "am Samstagmorgen", reg: "구어" },
+      { de: "ruck, zuck", t: 8, ko: "순식간에, 금방", std: "sehr schnell", reg: "구어" },
+      { de: "So um neun", t: 9, ko: "9시쯤 (so = 대략)", std: "Ungefähr um neun Uhr", reg: "구어" },
+      { de: "gehen auf mich", t: 9, ko: "내가 낼게, 내가 쏠게", std: "bezahle ich", reg: "구어" },
+      { de: "Na dann", t: 10, ko: "그럼 (받아들이며)", std: "Also dann", reg: "추임새" },
+      { de: "bin ich dabei", t: 10, ko: "나도 할게, 나도 낄게", std: "mache ich mit", reg: "구어" },
+      { de: "trag", t: 10, ko: "trage의 e 탈락", std: "trage", reg: "축약" },
+      { de: "Abgemacht", t: 11, ko: "좋아, 그렇게 하자 (약속할 때)", std: "Einverstanden", reg: "구어" },
+      { de: "schleppen", t: 11, ko: "(무거운 것을) 낑낑 나르다", std: "tragen", reg: "구어" },
+      { de: "Geht klar", t: 12, ko: "알았어, 그렇게 할게", std: "In Ordnung", reg: "구어" }
+    ],
+    redemittel: [
+      { group: "부탁하기", items: [
+        { de: "Hast du am Samstag schon was vor?", ko: "토요일에 벌써 무슨 계획 있어?" },
+        { de: "Ich könnte echt jede Hilfe gebrauchen.", ko: "도움이 진짜 필요해." }
+      ] },
+      { group: "흔쾌히 돕기", items: [
+        { de: "Klar helf ich dir.", ko: "당연히 도와주지." },
+        { de: "Na dann bin ich dabei!", ko: "그럼 나도 낄게!" }
+      ] },
+      { group: "약속 정하기", items: [
+        { de: "Um wie viel Uhr soll ich da sein?", ko: "몇 시까지 가면 돼?" },
+        { de: "Pizza und Getränke gehen auf mich.", ko: "피자랑 음료는 내가 쏠게." },
+        { de: "Sag nächstes Mal früher Bescheid!", ko: "다음엔 좀 더 일찍 말해 줘!" }
+      ] }
+    ]
   }
 ];

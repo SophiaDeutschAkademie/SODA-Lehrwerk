@@ -377,5 +377,48 @@ window.DIALOG_DATA.A1 = [
         { de: "Ich wünsche Ihnen einen schönen Aufenthalt!", ko: "즐거운 숙박 되세요!" }
       ] }
     ]
+  },
+  {
+    no: 10, lv: "A1",
+    title: "Hobbys und Freizeit", titleKo: "취미와 여가", type: "Freizeit", typeKo: "여가",
+    intro: "수업이 끝난 뒤 두 사람이 서로의 취미와 여가 활동을 묻고 답하는 대화예요.",
+    focus: ["gern · nicht gern", "am liebsten", "Wie oft?"],
+    roles: { A: "Emma", B: "Leon" },
+    turns: [
+      { r: "A", de: "Was machst du gern in deiner Freizeit?", ko: "너는 여가 시간에 뭘 즐겨 해?" },
+      { r: "B", de: "Ich spiele gern Fußball. Und ich höre gern Musik.", ko: "나는 축구하는 걸 좋아해. 그리고 음악 듣는 것도 좋아해." },
+      { r: "A", de: "Wie oft spielst du Fußball?", ko: "축구는 얼마나 자주 해?" },
+      { r: "B", de: "Zweimal pro Woche, am Dienstag und am Freitag. Und du? Was machst du gern?", ko: "일주일에 두 번, 화요일이랑 금요일에. 너는? 뭘 즐겨 해?" },
+      { r: "A", de: "Ich lese gern und koche sehr gern. Sport mache ich nicht so gern.", ko: "나는 책 읽는 걸 좋아하고, 요리하는 건 아주 좋아해. 운동은 별로 안 좋아해." },
+      { r: "B", de: "Was kochst du denn gern?", ko: "그럼 무슨 요리를 즐겨 해?" },
+      { r: "A", de: "Am liebsten koche ich Pasta. Kochst du auch gern?", ko: "파스타 만드는 걸 제일 좋아해. 너도 요리하는 거 좋아해?" },
+      { r: "B", de: "Nein, ich koche nicht gern. Aber ich esse sehr gern!", ko: "아니, 요리는 별로 안 좋아해. 근데 먹는 건 아주 좋아해!" },
+      { r: "A", de: "Ich auch! Spielst du ein Instrument?", ko: "나도! 악기 연주해?" },
+      { r: "B", de: "Ja, ich spiele ein bisschen Gitarre. Und du?", ko: "응, 기타를 조금 쳐. 너는?" },
+      { r: "A", de: "Ich spiele Klavier, aber nicht so gut. Am Samstag koche ich für Freunde. Kommst du auch?", ko: "나는 피아노를 치는데, 그렇게 잘하지는 못해. 토요일에 친구들한테 요리해 줄 건데, 너도 올래?" },
+      { r: "B", de: "Ja, gern! Ich bringe meine Gitarre mit.", ko: "응, 좋아! 기타 가져갈게." }
+    ],
+    redemittel: [
+      { group: "Nach Hobbys fragen", items: [
+        { de: "Was machst du gern in deiner Freizeit?", ko: "여가 시간에 뭘 즐겨 해?" },
+        { de: "Spielst du ein Instrument?", ko: "악기 연주해?" }
+      ] },
+      { group: "Vorlieben ausdrücken", items: [
+        { de: "Ich spiele gern Fußball.", ko: "축구하는 걸 좋아해." },
+        { de: "Am liebsten koche ich Pasta.", ko: "파스타 만드는 걸 제일 좋아해." }
+      ] },
+      { group: "Abneigung ausdrücken", items: [
+        { de: "Sport mache ich nicht so gern.", ko: "운동은 별로 안 좋아해." },
+        { de: "Ich koche nicht gern.", ko: "요리는 별로 안 좋아해." }
+      ] },
+      { group: "Häufigkeit", items: [
+        { de: "Wie oft spielst du Fußball?", ko: "축구는 얼마나 자주 해?" },
+        { de: "Zweimal pro Woche.", ko: "일주일에 두 번." }
+      ] },
+      { group: "Einladen und zusagen", items: [
+        { de: "Kommst du auch?", ko: "너도 올래?" },
+        { de: "Ja, gern! Ich bringe meine Gitarre mit.", ko: "응, 좋아! 기타 가져갈게." }
+      ] }
+    ]
   }
 ];
