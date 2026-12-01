@@ -67,8 +67,10 @@ def items_hoeren(d):
 
 
 def it(tag, title, desc, right, mod=''):
+    """Zeile: Bezeichnung | Titel (Beschreibung nur, wenn desc nicht leer ist) | Knopf, darunter der Stand (stt)"""
     stt = f'<span class="stt" data-m="{mod}"></span>' if mod else ''
-    return f'<div class="it"><span class="t">{e(tag)}</span><span class="d" lang="de">{e(title)}<span>{e(desc)}</span></span>{right}{stt}</div>'
+    sub = f'<span>{e(desc)}</span>' if desc else ''
+    return f'<div class="it"><span class="t">{e(tag)}</span><span class="d" lang="de">{e(title)}{sub}</span>{right}{stt}</div>'
 
 
 def short(d):
@@ -76,8 +78,6 @@ def short(d):
 
 
 def digital_page(n, d):
-    le, ho, sc, sp = durations(d)
-    tot = le + ho + 1800 + sc + sp
     r = ROM[n]
     out = [f'<section class="page mdt" id="d{n}" aria-labelledby="d{n}-h">',
            '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>',
@@ -86,28 +86,24 @@ def digital_page(n, d):
            f'<h2 id="d{n}-h" lang="de">Modelltest {r}</h2>',
            '<p class="lead">영역을 고르면 디지털 시험 화면이 열립니다. 시작 전에 시험 모드와 연습 모드를 고를 수 있고, 제출하면 바로 채점됩니다.</p>',
            '<div class="mod"><h3 lang="de">Am Computer<small>Lesen · Hören · Schreiben · Sprechen</small></h3>']
-    rows = [("Lesen", f"7 Aufgaben · {items_lesen(d)} Items", f"{mins(le)} Minuten · feste Zeit pro Aufgabe · Markieren", "lesen"),
-            ("Hören", f"7 Aufgaben · {items_hoeren(d)} Items", f"ca. {mins(ho)} Minuten · automatische Wiedergabe · jeder Text nur einmal · zwei Videoaufgaben · Kopfhörer empfohlen", "hoeren"),
-            ("Schreiben", "2 Aufgaben", f"{mins(sc)} Minuten · Forumsbeitrag · Text und Grafik zusammenfassen · Wörterzähler", "schreiben"),
-            ("Sprechen", "7 Aufgaben", f"ca. {mins(sp)} Minuten · Aufnahme am Computer · Mikrofon und Kopfhörer · Musterlösungen zum Vergleich", "sprechen")]
+    rows = [("Lesen", f"7 Aufgaben · {items_lesen(d)} Items", "", "lesen"),
+            ("Hören", f"7 Aufgaben · {items_hoeren(d)} Items", "", "hoeren"),
+            ("Schreiben", "2 Aufgaben", "", "schreiben"),
+            ("Sprechen", "7 Aufgaben", "", "sprechen")]
     for tag, title, desc, m in rows:
         out.append(it(tag, title, desc, f'<a class="go" href="digital.html#{n}-{m}">시작</a>', m))
     out.append('</div>')
     out.append('<div class="mod"><h3 lang="de">Gesamtprüfung<small>wie im Testzentrum</small></h3>')
-    out.append(it("Gesamt", "Alle vier Prüfungsteile nacheinander",
-                  f"Lesen · Hören · 30 Minuten Pause · Schreiben · Sprechen · zusammen ca. {int(tot // 3600)} Std. {round((tot % 3600) / 60)} Min.",
-                  f'<a class="go" href="digital.html#{n}-gesamt">시작</a>', ''))
+    out.append(it("Gesamt", "Alle vier Prüfungsteile nacheinander", "", f'<a class="go" href="digital.html#{n}-gesamt">시작</a>', ''))
     out.append('</div>')
     out.append('<div class="mod"><h3 lang="de">Lösungen und Materialien</h3>')
-    out.append(it("Lösungen", "Lösungsschlüssel und Transkripte", "Belege zu jeder Aufgabe · Transkripte mit Audio · Musterlösungen Schreiben und Sprechen",
-                  f'<a class="p" href="digital.html#{n}-loesungen">보기</a>'))
+    out.append(it("Lösungen", "Lösungsschlüssel und Transkripte", "", f'<a class="p" href="digital.html#{n}-loesungen">보기</a>'))
     out.append('<p class="note">시험을 본 뒤에 여십시오. 결과 화면에도 문항별 정답과 근거가 나옵니다.</p>')
     out.append('</div>')
     out.append(f'<div class="psub" id="sub{n}" data-mt="{n}">'
                '<h3>결과 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>'
                '<p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>'
-               f'<p>이 브라우저에 저장된 Modelltest {r}의 결과(Lesen·Hören 점수와 답안, Schreiben 글, Sprechen 진행 기록)를 한 통의 메일로 선생님께 보냅니다. '
-               '영역을 마칠 때 로그인하지 않아 자동 제출이 되지 않았다면 여기서 보내십시오. 말하기 녹음 파일은 보내지 않습니다.</p>'
+               f'<p>이 브라우저에 저장된 Modelltest {r}의 결과를 한 통의 메일로 선생님께 보냅니다. 말하기 녹음 파일은 보내지 않습니다.</p>'
                '<p class="psp">제출할 결과: 확인 중</p>'
                '<p class="pl-line pl-need" data-portal-line="f">학습 포탈에 로그인해야 제출할 수 있습니다.</p>'
                '<div class="pacts"><button class="start pbtn" type="button" disabled>선생님께 제출하기</button><span class="pst" role="status"></span></div>'
