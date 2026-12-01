@@ -1,0 +1,1708 @@
+{
+ "meta": {
+  "titel": "Digitaler TestDaF · Modelltest III",
+  "kurz": "Modelltest III",
+  "version": "2026-12"
+ },
+ "lesen": [
+  {
+   "id": "L1",
+   "typ": "gaps",
+   "zeit": 240,
+   "titel": "Ein Einzeller als Verkehrsplaner",
+   "segs": [
+    {
+     "t": "Schleimpilze besitzen weder ein Gehirn noch Nervenzellen. Sie bestehen im Wesentlichen aus einer einzigen riesigen Zelle, die sich nur wenige Zentimeter pro Stunde über den Waldboden bewegt. Trotzdem sind sie offenbar in der Lage, erstaunlich komplizierte Aufgaben zu "
+    },
+    {
+     "gap": 1,
+     "opts": [
+      "lösen",
+      "meiden",
+      "stellen",
+      "verteilen"
+     ],
+     "key": 0
+    },
+    {
+     "t": ". Japanische Forscher ließen einen solchen Organismus ein Labyrinth ausfüllen und legten anschließend am Eingang und am Ausgang Haferflocken aus, von denen er sich besonders gern ernährt. Nach einigen Stunden hatte sich der Schleimpilz aus sämtlichen Sackgassen zurückgezogen und "
+    },
+    {
+     "gap": 2,
+     "opts": [
+      "entfernte",
+      "teilte",
+      "verband",
+      "versteckte"
+     ],
+     "key": 2
+    },
+    {
+     "t": " die beiden Futterstellen auf dem kürzesten Weg.\nIn einem weiteren Versuch verteilten die Wissenschaftler Haferflocken so auf einer Platte, dass ihre Anordnung der Lage der Städte rund um Tokio "
+    },
+    {
+     "gap": 3,
+     "opts": [
+      "anlockte",
+      "entsprach",
+      "schadete",
+      "widersprach"
+     ],
+     "key": 1
+    },
+    {
+     "t": ". Innerhalb von gut einem Tag bildete der Organismus ein Netz aus Verbindungen, das dem tatsächlichen Eisenbahnnetz der Region verblüffend ähnelte und sich als ebenso leistungsfähig und ausfallsicher "
+    },
+    {
+     "gap": 4,
+     "opts": [
+      "anbot",
+      "ausgab",
+      "benahm",
+      "erwies"
+     ],
+     "key": 3
+    },
+    {
+     "t": ". Ingenieure hoffen deshalb, aus dem Verhalten des Einzellers Regeln für die Planung von Verkehrs- und Kommunikationsnetzen "
+    },
+    {
+     "gap": 5,
+     "opts": [
+      "abbauen",
+      "abgeben",
+      "ableiten",
+      "abwählen"
+     ],
+     "key": 2
+    },
+    {
+     "t": " zu können."
+    }
+   ],
+   "beleg": {
+    "1": "Trotzdem sind sie offenbar in der Lage, erstaunlich komplizierte Aufgaben zu (1).",
+    "2": "Nach einigen Stunden hatte sich der Schleimpilz aus sämtlichen Sackgassen zurückgezogen und (2) die beiden Futterstellen auf dem kürzesten Weg.",
+    "3": "In einem weiteren Versuch verteilten die Wissenschaftler Haferflocken so auf einer Platte, dass ihre Anordnung der Lage der Städte rund um Tokio (3).",
+    "4": "Innerhalb von gut einem Tag bildete der Organismus ein Netz aus Verbindungen, das dem tatsächlichen Eisenbahnnetz der Region verblüffend ähnelte und sich als ebenso leistungsfähig und ausfallsicher (4).",
+    "5": "Ingenieure hoffen deshalb, aus dem Verhalten des Einzellers Regeln für die Planung von Verkehrs- und Kommunikationsnetzen (5) zu können."
+   },
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Entscheiden Sie, welches Wort passt.</b> Klicken Sie dazu in die Lücken (1)–(5).</p><p>Sie haben <b>4 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L2",
+   "typ": "order",
+   "zeit": 300,
+   "cards": [
+    {
+     "l": "a",
+     "text": "Die beiden Forscher sprechen in diesem Zusammenhang von Unaufmerksamkeitsblindheit. Sie warnen davor, dass diese beispielsweise im Straßenverkehr lebensgefährliche Konsequenzen haben kann, wenn ein Autofahrer einen Radfahrer schlicht nicht wahrnimmt.",
+     "pos": 4
+    },
+    {
+     "l": "b",
+     "text": "Während die Bälle hin- und herflogen, lief eine als Gorilla verkleidete Person gemächlich mitten durch die Gruppe, blieb kurz stehen und trommelte sich mit beiden Fäusten auf die Brust.",
+     "pos": 2
+    },
+    {
+     "l": "c",
+     "text": "Wer sich stark auf eine bestimmte Aufgabe konzentriert, übersieht offenbar selbst auffällige Dinge in seiner unmittelbaren Umgebung. Das belegt ein inzwischen weltberühmtes Experiment zweier amerikanischer Psychologen.",
+     "pos": 0
+    },
+    {
+     "l": "d",
+     "text": "Trotzdem bemerkte ungefähr die Hälfte der Teilnehmenden den Gorilla überhaupt nicht, obwohl er insgesamt neun Sekunden lang deutlich sichtbar gewesen war.",
+     "pos": 3
+    },
+    {
+     "l": "e",
+     "text": "Sie baten ihre Versuchspersonen, sich ein kurzes Video anzusehen, in dem sich die Mitglieder zweier Teams Basketbälle zuwerfen, und dabei ausschließlich die Pässe des weiß gekleideten Teams zu zählen.",
+     "pos": 1
+    }
+   ],
+   "hinweise": [
+    "Abschnitt 1 führt das Thema ein und kündigt das Experiment an („Das belegt ein … Experiment“).",
+    "„Sie baten ihre Versuchspersonen“ – „Sie“ sind die beiden Psychologen aus Abschnitt 1.",
+    "„Während die Bälle hin- und herflogen“ knüpft an das Basketballvideo aus Abschnitt 2 an.",
+    "„Trotzdem“ stellt dem auffälligen Gorilla gegenüber, dass ihn viele nicht bemerkten.",
+    "„Die beiden Forscher sprechen in diesem Zusammenhang von …“ benennt am Ende das Phänomen und seine Folgen."
+   ],
+   "anweisung": "<p>Lesen Sie die Textabschnitte rechts.<br><b>Bringen Sie die Textabschnitte in die richtige Reihenfolge.</b> Ziehen Sie die Abschnitte dazu von rechts nach links.<br>Es gibt genau eine richtige Reihenfolge.</p><p>Sie haben <b>5 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L3",
+   "typ": "mc",
+   "zeit": 900,
+   "titel": "Wirken Medikamente bei Frauen anders?",
+   "absaetze": [
+    "Lange Zeit galt in der Medizin eine stillschweigende Annahme, nämlich dass Frauen im Grunde kleinere Männer seien. Was bei Männern wirkte, sollte auch bei Frauen wirken. Medikamente wurden überwiegend an jungen, gesunden Männern erprobt, und die Ergebnisse übertrug man ohne weitere Prüfung auf die gesamte Bevölkerung. Erst in den vergangenen Jahrzehnten hat sich ein eigenes Forschungsgebiet entwickelt, das diese Praxis infrage stellt. Die sogenannte Gendermedizin untersucht, wie sich biologische Unterschiede zwischen den Geschlechtern, aber auch unterschiedliche Lebensgewohnheiten auf die Entstehung, die Erkennung und die Behandlung von Krankheiten auswirken. Ihre Ergebnisse zeigen, dass die alte Annahme nicht nur ungenau, sondern mitunter gefährlich ist.",
+    "Dass Frauen in vielen Studien fehlten, hatte zunächst einen nachvollziehbaren Grund. Nach dem Contergan-Skandal Anfang der Sechzigerjahre, bei dem ein Schlafmittel schwere Fehlbildungen bei Tausenden Neugeborenen verursacht hatte, wollte man ungeborene Kinder unter allen Umständen schützen. In den USA empfahl die Zulassungsbehörde deshalb 1977, Frauen im gebärfähigen Alter von frühen klinischen Studien auszuschließen. Auch Tierversuche wurden häufig nur mit männlichen Tieren durchgeführt, weil der weibliche Hormonzyklus die Messwerte angeblich verfälschte. Erst in den Neunzigerjahren wurde diese Praxis grundlegend geändert, und inzwischen schreiben die Behörden vor, dass Frauen angemessen an Studien beteiligt werden. Die Folgen der langen Zurückhaltung sind dennoch bis heute spürbar, denn viele ältere Medikamente wurden nie gezielt an Frauen getestet.",
+    "Wie groß die Unterschiede sein können, zeigt das Beispiel eines verbreiteten Schlafmittels. Im Jahr 2013 halbierte die amerikanische Zulassungsbehörde die empfohlene Dosis für Frauen, nachdem Untersuchungen gezeigt hatten, dass viele von ihnen am Morgen nach der Einnahme noch nicht sicher Auto fahren konnten. Der Wirkstoff wird im weiblichen Körper langsamer abgebaut. Deshalb ist am nächsten Morgen noch eine beträchtliche Menge davon im Blut. Ursachen dafür sind unter anderem das im Durchschnitt geringere Körpergewicht, ein höherer Fettanteil und eine andere Aktivität bestimmter Enzyme in der Leber. Viele Wirkstoffe werden außerdem über die Nieren ausgeschieden, die bei Frauen meist etwas langsamer arbeiten. Kein Wunder also, dass Frauen deutlich häufiger unter Nebenwirkungen leiden als Männer. Für viele Patientinnen ist das mehr als nur lästig.",
+    "Auch bei der Diagnose spielt das Geschlecht eine Rolle, wie der Herzinfarkt besonders eindrucksvoll zeigt. Als typisches Anzeichen gilt ein plötzlicher, heftiger Schmerz in der Brust, der in den linken Arm ausstrahlt. Bei Frauen treten jedoch häufiger Beschwerden wie Übelkeit, Rückenschmerzen oder Atemnot auf, die weniger dramatisch wirken. Nicht wenige halten sie zunächst für eine Grippe oder für Stress und rufen deshalb erst spät den Notarzt. Auch Ärztinnen und Ärzte denken nicht immer sofort an einen Infarkt. Studien zufolge vergeht bei Frauen im Durchschnitt mehr Zeit bis zur richtigen Behandlung, was ihre Überlebenschancen verringern kann. Inzwischen werden diese Unterschiede in Lehrbüchern und Fortbildungen stärker berücksichtigt.",
+    "Die Gendermedizin ist allerdings keineswegs eine Medizin nur für Frauen. Umgekehrt werden nämlich Krankheiten, die als typisch weiblich gelten, bei Männern häufig übersehen. So wird eine Osteoporose, also ein krankhafter Knochenschwund, bei Männern oft erst erkannt, wenn bereits ein Knochenbruch vorliegt. Auch Depressionen bleiben bei Männern häufiger unentdeckt, weil sie sich bei ihnen eher durch Gereiztheit, Aggressivität oder vermehrten Alkoholkonsum als durch Niedergeschlagenheit äußern. Solche Beschwerden passen nicht zu dem Bild, das viele Menschen von der Krankheit haben. Wer nicht an diese Möglichkeit denkt, sucht deshalb oft lange nach anderen Ursachen.",
+    "An einigen Universitätskliniken gibt es inzwischen eigene Institute für Geschlechterforschung in der Medizin, doch Lehrstühle für dieses Fach sind nach wie vor selten. Fachleute fordern vor allem, die Daten aus klinischen Studien konsequent getrennt nach Geschlechtern auszuwerten, was bislang oft unterbleibt. Zugleich warnen sie davor, das Geschlecht zum alleinigen Maßstab zu machen. Alter, Körpergewicht, Vorerkrankungen und genetische Veranlagung beeinflussen die Wirkung eines Medikaments ebenfalls. Ziel ist deshalb eine Medizin, die jeden Menschen möglichst individuell behandelt und das Geschlecht als wichtigen, aber nicht als einzigen Faktor berücksichtigt."
+   ],
+   "fragen": [
+    {
+     "stem": "Welche Aussage fasst den Inhalt von Absatz 1 am besten zusammen?",
+     "opts": [
+      "Ein junges Fach zweifelt an einer alten Gewohnheit.",
+      "Frauen nehmen grundsätzlich mehr Medikamente als Männer.",
+      "Männer erkranken häufiger an lebensgefährlichen Krankheiten.",
+      "Medikamente wurden früher vor allem an Kindern getestet."
+     ],
+     "key": 0,
+     "beleg": "Erst in den vergangenen Jahrzehnten hat sich ein eigenes Forschungsgebiet entwickelt, das diese Praxis infrage stellt."
+    },
+    {
+     "stem": "Frauen wurden früher von vielen Studien ausgeschlossen, weil …",
+     "opts": [
+      "ein Schlafmittel bei Frauen schwächer wirkte.",
+      "Frauen sich weigerten, an Versuchen teilzunehmen.",
+      "man mögliche Schäden für Ungeborene fürchtete.",
+      "männliche Tiere für Versuche billiger waren."
+     ],
+     "key": 2,
+     "beleg": "wollte man ungeborene Kinder unter allen Umständen schützen"
+    },
+    {
+     "stem": "In Absatz 3 wird gesagt, dass …",
+     "opts": [
+      "Ärzte die empfohlene Dosis für Männer erhöht haben.",
+      "die Leber bei Frauen schneller arbeitet als bei Männern.",
+      "Frauen nach einem Schlafmittel nie Auto fahren dürfen.",
+      "manche Arzneien bei Frauen länger nachwirken."
+     ],
+     "key": 3,
+     "beleg": "Der Wirkstoff wird im weiblichen Körper langsamer abgebaut."
+    },
+    {
+     "stem": "In Absatz 4 wird gesagt, dass …",
+     "opts": [
+      "Ärztinnen Herzinfarkte schneller erkennen als Ärzte.",
+      "Frauen bei einem Infarkt oft untypische Symptome zeigen.",
+      "Rückenschmerzen ein sicheres Zeichen für einen Infarkt sind.",
+      "Schmerzen im linken Arm bei Frauen häufiger auftreten."
+     ],
+     "key": 1,
+     "beleg": "Bei Frauen treten jedoch häufiger Beschwerden wie Übelkeit, Rückenschmerzen oder Atemnot auf"
+    },
+    {
+     "stem": "Welche der folgenden Überschriften passt inhaltlich am besten zu Absatz 5?",
+     "opts": [
+      "Alkohol als Ursache von Osteoporose",
+      "Depressionen als reine Frauensache",
+      "Übersehene Leiden bei Männern",
+      "Warum Männer seltener krank werden"
+     ],
+     "key": 2,
+     "beleg": "Umgekehrt werden nämlich Krankheiten, die als typisch weiblich gelten, bei Männern häufig übersehen."
+    },
+    {
+     "stem": "Laut Absatz 6 fordern Fachleute vor allem, …",
+     "opts": [
+      "das Geschlecht zum wichtigsten Maßstab zu machen.",
+      "mehr Medikamente nur für Frauen zu entwickeln.",
+      "neue Institute an allen Universitätskliniken zu gründen.",
+      "Werte von Frauen und Männern gesondert zu betrachten."
+     ],
+     "key": 3,
+     "beleg": "die Daten aus klinischen Studien konsequent getrennt nach Geschlechtern auszuwerten"
+    },
+    {
+     "stem": "Das Hauptanliegen des Textes ist es, …",
+     "opts": [
+      "die Geschichte des Contergan-Skandals ausführlich darzustellen.",
+      "einseitige Annahmen der Medizin kritisch zu beleuchten.",
+      "Frauen von der Einnahme von Schlafmitteln abzuraten.",
+      "Medikamentenstudien an Tieren grundsätzlich abzulehnen."
+     ],
+     "key": 1,
+     "beleg": "Ihre Ergebnisse zeigen, dass die alte Annahme nicht nur ungenau, sondern mitunter gefährlich ist."
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text und die Fragen 1–7.<br><b>Entscheiden Sie, welche Antwort richtig ist.</b><br>Für jede Frage gibt es nur eine richtige Lösung.</p><p>Sie haben <b>15 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L4",
+   "typ": "acts",
+   "zeit": 360,
+   "titel": "Kommentar eines Sportwissenschaftlers zum Videobeweis",
+   "segs": [
+    {
+     "t": "Seit einigen Jahren überprüft im Profifußball ein Videoschiedsrichter strittige Szenen am Bildschirm. Damit sollte der Sport gerechter werden, doch die anfängliche Begeisterung ist bei vielen Fans inzwischen verflogen. "
+    },
+    {
+     "n": 1,
+     "s": "Anders als im Tennis oder im Eishockey, wo technische Hilfsmittel längst selbstverständlich sind, unterbricht die Überprüfung im Fußball den Spielfluss oft minutenlang."
+    },
+    {
+     "t": " Die Zuschauer im Stadion wissen in dieser Zeit meist nicht einmal, worüber gerade entschieden wird. Viele Fans reagieren deshalb mit Pfiffen, sobald der Schiedsrichter an den Bildschirm am Spielfeldrand läuft.\n"
+    },
+    {
+     "n": 2,
+     "s": "Natürlich ist die Zahl eindeutiger Fehlentscheidungen seit der Einführung deutlich gesunken."
+    },
+    {
+     "t": " Das Problem liegt woanders, denn viele Szenen lassen sich auch in Zeitlupe nicht zweifelsfrei beurteilen. Ob ein Handspiel absichtlich war oder ein Zweikampf ein Foul, bleibt eine Frage der Auslegung, und genau darüber streiten Fans, Trainer und Spieler nun noch heftiger als früher.\n"
+    },
+    {
+     "n": 3,
+     "s": "Wenn die Verbände weiterhin jede Kleinigkeit überprüfen lassen, riskieren sie, dass gerade die emotionalen Momente verloren gehen, die den Fußball so beliebt machen."
+    },
+    {
+     "t": " Wer jubelt schon ausgelassen über ein Tor, das zwei Minuten später möglicherweise wieder aberkannt wird? Ausgerechnet der Augenblick, in dem sich die Spannung entlädt, wird so zur Geduldsprobe.\n"
+    },
+    {
+     "n": 4,
+     "s": "Vermutlich wird sich der Videobeweis langfristig nur halten, wenn er sich auf wenige eindeutige Situationen beschränkt und die Entscheidungen im Stadion für alle nachvollziehbar erklärt werden."
+    },
+    {
+     "t": " Andere Sportarten haben längst bewiesen, dass Technik und Spannung keine Gegensätze sein müssen."
+    }
+   ],
+   "optionen": [
+    "Der Experte bezweifelt etwas.",
+    "Der Experte fordert etwas.",
+    "Der Experte lobt etwas.",
+    "Der Experte nennt ein Beispiel.",
+    "Der Experte räumt etwas ein.",
+    "Der Experte sagt etwas voraus.",
+    "Der Experte vergleicht etwas.",
+    "Der Experte warnt vor etwas."
+   ],
+   "key": {
+    "1": 6,
+    "2": 4,
+    "3": 7,
+    "4": 5
+   },
+   "signal": {
+    "1": "Anders als im Tennis oder im Eishockey",
+    "2": "Natürlich",
+    "3": "riskieren sie, dass",
+    "4": "Vermutlich wird sich"
+   },
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Was tut der Experte in den markierten Sätzen 1–4? Wählen Sie für jeden Satz die passende Sprachhandlung aus.</b><br>Nicht alle Sprachhandlungen werden gebraucht.</p><p>Sie haben <b>6 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L5",
+   "typ": "matrix",
+   "zeit": 540,
+   "titel": "Frisch und trotzdem haltbar",
+   "text": "Viele Lebensmittel im Supermarkt wurden haltbar gemacht, auch wenn man es ihnen nicht ansieht. Damit Milch, Säfte oder Fertiggerichte nicht innerhalb weniger Tage verderben, werden Keime, die Krankheiten oder Fäulnis verursachen, gezielt unschädlich gemacht, wobei die Lebensmittel möglichst ihren Charakter behalten sollen. Zwei Verfahren spielen dabei eine besonders wichtige Rolle.\nDas ältere von beiden ist die Pasteurisierung, die auf Versuche des französischen Chemikers Louis Pasteur in den Sechzigerjahren des 19. Jahrhunderts zurückgeht. Pasteur fand damals heraus, dass sich Wein länger hält, wenn man ihn kurz erhitzt. Heute wird Milch beispielsweise für etwa zwanzig Sekunden auf gut siebzig Grad gebracht und anschließend sofort abgekühlt. Dabei sterben die meisten Krankheitserreger ab, während Geschmack und Nährstoffe weitgehend erhalten bleiben. Völlig ohne Folgen bleibt die Hitze allerdings nicht, denn empfindliche Vitamine werden teilweise zerstört, und bei manchen Säften verändert sich das Aroma spürbar. Dennoch ist das Verfahren in Molkereien und Getränkebetrieben weltweit verbreitet, weil es zuverlässig, vergleichsweise preiswert und gründlich erforscht ist.\nSchonender ist die Hochdruckbehandlung, bei der die bereits verpackten Lebensmittel in einen mit Wasser gefüllten Behälter gelegt werden. Dort setzt man sie einige Minuten lang einem Druck von etwa sechstausend bar aus, was mehr als dem Fünffachen des Drucks an der tiefsten Stelle des Ozeans entspricht. Da die Temperatur dabei kaum steigt, behalten frisch gepresste Säfte oder Avocadocreme ihre Farbe und ihr Aroma. Die Verpackung muss jedoch flexibel sein, weshalb Glasflaschen für dieses Verfahren nicht infrage kommen. Zudem sind die Anlagen so teuer, dass sich ihr Einsatz bislang vor allem bei hochpreisigen Produkten lohnt. Inzwischen nutzen aber auch Hersteller von Babynahrung und Wurstwaren das Verfahren, um auf Konservierungsstoffe verzichten zu können.\nBeide Verfahren haben eine wichtige Grenze gemeinsam. Bestimmte Bakterien bilden nämlich widerstandsfähige Sporen, die sowohl die kurze Erhitzung als auch den hohen Druck überstehen. Pasteurisierte Milch und hochdruckbehandelte Säfte müssen deshalb gekühlt und bald verbraucht werden. Wer Lebensmittel monatelang ohne Kühlschrank lagern möchte, muss sie deutlich stärker erhitzen, was Geschmack und Vitamine allerdings spürbar beeinträchtigt.",
+   "kategorien": [
+    "Pasteurisierung",
+    "Hochdruckbehandlung",
+    "beide",
+    "passt nicht"
+   ],
+   "aussagen": [
+    {
+     "s": "Das Verfahren kann den Geschmack bestimmter Getränke verändern.",
+     "key": 0,
+     "beleg": "bei manchen Säften verändert sich das Aroma spürbar"
+    },
+    {
+     "s": "Die behandelten Produkte gehören in den Kühlschrank.",
+     "key": 2,
+     "beleg": "Pasteurisierte Milch und hochdruckbehandelte Säfte müssen deshalb gekühlt und bald verbraucht werden."
+    },
+    {
+     "s": "Das Verfahren kommt nahezu ohne Erwärmung aus.",
+     "key": 1,
+     "beleg": "Da die Temperatur dabei kaum steigt"
+    },
+    {
+     "s": "Die Produkte lassen sich danach ungekühlt über Jahre lagern.",
+     "key": 3,
+     "beleg": "Wer Lebensmittel monatelang ohne Kühlschrank lagern möchte, muss sie deutlich stärker erhitzen"
+    },
+    {
+     "s": "Das Verfahren wurde ursprünglich für ein alkoholisches Getränk entwickelt.",
+     "key": 0,
+     "beleg": "dass sich Wein länger hält, wenn man ihn kurz erhitzt"
+    },
+    {
+     "s": "Für Lebensmittel in Glasbehältern eignet sich das Verfahren nicht.",
+     "key": 1,
+     "beleg": "weshalb Glasflaschen für dieses Verfahren nicht infrage kommen"
+    },
+    {
+     "s": "Das Verfahren macht auch die widerstandsfähigsten Keime unschädlich.",
+     "key": 3,
+     "beleg": "die sowohl die kurze Erhitzung als auch den hohen Druck überstehen"
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Ordnen Sie die Aussagen 1–7 zu: Entscheiden Sie für jede Aussage, ob sie zur Pasteurisierung, zur Hochdruckbehandlung, zu beiden oder zu keinem der beiden Verfahren passt.</b><br>Für jede Aussage gibt es nur eine richtige Lösung.<br>Die Aussagen folgen nicht dem Textverlauf.</p><p>Sie haben <b>9 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L6",
+   "typ": "table",
+   "zeit": 420,
+   "titel": "Wenn Städte im Boden versinken",
+   "text": "Während der steigende Meeresspiegel weltweit Schlagzeilen macht, bedroht viele Küstenstädte ein Problem, das weit weniger Aufmerksamkeit erhält. Ihr Untergrund sackt ab, und zwar in manchen Fällen um ein Vielfaches schneller, als das Meer ansteigt. Besonders dramatisch ist die Lage in der indonesischen Hauptstadt Jakarta, deren nördliche Stadtteile stellenweise um bis zu fünfundzwanzig Zentimeter pro Jahr absinken. Ähnliche Entwicklungen beobachtet man in Bangkok, in Mexiko-Stadt und in zahlreichen Städten Chinas. Fachleute sprechen in diesem Zusammenhang von Landabsenkung.\nDie wichtigste Ursache ist die übermäßige Entnahme von Grundwasser. Weil viele Haushalte und Fabriken nicht an eine öffentliche Wasserversorgung angeschlossen sind, pumpen sie das benötigte Wasser aus eigenen Brunnen. Dadurch verlieren die lockeren Ton- und Sandschichten im Untergrund das Wasser, das bisher ihre Poren gefüllt hat, und werden zusammengedrückt. Verstärkt wird dieser Vorgang durch das enorme Gewicht der Hochhäuser, die auf weichem Boden errichtet wurden. Einmal verdichtete Schichten dehnen sich auch dann nicht wieder aus, wenn man das Pumpen einstellt.\nDie Folgen sind vielerorts bereits deutlich sichtbar. In Jakarta liegen ganze Viertel inzwischen unter dem Meeresspiegel, und Überschwemmungen, die früher selten waren, gehören dort mittlerweile zum Alltag. Zahlreiche Bewohner mussten ihre Häuser bereits verlassen, weil das Meerwasser bei Flut regelmäßig in die Straßen dringt. Weil der Boden ungleichmäßig absackt, entstehen Risse in Gebäuden und Straßen, und Wasser- sowie Abwasserleitungen brechen. Die indonesische Regierung hat unter anderem aus diesem Grund beschlossen, den Regierungssitz auf die Insel Borneo zu verlegen.\nDass sich der Prozess aufhalten lässt, zeigt das Beispiel Tokio. Nachdem die Stadt bis in die Sechzigerjahre jährlich um mehrere Zentimeter abgesunken war, begrenzte sie die Grundwasserentnahme drastisch und baute die öffentliche Wasserversorgung aus. Seitdem ist der Boden dort weitgehend stabil. Ähnliche Erfolge hat man in Venedig erzielt, wo die Behörden das Abpumpen von Grundwasser in den Siebzigerjahren verboten haben.",
+   "kategorien": [
+    "Ursachen",
+    "Folgen"
+   ],
+   "tabellentitel": "Absinkende Städte",
+   "aussagen": [
+    {
+     "l": "a",
+     "s": "Häufige Überflutungen sind zur Normalität geworden.",
+     "key": 1,
+     "beleg": "Überschwemmungen, die früher selten waren, gehören dort mittlerweile zum Alltag"
+    },
+    {
+     "l": "b",
+     "s": "Der Meeresspiegel steigt in Jakarta schneller als im Rest der Welt.",
+     "key": null,
+     "beleg": "Ihr Untergrund sackt ab, und zwar in manchen Fällen um ein Vielfaches schneller, als das Meer ansteigt."
+    },
+    {
+     "l": "c",
+     "s": "Schwere Bauwerke drücken den weichen Untergrund zusammen.",
+     "key": 0,
+     "beleg": "Verstärkt wird dieser Vorgang durch das enorme Gewicht der Hochhäuser, die auf weichem Boden errichtet wurden."
+    },
+    {
+     "l": "d",
+     "s": "Unterirdische Rohre und Leitungen werden beschädigt.",
+     "key": 1,
+     "beleg": "Wasser- sowie Abwasserleitungen brechen"
+    },
+    {
+     "l": "e",
+     "s": "Seit den Sechzigerjahren sinkt Tokio immer schneller.",
+     "key": null,
+     "beleg": "Seitdem ist der Boden dort weitgehend stabil."
+    },
+    {
+     "l": "f",
+     "s": "Viele Menschen versorgen sich selbst mit Wasser aus der Tiefe.",
+     "key": 0,
+     "beleg": "pumpen sie das benötigte Wasser aus eigenen Brunnen"
+    },
+    {
+     "l": "g",
+     "s": "Die Bewohner Jakartas ziehen geschlossen nach Borneo um.",
+     "key": null,
+     "beleg": "den Regierungssitz auf die Insel Borneo zu verlegen"
+    },
+    {
+     "l": "h",
+     "s": "Wenn man das Pumpen einstellt, hebt sich der Boden wieder.",
+     "key": null,
+     "beleg": "Einmal verdichtete Schichten dehnen sich auch dann nicht wieder aus, wenn man das Pumpen einstellt."
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Entscheiden Sie, welche Aussagen richtig sind. Ziehen Sie die richtigen Aussagen an die passende Stelle in der Tabelle.</b><br>Es müssen vier Aussagen zugeordnet werden.</p><p>Sie haben <b>7 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L7",
+   "typ": "summary",
+   "zeit": 420,
+   "titel": "Der Brief verliert an Bedeutung",
+   "text": "Obwohl heute fast jeder Mensch E-Mails schreibt und Nachrichten über das Smartphone verschickt, werden in Deutschland noch immer Milliarden von Briefen im Jahr zugestellt. Ihre Zahl sinkt jedoch seit Langem, weil Rechnungen, Kontoauszüge und Verträge zunehmend digital verschickt werden. Für die Post bedeutet das ein wachsendes Problem, denn die Kosten für das flächendeckende Netz aus Briefzentren, Fahrzeugen und Zustellern bleiben weitgehend gleich, während immer weniger Sendungen zu ihrer Finanzierung beitragen.\nDer Gesetzgeber hat darauf reagiert und die Vorgaben für die Zustellung gelockert, sodass ein Brief seit 2025 nicht mehr am nächsten Werktag ankommen muss, sondern es genügt, wenn fast alle Sendungen spätestens nach drei Werktagen zugestellt sind. Gleichzeitig ist das Porto für einen Standardbrief auf 95 Cent gestiegen. Im Gegensatz zum Briefgeschäft wächst die Zahl der Pakete dank des Onlinehandels kräftig, weshalb die Post Briefe und Pakete zunehmend gemeinsam ausliefern lässt. Viele Postfilialen wurden in den vergangenen Jahren durch Partnerfilialen in Supermärkten, Kiosken oder Schreibwarengeschäften ersetzt, und an zahlreichen Orten stehen inzwischen Automaten, an denen man Pakete rund um die Uhr abholen kann.\nGanz verschwinden dürfte der Brief allerdings so bald nicht, denn Behörden und Gerichte verschicken wichtige Bescheide weiterhin auf Papier, und viele ältere Menschen ziehen den Brief der E-Mail vor. Auch Werbesendungen machen nach wie vor einen erheblichen Teil der Briefpost aus.",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Briefsendungen in Deutschland</b><span>in Milliarden</span></figcaption><svg viewBox=\"0 0 560 300\" class=\"chart\" role=\"img\" aria-label=\"Briefsendungen in Deutschland\"><line x1=\"52\" x2=\"540\" y1=\"256.0\" y2=\"256.0\" class=\"gl\"/><text x=\"44\" y=\"260.0\" class=\"ax\" text-anchor=\"end\">0</text><line x1=\"52\" x2=\"540\" y1=\"217.3\" y2=\"217.3\" class=\"gl\"/><text x=\"44\" y=\"221.3\" class=\"ax\" text-anchor=\"end\">2,5</text><line x1=\"52\" x2=\"540\" y1=\"178.7\" y2=\"178.7\" class=\"gl\"/><text x=\"44\" y=\"182.7\" class=\"ax\" text-anchor=\"end\">5</text><line x1=\"52\" x2=\"540\" y1=\"140.0\" y2=\"140.0\" class=\"gl\"/><text x=\"44\" y=\"144.0\" class=\"ax\" text-anchor=\"end\">7,5</text><line x1=\"52\" x2=\"540\" y1=\"101.3\" y2=\"101.3\" class=\"gl\"/><text x=\"44\" y=\"105.3\" class=\"ax\" text-anchor=\"end\">10</text><line x1=\"52\" x2=\"540\" y1=\"62.7\" y2=\"62.7\" class=\"gl\"/><text x=\"44\" y=\"66.7\" class=\"ax\" text-anchor=\"end\">12,5</text><line x1=\"52\" x2=\"540\" y1=\"24.0\" y2=\"24.0\" class=\"gl\"/><text x=\"44\" y=\"28.0\" class=\"ax\" text-anchor=\"end\">15</text><polyline points=\"80.0,73.5 152.0,81.2 224.0,89.0 296.0,99.8 368.0,110.6 440.0,130.7 512.0,149.3\" class=\"ln\"/><circle cx=\"80.0\" cy=\"73.5\" r=\"4.5\" class=\"pt\"/><text x=\"80.0\" y=\"63.5\" class=\"vl\" text-anchor=\"middle\">11,8</text><text x=\"80.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2000</text><circle cx=\"152.0\" cy=\"81.2\" r=\"4.5\" class=\"pt\"/><text x=\"152.0\" y=\"71.2\" class=\"vl\" text-anchor=\"middle\">11,3</text><text x=\"152.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2004</text><circle cx=\"224.0\" cy=\"89.0\" r=\"4.5\" class=\"pt\"/><text x=\"224.0\" y=\"79.0\" class=\"vl\" text-anchor=\"middle\">10,8</text><text x=\"224.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2008</text><circle cx=\"296.0\" cy=\"99.8\" r=\"4.5\" class=\"pt\"/><text x=\"296.0\" y=\"89.8\" class=\"vl\" text-anchor=\"middle\">10,1</text><text x=\"296.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2012</text><circle cx=\"368.0\" cy=\"110.6\" r=\"4.5\" class=\"pt\"/><text x=\"368.0\" y=\"100.6\" class=\"vl\" text-anchor=\"middle\">9,4</text><text x=\"368.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2016</text><circle cx=\"440.0\" cy=\"130.7\" r=\"4.5\" class=\"pt\"/><text x=\"440.0\" y=\"120.7\" class=\"vl\" text-anchor=\"middle\">8,1</text><text x=\"440.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2020</text><circle cx=\"512.0\" cy=\"149.3\" r=\"4.5\" class=\"pt\"/><text x=\"512.0\" y=\"139.3\" class=\"vl\" text-anchor=\"middle\">6,9</text><text x=\"512.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">2024</text></svg><div class=\"quelle\">Quelle: Modellwerte für Übungszwecke</div></figure>",
+   "saetze": [
+    {
+     "s": "Weil viele Unternehmen Dokumente elektronisch versenden, gibt es immer weniger Briefe.",
+     "falsch": false,
+     "beleg": "weil Rechnungen, Kontoauszüge und Verträge zunehmend digital verschickt werden",
+     "gbeleg": null
+    },
+    {
+     "s": "Für die Post sinken die Kosten im selben Maß wie die Zahl der Briefe.",
+     "falsch": true,
+     "beleg": "die Kosten für das flächendeckende Netz aus Briefzentren, Fahrzeugen und Zustellern bleiben weitgehend gleich",
+     "gbeleg": null
+    },
+    {
+     "s": "Laut Grafik ist die Zahl der Briefe in jedem dargestellten Zeitraum zurückgegangen.",
+     "falsch": false,
+     "beleg": null,
+     "gbeleg": "Grafik: 11,8 → 11,3 → 10,8 → 10,1 → 9,4 → 8,1 → 6,9 Mrd. – jeder Wert ist kleiner als der vorherige."
+    },
+    {
+     "s": "Ältere Menschen bevorzugen oft den Brief gegenüber der E-Mail.",
+     "falsch": false,
+     "beleg": "viele ältere Menschen ziehen den Brief der E-Mail vor",
+     "gbeleg": null
+    },
+    {
+     "s": "Der Grafik zufolge hat sich die Zahl der Briefe seit 2000 mehr als halbiert.",
+     "falsch": true,
+     "beleg": null,
+     "gbeleg": "Grafik: 2000 = 11,8, 2024 = 6,9 Mrd. – ein Rückgang um gut 40 Prozent, also keine Halbierung."
+    },
+    {
+     "s": "Seit 2025 darf ein Brief länger unterwegs sein als früher.",
+     "falsch": false,
+     "beleg": "sodass ein Brief seit 2025 nicht mehr am nächsten Werktag ankommen muss",
+     "gbeleg": null
+    },
+    {
+     "s": "Trotz E-Mails werden in Deutschland jedes Jahr noch Milliarden Briefe zugestellt.",
+     "falsch": false,
+     "beleg": "werden in Deutschland noch immer Milliarden von Briefen im Jahr zugestellt",
+     "gbeleg": null
+    },
+    {
+     "s": "Auch die Zahl der Pakete ist in den letzten Jahren deutlich gesunken.",
+     "falsch": true,
+     "beleg": "Im Gegensatz zum Briefgeschäft wächst die Zahl der Pakete dank des Onlinehandels kräftig",
+     "gbeleg": null
+    },
+    {
+     "s": "Das Porto für einen gewöhnlichen Brief ist teurer geworden.",
+     "falsch": false,
+     "beleg": "Gleichzeitig ist das Porto für einen Standardbrief auf 95 Cent gestiegen.",
+     "gbeleg": null
+    }
+   ],
+   "anzahl": 3,
+   "anweisung": "<p>Lesen Sie den Text. Beachten Sie auch die Informationen aus der Grafik.<br>Sie sehen eine Zusammenfassung. Diese Zusammenfassung folgt nicht dem Textverlauf.<br><b>Klicken Sie auf die Sätze in der Zusammenfassung, die inhaltlich falsch sind.</b> Ein erneuter Klick löscht die Auswahl wieder.<br>Es gibt genau drei inhaltlich falsche Sätze.</p><p>Sie haben <b>7 Minuten</b> Zeit.</p>"
+  }
+ ],
+ "hoeren": [
+  {
+   "id": "H1",
+   "anweisung": "<p>Sie hören ein Gespräch zwischen den Studierenden Selin und Niklas. Selin hat den Infoabend zur Orientierungswoche verpasst. Sie hören das Gespräch <b>einmal</b>.<br><b>Ergänzen Sie beim Hören die fünf leeren Felder in der Tabelle.</b><br>Schreiben Sie pro Feld maximal 2 Wörter.</p><p>Nach dem Hören haben Sie noch <b>20 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>15 Sekunden</b> Zeit, um sich die Tabelle anzuschauen.</p>",
+   "lesen": 15,
+   "nach": 20,
+   "narr": "N-H1",
+   "narrDur": 28.7,
+   "audio": "H1",
+   "audioDur": 171.41,
+   "video": false,
+   "thema": "Orientierungswoche",
+   "transkript": [
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Hallo Niklas, gut, dass ich dich treffe! Ich war gestern nicht beim Infoabend zur Orientierungswoche, weil mein Zug über eine Stunde Verspätung hatte, und jetzt weiß ich überhaupt nicht, was geplant ist. Kannst du mir kurz erzählen, was ich wissen muss?",
+     "start": 0.35,
+     "end": 14.18
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Klar, kein Problem, ich habe mir glücklicherweise alles aufgeschrieben, also frag einfach.",
+     "start": 14.6,
+     "end": 19.71
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Super, dann zuerst die wichtigste Frage, nämlich wo wir uns am Montag um halb zehn treffen, denn auf meinem Zettel steht Hörsaal 3.",
+     "start": 20.26,
+     "end": 29.14
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Das wurde geändert, weil sich viel mehr Leute angemeldet haben als erwartet und Hörsaal 3 dafür zu klein ist. Deshalb treffen wir uns jetzt im Audimax, wo uns zuerst die Dekanin begrüßt, und danach stellen sich die Tutorinnen und Tutoren vor.",
+     "start": 29.52,
+     "end": 43.2
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Also im Audimax, das merke ich mir, und was machen wir am Montagnachmittag?",
+     "start": 43.8,
+     "end": 48.93
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Da gibt es eine Stadtrallye in kleinen Gruppen, bei der wir mit der Straßenbahn quer durch die Stadt fahren, deshalb musst du unbedingt dein Semesterticket mitbringen. Am besten lädst du es vorher in der App herunter. Ein Fahrrad brauchst du dagegen nicht, auch wenn das noch im alten Plan stand.",
+     "start": 49.4,
+     "end": 64.4
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Gut zu wissen, das Ticket habe ich schon auf dem Smartphone. Was steht denn am Dienstag auf dem Programm?",
+     "start": 64.9,
+     "end": 70.46
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Am Dienstagvormittag ist ein Workshop, der eigentlich zum Thema Zeitmanagement stattfinden sollte, aber die Trainerin ist leider krank geworden. Jetzt gibt es stattdessen einen Workshop zum wissenschaftlichen Schreiben, in dem man lernt, wie man eine Hausarbeit aufbaut und richtig zitiert.",
+     "start": 70.86,
+     "end": 86.29
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Wissenschaftliches Schreiben ist bestimmt nützlich, davor habe ich nämlich ziemlichen Respekt. Am Nachmittag ist dann die Campusführung, oder?",
+     "start": 86.87,
+     "end": 94.75
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Genau, die dauert ungefähr zwei Stunden. Und am Mittwochvormittag zeigt uns eine Bibliothekarin, wie man Bücher ausleiht und in den Datenbanken nach Fachartikeln sucht.",
+     "start": 95.17,
+     "end": 105.07
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Und wie melde ich mich für die Mathe-Tutorien an? Ich habe gehört, dass die Plätze immer sehr schnell vergeben sind.",
+     "start": 105.62,
+     "end": 111.72
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Das stimmt, und normalerweise meldet man sich online an, aber das System funktioniert im Moment nicht. Deshalb musst du am Mittwochnachmittag persönlich ins Fachschaftsbüro gehen, das im Erdgeschoss gleich neben der Cafeteria liegt.",
+     "start": 112.1,
+     "end": 125.04
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Ins Fachschaftsbüro, alles klar, und was passiert am Donnerstag?",
+     "start": 125.64,
+     "end": 129.88
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Am Vormittag gibt es eine Probevorlesung in Mikroökonomie, damit wir schon mal sehen, wie eine richtige Vorlesung abläuft, und abends feiern wir zum Abschluss im Innenhof. Im Plan steht zwar noch achtzehn Uhr, aber das Fest fängt erst um neunzehn Uhr an, weil vorher noch eine Vorlesung im Hörsaal nebenan stattfindet.",
+     "start": 130.35,
+     "end": 147.71
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Neunzehn Uhr passt mir sogar besser, weil ich donnerstags bis halb sieben arbeite. Muss ich für das Fest eigentlich etwas bezahlen?",
+     "start": 148.21,
+     "end": 155.46
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Nein, das Essen spendiert die Fachschaft, nur die Getränke muss man selbst bezahlen.",
+     "start": 155.86,
+     "end": 160.51
+    },
+    {
+     "sp": "Selin",
+     "name": "Selin",
+     "text": "Prima, vielen Dank, Niklas, jetzt weiß ich endlich Bescheid! Dann sehen wir uns am Montag im Audimax.",
+     "start": 161.09,
+     "end": 167.05
+    },
+    {
+     "sp": "Niklas",
+     "name": "Niklas",
+     "text": "Bis Montag, und vergiss bloß dein Semesterticket nicht!",
+     "start": 167.47,
+     "end": 170.81
+    }
+   ],
+   "typ": "table",
+   "tabelle": {
+    "titel": "Orientierungswoche für Erstsemester – Wirtschaftswissenschaften",
+    "kopf": [
+     "Treffpunkt am Montag um 9:30 Uhr:",
+     1
+    ],
+    "tage": [
+     "Montag",
+     "Dienstag",
+     "Mittwoch",
+     "Donnerstag"
+    ],
+    "vormittag": [
+     "Begrüßung durch die Dekanin",
+     "Workshop: {3}",
+     "Einführung in die Bibliothek",
+     "Probevorlesung Mikroökonomie"
+    ],
+    "nachmittag": [
+     "Stadtrallye – unbedingt mitbringen: {2}",
+     "Campusführung",
+     "Anmeldung für die Mathe-Tutorien – Ort: {4}",
+     "Abschlussfest im Innenhof – Beginn: {5}"
+    ]
+   },
+   "loesungen": {
+    "1": [
+     "Audimax",
+     "im Audimax",
+     "Auditorium Maximum"
+    ],
+    "2": [
+     "Semesterticket",
+     "das Semesterticket",
+     "Ticket",
+     "Semesterticket (App)"
+    ],
+    "3": [
+     "wissenschaftliches Schreiben",
+     "wissenschaftlichen Schreiben",
+     "Schreiben",
+     "Hausarbeit schreiben"
+    ],
+    "4": [
+     "Fachschaftsbüro",
+     "im Fachschaftsbüro",
+     "Fachschaft",
+     "Büro der Fachschaft"
+    ],
+    "5": [
+     "19 Uhr",
+     "19:00 Uhr",
+     "19.00 Uhr",
+     "19:00",
+     "neunzehn Uhr",
+     "7 Uhr abends"
+    ]
+   },
+   "beleg": {
+    "1": "Deshalb treffen wir uns jetzt im Audimax",
+    "2": "deshalb musst du unbedingt dein Semesterticket mitbringen",
+    "3": "Jetzt gibt es stattdessen einen Workshop zum wissenschaftlichen Schreiben",
+    "4": "Deshalb musst du am Mittwochnachmittag persönlich ins Fachschaftsbüro gehen",
+    "5": "das Fest fängt erst um neunzehn Uhr an"
+   },
+   "falle": {
+    "1": "Hörsaal 3 ist zu klein und nicht mehr aktuell.",
+    "2": "Ein Fahrrad braucht man nicht.",
+    "3": "Der Workshop zum Zeitmanagement fällt aus.",
+    "4": "Die Online-Anmeldung funktioniert im Moment nicht.",
+    "5": "18 Uhr steht nur noch im alten Plan."
+   }
+  },
+  {
+   "id": "H2",
+   "anweisung": "<p>Sie hören eine Podiumsdiskussion zum Thema „Steigende Mieten in den Großstädten“. Sie hören das Gespräch <b>einmal</b>.<br><b>Notieren Sie für jede Person auf der linken Seite, was die Person fordert, und auf der rechten Seite ein dazugehöriges Argument in Stichpunkten.</b></p><p>Nach dem Hören haben Sie <b>3 Minuten</b> Zeit, um Ihre Antworten zu kontrollieren.</p>",
+   "lesen": 10,
+   "nach": 180,
+   "narr": "N-H2",
+   "narrDur": 24.58,
+   "audio": "H2",
+   "audioDur": 144.74,
+   "video": false,
+   "thema": "Steigende Mieten",
+   "transkript": [
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Guten Abend und herzlich willkommen zu unserer Diskussion über ein Thema, das viele Menschen in den Großstädten beschäftigt. Seit 2015 gilt in Gegenden mit angespanntem Wohnungsmarkt die sogenannte Mietpreisbremse, nach der die Miete bei einem neuen Vertrag höchstens zehn Prozent über der ortsüblichen Vergleichsmiete liegen darf, und trotzdem steigen die Mieten weiter. Bei mir sind Frau Sabine Heinemann von einem Mieterverein und Herr Professor Erik Ludwig, Volkswirt an einer Universität. Frau Heinemann, was muss sich Ihrer Meinung nach ändern?",
+     "start": 0.35,
+     "end": 36.37
+    },
+    {
+     "sp": "Heinemann",
+     "name": "Frau Heinemann",
+     "text": "Ich fordere, dass die Mietpreisbremse deutlich verschärft wird und ausnahmslos gilt, also auch für möblierte und modernisierte Wohnungen. Außerdem müssen Vermieter, die gegen die Regeln verstoßen, spürbare Strafen zahlen. Der Grund dafür ist, dass in vielen Großstädten die Angebotsmieten in den letzten zehn Jahren um mehr als fünfzig Prozent gestiegen sind. Eine Krankenpflegerin oder ein Student kann sich eine Wohnung in der Nähe des Arbeitsplatzes oder der Universität kaum noch leisten.",
+     "start": 36.79,
+     "end": 65.99
+    },
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Herr Ludwig, Sie halten von diesem Vorschlag wenig.",
+     "start": 66.54,
+     "end": 70.02
+    },
+    {
+     "sp": "Ludwig",
+     "name": "Prof. Ludwig",
+     "text": "Das ist richtig. Ich verstehe die Sorgen der Mieterinnen und Mieter, aber eine Preisbremse schafft keine einzige neue Wohnung, und das eigentliche Problem ist, dass in Deutschland viel zu wenig gebaut wird. Ich fordere deshalb, dass die Bauvorschriften vereinfacht und die Genehmigungsverfahren beschleunigt werden. Außerdem sollten die Kommunen deutlich mehr Bauland zur Verfügung stellen. Mein wichtigstes Argument lautet, dass sich der Bau neuer Wohnungen für Investoren nicht mehr lohnt, wenn die Mieten künstlich niedrig gehalten werden, wodurch das Angebot noch knapper wird.",
+     "start": 70.4,
+     "end": 103.49
+    },
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Frau Heinemann, ist das nicht ein berechtigter Einwand?",
+     "start": 104.09,
+     "end": 107.7
+    },
+    {
+     "sp": "Heinemann",
+     "name": "Frau Heinemann",
+     "text": "Nur zum Teil, denn Neubauten sind von der Mietpreisbremse ohnehin ausgenommen. Und selbst wenn heute mehr gebaut wird, dauert es Jahre, bis die Wohnungen bezugsfertig sind, und bis dahin brauchen die Mieterinnen und Mieter dringend Schutz.",
+     "start": 108.17,
+     "end": 121.85
+    },
+    {
+     "sp": "Ludwig",
+     "name": "Prof. Ludwig",
+     "text": "Dass Neubauten ausgenommen sind, stimmt. Trotzdem schreckt die ständige Debatte über immer neue Regeln viele Bauherren ab.",
+     "start": 122.35,
+     "end": 129.91
+    },
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Herr Ludwig, gibt es einen Punkt, in dem Sie Frau Heinemann zustimmen?",
+     "start": 130.31,
+     "end": 134.79
+    },
+    {
+     "sp": "Ludwig",
+     "name": "Prof. Ludwig",
+     "text": "Ja, beim sozialen Wohnungsbau, denn der Staat sollte deutlich mehr Wohnungen für Menschen mit geringem Einkommen fördern, und darin sind wir uns einig.",
+     "start": 135.37,
+     "end": 144.14
+    }
+   ],
+   "typ": "grid",
+   "namen": {
+    "Heinemann": "Frau Heinemann",
+    "Ludwig": "Herr Prof. Ludwig"
+   },
+   "felder": [
+    [
+     "Heinemann",
+     "Forderung"
+    ],
+    [
+     "Heinemann",
+     "Argument"
+    ],
+    [
+     "Ludwig",
+     "Forderung"
+    ],
+    [
+     "Ludwig",
+     "Argument"
+    ]
+   ],
+   "loesungen": [
+    "Mietpreisbremse verschärfen und ohne Ausnahmen gelten lassen (auch für möblierte und modernisierte Wohnungen); spürbare Strafen für Vermieter bei Verstößen.",
+    "Angebotsmieten in vielen Großstädten in zehn Jahren um mehr als 50 % gestiegen; Pflegekräfte und Studierende können sich Wohnungen in der Nähe kaum leisten / Neubau dauert Jahre, bis dahin brauchen Mieter Schutz.",
+    "Mehr bauen: Bauvorschriften vereinfachen, Genehmigungsverfahren beschleunigen, mehr Bauland durch die Kommunen.",
+    "Preisbremse schafft keine neue Wohnung; bei künstlich niedrigen Mieten lohnt sich Neubau für Investoren nicht, das Angebot wird knapper."
+   ],
+   "stichwoerter": [
+    [
+     [
+      "verschärf"
+     ],
+     [
+      "ausnahm"
+     ],
+     [
+      "strafe"
+     ],
+     [
+      "strenger"
+     ],
+     [
+      "möbliert"
+     ],
+     [
+      "moderni"
+     ]
+    ],
+    [
+     [
+      "50"
+     ],
+     [
+      "fünfzig"
+     ],
+     [
+      "gestiegen"
+     ],
+     [
+      "leisten"
+     ],
+     [
+      "pfleg"
+     ],
+     [
+      "student"
+     ],
+     [
+      "schutz"
+     ]
+    ],
+    [
+     [
+      "bauvorschrift"
+     ],
+     [
+      "vorschrift"
+     ],
+     [
+      "genehmig"
+     ],
+     [
+      "bauland"
+     ],
+     [
+      "mehr",
+      "bauen"
+     ],
+     [
+      "neubau"
+     ]
+    ],
+    [
+     [
+      "keine",
+      "wohnung"
+     ],
+     [
+      "investor"
+     ],
+     [
+      "knapp"
+     ],
+     [
+      "lohnt"
+     ],
+     [
+      "angebot"
+     ]
+    ]
+   ],
+   "beleg": [
+    "dass die Mietpreisbremse deutlich verschärft wird und ausnahmslos gilt",
+    "in vielen Großstädten die Angebotsmieten in den letzten zehn Jahren um mehr als fünfzig Prozent gestiegen sind",
+    "dass die Bauvorschriften vereinfacht und die Genehmigungsverfahren beschleunigt werden",
+    "dass sich der Bau neuer Wohnungen für Investoren nicht mehr lohnt, wenn die Mieten künstlich niedrig gehalten werden"
+   ]
+  },
+  {
+   "id": "H3",
+   "anweisung": "<p>Sie hören einen Ausschnitt aus einer Vorlesung im Fach Geophysik zum Thema „Wie man Erdbeben misst“. Sie hören den Text <b>einmal</b>. Machen Sie sich beim Hören Notizen. Sie müssen nicht jedes Detail notieren.<br>Nach dem Hörtext sehen Sie eine schriftliche Zusammenfassung.<br><b>Klicken Sie auf die zwei Sätze in der Zusammenfassung, die falsche Informationen enthalten.</b><br>Ein zweiter Klick löscht die Auswahl wieder.</p><p>Nach dem Hören haben Sie <b>2 Minuten und 30 Sekunden</b> Zeit, um die Aufgabe zu bearbeiten.</p>",
+   "lesen": 5,
+   "nach": 150,
+   "narr": "N-H3",
+   "narrDur": 30.31,
+   "audio": "H3",
+   "audioDur": 196.0,
+   "video": false,
+   "thema": "Erdbebenmessung",
+   "transkript": [
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Guten Morgen, meine Damen und Herren. Wenn in den Nachrichten von einem schweren Erdbeben berichtet wird, hört man fast immer eine Zahl, etwa eine Stärke von sechs oder sieben. Was diese Zahl eigentlich bedeutet, wissen allerdings die wenigsten, weshalb ich Ihnen in der heutigen Sitzung erklären möchte, wie Erdbeben gemessen werden und warum es dafür unterschiedliche Skalen gibt.",
+     "start": 0.35,
+     "end": 23.47
+    },
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Grundlage jeder Messung sind Seismometer, also hochempfindliche Geräte, die selbst winzige Bewegungen des Bodens aufzeichnen. Bei einem Beben breiten sich verschiedene Wellen aus, wobei zuerst die schnellen Primärwellen eintreffen und einige Sekunden später die langsameren Sekundärwellen, die meist die größeren Schäden verursachen. Aus dem zeitlichen Abstand zwischen beiden lässt sich berechnen, wie weit der Herd des Bebens entfernt liegt. Japan nutzt diesen Unterschied übrigens für ein Frühwarnsystem, das Züge und Maschinen einige Sekunden vor den stärksten Erschütterungen automatisch stoppt.",
+     "start": 24.32,
+     "end": 61.52
+    },
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Die erste Skala zur Stärke von Erdbeben entwickelte der amerikanische Seismologe Charles Richter im Jahr 1935 in Kalifornien, wobei er sich am größten Ausschlag orientierte, den ein Seismometer in einer bestimmten Entfernung aufzeichnet. Entscheidend ist, dass die Skala logarithmisch aufgebaut ist, denn steigt der Wert um eins, ist der Ausschlag zehnmal so groß, und es wird ungefähr zweiunddreißigmal so viel Energie freigesetzt. Ein Beben der Stärke sieben ist also nicht nur etwas stärker als eines der Stärke sechs, sondern um ein Vielfaches.",
+     "start": 62.37,
+     "end": 97.7
+    },
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Bei sehr starken Beben stößt die Richterskala allerdings an ihre Grenzen, weil die Messwerte ab einer bestimmten Größe kaum noch zunehmen. Deshalb verwenden Fachleute heute meist die sogenannte Momenten-Magnitude, die aus der Größe der Bruchfläche und der Verschiebung der Gesteinsplatten berechnet wird. Das stärkste jemals gemessene Beben ereignete sich 1960 in Chile und erreichte auf dieser Skala einen Wert von 9,5. Wenn in den Medien trotzdem meist von der Richterskala die Rede ist, ist das streng genommen ungenau.",
+     "start": 98.55,
+     "end": 132.5
+    },
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Von der Stärke muss man die Intensität unterscheiden, die beschreibt, wie stark ein Beben an einem bestimmten Ort zu spüren ist und welche Schäden es dort anrichtet. In Europa verwendet man dafür eine Skala mit zwölf Stufen, die von nicht spürbar bis vollständig verwüstend reicht. Ein und dasselbe Beben hat daher nur eine Stärke, kann aber an verschiedenen Orten ganz unterschiedliche Intensitäten haben, je nachdem, wie weit diese vom Herd entfernt sind und wie fest der Untergrund ist.",
+     "start": 133.35,
+     "end": 166.04
+    },
+    {
+     "sp": "Prof. Hartmann",
+     "name": "Prof. Hartmann",
+     "text": "Auch in Deutschland bebt die Erde gelegentlich, vor allem im Oberrheingraben und auf der Schwäbischen Alb. Das stärkste Beben der vergangenen Jahrzehnte erschütterte 1978 die Gegend um Albstadt und erreichte eine Stärke von 5,7. Da sich Erdbeben bis heute nicht vorhersagen lassen, kann man lediglich abschätzen, wie wahrscheinlich ein starkes Beben in einer bestimmten Region ist, und Gebäude entsprechend erdbebensicher konstruieren.",
+     "start": 166.89,
+     "end": 195.4
+    }
+   ],
+   "typ": "summary",
+   "ztitel": "Zusammenfassung „Wie man Erdbeben misst“",
+   "saetze": [
+    {
+     "s": "Viele Menschen wissen nicht genau, was die Zahl in Erdbebenmeldungen bedeutet.",
+     "falsch": false
+    },
+    {
+     "s": "Seismometer zeichnen auch sehr schwache Bodenbewegungen auf.",
+     "falsch": false
+    },
+    {
+     "s": "Die langsameren Sekundärwellen richten meist die größeren Schäden an.",
+     "falsch": false
+    },
+    {
+     "s": "Ein Frühwarnsystem in Japan sagt Erdbeben mehrere Tage im Voraus an.",
+     "falsch": true
+    },
+    {
+     "s": "Steigt der Wert auf der Richterskala um eins, wird etwa zweiunddreißigmal so viel Energie frei.",
+     "falsch": false
+    },
+    {
+     "s": "Für sehr starke Beben verwenden Fachleute heute meist eine andere Skala.",
+     "falsch": false
+    },
+    {
+     "s": "Das stärkste jemals gemessene Beben ereignete sich in Chile.",
+     "falsch": false
+    },
+    {
+     "s": "Die Intensität eines Bebens ist an allen Orten gleich hoch.",
+     "falsch": true
+    },
+    {
+     "s": "Erdbeben lassen sich bis heute nicht vorhersagen.",
+     "falsch": false
+    }
+   ],
+   "anzahl": 2,
+   "beleg": {
+    "3": "das Züge und Maschinen einige Sekunden vor den stärksten Erschütterungen automatisch stoppt",
+    "7": "an verschiedenen Orten ganz unterschiedliche Intensitäten haben"
+   },
+   "korrektur": {
+    "3": "Das japanische Frühwarnsystem stoppt Züge und Maschinen nur einige Sekunden vor den stärksten Erschütterungen; Erdbeben lassen sich nicht vorhersagen.",
+    "7": "Die Intensität hängt vom Ort ab: Je nach Entfernung vom Herd und Festigkeit des Untergrunds ist sie unterschiedlich hoch."
+   }
+  },
+  {
+   "id": "H4",
+   "anweisung": "<p>Sie sehen eine Podiumsdiskussion zum Thema „Roboter in der Pflege“. Sie sehen das Video <b>einmal</b>.<br><b>Klicken Sie an, zu wem die Aussagen 1–6 passen.</b><br>Für jede Aussage gibt es genau eine richtige Lösung.</p><p>Nach dem Video haben Sie <b>45 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>45 Sekunden</b> Zeit, um die Aussagen zu lesen.</p>",
+   "lesen": 45,
+   "nach": 45,
+   "narr": "N-H4",
+   "narrDur": 25.54,
+   "audio": "H4",
+   "audioDur": 173.86,
+   "video": true,
+   "thema": "Roboter in der Pflege",
+   "transkript": [
+    {
+     "sp": "Moderatorin",
+     "name": "Moderatorin",
+     "text": "Herzlich willkommen zu unserer heutigen Diskussionsrunde. In Deutschland fehlen schon heute Zehntausende Pflegekräfte, und weil die Bevölkerung immer älter wird, dürfte sich das Problem in den kommenden Jahren weiter verschärfen. Manche setzen deshalb ihre Hoffnungen auf Roboter, die in Japan schon seit Jahren in Pflegeheimen erprobt werden. Bei mir sind die Pflegewissenschaftlerin Doktor Derya Yilmaz und Jan Petersen, der ein Pflegeheim in Hamburg leitet. Herr Petersen, Sie haben in Ihrem Haus schon praktische Erfahrungen mit Robotern gesammelt.",
+     "start": 0.35,
+     "end": 32.19
+    },
+    {
+     "sp": "Petersen",
+     "name": "Herr Petersen",
+     "text": "Ja, seit zwei Jahren fährt bei uns ein Transportroboter durch die Flure, der Wäsche, Essen und Medikamente auf die Stationen bringt. Jede Pflegekraft spart dadurch pro Schicht ungefähr eine halbe Stunde, und diese Zeit bleibt für die Bewohnerinnen und Bewohner, was für mich das Entscheidende ist. Roboter sollen den Pflegekräften die Laufwege abnehmen, nicht die Zuwendung.",
+     "start": 32.61,
+     "end": 54.5
+    },
+    {
+     "sp": "Moderatorin",
+     "name": "Moderatorin",
+     "text": "Frau Yilmaz, welche Rolle können Roboter aus wissenschaftlicher Sicht spielen?",
+     "start": 55.05,
+     "end": 59.68
+    },
+    {
+     "sp": "Yilmaz",
+     "name": "Dr. Yilmaz",
+     "text": "Mich interessieren vor allem die sogenannten sozialen Roboter, zum Beispiel eine Robbe aus Plüsch, die auf Berührungen und Stimmen reagiert, die Augen öffnet und leise Geräusche macht. Mehrere Studien zeigen, dass Menschen mit Demenz dadurch ruhiger werden und manchmal sogar weniger Beruhigungsmittel brauchen. Solche Geräte sollten in Pflegeheimen deshalb deutlich häufiger eingesetzt werden, als es bisher der Fall ist.",
+     "start": 60.06,
+     "end": 86.44
+    },
+    {
+     "sp": "Petersen",
+     "name": "Herr Petersen",
+     "text": "Da bin ich skeptisch, denn viele Angehörige empfinden es als würdelos, wenn ihre Mutter mit einem Plüschtier spricht, das einen Computer im Bauch hat, und eine echte Beziehung kann eine Maschine nicht ersetzen.",
+     "start": 87.04,
+     "end": 99.23
+    },
+    {
+     "sp": "Yilmaz",
+     "name": "Dr. Yilmaz",
+     "text": "Das behauptet ja auch niemand. Die Robbe ergänzt die Betreuung, sie ersetzt sie nicht, und manche Bewohner, die kaum noch sprechen, nehmen über das Tier wieder Kontakt zu ihrer Umgebung auf.",
+     "start": 99.7,
+     "end": 111.32
+    },
+    {
+     "sp": "Moderatorin",
+     "name": "Moderatorin",
+     "text": "Und wie sieht es mit den Anschaffungskosten aus?",
+     "start": 111.82,
+     "end": 114.7
+    },
+    {
+     "sp": "Yilmaz",
+     "name": "Dr. Yilmaz",
+     "text": "Hier sehe ich das größte Hindernis, denn gute Roboter sind teuer, und die Pflegekassen übernehmen die Kosten bisher nicht, sodass fast nur große Träger solche Geräte anschaffen. Die Politik muss deshalb Programme auflegen, damit sich auch kleinere Heime solche Technik leisten können.",
+     "start": 115.1,
+     "end": 132.8
+    },
+    {
+     "sp": "Petersen",
+     "name": "Herr Petersen",
+     "text": "Die Kosten sind für uns ehrlich gesagt das kleinere Problem, denn unser Transportroboter hat sich nach drei Jahren bezahlt gemacht. Viel schwieriger ist der Datenschutz, denn viele Geräte sammeln Daten über die Bewohner, über ihren Schlaf, ihre Bewegungen oder ihre Gespräche, und niemand weiß genau, was mit diesen Informationen geschieht.",
+     "start": 133.38,
+     "end": 153.03
+    },
+    {
+     "sp": "Moderatorin",
+     "name": "Moderatorin",
+     "text": "Zum Schluss möchte ich Sie beide fragen, ob Roboter in zwanzig Jahren die Pflege vollständig übernehmen werden.",
+     "start": 153.45,
+     "end": 159.7
+    },
+    {
+     "sp": "Petersen",
+     "name": "Herr Petersen",
+     "text": "Ganz sicher nicht, denn Pflege ist Beziehungsarbeit, und die bleibt menschlich.",
+     "start": 160.25,
+     "end": 165.36
+    },
+    {
+     "sp": "Yilmaz",
+     "name": "Dr. Yilmaz",
+     "text": "Da sind wir uns völlig einig, denn Roboter können zwar helfen, aber sie werden keine einzige Pflegekraft ersetzen.",
+     "start": 165.74,
+     "end": 173.26
+    }
+   ],
+   "typ": "matrix",
+   "personen": [
+    "Frau Dr. Yilmaz",
+    "Herr Petersen"
+   ],
+   "kategorien": [
+    "Frau Dr. Yilmaz",
+    "Herr Petersen",
+    "beide",
+    "keiner von beiden"
+   ],
+   "aussagen": [
+    {
+     "s": "Bestimmte Geräte können die Unruhe von Demenzkranken verringern.",
+     "key": 0
+    },
+    {
+     "s": "Technische Helfer sollen dem Personal vor allem Wege ersparen.",
+     "key": 1
+    },
+    {
+     "s": "Soziale Roboter sollten Gespräche mit Bewohnern vollständig übernehmen.",
+     "key": 3
+    },
+    {
+     "s": "Der Staat sollte die Anschaffung von Robotern finanziell unterstützen.",
+     "key": 0
+    },
+    {
+     "s": "Maschinen werden menschliche Pflegekräfte nicht ersetzen können.",
+     "key": 2
+    },
+    {
+     "s": "Der Umgang mit persönlichen Informationen ist eine große Herausforderung.",
+     "key": 1
+    }
+   ],
+   "beleg": [
+    "Mehrere Studien zeigen, dass Menschen mit Demenz dadurch ruhiger werden",
+    "Roboter sollen den Pflegekräften die Laufwege abnehmen, nicht die Zuwendung.",
+    "Yilmaz: „Die Robbe ergänzt die Betreuung, sie ersetzt sie nicht …“ – Petersen: „… eine echte Beziehung kann eine Maschine nicht ersetzen.“",
+    "Die Politik muss deshalb Programme auflegen, damit sich auch kleinere Heime solche Technik leisten können.",
+    "Petersen: „Ganz sicher nicht …“ – Yilmaz: „Da sind wir uns völlig einig …“",
+    "Viel schwieriger ist der Datenschutz"
+   ],
+   "video_rollen": {
+    "Moderatorin": "Moderatorin",
+    "Yilmaz": "Dr. Derya Yilmaz · Pflegewissenschaftlerin",
+    "Petersen": "Jan Petersen · Leiter eines Pflegeheims"
+   }
+  },
+  {
+   "id": "H5",
+   "anweisung": "<p>Sie sehen einen Ausschnitt aus einer Vorlesung im Fach Physik zum Thema „Der Regenbogen – Physik eines Naturphänomens“. Sie sehen das Video <b>einmal</b>.<br><b>Ergänzen Sie beim Hören die Gliederungspunkte in den Textfeldern in Stichpunkten.</b></p><p>Nach dem Video haben Sie <b>3 Minuten</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>10 Sekunden</b> Zeit, sich die Gliederungspunkte anzuschauen.</p>",
+   "lesen": 10,
+   "nach": 180,
+   "narr": "N-H5",
+   "narrDur": 26.74,
+   "audio": "H5",
+   "audioDur": 164.35,
+   "video": true,
+   "thema": "Der Regenbogen",
+   "transkript": [
+    {
+     "sp": "Prof. Kessler",
+     "name": "Prof. Kessler",
+     "text": "Guten Tag, meine Damen und Herren. Kaum ein Naturphänomen hat die Menschheit so nachhaltig fasziniert wie der Regenbogen, der in zahlreichen Kulturen als Brücke zwischen Himmel und Erde galt. Noch heute bleiben die meisten von uns unwillkürlich stehen, wenn sich nach einem Gewitter ein farbiger Bogen über den Himmel spannt. Welche physikalischen Vorgänge dahinterstecken, möchte ich Ihnen in der heutigen Vorlesung erläutern.",
+     "start": 0.35,
+     "end": 26.52
+    },
+    {
+     "sp": "Prof. Kessler",
+     "name": "Prof. Kessler",
+     "text": "Damit ein Regenbogen überhaupt sichtbar wird, muss sich die Sonne im Rücken des Beobachters befinden, während vor ihm Regentropfen in der Luft schweben. Außerdem darf die Sonne nicht zu hoch stehen, weshalb man Regenbögen vor allem in den frühen Morgenstunden oder am späten Nachmittag beobachtet. Steht die Sonne höher als ungefähr zweiundvierzig Grad über dem Horizont, liegt der Bogen nämlich vollständig unterhalb des Horizonts und bleibt unsichtbar.",
+     "start": 27.37,
+     "end": 55.02
+    },
+    {
+     "sp": "Prof. Kessler",
+     "name": "Prof. Kessler",
+     "text": "Die Farben entstehen, weil sich das scheinbar weiße Sonnenlicht aus Licht unterschiedlicher Wellenlängen zusammensetzt. Dringt ein Lichtstrahl in einen Regentropfen ein, wird er gebrochen, also aus seiner ursprünglichen Richtung abgelenkt, und zwar unterschiedlich stark je nach Wellenlänge. Kurzwelliges blaues Licht wird dabei stärker gebrochen als langwelliges rotes. Im Inneren des Tropfens wird das Licht an der Rückseite reflektiert und beim Austritt ein zweites Mal gebrochen, sodass sich die einzelnen Farben noch weiter auffächern.",
+     "start": 55.87,
+     "end": 88.49
+    },
+    {
+     "sp": "Prof. Kessler",
+     "name": "Prof. Kessler",
+     "text": "Weshalb erscheint uns das Phänomen aber als Bogen? Jeder einzelne Tropfen schickt das Licht einer bestimmten Farbe ausschließlich unter einem ganz bestimmten Winkel zum Auge des Beobachters. Für Rot beträgt dieser Winkel etwa zweiundvierzig Grad, gemessen vom sogenannten Gegenpunkt, der der Sonne genau gegenüberliegt. Sämtliche Tropfen, die unter diesem Winkel stehen, liegen auf einem Kreis, und weil der Erdboden den unteren Teil verdeckt, nehmen wir normalerweise nur einen Bogen wahr, während sich aus einem Flugzeug gelegentlich ein vollständiger Kreis beobachten lässt.",
+     "start": 89.34,
+     "end": 124.57
+    },
+    {
+     "sp": "Prof. Kessler",
+     "name": "Prof. Kessler",
+     "text": "Manchmal erscheint oberhalb des Hauptbogens ein zweiter, deutlich schwächerer Regenbogen, der entsteht, wenn das Licht im Tropfen nicht einmal, sondern zweimal reflektiert wird, wobei zusätzliches Licht verloren geht. Deshalb wirkt der Nebenregenbogen blasser, während seine Farben durch die zusätzliche Reflexion in umgekehrter Reihenfolge erscheinen, also mit Rot innen und Violett außen. Mathematisch präzise beschrieben hat diese Zusammenhänge im Jahr 1637 der französische Philosoph René Descartes, während Isaac Newton einige Jahrzehnte später die Entstehung der Farben erklärte.",
+     "start": 125.42,
+     "end": 163.75
+    }
+   ],
+   "typ": "outline",
+   "gliederung": [
+    "Voraussetzungen für einen sichtbaren Regenbogen:",
+    "Ursache für die Zerlegung des Lichts in Farben:",
+    "Grund für die Form eines Bogens:",
+    "Besonderheit des Nebenregenbogens (ein Beispiel):"
+   ],
+   "folien": [
+    "Der Regenbogen – Physik eines Naturphänomens",
+    "Prof. Dr. Marion Kessler · Vorlesung Experimentalphysik"
+   ],
+   "loesungen": [
+    "Sonne im Rücken, Regentropfen vor einem; Sonne nicht höher als etwa 42° (morgens oder am späten Nachmittag)",
+    "Licht wird im Tropfen gebrochen, je nach Wellenlänge unterschiedlich stark (Blau stärker als Rot)",
+    "jede Farbe nur unter einem bestimmten Winkel (Rot etwa 42°) → Tropfen liegen auf einem Kreis, der Boden verdeckt den unteren Teil",
+    "zweimalige Spiegelung im Tropfen → blasser / Farben in umgekehrter Reihenfolge (Rot innen)"
+   ],
+   "stichwoerter": [
+    [
+     [
+      "sonne",
+      "rücken"
+     ],
+     [
+      "sonne",
+      "hinter"
+     ],
+     [
+      "tropfen"
+     ],
+     [
+      "regen"
+     ],
+     [
+      "42"
+     ],
+     [
+      "morgen"
+     ],
+     [
+      "nachmittag"
+     ],
+     [
+      "tief"
+     ]
+    ],
+    [
+     [
+      "brech"
+     ],
+     [
+      "gebrochen"
+     ],
+     [
+      "wellenläng"
+     ],
+     [
+      "abgelenkt"
+     ],
+     [
+      "brechung"
+     ]
+    ],
+    [
+     [
+      "winkel"
+     ],
+     [
+      "kreis"
+     ],
+     [
+      "42"
+     ],
+     [
+      "boden"
+     ]
+    ],
+    [
+     [
+      "zweimal"
+     ],
+     [
+      "doppelt"
+     ],
+     [
+      "reflex"
+     ],
+     [
+      "blass"
+     ],
+     [
+      "schwächer"
+     ],
+     [
+      "umgekehrt"
+     ],
+     [
+      "reihenfolge"
+     ],
+     [
+      "rot",
+      "innen"
+     ]
+    ]
+   ],
+   "beleg": [
+    "muss sich die Sonne im Rücken des Beobachters befinden, während vor ihm Regentropfen in der Luft schweben",
+    "wird er gebrochen, also aus seiner ursprünglichen Richtung abgelenkt, und zwar unterschiedlich stark je nach Wellenlänge",
+    "Sämtliche Tropfen, die unter diesem Winkel stehen, liegen auf einem Kreis",
+    "in umgekehrter Reihenfolge erscheinen, also mit Rot innen und Violett außen"
+   ],
+   "video_rollen": {
+    "Prof. Kessler": "Prof. Dr. Marion Kessler · Experimentalphysik"
+   }
+  },
+  {
+   "id": "H6",
+   "anweisung": "<p>Sie hören einen Ausschnitt aus einem Vortrag zum Thema „Wie die Malerei die Tiefe entdeckte“. Sie hören den Text <b>einmal</b>.<br><b>Beantworten Sie die Fragen 1–5. Klicken Sie die Fragen an und entscheiden Sie, welche Lösung passt.</b><br>Für jede Frage gibt es genau eine richtige Lösung.</p><p>Nach dem Hören haben Sie <b>1 Minute und 30 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>1 Minute und 30 Sekunden</b> Zeit, um die Fragen zu lesen.</p>",
+   "lesen": 90,
+   "nach": 90,
+   "narr": "N-H6",
+   "narrDur": 31.3,
+   "audio": "H6",
+   "audioDur": 171.02,
+   "video": false,
+   "thema": "Die Erfindung der Zentralperspektive",
+   "transkript": [
+    {
+     "sp": "Dr. Hoffmann",
+     "name": "Dr. Hoffmann",
+     "text": "Meine Damen und Herren, ich freue mich, dass Sie so zahlreich zu unserer Vortragsreihe über Wendepunkte der europäischen Kunstgeschichte gekommen sind. Wenn wir heute ein Foto betrachten, erscheint es uns selbstverständlich, dass entfernte Gegenstände kleiner wirken als nahe, doch in der Malerei war diese Sichtweise lange Zeit keineswegs üblich. Wie sie sich durchgesetzt hat und welche Folgen das hatte, darum soll es heute gehen.",
+     "start": 0.35,
+     "end": 25.85
+    },
+    {
+     "sp": "Dr. Hoffmann",
+     "name": "Dr. Hoffmann",
+     "text": "Im Mittelalter stellten Künstler Figuren meist nicht so groß dar, wie sie dem Betrachter erschienen, sondern so groß, wie es ihrer Bedeutung entsprach. Heilige oder Herrscher wurden deshalb häufig riesig abgebildet, einfache Menschen dagegen winzig, selbst wenn sie im Bild weiter vorne standen. Fachleute sprechen in diesem Zusammenhang von Bedeutungsperspektive. Den Malern ging es dabei nicht um eine möglichst genaue Wiedergabe der sichtbaren Welt, sondern um die göttliche Ordnung, die sie hinter den Dingen vermuteten.",
+     "start": 26.7,
+     "end": 57.2
+    },
+    {
+     "sp": "Dr. Hoffmann",
+     "name": "Dr. Hoffmann",
+     "text": "Das änderte sich zu Beginn des fünfzehnten Jahrhunderts in Florenz. Der Architekt Filippo Brunelleschi soll um 1420 ein berühmtes Experiment durchgeführt haben, bei dem er das Baptisterium der Stadt auf eine Holztafel malte und in die Mitte ein kleines Loch bohrte. Wer von hinten durch dieses Loch schaute und das Bild in einem Spiegel betrachtete, konnte Gemälde und echtes Gebäude kaum voneinander unterscheiden. Brunelleschi hatte entdeckt, dass alle Linien, die in die Tiefe führen, auf einen einzigen Punkt zulaufen, den sogenannten Fluchtpunkt.",
+     "start": 58.05,
+     "end": 92.04
+    },
+    {
+     "sp": "Dr. Hoffmann",
+     "name": "Dr. Hoffmann",
+     "text": "Bekannt wurde das Verfahren vor allem durch den Gelehrten Leon Battista Alberti, der es 1435 in einer Abhandlung über die Malerei ausführlich beschrieb und das Bild mit einem geöffneten Fenster verglich, durch das man auf die Welt blickt. Nun konnte prinzipiell jeder Maler lernen, Räume nach festen mathematischen Regeln zu konstruieren. Bereits einige Jahre zuvor hatte der junge Maler Masaccio in einer Florentiner Kirche ein Fresko geschaffen, das die neuen Regeln konsequent anwendet und vor dem die Besucher geglaubt haben sollen, durch die Wand in eine Kapelle hineinzusehen.",
+     "start": 92.89,
+     "end": 128.47
+    },
+    {
+     "sp": "Dr. Hoffmann",
+     "name": "Dr. Hoffmann",
+     "text": "Die Zentralperspektive veränderte jedoch nicht nur die Technik der Malerei, sondern auch das Weltbild ihrer Zeit. Zum ersten Mal stand der Betrachter im Mittelpunkt, denn das gesamte Bild war auf seinen Standpunkt hin berechnet. Die Welt erschien plötzlich messbar und überschaubar, was hervorragend zum neuen Selbstbewusstsein der Renaissance passte. Im zwanzigsten Jahrhundert lösten sich Künstler wie Pablo Picasso dann radikal von diesen Regeln und zeigten Gegenstände gleichzeitig aus mehreren Blickwinkeln. Ich persönlich finde, dass man ihre Bilder erst richtig versteht, wenn man weiß, wie gründlich sie mit einer fünfhundertjährigen Tradition gebrochen haben. Vielen Dank für Ihre Aufmerksamkeit.",
+     "start": 129.32,
+     "end": 170.42
+    }
+   ],
+   "typ": "mc",
+   "fragen": [
+    {
+     "stem": "Im Mittelalter hing die Größe einer Figur im Bild vor allem davon ab, …",
+     "opts": [
+      "wie viel Platz auf der Holztafel war.",
+      "wie weit vorne die Figur stand.",
+      "wie wichtig die gemalte Person war.",
+      "wie wohlhabend der Auftraggeber war."
+     ],
+     "key": 2
+    },
+    {
+     "stem": "Brunelleschis Experiment zeigte, dass …",
+     "opts": [
+      "eine Darstellung täuschend echt wirken kann.",
+      "Holztafeln sich besser eignen als Leinwand.",
+      "nur Architekten genau zeichnen können.",
+      "Spiegel die Arbeit von Malern eher behindern."
+     ],
+     "key": 0
+    },
+    {
+     "stem": "Welche Rolle spielte Alberti laut dem Vortrag?",
+     "opts": [
+      "Er bemalte zahlreiche Kirchen in Florenz.",
+      "Er erfand einen speziellen Spiegel für Maler.",
+      "Er malte das allererste Fresko mit einem Fluchtpunkt.",
+      "Er verbreitete die Methode mit einem Lehrbuch."
+     ],
+     "key": 3
+    },
+    {
+     "stem": "Die Zentralperspektive veränderte das Weltbild, weil …",
+     "opts": [
+      "Bilder dadurch billiger herzustellen waren.",
+      "die Sicht des Einzelnen zum Maßstab wurde.",
+      "Heilige von nun an kleiner gemalt werden mussten.",
+      "Maler ihre Bilder nicht mehr signierten."
+     ],
+     "key": 1
+    },
+    {
+     "stem": "Wie äußert sich der Sprecher über die Malerei des 20. Jahrhunderts?",
+     "opts": [
+      "Er hält sie für schwächer als die Kunst der Renaissance.",
+      "Er meint, sie habe die Perspektive erst erfunden.",
+      "Er rät, sie im Licht der Geschichte zu sehen.",
+      "Er wünscht sich eine Rückkehr zur alten Malweise."
+     ],
+     "key": 2
+    }
+   ],
+   "beleg": [
+    "sondern so groß, wie es ihrer Bedeutung entsprach",
+    "konnte Gemälde und echtes Gebäude kaum voneinander unterscheiden",
+    "der es 1435 in einer Abhandlung über die Malerei ausführlich beschrieb",
+    "Zum ersten Mal stand der Betrachter im Mittelpunkt, denn das gesamte Bild war auf seinen Standpunkt hin berechnet.",
+    "dass man ihre Bilder erst richtig versteht, wenn man weiß, wie gründlich sie mit einer fünfhundertjährigen Tradition gebrochen haben"
+   ]
+  },
+  {
+   "id": "H7",
+   "anweisung": "<p>Sie hören einen Text zum Thema „Die Entdeckung des Neandertalers“, den Sie gleichzeitig mitlesen müssen. Hörtext und schriftlicher Text sind nicht identisch. Vier Wörter sind unterschiedlich. Sie hören den Text <b>einmal</b>.<br><b>Klicken Sie beim Hören auf die vier Wörter, die nicht dem Hörtext entsprechen, um sie zu markieren.</b><br>Ein zweiter Klick löscht die Markierung wieder.</p><p>Nach dem Hören haben Sie <b>20 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.</p>",
+   "lesen": 5,
+   "nach": 20,
+   "narr": "N-H7",
+   "narrDur": 27.62,
+   "audio": "H7",
+   "audioDur": 40.23,
+   "video": false,
+   "thema": "Die Entdeckung des Neandertalers",
+   "transkript": [
+    {
+     "sp": "Sprecherin",
+     "name": "Sprecherin",
+     "text": "Im Jahr achtzehnhundertsechsundfünfzig stießen Arbeiter in einem Steinbruch im Neandertal bei Düsseldorf auf Knochen, die sie zunächst für die Überreste eines Höhlenbären hielten. Der Lehrer Johann Carl Fuhlrott erkannte, dass es sich um einen frühen Menschen handeln musste, doch viele Gelehrte widersprachen ihm heftig, weil sie die ungewöhnliche Form des Schädels auf eine Krankheit zurückführten. Heute weiß man, dass die Neandertaler über Hunderttausende von Jahren in Europa lebten, Werkzeuge herstellten und ihre Toten bestatteten. Genetische Untersuchungen zeigen außerdem, dass viele heutige Menschen einen kleinen Teil ihrer Gene von ihnen geerbt haben.",
+     "start": 0.35,
+     "end": 39.63
+    }
+   ],
+   "typ": "words",
+   "titel": "Die Entdeckung des Neandertalers",
+   "lesetext": "Im Jahr 1856 stießen Arbeiter in einem Steinbruch im Neandertal bei Düsseldorf auf Knochen, die sie zunächst für die Überreste eines Höhlenbären hielten. Der Lehrer Johann Carl Fuhlrott verkannte, dass es sich um einen frühen Menschen handeln musste, doch viele Gelehrte widersprachen ihm häufig, weil sie die ungewöhnliche Form des Schädels auf eine Krankheit zurückführten. Heute weiß man, dass die Neandertaler über Hunderttausende von Jahren in Europa lebten, Werkzeuge bestellten und ihre Toten bestatteten. Genetische Untersuchungen zeigen außerdem, dass viele heutige Menschen einen kleinen Teil ihrer Gene von ihnen gegerbt haben.",
+   "hoertext": "Im Jahr achtzehnhundertsechsundfünfzig stießen Arbeiter in einem Steinbruch im Neandertal bei Düsseldorf auf Knochen, die sie zunächst für die Überreste eines Höhlenbären hielten. Der Lehrer Johann Carl Fuhlrott erkannte, dass es sich um einen frühen Menschen handeln musste, doch viele Gelehrte widersprachen ihm heftig, weil sie die ungewöhnliche Form des Schädels auf eine Krankheit zurückführten. Heute weiß man, dass die Neandertaler über Hunderttausende von Jahren in Europa lebten, Werkzeuge herstellten und ihre Toten bestatteten. Genetische Untersuchungen zeigen außerdem, dass viele heutige Menschen einen kleinen Teil ihrer Gene von ihnen geerbt haben.",
+   "abweichungen": [
+    [
+     "erkannte",
+     "verkannte"
+    ],
+    [
+     "heftig",
+     "häufig"
+    ],
+    [
+     "herstellten",
+     "bestellten"
+    ],
+    [
+     "geerbt",
+     "gegerbt"
+    ]
+   ]
+  }
+ ],
+ "schreiben": [
+  {
+   "id": "S1",
+   "typ": "forum",
+   "zeit": 1800,
+   "anweisung": "<p>Auf einer Lernplattform diskutieren Sie mit Ihrer Dozentin und anderen Seminarteilnehmenden über das Thema „Offene Gehälter“.<br>Schreiben Sie einen kurzen Beitrag.<br><b>Erläutern und begründen Sie, welche Vor- und Nachteile es für Beschäftigte und für Unternehmen haben kann, wenn Gehälter offengelegt werden.</b><br>Beziehen Sie dabei auch die beiden Äußerungen aus dem Forum ein.</p><p>Schreiben Sie mindestens <b>200 Wörter</b>.<br>Sie haben <b>30 Minuten</b> Zeit.</p>",
+   "feldtitel": "Offene Gehälter",
+   "statements": [
+    [
+     "Jana, Wirtschaftsingenieurwesen, 6. Semester",
+     "„Wenn alle wissen, was die anderen verdienen, gibt es im Team nur noch Neid und Streit. Mein Gehalt geht meine Kolleginnen und Kollegen nichts an.“"
+    ],
+    [
+     "Dr. Engel, Dozentin",
+     "„Solange Gehälter geheim bleiben, verdienen Frauen für die gleiche Arbeit oft weniger, ohne es zu bemerken. Transparenz ist der einfachste Weg zu einer fairen Bezahlung.“"
+    ]
+   ],
+   "min": 200,
+   "muster": "Ob Unternehmen die Gehälter ihrer Beschäftigten offenlegen sollten, wird derzeit viel diskutiert. Beide Seiten haben gute Argumente, wobei man zwischen den Interessen der Beschäftigten und denen der Unternehmen unterscheiden sollte.\nFür die Beschäftigten liegt der wichtigste Vorteil auf der Hand: Wer weiß, was andere für vergleichbare Arbeit verdienen, kann besser einschätzen, ob die eigene Bezahlung angemessen ist, und gezielter verhandeln. Dr. Engel betont zu Recht, dass vor allem Frauen davon profitieren würden, weil ungerechte Unterschiede sichtbar werden. Auch Unternehmen können gewinnen. Ein transparentes Gehaltssystem zwingt sie, klare Kriterien für die Bezahlung festzulegen, und stärkt das Vertrauen der Belegschaft. Bei Bewerberinnen und Bewerbern wirkt ein Arbeitgeber, der offen mit Gehältern umgeht, außerdem fair und modern.\nAllerdings gibt es auch Nachteile. Jana befürchtet, dass offene Gehälter zu Neid und Konflikten im Team führen. Diese Sorge ist nicht unbegründet, denn nicht jede Leistung lässt sich objektiv messen, und wer weniger verdient als ein Kollege, fühlt sich schnell ungerecht behandelt. Zudem betrachten viele Menschen ihr Gehalt als Privatsache. Für Unternehmen bedeutet Transparenz schließlich einen gewissen Aufwand, da sie jede Gehaltsentscheidung nachvollziehbar begründen müssen.\nMeiner Meinung nach überwiegen dennoch die Vorteile. Dabei muss nicht jedes einzelne Gehalt mit Namen veröffentlicht werden. Es würde schon genügen, wenn Unternehmen für jede Position eine Gehaltsspanne nennen und erklären, wie sie zustande kommt. So würde die Bezahlung gerechter, ohne dass die Privatsphäre des Einzelnen verletzt wird.",
+   "kriterien": [
+    "Ich habe das Thema aufgegriffen und meine eigene Position deutlich gemacht.",
+    "Ich habe Vor- und Nachteile für Beschäftigte und für Unternehmen erläutert und begründet.",
+    "Ich habe beide Äußerungen aus dem Forum (Jana, Dr. Engel) einbezogen.",
+    "Meine Argumente sind durch Beispiele oder Folgen veranschaulicht.",
+    "Der Text hat einen klaren Aufbau (Einleitung – Hauptteil – Schluss) und Konnektoren.",
+    "Ich habe mindestens 200 Wörter geschrieben."
+   ]
+  },
+  {
+   "id": "S2",
+   "typ": "synthese",
+   "zeit": 1800,
+   "anweisung": "<p>In Ihrem Seminar für Erwachsenenbildung schreiben Sie eine Hausarbeit zum Thema „Lebenslanges Lernen“. In einem Abschnitt wollen Sie sich mit folgender Frage beschäftigen:<br><b>Warum lernen Erwachsene Fremdsprachen, und welche Lernwege nutzen sie?</b><br>Fassen Sie zu dieser Frage Informationen aus dem Text und der Grafik zusammen.<br>Benutzen Sie möglichst eigene Formulierungen.<br>Das Abschreiben von Textpassagen ist nicht erlaubt.</p><p>Schreiben Sie ca. <b>100–150 Wörter</b>.<br>Sie haben <b>30 Minuten</b> Zeit.</p>",
+   "frage": "Warum lernen Erwachsene Fremdsprachen, und welche Lernwege nutzen sie?",
+   "titel": "Nie zu alt für eine neue Sprache",
+   "text": "Lange galt es als ausgemacht, dass man Fremdsprachen am besten in der Kindheit lernt. Tatsächlich fällt es Kindern leichter, eine neue Sprache ohne Akzent auszusprechen. Erwachsene verfügen jedoch über andere Vorteile, denn sie durchschauen grammatische Regeln bewusster, setzen gezielt Lernstrategien ein und bringen meist eine klare Motivation mit. Nach Einschätzung von Fachleuten ist das Alter deshalb weit weniger entscheidend als die Zeit, die jemand regelmäßig in das Lernen investiert.\nDie Gründe, aus denen Erwachsene eine Sprache lernen, sind vielfältig. An erster Stelle steht häufig der Beruf, denn in international tätigen Unternehmen werden Englischkenntnisse oft vorausgesetzt, und wer zusätzlich Spanisch oder Chinesisch beherrscht, verbessert seine Aufstiegschancen. Andere lernen eine Sprache, weil sie ins Ausland ziehen, mit einem Partner aus einem anderen Land zusammenleben oder sich auf Reisen besser verständigen möchten. Für manche ist auch die eigene Familiengeschichte ein Anlass, etwa wenn sie sich mit Verwandten im Herkunftsland ihrer Eltern unterhalten wollen. Wieder andere möchten schlicht ihren Horizont erweitern und Romane oder Filme im Original verstehen.\nEin weiteres Motiv gewinnt zunehmend an Bedeutung, nämlich die geistige Beweglichkeit. Mehrere Studien deuten darauf hin, dass das Erlernen einer Sprache das Gedächtnis trainiert und den geistigen Abbau im Alter möglicherweise verzögert. In vielen Sprachkursen sitzen deshalb inzwischen auch zahlreiche Menschen im Rentenalter.\nDas größte Hindernis ist dagegen der Zeitmangel. Berufstätige und Eltern finden neben ihren Verpflichtungen oft kaum Gelegenheit, regelmäßig einen Kurs zu besuchen. Digitale Angebote, die man jederzeit und überall nutzen kann, haben deshalb in den vergangenen Jahren erheblich an Beliebtheit gewonnen. Viele Lernende verbinden sie inzwischen mit klassischen Kursen.",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Wie Erwachsene Fremdsprachen lernen</b><span>Anteil der befragten Erwachsenen, die beim Sprachenlernen einen Lernweg nutzen (Mehrfachnennungen, in %)</span></figcaption><svg viewBox=\"0 0 600 280\" class=\"chart\" role=\"img\" aria-label=\"Wie Erwachsene Fremdsprachen lernen\"><line x1=\"278.0\" x2=\"278.0\" y1=\"10\" y2=\"270\" class=\"gl\"/><line x1=\"344.5\" x2=\"344.5\" y1=\"10\" y2=\"270\" class=\"gl\"/><line x1=\"411.0\" x2=\"411.0\" y1=\"10\" y2=\"270\" class=\"gl\"/><line x1=\"477.5\" x2=\"477.5\" y1=\"10\" y2=\"270\" class=\"gl\"/><line x1=\"544.0\" x2=\"544.0\" y1=\"10\" y2=\"270\" class=\"gl\"/><text x=\"268\" y=\"41.0\" class=\"lb\" text-anchor=\"end\">Sprachlern-Apps</text><rect x=\"278\" y=\"20.9\" width=\"122.4\" height=\"30.2\" class=\"br\"/><text x=\"406.4\" y=\"41.0\" class=\"vl\">46 %</text><text x=\"268\" y=\"93.0\" class=\"lb\" text-anchor=\"end\">Kurs an Volkshochschule oder Sprachschule</text><rect x=\"278\" y=\"72.9\" width=\"82.5\" height=\"30.2\" class=\"br\"/><text x=\"366.5\" y=\"93.0\" class=\"vl\">31 %</text><text x=\"268\" y=\"145.0\" class=\"lb\" text-anchor=\"end\">Filme und Serien in der Originalsprache</text><rect x=\"278\" y=\"124.9\" width=\"71.8\" height=\"30.2\" class=\"br\"/><text x=\"355.8\" y=\"145.0\" class=\"vl\">27 %</text><text x=\"268\" y=\"197.0\" class=\"lb\" text-anchor=\"end\">Sprachtandem</text><rect x=\"278\" y=\"176.9\" width=\"31.9\" height=\"30.2\" class=\"br\"/><text x=\"315.9\" y=\"197.0\" class=\"vl\">12 %</text><text x=\"268\" y=\"249.0\" class=\"lb\" text-anchor=\"end\">Privatunterricht</text><rect x=\"278\" y=\"228.9\" width=\"23.9\" height=\"30.2\" class=\"br\"/><text x=\"307.9\" y=\"249.0\" class=\"vl\">9 %</text></svg><div class=\"quelle\">Quelle: Modellwerte für Übungszwecke</div></figure>",
+   "woerter": "100–150",
+   "muster": "Erwachsene lernen Fremdsprachen aus unterschiedlichen Gründen. Am wichtigsten ist oft der Beruf, weil internationale Firmen Sprachkenntnisse erwarten und weitere Sprachen die Karrierechancen erhöhen. Andere lernen eine Sprache wegen eines Umzugs ins Ausland, wegen einer Partnerin oder eines Partners aus einem anderen Land, für Reisen oder um sich mit Verwandten im Herkunftsland ihrer Eltern zu unterhalten. Manche möchten Bücher und Filme im Original verstehen, und immer mehr Menschen wollen ihr Gedächtnis fit halten.\nLaut einer Befragung nutzt fast die Hälfte der Erwachsenen Sprachlern-Apps (46 %). Knapp ein Drittel besucht einen Kurs an einer Volkshochschule oder Sprachschule (31 %), und 27 % schauen Filme und Serien in der Originalsprache. Deutlich seltener werden ein Sprachtandem (12 %) oder Privatunterricht (9 %) genannt. Die Beliebtheit der Apps hängt vermutlich damit zusammen, dass vielen Berufstätigen die Zeit für einen Kurs fehlt.",
+   "kriterien": [
+    "Ich habe beide Teile der Frage beantwortet: Gründe für das Sprachenlernen UND genutzte Lernwege.",
+    "Ich habe Informationen aus dem Text und aus der Grafik verwendet.",
+    "Ich habe eigene Formulierungen benutzt und nichts abgeschrieben.",
+    "Die Informationen stehen in einer sinnvollen Reihenfolge.",
+    "Mein Text hat ca. 100–150 Wörter."
+   ]
+  }
+ ],
+ "sprechen": [
+  {
+   "id": "SP1",
+   "typ": "Rat geben",
+   "thema": "Ein Urlaubssemester für ein Projekt im Ausland",
+   "situation": "Ihre Freundin Hannah studiert Biologie im fünften Semester. Sie hat das Angebot bekommen, ein halbes Jahr in einem Naturschutzprojekt in Costa Rica mitzuarbeiten. Dafür müsste sie ein Urlaubssemester nehmen, und ihr Abschluss würde sich um ein Semester verschieben. Hannah fragt Sie um Rat.",
+   "aufgabe": "<p>Sagen Sie Hannah, wozu Sie ihr raten würden.</p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     30
+    ],
+    [
+     "sprechen",
+     45
+    ]
+   ],
+   "narr": "N-S1",
+   "narrDur": 23.09,
+   "muster": "Hannah, ich finde, das ist eine tolle Chance, und ich würde dir raten, das Angebot anzunehmen. In einem Naturschutzprojekt sammelst du praktische Erfahrungen, die du im Hörsaal nie bekommen würdest, und für eine Biologin ist das später im Lebenslauf ein echter Vorteil. Außerdem verbesserst du dein Spanisch. Ein Semester länger zu studieren, ist dagegen kein großes Problem. Kläre aber vorher mit dem Studierendensekretariat, ob du das Urlaubssemester noch rechtzeitig beantragen kannst, und überleg dir, wie du die Reise und die Zeit dort finanzierst. Vielleicht gibt es dafür sogar ein Stipendium.",
+   "check": [
+    "Ich habe Hannah direkt angesprochen und einen klaren Rat gegeben.",
+    "Ich habe meinen Rat begründet (Vorteile / mögliche Probleme).",
+    "Ich habe die 45 Sekunden gut genutzt."
+   ]
+  },
+  {
+   "id": "SP2",
+   "typ": "Optionen abwägen",
+   "thema": "Prüfungen nur noch am Computer",
+   "situation": "Sie sitzen mit einigen Kommilitoninnen und Kommilitonen in der Mensa. Ihr Kommilitone Emre erzählt, dass die Hochschule ab dem nächsten Semester alle schriftlichen Prüfungen am Computer statt auf Papier durchführen will. Emre fragt Sie nach Ihrer Meinung.",
+   "aufgabe": "<p>Wägen Sie positive und negative Folgen einer solchen Umstellung ab.<br>Legen Sie Ihren eigenen Standpunkt dar und begründen Sie Ihre Meinung.</p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     45
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S2",
+   "narrDur": 26.5,
+   "muster": "Darüber habe ich auch schon nachgedacht, Emre. Auf der einen Seite hätte die Umstellung einige Vorteile. Die meisten von uns schreiben am Laptop ohnehin schneller als mit der Hand, und man kann Sätze leichter umstellen oder löschen. Die Lehrenden müssten keine unleserliche Handschrift mehr entziffern, und die Ergebnisse wären wahrscheinlich schneller da. Außerdem würde die Hochschule viel Papier sparen.\nAuf der anderen Seite sehe ich auch Risiken. Was passiert, wenn mitten in der Prüfung das Netzwerk ausfällt oder ein Computer abstürzt? Dann verliert man vielleicht wertvolle Zeit. Außerdem gibt es Fächer, in denen man Formeln oder Skizzen zeichnen muss, und das ist am Bildschirm ziemlich mühsam. Und nicht alle Studierenden können gleich gut mit der Tastatur umgehen.\nInsgesamt bin ich eher dafür, aber nicht für alle Fächer. In der Mathematik sollte man zum Beispiel weiter auf Papier schreiben dürfen, und die Hochschule muss vorher gründlich testen, ob die Technik zuverlässig funktioniert.",
+   "check": [
+    "Ich habe positive Folgen der Umstellung genannt.",
+    "Ich habe negative Folgen genannt.",
+    "Ich habe meinen eigenen Standpunkt dargelegt und begründet."
+   ]
+  },
+  {
+   "id": "SP3",
+   "typ": "Text zusammenfassen",
+   "thema": "Schutz vor Asteroiden",
+   "situation": "In einem Tutorium an Ihrer Hochschule beschäftigen Sie sich gerade mit dem Thema „Risiken aus dem Weltall“. Sie haben dazu einen interessanten Artikel gelesen und wollen ihn für Ihre Mitstudierenden zusammenfassen.",
+   "aufgabe": "<p><b>Lesen Sie den Text.</b> Der Text ist <b>4 Minuten</b> lang zu sehen.<br><b>Fassen Sie danach die wesentlichen Informationen zusammen.</b></p>",
+   "phasen": [
+    [
+     "lesen",
+     240
+    ],
+    [
+     "sprechen",
+     120
+    ]
+   ],
+   "narr": "N-S3",
+   "narrDur": 22.97,
+   "muster": "In dem Artikel geht es um die Frage, wie man die Erde vor Einschlägen von Asteroiden schützen kann. Zu Beginn wird ein Ereignis aus dem Jahr 2013 beschrieben. Damals explodierte über der russischen Stadt Tscheljabinsk ein ungefähr zwanzig Meter großer Brocken. Tausende Gebäude wurden beschädigt, und etwa 1500 Menschen wurden verletzt, vor allem durch Glassplitter.\nHeute beobachten Raumfahrtbehörden den Himmel sehr genau. Die großen Asteroiden kennt man inzwischen fast alle, aber viele kleinere, die trotzdem großen Schaden anrichten könnten, sind noch nicht entdeckt. Außerdem können sich Prognosen schnell ändern. Bei einem Asteroiden schätzte man Anfang 2025 das Risiko eines Einschlags im Jahr 2032 kurzzeitig auf etwa drei Prozent, später aber gab es Entwarnung.\n2022 hat die NASA getestet, ob man einen Asteroiden ablenken kann. Eine Sonde ist absichtlich auf einen kleinen Asteroiden geprallt, und seine Umlaufzeit hat sich danach um etwa 32 Minuten verkürzt. Das war mehr, als man erwartet hatte.\nAllerdings funktioniert diese Methode vielleicht nicht bei allen Asteroiden, weil manche nur aus losem Geröll bestehen und zerbrechen könnten. Am wichtigsten ist, eine Gefahr möglichst früh zu erkennen. Wenn man viele Jahre Zeit hat, reicht eine kleine Kursänderung. Deshalb fordern Fachleute bessere Teleskope.",
+   "check": [
+    "Ich habe das Thema des Artikels genannt.",
+    "Ich habe die wichtigsten Informationen (Tscheljabinsk, Beobachtung, DART-Test, Grenzen) wiedergegeben.",
+    "Ich habe eigene Worte benutzt und nicht vorgelesen."
+   ],
+   "lesetitel": "Planetare Verteidigung – lassen sich Asteroiden ablenken?",
+   "lesetext": "Am Morgen des 15. Februar 2013 explodierte über der russischen Stadt Tscheljabinsk ein etwa zwanzig Meter großer Gesteinsbrocken in der Atmosphäre. Die Druckwelle beschädigte Tausende Gebäude, und rund 1500 Menschen wurden verletzt, die meisten von ihnen durch zersplitterte Fensterscheiben. Das Ereignis machte schlagartig deutlich, dass Einschläge aus dem All keineswegs nur ein Stoff für Katastrophenfilme sind.\nWeltraumagenturen durchsuchen den Himmel deshalb systematisch nach Objekten, deren Bahn die Erde kreuzen könnte. Während die meisten Asteroiden mit einem Durchmesser von über einem Kilometer inzwischen bekannt sind, ist ein Großteil der kleineren, aber immer noch verheerenden Brocken bislang unentdeckt. Wie schnell sich solche Einschätzungen ändern können, zeigte Anfang 2025 der Asteroid 2024 YR4. Die Wahrscheinlichkeit, dass er im Jahr 2032 die Erde trifft, wurde zeitweise auf rund drei Prozent geschätzt, bis genauere Messungen Entwarnung gaben.\nDoch was ließe sich unternehmen, wenn tatsächlich ein Asteroid auf die Erde zusteuern würde? Eine mögliche Antwort erprobte die amerikanische Raumfahrtbehörde NASA im Jahr 2022, als sie die Sonde DART gezielt auf den kleinen Asteroiden Dimorphos prallen ließ, der einen größeren Himmelskörper umkreist. Der Aufprall verkürzte die Umlaufzeit von Dimorphos um etwa 32 Minuten und veränderte die Bahn damit deutlich stärker, als das Forschungsteam erwartet hatte. Eine europäische Sonde soll die Folgen des Zusammenstoßes nun aus der Nähe untersuchen.\nOb sich dieses Verfahren auf jeden Asteroiden übertragen lässt, ist allerdings umstritten. Manche Himmelskörper bestehen nämlich aus lockerem Geröll und könnten bei einem Aufprall in viele Stücke zerfallen. Entscheidend ist ohnehin die Vorwarnzeit. Wird ein gefährliches Objekt Jahrzehnte im Voraus entdeckt, genügt bereits eine winzige Kursänderung, damit es die Erde verfehlt. Bleiben dagegen nur wenige Monate, gibt es nach heutigem Kenntnisstand kaum wirksame Gegenmaßnahmen. Fachleute fordern deshalb, vor allem in leistungsfähigere Teleskope zu investieren."
+  },
+  {
+   "id": "SP4",
+   "typ": "Informationen abgleichen und Stellung nehmen",
+   "thema": "Lebenszufriedenheit nach Alter",
+   "situation": "In Ihrem Seminar zur Sozialpsychologie sprechen Sie über die Lebenszufriedenheit in Deutschland. Ihre Dozentin, Frau Prof. Albers, hat eine Grafik mitgebracht und bittet die Seminarteilnehmenden um eine Stellungnahme.",
+   "aufgabe": "<p><b>Hören Sie, was ein Seminarteilnehmer zum Thema sagt.<br>Nehmen Sie Stellung zu der gehörten Aussage.<br>Beziehen Sie sich dabei auch auf die vorliegende Grafik.</b></p>",
+   "phasen": [
+    [
+     "bild",
+     30
+    ],
+    [
+     "hoeren",
+     0
+    ],
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S4",
+   "narrDur": 25.8,
+   "muster": "Ich stimme meinem Kommilitonen nur teilweise zu. Die Grafik zeigt nämlich, dass die Zufriedenheit mit dem Alter nicht einfach immer weiter sinkt. Am zufriedensten sind zwar die Achtzehn- bis Neunundzwanzigjährigen mit einem Wert von 7,4. Danach nimmt die Zufriedenheit aber nur bis zur Lebensmitte ab. Den niedrigsten Wert haben die Fünfzig- bis Neunundfünfzigjährigen mit 6,7. Ab sechzig steigt die Kurve wieder, und die Siebzig- bis Neunundsiebzigjährigen sind mit 7,2 sogar zufriedener als alle Gruppen zwischen dreißig und sechzig. Erst bei den über Achtzigjährigen sinkt der Wert wieder leicht auf 6,9.\nSeine Schlussfolgerung halte ich deshalb für falsch. Gerade Menschen in der Mitte des Lebens stehen oft unter großem Druck, weil sie Beruf, Kinder und manchmal auch die Pflege der Eltern unter einen Hut bringen müssen. Sie brauchen genauso Unterstützung, zum Beispiel durch flexiblere Arbeitszeiten. Angebote gegen Einsamkeit im hohen Alter finde ich trotzdem sinnvoll.",
+   "check": [
+    "Ich habe die Aussage des Seminarteilnehmers aufgegriffen.",
+    "Ich habe die Grafik mit konkreten Zahlen beschrieben und die Altersgruppen verglichen.",
+    "Ich habe Stellung genommen und meine Meinung begründet."
+   ],
+   "beitrag_audio": "S4-B",
+   "beitrag_dur": 21.25,
+   "beitrag": "Für mich ist die Sache ziemlich klar. Je älter die Menschen werden, desto unzufriedener werden sie. Man verliert Freunde, die Gesundheit lässt nach, und irgendwann fühlt man sich nur noch einsam. Deshalb sollte der Staat sein Geld vor allem in Angebote für Rentnerinnen und Rentner stecken. Die Menschen in der Mitte des Lebens kommen dagegen gut allein zurecht.",
+   "beitrag_sprecher": "Seminarteilnehmer",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Wie zufrieden sind die Menschen mit ihrem Leben?</b><span>Durchschnittliche Lebenszufriedenheit in Deutschland nach Alter (0 = ganz unzufrieden, 10 = ganz zufrieden)</span></figcaption><svg viewBox=\"0 0 560 300\" class=\"chart\" role=\"img\" aria-label=\"Wie zufrieden sind die Menschen mit ihrem Leben?\"><line x1=\"52\" x2=\"544\" y1=\"256.0\" y2=\"256.0\" class=\"gl\"/><text x=\"44\" y=\"260.0\" class=\"ax\" text-anchor=\"end\">0</text><line x1=\"52\" x2=\"544\" y1=\"198.0\" y2=\"198.0\" class=\"gl\"/><text x=\"44\" y=\"202.0\" class=\"ax\" text-anchor=\"end\">2</text><line x1=\"52\" x2=\"544\" y1=\"140.0\" y2=\"140.0\" class=\"gl\"/><text x=\"44\" y=\"144.0\" class=\"ax\" text-anchor=\"end\">4</text><line x1=\"52\" x2=\"544\" y1=\"82.0\" y2=\"82.0\" class=\"gl\"/><text x=\"44\" y=\"86.0\" class=\"ax\" text-anchor=\"end\">6</text><line x1=\"52\" x2=\"544\" y1=\"24.0\" y2=\"24.0\" class=\"gl\"/><text x=\"44\" y=\"28.0\" class=\"ax\" text-anchor=\"end\">8</text><rect x=\"67.5\" y=\"41.4\" width=\"39.4\" height=\"214.6\" class=\"br\"/><text x=\"87.1\" y=\"34.4\" class=\"vl\" text-anchor=\"middle\">7,4</text><text x=\"87.1\" y=\"276\" class=\"ax\" text-anchor=\"middle\">18–29</text><rect x=\"137.7\" y=\"50.1\" width=\"39.4\" height=\"205.9\" class=\"br\"/><text x=\"157.4\" y=\"43.1\" class=\"vl\" text-anchor=\"middle\">7,1</text><text x=\"157.4\" y=\"276\" class=\"ax\" text-anchor=\"middle\">30–39</text><rect x=\"208.0\" y=\"58.8\" width=\"39.4\" height=\"197.2\" class=\"br\"/><text x=\"227.7\" y=\"51.8\" class=\"vl\" text-anchor=\"middle\">6,8</text><text x=\"227.7\" y=\"276\" class=\"ax\" text-anchor=\"middle\">40–49</text><rect x=\"278.3\" y=\"61.7\" width=\"39.4\" height=\"194.3\" class=\"br\"/><text x=\"298.0\" y=\"54.7\" class=\"vl\" text-anchor=\"middle\">6,7</text><text x=\"298.0\" y=\"276\" class=\"ax\" text-anchor=\"middle\">50–59</text><rect x=\"348.6\" y=\"53.0\" width=\"39.4\" height=\"203.0\" class=\"br\"/><text x=\"368.3\" y=\"46.0\" class=\"vl\" text-anchor=\"middle\">7,0</text><text x=\"368.3\" y=\"276\" class=\"ax\" text-anchor=\"middle\">60–69</text><rect x=\"418.9\" y=\"47.2\" width=\"39.4\" height=\"208.8\" class=\"br\"/><text x=\"438.6\" y=\"40.2\" class=\"vl\" text-anchor=\"middle\">7,2</text><text x=\"438.6\" y=\"276\" class=\"ax\" text-anchor=\"middle\">70–79</text><rect x=\"489.2\" y=\"55.9\" width=\"39.4\" height=\"200.1\" class=\"br\"/><text x=\"508.9\" y=\"48.9\" class=\"vl\" text-anchor=\"middle\">6,9</text><text x=\"508.9\" y=\"276\" class=\"ax\" text-anchor=\"middle\">80+</text></svg><div class=\"quelle\">Quelle: Modellwerte für Übungszwecke</div></figure>"
+  },
+  {
+   "id": "SP5",
+   "typ": "Thema präsentieren",
+   "thema": "Das BAföG",
+   "situation": "Sie haben für Ihren studienvorbereitenden Deutschkurs eine Kurzpräsentation zum Thema „Das BAföG – staatliche Ausbildungsförderung in Deutschland“ vorbereitet. Ihr Kursleiter, Herr Neumann, bittet Sie, Ihre Präsentation vorzutragen.",
+   "aufgabe": "<p><b>Erläutern Sie zunächst den Aufbau Ihrer Präsentation.<br>Gehen Sie dann auf die einzelnen Punkte näher ein und heben Sie wichtige Einzelheiten hervor.</b></p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     120
+    ],
+    [
+     "sprechen",
+     150
+    ]
+   ],
+   "narr": "N-S5",
+   "narrDur": 26.42,
+   "muster": "In meiner Präsentation geht es um das BAföG, also um die staatliche Ausbildungsförderung in Deutschland. Zuerst erkläre ich, wer BAföG bekommen kann. Danach zeige ich, wie die Förderung aufgebaut ist, und zum Schluss spreche ich über Kritik und Reformvorschläge.\nZunächst zur Frage, wer gefördert wird. Das BAföG gibt es seit 1971. Es soll Menschen ein Studium ermöglichen, deren Eltern es nicht oder nicht vollständig finanzieren können. Wie viel man bekommt, hängt deshalb vor allem vom Einkommen der Eltern ab und außerdem davon, ob man noch bei ihnen wohnt. Auch manche ausländischen Studierenden können BAföG erhalten, zum Beispiel wenn sie schon länger in Deutschland leben.\nDamit komme ich zum zweiten Punkt. Wer an einer Hochschule studiert, bekommt die Hälfte des Geldes als Zuschuss, den man nicht zurückzahlen muss. Die andere Hälfte ist ein zinsloses Darlehen. Die Rückzahlung beginnt erst einige Jahre nach dem Studium, und sie ist auf etwa zehntausend Euro begrenzt.\nZum Schluss möchte ich auf die Kritik eingehen. Viele bemängeln, dass der Antrag sehr kompliziert ist, sodass manche Studierende ihn gar nicht erst stellen. Außerdem reicht der Betrag in Städten mit hohen Mieten oft nicht aus. Deshalb wird vorgeschlagen, das Verfahren zu digitalisieren und die Sätze regelmäßig an die Lebenshaltungskosten anzupassen.\nZusammenfassend kann man sagen, dass das BAföG für viele Studierende sehr wichtig ist, aber einfacher werden müsste. Vielen Dank für Ihre Aufmerksamkeit.",
+   "check": [
+    "Ich habe zuerst den Aufbau der Präsentation erläutert.",
+    "Ich bin auf alle drei Punkte der Folie eingegangen.",
+    "Ich habe wichtige Einzelheiten hervorgehoben und einen Schluss formuliert."
+   ],
+   "folie": {
+    "titel": "Das BAföG – staatliche Ausbildungsförderung",
+    "punkte": [
+     "Wer kann BAföG bekommen?",
+     "Zuschuss und Darlehen",
+     "Kritik und Reformvorschläge"
+    ]
+   }
+  },
+  {
+   "id": "SP6",
+   "typ": "Argumente wiedergeben und Stellung nehmen",
+   "thema": "Eine Tierwohlabgabe auf Fleisch?",
+   "situation": "In Ihrem Seminar zur Agrarökonomie diskutieren Sie heute über den Vorschlag, eine Abgabe auf Fleisch, Milch und Eier einzuführen, um die Haltung von Nutztieren zu verbessern. Eine Kommilitonin äußert sich zu diesem Thema. Ihre Dozentin, Frau Dr. Lorenz, bittet Sie, zu der Äußerung Stellung zu nehmen.",
+   "aufgabe": "<p><b>Geben Sie die Argumente Ihrer Kommilitonin wieder und nehmen Sie Stellung zu ihren Argumenten.<br>Begründen Sie Ihren eigenen Standpunkt zum Thema.</b></p>",
+   "phasen": [
+    [
+     "hoeren",
+     0
+    ],
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     120
+    ]
+   ],
+   "narr": "N-S6",
+   "narrDur": 30.67,
+   "muster": "Meine Kommilitonin spricht sich für eine Tierwohlabgabe aus und nennt drei Argumente. Erstens könnten die Landwirte mit dem Geld ihre Ställe umbauen, sodass die Tiere besser gehalten würden. Zweitens würde weniger Fleisch gegessen, was der Gesundheit und dem Klima nütze. Drittens sei es gerecht, wenn die Käuferinnen und Käufer tierischer Produkte die besseren Haltungsbedingungen bezahlten. Die höheren Preise hält sie für zumutbar.\nDem ersten Argument stimme ich zu. Viele Betriebe würden ihre Ställe gern modernisieren, haben dafür aber kein Geld, und eine solche Abgabe könnte ihnen Planungssicherheit geben. Allerdings muss garantiert sein, dass das Geld wirklich bei den Bauern ankommt. Beim zweiten Punkt bin ich skeptisch, denn ob die Menschen wegen ein paar Cent weniger Fleisch kaufen, ist fraglich. Und dass sich das jeder leisten kann, stimmt nicht ganz. Für Familien mit wenig Geld summieren sich auch kleine Preiserhöhungen.\nInsgesamt bin ich trotzdem für die Abgabe, wenn Haushalte mit geringem Einkommen an anderer Stelle entlastet werden und klar geregelt ist, wofür das Geld verwendet wird.",
+   "check": [
+    "Ich habe die Argumente der Kommilitonin wiedergegeben.",
+    "Ich habe zu ihren Argumenten Stellung genommen.",
+    "Ich habe meinen eigenen Standpunkt begründet."
+   ],
+   "beitrag_audio": "S6-B",
+   "beitrag_dur": 33.85,
+   "beitrag": "Ich bin ganz klar für eine solche Tierwohlabgabe. Erstens könnten die Landwirte mit dem Geld ihre Ställe umbauen, sodass die Tiere mehr Platz und mehr Auslauf bekommen. Viele Betriebe würden das gern tun, können es sich aber nicht leisten. Zweitens würden die Menschen weniger Fleisch essen, wenn es teurer wird, und das wäre gut für die Gesundheit und für das Klima. Und drittens finde ich es nur gerecht, dass diejenigen, die tierische Produkte kaufen, auch für bessere Haltungsbedingungen bezahlen. Ein paar Cent mehr für ein Kilo Fleisch kann sich doch wirklich jeder leisten.",
+   "beitrag_sprecher": "Kommilitonin"
+  },
+  {
+   "id": "SP7",
+   "typ": "Maßnahmen kritisieren",
+   "thema": "Gebühren im Hochschulsport",
+   "situation": "Sie haben am Schwarzen Brett Ihrer Hochschule gelesen, dass für die Kurse des Hochschulsports künftig eine Gebühr verlangt werden soll. Sie vertreten eine Gruppe von Studierenden, die regelmäßig an Sportkursen teilnimmt, und möchten bei einer Sitzung des Studierendenparlaments dazu Stellung nehmen.",
+   "aufgabe": "<p><b>Äußern Sie die Kritik der Studierendengruppe an der geplanten Maßnahme.<br>Begründen Sie diese Position.<br>Sagen Sie, wie die Hochschule das Problem anders lösen könnte.</b></p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S7",
+   "narrDur": 29.69,
+   "muster": "Vielen Dank, dass ich für unsere Gruppe sprechen darf. Wir halten die geplante Gebühr für den falschen Weg. Für viele Studierende sind sechzig Euro pro Semester eine Menge Geld, vor allem wenn sie ohnehin hohe Mieten zahlen und nebenbei arbeiten müssen. Gerade diese Studierenden würden dann auf den Sport verzichten, obwohl er für die Gesundheit und als Ausgleich zum Lernen sehr wichtig ist. Außerdem lernt man im Hochschulsport Leute aus anderen Fächern kennen, was besonders für Erstsemester und internationale Studierende wertvoll ist.\nWir verstehen, dass zusätzliche Trainerinnen und Trainer Geld kosten. Es gäbe aber andere Lösungen. Man könnte zum Beispiel nur für besonders teure Kurse wie Tauchen oder Segeln eine Gebühr verlangen und die übrigen Kurse kostenlos lassen. Möglich wäre auch, den Semesterbeitrag, den alle zahlen, leicht zu erhöhen oder eine Ermäßigung für Studierende mit wenig Geld einzuführen. Wir würden uns freuen, wenn die Hochschule solche Vorschläge mit uns gemeinsam prüft.",
+   "check": [
+    "Ich habe die Kritik der Studierendengruppe klar geäußert.",
+    "Ich habe die Kritik begründet.",
+    "Ich habe einen Alternativvorschlag gemacht."
+   ],
+   "aushang": {
+    "titel": "Neue Gebühren im Hochschulsport",
+    "text": "Ab dem kommenden Sommersemester wird für die Teilnahme an den Kursen des Hochschulsports eine Pauschale von 60 Euro pro Semester erhoben. Bisher waren fast alle Kurse kostenlos. Mit den Einnahmen sollen zusätzliche Trainerinnen und Trainer bezahlt werden."
+   }
+  }
+ ]
+}

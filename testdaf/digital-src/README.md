@@ -38,7 +38,7 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest II di
 
 ## 새 Modelltest 추가
 
-1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 올라 있는 것은 Modelltest I·II입니다.
+1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 올라 있는 것은 Modelltest I·II·III입니다.
    `template.html`에는 회차별 이름이 없습니다. 듣기 2의 인물 칸은 `felder`, 듣기 4 영상의 세 사람은 `transkript`에 처음 나오는 순서(첫 화자 = 사회자, 가운데), 듣기 5의 강연자는 `transkript`의 첫 화자, 화면 아래 자막은 `video_rollen`에서 가져옵니다. 근거가 두 사람의 말을 묶은 것이면 `Name: „…“ – Name: „…“` 형식으로 쓰면 그대로 보여 줍니다.
 2. `build-digital.py`, `build-index.py`를 실행합니다.
 3. 목차(`../../index.html`) SODA Modelltest 묶음의 TestDaF 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
