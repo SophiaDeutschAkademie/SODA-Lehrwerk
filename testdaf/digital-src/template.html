@@ -1472,11 +1472,13 @@ async function startRec(id, dot, bar, lab){
 function norm(s){ return String(s || '').toLowerCase().replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü').replace(/[^a-zäöüß0-9 ]/g, ' ').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim(); }
 function lev(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const d = [...Array(n + 1).keys()];
   for (let i = 1; i <= m; i++){ let p = d[0]; d[0] = i; for (let j = 1; j <= n; j++){ const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[n]; }
+function zahlen(s){ return (s.match(/\d+/g) || []).join(' '); }
 function fuzzyHit(input, accepted){
   const u = norm(input); if (!u) return false;
   for (const a of accepted){
     const v = norm(a); if (!v) continue;
     if (u === v) return true;
+    if (zahlen(v) && zahlen(u) !== zahlen(v)) continue;   // Zahlen (Uhrzeit, Raum, Datum) müssen genau stimmen: 18 Uhr ist nicht 19 Uhr
     const tol = v.length >= 9 ? 2 : (v.length >= 5 ? 1 : 0);
     if (lev(u, v) <= tol) return true;
     const uw = u.split(' '), vw = v.split(' ');
