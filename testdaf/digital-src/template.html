@@ -1555,6 +1555,7 @@ function finishModule(){
   const res = {v:1, mod, mt:MT, finished:nowStr(), used:Math.round(S.used || 0), name:portalName() || S.name || lsGet('name') || '', mode:S.mode, ans:S.ans, ovr:S.ovr || {}, notes:S.notes || {}};
   if (mod === 'sprechen') res.rec = TASKS('sprechen').map(t => ({id:t.id, dur:REC[t.id] ? Math.round(REC[t.id].dur) : 0}));
   res.score = scoreOf(res);
+  res.text = resultText(res);   // Ergebnistext für 「결과 제출하기」 auf der Modelltest-Seite (index.html)
   lsSet(resultKey(mod), res); lsDel(stateKey(mod));
   S = null;
   if (GS){ GS.fi++; lsSet(GKEY, GS); autoSubmit(res); nextStep(); }
@@ -1707,6 +1708,7 @@ function bindSubmit(res){
 function showResult(res, keep, fromGesamt){
   stopAll();
   const mod = res.mod;
+  if (!res.text){ res.text = resultText(res); lsSet(resultKey(mod), res); }   // ältere Ergebnisse: Text für die Modelltest-Seite nachtragen
   let x = '<div class="page">' + topHTML(mod, false).replace(/<div class="timer"[\s\S]*?<\/div><\/div>/, '') + '<main class="pgm"><section class="sheet" style="max-width:900px">' +
     '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Prüfungsteil ' + MODS[mod].name + ' · Ergebnis</p>' +
     '<h1>' + (mod === 'schreiben' ? 'Ihre Texte' : mod === 'sprechen' ? 'Ihre Aufnahmen' : 'Ergebnis') + (res.name ? ' · ' + esc(res.name) : '') + '</h1>' +
@@ -1753,7 +1755,7 @@ function showResult(res, keep, fromGesamt){
     const k = b.parentNode.getAttribute('data-k'), v = b.getAttribute('data-v') === '1';
     res.ovr = res.ovr || {};
     if (res.ovr[k] === v) delete res.ovr[k]; else res.ovr[k] = v;
-    res.score = scoreOf(res); lsSet(resultKey(mod), res);
+    res.score = scoreOf(res); res.text = resultText(res); lsSet(resultKey(mod), res);
     const y = window.pageYOffset; showResult(res, true, fromGesamt); window.scrollTo(0, y);
   }));
   if ($('#tog')) $('#tog').addEventListener('click', showGesamtEnd);

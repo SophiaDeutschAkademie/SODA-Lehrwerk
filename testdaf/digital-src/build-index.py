@@ -24,6 +24,16 @@ ARROW_R = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><
            'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
+def const(name):
+    """SUBMIT_URL · PORTAL_V aus build-digital.py (eine Stelle für beide Seiten)"""
+    src = open(os.path.join(HERE, "build-digital.py"), encoding="utf-8").read()
+    return re.search(r"^%s = '([^']*)'" % name, src, re.M).group(1)
+
+
+SUBMIT_URL = const("SUBMIT_URL")
+PORTAL_V = const("PORTAL_V")
+
+
 def e(s):
     return html.escape(str(s), quote=True)
 
@@ -79,7 +89,7 @@ def digital_page(n, d):
     rows = [("Lesen", f"7 Aufgaben · {items_lesen(d)} Items", f"{mins(le)} Minuten · feste Zeit pro Aufgabe · Markieren", "lesen"),
             ("Hören", f"7 Aufgaben · {items_hoeren(d)} Items", f"ca. {mins(ho)} Minuten · automatische Wiedergabe · jeder Text nur einmal · zwei Videoaufgaben · Kopfhörer empfohlen", "hoeren"),
             ("Schreiben", "2 Aufgaben", f"{mins(sc)} Minuten · Forumsbeitrag · Text und Grafik zusammenfassen · Wörterzähler", "schreiben"),
-            ("Sprechen", "7 Aufgaben · Aufnahme am Computer", f"ca. {mins(sp)} Minuten · Mikrofon und Kopfhörer · Musterlösungen zum Vergleich", "sprechen")]
+            ("Sprechen", "7 Aufgaben", f"ca. {mins(sp)} Minuten · Aufnahme am Computer · Mikrofon und Kopfhörer · Musterlösungen zum Vergleich", "sprechen")]
     for tag, title, desc, m in rows:
         out.append(it(tag, title, desc, f'<a class="go" href="digital.html#{n}-{m}">시작</a>', m))
     out.append('</div>')
@@ -92,9 +102,129 @@ def digital_page(n, d):
     out.append(it("Lösungen", "Lösungsschlüssel und Transkripte", "Belege zu jeder Aufgabe · Transkripte mit Audio · Musterlösungen Schreiben und Sprechen",
                   f'<a class="p" href="digital.html#{n}-loesungen">보기</a>'))
     out.append('<p class="note">시험을 본 뒤에 여십시오. 결과 화면에도 문항별 정답과 근거가 나옵니다.</p>')
-    out.append('</div></div>')
+    out.append('</div>')
+    out.append(f'<div class="psub" id="sub{n}" data-mt="{n}">'
+               '<h3>결과 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>'
+               '<p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>'
+               f'<p>이 브라우저에 저장된 Modelltest {r}의 결과(Lesen·Hören 점수와 답안, Schreiben 글, Sprechen 진행 기록)를 한 통의 메일로 선생님께 보냅니다. '
+               '영역을 마칠 때 로그인하지 않아 자동 제출이 되지 않았다면 여기서 보내십시오. 말하기 녹음 파일은 보내지 않습니다.</p>'
+               '<p class="psp">제출할 결과: 확인 중</p>'
+               '<p class="pl-line pl-need" data-portal-line="f">학습 포탈에 로그인해야 제출할 수 있습니다.</p>'
+               '<div class="pacts"><button class="start pbtn" type="button" disabled>선생님께 제출하기</button><span class="pst" role="status"></span></div>'
+               '</div>')
+    out.append('</div>')
     out.append(f'<div class="foot"><a href="#digital">← Modelltest digital</a><span>Digitaler TestDaF · Modelltest {r}</span></div></section>')
     return "\n".join(out)
+
+
+JS = r"""(function(){
+  var root=document.documentElement, P='__PREFIX__', URL_SUB='__URL__', META=__META__, ROM=__ROM__;
+  var PARTS=[['lesen','Lesen'],['hoeren','Hören'],['schreiben','Schreiben'],['sprechen','Sprechen']];
+  function get(k){try{var v=localStorage.getItem(P+k);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));}catch(e){}}
+  function p2(n){return (n<10?'0':'')+n;}
+  function nowStr(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());}
+  function fmt(s){s=Math.max(0,Math.ceil(s||0));return p2(Math.floor(s/60))+':'+p2(s%60);}
+  function words(t){var m=String(t||'').match(/[A-Za-zÀ-ÖØ-öø-ÿĀ-žẞ0-9]+(?:['’\-][A-Za-zÀ-ÖØ-öø-ÿĀ-žẞ0-9]+)*/g);return m?m.length:0;}
+  function user(){return window.SODAPortal?window.SODAPortal.user():null;}
+  /* Stand je Prüfungsteil unter den Zeilen von „Am Computer“ */
+  function status(n){
+    var els=document.querySelectorAll('#d'+n+' .stt');
+    for(var i=0;i<els.length;i++){
+      var m=els[i].getAttribute('data-m'),k='mt'+n+'.'+m,st=get(k+'.state'),rs=get(k+'.result'),t='';
+      if(st)t='진행 중 · Aufgabe '+(st.ti+1)+'부터 이어서 풀기 가능';
+      else if(rs&&rs.score)t='최근 결과 '+rs.score.pts+'/'+rs.score.max+'점 ('+rs.finished+')';
+      else if(rs)t='최근 제출 '+rs.finished;
+      els[i].textContent=t;
+    }
+  }
+  /* ---------- 결과 제출하기: 이 Modelltest의 저장된 결과를 한 통의 메일로 (학습 포탈 로그인 필요) ---------- */
+  function parts(n){
+    return PARTS.map(function(p){var k='mt'+n+'.'+p[0];return {m:p[0],name:p[1],res:get(k+'.result'),st:get(k+'.state')};});
+  }
+  function label(x){
+    var r=x.res;
+    if(r.score)return x.name+' '+r.score.pts+'/'+r.score.max+'점';
+    if(x.m==='schreiben'){var c=0,a=r.ans||{};for(var id in a)if(a[id]&&words(a[id].text))c++;return x.name+' 글 '+c+'편';}
+    var q=(r.rec||[]).filter(function(y){return y.dur>0;}).length;return x.name+' 녹음 '+q+'과제';
+  }
+  /* Ergebnis ohne gespeicherten Text (vor 2026-12-02 abgegeben): Kurzfassung aus den gespeicherten Daten */
+  function shortText(n,x){
+    var r=x.res,L=['TestDaF digital · Modelltest '+ROM[n]+' · '+x.name+' ('+(r.mode==='uebung'?'Übungsmodus':'Prüfungsmodus')+')','Name: '+(r.name||'-'),'Datum: '+r.finished,'Bearbeitungszeit: '+fmt(r.used)];
+    if(r.score){
+      L.push('Ergebnis: '+r.score.pts+' von '+r.score.max+' Punkten ('+Math.round(r.score.pts/r.score.max*100)+' %)');
+      if(r.score.per)L.push('Aufgaben: '+r.score.per.map(function(y,i){return (i+1)+' '+y.pts+'/'+y.max;}).join(' · '));
+      L.push('(Kurzfassung: Die Antworten im Einzelnen stehen im Ergebnis des Prüfungsteils.)');
+    }else if(x.m==='schreiben'){
+      (META[n].schreiben||[]).forEach(function(t,i){var tx=((r.ans||{})[t[0]]||{}).text||'';L.push('','— Aufgabe '+(i+1)+' ('+t[1]+') · '+words(tx)+' Wörter —',tx.trim()||'(kein Text)');});
+    }else{
+      L.push('','Aufnahmen:');
+      (META[n].sprechen||[]).forEach(function(t,i){var y=(r.rec||[]).filter(function(z){return z.id===t[0];})[0];L.push('  Aufgabe '+(i+1)+' ('+t[1]+'): '+(y&&y.dur?y.dur+' Sekunden aufgenommen':'keine Aufnahme'));});
+      L.push('','Hinweis: Die Aufnahmen werden nicht mitgeschickt.');
+    }
+    return L.join('\n');
+  }
+  function render(n){
+    var box=document.getElementById('sub'+n);if(!box)return;
+    var list=parts(n),have=list.filter(function(x){return x.res;}),open=list.filter(function(x){return !x.res&&x.st;});
+    var psp=box.querySelector('.psp'),btn=box.querySelector('.pbtn'),pst=box.querySelector('.pst');
+    psp.textContent=have.length?'제출할 결과: '+have.map(label).join(' · '):'제출할 결과가 아직 없습니다. 영역을 하나 이상 마치면 제출할 수 있습니다.';
+    if(open.length)psp.textContent+=' (진행 중: '+open.map(function(x){return x.name;}).join(', ')+' — 마친 뒤에 보낼 수 있습니다)';
+    var ln=box.querySelector('[data-portal-line]');
+    if(ln&&window.SODAPortal){var t=document.createElement('div');t.innerHTML=window.SODAPortal.lineHtml(true);ln.parentNode.replaceChild(t.firstChild,ln);}
+    if(have.length){btn.setAttribute('data-portal-gate','');btn.disabled=!user();}
+    else{btn.removeAttribute('data-portal-gate');btn.disabled=true;}
+    if(!box.getAttribute('data-busy')){
+      var last=get('mt'+n+'.alle.sent');
+      pst.className='pst'+(last?' ok':'');pst.textContent=last?'마지막 제출 '+last.at:'';
+    }
+  }
+  function send(n){
+    var box=document.getElementById('sub'+n),btn=box.querySelector('.pbtn'),pst=box.querySelector('.pst');
+    function show(c,m){pst.className='pst'+(c?' '+c:'');pst.textContent=m;}
+    var u=user();
+    if(!u){show('no','학습 포탈에 로그인해야 제출할 수 있습니다.');return;}
+    var list=parts(n),have=list.filter(function(x){return x.res;});
+    if(!have.length){show('no','제출할 결과가 없습니다.');return;}
+    if(!URL_SUB){show('no','제출 주소가 아직 설정되지 않았습니다. 선생님께 문의하십시오.');return;}
+    var nm=u.id,at=nowStr(),used=0;
+    var head=['TestDaF digital · Modelltest '+ROM[n]+' · Ergebnisse','Name: '+nm,'Gesendet: '+at,
+      'Enthalten: '+have.map(function(x){return x.name+(x.res.score?' ('+x.res.score.pts+'/'+x.res.score.max+' Punkte)':'')+' · abgegeben '+x.res.finished;}).join(' | ')];
+    var miss=list.filter(function(x){return !x.res;});
+    if(miss.length)head.push('Nicht enthalten: '+miss.map(function(x){return x.name+(x.st?' (in Bearbeitung)':' (nicht bearbeitet)');}).join(', '));
+    var blocks=have.map(function(x){used+=x.res.used||0;var tx=x.res.text||shortText(n,x);return '==== '+x.name+' ====\n'+tx.replace(/^Name: .*$/m,'Name: '+nm);});
+    var payload={v:1,kind:'modelltest',exam:'TestDaF',mt:String(n),module:'Ergebnisse',name:nm,finished:at,used:fmt(used),byTime:false,
+      body:head.join('\n')+'\n\n'+blocks.join('\n\n'),speaking:null,page:location.href.split('#')[0]};
+    var done=false,timer=setTimeout(function(){fail('응답이 없습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.');},60000);
+    function end(){done=true;clearTimeout(timer);box.removeAttribute('data-busy');btn.disabled=!user();}
+    function fail(m){if(done)return;end();show('no',m);}
+    box.setAttribute('data-busy','1');btn.disabled=true;show('','제출하고 있습니다…');
+    fetch(URL_SUB,{method:'POST',body:JSON.stringify(payload)}).then(function(r){return r.json();}).then(function(j){
+      if(done)return;
+      if(!j||!j.ok){fail((j&&j.message)||'제출하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.');return;}
+      end();
+      have.forEach(function(x){set('mt'+n+'.'+x.m+'.result.sent',{finished:x.res.finished,at:at});});
+      set('mt'+n+'.alle.sent',{at:at,parts:have.map(function(x){return x.m;})});
+      show('ok',at+' 제출했습니다. ('+have.map(function(x){return x.name;}).join(' · ')+')');
+    },function(){fail('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.');});
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.psub .pbtn');
+    if(b&&!b.disabled)send(b.closest('.psub').getAttribute('data-mt'));
+  });
+  function cur(){var h=location.hash.replace('#','');return /^d(__NUMRE__)$/.test(h)?h.slice(1):'';}
+  function refreshCur(){var n=cur();if(n){status(n);render(n);}}
+  function route(){var h=location.hash.replace('#','');var p='cover';if(h==='digital')p=h;else if(/^d(__NUMRE__)$/.test(h))p=h;root.setAttribute('data-page',p);window.scrollTo(0,0);refreshCur();}
+  window.addEventListener('hashchange',route);
+  /* Ergebnisse aus einem anderen Tab, Rückkehr zur Seite, An-/Abmeldung im Lernportal */
+  window.addEventListener('storage',refreshCur);
+  window.addEventListener('pageshow',refreshCur);
+  window.addEventListener('focus',refreshCur);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshCur();});
+  if(window.SODAPortal&&window.SODAPortal.onChange)window.SODAPortal.onChange(refreshCur);
+  route();
+})();
+"""
 
 
 def main():
@@ -118,6 +248,7 @@ def main():
            "document.documentElement.setAttribute('data-page',p);})();</script>\n"
            '<title>디지털 TestDaF 모의고사 · SODA Lehrwerk</title>\n'
            '<link rel="stylesheet" href="../assets/pretendard.css">\n'
+           f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>\n'
            f'<style>\n{css}</style>\n</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'
     toc = []
@@ -153,28 +284,11 @@ def main():
 
 '''
     pages = "\n".join(digital_page(n, tests[n]) for n in nums) + "\n"
-    script = f'''<script>
-(function(){{
-  var root=document.documentElement;
-  function get(k){{try{{var v=localStorage.getItem('{PREFIX}'+k);return v?JSON.parse(v):null;}}catch(e){{return null;}}}}
-  function status(n){{
-    var els=document.querySelectorAll('#d'+n+' .stt');
-    for(var i=0;i<els.length;i++){{
-      var m=els[i].getAttribute('data-m'),k='mt'+n+'.'+m,st=get(k+'.state'),rs=get(k+'.result'),t='';
-      if(st)t='진행 중 · Aufgabe '+(st.ti+1)+'부터 이어서 풀기 가능';
-      else if(rs&&rs.score)t='최근 결과 '+rs.score.pts+'/'+rs.score.max+'점 ('+rs.finished+')';
-      else if(rs)t='최근 제출 '+rs.finished;
-      els[i].textContent=t;
-    }}
-  }}
-  function route(){{var h=location.hash.replace('#','');var p='cover';if(h==='digital')p=h;else if(/^d({numre})$/.test(h))p=h;root.setAttribute('data-page',p);window.scrollTo(0,0);if(p.charAt(0)==='d'&&p!=='digital')status(p.slice(1));}}
-  window.addEventListener('hashchange',route);
-  route();
-}})();
-</script>
-</body>
-</html>
-'''
+    meta = {str(n): {"schreiben": [[t["id"], "Forumsbeitrag" if t["typ"] == "forum" else "Text und Grafik"] for t in tests[n]["schreiben"]],
+                     "sprechen": [[t["id"], t["typ"]] for t in tests[n]["sprechen"]]} for n in nums}
+    script = ("<script>\n" + JS.replace("__PREFIX__", PREFIX).replace("__URL__", SUBMIT_URL)
+              .replace("__META__", json.dumps(meta, ensure_ascii=False)).replace("__ROM__", json.dumps(ROM))
+              .replace("__NUMRE__", numre) + "</script>\n</body>\n</html>\n")
     doc = (pre + body + pages + script).replace("__LOGO__", logo)
     out = os.path.join(APP, "index.html")
     open(out, "w", encoding="utf-8").write(doc)
