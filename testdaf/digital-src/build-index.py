@@ -85,7 +85,7 @@ def digital_page(n, d):
     out.append('</div>')
     out.append('<div class="mod"><h3 lang="de">Gesamtprüfung<small>wie im Testzentrum</small></h3>')
     out.append(it("Gesamt", "Alle vier Prüfungsteile nacheinander",
-                  f"Lesen · Hören · 30 Minuten Pause · Schreiben · Sprechen · zusammen ca. {tot // 3600} Std. {round((tot % 3600) / 60)} Min.",
+                  f"Lesen · Hören · 30 Minuten Pause · Schreiben · Sprechen · zusammen ca. {int(tot // 3600)} Std. {round((tot % 3600) / 60)} Min.",
                   f'<a class="go" href="digital.html#{n}-gesamt">시작</a>', ''))
     out.append('</div>')
     out.append('<div class="mod"><h3 lang="de">Lösungen und Materialien</h3>')
