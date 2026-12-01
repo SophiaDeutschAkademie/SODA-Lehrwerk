@@ -1193,11 +1193,18 @@ function videoStage(t){
   const person = (x, y, s, id, label) => '<g class="act-s" data-sp="' + id + '" opacity=".45"><circle cx="' + x + '" cy="' + (y - 58 * s) + '" r="' + (26 * s) + '" fill="#9fb9cc"/><path d="M' + (x - 48 * s) + ' ' + (y + 30 * s) + ' q0 -62 ' + (48 * s) + ' -62 q' + (48 * s) + ' 0 ' + (48 * s) + ' 62z" fill="#9fb9cc"/><text x="' + x + '" y="' + (y + 62 * s) + '" fill="#d7e6f1" font-size="' + (15 * s) + '" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + label + '</text></g>';
   if (t.typ === 'matrix'){
     svg += '<rect x="60" y="300" width="680" height="26" rx="4" fill="#32526b"/><rect x="60" y="326" width="680" height="10" fill="#203a4f"/>';
-    svg += person(170, 292, 1, 'Barthel', 'Dr. Barthel') + person(400, 292, 1, 'Moderatorin', 'Moderatorin') + person(630, 292, 1, 'Wieland', 'K. Wieland');
+    const who = []; t.transkript.forEach(x => { if (!who.some(w => w.sp === x.sp)) who.push({sp:x.sp, name:x.name}); });
+    const mod = who[0] || {sp:'', name:''}, g1 = who[1] || {sp:'', name:''}, g2 = who[2] || {sp:'', name:''};
+    svg += person(170, 292, 1, esc(g1.sp), esc(g1.name)) + person(400, 292, 1, esc(mod.sp), esc(mod.name)) + person(630, 292, 1, esc(g2.sp), esc(g2.name));
     svg += '<text x="400" y="60" fill="#8fb3cf" font-size="20" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial" letter-spacing="3">PODIUMSDISKUSSION</text><text x="400" y="92" fill="#d7e6f1" font-size="26" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.thema || '') + '</text>';
   } else {
-    svg += '<rect x="250" y="40" width="500" height="290" rx="6" fill="#f4f8fb"/><text x="500" y="150" fill="#163a57" font-size="30" font-weight="700" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.folien[0]) + '</text><text x="500" y="196" fill="#4b6274" font-size="17" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.folien[1]) + '</text><circle cx="400" cy="262" r="5" fill="#1f5a9e"/><circle cx="430" cy="262" r="5" fill="#6fb0e0"/><circle cx="460" cy="262" r="5" fill="#bcd9ee"/>';
-    svg += '<rect x="70" y="300" width="120" height="110" rx="4" fill="#32526b"/>' + person(130, 300, 1.1, 'Prof. Lindqvist', '');
+    /* Folientitel: lange Titel mit „ – “ in zwei Zeilen, sonst Schriftgröße an die Folienbreite (460 px) anpassen */
+    const tt = String(t.folien[0] || ''), cut = tt.indexOf(' – ');
+    const lines = tt.length > 26 && cut > 0 ? [tt.slice(0, cut) + ' –', tt.slice(cut + 3)] : [tt];
+    const tfs = lines.length > 1 ? 27 : Math.min(30, Math.floor(820 / Math.max(tt.length, 1)));
+    const ty = lines.length > 1 ? [132, 168] : [150];
+    svg += '<rect x="250" y="40" width="500" height="290" rx="6" fill="#f4f8fb"/>' + lines.map((ln, k) => '<text x="500" y="' + ty[k] + '" fill="#163a57" font-size="' + tfs + '" font-weight="700" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(ln) + '</text>').join('') + '<text x="500" y="' + (lines.length > 1 ? 210 : 196) + '" fill="#4b6274" font-size="17" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.folien[1]) + '</text><circle cx="400" cy="262" r="5" fill="#1f5a9e"/><circle cx="430" cy="262" r="5" fill="#6fb0e0"/><circle cx="460" cy="262" r="5" fill="#bcd9ee"/>';
+    svg += '<rect x="70" y="300" width="120" height="110" rx="4" fill="#32526b"/>' + person(130, 300, 1.1, esc((t.transkript[0] || {}).sp || ''), '');
   }
   svg += '</svg>';
   const stage = h('div', {class:'video'}, h('div', {html:svg}), h('div', {class:'badge'}, 'VIDEO'), h('div', {class:'lower', style:'opacity:0'}, ''));
@@ -1279,7 +1286,7 @@ function H1(t, A, main){
 function H2(t, A, main){
   const p = pane('one', 'Aufgabe', 'Notizen in Stichworten');
   const g = h('div', {class:'grid2'}, h('div'), h('div', {class:'h'}, 'Forderung'), h('div', {class:'h'}, 'Argument'));
-  ['Wessel', 'Asmus'].forEach((who, pi) => {
+  t.felder.map(f => f[0]).filter((v, i, a) => a.indexOf(v) === i).forEach((who, pi) => {
     g.append(h('div', {class:'p'}, t.namen[who]));
     [0, 1].forEach(k => { const idx = pi * 2 + k; g.append(h('textarea', {class:'ta', rows:4, spellcheck:'false', 'aria-label':t.namen[who] + ' – ' + (k ? 'Argument' : 'Forderung'), oninput:e => { A[idx] = e.target.value; }}, A[idx] || '')); });
   });
@@ -1553,7 +1560,7 @@ function finishModule(){
 }
 
 /* ---------- results ---------- */
-function bel(b){ if (!b) return ''; const s = String(b); return /^(Text:|Grafik|Signal|Wieland|Barthel|Abschnitt|„)/.test(s) ? s : 'Beleg: „' + s + '“'; }
+function bel(b){ if (!b) return ''; const s = String(b); return /^(Text:|Grafik|Signal|Abschnitt|„|[A-ZÄÖÜ][A-Za-zÄÖÜäöüß. -]{1,30}: „)/.test(s) ? s : 'Beleg: „' + s + '“'; }
 function reviewTable(r, res, solutions){
   let x = '<table class="rv"><thead><tr><th>Nr.</th><th>Aufgabe</th>' + (solutions ? '' : '<th>Ihre Antwort</th>') + '<th>Lösung</th>' + (solutions ? '' : '<th></th>') + '</tr></thead><tbody>';
   r.forEach((tk, ti) => {
@@ -1573,7 +1580,7 @@ function reviewTable(r, res, solutions){
   return x + '</tbody></table>';
 }
 function transcriptBlock(t, i){
-  const marks = [].concat(t.beleg ? Object.values(t.beleg) : []).filter(x => typeof x === 'string' && !/^(Wieland|Barthel):/.test(x));
+  const marks = [].concat(t.beleg ? Object.values(t.beleg) : []).filter(x => typeof x === 'string' && !/^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß. -]{1,30}: „/.test(x));
   let x = '<details class="trd" data-t="' + i + '"><summary>Transkript · Aufgabe ' + (i + 1) + ' (' + esc(t.thema || '') + ')</summary><audio controls preload="none" style="width:100%;margin-top:8px" data-a="' + esc(t.audio) + '"></audio><div class="trans">';
   t.transkript.forEach(s => {
     let ht = esc(s.text);
