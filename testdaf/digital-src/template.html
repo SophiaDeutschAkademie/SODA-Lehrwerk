@@ -535,6 +535,16 @@ applyFont();
 
 /* 학습 포탈 로그인(../assets/portal-login.js): 제출은 로그인한 학생만, 이름은 포탈 아이디 */
 function portalName(){ const u = window.SODAPortal ? window.SODAPortal.user() : null; return u ? u.id : ''; }
+/* 시작 화면: 결과 제출은 학습 포탈에 로그인한 경우에만 됩니다 */
+function loginHTML(){
+  return '<div class="rules lg"><h2>선생님께 제출 · 학습 포탈 로그인</h2><p class="note" style="margin:0">결과는 학습 포탈에 로그인한 경우에만 선생님께 제출됩니다(소피아 독일어학원 수강생 전용). 로그인한 상태로 영역을 마치면 자동으로 제출되고, 이름은 학습 포탈 아이디로 갑니다. 로그인하지 않아도 시험은 볼 수 있고 결과는 이 브라우저에만 남습니다.</p>' + portalLine() + '</div>';
+}
+/* 다른 탭에서 로그인하거나 로그아웃하면 이름 칸을 바로 맞춥니다 */
+if (window.SODAPortal && window.SODAPortal.onChange) window.SODAPortal.onChange(u => {
+  const nm = $('#nm'); if (!nm) return;
+  if (u){ nm.value = u.id; nm.readOnly = true; nm.title = '학습 포탈 아이디'; }
+  else { nm.readOnly = false; nm.removeAttribute('title'); nm.value = lsGet('name') || ''; }
+});
 function portalLine(){ return window.SODAPortal ? window.SODAPortal.lineHtml(true) : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있습니다.' + (OFFLINE ? ' (내려받은 파일에서는 제출할 수 없습니다. 웹 주소에서 여십시오.)' : '') + '</p>'; }
 
 /* ---------- audio ---------- */
@@ -724,7 +734,7 @@ function showStart(mod){
     '<h1>Digitaler TestDaF · ' + MODS[mod].full + '</h1>' +
     '<p class="sl">Übungsprüfung im digitalen Format — so wie am Computer im Testzentrum.</p>' +
     '<div class="facts">' + factsOf(mod).map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML(mod) +
-    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div>' + probeHTML(mod) + '<div class="acts">';
+    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div>' + loginHTML() + probeHTML(mod) + '<div class="acts">';
   if (saved) x += '<button class="btn pri" id="resume" type="button">Prüfung fortsetzen (Aufgabe ' + (saved.ti + 1) + ')</button><button class="btn" id="restart" type="button">Neu beginnen</button>';
   else x += '<button class="btn pri" id="go" type="button">Prüfung starten</button><button class="btn out" id="practice" type="button">Übungsmodus</button>';
   if (res) x += '<button class="btn" id="seeres" type="button">Letztes Ergebnis</button>';
@@ -756,7 +766,7 @@ function showGesamtStart(){
     '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Gesamtprüfung</p><h1>Digitaler TestDaF · Gesamtprüfung</h1>' +
     '<p class="sl">Alle vier Prüfungsteile nacheinander, wie im Testzentrum.</p>' +
     '<div class="facts">' + factsOf('gesamt').map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML('gesamt') +
-    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div><div class="acts">';
+    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div>' + loginHTML() + '<div class="acts">';
   if (saved && saved.fi < saved.flow.length) x += '<button class="btn pri" id="gres" type="button">Fortsetzen: ' + esc(stepName(saved.flow[saved.fi])) + '</button><button class="btn" id="gnew" type="button">Neu beginnen</button>';
   else x += '<button class="btn pri" id="ggo" type="button">Gesamtprüfung starten</button><button class="btn out" id="gpr" type="button">Übungsmodus</button>';
   x += '</div><p class="note">Die einzelnen Prüfungsteile können Sie auch getrennt bearbeiten. · 영역별로 따로 풀 수도 있습니다.</p><a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';

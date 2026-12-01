@@ -34,10 +34,10 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest I dig
 - 전체 시험: Lesen → Hören → 쉬는 시간 30분(줄일 수 있음) → Schreiben → Sprechen. 영역이 끝날 때마다 결과를 저장하고 자동 제출합니다. 마지막 화면에 네 영역의 결과와 녹음이 있습니다.
 - 저장: 학생 브라우저 localStorage `sodaTestDaF.v1.mtN.<영역>.state`(진행 중), `.result`(결과), `.result.sent`(제출 기록), 전체 시험 `mtN.gesamt.state`, 글자 크기 `font`, 음량 `vol`. 창을 닫았다 다시 열면 이어서 풉니다(듣기·말하기는 그 과제를 처음부터). 녹음은 저장하지 않으며 결과 화면에서 내려받습니다.
 - 채점: 읽기·듣기는 자동입니다. 듣기 1·2·5의 짧은 답은 철자 오차와 핵심어로 미리 채점하고, 결과 화면의 ✓/✗로 바꿀 수 있습니다. 쓰기·말하기는 모범 답안과 자기 점검 목록을 보여 줍니다.
-- 제출: 영역이 끝나면 자동 제출합니다(학습 포탈에 로그인한 브라우저만, 이름은 포탈 아이디). 결과 화면의 「선생님께 제출하기」로 다시 보낼 수 있습니다. 주소는 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)와 같고 형식은 `kind:'modelltest'`, `exam:'TestDaF'`, `module`은 Lesen·Hören·Schreiben·Sprechen입니다. 말하기는 녹음 길이와 메모만 보내고 녹음 파일은 보내지 않습니다(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다).
+- 제출: 학습 포탈에 로그인한 브라우저에서만 됩니다(`../../assets/portal-login.js`, 이름은 포탈 아이디). 시작 화면에 로그인 안내와 로그인 줄(`loginHTML`)이 있고, 로그인하지 않으면 제출 버튼이 꺼지고(`data-portal-gate`) 자동 제출도 하지 않습니다. 영역이 끝나면 자동 제출합니다. 결과 화면의 「선생님께 제출하기」로 다시 보낼 수 있습니다. 주소는 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)와 같고 형식은 `kind:'modelltest'`, `exam:'TestDaF'`, `module`은 Lesen·Hören·Schreiben·Sprechen입니다. 말하기는 녹음 길이와 메모만 보내고 녹음 파일은 보내지 않습니다(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다).
 
 ## 새 Modelltest 추가
 
 1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다.
 2. `build-digital.py`, `build-index.py`를 실행합니다.
-3. 목차(`../../index.html`) TestDaF 칸의 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
+3. 목차(`../../index.html`) SODA Modelltest 묶음의 TestDaF 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
