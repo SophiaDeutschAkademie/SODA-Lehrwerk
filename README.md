@@ -1,6 +1,6 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물세 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물네 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
@@ -26,10 +26,11 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `beruf/` | SODA Beruf | 직장인과 성인을 위한 독일어 교재 「직장인 독일어」(B2, 두 단계 16과)의 목차. 「성인 독일어」를 마친 뒤 이어지는 교재입니다. 본문은 아직 없습니다. 지금은 비공개. 원고와 빌드 도구는 `erwachsene/tools/` |
 | `lernmethoden/` | SODA Lernmethoden | 독일어 공부법, 학습 계획·어휘·문법·읽기·듣기·말하기·쓰기·시험·특별 주제 글 42편 |
 | `sprechen/` | SODA Sprechen | 말하기 실전 연습(시험관·파트너와 Teil별 연습, 평가, 결과 파일). Modelltest 연습 기록은 같은 브라우저(localStorage `soda-sprechen:mdt:<시험 id>`)에도 저장되어, Modelltest 디지털 시험의 「선생님께 제출하기」가 필기 결과와 함께 보냅니다. 소피아 독일어학원 수강생 전용이라 아이디와 비밀번호로 로그인해야 합니다. 학습 포탈(`SODA-LERNPORTAL` 저장소)에 로그인한 브라우저에서는 그 로그인으로 바로 들어가서 로그인 화면이 나오지 않습니다(같은 브라우저의 localStorage `soda-portal:session`에 들어 있는 말하기 계정을 씁니다. 로그인 요청에는 포탈 로그인 확인값을 함께 보내, 말하기 서버가 그 학생의 계정이 없으면 만들고 비밀번호가 다르면 맞춥니다. 자세한 규칙은 `SODA-LERNPORTAL`의 README 「계정 자동 맞춤」에 있습니다. 포탈이 그 계정을 확인하는 중에 열리면 입력 칸 없이 잠시 기다렸다가 들어가고, 열려 있는 동안 포탈 로그인이 생기거나 바뀌어도 그때 바로 들어갑니다. 그 브라우저에 학생의 포탈 로그인이 없으면(로그인이 없거나 관리자 화면에서 남긴 선생님 통과 로그인만 있을 때) 로그인 화면에 「학습 포탈에서 로그인」 링크가 나오고, 포탈에서 로그인하면 이 페이지로 돌아와 열립니다. 로그인 화면 맨 아래의 「이 브라우저의 학습 포탈 로그인: …」 줄은 그 창에서 보이는 포탈 로그인 상태와 화면 번호(`PORTAL_BUILD`, 이 부분을 고칠 때 함께 올립니다)를 그대로 적습니다. 로그인 화면이 다시 나올 때 원인을 구분하는 방법은 `SODA-LERNPORTAL`의 README 「말하기 연습(SODA Sprechen) 연결」). 목차의 「SODA Modelltest」 묶음 맨 아래 전체 너비 타일과, Goethe A2·B1·B2, telc B1·B2 Modelltest 1·2의 「말하기 실전 연습」 줄에서 열립니다. SODA GRAMMATIK KURS 과제의 말하기 연습(`#ueb-a1-NN`)과 SODA A2·B1·B2 챕터 연습(`#ueb-a2-NN`, `#ueb-b1-NN`, `#ueb-b2-NN`)은 대화를 녹음합니다: 마이크와 파트너 목소리를 한 파일로 녹음해 WAV(16 kHz·모노)로 바꿉니다. 녹음은 서버로 보내지 않고 어디에도 저장하지 않으며, 연습이 끝난 화면의 「대화 녹음」 칸에서만 다시 듣고 내려받습니다. 그 화면을 나가거나 창을 닫으면 녹음은 지워지고(내려받지 않은 녹음이 있으면 창을 닫을 때 브라우저가 한 번 묻습니다), 「기록 보기」에서는 지워졌다고 안내합니다. 예전 판이 IndexedDB(`soda-sprechen-rec`)에 남긴 녹음은 페이지를 열 때 지웁니다. 녹음하는 연습은 코드의 `REC_ON`으로 정합니다. 준비 화면에는 말하기 속도 막대를 두지 않습니다(모든 연습·모의고사, 그 브라우저에 저장된 속도를 씁니다). 챕터·과제 연습(Übung) 화면에는 `<html>`에 `ueb` 클래스가 붙어 진행자 칸을 감추고, 핸드폰(640px 이하)에서는 따로 배치합니다: 머리 막대 축소, 과제지 왼쪽 정렬과 좁은 여백, 연습 중 시간·단계·말하는 사람을 위에 고정하고 「여기서 끝내기·중단」을 아래에 고정, 준비 화면 아래에 「연습 시작」 고정. 이 과의 핵심 어휘와 표현은 Übung 화면에서 (컴퓨터에서도) 단어와 뜻을 한 줄에 쓴 작은 칩으로 이어서 보여 줍니다. SODA GRAMMATIK KURS 과제의 말하기 연습(`#ueb-a1-NN`)은 처음 배우는 학생에게 맞춘 단계별 대화입니다(2026-11): 파트너가 화면에 보이는 질문 네 개를 하나씩 하고, 학생은 대답 틀·넣을 단어·예시 대답을 보며 대답한 뒤 마지막에 파트너에게 질문 하나를 합니다. 질문·대답 틀·예시 대답에는 그 과까지 배운 문법만 쓰고, 내용은 코드의 A1 Übung 블록(`CH`의 `steps`·`ask`)에 있습니다. 준비 화면은 과제지 대신 「대화 순서」를 보이고 상대 실력·준비 메모를 감춥니다. 연습 화면의 단계 카드(`#gdCard`)는 지금 질문과 뜻, 대답 틀, 넣을 단어, 예시 대답, 파트너의 마지막 말과 내 말(인식된 문장)을 글자로 보여 주고, 「질문 다시 듣기·예시 대답 듣기·다음 질문으로」 버튼은 파트너에게 `[Hinweis:]`를 보냅니다. 파트너 에이전트의 지시문은 그대로 두고, 앱이 만드는 변수(flow, level_rules, task_text, redemittel)로 진행 방법을 줍니다(`gdFlow`): 한 단어 대답은 문장으로 바꿔 다시 말해 주고, 머뭇거리거나 한국어로 말하면 예시 대답을 말하고, 두 번 조용하면 다음 질문으로 넘어갑니다. 몇 번째 질문인지는 파트너의 말에서 질문 문장을 찾아 정하고(`gdTrack`), 파트너가 「Danke! Das war super.」라고 말하면 연습이 끝납니다(끝난 이유 `done`, 최대 5분). 자동 점검은 대답한 질문 수, 세 단어 이상 대답, 이 과의 문법, 마지막 질문을 보고, AI 평가는 A·B·C 기준(`RUB_A1G`)을 씁니다. 모의고사 화면은 바뀌지 않습니다 |
+| `testdaf/` | 디지털 TestDaF 모의고사 | Modelltest I. 표지·디지털 목록·Modelltest 페이지(`index.html`)와 시험 화면(`digital.html`, 주소 `digital.html#1-lesen`·`#1-hoeren`·`#1-schreiben`·`#1-sprechen`, 전체 시험 `#1-gesamt`, 정답·스크립트 `#1-loesungen`). Lesen 7과제·Hören 7과제(영상 2)·Schreiben 2과제·Sprechen 7과제(컴퓨터 녹음)를 실제 시험의 순서와 시간으로 풉니다. 화면 모양·다크 모드·「선생님께 제출하기」(영역이 끝나면 자동 제출, 학습 포탈 로그인)는 SODA-Goethe·SODA-TELC Modelltest와 같습니다. 음성은 `audio/1/`, 원본과 빌드 도구는 `digital-src/`(아래 「디지털 TestDaF(`testdaf/`) 고치기」) |
 | 별도 저장소 `SODA-Goethe` | Goethe A2·B1·B2 모의고사 | Modelltest 10·10·7개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, A2·B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
 | 별도 저장소 `SODA-TELC` | telc B1·B2·C1 Hochschule 모의고사 | Modelltest 8·7·8개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
 
-루트의 `index.html`이 표지와 목차입니다. 목차는 맨 위에 세 묶음(Grammatik / Lehrbuch / Training)을 가로 패널 세 개로 보여 주고, 어린이 교재 SODA Kinder는 Lehrbuch 묶음에, 말하기 훈련은 Training 묶음에 들어 있어요. Lehrbuch 묶음에는 청소년 교재 SODA Jugendliche(「청소년 독일어」, `jugend/`)도 열려 있고, 성인 기초 교재 SODA Basis(「성인 독일어」 A1–B1, `basis/`), 대학생 교재 SODA Studium(「대학생 독일어」 B2–C1, `studium/`), 직장인 교재 SODA Beruf(「직장인 독일어」 B2, `beruf/`) 자리가 「작업 중」 표시로 함께 있습니다(`<div class="tile soon buch">`, 링크 없음, 세 교재는 지금 비공개). Lehrbuch 타일 다섯 개는 `buch` 클래스의 같은 틀을 씁니다. 윗줄에 분류(`.lab`)와 상태(업데이트 날짜 `.upd` 또는 `<span class="meta st">작업 중</span>`), 아랫줄에 그림(`.tic`), 제목과 설명(`.txt` 안의 `.ttl`·`.dsc`), 화살표(`.go`)가 놓이고 다섯 타일의 높이가 같습니다(스타일은 `index.html`의 「Lehrbuch 타일(.buch)」 주석 아래에 있고, 그림과 글자 크기는 타일 너비에 맞춰 바뀝니다). 교재를 올릴 때는 그 자리를 어린이·청소년 타일처럼 `<a class="tile buch" href="폴더/">`로 바꾸고, 「작업 중」 대신 업데이트 날짜를 넣고, 끝에 화살표를 넣습니다. Training 타일 다섯 개(독해·듣기·말하기·쓰기·받아쓰기 훈련)에는 설명과 개수 표시를 두지 않습니다. 분류(`.lab`, 독일어)와 제목(`.ttl`, 한국어)은 붙여서 왼쪽 정렬하고, 두 줄 묶음을 칸 전체 높이의 가운데에 놓습니다. 업데이트 날짜(`.upd`)는 오른쪽 위, 화살표(`.go`)는 오른쪽 아래에 놓습니다. 세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠 옆 Lehrbuch 타일 다섯 개와 줄이 맞습니다(스타일은 `index.html`의 「Training 타일」 주석 아래에 있습니다). 그 아래에 전체 너비의 「Wortschatz」 묶음이 있습니다. 맨 위에 Vokalab이 한 줄을 다 쓰고, 그 아래에 여섯 항목이 세 칸씩 두 줄로 놓입니다(이 묶음에는 `wort` 클래스가 있고, 휴대폰에서 이 묶음의 칸만 더 작게 줄이는 규칙이 이 클래스에 걸려 있습니다). 그 아래에 「Lernmethoden」(독일어 공부법) 묶음이 있고, 그 아래에 전체 너비의 「SODA Modelltest」 묶음이 있고, Goethe A2, Goethe B1, Goethe B2, telc B1, telc B2, telc C1 Hochschule 모의고사 여섯 항목이 들어 있습니다. 그 아래에 전체 너비의 「말하기 실전 연습」 타일(`sprechen/`, 수강생 전용 로그인)이 하나 더 있습니다. 이 여섯 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다. 주소 끝에 `#inhalt`를 붙이면 목차가 바로 열려요. 목차 오른쪽 위에는 「공지사항」과 「표지」 버튼이 있습니다(아래 「공지사항」).
+루트의 `index.html`이 표지와 목차입니다. 목차는 맨 위에 세 묶음(Grammatik / Lehrbuch / Training)을 가로 패널 세 개로 보여 주고, 어린이 교재 SODA Kinder는 Lehrbuch 묶음에, 말하기 훈련은 Training 묶음에 들어 있어요. Lehrbuch 묶음에는 청소년 교재 SODA Jugendliche(「청소년 독일어」, `jugend/`)도 열려 있고, 성인 기초 교재 SODA Basis(「성인 독일어」 A1–B1, `basis/`), 대학생 교재 SODA Studium(「대학생 독일어」 B2–C1, `studium/`), 직장인 교재 SODA Beruf(「직장인 독일어」 B2, `beruf/`) 자리가 「작업 중」 표시로 함께 있습니다(`<div class="tile soon buch">`, 링크 없음, 세 교재는 지금 비공개). Lehrbuch 타일 다섯 개는 `buch` 클래스의 같은 틀을 씁니다. 윗줄에 분류(`.lab`)와 상태(업데이트 날짜 `.upd` 또는 `<span class="meta st">작업 중</span>`), 아랫줄에 그림(`.tic`), 제목과 설명(`.txt` 안의 `.ttl`·`.dsc`), 화살표(`.go`)가 놓이고 다섯 타일의 높이가 같습니다(스타일은 `index.html`의 「Lehrbuch 타일(.buch)」 주석 아래에 있고, 그림과 글자 크기는 타일 너비에 맞춰 바뀝니다). 교재를 올릴 때는 그 자리를 어린이·청소년 타일처럼 `<a class="tile buch" href="폴더/">`로 바꾸고, 「작업 중」 대신 업데이트 날짜를 넣고, 끝에 화살표를 넣습니다. Training 타일 다섯 개(독해·듣기·말하기·쓰기·받아쓰기 훈련)에는 설명과 개수 표시를 두지 않습니다. 분류(`.lab`, 독일어)와 제목(`.ttl`, 한국어)은 붙여서 왼쪽 정렬하고, 두 줄 묶음을 칸 전체 높이의 가운데에 놓습니다. 업데이트 날짜(`.upd`)는 오른쪽 위, 화살표(`.go`)는 오른쪽 아래에 놓습니다. 세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠 옆 Lehrbuch 타일 다섯 개와 줄이 맞습니다(스타일은 `index.html`의 「Training 타일」 주석 아래에 있습니다). 그 아래에 전체 너비의 「Wortschatz」 묶음이 있습니다. 맨 위에 Vokalab이 한 줄을 다 쓰고, 그 아래에 여섯 항목이 세 칸씩 두 줄로 놓입니다(이 묶음에는 `wort` 클래스가 있고, 휴대폰에서 이 묶음의 칸만 더 작게 줄이는 규칙이 이 클래스에 걸려 있습니다). 그 아래에 「Lernmethoden」(독일어 공부법) 묶음이 있고, 그 아래에 전체 너비의 「SODA Modelltest」 묶음이 있고, Goethe A2, Goethe B1, Goethe B2, telc B1, telc B2, telc C1 Hochschule 모의고사 여섯 항목이 들어 있습니다. 그 아래에 전체 너비의 「말하기 실전 연습」 타일(`sprechen/`, 수강생 전용 로그인)이 하나 더 있습니다. 맨 아래에는 「TestDaF」 묶음이 있고, 같은 모양의 전체 너비 타일 하나가 이 저장소의 `testdaf/`로 연결됩니다(Modelltest를 더하면 타일의 「Modelltest N개」와 업데이트 날짜를 고칩니다). 이 여섯 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다. 주소 끝에 `#inhalt`를 붙이면 목차가 바로 열려요. 목차 오른쪽 위에는 「공지사항」과 「표지」 버튼이 있습니다(아래 「공지사항」).
 
 ## 웹 주소로 열기 (GitHub Pages)
 
@@ -70,6 +71,7 @@ basis/, studium/, beruf/     성인 교재 세 권(SODA Basis A1–B1, SODA Stud
 erwachsene/                  위 세 교재가 함께 쓰는 원고와 도구 (단계와 과 목록 tools/inhalt.json, 목차 빌드 tools/build.py, 과 화면 도구 tools/lektion.py, 과 원고 tools/src/, 과 화면의 모양과 동작 lektion.css·lektion.js, 그림 img/, 아이콘 tools/icons.py, 글꼴 fonts/, erwachsene/README.md)
 lernmethoden/                독일어 공부법 글 42편(단일 HTML, 원고와 빌드 스크립트 포함). lernmethoden/a/<글 id>.html은 글마다 따로 만든 검색용 페이지
 zertifikat/                  옛 모의고사 주소를 새 주소로 넘기는 안내 페이지만 있음 (zertifikat/README.md)
+testdaf/                     디지털 TestDaF 모의고사 (목록 index.html, 시험 화면 digital.html, 음성 audio/N/, 원본과 빌드 도구 digital-src/, 설명은 testdaf/digital-src/README.md)
 ```
 
 Goethe(A2·B1·B2)와 telc(B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-Goethe`, `SODA-TELC` 저장소에 있습니다.
@@ -179,7 +181,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생이 푼 내용은 서버에 저장되어, 다른 기기에서 포탈에 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생이 푼 내용은 서버에 저장되어, 다른 기기에서 포탈에 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -195,7 +197,8 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **확인 방법.** `assets/portal-login.js`가 같은 주소의 localStorage `soda-portal:session`(포탈이 12시간 남기는 로그인 정보)을 읽어 `v`·`sid`·`k`가 있고 유효 시각(`exp`)이 지나지 않았으면 로그인으로 봅니다. 보내는 이름은 그 값의 `id`(학생이 포탈에서 입력한 아이디)이고, 관리자 화면에서 남긴 선생님 통과 로그인(`t:1`)이면 「관리자」입니다. 값을 읽기만 하고 서버에 확인하지 않습니다.
 - **화면.** 로그인하지 않았으면 버튼이 꺼지고 아래에 「학습 포탈에 로그인해야 제출할 수 있어요. 학습 포탈에서 로그인」이 나옵니다. 링크는 `/SODA-LERNPORTAL/?next=지금 주소`이고, 로그인하면 보던 화면으로 돌아옵니다. 로그인했으면 「제출 이름 ○○ · 학습 포탈 아이디로 제출돼요.」가 나옵니다(Hörtraining은 합니다체). Vokalab은 사이드바와 휴대폰 위쪽의 이름 칸에 포탈 아이디가 들어가고 고칠 수 없습니다.
 - **바로 반영.** 다른 탭에서 로그인·로그아웃하거나 화면으로 돌아오면(1분마다도 확인) 이미 그려진 안내 줄(`data-portal-line`)과 버튼(`data-portal-gate`)을 바로 바꿉니다. 보낼 내용이 있는 버튼에만 `data-portal-gate`를 붙입니다.
-- **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 다섯 앱의 `?v=` 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
+- **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 다섯 앱의 `?v=` 값과 디지털 TestDaF(`testdaf/digital-src/build-digital.py`의 `PORTAL_V`, 고친 뒤 다시 빌드)의 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
+- 디지털 TestDaF(`testdaf/digital.html`)도 같은 규칙입니다. 영역이 끝나면(마지막 과제를 제출하거나 시간이 다 되면) 결과가 자동 제출되고, 결과 화면의 「선생님께 제출하기」로 다시 보냅니다. 제출 주소와 형식은 SODA Modelltest와 같아서(Apps Script, `kind:'modelltest'`) 메일 제목은 「[SODA Modelltest] TestDaF Modelltest 1 · Lesen · 아이디」입니다. 말하기 녹음 파일은 보내지 않고(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다) 진행 기록만 보내며, 녹음은 결과 화면에서 내려받습니다.
 - 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC)도 같은 규칙입니다(디지털 시험 결과·자동 제출, 페이퍼 시험 풀이 PDF 제출, 작문 연습). 두 저장소의 `assets/portal-login.js`는 이 파일의 사본이므로 고칠 때 세 곳을 함께 바꿉니다. 자세한 내용은 각 저장소 README 「선생님께 제출하기」.
 
 ## VOKALAB 파일 구성과 단어 번호(`vokalab/`)
@@ -271,7 +274,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 다크 모드
 
-모든 앱과 목차에 다크 모드 버튼(해·달 아이콘)이 있습니다. 처음 열면 다크 모드로 시작하고, 버튼을 누르면 라이트 모드로 바뀝니다. 선택은 브라우저에 저장되며 `soda-theme` 하나를 모든 앱이 함께 씁니다. 그래서 한 앱에서 바꾸면 다른 앱에도 같은 모드가 적용돼요. 각 `index.html`에 `soda-theme-js`(버튼과 저장)와 `soda-dark`(다크 색) 블록이 들어 있습니다. 모의고사 여섯 앱(`SODA-Goethe`, `SODA-TELC` 저장소)은 `index.html`과 `digital.html` 모두에 같은 블록이 들어 있어요.
+모든 앱과 목차에 다크 모드 버튼(해·달 아이콘)이 있습니다. 처음 열면 다크 모드로 시작하고, 버튼을 누르면 라이트 모드로 바뀝니다. 선택은 브라우저에 저장되며 `soda-theme` 하나를 모든 앱이 함께 씁니다. 그래서 한 앱에서 바꾸면 다른 앱에도 같은 모드가 적용돼요. 각 `index.html`에 `soda-theme-js`(버튼과 저장)와 `soda-dark`(다크 색) 블록이 들어 있습니다. 모의고사 여섯 앱(`SODA-Goethe`, `SODA-TELC` 저장소)과 디지털 TestDaF(`testdaf/`)는 `index.html`과 `digital.html` 모두에 같은 블록이 들어 있어요(TestDaF는 `testdaf/digital-src/soda-theme.py`, SODA-TELC `tools/soda-theme.py`의 사본이 빌드할 때 넣습니다).
 
 ## 글자 크기(교재)
 
@@ -318,6 +321,14 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 | `pin` | `true`이면 맨 위에 두고, 30일이 지나도 읽기 전까지 새 공지로 셉니다 |
 | `upd` | 고친 날. 날짜 옆에 「수정 2026.11.17」로 나옵니다. 고친 공지는 다시 새 공지로 세지 않으므로, 다시 알려야 할 내용은 새 공지로 올립니다 |
 
+## 디지털 TestDaF(`testdaf/`) 고치기
+
+- 원본은 `testdaf/digital-src/`에 있고, 자세한 설명은 그 폴더의 `README.md`에 있습니다. 화면 모양은 SODA-Goethe·SODA-TELC Modelltest와 같습니다(목록 페이지 `index-style.css`, 시험 화면 `template.html`).
+- 지문·문항·정답·근거·스크립트는 `testdaf/digital-src/data/mt1.json`을 고칩니다. 고친 뒤 `testdaf/`에서 `python3 digital-src/build-digital.py`와 `python3 digital-src/build-index.py`를 실행합니다. 목록 페이지 빌드는 끝날 때 `tools/seo.py`를 자동으로 실행합니다.
+- 인터넷 없이 여는 단일 파일(음성·글꼴 포함)은 `python3 digital-src/build-digital.py --offline 파일 이름`으로 만듭니다. 이 파일에서는 제출하기가 동작하지 않습니다.
+- 새 Modelltest는 `data/mt2.json`과 음성 `audio/2/`를 넣고 같은 두 명령을 실행하면 목록과 시험 화면(`digital.html#2-lesen` …)에 함께 들어갑니다. 목차 TestDaF 칸의 「Modelltest N개」와 업데이트 날짜를 고치고 공지를 올립니다.
+- 학생 기록은 브라우저 localStorage `sodaTestDaF.v1.` 아래에 있습니다(`mt1.lesen.state` 진행 중, `mt1.lesen.result` 결과, `mt1.gesamt.state` 전체 시험).
+
 ## 독일어 공부법(`lernmethoden/`) 고치기
 
 - 글 원고는 `lernmethoden/src/<글id>.txt`입니다. 맨 위에 `id`, `cat`, `no`, `date`, `title`, `sum`을 적고 `---` 아래에 본문을 씁니다. 문법은 `lernmethoden/build.py` 맨 위 설명에 있어요.
@@ -337,7 +348,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`, 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 인 동안 noindex 가 들어가고 사이트맵에서 빠집니다.
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
-- **sitemap.xml**: 목차, 앱 14개, 공부법 글 42편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 18개, 청소년·성인 교재의 과 화면 124개, 공부법 글 42편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인 코드는 `tools/seo.py`의 `VERIFY`에 적고 스크립트를 실행하면 목차(`index.html`) 머리에 들어갑니다.
 

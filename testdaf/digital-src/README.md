@@ -1,0 +1,43 @@
+# testdaf/digital-src
+
+디지털 TestDaF 모의고사의 목록 페이지(`../index.html`)와 시험 화면(`../digital.html`)의 원본입니다. 학생은 이 폴더를 쓰지 않습니다.
+화면 모양은 SODA-Goethe·SODA-TELC Modelltest와 같습니다(색, 글꼴, 머리 막대, 시작 화면의 Hinweise, 과제 탭, 아래 막대, 결과 화면, 다크 모드, 「선생님께 제출하기」).
+
+| 파일 | 내용 |
+|---|---|
+| `template.html` | 시험 화면 코드. 모든 Modelltest가 함께 씁니다. 이 파일을 직접 고칩니다 |
+| `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
+| `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
+| `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 `tools/seo.py`를 실행합니다 |
+| `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 글꼴 이름에 `Pretendard Variable`을 앞에 더해 씀) |
+| `soda-theme.py` | 다크 모드 스위치, 목차 버튼(목록 페이지), 접속 집계, 학습 저장 스크립트를 넣습니다. SODA-TELC `tools/soda-theme.py`의 사본이므로 그쪽이 바뀌면 함께 바꿉니다 |
+| `logo-small.png`, `logo-index.png` | 시험 화면, 목록 페이지의 로고 |
+
+음성은 `../audio/N/`(N = Modelltest 번호)에 있습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio` 값입니다(예: `N-H1.mp3` 듣기 1 지시문, `H1.mp3` 듣기 1 본문, `S4-B.mp3` 말하기 4의 발언).
+글꼴은 Lehrwerk의 `../../assets/pretendard.css`를 씁니다. 단일 파일에는 그 가운데 화면에 쓰인 글자의 조각만 넣습니다.
+
+## 다시 만들기
+
+```
+python3 digital-src/build-digital.py
+python3 digital-src/build-index.py
+python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest I digital.html"   # 필요할 때만
+```
+
+명령은 `testdaf/`에서 실행합니다. 두 빌드 모두 다크 모드 블록을 자동으로 넣습니다.
+
+## 시험 화면
+
+- 주소: `digital.html#N-lesen`, `#N-hoeren`, `#N-schreiben`, `#N-sprechen`, 전체 시험 `#N-gesamt`, 정답과 스크립트 `#N-loesungen`. 주소 없이 열면 `index.html#digital`로 갑니다(단일 파일은 영역 고르는 화면).
+- 진행: 과제 7개(쓰기 2개)를 정해진 순서와 시간으로 풀고, 끝낸 과제로 돌아갈 수 없습니다. 읽기·쓰기는 과제마다 시간이 있고(1분 남으면 빨간색), 듣기는 지시문 → 읽기 시간 → 음성 1회 → 정리 시간, 말하기는 지시문 → (읽기·그래프·발언 듣기) → 준비 → 녹음입니다(마지막 10초 빨간색).
+- 시험 모드와 연습 모드: 연습 모드는 시간이 끝나도 넘어가지 않고, 듣기 음성을 멈추거나 10초 뒤로·처음부터 들을 수 있고, 말하기 단계를 건너뛸 수 있습니다.
+- 전체 시험: Lesen → Hören → 쉬는 시간 30분(줄일 수 있음) → Schreiben → Sprechen. 영역이 끝날 때마다 결과를 저장하고 자동 제출합니다. 마지막 화면에 네 영역의 결과와 녹음이 있습니다.
+- 저장: 학생 브라우저 localStorage `sodaTestDaF.v1.mtN.<영역>.state`(진행 중), `.result`(결과), `.result.sent`(제출 기록), 전체 시험 `mtN.gesamt.state`, 글자 크기 `font`, 음량 `vol`. 창을 닫았다 다시 열면 이어서 풉니다(듣기·말하기는 그 과제를 처음부터). 녹음은 저장하지 않으며 결과 화면에서 내려받습니다.
+- 채점: 읽기·듣기는 자동입니다. 듣기 1·2·5의 짧은 답은 철자 오차와 핵심어로 미리 채점하고, 결과 화면의 ✓/✗로 바꿀 수 있습니다. 쓰기·말하기는 모범 답안과 자기 점검 목록을 보여 줍니다.
+- 제출: 영역이 끝나면 자동 제출합니다(학습 포탈에 로그인한 브라우저만, 이름은 포탈 아이디). 결과 화면의 「선생님께 제출하기」로 다시 보낼 수 있습니다. 주소는 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)와 같고 형식은 `kind:'modelltest'`, `exam:'TestDaF'`, `module`은 Lesen·Hören·Schreiben·Sprechen입니다. 말하기는 녹음 길이와 메모만 보내고 녹음 파일은 보내지 않습니다(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다).
+
+## 새 Modelltest 추가
+
+1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다.
+2. `build-digital.py`, `build-index.py`를 실행합니다.
+3. 목차(`../../index.html`) TestDaF 칸의 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.

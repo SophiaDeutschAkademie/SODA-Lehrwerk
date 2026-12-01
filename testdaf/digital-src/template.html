@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<title>Digitaler TestDaF · Modelltest — Sophia Deutsch Akademie</title>
+<!--FONT-->
+<style>
+/* SODA Modelltest – Bildschirm wie SODA-Goethe / SODA-TELC (template.html), angepasst an den digitalen TestDaF */
+:root{
+  --bg:#e7eaee;--panel:#fff;--bar:#f5f6f8;--line:#cbd2da;--line-2:#e2e6eb;
+  --ink:#1b2430;--ink-2:#434f5e;--muted:#68727f;
+  --acc:#1f5a9e;--acc-2:#17457a;--acc-w:#e6eef8;--acc-line:#9db9dc;
+  --warn:#a8322a;--warn-w:#fbecea;--mark:#ffe680;
+  --soft:#f6f8f9;--soft-2:#eceff3;--ok:#1f7a4d;
+  --fs:16px;
+  --font:"Pretendard Variable","Pretendard SODA",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+html[data-theme="dark"]{--ok:#6FCDB0}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+[hidden]{display:none!important}
+
+/* ---------- top bar ---------- */
+.top{display:flex;align-items:center;gap:14px;height:58px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);flex:none;position:relative;z-index:5}
+.top .logo{width:22px;height:auto;display:block;flex:none}
+.top .id{display:flex;flex-direction:column;min-width:0;line-height:1.25;padding-left:12px;border-left:1px solid var(--line-2)}
+.top .id b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .id > span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.tool{display:flex;align-items:center;gap:6px}
+.hlp{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:#fff;font-weight:700;font-size:16px;color:var(--ink-2);padding:0}
+.hlp:hover{background:var(--acc-w)}
+.fz{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.fz button{border:0;background:none;width:34px;height:32px;padding:0;font-weight:700;color:var(--ink-2)}
+.fz button+button{border-left:1px solid var(--line-2)}
+.fz button[aria-pressed="true"]{background:var(--acc-w);color:var(--acc-2)}
+.fz .s1{font-size:12px}.fz .s2{font-size:14px}.fz .s3{font-size:17px}
+.vol{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:0 10px;height:34px;background:#fff;color:var(--ink-2)}
+.vol input{width:96px;accent-color:var(--acc)}
+.timer{display:flex;align-items:center;gap:9px;height:42px;padding:0 12px 0 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.timer svg{flex:none;color:var(--ink-2)}
+.timer .tl{display:flex;flex-direction:column;line-height:1.1}
+.timer .tl small{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.timer .tl b{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.timer.low{border-color:var(--warn);background:var(--warn-w)}
+.timer.low b,.timer.low svg{color:var(--warn)}
+
+/* ---------- task tabs ---------- */
+.tabs{display:flex;align-items:stretch;gap:0;background:var(--bar);border-bottom:1px solid var(--line);flex:none;padding:0 10px;min-height:46px}
+.tabs .tl{display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.tabs .tl::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:7px;border:0;border-top:3px solid transparent;background:none;padding:0 15px;font-weight:700;color:var(--ink-2);white-space:nowrap;position:relative}
+.tab .pr{font-weight:400;font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line-2);border-radius:10px;padding:0 7px;line-height:18px}
+.tab.done .pr{background:var(--acc-w);border-color:var(--acc-line);color:var(--acc-2)}
+.tab[aria-selected="true"]{background:#fff;border-top-color:var(--acc);color:var(--ink);box-shadow:1px 0 0 var(--line),-1px 0 0 var(--line)}
+.tab:disabled{cursor:not-allowed;color:#9aa3ad}
+.tab .lock{display:inline-flex;color:#9aa3ad}
+.tab.done .lock{color:var(--acc-2)}
+.tabs .tr{display:flex;align-items:center;gap:6px;padding-left:10px}
+.tbtn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.tbtn[aria-pressed="true"]{background:#fff6c7;border-color:#d9bf44;color:#5c4a00}
+.tbtn.icon{padding:0 9px}
+.tbtn.ch{min-width:32px;padding:0 6px;justify-content:center;font-size:15px}
+
+/* ---------- audio bar ---------- */
+.abar{display:flex;align-items:center;gap:14px;padding:9px 18px;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.abar .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;white-space:nowrap;min-width:0}
+.abar .st .dot{width:10px;height:10px;border-radius:50%;background:#9aa3ad;flex:none}
+.abar.on .st .dot{background:var(--acc);animation:pulse 1.4s ease-in-out infinite}
+.abar.rec .st .dot{background:var(--warn);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.abar .pg{flex:1;height:6px;border-radius:3px;background:var(--line-2);overflow:hidden;min-width:60px}
+.abar .pg i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s linear}
+.abar .tm{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);white-space:nowrap}
+.abar .pc{display:flex;gap:6px}
+.abar .pc:empty{display:none}
+
+/* ---------- main panes ---------- */
+.exam{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.main{flex:1;min-height:0;display:flex;gap:12px;padding:12px}
+.pane{flex:1 1 0;min-width:0;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.pane.l{flex-basis:54%}.pane.r{flex-basis:46%}
+.pane.one{max-width:1100px;margin:0 auto;width:100%}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 18px;border-bottom:1px solid var(--line-2);background:#fafbfc;flex:none}
+.ph h2{font-size:14px;font-weight:700;color:var(--ink-2);letter-spacing:.01em}
+.ph .sub2{font-size:12.5px;color:var(--muted);font-weight:600}
+.pb{flex:1;overflow:auto;padding:20px 24px 48px;font-size:var(--fs);line-height:1.62;-webkit-overflow-scrolling:touch}
+.pb.mk{cursor:text}
+.pb.mk ::selection{background:var(--mark)}
+mark.hl{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+.pb.mk mark.hl{cursor:pointer}
+html[data-theme="dark"] mark.hl{background:#6B5A12}
+.anw{margin:0 0 18px;padding:11px 14px;background:var(--soft);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;color:var(--ink-2);font-size:.94em}
+.anw p{margin:.18em 0}
+.ttl{font-size:calc(var(--fs)*1.15);font-weight:700;line-height:1.3;margin:0 0 .6em}
+.txt p{margin:0 0 .75em;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+.pn{font-weight:700;color:var(--acc-2);margin-right:.3em}
+.rh{font-size:.8em;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.rh.mt{margin-top:22px}
+.sit{font-weight:600;margin:0 0 10px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff}
+
+/* items (wie SODA Modelltest) */
+.q{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.q:last-child{border-bottom:0}
+.q .qn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85em;background:#fff;color:var(--ink-2)}
+.q.ans .qn{background:var(--acc);border-color:var(--acc);color:#fff}
+.q .qt{margin:3px 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{position:relative;display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid var(--line-2);border-radius:6px;cursor:pointer;background:#fff;line-height:1.45}
+.opt:hover{background:#f1f5fa;border-color:var(--line)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .rb{width:18px;height:18px;border:2px solid #7c8693;border-radius:50%;flex:none;margin-top:2px;position:relative;background:#fff}
+.opt .lt{font-weight:700;color:var(--ink-2);min-width:12px}
+.opt.on{background:var(--acc-w);border-color:var(--acc-line)}
+.opt.on .rb{border-color:var(--acc)}
+.opt.on .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.opt input:focus-visible+.rb{outline:2px solid var(--acc);outline-offset:2px}
+.selw{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}
+.selw select{width:100%;min-height:38px;border:1.5px solid var(--line);border-radius:6px;background:#fff;padding:0 10px;font-weight:600}
+.q.ans .selw select{border-color:var(--acc);background:var(--acc-w)}
+.grid{width:100%;border-collapse:collapse;font-size:var(--fs)}
+.grid th{font-size:.82em;color:var(--ink-2);text-align:center;padding:6px 4px 8px;vertical-align:bottom;border-bottom:2px solid var(--line);line-height:1.3;position:sticky;top:-20px;background:#fff;z-index:2;box-shadow:0 1px 0 var(--line)}
+.grid th:first-child,.grid th:nth-child(2){text-align:left}
+.grid td{border-bottom:1px solid var(--line-2);padding:10px 4px;vertical-align:middle}
+.grid td.no{width:36px;font-weight:700;color:var(--ink-2)}
+.grid td.c{width:84px;text-align:center}
+.grid tr.ans td.no{color:var(--acc)}
+.cell{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;position:relative}
+.cell:hover{background:#eef2f8}
+.cell input{position:absolute;opacity:0}
+.cell .rb{width:20px;height:20px;border:2px solid #7c8693;border-radius:50%;position:relative;background:#fff}
+.cell.on .rb{border-color:var(--acc)}
+.cell.on .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc)}
+.cell input:focus-visible+.rb{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Lesen 1: Lücken */
+.gapw{position:relative;display:inline-block}
+.gapb{display:inline-flex;align-items:baseline;gap:6px;min-width:110px;margin:0 2px;padding:0 8px;border:0;border-bottom:2px solid var(--ink-2);background:var(--soft-2);border-radius:3px 3px 0 0;font-weight:700;line-height:1.5;font-size:inherit;color:var(--ink);text-align:left}
+.gapb b{font-size:.74em;color:var(--ink-2)}
+.gapb.filled{background:var(--acc-w);border-bottom-color:var(--acc)}
+.gapb.filled b{color:var(--acc-2)}
+.pop{position:absolute;left:0;top:calc(100% + 4px);background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.18);border-radius:8px;z-index:30;min-width:230px;padding:4px;line-height:1.4}
+.pop button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:5px;font-size:inherit;font-weight:500;color:var(--ink)}
+.pop button:hover{background:var(--acc-w)}
+.pop button.sel{background:var(--acc);color:#fff}
+
+/* Ziehen und Ablegen */
+.drag{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;line-height:1.45}
+.drag:hover{border-color:var(--acc-line)}
+.drag.picked{box-shadow:0 0 0 2px var(--acc);border-color:var(--acc)}
+.drag.used{opacity:.38;cursor:default}
+.drag .lt,.slot .lt{font-weight:700;color:var(--acc-2);margin-right:6px}
+.ghostdrag{position:fixed;pointer-events:none;z-index:100;opacity:.95;box-shadow:0 10px 28px rgba(0,0,0,.25);max-width:420px}
+.slot{min-height:84px;border:2px dashed var(--line);border-radius:6px;background:var(--soft);padding:10px 12px;margin-bottom:10px;position:relative;line-height:1.45}
+.slot.over{border-color:var(--acc);background:var(--acc-w)}
+.slot.full{border-style:solid;border-color:var(--acc-line);background:var(--panel)}
+.slot .nr{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:12px;background:var(--soft-2);font-weight:700;font-size:.85em;color:var(--ink-2);margin-bottom:6px;padding:0 8px}
+.slot .x{position:absolute;right:6px;top:4px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px}
+.slot .ph2{font-size:.88em;color:var(--muted)}
+.tbl6{width:calc(100% + 20px);border-collapse:separate;border-spacing:10px 0;margin:0 -10px 16px}
+.tbl6 th{background:var(--soft);border:1px solid var(--line-2);padding:8px;border-radius:6px;font-size:.9em}
+.tbl6 td{width:50%;vertical-align:top}
+.tbl6 .slot{min-height:70px;margin:8px 0 0}
+
+/* Sätze und Wörter anklicken */
+.sum .s{cursor:pointer;border-radius:3px;padding:1px 2px;transition:background .15s}
+.sum .s:hover{background:var(--soft-2)}
+.sum .s.mk{background:var(--warn-w);text-decoration:underline;text-decoration-color:var(--warn);text-decoration-thickness:2px;text-underline-offset:3px}
+.counter{font-size:13px;color:var(--muted);margin-top:10px}
+.act{background:var(--acc-w);border-radius:3px;padding:1px 3px}
+.act .an{display:inline-block;background:var(--acc);color:#fff;border-radius:3px;padding:0 6px;margin-right:4px;font-weight:700;font-size:.82em}
+.words .w{cursor:pointer;border-radius:3px;padding:0 1px}
+.words .w:hover{background:var(--soft-2)}
+.words .w.mk{background:var(--warn-w);box-shadow:0 0 0 1px var(--warn)}
+.wait{display:flex;align-items:center;justify-content:center;min-height:180px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:16px}
+
+/* Grafik */
+figure.grafik{margin:14px 0 0;background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:12px 14px}
+figure.grafik figcaption b{display:block;font-size:1em}
+figure.grafik figcaption span{display:block;font-size:.85em;color:var(--muted);margin-bottom:6px}
+.chart{width:100%;height:auto;display:block}
+.chart .gl{stroke:var(--line-2);stroke-width:1}
+.chart .ax{font-size:12px;fill:var(--muted)}
+.chart .lb{font-size:13px;fill:var(--ink-2)}
+.chart .vl{font-size:12px;fill:var(--acc-2);font-weight:700}
+.chart .ln{fill:none;stroke:var(--acc);stroke-width:3}
+.chart .pt{fill:var(--panel);stroke:var(--acc);stroke-width:3}
+.chart .br{fill:var(--acc);opacity:.78}
+.quelle{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Hören */
+.video{background:#0f1c27;border-radius:6px;overflow:hidden;position:relative}
+.video svg{display:block;width:100%;height:auto}
+.video .lower{position:absolute;left:4%;bottom:7%;background:rgba(15,28,39,.86);color:#fff;border-left:4px solid #6fb0e0;padding:6px 12px;font-size:14px;transition:opacity .3s}
+.video .badge{position:absolute;right:12px;top:10px;color:#cfe3f2;font-size:12px;letter-spacing:.08em}
+table.ht{border-collapse:collapse;width:100%;background:var(--panel)}
+table.ht th,table.ht td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.ht th{background:var(--soft);text-align:left}
+table.ht td.rh{background:var(--soft);font-weight:700;width:110px}
+.inp{width:100%;min-width:110px;height:38px;border:1.5px solid var(--line);border-radius:6px;padding:0 10px;background:var(--panel);font-size:inherit;margin-top:4px}
+.inp:focus,textarea.ta:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-w)}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font-weight:700;font-size:.78em;padding:0 6px;margin-right:6px}
+textarea.ta{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;resize:vertical;min-height:110px;background:var(--panel);font-size:inherit;line-height:1.5}
+.grid2{display:grid;grid-template-columns:170px 1fr 1fr;gap:10px}
+.grid2 .h{font-weight:700;background:var(--soft);border:1px solid var(--line-2);border-radius:6px;padding:8px 10px}
+.grid2 .p{font-weight:700;display:flex;align-items:center;padding:8px 10px;background:var(--soft);border:1px solid var(--line-2);border-radius:6px}
+.ol{margin:0;padding-left:1.4em}
+.ol li{margin-bottom:16px}
+.ol .gp{font-weight:700}
+.acc{border:1px solid var(--line-2);border-radius:6px;margin-bottom:10px;background:var(--panel)}
+.acc .ah{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 14px;cursor:pointer;font-weight:700}
+.acc .ah .st{font-weight:500;font-size:.85em;color:var(--muted);white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.acc .ah .st.done{color:var(--acc-2)}
+.acc .chev{display:inline-flex;transition:transform .2s}
+.acc.open .chev{transform:rotate(180deg)}
+.acc .body{display:none;padding:0 14px 12px}
+.acc.open .body{display:block}
+
+/* Schreiben (wie SODA Modelltest) */
+.post{border:1px solid var(--line);border-radius:6px;margin:4px 0 14px;overflow:hidden}
+.post .pt{display:flex;justify-content:space-between;gap:10px;background:#f3f5f7;padding:6px 12px;font-size:.85em;color:var(--ink-2);border-bottom:1px solid var(--line-2)}
+.post p{padding:10px 12px 12px;margin:0}
+.wr{display:flex;flex-direction:column;flex:1;min-height:0}
+.wr .pb{display:flex;flex-direction:column;padding:14px 16px 12px;gap:10px}
+.sz{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.sz span{font-size:12px;color:var(--muted);margin-right:4px}
+.sz button{min-width:32px;height:30px;border:1px solid var(--line);border-radius:5px;background:#fff;font-weight:700;font-size:15px;padding:0 6px}
+.sz button:hover{background:var(--acc-w)}
+textarea.ed{flex:1;min-height:260px;width:100%;resize:none;border:1.5px solid var(--line);border-radius:6px;padding:14px 16px;font-size:var(--fs);line-height:1.65;background:#fff}
+textarea.ed:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-w)}
+.wc{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--muted)}
+.wc b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:15px}
+.wc.low b{color:var(--warn)}
+.frage{padding:10px 12px;background:var(--soft);border-radius:6px;font-size:.95em}
+
+/* Sprechen */
+.phases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.phs{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border:1px solid var(--line-2);border-radius:16px;font-size:13px;color:var(--muted);background:var(--panel)}
+.phs b{display:inline-flex;width:20px;height:20px;border-radius:50%;align-items:center;justify-content:center;background:var(--soft-2);font-size:11.5px;color:var(--ink-2)}
+.phs.cur{border-color:var(--acc);color:var(--ink);font-weight:700}
+.phs.cur b{background:var(--acc);color:#fff}
+.phs.done b{background:var(--acc-w);color:var(--acc-2)}
+.recbox{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:10px 14px;margin-bottom:12px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9aa3ad;flex:none}
+.dot.live{background:var(--warn);animation:pulse 1s infinite}
+.meter{flex:1;height:8px;background:var(--soft-2);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+.rlab{font-size:14px;font-weight:700;min-width:150px}
+.folie{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px 26px;margin-top:14px}
+.folie h3{margin:0 0 12px;color:var(--acc-2);font-size:1.1em}
+.folie ol{margin:0;padding-left:1.4em}
+.aushang{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:6px;padding:14px 18px;margin-top:14px}
+.lesetext{margin-top:14px}
+
+/* ---------- footer ---------- */
+.foot{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 16px;background:#fff;border-top:1px solid var(--line);flex:none}
+.ovw{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.ovw .lbl{font-size:11.5px;color:var(--muted);line-height:1.25;white-space:nowrap}
+.ovw .lbl b{display:block;color:var(--ink);font-size:13px}
+.chips{display:flex;align-items:center;gap:3px;overflow-x:auto;scrollbar-width:thin;padding:4px 2px;min-width:0}
+.chip{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:26px;padding:0 4px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:11.5px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chip.ans{background:var(--acc);border-color:var(--acc);color:#fff}
+.chipn{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.nav{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;color:var(--ink);white-space:nowrap;text-decoration:none}
+.btn:hover{background:#f3f5f7}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc-2)}
+.btn.out{border-color:var(--acc);color:var(--acc-2)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.sm{height:34px;padding:0 13px;font-size:13.5px}
+
+/* ---------- overlays ---------- */
+.mbg{position:fixed;inset:0;background:rgba(14,22,31,.56);display:flex;align-items:center;justify-content:center;z-index:900;padding:16px}
+.modal{background:#fff;border-radius:8px;width:100%;max-width:470px;padding:22px 24px 20px;box-shadow:0 18px 50px rgba(0,0,0,.28);max-height:calc(100vh - 32px);overflow:auto}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{color:var(--ink-2);margin-bottom:6px}
+.modal .ko{font-size:13px;color:var(--muted)}
+.modal ul{padding-left:1.15em;margin:6px 0 0}
+.modal li{margin:6px 0;color:var(--ink-2)}
+.modal li small{display:block;color:var(--muted);font-size:12.5px}
+.modal .mb{display:flex;justify-content:flex-end;gap:8px;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;font-size:14px;font-weight:700;z-index:950;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
+.toast.w{background:var(--warn)}
+
+/* ---------- start / end / result pages ---------- */
+.page{min-height:100vh;display:flex;flex-direction:column}
+.pgm{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 48px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:8px;width:100%;max-width:760px;padding:30px 34px 28px}
+.sheet .ey{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.sheet h1{font-size:28px;line-height:1.2;margin:6px 0 4px}
+.sheet .sl{color:var(--muted)}
+.sheet h2.sh{font-size:19px;margin:26px 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.facts span{border:1px solid var(--line-2);background:#f6f8f9;border-radius:5px;padding:5px 11px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.rules{border-top:1px solid var(--line-2);padding-top:16px;margin-bottom:18px}
+.rules h2{font-size:15px;margin-bottom:8px}
+.rules ul{padding-left:1.15em;margin:0}
+.rules li{margin:6px 0}
+.rules li small{display:block;color:var(--muted);font-size:13px}
+.namef{display:flex;flex-direction:column;gap:6px;margin:6px 0 20px;max-width:360px}
+.namef label{font-size:13px;font-weight:700;color:var(--ink-2)}
+.namef input{height:40px;border:1.5px solid var(--line);border-radius:6px;padding:0 12px;background:transparent}
+.namef input:focus{outline:none;border-color:var(--acc)}
+.namef input[readonly]{background:var(--soft)}
+.sub{margin:22px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:8px}
+.sub h3{margin:0 0 4px;font-size:16px}
+.sub h3 em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);margin-left:8px}
+.sub p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--muted)}
+.sub .st{font-size:13.5px;font-weight:700}
+.st.ok{color:#1f7a4d}
+.st.no{color:#b3261e}
+html[data-theme="dark"] .st.ok{color:#6FCDB0}
+html[data-theme="dark"] .st.no{color:#F0A49A}
+#autoSt{display:block;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+.back{display:inline-block;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--ink-2);text-decoration:none}
+.back:hover{text-decoration:underline}
+.score{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
+.score .bx{flex:1 1 150px;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;background:#f8f9fa}
+.score .bx small{display:block;font-size:12px;color:var(--ink-2);font-weight:700}
+.score .bx b{font-size:26px;font-variant-numeric:tabular-nums}
+.tparts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.tparts span{font-size:13px;border-radius:5px;padding:4px 10px;background:#f2f4f6;color:var(--ink-2);font-weight:700}
+table.rv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.rv th{text-align:left;font-size:12px;color:var(--muted);border-bottom:2px solid var(--line);padding:6px}
+table.rv td{border-bottom:1px solid var(--line-2);padding:8px 6px;vertical-align:top}
+table.rv td.n{font-weight:700;width:40px}
+table.rv td.m{width:34px;text-align:center;font-weight:700}
+table.rv td.m.r{width:84px}
+table.rv tr.ok td.m{color:var(--acc)}
+table.rv tr.no td.m{color:var(--warn)}
+table.rv tr.no td.g{color:var(--warn)}
+table.rv .tp td{background:#f6f8f9;font-weight:700;font-size:12.5px;color:var(--ink-2);letter-spacing:.04em}
+table.rv .bel{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.rvq{color:var(--ink-2);font-size:13px}
+.rate{display:inline-flex;gap:4px}
+.rate button{width:34px;height:30px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-weight:700;color:var(--ink-2);padding:0}
+.rate button.on{background:var(--acc-w);border-color:var(--acc);color:var(--acc-2)}
+.rate button.no.on{background:var(--warn-w);border-color:var(--warn);color:var(--warn)}
+.wtask{border:1px solid var(--line-2);border-radius:8px;padding:14px 16px;margin-top:14px}
+.wtask h3{font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wtask h3 small{font-size:13px;color:var(--muted)}
+.wtask pre,.mdl{white-space:pre-wrap;font-family:var(--font);font-size:15px;line-height:1.6;background:#f8f9fa;border-radius:6px;padding:12px 14px;margin:10px 0 0}
+.mdl{background:var(--acc-w)}
+.mdl p{margin:0 0 .6em}
+.wtask ul{margin:8px 0 0;padding-left:1.1em}
+.wtask li{margin:4px 0;font-size:14px}
+.wtask audio{width:100%;margin-top:10px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc-2);margin-top:10px}
+.trans{margin-top:8px}
+.trans p{margin:.3em 0;padding:4px 8px;border-radius:4px;font-size:14px}
+.trans p.now{background:var(--acc-w)}
+.trans .who{font-weight:700;color:var(--acc-2);margin-right:6px}
+.hlb{background:var(--acc-w);border-radius:2px}
+.mrow{display:grid;grid-template-columns:92px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line-2)}
+.mrow .t{font-weight:700;color:var(--acc-2)}
+.mrow .d b{display:block;font-size:16px}
+.mrow .d span{display:block;font-size:13px;color:var(--muted)}
+.mrow .d .stt{color:var(--acc-2);font-weight:600}
+.bigtime{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;margin:18px 0 6px}
+.mic{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mic .meter{min-width:160px}
+.keyl{margin:6px 0 0;padding-left:1.1em}
+.keyl li{margin:4px 0;font-size:14px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){.ovw .lbl{display:none}}
+@media (max-width:900px){
+  .exam{height:auto;min-height:100vh}
+  .top{position:sticky;top:0}
+  .top .id > span{display:none}
+  .tabs{position:sticky;top:58px;z-index:4}
+  .abar{position:sticky;top:104px;z-index:4}
+  .vol input{width:70px}
+  .main{flex-direction:column;padding:10px;gap:10px}
+  .pane{flex:none}
+  .pb{overflow:visible}
+  .foot{position:sticky;bottom:0;z-index:4}
+  textarea.ed{min-height:320px}
+  .grid th{top:156px}
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .top{gap:8px;padding:0 10px;height:54px}
+  .tabs{top:54px}
+  .abar{top:100px}
+  .top .id{padding-left:8px}
+  .top .id b{font-size:14px}
+  .top .gz{display:none}
+  .fz button{width:28px}
+  .hlp{display:none}
+  .vol{padding:0 6px}.vol input{width:52px}
+  .timer{padding:0 8px;height:40px;gap:6px}.timer .tl small{display:none}.timer .tl b{font-size:17px}
+  .tab{padding:0 11px}
+  .tab .tx{display:none}
+  .pb{padding:16px 16px 32px}
+  .foot{gap:6px;padding:8px 10px}
+  .chips{display:none}
+  .btn{padding:0 12px}
+  .sheet{padding:22px 18px}
+  .sheet h1{font-size:23px}
+  .abar{padding:8px 12px;gap:10px;flex-wrap:wrap}
+  .mrow{grid-template-columns:72px minmax(0,1fr) auto}
+}
+@media (max-width:400px){
+  .top .logo{display:none}
+  .top .id{padding-left:0;border-left:0}
+}
+@media print{.top,.tabs,.foot,.abar{display:none}}
+</style>
+<!--PORTAL-->
+</head>
+<body>
+<div id="app"></div>
+<audio id="aud" preload="auto"></audio>
+<script>
+(function () {
+'use strict';
+const ALL = /*__DATA__*/null;      // {"1": Modelltest I, "2": …}
+const AUDIO = /*__AUDIO__*/null;   // {"1": {Datei-ID: "audio/1/….mp3" oder Base64}}
+const CONF = /*__CONF__*/null;
+const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+/* ---------- route ---------- */
+function parseRoute(){
+  const m = /^#?(\d{1,2})-(lesen|hoeren|schreiben|sprechen|gesamt|loesungen)$/.exec(location.hash);
+  return m && ALL[m[1]] ? {mt:m[1], mod:m[2]} : null;
+}
+const R = parseRoute();
+const MT = R ? R.mt : Object.keys(ALL).sort((a, b) => a - b)[0];
+const DATA = ALL[MT];
+const ROMAN = ROM[+MT] || MT;
+
+const OFFLINE = !!(CONF && CONF.offline);
+/* SODA-SUBMIT: 제출 주소(Google Apps Script 웹 앱). SODA-Goethe·SODA-TELC Modelltest와 같은 주소를 씁니다. */
+const SUBMIT_URL = (CONF && CONF.submit) || '';
+const LOGO = (CONF && CONF.logo) || '';
+const EXAM_LABEL = 'TestDaF';
+const PREFIX = 'sodaTestDaF.v1.';
+const NO_NAME = '(이름 없음)';
+const FS = [16, 18, 20.5];
+const MODS = {
+  lesen:     {name:'Lesen',     full:'Leseverstehen',          ko:'읽기'},
+  hoeren:    {name:'Hören',     full:'Hörverstehen',           ko:'듣기'},
+  schreiben: {name:'Schreiben', full:'Schriftlicher Ausdruck', ko:'쓰기'},
+  sprechen:  {name:'Sprechen',  full:'Mündlicher Ausdruck',    ko:'말하기'}
+};
+const ORDER = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
+const TASKS = m => DATA[m];
+
+/* ---------- helpers ---------- */
+function lsGet(k){ try { const v = localStorage.getItem(PREFIX + k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function lsSet(k, v){ try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
+function lsDel(k){ try { localStorage.removeItem(PREFIX + k); } catch (e) { /* storage unavailable */ } }
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const fmt = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function words(t){ const m = String(t || '').match(/[A-Za-zÀ-ÖØ-öø-ÿĀ-žẞ0-9]+(?:['’\-][A-Za-zÀ-ÖØ-öø-ÿĀ-žẞ0-9]+)*/g); return m ? m.length : 0; }
+function nowStr(){ const d = new Date(), p = n => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+function minsOf(s){ return Math.round(s / 60); }
+function h(tag, a, ...kids){
+  const e = document.createElement(tag);
+  if (a) for (const k in a){
+    const v = a[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat()){ if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); }
+  return e;
+}
+const ICON = {
+  clock:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 5.5V10l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  lock:'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1.3" fill="currentColor"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
+  check:'<svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5 5.6 10.5 11.5 3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  marker:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.2 10.6 10.6 4.2l2 2-6.4 6.4H4.2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  erase:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 13.5h7.3M2.8 10.2l6.4-6.4 3.4 3.4-5.6 5.6H5.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  vol:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 7h2.6L9 4v10l-3.4-3H3z" fill="currentColor"/><path d="M11.5 6.2a4 4 0 0 1 0 5.6M13.4 4.3a6.7 6.7 0 0 1 0 9.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  next:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.2 2.5 9.7 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* ---------- overlays ---------- */
+function toast(msg, warn){ const t = h('div', {class:'toast' + (warn ? ' w' : ''), role:'status'}, msg); document.body.append(t); setTimeout(() => t.remove(), 2800); }
+function modal(title, lines, buttons){
+  return new Promise(res => {
+    const box = h('div', {class:'modal', role:'dialog', 'aria-modal':'true'}, h('h3', null, title));
+    (lines || []).forEach((l, i) => box.append(typeof l === 'string' ? h('p', {class: i ? 'ko' : ''}, l) : l));
+    const mb = h('div', {class:'mb'});
+    const bg = h('div', {class:'mbg'}, box);
+    (buttons || [{label:'OK', pri:true}]).forEach((b, i) => mb.append(h('button', {class:'btn' + (b.pri ? ' pri' : ''), type:'button', onclick:() => { bg.remove(); res(i); if (b.fn) b.fn(); }}, b.label)));
+    box.append(mb); document.body.append(bg);
+    const f = mb.querySelector('.pri') || mb.querySelector('button'); if (f) f.focus();
+  });
+}
+
+const BACK = OFFLINE ? '#' : 'index.html#d' + MT;
+const app = document.getElementById('app');
+const AUD = document.getElementById('aud');
+window.addEventListener('hashchange', () => location.reload());
+
+/* ---------- state ---------- */
+let S = null;          // Prüfungsteil, der gerade läuft
+let GS = null;         // Gesamtprüfung: {flow, fi, mode}
+let RUN = 0;           // Lauf-Token
+let RUNNING = false;
+let REC = {};          // Aufnahmen (nur im Speicher)
+let RECSAVED = true;
+let AUTO = {};         // Status der automatischen Abgabe je Prüfungsteil
+let markMode = false, clockId = null, saveT = null, lastField = null, micStream = null;
+const stateKey = m => 'mt' + MT + '.' + m + '.state';
+const resultKey = m => 'mt' + MT + '.' + m + '.result';
+function save(){ if (S && S.mod) lsSet(stateKey(S.mod), S); }
+function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+function getFont(){ const v = lsGet('font'); return v === 1 || v === 2 ? v : 0; }
+function applyFont(){ document.documentElement.style.setProperty('--fs', FS[getFont()] + 'px'); $$('#fz button').forEach(b => b.setAttribute('aria-pressed', String(+b.getAttribute('data-fz') === getFont()))); }
+function getVol(){ const v = lsGet('vol'); return typeof v === 'number' ? v : 0.85; }
+function setVol(v){ v = Math.max(0, Math.min(1, v)); AUD.volume = v; lsSet('vol', v); }
+applyFont();
+
+/* 학습 포탈 로그인(../assets/portal-login.js): 제출은 로그인한 학생만, 이름은 포탈 아이디 */
+function portalName(){ const u = window.SODAPortal ? window.SODAPortal.user() : null; return u ? u.id : ''; }
+function portalLine(){ return window.SODAPortal ? window.SODAPortal.lineHtml(true) : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있습니다.' + (OFFLINE ? ' (내려받은 파일에서는 제출할 수 없습니다. 웹 주소에서 여십시오.)' : '') + '</p>'; }
+
+/* ---------- audio ---------- */
+const URLS = {};
+function audioURL(id){
+  const v = AUDIO && AUDIO[MT] && AUDIO[MT][id]; if (!v) return '';
+  if (/\.mp3$/i.test(v)) return v;
+  if (URLS[id]) return URLS[id];
+  const b = atob(v), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return URLS[id] = URL.createObjectURL(new Blob([u], {type:'audio/mpeg'}));
+}
+function stopAudio(){ try { AUD.pause(); } catch (e) { /* ignore */ } AUD.onended = null; AUD.ontimeupdate = null; }
+function skipAudio(){ const f = AUD.onended; AUD.onended = null; stopAudio(); if (f) f(); }
+function playAudio(id, tok, onProg){
+  return new Promise(res => {
+    stopAudio();
+    AUD.src = audioURL(id); AUD.volume = getVol();
+    try { AUD.currentTime = 0; } catch (e) { /* ignore */ }
+    AUD.ontimeupdate = () => { if (tok !== RUN) return; if (onProg) onProg(AUD.currentTime, AUD.duration || 1); };
+    AUD.onended = () => { AUD.onended = null; res(tok === RUN); };
+    const p = AUD.play();
+    if (p && p.catch) p.catch(err => {
+      if (err && err.name === 'NotAllowedError' && tok === RUN){
+        toast('Bitte klicken Sie einmal auf die Seite, um die Wiedergabe zu starten. · 화면을 한 번 누르면 재생됩니다.');
+        document.addEventListener('click', () => { if (tok === RUN) AUD.play().catch(() => {}); }, {once:true});
+      }
+    });
+    const chk = setInterval(() => { if (tok !== RUN){ clearInterval(chk); stopAudio(); res(false); } else if (AUD.ended) clearInterval(chk); }, 200);
+  });
+}
+function wait(sec, tok, onTick){
+  return new Promise(res => {
+    const end = performance.now() + sec * 1000;
+    const iv = setInterval(() => {
+      if (tok !== RUN){ clearInterval(iv); res(false); return; }
+      const left = (end - performance.now()) / 1000;
+      if (onTick) onTick(left);
+      if (left <= 0){ clearInterval(iv); res(true); }
+    }, 200);
+  });
+}
+let actx = null;
+function beep(f, d){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f || 880; o.type = 'sine';
+    g.gain.setValueAtTime(0.0001, actx.currentTime); g.gain.exponentialRampToValueAtTime(0.25, actx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (d || 0.28)); o.connect(g).connect(actx.destination); o.start(); o.stop(actx.currentTime + (d || 0.28) + 0.05);
+  } catch (e) { /* ignore */ }
+}
+
+/* ---------- Hinweise ---------- */
+const RULES = {
+  lesen: [
+    ['Der Prüfungsteil Lesen besteht aus sieben Aufgaben in fester Reihenfolge. Jede Aufgabe hat eine eigene Bearbeitungszeit; die verbleibende Zeit steht oben rechts.', '읽기는 과제 7개를 정해진 순서대로 풉니다. 과제마다 풀이 시간이 따로 있고, 남은 시간은 오른쪽 위에 보입니다.'],
+    ['Wenn die Zeit abgelaufen ist, geht es automatisch mit der nächsten Aufgabe weiter. Zu abgeschlossenen Aufgaben können Sie nicht zurückkehren.', '시간이 끝나면 자동으로 다음 과제로 넘어갑니다. 끝낸 과제로는 돌아갈 수 없습니다.'],
+    ['Mit „Weiter“ beenden Sie eine Aufgabe vorzeitig.', '「Weiter」를 누르면 남은 시간과 관계없이 다음 과제로 넘어갑니다.'],
+    ['Je nach Aufgabe wählen Sie eine Antwort aus, ziehen Textteile an die richtige Stelle oder klicken Sätze an. Statt zu ziehen können Sie ein Textteil anklicken und dann das Feld anklicken.', '과제에 따라 답을 고르거나, 글 조각을 알맞은 자리로 끌어 놓거나, 문장을 눌러 표시합니다. 끌어 놓는 대신 조각을 누른 뒤 자리를 눌러도 됩니다.'],
+    ['Mit „Markieren“ können Sie Textstellen farbig hervorheben. Ein Klick auf eine Markierung entfernt sie wieder.', '「Markieren」을 켜고 드래그하면 지문에 형광펜을 칠할 수 있습니다. 칠한 곳을 누르면 지워집니다.']
+  ],
+  hoeren: [
+    ['Sie hören die Aufgabenstellungen und die Hörtexte über Kopfhörer. Jeder Hörtext wird nur einmal abgespielt; Sie können nicht anhalten oder zurückspulen.', '지시문과 듣기 음성은 헤드폰으로 듣습니다. 음성은 한 번만 재생되고, 멈추거나 되감을 수 없습니다.'],
+    ['Vor jedem Hörtext haben Sie Zeit zum Lesen der Aufgaben, danach Zeit zum Bearbeiten. Die Zeiten laufen automatisch ab.', '음성 전에는 문항을 읽는 시간, 음성 뒤에는 답을 정리하는 시간이 있고 모두 자동으로 흘러갑니다.'],
+    ['In Aufgabe 4 und 5 sehen Sie ein Video. In Aufgabe 3 erscheint die Zusammenfassung erst nach dem Hörtext.', '4번과 5번은 영상 과제입니다. 3번 요약문은 음성이 끝난 뒤에 나타납니다.'],
+    ['Kurzantworten schreiben Sie direkt in die Felder. Umlaute können Sie über die Tasten ä ö ü ß einfügen.', '짧은 답은 입력란에 바로 씁니다. 움라우트는 ä ö ü ß 버튼으로 넣을 수 있습니다.'],
+    ['Stellen Sie die Lautstärke vor dem Start ein.', '시작 전에 음량을 맞추십시오.']
+  ],
+  schreiben: [
+    ['Sie schreiben zwei Texte am Computer: in Aufgabe 1 einen argumentativen Beitrag für ein Forum, in Aufgabe 2 eine Zusammenfassung von Lesetext und Grafik.', '컴퓨터로 글 두 편을 씁니다. 1번은 포럼에 올리는 의견글, 2번은 읽기 글과 그래프의 요약입니다.'],
+    ['Für jede Aufgabe haben Sie 30 Minuten. Danach geht es automatisch weiter.', '과제마다 30분이고, 시간이 끝나면 자동으로 넘어갑니다.'],
+    ['Die Wörter werden automatisch gezählt. Es gibt keine Rechtschreibkorrektur.', '단어 수는 자동으로 셉니다. 맞춤법 자동 교정은 없습니다.'],
+    ['Umlaute und ß können Sie über die Sonderzeichen-Tasten einfügen.', 'ä, ö, ü, ß는 특수문자 버튼으로 넣을 수 있습니다.']
+  ],
+  sprechen: [
+    ['Sie hören die Aufgabenstellungen über Kopfhörer und lesen sie am Bildschirm mit. Nach der Vorbereitungszeit wird Ihre Antwort automatisch aufgenommen.', '지시문을 들으며 화면으로 함께 읽습니다. 준비 시간이 끝나면 대답이 자동으로 녹음됩니다.'],
+    ['Zehn Sekunden vor dem Ende der Sprechzeit färbt sich die Zeitanzeige rot.', '말하기 시간이 10초 남으면 시간 표시가 빨간색으로 바뀝니다.'],
+    ['Die Aufnahmen werden nicht gespeichert und nicht hochgeladen. Laden Sie sie im Ergebnis herunter, bevor Sie die Seite verlassen.', '녹음은 저장되거나 서버로 보내지지 않습니다. 결과 화면에서 내려받지 않으면 페이지를 나갈 때 지워집니다.'],
+    ['Testen Sie vorher Ihr Mikrofon und erlauben Sie dem Browser den Zugriff.', '시작 전에 마이크를 시험하고, 브라우저의 마이크 사용을 허용하십시오.']
+  ],
+  gesamt: [
+    ['Die Gesamtprüfung läuft wie im Testzentrum: Lesen, Hören, 30 Minuten Pause, Schreiben, Sprechen.', '전체 시험은 시험장과 같은 순서입니다. 읽기, 듣기, 쉬는 시간 30분, 쓰기, 말하기 순서로 봅니다.'],
+    ['Nach jedem Prüfungsteil wird das Ergebnis gespeichert und – wenn Sie im Lernportal angemeldet sind – automatisch an Ihre Lehrkraft geschickt.', '영역이 끝날 때마다 결과가 저장되고, 학습 포탈에 로그인했다면 선생님께 자동으로 제출됩니다.'],
+    ['Die Pause können Sie verkürzen. Vor dem Prüfungsteil Sprechen testen Sie Ihr Mikrofon.', '쉬는 시간은 줄일 수 있습니다. 말하기 전에 마이크를 시험합니다.'],
+    ['Die Aufnahmen aus dem Prüfungsteil Sprechen laden Sie am Ende herunter; sie werden nicht gespeichert.', '말하기 녹음은 마지막 화면에서 내려받습니다. 저장되지 않습니다.']
+  ]
+};
+function dur(mod){
+  if (mod === 'lesen' || mod === 'schreiben') return TASKS(mod).reduce((a, t) => a + t.zeit, 0);
+  if (mod === 'hoeren') return TASKS(mod).reduce((a, t) => a + t.narrDur + t.lesen + t.audioDur + t.nach + 2, 0);
+  if (mod === 'sprechen') return TASKS(mod).reduce((a, t) => a + t.narrDur + t.phasen.reduce((b, p) => b + (p[0] === 'hoeren' ? t.beitrag_dur : p[1]), 0) + 4, 0);
+  return 0;
+}
+function itemCount(mod){ return TASKS(mod).reduce((a, t) => a + itemStates(mod, t, {}).length, 0); }
+
+/* ---------- top bar ---------- */
+function topHTML(mod, running){
+  const f = getFont();
+  const name = mod === 'gesamt' ? 'Gesamtprüfung' : mod === 'loesungen' ? 'Lösungen' : (MODS[mod] ? MODS[mod].name : '');
+  const timed = MODS[mod];
+  return '<header class="top">' + (LOGO ? '<img class="logo" src="' + LOGO + '" alt="Sophia Deutsch Akademie">' : '') +
+    '<div class="id"><b><span class="gz">Digitaler </span>TestDaF' + (name ? ' · ' + esc(name) : '') + '</b><span>Modelltest ' + esc(ROMAN) + ' · Übungsprüfung im digitalen Format · Sophia Deutsch Akademie' + (running && S && S.mode === 'uebung' ? ' · Übungsmodus' : '') + '</span></div>' +
+    '<div class="sp"></div><div class="tool">' +
+    (running && (mod === 'hoeren' || mod === 'sprechen') ? '<div class="vol" title="Lautstärke">' + ICON.vol + '<input type="range" min="0" max="100" step="1" id="volr" aria-label="Lautstärke"></div>' : '') +
+    (running ? '<button class="hlp" id="help" type="button" title="Hinweise" aria-label="Hinweise">?</button>' : '') +
+    (running ? '<div class="fz" id="fz" role="group" aria-label="Schriftgröße">' + [0, 1, 2].map(i => '<button type="button" class="s' + (i + 1) + '" data-fz="' + i + '" aria-pressed="' + (f === i) + '" aria-label="Schriftgröße ' + (i + 1) + '">A</button>').join('') + '</div>' : '') +
+    (timed ? '<div class="timer" id="tm" role="timer" aria-live="off">' + ICON.clock + '<div class="tl"><small>Verbleibende Zeit</small><b id="tmv">' + fmt(running ? 0 : dur(mod)) + '</b></div></div>' : '') +
+    '</div></header>';
+}
+function setTimer(left, lowAt){ const v = $('#tmv'); if (v) v.textContent = fmt(left); const tm = $('#tm'); if (tm) tm.classList.toggle('low', lowAt >= 0 && left <= lowAt); }
+function bindTop(mod){
+  $$('#fz button').forEach(b => b.addEventListener('click', () => { lsSet('font', +b.getAttribute('data-fz')); applyFont(); }));
+  const vr = $('#volr'); if (vr){ vr.value = Math.round(getVol() * 100); AUD.volume = getVol(); vr.addEventListener('input', () => setVol(vr.value / 100)); }
+  const hp = $('#help'); if (hp) hp.addEventListener('click', () => {
+    const ul = h('ul', null, ...RULES[mod].map(r => h('li', null, r[0], h('small', null, r[1]))));
+    modal('Hinweise · ' + MODS[mod].name, [ul], [{label:'Schließen', pri:true}]);
+  });
+}
+
+/* ---------- Modulauswahl (ohne Adresse, z. B. heruntergeladene Datei) ---------- */
+function showHome(){
+  stopAll();
+  const rows = ORDER.map(m => {
+    const res = lsGet(resultKey(m)), st = lsGet(stateKey(m));
+    const info = m === 'lesen' ? '7 Aufgaben · ' + minsOf(dur(m)) + ' Minuten' : m === 'hoeren' ? '7 Aufgaben · ca. ' + minsOf(dur(m)) + ' Minuten · Kopfhörer' : m === 'schreiben' ? '2 Aufgaben · ' + minsOf(dur(m)) + ' Minuten' : '7 Aufgaben · ca. ' + minsOf(dur(m)) + ' Minuten · Mikrofon';
+    const stt = st ? '진행 중 · 이어서 풀기 가능' : res ? '최근 제출 ' + res.finished + (res.score ? ' · ' + res.score.pts + '/' + res.score.max + '점' : '') : '';
+    return '<div class="mrow"><span class="t">' + MODS[m].name + '</span><span class="d"><b>' + MODS[m].full + '</b><span>' + info + '</span>' + (stt ? '<span class="stt">' + esc(stt) + '</span>' : '') + '</span><a class="btn sm pri" href="#' + MT + '-' + m + '">시작</a></div>';
+  }).join('');
+  app.innerHTML = '<div class="page">' + topHTML('', false) + '<main class="pgm"><section class="sheet">' +
+    '<p class="ey">Digitaler TestDaF</p><h1>Modelltest ' + esc(ROMAN) + '</h1><p class="sl">Prüfungsteil auswählen · 영역을 고르면 디지털 시험 화면이 열립니다.</p>' +
+    '<h2 class="sh">Am Computer</h2>' + rows +
+    '<div class="mrow"><span class="t">Gesamt</span><span class="d"><b>Gesamtprüfung</b><span>Lesen · Hören · Pause · Schreiben · Sprechen</span></span><a class="btn sm" href="#' + MT + '-gesamt">시작</a></div>' +
+    '<div class="mrow"><span class="t">Lösungen</span><span class="d"><b>Lösungen und Transkripte</b><span>Lösungsschlüssel · Belege · Transkripte · Musterlösungen</span></span><a class="btn sm" href="#' + MT + '-loesungen">보기</a></div>' +
+    '<p class="note">© Sophia Deutsch Akademie · Übungsmaterial zur Prüfungsvorbereitung – kein offizielles Material des TestDaF-Instituts.</p></section></main></div>';
+}
+
+/* ---------- start page ---------- */
+function factsOf(mod){
+  if (mod === 'lesen') return [minsOf(dur(mod)) + ' Minuten', '7 Aufgaben', itemCount(mod) + ' Items', 'feste Zeit pro Aufgabe'];
+  if (mod === 'hoeren') return ['ca. ' + minsOf(dur(mod)) + ' Minuten', '7 Aufgaben', itemCount(mod) + ' Items', 'jeder Hörtext nur einmal', 'Kopfhörer empfohlen'];
+  if (mod === 'schreiben') return [minsOf(dur(mod)) + ' Minuten', '2 Aufgaben', 'je 30 Minuten', 'Wörterzähler'];
+  if (mod === 'sprechen') return ['ca. ' + minsOf(dur(mod)) + ' Minuten', '7 Aufgaben', 'Aufnahme am Computer', 'Mikrofon und Kopfhörer'];
+  const tot = dur('lesen') + dur('hoeren') + 1800 + dur('schreiben') + dur('sprechen');
+  return ['Lesen ' + minsOf(dur('lesen')) + ' Min.', 'Hören ca. ' + minsOf(dur('hoeren')) + ' Min.', 'Pause 30 Min.', 'Schreiben ' + minsOf(dur('schreiben')) + ' Min.', 'Sprechen ca. ' + minsOf(dur('sprechen')) + ' Min.', 'zusammen ca. ' + Math.floor(tot / 3600) + ' Std. ' + Math.round((tot % 3600) / 60) + ' Min.'];
+}
+function rulesHTML(mod){ return '<div class="rules"><h2>Hinweise</h2><ul>' + RULES[mod].map(r => '<li>' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></li>').join('') + '</ul></div>'; }
+function probeHTML(mod){
+  if (mod === 'hoeren') return '<div class="rules"><h2>Tonprobe</h2><div class="acts"><div class="vol">' + ICON.vol + '<input type="range" min="0" max="100" step="1" id="volr0" aria-label="Lautstärke"></div><button class="btn sm" id="probe" type="button">Tonprobe abspielen</button></div>' +
+    '<p class="note" style="margin-top:8px">Spielt die ersten Sekunden der Aufgabenstellung zu Aufgabe 1 ab. · 음량 확인용으로 1번 지시문 앞부분을 몇 초 들려줍니다.</p></div>';
+  if (mod === 'sprechen') return '<div class="rules"><h2>Mikrofontest</h2><div class="mic"><button class="btn sm" id="mict" type="button">Mikrofon testen</button><span class="dot" id="micd"></span><div class="meter"><i id="micm"></i></div></div>' +
+    '<p class="note" id="micn" style="margin-top:8px">Sagen Sie nach dem Klick fünf Sekunden lang einen Satz; danach hören Sie Ihre Aufnahme. · 누른 뒤 5초 동안 한 문장을 말하면 녹음이 다시 들립니다.</p><div id="micp"></div></div>';
+  return '';
+}
+function bindProbe(mod){
+  if (mod === 'hoeren'){
+    const vr = $('#volr0'); if (vr){ vr.value = Math.round(getVol() * 100); vr.addEventListener('input', () => setVol(vr.value / 100)); }
+    const b = $('#probe'); if (b) b.addEventListener('click', async () => {
+      const tok = ++RUN; b.disabled = true; b.textContent = 'Tonprobe läuft …';
+      AUD.src = audioURL(TASKS('hoeren')[0].narr); AUD.volume = getVol(); try { AUD.currentTime = 0; } catch (e) { /* ignore */ }
+      AUD.play().catch(() => toast('Audio konnte nicht abgespielt werden.', true));
+      await wait(6, tok); stopAudio(); b.disabled = false; b.textContent = 'Tonprobe abspielen';
+    });
+  }
+  if (mod === 'sprechen'){
+    const b = $('#mict'); if (b) b.addEventListener('click', async () => {
+      const n = $('#micn'), d = $('#micd'), m = $('#micm'), p = $('#micp');
+      try {
+        const st = await getMic(); b.disabled = true;
+        const stop = levelMeter(st, m); d.classList.add('live');
+        const mime = pickMime(); const rec = new MediaRecorder(st, mime ? {mimeType:mime} : undefined); const ch = [];
+        rec.ondataavailable = e => { if (e.data.size) ch.push(e.data); }; rec.start();
+        n.textContent = 'Aufnahme läuft … (5 Sekunden) · 녹음 중입니다.'; await sleep(5000);
+        await new Promise(r => { rec.onstop = r; rec.stop(); });
+        stop(); d.classList.remove('live'); b.disabled = false;
+        p.innerHTML = ''; p.append(h('audio', {controls:true, src:URL.createObjectURL(new Blob(ch, {type:rec.mimeType || 'audio/webm'})), autoplay:true, style:'width:100%;margin-top:8px'}));
+        n.textContent = 'Hören Sie Ihre Aufnahme. Wenn Sie sich gut hören, können Sie beginnen. · 녹음이 잘 들리면 시작하십시오.';
+      } catch (e) { n.textContent = 'Kein Zugriff auf das Mikrofon. Erlauben Sie den Zugriff in der Adressleiste. · 마이크를 쓸 수 없습니다. 주소창에서 마이크 사용을 허용하십시오.'; }
+    });
+  }
+}
+function showStart(mod){
+  stopAll();
+  const saved = lsGet(stateKey(mod)), res = lsGet(resultKey(mod));
+  const pn = portalName();
+  let x = '<div class="page">' + topHTML(mod, false) + '<main class="pgm"><section class="sheet">' +
+    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Prüfungsteil ' + MODS[mod].name + '</p>' +
+    '<h1>Digitaler TestDaF · ' + MODS[mod].full + '</h1>' +
+    '<p class="sl">Übungsprüfung im digitalen Format — so wie am Computer im Testzentrum.</p>' +
+    '<div class="facts">' + factsOf(mod).map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML(mod) +
+    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div>' + probeHTML(mod) + '<div class="acts">';
+  if (saved) x += '<button class="btn pri" id="resume" type="button">Prüfung fortsetzen (Aufgabe ' + (saved.ti + 1) + ')</button><button class="btn" id="restart" type="button">Neu beginnen</button>';
+  else x += '<button class="btn pri" id="go" type="button">Prüfung starten</button><button class="btn out" id="practice" type="button">Übungsmodus</button>';
+  if (res) x += '<button class="btn" id="seeres" type="button">Letztes Ergebnis</button>';
+  x += '</div><p class="note">Übungsmodus: 시간이 끝나도 자동으로 넘어가지 않고, 듣기 음성을 멈추거나 다시 들을 수 있습니다.</p>' +
+    '<p class="note">Die Prüfungszeit beginnt erst, wenn Sie auf „Starten“ klicken. · 시작 버튼을 눌러야 시간이 흐릅니다. 시험 중 창을 닫으면 그 시점까지 저장되고, 다시 열면 이어서 풀 수 있습니다' + (mod === 'hoeren' || mod === 'sprechen' ? '(그때 하던 과제는 처음부터 다시 합니다)' : '') + '.</p>' +
+    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+  app.innerHTML = x;
+  const nm = $('#nm'); nm.addEventListener('input', () => lsSet('name', nm.value.trim()));
+  bindProbe(mod);
+  const go = mode => begin(mod, freshState(mod, mode));
+  if ($('#go')) $('#go').addEventListener('click', () => go('exam'));
+  if ($('#practice')) $('#practice').addEventListener('click', () => go('uebung'));
+  if ($('#resume')) $('#resume').addEventListener('click', () => begin(mod, saved));
+  if ($('#restart')) $('#restart').addEventListener('click', () => modal('Neu beginnen?', ['Ihre bisherigen Antworten in diesem Prüfungsteil werden gelöscht.', '지금까지의 답이 지워집니다.'], [{label:'Abbrechen'}, {label:'Neu beginnen', pri:true, fn:() => { lsDel(stateKey(mod)); showStart(mod); }}]));
+  if ($('#seeres')) $('#seeres').addEventListener('click', () => showResult(res));
+  window.scrollTo(0, 0);
+}
+function freshState(mod, mode){
+  return {v:1, mod, mode, ti:0, ans:{}, notes:{}, ovr:{}, rem:null, used:0, started:Date.now(), name:(portalName() || ($('#nm') ? $('#nm').value.trim() : '') || lsGet('name') || '')};
+}
+
+/* ---------- Gesamtprüfung ---------- */
+const GKEY = 'mt' + MT + '.gesamt.state';
+function showGesamtStart(){
+  stopAll();
+  const saved = lsGet(GKEY);
+  const pn = portalName();
+  let x = '<div class="page">' + topHTML('gesamt', false) + '<main class="pgm"><section class="sheet">' +
+    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Gesamtprüfung</p><h1>Digitaler TestDaF · Gesamtprüfung</h1>' +
+    '<p class="sl">Alle vier Prüfungsteile nacheinander, wie im Testzentrum.</p>' +
+    '<div class="facts">' + factsOf('gesamt').map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML('gesamt') +
+    '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div><div class="acts">';
+  if (saved && saved.fi < saved.flow.length) x += '<button class="btn pri" id="gres" type="button">Fortsetzen: ' + esc(stepName(saved.flow[saved.fi])) + '</button><button class="btn" id="gnew" type="button">Neu beginnen</button>';
+  else x += '<button class="btn pri" id="ggo" type="button">Gesamtprüfung starten</button><button class="btn out" id="gpr" type="button">Übungsmodus</button>';
+  x += '</div><p class="note">Die einzelnen Prüfungsteile können Sie auch getrennt bearbeiten. · 영역별로 따로 풀 수도 있습니다.</p><a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+  app.innerHTML = x;
+  const nm = $('#nm'); nm.addEventListener('input', () => lsSet('name', nm.value.trim()));
+  const start = mode => { GS = {flow:['lesen', 'hoeren', 'pause', 'schreiben', 'sprechen'], fi:0, mode}; lsSet(GKEY, GS); ORDER.forEach(m => lsDel(stateKey(m))); nextStep(); };
+  if ($('#ggo')) $('#ggo').addEventListener('click', () => start('exam'));
+  if ($('#gpr')) $('#gpr').addEventListener('click', () => start('uebung'));
+  if ($('#gres')) $('#gres').addEventListener('click', () => { GS = saved; nextStep(); });
+  if ($('#gnew')) $('#gnew').addEventListener('click', () => modal('Neu beginnen?', ['Die Gesamtprüfung beginnt wieder mit dem Prüfungsteil Lesen.', '전체 시험을 읽기부터 다시 시작합니다.'], [{label:'Abbrechen'}, {label:'Neu beginnen', pri:true, fn:() => { lsDel(GKEY); showGesamtStart(); }}]));
+  window.scrollTo(0, 0);
+}
+function stepName(st){ return st === 'pause' ? 'Pause' : 'Prüfungsteil ' + MODS[st].name; }
+function nextStep(){
+  stopAll();
+  const st = GS.flow[GS.fi];
+  if (!st){ showGesamtEnd(); return; }
+  if (st === 'pause'){ showPause(); return; }
+  const no = ORDER.indexOf(st) + 1;
+  const saved = lsGet(stateKey(st));
+  app.innerHTML = '<div class="page">' + topHTML(st, false) + '<main class="pgm"><section class="sheet">' +
+    '<p class="ey">Gesamtprüfung · Teil ' + no + ' von 4</p><h1>Prüfungsteil ' + MODS[st].name + '</h1><p class="sl">' + MODS[st].full + ' · ' + MODS[st].ko + '</p>' +
+    '<div class="facts">' + factsOf(st).map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML(st) + probeHTML(st) +
+    '<div class="acts"><button class="btn pri" id="pgo" type="button">' + (saved ? 'Fortsetzen (Aufgabe ' + (saved.ti + 1) + ')' : 'Prüfungsteil starten') + '</button></div>' +
+    '<a class="back" href="#" id="gback">← Gesamtprüfung unterbrechen</a></section></main></div>';
+  bindProbe(st);
+  $('#pgo').addEventListener('click', () => begin(st, saved || freshState(st, GS.mode)));
+  $('#gback').addEventListener('click', e => { e.preventDefault(); showGesamtStart(); });
+  window.scrollTo(0, 0);
+}
+function showPause(){
+  const tok = ++RUN, tot = 1800;
+  app.innerHTML = '<div class="page">' + topHTML('gesamt', false) + '<main class="pgm"><section class="sheet" style="text-align:center">' +
+    '<p class="ey">Gesamtprüfung</p><h1>Pause</h1><p class="sl">Danach geht es mit dem Prüfungsteil Schreiben weiter. · 쉬는 시간이 끝나면 쓰기를 시작합니다.</p>' +
+    '<div class="bigtime" id="pz">' + fmt(tot) + '</div><div class="acts" style="justify-content:center"><button class="btn pri" id="pend" type="button">Pause beenden und weiter</button></div></section></main></div>';
+  const done = () => { RUN++; GS.fi++; lsSet(GKEY, GS); nextStep(); };
+  $('#pend').addEventListener('click', done);
+  wait(tot, tok, l => { const e = $('#pz'); if (e) e.textContent = fmt(l); }).then(ok => { if (ok) done(); });
+}
+function showGesamtEnd(){
+  stopAll();
+  lsDel(GKEY);
+  let x = '<div class="page">' + topHTML('gesamt', false) + '<main class="pgm"><section class="sheet" style="max-width:880px">' +
+    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Gesamtprüfung · Ergebnis</p><h1>Ergebnisse</h1><p class="sl">Alle Prüfungsteile sind abgeschlossen. · 네 영역이 모두 끝났습니다.</p>';
+  ORDER.forEach(m => {
+    const res = lsGet(resultKey(m));
+    let sum = '–';
+    if (res){
+      if (res.score) sum = res.score.pts + ' / ' + res.score.max + ' Punkte (' + Math.round(res.score.pts / res.score.max * 100) + ' %)';
+      else if (m === 'schreiben') sum = TASKS('schreiben').map(t => words(((res.ans || {})[t.id] || {}).text || '') + ' Wörter').join(' · ');
+      else if (m === 'sprechen') sum = (res.rec || []).filter(r => r.dur > 0).length + ' / 7 Aufnahmen';
+    }
+    x += '<div class="mrow"><span class="t">' + MODS[m].name + '</span><span class="d"><b>' + esc(sum) + '</b><span class="st ' + (AUTO[m] ? AUTO[m].cls : '') + '" data-auto="' + m + '">' + esc(AUTO[m] ? AUTO[m].msg : '') + '</span></span>' + (res ? '<button class="btn sm" type="button" data-res="' + m + '">Ergebnis</button>' : '') + '</div>';
+  });
+  x += recsHTML() + '<p class="note">Die offizielle Einstufung (TDN 3–5) nimmt das TestDaF-Institut vor. Diese Auswertung dient der Orientierung im Unterricht. · 이 결과는 수업용 참고 자료입니다.</p>' +
+    '<div class="acts" style="margin-top:18px"><a class="btn" href="' + BACK + '">영역 선택</a></div></section></main></div>';
+  app.innerHTML = x;
+  bindRecs();
+  $$('[data-res]').forEach(b => b.addEventListener('click', () => showResult(lsGet(resultKey(b.getAttribute('data-res'))), false, true)));
+  window.scrollTo(0, 0);
+}
+
+/* ---------- exam shell ---------- */
+function begin(mod, state){
+  stopAll();
+  S = state; S.mod = mod;
+  if (!S.ans) S.ans = {}; if (!S.notes) S.notes = {}; if (!S.ovr) S.ovr = {};
+  if (!S.name) S.name = portalName() || lsGet('name') || '';
+  if (mod === 'sprechen' && S.ti === 0) { REC = {}; RECSAVED = true; }
+  RUNNING = true; markMode = false;
+  save();
+  clockId = setInterval(() => { if (!RUNNING || !S) return; S.used = (S.used || 0) + 1; if (S.used % 5 === 0) save(); }, 1000);
+  runTask();
+}
+function stopAll(){
+  RUN++; stopAudio(); RUNNING = false;
+  clearInterval(clockId); clockId = null;
+  $$('.pop').forEach(x => x.remove());
+}
+function shell(){
+  const mod = S.mod, tasks = TASKS(mod), idx = S.ti;
+  app.innerHTML = '<div class="exam" id="exam">' + topHTML(mod, true) +
+    '<nav class="tabs" aria-label="Aufgaben"><div class="tl" role="tablist" id="tabs">' + tasks.map((x, i) =>
+      '<button class="tab' + (i < idx ? ' done' : '') + '" role="tab" type="button" aria-selected="' + (i === idx) + '"' + (i === idx ? '' : ' disabled') + '><span class="tx">Aufgabe </span>' + (i + 1) +
+      (i < idx ? '<span class="lock">' + ICON.check + '</span>' : i > idx ? '<span class="lock">' + ICON.lock + '</span>' : '') + '</button>').join('') +
+    '</div><div class="tr" id="tools"></div></nav>' +
+    (mod === 'hoeren' || mod === 'sprechen' ? '<div class="abar" id="abar"><div class="st"><span class="dot"></span><span id="ast">Bereit</span></div><div class="pg"><i id="apg"></i></div><span class="tm" id="atm"></span><span class="pc" id="apc"></span></div>' : '') +
+    '<main class="main" id="main"></main>' +
+    '<footer class="foot"><div class="ovw"><div class="lbl">' + MODS[mod].name + ' · Aufgabe<b>' + (idx + 1) + ' von ' + tasks.length + '</b></div><div class="chips" id="chips"></div></div><div class="nav" id="nav"></div></footer></div>';
+  bindTop(mod); applyFont();
+  return {main:$('#main'), tools:$('#tools'), nav:$('#nav')};
+}
+function abar(){ return {el:$('#abar'), st:$('#ast'), pg:$('#apg'), tm:$('#atm'), pc:$('#apc')}; }
+function pane(cls, title, sub){
+  const pb = h('div', {class:'pb'});
+  const p = h('section', {class:'pane ' + cls}, h('div', {class:'ph'}, h('h2', null, title), sub ? h('span', {class:'sub2'}, sub) : null), pb);
+  p.pb = pb; return p;
+}
+function anw(t){ return h('div', {class:'anw', html:t.anweisung}); }
+function markTools(ui){
+  ui.tools.append(
+    h('button', {class:'tbtn', id:'mk', type:'button', 'aria-pressed':'false', title:'Textstellen markieren', html:ICON.marker + '<span class="tx">Markieren</span>', onclick:e => { markMode = !markMode; e.currentTarget.setAttribute('aria-pressed', String(markMode)); $$('.pb.markable').forEach(p => p.classList.toggle('mk', markMode)); }}),
+    h('button', {class:'tbtn icon', type:'button', title:'Markierungen in dieser Aufgabe löschen', 'aria-label':'Markierungen löschen', html:ICON.erase, onclick:() => { $$('mark.hl').forEach(unwrap); }}));
+}
+function umlTools(box){
+  ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].forEach(c => box.append(h('button', {class:box.classList.contains('sz') ? '' : 'tbtn ch', type:'button', onmousedown:e => e.preventDefault(), onclick:() => insertChar(c)}, c)));
+}
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input[type=text],textarea')) lastField = e.target; });
+function insertChar(c){
+  const f = lastField; if (!f || !document.body.contains(f)){ toast('Klicken Sie zuerst in ein Eingabefeld. · 먼저 입력란을 누르십시오.'); return; }
+  f.focus();
+  if (!document.execCommand || !document.execCommand('insertText', false, c)){
+    const a = f.selectionStart, b = f.selectionEnd; f.value = f.value.slice(0, a) + c + f.value.slice(b); f.selectionStart = f.selectionEnd = a + c.length;
+    f.dispatchEvent(new Event('input', {bubbles:true}));
+  }
+}
+/* Markieren (wie SODA Modelltest: Modus einschalten, Text ziehen) */
+function unwrap(m){ const p = m.parentNode; if (!p) return; while (m.firstChild) p.insertBefore(m.firstChild, m); m.remove(); p.normalize(); }
+function markSelection(){
+  const sel = window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+  const range = sel.getRangeAt(0);
+  const anc = range.commonAncestorContainer.nodeType === 1 ? range.commonAncestorContainer : range.commonAncestorContainer.parentNode;
+  const root = anc.closest('.markable'); if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:n => range.intersectsNode(n) && n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes){
+    if (n.parentNode.closest('mark.hl,button,select,input,textarea,.pop')) continue;
+    const s = n === range.startContainer ? range.startOffset : 0, e = n === range.endContainer ? range.endOffset : n.nodeValue.length;
+    if (e <= s) continue;
+    const mid = n.splitText(s); mid.splitText(e - s);
+    const m = h('mark', {class:'hl', title:'Klicken zum Entfernen'}); mid.parentNode.insertBefore(m, mid); m.append(mid);
+  }
+  sel.removeAllRanges();
+}
+document.addEventListener('mouseup', () => { if (markMode) setTimeout(markSelection, 0); });
+document.addEventListener('touchend', () => { if (markMode) setTimeout(markSelection, 40); });
+document.addEventListener('click', e => {
+  const m = e.target.closest && e.target.closest('mark.hl');
+  if (m && markMode){ unwrap(m); return; }
+  if (!(e.target.closest && e.target.closest('.gapw'))) $$('.pop').forEach(x => x.remove());
+});
+/* Antworten sichern und Übersicht aktualisieren */
+function onAnyChange(){ if (!RUNNING || !S) return; saveSoon(); setTimeout(refreshChips, 0); }
+['input', 'change', 'pointerup', 'click'].forEach(ev => document.addEventListener(ev, onAnyChange, true));
+window.addEventListener('beforeunload', e => { if (RUNNING || (!RECSAVED && Object.keys(REC).length)){ save(); e.preventDefault(); e.returnValue = ''; } });
+
+function itemStates(mod, t, A){
+  A = A || {};
+  const filled = v => v != null && String(v).trim() !== '';
+  if (mod === 'lesen') switch (t.typ){
+    case 'gaps': return t.segs.filter(s => s.gap).map(s => A[s.gap] != null);
+    case 'order': { const sl = A.slots || []; return [0, 1, 2, 3, 4].map(i => !!sl[i]); }
+    case 'mc': return t.fragen.map((f, i) => A[i] != null);
+    case 'acts': return [1, 2, 3, 4].map(n => A[n] != null);
+    case 'matrix': return t.aussagen.map((a, i) => A[i] != null);
+    case 'table': { const sl = A.slots || [[null, null], [null, null]]; return [sl[0][0], sl[0][1], sl[1][0], sl[1][1]].map(Boolean); }
+    case 'summary': { const k = (A.mk || []).length; return Array.from({length:t.anzahl}, (_, i) => i < k); }
+  }
+  if (mod === 'hoeren') switch (t.typ){
+    case 'table': return [1, 2, 3, 4, 5].map(n => filled(A[n]));
+    case 'grid': return t.felder.map((f, i) => filled(A[i]));
+    case 'summary': { const k = (A.mk || []).length; return Array.from({length:t.anzahl}, (_, i) => i < k); }
+    case 'matrix': return t.aussagen.map((a, i) => A[i] != null);
+    case 'outline': return t.gliederung.map((g, i) => filled(A[i]));
+    case 'mc': return t.fragen.map((f, i) => A[i] != null);
+    case 'words': { const k = (A.mk || []).length; return [0, 1, 2, 3].map(i => i < k); }
+  }
+  return [];
+}
+function refreshChips(){
+  const box = $('#chips'); if (!box || !S) return;
+  const t = TASKS(S.mod)[S.ti]; if (!t) return;
+  if (S.mod === 'schreiben'){ box.innerHTML = '<span class="chipn">' + words((S.ans[t.id] || {}).text || '') + ' Wörter</span>'; return; }
+  if (S.mod === 'sprechen'){ box.innerHTML = ''; return; }
+  const st = itemStates(S.mod, t, S.ans[t.id]);
+  box.innerHTML = st.map((v, i) => '<span class="chip' + (v ? ' ans' : '') + '">' + (i + 1) + '</span>').join('') + '<span class="chipn">' + st.filter(Boolean).length + ' / ' + st.length + ' bearbeitet</span>';
+}
+function navButton(ui, opts){
+  const last = S.ti + 1 >= TASKS(S.mod).length;
+  const b = h('button', {class:'btn pri', id:'next', type:'button', disabled:opts && opts.disabled, html:(last ? 'Abgeben' : 'Weiter') + (last ? '' : ICON.next), onclick:() => nextTask(true)});
+  ui.nav.append(b); return b;
+}
+async function nextTask(ask){
+  const last = S.ti + 1 >= TASKS(S.mod).length, ti0 = S.ti;
+  if (ask){
+    const i = await modal(last ? 'Prüfungsteil abgeben?' : 'Aufgabe beenden?',
+      last ? ['Möchten Sie den Prüfungsteil ' + MODS[S.mod].name + ' jetzt abgeben?', MODS[S.mod].ko + ' 영역을 지금 제출할까요? 제출하면 바로 채점됩니다.'] : ['Möchten Sie diese Aufgabe wirklich beenden? Sie können danach nicht mehr zu dieser Aufgabe zurückkehren.', '이 과제를 끝낼까요? 끝낸 과제로는 돌아갈 수 없습니다.'],
+      [{label:'Abbrechen'}, {label:last ? 'Abgeben' : 'Aufgabe beenden', pri:true}]);
+    if (i !== 1 || !RUNNING || !S || S.ti !== ti0) return;
+  }
+  RUN++; stopAudio();
+  if (curStop) { const f = curStop; curStop = null; await f(); }
+  S.ti++; S.rem = null; save();
+  if (S.ti >= TASKS(S.mod).length) finishModule(); else runTask();
+}
+let curStop = null;   // laufende Aufnahme beenden
+function runTask(){
+  const t = TASKS(S.mod)[S.ti]; const tok = ++RUN; stopAudio(); DND.picked = null; markMode = false;
+  $$('.mbg').forEach(x => x.remove());
+  const ui = shell();
+  if (S.mod === 'lesen') runLesen(t, tok, ui);
+  else if (S.mod === 'hoeren') runHoeren(t, tok, ui);
+  else if (S.mod === 'schreiben') runSchreiben(t, tok, ui);
+  else runSprechen(t, tok, ui);
+  refreshChips();
+  window.scrollTo(0, 0);
+}
+function taskTimer(t, tok, lowAt){
+  const total = t.zeit;
+  let left = S.rem != null && S.rem > 0 ? S.rem : total;
+  setTimer(left, lowAt);
+  const end = performance.now() + left * 1000;
+  const iv = setInterval(() => {
+    if (tok !== RUN){ clearInterval(iv); return; }
+    left = (end - performance.now()) / 1000;
+    S.rem = Math.max(0, Math.ceil(left));
+    setTimer(Math.max(0, left), lowAt);
+    if (left <= 0){
+      clearInterval(iv);
+      if (S.mode === 'exam'){ if (S.ti + 1 < TASKS(S.mod).length) toast('Die Zeit für diese Aufgabe ist abgelaufen. · 이 과제의 시간이 끝났습니다.'); nextTask(false); }
+      else toast('Die vorgesehene Zeit ist abgelaufen. Sie können die Aufgabe noch abschließen. · 정해진 시간이 지났습니다. 마저 풀고 넘어가십시오.');
+    }
+  }, 250);
+}
+
+/* ---------- Ziehen und Ablegen (Maus, Touch, Klick) ---------- */
+const DND = {picked:null};
+function dragSource(el, payload, onDrop){
+  el.addEventListener('pointerdown', ev => {
+    if (el.classList.contains('used') || ev.button > 0) return;
+    const sx = ev.clientX, sy = ev.clientY; let ghost = null, over = null, moved = false;
+    const move = e => {
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      if (!moved){ moved = true; ghost = el.cloneNode(true); ghost.classList.add('ghostdrag'); ghost.style.width = el.offsetWidth + 'px'; document.body.append(ghost); }
+      ghost.style.left = (e.clientX - 20) + 'px'; ghost.style.top = (e.clientY - 16) + 'px';
+      ghost.style.display = 'none'; const t = document.elementFromPoint(e.clientX, e.clientY); ghost.style.display = '';
+      const s = t && t.closest('.slot'); if (over && over !== s) over.classList.remove('over'); over = s; if (s) s.classList.add('over');
+    };
+    const up = () => {
+      document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+      if (ghost) ghost.remove(); if (over) over.classList.remove('over');
+      if (moved){ if (over) onDrop(over, payload); }
+      else {
+        $$('.drag.picked').forEach(x => x.classList.remove('picked'));
+        if (DND.picked && DND.picked.payload === payload) DND.picked = null;
+        else { DND.picked = {payload, onDrop}; el.classList.add('picked'); }
+      }
+    };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+  });
+}
+function dropSlot(el){
+  el.addEventListener('click', e => {
+    if (e.target.closest('.x')) return;
+    if (DND.picked){ const p = DND.picked; DND.picked = null; $$('.drag.picked').forEach(x => x.classList.remove('picked')); p.onDrop(el, p.payload); }
+  });
+}
+
+/* ================================================================ LESEN */
+function runLesen(t, tok, ui){
+  const A = S.ans[t.id] = S.ans[t.id] || {};
+  markTools(ui);
+  ({gaps:L1, order:L2, mc:L3, acts:L4, matrix:L5, table:L6, summary:L7})[t.typ](t, A, ui.main);
+  navButton(ui);
+  taskTimer(t, tok, 60);
+}
+function textPane(title, head, paras, numbered){
+  const p = pane('l', head || 'Text');
+  p.pb.classList.add('markable', 'txt');
+  if (title) p.pb.append(h('div', {class:'ttl'}, title));
+  paras.forEach((x, i) => p.pb.append(h('p', null, numbered ? h('span', {class:'pn'}, '(' + (i + 1) + ')') : null, x)));
+  return p;
+}
+function radioOpt(name, checked, letter, label, onpick){
+  const lab = h('label', {class:'opt' + (checked ? ' on' : '')}, h('input', {type:'radio', name, checked}), h('span', {class:'rb'}), letter ? h('span', {class:'lt'}, letter) : null, h('span', null, label));
+  lab.querySelector('input').addEventListener('change', onpick);
+  return lab;
+}
+function L1(t, A, main){
+  const p = pane('one', 'Text', 'Lücken (1)–(' + t.segs.filter(s => s.gap).length + ')');
+  p.pb.classList.add('markable', 'txt');
+  p.pb.append(anw(t), h('div', {class:'ttl'}, t.titel));
+  const para = h('p', {style:'line-height:2.15'});
+  t.segs.forEach(s => {
+    if (s.t != null){ para.append(s.t); return; }
+    const w = h('span', {class:'gapw'});
+    const b = h('button', {class:'gapb' + (A[s.gap] != null ? ' filled' : ''), type:'button'}, h('b', null, '(' + s.gap + ')'), h('span', null, A[s.gap] != null ? s.opts[A[s.gap]] : '…'));
+    b.addEventListener('click', e => {
+      e.stopPropagation(); const open = w.querySelector('.pop'); $$('.pop').forEach(x => x.remove()); if (open) return;
+      const pop = h('div', {class:'pop', role:'listbox'});
+      s.opts.forEach((o, i) => pop.append(h('button', {type:'button', class:A[s.gap] === i ? 'sel' : '', onclick:ev => { ev.stopPropagation(); A[s.gap] = i; b.querySelector('span').textContent = o; b.classList.add('filled'); pop.remove(); onAnyChange(); }}, h('b', null, 'abcd'[i]), o)));
+      w.append(pop);
+    });
+    w.append(b); para.append(w);
+  });
+  p.pb.append(para); main.append(p);
+}
+function L2(t, A, main){
+  A.slots = A.slots || [null, null, null, null, null];
+  const left = pane('l', 'Ihre Reihenfolge'), right = pane('r', 'Textabschnitte');
+  left.pb.append(anw(t));
+  const slotsBox = h('div'); left.pb.append(slotsBox);
+  const cardEls = {};
+  const render = () => {
+    slotsBox.innerHTML = '';
+    A.slots.forEach((l, i) => {
+      const c = l ? t.cards.find(x => x.l === l) : null;
+      const sl = h('div', {class:'slot' + (c ? ' full' : '')}, h('div', null, h('span', {class:'nr'}, String(i + 1))),
+        c ? h('div', null, h('span', {class:'lt'}, '[' + c.l + ']'), c.text) : h('div', {class:'ph2'}, 'Textabschnitt hierher ziehen · 여기에 끌어 놓기'),
+        c ? h('button', {class:'x', type:'button', title:'Entfernen', 'aria-label':'Entfernen', onclick:() => { A.slots[i] = null; render(); onAnyChange(); }}, '×') : null);
+      sl.dataset.i = i; dropSlot(sl); slotsBox.append(sl);
+    });
+    for (const k in cardEls) cardEls[k].classList.toggle('used', A.slots.includes(k));
+  };
+  const onDrop = (slot, l) => { const i = +slot.dataset.i; const prev = A.slots.indexOf(l); if (prev >= 0) A.slots[prev] = null; A.slots[i] = l; render(); onAnyChange(); };
+  t.cards.forEach(c => { const el = h('div', {class:'drag'}, c.text, ' ', h('span', {class:'lt'}, '[' + c.l + ']')); cardEls[c.l] = el; dragSource(el, c.l, onDrop); right.pb.append(el); });
+  main.append(left, right); render();
+}
+function L3(t, A, main){
+  const left = textPane(t.titel, 'Text', t.absaetze, true);
+  left.pb.insertBefore(anw(t), left.pb.firstChild);
+  const right = pane('r', 'Aufgaben 1–' + t.fragen.length);
+  t.fragen.forEach((f, i) => {
+    const q = h('div', {class:'q' + (A[i] != null ? ' ans' : '')}, h('span', {class:'qn'}, String(i + 1)));
+    const opts = h('div', {class:'opts'});
+    f.opts.forEach((o, j) => opts.append(radioOpt('l3q' + i, A[i] === j, 'abcd'[j], o, () => { A[i] = j; q.classList.add('ans'); $$('.opt', opts).forEach((x, k) => x.classList.toggle('on', k === j)); })));
+    q.append(h('div', null, h('p', {class:'qt'}, f.stem), opts)); right.pb.append(q);
+  });
+  main.append(left, right);
+}
+function L4(t, A, main){
+  const left = pane('l', 'Text'); left.pb.classList.add('markable', 'txt');
+  left.pb.append(anw(t), h('div', {class:'ttl'}, t.titel));
+  const p = h('p');
+  t.segs.forEach(s => { if (s.t != null) p.append(s.t); else p.append(h('span', {class:'act'}, h('span', {class:'an'}, s.n), s.s)); });
+  left.pb.append(p);
+  const right = pane('r', 'Aufgaben 1–4', 'Was tut der Experte?');
+  [1, 2, 3, 4].forEach(n => {
+    const q = h('div', {class:'q' + (A[n] != null ? ' ans' : '')}, h('span', {class:'qn'}, String(n)));
+    const sel = h('select', {'aria-label':'Satz ' + n}, h('option', {value:''}, '– bitte auswählen –'), ...t.optionen.map((o, i) => h('option', {value:i, selected:A[n] === i}, o)));
+    sel.addEventListener('change', () => { A[n] = sel.value === '' ? undefined : +sel.value; q.classList.toggle('ans', A[n] != null); });
+    q.append(h('div', null, h('p', {class:'qt'}, 'Satz ' + n), h('div', {class:'selw'}, sel))); right.pb.append(q);
+  });
+  main.append(left, right);
+}
+function matrixTable(t, A, name){
+  const tb = h('table', {class:'grid'}, h('thead', null, h('tr', null, h('th', null, ''), h('th', null, 'Aussage'), ...t.kategorien.map(k => h('th', null, k)))));
+  const body = h('tbody');
+  t.aussagen.forEach((a, i) => {
+    const tr = h('tr', {class:A[i] != null ? 'ans' : ''}, h('td', {class:'no'}, String(i + 1)), h('td', null, a.s));
+    t.kategorien.forEach((k, j) => {
+      const cell = h('label', {class:'cell' + (A[i] === j ? ' on' : ''), title:k}, h('input', {type:'radio', name:name + i, checked:A[i] === j, 'aria-label':'Aussage ' + (i + 1) + ': ' + k}), h('span', {class:'rb'}));
+      cell.querySelector('input').addEventListener('change', () => { A[i] = j; tr.classList.add('ans'); $$('.cell', tr).forEach((c, m) => c.classList.toggle('on', m === j)); });
+      tr.append(h('td', {class:'c'}, cell));
+    });
+    body.append(tr);
+  });
+  tb.append(body); return tb;
+}
+function L5(t, A, main){
+  const left = textPane(t.titel, 'Text', t.text.split('\n'), false);
+  left.pb.insertBefore(anw(t), left.pb.firstChild);
+  const right = pane('r', 'Aussagen 1–' + t.aussagen.length);
+  right.pb.append(matrixTable(t, A, 'l5a'));
+  main.append(left, right);
+}
+function L6(t, A, main){
+  A.slots = A.slots || [[null, null], [null, null]];
+  const left = textPane(t.titel, 'Text', t.text.split('\n'), false);
+  left.pb.insertBefore(anw(t), left.pb.firstChild);
+  const right = pane('r', 'Tabelle');
+  const table = h('table', {class:'tbl6'}); const items = h('div');
+  const els = {};
+  const render = () => {
+    table.innerHTML = '';
+    table.append(h('tr', null, h('th', {colspan:2, style:'text-align:center'}, t.tabellentitel)));
+    table.append(h('tr', null, ...t.kategorien.map(k => h('th', null, k))));
+    for (let r = 0; r < 2; r++){
+      const tr = h('tr');
+      for (let c = 0; c < 2; c++){
+        const l = A.slots[c][r]; const a = l ? t.aussagen.find(x => x.l === l) : null;
+        const sl = h('div', {class:'slot' + (a ? ' full' : '')}, h('span', {class:'nr'}, String(c * 2 + r + 1)), a ? h('div', null, h('span', {class:'lt'}, a.l + ')'), a.s) : h('div', {class:'ph2'}, 'Aussage hierher ziehen'),
+          a ? h('button', {class:'x', type:'button', 'aria-label':'Entfernen', onclick:() => { A.slots[c][r] = null; render(); onAnyChange(); }}, '×') : null);
+        sl.dataset.c = c; sl.dataset.r = r; dropSlot(sl);
+        tr.append(h('td', null, sl));
+      }
+      table.append(tr);
+    }
+    const used = A.slots.flat();
+    for (const k in els) els[k].classList.toggle('used', used.includes(k));
+  };
+  const onDrop = (slot, l) => { for (const col of A.slots) for (let r = 0; r < 2; r++) if (col[r] === l) col[r] = null; A.slots[+slot.dataset.c][+slot.dataset.r] = l; render(); onAnyChange(); };
+  t.aussagen.forEach(a => { const el = h('div', {class:'drag'}, h('span', {class:'lt'}, a.l + ')'), a.s); els[a.l] = el; dragSource(el, a.l, onDrop); items.append(el); });
+  right.pb.append(table, h('p', {class:'rh mt'}, 'Aussagen a–' + t.aussagen[t.aussagen.length - 1].l), items);
+  main.append(left, right); render();
+}
+function sentencePick(t, A){
+  A.mk = A.mk || [];
+  const cnt = h('div', {class:'counter'});
+  const upd = () => { cnt.textContent = 'Markiert: ' + A.mk.length + ' von ' + t.anzahl + ' Sätzen · 표시한 문장 ' + A.mk.length + '/' + t.anzahl; };
+  const p = h('p', {class:'sum', style:'text-align:justify'});
+  t.saetze.forEach((s, i) => {
+    const sp = h('span', {class:'s' + (A.mk.includes(i) ? ' mk' : ''), role:'button', tabindex:'0'}, s.s);
+    const tog = () => { const k = A.mk.indexOf(i); if (k >= 0) A.mk.splice(k, 1); else { if (A.mk.length >= t.anzahl){ toast('Sie können höchstens ' + t.anzahl + ' Sätze markieren. · 최대 ' + t.anzahl + '문장까지 표시할 수 있습니다.'); return; } A.mk.push(i); } sp.classList.toggle('mk'); upd(); onAnyChange(); };
+    sp.addEventListener('click', tog); sp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } });
+    p.append(sp, ' ');
+  });
+  upd();
+  return {p, cnt};
+}
+function L7(t, A, main){
+  const left = pane('l', 'Text und Grafik'); left.pb.classList.add('markable', 'txt');
+  left.pb.append(anw(t), h('div', {class:'ttl'}, t.titel), ...t.text.split('\n').map(x => h('p', null, x)), h('div', {html:t.grafik}));
+  const right = pane('r', 'Zusammenfassung', t.anzahl + ' Sätze sind falsch');
+  const sp = sentencePick(t, A);
+  right.pb.append(sp.p, sp.cnt);
+  main.append(left, right);
+}
+
+/* ================================================================ HÖREN */
+function videoStage(t){
+  const W = 800, H = 450;
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><defs><linearGradient id="bg' + t.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3346"/><stop offset="1" stop-color="#0d1822"/></linearGradient></defs><rect width="' + W + '" height="' + H + '" fill="url(#bg' + t.id + ')"/>';
+  const person = (x, y, s, id, label) => '<g class="act-s" data-sp="' + id + '" opacity=".45"><circle cx="' + x + '" cy="' + (y - 58 * s) + '" r="' + (26 * s) + '" fill="#9fb9cc"/><path d="M' + (x - 48 * s) + ' ' + (y + 30 * s) + ' q0 -62 ' + (48 * s) + ' -62 q' + (48 * s) + ' 0 ' + (48 * s) + ' 62z" fill="#9fb9cc"/><text x="' + x + '" y="' + (y + 62 * s) + '" fill="#d7e6f1" font-size="' + (15 * s) + '" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + label + '</text></g>';
+  if (t.typ === 'matrix'){
+    svg += '<rect x="60" y="300" width="680" height="26" rx="4" fill="#32526b"/><rect x="60" y="326" width="680" height="10" fill="#203a4f"/>';
+    svg += person(170, 292, 1, 'Barthel', 'Dr. Barthel') + person(400, 292, 1, 'Moderatorin', 'Moderatorin') + person(630, 292, 1, 'Wieland', 'K. Wieland');
+    svg += '<text x="400" y="60" fill="#8fb3cf" font-size="20" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial" letter-spacing="3">PODIUMSDISKUSSION</text><text x="400" y="92" fill="#d7e6f1" font-size="26" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.thema || '') + '</text>';
+  } else {
+    svg += '<rect x="250" y="40" width="500" height="290" rx="6" fill="#f4f8fb"/><text x="500" y="150" fill="#163a57" font-size="30" font-weight="700" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.folien[0]) + '</text><text x="500" y="196" fill="#4b6274" font-size="17" text-anchor="middle" font-family="Pretendard Variable,Segoe UI,Arial">' + esc(t.folien[1]) + '</text><circle cx="400" cy="262" r="5" fill="#1f5a9e"/><circle cx="430" cy="262" r="5" fill="#6fb0e0"/><circle cx="460" cy="262" r="5" fill="#bcd9ee"/>';
+    svg += '<rect x="70" y="300" width="120" height="110" rx="4" fill="#32526b"/>' + person(130, 300, 1.1, 'Prof. Lindqvist', '');
+  }
+  svg += '</svg>';
+  const stage = h('div', {class:'video'}, h('div', {html:svg}), h('div', {class:'badge'}, 'VIDEO'), h('div', {class:'lower', style:'opacity:0'}, ''));
+  const lower = stage.querySelector('.lower');
+  const roles = t.video_rollen || {};
+  let cur = null;
+  const update = time => {
+    const seg = t.transkript.find(s => time >= s.start - 0.05 && time <= s.end + 0.35);
+    const sp = seg ? seg.sp : null;
+    if (sp === cur) return; cur = sp;
+    $$('.act-s', stage).forEach(g => g.setAttribute('opacity', g.getAttribute('data-sp') === sp ? '1' : '.45'));
+    if (sp && roles[sp]){ lower.textContent = roles[sp]; lower.style.opacity = '1'; } else lower.style.opacity = '0';
+  };
+  return {el:stage, update};
+}
+async function runHoeren(t, tok, ui){
+  const A = S.ans[t.id] = S.ans[t.id] || {};
+  if (['table', 'grid', 'outline'].includes(t.typ)) umlTools(ui.tools);
+  const ab = abar();
+  const R = {table:H1, grid:H2, summary:H3, matrix:H4, outline:H5, mc:H6, words:H7}[t.typ];
+  let vs = null, api = null;
+  if (t.video){
+    vs = videoStage(t);
+    const left = pane('l', 'Video', t.thema || '');
+    left.pb.append(anw(t), vs.el);
+    const right = pane('r', 'Aufgabe');
+    api = R(t, A, right.pb);
+    ui.main.append(left, right);
+  } else api = R(t, A, ui.main);
+  const weiter = navButton(ui, {disabled:S.mode === 'exam'});
+  const total = t.narrDur + t.lesen + t.audioDur + t.nach + 1.5;
+  const T0 = performance.now();
+  const tick = () => { if (tok !== RUN) return; const left = total - (performance.now() - T0) / 1000; setTimer(Math.max(0, left), -1); if (left > 0) setTimeout(tick, 250); };
+  tick();
+  const kind = t.video ? 'Video' : 'Audio';
+  // 1) Aufgabenstellung
+  ab.st.textContent = 'Aufgabenstellung'; ab.el.classList.add('on');
+  let ok = await playAudio(t.narr, tok, c => { ab.pg.style.width = Math.min(100, c / t.narrDur * 100) + '%'; ab.tm.textContent = fmt(c) + ' / ' + fmt(t.narrDur); });
+  if (!ok) return;
+  ab.el.classList.remove('on'); ab.pg.style.width = '0%';
+  // 2) Lesezeit
+  ok = await wait(t.lesen, tok, l => { ab.st.textContent = 'Lesezeit · Das ' + kind + ' startet in ' + fmt(l); ab.tm.textContent = ''; });
+  if (!ok) return;
+  // 3) Hörtext
+  ab.st.textContent = kind + ' läuft'; ab.el.classList.add('on');
+  if (S.mode === 'uebung') practiceControls(ab);
+  ok = await playAudio(t.audio, tok, c => { ab.pg.style.width = Math.min(100, c / t.audioDur * 100) + '%'; ab.tm.textContent = fmt(c) + ' / ' + fmt(t.audioDur); if (vs) vs.update(c); });
+  if (!ok) return;
+  ab.el.classList.remove('on'); ab.pg.style.width = '100%'; ab.pc.innerHTML = ''; if (vs) vs.update(9999);
+  if (api && api.after) api.after();
+  weiter.disabled = false;
+  // 4) Bearbeitungszeit
+  ok = await wait(t.nach, tok, l => { ab.st.textContent = 'Das ' + kind + ' ist beendet · Bearbeitungszeit ' + fmt(l); });
+  if (!ok) return;
+  if (S.mode === 'exam') nextTask(false);
+  else ab.st.textContent = 'Bearbeitungszeit beendet – klicken Sie auf „Weiter“.';
+}
+function practiceControls(ab){
+  ab.pc.innerHTML = '';
+  ab.pc.append(h('button', {class:'tbtn', type:'button', onclick:() => { if (AUD.paused) AUD.play(); else AUD.pause(); }}, 'Pause / Weiter'),
+    h('button', {class:'tbtn', type:'button', onclick:() => { AUD.currentTime = Math.max(0, AUD.currentTime - 10); }}, '−10 s'),
+    h('button', {class:'tbtn', type:'button', onclick:() => { AUD.currentTime = 0; AUD.play(); }}, 'Von vorn'));
+}
+function inputFor(A, key){ return h('input', {type:'text', class:'inp', autocomplete:'off', spellcheck:'false', value:A[key] || '', oninput:e => { A[key] = e.target.value; }}); }
+function H1(t, A, main){
+  const p = pane('one', 'Aufgabe', 'pro Feld maximal 2 Wörter');
+  const tb = t.tabelle;
+  const inp = n => h('span', null, h('span', {class:'nb'}, String(n)), inputFor(A, n));
+  const cell = s => { const out = h('td'); s.split(/(\{\d\})/).forEach(x => { const m = x.match(/^\{(\d)\}$/); if (m) out.append(inp(+m[1])); else if (x) out.append(x); }); return out; };
+  const table = h('table', {class:'ht'},
+    h('tr', null, h('th', {colspan:tb.tage.length + 1, style:'text-align:center;font-size:1.05em'}, tb.titel)),
+    h('tr', null, h('td', {colspan:tb.tage.length + 1}, h('b', null, tb.kopf[0] + ' '), inp(tb.kopf[1]))),
+    h('tr', null, h('th', null, ''), ...tb.tage.map(d => h('th', null, d))),
+    h('tr', null, h('td', {class:'rh'}, 'Vormittag'), ...tb.vormittag.map(cell)),
+    h('tr', null, h('td', {class:'rh'}, 'Nachmittag'), ...tb.nachmittag.map(cell)));
+  p.pb.append(anw(t), table);
+  main.append(p);
+}
+function H2(t, A, main){
+  const p = pane('one', 'Aufgabe', 'Notizen in Stichworten');
+  const g = h('div', {class:'grid2'}, h('div'), h('div', {class:'h'}, 'Forderung'), h('div', {class:'h'}, 'Argument'));
+  ['Wessel', 'Asmus'].forEach((who, pi) => {
+    g.append(h('div', {class:'p'}, t.namen[who]));
+    [0, 1].forEach(k => { const idx = pi * 2 + k; g.append(h('textarea', {class:'ta', rows:4, spellcheck:'false', 'aria-label':t.namen[who] + ' – ' + (k ? 'Argument' : 'Forderung'), oninput:e => { A[idx] = e.target.value; }}, A[idx] || '')); });
+  });
+  p.pb.append(anw(t), g);
+  main.append(p);
+}
+function H3(t, A, main){
+  const left = pane('l', 'Notizen', 'werden nicht bewertet');
+  left.pb.append(anw(t), h('textarea', {class:'ta', rows:12, placeholder:'Hier können Sie sich beim Hören Notizen machen. · 들으면서 메모할 수 있습니다(채점하지 않음).', oninput:e => { S.notes[t.id] = e.target.value; }}, S.notes[t.id] || ''));
+  const right = pane('r', 'Zusammenfassung', t.anzahl + ' Sätze sind falsch');
+  const ph = h('div', {class:'wait'}, 'Die Zusammenfassung wird nach dem Hörtext angezeigt. · 요약문은 음성이 끝난 뒤에 나타납니다.');
+  right.pb.append(ph);
+  main.append(left, right);
+  return {after:() => { ph.remove(); const sp = sentencePick({saetze:t.saetze, anzahl:t.anzahl}, A); right.pb.append(h('div', {class:'ttl'}, t.ztitel), sp.p, sp.cnt); refreshChips(); }};
+}
+function H4(t, A, box){ box.append(matrixTable(t, A, 'h4a')); }
+function H5(t, A, box){
+  const ol = h('ol', {class:'ol'});
+  t.gliederung.forEach((g, i) => ol.append(h('li', null, h('div', {class:'gp'}, g), inputFor(A, i))));
+  box.append(h('div', {class:'ttl'}, t.folien[0]), ol);
+}
+function H6(t, A, main){
+  const p = pane('one', 'Aufgaben 1–' + t.fragen.length);
+  p.pb.append(anw(t));
+  t.fragen.forEach((f, i) => {
+    const st = h('span', {class:'st' + (A[i] != null ? ' done' : '')}, A[i] != null ? 'beantwortet' : 'offen');
+    const q = h('div', {class:'acc' + (i === 0 ? ' open' : '')});
+    const hd = h('div', {class:'ah', role:'button', tabindex:'0'}, h('span', null, (i + 1) + '. ' + f.stem), h('span', {class:'st-w'}, st, h('span', {class:'chev', html:ICON.chev})));
+    const tog = () => q.classList.toggle('open');
+    hd.addEventListener('click', tog); hd.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } });
+    const body = h('div', {class:'body'}); const opts = h('div', {class:'opts'});
+    f.opts.forEach((o, j) => opts.append(radioOpt('h6q' + i, A[i] === j, 'abcd'[j], o, () => { A[i] = j; $$('.opt', opts).forEach((x, k) => x.classList.toggle('on', k === j)); st.textContent = 'beantwortet'; st.classList.add('done'); })));
+    body.append(opts); q.append(hd, body); p.pb.append(q);
+  });
+  main.append(p);
+}
+function H7(t, A, main){
+  A.mk = A.mk || [];
+  const p = pane('one', 'Lesetext', '4 Wörter weichen ab');
+  const box = h('div', {class:'words txt'});
+  const para = h('p'); let wi = 0;
+  t.lesetext.split(/(\s+)/).forEach(tk => {
+    if (/^\s+$/.test(tk) || !tk){ para.append(tk); return; }
+    const i = wi++; const sp = h('span', {class:'w' + (A.mk.includes(i) ? ' mk' : '')}, tk);
+    sp.addEventListener('click', () => { const k = A.mk.indexOf(i); if (k >= 0) A.mk.splice(k, 1); else { if (A.mk.length >= 4){ toast('Sie können höchstens 4 Wörter markieren. · 최대 4단어까지 표시할 수 있습니다.'); return; } A.mk.push(i); } sp.classList.toggle('mk'); onAnyChange(); });
+    para.append(sp);
+  });
+  box.append(h('div', {class:'ttl'}, t.titel), para);
+  p.pb.append(anw(t), box);
+  main.append(p);
+}
+
+/* ================================================================ SCHREIBEN */
+function runSchreiben(t, tok, ui){
+  const A = S.ans[t.id] = S.ans[t.id] || {text:''};
+  const left = pane('l', t.typ === 'forum' ? 'Forum' : 'Text und Grafik');
+  left.pb.classList.add('markable');
+  left.pb.append(anw(t));
+  if (t.typ === 'forum'){
+    left.pb.append(h('div', {class:'ttl'}, t.feldtitel));
+    t.statements.forEach(s => left.pb.append(h('div', {class:'post'}, h('div', {class:'pt'}, h('b', null, s[0])), h('p', null, s[1]))));
+  } else left.pb.append(h('div', {class:'txt'}, h('div', {class:'ttl'}, t.titel), h('p', null, t.text)), h('div', {html:t.grafik}));
+  const right = pane('r wr', 'Ihr Text');
+  const wc = h('div', {class:'wc'});
+  const minW = t.min || 0;
+  const upd = () => { const n = words(A.text); wc.innerHTML = '<span>' + (minW ? 'mindestens ' + minW + ' Wörter' : (t.woerter ? 'ca. ' + esc(t.woerter) + ' Wörter' : '')) + '</span><span>Wörter: <b>' + n + '</b></span>'; wc.classList.toggle('low', minW && n < minW); };
+  const ta = h('textarea', {class:'ed', spellcheck:'false', placeholder:'Schreiben Sie hier Ihren Text.', 'aria-label':'Ihr Text', oninput:e => { A.text = e.target.value; upd(); }}, A.text);
+  const sz = h('div', {class:'sz'}, h('span', null, 'Sonderzeichen'));
+  umlTools(sz);
+  if (t.frage) right.pb.append(h('div', {class:'frage'}, h('b', null, 'Frage: '), t.frage));
+  right.pb.append(sz, ta, wc); upd();
+  ui.main.append(left, right);
+  navButton(ui);
+  taskTimer(t, tok, 60);
+  setTimeout(() => { try { ta.focus({preventScroll:true}); } catch (e) { /* ignore */ } }, 50);
+}
+
+/* ================================================================ SPRECHEN */
+function pickMime(){
+  if (!window.MediaRecorder) return null;
+  for (const m of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+async function getMic(){
+  if (micStream) return micStream;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nomedia');
+  micStream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}});
+  return micStream;
+}
+function levelMeter(stream, barEl){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const src = actx.createMediaStreamSource(stream), an = actx.createAnalyser(); an.fftSize = 512; src.connect(an);
+    const buf = new Uint8Array(an.fftSize); let on = true;
+    const loop = () => { if (!on) return; an.getByteTimeDomainData(buf); let m = 0; for (const v of buf) m = Math.max(m, Math.abs(v - 128)); barEl.style.width = Math.min(100, m / 128 * 180) + '%'; requestAnimationFrame(loop); };
+    loop(); return () => { on = false; barEl.style.width = '0'; try { src.disconnect(); } catch (e) { /* ignore */ } };
+  } catch (e) { return () => {}; }
+}
+const PH = {ansage:'Aufgabe hören', lesen:'Text lesen', bild:'Grafik ansehen', hoeren:'Beitrag hören', vorbereitung:'Vorbereitung', sprechen:'Sprechen'};
+async function runSprechen(t, tok, ui){
+  const ab = abar();
+  const phases = [['ansage', t.narrDur]].concat(t.phasen.map(p => [p[0], p[0] === 'hoeren' ? t.beitrag_dur : p[1]]));
+  const left = pane('l', 'Aufgabe', t.typ);
+  left.pb.classList.add('markable');
+  const extra = h('div');
+  left.pb.append(h('p', {class:'sit'}, t.situation), h('div', {html:t.aufgabe}), extra);
+  const right = pane('r', 'Aufnahme');
+  const phEl = h('div', {class:'phases'}, ...phases.map((p, i) => h('span', {class:'phs', id:'ph' + i}, h('b', null, String(i + 1)), PH[p[0]])));
+  const dot = h('span', {class:'dot'}), bar = h('i'), rlab = h('span', {class:'rlab'}, 'Aufnahme: bereit');
+  right.pb.append(phEl, h('div', {class:'recbox'}, dot, rlab, h('div', {class:'meter'}, bar)), h('p', {class:'rh mt'}, 'Notizen · werden nicht bewertet'),
+    h('textarea', {class:'ta', rows:9, placeholder:'Notizen · 메모(채점하지 않음)', oninput:e => { S.notes[t.id] = e.target.value; }}, S.notes[t.id] || ''));
+  ui.main.append(left, right);
+  const nextB = navButton(ui, {disabled:true});
+  let skipNow = null;
+  if (S.mode === 'uebung') ui.nav.insertBefore(h('button', {class:'btn', type:'button', onclick:() => { if (skipNow) skipNow(); }}, 'Phase überspringen'), nextB);
+  const setPhase = i => phases.forEach((p, k) => { const e = $('#ph' + k); if (e){ e.classList.toggle('cur', k === i); e.classList.toggle('done', k < i); } });
+  const showExtra = kind => {
+    extra.innerHTML = '';
+    if (t.lesetext && (kind === 'lesen')) extra.append(h('div', {class:'card lesetext txt'}, h('div', {class:'ttl'}, t.lesetitel), ...t.lesetext.split('\n').map(x => h('p', null, x))));
+    if (t.grafik && kind !== 'ansage') extra.append(h('div', {html:t.grafik}));
+    if (t.folie) extra.append(h('div', {class:'folie'}, h('h3', null, t.folie.titel), h('ol', null, ...t.folie.punkte.map(x => h('li', null, x)))));
+    if (t.aushang) extra.append(h('div', {class:'aushang'}, h('div', {class:'ttl'}, t.aushang.titel), h('p', {style:'margin:0'}, t.aushang.text)));
+  };
+  showExtra('ansage');
+  const phaseWait = (sec, label, warn) => new Promise(async res => {
+    let done = false; skipNow = () => { done = true; res(true); };
+    const T0 = performance.now();
+    const ok = await wait(sec, tok, l => { if (done) return; setTimer(Math.max(0, l), warn ? 10 : -1); ab.st.textContent = label; ab.tm.textContent = fmt(l); ab.pg.style.width = Math.min(100, (performance.now() - T0) / 10 / sec) + '%'; });
+    if (!done){ done = true; res(ok); }
+  });
+  for (let i = 0; i < phases.length; i++){
+    if (tok !== RUN) return;
+    const kind = phases[i][0], sec = phases[i][1]; setPhase(i);
+    ab.pg.style.width = '0%';
+    if (kind === 'ansage'){
+      ab.st.textContent = 'Sie hören die Aufgabenstellung.'; ab.el.classList.add('on'); skipNow = skipAudio;
+      await playAudio(t.narr, tok, c => { setTimer(Math.max(0, sec - c), -1); ab.pg.style.width = Math.min(100, c / sec * 100) + '%'; ab.tm.textContent = fmt(sec - c); });
+      ab.el.classList.remove('on'); if (tok !== RUN) return;
+    } else if (kind === 'lesen'){
+      showExtra('lesen'); if (!await phaseWait(sec, 'Lesezeit', false)) return;
+    } else if (kind === 'bild'){
+      showExtra('bild'); if (!await phaseWait(sec, 'Sehen Sie sich die Grafik an.', false)) return;
+    } else if (kind === 'hoeren'){
+      ab.st.textContent = 'Sie hören jetzt den Beitrag: ' + t.beitrag_sprecher + '.'; ab.el.classList.add('on'); skipNow = skipAudio;
+      await playAudio(t.beitrag_audio, tok, c => { setTimer(Math.max(0, sec - c), -1); ab.pg.style.width = Math.min(100, c / sec * 100) + '%'; ab.tm.textContent = fmt(sec - c); });
+      ab.el.classList.remove('on'); if (tok !== RUN) return;
+    } else if (kind === 'vorbereitung'){
+      if (t.lesetext) showExtra('vorbereitung');
+      beep(660, 0.2); if (!await phaseWait(sec, 'Vorbereitungszeit', false)) return;
+    } else if (kind === 'sprechen'){
+      if (t.lesetext) showExtra('sprechen');
+      beep(880, 0.32);
+      const r = await startRec(t.id, dot, bar, rlab);
+      curStop = r.stop; ab.el.classList.add('rec');
+      const ok = await phaseWait(sec, 'Sprechzeit – bitte sprechen Sie jetzt', true);
+      ab.el.classList.remove('rec');
+      if (curStop){ curStop = null; await r.stop(); }
+      beep(520, 0.35);
+      if (!ok && tok !== RUN) return;
+    }
+  }
+  setPhase(phases.length); ab.st.textContent = 'Diese Aufgabe ist beendet.'; ab.tm.textContent = ''; setTimer(0, -1);
+  nextB.disabled = false;
+  if (S.mode === 'exam'){ await wait(2.5, tok); if (tok === RUN) nextTask(false); }
+}
+async function startRec(id, dot, bar, lab){
+  if (!window.MediaRecorder){ lab.textContent = 'Aufnahme nicht möglich'; return {stop:async () => {}}; }
+  try {
+    const st = await getMic();
+    const mime = pickMime(); const rec = new MediaRecorder(st, mime ? {mimeType:mime} : undefined); const ch = [];
+    const t0 = performance.now();
+    rec.ondataavailable = e => { if (e.data.size) ch.push(e.data); }; rec.start(1000);
+    const stopM = levelMeter(st, bar); dot.classList.add('live'); lab.textContent = 'Aufnahme läuft';
+    return {stop:() => new Promise(res => {
+      if (rec.state === 'inactive'){ res(); return; }
+      rec.onstop = () => { const b = new Blob(ch, {type:rec.mimeType || 'audio/webm'}); REC[id] = {blob:b, url:URL.createObjectURL(b), mime:b.type, dur:(performance.now() - t0) / 1000}; RECSAVED = false; stopM(); dot.classList.remove('live'); lab.textContent = 'Aufnahme gespeichert'; res(); };
+      rec.stop();
+    })};
+  } catch (e) { lab.textContent = 'Kein Mikrofonzugriff'; return {stop:async () => {}}; }
+}
+
+/* ================================================================ Auswertung */
+function norm(s){ return String(s || '').toLowerCase().replace(/ae/g, 'ä').replace(/oe/g, 'ö').replace(/ue/g, 'ü').replace(/[^a-zäöüß0-9 ]/g, ' ').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim(); }
+function lev(a, b){ const m = a.length, n = b.length; if (!m) return n; if (!n) return m; const d = [...Array(n + 1).keys()];
+  for (let i = 1; i <= m; i++){ let p = d[0]; d[0] = i; for (let j = 1; j <= n; j++){ const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[n]; }
+function fuzzyHit(input, accepted){
+  const u = norm(input); if (!u) return false;
+  for (const a of accepted){
+    const v = norm(a); if (!v) continue;
+    if (u === v) return true;
+    const tol = v.length >= 9 ? 2 : (v.length >= 5 ? 1 : 0);
+    if (lev(u, v) <= tol) return true;
+    const uw = u.split(' '), vw = v.split(' ');
+    if (vw.length === 1 && uw.some(w => w === v || (v.length >= 6 && lev(w, v) <= tol))) return true;
+  }
+  return false;
+}
+function kwHit(input, groups){ const u = norm(input); if (!u) return false; return groups.some(g => g.every(k => u.includes(norm(k)))); }
+function marksScore(mk, keyIdx, n){ const ok = mk.filter(i => keyIdx.includes(i)).length; const extra = Math.max(0, mk.length - n); return Math.max(0, ok - extra); }
+const LTYP = {gaps:'Lückentext', order:'Textabschnitte ordnen', mc:'Multiple Choice', acts:'Sprachhandlungen', matrix:'Aussagen zuordnen', table:'Begriffspaar zuordnen', summary:'Fehler in der Zusammenfassung'};
+const HTYP = {table:'Übersicht ergänzen', grid:'Forderungen und Argumente', summary:'Fehler in der Zusammenfassung', matrix:'Personen zuordnen (Video)', outline:'Gliederung ergänzen (Video)', mc:'Multiple Choice', words:'Laut- und Schriftbild'};
+function scoreLesen(ANS){
+  const out = [];
+  for (const t of TASKS('lesen')){
+    const a = (ANS || {})[t.id] || {}; let pts = 0, max = 0; const items = [];
+    if (t.typ === 'gaps') t.segs.filter(s => s.gap).forEach(s => { const ok = a[s.gap] === s.key; max++; pts += ok; items.push({ok, nr:'(' + s.gap + ')', q:'Lücke ' + s.gap, ua:a[s.gap] != null ? s.opts[a[s.gap]] : '—', ca:s.opts[s.key], bel:t.beleg[s.gap]}); });
+    if (t.typ === 'order'){ const sl = a.slots || []; for (let i = 0; i < 5; i++){ const c = t.cards.find(x => x.pos === i); const ok = sl[i] === c.l; max++; pts += ok; items.push({ok, nr:i + 1, q:'Position ' + (i + 1), ua:sl[i] ? '[' + sl[i] + ']' : '—', ca:'[' + c.l + ']', bel:t.hinweise[i]}); } }
+    if (t.typ === 'mc') t.fragen.forEach((f, i) => { const ok = a[i] === f.key; max++; pts += ok; items.push({ok, nr:i + 1, q:f.stem, ua:a[i] != null ? 'abcd'[a[i]] + ') ' + f.opts[a[i]] : '—', ca:'abcd'[f.key] + ') ' + f.opts[f.key], bel:f.beleg}); });
+    if (t.typ === 'acts') [1, 2, 3, 4].forEach(n => { const k = t.key[n]; const ok = a[n] === k; max++; pts += ok; const s = t.segs.find(x => x.n === n); items.push({ok, nr:n, q:s.s, ua:a[n] != null ? t.optionen[a[n]] : '—', ca:t.optionen[k], bel:'Signal: „' + t.signal[n] + '“'}); });
+    if (t.typ === 'matrix') t.aussagen.forEach((s, i) => { const ok = a[i] === s.key; max++; pts += ok; items.push({ok, nr:i + 1, q:s.s, ua:a[i] != null ? t.kategorien[a[i]] : '—', ca:t.kategorien[s.key], bel:s.beleg}); });
+    if (t.typ === 'table'){
+      const sl = a.slots || [[null, null], [null, null]]; const placed = [];
+      sl.forEach((col, c) => col.forEach(l => { if (l) placed.push({l, c}); }));
+      const correct = t.aussagen.filter(x => x.key != null);
+      correct.forEach(x => { const p = placed.find(y => y.l === x.l); const ok = !!p && p.c === x.key; max++; pts += ok; items.push({ok, nr:x.l + ')', q:x.s, ua:p ? t.kategorien[p.c] : 'nicht zugeordnet', ca:t.kategorien[x.key], bel:x.beleg}); });
+      placed.filter(p => !correct.find(x => x.l === p.l)).forEach(p => { const x = t.aussagen.find(y => y.l === p.l); items.push({ok:false, nr:p.l + ')', q:x.s, ua:t.kategorien[p.c], ca:'passt nicht (kommt im Text so nicht vor)', bel:x.beleg}); });
+      pts = Math.max(0, pts - Math.max(0, placed.length - 4));
+    }
+    if (t.typ === 'summary'){
+      const key = t.saetze.map((s, i) => s.falsch ? i : -1).filter(i => i >= 0); const mk = a.mk || []; max += t.anzahl; pts += marksScore(mk, key, t.anzahl);
+      t.saetze.forEach((s, i) => { if (s.falsch || mk.includes(i)) items.push({ok:s.falsch === mk.includes(i), nr:'S' + (i + 1), q:s.s, ua:mk.includes(i) ? 'als falsch markiert' : 'nicht markiert', ca:s.falsch ? 'inhaltlich falsch' : 'inhaltlich richtig', bel:(s.beleg ? 'Text: „' + s.beleg + '“' : '') + (s.gbeleg ? (s.beleg ? ' · ' : '') + s.gbeleg : '')}); });
+    }
+    out.push({id:t.id, pts, max, items, t, label:LTYP[t.typ]});
+  }
+  return out;
+}
+function scoreHoeren(ANS, OVR){
+  const out = []; OVR = OVR || {};
+  for (const t of TASKS('hoeren')){
+    const a = (ANS || {})[t.id] || {}; let pts = 0, max = 0; const items = [];
+    const auto = (key, val) => (OVR[key] == null ? val : OVR[key]);
+    if (t.typ === 'table') for (let n = 1; n <= 5; n++){ const k = 'H1-' + n; const ok = auto(k, fuzzyHit(a[n], t.loesungen[n])); max++; pts += ok ? 1 : 0; items.push({ok, nr:n, q:'Feld ' + n, ua:a[n] || '—', ca:t.loesungen[n][0], bel:t.beleg[n], falle:t.falle[n], ovr:k}); }
+    if (t.typ === 'grid') t.felder.forEach((f, i) => { const k = 'H2-' + i; const ok = auto(k, kwHit(a[i], t.stichwoerter[i])); max++; pts += ok ? 1 : 0; items.push({ok, nr:i + 1, q:t.namen[f[0]] + ' – ' + f[1], ua:a[i] || '—', ca:t.loesungen[i], bel:t.beleg[i], ovr:k}); });
+    if (t.typ === 'summary'){
+      const key = t.saetze.map((s, i) => s.falsch ? i : -1).filter(i => i >= 0); const mk = a.mk || []; max += t.anzahl; pts += marksScore(mk, key, t.anzahl);
+      t.saetze.forEach((s, i) => { if (s.falsch || mk.includes(i)) items.push({ok:s.falsch === mk.includes(i), nr:'S' + (i + 1), q:s.s, ua:mk.includes(i) ? 'als falsch markiert' : 'nicht markiert', ca:s.falsch ? 'falsch – ' + t.korrektur[i] : 'inhaltlich richtig', bel:t.beleg[i] || ''}); });
+    }
+    if (t.typ === 'matrix') t.aussagen.forEach((s, i) => { const ok = a[i] === s.key; max++; pts += ok; items.push({ok, nr:i + 1, q:s.s, ua:a[i] != null ? t.kategorien[a[i]] : '—', ca:t.kategorien[s.key], bel:t.beleg[i]}); });
+    if (t.typ === 'outline') t.gliederung.forEach((g, i) => { const k = 'H5-' + i; const ok = auto(k, kwHit(a[i], t.stichwoerter[i])); max++; pts += ok ? 1 : 0; items.push({ok, nr:i + 1, q:g, ua:a[i] || '—', ca:t.loesungen[i], bel:t.beleg[i], ovr:k}); });
+    if (t.typ === 'mc') t.fragen.forEach((f, i) => { const ok = a[i] === f.key; max++; pts += ok; items.push({ok, nr:i + 1, q:f.stem, ua:a[i] != null ? 'abcd'[a[i]] + ') ' + f.opts[a[i]] : '—', ca:'abcd'[f.key] + ') ' + f.opts[f.key], bel:t.beleg[i]}); });
+    if (t.typ === 'words'){
+      const lw = t.lesetext.split(/\s+/); const keyIdx = [];
+      t.abweichungen.forEach(([sp, wr]) => { const i = lw.findIndex((w, k) => w.replace(/[.,]/g, '') === wr && !keyIdx.includes(k)); keyIdx.push(i); });
+      const mk = a.mk || []; max += 4; pts += marksScore(mk, keyIdx, 4);
+      t.abweichungen.forEach(([sp, wr], j) => items.push({ok:mk.includes(keyIdx[j]), nr:j + 1, q:'Gelesen: „' + wr + '“', ua:mk.includes(keyIdx[j]) ? 'markiert' : 'nicht markiert', ca:'Gehört: „' + sp + '“'}));
+      mk.filter(i => !keyIdx.includes(i)).forEach(i => items.push({ok:false, nr:'+', q:'Markiert: „' + lw[i] + '“', ua:'markiert', ca:'Dieses Wort stimmt mit dem Hörtext überein.'}));
+    }
+    out.push({id:t.id, pts, max, items, t, label:HTYP[t.typ]});
+  }
+  return out;
+}
+function sumUp(r){ return r.reduce((a, x) => ({pts:a.pts + x.pts, max:a.max + x.max}), {pts:0, max:0}); }
+function scoreOf(res){
+  if (res.mod !== 'lesen' && res.mod !== 'hoeren') return null;
+  const r = res.mod === 'lesen' ? scoreLesen(res.ans) : scoreHoeren(res.ans, res.ovr);
+  const s = sumUp(r);
+  return {pts:s.pts, max:s.max, per:r.map(x => ({pts:x.pts, max:x.max}))};
+}
+
+/* ---------- finish ---------- */
+function finishModule(){
+  const mod = S.mod;
+  stopAll();
+  const res = {v:1, mod, mt:MT, finished:nowStr(), used:Math.round(S.used || 0), name:portalName() || S.name || lsGet('name') || '', mode:S.mode, ans:S.ans, ovr:S.ovr || {}, notes:S.notes || {}};
+  if (mod === 'sprechen') res.rec = TASKS('sprechen').map(t => ({id:t.id, dur:REC[t.id] ? Math.round(REC[t.id].dur) : 0}));
+  res.score = scoreOf(res);
+  lsSet(resultKey(mod), res); lsDel(stateKey(mod));
+  S = null;
+  if (GS){ GS.fi++; lsSet(GKEY, GS); autoSubmit(res); nextStep(); }
+  else { showResult(res); autoSubmit(res); }
+}
+
+/* ---------- results ---------- */
+function bel(b){ if (!b) return ''; const s = String(b); return /^(Text:|Grafik|Signal|Wieland|Barthel|Abschnitt|„)/.test(s) ? s : 'Beleg: „' + s + '“'; }
+function reviewTable(r, res, solutions){
+  let x = '<table class="rv"><thead><tr><th>Nr.</th><th>Aufgabe</th>' + (solutions ? '' : '<th>Ihre Antwort</th>') + '<th>Lösung</th>' + (solutions ? '' : '<th></th>') + '</tr></thead><tbody>';
+  r.forEach((tk, ti) => {
+    x += '<tr class="tp"><td colspan="' + (solutions ? 3 : 5) + '">Aufgabe ' + (ti + 1) + ' · ' + esc(tk.label) + (solutions ? '' : ' · ' + tk.pts + ' / ' + tk.max) + '</td></tr>';
+    tk.items.forEach(it => {
+      let mark = it.ok ? '✓' : '✗', cls = it.ok ? 'ok' : 'no';
+      if (!solutions && it.ovr){
+        const sv = res.ovr ? res.ovr[it.ovr] : null;
+        mark = '<span class="rate" data-k="' + esc(it.ovr) + '"><button type="button" data-v="1" class="' + (it.ok ? 'on' : '') + '" aria-pressed="' + it.ok + '" aria-label="richtig">✓</button><button type="button" data-v="0" class="no' + (!it.ok ? ' on' : '') + '" aria-pressed="' + !it.ok + '" aria-label="falsch">✗</button></span>';
+        if (sv == null) cls += ' auto';
+      }
+      x += '<tr class="' + (solutions ? '' : cls) + '"><td class="n">' + esc(it.nr) + '</td><td class="rvq">' + esc(it.q || '') + '</td>' + (solutions ? '' : '<td class="g">' + esc(it.ua) + '</td>') +
+        '<td>' + esc(it.ca) + (it.falle ? '<span class="bel">Achtung: ' + esc(it.falle) + '</span>' : '') + (it.bel ? '<span class="bel">' + esc(bel(it.bel)) + '</span>' : '') + '</td>' +
+        (solutions ? '' : '<td class="m' + (it.ovr ? ' r' : '') + '">' + mark + '</td>') + '</tr>';
+    });
+  });
+  return x + '</tbody></table>';
+}
+function transcriptBlock(t, i){
+  const marks = [].concat(t.beleg ? Object.values(t.beleg) : []).filter(x => typeof x === 'string' && !/^(Wieland|Barthel):/.test(x));
+  let x = '<details class="trd" data-t="' + i + '"><summary>Transkript · Aufgabe ' + (i + 1) + ' (' + esc(t.thema || '') + ')</summary><audio controls preload="none" style="width:100%;margin-top:8px" data-a="' + esc(t.audio) + '"></audio><div class="trans">';
+  t.transkript.forEach(s => {
+    let ht = esc(s.text);
+    marks.forEach(m => { const e = esc(m); if (e && ht.includes(e)) ht = ht.replace(e, '<span class="hlb">' + e + '</span>'); });
+    x += '<p data-s="' + s.start + '" data-e="' + s.end + '"><span class="who">' + esc(s.name) + ':</span>' + ht + '</p>';
+  });
+  return x + '</div></details>';
+}
+function bindTranscripts(){
+  $$('details.trd').forEach(d => d.addEventListener('toggle', () => { const a = $('audio', d); if (d.open && a && !a.getAttribute('src')) a.src = audioURL(a.getAttribute('data-a')); }));
+  $$('details.trd audio').forEach(a => {
+    a.addEventListener('timeupdate', () => { const c = a.currentTime; $$('p', a.parentNode).forEach(p => p.classList.toggle('now', c >= +p.getAttribute('data-s') && c <= +p.getAttribute('data-e') + 0.3)); });
+  });
+}
+function recsHTML(){
+  const ids = TASKS('sprechen').filter(t => REC[t.id]);
+  if (!ids.length) return '';
+  return '<div class="wtask"><h3>Aufnahmen · Sprechen<small>' + ids.length + ' / 7</small></h3><p class="note" style="margin-top:6px">녹음은 저장되지 않습니다. 필요하면 지금 내려받으십시오. 페이지를 나가면 지워집니다.</p>' +
+    ids.map(t => { const i = TASKS('sprechen').indexOf(t); return '<div style="margin-top:10px"><b>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '</b><audio controls src="' + REC[t.id].url + '"></audio></div>'; }).join('') +
+    '<div class="acts" style="margin-top:12px"><button class="btn sm pri" id="recdl" type="button">녹음 모두 내려받기</button></div></div>';
+}
+function bindRecs(){
+  const b = $('#recdl'); if (!b) return;
+  b.addEventListener('click', async () => {
+    const nm = portalName() || lsGet('name') || '';
+    for (const t of TASKS('sprechen')){
+      const r = REC[t.id]; if (!r) continue;
+      const ext = /mp4/.test(r.mime) ? 'm4a' : /ogg/.test(r.mime) ? 'ogg' : 'webm';
+      const a = h('a', {href:r.url, download:('TestDaF Modelltest ' + ROMAN + ' Sprechen Aufgabe ' + (TASKS('sprechen').indexOf(t) + 1) + (nm ? ' ' + nm : '') + '.' + ext).replace(/[\\/:*?"<>|_]+/g, ' ')});
+      document.body.append(a); a.click(); a.remove(); await sleep(400);
+    }
+    RECSAVED = true; toast('내려받기를 시작했습니다.');
+  });
+}
+function resultText(res){
+  const lines = ['TestDaF digital · Modelltest ' + ROMAN + ' · ' + MODS[res.mod].name + ' (' + (res.mode === 'uebung' ? 'Übungsmodus' : 'Prüfungsmodus') + ')', 'Name: ' + (res.name || '-'), 'Datum: ' + res.finished, 'Bearbeitungszeit: ' + fmt(res.used)];
+  if (res.mod === 'lesen' || res.mod === 'hoeren'){
+    const r = res.mod === 'lesen' ? scoreLesen(res.ans) : scoreHoeren(res.ans, res.ovr), s = sumUp(r);
+    lines.push('Ergebnis: ' + s.pts + ' von ' + s.max + ' Punkten (' + Math.round(s.pts / s.max * 100) + ' %)');
+    lines.push('Aufgaben: ' + r.map((x, i) => (i + 1) + ' ' + x.pts + '/' + x.max).join(' · '));
+    const wrong = [];
+    r.forEach((x, i) => x.items.forEach(it => { if (!it.ok) wrong.push('  A' + (i + 1) + ' ' + it.nr + ': ' + it.ua + ' → Lösung: ' + it.ca); }));
+    if (wrong.length) lines.push('', 'Falsch / offen:', ...wrong);
+    if (res.mod === 'hoeren') lines.push('', 'Hinweis: Kurzantworten (Aufgabe 1, 2, 5) sind automatisch vorbewertet.');
+  } else if (res.mod === 'schreiben'){
+    TASKS('schreiben').forEach((t, i) => { const tx = ((res.ans || {})[t.id] || {}).text || ''; lines.push('', '— Aufgabe ' + (i + 1) + ' (' + (t.typ === 'forum' ? 'Forumsbeitrag' : 'Text und Grafik') + ') · ' + words(tx) + ' Wörter —', tx.trim() || '(kein Text)'); });
+  } else {
+    lines.push('', 'Aufnahmen:');
+    TASKS('sprechen').forEach((t, i) => { const r = (res.rec || []).find(x => x.id === t.id); lines.push('  Aufgabe ' + (i + 1) + ' (' + t.typ + '): ' + (r && r.dur ? r.dur + ' Sekunden aufgenommen' : 'keine Aufnahme')); });
+    lines.push('', 'Hinweis: Die Aufnahmen werden nicht mitgeschickt. Die Lernenden laden sie im Ergebnis herunter.');
+    const nt = TASKS('sprechen').map((t, i) => (res.notes || {})[t.id] ? 'Aufgabe ' + (i + 1) + ': ' + res.notes[t.id].trim() : '').filter(Boolean);
+    if (nt.length) lines.push('', 'Notizen:', ...nt);
+  }
+  return lines.join('\n');
+}
+function copyText(txt){
+  const fallback = () => { const ta = h('textarea', {style:'position:fixed;opacity:0'}); ta.value = txt; document.body.append(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } ta.remove(); toast(ok ? '복사했습니다.' : '복사하지 못했습니다.', !ok); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('복사했습니다.'), fallback); else fallback();
+}
+function downloadText(txt, name){
+  try { const a = h('a', {href:URL.createObjectURL(new Blob([txt], {type:'text/plain;charset=utf-8'})), download:name}); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  catch (e) { toast('파일을 저장하지 못했습니다.', true); }
+}
+/* ---------- SODA-SUBMIT: 선생님께 제출하기 (소피아 독일어학원 수강생 전용) ---------- */
+function postSubmission(res, nm, onOk, onFail){
+  const body = resultText(res).replace(/^Name: .*$/m, 'Name: ' + nm);
+  const payload = {v:1, kind:'modelltest', exam:EXAM_LABEL, mt:MT, module:MODS[res.mod].name, name:nm, finished:res.finished, used:fmt(res.used), byTime:false, body, speaking:null, page:location.href.split('#')[0]};
+  let done = false;
+  const timer = setTimeout(() => fail('응답이 없습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.'), 60000);
+  function fail(msg){ if (done) return; done = true; clearTimeout(timer); onFail(msg); }
+  fetch(SUBMIT_URL, {method:'POST', body:JSON.stringify(payload)}).then(r => r.json()).then(j => {
+    if (done) return;
+    if (!j || !j.ok){ fail((j && j.message) || '제출하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.'); return; }
+    done = true; clearTimeout(timer);
+    const at = nowStr();
+    lsSet(resultKey(res.mod) + '.sent', {finished:res.finished, at});
+    onOk(at);
+  }, () => fail('서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오. 계속 안 되면 txt 저장으로 파일을 받아 선생님께 보내 주십시오.'));
+}
+/* 영역이 끝나면(마지막 과제에서 Abgeben을 눌렀거나 시간이 다 되었을 때) 결과를 자동으로 선생님께 보냅니다. 실패하면 4초 뒤 한 번 더 보냅니다. */
+function autoSubmit(res){
+  const mod = res.mod;
+  const show = (cls, msg) => {
+    AUTO[mod] = {cls, msg};
+    const el = $('#autoSt'); if (el && el.getAttribute('data-m') === mod){ el.className = 'st ' + cls; el.textContent = msg; }
+    const g = $('[data-auto="' + mod + '"]'); if (g){ g.className = 'st ' + cls; g.textContent = msg; }
+  };
+  if (!SUBMIT_URL) return;
+  const nm = portalName(); let tries = 0;
+  if (!nm){ show('no', '자동 제출하지 않았습니다. 학습 포탈에 로그인한 뒤 결과 화면의 「선생님께 제출하기」를 눌러 주십시오.'); return; }
+  show('', '선생님께 자동 제출하고 있습니다…');
+  (function go(){
+    tries++;
+    postSubmission(res, nm, at => show('ok', at + ' 선생님께 자동 제출했습니다.'), msg => {
+      if (tries < 2){ show('', '자동 제출을 다시 시도하고 있습니다…'); setTimeout(go, 4000); return; }
+      show('no', '자동 제출하지 못했습니다. 결과 화면에서 「선생님께 제출하기」를 눌러 주십시오. (' + msg + ')');
+    });
+  })();
+}
+function submitBox(res){
+  const sent = lsGet(resultKey(res.mod) + '.sent'), done = sent && sent.finished === res.finished;
+  const st = AUTO[res.mod];
+  return '<div class="sub" id="subbox"><h3>선생님께 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>' +
+    '<p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 수강생이 아니라면 제출하지 말고 아래의 복사·txt 저장으로 결과를 보관하십시오.</p>' +
+    '<p>제출하면 ' + (res.mod === 'schreiben' ? '작성한 글' : res.mod === 'sprechen' ? '말하기 진행 기록(녹음 파일 제외)' : '점수와 답안') + '이 선생님 메일로 전송됩니다. 학습 포탈에 로그인한 상태에서 영역이 끝나면 자동으로 제출되며, ' + (res.mod === 'hoeren' ? '✓/✗를 바꾼 뒤에는 다시 제출하십시오. ' : '') + '이름은 학습 포탈 아이디로 갑니다.</p>' +
+    (res.mod === 'sprechen' ? '<p>녹음 파일은 메일에 들어가지 않습니다. 녹음을 내려받아 보관하고, 선생님이 요청하면 따로 보내 주십시오.</p>' : '') +
+    portalLine() +
+    '<div class="acts" style="margin-top:8px"><button class="btn pri" id="sb" type="button" data-portal-gate' + (portalName() && SUBMIT_URL ? '' : ' disabled') + '>' + (done ? '다시 제출하기' : '선생님께 제출하기') + '</button>' +
+    '<span class="st' + (done ? ' ok' : '') + '" id="subSt" role="status">' + (done ? esc(sent.at) + ' 제출했습니다.' : '') + '</span></div>' +
+    '<span class="st ' + (st ? st.cls : '') + '" id="autoSt" data-m="' + res.mod + '" role="status">' + esc(st ? st.msg : '') + '</span></div>';
+}
+function bindSubmit(res){
+  const btn = $('#sb'), st = $('#subSt'); if (!btn) return;
+  btn.addEventListener('click', () => {
+    const nm = portalName();
+    if (!nm){ toast('학습 포탈에 로그인해야 제출할 수 있습니다.', true); return; }
+    if (!SUBMIT_URL){ st.className = 'st no'; st.textContent = '제출 주소가 아직 설정되지 않았습니다. 선생님께 문의하십시오.'; return; }
+    btn.disabled = true; st.className = 'st'; st.textContent = '제출하고 있습니다…';
+    postSubmission(res, nm, at => { btn.disabled = false; btn.textContent = '다시 제출하기'; st.className = 'st ok'; st.textContent = at + ' 제출했습니다.'; }, msg => { btn.disabled = false; st.className = 'st no'; st.textContent = msg; });
+  });
+}
+function showResult(res, keep, fromGesamt){
+  stopAll();
+  const mod = res.mod;
+  let x = '<div class="page">' + topHTML(mod, false).replace(/<div class="timer"[\s\S]*?<\/div><\/div>/, '') + '<main class="pgm"><section class="sheet" style="max-width:900px">' +
+    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Prüfungsteil ' + MODS[mod].name + ' · Ergebnis</p>' +
+    '<h1>' + (mod === 'schreiben' ? 'Ihre Texte' : mod === 'sprechen' ? 'Ihre Aufnahmen' : 'Ergebnis') + (res.name ? ' · ' + esc(res.name) : '') + '</h1>' +
+    '<p class="sl">' + esc(res.finished) + ' · Bearbeitungszeit ' + fmt(res.used) + ' · ' + (res.mode === 'uebung' ? 'Übungsmodus' : 'Prüfungsmodus') + '</p>';
+  if (mod === 'lesen' || mod === 'hoeren'){
+    const r = mod === 'lesen' ? scoreLesen(res.ans) : scoreHoeren(res.ans, res.ovr), s = sumUp(r), n = r.reduce((a, t) => a + t.items.filter(i => i.ok).length, 0);
+    x += '<div class="score"><div class="bx"><small>Punkte (von ' + s.max + ')</small><b>' + s.pts + '</b></div><div class="bx"><small>Anteil</small><b>' + Math.round(s.pts / s.max * 100) + ' %</b></div></div>' +
+      '<div class="tparts">' + r.map((t, i) => '<span>Aufgabe ' + (i + 1) + ' · ' + t.pts + ' / ' + t.max + '</span>').join('') + '</div>' +
+      '<p class="note" style="margin:0 0 12px">Die offizielle Einstufung (TDN 3–5) nimmt das TestDaF-Institut vor. Diese Auswertung dient der Orientierung im Unterricht. · 실제 TestDaF 등급(TDN)은 TestDaF 기관이 정하며, 이 점수는 수업용 참고 자료입니다.</p>';
+    if (mod === 'hoeren') x += '<p class="note" style="margin:0 0 12px"><b>Kurzantworten (Aufgabe 1, 2, 5)</b> sind automatisch vorbewertet. Prüfen Sie sie mit der Lösung und ändern Sie die Bewertung mit ✓ oder ✗. · 1·2·5번의 짧은 답은 자동으로 미리 채점했습니다. 정답과 비교해 ✓/✗로 바꿀 수 있습니다.</p>';
+    x += reviewTable(r, res, false);
+    if (mod === 'hoeren') x += '<h2 class="sh">Transkripte</h2>' + TASKS('hoeren').map((t, i) => transcriptBlock(t, i)).join('');
+  } else if (mod === 'schreiben'){
+    TASKS('schreiben').forEach((t, i) => {
+      const tx = ((res.ans || {})[t.id] || {}).text || '', wc = words(tx);
+      x += '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + (t.typ === 'forum' ? 'Forumsbeitrag' : 'Text und Grafik') + '<small>' + (tx.trim() ? wc + ' Wörter' + (t.min && wc < t.min ? ' · unter ' + t.min : '') : 'nicht bearbeitet') + '</small></h3>' +
+        (tx.trim() ? '<pre>' + esc(tx) + '</pre>' : '') +
+        '<details><summary>Selbstkontrolle</summary><ul>' + t.kriterien.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></details>' +
+        '<details><summary>Musterlösung · Aufgabe ' + (i + 1) + '</summary><div class="mdl">' + esc(t.muster) + '</div></details></div>';
+    });
+    x += '<p class="note">Schreiben wird von Prüfenden bewertet (Aufgabenbewältigung, Textaufbau, sprachliche Mittel, Korrektheit). · 쓰기는 자동 채점되지 않습니다. 수강생은 아래 「선생님께 제출하기」로 글을 보내 첨삭을 받으십시오.</p>';
+  } else {
+    const have = TASKS('sprechen').some(t => REC[t.id]);
+    x += have ? recsHTML() : '<p class="note">이 화면에는 녹음이 없습니다. 녹음은 저장되지 않아서, 시험을 마친 직후의 결과 화면에서만 들을 수 있습니다.</p>';
+    TASKS('sprechen').forEach((t, i) => {
+      const r = (res.rec || []).find(z => z.id === t.id);
+      x += '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '<small>' + (r && r.dur ? r.dur + ' Sekunden aufgenommen' : 'keine Aufnahme') + '</small></h3>' +
+        '<p style="margin-top:6px">' + esc(t.situation) + '</p>' +
+        (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') +
+        '<details><summary>Selbstkontrolle</summary><ul>' + t.check.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></details>' +
+        '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>';
+    });
+  }
+  x += submitBox(res);
+  x += '<div class="acts" style="margin-top:22px"><button class="btn pri" id="cp" type="button">' + (mod === 'schreiben' ? '답안 복사' : '결과 복사') + '</button><button class="btn" id="dl" type="button">txt로 저장</button>' +
+    (fromGesamt ? '<button class="btn" id="tog" type="button">← Gesamtübersicht</button>' : '<button class="btn" id="again" type="button">다시 풀기</button><a class="btn" href="' + BACK + '">영역 선택</a>') + '</div>' +
+    (OFFLINE ? '' : '<a class="back" href="index.html#digital">← 디지털 시험 목록</a>') + '</section></main></div>';
+  app.innerHTML = x;
+  const txt = () => resultText(res);
+  $('#cp').addEventListener('click', () => copyText(txt()));
+  $('#dl').addEventListener('click', () => downloadText(txt(), ('TestDaF Modelltest ' + ROMAN + ' ' + MODS[mod].name + (res.name ? ' ' + res.name : '') + '.txt').replace(/[\\/:*?"<>|_]+/g, ' ')));
+  bindSubmit(res); bindTranscripts(); bindRecs();
+  $$('.rate button').forEach(b => b.addEventListener('click', () => {
+    const k = b.parentNode.getAttribute('data-k'), v = b.getAttribute('data-v') === '1';
+    res.ovr = res.ovr || {};
+    if (res.ovr[k] === v) delete res.ovr[k]; else res.ovr[k] = v;
+    res.score = scoreOf(res); lsSet(resultKey(mod), res);
+    const y = window.pageYOffset; showResult(res, true, fromGesamt); window.scrollTo(0, y);
+  }));
+  if ($('#tog')) $('#tog').addEventListener('click', showGesamtEnd);
+  if ($('#again')) $('#again').addEventListener('click', () => modal('Noch einmal?', ['Der Prüfungsteil beginnt von vorn. Das letzte Ergebnis bleibt gespeichert, bis Sie erneut abgeben.', '처음부터 다시 풉니다. 다시 제출하기 전까지 지난 결과는 남아 있습니다.'], [{label:'Abbrechen'}, {label:'Neu beginnen', pri:true, fn:() => { lsDel(stateKey(mod)); showStart(mod); }}]));
+  if (!keep) window.scrollTo(0, 0);
+}
+
+/* ---------- Lösungen ---------- */
+function showSolutions(){
+  stopAll();
+  const rl = scoreLesen({}), rh = scoreHoeren({}, {});
+  let x = '<div class="page">' + topHTML('loesungen', false) + '<main class="pgm"><section class="sheet" style="max-width:900px">' +
+    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Lösungen</p><h1>Lösungen und Transkripte</h1>' +
+    '<p class="sl">Lösungsschlüssel mit Belegen, Transkripte und Musterlösungen. · 시험을 본 뒤에 여십시오.</p>' +
+    '<h2 class="sh">Lesen</h2>' + reviewTable(rl, null, true) +
+    '<h2 class="sh">Hören</h2>' + reviewTable(rh, null, true) + TASKS('hoeren').map((t, i) => transcriptBlock(t, i)).join('') +
+    '<h2 class="sh">Schreiben</h2>' + TASKS('schreiben').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + (t.typ === 'forum' ? 'Forumsbeitrag' : 'Text und Grafik') + '</h3><details><summary>Aufgabe</summary><div class="anw" style="margin-top:8px">' + t.anweisung + '</div></details><details open><summary>Musterlösung</summary><div class="mdl">' + esc(t.muster) + '</div></details></div>').join('') +
+    '<h2 class="sh">Sprechen</h2>' + TASKS('sprechen').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '</h3><p style="margin-top:6px">' + esc(t.situation) + '</p>' + (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') + '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>').join('') +
+    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+  app.innerHTML = x;
+  bindTranscripts();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- go ---------- */
+if (!R){ if (OFFLINE) showHome(); else location.replace('index.html#digital'); return; }
+document.title = 'Modelltest ' + ROMAN + ' · ' + (R.mod === 'gesamt' ? 'Gesamtprüfung' : R.mod === 'loesungen' ? 'Lösungen' : MODS[R.mod].name) + ' — Digitaler TestDaF';
+if (R.mod === 'loesungen') showSolutions();
+else if (R.mod === 'gesamt') showGesamtStart();
+else showStart(R.mod);
+})();
+</script>
+</body>
+</html>

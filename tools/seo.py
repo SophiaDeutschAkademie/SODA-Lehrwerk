@@ -37,7 +37,7 @@ PAGES = [
     ('index.html',
      'SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원',
      '소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, '
-     '단어장 13,000여 단어, 전치사·연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc 모의고사를 한곳에서 엽니다.',
+     '단어장 13,000여 단어, 전치사·연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF 모의고사를 한곳에서 엽니다.',
      'assets/icons/icon-512.png'),
     ('grammatik/index.html',
      '독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk',
@@ -57,7 +57,7 @@ PAGES = [
      'schreibtraining/assets/icon-512.png'),
     ('sprechtraining/index.html',
      '독일어 말하기 훈련 · 레벨별 대화문과 원어민 음성 | SODA Sprechtraining',
-     'A1부터 C1까지 레벨별 독일어 대화문 54개와 독일어 음성 649줄로 하는 말하기 훈련. 역할 연습, 표현 모음, 녹음 비교, MZ 구어체 대화. 소피아 독일어학원.',
+     'A1부터 C1까지 레벨별 독일어 대화문 60개와 독일어 음성 721줄로 하는 말하기 훈련. 역할 연습, 표현 모음, 녹음 비교, MZ 구어체 대화. 소피아 독일어학원.',
      'sprechtraining/assets/icon-512.png'),
     ('diktattraining/index.html',
      '독일어 받아쓰기 훈련 · A1–C1 문장 563개 | SODA Diktattraining',
@@ -115,6 +115,10 @@ PAGES = [
      '독일 취업과 이직을 준비하는 직장인과 성인을 위한 독일어 교재. B1을 마친 뒤 업무에 쓰는 B2를 두 단계 16과로 배웁니다. '
      '업무 메일과 전화, 회의, 발표, 협상, 지원서와 면접을 다룹니다. 소피아 독일어학원.',
      'beruf/icons/icon-512.png'),
+    ('testdaf/index.html',
+     '디지털 TestDaF 모의고사 · 읽기·듣기·쓰기·말하기 | SODA Lehrwerk',
+     '디지털 TestDaF와 같은 순서와 시간으로 읽기·듣기·쓰기·말하기를 컴퓨터에서 푸는 무료 모의고사. 과제마다 정답의 근거와 듣기 스크립트, 쓰기·말하기 모범 답안이 있고 네 영역을 이어서 보는 전체 시험도 있습니다. 소피아 독일어학원.',
+     'assets/icons/icon-512.png'),
     ('lernmethoden/index.html',
      '독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원',
      '독일어를 효과적으로 공부하는 방법을 연구를 근거로 정리한 글 42편. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 직전 한 달까지 다룹니다.',
