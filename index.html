@@ -322,15 +322,16 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 .tile .upd span:first-child{font-size:9.5px}
 }
 /* ── Training 타일 ──
-   분류(독일어)와 제목(한국어)은 왼쪽 위에 붙여 놓습니다. 분류는 두 줄짜리 날짜의 가운데 높이에 놓입니다.
+   분류(독일어)와 제목(한국어)은 붙여서 왼쪽 정렬하고, 두 줄 묶음을 칸 전체 높이의 가운데에 놓습니다.
    업데이트 날짜는 오른쪽 위, 화살표는 오른쪽 아래에 놓고, 둘은 같은 오른쪽 선에 섭니다.
    칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
-   옆 Lehrbuch 타일 다섯 개와 위아래 선, 분류·날짜 줄, 화살표 줄, 제목 크기가 맞습니다. */
+   옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다. */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;min-height:102px;padding:18px 18px 14px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;justify-content:center;min-height:102px;padding:14px 18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{padding-right:calc(var(--go) + 10px)}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .lab{line-height:1.3}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:4px;padding-right:calc(var(--go) + 10px)}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{position:absolute;right:18px;bottom:14px;margin:0;padding:0!important}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .go{width:var(--go);height:var(--go)}
 @media (min-width:1001px){
@@ -343,8 +344,9 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 /* 한 줄로 쌓이는 화면(700px 이하)에서는 칸 높이를 내용에 맞춥니다(621–700px에서 칸이 220px로 늘어나던 것을 막음) */
 @media (max-width:700px){#inhalt .cat[aria-labelledby="cat-training"] .grid li{flex:0 0 auto}}
 @media (max-width:620px){
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:26px;min-height:79px;padding:13px 13px 10px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:26px;min-height:79px;padding:9px 13px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:13px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:2px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:13px;bottom:10px}
 }
 </style>
