@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vokalab 암기용 PDF 만들기.
 
-    python3 tools/vokalab_pdf.py              # 8개 모두 (vokalab/pdf/)
+    python3 tools/vokalab_pdf.py              # 모두 (vokalab/pdf/, 레벨 4개 × 2 + 분야 7개)
     python3 tools/vokalab_pdf.py b1           # B1 전체·시험용
     python3 tools/vokalab_pdf.py b1 --exam    # B1 시험용만
     python3 tools/vokalab_pdf.py --stats      # 예문 굵은 글씨 표시 비율만 출력
@@ -29,7 +29,8 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'vokalab', 'data', 'words.js')
 OUT = os.path.join(ROOT, 'vokalab', 'pdf')
-ROWS = {'a12': 12, 'b1': 11, 'b2': 10, 'c1': 9, 'biz': 10, 'pfl': 10, 'mus': 10, 'phi': 10}      # 한 쪽에 넣는 단어 수
+ROWS = {'a12': 12, 'b1': 11, 'b2': 10, 'c1': 9, 'biz': 10, 'pfl': 10, 'mus': 10, 'phi': 10,
+        'kun': 10, 'tec': 10, 'med': 10}      # 한 쪽에 넣는 단어 수
 AREA = 705.0                                         # 단어 줄이 차지하는 높이(pt)
 
 esc = html.escape
@@ -796,7 +797,7 @@ def stats(D):
 
 def main():
     ap = argparse.ArgumentParser(description='Vokalab 암기용 PDF 만들기')
-    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi (비우면 전부)')
+    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi kun tec med (비우면 전부)')
     ap.add_argument('--exam', action='store_true', help='시험용만')
     ap.add_argument('--all', action='store_true', help='전체 단어만')
     ap.add_argument('--out', default=OUT, help='PDF를 둘 폴더')
@@ -812,7 +813,7 @@ def main():
     for lv in a.levels or list(ROWS):
         for exam in kinds:
             if exam and not (D.get('exam') or {}).get(lv):
-                continue                                   # 시험용 목록이 없는 묶음(Business, Pflege, Musik, Philosophie)
+                continue                                   # 시험용 목록이 없는 묶음(분야별 단어 7개)
             title, doc, n = build_html(D, lv, exam, a.limit)
             fd, hp = tempfile.mkstemp(suffix='.html', prefix='vokalab-pdf-')
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
