@@ -14199,7 +14199,7 @@ window.VOKA_DATA={"imgv":1,"levels":[
 {"i":605,"de":"vgl.","ko":"참조 (vergleiche) · [약어]","ex":"In der Fußnote steht: „Vgl. Kant, Kritik der reinen Vernunft, B 75“.","exKo":"각주에는 ‘Vgl. Kant, Kritik der reinen Vernunft, B 75’라고 적혀 있습니다.","koAlt":["참고"],"say":"vergleiche"},
 {"i":606,"de":"ebd.","ko":"같은 곳, 같은 책 (ebenda) · [약어]","ex":"Steht dieselbe Quelle direkt davor, genügt die Angabe „ebd.“.","exKo":"바로 앞에 같은 출전이 있으면 ‘ebd.’라고만 적으면 됩니다.","koAlt":["위의 책"],"say":"ebenda"}
 ]},
-{"id":"kun","prefix":"voka-kun-","label":"Kunst & Design","short":"Kunst & Design","name":"Kunst & Design 독일어","sub":"미술·디자인 유학 독일어","cat":"fach","title":"VOKALAB Kunst & Design","sideLabel":"VOKA Kunst & Design","desc":"미술·디자인 유학 독일어 어휘 289개","n":289,"gone":{},"words":[
+{"id":"kun","prefix":"voka-kun-","label":"Kunst","short":"Kunst","name":"Kunst 독일어","sub":"미술·디자인 유학 독일어","cat":"fach","title":"VOKALAB Kunst","sideLabel":"VOKA Kunst","desc":"미술·디자인 유학 독일어 어휘 289개","n":289,"gone":{},"words":[
 {"i":0,"de":"die Kunsthochschule, -n","ko":"미술 대학 · [명사]","ex":"Sie bewirbt sich an mehreren Kunsthochschulen in Deutschland.","exKo":"그녀는 독일의 여러 미술 대학에 지원합니다."},
 {"i":1,"de":"die Kunstakademie, -n","ko":"미술 아카데미 · [명사]","ex":"An der Kunstakademie Düsseldorf haben viele berühmte Künstler studiert.","exKo":"뒤셀도르프 미술 아카데미에서는 유명한 작가가 많이 공부했습니다."},
 {"i":2,"de":"die Hochschule für Gestaltung","ko":"조형 대학, 디자인 대학 · [명사]","ex":"Er studiert Produktdesign an einer Hochschule für Gestaltung.","exKo":"그는 조형 대학에서 제품 디자인을 공부합니다."},
