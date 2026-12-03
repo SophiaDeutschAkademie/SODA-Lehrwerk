@@ -1,0 +1,46 @@
+{
+ "job": "s21_fr_07",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Was studieren Sie, und seit wann sind Sie hier?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Warum möchten Sie Ihren Aufenthalt verlängern?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Wie haben Sie Ihr Studium bisher finanziert?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Was würden Sie tun, falls Sie das Stipendium nicht bekommen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Engagieren Sie sich an der Universität?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Was studieren Sie, und seit wann sind Sie hier? [pause] Warum möchten Sie Ihren Aufenthalt verlängern? [pause] Wie haben Sie Ihr Studium bisher finanziert? [pause] Was würden Sie tun, falls Sie das Stipendium nicht bekommen? [pause] Engagieren Sie sich an der Universität? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

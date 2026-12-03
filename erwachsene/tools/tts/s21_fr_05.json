@@ -1,0 +1,46 @@
+{
+ "job": "s21_fr_05",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/6",
+   "who": "Frau",
+   "parts": [
+    "Für viele Studierende ist das ein Problem. Die Miete ist oft höher als der Betrag, der im BAföG für das Wohnen vorgesehen ist."
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Guten Tag, Herr Kim. Sie möchten Ihren Aufenthalt verlängern und suchen eine Finanzierung, richtig?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "BAföG kommt für Austauschstudierende leider nicht in Frage. Aber Sie dürfen arbeiten, sofern Sie die Regeln einhalten."
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "Studierende aus Ländern außerhalb der EU dürfen hundertvierzig volle oder zweihundertachtzig halbe Tage im Jahr arbeiten. Ein halber Tag hat höchstens vier Stunden."
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Frau",
+   "parts": [
+    "In der Vorlesungszeit sollten es nicht mehr als zwanzig Stunden pro Woche sein. Sonst gelten Sie bei der Versicherung nicht mehr als Student, sondern als Arbeitnehmer."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Für viele Studierende ist das ein Problem. Die Miete ist oft höher als der Betrag, der im BAföG für das Wohnen vorgesehen ist. [pause] Guten Tag, Herr Kim. Sie möchten Ihren Aufenthalt verlängern und suchen eine Finanzierung, richtig? [pause] BAföG kommt für Austauschstudierende leider nicht in Frage. Aber Sie dürfen arbeiten, sofern Sie die Regeln einhalten. [pause] Studierende aus Ländern außerhalb der EU dürfen hundertvierzig volle oder zweihundertachtzig halbe Tage im Jahr arbeiten. Ein halber Tag hat höchstens vier Stunden. [pause] In der Vorlesungszeit sollten es nicht mehr als zwanzig Stunden pro Woche sein. Sonst gelten Sie bei der Versicherung nicht mehr als Student, sondern als Arbeitnehmer. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

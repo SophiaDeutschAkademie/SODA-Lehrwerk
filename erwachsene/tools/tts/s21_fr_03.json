@@ -1,0 +1,46 @@
+{
+ "job": "s21_fr_03",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Alle Bücher finden Sie im Online-Katalog. Dort sehen Sie auch, ob ein Buch gerade ausgeliehen ist. Ein ausgeliehenes Buch können Sie vormerken. Sie bekommen dann eine E-Mail, sobald es zurück ist."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Die Leihfrist beträgt vier Wochen. Sie können sie online zweimal verlängern, wenn niemand das Buch vorgemerkt hat."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Der Lesesaal im zweiten Stock ist von acht bis zweiundzwanzig Uhr geöffnet. Dort stehen auch die Semesterapparate. Diese Bücher bleiben im Haus."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Für Gruppen gibt es im ersten Stock sechs Arbeitsräume. Wer einen Raum braucht, reserviert ihn online."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Und noch etwas: Im Lesesaal sind Getränke in geschlossenen Flaschen erlaubt, Essen aber nicht."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Alle Bücher finden Sie im Online-Katalog. Dort sehen Sie auch, ob ein Buch gerade ausgeliehen ist. Ein ausgeliehenes Buch können Sie vormerken. Sie bekommen dann eine E-Mail, sobald es zurück ist. [pause] Die Leihfrist beträgt vier Wochen. Sie können sie online zweimal verlängern, wenn niemand das Buch vorgemerkt hat. [pause] Der Lesesaal im zweiten Stock ist von acht bis zweiundzwanzig Uhr geöffnet. Dort stehen auch die Semesterapparate. Diese Bücher bleiben im Haus. [pause] Für Gruppen gibt es im ersten Stock sechs Arbeitsräume. Wer einen Raum braucht, reserviert ihn online. [pause] Und noch etwas: Im Lesesaal sind Getränke in geschlossenen Flaschen erlaubt, Essen aber nicht. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

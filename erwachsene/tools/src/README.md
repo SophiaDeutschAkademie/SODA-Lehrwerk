@@ -29,7 +29,7 @@ ERWACHSENE_DATE=2026.11.24 python3 erwachsene/tools/build.py     목차 다시 �
 
 ```
 == ziel
-bild: 장면 그림 설명(영어). 인물은 JIU, DOHYUN, SORA, LENA, BECKER, MARKUS, HOFFMANN 으로 적습니다
+bild: 장면 그림 설명(영어). 인물은 JIU, DOHYUN, SORA, LENA, BECKER, MARKUS, HOFFMANN, JUNHO, CLARA, FELIX, HARTMANN, WINKLER 로 적습니다. 같은 이름을 두 번 적으면 두 번째부터 짧은 말로 바뀝니다(the woman with the ponytail). 사람이 어디에 어떻게 앉거나 서 있는지, 몇 명인지 적습니다
 alt: 그림을 설명하는 한국어 한 줄
 lead: 주제를 여는 한두 문장
 mission: 이 과를 마치면 할 수 있는 일

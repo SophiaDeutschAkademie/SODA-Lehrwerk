@@ -1,0 +1,60 @@
+{
+ "job": "s21_cl_01",
+ "who": "Clara",
+ "voice": "Ava",
+ "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+ "items": [
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "So, das war die Bibliothek. Da drüben ist die Mensa, und im Gebäude daneben sind die Hörsäle. Hast du noch Fragen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Im ersten Stock, gleich neben der Treppe. Was möchtest du denn dort?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Oh nein. Für welches Seminar wolltest du dich denn anmelden?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Bei Frau Hartmann? Das Seminar belege ich auch. Es ist immer sehr gefragt."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Bestimmt. Für Austauschstudierende gibt es oft noch Plätze. Schreib am besten heute noch dem Studienbüro eine E-Mail."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Erklär kurz, warum du die Frist nicht einhalten konntest. Und frag, ob noch ein Platz zur Verfügung steht."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Clara",
+   "parts": [
+    "Unbedingt. Wer in der ersten Sitzung fehlt, verliert oft seinen Platz. Dann rücken die Leute von der Warteliste nach."
+   ]
+  }
+ ],
+ "script": "Also. [pause] So, das war die Bibliothek. Da drüben ist die Mensa, und im Gebäude daneben sind die Hörsäle. Hast du noch Fragen? [pause] Im ersten Stock, gleich neben der Treppe. Was möchtest du denn dort? [pause] Oh nein. Für welches Seminar wolltest du dich denn anmelden? [pause] Bei Frau Hartmann? Das Seminar belege ich auch. Es ist immer sehr gefragt. [pause] Bestimmt. Für Austauschstudierende gibt es oft noch Plätze. Schreib am besten heute noch dem Studienbüro eine E-Mail. [pause] Erklär kurz, warum du die Frist nicht einhalten konntest. Und frag, ob noch ein Platz zur Verfügung steht. [pause] Unbedingt. Wer in der ersten Sitzung fehlt, verliert oft seinen Platz. Dann rücken die Leute von der Warteliste nach. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

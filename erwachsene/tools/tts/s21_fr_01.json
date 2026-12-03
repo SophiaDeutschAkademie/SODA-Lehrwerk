@@ -1,0 +1,53 @@
+{
+ "job": "s21_fr_01",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Guten Tag. Was kann ich für Sie tun?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Herzlich willkommen, Herr Kim. Haben Sie Ihre Unterlagen dabei?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Sehr gut. Den Semesterbeitrag haben Sie schon überwiesen, das sehe ich hier. Dann ist die Einschreibung fast erledigt."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Wir schicken Ihnen den Ausweis in etwa einer Woche per Post. Er gilt gleichzeitig als Bibliotheksausweis und als Fahrkarte."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Dafür brauchen Sie Ihr Uni-Konto. Die Zugangsdaten stehen in diesem Brief. Es dauert allerdings zwei bis drei Tage, bis das Konto freigeschaltet ist."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Ja, für die meisten Seminare müssen Sie sich online anmelden. Die Anmeldefrist endet am zehnten Oktober."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Guten Tag. Was kann ich für Sie tun? [pause] Herzlich willkommen, Herr Kim. Haben Sie Ihre Unterlagen dabei? [pause] Sehr gut. Den Semesterbeitrag haben Sie schon überwiesen, das sehe ich hier. Dann ist die Einschreibung fast erledigt. [pause] Wir schicken Ihnen den Ausweis in etwa einer Woche per Post. Er gilt gleichzeitig als Bibliotheksausweis und als Fahrkarte. [pause] Dafür brauchen Sie Ihr Uni-Konto. Die Zugangsdaten stehen in diesem Brief. Es dauert allerdings zwei bis drei Tage, bis das Konto freigeschaltet ist. [pause] Ja, für die meisten Seminare müssen Sie sich online anmelden. Die Anmeldefrist endet am zehnten Oktober. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

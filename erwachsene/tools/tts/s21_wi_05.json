@@ -1,0 +1,32 @@
+{
+ "job": "s21_wi_05",
+ "who": "Winkler",
+ "voice": "Jonas",
+ "voice_id": "xlbJQnFFGB01bv7HK5CZ",
+ "items": [
+  {
+   "pid": "s-b2-1/8",
+   "who": "Winkler",
+   "parts": [
+    "Sie haben neunzig Minuten Zeit. Drehen Sie die Blätter bitte erst um, sobald ich das Zeichen gebe. Schreiben Sie zuerst Ihren Namen und Ihre Matrikelnummer auf jedes Blatt."
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Winkler",
+   "parts": [
+    "Wer zur Toilette muss, meldet sich bitte. Es darf immer nur eine Person den Raum verlassen."
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Winkler",
+   "parts": [
+    "Nachdem Sie Ihre Klausur abgegeben haben, verlassen Sie den Hörsaal bitte leise. Die Ergebnisse finden Sie in etwa drei Wochen im Prüfungsportal. Ich wünsche Ihnen viel Erfolg."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Sie haben neunzig Minuten Zeit. Drehen Sie die Blätter bitte erst um, sobald ich das Zeichen gebe. Schreiben Sie zuerst Ihren Namen und Ihre Matrikelnummer auf jedes Blatt. [pause] Wer zur Toilette muss, meldet sich bitte. Es darf immer nur eine Person den Raum verlassen. [pause] Nachdem Sie Ihre Klausur abgegeben haben, verlassen Sie den Hörsaal bitte leise. Die Ergebnisse finden Sie in etwa drei Wochen im Prüfungsportal. Ich wünsche Ihnen viel Erfolg. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

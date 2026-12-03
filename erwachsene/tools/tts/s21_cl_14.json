@@ -1,0 +1,67 @@
+{
+ "job": "s21_cl_14",
+ "who": "Clara",
+ "voice": "Ava",
+ "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+ "items": [
+  {
+   "pid": "s-b2-1/7",
+   "who": "Clara",
+   "parts": [
+    "Nein, sie ist kostenlos. Falls du willst, komme ich mit."
+   ]
+  },
+  {
+   "pid": "s-b2-1/7",
+   "who": "Clara",
+   "parts": [
+    "Falls du willst, komme ich mit."
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "In zwei Wochen schreiben wir die Klausur. Hast du schon angefangen zu lernen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "Wann gibst du sie ab?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "Tobias und ich wollen eine Lerngruppe gründen. Hast du Lust mitzumachen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "Dreimal pro Woche, montags, mittwochs und freitags, jeweils zwei Stunden in einem Gruppenraum der Bibliothek."
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "Wir teilen den Stoff in vier Blöcke ein. Bei jedem Treffen stellt einer von uns einen Block vor und erklärt ihn den anderen."
+   ]
+  },
+  {
+   "pid": "s-b2-1/8",
+   "who": "Clara",
+   "parts": [
+    "Nein. Solange man etwas nicht erklären kann, hat man es nicht wirklich verstanden."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Nein, sie ist kostenlos. Falls du willst, komme ich mit. [pause] Falls du willst, komme ich mit. [pause] In zwei Wochen schreiben wir die Klausur. Hast du schon angefangen zu lernen? [pause] Wann gibst du sie ab? [pause] Tobias und ich wollen eine Lerngruppe gründen. Hast du Lust mitzumachen? [pause] Dreimal pro Woche, montags, mittwochs und freitags, jeweils zwei Stunden in einem Gruppenraum der Bibliothek. [pause] Wir teilen den Stoff in vier Blöcke ein. Bei jedem Treffen stellt einer von uns einen Block vor und erklärt ihn den anderen. [pause] Nein. Solange man etwas nicht erklären kann, hat man es nicht wirklich verstanden. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

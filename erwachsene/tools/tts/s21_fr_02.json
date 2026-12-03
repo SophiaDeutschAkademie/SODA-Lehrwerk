@@ -1,0 +1,74 @@
+{
+ "job": "s21_fr_02",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Dann wenden Sie sich bitte an das Studienbüro Ihres Fachs. Dort ist Frau Thiel für die Austauschstudierenden zuständig."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Am neunten Oktober, eine Woche vor den Vorlesungen. Das Programm habe ich Ihnen schon per E-Mail geschickt."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Die Anmeldefrist für die Seminare endet am zehnten Oktober."
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Studienbüro Wirtschaftswissenschaften, guten Tag. Was kann ich für Sie tun?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Um welches Seminar geht es denn?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Und warum haben Sie sich nicht rechtzeitig angemeldet?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Ich verstehe. Stehen Sie schon auf der Warteliste?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/1",
+   "who": "Frau",
+   "parts": [
+    "Das muss ich erst prüfen. Haben Sie sonst noch eine Frage?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Frau",
+   "parts": [
+    "Willkommen in der Universitätsbibliothek. Ich zeige Ihnen heute, wie Sie bei uns Bücher finden und ausleihen."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Dann wenden Sie sich bitte an das Studienbüro Ihres Fachs. Dort ist Frau Thiel für die Austauschstudierenden zuständig. [pause] Am neunten Oktober, eine Woche vor den Vorlesungen. Das Programm habe ich Ihnen schon per E-Mail geschickt. [pause] Die Anmeldefrist für die Seminare endet am zehnten Oktober. [pause] Studienbüro Wirtschaftswissenschaften, guten Tag. Was kann ich für Sie tun? [pause] Um welches Seminar geht es denn? [pause] Und warum haben Sie sich nicht rechtzeitig angemeldet? [pause] Ich verstehe. Stehen Sie schon auf der Warteliste? [pause] Das muss ich erst prüfen. Haben Sie sonst noch eine Frage? [pause] Willkommen in der Universitätsbibliothek. Ich zeige Ihnen heute, wie Sie bei uns Bücher finden und ausleihen. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

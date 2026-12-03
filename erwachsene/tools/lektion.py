@@ -12,7 +12,7 @@
 화면에는 둘 다 들어가고, 학습자가 고른 쪽만 보입니다(고른 것은 기록의 o.sp 에 남아 다음 과에서도 이어집니다).
 원고 형식은 tools/src/README.md 에 있습니다. 음성은 ElevenLabs eleven_v3(language_code de), 그림은 Recraft 4.1 Flash(SODA 삽화 그림체)입니다.
 """
-import sys, os, re, json, glob, html, hashlib, subprocess, datetime, random
+import sys, os, re, json, glob, html, hashlib, subprocess, datetime, random, math
 
 T = os.path.dirname(os.path.abspath(__file__))
 J = os.path.dirname(T)
@@ -34,7 +34,7 @@ CAST = {
     'Becker':   dict(name='Frau Becker', voice='paJLeKT4SGdqKEMFGc6U', vname='Melissa', pre='be', av='becker'),
     'Markus':   dict(name='Markus', voice='xlbJQnFFGB01bv7HK5CZ', vname='Jonas', pre='mk', av='markus'),
     'Hoffmann': dict(name='Frau Hoffmann', voice='VwrOyjuYiIhDmERAlgrS', vname='Bettina', pre='ho', av='hoffmann'),
-    # 대학생 교재(SODA Studium)의 인물. 음성은 저장소의 다른 교재에서 쓰던 것을 임시로 적었다: 첫 음성을 만들기 전에 목록(creative_list_voices)을 보고 확정한다
+    # 대학생 교재(SODA Studium)의 인물. Leon과 Ava는 2026.12.03에 목소리 목록(creative_list_voices)에서 확인하고 B2.1의 음성을 만들었다
     'Junho':    dict(name='Junho', voice='KJGvwDt0zADAAvDmMQEN', vname='Leon', pre='ju', av='junho'),
     'Clara':    dict(name='Clara', voice='AnvlJBAqSLDzEevYr9Ap', vname='Ava', pre='cl', av='clara'),
     'Felix':    dict(name='Felix', voice='bNFIvb6Gmmlk9QMIWo7U', vname='Andrew', pre='fe', av='felix'),
@@ -69,6 +69,12 @@ WHO = {
     'FELIX': 'a man in his late twenties with curly reddish brown hair, a short beard and fair skin, wearing a sand colored knit sweater and slate gray trousers',
     'HARTMANN': 'a woman in her late forties with shoulder-length dark brown hair, fair skin and thin-framed glasses, wearing a slate gray blazer over a navy top and navy trousers',
     'WINKLER': 'a man in his late fifties with gray hair, a short gray beard and fair skin, wearing a navy jacket over an ivory shirt and sand colored trousers',
+}
+WHO_KURZ = {          # 한 그림 설명에 같은 이름이 두 번째로 나올 때 쓰는 짧은 말 (긴 설명을 되풀이하면 같은 사람이 둘 그려진다)
+    'JIU': 'the woman in the ochre cardigan', 'DOHYUN': 'the man in the navy blazer', 'SORA': 'the woman in the gray sweater', 'LENA': 'the woman with the wavy hair',
+    'BECKER': 'the woman with the gray hair', 'MARKUS': 'the man in the gray shirt', 'HOFFMANN': 'the woman with the curly hair',
+    'JUNHO': 'the man in the hooded jacket', 'CLARA': 'the woman with the ponytail', 'FELIX': 'the man with the curly hair',
+    'HARTMANN': 'the woman with the glasses', 'WINKLER': 'the man with the gray beard',
 }
 STEPS = [('einstieg', 'Ziel', '목표'), ('hoeren', 'Hören', '듣기'), ('wortschatz', 'Wortschatz', '낱말'),
          ('grammatik', 'Grammatik', '문법'), ('training', 'Lesen und Training', '읽기와 연습'), ('sprechen', 'Aufgabe', '과제')]
@@ -550,8 +556,9 @@ def want(args):
 
 
 # ---------------------------------------------------------------- 음성으로 만들 줄
-def audio_items(L):
-    """[(화자, [글…])]: 한 번에 이어 말할 글 묶음. 단어는 [낱말, 예문] 두 조각이다."""
+def audio_items(L, _andere=None):
+    """[(화자, [글…])]: 한 번에 이어 말할 글 묶음. 단어는 [낱말, 예문] 두 조각이다.
+    문법 예문은 같은 글을 등장인물이 말한 음성이 그 과에 있으면 화면이 그것을 쓰므로(any_voice) N 음성을 따로 만들지 않는다."""
     out = []; seen = set()
 
     def add(who, *texts):
@@ -593,7 +600,8 @@ def audio_items(L):
                     add('N', h['say'])
             elif t == 'punkt':
                 for _, _, say_ in b['bsp']:                               # 문법 예문도 눌러서 들을 수 있게 한다
-                    add('N', say_)
+                    if _andere is None or say_ not in _andere:
+                        add('N', say_)
             elif t == 'alphabet':
                 for _, say, _ in ALPHABET:
                     add('N', say)
@@ -607,6 +615,8 @@ def audio_items(L):
                 for bd in b['bilder']:
                     for l in bd['lines']:
                         add(l['who'], l['say'])
+    if _andere is None:
+        return audio_items(L, {t for w, t in seen if w != 'N'})
     return out
 
 
@@ -798,8 +808,11 @@ def cmd_tts(name, args):
 
 # ---------------------------------------------------------------- 그림 프롬프트
 def who_text(s):
+    """그림 설명의 이름(JIU, JUNHO …)을 생김새로 바꾼다. 같은 이름이 다시 나오면 짧은 말(WHO_KURZ)로 받는다."""
     for k, v in WHO.items():
-        s = s.replace(k, v)
+        if k in s:
+            erst, _, rest = s.partition(k)
+            s = erst + v + rest.replace(k, WHO_KURZ[k])
     return s
 
 
@@ -824,9 +837,10 @@ def story_pics(L):
 
 def cmd_prompts(name, args):
     alle = '--alle' in args; args = [a for a in args if a != '--alle']      # --alle: 이미 있는 그림의 프롬프트도 적는다 (기록용)
-    os.makedirs(os.path.join(T, 'tts'), exist_ok=True); out = []
+    os.makedirs(os.path.join(T, 'tts'), exist_ok=True); out = []; leute = set()
     for p in want(args):
         L = parse(src_path(p['id'])); base = p['id'].replace('/', '_'); d = os.path.join(J, 'img', p['id'])
+        leute |= {CAST[w]['av'] for w, _ in audio_items(L)}
         e = (L['secs'].get('einstieg') or [{}])[0]
         if e.get('bild') and (alle or not os.path.exists(os.path.join(d, 'szene.webp'))):
             out.append({'name': base + '_szene', 'ratio': '4:3', 'prompt': '%s All figures are shown in full from head to feet. %s %s' % (who_text(e['bild']), ONE, STYLE)})
@@ -842,6 +856,13 @@ def cmd_prompts(name, args):
                 t = who_text(bild).strip()
                 t = t[0].upper() + t[1:] + ('' if t.endswith('.') else '.')
                 out.append({'name': '%s_b%d' % (base, k), 'ratio': '4:3', 'prompt': '%s %s %s' % (t, ONE, STYLE)})
+    for n, names in CASTSHEETS:                                  # 인물 얼굴: 이 화면들에 나오는 사람의 얼굴 그림이 없으면 한 줄로 그릴 설명을 더한다
+        fehlt = not all(os.path.exists(os.path.join(J, 'img', 'c', nm + '.webp')) for nm in names)
+        if (alle or fehlt) and leute & set(names):
+            wer = '; '.join('%s: the head and shoulders of %s' % (o, WHO[nm.upper()]) for o, nm in zip(('first', 'second', 'third', 'fourth', 'fifth', 'sixth'), names))
+            out.append({'name': n, 'ratio': '3:2' if len(names) <= 3 else '2:1', 'prompt':
+                        '%s separate head and shoulders portraits in one row, all the same size, each person facing the viewer with a friendly calm expression. '
+                        'From left to right, %s. %s %s' % (('One', 'Two', 'Three', 'Four', 'Five', 'Six')[len(names) - 1], wer, MANY, STYLE)})
     json.dump(out, open(os.path.join(T, 'tts', name + '.prompts.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for o in out:
         print(o['name'], o['ratio'])
@@ -900,7 +921,8 @@ def units(t):
 
 def split_words(x, words, items, tail='', head=''):
     """음성 엔진이 알려 주는 낱말 시각으로 자른다. 줄 사이는 쉼 표시, 한 줄 안의 두 조각(낱말과 예문)은 낱말 수로 나누고,
-    알려 준 시각이 조금 어긋날 수 있어 자를 곳은 가장 가까운 실제 묵음에 맞춘다. -> [[(시작, 끝) 조각마다] 줄마다]"""
+    알려 준 시각이 조금 어긋날 수 있어 자를 곳은 가장 가까운 실제 묵음에 맞춘다. 그렇게 고른 곳에서 앞 조각이 글자 수에 견주어
+    너무 짧으면(낱말꼴 사이 쉼표에서 잘린 것) 뒤쪽 쉼 가운데 길이 비율이 맞는 곳으로 옮기고 그 수를 moved로 알린다. -> [[(시작, 끝) 조각마다] 줄마다]"""
     np = _np()
     groups = [[]]; tags = []; cur = None
     for w in words:
@@ -953,7 +975,7 @@ def split_words(x, words, items, tail='', head=''):
         return None, {'err': 'the extra first or last word has no sound'}
     if any(not o for o in own):
         return None, {'err': 'a line has no sound'}
-    out = []; inner = []
+    out = []; inner = []; moved = 0
     for o, g, it in zip(own, groups, items):
         if len(it['parts']) == 1:
             out.append([(o[0][0], o[-1][1])]); continue
@@ -963,6 +985,13 @@ def split_words(x, words, items, tail='', head=''):
         if not cand:
             return None, {'err': 'no pause between word and example: ' + it['parts'][0] + ' (runs %s)' % o}
         _, i = min(cand)
+        want = units(it['parts'][0]) / units(it['parts'][1])  # 알려 준 시각이 어긋나면 낱말꼴 사이 쉼표에서 잘린다: 앞 조각이 글자 수에 견주어
+        dev = lambda q: math.log(max(0.05, o[q][1] - o[0][0]) / max(0.05, o[-1][1] - o[q + 1][0]) / want)   # 너무 짧으면 뒤쪽 쉼으로 옮긴다
+        if dev(i) < -0.9:
+            fit = lambda q: abs(dev(q)) - 0.6 * (o[q + 1][0] - o[q][1])
+            q = min(range(i, len(o) - 1), key=fit)
+            if q != i:
+                i = q; moved += 1
         inner.append(round(o[i + 1][0] - o[i][1], 2))
         out.append([(o[0][0], o[i][1]), (o[i + 1][0], o[-1][1])])
     rate = [sum(q - p for p, q in o) / units(' '.join(it['parts'])) for o, it in zip(own, items)]; med = float(np.median(rate))
@@ -975,7 +1004,7 @@ def split_words(x, words, items, tail='', head=''):
         hi = min(b_ + 0.20, (b_ + nxt) / 2 if nxt is not None else len(x) / SR)
         win.append((lo, hi))
     it_ = iter(win); out = [[next(it_) for _ in o] for o in out]
-    return out, {'far': round(far, 2), 'off': round(off, 2), 'rate': [round(r / med, 2) for r in rate], 'inner': inner, 'thr': thr}
+    return out, {'far': round(far, 2), 'off': round(off, 2), 'rate': [round(r / med, 2) for r in rate], 'inner': inner, 'thr': thr, 'moved': moved}
 
 
 def squeeze(x, thr, max_gap=0.45):
@@ -1035,8 +1064,9 @@ def cmd_cut(raw, force=()):
         if info['off'] > 2.5: flags.append('a line starts %ss away from the reported time' % info['off'])
         if min(info['rate']) < 0.5 or max(info['rate']) > 2.0: flags.append('length off')
         if info['inner'] and min(info['inner']) < 0.15: flags.append('short pause inside a word line (%s)' % min(info['inner']))
-        print('%s: %d lines %.1fs rate %s..%s far %s off %s inner %s%s' % (job, len(items), len(x) / SR, min(info['rate']), max(info['rate']), info['far'], info['off'],
-                                                                         (min(info['inner']) if info['inner'] else '-'), ('   <-- ' + ', '.join(flags)) if flags else ''))
+        print('%s: %d lines %.1fs rate %s..%s far %s off %s inner %s%s%s' % (job, len(items), len(x) / SR, min(info['rate']), max(info['rate']), info['far'], info['off'],
+                                                                           (min(info['inner']) if info['inner'] else '-'), (' moved %d' % info['moved']) if info['moved'] else '',
+                                                                           ('   <-- ' + ', '.join(flags)) if flags else ''))
         if flags:
             bad.append(job)
             for it, sg, r in zip(items, segs, info['rate']):

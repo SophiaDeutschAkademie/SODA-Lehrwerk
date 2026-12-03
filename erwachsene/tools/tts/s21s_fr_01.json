@@ -1,0 +1,25 @@
+{
+ "job": "s21s_fr_01",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-1/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Sie bekommen das Geld, sofern Sie im Sommersemester eingeschrieben sind."
+   ]
+  },
+  {
+   "pid": "s-b2-1/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Was würden Sie tun, wenn Sie das Stipendium nicht bekämen?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Sie bekommen das Geld, sofern Sie im Sommersemester eingeschrieben sind. [pause] Was würden Sie tun, wenn Sie das Stipendium nicht bekämen? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

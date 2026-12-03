@@ -1,0 +1,81 @@
+{
+ "job": "s21_cl_04",
+ "who": "Clara",
+ "voice": "Ava",
+ "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+ "items": [
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Dann leihst du es mit deinem Studienausweis aus. Die Leihfrist beträgt vier Wochen. Wer sie verpasst, zahlt eine Gebühr."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Dann bestellst du es über die Fernleihe aus einer anderen Bibliothek. Das dauert etwa eine Woche."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Jedes Buch hat eine Signatur. Das ist die Nummer auf dem Buchrücken. Sie steht auch im Katalog. Notier sie dir."
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Dafür bin ich ja da. Viel Spaß beim Lesen!"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Hast du den Text für morgen gelesen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Dann sag mal: Was behauptet Simmel?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Genau. Und wie reagieren die Menschen darauf?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Warum überrascht?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Richtig, das ist seine These. Und welche Argumente nennt er?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/3",
+   "who": "Clara",
+   "parts": [
+    "Sehr gut. Und gibt es etwas, womit du nicht einverstanden bist?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Dann leihst du es mit deinem Studienausweis aus. Die Leihfrist beträgt vier Wochen. Wer sie verpasst, zahlt eine Gebühr. [pause] Dann bestellst du es über die Fernleihe aus einer anderen Bibliothek. Das dauert etwa eine Woche. [pause] Jedes Buch hat eine Signatur. Das ist die Nummer auf dem Buchrücken. Sie steht auch im Katalog. Notier sie dir. [pause] Dafür bin ich ja da. Viel Spaß beim Lesen! [pause] Hast du den Text für morgen gelesen? [pause] Dann sag mal: Was behauptet Simmel? [pause] Genau. Und wie reagieren die Menschen darauf? [pause] Warum überrascht? [pause] Richtig, das ist seine These. Und welche Argumente nennt er? [pause] Sehr gut. Und gibt es etwas, womit du nicht einverstanden bist? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

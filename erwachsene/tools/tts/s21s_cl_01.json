@@ -1,0 +1,60 @@
+{
+ "job": "s21s_cl_01",
+ "who": "Clara",
+ "voice": "Ava",
+ "voice_id": "AnvlJBAqSLDzEevYr9Ap",
+ "items": [
+  {
+   "pid": "s-b2-1/wiederholung-1",
+   "who": "Clara",
+   "parts": [
+    "Hast du die Mail von Frau Hartmann gelesen? Die Sitzung am Mittwoch fällt aus."
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-1",
+   "who": "Clara",
+   "parts": [
+    "Sie schreibt, sie sei auf einer Tagung in Wien. Dafür gebe es am Freitag einen Ersatztermin, von zehn bis zwölf."
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-1",
+   "who": "Clara",
+   "parts": [
+    "Dann musst du ihr schreiben. Wer nicht teilnehmen kann, soll sich bis Donnerstag bei ihr melden."
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-1",
+   "who": "Clara",
+   "parts": [
+    "Ja. Wir sollen ein Kapitel aus dem Buch von Helen Dietrich lesen und eine Zusammenfassung von einer halben Seite hochladen."
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-1",
+   "who": "Clara",
+   "parts": [
+    "Leider ja. Laut der Mail erklärt sie am Freitag, wie die Ausarbeitung zum Referat aussehen soll."
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-2",
+   "who": "Clara",
+   "parts": [
+    "Geschafft! Wie ist es bei dir gelaufen?"
+   ]
+  },
+  {
+   "pid": "s-b2-1/wiederholung-2",
+   "who": "Clara",
+   "parts": [
+    "Mir ging es genauso. Aber im Vergleich zur Altklausur waren die Fragen fairer, finde ich."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Hast du die Mail von Frau Hartmann gelesen? Die Sitzung am Mittwoch fällt aus. [pause] Sie schreibt, sie sei auf einer Tagung in Wien. Dafür gebe es am Freitag einen Ersatztermin, von zehn bis zwölf. [pause] Dann musst du ihr schreiben. Wer nicht teilnehmen kann, soll sich bis Donnerstag bei ihr melden. [pause] Ja. Wir sollen ein Kapitel aus dem Buch von Helen Dietrich lesen und eine Zusammenfassung von einer halben Seite hochladen. [pause] Leider ja. Laut der Mail erklärt sie am Freitag, wie die Ausarbeitung zum Referat aussehen soll. [pause] Geschafft! Wie ist es bei dir gelaufen? [pause] Mir ging es genauso. Aber im Vergleich zur Altklausur waren die Fragen fairer, finde ich. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}
