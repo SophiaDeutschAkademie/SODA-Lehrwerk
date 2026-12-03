@@ -1,0 +1,81 @@
+{
+ "job": "s22s_fr_01",
+ "who": "Frau",
+ "voice": "Ela",
+ "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+ "items": [
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Zu welcher Frage schreiben Sie?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Was schreibt Frau Brandt in ihrem Kommentar?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Und was wendet Herr Albrecht ein?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Worin sind sich die beiden einig?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Wie bauen Sie Ihren Hauptteil auf?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-1",
+   "who": "Frau",
+   "parts": [
+    "Und zu welchem Schluss kommen Sie?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Die Ergebnisse lassen sich nicht verallgemeinern."
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Wie sind Sie bei Ihrer Befragung vorgegangen?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Wie ist Ihre Hausarbeit aufgebaut?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Frau",
+   "parts": [
+    "Worauf sind Sie nach diesem Semester besonders stolz?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Zu welcher Frage schreiben Sie? [pause] Was schreibt Frau Brandt in ihrem Kommentar? [pause] Und was wendet Herr Albrecht ein? [pause] Worin sind sich die beiden einig? [pause] Wie bauen Sie Ihren Hauptteil auf? [pause] Und zu welchem Schluss kommen Sie? [pause] Die Ergebnisse lassen sich nicht verallgemeinern. [pause] Wie sind Sie bei Ihrer Befragung vorgegangen? [pause] Wie ist Ihre Hausarbeit aufgebaut? [pause] Worauf sind Sie nach diesem Semester besonders stolz? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

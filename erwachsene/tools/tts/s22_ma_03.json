@@ -1,0 +1,74 @@
+{
+ "job": "s22_ma_03",
+ "who": "Mann",
+ "voice": "Ben",
+ "voice_id": "aTTiK3YzK3dXETpuDE2h",
+ "items": [
+  {
+   "pid": "s-b2-2/4",
+   "who": "Mann",
+   "parts": [
+    "Welche Themen ziehen Sie in Betracht?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/4",
+   "who": "Mann",
+   "parts": [
+    "Das erste Thema ist sehr breit. Wie sehen Sie das?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/4",
+   "who": "Mann",
+   "parts": [
+    "Ich würde Ihnen zum zweiten raten. Haben Sie dazu noch Fragen?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/4",
+   "who": "Mann",
+   "parts": [
+    "Gern, ich schicke Ihnen eine Liste. Und die zweite Frage?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/4",
+   "who": "Mann",
+   "parts": [
+    "Acht Seiten, bis zum fünfzehnten August. Ist damit alles geklärt?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/6",
+   "who": "Mann",
+   "parts": [
+    "Hast du die Studentin gefragt, ob du das darfst?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/6",
+   "who": "Mann",
+   "parts": [
+    "„Dürfte“ reicht nicht. Du brauchst ihre Einwilligung, und zwar schriftlich, bevor ihr anfangt."
+   ]
+  },
+  {
+   "pid": "s-b2-2/6",
+   "who": "Mann",
+   "parts": [
+    "Ja. Sie muss wissen, wozu du die Daten erhebst, wer sie hört und wann du die Aufnahme löschst."
+   ]
+  },
+  {
+   "pid": "s-b2-2/6",
+   "who": "Mann",
+   "parts": [
+    "Dann hört ihr auf. Die Teilnahme ist freiwillig, und sie kann jederzeit abbrechen, ohne einen Grund zu nennen."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Welche Themen ziehen Sie in Betracht? [pause] Das erste Thema ist sehr breit. Wie sehen Sie das? [pause] Ich würde Ihnen zum zweiten raten. Haben Sie dazu noch Fragen? [pause] Gern, ich schicke Ihnen eine Liste. Und die zweite Frage? [pause] Acht Seiten, bis zum fünfzehnten August. Ist damit alles geklärt? [pause] Hast du die Studentin gefragt, ob du das darfst? [pause] „Dürfte“ reicht nicht. Du brauchst ihre Einwilligung, und zwar schriftlich, bevor ihr anfangt. [pause] Ja. Sie muss wissen, wozu du die Daten erhebst, wer sie hört und wann du die Aufnahme löschst. [pause] Dann hört ihr auf. Die Teilnahme ist freiwillig, und sie kann jederzeit abbrechen, ohne einen Grund zu nennen. [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

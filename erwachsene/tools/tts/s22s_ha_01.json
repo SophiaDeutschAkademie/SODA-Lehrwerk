@@ -1,0 +1,39 @@
+{
+ "job": "s22s_ha_01",
+ "who": "Hartmann",
+ "voice": "Bettina",
+ "voice_id": "VwrOyjuYiIhDmERAlgrS",
+ "items": [
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Hartmann",
+   "parts": [
+    "Könnten Sie mir das Exposé bis Freitag schicken?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Hartmann",
+   "parts": [
+    "Was spricht dafür, Vorlesungen aufzuzeichnen?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Hartmann",
+   "parts": [
+    "Und was lässt sich dagegen einwenden?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Hartmann",
+   "parts": [
+    "Sie wollten mich sprechen. Worum geht es?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Könnten Sie mir das Exposé bis Freitag schicken? [pause] Was spricht dafür, Vorlesungen aufzuzeichnen? [pause] Und was lässt sich dagegen einwenden? [pause] Sie wollten mich sprechen. Worum geht es? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}

@@ -1,0 +1,32 @@
+{
+ "job": "s22s_ma_02",
+ "who": "Mann",
+ "voice": "Ben",
+ "voice_id": "aTTiK3YzK3dXETpuDE2h",
+ "items": [
+  {
+   "pid": "s-b2-2/wiederholung-2",
+   "who": "Mann",
+   "parts": [
+    "Wie ist die Arbeit aufgebaut?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/wiederholung-2",
+   "who": "Mann",
+   "parts": [
+    "Schaffen Sie das bis zum Abgabetermin?"
+   ]
+  },
+  {
+   "pid": "s-b2-2/stufentest",
+   "who": "Mann",
+   "parts": [
+    "Stimmt es, dass das Seminar im Winter ausfällt?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] Wie ist die Arbeit aufgebaut? [pause] Schaffen Sie das bis zum Abgabetermin? [pause] Stimmt es, dass das Seminar im Winter ausfällt? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}
