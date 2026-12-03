@@ -164,6 +164,7 @@ body{font-family:'SODA Latin','Pretendard Variable','Pretendard',-apple-system,B
 .wcard-ex-ko.hide{filter:blur(.8em)}
 .wcard-de.blur-de,.wcard-ex-de.blur-de{filter:blur(.62em) opacity(.8);user-select:none;transition:filter .2s}
 .wcard-ex-ko.show{filter:none}
+.wcard-ex-de.de-tap{cursor:pointer}
 .wcard-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap;margin-left:auto}
 .wcard-rate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:11px;border-top:1px dashed #ddd5c4;flex-wrap:wrap}
 .wcard-rate-label{font-size:11.5px;color:#5f6b65;font-weight:500}
@@ -1855,14 +1856,20 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
   const known = mastery && mastery.learned;
   const dunno = mastery && mastery.rated && !mastery.learned && !mastery.streak;
   const showKO = showAllKO || isRevealed;
-  const blurDE = hideAllDE;
+  // 「독일어」 가리기 중에 단어·예문을 누르면 그 카드의 독일어가 보입니다(한국어 가리기와 같은 방식). 다시 누르면 가려집니다.
+  const [deOpen, setDeOpen] = useState(false);
+  React.useEffect(() => {setDeOpen(false);}, [hideAllDE]);
+  const blurDE = hideAllDE && !deOpen;
+  const sayWord = () => {if (ttsOk) window.VokaTTS.speak(window.VokaTTS.prepWord(word.de));};
+  const onDeClick = hideAllDE ? () => {const next = !deOpen;setDeOpen(next);if (next) sayWord();} : ttsOk ? sayWord : undefined;
+  const deTitle = hideAllDE ? deOpen ? '클릭하여 숨기기' : '클릭하면 단어가 보이고 발음이 나옵니다' : ttsOk ? '클릭하면 발음을 들을 수 있습니다' : undefined;
   const dw = dwPrep(word.de);
   return (
     React.createElement("div", { className: `wcard ${playing ? 'wcard-playing' : ''}`, style: { borderLeft: `4px solid ${st.color}` } },
     React.createElement("div", { className: "wcard-top" },
     React.createElement("span", { className: "wcard-num" }, globalIndex),
-    React.createElement("div", { className: `wcard-de ${ttsOk ? 'tts-click' : ''}${blurDE ? ' blur-de' : ''}`, title: ttsOk ? '클릭하면 발음을 들을 수 있습니다' : undefined,
-      onClick: ttsOk ? () => window.VokaTTS.speak(window.VokaTTS.prepWord(word.de)) : undefined,
+    React.createElement("div", { className: `wcard-de ${ttsOk || hideAllDE ? 'tts-click' : ''}${blurDE ? ' blur-de' : ''}`, title: deTitle,
+      onClick: onDeClick,
       style: dw.style }, dw.text),
     React.createElement(TtsBtn, { text: word.de, word: true, title: "단어 발음 듣기" }),
     word.vc && React.createElement("span", { className: "wcard-vc", title: "현재형 du·er/sie/es 에서 어간 모음이 바뀌는 동사" }, word.vc),
@@ -1892,7 +1899,9 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
     React.createElement("div", { className: "wcard-ex" },
     React.createElement("div", { className: "wcard-ex-row" },
     React.createElement(TtsBtn, { text: word.ex, small: true, title: "예문 듣기" }),
-    React.createElement("div", { className: "wcard-ex-de" + (blurDE ? " blur-de" : "") }, word.ex)
+    React.createElement("div", { className: "wcard-ex-de" + (blurDE ? " blur-de" : "") + (hideAllDE ? " de-tap" : ""),
+      onClick: hideAllDE ? () => setDeOpen(!deOpen) : undefined,
+      title: hideAllDE ? deOpen ? '클릭하여 숨기기' : '클릭하여 보기' : undefined }, word.ex)
     ),
     React.createElement("div", {
       className: `wcard-ex-ko ${showKO ? 'show' : 'hide'}`,
