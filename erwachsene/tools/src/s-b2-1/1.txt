@@ -1,0 +1,375 @@
+@id s-b2-1/1
+
+== ziel
+bild: JUNHO standing at a counter in a bright university office and handing a folder with documents to a friendly woman clerk with a clearly drawn face who sits behind the counter, a notice board with blank sheets and a potted plant in the background
+alt: 대학 사무실 창구에서 직원에게 서류 봉투를 내미는 Junho
+lead: Jiu의 남동생 Junho가 교환 학생으로 프랑크푸르트에 왔어요. 대학에 등록하고, 시간표를 짜고, 놓친 세미나 자리를 알아봐요.
+mission: 등록 절차를 이해하고, 수강 계획을 세우고, 학과 사무실에 격식을 갖춰 문의할 수 있어요.
+wort: Ich möchte mich einschreiben. | 등록하고 싶어요.
+wort: Ich brauche zwanzig Leistungspunkte. | 저는 20학점이 필요해요.
+wort: Könnten Sie mir sagen, bis wann ich mich anmelden muss? | 언제까지 신청해야 하는지 알려 주실 수 있나요?
+wort: An wen kann ich mich wenden? | 누구에게 문의하면 되나요?
+mc: 시간표에 10 Uhr c. t.라고 적혀 있어요. 강의는 몇 시에 시작할까요? | 10시 15분* | 10시 정각 | 9시 45분 => c. t.는 15분 늦게 시작한다는 뜻이에요. 이 과에서 배워요.
+mc: Ich weiß nicht, ob noch Plätze frei sind.는 무슨 뜻일까요? | 자리가 아직 남아 있는지 모르겠어요* | 자리가 없다는 것을 알아요 | 자리를 이미 받았어요
+
+== hoeren
+-- dialog A | Im International Office | 2028년 9월 말, 대학의 International Office예요. Junho는 부산에서 사회학을 공부하고, 이번 겨울 학기에 교환 학생으로 프랑크푸르트에 왔어요. | Frau=Frau Busch
+vor: 들으면서 찾아보세요. Junho는 학생증을 어떻게 받나요?
+Frau: Guten Tag. Was kann ich für Sie tun? | 안녕하세요. 무엇을 도와드릴까요?
+Junho: Guten Tag. Mein Name ist Junho Kim. Ich bin Austauschstudent aus Südkorea und möchte mich einschreiben. | 안녕하세요. 저는 Junho Kim입니다. 한국에서 온 교환 학생이고, 등록하려고 합니다.
+Frau: Herzlich willkommen, Herr Kim. Haben Sie Ihre Unterlagen dabei? | 환영합니다, Kim 씨. 서류는 가져오셨어요?
+Junho: Ja. Hier sind mein Reisepass, der Zulassungsbescheid und die Bescheinigung meiner Krankenversicherung. | 네. 여기 여권과 입학 허가서, 건강 보험 증명서입니다.
+Frau: Sehr gut. Den Semesterbeitrag haben Sie schon überwiesen, das sehe ich hier. Dann ist die Einschreibung fast erledigt. | 좋습니다. 학기 등록비는 벌써 이체하셨네요, 여기 보여요. 그러면 등록은 거의 끝났어요.
+Junho: Das ging aber schnell. Können Sie mir sagen, wann ich meinen Studienausweis bekomme? | 정말 빠르네요. 학생증은 언제 받는지 알려 주실 수 있나요?
+Frau: Wir schicken Ihnen den Ausweis in etwa einer Woche per Post. Er gilt gleichzeitig als Bibliotheksausweis und als Fahrkarte. | 학생증은 한 주쯤 뒤에 우편으로 보내 드려요. 도서관 카드와 교통권으로도 쓰여요.
+Junho: Und wie bekomme ich Zugang zur Lernplattform? | 학습 플랫폼에는 어떻게 들어가나요?
+Frau: Dafür brauchen Sie Ihr Uni-Konto. Die Zugangsdaten stehen in diesem Brief. Es dauert allerdings zwei bis drei Tage, bis das Konto freigeschaltet ist. | 그러려면 대학 계정이 필요해요. 접속 정보는 이 편지에 있어요. 다만 계정이 열리기까지 이삼일이 걸려요.
+Junho: Verstehe. Ich wüsste auch gern, ob ich mich für die Seminare extra anmelden muss. | 알겠습니다. 세미나는 따로 신청해야 하는지도 알고 싶습니다.
+Frau: Ja, für die meisten Seminare müssen Sie sich online anmelden. Die Anmeldefrist endet am zehnten Oktober. | 네, 세미나는 대부분 온라인으로 신청해야 해요. 신청 기한은 10월 10일까지예요.
+Junho: Und an wen kann ich mich wenden, falls es Probleme mit der Anmeldung gibt? | 신청에 문제가 생기면 누구에게 문의하면 되나요?
+Frau: Dann wenden Sie sich bitte an das Studienbüro Ihres Fachs. Dort ist Frau Thiel für die Austauschstudierenden zuständig. | 그럴 때는 전공 학과 사무실에 문의하세요. 거기서는 Frau Thiel이 교환 학생을 맡고 있어요.
+Junho: Vielen Dank. Eine letzte Frage: Wann beginnt eigentlich die Orientierungswoche? | 감사합니다. 마지막으로 하나만 더 여쭤볼게요. 오리엔테이션 주간은 언제 시작하나요?
+Frau: Am neunten Oktober, eine Woche vor den Vorlesungen. Das Programm habe ich Ihnen schon per E-Mail geschickt. | 10월 9일이에요. 강의가 시작되기 한 주 전이에요. 일정은 이미 메일로 보내 드렸어요.
+Junho: Dann schaue ich gleich nach. Auf Wiedersehen! | 그럼 바로 확인해 볼게요. 안녕히 계세요!
+
+-- dialog B | Der Stundenplan | 10월 첫 주말, Bockenheim의 WG 부엌이에요. Junho는 Lena가 쓰던 방에서 살아요. Jiu와 Junho는 독일어를 늘리려고 집에서도 독일어로 말하기로 했어요.
+vor: 들으면서 찾아보세요. Junho는 이번 학기에 학점이 몇 점 필요한가요?
+Jiu: Na, wie weit bist du mit deinem Stundenplan? | 시간표는 어디까지 짰어요?
+Junho: Noch nicht weit. Das Vorlesungsverzeichnis ist riesig. Ich weiß gar nicht, welche Veranstaltungen ich belegen soll. | 아직 별로 못 했어요. 강의 목록이 엄청나요. 어떤 수업을 들어야 할지 전혀 모르겠어요.
+Jiu: Wie viele Leistungspunkte brauchst du denn? | 학점은 몇 점이 필요한데요?
+Junho: Zwanzig. So steht es in meinem Learning Agreement. Meine Uni in Busan erkennt die Punkte später an. | 20점요. 수학 계획서에 그렇게 적혀 있어요. 나중에 부산의 우리 학교가 그 학점을 인정해 줘요.
+Jiu: Dann fang mit den Pflichtveranstaltungen an. Was steht schon fest? | 그러면 꼭 들어야 하는 수업부터 시작해요. 벌써 정해진 건 뭐예요?
+Junho: Die Vorlesung „Einführung in die Soziologie“, montags von zehn bis zwölf. Dazu gehört ein Tutorium am Freitag. | 강의 「사회학 입문」요. 월요일 10시부터 12시까지예요. 금요일에 하는 튜토리움도 거기에 딸려 있어요.
+Jiu: Zehn Uhr c. t., nehme ich an. Dann beginnt sie erst um Viertel nach zehn. | 10시 c. t.겠죠. 그러면 10시 15분에야 시작해요. | say=Zehn Uhr cum tempore, nehme ich an. Dann beginnt sie erst um Viertel nach zehn.
+Junho: Wirklich? Das hat mir noch niemand erklärt. | 정말요? 그건 아직 아무도 설명해 주지 않았어요.
+Jiu: Das nennt man das akademische Viertel. Daran gewöhnst du dich schnell. Und welches Seminar nimmst du? | 그걸 '대학의 15분'이라고 해요. 금방 익숙해져요. 세미나는 뭘 들어요?
+Junho: „Leben in der Großstadt“ bei Frau Hartmann. Das Thema interessiert mich sehr. Aber ich kann mich noch nicht anmelden, weil mein Konto noch nicht freigeschaltet ist. | Frau Hartmann의 「대도시의 삶」요. 주제가 아주 흥미로워요. 그런데 계정이 아직 열리지 않아서 신청을 못 해요.
+Jiu: Dann beeil dich, sobald es geht. Beliebte Seminare sind schnell voll. | 그럼 되는 대로 서둘러요. 인기 있는 세미나는 금방 차요.
+Junho: Ich weiß. Außerdem mache ich dienstags und donnerstags den Deutschkurs am Sprachenzentrum. | 알아요. 그리고 화요일과 목요일에는 어학 센터에서 독일어 수업을 들어요.
+Jiu: Überschneidet sich das nicht mit dem Seminar? | 그거 세미나하고 시간이 겹치지 않아요?
+Junho: Nein, das Seminar findet mittwochs statt. Mir fehlen dann nur noch fünf Punkte. | 아니요, 세미나는 수요일에 있어요. 그러면 5점만 더 채우면 돼요.
+Jiu: Nimm doch ein Seminar auf Englisch dazu. Aber triff die Entscheidung bald, die Fristen sind streng. | 영어로 하는 세미나를 하나 더 들어요. 하지만 빨리 정해요. 기한이 엄격해요.
+Junho: Mache ich. Zum Glück habe ich eine große Schwester, die mir alles erklärt. | 그럴게요. 뭐든 설명해 주는 누나가 있어서 다행이에요.
+
+-- dialog C | Auf dem Campus | 10월 12일 목요일, 오리엔테이션 주간이에요. 사회학과 3학기 학생 Clara가 새로 온 학생들에게 도서관과 캠퍼스를 안내했어요.
+vor: 들으면서 찾아보세요. Junho는 왜 세미나를 제때 신청하지 못했나요?
+Clara: So, das war die Bibliothek. Da drüben ist die Mensa, und im Gebäude daneben sind die Hörsäle. Hast du noch Fragen? | 자, 여기까지가 도서관이었어요. 저기가 학생 식당이고, 그 옆 건물에 강의실들이 있어요. 더 궁금한 거 있어요?
+Junho: Ja, eine. Weißt du, wo das Studienbüro ist? | 네, 하나요. 학과 사무실이 어디 있는지 알아요?
+Clara: Im ersten Stock, gleich neben der Treppe. Was möchtest du denn dort? | 2층, 계단 바로 옆이에요. 거기는 왜요?
+Junho: Ich habe ein Problem mit der Anmeldung. Mein Konto wurde erst gestern freigeschaltet, und die Frist für die Seminare war schon am Dienstag zu Ende. | 신청에 문제가 있어요. 제 계정이 어제야 열렸는데, 세미나 신청 기한은 벌써 화요일에 끝났어요.
+Clara: Oh nein. Für welches Seminar wolltest du dich denn anmelden? | 저런. 어느 세미나를 신청하려고 했는데요?
+Junho: Für „Leben in der Großstadt“. Jetzt kann ich mich nur noch auf die Warteliste setzen. | 「대도시의 삶」요. 이제는 대기 명단에 이름을 올리는 것밖에 안 돼요.
+Clara: Bei Frau Hartmann? Das Seminar belege ich auch. Es ist immer sehr gefragt. | Frau Hartmann 수업요? 그 세미나는 저도 들어요. 늘 인기가 많아요.
+Junho: Meinst du, ich habe noch eine Chance? | 제가 아직 들어갈 수 있을까요?
+Clara: Bestimmt. Für Austauschstudierende gibt es oft noch Plätze. Schreib am besten heute noch dem Studienbüro eine E-Mail. | 틀림없이요. 교환 학생에게는 자리가 더 있는 때가 많아요. 오늘 안에 학과 사무실에 메일을 쓰는 게 가장 좋아요.
+Junho: Was soll ich denn schreiben? | 뭐라고 써야 해요?
+Clara: Erklär kurz, warum du die Frist nicht einhalten konntest. Und frag, ob noch ein Platz zur Verfügung steht. | 왜 기한을 지키지 못했는지 짧게 설명해요. 그리고 자리가 아직 남아 있는지 물어봐요.
+Junho: Gute Idee. Soll ich auch zur ersten Sitzung gehen? | 좋은 생각이에요. 첫 수업에도 가야 할까요?
+Clara: Unbedingt. Wer in der ersten Sitzung fehlt, verliert oft seinen Platz. Dann rücken die Leute von der Warteliste nach. | 꼭 가요. 첫 수업에 빠지면 자리를 잃는 때가 많아요. 그러면 대기 명단에 있는 사람들이 그 자리로 들어가요.
+Junho: Danke, Clara. Ohne dich hätte ich das nicht gewusst. | 고마워요, Clara 씨. Clara 씨가 아니었으면 몰랐을 거예요.
+Clara: Gern. Dafür erzählst du mir bald von Seoul. Ich möchte nächstes Jahr dort ein Auslandssemester machen. | 천만에요. 그 대신 조만간 서울 이야기 좀 해 줘요. 저는 내년에 거기서 교환 학기를 하고 싶거든요.
+Junho: Abgemacht! | 그렇게 해요!
+
+-- fragen
+mc: Welche Unterlagen hat Junho dabei? | Reisepass, Zulassungsbescheid und Bescheinigung der Krankenversicherung* | Reisepass und Mietvertrag | nur den Studienausweis
+rf: Junho muss den Semesterbeitrag noch überweisen. | f => 이미 이체했어요.
+mc: Wie bekommt Junho seinen Studienausweis? | per Post, in etwa einer Woche* | sofort am Schalter | per E-Mail
+mc: Junho는 이번 학기에 학점이 몇 점 필요한가요? | 20점* | 15점 | 30점
+rf: Die Vorlesung „Einführung in die Soziologie“ beginnt um Viertel nach zehn. | r
+mc: Warum konnte sich Junho nicht rechtzeitig anmelden? | Sein Konto wurde zu spät freigeschaltet.* | Er hatte die Frist vergessen. | Das Seminar wurde abgesagt.
+mc: Was rät Clara? | dem Studienbüro eine E-Mail zu schreiben* | ein anderes Seminar zu wählen | bis zum nächsten Semester zu warten
+rf: Clara belegt dasselbe Seminar wie Junho. | r
+
+-- kultur 학기, 강의 기간, 그리고 대학의 15분
+p: 독일 종합 대학의 한 해는 겨울 학기(Wintersemester)와 여름 학기(Sommersemester)로 나뉘어요. 겨울 학기는 보통 10월 1일에, 여름 학기는 4월 1일에 시작해요. 그런데 수업이 여섯 달 내내 있는 것은 아니에요. 수업이 있는 기간을 Vorlesungszeit라고 하고, 겨울 학기에는 대개 10월 중순부터 2월 중순까지예요. 나머지 기간은 vorlesungsfreie Zeit인데, 이때 시험을 보고 과제물을 써요.
+p: 시간표에 c. t.가 붙어 있으면 수업이 15분 늦게 시작해요. 라틴어 cum tempore의 줄임말이고, 이 15분을 das akademische Viertel이라고 해요. 10 Uhr c. t.는 10시 15분이에요. s. t.(sine tempore)는 정각에 시작한다는 뜻이에요. 아무 표시가 없으면 대학마다 달라서 첫 주에 확인하는 것이 좋아요.
+p: 수업마다 Leistungspunkte(줄여서 LP, ECTS-Punkte라고도 해요)가 정해져 있어요. 1점은 수업 시간과 혼자 공부하는 시간을 합쳐 25시간에서 30시간쯤의 공부를 뜻하고, 한 학기에 보통 30점을 따요. 어떤 수업이 몇 점이고 어떤 시험을 보는지는 과목 안내서(Modulhandbuch)에 적혀 있어요.
+mc: 14 Uhr c. t.라고 적힌 세미나는 몇 시에 시작하나요? | 14시 15분* | 14시 | 13시 45분
+
+== wortschatz
+-- gruppe Einschreibung und Verwaltung | 등록과 행정
+die Einschreibung, die Einschreibungen | 대학 등록 | Die Einschreibung ist fast erledigt. | 등록은 거의 끝났어요.
+der Austauschstudent, die Austauschstudenten | 교환 학생 (여자는 die Austauschstudentin) | Er ist Austauschstudent aus Südkorea. | 그 사람은 한국에서 온 교환 학생이에요.
+die Unterlagen (Pl.) | 서류 | Haben Sie Ihre Unterlagen dabei? | 서류는 가져오셨어요?
+der Zulassungsbescheid, die Zulassungsbescheide | 입학 허가서 | Der Zulassungsbescheid kam im Juli. | 입학 허가서는 7월에 왔어요.
+die Bescheinigung, die Bescheinigungen | 증명서 | Ich brauche eine Bescheinigung der Krankenversicherung. | 건강 보험 증명서가 필요해요.
+der Semesterbeitrag, die Semesterbeiträge | 학기 등록비 | Den Semesterbeitrag muss man jedes Semester überweisen. | 학기 등록비는 학기마다 이체해야 해요.
+der Studienausweis, die Studienausweise | 학생증 | Mit dem Studienausweis kann man Bücher ausleihen. | 학생증으로 책을 빌릴 수 있어요.
+gelten als (hat gegolten) | ~으로 쓰이다, ~으로 여겨지다 | Der Ausweis gilt auch als Fahrkarte. | 학생증은 교통권으로도 쓰여요.
+das Studienbüro, die Studienbüros | 학과 사무실 | Das Studienbüro ist im ersten Stock. | 학과 사무실은 2층에 있어요.
+zuständig | 담당하는 | Frau Thiel ist für die Austauschstudierenden zuständig. | Frau Thiel이 교환 학생을 맡고 있어요.
+sich wenden an (hat sich gewandt) | ~에게 문의하다 | Wenden Sie sich bitte an das Studienbüro. | 학과 사무실에 문의하세요.
+die Auskunft, die Auskünfte | 안내, 알려 주는 정보 | Das Studienbüro gibt Auskunft über die Anmeldung. | 학과 사무실에서 신청에 대해 안내해 줘요.
+die Sprechzeit, die Sprechzeiten | 업무 시간, 상담 시간 | Die Sprechzeiten sind montags von neun bis zwölf. | 업무 시간은 월요일 9시부터 12시까지예요.
+die Frist, die Fristen | 기한, 마감 | Die Frist endet am zehnten Oktober. | 기한은 10월 10일까지예요.
+einhalten (hat eingehalten) | (기한, 약속을) 지키다 | Ich konnte die Frist leider nicht einhalten. | 아쉽게도 기한을 지키지 못했어요.
+der Antrag, die Anträge | 신청, 신청서 | Den Antrag gibt es online. | 신청서는 온라인에 있어요.
+beantragen (hat beantragt) | 신청하다 | Ich möchte einen Platz im Wohnheim beantragen. | 기숙사 자리를 신청하고 싶어요.
+einreichen (hat eingereicht) | (서류를) 내다, 제출하다 | Reichen Sie das Formular bitte im Studienbüro ein. | 그 서식은 학과 사무실에 내 주세요.
+nachreichen (hat nachgereicht) | (서류를) 나중에 내다 | Das Zeugnis können Sie nachreichen. | 성적 증명서는 나중에 내셔도 돼요.
+
+-- gruppe Das Studium planen | 수강 계획
+das Vorlesungsverzeichnis, die Vorlesungsverzeichnisse | 강의 목록 | Im Vorlesungsverzeichnis stehen alle Veranstaltungen. | 강의 목록에 모든 수업이 나와 있어요.
+die Veranstaltung, die Veranstaltungen | 수업, 행사 | Welche Veranstaltungen belegst du? | 어떤 수업을 들어요?
+belegen (hat belegt) | (수업을) 신청해서 듣다 | Ich belege eine Vorlesung und zwei Seminare. | 저는 강의 하나와 세미나 둘을 들어요.
+das Tutorium, die Tutorien | 튜토리움 (선배 학생이 이끄는 복습 수업) | Im Tutorium wiederholen wir den Stoff der Vorlesung. | 튜토리움에서는 강의 내용을 복습해요.
+das Modul, die Module | 모듈 (서로 이어진 수업 묶음) | Das Modul besteht aus einer Vorlesung und einem Tutorium. | 그 모듈은 강의 하나와 튜토리움 하나로 되어 있어요.
+das Modulhandbuch, die Modulhandbücher | 과목 안내서 | Im Modulhandbuch steht, welche Prüfung man ablegen muss. | 과목 안내서에 어떤 시험을 봐야 하는지 적혀 있어요.
+der Leistungspunkt, die Leistungspunkte | 학점 | Für das Seminar bekommt man fünf Leistungspunkte. | 그 세미나는 5학점이에요.
+die Pflichtveranstaltung, die Pflichtveranstaltungen | 필수 수업 | Die Vorlesung ist eine Pflichtveranstaltung. | 그 강의는 필수 수업이에요.
+die Anmeldefrist, die Anmeldefristen | 신청 기한 | Die Anmeldefrist ist leider schon vorbei. | 신청 기한이 아쉽게도 벌써 지났어요.
+die Warteliste, die Wartelisten | 대기 명단 | Ich stehe auf der Warteliste. | 저는 대기 명단에 올라 있어요.
+nachrücken (ist nachgerückt) | (빈자리에) 뒤이어 들어가다 | Wenn jemand absagt, rückt die nächste Person nach. | 누가 취소하면 다음 사람이 그 자리로 들어가요.
+sich überschneiden (hat sich überschnitten) | (시간이) 겹치다 | Die beiden Kurse überschneiden sich. | 두 수업은 시간이 겹쳐요.
+stattfinden (hat stattgefunden) | 열리다 | Das Seminar findet mittwochs statt. | 세미나는 수요일마다 열려요.
+anerkennen (hat anerkannt) | 인정하다 | Meine Uni erkennt die Punkte an. | 우리 학교가 그 학점을 인정해 줘요.
+die Sitzung, die Sitzungen | (세미나의) 한 회 수업, 회의 | In der ersten Sitzung werden die Themen verteilt. | 첫 수업에서 주제를 나눠요.
+die Prüfungsleistung, die Prüfungsleistungen | 성적을 받으려고 내는 과제나 시험 | Die Prüfungsleistung ist ein Referat. | 성적은 발표로 받아요.
+der Arbeitsaufwand | 공부에 드는 시간 | Der Arbeitsaufwand ist hoch. | 공부에 드는 시간이 많아요.
+gefragt | 찾는 사람이 많은, 인기 있는 | Das Seminar ist sehr gefragt. | 그 세미나는 인기가 아주 많아요.
+
+-- gruppe Auf dem Campus | 캠퍼스에서
+die Orientierungswoche, die Orientierungswochen | 오리엔테이션 주간 | In der Orientierungswoche lernt man die Uni kennen. | 오리엔테이션 주간에 대학을 알아 가요.
+das Erstsemester, die Erstsemester | 1학기 학생, 새내기 | Die Erstsemester treffen sich vor der Mensa. | 새내기들은 학생 식당 앞에서 모여요.
+die Fachschaft, die Fachschaften | 학과 학생회 | Die Fachschaft hilft bei Fragen zum Studium. | 학과 학생회는 공부에 대해 궁금한 것을 도와줘요.
+der Kommilitone, die Kommilitonen | 같이 공부하는 학생 (여자는 die Kommilitonin) | Ein Kommilitone hat mir den Weg gezeigt. | 같이 공부하는 학생이 길을 알려 줬어요.
+das Fach, die Fächer | 전공, 과목 | Mein Fach ist Soziologie. | 제 전공은 사회학이에요.
+der Hörsaal, die Hörsäle | 큰 강의실 | Die Vorlesung findet im größten Hörsaal statt. | 그 강의는 가장 큰 강의실에서 열려요.
+die Mensa, die Mensen | 학생 식당 | Mittags essen wir in der Mensa. | 점심에는 학생 식당에서 먹어요.
+die Lernplattform, die Lernplattformen | 학습 플랫폼 | Die Texte stehen auf der Lernplattform. | 읽을 글은 학습 플랫폼에 있어요.
+der Zugang, die Zugänge | 접속, 이용 권한 | Ohne Konto hat man keinen Zugang. | 계정이 없으면 접속할 수 없어요.
+die Zugangsdaten (Pl.) | 접속 정보 (아이디와 비밀번호) | Die Zugangsdaten stehen in diesem Brief. | 접속 정보는 이 편지에 있어요.
+freischalten (hat freigeschaltet) | (계정을) 열어 주다 | Das Konto wird in zwei Tagen freigeschaltet. | 계정은 이틀 뒤에 열려요.
+hochladen (hat hochgeladen) | 올리다, 업로드하다 | Bitte laden Sie die Bescheinigung hoch. | 증명서를 올려 주세요.
+sich zurechtfinden (hat sich zurechtgefunden) | (낯선 곳에서) 길을 찾다, 익숙해지다 | Am Anfang findet man sich schwer zurecht. | 처음에는 익숙해지기 어려워요.
+der Überblick | 전체를 한눈에 보는 것 | Ich habe noch keinen Überblick. | 아직 전체가 잘 안 보여요.
+der Ablauf, die Abläufe | 진행 순서, 절차 | Frau Busch erklärt den Ablauf der Einschreibung. | Frau Busch가 등록 절차를 설명해 줘요.
+erledigt | 끝난, 처리된 | Die Anmeldung ist erledigt. | 신청은 끝났어요.
+
+-- tafel Abkürzungen im Stundenplan | 시간표에 나오는 줄임말
+p: 줄을 누르면 소리가 나요. 강의 목록과 시간표에서 자주 보는 줄임말이에요. 말할 때는 풀어서 말해요.
+r: c. t. = eine Viertelstunde später ; s. t. = pünktlich | say=cum tempore: eine Viertelstunde später. sine tempore: pünktlich.
+r: LP = Leistungspunkte ; SWS = Semesterwochenstunden | say=Leistungspunkte. Semesterwochenstunden.
+r: WiSe = Wintersemester ; SoSe = Sommersemester | say=Wintersemester. Sommersemester.
+r: VL = Vorlesung ; Tut = Tutorium | say=Vorlesung. Tutorium.
+
+-- aussprache Lange Wörter | 긴 합성어는 앞 낱말에 힘줘요
+p: 대학에서 쓰는 말에는 긴 합성어가 많아요. 합성어는 맨 앞 낱말에 가장 큰 힘을 줘요. 그 낱말이 혼자 쓰일 때 힘을 받는 자리에 그대로 힘을 주면 돼요. VORlesungsverzeichnis, STUdienausweis, WARteliste. 뒤에 붙은 낱말은 약하게, 하지만 또렷하게 말해요.
+p: 긴 낱말은 조각으로 나눠서 연습하면 쉬워요. Vorlesungs – verzeichnis, Leistungs – punkte. 먼저 조각을 따로 말하고, 그다음에 이어서 말해 보세요. 낱말 사이에 들어간 s는 가볍게 지나가요.
+hör: das Vorlesungsverzeichnis | Vor에 힘을 줘요
+hör: der Studienausweis | Stu에 힘을 줘요
+hör: die Orientierungswoche | Orientierung의 tie에 힘을 줘요
+hör: Ich stehe leider nur auf der Warteliste. | Warte에 힘을 줘요
+
+== grammatik
+-- punkt Reihenfolge im Mittelfeld: Dativ und Akkusativ | 문장 가운데의 순서 ①: 누구에게, 무엇을
+bsp: Wir schicken *Ihnen den Ausweis* per Post. | 학생증은 우편으로 보내 드려요.
+bsp: Schreib *dem Studienbüro eine E-Mail*. | 학과 사무실에 메일을 써요.
+bsp: Ich habe *es Ihnen* schon per E-Mail geschickt. | 그건 이미 메일로 보내 드렸어요.
+finde: Könnten Sie … schicken? 빈칸에 알맞은 순서는 무엇인가요? | mir das Formular* | das Formular mir | das mir Formular
+regel: 동사와 문장 끝 사이의 자리를 Mittelfeld라고 해요. 여기에 '누구에게'(Dativ)와 '무엇을'(Akkusativ)이 함께 오면 순서가 정해져 있어요. 둘 다 명사이면 Dativ가 먼저 와요. 대명사는 명사보다 앞에 와요. 둘 다 대명사이면 Akkusativ가 먼저 와요. A2에서 배운 규칙인데, 격식 있는 메일을 쓸 때 자주 틀리는 자리라서 다시 정리해요.
+| 무엇이 오나 | 순서 | 보기
+| 명사 + 명사 | Dativ, Akkusativ | Ich schicke dem Studien­büro die Unter­lagen.
+| 대명사 + 명사 | 대명사, 명사 | Ich schicke ihm die Unter­lagen.
+| 대명사 + 대명사 | Akkusativ, Dativ | Ich schicke sie ihm.
+merke: 주어가 문장 맨 앞에 오지 않으면 동사 바로 뒤에 와요. Morgen schicke ich Ihnen die Unterlagen. 다만 짧은 대명사는 명사 주어보다 앞에 올 수 있어요. Gestern hat mir eine Kommilitonin geholfen.
+
+-- punkt Reihenfolge im Mittelfeld: Angaben | 문장 가운데의 순서 ②: 언제, 왜, 어떻게, 어디
+bsp: Ich bin *gestern wegen der Anmeldung sofort ins Studienbüro* gegangen. | 어제 신청 때문에 곧장 학과 사무실에 갔어요.
+bsp: Das Seminar findet *mittwochs im Hauptgebäude* statt. | 세미나는 수요일마다 본관에서 열려요.
+bsp: Wir schicken Ihnen den Ausweis *in einer Woche per Post nach Hause*. | 학생증은 한 주 뒤에 우편으로 집에 보내 드려요.
+finde: Ich fahre … 뒤에 알맞은 순서는 무엇인가요? | morgen mit dem Zug nach Leipzig* | nach Leipzig mit dem Zug morgen | mit dem Zug nach Leipzig morgen
+regel: 언제, 왜, 어떻게, 어디를 알려 주는 말이 여러 개 오면 보통 이 순서로 놓아요. 때(temporal), 까닭(kausal), 방법(modal), 곳(lokal). 첫 글자를 따서 te-ka-mo-lo라고 외워요. 네 가지가 다 올 필요는 없고, 있는 것만 이 순서로 놓으면 돼요.
+| te 언제? | ka 왜? | mo 어떻게? | lo 어디?
+| gestern | wegen der Anmel­dung | sofort | ins Studien­büro
+| am Montag | wegen des Streiks | mit dem Rad | zur Uni
+merke: 이 순서는 꼭 지켜야 하는 법칙이 아니라 가장 자연스러운 순서예요. 힘주어 말하고 싶은 말은 문장 맨 앞으로 보낼 수 있어요. Wegen der Anmeldung bin ich gestern ins Studienbüro gegangen. 그리고 듣는 사람에게 새로운 정보일수록 문장 뒤쪽에 놓여요.
+
+-- punkt Indirekte Fragen | 격식 있게 묻기
+bsp: Können Sie mir sagen, *wann* ich meinen Studienausweis *bekomme*? | 학생증은 언제 받는지 알려 주실 수 있나요?
+bsp: Ich wüsste auch gern, *ob* ich mich extra anmelden *muss*. | 따로 신청해야 하는지도 알고 싶습니다.
+bsp: Frag, *ob* noch ein Platz zur Verfügung *steht*. | 자리가 아직 남아 있는지 물어봐요.
+finde: Ich wüsste gern, … 뒤에 알맞은 것은 무엇인가요? | ob ich das Zeugnis nachreichen kann* | ob kann ich das Zeugnis nachreichen | kann ich das Zeugnis nachreichen
+regel: A2.1에서 배운 간접 의문문이에요. 대학 사무실이나 관청에 묻거나 메일을 쓸 때는 바로 묻는 것보다 이렇게 묻는 편이 훨씬 공손해요. 물음말(wann, wie, wo, welche)이 있으면 그 말로, 없으면 ob으로 시작하고 동사는 맨 끝에 놓아요. 전치사가 붙은 물음말은 전치사까지 함께 앞에 와요. bis wann, an wen, für welches Seminar.
+| 바로 묻기 | 간접으로 묻기
+| Wann endet die Frist? | Könnten Sie mir sagen, wann die Frist endet?
+| Gibt es noch Plätze? | Ich wüsste gern, ob es noch Plätze gibt.
+| An wen kann ich mich wenden? | Können Sie mir mitteilen, an wen ich mich wenden kann?
+| Bis wann muss ich mich anmelden? | Ich möchte fragen, bis wann ich mich anmelden muss.
+merke: 문장 끝의 부호는 앞 문장이 정해요. 앞이 물음이면 물음표를 찍어요. Können Sie mir sagen, wo das Büro ist? 앞이 물음이 아니면 마침표를 찍어요. Ich wüsste gern, wo das Büro ist. 나뉘는 동사는 문장 끝에서 붙여 써요. Wissen Sie, wann das Seminar stattfindet?
+
+-- punkt Nomen-Verb-Verbindungen | 명사와 동사가 짝을 이루는 표현
+bsp: Darf ich Ihnen *eine Frage stellen*? | 질문 하나 드려도 될까요?
+bsp: Triff *die Entscheidung* bald. | 빨리 정해요.
+bsp: Frag, ob noch ein Platz *zur Verfügung steht*. | 자리가 아직 남아 있는지 물어봐요.
+finde: Ich möchte einen Antrag … 빈칸에 알맞은 말은 무엇인가요? | stellen* | machen | treffen
+regel: 격식 있는 독일어에는 명사와 동사가 한 덩어리로 쓰이는 표현이 많아요. 뜻은 명사가 정하고, 동사는 뜻이 거의 없이 문법만 맡아요. eine Frage stellen은 fragen과 뜻이 같아요. 어떤 명사에 어떤 동사가 붙는지는 정해져 있어서 덩어리째 외워야 해요. Frage에는 stellen이, Entscheidung에는 treffen이 붙어요.
+| 덩어리 표현 | 한 낱말로 | 뜻
+| eine Frage stellen | fragen | 질문하다
+| einen Antrag stellen | beantragen | 신청하다
+| eine Entscheidung treffen | entscheiden | 결정하다
+| Bescheid geben | informieren | 알려 주다
+| zur Verfügung stehen | da sein | 쓸 수 있게 있다
+| in Anspruch nehmen | nutzen | 이용하다
+| Kontakt aufnehmen | sich melden | 연락하다
+| eine Prüfung ablegen | geprüft werden | 시험을 치르다
+merke: 동사를 마음대로 바꾸면 틀려요. eine Frage machen, eine Entscheidung machen이라고 하지 않아요. 문장에서는 동사만 모양이 바뀌고, 명사는 문장 뒤쪽에 놓여요. Ich nehme morgen mit dem Studienbüro Kontakt auf.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Frau: Die Anmeldefrist für die Seminare endet am zehnten Oktober.
+mc: 세미나는 언제까지 신청할 수 있나요? | 10월 10일까지* | 10월 9일부터 | 10월 16일까지
+hör: Junho: Mein Konto wurde erst gestern freigeschaltet.
+mc: Junho의 계정은 언제 열렸나요? | 어제* | 한 주 전에 | 아직 열리지 않았어요
+hör: Jiu: Die Vorlesung beginnt um zehn Uhr c. t. | say=Die Vorlesung beginnt um zehn Uhr cum tempore.
+mc: 강의는 몇 시에 시작하나요? | 10시 15분* | 10시 | 10시 45분
+hör: Clara: Wer in der ersten Sitzung fehlt, verliert oft seinen Platz.
+mc: Clara는 무엇을 말하나요? | 첫 수업에 꼭 가야 해요* | 첫 수업에는 안 가도 돼요 | 자리는 추첨으로 정해요
+
+-- ex Hören | 오리엔테이션 주간의 첫날, 학과 학생회가 새내기를 맞아요. 듣고 답하세요.
+audio | Begrüßung der Erstsemester | Mann=Malte
+> Mann: Herzlich willkommen am Institut für Soziologie! Ich bin Malte von der Fachschaft. Das ist die Vertretung der Studierenden.
+> Mann: Zuerst ein paar Worte zum Ablauf dieser Woche. Heute um vierzehn Uhr zeigen wir euch den Campus. Treffpunkt ist vor der Mensa.
+> Mann: Morgen um zehn erklären wir euch, wie ihr euren Stundenplan zusammenstellt und wie ihr euch für die Seminare anmeldet.
+> Mann: Ganz wichtig: Die Anmeldefrist endet schon morgen um Mitternacht. Wer sie verpasst, kommt nur noch auf die Warteliste.
+> Mann: Am Donnerstag findet die Führung durch die Bibliothek statt. Und am Freitagabend laden wir euch zum Kennenlernen ins Café im Erdgeschoss ein.
+> Mann: Falls ihr Fragen habt, wendet euch einfach an uns. Unser Büro ist im ersten Stock, gleich neben dem Studienbüro.
+mc: Was ist die Fachschaft? | die Vertretung der Studierenden* | das Büro der Professoren | ein Café auf dem Campus
+mc: Wo treffen sich die Erstsemester für die Campusführung? | vor der Mensa* | in der Bibliothek | im ersten Stock
+rf: Morgen erklärt die Fachschaft, wie man sich für die Seminare anmeldet. | r
+mc: Was passiert, wenn man die Anmeldefrist verpasst? | Man kommt nur noch auf die Warteliste.* | Man muss das Semester wiederholen. | Man bezahlt eine Gebühr.
+rf: Das Büro der Fachschaft ist neben der Mensa. | f => 2층, 학과 사무실 바로 옆이에요.
+
+-- ex Lesen | 과목 안내서의 한 부분이에요. 읽고 답하세요.
+text plan | Modulhandbuch Soziologie (Auszug)
+> | Modul | Stadt und Gesellschaft
+> | Veranstaltung | Seminar „Leben in der Großstadt“
+> | Lehrende | Dr. Katrin Hartmann
+> | Zeit und Ort | mittwochs, 14–16 Uhr c. t., Raum 2.14
+> | Leistungs­punkte | 5 LP (Arbeitsaufwand: 150 Stunden)
+> | Teilnehmer­zahl | höchstens 30
+> | Prüfungs­leistung | Referat (20 Minuten) und schriftliche Ausarbeitung (5 Seiten)
+> | Voraus­setzungen | keine; Deutschkenntnisse ab B2 empfohlen
+> | Anmeldung | 1.–10. Oktober über das Online-Portal
+mc: Wie viele Leistungspunkte bekommt man für das Seminar? | fünf* | zwei | dreißig
+mc: Was muss man für die Prüfungsleistung tun? | ein Referat halten und eine Ausarbeitung schreiben* | eine Klausur schreiben | nur regelmäßig teilnehmen
+rf: Im Seminar gibt es Platz für 50 Studierende. | f => 많아야 30명이에요.
+rf: Für das Seminar muss man ein B2-Zeugnis vorlegen. | f => B2부터를 권한다고만 적혀 있어요. 정해진 조건은 없어요.
+mc: 이 세미나는 몇 시에 시작하나요? | 14시 15분* | 14시 | 16시
+
+-- ex Lesen | Junho가 메일을 보내자 학과 사무실에서 답장이 왔어요. 읽고 답하세요.
+text mail | Ihre Anfrage zum Seminar „Leben in der Großstadt“
+> Von: studienbuero.soziologie@uni.example.org
+> An: junho.kim@example.com
+> Betreff: Ihre Anfrage zum Seminar „Leben in der Großstadt“
+> Sehr geehrter Herr Kim,
+> vielen Dank für Ihre Nachricht. Gern gebe ich Ihnen Auskunft.
+> Die Anmeldefrist ist zwar vorbei, aber für Austauschstudierende stehen in jedem Seminar zwei zusätzliche Plätze zur Verfügung. Einen davon habe ich für Sie reserviert.
+> Bitte kommen Sie am Mittwoch, dem 18. Oktober, zur ersten Sitzung und bringen Sie Ihr Learning Agreement mit. Frau Dr. Hartmann unterschreibt es dort. Danach reichen Sie es bitte bis zum 27. Oktober im Studienbüro ein.
+> Falls Sie die erste Sitzung nicht besuchen können, geben Sie mir bitte vorher Bescheid. Sonst wird der Platz an die nächste Person auf der Warteliste vergeben.
+> Bei weiteren Fragen können Sie sich jederzeit an mich wenden. Meine Sprechzeiten sind montags und donnerstags von 9 bis 12 Uhr.
+> Mit freundlichen Grüßen
+> Monika Thiel
+mc: Warum bekommt Junho noch einen Platz? | Für Austauschstudierende gibt es zusätzliche Plätze.* | Jemand hat sich abgemeldet. | Die Frist wurde verlängert.
+rf: Junho soll das Learning Agreement zur ersten Sitzung mitbringen. | r
+mc: Bis wann muss Junho das Learning Agreement im Studienbüro einreichen? | bis zum 27. Oktober* | bis zum 18. Oktober | bis zum 10. Oktober
+mc: Was passiert, wenn Junho ohne Nachricht fehlt? | Der Platz wird an eine andere Person vergeben.* | Er bekommt eine schlechtere Note. | Er muss eine Gebühr bezahlen.
+rf: Frau Thiel hat jeden Tag Sprechzeit. | f => 월요일과 목요일 9시부터 12시까지예요.
+
+-- ex Grammatik | 누구에게, 무엇을: 알맞은 순서를 고르세요.
+gap: Ich zeige [ihr die Bibliothek|die Bibliothek ihr|sie der Bibliothek]. | 그 사람에게 도서관을 보여 줘요. => 대명사는 명사보다 앞에 와요.
+gap: Hast du das Formular? Ja, ich gebe [es dir|dir es|dich es] gleich. | 서식 있어요? 네, 금방 줄게요. => 둘 다 대명사이면 Akkusativ가 먼저 와요.
+gap: Clara erklärt [dem neuen Studenten den Weg|den neuen Student der Weg|dem neuen Student dem Weg]. | Clara가 새로 온 학생에게 길을 설명해 줘요.
+gap: Morgen schicke [ich Ihnen die Bescheinigung|Ihnen ich die Bescheinigung|die Bescheinigung ich Ihnen]. | 내일 증명서를 보내 드리겠습니다. => 주어는 동사 바로 뒤에 와요.
+gap: Die Zugangsdaten? Frau Busch hat [sie mir|mir sie|ihnen mich] schon gegeben. | 접속 정보요? Frau Busch가 벌써 줬어요.
+
+-- ex Grammatik | te-ka-mo-lo: 낱말을 순서대로 눌러 문장을 만드세요.
+ord: ich / fahre / morgen / mit dem Rad / zur Uni. ~ morgen / fahre / ich / mit dem Rad / zur Uni. | 내일 자전거로 학교에 가요.
+ord: ich / bin / gestern / wegen der Anmeldung / ins Studienbüro / gegangen. ~ gestern / bin / ich / wegen der Anmeldung / ins Studienbüro / gegangen. ~ wegen der Anmeldung / bin / ich / gestern / ins Studienbüro / gegangen. | 어제 신청 때문에 학과 사무실에 갔어요.
+ord: das Seminar / findet / mittwochs / im Hauptgebäude / statt. ~ mittwochs / findet / das Seminar / im Hauptgebäude / statt. | 세미나는 수요일마다 본관에서 열려요.
+ord: wir / schicken / Ihnen / den Ausweis / per Post. ~ den Ausweis / schicken / wir / Ihnen / per Post. | 학생증은 우편으로 보내 드려요.
+ord: Junho / lernt / abends / wegen der Prüfung / in der Bibliothek. ~ abends / lernt / Junho / wegen der Prüfung / in der Bibliothek. ~ wegen der Prüfung / lernt / Junho / abends / in der Bibliothek. | Junho는 시험 때문에 저녁마다 도서관에서 공부해요.
+
+-- ex Grammatik | 간접 의문문: 알맞은 말을 고르세요.
+gap: Könnten Sie mir sagen, [wann die Frist endet|wann endet die Frist|wann die Frist enden]? | 기한이 언제까지인지 알려 주실 수 있을까요?
+gap: Ich wüsste gern, [ob|wenn|dass] es noch freie Plätze gibt. | 빈자리가 아직 있는지 알고 싶습니다. => 예, 아니요로 답하는 물음은 ob으로 이어요.
+gap: Können Sie mir mitteilen, [an wen|wen an|an wer] ich mich wenden kann? | 누구에게 문의하면 되는지 알려 주실 수 있나요?
+gap: Ich möchte fragen, bis wann ich das Formular [einreichen muss|muss einreichen|einreichen müssen]. | 서식을 언제까지 내야 하는지 여쭤보고 싶습니다.
+gap: Wissen Sie, wo das Seminar [stattfindet|findet statt|statt findet]? | 세미나가 어디서 열리는지 아세요? => 나뉘는 동사는 문장 끝에서 붙여 써요.
+gap: Mir ist nicht klar, [wie viele|wie viel|welcher] Leistungspunkte ich für das Tutorium bekomme. | 튜토리움으로 학점을 몇 점 받는지 잘 모르겠어요.
+
+-- ex Grammatik | 괄호 안의 물음을 간접 의문문으로 바꿨어요. 빈칸에 알맞은 말을 쓰세요.
+gap: (Wann beginnt die Vorlesung?) Können Sie mir sagen, wann die Vorlesung [=beginnt]? | 강의가 언제 시작하는지 알려 주실 수 있나요?
+gap: (Ist der Kurs schon voll?) Ich wüsste gern, [=ob] der Kurs schon voll ist. | 그 수업이 벌써 찼는지 알고 싶습니다.
+gap: (Wo findet das Tutorium statt?) Wissen Sie, wo das Tutorium [=stattfindet]? | 튜토리움이 어디서 열리는지 아세요?
+gap: (Muss ich mich anmelden?) Können Sie mir sagen, ob ich mich anmelden [=muss]? | 신청해야 하는지 알려 주실 수 있나요?
+gap: (An wen soll ich die E-Mail schicken?) Ich möchte fragen, an [=wen] ich die E-Mail schicken soll. | 메일을 누구에게 보내야 하는지 여쭤보고 싶습니다.
+
+-- ex Grammatik | Nomen-Verb-Verbindungen: 알맞은 말을 고르세요.
+gap: Darf ich Ihnen eine Frage [stellen|machen|geben]? | 질문 하나 드려도 될까요?
+gap: Sie müssen den Antrag bis Freitag [stellen|treffen|nehmen]. | 신청은 금요일까지 하셔야 해요.
+gap: Hast du schon eine Entscheidung [getroffen|gemacht|gestellt]? | 벌써 결정했어요?
+gap: Bitte geben Sie mir [Bescheid|Anspruch|Verfügung], falls Sie nicht kommen können. | 못 오시면 알려 주세요.
+gap: In der Bibliothek stehen viele Arbeitsplätze zur [Verfügung|Entscheidung|Auskunft]. | 도서관에는 공부할 자리가 많이 있어요.
+gap: Viele Studierende nehmen die Beratung in [Anspruch|Kontakt|Bescheid]. | 많은 학생이 상담을 이용해요.
+gap: Am Ende des Semesters legen wir eine Prüfung [ab|an|auf]. | 학기 말에 시험을 치러요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: die Frist = Zeit, bis zu der etwas fertig sein muss ; die Mensa = Restaurant für Studierende ; der Hörsaal = großer Raum für Vorlesungen ; die Warteliste = Liste für Leute, die noch keinen Platz haben
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Die beiden Kurse [=überschneiden] sich. Ich kann nur einen belegen. | 두 수업은 시간이 겹쳐요. 하나만 들을 수 있어요.
+gap: Für das Seminar bekommt man fünf [=Leistungspunkte]. | 그 세미나는 5학점이에요.
+gap: Mit dem [=Studienausweis] kann man Bücher ausleihen. | 학생증으로 책을 빌릴 수 있어요.
+gap: Frau Thiel ist für die Austauschstudierenden [=zuständig]. | Frau Thiel이 교환 학생을 맡고 있어요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Junho: Können Sie mir sagen, wann die Frist endet? | 기한이 언제까지인지 알려 주실 수 있나요?
+dik: Clara: Schreib dem Studienbüro eine E-Mail. | 학과 사무실에 메일을 써요.
+dik: Jiu: Triff die Entscheidung bald. | 빨리 정해요.
+
+== aufgabe
+-- redemittel
+나를 알리고 용건 말하기: Ich bin Austauschstudent aus Südkorea und studiere Soziologie. | 저는 한국에서 온 교환 학생이고 사회학을 공부합니다. ; Ich schreibe Ihnen, weil ich eine Frage zur Anmeldung habe. | 신청에 대해 여쭤볼 것이 있어서 메일을 드립니다. ; Es geht um das Seminar „Leben in der Großstadt“. | 「대도시의 삶」 세미나 일입니다. ; Ich möchte dieses Seminar sehr gern belegen. | 이 세미나를 꼭 듣고 싶습니다.
+사정 설명하기: Mein Konto wurde leider erst gestern freigeschaltet. | 아쉽게도 제 계정이 어제야 열렸습니다. ; Deshalb konnte ich die Frist nicht einhalten. | 그래서 기한을 지키지 못했습니다. ; Im Moment stehe ich auf der Warteliste. | 지금은 대기 명단에 올라 있습니다. ; Das Seminar ist Teil meines Learning Agreements. | 그 세미나는 제 수학 계획서에 들어 있습니다.
+격식 있게 묻기: Könnten Sie mir sagen, ob noch ein Platz frei ist? | 자리가 아직 있는지 알려 주실 수 있을까요? ; Ich wüsste gern, bis wann ich mich anmelden kann. | 언제까지 신청할 수 있는지 알고 싶습니다. ; Können Sie mir mitteilen, an wen ich mich wenden soll? | 누구에게 문의해야 하는지 알려 주실 수 있나요? ; Wäre es möglich, dass ich trotzdem zur ersten Sitzung komme? | 그래도 첫 수업에 가도 될까요?
+수강 계획 말하기: Ich brauche zwanzig Leistungspunkte. | 저는 20학점이 필요해요. ; Ich belege eine Vorlesung und zwei Seminare. | 강의 하나와 세미나 둘을 들어요. ; Das Tutorium findet freitags statt. | 튜토리움은 금요일마다 있어요. ; Die beiden Kurse überschneiden sich leider. | 아쉽게도 두 수업은 시간이 겹쳐요.
+끝맺기: Vielen Dank für Ihre Hilfe. | 도와주셔서 감사합니다. ; Für eine kurze Antwort wäre ich Ihnen sehr dankbar. | 짧게라도 답해 주시면 정말 감사하겠습니다. ; Bei Fragen können Sie mich jederzeit erreichen. | 궁금한 점이 있으시면 언제든 연락해 주세요. ; Mit freundlichen Grüßen | 안녕히 계십시오 (메일의 맺음 인사)
+
+-- rolle A | Junho, Frau
+
+-- ich Mein Stundenplan | 내 계획으로 칸을 채우세요. 완성된 문장을 소리 내어 읽어 보세요.
+feld: fach | 전공 | Soziologie
+feld: punkte | 이번 학기에 필요한 학점 | zwanzig
+feld: vl | 듣는 강의 | montags eine Vorlesung in Soziologie
+feld: sem | 듣는 세미나 | mittwochs ein Seminar über die Großstadt
+satz: Ich studiere {fach} und brauche in diesem Semester {punkte} Leistungspunkte.
+satz: Ich belege {vl} und {sem}.
+satz: Ich weiß noch nicht, ob ich in allen Kursen einen Platz bekomme.
+
+-- info 세미나 자리를 문의해요
+p: 나는 한국에서 온 교환 학생이에요. 이번 학기에 이 대학에서 경제학(Wirtschaftswissenschaften)을 공부하고, 세미나 「Märkte und Menschen」(Herr Dr. Pohl, 목요일 10시~12시, 6학점)을 꼭 듣고 싶어요. 내 수학 계획서(Learning Agreement)에 들어 있는 수업이에요.
+p: 그런데 대학 계정이 늦게 열려서 신청 기한(10월 10일)을 놓쳤어요. 지금은 대기 명단의 일곱째예요. 학과 사무실(Studienbüro)에 사정을 설명하고, 자리가 아직 있는지, 첫 수업에 가도 되는지 물어보려고 해요.
+
+-- sprich Ein Anruf im Studienbüro | 먼저 학과 사무실에 전화했어요. 쪽지를 보고 답하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Frau=Studienbüro
+f: Frau: Studienbüro Wirtschaftswissenschaften, guten Tag. Was kann ich für Sie tun? | 경제학과 사무실입니다, 안녕하세요. 무엇을 도와드릴까요? => Guten Tag. Ich bin Austauschstudentin aus Südkorea und habe eine Frage zur Anmeldung für ein Seminar.
+f: Frau: Um welches Seminar geht es denn? | 어느 세미나 일인가요? => Es geht um das Seminar „Märkte und Menschen“ bei Herrn Dr. Pohl. Es findet donnerstags von zehn bis zwölf statt.
+f: Frau: Und warum haben Sie sich nicht rechtzeitig angemeldet? | 왜 제때 신청하지 않으셨어요? => Mein Konto wurde leider zu spät freigeschaltet. Deshalb konnte ich die Frist nicht einhalten.
+f: Frau: Ich verstehe. Stehen Sie schon auf der Warteliste? | 그렇군요. 대기 명단에는 올라 있나요? => Ja, auf Platz sieben. Könnten Sie mir sagen, ob noch ein Platz für Austauschstudierende frei ist?
+f: Frau: Das muss ich erst prüfen. Haben Sie sonst noch eine Frage? | 그건 먼저 확인해 봐야 해요. 다른 질문이 더 있나요? => Ja. Ich wüsste gern, ob ich trotzdem zur ersten Sitzung kommen darf. Das Seminar ist Teil meines Learning Agreements.
+
+-- schreiben Eine Anfrage an das Studienbüro | 전화로는 바로 답을 듣지 못했어요. 학과 사무실에 세미나 자리를 문의하는 메일을 써 보세요. 여덟 문장쯤 써요.
+punkt: 나에 대한 소개 ; 어느 세미나인지 ; 기한을 놓친 까닭 ; 지금 상황 ; 자리가 있는지 묻기 ; 첫 수업에 가도 되는지 묻기 ; 감사 인사
+start: Sehr geehrte Damen und Herren, …
+muster: Sehr geehrte Damen und Herren, ich bin Austauschstudentin aus Südkorea und studiere in diesem Semester Wirtschaftswissenschaften an Ihrer Universität. Ich schreibe Ihnen, weil ich eine Frage zur Anmeldung habe. Es geht um das Seminar „Märkte und Menschen“ bei Herrn Dr. Pohl. Mein Konto wurde leider erst nach dem 10. Oktober freigeschaltet, deshalb konnte ich die Anmeldefrist nicht einhalten. Im Moment stehe ich auf der Warteliste. Weil das Seminar Teil meines Learning Agreements ist, möchte ich es sehr gern belegen. Könnten Sie mir mitteilen, ob noch ein Platz zur Verfügung steht? Außerdem wüsste ich gern, ob ich trotzdem zur ersten Sitzung kommen darf. Für eine kurze Antwort wäre ich Ihnen sehr dankbar. Mit freundlichen Grüßen, Minji Choi
+check: 내가 누구인지, 무슨 일인지 첫머리에 썼나요? ; 기한을 놓친 까닭을 한 문장으로 설명했나요? ; 간접 의문문을 두 번 넘게 썼나요? ; Nomen-Verb-Verbindung을 한 번 넘게 썼나요? ; 인사말과 맺음말이 격식에 맞나요?
+
+-- kann
+Ich kann erklären, wie die Einschreibung und die Anmeldung für Seminare ablaufen. | 등록과 세미나 신청이 어떻게 진행되는지 설명할 수 있어요.
+Ich kann meinen Stundenplan beschreiben und sagen, wie viele Leistungspunkte ich brauche. | 내 시간표를 설명하고, 학점이 몇 점 필요한지 말할 수 있어요.
+Ich kann in einer E-Mail höflich nachfragen und mein Problem erklären. | 메일로 공손하게 묻고 내 사정을 설명할 수 있어요.
+Ich kann indirekte Fragen und Nomen-Verb-Verbindungen in formellen Texten verwenden. | 격식 있는 글에서 간접 의문문과 Nomen-Verb-Verbindungen을 쓸 수 있어요.
+
+-- tipp 사무실에 보내는 메일은 제목부터
+p: 대학 사무실은 학기 초에 메일을 아주 많이 받아요. 제목(Betreff)만 보고도 무슨 일인지 알 수 있게 쓰세요. Frage라고만 쓰지 말고 Anmeldung zum Seminar „Leben in der Großstadt“처럼 구체적으로 적어요. 본문에는 이름과 전공, 학번(Matrikelnummer)을 꼭 넣어요. 그래야 담당자가 바로 찾아볼 수 있어요.
+p: 대학 메일 주소가 생겼으면 그 주소로 보내는 것이 좋아요. 그리고 답이 며칠 안 와도 같은 메일을 여러 번 보내지 말고, 업무 시간(Sprechzeiten)에 직접 찾아가거나 전화해 보세요. 찾아갈 때는 학생증과 관련 서류를 챙겨 가요.

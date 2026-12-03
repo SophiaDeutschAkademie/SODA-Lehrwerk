@@ -503,3 +503,35 @@ html[data-spur] .nur-l{display:none}
 html:not(.js) .wahl{display:none}
 html:not(.js) .nur::before{content:attr(data-nur-l);display:block;margin-top:24px;font-weight:800;font-size:calc(14px*var(--fz));color:var(--accent-ink)}
 @media print{.wahl{display:none}}
+
+/* 도표: text balken(가로 막대) · text saeulen(세로 막대) · text kurve(꺾은선). tools/lektion.py 의 diagramm() 이 만든다 */
+.dg .s1{background:var(--accent)}
+.dg .s2{background:var(--ink2)}
+.lese .dg-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:2px 0 8px;font-size:calc(13px*var(--fz));font-weight:700;color:var(--ink2);line-height:1.3}
+.dg-leg span{display:inline-flex;align-items:center;gap:6px}
+.dg-leg i{width:12px;height:12px;border-radius:3px}
+.lese .dg-cap{margin-top:8px;font-size:calc(12.5px*var(--fz));color:var(--ink2);line-height:1.45}
+.lese .dg-cap+.dg-cap{margin-top:2px}
+.dg-b>div{display:grid;grid-template-columns:minmax(4.5em,40%) 1fr;gap:4px 10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.dg-b>div:first-child{border-top:0}
+.dg-b dt{font-size:calc(14px*var(--fz));font-weight:600;line-height:1.3}
+.dg-b dd{display:grid;gap:3px;min-width:0}
+.dg-z{display:flex;align-items:center;gap:6px;min-width:0}
+.dg-z i{flex:0 0 auto;width:calc((100% - 3.8em)*var(--w));min-width:2px;height:14px;border-radius:4px}
+.dg-z b{font-size:calc(13.5px*var(--fz));font-weight:700;white-space:nowrap}
+.dg-s{display:flex;align-items:flex-end;gap:6px;padding-top:24px}
+.dg-g{flex:1 1 0;min-width:0;text-align:center}
+.dg-sb{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:132px;border-bottom:1.5px solid var(--ink2)}
+.dg-sb span{position:relative;flex:1 1 0;max-width:40px;height:calc(var(--h)*120px);min-height:2px;border-radius:4px 4px 0 0}
+.dg-sb b{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);font-size:calc(12.5px*var(--fz));font-weight:700;white-space:nowrap;line-height:1.2}
+.dg-s.zwei .dg-sb b{font-size:calc(11px*var(--fz))}
+.lese .dg-g p{margin-top:4px;font-size:calc(12.5px*var(--fz));font-weight:600;line-height:1.25;color:var(--ink2)}
+.dg-svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;overflow:visible}
+.dg-svg .gl{stroke:var(--sand);stroke-width:1}
+.dg-svg polyline{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.dg-svg polyline.s1{stroke:var(--accent)}
+.dg-svg polyline.s2{stroke:var(--ink2)}
+.dg-svg circle.s1{fill:var(--accent)}
+.dg-svg circle.s2{fill:var(--ink2)}
+.dg-svg text{font-family:var(--de);fill:var(--ink2);font-size:calc(9.5px*var(--fz))}
+.dg-svg text.wt{fill:var(--ink);font-weight:700;font-size:calc(10px*var(--fz))}

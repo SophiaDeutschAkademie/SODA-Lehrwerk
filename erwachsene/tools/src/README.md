@@ -1,6 +1,6 @@
 # 과 원고 쓰는 법 (성인 교재)
 
-과 하나가 글 파일 하나이고, 원고 하나가 화면 하나가 됩니다. 공통 과정(A1.1–B1.2)의 화면은 「성인 독일어」(`basis/`)에 만들어집니다. `a1-1/1.txt`부터 `a1-1/6.txt`가 과, `w1.txt`와 `w2.txt`가 Wiederholung, `t.txt`가 단계 평가입니다.
+과 하나가 글 파일 하나이고, 원고 하나가 화면 하나가 됩니다. 공통 과정(A1.1–B1.2)의 화면은 「성인 독일어」(`basis/`)에 만들어집니다. `a1-1/1.txt`부터 `a1-1/6.txt`가 과, `w1.txt`와 `w2.txt`가 Wiederholung, `t.txt`가 단계 평가입니다. 「대학생 독일어」의 원고는 `s-b2-1/` 처럼 단계 id 폴더에 있고(`@id s-b2-1/1`), 화면은 `studium/b2-1/1/` 에 만들어집니다. B2부터는 한 단계가 과 8개입니다.
 
 ```
 python3 erwachsene/tools/lektion.py check     원고 검사 (문제 0이어야 합니다)
@@ -19,10 +19,11 @@ ERWACHSENE_DATE=2026.11.24 python3 erwachsene/tools/build.py     목차 다시 �
 # …                        원고에만 남기는 메모
 ```
 
+- 표(`plan`과 문법의 `| 칸 | 칸` 표)의 머리글 줄은 줄바꿈이 되지 않습니다. 머리글은 짧게 쓰고, 긴 말은 둘째 줄부터 넣습니다.
 - `--S`와 `--B`는 공통 과정의 aufgabe 구역에서만 씁니다. 과마다 둘 다 하나 넘게 있어야 합니다. 두 과제가 한 화면에 함께 들어가므로 쓰기(`schreiben`)와 내 이야기(`ich`, `projekt`) 블록의 제목은 한 과 안에서 서로 달라야 합니다. `check`가 확인합니다. B2부터의 단계에는 `--S`, `--B`를 쓰지 않습니다.
 - `*낱말*`처럼 별표로 감싸면 화면에서 강조됩니다. 칸은 ` | `(앞뒤 빈칸)로 나눕니다.
 - 음성으로 읽을 글을 화면 글과 다르게 적어야 하면 마지막 칸에 `say=…`를 씁니다. 숫자, 가격, 철자, 전화번호가 그렇습니다.
-- 말하는 사람은 `Jiu, Dohyun, Sora, Lena, Becker, Markus, Hoffmann` 그리고 이름 없는 `Frau, Mann`, 해설 `N`입니다. `Frau`와 `Mann`은 블록 첫 줄 마지막 칸에 `Frau=Verkäuferin`처럼 화면에 보일 이름을 적습니다.
+- 말하는 사람은 `Jiu, Dohyun, Sora, Lena, Becker, Markus, Hoffmann`, 「대학생 독일어」의 `Junho, Clara, Felix, Hartmann, Winkler` 그리고 이름 없는 `Frau, Mann`, 해설 `N`입니다. `Frau`와 `Mann`은 블록 첫 줄 마지막 칸에 `Frau=Verkäuferin`처럼 화면에 보일 이름을 적습니다.
 
 ## 과의 구역
 
@@ -92,6 +93,20 @@ audio | 제목 | Mann=Trainer     듣기 글. 다음 줄부터 "> Sora: …"
 ```
 읽기 글의 종류: `chat`, `profil`, `plan`(표, `> | 칸 | 칸 |`. 첫 줄은 머리글 줄이고 줄마다 첫 칸은 줄 이름입니다. 칸이 셋이고 긴 낱말이 있으면 낱말 안에 soft hyphen(U+00AD)을 넣어 좁은 화면에서 끊기게 합니다), `notiz`, `formular`(`> 항목: 값`), `mail`(`> Von: …` `> An: …` `> Betreff: …` 다음에 본문), `karte`(명함. 첫 줄이 이름). 성인 교재는 서식, 명함, 가격표, 계획표, 안내문처럼 실제로 마주치는 글을 씁니다. 구역 끝에는 Syntalab과 Vokalab으로 가는 「Mehr üben」 상자가 자동으로 붙습니다.
 
+도표도 읽기 글로 씁니다(2026.12.03). `text balken | 제목`(가로 막대), `text saeulen | 제목`(세로 막대), `text kurve | 제목`(꺾은선)입니다.
+
+```
+text saeulen | Anteil der Einpersonenhaushalte
+> Reihen: Deutschland | Südkorea          계열이 둘일 때만 적습니다 (둘까지)
+> 2005/2000 | 36,8 | 15,5                 이름 | 값 | 값. 값은 독일식으로 적습니다 (36,8 / 2.500)
+> 2025/2024 | 42,1 | 36,1
+> Angaben in Prozent. Quelle: …           값이 없는 줄은 도표 아래의 설명 글 (단위, 해, 출처)
+```
+
+- 가로 막대는 항목을 견줄 때, 세로 막대는 두 때나 두 집단을 견줄 때, 꺾은선은 시간에 따른 변화를 보일 때 씁니다. 꺾은선의 세로축은 값의 범위에 맞춰 잘립니다(0에서 시작하지 않습니다).
+- 긴 이름에는 soft hyphen(U+00AD)을 넣어 좁은 화면에서 끊기게 합니다(`Wohn­gemeinschaft`).
+- 실제 통계는 출처와 해를 설명 글에 적고, 지어낸 수치(교재 속 설문)는 `erwachsene/README.md` 의 설정에 적어 둡니다.
+
 ```
 == aufgabe
 -- redemittel
@@ -158,5 +173,5 @@ p: 문단
 - 시험 형식 연습과 시험 안내는 넣지 않습니다.
 - 전화번호는 드라마용 번호(0176 040690xx, 069 90009-xxx), 이메일은 example.com과 example.org, 주소는 Musterstraße 12, 60487 Frankfurt am Main을 씁니다. 실제 번호나 주소를 쓰지 않습니다.
 - 예시 답의 학습자는 Minji Choi(대구 출신, 프랑크푸르트 거주)로 통일합니다.
-- 가격, 제도, 금액처럼 바뀔 수 있는 사실은 쓰기 전에 확인합니다.
+- 가격, 제도, 금액처럼 바뀔 수 있는 사실은 쓰기 전에 확인합니다. 통계 수치는 어림해서 말할 때 rund, etwa, gut, knapp을 붙여 실제 값과 어긋나지 않게 합니다.
 - 그림 설명에는 얼굴이 보이는 사람을 그리게 적습니다. 얼굴 없는 사람 그림은 쓰지 않습니다.

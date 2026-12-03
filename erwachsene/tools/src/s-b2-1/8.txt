@@ -1,0 +1,391 @@
+@id s-b2-1/8
+
+== ziel
+bild: JUNHO, CLARA and a young man with short brown hair and a clearly drawn face sitting around a table in a small group study room, index cards spread out on the table, CLARA holding up one card and asking a question, JUNHO thinking with a pen in his hand, a wall calendar with one circled day in the background
+alt: 스터디 모임에서 암기 카드로 서로 물어보는 Junho와 Clara, Tobias
+lead: 학기가 끝나 가요. 2주 뒤면 첫 Klausur예요. 한 학기 분량을 어떻게 나눠서 공부할까요? 독일 대학의 시험은 어떻게 진행될까요?
+mission: 학습 계획을 세워 설명하고, 시험이 어떻게 진행되는지 이해하고, 스터디 모임에서 제안할 수 있어요.
+wort: In zwei Wochen schreiben wir die Klausur. | 2주 뒤에 Klausur를 봐요.
+wort: Sobald ich fertig bin, fange ich an zu lernen. | 끝나는 대로 공부를 시작할 거예요.
+wort: Es ist wichtig, sich die Zeit gut einzuteilen. | 시간을 잘 나누는 것이 중요해요.
+wort: Ich drücke dir die Daumen! | 잘되기를 빌게요!
+mc: 독일 대학에서 가장 좋은 성적은 무엇일까요? | 1,0* | 5,0 | 100 => 독일 대학의 성적은 1,0이 가장 좋고 4,0까지 합격이에요.
+mc: Du brauchst nicht zu kommen.은 무슨 뜻일까요? | 올 필요 없어요* | 오면 안 돼요 | 꼭 와야 해요 => nicht brauchen zu는 nicht müssen과 같아요. 이 과에서 배워요.
+
+== hoeren
+-- dialog A | Die Lerngruppe | 2029년 1월 29일 월요일, 강의가 끝난 뒤예요. Klausur까지 2주 남았어요. Junho는 수요일에 세미나 보고서를 내야 해요.
+vor: 들으면서 찾아보세요. 스터디 모임은 일주일에 몇 번 만나나요?
+Clara: In zwei Wochen schreiben wir die Klausur. Hast du schon angefangen zu lernen? | 2주 뒤면 Klausur예요. 공부는 벌써 시작했어요?
+Junho: Ehrlich gesagt, noch nicht. Solange ich an der Ausarbeitung sitze, komme ich zu nichts anderem. | 솔직히 아직요. 보고서를 붙들고 있는 동안에는 다른 걸 할 틈이 없어요.
+Clara: Wann gibst du sie ab? | 언제 내요?
+Junho: Am Mittwoch. Sobald ich sie abgegeben habe, fange ich mit dem Lernen an. | 수요일에요. 내는 대로 공부를 시작할 거예요.
+Clara: Tobias und ich wollen eine Lerngruppe gründen. Hast du Lust mitzumachen? | Tobias와 제가 스터디 모임을 만들려고 해요. 같이 할 생각 있어요?
+Junho: Sehr gern. Allein fällt es mir schwer, mich zu motivieren. Wie oft wollt ihr euch treffen? | 그럼요. 혼자서는 의욕을 내기가 어려워요. 얼마나 자주 만날 건데요?
+Clara: Dreimal pro Woche, montags, mittwochs und freitags, jeweils zwei Stunden in einem Gruppenraum der Bibliothek. | 일주일에 세 번, 월요일, 수요일, 금요일에 두 시간씩 도서관 모둠 공부방에서요.
+Junho: Und wie lernen wir? Der Stoff eines ganzen Semesters ist ziemlich viel. | 그럼 어떻게 공부해요? 한 학기 분량이라 꽤 많아요.
+Clara: Wir teilen den Stoff in vier Blöcke ein. Bei jedem Treffen stellt einer von uns einen Block vor und erklärt ihn den anderen. | 분량을 네 덩어리로 나눠요. 모일 때마다 한 사람이 한 덩어리를 맡아서 다른 사람들에게 설명해요.
+Junho: Erklären? Reicht es nicht, die Folien zu lesen? | 설명요? 슬라이드를 읽는 걸로는 모자라요?
+Clara: Nein. Solange man etwas nicht erklären kann, hat man es nicht wirklich verstanden. | 네. 설명하지 못하는 동안은 제대로 이해한 게 아니에요.
+Junho: Stimmt. Und die Begriffe? Davon gibt es so viele. | 맞아요. 그럼 용어는요? 너무 많아요.
+Clara: Dafür schreiben wir Karteikarten: vorne der Begriff, hinten die Definition und ein Beispiel. Dann fragen wir uns gegenseitig ab. | 그건 암기 카드를 써요. 앞에는 용어, 뒤에는 정의와 예를 적어요. 그리고 서로 물어봐요.
+Junho: Gute Idee. Und bevor wir uns treffen, liest jeder die Folien zum Thema, oder? | 좋은 생각이에요. 그리고 만나기 전에 각자 그 주제의 슬라이드를 읽는 거죠?
+Clara: Genau. Beim letzten Treffen lösen wir dann eine Altklausur, unter echten Bedingungen: neunzig Minuten, ohne Hilfsmittel. | 맞아요. 마지막 모임에서는 지난 시험 문제를 실제처럼 풀어요. 90분 동안, 아무 도구 없이요.
+Junho: Woher bekommen wir eine Altklausur? | 지난 시험 문제는 어디서 구해요?
+Clara: Von der Fachschaft. Ich hole sie morgen ab. Welchen Block übernimmst du? | 학생회(Fachschaft)에서요. 내일 받아 올게요. 어느 덩어리를 맡을래요?
+Junho: Die soziale Rolle. Das Thema habe ich am besten verstanden. | 사회적 역할요. 그 주제를 가장 잘 이해했어요.
+
+-- dialog B | Was kommt in der Klausur? | 2월 2일 금요일, 튜토리움이에요. Klausur를 열흘 앞두고 Malte가 시험이 어떻게 진행되는지 알려 줘요. | Mann=Malte
+vor: 들으면서 찾아보세요. Klausur는 몇 부분으로 되어 있나요?
+Mann: Heute geht es um die Klausur. Zuerst das Wichtigste: Habt ihr euch alle angemeldet? Die Anmeldefrist endet am Montag. | 오늘은 Klausur 이야기를 해요. 가장 중요한 것부터요. 다들 신청했어요? 신청 마감은 월요일이에요.
+Junho: Muss ich mich als Austauschstudent auch anmelden? | 교환 학생도 신청해야 해요?
+Mann: Ja, alle. Ohne Anmeldung darfst du nicht mitschreiben. Du meldest dich über das Prüfungsportal an. | 네, 모두요. 신청하지 않으면 시험을 볼 수 없어요. 시험 포털에서 신청해요.
+Junho: Gut, das mache ich noch heute. Wie ist die Klausur aufgebaut? | 알겠어요, 오늘 바로 할게요. Klausur는 어떻게 짜여 있어요?
+Mann: Sie besteht aus zwei Teilen. In Teil A sollt ihr zehn Begriffe kurz erklären. In Teil B gibt es drei offene Fragen, von denen ihr zwei auswählt. | 두 부분으로 되어 있어요. A 부분에서는 용어 열 개를 짧게 설명해야 해요. B 부분에는 서술형 질문이 세 개 있고, 그 가운데 두 개를 골라요.
+Junho: Wie viel Zeit haben wir? | 시간은 얼마나 돼요?
+Mann: Neunzig Minuten. Es ist wichtig, sich die Zeit gut einzuteilen: höchstens dreißig Minuten für Teil A, den Rest für Teil B. | 90분이에요. 시간을 잘 나누는 것이 중요해요. A 부분에 30분까지만 쓰고, 나머지는 B 부분에 써요.
+Junho: Müssen wir in Teil A ganze Sätze schreiben? | A 부분에서는 온전한 문장으로 써야 해요?
+Mann: Ja, aber ihr braucht keine langen Texte zu schreiben. Zwei oder drei Sätze pro Begriff reichen: eine Definition und ein Beispiel. | 네, 하지만 긴 글을 쓸 필요는 없어요. 용어 하나에 두세 문장이면 돼요. 정의 하나와 예 하나요.
+Junho: Sind Hilfsmittel erlaubt? Ein Wörterbuch zum Beispiel? | 쓸 수 있는 도구가 있어요? 예를 들면 사전요?
+Mann: Für internationale Studierende ist ein zweisprachiges Wörterbuch aus Papier erlaubt, aber nur mit Genehmigung. Schreib Professor Winkler am besten heute noch eine Mail. | 외국인 학생은 종이로 된 두 언어 사전을 쓸 수 있어요. 다만 허락(Genehmigung)을 받아야 해요. 오늘 안으로 Winkler 교수님께 메일을 쓰는 게 좋아요.
+Junho: Und was passiert, wenn ich am Tag der Klausur krank bin? | 그럼 시험 날 아프면 어떻게 돼요?
+Mann: Dann brauchst du ein Attest vom Arzt. Das musst du innerhalb von drei Tagen beim Prüfungsamt einreichen. Sonst gilt die Klausur als nicht bestanden. | 그럴 때는 의사의 진단서가 필요해요. 사흘 안에 시험 관리 사무실에 내야 해요. 안 그러면 Klausur에 떨어진 것으로 처리돼요.
+Junho: Und wenn man durchfällt? | 떨어지면요?
+Mann: Dann kann man die Klausur im April wiederholen. Aber so weit kommt es nicht. Wer in einer Lerngruppe mitarbeitet, besteht in der Regel. | 그러면 4월에 다시 볼 수 있어요. 하지만 그렇게까지 되지는 않을 거예요. 스터디 모임에서 함께 공부한 사람은 대개 합격해요.
+Junho: Ab wie vielen Punkten hat man bestanden? | 몇 점부터 합격이에요?
+Mann: Ab der Hälfte, also ab fünfundvierzig von neunzig Punkten. Und vergesst nicht, euren Studienausweis mitzubringen. Ohne Ausweis kommt ihr nicht in den Hörsaal. | 절반부터요. 그러니까 90점 가운데 45점부터예요. 그리고 학생증 가져오는 걸 잊지 마세요. 학생증이 없으면 강의실에 못 들어가요.
+
+-- dialog C | Am Abend vor der Klausur | 2월 11일 일요일 밤 열한 시, WG 부엌이에요. 내일 아침에 Klausur가 있어요.
+vor: 들으면서 찾아보세요. Jiu는 내일 Klausur에서 무엇부터 하라고 하나요?
+Jiu: Du sitzt ja immer noch hier. Es ist schon elf. | 아직도 여기 앉아 있네요. 벌써 열한 시예요.
+Junho: Ich gehe die Karteikarten noch einmal durch. Ich habe Angst, morgen alles zu vergessen. | 암기 카드를 한 번 더 훑어보고 있어요. 내일 다 잊어버릴까 봐 겁나요.
+Jiu: Es bringt nichts, die ganze Nacht zu lernen. Solange du müde bist, kannst du dich nicht konzentrieren. | 밤새 공부해 봐야 소용없어요. 피곤한 동안은 집중할 수가 없어요.
+Junho: Aber ich habe das Gefühl, noch nicht genug zu wissen. | 하지만 아직 아는 게 모자란 것 같아요.
+Jiu: Das Gefühl hat jeder. Wie lief die Altklausur am Freitag? | 그건 누구나 그렇게 느껴요. 금요일에 푼 지난 시험 문제는 어땠어요?
+Junho: Ganz gut. Ich hatte zweiundsechzig von neunzig Punkten. | 꽤 괜찮았어요. 90점에 62점이었어요.
+Jiu: Na also, damit hättest du bestanden. Du brauchst dir keine Sorgen zu machen. | 그것 봐요, 그 점수면 합격이었을 거예요. 걱정할 필요 없어요.
+Junho: Warst du vor deiner ersten Klausur in Deutschland auch so nervös? | 누나도 독일에서 처음 Klausur 볼 때 이렇게 긴장했어요?
+Jiu: Und wie! Ich habe bis drei Uhr nachts gelernt. Nachdem ich die Aufgaben bekommen hatte, konnte ich mich zehn Minuten lang an nichts erinnern. | 그럼요! 새벽 세 시까지 공부했어요. 문제를 받고 나서 10분 동안 아무것도 기억이 안 났어요.
+Junho: Und dann? | 그래서요?
+Jiu: Dann habe ich tief durchgeatmet und mit der leichtesten Aufgabe angefangen. Danach ging es. Seitdem gehe ich vor jeder Prüfung früh ins Bett. | 그래서 숨을 깊이 들이쉬고 가장 쉬운 문제부터 시작했어요. 그러고 나니 풀리더라고요. 그 뒤로는 시험 전날마다 일찍 자요.
+Junho: Hast du noch einen Tipp für morgen? | 내일을 위한 조언이 더 있어요?
+Jiu: Ja. Bevor du anfängst zu schreiben, lies alle Aufgaben einmal durch. Und sobald du merkst, dass du bei einer Frage nicht weiterkommst, geh zur nächsten. | 네. 쓰기 시작하기 전에 문제를 모두 한 번 읽어요. 그리고 어떤 질문에서 막힌다 싶으면 바로 다음으로 넘어가요.
+Junho: In Ordnung. Dann packe ich jetzt meine Tasche: Studienausweis, Stifte, Wörterbuch. | 알겠어요. 그럼 이제 가방을 쌀게요. 학생증, 펜, 사전요.
+Jiu: Sehr gut. Und sobald die Klausur vorbei ist, gehen wir zusammen essen. Ich lade dich ein. | 아주 좋아요. 그리고 Klausur가 끝나는 대로 같이 밥 먹으러 가요. 제가 살게요.
+Junho: Einverstanden. Drück mir die Daumen! | 좋아요. 잘되라고 빌어 줘요!
+Jiu: Mache ich. Und jetzt ab ins Bett! | 그럴게요. 이제 어서 자러 가요!
+
+-- fragen
+mc: Wann will Junho mit dem Lernen anfangen? | sobald er die Ausarbeitung abgegeben hat* | erst in der Woche vor der Klausur | nach dem ersten Treffen der Lerngruppe
+mc: Wie arbeitet die Lerngruppe? | Bei jedem Treffen erklärt einer den anderen einen Block.* | Jeder liest still die Folien. | Alle schreiben gemeinsam eine Zusammenfassung.
+rf: Beim letzten Treffen will die Gruppe eine Altklausur lösen. | r
+mc: Klausur는 어떻게 짜여 있나요? | 용어 설명 열 개와 서술형 질문 두 개* | 고르는 문제 아흔 개 | 서술형 질문 세 개를 모두 풀기
+rf: Junho braucht sich als Austauschstudent nicht anzumelden. | f => 모두 신청해야 해요.
+mc: Was muss man tun, wenn man am Tag der Klausur krank ist? | innerhalb von drei Tagen ein Attest einreichen* | sofort den Tutor anrufen | nichts, man schreibt einfach im April
+mc: Warum soll Junho ins Bett gehen? | Wer müde ist, kann sich nicht konzentrieren.* | Die Bibliothek schließt gleich. | Jiu möchte in der Küche arbeiten.
+mc: Welchen Tipp gibt Jiu für die Klausur? | zuerst alle Aufgaben durchlesen* | mit der schwersten Aufgabe anfangen | möglichst lange Texte schreiben
+
+-- kultur 독일 대학의 시험
+p: 독일 대학에서는 수업마다 정해진 방식으로 시험(Prüfungsleistung)을 봐요. 강의는 보통 학기 끝에 Klausur(필기시험)를 보고, 세미나는 발표(Referat)와 보고서(Hausarbeit)로 평가하는 때가 많아요. 말로 보는 시험(mündliche Prüfung)도 있어요. 어떤 방식인지는 과목 안내서(Modulhandbuch)에 적혀 있어요.
+p: 시험은 신청해야 볼 수 있어요. 수업에 등록했다고 저절로 시험에 신청되는 것이 아니에요. 신청 기간과 취소 기간이 따로 있고, 기간을 놓치면 그 학기에는 시험을 볼 수 없어요. 아파서 못 가면 의사의 진단서(Attest)를 정해진 날짜 안에 내야 해요. 내지 않으면 떨어진 것으로 처리돼요.
+p: 성적은 1,0에서 5,0까지예요. 1,0이 가장 좋고 4,0까지가 합격이에요. 5,0은 불합격(nicht bestanden)이에요. 떨어진 시험은 다시 볼 수 있지만 횟수가 정해져 있어요. 보통 두 번까지 다시 볼 수 있고, 마지막 기회에도 떨어지면 그 전공을 계속할 수 없게 돼요. 자세한 규칙은 학과마다 시험 규정(Prüfungsordnung)에 적혀 있으니 첫 학기에 꼭 읽어 보세요.
+mc: 독일 대학의 성적에서 합격인 것은 어디까지인가요? | 1,0에서 4,0까지* | 1,0에서 5,0까지 | 5,0만
+
+== wortschatz
+-- gruppe Prüfungen | 시험
+eine Prüfung ablegen (hat abgelegt) | 시험을 치르다 | Am Ende des Semesters legt man eine Prüfung ab. | 학기 끝에 시험을 치러요.
+bestehen (hat bestanden) | 합격하다 | Ich muss die Klausur unbedingt bestehen. | Klausur에 꼭 합격해야 해요.
+durchfallen (ist durchgefallen) | 떨어지다, 낙제하다 | Wer weniger als die Hälfte der Punkte hat, fällt durch. | 점수가 절반에 못 미치면 떨어져요.
+die Note, die Noten | 성적 | Die beste Note ist eine Eins. | 가장 좋은 성적은 1이에요.
+der Versuch, die Versuche | 시도, 응시 기회 | Für jede Prüfung hat man drei Versuche. | 시험마다 기회가 세 번 있어요.
+die Nachklausur, die Nachklausuren | 재시험 | Die Nachklausur findet im April statt. | 재시험은 4월에 있어요.
+sich abmelden (hat sich abgemeldet) | 신청을 취소하다 | Man kann sich bis Donnerstag abmelden. | 목요일까지 신청을 취소할 수 있어요.
+das Attest, die Atteste | (의사의) 진단서 | Wer krank ist, braucht ein Attest. | 아프면 진단서가 필요해요.
+das Prüfungsamt, die Prüfungsämter | 시험 관리 사무실 | Das Attest gibt man beim Prüfungsamt ab. | 진단서는 시험 관리 사무실에 내요.
+die Aufsicht | 감독, 감독하는 사람 | Die Aufsicht kontrolliert die Ausweise. | 감독하는 사람이 학생증을 확인해요.
+das Hilfsmittel, die Hilfsmittel | (시험에서 쓸 수 있는) 도구 | Sind Hilfsmittel erlaubt? | 쓸 수 있는 도구가 있어요?
+die Punktzahl, die Punktzahlen | 점수 | Die höchste Punktzahl ist neunzig. | 가장 높은 점수는 90점이에요.
+die Aufgabenstellung, die Aufgabenstellungen | 문제가 요구하는 것 | Lesen Sie die Aufgabenstellung genau. | 문제가 무엇을 요구하는지 꼼꼼히 읽으세요.
+bewerten (hat bewertet) | 평가하다, 채점하다 | Der Professor bewertet die Klausuren. | 교수가 Klausur를 채점해요.
+schriftlich | 글로 하는, 필기의 | Die Klausur ist eine schriftliche Prüfung. | Klausur는 글로 보는 시험이에요.
+mündlich | 말로 하는, 구술의 | Die mündliche Prüfung dauert zwanzig Minuten. | 말로 보는 시험은 20분 걸려요.
+die Altklausur, die Altklausuren | 지난 시험 문제 | Wir üben mit einer Altklausur. | 지난 시험 문제로 연습해요.
+abschreiben (hat abgeschrieben) | 베끼다 | Wer abschreibt, hat nicht bestanden. | 베끼면 불합격이에요.
+
+-- gruppe Das Lernen planen | 공부 계획 세우기
+der Lernplan, die Lernpläne | 학습 계획 | Ich habe einen Lernplan gemacht. | 학습 계획을 세웠어요.
+die Lerngruppe, die Lerngruppen | 스터디 모임 | Wir wollen eine Lerngruppe gründen. | 스터디 모임을 만들려고 해요.
+die Karteikarte, die Karteikarten | 암기 카드 | Für die Begriffe schreiben wir Karteikarten. | 용어는 암기 카드에 써요.
+die Methode, die Methoden | 방법 | Jeder hat seine eigene Methode. | 사람마다 자기 방법이 있어요.
+wiederholen (hat wiederholt) | 복습하다, 다시 하다 | Ich wiederhole jeden Tag ein Kapitel. | 날마다 한 장씩 복습해요.
+sich einprägen (hat sich eingeprägt) | 머리에 새기다 | Ich präge mir die Definitionen ein. | 정의를 머리에 새겨요.
+auswendig lernen (hat auswendig gelernt) | 외우다 | Du musst nicht alles auswendig lernen. | 다 외우지 않아도 돼요.
+einteilen (hat eingeteilt) | 나누다, 배분하다 | Wir teilen den Stoff in vier Blöcke ein. | 분량을 네 덩어리로 나눠요.
+abfragen (hat abgefragt) | (외운 것을) 물어보다 | Kannst du mich abfragen? | 저한테 물어봐 줄래요?
+gegenseitig | 서로 | Wir fragen uns gegenseitig ab. | 우리는 서로 물어봐요.
+der Schwerpunkt, die Schwerpunkte | 중점, 가장 힘을 주는 곳 | Der Schwerpunkt der Klausur liegt auf den Begriffen. | Klausur의 중점은 용어예요.
+die Lücke, die Lücken | 빈틈, 모르는 부분 | In Kapitel drei habe ich noch Lücken. | 3장에는 아직 모르는 부분이 있어요.
+vertiefen (hat vertieft) | 깊이 다지다 | Im Tutorium vertiefen wir den Stoff. | 튜토리움에서 배운 것을 깊이 다져요.
+aufschieben (hat aufgeschoben) | 미루다 | Ich schiebe das Lernen immer auf. | 저는 공부를 늘 미뤄요.
+sich vornehmen (hat sich vorgenommen) | 마음먹다 | Ich nehme mir vor, jeden Tag zu lernen. | 날마다 공부하기로 마음먹어요.
+sich lohnen (hat sich gelohnt) | 할 만하다, 보람이 있다 | Es lohnt sich, früh anzufangen. | 일찍 시작하면 그만한 보람이 있어요.
+rechtzeitig | 제때 | Melden Sie sich rechtzeitig an. | 제때 신청하세요.
+gründlich | 꼼꼼히, 철저히 | Lies die Aufgaben gründlich durch. | 문제를 꼼꼼히 읽어요.
+
+-- gruppe Vor und nach der Prüfung | 시험 앞뒤
+die Prüfungsangst | 시험 불안 | Viele Studierende haben Prüfungsangst. | 시험 불안이 있는 대학생이 많아요.
+nervös | 긴장한, 초조한 | Vor der Klausur war ich sehr nervös. | Klausur 전에 아주 긴장했어요.
+sich konzentrieren auf (hat sich konzentriert) | ~에 집중하다 | Ich kann mich nicht auf den Text konzentrieren. | 글에 집중할 수가 없어요.
+die Konzentration | 집중력 | Nach zwei Stunden lässt die Konzentration nach. | 두 시간이 지나면 집중력이 떨어져요.
+ablenken (hat abgelenkt) | 주의를 흐트러뜨리다 | Das Handy lenkt mich ab. | 휴대폰 때문에 집중이 흐트러져요.
+erschöpft | 지친 | Nach der Klausur war ich erschöpft. | Klausur가 끝나고 지쳤어요.
+ausgeschlafen | 푹 잔 | Geh ausgeschlafen in die Prüfung. | 푹 자고 시험에 가요.
+sich erholen (hat sich erholt) | 쉬며 기운을 되찾다 | In den Semesterferien erhole ich mich. | 방학에 쉬면서 기운을 되찾아요.
+sich beruhigen (hat sich beruhigt) | 마음을 가라앉히다 | Atme tief durch und beruhige dich. | 숨을 깊이 쉬고 마음을 가라앉혀요.
+durchhalten (hat durchgehalten) | 끝까지 버티다 | Noch zwei Wochen, dann ist es geschafft. Halte durch! | 2주만 더 하면 끝이에요. 끝까지 버텨요!
+aufgeben (hat aufgegeben) | 포기하다 | Gib nicht auf! | 포기하지 마요!
+der Druck | 압박, 부담 | Vor Prüfungen stehe ich unter Druck. | 시험 전에는 부담을 느껴요.
+erleichtert | 마음이 놓인 | Nach der Klausur war ich erleichtert. | Klausur가 끝나고 마음이 놓였어요.
+zuversichtlich | 잘될 거라고 믿는 | Ich bin zuversichtlich, dass ich bestehe. | 합격할 거라고 믿어요.
+das Gedächtnis | 기억력, 기억 | Ich habe ein gutes Gedächtnis für Zahlen. | 저는 숫자를 잘 기억해요.
+behalten (hat behalten) | 기억해 두다 | Namen kann ich schlecht behalten. | 저는 이름을 잘 못 외워요.
+die Daumen drücken (hat gedrückt) | 잘되기를 빌다 | Ich drücke dir die Daumen. | 잘되기를 빌게요.
+
+-- tafel Rund um die Prüfung | 시험과 함께 쓰는 동사
+p: 줄을 누르면 소리가 나요. Prüfung은 동사와 전치사를 짝으로 익혀 두면 좋아요.
+r: sich zu einer Prüfung anmelden = 시험을 신청하다 ; sich von einer Prüfung abmelden = 신청을 취소하다 | say=sich zu einer Prüfung anmelden. sich von einer Prüfung abmelden.
+r: sich auf eine Prüfung vorbereiten = 시험을 준비하다 ; an einer Prüfung teilnehmen = 시험에 응시하다 | say=sich auf eine Prüfung vorbereiten. an einer Prüfung teilnehmen.
+r: eine Prüfung ablegen = 시험을 치르다 ; eine Prüfung bestehen = 시험에 합격하다 | say=eine Prüfung ablegen. eine Prüfung bestehen.
+r: durch eine Prüfung fallen = 시험에 떨어지다 ; eine Prüfung wiederholen = 시험을 다시 보다 | say=durch eine Prüfung fallen. eine Prüfung wiederholen.
+
+-- aussprache anzufangen, mitzubringen | zu가 들어가도 강세는 앞가지에
+p: 분리 동사에 zu가 들어가도 강세는 그대로 앞가지에 있어요. anfangen은 an에, anzufangen도 an에 힘을 줘요. zu는 약하게 지나가요. mitzubringen, einzuteilen, abzugeben도 같아요.
+p: 분리되지 않는 동사는 다르게 들려요. zu가 따로 앞에 서고, 강세는 동사의 줄기에 있어요. zu bestehen, zu erklären, zu wiederholen처럼요. 두 가지를 번갈아 말하면서 차이를 느껴 보세요.
+hör: anzufangen, mitzubringen, einzuteilen | 앞가지에 강세
+hör: zu bestehen, zu erklären, zu wiederholen | 동사의 줄기에 강세
+hör: Vergiss nicht, deinen Ausweis mitzubringen. | mit에 힘을 줘요
+hör: Es ist wichtig, sich die Zeit gut einzuteilen. | ein에 힘을 줘요
+
+== grammatik
+-- punkt sobald und solange | ~하는 대로, ~하는 동안은
+bsp: *Sobald* ich sie abgegeben habe, fange ich mit dem Lernen an. | 내는 대로 공부를 시작할 거예요.
+bsp: *Solange* du müde bist, kannst du dich nicht konzentrieren. | 피곤한 동안은 집중할 수가 없어요.
+bsp: *Solange* man etwas nicht erklären kann, hat man es nicht wirklich verstanden. | 설명하지 못하는 동안은 제대로 이해한 게 아니에요.
+finde: … die Klausur vorbei ist, gehen wir essen. 빈칸에 알맞은 말은 무엇인가요? | Sobald* | Solange | Seitdem
+regel: sobald는 B1.2에서 배웠어요. 한 가지 일이 끝나면 곧바로 다음 일이 이어진다는 뜻이에요. solange는 새로 배우는 말이에요. 두 가지 일이 같은 동안 이어진다는 뜻이고, '그 상태가 이어지는 한'이라는 조건의 느낌이 있어요. 둘 다 동사가 문장 끝에 와요.
+| 접속사 | 뜻 | 보기
+| sobald | ~하는 대로 | Sobald ich fertig bin, rufe ich dich an.
+| solange | ~하는 동안은 | Solange es regnet, bleiben wir hier.
+| solange … nicht | ~하지 않는 한 | Solange ich das nicht verstehe, lerne ich weiter.
+merke: sobald 문장의 일이 먼저 끝나야 할 때는 Perfekt를 써요. Sobald ich gegessen habe, lerne ich weiter. 다 먹고 나서 공부해요. solange와 während는 비슷하지만 뜻이 조금 달라요. während는 그저 '같은 때에'이고, solange는 '그동안 내내, 그리고 그동안만'이에요.
+
+-- punkt bevor und nachdem | 문장으로 말하기, 명사로 말하기
+bsp: *Bevor* wir uns treffen, liest jeder die Folien zum Thema. | 만나기 전에 각자 그 주제의 슬라이드를 읽어요.
+bsp: *Nachdem* ich die Aufgaben bekommen hatte, konnte ich mich an nichts erinnern. | 문제를 받고 나서 아무것도 기억이 안 났어요.
+bsp: Seitdem gehe ich *vor* jeder Prüfung früh ins Bett. | 그 뒤로는 시험 전날마다 일찍 자요.
+finde: Nachdem wir die Altklausur …, haben wir die Fehler besprochen. 빈칸에 알맞은 말은 무엇인가요? | gelöst hatten* | lösen | gelöst werden
+regel: bevor와 nachdem은 B1.2에서 배웠어요. nachdem 문장은 주문장보다 한 걸음 앞선 시제를 써요. 주문장이 지금이나 앞으로의 일이면 Perfekt, 지나간 일이면 Plusquamperfekt예요. 여기서 더 배우는 것은 같은 뜻을 명사로 줄여 말하는 법이에요. 안내문과 규정에서는 문장 대신 vor, nach, während와 명사를 써요. 2과에서 배운 Nominalstil이에요.
+| 문장으로 | 명사로
+| Bevor die Klausur beginnt, … | Vor Beginn der Klausur …
+| Nachdem Sie die Klausur abgegeben haben, … | Nach Abgabe der Klausur …
+| Während die Klausur läuft, … | Während der Klausur …
+| Sobald die Prüfung zu Ende ist, … | Gleich nach Ende der Prüfung …
+merke: nachdem 문장의 시제예요. Nachdem ich gelernt habe, gehe ich spazieren. (지금의 일) Nachdem ich gelernt hatte, ging ich spazieren. (지나간 일) 명사로 말할 때 vor와 nach 뒤에는 Dativ, während 뒤에는 Genitiv가 와요.
+
+-- punkt Infinitivsätze mit zu | zu가 있는 Infinitiv 문장
+bsp: Es ist wichtig, sich die Zeit gut *einzuteilen*. | 시간을 잘 나누는 것이 중요해요.
+bsp: Vergesst nicht, euren Studienausweis *mitzubringen*. | 학생증 가져오는 걸 잊지 마세요.
+bsp: Ich habe Angst, morgen alles *zu vergessen*. | 내일 다 잊어버릴까 봐 겁나요.
+finde: Hast du Lust, in unserer Lerngruppe …? 빈칸에 알맞은 말은 무엇인가요? | mitzumachen* | zu mitmachen | mitmachen zu
+regel: B1.1에서 배운 Infinitiv mit zu예요. zu는 Infinitiv 바로 앞에 오고, 분리 동사에서는 앞가지와 동사 사이에 들어가요(anzufangen, mitzubringen). 조동사가 있으면 조동사 바로 앞에 와요(bestehen zu können). 이 문장은 세 가지 말 뒤에 자주 와요. es ist와 형용사, 명사, 그리고 몇몇 동사예요. 어떤 말 뒤에 오는지 통째로 익혀 두면 좋아요.
+| 무엇 뒤에 | 자주 쓰는 말 | 보기
+| es ist + 형용사 | wichtig, sinnvoll, schwer | Es ist sinnvoll, früh anzufangen.
+| 명사 | Lust, Zeit, Angst, das Gefühl | Ich habe keine Zeit, alles zu wiederholen.
+| 동사 | versuchen, vorhaben, vergessen | Ich habe vor, jeden Tag zu lernen.
+merke: Infinitiv 문장에는 주어가 없어요. 누가 하는지는 주문장에서 알 수 있어야 해요. Ich habe vor, früh anzufangen.에서 시작하는 사람은 ich예요. 조동사(können, müssen, wollen)와 werden, lassen 뒤에는 zu를 쓰지 않아요. Ich muss lernen.
+
+-- punkt dass oder Infinitiv? brauchen … zu | 줄여 말하기, 그리고 '~할 필요 없다'
+bsp: Ich habe das Gefühl, noch nicht genug *zu wissen*. | 아직 아는 게 모자란 것 같아요.
+bsp: Ihr *braucht* keine langen Texte *zu schreiben*. | 긴 글을 쓸 필요는 없어요.
+bsp: Du *brauchst* dir keine Sorgen *zu machen*. | 걱정할 필요 없어요.
+finde: Ich hoffe, dass du die Klausur bestehst. 이 문장을 Infinitiv 문장으로 줄일 수 있을까요? | 없어요. 두 문장의 주어가 달라요.* | 있어요. Ich hoffe, die Klausur zu bestehen. | 있어요. Ich hoffe, du zu bestehen.
+regel: 두 문장의 주어가 같으면 dass 문장을 Infinitiv 문장으로 줄일 수 있어요. 글에서는 줄인 쪽이 더 깔끔해요. 주어가 다르면 dass 문장만 돼요. 다만 bitten, raten, empfehlen처럼 남에게 무엇을 하라고 하는 동사에서는 그 상대가 Infinitiv 문장의 일을 하는 사람이에요. 그리고 brauchen은 nicht, kein, nur와 함께 Infinitiv mit zu를 받아요. nicht brauchen zu는 nicht müssen과 같은 뜻이에요.
+| 주어 | dass 문장 | Infinitiv 문장
+| 같다 | Ich hoffe, dass ich bestehe. | Ich hoffe zu bestehen.
+| 같다 | Er glaubt, dass er alles weiß. | Er glaubt, alles zu wissen.
+| 다르다 | Ich hoffe, dass du bestehst. | (줄일 수 없어요)
+| 상대가 한다 | Malte rät uns, dass wir früh anfangen. | Malte rät uns, früh anzufangen.
+merke: brauchen의 세 가지 꼴이에요. Du brauchst nicht zu kommen. (올 필요 없어요) Du brauchst keine Angst zu haben. (겁낼 필요 없어요) Du brauchst nur die Folien zu lesen. (슬라이드만 읽으면 돼요) 긍정문에서는 brauchen zu를 쓰지 않고 müssen을 써요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Junho: Sobald ich die Ausarbeitung abgegeben habe, fange ich mit dem Lernen an.
+mc: Junho는 언제 공부를 시작하나요? | 보고서를 낸 다음에 바로* | 보고서를 쓰는 동안에 | 보고서를 내기 전에
+hör: Clara: Solange man etwas nicht erklären kann, hat man es nicht wirklich verstanden.
+mc: Clara는 무엇을 말하나요? | 설명할 수 있어야 이해한 거예요* | 설명은 이해와 상관없어요 | 이해하면 설명할 필요가 없어요
+hör: Mann: Ihr braucht keine langen Texte zu schreiben.
+mc: 무슨 뜻인가요? | 길게 쓰지 않아도 돼요* | 길게 써야 해요 | 글을 쓰면 안 돼요
+hör: Jiu: Bevor du anfängst zu schreiben, lies alle Aufgaben einmal durch.
+mc: 먼저 해야 하는 일은 무엇인가요? | 문제를 모두 읽기* | 답을 쓰기 | 가장 어려운 문제를 풀기
+
+-- ex Hören | Klausur가 시작되기 직전이에요. Professor Winkler의 안내를 듣고 답하세요. (die Matrikelnummer: 학번, umdrehen: 뒤집다)
+audio | Hinweise vor der Klausur
+> Winkler: Guten Morgen. Bevor wir beginnen, habe ich noch einige Hinweise für Sie.
+> Winkler: Legen Sie bitte Ihren Studienausweis auf den Tisch. Die Aufsicht kontrolliert die Ausweise, während Sie schreiben.
+> Winkler: Handys müssen ausgeschaltet in der Tasche sein. Solange die Klausur läuft, darf niemand ein Handy benutzen. Wer es trotzdem tut, hat nicht bestanden.
+> Winkler: Sie haben neunzig Minuten Zeit. Drehen Sie die Blätter bitte erst um, sobald ich das Zeichen gebe. Schreiben Sie zuerst Ihren Namen und Ihre Matrikelnummer auf jedes Blatt.
+> Winkler: Wer zur Toilette muss, meldet sich bitte. Es darf immer nur eine Person den Raum verlassen.
+> Winkler: Nachdem Sie Ihre Klausur abgegeben haben, verlassen Sie den Hörsaal bitte leise. Die Ergebnisse finden Sie in etwa drei Wochen im Prüfungsportal. Ich wünsche Ihnen viel Erfolg.
+mc: Wo soll der Studienausweis liegen? | auf dem Tisch* | in der Tasche | bei der Aufsicht
+rf: Während der Klausur darf man das Handy benutzen, wenn es leise ist. | f => 시험이 진행되는 동안에는 아무도 휴대폰을 쓸 수 없어요.
+mc: Wann dürfen die Studierenden die Blätter umdrehen? | sobald Professor Winkler das Zeichen gibt* | sobald sie am Platz sitzen | nachdem die Ausweise kontrolliert wurden
+mc: Was soll man zuerst auf jedes Blatt schreiben? | den Namen und die Matrikelnummer* | das Datum | die Punktzahl
+rf: Die Ergebnisse gibt es in etwa drei Wochen. | r
+
+-- ex Lesen | 시험 관리 사무실의 게시문이에요. 읽고 답하세요. (die Teilnahme: 응시, 참가, die Genehmigung: 허락)
+text aushang | Klausur „Einführung in die Soziologie“
+> Termin: Montag, 12. Februar 2029, 10:15 bis 11:45 Uhr, Hörsaal 3
+> Anmeldung: bis Montag, 5. Februar, im Prüfungsportal. Ohne Anmeldung ist die Teilnahme nicht möglich.
+> Abmeldung: bis Donnerstag, 8. Februar, ohne Angabe von Gründen.
+> Bitte mitbringen: Studienausweis und Stifte. Papier wird gestellt.
+> Hilfsmittel: keine. Internationale Studierende dürfen mit Genehmigung ein zweisprachiges Wörterbuch aus Papier benutzen.
+> Krankheit: Wer am Prüfungstag krank ist, muss innerhalb von drei Tagen ein Attest beim Prüfungsamt einreichen. Ohne Attest gilt die Klausur als nicht bestanden.
+> Ergebnisse: ab dem 5. März im Prüfungsportal. Die Nachklausur findet am 9. April statt.
+mc: Bis wann muss man sich anmelden? | bis zum 5. Februar* | bis zum 8. Februar | bis zum 12. Februar
+rf: Man kann sich bis vier Tage vor der Klausur ohne Grund abmelden. | r
+mc: Was muss man selbst mitbringen? | Studienausweis und Stifte* | Papier und Stifte | nur den Studienausweis
+mc: Was gilt, wenn man krank ist und kein Attest einreicht? | Die Klausur gilt als nicht bestanden.* | Man darf die Klausur am nächsten Tag schreiben. | Man bekommt die Note 4,0.
+mc: 떨어진 사람은 언제 다시 시험을 볼 수 있나요? | 4월 9일* | 3월 5일 | 다음 겨울 학기
+
+-- ex Lesen | 학업 상담소가 낸 글이에요. 읽고 답하세요. (das Aufschieben: 미루기, die Einheit: 단위, 묶음)
+text notiz | Richtig lernen: vier Tipps der Studienberatung
+> Viele Studierende beginnen erst kurz vor der Prüfung zu lernen. Das Aufschieben hat fast immer denselben Grund: Die Aufgabe wirkt zu groß. Diese vier Tipps helfen.
+> Erstens: Teilen Sie den Stoff in kleine Einheiten ein. Es ist leichter, mit einem Kapitel anzufangen als mit einem ganzen Buch.
+> Zweitens: Lernen Sie in kurzen Phasen. Solange Sie lernen, bleibt das Handy am besten in einem anderen Zimmer. Nachdem Sie 45 Minuten konzentriert gearbeitet haben, machen Sie zehn Minuten Pause.
+> Drittens: Wiederholen Sie regelmäßig. Was man nur einmal liest, vergisst man schnell. Es lohnt sich, den Stoff nach einem Tag, nach einer Woche und kurz vor der Prüfung zu wiederholen.
+> Viertens: Erklären Sie den Stoff anderen. Wer etwas erklären kann, hat es verstanden. Deshalb ist es sinnvoll, in einer Lerngruppe zu arbeiten.
+> Und noch etwas: Schlafen Sie genug. Im Schlaf wird das Gelernte im Gedächtnis gespeichert. Wer die Nacht vor der Prüfung durchlernt, erreicht meist das Gegenteil.
+mc: Warum schieben viele Studierende das Lernen auf? | Die Aufgabe wirkt zu groß.* | Sie haben zu wenig Zeit. | Sie finden den Stoff langweilig.
+mc: Was empfiehlt der Text für die Pausen? | nach 45 Minuten zehn Minuten Pause* | alle zehn Minuten eine Pause | erst nach drei Stunden eine Pause
+rf: Laut Text reicht es, den Stoff einmal gründlich zu lesen. | f => 한 번만 읽은 것은 빨리 잊어버린다고 해요.
+mc: Warum ist eine Lerngruppe sinnvoll? | Wer etwas erklären kann, hat es verstanden.* | In der Gruppe lernt man schneller auswendig. | In der Gruppe braucht man keine Pausen.
+rf: Der Text rät, in der Nacht vor der Prüfung möglichst lange zu lernen. | f => 밤새 공부하면 대개 반대의 결과가 난다고 해요.
+
+-- ex Grammatik | sobald, solange, bevor, nachdem: 알맞은 말을 고르세요.
+gap: [Sobald|Solange|Während] ich die Ausarbeitung abgegeben habe, fange ich an zu lernen. | 보고서를 내는 대로 공부를 시작해요.
+gap: [Solange|Sobald|Bevor] ich noch Fragen habe, lerne ich weiter. | 궁금한 것이 남아 있는 동안은 계속 공부해요.
+gap: [Bevor|Nachdem|Sobald] wir uns treffen, liest jeder die Folien. | 만나기 전에 각자 슬라이드를 읽어요.
+gap: [Nachdem|Bevor|Solange] wir die Altklausur gelöst hatten, haben wir die Fehler besprochen. | 지난 시험 문제를 푼 뒤에 틀린 것을 이야기했어요.
+gap: [Sobald|Solange|Seitdem] die Klausur vorbei ist, gehen wir essen. | Klausur가 끝나는 대로 밥 먹으러 가요.
+gap: [Nach|Nachdem|Bevor] Abgabe der Klausur verlassen Sie bitte leise den Raum. | Klausur를 낸 뒤에는 조용히 강의실에서 나가 주세요. => 명사 앞에는 전치사 nach를 써요.
+
+-- ex Grammatik | nachdem, bevor와 시제: 알맞은 모양을 고르세요.
+gap: Nachdem ich die Folien gelesen [habe|hatte|werde], schreibe ich Karteikarten. | 슬라이드를 읽은 뒤에 암기 카드를 써요.
+gap: Nachdem ich die Folien gelesen [hatte|habe|bin], schrieb ich Karteikarten. | 슬라이드를 읽은 뒤에 암기 카드를 썼어요.
+gap: Nachdem Jiu die Aufgaben bekommen [hatte|hat|war], konnte sie sich an nichts erinnern. | Jiu는 문제를 받고 나서 아무것도 기억이 안 났어요.
+gap: Nachdem wir uns angemeldet [haben|hatten|sind], bekommen wir eine Bestätigung. | 신청한 뒤에 확인 메일을 받아요.
+gap: Nachdem Junho ins Bett gegangen [war|hatte|ist], räumte Jiu die Küche auf. | Junho가 자러 간 뒤에 Jiu는 부엌을 치웠어요.
+gap: Bevor ich ins Bett [gehe|gegangen war|ging], packe ich meine Tasche. | 자러 가기 전에 가방을 싸요.
+
+-- ex Grammatik | Infinitiv mit zu: 알맞은 모양을 고르세요.
+gap: Es ist wichtig, früh [anzufangen|zu anfangen|anfangen zu]. | 일찍 시작하는 것이 중요해요.
+gap: Vergiss nicht, deinen Ausweis [mitzubringen|zu mitbringen|mitbringen]. | 학생증 가져오는 걸 잊지 마요.
+gap: Ich habe keine Lust, alles auswendig [zu lernen|lernen|gelernt]. | 다 외울 마음이 없어요.
+gap: Ich nehme mir vor, jeden Tag ein Kapitel [zu wiederholen|wiederzuholen|wiederholen]. | 날마다 한 장씩 복습하기로 마음먹어요. => '복습하다'라는 뜻의 wiederholen은 분리되지 않아요.
+gap: Es ist schön, endlich wieder ausschlafen [zu können|können zu|zu kann]. | 드디어 다시 푹 잘 수 있어서 좋아요.
+gap: Ich muss heute noch viel [lernen|zu lernen|gelernt]. | 오늘 아직 공부할 것이 많아요. => 조동사 뒤에는 zu를 쓰지 않아요.
+
+-- ex Grammatik | 첫 문장을 Infinitiv 문장으로 바꿨어요. 빈칸에 알맞은 말을 쓰세요.
+gap: Ich hoffe, dass ich die Klausur bestehe. Ich hoffe, die Klausur [=zu bestehen]. | Klausur에 합격하기를 바라요.
+gap: Er hat Angst, dass er alles vergisst. Er hat Angst, alles [=zu vergessen]. | 그는 다 잊어버릴까 봐 겁내요.
+gap: Clara schlägt vor, dass wir eine Lerngruppe gründen. Clara schlägt vor, eine Lerngruppe [=zu gründen]. | Clara는 스터디 모임을 만들자고 해요.
+gap: Malte rät uns, dass wir früh anfangen. Malte rät uns, früh [=anzufangen]. | Malte는 우리에게 일찍 시작하라고 조언해요.
+gap: Du musst dir keine Sorgen machen. Du brauchst dir keine Sorgen [=zu machen]. | 걱정할 필요 없어요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: sobald / ich / fertig bin, / rufe / ich / dich / an. | 끝나는 대로 전화할게요.
+ord: solange / du / müde bist, / kannst / du / nicht / lernen. | 피곤한 동안은 공부할 수 없어요.
+ord: bevor / wir / uns treffen, / liest / jeder / die Folien. | 만나기 전에 각자 슬라이드를 읽어요.
+ord: es / ist / wichtig, / die Fragen / genau / zu lesen. | 질문을 꼼꼼히 읽는 것이 중요해요.
+ord: du / brauchst / dir / keine Sorgen / zu machen. | 걱정할 필요 없어요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: bestehen = eine Prüfung mit Erfolg ablegen ; durchfallen = eine Prüfung nicht bestehen ; das Attest = Bescheinigung vom Arzt ; die Altklausur = Klausur aus einem früheren Semester
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Ich muss die Klausur unbedingt [=bestehen]. | Klausur에 꼭 합격해야 해요.
+gap: Wir fragen uns gegenseitig [=ab]. | 우리는 서로 물어봐요.
+gap: Wer krank ist, braucht ein [=Attest]. | 아프면 진단서가 필요해요.
+gap: Ich drücke dir die [=Daumen]. | 잘되기를 빌게요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Clara: Hast du schon angefangen zu lernen? | 공부는 벌써 시작했어요?
+dik: Mann: Vergesst nicht, euren Studienausweis mitzubringen. | 학생증 가져오는 걸 잊지 마세요.
+dik: Jiu: Sobald die Klausur vorbei ist, gehen wir essen. | Klausur가 끝나는 대로 밥 먹으러 가요.
+
+== aufgabe
+-- redemittel
+계획 말하기: Ich habe vor, am Montag anzufangen. | 월요일에 시작할 생각이에요. ; Ich nehme mir vor, jeden Tag zwei Stunden zu lernen. | 날마다 두 시간씩 공부하기로 마음먹었어요. ; In der ersten Woche wiederhole ich die Kapitel eins bis vier. | 첫 주에는 1장부터 4장까지 복습해요. ; Am letzten Tag lerne ich nichts Neues mehr. | 마지막 날에는 새로운 것을 더 공부하지 않아요.
+차례 말하기: Bevor ich Karteikarten schreibe, lese ich die Folien. | 암기 카드를 쓰기 전에 슬라이드를 읽어요. ; Nachdem ich ein Kapitel wiederholt habe, mache ich eine Pause. | 한 장을 복습한 뒤에 쉬어요. ; Sobald ich mit dem Stoff fertig bin, löse ich eine Altklausur. | 분량을 끝내는 대로 지난 시험 문제를 풀어요. ; Solange ich lerne, bleibt mein Handy in der Tasche. | 공부하는 동안에는 휴대폰을 가방에 넣어 둬요.
+제안하기: Ich schlage vor, uns dreimal pro Woche zu treffen. | 일주일에 세 번 만나자고 제안해요. ; Wie wäre es, wenn jeder ein Thema vorbereitet? | 각자 주제를 하나씩 준비하면 어때요? ; Es wäre sinnvoll, mit einer Altklausur zu üben. | 지난 시험 문제로 연습하면 좋겠어요. ; Wir könnten uns gegenseitig abfragen. | 서로 물어볼 수 있을 거예요.
+시험에 대해 묻기: Wie ist die Klausur aufgebaut? | Klausur는 어떻게 짜여 있어요? ; Welche Hilfsmittel sind erlaubt? | 어떤 도구를 쓸 수 있어요? ; Bis wann muss man sich anmelden? | 언제까지 신청해야 해요? ; Ab wie vielen Punkten hat man bestanden? | 몇 점부터 합격이에요?
+격려하기: Du schaffst das! | 해낼 수 있어요! ; Du brauchst dir keine Sorgen zu machen. | 걱정할 필요 없어요. ; Ich drücke dir die Daumen. | 잘되기를 빌게요. ; Viel Erfolg bei der Klausur! | Klausur 잘 봐요!
+
+-- rolle A | Clara, Junho
+
+-- ich So lerne ich | 내 공부 습관으로 칸을 채우세요. 완성된 문장을 소리 내어 읽어 보세요.
+feld: wann | 언제 가장 잘 공부하나요? | morgens vor dem Frühstück
+feld: wo | 어디서 공부하나요? | in der Bibliothek
+feld: stoer | 무엇이 방해가 되나요? (단수로) | mein Handy
+satz: Am besten lerne ich {wann}.
+satz: Ich lerne am liebsten {wo}.
+satz: Am meisten lenkt mich {stoer} ab.
+
+-- info 학습 계획을 세워 스터디 모임에서 설명해요
+p: 나는 2주 뒤에 「Einführung in die Betriebswirtschaftslehre」 Klausur를 봐요. 90분이고, 공부할 분량은 여덟 장(Kapitel)이에요. 같은 수업을 듣는 두 친구와 스터디 모임을 만들었어요. 첫 모임에서 내가 세운 학습 계획을 설명하고 함께 정해요.
+p: 계획에는 다섯 가지가 들어가요. 날마다 얼마나 공부하는지, 어떤 차례로 하는지, 어떤 방법을 쓰는지(암기 카드, 서로 물어보기, 지난 시험 문제), 모임은 언제 하는지, 시험 전날에는 무엇을 하는지예요. bevor, nachdem, sobald, solange로 차례를 또렷하게 말해요.
+
+-- projekt Mein Lernplan | 칸을 채우면 학습 계획표와 설명할 문장이 완성돼요. | Lernplan
+p: 과목과 날짜는 그대로 써도 되고 내 것으로 바꿔도 돼요.
+feld: fach | 과목 | Einführung in die Betriebswirtschaftslehre
+feld: termin | 시험 날짜 | 12. Februar
+feld: zeit | 날마다 공부하는 시간 | zwei Stunden
+feld: woche1 | 첫 주에 할 것 | die Kapitel eins bis vier
+feld: woche2 | 둘째 주에 할 것 | die Kapitel fünf bis acht
+feld: methode | 방법 | Karteikarten und eine Altklausur
+feld: treffen | 모임 하는 날 | montags, mittwochs und freitags
+karte: Fach = {fach}
+karte: Klausur = {termin}
+karte: Pro Tag = {zeit}
+karte: Woche 1 = {woche1}
+karte: Woche 2 = {woche2}
+karte: Methode = {methode}
+karte: Lerngruppe = {treffen}
+satz: Die Klausur findet am {termin} statt. Ich habe vor, jeden Tag {zeit} zu lernen.
+satz: In der ersten Woche wiederhole ich {woche1}, in der zweiten Woche {woche2}.
+satz: Meine Methoden: {methode}.
+satz: Ich schlage vor, dass wir uns {treffen} treffen.
+check: 시험 날짜와 하루 공부 시간을 적었어요 ; 분량을 두 주로 나눴어요 ; 방법을 적었어요 ; 모임 하는 날을 적었어요
+
+-- sprich In der Lerngruppe | 스터디 모임에서 친구가 내 계획에 대해 물어요. 계획표를 보면서 답하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요.
+f: Clara: Wann schreibst du die Klausur, und wie viel willst du pro Tag lernen? | Klausur는 언제 보고, 하루에 얼마나 공부할 거예요? => Die Klausur findet am 12. Februar statt. Ich habe vor, jeden Tag zwei Stunden zu lernen.
+f: Clara: Womit fängst du an? | 무엇부터 시작해요? => In der ersten Woche wiederhole ich die Kapitel eins bis vier. Bevor ich Karteikarten schreibe, lese ich die Folien noch einmal.
+f: Clara: Und wie lernst du die Begriffe? | 그럼 용어는 어떻게 공부해요? => Mit Karteikarten. Nachdem ich ein Kapitel wiederholt habe, schreibe ich die wichtigsten Begriffe auf Karten.
+f: Clara: Was machst du, sobald du mit dem Stoff fertig bist? | 분량을 끝내면 무엇을 해요? => Sobald ich fertig bin, löse ich eine Altklausur, und zwar in neunzig Minuten und ohne Hilfsmittel.
+f: Clara: Wie oft sollen wir uns treffen? | 얼마나 자주 만나면 좋겠어요? => Ich schlage vor, uns montags, mittwochs und freitags zu treffen. Dann können wir uns gegenseitig abfragen.
+f: Clara: Und was machst du am Abend vor der Klausur? | 그럼 Klausur 전날 저녁에는 무엇을 해요? => Da lerne ich nichts Neues mehr. Ich packe meine Tasche und gehe früh ins Bett.
+
+-- schreiben Nachricht an die Lerngruppe | 스터디 모임의 단체 대화방에 내 학습 계획을 알리는 글을 써 보세요. 여덟 문장쯤 써요.
+punkt: 시험까지 남은 시간 ; 하루 공부 시간 ; 공부할 차례 ; 방법 ; 모임 제안 ; 시험 전날
+start: Hallo zusammen, …
+muster: Hallo zusammen, in zwei Wochen schreiben wir die Klausur, deshalb habe ich einen Lernplan gemacht. Ich habe vor, jeden Tag zwei Stunden zu lernen. In der ersten Woche wiederhole ich die Kapitel eins bis vier, in der zweiten Woche die Kapitel fünf bis acht. Bevor ich Karteikarten schreibe, lese ich die Folien noch einmal. Nachdem ich ein Kapitel wiederholt habe, mache ich eine kurze Pause. Sobald ich mit dem Stoff fertig bin, löse ich eine Altklausur. Ich schlage vor, uns montags, mittwochs und freitags in der Bibliothek zu treffen und uns gegenseitig abzufragen. Am Abend vor der Klausur lerne ich nichts Neues mehr, sondern gehe früh ins Bett. Was haltet ihr davon? Viele Grüße, Minji
+check: 시험까지 남은 시간을 썼나요? ; bevor, nachdem, sobald 가운데 두 개 넘게 썼나요? ; Infinitiv mit zu를 두 번 넘게 썼나요? ; 모임을 제안했나요? ; 친구들의 생각을 물으며 끝냈나요?
+
+-- kann
+Ich kann einen Lernplan aufstellen und erklären. | 학습 계획을 세우고 설명할 수 있어요.
+Ich kann sagen, in welcher Reihenfolge ich etwas mache. | 무엇을 어떤 차례로 하는지 말할 수 있어요.
+Ich kann Informationen zu einer Prüfung verstehen und erfragen. | 시험에 관한 정보를 이해하고 물을 수 있어요.
+Ich kann in einer Lerngruppe Vorschläge machen. | 스터디 모임에서 제안할 수 있어요.
+
+-- tipp 시험공부는 나눠서, 되풀이해서
+p: 한 번에 몰아서 하는 공부보다 나눠서 여러 번 하는 공부가 오래 남아요. 그래서 계획을 세울 때는 무엇을 언제 처음 공부하는지만이 아니라 언제 다시 보는지도 적어요. 하루 뒤, 일주일 뒤, 시험 직전에 다시 보는 날을 달력에 표시해 두세요.
+p: 독일어로 시험을 볼 때는 문제에 쓰인 동사가 중요해요. nennen은 이름만 대면 되고, erklären은 뜻을 풀어야 하고, vergleichen은 두 가지를 견줘야 하고, begründen은 까닭을 대야 해요. 문제의 동사에 밑줄을 긋고 그 동사가 시키는 일을 하세요. 이런 동사를 Operatoren이라고 불러요.

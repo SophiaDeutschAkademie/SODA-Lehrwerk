@@ -34,6 +34,12 @@ CAST = {
     'Becker':   dict(name='Frau Becker', voice='paJLeKT4SGdqKEMFGc6U', vname='Melissa', pre='be', av='becker'),
     'Markus':   dict(name='Markus', voice='xlbJQnFFGB01bv7HK5CZ', vname='Jonas', pre='mk', av='markus'),
     'Hoffmann': dict(name='Frau Hoffmann', voice='VwrOyjuYiIhDmERAlgrS', vname='Bettina', pre='ho', av='hoffmann'),
+    # 대학생 교재(SODA Studium)의 인물. 음성은 저장소의 다른 교재에서 쓰던 것을 임시로 적었다: 첫 음성을 만들기 전에 목록(creative_list_voices)을 보고 확정한다
+    'Junho':    dict(name='Junho', voice='KJGvwDt0zADAAvDmMQEN', vname='Leon', pre='ju', av='junho'),
+    'Clara':    dict(name='Clara', voice='AnvlJBAqSLDzEevYr9Ap', vname='Ava', pre='cl', av='clara'),
+    'Felix':    dict(name='Felix', voice='bNFIvb6Gmmlk9QMIWo7U', vname='Andrew', pre='fe', av='felix'),
+    'Hartmann': dict(name='Frau Hartmann', voice='VwrOyjuYiIhDmERAlgrS', vname='Bettina', pre='ha', av='hartmann'),
+    'Winkler':  dict(name='Prof. Winkler', voice='xlbJQnFFGB01bv7HK5CZ', vname='Jonas', pre='wi', av='winkler'),
     'Frau':     dict(name='Frau', voice='NE7AIW5DoJ7lUosXV2KR', vname='Ela', pre='fr', av=''),
     'Mann':     dict(name='Mann', voice='aTTiK3YzK3dXETpuDE2h', vname='Ben', pre='ma', av=''),
     'N':        dict(name='', voice='tR9bEXIX9ixlxSis0fqv', vname='Toni', pre='n', av=''),
@@ -43,7 +49,8 @@ WAHL = ('<div class="wahl" id="wahl" role="group" aria-labelledby="wahl-t"><p cl
         '<p class="wahl-p">역할 대화와 말하기, 쓰기 과제는 대학 생활과 직장 생활 두 가지예요. 하나를 고르면 다음 과에서도 그쪽 과제가 나와요. 언제든 바꿀 수 있어요.</p>'
         '<div class="wahl-k"><button type="button" class="chip" data-spur="S" aria-pressed="false">대학 과제</button>'
         '<button type="button" class="chip" data-spur="B" aria-pressed="false">직장 과제</button></div></div>')
-CASTSHEETS = (('cast_1', ['jiu', 'dohyun', 'sora', 'lena']), ('cast_2', ['becker', 'markus', 'hoffmann']))
+CASTSHEETS = (('cast_1', ['jiu', 'dohyun', 'sora', 'lena']), ('cast_2', ['becker', 'markus', 'hoffmann']),
+              ('cast_3', ['junho', 'clara', 'felix', 'hartmann', 'winkler']))
 STYLE = ('Modern minimalist editorial illustration, calm and refined, simplified geometric forms, flat matte colors with a very fine subtle grain, '
          'restrained palette of deep navy, slate gray, warm sand and ivory with one muted ochre accent, natural muted skin tones, minimal facial features, '
          'soft subtle shadows. Plain white background, wordless.')
@@ -57,6 +64,11 @@ WHO = {
     'BECKER': 'a woman in her fifties with chin-length gray hair and round glasses, wearing a navy cardigan, a muted ochre scarf and slate gray trousers',
     'MARKUS': 'a man in his mid-thirties with short dark blond hair, a short beard and fair skin, wearing a slate gray shirt and navy trousers',
     'HOFFMANN': 'a woman in her mid-forties with dark brown skin and short curly black hair, wearing a navy blazer over an ivory blouse and sand colored trousers',
+    'JUNHO': 'a Korean man in his mid-twenties with short black hair with a side part and light skin, wearing a slate gray hooded jacket over an ivory t-shirt and navy trousers',
+    'CLARA': 'a woman in her early twenties with dark blond hair in a high ponytail and fair skin, wearing a navy and ivory striped top and sand colored trousers',
+    'FELIX': 'a man in his late twenties with curly reddish brown hair, a short beard and fair skin, wearing a sand colored knit sweater and slate gray trousers',
+    'HARTMANN': 'a woman in her late forties with shoulder-length dark brown hair, fair skin and thin-framed glasses, wearing a slate gray blazer over a navy top and navy trousers',
+    'WINKLER': 'a man in his late fifties with gray hair, a short gray beard and fair skin, wearing a navy jacket over an ivory shirt and sand colored trousers',
 }
 STEPS = [('einstieg', 'Ziel', '목표'), ('hoeren', 'Hören', '듣기'), ('wortschatz', 'Wortschatz', '낱말'),
          ('grammatik', 'Grammatik', '문법'), ('training', 'Lesen und Training', '읽기와 연습'), ('sprechen', 'Aufgabe', '과제')]
@@ -460,7 +472,7 @@ _PAGES = []
 
 
 def status():
-    """erwachsene/tools/status.json: {"public": 공개 여부(true/false 또는 공개한 교재 폴더 목록), "ohne_audio": [음성을 아직 만들지 않은 단계]}"""
+    """erwachsene/tools/status.json: {"public": 공개 여부(true/false 또는 공개한 교재 폴더 목록), "ohne_audio": [음성을 아직 만들지 않은 단계], "ohne_bild": [그림을 아직 그리지 않은 단계]}"""
     try:
         return json.load(open(os.path.join(T, 'status.json'), encoding='utf-8'))
     except (OSError, ValueError):
@@ -478,6 +490,11 @@ def is_public(bid=None):
 def ohne_audio(lv_id):
     """음성을 나중에 만들기로 한 단계인가. 그런 단계는 음성이 없어도 화면을 열고, 음성 단추는 꺼 둔다."""
     return lv_id in (status().get('ohne_audio') or [])
+
+
+def ohne_bild(lv_id):
+    """그림을 나중에 그리기로 한 단계인가(status.json 의 ohne_bild). 그런 단계의 과는 장면 그림과 낱말 그림이 없어도 화면을 연다."""
+    return lv_id in (status().get('ohne_bild') or [])
 
 
 def lvdir(code):
@@ -1148,6 +1165,82 @@ ICON = {
 }
 
 
+def _zahl(x):
+    """'36,8' '402.000' '45 %' -> 수"""
+    return float(re.sub(r'[^0-9,\-]', '', x).replace(',', '.'))
+
+
+def _achse(lo, hi, null=False):
+    """(아래 끝, 위 끝, 눈금 간격): 눈금이 넷에서 여섯 개쯤 되게"""
+    if null:
+        lo = min(lo, 0.0)
+    span = (hi - lo) or 1.0
+    step = next((st for st in (0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000) if span / st <= 5), 100000)
+    a = step * int(lo // step); b = step * int(-(-hi // step))
+    if b <= hi and not null:
+        b += step
+    return a, b, step
+
+
+def _fz(v):
+    """눈금에 적을 수: 독일식 쉼표와 천 자리 점"""
+    if abs(v - round(v)) < 1e-9:
+        return '{:,}'.format(int(round(v))).replace(',', '.')
+    return ('%.1f' % v).replace('.', ',')
+
+
+def diagramm(art, titel, rows):
+    """도표 블록: text balken(가로 막대) · text saeulen(세로 막대) · text kurve(꺾은선).
+    줄: 'Reihen: A | B'(자료 계열 이름, 없어도 됨) · '이름 | 값 | 값'(자료) · 그 밖의 줄은 도표 아래 설명."""
+    namen = []; daten = []; cap = []
+    for r in rows:
+        if r.startswith('Reihen: '):
+            namen = [x.strip() for x in r[8:].split(' | ')]
+        elif ' | ' in r:
+            c = [x.strip() for x in r.split(' | ')]; daten.append((c[0], c[1:]))
+        else:
+            cap.append(r)
+    assert daten and all(len(v) == len(daten[0][1]) for _, v in daten), '도표: 자료 줄의 칸 수가 같아야 합니다'
+    n = len(daten[0][1]); assert n in (1, 2) and len(namen) in (0, n), '도표: 자료 계열은 하나나 둘'
+    werte = [[_zahl(x) for x in v] for _, v in daten]; mx = max(max(w) for w in werte) or 1.0; mn = min(min(w) for w in werte)
+    t = ('<p class="lese-t" lang="de">%s</p>' % E(titel)) if titel else ''
+    leg = ('<p class="dg-leg">%s</p>' % ''.join('<span><i class="s%d"></i>%s</span>' % (k + 1, E(nm)) for k, nm in enumerate(namen))) if namen else ''
+    fuss = ''.join('<p class="dg-cap">%s</p>' % hl(c) for c in cap)
+    sag = '; '.join('%s: %s' % (lab, ' / '.join((namen[k] + ' ' if namen else '') + v for k, v in enumerate(vs))) for lab, vs in daten)       # 화면 낭독기가 읽을 글
+    if art == 'balken':
+        body = ''
+        for (lab, vs), ws in zip(daten, werte):
+            body += '<div><dt>%s</dt><dd>%s</dd></div>' % (hl(lab), ''.join('<span class="dg-z"><i class="s%d" style="--w:%.3f"></i><b>%s</b></span>' % (k + 1, w / mx, E(v)) for k, (v, w) in enumerate(zip(vs, ws))))
+        inner = '<dl class="dg-b">%s</dl>' % body
+    elif art == 'saeulen':
+        body = ''
+        for (lab, vs), ws in zip(daten, werte):
+            body += '<div class="dg-g"><div class="dg-sb">%s</div><p>%s</p></div>' % (
+                ''.join('<span class="s%d" style="--h:%.3f"><b>%s</b></span>' % (k + 1, w / mx, E(v)) for k, (v, w) in enumerate(zip(vs, ws))), hl(lab))
+        inner = '<div class="dg-s%s" role="img" aria-label="%s">%s</div>' % (' zwei' if n == 2 else '', E(sag), body)
+    else:                                                    # kurve
+        W, H, x0, x1, y0, y1 = 320, 180, 36, 298, 14, 158
+        lo, hi, step = _achse(mn, mx)
+        fx = lambda i: x0 + (x1 - x0) * (i / max(1, len(daten) - 1)); fy = lambda v: y1 - (y1 - y0) * ((v - lo) / (hi - lo))
+        g = ''; v = lo
+        while v <= hi + 1e-9:
+            g += '<line class="gl" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="ax" x="%d" y="%.1f" text-anchor="end">%s</text>' % (x0, x1, fy(v), fy(v), x0 - 5, fy(v) + 3.5, _fz(v)); v += step
+        for i, (lab, _) in enumerate(daten):
+            g += '<text class="ax" x="%.1f" y="%d" text-anchor="middle">%s</text>' % (fx(i), y1 + 15, E(lab))
+        for k in range(n):
+            g += '<polyline class="s%d" points="%s"/>' % (k + 1, ' '.join('%.1f,%.1f' % (fx(i), fy(ws[k])) for i, ws in enumerate(werte)))
+        for i, ((lab, vs), ws) in enumerate(zip(daten, werte)):
+            for k in range(n):
+                oben = n == 1 or ws[k] >= ws[1 - k]          # 두 선이면 위쪽 선의 값은 점 위에, 아래쪽 선의 값은 점 아래에 적는다
+                if n == 1 and i == 0 and len(werte) > 1 and werte[1][0] > ws[0]:
+                    oben = False                             # 선이 하나이고 첫 점에서 올라가면 값이 선에 가리지 않게 점 아래에 적는다
+                anchor = 'start' if i == 0 else ('end' if i == len(daten) - 1 else 'middle')
+                g += '<circle class="s%d" cx="%.1f" cy="%.1f" r="3"/><text class="wt" x="%.1f" y="%.1f" text-anchor="%s">%s</text>' % (
+                    k + 1, fx(i), fy(ws[k]), fx(i) + (-2 if i == 0 else (2 if i == len(daten) - 1 else 0)), fy(ws[k]) + (-7 if oben else 14), anchor, E(vs[k]))
+        inner = '<svg class="dg-svg" viewBox="0 0 %d %d" role="img" aria-label="%s">%s</svg>' % (W, H, E(sag), g)
+    return '<div class="lese dg %s" lang="de">%s%s%s%s</div>' % (art, t, leg, inner, fuss)
+
+
 class Page:
     """한 과의 화면을 만든다."""
 
@@ -1158,6 +1251,7 @@ class Page:
         self.wahl_da = False                       # 과제 고르기 단추를 이미 놓았는가
         self.miss = []; self.exn = 0; self.data = {'id': self.pid, 'w': [], 'dlg': {}}
         self.na = ohne_audio(p['lv']['id']); self.nan = 0     # 음성을 나중에 만드는 단계, 빠진 음성 수
+        self.nb = ohne_bild(p['lv']['id'])                    # 그림을 나중에 그리는 단계
         self.prev = None                                   # 같은 단계의 앞 과
         self.img = '../../../erwachsene/img/%s/' % self.pid
 
@@ -1271,6 +1365,8 @@ class Page:
         if art == 'karte':
             rows = ''.join('<p%s>%s</p>' % (' class="k1"' if i == 0 else '', hl(r)) for i, r in enumerate(it['rows']))
             return '<div class="lese karte-v" lang="de">%s<div class="kv">%s</div></div>' % (t, rows)
+        if art in ('balken', 'saeulen', 'kurve'):
+            return diagramm(art, it['titel'], it['rows'])
         return '<div class="lese %s" lang="de">%s%s</div>' % (E(art), t, ''.join('<p>%s</p>' % hl(r) for r in it['rows']))
 
     def ex(self, rubrik, inst, parts, ctx, cls='ex'):
@@ -1307,7 +1403,7 @@ class Page:
         if os.path.exists(sz):
             dim = json.load(open(os.path.join(J, 'img', self.pid, 'szene.json')))
             h += '<figure class="szene"><img src="%sszene.webp" alt="%s" width="%d" height="%d"></figure>' % (self.img, E(b.get('alt', '')), dim['w'], dim['h'])
-        else:
+        elif not self.nb:
             self.miss.append('img szene')
         h += '<p class="lead">%s</p>' % ko(b['lead'])
         ziele = ''.join('<li>%s</li>' % ko(z.strip()) for z in p['ziel'].split(','))
@@ -1402,7 +1498,7 @@ class Page:
                         f = pics[w['lemma']]
                         if os.path.exists(os.path.join(J, 'img', self.pid, f + '.webp')):
                             pic = '<span class="w-bild"><img src="%s%s.webp" alt="" width="128" height="128" loading="lazy"></span>' % (self.img, f)
-                        else:
+                        elif not self.nb:
                             self.miss.append('img ' + f)
                     rows += ('<li class="w%s">%s<div class="w-in"><p class="w-kopf">%s<span class="w-t"><b lang="de">%s%s%s</b> <span class="w-ko">%s</span></span></p>'
                              '<p class="w-bsp">%s<span lang="de">%s</span><span class="ko">%s</span></p></div></li>'
