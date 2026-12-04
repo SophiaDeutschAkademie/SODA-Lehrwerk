@@ -3623,7 +3623,7 @@ function App() {
   }, []);
 
   const carryRef = useRef(CARRY);
-  const snapshot = () => ({ day, tab, mode, dir, revealed, answers, results, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds, mcGen: MC_GEN, carry: carryRef.current.map(carrySlim), layout: window.LAYOUT_VERSION });
+  const snapshot = () => ({ day, tab, mode, dir, revealed, answers, results, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds, mcGen: MC_GEN, carry: carryRef.current.map(carrySlim), layout: window.LAYOUT_VERSION, span: window.__SPAN });
   const stateRef = useRef(null);
   stateRef.current = snapshot();
   const timer = useRef(null);
@@ -4262,6 +4262,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     return pre.then(function () {
       if (hit) refreshMeta();
       var changed = 0, remote = 0, quota = false;
+      /* 목표가 바뀌어 오는 경우: 이 기기의 예전 배치 기록에 배치를 적어 둔다(VokaSpan.stamp) */
+      if (window.VokaSpan) for (i = 0; i < rows.length; i++) {
+        var pk = rows[i][0], pm = /^(.*)plan$/.exec(pk);
+        if (pm && own(pk) && lget(pk) !== null && hash(lget(pk)) !== hash(rows[i][1] === undefined ? null : rows[i][1])) window.VokaSpan.stamp(pm[1], lget(pk));
+      }
       for (i = 0; i < rows.length; i++) {
         var x = rows[i], k = x[0], rv = x[1] === undefined ? null : x[1], rt = +x[2] || 0;
         if (!own(k)) continue;
@@ -4293,7 +4298,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (lv === null || rv === null) return rt >= lt ? rv : lv;
     var m = null;
     if (/-log$/.test(k)) m = mergeLog(lv, rv);
-    else if (/-w\d+-state$/.test(k)) m = mergeState(lv, lt, rv, rt);
+    else if (/-w\d+-state$/.test(k)) m = mergeState(lv, lt, rv, rt, k);
     else if (/-art$/.test(k)) m = mergeArt(lv, lt, rv, rt);
     if (m !== null) return m;
     return rt >= lt ? rv : lv;
@@ -4314,10 +4319,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var s = JSON.stringify(out);
     return s === b ? b : s;
   }
-  function mergeState(a, at, b, bt) {
+  function mergeState(a, at, b, bt, key) {
     var x, y;
     try { x = JSON.parse(a); y = JSON.parse(b); } catch (e) { return null; }
     if (!x || !y || typeof x !== 'object' || typeof y !== 'object' || Array.isArray(x) || Array.isArray(y)) return null;
+    /* 두 기록의 배치(span)가 다르면 칸 번호가 다른 단어를 가리키므로 그대로 합치지 않는다.
+       이 기기의 지금 목표에 맞는 쪽(없으면 나중 쪽)의 배치로 다른 쪽을 바꿔 적은 뒤 합친다 */
+    var VS = window.VokaSpan, sx = VS && VS.of(x), sy = VS && VS.of(y);
+    if (sx && sy && !VS.same(sx, sy)) {
+      var pw = VS.planWeek(key), to = VS.same(pw, sx) ? sx : VS.same(pw, sy) ? sy : (bt >= at ? sy : sx);
+      if (to === sx) y = VS.convert(y, sy, sx); else x = VS.convert(x, sx, sy);
+    }
     var nw = bt >= at ? y : x, od = nw === y ? x : y, out = {}, k, f, g;
     for (k in nw) out[k] = nw[k];
     ['results', 'answers', 'revealed', 'accepted', 'wrongMap', 'reviewCleared'].forEach(function (f) {
@@ -5814,6 +5826,78 @@ var VSPACE = (function () {
   }
   return { compact: compact, dayStats: dayStats, usage: usage, run: run, dnum: dnum, better: better, LIMIT: 1800000 };
 })();
+/* ---------- 주차 기록의 배치(span) ----------
+   주차 기록(wN-state)의 칸 번호는 그 주차의 배치에 묶여 있다. mastery·wrongMap·reviewCleared 는 「주차 시작 자리부터 몇 번째」(g),
+   테스트 결과 results 는 「Day 번호 + 그 Day 안 순서」(하루 단어 수 = spread(주차 자리 수)). 목표(하루 단어 수)를 바꾸면 배치가 바뀐다.
+   그래서 기록에 그 기록을 만든 배치 span = [시작 자리, 자리 수] 를 함께 적는다(2026.12.03).
+   · 주차를 열 때 기록의 span 이 지금 목표의 주차와 다르면(다른 기기·창에 남아 있던 예전 배치 기록) 지금 배치로 바꿔 적는다.
+   · 서버 동기화에서 두 기록의 span 이 다르면 칸끼리 합치지 않고, 지금 목표에 맞는 쪽 배치로 다른 쪽을 바꾼 뒤 합친다.
+   바꿔 적을 때 옮기는 것은 목표 수정(applyTarget)과 같다: 학습됨·오답·복습 완료·한→독 주관식 통과. 객관식·독→한 답과 Day 안 복습 결과는 옮기지 않는다.
+   span 이 없는 예전 기록은 지금 배치의 기록으로 본다(예전과 같은 동작). */
+var VokaSpan = (function () {
+  function spread(size) { var b = Math.floor(size / 7), r = size % 7, a = []; for (var i = 0; i < 7; i++) a.push(b + (i < r ? 1 : 0)); return a; }
+  function off(sizes, d) { var o = 0; for (var i = 0; i < d; i++) o += sizes[i]; return o; }
+  function dayPos(sizes, g) { var d = 0, o = 0; while (d < sizes.length - 1 && o + sizes[d] <= g) { o += sizes[d]; d++; } return [d, g - o]; }
+  function of(st) {
+    var s = st && st.span;
+    return Array.isArray(s) && s.length === 2 && isFinite(s[0]) && isFinite(s[1]) && +s[1] > 0 ? { start: +s[0], size: +s[1] } : null;
+  }
+  function same(a, b) { return !!a && !!b && a.start === b.start && a.size === b.size; }
+  function mark(st, w) { st.span = [w.start, w.size]; return st; }
+  /* 주차 기록 st(배치 from)를 배치 to 의 기록으로 바꾼 새 객체. 겹치지 않는 자리의 기록은 이 주차에서 빠진다(그 자리는 다른 주차 몫) */
+  function convert(st, from, to) {
+    var out = {}, k;
+    for (k in st) out[k] = st[k];
+    var fs = spread(from.size), ts = spread(to.size), carry = Array.isArray(st.carry) ? st.carry : [];
+    var map = function (g) {
+      g = +g;
+      if (!(g >= 0)) return -1;
+      if (g >= from.size) return g - from.size < carry.length ? to.size + (g - from.size) : -1;   // 이월 단어 자리: 이월 목록 순서 그대로
+      var n = from.start + g - to.start;
+      return n >= 0 && n < to.size ? n : -1;
+    };
+    ['mastery', 'wrongMap', 'reviewCleared'].forEach(function (f) {
+      var src = st[f] || {}, dst = {};
+      Object.keys(src).forEach(function (g) { var n = map(g); if (n >= 0) dst[n] = src[g]; });
+      out[f] = dst;
+    });
+    var res = {};
+    Object.keys(st.results || {}).forEach(function (key) {
+      if (st.results[key] !== true) return;
+      var m = key.match(/^fkd-(\d+)-(n|r)-(\d+)$/); if (!m) return;
+      var g = m[2] === 'n' ? off(fs, +m[1]) + (+m[3]) : +m[3];
+      if (g >= from.size) return;
+      var n = map(g); if (n < 0 || n >= to.size) return;
+      var dp = dayPos(ts, n); res['fkd-' + dp[0] + '-n-' + dp[1]] = true;
+    });
+    out.results = res;
+    out.answers = {}; out.revealed = {}; out.accepted = {}; out.mcSeeds = {};
+    out.day = 0;
+    return mark(out, to);
+  }
+  /* 서버 동기화 키(…wN-state)에 해당하는, 이 기기의 지금 목표의 주차 배치 */
+  function planWeek(key) {
+    var m = /^(.*)w(\d+)-state$/.exec(key || ''); if (!m) return null;
+    try {
+      var p = JSON.parse(localStorage.getItem(m[1] + 'plan') || 'null'), w = p && Array.isArray(p.weeks) ? p.weeks[+m[2] - 1] : null;
+      return w && isFinite(w.start) && isFinite(w.size) ? { start: +w.start, size: +w.size } : null;
+    } catch (e) { return null; }
+  }
+  /* 이 기기의 목표(plan)가 다른 기기의 목표로 바뀌기 직전: 배치가 적혀 있지 않은 예전 주차 기록에 지금(바뀌기 전) 배치를 적어 둔다.
+     그래야 새 목표로 주차를 열 때 예전 배치 기록인 줄 알고 바꿔 적는다 */
+  function stamp(prefix, planStr) {
+    var p; try { p = JSON.parse(planStr || 'null'); } catch (e) { return; }
+    if (!p || !Array.isArray(p.weeks)) return;
+    p.weeks.forEach(function (w, k) {
+      var key = prefix + 'w' + (k + 1) + '-state', st;
+      try { st = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return; }
+      if (!st || typeof st !== 'object' || Array.isArray(st) || of(st) || !isFinite(w.start) || !isFinite(w.size)) return;
+      try { localStorage.setItem(key, JSON.stringify(mark(st, w))); } catch (e) {}
+    });
+  }
+  return { spread: spread, of: of, same: same, mark: mark, convert: convert, planWeek: planWeek, stamp: stamp };
+})();
+window.VokaSpan = VokaSpan;
 /* ---------- 단어별 기록 모으기 · 복습 일정 ----------
    학습 기록은 주차마다 따로 저장된다(전체 학습 voka-…-wN-state, 시험용 학습 voka-ex-…-wN-state). 같은 단어가 두 학습에 모두 있고,
    이월 단어처럼 다른 주차에 사본이 생기기도 한다. scan() 은 한 레벨의 모든 주차 기록을 읽어 단어 번호마다 「가장 최근 기록」을 모은다.
@@ -5843,6 +5927,7 @@ var VSRS = (function () {
       var plan = get(v.prefix + 'plan'); if (!plan || !Array.isArray(plan.weeks)) return;
       plan.weeks.forEach(function (w, k) {
         var st = get(v.prefix + 'w' + (k + 1) + '-state'); if (!st || typeof st !== 'object') return;
+        w = VokaSpan.of(st) || w;                                           // 기록을 만든 배치로 읽는다(다른 기기의 예전 배치 기록)
         var sizes = spread(w.size), carry = Array.isArray(st.carry) ? st.carry : [];
         var at = function (g) {
           if (g < w.size) return word(v, w.start + g);
@@ -6258,7 +6343,7 @@ function makeLevel(L, shell) {
     for (var i = cur; i < oldW.length; i++) {
       var st = ls.get(sk(i + 1), null);
       if (!st || !Object.keys(st).length) continue;
-      var ow = oldW[i], sizes = spread(ow.size);
+      var ow = VokaSpan.of(st) || oldW[i], sizes = spread(ow.size);
       bases[i] = { name: st.name, mode: st.mode, dir: st.dir };
       var put = function (g, key, val) { var G = ow.start + g; (rec[G] = rec[G] || {})[key] = val; };
       Object.keys(st.mastery || {}).forEach(function (g) { g = parseInt(g); if (g < ow.size) put(g, 'm', st.mastery[g]); });
@@ -6276,7 +6361,7 @@ function makeLevel(L, shell) {
     for (var j = cur; j < Math.max(newW.length, oldW.length); j++) {
       if (j >= newW.length) { ls.del(sk(j + 1)); continue; }
       var nw = newW[j], nsz = spread(nw.size), has = false;
-      var ns = { day: 0, tab: 'study', mode: (bases[j] || anyBase || {}).mode || 'mc', dir: (bases[j] || anyBase || {}).dir || 'dk', revealed: {}, answers: {}, results: {}, mastery: {}, name: (bases[j] || anyBase || {}).name || '', wrongMap: {}, reviewCleared: {}, accepted: {}, carry: [], layout: 6 };
+      var ns = { day: 0, tab: 'study', mode: (bases[j] || anyBase || {}).mode || 'mc', dir: (bases[j] || anyBase || {}).dir || 'dk', revealed: {}, answers: {}, results: {}, mastery: {}, name: (bases[j] || anyBase || {}).name || '', wrongMap: {}, reviewCleared: {}, accepted: {}, carry: [], layout: 6, span: [nw.start, nw.size] };
       for (var g = 0; g < nw.size; g++) {
         var r = rec[nw.start + g];
         if (!r) continue;
@@ -6300,7 +6385,7 @@ function makeLevel(L, shell) {
     for (var k = 0; k < i; k++) {
       var st = ls.get(sk(k + 1), null);
       if (!st || !Object.keys(st).length) continue;
-      var w = plan.weeks[k], base = W.slice(w.start, w.start + w.size), words = base.concat(Array.isArray(st.carry) ? st.carry : []);
+      var w = VokaSpan.of(st) || plan.weeks[k], base = W.slice(w.start, w.start + w.size), words = base.concat(Array.isArray(st.carry) ? st.carry : []);
       var open = {}, cleared = st.reviewCleared || {}, eff = {};
       /* 그 단어를 다른 곳(전체↔시험용 학습, 오늘 복습)에서 더 나중에 평가했으면 그 기록으로 본다 */
       words.forEach(function (wd, g) {
@@ -6332,6 +6417,11 @@ function makeLevel(L, shell) {
     shell.tick++;                                   // 주차를 열 때는 늘 기록을 새로 읽는다(다른 기기·다른 창에서 바뀌었을 수 있다)
     var w = plan.weeks[i];
     var st = ls.get(sk(i + 1), {}) || {};
+    /* 다른 기기·창에서 예전 목표(배치)로 저장된 기록이면 지금 배치로 바꿔 적는다. 그대로 열면 Day 별 테스트 결과가 다른 단어에 붙는다 */
+    var sp = VokaSpan.of(st);
+    if (sp && !VokaSpan.same(sp, w)) st = VokaSpan.convert(st, sp, w);
+    VokaSpan.mark(st, w);
+    window.__SPAN = [w.start, w.size];
     if (!st.name && name()) st.name = name();
     if (!plan.carryInit) plan.carryInit = {};
     if (!plan.carryInit[i]) {
