@@ -1131,6 +1131,194 @@ html[data-theme="dark"] .wz-seg{background:#232A38;border-color:#3A4458}
 html[data-theme="dark"] .wz-seg button{color:#C8D3E8;border-left-color:#3A4458}
 html[data-theme="dark"] .wz-seg button.on{background:#8FB0E0;color:#17202E}
 </style>
+<style id="voka-fc-css">
+/* ===== 보기 방식 버튼(목록 ↔ 플래시카드)과 플래시카드 화면 — 스크립트는 eng-0 의 ViewSeg · FlashDeck =====
+   학습 화면(#root)은 다크 모드에서 통째로 색을 뒤집으므로 여기에는 라이트 모드 색만 적는다. */
+.vseg{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.vseg-lab{font-size:12px;font-weight:700;color:#5f6b65;white-space:nowrap}
+.vseg-box{display:inline-flex;gap:4px;padding:4px;border:1.5px solid #384568;border-radius:14px;background:#fff}
+.vseg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:150px;height:40px;padding:0 18px;border:0;border-radius:10px;background:transparent;color:#384568;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.vseg-btn svg{width:18px;height:18px;flex:none}
+.vseg-btn:hover{background:#E6E9F3}
+.vseg-btn.on{background:#384568;color:#fff;box-shadow:0 1px 4px rgba(23,62,125,.25)}
+.vseg-btn:focus-visible,.fc-chip:focus-visible,.fc-tool:focus-visible,.fc-act:focus-visible,.fc-done-btns button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+.vseg-new{font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1;padding:3px 6px;border-radius:6px;background:#B5562F;color:#fff}
+/* 같은 버튼을 빠르게 잇달아 눌러도(알아요 · 알아요 …) 화면이 확대되지 않게 한다 */
+.vseg-btn,.fc-chip,.fc-tool,.fc-act,.fc-done-btns button{touch-action:manipulation}
+
+/* 플래시카드 보기일 때의 본문(.mcontent.fc-on): 보기 방식 버튼 바로 아래에 카드가 오고 첫 화면을 카드가 채운다.
+   진행 수치 줄(.mnav)과 발음 설정(.tts-panel)은 카드 아래로 내려간다(아래로 스크롤하면 나온다). 64px = 보기 방식 버튼 높이 + 아래 여백 */
+.mcontent.fc-on{display:flex;flex-direction:column}
+.mcontent.fc-on>*{flex:none}
+.mcontent.fc-on>.mnav,.mcontent.fc-on>.tts-panel,.mcontent.fc-on>.tts-panel-na{order:2;margin-top:18px;margin-bottom:0}
+.mcontent.fc-on>.fc-host{display:flex;flex-direction:column;min-height:calc(100% - 64px)}
+
+.fc{flex:1 0 auto;display:flex;flex-direction:column;gap:10px;width:100%;max-width:760px;margin:0 auto}
+.fc-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fc-row,.fc-opts{display:contents}
+.fc-decks{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+.fc-decks::-webkit-scrollbar{display:none}
+.fc-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1.5px solid #ddd5c4;border-radius:18px;background:#fff;color:#4c5670;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fc-chip b{font-weight:800;color:#384568;font-variant-numeric:tabular-nums}
+.fc-chip.on{background:#384568;border-color:#384568;color:#fff}
+.fc-chip.on b{color:#fff}
+.fc-chip .fc-s{display:none}
+.fc-tool{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border:1.5px solid #384568;border-radius:10px;background:#fff;color:#384568;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.fc-tool svg{width:15px;height:15px;flex:none}
+.fc-tool:hover{background:#E6E9F3}
+.fc-tool.on{background:#384568;color:#fff}
+.fc-optbtn{display:none}
+.fc-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#5f6b65;min-height:18px}
+.fc-bar-t{flex:1;height:6px;border-radius:3px;background:#E6E9F3;overflow:hidden}
+.fc-bar-t i{display:block;height:100%;background:#384568;border-radius:3px;transition:width .25s}
+.fc-cnt{font-weight:800;color:#384568;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-stat{display:flex;gap:10px;white-space:nowrap}
+.fc-stat b{font-weight:700}
+.fc-only{font-size:11.5px;font-weight:700;color:#C0392B;background:#FBEDEA;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.fc .ok{color:#2B7A4B}.fc .no{color:#C0392B}
+
+/* 카드: 남는 높이를 채우되 PC 에서는 480px 까지만 커진다(내용이 그보다 길면 카드 안에서 스크롤) */
+.fc-stage{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:260px;max-height:480px}
+.fc-card{position:relative;flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow-y:auto;padding:16px 22px 14px;background:#fff;border:1px solid #ddd5c4;border-radius:22px;box-shadow:0 1px 2px rgba(31,47,74,.04),0 14px 34px -22px rgba(31,47,74,.35);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y;outline:none}
+.fc-card:focus-visible{box-shadow:0 0 0 3px #9DA6C6}
+.fc-card-top{flex:none;display:flex;align-items:center;gap:6px;min-height:26px}
+.fc-side{font-size:11px;font-weight:700;letter-spacing:.06em;color:#7a8089}
+.fc-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.fc-tag-wrong{color:#C0392B;background:#FBEDEA}
+.fc-tag-carry{color:#fff;background:#175E54}
+.fc-badge{margin-left:auto;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.fc-face{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-width:0;padding:12px 0;text-align:center}
+.fc-word{max-width:100%;min-width:0;font-size:calc(38px*var(--wz));font-weight:700;line-height:1.25;letter-spacing:-.01em;color:#1f2f4a;overflow-wrap:break-word;word-break:break-word;text-wrap:balance}
+.fc-word.sm{font-size:calc(21px*var(--wz));font-weight:600;color:#384568}
+.fc-ko{max-width:100%;min-width:0;font-size:calc(26px*var(--wz));font-weight:700;line-height:1.35;color:#384568;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.fc-ko.lg{font-size:calc(30px*var(--wz));color:#1f2f4a}
+.fc-ko.sm{font-size:calc(17px*var(--wz));font-weight:600}
+.fc-pos{flex:none;font-size:12px;font-weight:700;color:#5f6b65;background:#EEF0F7;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.fc-q,.fc-ctl,.fc-a{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%}
+.fc-ctl,.fc-a{flex-wrap:wrap}
+.fc-a{gap:6px 10px}
+.fc-q>.tts-btn,.fc-q>.wcard-vc{flex:none}
+.fc-ex{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;margin-top:2px;padding-top:12px;border-top:1px dashed #ddd5c4}
+.fc-ex-de{font-size:calc(15px*var(--wz));line-height:1.55;color:#444;overflow-wrap:anywhere}
+.fc-ex-de .tts-btn{margin:-8px 7px -6px 0;vertical-align:middle}   /* 글줄 사이가 벌어지지 않게 버튼 높이를 글줄 안으로 접는다 */
+.fc-ex-ko{font-size:calc(14px*var(--wz));line-height:1.55;color:#666;word-break:keep-all;overflow-wrap:anywhere}
+.fc-foot{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;min-height:20px;font-size:12px;line-height:1.4;color:#7a8089;text-align:center}
+.fc-foot svg{width:14px;height:14px;flex:none}
+.fc-foot .tch{display:none}
+@media(hover:none) and (pointer:coarse){.fc-foot .tch{display:inline}}
+/* 아주 긴 단어는 카드 폭에 맞게 그 단어만 줄인다(--dw: dwPrep 이 넣는 가장 긴 덩어리의 폭).
+   빼는 값은 카드 안쪽 여백과, 작은 글씨 옆에 놓이는 발음 버튼 자리. 글자 크기를 키워도 낱말 중간에서 줄이 바뀌지 않게 아래 한도(17px·13px)는 배율을 따르지 않는다 */
+@supports (width:1cqi){
+  .fc-stage{container-type:inline-size}
+  .fc-word{font-size:max(17px,min(calc(38px*var(--wz)),calc((100cqi - 52px) / var(--dw,.01))))}
+  .fc-word.sm{font-size:max(13px,min(calc(21px*var(--wz)),calc((100cqi - 100px) / var(--dw,.01))))}
+}
+.fc-toast{position:absolute;left:14px;right:14px;top:12px;z-index:2;width:-webkit-fit-content;width:fit-content;max-width:calc(100% - 28px);margin:0 auto;padding:7px 14px;border-radius:18px;background:#384568;color:#fff;font-size:12.5px;font-weight:700;line-height:1.35;text-align:center;text-wrap:balance;word-break:keep-all;pointer-events:none;box-shadow:0 6px 18px rgba(31,47,74,.25);animation:fcToast 2s ease both}
+.fc-toast-ok{background:#2B7A4B}.fc-toast-no{background:#C0392B}.fc-toast-prog{background:#1C4C99}.fc-toast-wait{background:#5f6b65}
+@keyframes fcToast{0%{opacity:0;transform:translateY(-6px)}10%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+
+.fc-actions{flex:none;display:grid;grid-template-columns:54px 1fr 1fr 54px;gap:8px}
+.fc-act{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 8px;border:1.5px solid #ddd5c4;border-radius:14px;background:#fff;color:#384568;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:transform .1s,background .15s;-webkit-tap-highlight-color:transparent}
+.fc-act svg{width:20px;height:20px}
+.fc-act:active{transform:scale(.97)}
+.fc-act:disabled{opacity:.35;cursor:default}
+.fc-nav:hover:not(:disabled){background:#E6E9F3}
+.fc-no-btn{color:#C0392B;border-color:#E3B8B3}
+.fc-no-btn:hover{background:#FBEDEA}
+.fc-ok-btn{background:#2B7A4B;border-color:#2B7A4B;color:#fff}
+.fc-ok-btn:hover{background:#236640}
+.fc-keys{flex:none;font-size:11.5px;color:#7a8089;text-align:center}
+.fc-keys kbd{font-family:inherit;border:1px solid #ddd5c4;border-radius:5px;padding:1px 6px;background:#fff}
+
+.fc-done{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0;overflow-y:auto;padding:22px 20px;background:#fff;border:1px solid #ddd5c4;border-radius:22px;text-align:center}
+.fc-done h3{font-size:20px;font-weight:700;color:#1f2f4a;word-break:keep-all}
+.fc-sum{display:flex;gap:10px}
+.fc-sum div{min-width:108px;border:1px solid #ddd5c4;border-radius:12px;padding:9px 12px}
+.fc-sum b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.fc-sum span{font-size:12.5px;color:#5f6b65}
+.fc-done p{max-width:420px;font-size:13px;line-height:1.55;color:#5f6b65;word-break:keep-all}
+.fc-done-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:380px;margin-top:2px}
+.fc-done-btns button{min-height:46px;padding:0 10px;border:1.5px solid #384568;border-radius:12px;background:#fff;color:#384568;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;word-break:keep-all}
+.fc-done-btns button.wide{grid-column:1 / -1}
+.fc-done-btns button:hover{background:#E6E9F3}
+.fc-done-btns button.pri{background:#384568;color:#fff}
+
+/* 카드가 바뀌거나 뒤집힐 때의 움직임. 같은 움직임을 잇달아 다시 틀 수 있게 이름을 둘씩 둔다(끝난 뒤에는 값을 남기지 않아 손가락으로 미는 움직임을 막지 않는다) */
+.fc-a-next0{animation:fcNextA .2s ease-out}.fc-a-next1{animation:fcNextB .2s ease-out}
+.fc-a-prev0{animation:fcPrevA .2s ease-out}.fc-a-prev1{animation:fcPrevB .2s ease-out}
+.fc-a-flip0{animation:fcFlipA .26s ease-out}.fc-a-flip1{animation:fcFlipB .26s ease-out}
+@keyframes fcNextA{from{opacity:0;transform:translateX(36px)}}
+@keyframes fcNextB{from{opacity:0;transform:translateX(36px)}}
+@keyframes fcPrevA{from{opacity:0;transform:translateX(-36px)}}
+@keyframes fcPrevB{from{opacity:0;transform:translateX(-36px)}}
+@keyframes fcFlipA{from{opacity:.2;transform:perspective(900px) rotateY(-80deg)}to{transform:perspective(900px) rotateY(0)}}
+@keyframes fcFlipB{from{opacity:.2;transform:perspective(900px) rotateY(-80deg)}to{transform:perspective(900px) rotateY(0)}}
+@media(prefers-reduced-motion:reduce){.fc-card{animation:none!important}.fc-toast{animation:none}}
+
+@media(max-width:860px){
+  .vseg{margin-bottom:10px}
+  .vseg-lab{display:none}
+  .vseg-box{display:flex;flex:1;min-width:0}
+  .vseg-btn{flex:1 1 0;min-width:0;height:44px;padding:0 8px;font-size:15px}
+  /* 핸드폰: 첫 화면에 보기 방식 버튼 · 카드 · 알아요/몰라요 버튼이 다 들어온다. 65px = 보기 방식 버튼 높이 + 아래 여백 */
+  .mcontent.fc-on{padding-bottom:0}
+  .mcontent.fc-on>.fc-host{min-height:calc(100% - 65px)}
+  .mcontent.fc-on>.mnav{margin-top:14px}
+  .mcontent.fc-on>.tts-panel,.mcontent.fc-on>.tts-panel-na{margin-top:10px;margin-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .fc{gap:8px}
+  .fc-bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .fc-row{display:flex;align-items:center;gap:8px}
+  .fc-opts{display:none;align-items:center;gap:8px;flex-wrap:wrap}
+  .fc-opts.open{display:flex}
+  .fc-decks{gap:5px}
+  .fc-chip{height:38px;padding:0 10px;gap:5px}
+  .fc-chip .fc-l{display:none}.fc-chip .fc-s{display:inline}
+  .fc-tool{height:38px}
+  .fc-dir{padding:0 10px}
+  .fc-dir svg{display:none}
+  .fc-optbtn{display:inline-flex}
+  .fc-optbtn span{display:none}
+  /* 카드는 남는 높이를 채우고, 내용이 더 길면 카드가 늘어나 화면이 스크롤된다(버튼 줄은 아래에 붙어 있다) */
+  .fc-stage{flex:1 0 auto;min-height:230px;max-height:none}
+  .fc-card{flex:1 0 auto;overflow:visible;padding:14px 16px 12px;border-radius:20px}
+  .fc-done{flex:1 0 auto;overflow:visible}
+  .fc-stage.end{margin-bottom:calc(12px + env(safe-area-inset-bottom))}
+  .fc-word{font-size:calc(30px*var(--wz))}
+  .fc-ko{font-size:calc(24px*var(--wz))}.fc-ko.lg{font-size:calc(27px*var(--wz))}
+  .fc-actions{position:sticky;bottom:0;z-index:3;grid-template-columns:50px 1fr 1fr 50px;padding:8px 0 calc(10px + env(safe-area-inset-bottom));background:#fffdf8}
+  .fc-actions::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:12px;background:linear-gradient(to top,#fffdf8,rgba(255,253,248,0));pointer-events:none}
+  .fc-keys{display:none}
+  @supports (width:1cqi){
+    .fc-word{font-size:max(17px,min(calc(30px*var(--wz)),calc((100cqi - 40px) / var(--dw,.01))))}
+    .fc-word.sm{font-size:max(13px,min(calc(21px*var(--wz)),calc((100cqi - 88px) / var(--dw,.01))))}
+  }
+}
+/* 키가 작은 핸드폰 화면(주소 표시줄이 보이는 브라우저): 카드 안 여백을 줄여 뒷면(뜻·예문)까지 한 화면에 들어오게 한다 */
+@media(max-width:860px) and (max-height:700px){
+  .fc-face{gap:8px;padding:6px 0}
+  .fc-ex{padding-top:8px}
+  .fc-foot.gen{display:none}
+}
+/* 더 작은 화면: 버튼 높이도 줄인다. 59px = 줄어든 보기 방식 버튼 높이 + 아래 여백 */
+@media(max-width:860px) and (max-height:620px){
+  .vseg{margin-bottom:8px}
+  .vseg-btn{height:40px}
+  .mcontent.fc-on{padding-top:10px}
+  .mcontent.fc-on>.fc-host{min-height:calc(100% - 59px)}
+  .fc{gap:6px}
+  .fc-chip,.fc-tool{height:34px}
+  .fc-stage{min-height:170px}
+  .fc-done{gap:8px;padding:14px 16px}
+  .fc-done h3{font-size:18px}
+  .fc-card{padding:10px 14px 10px}
+  .fc-face{gap:6px;padding:4px 0}
+  .fc-ex{gap:3px;padding-top:6px}
+  .fc-card .tts-btn-sm{width:28px;height:28px}
+  .fc-foot{display:none}
+  .fc-act{height:46px}
+  .fc-actions{padding-top:6px}
+}
+</style>
 </head>
 <body>
 <div id="hub"><section class="uc" id="v-cover"><header class="uc-brand"><svg class="uc-logo" viewBox="0 0 1157 1333" aria-hidden="true" focusable="false"><path fill="#57585A" d="M0 348.6 686 0v678.2L0 1026.8z"/><path fill="#ED1C24" d="M235.4 501.5 921.4 153v678.2l-686 348.6z"/><path fill="#F3C811" d="M470.8 654.3 1156.8 305.7v678.2l-686 348.6z"/></svg><div class="uc-brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header><div class="uc-hero"><h1 class="uc-title"><span class="t1">SODA</span><span class="t2">VOKALAB</span></h1><button class="uc-cta loading" id="cv-go" type="button" disabled>단어를 불러오는 중</button><p class="uc-msg" id="cv-msg" role="status"></p><button class="uc-more" id="cv-more" type="button" hidden></button></div><footer class="uc-foot"><span>Innovative Learning Beyond the Traditional</span><span id="cv-count">15,067 Wörter</span></footer></section></div><button id="hub-fab" type="button" style="display:none">← 목표·기록 허브</button>
@@ -1922,7 +2110,7 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
 
 }
 
-function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, onToggleRevealKey, onToggleAll, mastery, onRate, reviewWords, carryWords, carryStart }) {
+function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, onToggleRevealKey, onToggleAll, mastery, onRate, reviewWords, carryWords, carryStart, view, onTest }) {
   const [revOpen, setRevOpen] = useState(true);
   const [revAll, setRevAll] = useState(false);
   const [carOpen, setCarOpen] = useState(true);
@@ -1951,6 +2139,20 @@ function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, 
   const allRevealed = revealedCount === dayWords.length;
   const learnedCount = dayWords.filter((_, i) => {const m = mastery[globalStart + i];return m && m.learned;}).length;
   const needCount = dayWords.filter((_, i) => {const m = mastery[globalStart + i];return m && m.rated && !m.learned;}).length;
+  React.useEffect(() => {if (view === 'cards' && playIdx >= 0) {if (T) T.stop();setPlayIdx(-1);}}, [view]);   // 플래시카드로 바꾸면 「전체 듣기」는 멈춘다
+
+  // 플래시카드 보기: 목록과 같은 세 묶음(오늘 단어 · 누적 복습 · 이월 단어)을 한 장씩 넘겨 본다. 누적 복습과 이월은 목록처럼 학습됨을 뺀 것이 기본
+  if (view === 'cards') {
+    const decks = [
+    { key: 'day', label: '오늘 단어', short: '오늘', items: dayWords.map((w, i) => ({ w, g: globalStart + i })) },
+    { key: 'rev', label: '누적 복습', short: '누적', skip: true, items: (reviewWords || []).map((w, i) => ({ w, g: i })) },
+    { key: 'car', label: '이월 단어', short: '이월', skip: true, items: (carryWords || []).map((w, i) => ({ w, g: carryStart + i, tags: [{ t: w.from ? w.from + '주차 이월' : '이월', k: 'carry' }] })) }];
+
+    return (
+      React.createElement("div", { className: "study-view fc-host" },
+      React.createElement(FlashDeck, { key: 'd' + dayIndex, scope: 'd' + dayIndex, decks: decks, mastery: mastery, onRate: onRate, next: onTest ? { t: '테스트 하러 가기', go: onTest } : null })));
+
+  }
 
   const studyNote = (cls) =>
     React.createElement("div", { className: 'study-note ' + cls, style: {
@@ -2058,7 +2260,304 @@ function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, 
 
 }
 
-Object.assign(window, { StudyView, WordCard, TtsBtn, SPK_ICON, STOP_ICON, dwPrep, dwEl });
+// ===== 보기 방식(목록 ↔ 플래시카드)과 플래시카드 화면 (<style id="voka-fc-css">와 함께 씀) =====
+// 보기 방식과 카드 설정은 이 기기의 localStorage 'voka-fc' 한 칸에 둔다(레벨 접두어로 시작하지 않아 서버로 올라가지 않는다).
+//   { v: 'cards' 플래시카드로 보기, dir: 'kd' 카드 앞면이 한국어, mix: 1 섞기, seen: 1 플래시카드를 눌러 본 적 있음 }
+// 플래시카드의 알아요·몰라요는 목록과 같은 onRate 를 부른다. 저장되는 학습 기록의 형식에는 더하거나 바꾼 것이 없다.
+const FC_KEY = 'voka-fc';
+function fcGet() {try {const o = JSON.parse(localStorage.getItem(FC_KEY) || 'null');return o && typeof o === 'object' && !Array.isArray(o) ? o : {};} catch (e) {return {};}}
+function fcSet(patch) {
+  try {
+    const o = Object.assign(fcGet(), patch);
+    Object.keys(o).forEach((k) => {if (!o[k]) delete o[k];});
+    if (Object.keys(o).length) localStorage.setItem(FC_KEY, JSON.stringify(o));else localStorage.removeItem(FC_KEY);
+  } catch (e) {}
+}
+const fcIcon = (...ds) => React.createElement("svg", { viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" }, ds.map((d, i) => React.createElement("path", { key: i, d: d })));
+const LIST_ICON = fcIcon("M7.5 5h9.5", "M7.5 10h9.5", "M7.5 15h9.5", "M3.5 5h.01", "M3.5 10h.01", "M3.5 15h.01");
+const CARDS_ICON = fcIcon("M7 4.5h8a2 2 0 0 1 2 2V12", "M3 9a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z");
+const SWAP_ICON = fcIcon("M4 7h12", "M13 4l3 3-3 3", "M16 13H4", "M7 10l-3 3 3 3");
+const MIX_ICON = fcIcon("M3 6h2c4 0 5 8 9 8h3", "M3 14h2c1.4 0 2.4-1 3.2-2.2", "M11 8.2C11.8 7 12.7 6 14 6h3", "M15 4l2 2-2 2", "M15 12l2 2-2 2");
+const OPT_ICON = fcIcon("M3 6h8", "M15 6h2", "M3 14h2", "M9 14h8", "M13 4v4", "M7 12v4");
+const FLIP_ICON = fcIcon("M4 8a6 6 0 0 1 10.5-3L16 6.5", "M16 3v3.5h-3.5", "M16 12a6 6 0 0 1-10.5 3L4 13.5", "M4 17v-3.5h3.5");
+const PREV_ICON = fcIcon("M12.5 4.5L7 10l5.5 5.5");
+const NEXT_ICON = fcIcon("M7.5 4.5L13 10l-5.5 5.5");
+
+// 보기 방식 버튼: 학습 탭과 복습 탭 맨 위(탭 바로 아래)에 놓인다. 「플래시카드」를 한 번 눌러 보기 전까지 NEW 표시가 붙는다
+function ViewSeg({ view, onChange }) {
+  const [seen, setSeen] = useState(() => !!fcGet().seen);
+  const cards = view === 'cards';
+  const pick = (v) => (e) => {if (e.detail > 0) e.currentTarget.blur();if (v === 'cards') setSeen(true);if (v !== (cards ? 'cards' : 'list')) onChange(v);};
+  return (
+    React.createElement("div", { className: "vseg", role: "group", "aria-label": "보기 방식" },
+    React.createElement("span", { className: "vseg-lab" }, "보기 방식"),
+    React.createElement("div", { className: "vseg-box" },
+    React.createElement("button", { type: "button", className: 'vseg-btn' + (cards ? '' : ' on'), "aria-pressed": !cards, onClick: pick('list'), title: "단어를 목록으로 봅니다" },
+    LIST_ICON, React.createElement("span", null, "목록")),
+    React.createElement("button", { type: "button", className: 'vseg-btn' + (cards ? ' on' : ''), "aria-pressed": cards, onClick: pick('cards'), title: "단어를 한 장씩 넘기며 봅니다" },
+    CARDS_ICON, React.createElement("span", null, "플래시카드"), !seen && !cards && React.createElement("span", { className: "vseg-new" }, "NEW")))));
+
+}
+
+// 보던 자리: 주차(저장 키)와 Day 마다 이 창의 sessionStorage 'voka-fc-pos' 에 둔다 — { deck 묶음, g 보던 카드, skip 묶음마다 고른 「학습됨 제외」 }.
+// 다른 탭에 다녀오거나 허브에 나갔다 오거나 새로 고쳐도 보던 카드에서 이어진다
+const FC_POS_KEY = 'voka-fc-pos';
+const FC_MEM = (() => {try {const o = JSON.parse(sessionStorage.getItem(FC_POS_KEY) || 'null');return o && typeof o === 'object' && !Array.isArray(o) ? o : {};} catch (e) {return {};}})();
+function fcMemKey(scope) {return (window.__CFG && window.__CFG.key || '') + ':' + scope;}
+function fcMemSet(scope, v) {
+  const k = fcMemKey(scope);
+  if (JSON.stringify(FC_MEM[k] || null) === JSON.stringify(v)) return;
+  FC_MEM[k] = v;
+  try {
+    const ks = Object.keys(FC_MEM);
+    if (ks.length > 60) ks.slice(0, ks.length - 60).forEach((x) => {delete FC_MEM[x];});
+    sessionStorage.setItem(FC_POS_KEY, JSON.stringify(FC_MEM));
+  } catch (e) {}
+}
+function fcShuffle(a) {for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1));const t = a[i];a[i] = a[j];a[j] = t;}return a;}
+function fcKo(ko) {const raw = String(ko || '');const pos = (raw.match(/\[([^\]]*)\]\s*$/) || [])[1] || '';return { mean: raw.replace(/\s*·?\s*\[[^\]]*\]\s*$/, '').trim() || raw, pos };}
+// 알아요·몰라요를 누른 뒤 잠깐 보여 줄 말. 판정과 기록은 App 의 rateWord 가 한다(규칙은 같다: 두 번째 「알아요」는 첫 번째에서 4시간 뒤부터 센다)
+function fcOutcome(m, known) {
+  if (!known) return { t: '학습 필요 · 복습 탭에 모입니다', k: 'no' };
+  const cur = m || {};
+  if (cur.learned) return { t: '학습됨 유지', k: 'ok' };
+  if (cur.streak === 1 && cur.ts && Date.now() - cur.ts < 4 * 3600000) {
+    const when = (waitMsg(cur).match(/(오늘|내일) \d\d:\d\d/) || [''])[0];   // waitMsg 가 알려 주는 때(「오늘 14:30」)만 빌려 쓴다
+    return { t: (when ? when + ' 이후에' : '4시간 뒤에') + ' 다시 누르면 학습됨', k: 'wait' };
+  }
+  if ((cur.streak || 0) + 1 >= 2) return { t: '학습됨', k: 'ok' };
+  return { t: '학습 중 1/2 · 4시간 뒤에 한 번 더', k: 'prog' };
+}
+
+// 플래시카드: 한 장씩 넘겨 보는 화면. 학습 탭(StudyView)과 복습 탭(ReviewView)이 함께 쓴다.
+//   decks: [{ key, label, short, skip(학습됨 제외가 기본인지), items: [{ w 단어, g 주차 안 번호(mastery·onRate 의 번호), tags }] }]
+//   next: 한 바퀴를 마친 화면에 둘 다음 단계 버튼 { t 글자, go 누르면 할 일 } (학습 탭은 테스트, 복습 탭은 복습 테스트)
+//   넘기는 중에 순서가 바뀌지 않게, 한 바퀴의 카드 목록(R.items)은 묶음·옵션을 고를 때 한 번 정하고 그 뒤 학습 상태가 바뀌어도 그대로 둔다.
+function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
+  const mRef = React.useRef(mastery);mRef.current = mastery;
+  const isLearned = (g) => {const m = mRef.current[g];return !!(m && m.learned);};
+  const [cfg, setCfg] = useState(() => {const o = fcGet();return { dir: o.dir === 'kd' ? 'kd' : 'dk', mix: !!o.mix };});
+  const [skip, setSkip] = useState(() => Object.assign({}, (FC_MEM[fcMemKey(scope)] || {}).skip));
+  const [optOpen, setOptOpen] = useState(false);
+  const [hintLv, setHintLv] = useState(0);
+  const [toast, setToast] = useState(null);
+  const skipOf = (d, s) => {const v = (s || skip)[d.key];return v === undefined ? !!d.skip : v;};
+  const build = (d, o) => {
+    let items = d ? d.items.slice() : [];
+    if (o.only) items = items.filter((it) => o.only.indexOf(it.g) >= 0);else
+    if (o.skip) items = items.filter((it) => !isLearned(it.g));
+    if (o.mix) fcShuffle(items);
+    let idx = 0;
+    if (o.at !== undefined) {const k = items.findIndex((it) => it.g === o.at);if (k >= 0) idx = k;}
+    return { deck: d ? d.key : '', items, idx, flip: false, ok: 0, no: 0, again: [], only: !!o.only, tick: 0, anim: '' };
+  };
+  const [R, setR] = useState(() => {
+    const mem = FC_MEM[fcMemKey(scope)] || {};
+    const d = decks.find((x) => x.key === mem.deck && x.items.length) || decks.find((x) => x.items.length) || decks[0];
+    return build(d, { skip: d ? skipOf(d) : false, mix: cfg.mix, at: mem.g });
+  });
+  const rRef = React.useRef(R);rRef.current = R;
+  const put = (nr) => {rRef.current = nr;setR(nr);};   // 잇달아 누른 버튼이 방금 바뀐 상태를 바로 보게 ref 도 함께 바꾼다
+  const deck = decks.find((d) => d.key === R.deck) || decks[0];
+  const total = R.items.length;
+  const cur = R.items[R.idx] || null;
+  React.useEffect(() => {fcMemSet(scope, { deck: R.deck, g: cur ? cur.g : undefined, skip: skip });});
+  const toastT = React.useRef(null);
+  React.useEffect(() => () => clearTimeout(toastT.current), []);
+  const T = window.VokaTTS;
+  const sayWord = (w) => {if (T && T.ok) try {T.speak(T.prepWord(w.de));} catch (e) {}};
+
+  const go = (delta) => {
+    const r = rRef.current,n = r.idx + delta;
+    if (n < 0 || n > r.items.length) return;
+    setHintLv(0);
+    put({ ...r, idx: n, flip: false, tick: r.tick + 1, anim: delta > 0 ? 'next' : 'prev' });
+  };
+  const flip = () => {
+    const r = rRef.current,c = r.items[r.idx];
+    if (!c) return;
+    setHintLv(0);
+    put({ ...r, flip: !r.flip, tick: r.tick + 1, anim: 'flip' });
+    if (cfg.dir === 'kd' && !r.flip) sayWord(c.w); // 한→독: 독일어가 보일 때 발음도 들려 준다(목록에서 가린 독일어를 누를 때와 같게)
+  };
+  const lockAt = React.useRef(0);
+  const rate = (known) => {
+    const r = rRef.current,c = r.items[r.idx];
+    if (!c || Date.now() - lockAt.current < 300) return; // 연달아 두 번 눌려 아직 보지 않은 다음 카드까지 표시되는 것을 막는다
+    lockAt.current = Date.now();
+    const out = fcOutcome(mRef.current[c.g], known);
+    clearTimeout(toastT.current);
+    setToast({ t: out.t, k: out.k, id: lockAt.current });
+    toastT.current = setTimeout(() => setToast(null), 2000);
+    setHintLv(0);
+    onRate(c.g, known);
+    put({ ...r, idx: r.idx + 1, flip: false, tick: r.tick + 1, anim: 'next', ok: r.ok + (known ? 1 : 0), no: r.no + (known ? 0 : 1),
+      again: known ? r.again.filter((g) => g !== c.g) : r.again.indexOf(c.g) >= 0 ? r.again : r.again.concat(c.g) });
+  };
+  const startDeck = (d, o) => {setHintLv(0);put(build(d, Object.assign({ skip: skipOf(d), mix: cfg.mix }, o || {})));};
+  const pickDeck = (d) => {if (d.key === R.deck && !R.only) return;startDeck(d);};
+  const toggleSkip = () => {const v = !skipOf(deck);setSkip({ ...skip, [deck.key]: v });startDeck(deck, { skip: v, at: cur ? cur.g : undefined });};
+  const toggleMix = () => {const v = !cfg.mix;setCfg({ ...cfg, mix: v });fcSet({ mix: v ? 1 : 0 });startDeck(deck, { mix: v, at: v || !cur ? undefined : cur.g });};
+  const toggleDir = () => {
+    const v = cfg.dir === 'kd' ? 'dk' : 'kd',r = rRef.current;
+    setCfg({ ...cfg, dir: v });fcSet({ dir: v === 'kd' ? 'kd' : 0 });setHintLv(0);
+    put({ ...r, flip: false, tick: r.tick + 1, anim: 'flip' });
+  };
+  const tap = (fn) => (e) => {if (e.detail > 0) e.currentTarget.blur();fn();}; // 마우스·손가락으로 누른 버튼에 초점이 남아 있으면 Space 가 그 버튼을 다시 누른다
+
+  // 키보드: Space·Enter 뒤집기, ← → 이동, 1 몰라요, 2 알아요
+  const H = React.useRef(null);H.current = { go, flip, rate };
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (document.querySelector('.hint-ov, .ov, #soda-notice')) return; // 힌트 창이나 알림 창이 떠 있으면 그 창이 먼저
+      const t = e.target,tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || t && t.isContentEditable) return;
+      const onBtn = !!(t && t.closest && t.closest('button, a, summary'));
+      if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {if (onBtn) return;e.preventDefault();if (!e.repeat) H.current.flip();} else
+      if (e.key === 'ArrowRight') {e.preventDefault();H.current.go(1);} else
+      if (e.key === 'ArrowLeft') {e.preventDefault();H.current.go(-1);} else
+      if (e.repeat) return;else   // 키를 누르고 있어도 알아요·몰라요는 한 번만
+      if (e.key === '1') H.current.rate(false);else
+      if (e.key === '2') H.current.rate(true);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  // 손가락으로 옆으로 밀기: 왼쪽으로 밀면 다음 카드, 오른쪽으로 밀면 이전 카드. 미는 동안 카드가 손가락을 따라 움직인다
+  const cardRef = React.useRef(null),tch = React.useRef(null),swipedAt = React.useRef(0);
+  const onTS = (e) => {if (e.touches.length !== 1) {tch.current = null;return;}const t = e.touches[0];tch.current = { x: t.clientX, y: t.clientY, dx: 0, lock: '' };};
+  const onTM = (e) => {
+    const s = tch.current;if (!s) return;
+    const t = e.touches[0],dx = t.clientX - s.x,dy = t.clientY - s.y;
+    if (!s.lock) {if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;s.lock = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';}
+    if (s.lock !== 'x') return;
+    s.dx = dx;
+    const el = cardRef.current;
+    if (el) {el.style.transition = 'none';el.style.transform = 'translateX(' + (dx * .55).toFixed(1) + 'px) rotate(' + (dx * .012).toFixed(2) + 'deg)';}
+  };
+  const onTE = () => {
+    const s = tch.current;tch.current = null;
+    if (!s || s.lock !== 'x') return;
+    const el = cardRef.current,r = rRef.current;
+    const can = Math.abs(s.dx) > 64 && (s.dx < 0 ? r.idx < r.items.length : r.idx > 0);
+    swipedAt.current = Date.now();
+    if (el) {el.style.transition = can ? 'none' : 'transform .18s ease';el.style.transform = '';}
+    if (can) go(s.dx < 0 ? 1 : -1);
+  };
+
+  const frontDe = cfg.dir !== 'kd';
+  const cnt = (d) => skipOf(d) ? d.items.filter((it) => !isLearned(it.g)).length : d.items.length;
+  let nLearn = 0,nNeed = 0;
+  R.items.forEach((it) => {const m = mastery[it.g];if (m && m.learned) nLearn++;else if (m && m.rated) nNeed++;});
+
+  let inner,after = null; // inner: 카드 자리에 놓을 것(카드 또는 마침 화면), after: 그 아래(버튼 줄·키 안내·힌트 창)
+  if (!total) {
+    const allLearned = skipOf(deck) && deck.items.length > 0;
+    inner =
+    React.createElement("div", { className: "fc-done" },
+    React.createElement("h3", null, allLearned ? '이 묶음의 단어는 모두 학습됨입니다' : '볼 카드가 없습니다'),
+    allLearned && React.createElement("p", null, "학습됨이 된 단어도 다시 보려면 아래 버튼을 누르세요."),
+    allLearned && React.createElement("div", { className: "fc-done-btns" },
+    React.createElement("button", { type: "button", className: "pri wide", onClick: tap(toggleSkip) }, "학습됨 포함해서 보기")));
+
+  } else if (!cur) {
+    inner =
+    React.createElement("div", { className: "fc-done" },
+    React.createElement("h3", null, "카드 ", total, "장을 모두 봤습니다"),
+    React.createElement("div", { className: "fc-sum" },
+    React.createElement("div", null, React.createElement("b", { className: "ok" }, R.ok), React.createElement("span", null, "알아요")),
+    React.createElement("div", null, React.createElement("b", { className: "no" }, R.no), React.createElement("span", null, "몰라요"))),
+    React.createElement("p", null, note || '알아요를 4시간 넘게 띄워 두 번 확인하면 학습됨이 됩니다. 몰라요로 둔 단어는 복습 탭에 모입니다.'),
+    React.createElement("div", { className: "fc-done-btns" },
+    R.again.length > 0 && React.createElement("button", { type: "button", className: "pri wide", onClick: tap(() => startDeck(deck, { only: R.again })) }, "몰라요 단어만 다시 (", R.again.length, "장)"),
+    React.createElement("button", { type: "button", className: (R.again.length > 0 ? '' : 'pri') + (next ? '' : ' wide'), onClick: tap(() => startDeck(deck)) }, "처음부터 다시"),
+    next && React.createElement("button", { type: "button", onClick: tap(next.go) }, next.t)));
+
+  } else {
+    const w = cur.w,m = mastery[cur.g],st = masteryStat(m),ko = fcKo(w.ko),dw = dwPrep(w.de);
+    const word = (cls) => React.createElement("div", { className: 'fc-word' + cls, style: dw.style, lang: "de" }, dw.text);
+    const mean = (cls) => React.createElement("div", { className: 'fc-ko' + cls }, ko.mean);
+    const pos = ko.pos ? React.createElement("span", { className: "fc-pos" }, ko.pos) : null;
+    const vc = w.vc ? React.createElement("span", { className: "wcard-vc", title: "현재형 du·er/sie/es 에서 어간 모음이 바뀌는 동사" }, w.vc) : null;
+    const tts = React.createElement(TtsBtn, { text: w.de, word: true, title: "단어 발음 듣기" });
+    const ex = w.ex || w.exKo ?
+    React.createElement("div", { className: "fc-ex" },
+    w.ex && React.createElement("div", { className: "fc-ex-de" }, React.createElement(TtsBtn, { text: w.ex, small: true, title: "예문 듣기" }), React.createElement("span", { lang: "de" }, w.ex)),
+    w.exKo && React.createElement("div", { className: "fc-ex-ko" }, w.exKo)) :
+    null;
+    const hint =
+    React.createElement("button", { type: "button", className: 'hint-btn' + (hintLv > 0 ? ' on' : ''), onClick: (e) => {e.stopPropagation();setHintLv(1);}, title: "뜻 힌트 보기" },
+    React.createElement("svg", { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
+    React.createElement("path", { d: "M8 1.8a3.9 3.9 0 0 0-2.3 7.05V10.4h4.6V8.85A3.9 3.9 0 0 0 8 1.8Z" }),
+    React.createElement("path", { d: "M6.5 12.6h3" })),
+    "힌트");
+    const face = !R.flip ?
+    frontDe ?
+    React.createElement("div", { className: "fc-face" }, word(''), React.createElement("div", { className: "fc-ctl" }, tts, vc, hint)) :
+    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-a" }, mean(' lg'), pos)) :
+    frontDe ?
+    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, word(' sm'), tts, vc), React.createElement("div", { className: "fc-a" }, mean(''), pos), ex) :
+    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, mean(' sm'), pos), word(''), React.createElement("div", { className: "fc-ctl" }, tts, vc), ex);
+    inner =
+    React.createElement("div", { ref: cardRef, className: 'fc-card' + (R.anim ? ' fc-a-' + R.anim + R.tick % 2 : ''), role: "button", tabIndex: 0,
+      onClick: () => {if (Date.now() - swipedAt.current < 350) return;flip();},
+      onTouchStart: onTS, onTouchMove: onTM, onTouchEnd: onTE, onTouchCancel: onTE },
+    React.createElement("div", { className: "fc-card-top" },
+    React.createElement("span", { className: "fc-side" }, R.flip ? '뒷면' : '앞면'),
+    (cur.tags || []).map((t, i) => React.createElement("span", { key: i, className: 'fc-tag fc-tag-' + t.k }, t.t)),
+    React.createElement("span", { className: "fc-badge", style: { color: st.color, background: st.bg } }, st.label)),
+    face,
+    React.createElement("div", { className: 'fc-foot' + (R.flip && !waitMsg(m) ? ' gen' : '') },
+    R.flip ? waitMsg(m) || '스스로 점검 — 이 단어를 외웠나요?' :
+    React.createElement(React.Fragment, null, FLIP_ICON, React.createElement("span", null, frontDe ? '카드를 누르면 뜻이 보입니다' : '카드를 누르면 독일어가 보입니다', React.createElement("span", { className: "tch" }, " · 옆으로 밀면 다음 카드")))));
+    after =
+    React.createElement(React.Fragment, null,
+    React.createElement("div", { className: "fc-actions" },
+    React.createElement("button", { type: "button", className: "fc-act fc-nav", onClick: tap(() => go(-1)), disabled: R.idx === 0, "aria-label": "이전 카드", title: "이전 카드" }, PREV_ICON),
+    React.createElement("button", { type: "button", className: "fc-act fc-no-btn", onClick: tap(() => rate(false)) }, "몰라요"),
+    React.createElement("button", { type: "button", className: "fc-act fc-ok-btn", onClick: tap(() => rate(true)) }, "알아요"),
+    React.createElement("button", { type: "button", className: "fc-act fc-nav", onClick: tap(() => go(1)), "aria-label": "다음 카드", title: "다음 카드" }, NEXT_ICON)),
+    React.createElement("div", { className: "fc-keys" },
+    React.createElement("kbd", null, "Space"), " 뒤집기 · ", React.createElement("kbd", null, "1"), " 몰라요 · ", React.createElement("kbd", null, "2"), " 알아요 · ", React.createElement("kbd", null, "←"), " ", React.createElement("kbd", null, "→"), " 이동"),
+    hintLv > 0 && frontDe && !R.flip &&
+    React.createElement(HintPopup, { word: w, level: hintLv, onMore: () => setHintLv(hintLv + 1), onReveal: () => {setHintLv(0);if (!rRef.current.flip) flip();}, onClose: () => setHintLv(0) }));
+
+  }
+
+  return (
+    React.createElement("div", { className: "fc" },
+    React.createElement("div", { className: "fc-bar" },
+    React.createElement("div", { className: "fc-row" },
+    React.createElement("div", { className: "fc-decks", role: "group", "aria-label": "카드 묶음" },
+    decks.filter((d, i) => d.items.length > 0 || i === 0).map((d) =>
+    React.createElement("button", { key: d.key, type: "button", className: 'fc-chip' + (d.key === R.deck ? ' on' : ''), "aria-pressed": d.key === R.deck, onClick: tap(() => pickDeck(d)), title: d.label + (skipOf(d) ? ' (학습됨 제외)' : '') },
+    React.createElement("span", { className: "fc-l" }, d.label), React.createElement("span", { className: "fc-s" }, d.short || d.label), React.createElement("b", null, cnt(d))))),
+
+    React.createElement("button", { type: "button", className: "fc-tool fc-dir", onClick: tap(toggleDir), title: "카드 앞면을 바꿉니다",
+      "aria-label": frontDe ? '앞면이 독일어입니다. 누르면 앞면이 한국어로 바뀝니다' : '앞면이 한국어입니다. 누르면 앞면이 독일어로 바뀝니다' }, SWAP_ICON, frontDe ? '독 → 한' : '한 → 독'),
+    React.createElement("button", { type: "button", className: 'fc-tool fc-optbtn' + (optOpen ? ' on' : ''), "aria-expanded": optOpen, "aria-label": "카드 옵션", title: "카드 옵션", onClick: tap(() => setOptOpen(!optOpen)) }, OPT_ICON, React.createElement("span", null, "옵션"))),
+
+    React.createElement("div", { className: 'fc-opts' + (optOpen ? ' open' : '') },
+    React.createElement("button", { type: "button", className: 'fc-tool' + (cfg.mix ? ' on' : ''), "aria-pressed": cfg.mix, onClick: tap(toggleMix), title: "카드 순서를 섞습니다" }, MIX_ICON, "섞기"),
+    React.createElement("button", { type: "button", className: 'fc-tool' + (skipOf(deck) ? ' on' : ''), "aria-pressed": skipOf(deck), onClick: tap(toggleSkip), title: "학습됨이 된 단어를 빼고 봅니다" }, "학습됨 제외"),
+    React.createElement(WzSeg))),
+
+    React.createElement("div", { className: "fc-prog" },
+    React.createElement("div", { className: "fc-bar-t", "aria-hidden": "true" }, React.createElement("i", { style: { width: (total ? Math.round(Math.min(R.idx, total) / total * 100) : 0) + '%' } })),
+    React.createElement("span", { className: "fc-cnt" }, total ? Math.min(R.idx + 1, total) : 0, " / ", total),
+    R.only ? React.createElement("span", { className: "fc-only" }, "몰라요 단어만") :
+    React.createElement("span", { className: "fc-stat" }, React.createElement("b", { className: "ok" }, "학습됨 ", nLearn), React.createElement("b", { className: "no" }, "학습 필요 ", nNeed))),
+
+    React.createElement("div", { className: 'fc-stage' + (cur ? '' : ' end') },
+    inner,
+    toast && React.createElement("div", { key: toast.id, className: 'fc-toast fc-toast-' + toast.k, role: "status" }, toast.t)),
+    after));
+
+}
+
+Object.assign(window, { StudyView, WordCard, TtsBtn, SPK_ICON, STOP_ICON, dwPrep, dwEl, ViewSeg, FlashDeck, fcGet, fcSet });
 })();</script>
 <script type="text/plain" id="eng-1">(function(){
 const { useState, useRef, useMemo } = React;
@@ -3389,12 +3888,28 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
 
 }
 
-function ReviewView({ pool, mastery, onRate, wrongMap }) {
+function ReviewView({ pool, mastery, onRate, wrongMap, view, onTest }) {
   const [show, setShow] = useState({});
   if (!pool.length) return (
     React.createElement("div", { style: { padding: '48px 20px', textAlign: 'center', color: '#8a948f', fontSize: '14px', lineHeight: 1.7 } }, "지금은 복습할 단어가 없어요.",
     React.createElement("br", null), "테스트에서 틀린 단어와 학습에서 ", React.createElement("b", null, "몰라요"), "로 표시한 단어가 여기에 모여요."
     ));
+
+  // 플래시카드 보기: 복습 대상을 한 장씩 넘겨 본다(알아요·몰라요 기록은 목록과 같다)
+  if (view === 'cards') {
+    const items = pool.map((g) => {
+      const w = WORDS[g],tags = [];
+      if (wrongMap[g] !== undefined) tags.push({ t: '오답', k: 'wrong' });
+      if (isCarry(g)) tags.push({ t: w.from ? w.from + '주차 이월' : '이월', k: 'carry' });
+      return { w, g, tags };
+    });
+    return (
+      React.createElement("div", { className: "fc-host" },
+      React.createElement(FlashDeck, { scope: 'rv', decks: [{ key: 'pool', label: '복습 대상', short: '복습', items: items }], mastery: mastery, onRate: onRate,
+        next: onTest ? { t: '복습 테스트 가기', go: onTest } : null,
+        note: '테스트 오답과 몰라요 단어입니다. 오답 단어는 복습 테스트를 통과해야 복습 대상에서 빠집니다.' })));
+
+  }
 
   return (
     React.createElement("div", null,
@@ -3601,6 +4116,15 @@ function App() {
   const [wrongMap, setWrongMap] = useState(() => normalizeWrongMap(saved.wrongMap));
   const [reviewCleared, setReviewCleared] = useState(saved.reviewCleared || {});
   const [accepted, setAccepted] = useState(saved.accepted || {});
+  // 보기 방식(목록·플래시카드). 학습 탭과 복습 탭이 함께 쓰고, 주차 기록이 아니라 이 기기의 voka-fc 에 둔다(eng-0 의 fcGet·fcSet)
+  const [view, setView] = useState(() => fcGet().v === 'cards' ? 'cards' : 'list');
+  const changeView = useCallback((v) => {
+    setView(v === 'cards' ? 'cards' : 'list');
+    fcSet(v === 'cards' ? { v: 'cards', seen: 1 } : { v: 0 });
+    const el = document.querySelector('#root .mcontent');if (el) el.scrollTop = 0;
+  }, []);
+  const goTest = useCallback(() => setTab('test'), []);     // 플래시카드를 한 바퀴 마친 화면의 「테스트 하러 가기」
+  const goRtest = useCallback(() => setTab('rtest'), []);
 
   const studyProg = useMemo(() => calcStudyProgress(mastery), [mastery]);
   const testProg = useMemo(() => calcTestProgress(results), [results]);
@@ -3874,6 +4398,9 @@ function App() {
     if (mode === 'mc') setMcSeeds((p) => ({ ...p, [kp]: (p[kp] || 0) + 1 }));   // 객관식이면 이 Day·방향의 보기를 새로 섞는다
   }, [mode, dir, day]);
 
+  // 보기 방식 버튼은 학습 탭과, 복습할 단어가 있는 복습 탭에 나온다
+  const viewTab = tab === 'study' || tab === 'review' && reviewPool.length > 0;
+
   return (
     React.createElement("div", { className: "app" },
     React.createElement(Sidebar, { day: day, setDay: setDay, mode: mode, dir: dir, results: results,
@@ -3895,14 +4422,15 @@ function App() {
     React.createElement("button", { className: `tab ${tab === 'log' ? 'on' : ''}`, onClick: () => { if (tab === 'log') return; __logNotice(() => setTab('log')); } }, "기록")
     )
     ),
-    React.createElement("div", { className: "mcontent" },
+    React.createElement("div", { className: "mcontent" + (viewTab && view === 'cards' ? " fc-on" : "") },
+    viewTab && React.createElement(ViewSeg, { view: view, onChange: changeView }),
     React.createElement(MobileNav, { full: tab === 'log', name: shownName, setName: setName, locked: !!portalUser, studyProg: studyProg, testProg: testProg,
       revDone: Object.keys(reviewCleared).length, revTotal: Object.keys(reviewCleared).length + reviewPool.length }),
     React.createElement(TtsPanel, null),
     tab === 'study' ?
     React.createElement(StudyView, { dayIndex: day, dayWords: dayWords, globalStart: off,
       revealed: revealed, onToggleReveal: toggleReveal, onToggleRevealKey: toggleRevealKey, onToggleAll: toggleAll,
-      mastery: mastery, onRate: rateWord, reviewWords: revWords, carryWords: CARRY, carryStart: TOTAL }) :
+      mastery: mastery, onRate: rateWord, reviewWords: revWords, carryWords: CARRY, carryStart: TOTAL, view: view, onTest: goTest }) :
     tab === 'test' ?
     React.createElement(TestView, { dayIndex: day, newWords: dayWords, reviewWords: revWords, globalStart: off, carryWords: CARRY, carryStart: TOTAL,
       mode: mode, dir: dir, resetSeed: mcSeeds[`${mode[0]}${dir}-${day}`] || 0,
@@ -3911,7 +4439,7 @@ function App() {
       onCheckAllFree: checkAllFree, onReset: resetDay, onRetry: retryOne, onAccept: acceptOne, accepted: accepted,
       onModeChange: setMode, onDirChange: setDir }) :
     tab === 'review' ?
-    React.createElement(ReviewView, { pool: reviewPool, mastery: mastery, onRate: rateWord, wrongMap: wrongMap }) :
+    React.createElement(ReviewView, { pool: reviewPool, mastery: mastery, onRate: rateWord, wrongMap: wrongMap, view: view, onTest: goRtest }) :
     tab === 'rtest' ?
     React.createElement(ReviewTestView, { pool: reviewPool, mode: mode, dir: dir, onModeChange: setMode, onDirChange: setDir,
       answers: answers, results: results, onAnswer: setAnswer, onResult: setResult, onRetry: retryOne,
