@@ -358,8 +358,20 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:2px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:13px;bottom:10px}
 }
+/* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자와 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker). 서버 답이 오기 전에는 숨김 */
+#inhalt .vc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px 22px;background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;opacity:0;transition:opacity .4s var(--ease)}
+#inhalt .vc.on{opacity:1}
+#inhalt .vc[hidden]{display:none}
+#inhalt .vc-i{display:flex;align-items:baseline;gap:8px;min-width:0}
+#inhalt .vc-n{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+#inhalt .vc-l{font-size:13px;font-weight:600;color:var(--text-m)}
+#inhalt .vc-dot{align-self:center;width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.45);animation:vcp 2.4s ease-out infinite}
+@keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+@media (prefers-reduced-motion:reduce){#inhalt .vc-dot{animation:none}#inhalt .vc{transition:none}}
+@media (max-width:620px){#inhalt .vc{padding:9px 14px;gap:4px 20px;border-radius:14px}#inhalt .vc-n{font-size:18px}#inhalt .vc-l{font-size:12px}}
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
 </head>
 <body>
 
@@ -400,6 +412,10 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
       </div>
     </aside>
     <nav class="side-r" aria-label="학습 자료">
+      <div class="vc" id="vc" hidden role="group" aria-label="접속자 수">
+        <div class="vc-i"><b class="vc-n" id="vc-total">0</b><span class="vc-l">누적 접속자</span></div>
+        <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
+      </div>
       <section class="cat" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
         <ul class="grid one">
@@ -830,6 +846,29 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 })();
 </script>
 <!-- ===== /목차 공지사항 ===== -->
+<!-- ===== 접속자 카운터 (누적 접속자 · 지금 공부 중) ===== -->
+<script>
+/* 서버(Cloudflare Worker soda-counter)의 /stats를 불러와 목차 맨 위 카운터에 표시합니다. 만드는 법·설정은 README 「접속자 카운터」.
+   - 각 학습 앱 페이지가 1분마다 보내는 신호로 접속 중인 사람을 셉니다(페이지 head의 #soda-presence).
+   - 서버가 답하지 않으면 카운터는 숨겨 둔 채로 두고, 한 번 나온 뒤 잠시 끊기면 마지막 숫자를 그대로 둡니다. */
+(function(){
+  var URL='https://soda-counter.windschlaf.workers.dev/stats',box=document.getElementById('vc'),t=document.getElementById('vc-total'),l=document.getElementById('vc-live'),timer=null;
+  if(!box||!t||!l||!window.fetch)return;
+  function fmt(n){return Number(n).toLocaleString('ko-KR');}
+  function load(){
+    if(document.visibilityState==='hidden')return;
+    fetch(URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+      if(!d||!isFinite(d.total)||!isFinite(d.live))return;
+      t.textContent=fmt(d.total);l.textContent=fmt(d.live);
+      if(box.hidden){box.hidden=false;requestAnimationFrame(function(){box.classList.add('on');});}
+    }).catch(function(){});
+  }
+  function start(){load();if(!timer)timer=setInterval(load,30000);}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
+  start();
+})();
+</script>
+<!-- ===== /접속자 카운터 ===== -->
 <!-- ===== SODA 공통 홈 화면에 앱 추가 ===== -->
 <style id="a2hs-css">
 .a2hs-btn{display:block;width:-webkit-max-content;width:max-content;align-self:flex-start;margin:14px 0 0;padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;line-height:1.4;color:#6B6B66;cursor:pointer;border-radius:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#CFCEC8;-webkit-tap-highlight-color:transparent}
