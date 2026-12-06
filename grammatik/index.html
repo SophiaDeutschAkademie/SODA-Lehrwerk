@@ -807,7 +807,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
 <script type="application/json" id="sx-wx">[{"n":"W1","q":16,"lv":[7,5,4],"level":"A1","range":[1,11],"ko":"통합 복습 1","de":"Wiederholung 1 · Lektion 01–11","w":1,"src":"uebungen/W1.json?v=3d3df737e0"},{"n":"W2","q":16,"lv":[7,5,4],"level":"A2","range":[12,20],"ko":"통합 복습 2","de":"Wiederholung 2 · Lektion 12–20","w":1,"src":"uebungen/W2.json?v=553871c5de"},{"n":"W3","q":16,"lv":[7,5,4],"level":"B1","range":[21,29],"ko":"통합 복습 3","de":"Wiederholung 3 · Lektion 21–29","w":1,"src":"uebungen/W3.json?v=6dbf119f13"},{"n":"W4","q":16,"lv":[7,5,4],"level":"B2","range":[30,37],"ko":"통합 복습 4","de":"Wiederholung 4 · Lektion 30–37","w":1,"src":"uebungen/W4.json?v=ca89762aa5"}]</script>
 <script type="application/json" id="sx-c1">{"ko":"C1 문법","de":"Grammatik C1","lessons":[{"n":"38","ko":"명사체 1 — 부사절을 전치사구로","de":"Nominalisierung I: Vom Nebensatz zur Präpositionalgruppe","title":"Lektion 38 · 명사체 1 — 부사절을 전치사구로","src":"lessons/L38.json?v=951cc0a52a"},{"n":"39","ko":"명사체 2 — dass 문장을 명사구로","de":"Nominalisierung II: Vom dass-Satz zur Nominalgruppe","title":"Lektion 39 · 명사체 2 — dass 문장을 명사구로","src":"lessons/L39.json?v=8e204ea4f5"},{"n":"40","ko":"기능동사 구문","de":"Funktionsverbgefüge: Nomen-Verb-Verbindungen","title":"Lektion 40 · 기능동사 구문","src":"lessons/L40.json?v=7f3e2164b4"},{"n":"41","ko":"분사 구문 심화 — zu + 현재분사와 분사구문","de":"Erweiterte Partizipialattribute, Gerundiv und Partizipialsätze","title":"Lektion 41 · 분사 구문 심화 — zu + 현재분사와 분사구문","src":"lessons/L41.json?v=35c22f4cb8"},{"n":"42","ko":"수동의 확장과 대체 표현","de":"Passiv im Konjunktiv II, bekommen-Passiv und Passiversatz","title":"Lektion 42 · 수동의 확장과 대체 표현","src":"lessons/L42.json?v=f08c6cf1f6"},{"n":"43","ko":"화법조동사 바꿔 쓰기","de":"Modalverben und ihre Umschreibungen","title":"Lektion 43 · 화법조동사 바꿔 쓰기","src":"lessons/L43.json?v=7e584a8994"},{"n":"44","ko":"양보와 조건의 고급 구문","de":"Konzessive und konditionale Strukturen","title":"Lektion 44 · 양보와 조건의 고급 구문","src":"lessons/L44.json?v=c04a80a9ea"},{"n":"45","ko":"어순 심화 — 가운데 자리와 뒷자리","de":"Wortstellung im Mittelfeld und im Nachfeld","title":"Lektion 45 · 어순 심화 — 가운데 자리와 뒷자리","src":"lessons/L45.json?v=5241c3aa77"},{"n":"46","ko":"2격의 격식 표현과 동격","de":"Genitiv in der Schriftsprache und Apposition","title":"Lektion 46 · 2격의 격식 표현과 동격","src":"lessons/L46.json?v=9ad21524a9"}],"ux":[{"n":"38","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U38.json?v=64ba38274f","p":6},{"n":"39","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U39.json?v=e3ec028909","p":6},{"n":"40","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U40.json?v=4bdc04acee","p":6},{"n":"41","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U41.json?v=887caacc67","p":6},{"n":"42","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U42.json?v=a2699fa08d","p":6},{"n":"43","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U43.json?v=b5c898418b","p":6},{"n":"44","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U44.json?v=557f07eba2","p":6},{"n":"45","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U45.json?v=50eb128897","p":6},{"n":"46","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U46.json?v=2a41783272","p":6}],"wx":[{"n":"W5","q":27,"lv":[9,9,9],"level":"C1","range":[38,46],"ko":"통합 복습 5","de":"Wiederholung 5 · Lektion 38–46","w":1,"src":"uebungen/W5.json?v=6d996d5516"}]}</script>
 
-<script src="pager.js?v=11c3335a85"></script>
+<script src="pager.js?v=3ebb47b94e"></script>
 <script>(function () {
   'use strict';
 
@@ -1694,6 +1694,8 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
       main.innerHTML = html;
       mounted = true;
       injectAxEnd();
+      /* tables are laid out before the reading position is restored (pager.js: one line per row) */
+      if (window.SodaPager && window.SodaPager.fit) window.SodaPager.fit();
       jump(0);
       if (!resumeAt) return;
       whenSettled(function () {
@@ -1783,7 +1785,10 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
     main.style.fontSize = state.fs + 'px';
     save();
     if (pg) pg.refresh(); /* page view: split again at the new size, staying on the same place */
-    else jump(keep * scrollable());
+    else {
+      if (window.SodaPager && window.SodaPager.fit) window.SodaPager.fit(); /* scroll view: lay the tables out again at the new size */
+      jump(keep * scrollable());
+    }
   }
   function currentFs() { return state.fs || Math.round(parseFloat(getComputedStyle(main).fontSize)) || 17; }
   $('fa').addEventListener('click', function () { setFs(currentFs() + 1); });

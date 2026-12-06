@@ -49,7 +49,7 @@
   if (TRIAL && !INFO && getView() === null) return;
 
   /* 확인 화면에 보여 줄 스크립트 번호(올릴 때마다 바꿉니다)와 실패 기록 */
-  var BUILD = '2026-11-15.L7', KEY_ERR = 'sda-lehrwerk-grammatik-pg-err', lastErr = null;
+  var BUILD = '2026-12-06.T1', KEY_ERR = 'sda-lehrwerk-grammatik-pg-err', lastErr = null;
   function note(where, err) {
     try {
       var m = err && (err.message || err.name) ? (err.name || 'Error') + ': ' + (err.message || '') : String(err);
@@ -120,6 +120,40 @@
     + 'html table[data-tf="2"]{font-size:.76em!important}html table[data-tf="3"]{font-size:.71em!important}html table[data-tf="4"]{font-size:.66em!important}'
     + 'html table[data-tf="5"]{font-size:.62em!important}html table[data-tf="6"]{font-size:.58em!important}'
     + 'html table[data-tf="5"] th,html table[data-tf="5"] td,html table[data-tf="6"] th,html table[data-tf="6"] td{padding:5px 2px!important}'
+    /* 표의 글을 한 줄로(tlFit). 화면에서만 걸립니다 — 인쇄는 원래 표 그대로 */
+    + '@media screen{'
+    + 'html table[data-tl]{min-width:0!important}'
+    + 'html table[data-tl] th,html table[data-tl] td{white-space:nowrap!important;width:auto!important}'
+    + 'html table[data-tl] .tl-u{white-space:nowrap}'
+    + 'html table[data-tl-c] th,html table[data-tl-c] td{padding-left:var(--tl-p,8px)!important;padding-right:var(--tl-p,8px)!important}'
+    + 'html table[data-tl-f]{font-size:var(--tl-f)!important}'
+    + 'html .tbl-wrap[data-tl-w],html .dgm[data-tl-w]{width:var(--tl-w);max-width:none;margin-left:calc(50% - var(--tl-w) / 2)}'
+    /* 접는 칸: tl-e는 항목 사이에서만, tl-f는 낱말 사이에서 줄이 바뀝니다. 줄 끝에 온 항목(tl-b)은 구분점을 감추고 그 자리에서 줄을 바꿉니다. */
+    + 'html table[data-tl] td.tl-e,html table[data-tl] td.tl-f,html table[data-tl] th.tl-f{white-space:normal!important;text-wrap:balance}'
+    + 'html table[data-tl] td.tl-e .tc-ko{white-space:nowrap}'
+    + 'html table[data-tl] td.tl-f .tl-u{white-space:normal}'
+    + 'html table[data-tl] .tl-b>.tl-s{display:none}'
+    + 'html table[data-tl] .tl-b::after{content:"\\A";white-space:pre}'
+    /* 변화표(decl-m): 좁은 화면에서는 성(m·f·n·pl) 칸의 폭을 같게 둡니다(교재의 원래 모양 그대로: 네 칸이면 21%, 세 칸이면 29%) */
+    + 'html table.decl-m[data-tl][data-tl-q] th:not(:first-child){width:21%!important}'
+    + 'html table.decl-m[data-tl][data-tl-q] tr:has(>th:nth-child(4):last-child)>th:not(:first-child){width:29%!important}'
+    /* 쌓기: 행 안에서 칸을 차례대로 줄에 담습니다. 칸 폭(--tl-b…)은 tlGrid가 열마다 정하고, 혼자서 폭을 넘는 칸(tl-x)은 한 줄을 다 씁니다 */
+    + 'html table[data-tl="s"]{display:block;width:100%!important}'
+    + 'html table[data-tl="s"]>thead,html table[data-tl="s"]>tbody{display:block}'
+    + 'html table[data-tl="s"] tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:6px 0 7px;border-top:1px solid var(--bd)}'
+    + 'html table[data-tl="s"] td{display:block;flex:0 0 auto;min-width:0;box-sizing:border-box;border:0!important;text-align:left!important;padding:1px var(--tl-sp,9px)!important;background:none!important}'
+    + 'html table[data-tl="s"] td:nth-child(1){flex:var(--tl-g1,0) 0 var(--tl-b1,auto)}html table[data-tl="s"] td:nth-child(2){flex:var(--tl-g2,0) 0 var(--tl-b2,auto)}'
+    + 'html table[data-tl="s"] td:nth-child(3){flex:var(--tl-g3,0) 0 var(--tl-b3,auto)}html table[data-tl="s"] td:nth-child(4){flex:var(--tl-g4,0) 0 var(--tl-b4,auto)}'
+    + 'html table[data-tl="s"] td:nth-child(5){flex:var(--tl-g5,0) 0 var(--tl-b5,auto)}html table[data-tl="s"] td:nth-child(6){flex:var(--tl-g6,0) 0 var(--tl-b6,auto)}'
+    + 'html table[data-tl="s"] td:nth-child(7){flex:var(--tl-g7,0) 0 var(--tl-b7,auto)}html table[data-tl="s"] td:nth-child(8){flex:var(--tl-g8,0) 0 var(--tl-b8,auto)}'
+    + 'html table[data-tl="s"] td.tl-x{flex:0 0 100%}'
+    /* 쌓은 표의 머리줄은 칸 이름을 한 줄에 차례로 적습니다 */
+    + 'html table[data-tl="s"] thead tr{display:block;padding:6px var(--tl-sp,9px)}'
+    + 'html table[data-tl="s"] th{display:inline;padding:0!important;border:0!important;background:none!important;white-space:normal!important}'
+    + 'html table[data-tl="s"] th+th::before{content:"·";margin:0 7px;opacity:.55}'
+    + '}'
+    + '@media screen and (max-width:640px){html table[data-tl-f]:not([data-tf]) th{font-size:max(10.5px,1em)!important}}'
+    + '@media screen and (min-width:641px){html table[data-tl="s"] tbody tr{padding:9px 0 10px}html table[data-tl="s"] thead tr{padding-top:9px;padding-bottom:9px}}'
     + '@media(max-width:640px){html:not(.pg-on) .qg[data-sq="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}html:not(.pg-on) .qg[data-sq="1"]{grid-template-columns:minmax(0,1fr)}}'
     /* 문제(바로 확인·복습): 한 페이지에 여러 문제가 들어가도록 촘촘하게. 선지는 길이에 따라 한 줄에 4개·2개·1개로 놓습니다(quizFit이 정함). */
     + '.pg-body .quiz-block{gap:16px;margin-bottom:18px}'
@@ -750,6 +784,7 @@
     while (el && guard++ < 600) {
       if (!S.lsnap[P.cur.leaf.__pgn]) snapLeaf(el);
       P.top.appendChild(el);
+      tlFit(el, S.qfit);
       tableFit(el, S.qfit);
       phoneFit(el, S.pf);
       if (P.wide) fxFit(el);
@@ -1093,7 +1128,7 @@
   function gather(holder) {
     resetTips();
     undoAll();
-    if (S.qfit) { for (var q = 0; q < S.qfit.length; q++) { S.qfit[q].removeAttribute('data-pg-q'); S.qfit[q].removeAttribute('data-pg-qm'); S.qfit[q].removeAttribute('data-tf'); } S.qfit = []; }
+    if (S.qfit) { for (var q = 0; q < S.qfit.length; q++) { S.qfit[q].removeAttribute('data-pg-q'); S.qfit[q].removeAttribute('data-pg-qm'); S.qfit[q].removeAttribute('data-tf'); if (S.qfit[q].tagName === 'TABLE') tlReset(S.qfit[q]); } S.qfit = []; }
     undoPF(S.pf);
     for (var i = 0; i < S.orig.length; i++) holder.appendChild(S.orig[i]);
     for (i = 0; i < S.leaves.length; i++) if (S.leaves[i].leaf.parentNode) S.leaves[i].leaf.parentNode.removeChild(S.leaves[i].leaf);
@@ -1663,6 +1698,474 @@
   }
   /* how — 없음: 앱이 과를 막 열었을 때(pos: 읽던 비율), 'user': 책 버튼을 눌렀을 때, 'auto': 화면을 돌리거나 창 크기가 바뀌었을 때.
      스크롤로 보던 중이었다면 화면에 보이던 자리에서 시작합니다. */
+  /* ───────────── 표의 글을 한 줄로 놓기(표 배치, tl) ─────────────
+     표 칸의 글이 길어 다음 줄로 밀리면 읽기 어렵습니다. 그래서 표마다 폭을 재서 이 차례로 놓습니다(스크롤 보기·페이지 보기, 교재·부록 모두).
+       ① 한 줄(data-tl="o")      모든 칸을 줄바꿈 없이 놓습니다. 본문 폭에 안 들어가면 칸 여백을 줄이고(data-tl-c), 글자를 조금 줄이고(data-tl-f),
+                                 스크롤 보기의 넓은 화면에서는 표를 본문 단보다 넓게 펼칩니다(.tbl-wrap[data-tl-w], 화면 좌우 여백 안에서 TL_CAP까지).
+       ② 항목 줄바꿈(data-tl="t") 그래도 안 되면 긴 칸만 접습니다. 줄은 「 · 」로 나열한 항목 사이에서만 바뀌고(항목 하나는 늘 한 줄),
+                                 접는 칸은 가장 넓은 칸부터 고릅니다. 접힌 줄은 길이를 고르게 맞춥니다(text-wrap:balance).
+       ③ 쌓기(data-tl="s")       핸드폰처럼 좁은 화면에서 긴 칸이 있으면 그 칸을 행 아래로 내려 표의 폭을 다 쓰게 합니다(짧은 칸들은 윗줄에 나란히).
+                                 변화표(decl-m)와 낱말 표(칸이 넷 이상이고 모두 짧음)는 칸끼리 견주어 보는 표라서 쌓지 않고, 글자를 TL_MIN까지 줄이거나 긴 칸만 접습니다.
+     과의 HTML에서 바꾸는 것은 칸 안의 항목을 <span class="tl-u">로 감싸는 것뿐이고(글자는 그대로), 나머지는 표시(data-tl…, 칸의 tl-e·tl-f·tl-x)와
+     CSS 변수(--tl-…)라서 tlReset으로 모두 지웁니다. 인쇄에는 걸리지 않습니다(모양이 @media screen 안에 있음).
+     끝까지 안 맞는 표는 표시를 지우고 아래의 예전 방식(tableFit, data-tf)에 맡깁니다. */
+  var TL_ONE = 0.92;       /* 글자를 이만큼까지 줄여 한 줄에 들어가면 줄입니다 */
+  var TL_MIN = 0.86;       /* 쌓지 않는 표(변화표·낱말 표)는 이만큼까지 */
+  var TL_KEEP = 0.96;      /* 넓게 펼치기 전에, 이만큼만 줄여 본문 폭에 들어가면 본문 폭에 둡니다 */
+  var TL_CAP = 1040;       /* 넓게 펼친 표의 최대 폭(px) */
+  var TL_EDGE = 24;        /* 넓게 펼친 표와 화면 가장자리 사이(px) */
+  var TL_STEP = 48;        /* 펼칠 때는 본문 단보다 적어도 이만큼 넓게(조금만 삐져나오면 어긋나 보임) */
+  var TL_NARROW = 560;     /* 표가 놓일 폭이 이보다 좁으면 '좁은 화면'으로 보고 쌓기를 씁니다 */
+  var TL_SHARE = 0.55;     /* 좁은 화면: 접는 칸 하나가 표 폭의 이만큼을 쓰면 쌓지 않고 표 모양 그대로 둡니다 */
+  var TL_GRID = 0.45;      /* 가장 넓은 칸도 표 폭의 이만큼을 넘지 않으면 '모든 칸이 짧은' 표로 봅니다 */
+  var TL_SPLIT = 5;        /* 낱말 표: 글 한가운데서 접힌 행이 이 수의 행마다 하나보다 많으면 표 모양을 버리고 쌓습니다 */
+  var TL_LOOSE = 0.78;     /* 낱말 표: 글자를 이만큼 줄여야 한 줄이 되는 정도까지만 표 모양을 지키고, 그보다 모자라면 쌓습니다 */
+  var TL_SP = 9, TL_SP2 = 13;   /* 쌓은 표의 칸 좌우 여백(px): 핸드폰, 그 밖. 모양(CSS)의 padding(--tl-sp)과 같아야 합니다 */
+  var TL_BOX = '.dgm,.callout,.trap,.bq,.summary-card,.kc,.lk-intro,.qi';   /* 이 상자 안의 표는 상자 밖으로 펼치지 않습니다 */
+  var RE_DOT = /\s+·\s+/, RE_SLASH = /\s+\/\s+/;
+
+  /* 칸 안의 항목(「 · 」로 나열한 것)을 하나씩 .tl-u로 감쌉니다. 구분점은 앞 항목 끝에 붙여(.tl-s) 줄 첫머리에 오지 않게 합니다.
+     「a · b / c · d」처럼 빗금이 바깥 구분이면 빗금에서 나눕니다. 항목이 둘 이상이면 true. */
+  function tlUnits(td) {
+    var own = '', c, i, n = 0;
+    for (c = td.firstChild; c; c = c.nextSibling) if (c.nodeType === 3) own += c.data;
+    if (!RE_DOT.test(own)) return false;
+    var re = RE_SLASH.test(own) ? /(\s+\/)(\s+)/ : /(\s+·)(\s+)/;
+    var nodes = [], frag = doc.createDocumentFragment(), cur = null;
+    for (c = td.firstChild; c; c = c.nextSibling) nodes.push(c);
+    var put = function (node) { if (!cur) { cur = mk('span', 'tl-u'); frag.appendChild(cur); n++; } cur.appendChild(node); };
+    for (i = 0; i < nodes.length; i++) {
+      c = nodes[i];
+      if (c.nodeType === 3) {
+        var s = c.data, m, sp;
+        while ((m = re.exec(s))) {
+          if (m.index > 0) put(doc.createTextNode(s.slice(0, m.index)));
+          if (cur) {
+            sp = mk('span', 'tl-s'); sp.textContent = m[1].replace(/\s+/, ' ');
+            cur.appendChild(sp); cur = null;
+            frag.appendChild(doc.createTextNode(' '));
+          } else frag.appendChild(doc.createTextNode(m[0]));
+          s = s.slice(m.index + m[0].length);
+        }
+        if (s) { if (cur || /\S/.test(s)) put(doc.createTextNode(s)); else frag.appendChild(doc.createTextNode(s)); }
+        td.removeChild(c);
+      } else if (c.nodeType === 1 && (c.tagName === 'BR' || cs(c).display.indexOf('inline') !== 0)) {
+        cur = null; frag.appendChild(c);               /* 줄바꿈·뜻풀이 줄(.tc-ko)은 항목 사이의 경계 */
+      } else if (c.nodeType === 1) put(c);
+      else frag.appendChild(c);
+    }
+    td.appendChild(frag);
+    return n > 1;
+  }
+  function tlPrep(t) {
+    if (t.__tl) return;
+    t.__tl = 1;
+    var q = t.getElementsByTagName('td'), list = [], i;
+    for (i = 0; i < q.length; i++) list.push(q[i]);
+    for (i = 0; i < list.length; i++) if (!list[i].querySelector('.tl-u') && tlUnits(list[i])) list[i].classList.add('tl-m');
+  }
+  function tlDrop(el, prop) {
+    if (!el.style.getPropertyValue(prop)) return;
+    el.style.removeProperty(prop);
+    if (el.getAttribute('style') === '') el.removeAttribute('style');
+  }
+  function tlUnclass(el) {
+    el.classList.remove('tl-e'); el.classList.remove('tl-f'); el.classList.remove('tl-x'); el.classList.remove('tl-b');
+    if (el.getAttribute('class') === '') el.removeAttribute('class');
+  }
+  /* 표 하나의 배치 표시를 모두 지웁니다(항목을 감싼 .tl-u는 그대로 둡니다 — 표시가 없으면 모양에 영향이 없음). */
+  function tlReset(t) {
+    var w = t.parentNode, l, i;
+    if (t.hasAttribute('data-tl')) {
+      l = t.querySelectorAll('.tl-e,.tl-f,.tl-x,.tl-b');
+      for (i = 0; i < l.length; i++) tlUnclass(l[i]);
+    }
+    t.removeAttribute('data-tl'); t.removeAttribute('data-tl-c'); t.removeAttribute('data-tl-f'); t.removeAttribute('data-tl-q');
+    tlDrop(t, '--tl-f'); tlDrop(t, '--tl-p'); tlDrop(t, '--tl-sp');
+    if (t.style.length) for (i = 1; i <= 8; i++) { tlDrop(t, '--tl-b' + i); tlDrop(t, '--tl-g' + i); }
+    var h = w && w.nodeType === 1 ? (w.hasAttribute('data-tl-w') ? w : w.parentNode) : null;
+    if (h && h.nodeType === 1 && h.hasAttribute('data-tl-w')) { h.removeAttribute('data-tl-w'); tlDrop(h, '--tl-w'); }
+    t.__tlx = 0; t.__tlng = 0;
+  }
+  function tlWidths(t) {
+    var hr = t.tHead.rows[0], out = [], i;
+    for (i = 0; i < hr.cells.length; i++) out.push(hr.cells[i].getBoundingClientRect().width);
+    return out;
+  }
+  function tlSum(a) { var s = 0, i; for (i = 0; i < a.length; i++) s += a[i]; return s; }
+  function tlEach(t, j, f) {
+    var rs = t.rows, i, c;
+    for (i = 0; i < rs.length; i++) { c = rs[i].cells[j]; if (c) f(c); }
+  }
+  function tlFont(o, f) {
+    o.f = f;
+    o.t.style.setProperty('--tl-f', (Math.floor(o.fs * f * 0.996 * 100) / 100) + 'px');
+    o.t.setAttribute('data-tl-f', '');
+  }
+  function tlWide(o, W) {
+    var v = Math.ceil(W) + o.ex, was = parseFloat(o.host.style.getPropertyValue('--tl-w')) || 0;
+    if (v > was) o.host.style.setProperty('--tl-w', v + 'px');       /* 한 상자에 표가 둘이면 넓은 쪽에 맞춥니다 */
+    o.host.setAttribute('data-tl-w', '');
+  }
+  function tlOver(o) { return o.t.getBoundingClientRect().width - (o.w.clientWidth - o.pw); }
+  /* 접는 칸(tl-e: 항목 사이에서만, tl-f: 낱말 사이에서) 표시. all이면 모든 칸. */
+  function tlFold(o, cols, all) {
+    var j;
+    for (j = 0; j < o.n; j++) {
+      if (!all && cols.indexOf(j) < 0) continue;
+      tlEach(o.t, j, function (c) {
+        if (c.tagName === 'TD' && c.classList.contains('tl-m')) c.classList.add('tl-e'); else if (all || c.tagName === 'TH') c.classList.add('tl-f');
+      });
+    }
+  }
+  function tlGiveUp(o) { tlReset(o.t); o.t.__tlx = 1; o.mode = 'x'; }
+
+  /* 줄바꿈 없이 놓였을 때 el 안의 글이 차지하는 폭 */
+  /* 칸의 글이 항목 한가운데서(문장 중간에서) 접혔는지 봅니다. 낱말 사이에서 접어도 되는 칸(tl-f)만 그럴 수 있습니다 */
+  function tlSplit(c) {
+    if (!c.classList.contains('tl-f') || !c.firstChild) return false;
+    var us = c.querySelectorAll('.tl-u'), i;
+    if (us.length) { for (i = 0; i < us.length; i++) if (us[i].getClientRects().length > 1) return true; return false; }
+    var r = rng(); r.selectNodeContents(c);
+    var rs = r.getClientRects(), a = [], n = 0, bot = -1e9, x;
+    for (i = 0; i < rs.length; i++) if (rs[i].width > 0.5 && rs[i].height > 0.5) a.push(rs[i]);
+    a.sort(function (p, q) { return p.top - q.top; });
+    for (i = 0; i < a.length; i++) { x = a[i]; if ((x.top + x.bottom) / 2 > bot - 1) { n++; bot = x.bottom; } else if (x.bottom > bot) bot = x.bottom; }
+    return n > 1 + c.querySelectorAll('br,.tc-ko').length;
+  }
+  function tlNat(el) {
+    if (!el.firstChild) return 0;
+    var r = rng(); r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  }
+  /* 칸을 접었을 때 필요한 가장 좁은 폭(여백 빼고): 항목이 여럿인 칸은 가장 긴 항목, 그 밖의 칸은 글 전체 */
+  function tlCellMin(c) {
+    var m = 0, k, x, v, n, a = null, z = null, r;
+    if (c.classList.contains('tl-m')) {
+      for (k = 0; k < c.children.length; k++) {
+        x = c.children[k];
+        if (x.tagName === 'BR') continue;
+        v = x.classList.contains('tl-u') ? x.getBoundingClientRect().width : tlNat(x);
+        if (v > m) m = v;
+      }
+      return m;
+    }
+    if (!c.querySelector('.tc-ko')) return tlNat(c);
+    /* 뜻풀이 줄(.tc-ko, 한 줄을 다 쓰는 상자)이 든 칸: 줄마다 재서 가장 긴 줄 */
+    r = rng();
+    var flush = function () { if (a) { r.setStartBefore(a); r.setEndAfter(z); v = r.getBoundingClientRect().width; if (v > m) m = v; a = z = null; } };
+    for (n = c.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1 && (n.tagName === 'BR' || n.classList.contains('tc-ko'))) {
+        flush();
+        if (n.tagName !== 'BR') { v = tlNat(n); if (v > m) m = v; r = rng(); }
+      } else { if (!a) a = n; z = n; }
+    }
+    flush();
+    return m;
+  }
+  /* 머리 칸을 낱말 사이에서 접었을 때의 가장 좁은 폭(가장 긴 낱말) */
+  function tlWordMax(th) {
+    var tw = doc.createTreeWalker(th, 4, null, false), n, m = 0, re = /\S+/g, x, r = rng(), v;
+    while ((n = tw.nextNode())) {
+      re.lastIndex = 0;
+      while ((x = re.exec(n.data))) {
+        r.setStart(n, x.index); r.setEnd(n, x.index + x[0].length);
+        v = r.getBoundingClientRect().width;
+        if (v > m) m = v;
+      }
+    }
+    return m;
+  }
+
+  /* 표 여러 개를 한꺼번에 놓습니다. 쓰기와 재기를 묶어서 하므로 표가 많아도(부록 157개) 문서를 다시 놓는 횟수가 늘지 않습니다:
+     모든 표를 줄바꿈 없이 놓아 한 번 재고(①), 그 값으로 배치를 정해 한 번에 쓰고(①), 넘친 것이 있는지 확인합니다(②).
+     page: 페이지 보기(표를 본문 밖으로 펼치지 않음) */
+  function tlRun(ts, page) {
+    var J = [], i, j, k, o, t, w, c;
+    /* ── 쓰기 ⓪: 항목을 감싸고, 우선 모든 칸을 줄바꿈 없이 놓아 봅니다 ── */
+    for (i = 0; i < ts.length; i++) {
+      t = ts[i]; w = t.parentNode;
+      if (!w || w.nodeType !== 1 || !t.tHead || !t.tHead.rows.length || !t.tBodies.length || !t.tBodies[0].rows.length) { t.__tlx = 1; continue; }
+      tlPrep(t);
+      t.setAttribute('data-tl', 'o');
+      J.push({ t: t, w: w });
+    }
+    if (!J.length) return;
+    var vw = root.clientWidth || window.innerWidth || 0, phone = vw <= 640;
+
+    /* ── 재기 ①: 표가 놓일 폭(A)에 들어갔는지 봅니다. 안 들어간 표는 제 폭으로 늘어나 있으므로 지금의 칸 폭이 곧 '줄바꿈 없는 폭'입니다.
+          그런 표는 배치를 정하는 데 쓸 값을 여기서 다 잽니다(칸마다 줄바꿈 없는 폭과, 접었을 때의 가장 좁은 폭) ── */
+    for (i = 0; i < J.length; i++) {
+      o = J[i]; t = o.t; w = o.w;
+      var ws = cs(w), hr = t.tHead.rows[0];
+      o.pw = px(ws.paddingLeft) + px(ws.paddingRight);
+      o.A = w.clientWidth - o.pw;
+      o.n = hr.cells.length;
+      o.tw = t.getBoundingClientRect().width;
+      o.decl = t.classList.contains('decl-m');
+      o.eq = o.decl && vw <= 840 && (o.n === 4 || o.n === 5);      /* 변화표는 좁은 화면에서 성(m·f·n·pl) 칸의 폭을 같게 둡니다 */
+      if (o.A <= 0 || !o.n || o.tw <= 0) { o.mode = 'x'; continue; }
+      if (o.tw <= o.A + 0.5) { o.mode = 'o'; o.fit = 1; continue; }
+      o.max = tlWidths(t); o.sum = tlSum(o.max);
+      o.fs = px(cs(t).fontSize);
+      /* 칸 여백을 줄였을 때의 폭은 계산으로 구합니다(여백은 더하고 빼면 되는 값) */
+      var body = t.tBodies[0].rows, pads = [], pmin = 1e9, st, wm = 0;
+      for (j = 0; j < o.n; j++) {
+        c = body[0].cells[j] || hr.cells[j]; st = cs(c);
+        pads.push(px(st.paddingLeft) + px(st.paddingRight));
+        if (pads[j] < pmin) pmin = pads[j];
+      }
+      o.P = Math.min(pmin / 2, phone ? 5 : 8);
+      o.maxC = []; o.padT = 0; o.padC = [];
+      for (j = 0; j < o.n; j++) {
+        o.padC.push(Math.min(pads[j], 2 * o.P));
+        o.maxC.push(o.max[j] - pads[j] + o.padC[j]);
+        o.padT += o.padC[j];
+        if (o.maxC[j] > wm) wm = o.maxC[j];
+      }
+      o.sumC = tlSum(o.maxC);
+      /* 넓게 펼칠 수 있는 것: 본문에 바로 놓인 표, 또는 본문에 바로 놓인 도식 상자(.dgm) 안의 표(상자째 펼칩니다) */
+      o.out = o.A; o.host = null; o.ex = 0;
+      if (!page && vw > 640 && is(w, '.tbl-wrap') && w.parentNode && w.parentNode.closest) {
+        var bx = w.parentNode;
+        if (!bx.closest(TL_BOX)) o.host = w;
+        else if (is(bx, '.dgm') && bx.parentNode && bx.parentNode.closest && !bx.parentNode.closest(TL_BOX)) o.host = bx;
+        if (o.host) {
+          o.ex = o.host.offsetWidth - o.A;
+          var room = Math.min(vw - 2 * TL_EDGE, TL_CAP) - o.ex;
+          if (room >= o.A + TL_STEP) o.out = room; else o.host = null;      /* 펼칠 자리가 조금뿐이면 펼치지 않습니다 */
+        }
+      }
+      o.narrow = o.out < TL_NARROW;
+      /* 낱말 표(칸이 넷 이상이고 모든 칸이 짧음: 불규칙 동사표, 동사 활용표)는 변화표처럼 칸끼리 견주어 보는 표라서 쌓지 않고 글자를 더 줄입니다 */
+      o.grid = o.decl || (!t.__tlng && o.n >= 4 && wm <= TL_GRID * o.out);
+      var lim = o.grid ? TL_MIN : TL_ONE, f;
+      if (o.sumC <= o.A + 0.5) { o.mode = 'o'; o.c = 1; continue; }
+      f = (o.A - o.padT) / (o.sumC - o.padT);
+      if (f >= (o.host ? TL_KEEP : lim)) { o.mode = 'o'; o.c = 1; o.fz = f; continue; }
+      if (o.host) {
+        if (o.sum <= o.out + 0.5) { o.mode = 'o'; o.wd = Math.max(o.sum + 1, o.A + TL_STEP); continue; }
+        if (o.sumC <= o.out + 0.5) { o.mode = 'o'; o.c = 1; o.wd = Math.max(o.sumC + 1, o.A + TL_STEP); continue; }
+        f = (o.out - o.padT) / (o.sumC - o.padT);
+        if (f >= lim) { o.mode = 'o'; o.c = 1; o.fz = f; o.wd = o.out; continue; }
+      }
+      /* 한 줄로는 안 됩니다.
+         칸마다, 접었을 때의 가장 좁은 폭을 잽니다: 머리 칸은 낱말 사이에서, 본문 칸은 항목 사이에서 접습니다.
+         접어도 좁아지지 않는 칸(항목이 하나뿐인 칸들)은 재지 않고 줄바꿈 없는 폭 그대로 둡니다. 쌓을 때 한 줄을 다 쓸 칸은 칸마다 재 둡니다(o.cm). */
+      o.min = []; o.cm = {};
+      var canStack = !o.decl && o.n >= 2;
+      o.sp = phone ? TL_SP : TL_SP2;
+      for (j = 0; j < o.n; j++) {
+        var th = hr.cells[j], multi = false, thNat = tlNat(th) + pads[j], thTop = thNat >= o.max[j] - 0.75;
+        var wideS = canStack && o.maxC[j] - 2 * o.P + 2 * o.sp + 1 > o.A + 0.5;
+        for (k = 0; k < body.length && !multi; k++) { c = body[k].cells[j]; if (c && c.classList.contains('tl-m')) multi = true; }
+        if (!multi && !thTop && !wideS) { o.min.push(o.maxC[j]); continue; }
+        var bm = 0, list = [], m;
+        for (k = 0; k < body.length; k++) {
+          c = body[k].cells[j];
+          if (!c) continue;
+          m = tlCellMin(c);
+          list.push({ c: c, m: m });
+          if (m > bm) bm = m;
+        }
+        o.cm[j] = list;
+        o.min.push(Math.min(o.maxC[j], Math.max(bm, thTop ? tlWordMax(th) : thNat - pads[j]) + o.padC[j] + 0.5));
+      }
+      /* 낱말 표는 될 수 있으면 표 모양을 지킵니다(글자는 한도까지 줄임):
+         ① 항목 사이에서만 접으면 들어갈 때 ② 칸 여백을 더 줄이면 그렇게 될 때 ③ 조금 모자라서 긴 칸 몇 개만 글 가운데서 접힐 때(놓은 뒤에 세어 봅니다).
+         그보다 많이 모자라면 다른 표처럼 쌓습니다 */
+      var g;
+      if (o.grid) {
+        var sMin = tlSum(o.min), P2 = Math.min(o.P, phone ? 3 : 5), cut = 0, txt = Math.max(1, sMin - o.padT);
+        for (j = 0; j < o.n; j++) cut += Math.max(0, o.padC[j] - 2 * P2);
+        if (o.decl) { /* 변화표는 글자를 미리 줄이지 않습니다(넘칠 때만 줄임) */ }
+        else if ((o.out - o.padT) / txt >= TL_MIN) o.fz = TL_MIN;
+        else if (cut > 0 && (o.out - o.padT + cut) / txt >= TL_MIN) {
+          o.fz = TL_MIN; o.P = P2;
+          for (j = 0; j < o.n; j++) { g = Math.max(0, o.padC[j] - 2 * P2); o.padC[j] -= g; o.maxC[j] -= g; o.min[j] -= g; }
+          o.padT -= cut; o.sumC -= cut;
+        }
+        else if ((o.out - o.padT) / (o.sumC - o.padT) >= TL_LOOSE) o.fz = TL_MIN;
+        else o.grid = false;
+      }
+      canStack = canStack && !o.grid;
+      /* 접을 칸을 고릅니다(가장 넓은 칸부터). 글자를 줄이는 표는 줄인 폭으로 셈합니다. 좁은 화면이면 쌓을지 정합니다 */
+      var fzT = o.fz || 1, ord = [], E = [], cur = 0;
+      var scl = function (x, q) { return (x - o.padC[q]) * fzT + o.padC[q]; };
+      for (j = 0; j < o.n; j++) { ord.push(j); cur += scl(o.maxC[j], j); }
+      ord.sort(function (a, b) { return o.maxC[b] - o.maxC[a]; });
+      for (k = 0; k < ord.length && cur > o.out + 0.5; k++) {
+        g = scl(o.maxC[ord[k]], ord[k]) - scl(o.min[ord[k]], ord[k]);
+        if (g > 0.5) { E.push(ord[k]); cur -= g; }
+      }
+      var okT = cur <= o.out + 0.5;
+      /* 쌓는 때 — 좁은 화면: 접는 칸 하나가 표 폭을 넉넉히 쓰는 경우가 아니면 쌓습니다.
+                   넓은 화면(태블릿·페이지 보기처럼 표를 펼칠 수 없는 곳): 항목 사이에서 접는 것만으로 안 될 때(문장 한가운데를 접어야 할 때)만 쌓습니다 */
+      if (canStack && (o.narrow ? !(okT && E.length === 1 && o.out - (o.sumC - o.maxC[E[0]]) >= TL_SHARE * o.out) : !okT)) {
+        /* 쌓기: 칸을 차례대로 줄에 담습니다(칸 폭은 그 열에서 가장 긴 글에 맞춤). 한 줄을 다 쓰는 칸의 글이 조금만 넘치면 글자를 줄입니다 */
+        o.mode = 's'; o.wS = []; o.host = null;
+        var inner = o.A - 2 * o.sp, mm = 0;
+        for (j = 0; j < o.n; j++) {
+          o.wS.push(o.maxC[j] - 2 * o.P + 2 * o.sp + 1);
+          if (o.wS[j] > o.A + 0.5 && o.cm[j]) for (k = 0; k < o.cm[j].length; k++) if (o.cm[j][k].m > mm) mm = o.cm[j][k].m;
+        }
+        if (mm > inner && inner / mm >= TL_ONE) o.fz = inner / mm * 0.995;
+      } else if (okT) { o.mode = 't'; o.E = E; }
+      else { o.mode = 't'; o.all = 1; }
+    }
+    /* ── 쓰기 ①: 정한 대로 놓습니다 ── */
+    for (i = 0; i < J.length; i++) {
+      o = J[i]; t = o.t;
+      if (o.mode === 'x') { tlGiveUp(o); continue; }
+      if (o.eq && (o.mode === 'o' || o.all)) t.setAttribute('data-tl-q', '');
+      if (o.fit) continue;
+      if (o.mode !== 'o') t.setAttribute('data-tl', o.mode);
+      if (o.c || o.mode === 't') { t.style.setProperty('--tl-p', o.P + 'px'); t.setAttribute('data-tl-c', ''); }
+      if (o.fz) tlFont(o, o.fz);
+      if (o.mode === 'o') { if (o.wd) tlWide(o, o.wd); }
+      else if (o.mode === 't') {
+        tlFold(o, o.E || [], !!o.all);
+        if (o.host) tlWide(o, o.out);
+      } else {
+        if (o.sp !== TL_SP) t.style.setProperty('--tl-sp', o.sp + 'px');
+        tlGrid(o, o.f || 1);
+      }
+    }
+    /* ── 재기 ② · 쓰기: 넘친 것이 있으면 손봅니다. 손본 표는 다시 재서, 다 들어갈 때까지 몇 번 되풀이합니다 ──
+       한 줄(o): 성 칸의 폭을 같게 둔 탓이면 그것부터 풀고, 글자를 줄였는데도 조금 넘치면(머리줄 글자는 덜 줄어듦) 넘친 만큼 더 줄이고,
+                한도를 넘으면 모든 칸을 접습니다(t).
+       접기(t): 고른 칸만 접어서 안 되면 모든 칸을 접고, 그래도 넘치면 글자를 8할까지 줄이고, 그래도 안 되면 예전 방식에 맡깁니다.
+       쌓기(s): 한 줄을 다 쓰는 칸의 글이 폭을 넘으면 그 칸만 낱말 사이에서 접습니다(tlGrid가 미리 가려 두므로 여기서는 드묾). */
+    var chk = [], nxt, round;
+    for (i = 0; i < J.length; i++) { o = J[i]; if (o.mode === 't' || o.mode === 's' || (o.mode === 'o' && (!o.fit || o.eq))) chk.push(o); }
+    for (round = 0; round < 6 && chk.length; round++) {
+      for (i = 0; i < chk.length; i++) {
+        o = chk[i]; t = o.t; o.fix = null;
+        if (o.mode === 'o' || o.mode === 't') {
+          var ov = tlOver(o);
+          if (ov > 1) o.fix = { ov: ov, tw: t.getBoundingClientRect().width };
+        } else {
+          var xs = t.querySelectorAll('td.tl-x:not(.tl-f)'), bad = [];
+          for (j = 0; j < xs.length; j++) if (xs[j].scrollWidth > xs[j].clientWidth + 1) bad.push(xs[j]);
+          if (bad.length) o.fix = { bad: bad };
+        }
+      }
+      nxt = [];
+      for (i = 0; i < chk.length; i++) {
+        o = chk[i]; t = o.t;
+        if (!o.fix) continue;
+        if (o.mode === 's') {
+          for (j = 0; j < o.fix.bad.length; j++) { o.fix.bad[j].classList.remove('tl-e'); o.fix.bad[j].classList.add('tl-f'); }
+          continue;
+        }
+        if (t.hasAttribute('data-tl-q')) { t.removeAttribute('data-tl-q'); nxt.push(o); continue; }
+        if (o.fit) { tlGiveUp(o); continue; }                       /* 그대로 들어갔던 표가 넘칠 일은 없습니다 */
+        var lim2 = o.grid ? TL_MIN : TL_ONE;
+        var f2 = (o.f || 1) * (o.fix.tw - o.fix.ov - o.padT) / Math.max(1, o.fix.tw - o.padT) * 0.995;
+        if (o.mode === 'o') {
+          if (o.f && f2 >= lim2 - 0.02 && !o.tr) { o.tr = 1; tlFont(o, f2); nxt.push(o); continue; }
+          t.setAttribute('data-tl', 't'); o.mode = 't'; o.all = 1;
+          tlFold(o, [], true); nxt.push(o);
+        } else if (!o.all) { o.all = 1; tlFold(o, [], true); nxt.push(o); }
+        else if (f2 >= 0.8 && (o.sh || 0) < 2) { o.sh = (o.sh || 0) + 1; tlFont(o, f2); nxt.push(o); }
+        else if (o.grid && !o.decl) o.mode = 'r';                  /* 낱말 표로는 안 됩니다: 아래에서 다시 놓습니다(쌓기) */
+        else tlGiveUp(o);
+      }
+      chk = nxt;
+    }
+    for (i = 0; i < chk.length; i++) {
+      o = chk[i];
+      if ((o.mode === 'o' || o.mode === 't') && tlOver(o) > 1) { if (o.mode === 't' && o.grid && !o.decl) o.mode = 'r'; else tlGiveUp(o); }
+    }
+    /* ── 재기 · 쓰기: 낱말 표를 표 모양대로 접어 놓았는데 글 한가운데서 접힌 행이 많으면(다섯 행에 하나보다 많으면)
+       표 모양을 지키는 뜻이 없습니다. 그런 표와, 접어도 들어가지 않은 낱말 표는 낱말 표로 보지 않고 처음부터 다시 놓습니다(쌓게 됩니다) ── */
+    var redo = [];
+    for (i = 0; i < J.length; i++) {
+      o = J[i]; t = o.t;
+      if (o.mode === 'r') { redo.push(t); continue; }
+      if (o.mode !== 't' || !o.grid || o.decl) continue;
+      var rws = t.tBodies[0].rows, nb = 0, hit;
+      for (k = 0; k < rws.length; k++) {
+        hit = false;
+        for (j = 0; j < rws[k].cells.length && !hit; j++) hit = tlSplit(rws[k].cells[j]);
+        if (hit) nb++;
+      }
+      if (nb * TL_SPLIT > rws.length) { redo.push(t); o.mode = 'r'; }
+    }
+    if (redo.length) {
+      for (i = 0; i < redo.length; i++) { tlReset(redo[i]); redo[i].__tlng = 1; }
+      tlRun(redo, page);
+    }
+    /* ── 재기 ③ · 쓰기: 접힌 칸에서 줄 끝에 온 구분점은 감춥니다(그 항목 뒤에서 줄을 바꾸도록 못박아, 줄이 다시 흐르지 않게) ── */
+    var ends = [];
+    for (i = 0; i < J.length; i++) {
+      o = J[i];
+      if (o.mode !== 't' && o.mode !== 's') continue;
+      var es = o.t.querySelectorAll('td.tl-e');
+      for (j = 0; j < es.length; j++) {
+        var us = es[j].children, prev = null;
+        for (k = 0; k < us.length; k++) {
+          if (!us[k].classList.contains('tl-u')) { prev = null; continue; }
+          if (prev && us[k].offsetTop > prev.offsetTop + 2) ends.push(prev);
+          prev = us[k];
+        }
+      }
+    }
+    for (i = 0; i < ends.length; i++) ends[i].classList.add('tl-b');
+  }
+  /* 쌓은 표의 칸 놓기. 행마다 칸을 차례대로 줄에 담습니다: 다음 칸이 그 줄에 안 들어가면 줄을 바꾸고, 혼자서도 표 폭을 넘는 칸(tl-x)은
+     한 줄을 다 쓰고 그 안에서 접습니다. 칸 폭은 열마다 같으므로(가장 긴 글 기준) 모든 행이 같은 모양이 됩니다.
+     f: 글자를 줄인 배율. 폭은 CSS 변수 --tl-b1…(칸 폭), --tl-g1…(줄의 마지막 칸은 남은 폭을 채움)로 넘깁니다. */
+  function tlGrid(o, f) {
+    var t = o.t, n = o.n, w = [], lines = [], line = [], sum = 0, j, i, k, wide = [];
+    var flush = function () { if (line.length) lines.push(line); line = []; sum = 0; };
+    for (j = 0; j < n; j++) { w.push(Math.ceil((o.wS[j] - 2 * o.sp) * f + 2 * o.sp)); tlDrop(t, '--tl-g' + (j + 1)); tlDrop(t, '--tl-b' + (j + 1)); }
+    for (j = 0; j < n; j++) {
+      if (w[j] > o.A + 0.5) { flush(); wide.push(j); continue; }
+      if (sum + w[j] > o.A + 0.5) flush();
+      line.push(j); sum += w[j];
+    }
+    flush();
+    /* 줄마다 칸 수가 같으면(예: 낱말 짝이 두 줄) 같은 자리의 칸 폭을 맞춰, 줄끼리 칸이 나란히 서게 합니다(그래도 줄에 들어갈 때만) */
+    if (lines.length > 1 && lines[0].length > 1) {
+      var L = lines[0].length, same = true, u = [], ok = true;
+      for (i = 1; i < lines.length; i++) if (lines[i].length !== L) same = false;
+      if (same) {
+        for (k = 0; k < L - 1; k++) { u.push(0); for (i = 0; i < lines.length; i++) if (w[lines[i][k]] > u[k]) u[k] = w[lines[i][k]]; }
+        for (i = 0; i < lines.length && ok; i++) { sum = w[lines[i][L - 1]]; for (k = 0; k < L - 1; k++) sum += u[k]; if (sum > o.A + 0.5) ok = false; }
+        if (ok) for (i = 0; i < lines.length; i++) for (k = 0; k < L - 1; k++) w[lines[i][k]] = u[k];
+      }
+    }
+    for (i = 0; i < lines.length; i++) {
+      for (k = 0; k < lines[i].length; k++) t.style.setProperty('--tl-b' + (lines[i][k] + 1), w[lines[i][k]] + 'px');
+      t.style.setProperty('--tl-g' + (lines[i][lines[i].length - 1] + 1), '1');       /* 줄의 마지막 칸은 남은 폭을 채웁니다 */
+    }
+    var l = t.querySelectorAll('.tl-x,.tl-e,.tl-f');
+    for (i = 0; i < l.length; i++) tlUnclass(l[i]);
+    for (i = 0; i < wide.length; i++) {
+      tlEach(t, wide[i], function (c) { if (c.tagName !== 'TD') return; c.classList.add('tl-x'); if (c.classList.contains('tl-m')) c.classList.add('tl-e'); });
+      /* 가장 긴 항목(항목이 하나면 글 전체)이 한 줄에 안 들어가는 칸은 낱말 사이에서 접습니다 */
+      var cm = o.cm && o.cm[wide[i]];
+      if (cm) for (k = 0; k < cm.length; k++) if (cm[k].m * f > o.A - 2 * o.sp + 0.5) { cm[k].c.classList.remove('tl-e'); cm[k].c.classList.add('tl-f'); }
+    }
+  }
+  /* scope 안의, 아직 놓지 않은 표를 놓습니다. rec을 주면 되돌릴 때 쓸 수 있게 표를 적어 둡니다. */
+  function tlFit(scope, rec) {
+    if (!scope || !scope.querySelectorAll) return;
+    var q = scope.tagName === 'TABLE' ? [scope] : scope.querySelectorAll('table'), ts = [], i;
+    for (i = 0; i < q.length; i++) if (!q[i].hasAttribute('data-tl') && !q[i].__tlx && !q[i].hasAttribute('data-tf')) ts.push(q[i]);
+    if (!ts.length) return;
+    try { tlRun(ts, S.on); }
+    catch (e) { note('tl', e); for (i = 0; i < ts.length; i++) { try { tlReset(ts[i]); ts[i].__tlx = 1; } catch (x) {} } }
+    if (rec) for (i = 0; i < ts.length; i++) rec.push(ts[i]);
+  }
+  function clearTL() {
+    if (!S.main) return;
+    var l = S.main.getElementsByTagName('table'), a = [], i;
+    for (i = 0; i < l.length; i++) a.push(l[i]);
+    for (i = 0; i < a.length; i++) if (a[i].hasAttribute('data-tl') || a[i].__tlx) tlReset(a[i]);
+  }
+
   /* ───────────── 표를 화면 폭에 맞추기 ─────────────
      옆으로 넘치는 표만 고칩니다(스크롤 보기·페이지 보기 모두). data-tf="1": 최소 폭과 줄바꿈 금지를 풀고 칸 여백을 줄임.
      그래도 넘치면 2~6단계로 글자를 조금씩 줄입니다. 6단계에서도 넘치면 전처럼 표 안에서 옆으로 밉니다.
@@ -1679,7 +2182,7 @@
     var ts = scope.tagName === 'TABLE' ? [scope] : scope.querySelectorAll('table'), i, k, t;
     for (i = 0; i < ts.length; i++) {
       t = ts[i];
-      if (t.hasAttribute('data-tf') || !tblOver(t)) continue;
+      if (t.hasAttribute('data-tf') || t.hasAttribute('data-tl') || !tblOver(t)) continue;
       k = 1; t.setAttribute('data-tf', '1');
       while (k < TF_MAX && tblOver(t)) { k++; t.setAttribute('data-tf', String(k)); }
       if (rec) rec.push(t);
@@ -1830,24 +2333,34 @@
      핸드폰 폭(640px 이하)의 스크롤 보기에서도 선지를 2×2로 놓습니다. 다만 선지 하나라도 반 폭에서 한 줄에 다 들어가지 않으면
      (문장처럼 긴 선지) 그 문제는 한 줄에 하나씩(1×4) 놓습니다. 넓은 화면은 교재의 원래 배치 그대로입니다.
      페이지 보기에 들어갈 때는 표시(data-sq)를 지우고, 나올 때 다시 정합니다. */
-  var SQ = { key: '', t: 0, ro: null, pf: [] };
+  var SQ = { key: '', t: 0, ro: null, pf: [], tk: '', tf: 0 };
   function clearSQ() {
     if (!S.main) return;
     var l = S.main.querySelectorAll('.qg[data-sq]');
     for (var i = 0; i < l.length; i++) l[i].removeAttribute('data-sq');
     clearTF();
+    clearTL();
     undoPF(SQ.pf);
-    SQ.key = '';
+    SQ.key = ''; SQ.tk = '';
   }
   function scrollQuiz(force) {
     if (S.on || !S.main) return;
     var list = S.mounted ? S.main.querySelectorAll('.qg') : [], i, j;          /* 선지 배치는 교재의 과에서만(연습문제·부록은 그대로), 표는 어디서나 */
     var narrow = (window.innerWidth || root.clientWidth) <= 640, tn = S.main.getElementsByTagName('table').length;
+    /* 표 배치(tlFit)를 맨 먼저 합니다. 화면 폭·글자 크기가 바뀌었으면 처음부터 다시, 그 밖에는 새로 들어온 표만 놓습니다.
+       여기까지는 화면에 놓인 크기를 읽지 않습니다 — 읽으면 표를 고치기 전에 문서를 한 번 더 놓게 됩니다(표가 157개인 부록에서 느려짐). */
+    var tk = (window.innerWidth || 0) + '|' + cs(S.main).fontSize + '|' + tn + '|' + location.hash, tchg = tk !== SQ.tk;
+    if (tn) {
+      if (tchg || SQ.tf) { clearTF(); clearTL(); }
+      SQ.tf = 0;
+      tlFit(S.main, null);
+    }
+    SQ.tk = tk;
     var key = S.main.clientWidth + '|' + cs(S.main).fontSize + '|' + narrow + '|' + list.length + '|' + tn + '|' + location.hash;
-    if (!force && key === SQ.key) return;
+    if (!force && key === SQ.key && !tchg) return;
     SQ.key = key;
     undoPF(SQ.pf);
-    if (tn) { clearTF(); tableFit(S.main, null); }
+    if (tn) tableFit(S.main, null);
     phoneFit(S.main, SQ.pf);
     for (i = 0; i < list.length; i++) {
       var g = list[i], bs = g.children, n = bs.length, ok = narrow && n >= 2 && !g.classList.contains('qg1');
@@ -1872,8 +2385,10 @@
   }
   /* 지금 재고, 글꼴이 아직 오는 중이면 다 온 뒤에 한 번 더 잽니다(글꼴마다 글자 폭이 다름). */
   function scrollQuizNow() {
+    /* 글꼴이 아직 오는 중에 놓은 표는 글자 폭이 달라지므로, 다 온 뒤에 처음부터 다시 놓습니다. */
+    var pending = !!(doc.fonts && doc.fonts.status && doc.fonts.status !== 'loaded');
     try { scrollQuiz(true); } catch (e) {}
-    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(function () { try { scrollQuiz(true); } catch (e) {} });
+    if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) doc.fonts.ready.then(function () { if (pending) SQ.tf = 1; try { scrollQuiz(true); } catch (e) {} });
   }
   function scrollQuizSoon() { clearTimeout(SQ.t); SQ.t = setTimeout(function () { scrollQuiz(false); }, 120); }
   function watchSQ() {
@@ -1883,7 +2398,7 @@
       if (S.on || !e.target || !e.target.closest || !e.target.closest('.qo')) return;
       clearTimeout(SQ.t); SQ.t = setTimeout(function () { try { scrollQuiz(true); } catch (er) {} }, 60);
     }, true);
-    if (doc.fonts && doc.fonts.addEventListener) doc.fonts.addEventListener('loadingdone', function () { clearTimeout(SQ.t); SQ.t = setTimeout(function () { scrollQuiz(true); }, 120); });
+    if (doc.fonts && doc.fonts.addEventListener) doc.fonts.addEventListener('loadingdone', function () { clearTimeout(SQ.t); SQ.t = setTimeout(function () { SQ.tf = 1; scrollQuiz(true); }, 120); });
     /* 글자 크기를 바꾸면 본문 높이가 달라지므로, 그때 다시 잽니다(같은 폭·글자 크기면 아무것도 하지 않음). */
     if (window.ResizeObserver && S.main) { SQ.ro = new ResizeObserver(scrollQuizSoon); SQ.ro.observe(S.main); }
   }
@@ -2051,6 +2566,7 @@
     turn: function (dir) { turn(dir < 0 ? -1 : 1); },
     finish: function () { if (!S.on) return; try { runUntil(null); if (S.ready && !T.on) show(S.cur, true); } catch (err) { fail(err); } },
     refresh: function () { repaginate(); },
+    fit: function () { try { boot(); } catch (e) {} try { scrollQuiz(true); } catch (err) { note('fit', err); } },
     enter: function () { setView('page'); enterPage('user'); },
     exit: function () { setView('scroll'); exitPage(true); }
   };
