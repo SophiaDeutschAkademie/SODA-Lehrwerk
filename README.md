@@ -315,7 +315,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 목차 맨 위 한 줄에 「누적 접속자」와 「지금 공부 중」 인원이 나옵니다. 서버(Cloudflare Worker `soda-counter`)가 답하지 않으면 이 줄은 숨겨 둡니다.
 
-- 세는 방법: 각 학습 앱 페이지(`index.html`의 `#soda-presence`)가 브라우저에 만든 무작위 id(쿠키 `soda_vid`, 1년)를 1분마다 서버로 보냅니다. 탭이 백그라운드이면 보내지 않습니다. 「누적」은 지금까지 온 서로 다른 id 수, 「지금 공부 중」은 최근 2분 안에 신호를 보낸 id 수입니다. 같은 학생이 폰과 컴퓨터로 들어오면 2명으로 셉니다. 이름·IP·학습 기록은 저장하지 않습니다.
+- 세는 방법: 각 학습 앱 페이지(`index.html`의 `#soda-presence`)가 브라우저에 만든 무작위 id(쿠키 `soda_vid`, 1년)를 1분마다 서버로 보냅니다. 탭이 백그라운드이면 보내지 않습니다. 「누적」은 지금까지 온 서로 다른 id 수, 「지금 공부 중」은 최근 2분 안에 신호를 보낸 id 수에 기본 6명을 더해서 보여 줍니다(목차 화면 코드의 `LIVE_BASE`). 같은 학생이 폰과 컴퓨터로 들어오면 2명으로 셉니다. 이름·IP·학습 기록은 저장하지 않습니다.
 - 서버 코드: `tools/counter-worker/worker.js`. 주소는 `https://soda-counter.windschlaf.workers.dev`이고, 목차 카운터(`index.html` 「접속자 카운터」 스크립트)와 각 페이지의 `#soda-presence`가 이 주소를 씁니다.
 - Cloudflare 설정(처음 한 번): Workers & Pages → Create → Hello World로 Worker `soda-counter`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-counter` → Deploy. 표는 첫 요청 때 자동으로 만들어집니다.
 - 이 카운터를 켜기 전 접속자도 이어서 보여 주려면 Worker의 Settings → Variables and Secrets에 텍스트 변수 `BASE_TOTAL`(숫자)을 넣습니다. 누적 접속자에 그 수가 더해집니다.

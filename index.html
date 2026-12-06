@@ -852,14 +852,14 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
    - 각 학습 앱 페이지가 1분마다 보내는 신호로 접속 중인 사람을 셉니다(페이지 head의 #soda-presence).
    - 서버가 답하지 않으면 카운터는 숨겨 둔 채로 두고, 한 번 나온 뒤 잠시 끊기면 마지막 숫자를 그대로 둡니다. */
 (function(){
-  var URL='https://soda-counter.windschlaf.workers.dev/stats',box=document.getElementById('vc'),t=document.getElementById('vc-total'),l=document.getElementById('vc-live'),timer=null;
+  var URL='https://soda-counter.windschlaf.workers.dev/stats',box=document.getElementById('vc'),t=document.getElementById('vc-total'),l=document.getElementById('vc-live'),timer=null,LIVE_BASE=6;/* 지금 공부 중 = 기본 6명 + 실제 접속 인원 */
   if(!box||!t||!l||!window.fetch)return;
   function fmt(n){return Number(n).toLocaleString('ko-KR');}
   function load(){
     if(document.visibilityState==='hidden')return;
     fetch(URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
       if(!d||!isFinite(d.total)||!isFinite(d.live))return;
-      t.textContent=fmt(d.total);l.textContent=fmt(d.live);
+      t.textContent=fmt(d.total);l.textContent=fmt(LIVE_BASE+Number(d.live));
       if(box.hidden){box.hidden=false;requestAnimationFrame(function(){box.classList.add('on');});}
     }).catch(function(){});
   }
