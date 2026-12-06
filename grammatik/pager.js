@@ -142,15 +142,14 @@
     + 'html table[data-tl="s"]>thead,html table[data-tl="s"]>tbody{display:block}'
     + 'html table[data-tl="s"] tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:6px 0 7px;border-top:1px solid var(--bd)}'
     + 'html table[data-tl="s"] td{display:block;flex:0 0 auto;min-width:0;box-sizing:border-box;border:0!important;text-align:left!important;padding:1px var(--tl-sp,9px)!important;background:none!important}'
-    + 'html table[data-tl="s"] td:nth-child(1){flex:var(--tl-g1,0) 0 var(--tl-b1,auto)}html table[data-tl="s"] td:nth-child(2){flex:var(--tl-g2,0) 0 var(--tl-b2,auto)}'
-    + 'html table[data-tl="s"] td:nth-child(3){flex:var(--tl-g3,0) 0 var(--tl-b3,auto)}html table[data-tl="s"] td:nth-child(4){flex:var(--tl-g4,0) 0 var(--tl-b4,auto)}'
-    + 'html table[data-tl="s"] td:nth-child(5){flex:var(--tl-g5,0) 0 var(--tl-b5,auto)}html table[data-tl="s"] td:nth-child(6){flex:var(--tl-g6,0) 0 var(--tl-b6,auto)}'
-    + 'html table[data-tl="s"] td:nth-child(7){flex:var(--tl-g7,0) 0 var(--tl-b7,auto)}html table[data-tl="s"] td:nth-child(8){flex:var(--tl-g8,0) 0 var(--tl-b8,auto)}'
-    + 'html table[data-tl="s"] td.tl-x{flex:0 0 100%}'
+    + 'html table[data-tl="s"] :is(td,th):nth-child(1){flex:var(--tl-g1,0) 0 var(--tl-b1,auto)}html table[data-tl="s"] :is(td,th):nth-child(2){flex:var(--tl-g2,0) 0 var(--tl-b2,auto)}'
+    + 'html table[data-tl="s"] :is(td,th):nth-child(3){flex:var(--tl-g3,0) 0 var(--tl-b3,auto)}html table[data-tl="s"] :is(td,th):nth-child(4){flex:var(--tl-g4,0) 0 var(--tl-b4,auto)}'
+    + 'html table[data-tl="s"] :is(td,th):nth-child(5){flex:var(--tl-g5,0) 0 var(--tl-b5,auto)}html table[data-tl="s"] :is(td,th):nth-child(6){flex:var(--tl-g6,0) 0 var(--tl-b6,auto)}'
+    + 'html table[data-tl="s"] :is(td,th):nth-child(7){flex:var(--tl-g7,0) 0 var(--tl-b7,auto)}html table[data-tl="s"] :is(td,th):nth-child(8){flex:var(--tl-g8,0) 0 var(--tl-b8,auto)}'
+    + 'html table[data-tl="s"] :is(td,th).tl-x{flex:0 0 100%}html table[data-tl="s"] :is(td,th).tl-r{text-align:right!important}'
     /* 쌓은 표의 머리줄은 칸 이름을 한 줄에 차례로 적습니다 */
-    + 'html table[data-tl="s"] thead tr{display:block;padding:6px var(--tl-sp,9px)}'
-    + 'html table[data-tl="s"] th{display:inline;padding:0!important;border:0!important;background:none!important;white-space:normal!important}'
-    + 'html table[data-tl="s"] th+th::before{content:"·";margin:0 7px;opacity:.55}'
+    + 'html table[data-tl="s"] thead tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:6px 0}'
+    + 'html table[data-tl="s"] th{display:block;flex:0 0 auto;min-width:0;box-sizing:border-box;border:0!important;background:none!important;text-align:left!important;padding:1px var(--tl-sp,9px)!important}'
     + '}'
     + '@media screen and (max-width:640px){html table[data-tl-f]:not([data-tf]) th{font-size:max(10.5px,1em)!important}}'
     + '@media screen and (min-width:641px){html table[data-tl="s"] tbody tr{padding:9px 0 10px}html table[data-tl="s"] thead tr{padding-top:9px;padding-bottom:9px}}'
@@ -1770,14 +1769,14 @@
     if (el.getAttribute('style') === '') el.removeAttribute('style');
   }
   function tlUnclass(el) {
-    el.classList.remove('tl-e'); el.classList.remove('tl-f'); el.classList.remove('tl-x'); el.classList.remove('tl-b');
+    el.classList.remove('tl-e'); el.classList.remove('tl-f'); el.classList.remove('tl-x'); el.classList.remove('tl-b'); el.classList.remove('tl-r');
     if (el.getAttribute('class') === '') el.removeAttribute('class');
   }
   /* 표 하나의 배치 표시를 모두 지웁니다(항목을 감싼 .tl-u는 그대로 둡니다 — 표시가 없으면 모양에 영향이 없음). */
   function tlReset(t) {
     var w = t.parentNode, l, i;
     if (t.hasAttribute('data-tl')) {
-      l = t.querySelectorAll('.tl-e,.tl-f,.tl-x,.tl-b');
+      l = t.querySelectorAll('.tl-e,.tl-f,.tl-x,.tl-b,.tl-r');
       for (i = 0; i < l.length; i++) tlUnclass(l[i]);
     }
     t.removeAttribute('data-tl'); t.removeAttribute('data-tl-c'); t.removeAttribute('data-tl-f'); t.removeAttribute('data-tl-q');
@@ -2140,10 +2139,12 @@
       for (k = 0; k < lines[i].length; k++) t.style.setProperty('--tl-b' + (lines[i][k] + 1), w[lines[i][k]] + 'px');
       t.style.setProperty('--tl-g' + (lines[i][lines[i].length - 1] + 1), '1');       /* 줄의 마지막 칸은 남은 폭을 채웁니다 */
     }
-    var l = t.querySelectorAll('.tl-x,.tl-e,.tl-f');
+    var l = t.querySelectorAll('.tl-x,.tl-e,.tl-f,.tl-r');
     for (i = 0; i < l.length; i++) tlUnclass(l[i]);
+    /* 한 줄에 칸이 둘 이상이면 마지막 칸(뜻 따위)은 오른쪽 끝에 붙입니다. 머리줄도 본문과 같은 자리에 놓입니다 */
+    for (i = 0; i < lines.length; i++) if (lines[i].length > 1) tlEach(t, lines[i][lines[i].length - 1], function (c) { c.classList.add('tl-r'); });
     for (i = 0; i < wide.length; i++) {
-      tlEach(t, wide[i], function (c) { if (c.tagName !== 'TD') return; c.classList.add('tl-x'); if (c.classList.contains('tl-m')) c.classList.add('tl-e'); });
+      tlEach(t, wide[i], function (c) { c.classList.add('tl-x'); if (c.tagName === 'TD' && c.classList.contains('tl-m')) c.classList.add('tl-e'); });
       /* 가장 긴 항목(항목이 하나면 글 전체)이 한 줄에 안 들어가는 칸은 낱말 사이에서 접습니다 */
       var cm = o.cm && o.cm[wide[i]];
       if (cm) for (k = 0; k < cm.length; k++) if (cm[k].m * f > o.A - 2 * o.sp + 0.5) { cm[k].c.classList.remove('tl-e'); cm[k].c.classList.add('tl-f'); }
