@@ -147,9 +147,11 @@
     + 'html table[data-tl="s"] :is(td,th):nth-child(5){flex:var(--tl-g5,0) 0 var(--tl-b5,auto)}html table[data-tl="s"] :is(td,th):nth-child(6){flex:var(--tl-g6,0) 0 var(--tl-b6,auto)}'
     + 'html table[data-tl="s"] :is(td,th):nth-child(7){flex:var(--tl-g7,0) 0 var(--tl-b7,auto)}html table[data-tl="s"] :is(td,th):nth-child(8){flex:var(--tl-g8,0) 0 var(--tl-b8,auto)}'
     + 'html table[data-tl="s"] :is(td,th).tl-x{flex:0 0 100%}html table[data-tl="s"] :is(td,th).tl-r{text-align:right!important}'
+    + 'html table[data-tl="s"] th.tl-hi{flex:0 0 auto}html table[data-tl="s"] th.tl-hs{padding-left:0!important}html table[data-tl="s"] th.tl-hs::before{content:"·";margin-right:7px;opacity:.55}'
+    + 'html table[data-tl="s"] th.tl-hl{flex:0 0 var(--tl-hb)}html table[data-tl="s"] th.tl-h0:not(.tl-hl){display:none}'
     /* 쌓은 표의 머리줄은 칸 이름을 한 줄에 차례로 적습니다 */
     + 'html table[data-tl="s"] thead tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:6px 0}'
-    + 'html table[data-tl="s"] th{display:block;flex:0 0 auto;min-width:0;box-sizing:border-box;border:0!important;background:none!important;text-align:left!important;padding:1px var(--tl-sp,9px)!important}'
+    + 'html table[data-tl="s"] th{display:block;flex:0 0 auto;min-width:0;box-sizing:border-box;border:0!important;background:none!important;text-align:left!important;padding:1px var(--tl-sp,9px)!important;white-space:normal!important}'
     + '}'
     + '@media screen and (max-width:640px){html table[data-tl-f]:not([data-tf]) th{font-size:max(10.5px,1em)!important}}'
     + '@media screen and (min-width:641px){html table[data-tl="s"] tbody tr{padding:9px 0 10px}html table[data-tl="s"] thead tr{padding-top:9px;padding-bottom:9px}}'
@@ -1770,13 +1772,14 @@
   }
   function tlUnclass(el) {
     el.classList.remove('tl-e'); el.classList.remove('tl-f'); el.classList.remove('tl-x'); el.classList.remove('tl-b'); el.classList.remove('tl-r');
+    el.classList.remove('tl-hi'); el.classList.remove('tl-hs'); el.classList.remove('tl-hl'); el.classList.remove('tl-h0'); tlDrop(el, '--tl-hb');
     if (el.getAttribute('class') === '') el.removeAttribute('class');
   }
   /* 표 하나의 배치 표시를 모두 지웁니다(항목을 감싼 .tl-u는 그대로 둡니다 — 표시가 없으면 모양에 영향이 없음). */
   function tlReset(t) {
     var w = t.parentNode, l, i;
     if (t.hasAttribute('data-tl')) {
-      l = t.querySelectorAll('.tl-e,.tl-f,.tl-x,.tl-b,.tl-r');
+      l = t.querySelectorAll('.tl-e,.tl-f,.tl-x,.tl-b,.tl-r,.tl-hi,.tl-hl');
       for (i = 0; i < l.length; i++) tlUnclass(l[i]);
     }
     t.removeAttribute('data-tl'); t.removeAttribute('data-tl-c'); t.removeAttribute('data-tl-f'); t.removeAttribute('data-tl-q');
@@ -2116,11 +2119,11 @@
      한 줄을 다 쓰고 그 안에서 접습니다. 칸 폭은 열마다 같으므로(가장 긴 글 기준) 모든 행이 같은 모양이 됩니다.
      f: 글자를 줄인 배율. 폭은 CSS 변수 --tl-b1…(칸 폭), --tl-g1…(줄의 마지막 칸은 남은 폭을 채움)로 넘깁니다. */
   function tlGrid(o, f) {
-    var t = o.t, n = o.n, w = [], lines = [], line = [], sum = 0, j, i, k, wide = [];
-    var flush = function () { if (line.length) lines.push(line); line = []; sum = 0; };
+    var t = o.t, n = o.n, w = [], lines = [], line = [], sum = 0, j, i, k, wide = [], seq = [];
+    var flush = function () { if (line.length) { lines.push(line); seq.push(line); } line = []; sum = 0; };
     for (j = 0; j < n; j++) { w.push(Math.ceil((o.wS[j] - 2 * o.sp) * f + 2 * o.sp)); tlDrop(t, '--tl-g' + (j + 1)); tlDrop(t, '--tl-b' + (j + 1)); }
     for (j = 0; j < n; j++) {
-      if (w[j] > o.A + 0.5) { flush(); wide.push(j); continue; }
+      if (w[j] > o.A + 0.5) { flush(); wide.push(j); seq.push([j]); continue; }
       if (sum + w[j] > o.A + 0.5) flush();
       line.push(j); sum += w[j];
     }
@@ -2139,7 +2142,7 @@
       for (k = 0; k < lines[i].length; k++) t.style.setProperty('--tl-b' + (lines[i][k] + 1), w[lines[i][k]] + 'px');
       t.style.setProperty('--tl-g' + (lines[i][lines[i].length - 1] + 1), '1');       /* 줄의 마지막 칸은 남은 폭을 채웁니다 */
     }
-    var l = t.querySelectorAll('.tl-x,.tl-e,.tl-f,.tl-r');
+    var l = t.querySelectorAll('.tl-x,.tl-e,.tl-f,.tl-r,.tl-hi,.tl-hl');
     for (i = 0; i < l.length; i++) tlUnclass(l[i]);
     /* 한 줄에 칸이 둘 이상이면 마지막 칸(뜻 따위)은 오른쪽 끝에 붙입니다. 머리줄도 본문과 같은 자리에 놓입니다 */
     for (i = 0; i < lines.length; i++) if (lines[i].length > 1) tlEach(t, lines[i][lines[i].length - 1], function (c) { c.classList.add('tl-r'); });
@@ -2148,6 +2151,32 @@
       /* 가장 긴 항목(항목이 하나면 글 전체)이 한 줄에 안 들어가는 칸은 낱말 사이에서 접습니다 */
       var cm = o.cm && o.cm[wide[i]];
       if (cm) for (k = 0; k < cm.length; k++) if (cm[k].m * f > o.A - 2 * o.sp + 0.5) { cm[k].c.classList.remove('tl-e'); cm[k].c.classList.add('tl-f'); }
+    }
+      /* 머리줄: 칸이 둘 이상인 줄은 본문과 같은 자리에 이름을 놓습니다. 칸 하나씩인 줄이 이어지면 그 이름들은 한 줄에 「 · 」로 잇습니다
+       (본문이 한 칸씩 여러 줄일 때 머리줄이 이름 하나씩 여러 줄을 차지하지 않게). 줄마다 마지막 이름이 남은 폭을 채워 다음 이름은 새 줄에서 시작합니다 */
+    var hr = t.tHead && t.tHead.rows[0];
+    if (hr) {
+      var hc = hr.cells, gs = [], run = null, q, c0, s2, has;
+      for (i = 0; i < seq.length; i++) {
+        if (seq[i].length === 1) { if (!run) { run = []; gs.push({ r: run }); } run.push(seq[i][0]); }
+        else { run = null; gs.push({ a: seq[i] }); }
+      }
+      for (i = 0; i < gs.length; i++) {
+        q = gs[i].a || gs[i].r;
+        if (gs[i].r) for (k = 0, has = 0; k < q.length; k++) {
+          c0 = hc[q[k]]; if (!c0) continue;
+          c0.classList.remove('tl-x'); c0.classList.add('tl-hi');
+          if (!c0.textContent.trim()) { c0.classList.add('tl-h0'); continue; }       /* 이름이 빈 칸은 감춥니다 */
+          if (has) c0.classList.add('tl-hs');
+          has = 1;
+        }
+      }
+      for (i = 0; i < gs.length; i++) {
+        q = gs[i].a || gs[i].r; s2 = 0;
+        for (k = 0; k < q.length - 1; k++) s2 += gs[i].a ? w[q[k]] : (hc[q[k]] ? hc[q[k]].getBoundingClientRect().width : 0);
+        c0 = hc[q[q.length - 1]];
+        if (c0) { c0.classList.add('tl-hl'); c0.style.setProperty('--tl-hb', Math.max(0, o.A - s2 - 0.5) + 'px'); }
+      }
     }
   }
   /* scope 안의, 아직 놓지 않은 표를 놓습니다. rec을 주면 되돌릴 때 쓸 수 있게 표를 적어 둡니다. */
