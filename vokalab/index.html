@@ -6450,13 +6450,13 @@ window.__okKO=__okKO;window.__okDE=__okDE;
      처음 동물(st0·st1)과 처음 먹이(inv.food.b.s0)는 정해진 이름표라, 로그인 전에 두 기기에서 따로 연 농장을 합쳐도 두 번 생기지 않습니다.
    - 동물: 시간이 흐른 만큼(1시간 단위로) 배부름이 줄고, 굶거나 겨울에 난방 장치가 없으면 건강이 줄어듭니다. 건강이 0이면 아프고 약으로 낫습니다.
      하루에 12시간 넘게 배부르고 따뜻하게 지내면 하루만큼 자랍니다. 다 자란 동물은 그런 날마다 수확물을 하나 남깁니다(최대 3개).
-   - 자동 모드(au: [켜짐 1/0, 바꾼 시각], 모든 농장에 같이 적용): 켠 뒤로 흐른 시간 동안 배고픈 동물에게 먹이를 주고(없으면 SODA로 사서),
-     수확물은 바로 SODA로 바꾸고, 아픈 동물에게 약을 사서 먹이고, 겨울에 난방 장치가 없으면 삽니다. 잔액 안에서만 사고,
-     새 동물·영양제·농장 넓히기는 사지 않습니다. 한 일은 「자동 모드: …」 소식 하나로 모아 적습니다.
+   - 자동 모드(au: [켜짐 1/0, 바꾼 시각], 농장마다 따로): 켠 뒤로 흐른 시간 동안 배부름이 35 아래로 내려간 동물에게 가진 먹이를 하나씩 줍니다.
+     아무것도 사지 않고(상점 물건은 학생이 직접 삼), 수확·약 먹이기도 하지 않습니다. 먹인 수는 「자동 모드: …」 소식(세 번째 칸 {f})에 남깁니다.
    - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
    - 단어 퀴즈: 레벨마다 하루 3번. 학습됨·테스트 통과 단어에서 3개를 무작위로 뽑아 객관식으로 내고, 모두 맞히면 SODA +10.
    - 하늘과 계절: 기기의 시간대(Intl)로 지역을 정하고 해의 높이를 계산합니다. 남반구는 계절이 반대이고, 위도 15도 안쪽은 겨울이 없습니다.
-   허브(목표·기록 화면 맨 위의 「나의 농장」, 레벨 선택 칸의 농장 줄)가 window.VokaFarm 을 부릅니다. 자세한 것은 README 「VOKALAB 농장」 */
+   각 레벨 화면(목표·기록 허브의 「나의 농장」, 레벨 선택 칸의 농장 줄, 농장 화면)에는 그 레벨의 농장 하나만 보입니다.
+   허브가 window.VokaFarm 을 부릅니다. 자세한 것은 README 「VOKALAB 농장」 */
 (function () {
   'use strict';
   var LEVELS = window.LEVELS || [];
@@ -6568,16 +6568,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
 
   /* 자동 모드: 농장마다 au = [켜짐 1/꺼짐 0, 바꾼 시각]. 켜고 끄면 모든 농장에 같이 적고, 새 농장은 가장 최근 설정을 이어받습니다 */
   function autoOf(F) { return !!(F && F.au && +F.au[0]); }
-  function autoLast() { var best = null; IDS.forEach(function (id) { var F = rd(key(id)); if (F && Array.isArray(F.au) && (!best || +F.au[1] > +best[1])) best = F.au; }); return best; }
-  function autoOn() { var a = autoLast(); return !!(a && +a[0]); }
-  function setAuto(on) {
+  /* 자동 모드는 농장마다 따로 켜고 끕니다. 켜 두면 배고픈 동물에게 가진 먹이를 줄 뿐, 아무것도 사지 않습니다 */
+  function autoOn(id) { return autoOf(load(id)); }
+  function setAuto(id, on) {
     var t = now();
-    IDS.forEach(function (id) { if (rd(key(id))) act(id, function (F) { F.au = [on ? 1 : 0, t]; ev(F, t, on ? '자동 모드를 켰습니다.' : '자동 모드를 껐습니다.'); }); });
+    act(id, function (F) { F.au = [on ? 1 : 0, t]; ev(F, t, on ? '자동 모드를 켰습니다.' : '자동 모드를 껐습니다.'); });
   }
   function create(id, t) {
-    var C = FM[id], F = norm({ v: 1, lv: id, c: t, m: t, an: {} }), au = autoLast();
+    var C = FM[id], F = norm({ v: 1, lv: id, c: t, m: t, an: {} });
     F.cl['w' + Math.round(t).toString(36)] = WELCOME_SODA;          // 농장을 연 시각을 붙여 둡니다(같은 농장은 한 번, 로그인 전에 따로 연 농장은 따로)
-    if (au) F.au = [+au[0] ? 1 : 0, t];
     /* 처음 동물과 먹이는 정해진 이름표(st0·st1, s0)로 둡니다. 두 기기에서 따로 농장을 열었다가 합쳐도 두 번 생기지 않습니다 */
     C.start.forEach(function (sp, i) { addAnimal(F, sp, t, 'st' + i); });
     F.inv.food = { b: { s0: C.start.length * 3 }, u: {} };
@@ -6593,34 +6592,21 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (keep) wr(key(id), F);
     return F;
   }
-  /* 보여 줄 농장들: 지금 레벨과, 농장 기록이나 학습 목표가 있는 레벨(레벨 순서) */
-  function worldIds(cur) { return IDS.filter(function (id) { return id === cur || !!rd(key(id)) || hasPlan(id); }); }
+  /* 보여 줄 농장: 각 레벨 화면에는 그 레벨의 농장 하나만 */
+  function worldIds(cur) { return FM[cur] ? [cur] : []; }
 
   /* ---------- 시간이 흐른 만큼 ---------- */
   function cold(F, t) { return season(t) === 'winter' && !(F.own.heat && F.own.heat <= t); }
-  /* 자동 모드에서 SODA로 사는 것: 남은 SODA(bud.left)를 넘지 않게. 산 것은 모아서 소식 한 줄로 남깁니다 */
-  function autoBuy(F, bud, k, t) {
-    var C = FM[F.lv], it = k === 'food' ? C.food[1] : k === 'med' ? MED[1] : C.heat[1];
-    if (bud.left < it) return false;
-    bud.left -= it; bump(F.bank.s, it); F.__dirty = 1;
-    if (k === 'food') inv(F, 'food', 'b', PACK); else if (k === 'med') inv(F, 'med', 'b', 1); else F.own.heat = t;
-    var nm = k === 'food' ? C.food[0] + ' ' + PACK + '개' : k === 'med' ? MED[0] : C.heat[0];
-    bud.buy[nm] = (bud.buy[nm] || 0) + 1; bud.s += it;
-    return true;
-  }
   function sim(F, until) {
-    var news = 0, auto = autoOf(F), autoT = auto ? +F.au[1] || 0 : Infinity, bud = auto ? { left: wallet(), buy: {}, s: 0, got: {}, e: 0 } : null, order = [];
+    var news = 0, autoT = autoOf(F) ? +F.au[1] || 0 : Infinity, fed = 0;
     Object.keys(F.an).forEach(function (k) {
       var a = F.an[k], t = +a.st || until;
       if (t < until - CATCH) t = until - CATCH;
       if (t >= until) return;
       while (t < until) {
         var mid = nextMid(t), end = Math.min(until, t + HOUR, mid), dt = (end - t) / HOUR, c = cold(F, t);
-        var A = t >= autoT;                                          // 자동 모드를 켠 뒤부터
-        if (A) {
-          if (c && !F.own.heat) { if (autoBuy(F, bud, 'heat', t)) c = false; }
-          if (a.f < 35) { if (stock(F, 'food') < 1) autoBuy(F, bud, 'food', t); if (stock(F, 'food') > 0) { inv(F, 'food', 'u', 1); a.f = 100; F.__dirty = 1; } }
-          if (a.sk) { if (stock(F, 'med') < 1) autoBuy(F, bud, 'med', t); if (stock(F, 'med') > 0) { inv(F, 'med', 'u', 1); a.sk = 0; a.h = 60; F.__dirty = 1; ev(F, t, jo(a.nm, '이', '가') + ' 약을 먹고 나았어요(자동 모드).'); } }
+        if (t >= autoT && a.f < 35 && stock(F, 'food') > 0) {         // 자동 모드(켠 뒤부터): 배고프면 가진 먹이를 줍니다
+          inv(F, 'food', 'u', 1); a.f = 100; F.__dirty = 1; fed++;
         }
         a.f = Math.max(0, (+a.f || 0) - FDECAY * dt); if (a.f < 0.001) a.f = 0;
         if (!a.sk) {
@@ -6638,19 +6624,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
           }
           a.wh = 0;
         }
-        if (A && a.pr > 0) {                                          // 자동 모드: 수확물은 바로 SODA로
-          var p = SP[a.sp].pr; bump(F.bank.e, a.pr * p[1]); bud.e += a.pr * p[1]; bud.left += a.pr * p[1];
-          if (!bud.got[p[0]]) { bud.got[p[0]] = 0; order.push(p[0]); }
-          bud.got[p[0]] += a.pr; a.pr = 0; F.__dirty = 1;
-        }
       }
       a.st = until; a.m = Math.max(+a.m || 0, until);
     });
-    if (bud && (bud.e || bud.s)) {
-      var parts = [];
-      if (bud.e) parts.push('수확 ' + order.map(function (n) { return n + ' ' + bud.got[n] + '개'; }).join(', ') + ' SODA +' + bud.e);
-      if (bud.s) parts.push('구입 ' + Object.keys(bud.buy).map(function (n) { return n + (bud.buy[n] > 1 ? ' ×' + bud.buy[n] : ''); }).join(', ') + ' SODA −' + bud.s);
-      F.ev.push([until, '자동 모드: ' + parts.join(' · '), { e: bud.e, s: bud.s }]);
+    if (fed) {
+      F.ev.push([until, '자동 모드: 배고픈 동물에게 ' + FM[F.lv].food[0] + ' ' + fed + '개를 주었습니다.', { f: fed }]);
       if (F.ev.length > EV_MAX) F.ev = F.ev.slice(-EV_MAX);
     }
     return news;
@@ -7601,16 +7579,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* ---------- 화면 공통 ---------- */
   var COIN = coinSvg();
   function sodaTag(n, big) { return '<span class="fm-soda' + (big ? ' big' : '') + '" title="SODA">' + COIN + '<b>' + fmtN(n) + '</b><small>SODA</small></span>'; }
-  function autoBtn(on) {
-    return '<button type="button" class="fm-auto' + (on ? ' on' : '') + '" data-auto aria-pressed="' + on + '" title="자동 모드: 먹이 주기·먹이 사기·수확·약·난방 장치를 SODA로 알아서 처리합니다">' +
+  function autoBtn(id) {
+    var on = autoOn(id);
+    return '<button type="button" class="fm-auto' + (on ? ' on' : '') + '" data-auto="' + id + '" aria-pressed="' + on + '" title="자동 모드: 배고픈 동물에게 가진 먹이를 알아서 줍니다. 상점 물건은 직접 삽니다">' +
       '<span class="fm-sw" aria-hidden="true"><i></i></span><span>자동 모드</span><b>' + (on ? '켜짐' : '꺼짐') + '</b></button>';
   }
   function bindAuto(root, after) {
     [].forEach.call(root.querySelectorAll('[data-auto]'), function (b) {
       b.onclick = function () {
-        var on = !autoOn();
-        setAuto(on);
-        toast(on ? '자동 모드를 켰습니다. 먹이·수확·약·난방 장치를 SODA로 알아서 처리합니다.' : '자동 모드를 껐습니다. 이제 직접 돌봅니다.');
+        var id = b.getAttribute('data-auto'), on = !autoOn(id);
+        setAuto(id, on);
+        toast(on ? '자동 모드를 켰습니다. 배고픈 동물에게 가진 먹이를 알아서 줍니다. 먹이는 상점에서 직접 사 두세요.' : '자동 모드를 껐습니다.');
         after();
       };
     });
@@ -7618,11 +7597,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* 자리를 비운 동안 자동 모드가 한 일(이 기기에서 아직 알리지 않은 것)을 한 번 알립니다 */
   function awaySummary(ids) {
     var seen = 0; try { seen = +localStorage.getItem('voka-farm-seen') || 0; } catch (e) {}
-    var e = 0, s = 0, last = seen;
-    ids.forEach(function (id) { var F = load(id); if (F) F.ev.forEach(function (x) { if (Array.isArray(x) && x[2] && x[0] > seen) { e += +x[2].e || 0; s += +x[2].s || 0; last = Math.max(last, x[0]); } }); });
+    var f = 0, last = seen;
+    ids.forEach(function (id) { var F = load(id); if (F) F.ev.forEach(function (x) { if (Array.isArray(x) && x[2] && x[0] > seen) { f += +x[2].f || 0; last = Math.max(last, x[0]); } }); });
     try { localStorage.setItem('voka-farm-seen', String(Math.max(last, now()))); } catch (er) {}
-    if (!seen || (!e && !s)) return;
-    toast('자동 모드가 농장을 돌봤습니다 · ' + (e ? '수확 SODA +' + e : '') + (e && s ? ' · ' : '') + (s ? '먹이·물품 SODA −' + s : ''));
+    if (!seen || !f) return;
+    toast('자리를 비운 사이 자동 모드가 먹이를 ' + f + '번 주었습니다.');
   }
   function farmTitle(id) { var l = lvl(id); return (l ? l.label + ' ' : '') + FM[id].name; }
   var toastEl = null, toastT = 0;
@@ -7723,7 +7702,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     cardCtx = ctx;
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now(), anyProd = false, anyHungry = false;
     ids.forEach(function (id) { var a = alerts(farms[id], t); if (a.prodN) anyProd = true; if (a.hungry) anyHungry = true; });
-    var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(autoOn()) + sodaTag(wallet()) + '</div>';
+    var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(ctx.id) + sodaTag(wallet()) + '</div>';
     var side = goalBox(ctx.info) + quizBox(ctx.info) + '<div class="fm-acts">' +
       '<button type="button" class="btn' + (anyHungry ? ' fm-hot' : '') + '" data-fm="feed">먹이 주기</button>' +
       '<button type="button" class="btn' + (anyProd ? ' fm-hot' : '') + '" data-fm="collect"' + (anyProd ? '' : ' disabled') + '>수확하기</button>' +
@@ -7793,7 +7772,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (!V || !hub) return;
     var ctx = V.ctx, ids = worldIds(ctx.id), farms = viewAll(ids), t = now();
     if (V.shop && ids.indexOf(V.shop) < 0) V.shop = ctx.id;
-    var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(autoOn()) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
+    var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(ctx.id) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
     var tabs = '<div class="fm-tabs" role="tablist">' + [['care', '돌보기'], ['shop', '상점'], ['log', 'SODA 기록'], ['help', '농장 안내']].map(function (x) {
       return '<button type="button" role="tab" class="fm-tab' + (V.tab === x[0] ? ' on' : '') + '" data-t="' + x[0] + '" aria-selected="' + (V.tab === x[0]) + '">' + x[1] + '</button>';
     }).join('') + '</div>';
@@ -7894,14 +7873,13 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 하루에 한 번 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
       '<li>굶거나 추우면 건강이 줄어듭니다. 건강이 0이 되면 아파서 약이 필요합니다. 배부르고 따뜻하면 건강이 다시 오릅니다.</li>' +
       '<li>하루에 12시간 넘게 배부르고 따뜻하게 지내면 하루만큼 자랍니다. 닭·오리는 7일, 양은 10일, 말·라마는 14일이면 다 자랍니다. 영양제를 먹이면 하루 더 자랍니다.</li></ul>' +
-      '<h3>자동 모드</h3><ul><li>자동 모드를 켜면 농장을 비워 두어도 동물을 돌봅니다. 배고픈 동물에게 먹이를 주고, 먹이가 떨어지면 SODA로 먹이를 삽니다.</li>' +
-      '<li>수확물은 바로 SODA로 바꾸고, 아픈 동물에게는 약을 사서 먹입니다. 겨울에 난방 장치가 없으면 SODA로 삽니다.</li>' +
-      '<li>새 동물, 영양제, 농장 넓히기는 사지 않습니다. SODA가 모자라면 살 수 없으니 오늘의 목표와 단어 퀴즈로 SODA를 모아 두세요. 언제든 끌 수 있습니다.</li></ul>' +
+      '<h3>자동 모드</h3><ul><li>자동 모드를 켜면 농장을 비워 두어도 배고픈 동물에게 가진 먹이를 줍니다. 자동 모드는 농장마다 따로 켜고 끕니다.</li>' +
+      '<li>먹이, 약, 난방 장치 같은 상점 물건은 자동으로 사지 않습니다. 먹이가 떨어지면 동물이 굶으니 상점에서 직접 사 두세요. 수확과 약 먹이기도 직접 합니다.</li></ul>' +
       '<h3>계절과 하늘</h3><ul><li>하늘과 계절은 이 기기의 지역 시간대(지금 ' + esc(r.name) + ')에 맞춰 바뀝니다. 해가 뜨고 지는 시각도 그 지역 기준입니다.</li>' +
       '<li>겨울에는 난방 장치(보온등, 축사 난로 등)가 있어야 동물이 자라고 건강을 지킵니다. 난방 장치는 농장마다 한 번 사면 계속 씁니다.</li>' +
       (Math.abs(r.lat) < 15 ? '<li>지금 지역은 1년 내내 따뜻해서 겨울이 오지 않습니다.</li>' : '') + '</ul>' +
-      '<h3>여러 농장</h3><ul><li>레벨마다 농장이 하나씩 있습니다. A1·A2는 닭과 오리, B1은 양, B2는 말, C1은 라마를 키웁니다.</li>' +
-      '<li>다음 레벨로 올라가면 지난 레벨의 농장이 새 농장과 함께 보입니다. SODA는 모든 농장이 함께 씁니다.</li></ul>' +
+      '<h3>레벨마다 농장</h3><ul><li>레벨마다 농장이 하나씩 있습니다. A1·A2는 닭과 오리, B1은 양, B2는 말, C1은 라마를 키웁니다.</li>' +
+      '<li>레벨 화면에는 그 레벨의 농장만 보입니다. 지난 레벨의 농장은 그 레벨을 열어 돌봅니다. SODA는 모든 농장이 함께 씁니다.</li></ul>' +
       '<h3>다른 기기로 옮기기</h3><ul><li>학습 포탈에 로그인한 상태라면 농장도 학습 기록과 함께 자동 저장되어 다른 기기에서 이어집니다.</li>' +
       '<li>로그인하지 않았다면 레벨 선택 화면의 「전체 백업 저장」 파일에 농장도 함께 들어갑니다. 다른 기기에서 「전체 백업 불러오기」로 옮깁니다.</li></ul></section>';
   }
