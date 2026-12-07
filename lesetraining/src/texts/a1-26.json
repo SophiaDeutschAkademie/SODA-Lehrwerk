@@ -1,0 +1,208 @@
+{
+  "id": "a1-26",
+  "level": "A1",
+  "no": 26,
+  "title": "Sommerfest im Hof",
+  "titleKo": "마당에서 여는 여름 축제",
+  "type": "Aushang im Treppenhaus",
+  "typeKo": "계단실 게시물",
+  "intro": "아파트 이웃이 마당 여름 축제에 사람들을 초대하는 게시물이에요.",
+  "focus": ["wollen · können", "kein + 명사 · nichts", "von … bis · ab · um"],
+  "paragraphs": [
+    {
+      "style": "meta",
+      "de": "Liebe Nachbarinnen und Nachbarn,",
+      "ko": "이웃 여러분께,"
+    },
+    {
+      "de": "am Samstag, 14. Juni, feiern wir im Hof unser Sommerfest. Es beginnt um 15 Uhr und geht bis 21 Uhr. Wir wollen zusammen grillen, spielen und Musik machen.",
+      "ko": "6월 14일 토요일에 마당에서 우리 여름 축제를 열어요. 축제는 오후 3시에 시작해서 저녁 9시까지 해요. 다 같이 고기를 굽고, 놀고, 음악을 연주하려고 해요."
+    },
+    {
+      "de": "Von 15 bis 17 Uhr gibt es Kaffee und Kuchen. Wer kann einen Kuchen backen? Bitte schreiben Sie Ihren Namen auf die Liste unten. Die Kinder können im Hof malen und Ball spielen. Herr Yılmaz aus dem zweiten Stock spielt Gitarre.",
+      "ko": "오후 3시부터 5시까지는 커피와 케이크가 있어요. 케이크를 구워 주실 분 계세요? 아래 목록에 이름을 적어 주세요. 아이들은 마당에서 그림을 그리고 공놀이를 할 수 있어요. 3층에 사는 일마즈 씨가 기타를 연주해요."
+    },
+    {
+      "de": "Ab 18 Uhr grillen wir. Wir haben einen Grill, aber wir haben keine Teller und keine Gläser. Bitte bringen Sie Ihre eigenen Teller und Gläser mit. Getränke kaufen wir zusammen, sie kosten nichts.",
+      "ko": "저녁 6시부터는 고기를 구워요. 그릴은 있지만 접시와 컵은 없어요. 각자 쓸 접시와 컵을 가져와 주세요. 음료는 우리가 함께 사요. 돈은 안 내셔도 돼요."
+    },
+    {
+      "de": "Regnet es? Dann feiern wir im Keller. Haben Sie noch Fragen? Rufen Sie mich an: 0176 4482 1190.",
+      "ko": "비가 오나요? 그러면 지하실에서 축제를 해요. 더 궁금한 것이 있으세요? 저에게 전화해 주세요. 0176 4482 1190이에요."
+    },
+    {
+      "style": "meta",
+      "de": "Viele Grüße – Anna Berger, Erdgeschoss links",
+      "ko": "안부를 전하며 – 1층 왼쪽 집 안나 베르거"
+    }
+  ],
+  "questions": [
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Das Fest ist am Nachmittag und am Abend.",
+      "answer": 0,
+      "evidence": "Es beginnt um 15 Uhr und geht bis 21 Uhr.",
+      "pairs": [["Es beginnt um 15 Uhr und geht bis 21 Uhr", "am Nachmittag und am Abend"]],
+      "explain": "축제는 오후 3시에 시작해서 저녁 9시까지 해요(Es beginnt um 15 Uhr und geht bis 21 Uhr). 15 Uhr는 오후(Nachmittag)이고 21 Uhr는 저녁(Abend)이에요. 시각을 하루의 때로 바꿔 말했어요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was sollen die Nachbarn zum Fest mitbringen?",
+      "options": ["Getränke für alle Gäste", "einen Grill für den Hof", "Teller und Gläser für sich"],
+      "answer": 2,
+      "evidence": "Bitte bringen Sie Ihre eigenen Teller und Gläser mit.",
+      "pairs": [["Ihre eigenen Teller und Gläser", "Teller und Gläser für sich"], ["Getränke kaufen wir zusammen", "Getränke für alle Gäste"], ["Wir haben einen Grill", "einen Grill für den Hof"]],
+      "explain": "안나는 각자 쓸 접시와 컵을 가져와 달라고 해요(Bitte bringen Sie Ihre eigenen Teller und Gläser mit). eigen(자기의)을 für sich(자기를 위해)로 바꿔 말했어요. 그릴은 이미 있고(Wir haben einen Grill), 음료는 다 같이 사요(Getränke kaufen wir zusammen)."
+    },
+    {
+      "type": "rf",
+      "kind": "inference",
+      "q": "Herr Yılmaz backt einen Kuchen für das Fest.",
+      "answer": 1,
+      "evidence": "Herr Yılmaz aus dem zweiten Stock spielt Gitarre.",
+      "pairs": [["spielt Gitarre", "backt einen Kuchen"]],
+      "explain": "일마즈 씨는 축제에서 기타를 연주해요(spielt Gitarre). 케이크를 굽는 사람은 아직 정해지지 않았어요. 그래서 목록에 이름을 적어 달라고 해요(Wer kann einen Kuchen backen?). 그러니까 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was machen die Leute, wenn das Wetter schlecht ist?",
+      "options": ["Sie feiern an einem anderen Tag.", "Sie feiern dann unten im Haus.", "Sie bleiben dann in der Wohnung."],
+      "answer": 1,
+      "evidence": "Dann feiern wir im Keller.",
+      "pairs": [["Regnet es?", "wenn das Wetter schlecht ist"], ["im Keller", "unten im Haus"]],
+      "explain": "비가 오면(Regnet es?) 지하실에서 축제를 해요(Dann feiern wir im Keller). Keller(지하실)는 집 아래쪽에 있어요. 그래서 unten im Haus(집 아래층에서)라고 바꿔 말했어요. 날짜를 바꾸거나 축제를 안 하는 것이 아니에요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Für die Getränke muss man bezahlen.",
+      "answer": 1,
+      "evidence": "Getränke kaufen wir zusammen, sie kosten nichts.",
+      "pairs": [["sie kosten nichts", "muss man bezahlen"]],
+      "explain": "음료는 다 같이 사고, 손님은 돈을 내지 않아요(sie kosten nichts). nichts kosten은 '공짜다'라는 뜻이에요. 문장은 돈을 내야 한다고(muss man bezahlen) 해서 틀려요."
+    },
+    {
+      "type": "mc",
+      "kind": "gist",
+      "q": "Warum schreibt Anna Berger diesen Text?",
+      "options": ["Sie lädt die Leute im Haus ein.", "Sie sucht eine neue Wohnung.", "Sie verkauft Kuchen im Hof."],
+      "answer": 0,
+      "evidence": "feiern wir im Hof unser Sommerfest",
+      "pairs": [["Liebe Nachbarinnen und Nachbarn", "die Leute im Haus"], ["feiern wir im Hof unser Sommerfest", "lädt die Leute im Haus ein"]],
+      "explain": "안나는 이웃들에게(Liebe Nachbarinnen und Nachbarn) 마당 여름 축제를 알리고 와 달라고 해요. 이웃은 같은 집에 사는 사람들(die Leute im Haus)이에요. 그래서 '집에 사는 사람들을 초대해요'가 맞아요. 케이크는 팔지 않고, 새집을 찾는 글도 아니에요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "wollen · können – 하고 싶은 일, 할 수 있는 일",
+      "term": "Modalverben wollen, können",
+      "explain": "wollen은 '~하려고 하다, ~하고 싶다', können은 '~할 수 있다'라는 뜻이에요. 이런 화법조동사는 문장의 두 번째 자리에 오고, 원래 동사는 동사원형으로 문장 맨 끝에 가요. 동사가 여러 개면 끝에 나란히 써요(grillen, spielen und Musik machen). können과 wollen은 ich, er/sie/es에서 모양이 바뀌어요(ich kann, er kann · ich will, er will).",
+      "pattern": "주어 + wollen/können(2번 자리) + … + 동사원형(끝)",
+      "examples": [
+        {
+          "de": "Wir wollen zusammen grillen, spielen und Musik machen.",
+          "ko": "다 같이 고기를 굽고, 놀고, 음악을 연주하려고 해요.",
+          "mark": ["wollen", "grillen, spielen und Musik machen"],
+          "parts": [["Wir", "주어"], ["wollen", "동사"], ["zusammen", "부사어(방법)"], ["grillen, spielen und Musik machen.", "동사(끝)"]]
+        },
+        {
+          "de": "Die Kinder können im Hof malen und Ball spielen.",
+          "ko": "아이들은 마당에서 그림을 그리고 공놀이를 할 수 있어요.",
+          "mark": ["können", "malen und Ball spielen"],
+          "parts": [["Die Kinder", "주어"], ["können", "동사"], ["im Hof", "부사어(장소)"], ["malen und Ball spielen.", "동사(끝)"]]
+        },
+        {
+          "de": "Wer kann einen Kuchen backen?",
+          "ko": "케이크를 구워 주실 분 계세요?",
+          "mark": ["kann", "backen"],
+          "parts": [["Wer", "의문사"], ["kann", "동사"], ["einen Kuchen", "4격 목적어"], ["backen?", "동사(끝)"]]
+        }
+      ],
+      "tip": "Wer kann …?(누가 ~할 수 있어요?)는 부탁할 때 자주 써요. '케이크를 구워 줄 수 있는 사람?'이라는 뜻이에요. 의문사 wer는 3인칭 단수라서 kann을 써요."
+    },
+    {
+      "title": "kein + 명사 · nichts – 없다고 말하기",
+      "term": "Negation mit kein und nichts",
+      "explain": "명사를 부정할 때는 nicht가 아니라 kein을 써요. kein은 부정관사(ein)처럼 변해요. 복수 4격은 keine예요(keine Teller, keine Gläser). nichts는 '아무것도 ~ 않다'라는 뜻이고 모양이 바뀌지 않아요. nichts kosten은 '돈이 안 들다, 공짜다'라는 뜻이에요.",
+      "pattern": "ein Grill ↔ kein Grill · Teller (복수) ↔ keine Teller · etwas ↔ nichts",
+      "examples": [
+        {
+          "de": "Wir haben einen Grill, aber wir haben keine Teller und keine Gläser.",
+          "ko": "그릴은 있지만 접시와 컵은 없어요.",
+          "mark": ["einen Grill", "keine Teller", "keine Gläser"],
+          "parts": [["Wir", "주어"], ["haben", "동사"], ["einen Grill,", "4격 목적어"], ["aber", "접속사"], ["wir", "주어"], ["haben", "동사"], ["keine Teller und keine Gläser.", "4격 목적어"]]
+        },
+        {
+          "de": "Getränke kaufen wir zusammen, sie kosten nichts.",
+          "ko": "음료는 우리가 함께 사요. 돈은 안 내셔도 돼요.",
+          "mark": ["nichts"],
+          "parts": [["Getränke", "4격 목적어"], ["kaufen", "동사"], ["wir", "주어"], ["zusammen,", "부사어(방법)"], ["sie", "주어"], ["kosten", "동사"], ["nichts.", "부정어"]]
+        }
+      ],
+      "tip": "두 번째 예문은 4격 목적어 Getränke가 맨 앞에 왔어요. 그래도 동사 kaufen은 두 번째 자리에 있고, 주어 wir는 동사 뒤로 가요."
+    },
+    {
+      "title": "von … bis · ab · um – 시간 말하기",
+      "term": "Zeitangaben: um, von … bis, ab",
+      "explain": "um은 정확한 시각(um 15 Uhr = 3시에), von … bis는 시작과 끝(von 15 bis 17 Uhr = 3시부터 5시까지), ab은 '그 시각부터 쭉'(ab 18 Uhr = 6시부터)이에요. 시간 표현이 문장 맨 앞에 오면 동사가 두 번째 자리에 오고 주어는 동사 뒤로 가요.",
+      "pattern": "um + 시각 · von + 시각 + bis + 시각 · ab + 시각",
+      "examples": [
+        {
+          "de": "Von 15 bis 17 Uhr gibt es Kaffee und Kuchen.",
+          "ko": "오후 3시부터 5시까지는 커피와 케이크가 있어요.",
+          "mark": ["Von 15 bis 17 Uhr"],
+          "parts": [["Von 15 bis 17 Uhr", "부사어(시간)"], ["gibt", "동사"], ["es", "주어"], ["Kaffee und Kuchen.", "4격 목적어"]]
+        },
+        {
+          "de": "Ab 18 Uhr grillen wir.",
+          "ko": "저녁 6시부터는 고기를 구워요.",
+          "mark": ["Ab 18 Uhr"],
+          "parts": [["Ab 18 Uhr", "부사어(시간)"], ["grillen", "동사"], ["wir.", "주어"]]
+        },
+        {
+          "de": "Es beginnt um 15 Uhr und geht bis 21 Uhr.",
+          "ko": "축제는 오후 3시에 시작해서 저녁 9시까지 해요.",
+          "mark": ["um 15 Uhr", "bis 21 Uhr"]
+        }
+      ],
+      "tip": "독일 게시물에서는 15 Uhr, 21 Uhr처럼 24시간으로 써요. 말할 때는 '오후 3시'를 drei Uhr라고도 해요."
+    }
+  ],
+  "vocab": [
+    { "de": "das Fest, -e", "ko": "축제, 잔치" },
+    { "de": "der Hof, -¨e", "ko": "마당, 안뜰" },
+    { "de": "feiern (feiert, hat gefeiert)", "ko": "축하하다, 잔치를 하다" },
+    { "de": "grillen (grillt, hat gegrillt)", "ko": "그릴에 굽다" },
+    { "de": "der Kuchen, -", "ko": "케이크" },
+    { "de": "backen (backt, hat gebacken)", "ko": "(빵·케이크를) 굽다" },
+    { "de": "die Liste, -n", "ko": "목록, 명단" },
+    { "de": "der Teller, -", "ko": "접시" },
+    { "de": "das Glas, -¨er", "ko": "유리컵, 잔" },
+    { "de": "das Getränk, -e", "ko": "음료" },
+    { "de": "mit|bringen (bringt mit, hat mitgebracht)", "ko": "가져오다" },
+    { "de": "der Keller, -", "ko": "지하실" }
+  ],
+  "phrases": [
+    {
+      "de": "Kaffee und Kuchen",
+      "ko": "오후의 커피와 케이크 (독일의 오후 간식 시간)",
+      "ex": "Von 15 bis 17 Uhr gibt es Kaffee und Kuchen.",
+      "exko": "오후 3시부터 5시까지는 커피와 케이크가 있어요."
+    },
+    {
+      "de": "Ball spielen",
+      "ko": "공놀이를 하다",
+      "ex": "Die Kinder können im Hof malen und Ball spielen.",
+      "exko": "아이들은 마당에서 그림을 그리고 공놀이를 할 수 있어요."
+    },
+    {
+      "de": "jemanden an|rufen",
+      "ko": "~에게 전화하다",
+      "ex": "Rufen Sie mich an: 0176 4482 1190.",
+      "exko": "저에게 전화해 주세요. 0176 4482 1190이에요."
+    }
+  ]
+}
