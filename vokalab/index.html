@@ -6440,7 +6440,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
 </script>
 <script id="voka-farm-js">
 /* ===== VOKALAB 농장 · SODA =====
-   레벨마다 농장이 하나 있습니다: A1·A2 닭·오리, B1 양, B2 말, C1 라마(분야별 단어에는 농장이 없습니다).
+   레벨마다 농장이 하나 있습니다: A1·A2 닭·오리, B1 양, B2 유니콘, C1 라마(분야별 단어에는 농장이 없습니다).
+   B2 유니콘의 기록 이름표(sp)는 처음 이름인 'horse'를 그대로 씁니다(2026.12.07 말 → 유니콘, 이미 키우던 동물·예전 화면과 맞추려고).
    - 기록: <레벨 접두어>farm (voka-all-farm, voka-b1n-farm, voka-b2n-farm, voka-c1n-farm).
      레벨 접두어로 시작하므로 학습 포탈 자동 저장(voka-sync-js)과 「전체 백업」에 함께 들어갑니다. 「전체 초기화」로는 지우지 않습니다.
      기기를 구분하는 이름(voka-farm-dev)만 기기마다 따로 두고 서버·백업에는 넣지 않습니다.
@@ -6470,7 +6471,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     chicken: { n: '닭', st: ['병아리', '어린 닭', '닭'], age: [3, 7], pr: ['달걀', 1], price: 20, buy: '병아리', h: 27 },
     duck: { n: '오리', st: ['아기 오리', '어린 오리', '오리'], age: [3, 7], pr: ['오리알', 1], price: 25, buy: '아기 오리', h: 30 },
     sheep: { n: '양', st: ['아기 양', '어린 양', '양'], age: [4, 10], pr: ['양털', 2], price: 60, buy: '아기 양', h: 30 },
-    horse: { n: '말', st: ['망아지', '어린 말', '말'], age: [5, 14], pr: ['리본', 3], price: 120, buy: '망아지', h: 54 },
+    horse: { n: '유니콘', st: ['아기 유니콘', '어린 유니콘', '유니콘'], age: [5, 14], pr: ['별가루', 3], price: 120, buy: '아기 유니콘', h: 54 },   // B2 유니콘(이름표 'horse'는 예전 기록과 맞추려고 그대로)
     llama: { n: '라마', st: ['아기 라마', '어린 라마', '라마'], age: [5, 14], pr: ['라마 털', 3], price: 120, buy: '아기 라마', h: 60 }
   };
   /* 농장: 이름, 키우는 동물, 처음 동물, 최대 마릿수 [기본, 넓힌 뒤], 먹이·난방 장치·넓히기 [이름, 값], 우리 이름 */
@@ -6479,7 +6480,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       food: ['곡물 사료', 10], heat: ['보온등', 40], fence: ['닭장 넓히기', 60], hd: '닭장' },
     b1: { name: '양 목장', sp: ['sheep'], start: ['sheep', 'sheep'], cap: [4, 6],
       food: ['건초', 15], heat: ['축사 난로', 60], fence: ['울타리 넓히기', 80], hd: '양 우리' },
-    b2: { name: '말 목장', sp: ['horse'], start: ['horse'], cap: [3, 5],
+    b2: { name: '유니콘 농장', sp: ['horse'], start: ['horse'], cap: [3, 5],
       food: ['귀리 사료', 20], heat: ['마구간 온풍기', 80], fence: ['마구간 넓히기', 100], hd: '마구간' },
     c1: { name: '라마 목장', sp: ['llama'], start: ['llama'], cap: [3, 5],
       food: ['라마 사료', 20], heat: ['축사 난방기', 80], fence: ['목장 넓히기', 100], hd: '라마 우리' }
@@ -6490,7 +6491,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     chicken: ['꼬꼬', '삐약', '콩알', '보리', '모모', '도토리', '쫑쫑', '하양', '깨비', '솜솜', '조이', '토리'],
     duck: ['뒤뚱', '꽥꽥', '퐁당', '물결', '두부', '방울', '오롱', '찰방', '구슬', '포비'],
     sheep: ['몽실', '뭉게', '솜사탕', '포근', '보송', '말랑', '하늘', '구름'],
-    horse: ['바람', '번개', '갈기', '초코', '용감', '별빛', '질주', '단풍'],
+    horse: ['별빛', '무지개', '달빛', '구름', '반짝', '오로라', '은하', '솜털'],
     llama: ['라라', '모카', '라떼', '푸딩', '마루', '안데스', '솜이', '쿠스코']
   };
 
@@ -6961,7 +6962,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   var PAL = {
     o: '#2E2A33', W: '#F8F5EE', w: '#DAD1C0', Y: '#F3D57C', y: '#D6B158', R: '#DC6B5A', A: '#E59A43', a: '#B8732F', K: '#1C1E26',
     S: '#43454F', s: '#666974', F: '#F4F0E7', f: '#D5CCBA', H: '#A26E4B', h: '#7D5236', M: '#4A3426', m: '#3A3133', B: '#F1EADF',
-    L: '#EADDC4', l: '#C9B591', E: '#BF9C78', D: '#E8924A', P: '#DDA19A', N: '#6F4B35', g: '#8E8A94'
+    L: '#EADDC4', l: '#C9B591', E: '#BF9C78', D: '#E8924A', P: '#DDA19A', N: '#6F4B35', g: '#8E8A94',
+    U: '#FBF8FD', u: '#CBC0DE', t: '#9C8FB8', p: '#F2A9C8', v: '#B7A2E6', b: '#9CCAF2', c: '#9EDDCB', I: '#F6CBE2', i: '#B48ACB'   // 유니콘
   };
   var SPR = {
     chicken: [
@@ -6982,12 +6984,13 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       { rows: ['...oooooo....oo.', '.ooFFFFFFoo.oFFo', 'oFFFFFFFFFFooSSo', 'oFfFFFFFFFFoSSKS', 'oFFFfFFFFFFoSSSS', 'oFFFFFFFFFFFoSSo', 'oFfFFFfFFFFFFoo.', 'oFFFFFFFFFFFFo..', '.oFFfFFFFFFFo...', '..oooooooooo....'],
         legs: [['..S..S...SS.....', '..m..m...mm.....'], ['.S...S..S..S....', '.m...m..m..m....']], eye: [14, 3], head: [11, 0, 15, 5], hd: 3, lid: 'S' }
     ],
+    /* B2 유니콘(기록 이름표는 예전 그대로 'horse': 이미 키우던 동물과 예전 화면이 깨지지 않게). 진주색 몸, 파스텔 무지개 갈기와 꼬리, 분홍·보라 뿔 */
     horse: [
-      { rows: ['.........oo.', '........oHHo', '........oHKH', '.......oHHHN', '.oooooooHHo.', 'oMHHHHHHHo..', 'oMHHHHHHHo..', '.ohhhhhhho..'], legs: [['..h.h..h.h..', '..h.h..h.h..', '..m.m..m.m..'], ['.h..h...hh..', '.h..h...hh..', '.m..m...mm..']], eye: [10, 2], head: [7, 0, 11, 4], hd: 3, lid: 'h' },
-      { rows: ['...........oo..', '..........oMHo.', '.........oMHKH.', '........oMHHHHN', '.......oHHo.oo.', '.oooooooHHo....', 'oMHHHHHHHHo....', 'oMHHHHHHHHo....', 'oMhHHHHHHho....', '.ohhhhhhhho....'],
-        legs: [['..h.h...h.h....', '..h.h...h.h....', '..h.h...h.h....', '..m.m...m.m....'], ['.h...h...hh....', '.h...h...hh....', '.h...h...hh....', '.m...m...mm....']], eye: [12, 2], head: [9, 0, 14, 4], hd: 4, lid: 'h' },
-      { rows: ['..............oo...', '.............oMHo..', '............oMHBKo.', '...........oMHHBHHo', '..........oMHHHHHHN', '.........oMHHo.ooo.', '........oMHHo......', '.ooooooooHHHo......', 'oMHHHHHHHHHHo......', 'oMHHHHHHHHHHo......', 'MoHHHHHHHHHho......', 'MohhHHHHHHhho......', 'M.ohhhhhhhhho......'],
-        legs: [['...h.h.....h.h.....', '...h.h.....h.h.....', '...h.h.....h.h.....', '...h.h.....h.h.....', '...m.m.....m.m.....'], ['..h...h....hh......', '..h...h....hh......', '..h...h...h..h.....', '..h...h...h..h.....', '..m...m...m..m.....']], eye: [16, 2], head: [12, 0, 18, 5], hd: 5, lid: 'h' }
+      { rows: ['.........ooI', '........oUUo', '........oUKU', '.......oUUUP', '.oooooooUUo.', 'opUUUUUUUo..', 'opUUUUUUUo..', '.ouuuuuuuo..'], legs: [['..u.u..u.u..', '..u.u..u.u..', '..t.t..t.t..'], ['.u..u...uu..', '.u..u...uu..', '.t..t...tt..']], eye: [10, 2], head: [7, 0, 11, 4], hd: 3, lid: 'u' },
+      { rows: ['...........oo.i', '..........opUoI', '.........opUKU.', '........ovUUUUP', '.......oUUo.oo.', '.oooooooUUo....', 'ovUUUUUUUUo....', 'obUUUUUUUUo....', 'ocuUUUUUUuo....', '.ouuuuuuuuo....'],
+        legs: [['..u.u...u.u....', '..u.u...u.u....', '..u.u...u.u....', '..t.t...t.t....'], ['.u...u...uu....', '.u...u...uu....', '.u...u...uu....', '.t...t...tt....']], eye: [12, 2], head: [9, 0, 14, 4], hd: 4, lid: 'u' },
+      { rows: ['..................i', '..................I', '..............oo.i.', '.............opUoI.', '............opUUKo.', '...........ovUUUUUo', '..........ovUUUUUUP', '.........obUUo.ooo.', '........ocUUo......', '.ooooooooUUUo......', 'opUUUUUUUUUUo......', 'ovUUUUUUUUUUo......', 'boUUUUUUUUUuo......', 'couuUUUUUUuuo......', 'p.ouuuuuuuuuo......'],
+        legs: [['...u.u.....u.u.....', '...u.u.....u.u.....', '...u.u.....u.u.....', '...u.u.....u.u.....', '...t.t.....t.t.....'], ['..u...u....uu......', '..u...u....uu......', '..u...u...u..u.....', '..u...u...u..u.....', '..t...t...t..t.....']], eye: [16, 4], head: [12, 0, 18, 7], hd: 5, lid: 'u' }
     ],
     llama: [
       { rows: ['...oo.oo.', '...oLoLo.', '...oLLLLo', '...oLKLLo', '....oLLLE', '....oLLo.', '....oLLo.', 'oooooLLo.', 'oLLLLLLo.', 'oLlLLLLo.', '.ollllo..'], legs: [['.l.l.l.l.', '.l.l.l.l.', '.m.m.m.m.'], ['l..l..ll.', 'l..l..ll.', 'm..m..mm.']], eye: [5, 3], head: [3, 0, 8, 4], hd: 3, lid: 'l' },
@@ -7324,7 +7327,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     chicken: { r: ['.EE.', 'EEEE', '.EE.'], c: { E: '#E6D3A8' } },
     duck: { r: ['.EE.', 'EEEE', '.EE.'], c: { E: '#BFD6BA' } },
     sheep: { r: ['.FF.', 'FFFF', 'ffff'], c: { F: '#EFEAE0', f: '#C8BEAC' } },
-    horse: { r: ['.BB.', 'BWWB', '.BB.', 'B..B'], c: { B: '#5D74A6', W: '#F2EEE4' } },
+    horse: { r: ['..v..', '..p..', 'vpxpv', '..p..', '..v..'], c: { v: '#A58FE0', p: '#F0A7CB', x: '#C98BD9' } },   // 유니콘의 별가루
     llama: { r: ['.LL.', 'LLLL', 'llll'], c: { L: '#E6D7BC', l: '#C2AC85' } }
   };
   function drawBubble(g, kind, sp, cx, top) {
@@ -7416,7 +7419,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       a.bub = a.sick ? 'sick' : a.hungry ? 'hungry' : an.pr > 0 ? 'prod' : a.sleep ? 'zz' : '';
       a.v = SPEED[an.sp] * (a.st === 0 ? 0.75 : 1) * (a.hungry ? 0.7 : 1);
       if ((a.sick || a.sleep) && a.sp !== 'horse' && a.mode !== 'rest') { a.mode = 'rest'; a.t = 4 + Math.random() * 6; }
-      if (a.sleep && a.sp === 'horse') { a.mode = 'idle'; a.t = 6; }      // 말은 서서 잡니다
+      if (a.sleep && a.sp === 'horse') { a.mode = 'idle'; a.t = 6; }      // 유니콘은 말처럼 서서 잡니다
       if (!(a.sick || a.sleep) && a.mode === 'rest') { a.mode = 'idle'; a.t = Math.random() * 2; }
       a.zz = a.sick || a.sleep;
       a.swim = a.sp === 'duck' && swimOk(sc) && inPondP(sc.pond, a.x, a.y);
@@ -7868,17 +7871,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     return '<section class="card fm-help"><h2>농장 안내</h2>' +
       '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받습니다. 레벨마다 하루 한 번입니다.</li>' +
       '<li><b>단어 퀴즈</b>: 하루에 3번 풀 수 있습니다. 학습됨·테스트 통과 단어에서 3개가 무작위로 나오고, 모두 맞히면 SODA ' + QUIZ_SODA + '을 받습니다. 시작한 퀴즈는 횟수에 들어갑니다.</li>' +
-      '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 리본 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
+      '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 별가루 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
       '<li><b>새 농장 선물</b>: 농장이 처음 열릴 때 SODA ' + WELCOME_SODA + '을 받습니다.</li></ul>' +
       '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 하루에 한 번 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
       '<li>굶거나 추우면 건강이 줄어듭니다. 건강이 0이 되면 아파서 약이 필요합니다. 배부르고 따뜻하면 건강이 다시 오릅니다.</li>' +
-      '<li>하루에 12시간 넘게 배부르고 따뜻하게 지내면 하루만큼 자랍니다. 닭·오리는 7일, 양은 10일, 말·라마는 14일이면 다 자랍니다. 영양제를 먹이면 하루 더 자랍니다.</li></ul>' +
+      '<li>하루에 12시간 넘게 배부르고 따뜻하게 지내면 하루만큼 자랍니다. 닭·오리는 7일, 양은 10일, 유니콘·라마는 14일이면 다 자랍니다. 영양제를 먹이면 하루 더 자랍니다.</li></ul>' +
       '<h3>자동 모드</h3><ul><li>자동 모드를 켜면 농장을 비워 두어도 배고픈 동물에게 가진 먹이를 줍니다. 자동 모드는 농장마다 따로 켜고 끕니다.</li>' +
       '<li>먹이, 약, 난방 장치 같은 상점 물건은 자동으로 사지 않습니다. 먹이가 떨어지면 동물이 굶으니 상점에서 직접 사 두세요. 수확과 약 먹이기도 직접 합니다.</li></ul>' +
       '<h3>계절과 하늘</h3><ul><li>하늘과 계절은 이 기기의 지역 시간대(지금 ' + esc(r.name) + ')에 맞춰 바뀝니다. 해가 뜨고 지는 시각도 그 지역 기준입니다.</li>' +
       '<li>겨울에는 난방 장치(보온등, 축사 난로 등)가 있어야 동물이 자라고 건강을 지킵니다. 난방 장치는 농장마다 한 번 사면 계속 씁니다.</li>' +
       (Math.abs(r.lat) < 15 ? '<li>지금 지역은 1년 내내 따뜻해서 겨울이 오지 않습니다.</li>' : '') + '</ul>' +
-      '<h3>레벨마다 농장</h3><ul><li>레벨마다 농장이 하나씩 있습니다. A1·A2는 닭과 오리, B1은 양, B2는 말, C1은 라마를 키웁니다.</li>' +
+      '<h3>레벨마다 농장</h3><ul><li>레벨마다 농장이 하나씩 있습니다. A1·A2는 닭과 오리, B1은 양, B2는 유니콘, C1은 라마를 키웁니다.</li>' +
       '<li>레벨 화면에는 그 레벨의 농장만 보입니다. 지난 레벨의 농장은 그 레벨을 열어 돌봅니다. SODA는 모든 농장이 함께 씁니다.</li></ul>' +
       '<h3>다른 기기로 옮기기</h3><ul><li>학습 포탈에 로그인한 상태라면 농장도 학습 기록과 함께 자동 저장되어 다른 기기에서 이어집니다.</li>' +
       '<li>로그인하지 않았다면 레벨 선택 화면의 「전체 백업 저장」 파일에 농장도 함께 들어갑니다. 다른 기기에서 「전체 백업 불러오기」로 옮깁니다.</li></ul></section>';
