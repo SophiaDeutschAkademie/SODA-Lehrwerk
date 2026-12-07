@@ -1,4 +1,4 @@
-/* SODA SCHREIBTRAINING · 쓰기 훈련 데이터 (A1–C1, 레벨별 10챕터)
+/* SODA SCHREIBTRAINING · 쓰기 훈련 데이터 (A1–C1, 레벨별 15챕터)
  *
  * 챕터 하나의 구조
  *   id, level, no, title(독일어), titleKo, type, typeKo, exam(어떤 시험 유형과 같은지), time(권장 분), words[최소, 최대]
@@ -740,6 +740,370 @@ window.SCHREIB_DATA = [
       { de: 'Was kann man in Dresden sehen?', ko: 'man은 「사람들, 누구나」예요. 동사는 3인칭 단수로 써요.' },
       { de: 'Bitte schicken Sie mir Informationen über die Museen.', ko: 'Sie에게 하는 부탁이에요. über 뒤는 4격이에요.' },
       { de: 'Haben Sie Adressen von günstigen Hotels?', ko: 'von 뒤는 3격이에요. 복수 3격이라 형용사 어미가 -en이에요.' }
+    ]
+  }
+},
+{
+  id: 'a1-11', level: 'A1', no: 11,
+  title: 'Meine neue Wohnung', titleKo: '친구에게 새집 소개하기',
+  type: 'Persönliche E-Mail', typeKo: '개인 이메일',
+  exam: '친구에게 보내는 짧은 이메일 · Goethe-Zertifikat A1 쓰기 Teil 2와 비슷한 분량',
+  time: 15, words: [30, 50],
+  intro: '새로 이사한 집을 친구에게 소개하는 짧은 이메일을 써요. 방이 몇 개인지, 집이 어떤지, 동네에 무엇이 있는지 es gibt와 형용사로 말하는 연습을 해요.',
+  goals: ['es gibt + 4격으로 집과 동네에 있는 것을 말해요', 'groß, hell, ruhig 같은 형용사로 집을 묘사해요', '친구를 집에 초대하며 글을 마쳐요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Liebe Anna,' },
+    { de: 'Neuigkeit', ko: '새 소식', ex: 'ich habe jetzt eine neue Wohnung in Köln!' },
+    { de: 'Die Wohnung', ko: '집 묘사', ex: 'Sie hat zwei Zimmer. Die Küche ist klein, aber das Wohnzimmer ist groß und hell.' },
+    { de: 'Die Umgebung', ko: '동네', ex: 'In der Nähe gibt es einen Park und einen Supermarkt.' },
+    { de: 'Einladung', ko: '초대', ex: 'Besuch mich doch bald!' },
+    { de: 'Gruß und Name', ko: '끝인사와 이름', ex: 'Viele Grüße / Seoyeon' }
+  ],
+  tipps: [
+    '집은 die Wohnung이라서 대명사 sie로 받아요. Die Wohnung ist neu. Sie hat zwei Zimmer.',
+    'es gibt 뒤에는 4격이 와요. 남성 명사는 ein → einen으로 바뀌어요. Es gibt einen Park.',
+    '형용사가 sein 뒤에 오면 어미가 붙지 않아요. Das Zimmer ist groß. (groß 그대로)',
+    '좋은 점과 아쉬운 점을 aber로 이으면 글이 살아나요. Die Küche ist klein, aber schön.'
+  ],
+  fehler: [
+    { f: 'Es gibt ein Park in der Nähe.', r: 'Es gibt einen Park in der Nähe.', e: 'es gibt 뒤에는 4격이 와요. der Park는 남성이라 einen이 돼요.' },
+    { f: 'Die Wohnung ist groß. Er hat drei Zimmer.', r: 'Die Wohnung ist groß. Sie hat drei Zimmer.', e: 'die Wohnung은 여성 명사라서 sie로 받아요.' },
+    { f: 'Das Wohnzimmer ist großes.', r: 'Das Wohnzimmer ist groß.', e: 'sein 뒤의 형용사에는 어미를 붙이지 않아요.' },
+    { f: 'Die Wohnung hat zwei Zimmer und ein Bad und ein Balkon.', r: 'Die Wohnung hat zwei Zimmer, ein Bad und einen Balkon.', e: 'haben 뒤도 4격이에요. der Balkon → einen Balkon. 여럿을 늘어놓을 때는 쉼표를 쓰고 마지막에만 und를 써요.' }
+  ],
+  redemittel: [
+    { g: '새 소식 전하기', items: [['Ich habe eine neue Wohnung!', '나 새집이 생겼어요!'], ['Ich wohne jetzt in Köln.', '나 이제 쾰른에 살아요.'], ['Ich bin letzte Woche umgezogen.', '지난주에 이사했어요.']] },
+    { g: '집 묘사하기', items: [['Die Wohnung hat zwei Zimmer.', '집에는 방이 두 개 있어요.'], ['Das Wohnzimmer ist groß und hell.', '거실은 넓고 밝아요.'], ['Die Küche ist klein, aber schön.', '부엌은 작지만 예뻐요.'], ['Es gibt auch einen Balkon.', '발코니도 있어요.']] },
+    { g: '동네 말하기', items: [['In der Nähe gibt es einen Park.', '근처에 공원이 있어요.'], ['Der Supermarkt ist nur fünf Minuten weg.', '슈퍼마켓은 5분 거리밖에 안 돼요.'], ['Die Straße ist sehr ruhig.', '길이 아주 조용해요.']] },
+    { g: '초대하기', items: [['Besuch mich doch bald!', '곧 놀러 와요!'], ['Hast du am Samstag Zeit?', '토요일에 시간 있어요?'], ['Ich koche für dich.', '내가 요리해 줄게요.']] },
+    { g: '끝인사', items: [['Viele Grüße', '안녕 (친구에게 쓰는 끝인사)'], ['Bis bald!', '곧 봐요!']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'In der Nähe gibt es ___ Supermarkt.', o: ['ein', 'einen', 'eine'], a: 1, e: 'der Supermarkt는 남성 명사이고 es gibt 뒤는 4격이라 einen이에요.' },
+    { t: 'mc', q: 'Die Wohnung ist neu. ___ hat drei Zimmer.', o: ['Er', 'Es', 'Sie'], a: 2, e: 'die Wohnung은 여성 명사라 sie로 받아요.' },
+    { t: 'fill', q: 'Das Wohnzimmer ist groß, ___ die Küche ist klein.', a: ['aber'], e: '서로 반대되는 내용을 aber로 이어요.' },
+    { t: 'fix', q: 'Das Bad ist kleines.', a: ['Das Bad ist klein.'], e: 'sein 뒤의 형용사는 어미 없이 써요.' },
+    { t: 'fill', q: 'Es gibt auch ___ Balkon. (der Balkon)', a: ['einen'], e: 'es gibt + 4격, 남성 명사라 einen이에요.' },
+    { t: 'mc', q: '친구를 집에 초대하는 문장은?', o: ['Besuch mich doch bald!', 'Ich bin umgezogen.', 'Die Straße ist ruhig.'], a: 0, e: 'besuchen의 du 명령형 Besuch에 doch를 붙이면 친근한 권유가 돼요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben eine neue Wohnung. Schreiben Sie Ihrer Freundin Anna eine E-Mail.',
+    punkte: ['Wie ist die Wohnung? (Zimmer, Küche …)', 'Was gibt es in der Nähe?', 'Laden Sie Anna ein.'],
+    close: 'Schreiben Sie 30–50 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '새집으로 이사했어요. 친구 안나에게 이메일을 쓰세요.',
+      punkte: ['집은 어떤가요? (방, 부엌 …)', '근처에 무엇이 있나요?', '안나를 초대하세요.'],
+      close: '30–50단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Liebe Anna,로 시작하고 다음 줄은 소문자로 썼어요.', '새집이 생겼다는 소식을 전했어요.', '방이나 부엌이 어떤지 형용사로 썼어요.', 'es gibt로 근처에 있는 것을 썼어요.', '남성 명사 앞에 einen을 썼어요.', '안나를 초대하고 끝인사와 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Liebe Anna,',
+      'ich habe jetzt eine neue Wohnung in Köln! Sie hat zwei Zimmer und einen Balkon. Das Wohnzimmer ist groß und hell, aber die Küche ist klein. In der Nähe gibt es einen Park und einen Supermarkt. Hast du am Samstag Zeit? Besuch mich doch!',
+      'Viele Grüße\nSeoyeon'
+    ],
+    ko: [
+      '안나에게,',
+      '나 이제 쾰른에 새집이 생겼어요! 방이 두 개고 발코니도 있어요. 거실은 넓고 밝은데 부엌은 작아요. 근처에 공원이랑 슈퍼마켓이 있어요. 토요일에 시간 있어요? 놀러 와요!',
+      '안녕,\n서연'
+    ],
+    notes: [
+      { de: 'Sie hat zwei Zimmer und einen Balkon.', ko: 'die Wohnung을 Sie로 받았어요. haben 뒤라 der Balkon이 einen Balkon이 됐어요.' },
+      { de: 'groß und hell, aber die Küche ist klein', ko: '좋은 점과 아쉬운 점을 aber로 이었어요. sein 뒤라 형용사에 어미가 없어요.' },
+      { de: 'In der Nähe gibt es einen Park …', ko: 'In der Nähe가 첫 자리라 동사 gibt가 두 번째, es가 그 뒤에 와요.' },
+      { de: 'Besuch mich doch!', ko: 'du 명령형은 동사 줄기만 써요. doch가 「꼭 와」 하는 친근한 느낌을 더해요.' }
+    ]
+  }
+},
+{
+  id: 'a1-12', level: 'A1', no: 12,
+  title: 'Kannst du meine Katze füttern?', titleKo: '친구에게 고양이 밥 부탁하기',
+  type: 'Kurznachricht', typeKo: '짧은 메시지',
+  exam: 'Goethe-Zertifikat A1 쓰기 Teil 2와 같은 유형',
+  time: 10, words: [25, 45],
+  intro: '여행을 가는 동안 친구에게 고양이 밥을 부탁하는 메시지를 써요. können으로 부탁하고, 명령형으로 할 일을 알려 주고, 날짜와 시간을 정확하게 쓰는 연습을 해요.',
+  goals: ['Kannst du …?로 친구에게 부탁해요', 'du 명령형으로 할 일을 짧게 알려 줘요', 'von … bis …로 기간을 말해요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Hallo Tim,' },
+    { de: 'Situation', ko: '사정', ex: 'ich fahre von Freitag bis Montag nach Hamburg.' },
+    { de: 'Bitte', ko: '부탁', ex: 'Kannst du meine Katze füttern?' },
+    { de: 'Was ist zu tun?', ko: '할 일', ex: 'Gib ihr bitte morgens und abends Futter.' },
+    { de: 'Schlüssel und Dank', ko: '열쇠와 고마움', ex: 'Der Schlüssel ist bei Frau Weber. Vielen Dank!' },
+    { de: 'Gruß und Name', ko: '끝인사와 이름', ex: 'Liebe Grüße / Hana' }
+  ],
+  tipps: [
+    '부탁은 질문으로 써요. 동사 kannst가 맨 앞에 오고, 원형 füttern은 맨 끝에 와요.',
+    'du 명령형은 동사 줄기에 주어 없이 써요. du gibst → Gib! / du machst → Mach!',
+    '명령형에 bitte를 넣으면 부드러워져요. Gib ihr bitte Wasser.',
+    '기간은 von Freitag bis Montag, 시간은 um 8 Uhr처럼 써요. 요일 앞에는 am을 써요. am Freitag'
+  ],
+  fehler: [
+    { f: 'Kannst du meine Katze füttern am Wochenende?', r: 'Kannst du am Wochenende meine Katze füttern?', e: '화법조동사와 함께 쓰는 원형 füttern은 문장 맨 끝에 와요.' },
+    { f: 'Du gib ihr bitte Wasser.', r: 'Gib ihr bitte Wasser.', e: 'du 명령형에는 주어 du를 쓰지 않아요.' },
+    { f: 'Ich fahre von Freitag zu Montag weg.', r: 'Ich fahre von Freitag bis Montag weg.', e: '「~부터 ~까지」는 von … bis …예요.' },
+    { f: 'Gibst ihr bitte Futter.', r: 'Gib ihr bitte Futter.', e: 'geben의 du 명령형은 gibst가 아니라 Gib예요. 어미 -st를 떼요.' }
+  ],
+  redemittel: [
+    { g: '사정 말하기', items: [['Ich fahre von Freitag bis Montag nach Hamburg.', '금요일부터 월요일까지 함부르크에 가요.'], ['Ich bin am Wochenende nicht zu Hause.', '주말에 집에 없어요.'], ['Ich besuche meine Eltern.', '부모님 댁에 가요.']] },
+    { g: '부탁하기', items: [['Kannst du meine Katze füttern?', '우리 고양이 밥 좀 줄 수 있어요?'], ['Kannst du mir helfen?', '나 좀 도와줄 수 있어요?'], ['Hast du am Samstag Zeit?', '토요일에 시간 있어요?']] },
+    { g: '할 일 알려 주기', items: [['Gib ihr bitte morgens und abends Futter.', '아침저녁으로 밥을 주세요.'], ['Gib ihr bitte auch frisches Wasser.', '신선한 물도 주세요.'], ['Mach bitte das Fenster zu.', '창문을 닫아 주세요.']] },
+    { g: '열쇠와 고마움', items: [['Der Schlüssel ist bei Frau Weber.', '열쇠는 베버 씨네 있어요.'], ['Ich bringe dir den Schlüssel am Donnerstag.', '목요일에 열쇠를 갖다줄게요.'], ['Vielen Dank! Du bist super!', '정말 고마워요! 최고예요!']] },
+    { g: '끝인사', items: [['Liebe Grüße', '안녕 (친구에게)'], ['Bis bald!', '곧 봐요!']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Kannst du füttern meine Katze?', a: ['Kannst du meine Katze füttern?'], e: '원형 füttern은 문장 맨 끝에 와요.' },
+    { t: 'mc', q: 'geben의 du 명령형은?', o: ['Gibst!', 'Gib!', 'Geb!'], a: 1, e: 'du gibst에서 -st를 떼면 Gib예요.' },
+    { t: 'fill', q: 'Ich fahre von Freitag ___ Montag nach Hamburg.', a: ['bis'], e: 'von … bis … = ~부터 ~까지예요.' },
+    { t: 'fill', q: 'Der Schlüssel ist ___ Frau Weber.', a: ['bei'], e: '「누구에게 있다」는 bei + 사람이에요.' },
+    { t: 'mc', q: 'machen의 du 명령형으로 알맞은 문장은?', o: ['Machst bitte das Fenster zu.', 'Du mach bitte das Fenster zu.', 'Mach bitte das Fenster zu.'], a: 2, e: '주어 없이 동사 줄기 Mach로 시작해요.' },
+    { t: 'mc', q: '친구에게 부탁할 때 가장 알맞은 문장은?', o: ['Können Sie meine Katze füttern?', 'Kannst du meine Katze füttern?', 'Du musst meine Katze füttern.'], a: 1, e: '친구에게는 du를 쓰고, 부탁은 질문으로 해요. müssen은 명령처럼 들려요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie fahren am Wochenende weg. Ihr Freund Tim soll Ihre Katze füttern. Schreiben Sie Tim eine Nachricht.',
+    punkte: ['Wann sind Sie weg?', 'Was soll Tim machen?', 'Wo ist der Schlüssel?'],
+    close: 'Schreiben Sie 25–45 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '주말에 여행을 가요. 친구 팀이 고양이 밥을 주면 좋겠어요. 팀에게 메시지를 쓰세요.',
+      punkte: ['언제 집에 없나요?', '팀이 무엇을 하면 되나요?', '열쇠는 어디에 있나요?'],
+      close: '25–45단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Hallo Tim, 또는 Lieber Tim,으로 시작했어요.', '언제부터 언제까지 집에 없는지 썼어요.', 'Kannst du …?로 부탁했어요.', '할 일을 명령형으로 썼어요.', '열쇠가 어디 있는지 썼어요.', '고맙다고 하고 끝인사와 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Hallo Tim,',
+      'ich fahre von Freitag bis Montag nach Hamburg. Kannst du meine Katze füttern? Gib ihr bitte morgens und abends Futter und frisches Wasser. Der Schlüssel ist bei Frau Weber im Erdgeschoss. Vielen Dank!',
+      'Liebe Grüße\nHana'
+    ],
+    ko: [
+      '팀, 안녕,',
+      '나 금요일부터 월요일까지 함부르크에 가요. 우리 고양이 밥 좀 줄 수 있어요? 아침저녁으로 밥이랑 신선한 물을 주세요. 열쇠는 1층 베버 씨네 있어요. 정말 고마워요!',
+      '안녕,\n하나'
+    ],
+    notes: [
+      { de: 'von Freitag bis Montag', ko: '기간을 정확하게 써서 첫 번째 점에 답했어요.' },
+      { de: 'Kannst du meine Katze füttern?', ko: 'kannst가 맨 앞, 원형 füttern이 맨 끝에 왔어요.' },
+      { de: 'Gib ihr bitte …', ko: 'geben의 du 명령형 Gib에 bitte를 넣어 부드럽게 했어요. ihr는 「고양이에게」(3격)예요.' },
+      { de: 'bei Frau Weber im Erdgeschoss', ko: 'bei + 사람으로 열쇠가 있는 곳을 알렸어요. im Erdgeschoss = 1층(지상층)이에요.' }
+    ]
+  }
+},
+{
+  id: 'a1-13', level: 'A1', no: 13,
+  title: 'Tandempartner gesucht', titleKo: '게시판에 언어 교환 광고 쓰기',
+  type: 'Kleinanzeige', typeKo: '게시판 광고',
+  exam: '어학원·대학 게시판에 붙이는 짧은 광고 · Goethe-Zertifikat A1 쓰기 Teil 2와 비슷한 분량',
+  time: 15, words: [30, 50],
+  intro: '독일어를 함께 연습할 언어 교환(Tandem) 짝을 찾는 게시판 광고를 써요. 나를 짧게 소개하고, 무엇을 원하는지, 언제 만날 수 있는지, 어떻게 연락하면 되는지를 빠짐없이 쓰는 연습을 해요.',
+  goals: ['광고 제목과 짧은 자기소개를 써요', 'Ich suche …, Ich spreche …로 원하는 것을 말해요', '연락 방법을 분명하게 적어요'],
+  aufbau: [
+    { de: 'Überschrift', ko: '제목', ex: 'Tandempartner gesucht! Koreanisch – Deutsch' },
+    { de: 'Wer bin ich?', ko: '나 소개', ex: 'Ich heiße Minho, bin 24 Jahre alt und komme aus Seoul.' },
+    { de: 'Was suche ich?', ko: '찾는 것', ex: 'Ich suche einen Tandempartner. Ich spreche Koreanisch und lerne Deutsch.' },
+    { de: 'Wann?', ko: '만날 수 있는 때', ex: 'Ich habe am Dienstag und am Donnerstag Zeit.' },
+    { de: 'Kontakt', ko: '연락처', ex: 'Schreib mir: minho.k@mail.de' }
+  ],
+  tipps: [
+    '광고는 짧은 문장을 여러 개 쓰는 글이에요. 한 문장에 한 가지 정보만 담으세요.',
+    '게시판 광고는 보통 du로 써요. 끝에 Schreib mir! 또는 Ruf mich an!으로 연락을 부탁해요.',
+    'Tandempartner는 남성 명사라 4격에서 einen Tandempartner예요. 여성만 찾으면 eine Tandempartnerin이에요.',
+    '언어 이름과 나라 이름을 헷갈리지 마세요. Korea(나라) – Koreanisch(언어), Deutschland – Deutsch'
+  ],
+  fehler: [
+    { f: 'Ich suche ein Tandempartner.', r: 'Ich suche einen Tandempartner.', e: 'suchen 뒤는 4격이에요. 남성 명사라 einen이에요.' },
+    { f: 'Ich spreche Korea.', r: 'Ich spreche Koreanisch.', e: 'Korea는 나라 이름이에요. 언어는 Koreanisch예요.' },
+    { f: 'Ich habe Zeit am Dienstag und Donnerstag.', r: 'Ich habe am Dienstag und am Donnerstag Zeit.', e: '시간 표현은 보통 Zeit 앞에 와요. 요일마다 am을 붙이면 더 분명해요.' },
+    { f: 'Ich bin 24 Jahre.', r: 'Ich bin 24 Jahre alt.', e: '나이를 말할 때는 끝에 alt를 붙여요.' }
+  ],
+  redemittel: [
+    { g: '제목', items: [['Tandempartner gesucht!', '언어 교환 짝 구해요!'], ['Wer möchte mit mir Deutsch sprechen?', '저랑 독일어로 이야기할 분 있나요?']] },
+    { g: '나 소개', items: [['Ich heiße Minho und bin 24 Jahre alt.', '저는 민호고 스물네 살이에요.'], ['Ich komme aus Seoul.', '서울에서 왔어요.'], ['Ich studiere hier Informatik.', '여기서 정보학을 공부해요.']] },
+    { g: '찾는 것', items: [['Ich suche einen Tandempartner.', '언어 교환 짝을 찾아요.'], ['Ich spreche Koreanisch und Englisch.', '한국어와 영어를 해요.'], ['Ich lerne seit drei Monaten Deutsch.', '석 달 전부터 독일어를 배워요.'], ['Möchtest du Koreanisch lernen?', '한국어를 배우고 싶나요?']] },
+    { g: '시간', items: [['Ich habe am Dienstag Zeit.', '화요일에 시간이 있어요.'], ['Wir können im Café sprechen.', '카페에서 이야기할 수 있어요.']] },
+    { g: '연락', items: [['Schreib mir eine E-Mail: …', '이메일 보내 주세요: …'], ['Ruf mich an: …', '전화 주세요: …'], ['Ich freue mich auf deine Nachricht!', '연락 기다릴게요!']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Ich suche ___ Tandempartner.', o: ['ein', 'einen', 'einem'], a: 1, e: 'suchen + 4격, 남성 명사라 einen이에요.' },
+    { t: 'mc', q: '「한국어를 해요」로 맞는 것은?', o: ['Ich spreche Korea.', 'Ich spreche Koreanisch.', 'Ich spreche Koreaner.'], a: 1, e: '언어는 Koreanisch예요. Koreaner는 한국 사람이에요.' },
+    { t: 'fill', q: 'Ich bin 24 Jahre ___.', a: ['alt'], e: '나이는 … Jahre alt로 말해요.' },
+    { t: 'fill', q: 'Ich lerne ___ drei Monaten Deutsch.', a: ['seit'], e: '지금까지 이어지는 기간은 seit + 3격이에요.' },
+    { t: 'fix', q: 'Ich habe Zeit am Dienstag.', a: ['Ich habe am Dienstag Zeit.'], e: '시간 표현 am Dienstag는 Zeit 앞에 두는 것이 자연스러워요.' },
+    { t: 'mc', q: '광고 끝에 연락을 부탁하는 문장은?', o: ['Schreib mir!', 'Ich heiße Minho.', 'Ich komme aus Seoul.'], a: 0, e: 'schreiben의 du 명령형이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie möchten mehr Deutsch sprechen. Schreiben Sie eine Anzeige für das schwarze Brett in Ihrer Sprachschule.',
+    punkte: ['Wer sind Sie?', 'Was suchen Sie und was können Sie anbieten?', 'Wann haben Sie Zeit, und wie kann man Sie erreichen?'],
+    close: 'Schreiben Sie 30–50 Wörter. Schreiben Sie auch eine Überschrift.',
+    ko: {
+      lead: '독일어로 더 많이 이야기하고 싶어요. 어학원 게시판에 붙일 광고를 쓰세요.',
+      punkte: ['나는 누구인가요?', '무엇을 찾고, 나는 무엇을 해 줄 수 있나요?', '언제 시간이 있고, 어떻게 연락하면 되나요?'],
+      close: '30–50단어로 쓰세요. 제목도 쓰세요.'
+    }
+  },
+  check: ['광고 제목을 썼어요.', '이름, 나이, 출신을 썼어요.', 'einen Tandempartner(eine Tandempartnerin)를 찾는다고 썼어요.', '내가 할 수 있는 언어를 썼어요.', '만날 수 있는 요일을 썼어요.', '연락처를 쓰고 Schreib mir!로 끝냈어요.'],
+  muster: {
+    de: [
+      'Tandempartner gesucht! Koreanisch – Deutsch',
+      'Hallo! Ich heiße Minho, bin 24 Jahre alt und komme aus Seoul. Ich lerne seit drei Monaten Deutsch. Ich suche einen Tandempartner. Möchtest du Koreanisch lernen? Ich habe am Dienstag und am Donnerstag Zeit. Wir können im Café sprechen.',
+      'Schreib mir: minho.k@mail.de'
+    ],
+    ko: [
+      '언어 교환 짝 구해요! 한국어 – 독일어',
+      '안녕하세요! 저는 민호고 스물네 살이고 서울에서 왔어요. 석 달 전부터 독일어를 배우고 있어요. 언어 교환 짝을 찾아요. 한국어를 배우고 싶나요? 화요일과 목요일에 시간이 있어요. 카페에서 이야기할 수 있어요.',
+      '연락 주세요: minho.k@mail.de'
+    ],
+    notes: [
+      { de: 'Tandempartner gesucht!', ko: '광고 제목에서는 「gesucht(찾음)」를 뒤에 붙이는 짧은 형태를 많이 써요.' },
+      { de: 'Ich lerne seit drei Monaten Deutsch.', ko: '아직 배우는 중이니 현재형 + seit를 썼어요. 한국어 「~해 왔어요」와 달리 현재형이에요.' },
+      { de: 'Möchtest du Koreanisch lernen?', ko: '내가 줄 수 있는 것을 질문으로 제안했어요. 언어 교환은 서로 가르쳐 주는 것이에요.' },
+      { de: 'Schreib mir: …', ko: 'schreiben의 du 명령형이에요. 게시판 광고는 du로 써도 괜찮아요.' }
+    ]
+  }
+},
+{
+  id: 'a1-14', level: 'A1', no: 14,
+  title: 'Ein Zettel für die Mitbewohnerin', titleKo: '룸메이트에게 장보기 메모 남기기',
+  type: 'Notiz', typeKo: '메모',
+  exam: '함께 사는 사람에게 남기는 메모 · Goethe-Zertifikat A1 쓰기 Teil 2와 비슷한 분량',
+  time: 10, words: [25, 45],
+  intro: '저녁에 함께 요리하려고 룸메이트에게 장 볼 것을 부탁하는 메모를 써요. 무엇을 얼마나 사야 하는지 4격과 양을 나타내는 말(ein Kilo, eine Flasche)로 정확하게 쓰는 연습을 해요.',
+  goals: ['ein Kilo, eine Packung, eine Flasche로 양을 말해요', '4격 einen, eine, ein과 kein을 바르게 써요', 'Kannst du …?와 bitte로 부탁해요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Hallo Julia,' },
+    { de: 'Plan', ko: '계획', ex: 'heute Abend koche ich Bibimbap für uns.' },
+    { de: 'Bitte', ko: '부탁', ex: 'Kannst du bitte einkaufen?' },
+    { de: 'Einkaufsliste', ko: '살 것', ex: 'Wir brauchen ein Kilo Reis, zwei Karotten und sechs Eier.' },
+    { de: 'Geld und Zeit', ko: '돈과 시간', ex: 'Das Geld liegt auf dem Tisch. Ich bin um 19 Uhr zu Hause.' },
+    { de: 'Gruß', ko: '끝인사', ex: 'Danke! / Jiwoo' }
+  ],
+  tipps: [
+    'brauchen 뒤는 4격이에요. 남성 명사만 ein → einen으로 바뀌어요. einen Apfel, eine Gurke, ein Ei',
+    '양을 말할 때는 양 단위 바로 뒤에 물건 이름을 써요. 사이에 von을 넣지 않아요. ein Kilo Reis',
+    '「없다」는 kein으로 말해요. Wir haben keinen Reis mehr. (남성 4격 keinen)',
+    '메모는 짧게 써요. 살 것은 한 문장에 쉼표로 늘어놓고 마지막에만 und를 써요.'
+  ],
+  fehler: [
+    { f: 'Wir brauchen ein Kilo von Reis.', r: 'Wir brauchen ein Kilo Reis.', e: '양 단위 뒤에 바로 물건 이름을 써요. von을 넣지 않아요.' },
+    { f: 'Wir haben nicht Milch.', r: 'Wir haben keine Milch.', e: '명사를 부정할 때는 nicht가 아니라 kein을 써요.' },
+    { f: 'Kannst du ein Brokkoli kaufen?', r: 'Kannst du einen Brokkoli kaufen?', e: 'der Brokkoli는 남성 명사라 4격은 einen이에요.' },
+    { f: 'Heute Abend ich koche Bibimbap.', r: 'Heute Abend koche ich Bibimbap.', e: 'Heute Abend가 첫 자리면 동사 koche가 두 번째, 주어 ich가 그 뒤에 와요.' }
+  ],
+  redemittel: [
+    { g: '계획 말하기', items: [['Heute Abend koche ich für uns.', '오늘 저녁에 내가 우리 둘 먹을 걸 요리해요.'], ['Ich möchte Bibimbap machen.', '비빔밥을 만들고 싶어요.']] },
+    { g: '부탁하기', items: [['Kannst du bitte einkaufen?', '장 좀 봐 줄 수 있어요?'], ['Bring bitte auch Brot mit.', '빵도 사 와 주세요.']] },
+    { g: '양 말하기', items: [['ein Kilo Reis', '쌀 1킬로'], ['eine Flasche Öl', '기름 한 병'], ['eine Packung Tofu', '두부 한 팩'], ['sechs Eier', '달걀 여섯 개'], ['200 Gramm Spinat', '시금치 200그램']] },
+    { g: '있는 것 / 없는 것', items: [['Wir haben noch Zwiebeln.', '양파는 아직 있어요.'], ['Wir haben keinen Reis mehr.', '쌀이 다 떨어졌어요.'], ['Wir brauchen keine Milch.', '우유는 필요 없어요.']] },
+    { g: '돈과 시간', items: [['Das Geld liegt auf dem Tisch.', '돈은 식탁 위에 있어요.'], ['Ich bin um 19 Uhr zu Hause.', '7시에 집에 와요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Wir brauchen ein Kilo von Reis.', a: ['Wir brauchen ein Kilo Reis.'], e: '양 단위 뒤에는 von 없이 바로 물건 이름을 써요.' },
+    { t: 'mc', q: 'Wir haben ___ Reis mehr. (der Reis)', o: ['kein', 'keinen', 'keine'], a: 1, e: '남성 명사 4격이라 keinen이에요.' },
+    { t: 'mc', q: '「기름 한 병」은?', o: ['eine Flasche Öl', 'ein Flasche Öl', 'eine Flasche von Öl'], a: 0, e: 'die Flasche는 여성 명사라 eine Flasche예요.' },
+    { t: 'fill', q: 'Kannst du ___ Gurke kaufen? (die Gurke)', a: ['eine'], e: '여성 명사는 4격에서도 eine예요.' },
+    { t: 'fix', q: 'Heute Abend ich koche Bibimbap.', a: ['Heute Abend koche ich Bibimbap.'], e: '동사는 언제나 두 번째 자리예요.' },
+    { t: 'fill', q: 'Wir haben ___ Milch. Bitte kauf Milch! (없다)', a: ['keine'], e: 'die Milch는 여성 명사라 keine예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie möchten heute Abend mit Ihrer Mitbewohnerin Julia kochen, aber Sie haben keine Zeit zum Einkaufen. Schreiben Sie Julia einen Zettel.',
+    punkte: ['Was kochen Sie heute Abend?', 'Was soll Julia kaufen? (Menge!)', 'Wo ist das Geld, und wann sind Sie zu Hause?'],
+    close: 'Schreiben Sie 25–45 Wörter.',
+    ko: {
+      lead: '오늘 저녁에 룸메이트 율리아와 요리하고 싶은데 장 볼 시간이 없어요. 율리아에게 메모를 쓰세요.',
+      punkte: ['오늘 저녁에 무엇을 요리하나요?', '율리아가 무엇을 사면 되나요? (양도 쓰세요!)', '돈은 어디 있고, 언제 집에 오나요?'],
+      close: '25–45단어로 쓰세요.'
+    }
+  },
+  check: ['Hallo Julia,로 시작했어요.', '무엇을 요리할지 썼어요.', '살 것을 양과 함께 썼어요(ein Kilo, eine Flasche …).', '남성 명사 앞에 einen 또는 keinen을 썼어요.', '돈이 있는 곳과 집에 오는 시간을 썼어요.', '고맙다고 하고 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Hallo Julia,',
+      'heute Abend koche ich Bibimbap! Kannst du bitte einkaufen? Wir haben keinen Reis mehr. Wir brauchen ein Kilo Reis, eine Packung Tofu, zwei Karotten und sechs Eier. Das Geld liegt auf dem Tisch. Ich bin um 19 Uhr zu Hause.',
+      'Danke!\nJiwoo'
+    ],
+    ko: [
+      '율리아, 안녕,',
+      '오늘 저녁에 내가 비빔밥을 만들어요! 장 좀 봐 줄 수 있어요? 쌀이 다 떨어졌어요. 쌀 1킬로, 두부 한 팩, 당근 두 개, 달걀 여섯 개가 필요해요. 돈은 식탁 위에 있어요. 나는 7시에 집에 와요.',
+      '고마워요!\n지우'
+    ],
+    notes: [
+      { de: 'heute Abend koche ich …', ko: '부르는 말 뒤 쉼표 다음이라 소문자로 시작했어요. 동사 koche가 두 번째 자리예요.' },
+      { de: 'Wir haben keinen Reis mehr.', ko: 'kein … mehr = 「더는 없다, 다 떨어졌다」. der Reis라 keinen이에요.' },
+      { de: 'ein Kilo Reis, eine Packung Tofu, zwei Karotten und sechs Eier', ko: '양 + 물건 이름을 쉼표로 늘어놓고 마지막에만 und를 썼어요.' },
+      { de: 'Das Geld liegt auf dem Tisch.', ko: '물건이 놓여 있을 때는 liegen을 써요. auf dem Tisch = 식탁 위에(3격).' }
+    ]
+  }
+},
+{
+  id: 'a1-15', level: 'A1', no: 15,
+  title: 'Das ist meine Familie', titleKo: '펜팔에게 가족 소개하기',
+  type: 'Persönliche E-Mail', typeKo: '개인 이메일',
+  exam: '펜팔에게 보내는 첫 이메일 · Goethe-Zertifikat A1 쓰기 Teil 2보다 조금 긴 분량',
+  time: 15, words: [35, 55],
+  intro: '새로 사귄 독일 펜팔에게 가족을 소개하는 이메일을 써요. mein, meine, meinen 같은 소유관사와 가족 이름, 직업, 나이를 말하는 표현을 익혀요.',
+  goals: ['mein / meine를 명사의 성에 맞게 써요', '가족의 이름, 나이, 직업을 말해요', '상대에게 질문을 하며 글을 마쳐요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Liebe Clara,' },
+    { de: 'Dank', ko: '답장 인사', ex: 'danke für deine E-Mail!' },
+    { de: 'Familie', ko: '가족 소개', ex: 'Meine Familie ist nicht groß. Mein Vater heißt …, meine Mutter …' },
+    { de: 'Geschwister', ko: '형제자매', ex: 'Ich habe einen Bruder. Er ist 17 und geht noch zur Schule.' },
+    { de: 'Frage', ko: '상대에게 질문', ex: 'Und du? Hast du Geschwister?' },
+    { de: 'Gruß und Name', ko: '끝인사와 이름', ex: 'Viele Grüße / Yuna' }
+  ],
+  tipps: [
+    '남성·중성 명사 앞에서는 mein, 여성·복수 앞에서는 meine예요. mein Vater, meine Mutter, meine Eltern',
+    'haben 뒤는 4격이라 남성 명사 앞의 ein/mein이 einen/meinen으로 바뀌어요. Ich habe einen Bruder.',
+    '직업 앞에는 관사를 쓰지 않아요. Sie ist Lehrerin. (eine Lehrerin ✕)',
+    '마지막에 Und du?로 질문을 하면 답장을 받기 쉬워요.'
+  ],
+  fehler: [
+    { f: 'Meine Vater ist 52 Jahre alt.', r: 'Mein Vater ist 52 Jahre alt.', e: 'der Vater는 남성 명사라 mein이에요.' },
+    { f: 'Meine Mutter ist eine Lehrerin.', r: 'Meine Mutter ist Lehrerin.', e: '직업을 말할 때는 관사를 쓰지 않아요.' },
+    { f: 'Ich habe ein Bruder.', r: 'Ich habe einen Bruder.', e: 'haben 뒤는 4격이에요. 남성 명사라 einen이에요.' },
+    { f: 'Meine Schwester arbeitet als Krankenschwester in Busan und sie ist 26 Jahre.', r: 'Meine Schwester ist 26 Jahre alt und arbeitet als Krankenschwester in Busan.', e: '나이 뒤에는 alt를 붙여요. 주어가 같으면 und 뒤에 sie를 다시 쓰지 않아도 돼요.' }
+  ],
+  redemittel: [
+    { g: '가족 소개하기', items: [['Meine Familie ist nicht groß.', '우리 가족은 크지 않아요.'], ['Wir sind vier Personen.', '우리는 네 식구예요.'], ['Meine Eltern wohnen in Daegu.', '부모님은 대구에 사세요.']] },
+    { g: '이름과 나이', items: [['Mein Vater heißt Junho.', '아버지 이름은 준호예요.'], ['Meine Mutter ist 50 Jahre alt.', '어머니는 쉰 살이에요.']] },
+    { g: '직업', items: [['Er ist Ingenieur.', '아버지는 엔지니어예요.'], ['Sie ist Lehrerin.', '어머니는 선생님이에요.'], ['Sie arbeitet als Krankenschwester.', '간호사로 일해요.'], ['Er geht noch zur Schule.', '아직 학교에 다녀요.']] },
+    { g: '형제자매', items: [['Ich habe einen Bruder und eine Schwester.', '남자 형제 하나와 여자 형제 하나가 있어요.'], ['Ich habe keine Geschwister.', '형제자매가 없어요.']] },
+    { g: '질문하기', items: [['Und du? Hast du Geschwister?', '너는요? 형제자매 있어요?'], ['Was machen deine Eltern?', '부모님은 무슨 일 하세요?'], ['Schreib mir bald!', '곧 답장 줘요!']] }
+  ],
+  uebung: [
+    { t: 'mc', q: '___ Mutter heißt Mina.', o: ['Mein', 'Meine', 'Meinen'], a: 1, e: 'die Mutter는 여성 명사라 meine예요.' },
+    { t: 'mc', q: 'Ich habe ___ Bruder.', o: ['ein', 'eine', 'einen'], a: 2, e: 'haben + 4격, der Bruder는 남성이라 einen이에요.' },
+    { t: 'fix', q: 'Mein Vater ist ein Ingenieur.', a: ['Mein Vater ist Ingenieur.'], e: '직업 앞에는 관사를 쓰지 않아요.' },
+    { t: 'fill', q: '___ Eltern wohnen in Daegu.', a: ['Meine'], e: '복수 명사 앞에서는 meine예요.' },
+    { t: 'fill', q: 'Sie arbeitet ___ Krankenschwester.', a: ['als'], e: 'arbeiten als + 직업 = ~로 일하다예요.' },
+    { t: 'mc', q: '「형제자매가 없어요」는?', o: ['Ich habe nicht Geschwister.', 'Ich habe keine Geschwister.', 'Ich habe kein Geschwister.'], a: 1, e: 'Geschwister는 복수라 keine예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben eine neue Brieffreundin, Clara, aus Deutschland. Sie möchte etwas über Ihre Familie wissen. Antworten Sie Clara.',
+    punkte: ['Wer gehört zu Ihrer Familie?', 'Was machen Ihre Eltern oder Geschwister? (Beruf, Alter …)', 'Stellen Sie Clara eine Frage.'],
+    close: 'Schreiben Sie 35–55 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '독일에 사는 클라라와 새로 펜팔을 시작했어요. 클라라가 내 가족에 대해 알고 싶어 해요. 클라라에게 답장을 쓰세요.',
+      punkte: ['가족은 누구누구인가요?', '부모님이나 형제자매는 무엇을 하나요? (직업, 나이 …)', '클라라에게 질문을 하나 하세요.'],
+      close: '35–55단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Liebe Clara,로 시작하고 다음 줄은 소문자로 썼어요.', '가족이 누구누구인지 썼어요.', 'mein / meine를 바르게 썼어요.', '직업 앞에 관사를 쓰지 않았어요.', '나이 뒤에 alt를 붙였어요.', '클라라에게 질문하고 끝인사와 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Liebe Clara,',
+      'danke für deine E-Mail! Meine Familie ist nicht groß. Wir sind vier Personen. Mein Vater heißt Junho und ist Ingenieur. Meine Mutter ist Lehrerin. Ich habe einen Bruder. Er ist 17 Jahre alt und geht noch zur Schule. Meine Eltern wohnen in Daegu. Und du? Hast du Geschwister?',
+      'Viele Grüße\nYuna'
+    ],
+    ko: [
+      '클라라에게,',
+      '이메일 고마워요! 우리 가족은 크지 않아요. 네 식구예요. 아버지 이름은 준호고 엔지니어예요. 어머니는 선생님이에요. 나는 남동생이 하나 있어요. 동생은 열일곱 살이고 아직 학교에 다녀요. 부모님은 대구에 사세요. 너는요? 형제자매 있어요?',
+      '안녕,\n유나'
+    ],
+    notes: [
+      { de: 'Mein Vater … Meine Mutter …', ko: 'der Vater → mein, die Mutter → meine. 명사의 성에 따라 소유관사가 달라요.' },
+      { de: 'ist Ingenieur / ist Lehrerin', ko: '직업 앞에 관사가 없어요. 여자는 -in을 붙여요(Lehrer → Lehrerin).' },
+      { de: 'Ich habe einen Bruder.', ko: 'haben 뒤라 4격 einen이에요. 독일어는 형·동생을 따로 나누지 않고 Bruder라고 해요.' },
+      { de: 'Und du? Hast du Geschwister?', ko: '마지막 점(질문하기)에 답했어요. Geschwister는 형제자매를 모두 아우르는 말이에요.' }
     ]
   }
 },
@@ -1496,6 +1860,364 @@ window.SCHREIB_DATA = [
       { de: 'nur am Abend oder am Wochenende', ko: '시간이 되는 때를 두 가지 써서 답을 받기 쉽게 했어요.' },
       { de: 'Gibt es einen Kurs am Samstag?', ko: 'es gibt 뒤는 4격이에요. 질문이라 동사 Gibt가 맨 앞이에요.' },
       { de: 'Wie viel kostet der Kurs pro Monat?', ko: '가격을 묻는 W-질문이에요. 요구 사항 「Preis」에 답하는 문장이에요.' }
+    ]
+  }
+},
+{
+  id: 'a2-11', level: 'A2', no: 11,
+  title: 'Herzlichen Glückwunsch!', titleKo: '시험에 붙은 친구 축하하기',
+  type: 'Glückwunsch', typeKo: '축하 메시지',
+  exam: 'Goethe-Zertifikat A2 쓰기와 같은 분량 · 축하 카드와 메시지에 그대로 쓸 수 있는 표현',
+  time: 15, words: [40, 60],
+  intro: '운전면허 시험에 붙은 친구에게 축하 메시지를 써요. 축하 인사, 지난 일을 묻는 현재완료 질문, 함께 축하하자는 제안까지 넣어 짧지만 따뜻한 글을 완성해요.',
+  goals: ['Herzlichen Glückwunsch zum / zur …와 gratulieren + 3격을 바르게 써요', '현재완료로 지난 일을 물어요', 'Wollen wir …?로 축하 자리를 제안해요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Lieber David,' },
+    { de: 'Glückwunsch', ko: '축하', ex: 'herzlichen Glückwunsch zur bestandenen Führerscheinprüfung!' },
+    { de: 'Reaktion', ko: '내 기분', ex: 'Ich freue mich sehr für dich. Ich habe es gewusst!' },
+    { de: 'Fragen', ko: '궁금한 것', ex: 'War die Prüfung schwer? Was hast du danach gemacht?' },
+    { de: 'Vorschlag', ko: '축하 제안', ex: 'Wollen wir am Wochenende zusammen feiern?' },
+    { de: 'Gruß', ko: '끝인사', ex: 'Liebe Grüße / Eunji' }
+  ],
+  tipps: [
+    'Glückwunsch zu + 3격이에요. zu dem → zum(남성·중성), zu der → zur(여성)로 줄여 써요. zum Geburtstag, zur Hochzeit',
+    'gratulieren은 3격을 받아요. Ich gratuliere dir! (dich ✕)',
+    '축하 다음에는 내 기분을 한 문장 넣으면 글이 따뜻해져요. Ich freue mich für dich.',
+    '지난 일을 물을 때는 현재완료를 써요. sein 동사만은 과거형 war가 더 자연스러워요. War die Prüfung schwer?'
+  ],
+  fehler: [
+    { f: 'Ich gratuliere dich!', r: 'Ich gratuliere dir!', e: 'gratulieren은 3격을 받아요. du의 3격은 dir예요.' },
+    { f: 'Herzlichen Glückwunsch für die Prüfung!', r: 'Herzlichen Glückwunsch zur Prüfung!', e: 'Glückwunsch 뒤에는 für가 아니라 zu를 써요. die Prüfung이라 zur예요.' },
+    { f: 'Was hast du danach gemacht hast?', r: 'Was hast du danach gemacht?', e: '현재완료는 haben을 두 번째 자리에 한 번만 쓰고, 과거분사를 맨 끝에 둬요.' },
+    { f: 'Wollen wir zusammen feiern am Samstag?', r: 'Wollen wir am Samstag zusammen feiern?', e: '화법조동사와 함께 쓰는 원형 feiern은 맨 끝에 와요.' }
+  ],
+  redemittel: [
+    { g: '축하하기', items: [['Herzlichen Glückwunsch zur bestandenen Prüfung!', '시험 합격 진심으로 축하해요!'], ['Ich gratuliere dir!', '축하해요!'], ['Herzlichen Glückwunsch zum Geburtstag!', '생일 축하해요!'], ['Alles Gute zur Hochzeit!', '결혼 축하해요!']] },
+    { g: '기쁨 나누기', items: [['Ich freue mich sehr für dich.', '정말 내 일처럼 기뻐요.'], ['Ich habe es gewusst!', '그럴 줄 알았어요!'], ['Du hast so viel geübt.', '그렇게 많이 연습했잖아요.']] },
+    { g: '물어보기', items: [['War die Prüfung schwer?', '시험 어려웠어요?'], ['Was hast du danach gemacht?', '끝나고 뭐 했어요?'], ['Hast du schon ein Auto?', '벌써 차도 있어요?']] },
+    { g: '제안하기', items: [['Wollen wir am Wochenende zusammen feiern?', '주말에 같이 축하할까요?'], ['Ich lade dich zum Essen ein.', '내가 밥 살게요.'], ['Wie wäre es mit Samstagabend?', '토요일 저녁은 어때요?']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Herzlichen Glückwunsch ___ Geburtstag!', o: ['zum', 'zur', 'für'], a: 0, e: 'der Geburtstag는 남성이라 zu dem → zum이에요.' },
+    { t: 'mc', q: 'Ich gratuliere ___!', o: ['dich', 'dir', 'du'], a: 1, e: 'gratulieren + 3격, du의 3격은 dir예요.' },
+    { t: 'fill', q: 'Herzlichen Glückwunsch ___ Hochzeit! (die Hochzeit)', a: ['zur'], e: 'die Hochzeit는 여성이라 zu der → zur예요.' },
+    { t: 'fix', q: 'Was hast du danach gemacht hast?', a: ['Was hast du danach gemacht?'], e: 'haben은 두 번째 자리에 한 번만 써요.' },
+    { t: 'fill', q: 'Ich freue mich sehr ___ dich.', a: ['für'], e: 'sich freuen für + 4격 = 누구 일로 기뻐하다예요.' },
+    { t: 'fix', q: 'Wollen wir zusammen feiern am Samstag?', a: ['Wollen wir am Samstag zusammen feiern?'], e: '원형 feiern은 맨 끝에 와요.' }
+  ],
+  aufgabe: {
+    lead: 'Ihr Freund David hat gestern die Führerscheinprüfung bestanden. Schreiben Sie ihm eine Nachricht.',
+    punkte: ['Gratulieren Sie David.', 'Fragen Sie nach der Prüfung.', 'Machen Sie einen Vorschlag zum Feiern.'],
+    close: 'Schreiben Sie 40–60 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '친구 다비트가 어제 운전면허 시험에 붙었어요. 다비트에게 메시지를 쓰세요.',
+      punkte: ['다비트를 축하하세요.', '시험이 어땠는지 물어보세요.', '함께 축하하자고 제안하세요.'],
+      close: '40–60단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Lieber David,로 시작했어요.', 'Herzlichen Glückwunsch zur …로 축하했어요.', '내 기분을 한 문장 넣었어요.', '시험에 대해 현재완료나 war로 물었어요.', '축하할 날짜를 넣어 제안했어요.', '끝인사와 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Lieber David,',
+      'herzlichen Glückwunsch zur bestandenen Führerscheinprüfung! Ich freue mich sehr für dich. Du hast so viel geübt! War die Prüfung schwer? Und was hast du danach gemacht? Wollen wir am Samstagabend zusammen feiern? Ich lade dich zum Essen ein. Vielleicht kannst du ja fahren!',
+      'Liebe Grüße\nEunji'
+    ],
+    ko: [
+      '다비트에게,',
+      '운전면허 시험 합격 진심으로 축하해요! 정말 내 일처럼 기뻐요. 그렇게 많이 연습했잖아요! 시험 어려웠어요? 그리고 끝나고 뭐 했어요? 토요일 저녁에 같이 축하할까요? 내가 밥 살게요. 어쩌면 운전은 다비트가 해도 되겠네요!',
+      '안녕,\n은지'
+    ],
+    notes: [
+      { de: 'zur bestandenen Führerscheinprüfung', ko: 'die Prüfung이라 zur예요. bestanden(합격한)이 형용사처럼 쓰여 어미 -en이 붙었어요.' },
+      { de: 'Du hast so viel geübt!', ko: '현재완료로 친구가 노력한 과정을 칭찬했어요.' },
+      { de: 'War die Prüfung schwer?', ko: 'sein은 현재완료보다 과거형 war를 더 자주 써요.' },
+      { de: 'Vielleicht kannst du ja fahren!', ko: '면허를 딴 친구에게 건네는 가벼운 농담이에요. ja가 「그렇잖아요」 하는 느낌을 더해요.' }
+    ]
+  }
+},
+{
+  id: 'a2-12', level: 'A2', no: 12,
+  title: 'Meine Tasche ist weg', titleKo: '분실물 센터에 메일 쓰기',
+  type: 'Formelle E-Mail', typeKo: '격식 이메일',
+  exam: 'Goethe-Zertifikat A2 쓰기 Teil 2와 비슷한 유형 · 독일 생활에서 쓰는 분실물 문의',
+  time: 15, words: [40, 60],
+  intro: '버스에 가방을 두고 내려서 분실물 센터(Fundbüro)에 메일을 써요. 언제 어디서 잃어버렸는지 현재완료로 말하고, 가방이 어떻게 생겼는지 형용사 어미를 붙여 정확하게 묘사하는 연습을 해요.',
+  goals: ['verlieren, liegen lassen을 현재완료로 써요', 'eine schwarze Tasche처럼 형용사 어미를 붙여 물건을 묘사해요', '격식 있게 질문하고 연락처를 남겨요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Sehr geehrte Damen und Herren,' },
+    { de: 'Was ist passiert?', ko: '무슨 일인지', ex: 'gestern habe ich im Bus Nr. 12 meine Tasche liegen lassen.' },
+    { de: 'Wann und wo?', ko: '언제, 어디서', ex: 'Das war am Montag gegen 18 Uhr zwischen Hauptbahnhof und Uni.' },
+    { de: 'Beschreibung', ko: '물건 묘사', ex: 'Es ist eine schwarze Tasche aus Stoff. Darin sind …' },
+    { de: 'Frage und Kontakt', ko: '질문과 연락처', ex: 'Haben Sie die Tasche gefunden? Sie erreichen mich unter …' },
+    { de: 'Gruß', ko: '끝인사', ex: 'Mit freundlichen Grüßen / Sumin Lee' }
+  ],
+  tipps: [
+    '모르는 기관에 쓰니까 Sehr geehrte Damen und Herren,과 Mit freundlichen Grüßen을 써요.',
+    '형용사가 명사 앞에 오면 어미가 붙어요. 4격 부정관사 뒤에서: einen schwarzen Rucksack, eine schwarze Tasche, ein kleines Portemonnaie',
+    '「두고 왔다」는 liegen lassen이에요. 현재완료는 Ich habe … liegen lassen.처럼 lassen 원형을 그대로 써요.',
+    '안에 든 것은 Darin sind … 또는 In der Tasche sind …로 늘어놓아요.'
+  ],
+  fehler: [
+    { f: 'Es ist eine schwarz Tasche.', r: 'Es ist eine schwarze Tasche.', e: '형용사가 명사 앞에 오면 어미가 붙어요. 여성 명사라 -e예요.' },
+    { f: 'Ich habe meine Tasche verlieren.', r: 'Ich habe meine Tasche verloren.', e: 'verlieren의 과거분사는 verloren이에요.' },
+    { f: 'Ich habe meine Tasche im Bus liegen gelassen.', r: 'Ich habe meine Tasche im Bus liegen lassen.', e: '다른 동사 원형과 함께 쓰는 lassen은 현재완료에서도 원형 lassen을 그대로 써요.' },
+    { f: 'In der Tasche ist mein Schlüssel und mein Handy.', r: 'In der Tasche sind mein Schlüssel und mein Handy.', e: '주어가 두 개면 동사는 복수 sind예요.' }
+  ],
+  redemittel: [
+    { g: '무슨 일인지', items: [['Ich habe meine Tasche verloren.', '가방을 잃어버렸어요.'], ['Ich habe meine Tasche im Bus liegen lassen.', '버스에 가방을 두고 내렸어요.'], ['Vielleicht hat jemand sie gefunden.', '혹시 누가 주웠을지도 몰라요.']] },
+    { g: '언제, 어디서', items: [['Das war am Montag gegen 18 Uhr.', '월요일 저녁 6시쯤이었어요.'], ['im Bus Nr. 12 zwischen Hauptbahnhof und Uni', '중앙역과 대학 사이 12번 버스에서'], ['Ich bin am Rathaus ausgestiegen.', '시청에서 내렸어요.']] },
+    { g: '물건 묘사하기', items: [['Es ist eine schwarze Tasche aus Stoff.', '천으로 된 검은 가방이에요.'], ['Sie ist ziemlich groß.', '꽤 커요.'], ['Darin sind ein blaues Portemonnaie und ein Buch.', '안에는 파란 지갑 하나와 책 한 권이 있어요.']] },
+    { g: '묻기와 연락처', items: [['Haben Sie die Tasche gefunden?', '가방을 찾으셨어요?'], ['Sie erreichen mich unter 0176 1234567.', '0176 1234567로 연락하시면 돼요.'], ['Wann kann ich sie abholen?', '언제 찾으러 가면 돼요?']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Es ist eine ___ Tasche.', o: ['schwarz', 'schwarze', 'schwarzen'], a: 1, e: 'eine + 여성 명사 앞의 형용사는 -e예요.' },
+    { t: 'mc', q: 'Darin ist ein ___ Portemonnaie. (blau)', o: ['blaues', 'blaue', 'blauen'], a: 0, e: 'ein + 중성 명사 앞의 형용사는 -es예요.' },
+    { t: 'fill', q: 'Ich habe meine Tasche ___. (verlieren, 현재완료)', a: ['verloren'], e: 'verlieren → verloren이에요.' },
+    { t: 'fix', q: 'Ich habe meine Tasche im Bus liegen gelassen.', a: ['Ich habe meine Tasche im Bus liegen lassen.'], e: 'liegen lassen의 현재완료는 lassen 원형을 그대로 써요.' },
+    { t: 'fill', q: 'Sie erreichen mich ___ 0176 1234567.', a: ['unter'], e: '전화번호 앞에는 unter를 써요.' },
+    { t: 'mc', q: 'Ich habe einen ___ Rucksack verloren. (rot)', o: ['rote', 'rotes', 'roten'], a: 2, e: 'einen + 남성 명사 4격 앞의 형용사는 -en이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben gestern Ihre Tasche im Bus vergessen. Schreiben Sie eine E-Mail an das Fundbüro der Verkehrsbetriebe.',
+    punkte: ['Wann und wo haben Sie die Tasche verloren?', 'Wie sieht die Tasche aus, und was ist darin?', 'Wie kann man Sie erreichen?'],
+    close: 'Schreiben Sie 40–60 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '어제 버스에 가방을 두고 내렸어요. 교통공사 분실물 센터에 메일을 쓰세요.',
+      punkte: ['언제, 어디서 가방을 잃어버렸나요?', '가방은 어떻게 생겼고, 안에 무엇이 있나요?', '어떻게 연락하면 되나요?'],
+      close: '40–60단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Sehr geehrte Damen und Herren,으로 시작했어요.', '언제, 몇 번 버스에서 잃어버렸는지 썼어요.', '가방의 색과 크기를 형용사 어미를 붙여 썼어요.', '안에 든 물건을 썼어요.', '전화번호나 이메일 주소를 남겼어요.', 'Mit freundlichen Grüßen과 이름·성으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Sehr geehrte Damen und Herren,',
+      'gestern gegen 18 Uhr habe ich meine Tasche im Bus Nr. 12 liegen lassen. Ich bin am Rathaus ausgestiegen. Es ist eine schwarze Tasche aus Stoff. Darin sind ein blaues Portemonnaie und ein Deutschbuch. Haben Sie die Tasche vielleicht gefunden? Sie erreichen mich unter 0176 1234567.',
+      'Mit freundlichen Grüßen\nSumin Lee'
+    ],
+    ko: [
+      '담당자님께,',
+      '어제 저녁 6시쯤 12번 버스에 가방을 두고 내렸어요. 시청에서 내렸어요. 천으로 된 검은 가방이에요. 안에는 파란 지갑 하나와 독일어 책 한 권이 있어요. 혹시 가방을 찾으셨나요? 0176 1234567로 연락하시면 돼요.',
+      '안녕히 계세요.\n이수민 드림'
+    ],
+    notes: [
+      { de: 'gestern gegen 18 Uhr habe ich …', ko: '시간 표현이 첫 자리라 habe가 두 번째, ich가 그 뒤예요. gegen = 「~쯤」이에요.' },
+      { de: '… liegen lassen.', ko: '「두고 오다」는 liegen lassen이에요. 현재완료에서도 lassen 원형을 써요.' },
+      { de: 'eine schwarze Tasche / ein blaues Portemonnaie', ko: '여성 명사 앞은 -e, 중성 명사 앞은 -es예요.' },
+      { de: 'Darin sind …', ko: '물건이 두 개라 동사가 복수 sind예요. darin = 「그 안에」예요.' }
+    ]
+  }
+},
+{
+  id: 'a2-13', level: 'A2', no: 13,
+  title: 'Kannst du meine Schicht übernehmen?', titleKo: '동료에게 근무 바꿔 달라고 부탁하기',
+  type: 'Halbformelle Nachricht', typeKo: '동료에게 보내는 메시지',
+  exam: 'Goethe-Zertifikat A2 쓰기 Teil 2와 같은 유형 · 아르바이트·직장에서 자주 쓰는 메시지',
+  time: 15, words: [40, 60],
+  intro: '카페 아르바이트 동료에게 내 근무를 대신해 줄 수 있는지 묻는 메시지를 써요. weil과 deshalb로 이유를 말하고, 대신 무엇을 해 줄 수 있는지 제안하는 연습을 해요.',
+  goals: ['weil(동사 끝)과 deshalb(동사 두 번째)를 구별해 써요', 'übernehmen, tauschen으로 근무를 바꾸자고 말해요', '고마움과 보답을 제안해요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Hallo Paul,' },
+    { de: 'Bitte', ko: '부탁', ex: 'ich habe eine große Bitte: Kannst du am Freitag meine Schicht übernehmen?' },
+    { de: 'Grund', ko: '이유', ex: 'Meine Schwester kommt aus Korea, deshalb muss ich zum Flughafen.' },
+    { de: 'Angebot', ko: '보답 제안', ex: 'Dafür kann ich am Sonntag für dich arbeiten.' },
+    { de: 'Bitte um Antwort', ko: '답 부탁', ex: 'Sag mir bitte bis Mittwoch Bescheid.' },
+    { de: 'Gruß', ko: '끝인사', ex: 'Danke und viele Grüße / Jun' }
+  ],
+  tipps: [
+    'weil 문장은 동사가 맨 끝, deshalb 문장은 동사가 deshalb 바로 뒤에 와요.',
+    '근무 시간을 정확하게 써요. am Freitag von 14 bis 20 Uhr',
+    '부탁만 하지 말고 대신 해 줄 수 있는 것을 제안하면 상대가 들어주기 쉬워요. Dafür …',
+    '같은 또래 동료에게는 du를 써도 돼요. 하지만 Hey!보다는 Hallo …,가 무난해요.'
+  ],
+  fehler: [
+    { f: 'Ich kann nicht arbeiten, weil meine Schwester kommt aus Korea.', r: 'Ich kann nicht arbeiten, weil meine Schwester aus Korea kommt.', e: 'weil 문장에서는 동사 kommt가 맨 끝에 와요.' },
+    { f: 'Meine Schwester kommt, deshalb ich muss zum Flughafen.', r: 'Meine Schwester kommt, deshalb muss ich zum Flughafen.', e: 'deshalb 바로 뒤에 동사 muss가 와요.' },
+    { f: 'Kannst du meine Schicht am Freitag übernimmst?', r: 'Kannst du am Freitag meine Schicht übernehmen?', e: 'kannst와 함께 쓰는 동사는 원형 übernehmen으로 맨 끝에 와요.' },
+    { f: 'Sag mir bitte Bescheid bis Mittwoch.', r: 'Sag mir bitte bis Mittwoch Bescheid.', e: 'Bescheid sagen은 한 덩어리라 Bescheid가 끝에 와요.' }
+  ],
+  redemittel: [
+    { g: '부탁하기', items: [['Ich habe eine große Bitte.', '큰 부탁이 하나 있어요.'], ['Kannst du am Freitag meine Schicht übernehmen?', '금요일에 내 근무를 대신해 줄 수 있어요?'], ['Können wir die Schicht tauschen?', '근무를 서로 바꿀 수 있을까요?']] },
+    { g: '이유 말하기', items: [['…, weil meine Schwester zu Besuch kommt.', '언니가 놀러 와서'], ['Ich muss zum Flughafen, deshalb kann ich nicht arbeiten.', '공항에 가야 해서 일할 수 없어요.'], ['Ich habe an dem Tag einen Arzttermin.', '그날 병원 예약이 있어요.']] },
+    { g: '보답 제안하기', items: [['Dafür kann ich am Sonntag für dich arbeiten.', '그 대신 일요일에 내가 대신 일할게요.'], ['Ich übernehme gern mal eine Schicht von dir.', '언제든 네 근무 하나 맡을게요.'], ['Ich lade dich auf einen Kaffee ein.', '커피 한잔 살게요.']] },
+    { g: '답 부탁하기', items: [['Sag mir bitte bis Mittwoch Bescheid.', '수요일까지 알려 줘요.'], ['Das wäre super!', '그러면 정말 좋겠어요!'], ['Danke im Voraus!', '미리 고마워요!']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Ich kann nicht kommen, weil ich muss zum Flughafen.', a: ['Ich kann nicht kommen, weil ich zum Flughafen muss.'], e: 'weil 문장에서는 동사 muss가 맨 끝에 와요.' },
+    { t: 'mc', q: 'Meine Schwester kommt, ___ kann ich nicht arbeiten.', o: ['weil', 'deshalb', 'aber'], a: 1, e: '뒤 문장의 동사 kann이 바로 와서 결과를 나타내는 deshalb예요.' },
+    { t: 'fill', q: 'Kannst du am Freitag meine Schicht ___? (übernehmen)', a: ['übernehmen'], e: 'kannst와 함께 쓰니 원형이 맨 끝에 와요.' },
+    { t: 'fill', q: '___ kann ich am Sonntag für dich arbeiten. (그 대신)', a: ['Dafür'], e: 'dafür = 「그 대가로, 그 대신」이에요.' },
+    { t: 'fix', q: 'Sag mir bitte Bescheid bis Mittwoch.', a: ['Sag mir bitte bis Mittwoch Bescheid.'], e: 'Bescheid는 문장 끝으로 가요.' },
+    { t: 'mc', q: '동료에게 근무를 「서로 바꾸자」고 할 때 쓰는 동사는?', o: ['tauschen', 'kaufen', 'bezahlen'], a: 0, e: 'tauschen = 바꾸다, 교환하다예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie arbeiten in einem Café. Am Freitag können Sie nicht arbeiten. Schreiben Sie Ihrem Kollegen Paul.',
+    punkte: ['Bitten Sie Paul, Ihre Schicht zu übernehmen.', 'Erklären Sie, warum.', 'Machen Sie Paul ein Angebot.'],
+    close: 'Schreiben Sie 40–60 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '카페에서 일하고 있어요. 금요일에 일할 수 없어요. 동료 파울에게 메시지를 쓰세요.',
+      punkte: ['파울에게 근무를 대신해 달라고 부탁하세요.', '이유를 설명하세요.', '파울에게 보답을 제안하세요.'],
+      close: '40–60단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Hallo Paul,로 시작했어요.', '근무 날짜와 시간을 정확하게 썼어요.', 'weil 또는 deshalb로 이유를 썼어요.', 'weil 문장은 동사가 끝, deshalb 뒤는 동사가 바로 와요.', 'Dafür …로 보답을 제안했어요.', '답을 부탁하고 끝인사로 끝냈어요.'],
+  muster: {
+    de: [
+      'Hallo Paul,',
+      'ich habe eine große Bitte: Kannst du am Freitag von 14 bis 20 Uhr meine Schicht übernehmen? Meine Schwester kommt an dem Tag aus Korea, deshalb muss ich zum Flughafen. Dafür kann ich am Sonntag für dich arbeiten. Sag mir bitte bis Mittwoch Bescheid.',
+      'Danke und viele Grüße\nJun'
+    ],
+    ko: [
+      '파울, 안녕,',
+      '큰 부탁이 하나 있어요. 금요일 2시부터 8시까지 내 근무를 대신해 줄 수 있어요? 그날 누나가 한국에서 와서 공항에 가야 해요. 그 대신 일요일에 내가 대신 일할게요. 수요일까지 알려 줘요.',
+      '고마워요, 안녕,\n준'
+    ],
+    notes: [
+      { de: 'ich habe eine große Bitte:', ko: '부탁을 꺼내기 전에 미리 알리는 말이에요. 콜론 뒤에 부탁을 바로 이어요.' },
+      { de: 'von 14 bis 20 Uhr', ko: '근무 시간을 정확하게 써서 상대가 바로 판단할 수 있게 했어요.' },
+      { de: '…, deshalb muss ich zum Flughafen.', ko: 'deshalb 바로 뒤에 동사 muss가 와요. zum Flughafen 뒤에 fahren이 생략됐어요.' },
+      { de: 'Dafür kann ich am Sonntag für dich arbeiten.', ko: 'Dafür(그 대신)와 für dich(너를 위해)는 다른 뜻이에요. 보답을 제안해서 부탁이 공평해졌어요.' }
+    ]
+  }
+},
+{
+  id: 'a2-14', level: 'A2', no: 14,
+  title: 'So kommst du zu mir', titleKo: '파티에 오는 친구에게 길 알려 주기',
+  type: 'Wegbeschreibung', typeKo: '길 안내 메일',
+  exam: 'Goethe-Zertifikat A2 쓰기와 같은 분량 · 집으로 오는 길을 알려 주는 메일',
+  time: 15, words: [40, 60],
+  intro: '처음 우리 집에 오는 친구에게 역에서 집까지 오는 길을 알려 주는 메일을 써요. zuerst, dann, danach로 순서를 정하고, 3격 전치사(mit, an, bis zu)와 명령형으로 길을 설명해요.',
+  goals: ['zuerst, dann, danach로 순서를 정해 설명해요', 'mit der U-Bahn, an der Ampel처럼 3격 전치사를 써요', 'du 명령형으로 길을 알려 줘요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Liebe Sofia,' },
+    { de: 'Freude', ko: '반가움', ex: 'schön, dass du am Samstag zu meiner Party kommst!' },
+    { de: 'Verkehrsmittel', ko: '교통수단', ex: 'Nimm am Hauptbahnhof die U-Bahn Linie 3.' },
+    { de: 'Weg', ko: '길 설명', ex: 'Steig am Marktplatz aus. Geh dann geradeaus bis zur Ampel …' },
+    { de: 'Hausbeschreibung', ko: '집 찾기', ex: 'Ich wohne in einem gelben Haus im dritten Stock.' },
+    { de: 'Kontakt und Gruß', ko: '연락처와 끝인사', ex: 'Ruf mich an, wenn du dich verläufst. Bis Samstag!' }
+  ],
+  tipps: [
+    '순서를 나타내는 말이 첫 자리에 오면 동사가 바로 뒤에 와요. Dann gehst du … / Danach siehst du …',
+    'mit, an, bei, zu 뒤에는 3격이 와요. mit der U-Bahn, an der Ampel, zum Supermarkt(zu dem)',
+    '명령형으로 써도 되고 du + 동사로 써도 돼요. Geh geradeaus. = Du gehst geradeaus.',
+    'links(왼쪽), rechts(오른쪽), geradeaus(곧장), bis zu(~까지)를 정확하게 써요.'
+  ],
+  fehler: [
+    { f: 'Fahr mit die U-Bahn.', r: 'Fahr mit der U-Bahn.', e: 'mit 뒤에는 3격이 와요. die U-Bahn → der U-Bahn이에요.' },
+    { f: 'Dann du gehst nach links.', r: 'Dann gehst du nach links.', e: 'Dann이 첫 자리면 동사 gehst가 두 번째에 와요.' },
+    { f: 'Geh geradeaus bis die Ampel.', r: 'Geh geradeaus bis zur Ampel.', e: '장소 앞에서는 bis zu + 3격을 써요. zu der → zur예요.' },
+    { f: 'Steig am Marktplatz aussteigen.', r: 'Steig am Marktplatz aus.', e: '분리동사 aussteigen의 명령형은 Steig … aus예요. 접두사 aus가 끝으로 가요.' }
+  ],
+  redemittel: [
+    { g: '반가움', items: [['Schön, dass du kommst!', '온다니 좋아요!'], ['Ich freue mich auf dich.', '만나는 거 기대돼요.']] },
+    { g: '교통수단', items: [['Nimm am Hauptbahnhof die U3.', '중앙역에서 U3을 타요.'], ['Fahr mit der U-Bahn bis zum Marktplatz.', '지하철을 타고 마르크트플라츠까지 와요.'], ['Steig am Marktplatz aus.', '마르크트플라츠에서 내려요.']] },
+    { g: '길 설명', items: [['Geh zuerst geradeaus.', '먼저 곧장 가요.'], ['Dann gehst du an der Ampel nach links.', '그다음 신호등에서 왼쪽으로 가요.'], ['Danach siehst du rechts einen Supermarkt.', '그러면 오른쪽에 슈퍼마켓이 보여요.'], ['Geh bis zur Kirche.', '교회까지 가요.']] },
+    { g: '집 찾기', items: [['Ich wohne in einem gelben Haus.', '노란 집에 살아요.'], ['Meine Wohnung ist im dritten Stock.', '우리 집은 4층이에요(3. Stock).'], ['Klingel bei „Kim“.', '「Kim」이라고 적힌 초인종을 눌러요.']] },
+    { g: '연락처', items: [['Ruf mich an, wenn du dich verläufst.', '길을 잃으면 전화해요.'], ['Meine Nummer ist 0151 2345678.', '내 번호는 0151 2345678이에요.']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Fahr mit ___ U-Bahn bis zum Marktplatz.', o: ['die', 'der', 'den'], a: 1, e: 'mit + 3격, 여성 명사라 der예요.' },
+    { t: 'fix', q: 'Dann du gehst nach links.', a: ['Dann gehst du nach links.'], e: 'Dann 다음에 동사가 와요.' },
+    { t: 'fill', q: 'Geh geradeaus bis ___ Ampel. (zu + der)', a: ['zur'], e: 'zu der → zur예요.' },
+    { t: 'mc', q: 'aussteigen의 du 명령형으로 맞는 문장은?', o: ['Aussteig am Marktplatz.', 'Steig am Marktplatz aus.', 'Steigst am Marktplatz aus.'], a: 1, e: '분리동사는 명령형에서도 접두사가 끝으로 가요.' },
+    { t: 'fill', q: '___ siehst du rechts einen Supermarkt. (그다음에)', a: ['Danach', 'Dann'], e: 'Danach / Dann이 첫 자리라 siehst가 바로 와요.' },
+    { t: 'mc', q: 'Ich wohne in einem ___ Haus. (gelb)', o: ['gelbe', 'gelben', 'gelbes'], a: 1, e: 'in einem(3격) 뒤의 형용사는 -en이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Ihre Freundin Sofia kommt am Samstag zum ersten Mal zu Ihrer Party. Sie kommt mit dem Zug am Hauptbahnhof an. Schreiben Sie ihr eine E-Mail.',
+    punkte: ['Wie kommt Sofia vom Hauptbahnhof zu Ihnen?', 'Wie findet sie Ihr Haus?', 'Was soll sie machen, wenn sie den Weg nicht findet?'],
+    close: 'Schreiben Sie 40–60 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '친구 소피아가 토요일에 처음으로 우리 집 파티에 와요. 기차를 타고 중앙역에 도착해요. 소피아에게 메일을 쓰세요.',
+      punkte: ['소피아는 중앙역에서 우리 집까지 어떻게 오나요?', '우리 집을 어떻게 찾나요?', '길을 못 찾으면 어떻게 하면 되나요?'],
+      close: '40–60단어로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Liebe Sofia,로 시작했어요.', '어떤 교통수단을 타고 어디서 내리는지 썼어요.', 'zuerst, dann, danach로 순서를 정했어요.', 'mit, an, zu 뒤에 3격을 썼어요.', '집을 찾는 방법(색, 층, 초인종)을 썼어요.', '연락처를 남기고 끝인사로 끝냈어요.'],
+  muster: {
+    de: [
+      'Liebe Sofia,',
+      'schön, dass du am Samstag kommst! Nimm am Hauptbahnhof die U3 und steig am Marktplatz aus. Geh zuerst geradeaus bis zur Ampel. Dann gehst du nach links. Ich wohne im gelben Haus neben der Apotheke, im dritten Stock. Ruf mich an, wenn du dich verläufst: 0151 2345678.',
+      'Bis Samstag!\nHyejin'
+    ],
+    ko: [
+      '소피아에게,',
+      '토요일에 온다니 좋아요! 중앙역에서 U3을 타고 마르크트플라츠에서 내려요. 먼저 신호등까지 곧장 와요. 그다음 왼쪽으로 가요. 나는 약국 옆 노란 집 4층에 살아요. 길을 잃으면 전화해요: 0151 2345678.',
+      '토요일에 봐요!\n혜진'
+    ],
+    notes: [
+      { de: 'Nimm … und steig … aus.', ko: 'nehmen의 du 명령형은 Nimm, aussteigen은 Steig … aus예요.' },
+      { de: 'bis zur Ampel', ko: 'bis zu + 3격, zu der → zur로 줄였어요.' },
+      { de: 'Dann gehst du nach links.', ko: 'Dann이 첫 자리라 동사 gehst가 두 번째예요. 명령형과 섞어 써도 자연스러워요.' },
+      { de: 'im dritten Stock', ko: '독일은 지상층(Erdgeschoss)을 세지 않아서 dritter Stock은 한국식으로 4층이에요.' }
+    ]
+  }
+},
+{
+  id: 'a2-15', level: 'A2', no: 15,
+  title: 'Mein Filmtipp', titleKo: '게시판에 영화 추천 글 쓰기',
+  type: 'Forumsbeitrag', typeKo: '추천 글',
+  exam: 'Goethe-Zertifikat A2 쓰기와 같은 분량 · 수업 게시판·SNS에 올리는 짧은 추천 글',
+  time: 15, words: [40, 60],
+  intro: '어학원 게시판의 「이번 주 추천」 코너에 좋아하는 영화를 소개하는 글을 써요. 무엇에 관한 영화인지, 왜 좋은지, 누구에게 추천하는지를 비교급·최상급과 weil로 말하는 연습을 해요.',
+  goals: ['영화의 내용을 현재형으로 짧게 소개해요', '비교급(spannender als)과 최상급(am besten)을 써요', 'weil로 추천하는 이유를 말해요'],
+  aufbau: [
+    { de: 'Titel', ko: '제목', ex: 'Mein Filmtipp: „Parasite“' },
+    { de: 'Worum geht es?', ko: '무슨 이야기인지', ex: 'In dem Film geht es um zwei Familien in Seoul.' },
+    { de: 'Meine Meinung', ko: '내 생각', ex: 'Der Film ist lustig, aber auch traurig.' },
+    { de: 'Vergleich', ko: '비교', ex: 'Er ist spannender als viele Hollywood-Filme.' },
+    { de: 'Empfehlung', ko: '추천', ex: 'Ich empfehle den Film allen, weil …' }
+  ],
+  tipps: [
+    '내용 소개는 현재형으로 써요. In dem Film geht es um + 4격 = 「~에 관한 영화예요」',
+    '비교급은 형용사 + -er + als예요. spannend → spannender als. gut → besser, viel → mehr처럼 불규칙도 있어요.',
+    '최상급 「가장 ~해요」는 am + 형용사 + -sten이에요. Am besten gefällt mir das Ende.',
+    'gefallen은 「마음에 들다」예요. 좋아하는 대상이 주어, 나는 3격 mir예요. Der Film gefällt mir.'
+  ],
+  fehler: [
+    { f: 'Der Film ist mehr spannend als das Buch.', r: 'Der Film ist spannender als das Buch.', e: '독일어 비교급은 mehr를 쓰지 않고 형용사에 -er를 붙여요.' },
+    { f: 'Ich gefalle den Film.', r: 'Der Film gefällt mir.', e: 'gefallen은 좋아하는 대상이 주어예요. 나는 3격 mir로 써요.' },
+    { f: 'Der Film ist gut als „Titanic“.', r: 'Der Film ist besser als „Titanic“.', e: 'gut의 비교급은 besser예요. als 앞에는 비교급이 와야 해요.' },
+    { f: 'In dem Film geht es über zwei Familien.', r: 'In dem Film geht es um zwei Familien.', e: 'es geht um + 4격이에요. über를 쓰지 않아요.' }
+  ],
+  redemittel: [
+    { g: '소개하기', items: [['Mein Filmtipp: „…“', '나의 추천 영화: 「…」'], ['In dem Film geht es um …', '이 영화는 …에 관한 이야기예요.'], ['Der Film ist aus Korea / von 2019.', '한국 영화예요 / 2019년 영화예요.']] },
+    { g: '내 생각', items: [['Der Film gefällt mir sehr gut.', '이 영화가 정말 마음에 들어요.'], ['Die Schauspieler sind toll.', '배우들이 훌륭해요.'], ['Der Film ist lustig, aber auch traurig.', '웃기지만 슬프기도 해요.']] },
+    { g: '비교하기', items: [['Er ist spannender als viele andere Filme.', '다른 많은 영화보다 더 긴장감이 있어요.'], ['Das Ende ist besser als der Anfang.', '끝이 시작보다 더 좋아요.'], ['Am besten gefällt mir die Musik.', '음악이 가장 마음에 들어요.']] },
+    { g: '추천하기', items: [['Ich empfehle den Film allen, weil …', '…해서 모두에게 추천해요.'], ['Seht euch den Film unbedingt an!', '이 영화 꼭 보세요!'], ['Es gibt ihn auch mit deutschen Untertiteln.', '독일어 자막으로도 볼 수 있어요.']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Der Film ist ___ als das Buch.', o: ['mehr spannend', 'spannender', 'am spannendsten'], a: 1, e: '비교급은 형용사 + -er + als예요.' },
+    { t: 'fix', q: 'Ich gefalle den Film sehr gut.', a: ['Der Film gefällt mir sehr gut.', 'Mir gefällt der Film sehr gut.'], e: 'gefallen은 대상이 주어, 나는 3격 mir예요.' },
+    { t: 'fill', q: 'In dem Film geht es ___ zwei Familien.', a: ['um'], e: 'es geht um + 4격이에요.' },
+    { t: 'mc', q: 'gut의 비교급은?', o: ['guter', 'besser', 'mehr gut'], a: 1, e: 'gut – besser – am besten. 불규칙이에요.' },
+    { t: 'fill', q: 'Am ___ gefällt mir die Musik. (gut, 최상급)', a: ['besten'], e: 'am besten = 가장 좋게예요.' },
+    { t: 'fix', q: 'Ich empfehle den Film, weil er ist sehr spannend.', a: ['Ich empfehle den Film, weil er sehr spannend ist.'], e: 'weil 문장에서 동사 ist는 맨 끝에 와요.' }
+  ],
+  aufgabe: {
+    lead: 'Im Forum Ihrer Sprachschule gibt es die Rubrik „Unser Tipp der Woche“. Schreiben Sie einen Beitrag über Ihren Lieblingsfilm.',
+    punkte: ['Worum geht es in dem Film?', 'Was gefällt Ihnen besonders gut?', 'Warum sollen die anderen den Film sehen?'],
+    close: 'Schreiben Sie 40–60 Wörter.',
+    ko: {
+      lead: '어학원 게시판에 「이번 주 추천」 코너가 있어요. 가장 좋아하는 영화를 소개하는 글을 쓰세요.',
+      punkte: ['무엇에 관한 영화인가요?', '무엇이 특히 마음에 드나요?', '다른 사람들이 왜 이 영화를 봐야 하나요?'],
+      close: '40–60단어로 쓰세요.'
+    }
+  },
+  check: ['제목에 영화 이름을 썼어요.', 'In dem Film geht es um …으로 내용을 소개했어요.', 'gefallen을 바르게 썼어요(… gefällt mir).', '비교급이나 최상급을 한 번 이상 썼어요.', 'weil로 추천하는 이유를 썼어요.', 'weil 문장에서 동사가 맨 끝에 있어요.'],
+  muster: {
+    de: [
+      'Mein Filmtipp: „Parasite“',
+      'In dem Film geht es um zwei Familien in Seoul. Eine Familie ist sehr reich, die andere ist arm. Der Film ist lustig, aber auch traurig. Er ist spannender als viele Hollywood-Filme. Am besten gefällt mir das Ende. Ich empfehle den Film allen, weil er viel über unsere Gesellschaft zeigt. Es gibt ihn auch mit deutschen Untertiteln!'
+    ],
+    ko: [
+      '나의 추천 영화: 「기생충」',
+      '서울에 사는 두 가족 이야기예요. 한 가족은 아주 부자고, 다른 가족은 가난해요. 영화는 웃기지만 슬프기도 해요. 많은 할리우드 영화보다 더 긴장감이 있어요. 마지막 장면이 가장 마음에 들어요. 우리 사회에 대해 많은 것을 보여 주기 때문에 모두에게 추천해요. 독일어 자막으로도 볼 수 있어요!'
+    ],
+    notes: [
+      { de: 'In dem Film geht es um zwei Familien …', ko: '영화 내용을 소개하는 기본 문장이에요. um 뒤는 4격이에요.' },
+      { de: 'Eine Familie …, die andere …', ko: 'eine … die andere로 두 대상을 나눠 설명했어요.' },
+      { de: 'spannender als viele Hollywood-Filme', ko: 'spannend + -er + als로 비교했어요. mehr spannend라고 하지 않아요.' },
+      { de: 'Am besten gefällt mir das Ende.', ko: '최상급 am besten이 첫 자리라 gefällt가 바로 와요. 주어는 das Ende예요.' }
     ]
   }
 },
@@ -2304,6 +3026,382 @@ window.SCHREIB_DATA = [
       { de: '… arbeite seit zwei Jahren als Ingenieur', ko: '직업 앞에는 관사를 쓰지 않아요. seit + 3격, 현재형이에요.' },
       { de: 'Könnten Sie mir bitte mitteilen, ob … hat und wie hoch … ist?', ko: '질문 두 개를 간접의문문으로 묶었어요. 두 동사가 모두 끝에 있어요.' },
       { de: 'Ich würde mir die Wohnung gern ansehen.', ko: 'sich(3격) etwas(4격) ansehen이에요. würde gern으로 정중하게 바람을 말했어요.' }
+    ]
+  }
+},
+{
+  id: 'b1-11', level: 'B1', no: 11,
+  title: 'Sollen Kinder im Haushalt helfen?', titleKo: '토론 게시판에 의견 쓰기: 아이와 집안일',
+  type: 'Diskussionsbeitrag', typeKo: '토론 글',
+  exam: 'Goethe-Zertifikat B1 쓰기 Aufgabe 2와 같은 유형',
+  time: 25, words: [80, 110],
+  intro: '「아이들도 집안일을 도와야 할까요?」라는 방송 게시판 주제에 의견을 남겨요. 내 의견을 밝히고, 내 경험과 우리나라의 모습을 예로 들고, 반대 의견도 한 번 짚은 뒤 결론을 내는 B1 토론 글의 흐름을 익혀요.',
+  goals: ['Meiner Meinung nach, Ich bin der Ansicht, dass …로 의견을 밝혀요', '내 경험과 고향의 예를 근거로 써요', 'Einerseits … andererseits …로 반대 의견까지 다뤄요'],
+  aufbau: [
+    { de: 'Einleitung', ko: '주제 언급', ex: 'Ich finde das Thema sehr interessant, denn ich habe selbst zwei Kinder.' },
+    { de: 'Meinung', ko: '내 의견', ex: 'Meiner Meinung nach sollten Kinder unbedingt im Haushalt helfen.' },
+    { de: 'Begründung und Beispiel', ko: '근거와 예', ex: 'So lernen sie früh, Verantwortung zu übernehmen. Als ich klein war, …' },
+    { de: 'Situation im Heimatland', ko: '우리나라의 모습', ex: 'In Korea haben viele Schüler wenig Zeit, weil sie …' },
+    { de: 'Gegenargument', ko: '반대 의견', ex: 'Andererseits dürfen Kinder nicht zu viel arbeiten müssen.' },
+    { de: 'Schluss', ko: '결론', ex: 'Ich bin also dafür, aber …' }
+  ],
+  tipps: [
+    '토론 글은 부르는 말과 끝인사가 없어요. 첫 문장부터 주제에 대한 생각으로 시작해요.',
+    '의견은 처음에 분명히 밝히고 마지막에 한 번 더 정리해요. 처음과 끝의 의견이 다르면 안 돼요.',
+    '내 경험은 현재완료나 과거형으로 써요. Als ich zehn Jahre alt war, musste ich …',
+    '반대 의견을 한 문장 넣으면 B1에서 점수를 받기 쉬워요. Einerseits … Andererseits …'
+  ],
+  fehler: [
+    { f: 'Meiner Meinung nach Kinder sollten helfen.', r: 'Meiner Meinung nach sollten Kinder helfen.', e: 'Meiner Meinung nach가 첫 자리를 차지하니 동사 sollten이 바로 뒤에 와요.' },
+    { f: 'Wenn ich klein war, musste ich mein Zimmer aufräumen.', r: 'Als ich klein war, musste ich mein Zimmer aufräumen.', e: '과거에 한 번 이어진 시기(어렸을 때)는 als를 써요. wenn은 현재나 되풀이된 일에 써요.' },
+    { f: 'Kinder lernen, Verantwortung übernehmen.', r: 'Kinder lernen, Verantwortung zu übernehmen.', e: 'lernen 뒤의 부정사 문장에는 zu가 필요해요.' },
+    { f: 'Ich bin dafür, dass Kinder sollen im Haushalt helfen.', r: 'Ich bin dafür, dass Kinder im Haushalt helfen sollen.', e: 'dass 문장에서는 동사 sollen이 맨 끝에 와요.' }
+  ],
+  redemittel: [
+    { g: '의견 밝히기', items: [['Meiner Meinung nach sollten Kinder …', '제 생각에 아이들은 …해야 해요.'], ['Ich bin der Ansicht, dass …', '저는 …라고 생각해요.'], ['Ich bin dafür / dagegen, dass …', '저는 …에 찬성해요 / 반대해요.']] },
+    { g: '근거 대기', items: [['So lernen sie früh, Verantwortung zu übernehmen.', '그렇게 하면 일찍부터 책임을 지는 법을 배워요.'], ['Ein wichtiger Grund ist, dass …', '중요한 이유는 …라는 거예요.'], ['Außerdem …', '게다가 …']] },
+    { g: '경험과 예', items: [['Als ich klein war, musste ich …', '어렸을 때 저는 …해야 했어요.'], ['In meinem Heimatland ist das anders.', '우리나라에서는 달라요.'], ['In Korea haben viele Schüler wenig Freizeit.', '한국에서는 많은 학생이 여가가 별로 없어요.']] },
+    { g: '반대 의견', items: [['Einerseits …, andererseits …', '한편으로는 …, 다른 한편으로는 …'], ['Man muss aber auch bedenken, dass …', '하지만 …라는 점도 생각해야 해요.']] },
+    { g: '결론', items: [['Ich bin also dafür, aber …', '그러니까 저는 찬성하지만 …'], ['Zum Schluss möchte ich sagen, dass …', '끝으로 …라고 말하고 싶어요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Meiner Meinung nach Kinder sollten im Haushalt helfen.', a: ['Meiner Meinung nach sollten Kinder im Haushalt helfen.'], e: 'Meiner Meinung nach 뒤에 동사 sollten이 바로 와요.' },
+    { t: 'mc', q: '___ ich zehn Jahre alt war, musste ich jeden Tag den Tisch decken.', o: ['Wenn', 'Als', 'Wann'], a: 1, e: '과거의 한 시기는 als예요.' },
+    { t: 'fill', q: 'Kinder lernen so, Verantwortung ___ übernehmen.', a: ['zu'], e: 'lernen + zu 부정사예요.' },
+    { t: 'fix', q: 'Ich bin dafür, dass Kinder sollen helfen.', a: ['Ich bin dafür, dass Kinder helfen sollen.'], e: 'dass 문장에서 화법조동사 sollen은 맨 끝에 와요.' },
+    { t: 'mc', q: '반대 의견을 꺼낼 때 알맞은 것은?', o: ['Andererseits …', 'Deshalb …', 'Zum Beispiel …'], a: 0, e: 'Einerseits … andererseits …로 양쪽을 견줘요.' },
+    { t: 'fill', q: 'Man muss aber auch ___, dass Schüler viel lernen müssen. (생각하다, 고려하다)', a: ['bedenken'], e: 'bedenken = 깊이 생각하다, 고려하다예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben im Radio eine Sendung zum Thema „Sollen Kinder im Haushalt helfen?“ gehört. Im Online-Gästebuch der Sendung finden Sie folgende Meinung:',
+    brief: 'Kinder sollen spielen und lernen. Hausarbeit ist Sache der Eltern. – Marco, 41',
+    punkte: ['Schreiben Sie Ihre Meinung zum Thema.', 'Berichten Sie von eigenen Erfahrungen oder von der Situation in Ihrem Heimatland.'],
+    close: 'Schreiben Sie etwa 80–110 Wörter.',
+    ko: {
+      lead: '라디오에서 「아이들도 집안일을 도와야 할까요?」라는 방송을 들었어요. 방송의 온라인 게시판에 이런 의견이 있어요.',
+      brief: '아이들은 놀고 공부해야 해요. 집안일은 부모가 할 일이에요. – 마르코, 41세',
+      punkte: ['이 주제에 대한 내 의견을 쓰세요.', '내 경험이나 우리나라의 모습을 이야기하세요.'],
+      close: '80–110단어 정도로 쓰세요.'
+    }
+  },
+  check: ['첫 문장에서 주제를 언급했어요.', '내 의견을 분명하게 밝혔어요.', '근거를 두 가지 이상 썼어요.', '내 경험이나 우리나라의 예를 썼어요.', '반대 의견을 한 번 짚었어요.', '결론에서 의견을 다시 정리했어요.', 'dass·weil·als 문장에서 동사가 맨 끝에 있어요.'],
+  muster: {
+    de: [
+      'Ich finde das Thema sehr wichtig. Meiner Meinung nach sollten Kinder auf jeden Fall im Haushalt helfen. So lernen sie früh, Verantwortung zu übernehmen. Außerdem ist die Arbeit für die Eltern dann nicht so anstrengend.',
+      'Als ich klein war, musste ich jeden Abend den Tisch decken und am Wochenende mein Zimmer aufräumen. Das hat mir nicht immer gefallen, aber heute bin ich dankbar dafür. In Korea haben allerdings viele Schüler sehr wenig Freizeit, weil sie bis spät abends lernen.',
+      'Einerseits sollen Kinder also helfen, andererseits dürfen sie nicht zu viel arbeiten müssen. Kleine Aufgaben wie Müll rausbringen oder Wäsche falten sind aber für jedes Kind möglich.'
+    ],
+    ko: [
+      '저는 이 주제가 아주 중요하다고 생각해요. 제 생각에 아이들은 꼭 집안일을 도와야 해요. 그렇게 하면 일찍부터 책임을 지는 법을 배워요. 게다가 부모님의 일도 덜 힘들어져요.',
+      '어렸을 때 저는 매일 저녁 상을 차리고 주말마다 제 방을 치워야 했어요. 늘 좋지는 않았지만 지금은 고맙게 생각해요. 하지만 한국에서는 많은 학생이 밤늦게까지 공부하느라 여가가 아주 적어요.',
+      '그러니까 한편으로는 아이들이 도와야 하지만, 다른 한편으로는 너무 많은 일을 해서는 안 돼요. 그래도 쓰레기 버리기나 빨래 개기 같은 작은 일은 어떤 아이든 할 수 있어요.'
+    ],
+    notes: [
+      { de: 'Meiner Meinung nach sollten Kinder …', ko: '첫 문단에서 의견을 분명하게 밝혔어요. sollten(접속법 II)은 sollen보다 부드러운 권고예요.' },
+      { de: 'Als ich klein war, musste ich …', ko: '과거의 한 시기라 als를 썼어요. 화법조동사는 과거형 musste로 써요.' },
+      { de: 'In Korea haben allerdings viele Schüler …', ko: '두 번째 과제(우리나라의 모습)에 답했어요. allerdings가 「하지만」의 뜻으로 반대 방향을 예고해요.' },
+      { de: 'Einerseits …, andererseits dürfen sie nicht …', ko: '반대 의견을 받아들이며 결론을 균형 있게 정리했어요. nicht dürfen = 「~해서는 안 된다」예요.' }
+    ]
+  }
+},
+{
+  id: 'b1-12', level: 'B1', no: 12,
+  title: 'Beschwerde über Lärm', titleKo: '관리 회사에 소음 문제 알리기',
+  type: 'Formelle Beschwerde', typeKo: '격식 항의 메일',
+  exam: 'telc Deutsch B1 · DTZ 쓰기의 격식 편지 유형 · 독일 생활에서 실제로 쓰는 메일',
+  time: 30, words: [80, 110],
+  intro: '위층에서 밤마다 나는 소음 때문에 집 관리 회사(Hausverwaltung)에 메일을 써요. 감정적으로 따지지 않고, 무슨 문제가 언제부터 있었는지 사실대로 알리고, 무엇을 해 달라고 정중하게 요구하는 연습을 해요.',
+  goals: ['seit, schon mehrmals로 문제가 얼마나 계속됐는지 알려요', '이미 시도한 일을 현재완료로 써요', 'Ich bitte Sie, … zu …, Könnten Sie …?로 정중하게 요구해요'],
+  aufbau: [
+    { de: 'Betreff', ko: '제목', ex: 'Betreff: Lärm in der Wohnung über mir (Lindenstraße 8)' },
+    { de: 'Anrede und Vorstellung', ko: '부르는 말과 나', ex: 'Sehr geehrte Damen und Herren, ich wohne seit März in der Lindenstraße 8 im zweiten Stock.' },
+    { de: 'Problem', ko: '문제', ex: 'Leider gibt es seit einem Monat fast jede Nacht laute Musik …' },
+    { de: 'Folgen und Versuche', ko: '영향과 이미 해 본 일', ex: 'Ich kann deshalb schlecht schlafen. Ich habe schon mit den Nachbarn gesprochen, aber …' },
+    { de: 'Bitte', ko: '요구', ex: 'Ich bitte Sie daher, mit den Mietern zu sprechen.' },
+    { de: 'Schluss', ko: '마무리', ex: 'Ich hoffe auf eine schnelle Lösung. Mit freundlichen Grüßen' }
+  ],
+  tipps: [
+    '격식 메일은 제목(Betreff)부터 써요. 무엇에 관한 메일인지 한눈에 알게 해요.',
+    '화가 나도 사실만 써요. 언제부터, 몇 시에, 얼마나 자주인지 구체적으로 쓰면 요구에 힘이 생겨요.',
+    '「~부터 지금까지」는 seit + 3격과 현재형이에요. seit einem Monat gibt es …',
+    '요구는 Ich bitte Sie, … zu + 원형 또는 Könnten Sie bitte …?로 정중하게 해요.'
+  ],
+  fehler: [
+    { f: 'Seit einem Monat ich kann nicht schlafen.', r: 'Seit einem Monat kann ich nicht gut schlafen.', e: 'Seit einem Monat가 첫 자리라 동사 kann이 바로 와요.' },
+    { f: 'Seit einen Monat gibt es Lärm.', r: 'Seit einem Monat gibt es Lärm.', e: 'seit 뒤에는 3격이 와요. einen → einem이에요.' },
+    { f: 'Ich bitte Sie, mit den Nachbarn sprechen.', r: 'Ich bitte Sie, mit den Nachbarn zu sprechen.', e: 'Ich bitte Sie, … 뒤에는 zu + 원형이 와요.' },
+    { f: 'Das ist eine Frechheit! Machen Sie sofort etwas!', r: 'Ich bitte Sie, sich so bald wie möglich darum zu kümmern.', e: '격식 메일에서는 감정적인 말과 명령형을 피하고 정중하게 요구해요.' }
+  ],
+  redemittel: [
+    { g: '나 소개하기', items: [['Ich wohne seit März in der Lindenstraße 8.', '저는 3월부터 린덴 거리 8번지에 살고 있습니다.'], ['Ich wende mich an Sie, weil …', '…해서 연락드립니다.']] },
+    { g: '문제 알리기', items: [['Leider gibt es seit einem Monat ein Problem.', '유감스럽게도 한 달 전부터 문제가 있습니다.'], ['Fast jede Nacht hört man bis 2 Uhr laute Musik.', '거의 매일 밤 새벽 2시까지 시끄러운 음악이 들립니다.'], ['Das ist schon mehrmals passiert.', '이미 여러 번 있었던 일입니다.']] },
+    { g: '영향과 이미 해 본 일', items: [['Deshalb kann ich nachts kaum schlafen.', '그래서 밤에 거의 잠을 잘 수 없습니다.'], ['Ich habe schon mit den Nachbarn gesprochen.', '이미 이웃과 이야기해 보았습니다.'], ['Leider hat sich nichts geändert.', '유감스럽게도 달라진 것이 없습니다.']] },
+    { g: '요구하기', items: [['Ich bitte Sie daher, mit den Mietern zu sprechen.', '그래서 세입자분들과 이야기해 주시기를 부탁드립니다.'], ['Könnten Sie bitte an die Hausordnung erinnern?', '공동주택 규칙을 다시 알려 주실 수 있겠습니까?'], ['Ich hoffe auf eine schnelle Lösung.', '빨리 해결되기를 바랍니다.']] },
+    { g: '끝인사', items: [['Für Ihre Hilfe bedanke ich mich im Voraus.', '도와주시는 데 미리 감사드립니다.'], ['Mit freundlichen Grüßen', '안녕히 계십시오 (격식 있는 끝인사)']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Seit ___ Monat gibt es jede Nacht Lärm.', o: ['ein', 'einen', 'einem'], a: 2, e: 'seit + 3격, der Monat는 남성이라 einem이에요.' },
+    { t: 'fix', q: 'Seit einem Monat ich kann nicht gut schlafen.', a: ['Seit einem Monat kann ich nicht gut schlafen.'], e: '첫 자리 다음에 동사가 와요.' },
+    { t: 'fill', q: 'Ich bitte Sie, mit den Mietern ___ sprechen.', a: ['zu'], e: 'Ich bitte Sie, … zu + 원형이에요.' },
+    { t: 'mc', q: '관리 회사에 쓰는 메일에 가장 알맞은 문장은?', o: ['Das ist eine Frechheit!', 'Machen Sie sofort etwas!', 'Ich hoffe auf eine schnelle Lösung.'], a: 2, e: '격식 메일에서는 감정을 드러내기보다 해결을 바라는 말로 마무리해요.' },
+    { t: 'fill', q: 'Ich habe schon mit den Nachbarn ___. (sprechen, 현재완료)', a: ['gesprochen'], e: 'sprechen → gesprochen이에요.' },
+    { t: 'mc', q: '「여러 번」을 뜻하는 말은?', o: ['mehrmals', 'manchmal nicht', 'niemals'], a: 0, e: 'mehrmals = 여러 번이에요.' }
+  ],
+  aufgabe: {
+    lead: 'In der Wohnung über Ihnen gibt es seit einigen Wochen fast jede Nacht laute Musik. Schreiben Sie eine E-Mail an Ihre Hausverwaltung.',
+    punkte: ['Beschreiben Sie das Problem.', 'Was haben Sie schon versucht?', 'Was sind die Folgen für Sie?', 'Was soll die Hausverwaltung tun?'],
+    close: 'Schreiben Sie etwa 80–110 Wörter. Denken Sie an einen Betreff, die Anrede und den Gruß.',
+    ko: {
+      lead: '몇 주 전부터 위층 집에서 거의 매일 밤 시끄러운 음악이 들려요. 집 관리 회사에 메일을 쓰세요.',
+      punkte: ['문제를 설명하세요.', '이미 무엇을 해 보았나요?', '나에게 어떤 영향이 있나요?', '관리 회사가 무엇을 해 주면 좋겠나요?'],
+      close: '80–110단어 정도로 쓰세요. 제목, 부르는 말, 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Betreff를 썼어요.', '어디에 사는지 밝혔어요.', '언제부터, 몇 시에 소음이 있는지 구체적으로 썼어요.', '이미 해 본 일을 현재완료로 썼어요.', '나에게 생긴 영향을 썼어요.', 'Ich bitte Sie, … zu …로 정중하게 요구했어요.', '감정적인 말을 쓰지 않았어요.'],
+  muster: {
+    de: [
+      'Betreff: Lärm in der Wohnung über mir (Lindenstraße 8)',
+      'Sehr geehrte Damen und Herren,',
+      'ich wohne seit März in der Lindenstraße 8 im zweiten Stock. Leider gibt es seit etwa vier Wochen ein Problem: Fast jede Nacht hört man aus der Wohnung über mir bis 2 Uhr laute Musik. Deshalb kann ich kaum schlafen und bin morgens bei der Arbeit sehr müde.',
+      'Ich habe schon zweimal mit den Nachbarn gesprochen, aber leider hat sich nichts geändert. Ich bitte Sie daher, mit den Mietern zu sprechen und an die Nachtruhe ab 22 Uhr zu erinnern. Ich hoffe auf eine schnelle Lösung.',
+      'Mit freundlichen Grüßen\nDaeho Kang'
+    ],
+    ko: [
+      '제목: 위층 집 소음 문제 (린덴 거리 8번지)',
+      '담당자님께,',
+      '저는 3월부터 린덴 거리 8번지 3층에 살고 있습니다. 유감스럽게도 약 4주 전부터 문제가 있습니다. 거의 매일 밤 위층 집에서 새벽 2시까지 시끄러운 음악이 들립니다. 그래서 잠을 거의 자지 못하고 아침에 일할 때 몹시 피곤합니다.',
+      '이미 두 번 이웃과 이야기했지만 유감스럽게도 달라진 것이 없습니다. 그래서 세입자분들과 이야기하시고 밤 10시부터인 야간 정숙 시간을 다시 알려 주시기를 부탁드립니다. 빨리 해결되기를 바랍니다.',
+      '안녕히 계십시오.\n강대호 드림'
+    ],
+    notes: [
+      { de: 'Betreff: Lärm in der Wohnung über mir (Lindenstraße 8)', ko: '제목에 문제와 주소를 함께 써서 담당자가 바로 알 수 있게 했어요.' },
+      { de: 'seit etwa vier Wochen … bis 2 Uhr', ko: '기간과 시간을 구체적으로 써서 문제가 심각하다는 것을 사실로 보여 줬어요.' },
+      { de: 'Ich habe schon zweimal … gesprochen, aber …', ko: '이미 직접 해결하려고 했다는 것을 알려서 요구에 정당성을 더했어요.' },
+      { de: 'Ich bitte Sie daher, … zu sprechen und … zu erinnern.', ko: 'zu 부정사 두 개를 und로 이었어요. Nachtruhe는 독일 공동주택의 야간 정숙 시간이에요.' }
+    ]
+  }
+},
+{
+  id: 'b1-13', level: 'B1', no: 13,
+  title: 'Ich möchte ehrenamtlich helfen', titleKo: '동물 보호소에 봉사 지원 메일 쓰기',
+  type: 'Formelle E-Mail', typeKo: '격식 지원 메일',
+  exam: 'telc Deutsch B1 격식 편지 유형 · 봉사·아르바이트에 지원하는 짧은 메일',
+  time: 30, words: [80, 110],
+  intro: '동물 보호소(Tierheim)가 봉사자를 찾는다는 광고를 보고 지원하는 메일을 써요. 어디서 광고를 봤는지, 왜 돕고 싶은지, 어떤 경험이 있는지, 언제 시간이 되는지를 격식 있게 쓰고 질문으로 마무리하는 연습을 해요.',
+  goals: ['광고를 언급하며 지원 목적을 밝혀요', '경험을 현재완료로, 가능한 시간을 정확하게 써요', 'Ich würde gern …, Ich hätte noch eine Frage로 정중하게 말해요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Sehr geehrte Frau Schulz,' },
+    { de: 'Anlass', ko: '연락한 이유', ex: 'auf Ihrer Webseite habe ich gelesen, dass Sie ehrenamtliche Helfer suchen.' },
+    { de: 'Motivation', ko: '돕고 싶은 이유', ex: 'Ich liebe Tiere und würde gern etwas Sinnvolles in meiner Freizeit machen.' },
+    { de: 'Erfahrung', ko: '경험', ex: 'In Korea habe ich zwei Jahre lang einen Hund gehabt.' },
+    { de: 'Zeit', ko: '가능한 시간', ex: 'Ich hätte samstags und sonntags Zeit.' },
+    { de: 'Frage und Schluss', ko: '질문과 마무리', ex: 'Ich hätte noch eine Frage: … Über eine Antwort würde ich mich freuen.' }
+  ],
+  tipps: [
+    '첫 문장에서 어디서 무엇을 보고 연락하는지 밝혀요. 광고를 봤다면 auf Ihrer Webseite / in der Zeitung',
+    '동기는 한두 문장으로 진심을 담아요. Ich liebe Tiere.처럼 짧은 말 뒤에 이유를 하나 더 붙이면 좋아요.',
+    '접속법 II(würde, hätte, könnte)를 쓰면 지원 메일이 겸손하고 정중해져요.',
+    '마지막에 질문을 하나 넣고 Über eine Antwort würde ich mich freuen.으로 끝내면 깔끔해요.'
+  ],
+  fehler: [
+    { f: 'Ich habe auf Ihre Webseite gelesen.', r: 'Ich habe auf Ihrer Webseite gelesen.', e: '「웹사이트에서 읽었다」는 장소를 나타내니 auf + 3격이에요. Ihre → Ihrer예요.' },
+    { f: 'Ich würde gern helfen bei Ihnen.', r: 'Ich würde gern bei Ihnen helfen.', e: 'würde와 함께 쓰는 원형 helfen은 문장 맨 끝에 와요.' },
+    { f: 'In Korea ich habe einen Hund gehabt.', r: 'In Korea habe ich einen Hund gehabt.', e: 'In Korea가 첫 자리라 habe가 바로 와요.' },
+    { f: 'Über eine Antwort freue ich mich auf.', r: 'Über eine Antwort würde ich mich freuen.', e: 'sich freuen über는 이미 일어난 일, sich freuen auf는 앞으로의 일이에요. 전치사는 한 번만 써요.' }
+  ],
+  redemittel: [
+    { g: '연락한 이유', items: [['Auf Ihrer Webseite habe ich gelesen, dass Sie Helfer suchen.', '웹사이트에서 봉사자를 찾으신다는 글을 읽었습니다.'], ['Ich interessiere mich für eine ehrenamtliche Mitarbeit.', '봉사 활동에 관심이 있습니다.']] },
+    { g: '동기 말하기', items: [['Ich liebe Tiere.', '저는 동물을 아주 좋아합니다.'], ['Ich würde gern etwas Sinnvolles in meiner Freizeit machen.', '여가 시간에 보람 있는 일을 하고 싶습니다.'], ['Außerdem kann ich so mein Deutsch verbessern.', '또 그렇게 하면 독일어도 늘릴 수 있습니다.']] },
+    { g: '경험', items: [['Ich habe zwei Jahre lang einen Hund gehabt.', '2년 동안 개를 키웠습니다.'], ['Ich habe schon in einem Tierheim geholfen.', '동물 보호소에서 도운 적이 있습니다.']] },
+    { g: '가능한 시간', items: [['Ich hätte samstags Zeit.', '토요일마다 시간이 있습니다.'], ['Ich könnte zweimal im Monat kommen.', '한 달에 두 번 갈 수 있습니다.']] },
+    { g: '질문과 마무리', items: [['Ich hätte noch eine Frage: …', '질문이 하나 더 있습니다.'], ['Muss ich vorher an einer Schulung teilnehmen?', '미리 교육을 받아야 합니까?'], ['Über eine Antwort würde ich mich sehr freuen.', '답장을 주시면 정말 기쁘겠습니다.']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Ich habe ___ Ihrer Webseite gelesen, dass Sie Helfer suchen.', o: ['auf', 'in', 'an'], a: 0, e: '웹사이트에서는 auf + 3격을 써요.' },
+    { t: 'fix', q: 'Ich würde gern helfen bei Ihnen.', a: ['Ich würde gern bei Ihnen helfen.'], e: '원형 helfen이 맨 끝에 와요.' },
+    { t: 'fill', q: 'Ich ___ samstags Zeit. (haben, 접속법 II)', a: ['hätte'], e: 'haben의 접속법 II는 hätte예요.' },
+    { t: 'fill', q: 'Ich interessiere mich ___ eine ehrenamtliche Mitarbeit.', a: ['für'], e: 'sich interessieren für + 4격이에요.' },
+    { t: 'mc', q: '지원 메일의 마지막 문장으로 알맞은 것은?', o: ['Antworten Sie schnell!', 'Über eine Antwort würde ich mich freuen.', 'Bis dann!'], a: 1, e: '정중하게 답장을 바라는 표현이에요.' },
+    { t: 'fill', q: 'Muss ich vorher ___ einer Schulung teilnehmen?', a: ['an'], e: 'teilnehmen an + 3격이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben auf der Webseite des Tierheims „Pfotenhilfe“ gelesen, dass man dort ehrenamtliche Helferinnen und Helfer sucht. Schreiben Sie eine E-Mail an Frau Schulz, die Leiterin.',
+    punkte: ['Warum möchten Sie helfen?', 'Welche Erfahrungen haben Sie?', 'Wann haben Sie Zeit?', 'Stellen Sie eine Frage.'],
+    close: 'Schreiben Sie etwa 80–110 Wörter. Vergessen Sie die Anrede und den Gruß nicht.',
+    ko: {
+      lead: '동물 보호소 「포텐힐페」 웹사이트에서 봉사자를 찾는다는 글을 읽었어요. 보호소장 슐츠 씨에게 메일을 쓰세요.',
+      punkte: ['왜 돕고 싶나요?', '어떤 경험이 있나요?', '언제 시간이 있나요?', '질문을 하나 하세요.'],
+      close: '80–110단어 정도로 쓰세요. 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Sehr geehrte Frau Schulz,로 시작했어요.', '어디서 광고를 봤는지 밝혔어요.', '돕고 싶은 이유를 썼어요.', '관련 경험을 현재완료로 썼어요.', '가능한 요일이나 횟수를 썼어요.', '질문을 하나 했어요.', 'Über eine Antwort würde ich mich freuen.처럼 정중하게 끝냈어요.'],
+  muster: {
+    de: [
+      'Sehr geehrte Frau Schulz,',
+      'auf Ihrer Webseite habe ich gelesen, dass Sie ehrenamtliche Helfer suchen. Ich interessiere mich sehr für diese Arbeit, denn ich liebe Tiere und würde gern etwas Sinnvolles in meiner Freizeit machen. Außerdem kann ich so mein Deutsch verbessern.',
+      'In Korea habe ich viele Jahre einen Hund gehabt und weiß deshalb, wie man mit Hunden umgeht. Ich hätte samstags und sonntags Zeit und könnte etwa zweimal im Monat kommen.',
+      'Ich hätte noch eine Frage: Muss ich vorher an einer Schulung teilnehmen? Über eine Antwort würde ich mich sehr freuen.',
+      'Mit freundlichen Grüßen\nSoyeon Han'
+    ],
+    ko: [
+      '슐츠 님께,',
+      '웹사이트에서 봉사자를 찾으신다는 글을 읽었습니다. 저는 동물을 아주 좋아하고 여가 시간에 보람 있는 일을 하고 싶어서 이 일에 관심이 많습니다. 또 그렇게 하면 독일어도 늘릴 수 있습니다.',
+      '한국에서 오랫동안 개를 키워서 개를 어떻게 돌봐야 하는지 알고 있습니다. 토요일과 일요일에 시간이 있고, 한 달에 두 번쯤 갈 수 있습니다.',
+      '질문이 하나 더 있습니다. 미리 교육을 받아야 합니까? 답장을 주시면 정말 기쁘겠습니다.',
+      '안녕히 계십시오.\n한소연 드림'
+    ],
+    notes: [
+      { de: 'auf Ihrer Webseite habe ich gelesen, dass …', ko: '어디서 무엇을 보고 연락하는지 첫 문장에서 밝혔어요.' },
+      { de: 'denn ich liebe Tiere und würde gern …', ko: 'denn 뒤에는 동사가 두 번째 자리에 와요(weil과 달라요). 동기를 두 가지로 말했어요.' },
+      { de: '… weiß deshalb, wie man mit Hunden umgeht.', ko: '경험이 이 일에 어떻게 도움이 되는지까지 이었어요. umgehen mit = 다루다, 돌보다예요.' },
+      { de: 'Ich hätte … und könnte …', ko: '접속법 II로 가능한 시간을 겸손하게 제안했어요.' }
+    ]
+  }
+},
+{
+  id: 'b1-14', level: 'B1', no: 14,
+  title: 'Ein Fest in meinem Heimatland', titleKo: '반 소식지에 고향 명절 소개하기',
+  type: 'Bericht', typeKo: '소개 글',
+  exam: '수업 소식지·발표 원고로 쓰는 소개 글 · telc·Goethe B1 쓰기와 같은 분량',
+  time: 25, words: [80, 110],
+  intro: '어학원 반 소식지(Kurszeitung)에 한국의 명절 추석을 소개하는 글을 써요. 언제, 어떻게 지내는지 수동태(wird gefeiert)와 man으로 설명하고, 내 추억 한 가지를 덧붙여 읽는 사람이 관심을 갖게 만드는 연습을 해요.',
+  goals: ['수동태 현재(wird … gefeiert)로 풍습을 설명해요', 'man으로 사람들이 하는 일을 일반적으로 말해요', '독일 사람이 모르는 말을 짧게 풀어 설명해요'],
+  aufbau: [
+    { de: 'Überschrift', ko: '제목', ex: 'Chuseok – das koreanische Erntedankfest' },
+    { de: 'Wann?', ko: '언제', ex: 'Chuseok wird im Herbst gefeiert, am 15. Tag des achten Mondmonats.' },
+    { de: 'Was macht man?', ko: '무엇을 하는지', ex: 'Viele Menschen fahren zu ihren Familien. Man besucht die Gräber der Vorfahren …' },
+    { de: 'Essen', ko: '음식', ex: 'Typisch sind Songpyeon, kleine Reiskuchen mit süßer Füllung.' },
+    { de: 'Persönliche Erinnerung', ko: '내 추억', ex: 'Als Kind habe ich mit meiner Oma …' },
+    { de: 'Schluss', ko: '마무리', ex: 'Gibt es in Ihrem Land auch ein Erntedankfest?' }
+  ],
+  tipps: [
+    '풍습을 설명할 때는 누가 하는지보다 무엇을 하는지가 중요해요. 이럴 때 수동태(werden + 과거분사)나 man을 써요.',
+    '독일 사람이 모르는 한국어 낱말은 쉼표 뒤에 짧게 풀어 줘요. Songpyeon, kleine Reiskuchen …',
+    '일반적인 설명은 현재형, 내 추억은 현재완료나 과거형으로 써요.',
+    '마지막에 독자에게 질문을 던지면 소식지 글다운 마무리가 돼요.'
+  ],
+  fehler: [
+    { f: 'Chuseok wird im Herbst feiern.', r: 'Chuseok wird im Herbst gefeiert.', e: '수동태는 werden + 과거분사예요. feiern → gefeiert예요.' },
+    { f: 'Man besuchen die Familie.', r: 'Man besucht die Familie.', e: 'man은 3인칭 단수처럼 써요. 동사는 -t로 끝나요.' },
+    { f: 'An Chuseok werden Songpyeon gemacht von die Familie.', r: 'An Chuseok macht die ganze Familie Songpyeon.', e: '누가 하는지 말하고 싶으면 능동태가 더 자연스러워요. von 뒤에는 3격이 와야 해요(von der Familie).' },
+    { f: 'Als Kind ich habe Songpyeon gemacht.', r: 'Als Kind habe ich Songpyeon gemacht.', e: 'Als Kind가 첫 자리라 habe가 바로 와요.' }
+  ],
+  redemittel: [
+    { g: '소개하기', items: [['Ich möchte Ihnen ein Fest aus Korea vorstellen.', '한국의 명절 하나를 소개하고 싶어요.'], ['Chuseok ist eines der wichtigsten Feste in Korea.', '추석은 한국에서 가장 중요한 명절 가운데 하나예요.']] },
+    { g: '언제', items: [['Es wird im Herbst gefeiert.', '가을에 지내요.'], ['Das Fest dauert drei Tage.', '명절은 사흘 동안 이어져요.'], ['Das Datum ändert sich jedes Jahr.', '날짜는 해마다 달라져요.']] },
+    { g: '풍습 설명하기', items: [['Man besucht die Familie.', '가족을 찾아가요.'], ['Die Gräber der Vorfahren werden besucht.', '조상의 묘를 찾아가요.'], ['Es wird viel gegessen und gespielt.', '많이 먹고 놀아요.']] },
+    { g: '낯선 말 풀어 주기', items: [['Songpyeon, kleine Reiskuchen mit süßer Füllung', '송편, 달콤한 소를 넣은 작은 떡'], ['das ist so ähnlich wie …', '…와 비슷한 거예요']] },
+    { g: '추억과 마무리', items: [['Als Kind habe ich immer …', '어렸을 때 저는 늘 …했어요.'], ['Daran erinnere ich mich gern.', '그때를 즐겁게 떠올려요.'], ['Gibt es in Ihrem Land ein ähnliches Fest?', '여러분 나라에도 비슷한 명절이 있나요?']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Chuseok ___ im Herbst gefeiert.', o: ['ist', 'wird', 'hat'], a: 1, e: '수동태 현재는 werden + 과거분사예요. 주어 Chuseok에 맞춰 wird예요.' },
+    { t: 'fill', q: 'Die Gräber der Vorfahren werden ___. (besuchen)', a: ['besucht'], e: 'besuchen의 과거분사는 ge- 없이 besucht예요.' },
+    { t: 'fix', q: 'Man besuchen die Familie.', a: ['Man besucht die Familie.'], e: 'man은 3인칭 단수 동사와 써요.' },
+    { t: 'mc', q: '「송편」을 독일 사람에게 풀어 준 것으로 알맞은 것은?', o: ['Songpyeon, kleine Reiskuchen mit süßer Füllung', 'Songpyeon ist Songpyeon.', 'Songpyeon, sehr koreanisch'], a: 0, e: '모르는 낱말은 무엇인지 구체적으로 풀어 줘요.' },
+    { t: 'fill', q: 'Es ___ viel gegessen und gespielt. (werden)', a: ['wird'], e: '주어 없는 수동태도 es + wird로 써요.' },
+    { t: 'fix', q: 'Als Kind ich habe mit meiner Oma Songpyeon gemacht.', a: ['Als Kind habe ich mit meiner Oma Songpyeon gemacht.'], e: '동사 habe가 두 번째 자리예요.' }
+  ],
+  aufgabe: {
+    lead: 'Ihre Kursleiterin möchte eine Kurszeitung machen. Das Thema der ersten Ausgabe ist „Feste in unseren Heimatländern“. Schreiben Sie einen Beitrag.',
+    punkte: ['Wann wird das Fest gefeiert?', 'Was machen die Menschen an diesem Fest? Was isst man?', 'Erzählen Sie von einer persönlichen Erinnerung.'],
+    close: 'Schreiben Sie etwa 80–110 Wörter. Schreiben Sie auch eine Überschrift.',
+    ko: {
+      lead: '선생님이 반 소식지를 만들려고 해요. 첫 호의 주제는 「우리 고향의 명절」이에요. 글을 쓰세요.',
+      punkte: ['명절은 언제 지내나요?', '사람들은 그날 무엇을 하나요? 무엇을 먹나요?', '내 추억 한 가지를 이야기하세요.'],
+      close: '80–110단어 정도로 쓰세요. 제목도 쓰세요.'
+    }
+  },
+  check: ['제목을 썼어요.', '명절이 언제인지 썼어요.', '수동태(wird … gefeiert)를 한 번 이상 썼어요.', 'man으로 사람들이 하는 일을 썼어요.', '한국어 낱말을 독일어로 풀어 줬어요.', '내 추억을 현재완료나 과거형으로 썼어요.', '독자에게 질문하며 끝냈어요.'],
+  muster: {
+    de: [
+      'Chuseok – das koreanische Erntedankfest',
+      'Chuseok ist eines der wichtigsten Feste in Korea. Es wird im Herbst gefeiert und dauert drei Tage. Viele Menschen fahren dann zu ihren Familien, deshalb sind die Straßen sehr voll. Man besucht die Gräber der Vorfahren und dankt für die Ernte. Typisch sind Songpyeon, kleine Reiskuchen mit süßer Füllung.',
+      'Als Kind habe ich jedes Jahr mit meiner Oma Songpyeon gemacht. Meine waren immer zu groß, und alle haben gelacht. Daran erinnere ich mich sehr gern.',
+      'Gibt es in Ihrem Land auch ein Erntedankfest?'
+    ],
+    ko: [
+      '추석 – 한국의 추수 감사 명절',
+      '추석은 한국에서 가장 중요한 명절 가운데 하나예요. 가을에 지내고 사흘 동안 이어져요. 그때 많은 사람이 가족에게 가기 때문에 길이 몹시 막혀요. 사람들은 조상의 묘를 찾아가고 수확에 감사해요. 대표 음식은 송편, 곧 달콤한 소를 넣은 작은 떡이에요.',
+      '어렸을 때 저는 해마다 할머니와 송편을 빚었어요. 제 송편은 늘 너무 커서 모두가 웃었어요. 그때를 아주 즐겁게 떠올려요.',
+      '여러분 나라에도 추수 감사 명절이 있나요?'
+    ],
+    notes: [
+      { de: 'Es wird im Herbst gefeiert …', ko: '누가 지내는지보다 언제 지내는지가 중요해서 수동태를 썼어요.' },
+      { de: '…, deshalb sind die Straßen sehr voll.', ko: '독일 사람에게 낯선 귀성길 풍경을 deshalb로 덧붙였어요.' },
+      { de: 'Songpyeon, kleine Reiskuchen mit süßer Füllung', ko: '한국어 낱말 뒤에 쉼표를 찍고 풀이를 붙였어요(동격).' },
+      { de: 'Meine waren immer zu groß …', ko: 'Meine = meine Songpyeon. 같은 명사를 되풀이하지 않으려고 소유대명사만 썼어요.' }
+    ]
+  }
+},
+{
+  id: 'b1-15', level: 'B1', no: 15,
+  title: 'Urlaub beantragen', titleKo: '상사에게 휴가 신청하기',
+  type: 'Formelle Nachricht', typeKo: '격식 있는 짧은 메일',
+  exam: 'Goethe-Zertifikat B1 쓰기 Aufgabe 3과 같은 유형',
+  time: 15, words: [40, 60],
+  intro: '상사에게 휴가를 신청하는 짧은 격식 메일을 써요. 언제부터 언제까지 쉬고 싶은지, 왜 그런지, 그동안 일은 어떻게 할지를 40단어 안팎에 담는 연습을 해요.',
+  goals: ['vom … bis zum …로 날짜를 정확하게 써요', 'Ich möchte … beantragen, Wäre das möglich?로 정중하게 신청해요', '업무 대리를 제안해 신청에 책임감을 보여요'],
+  aufbau: [
+    { de: 'Anrede', ko: '부르는 말', ex: 'Sehr geehrter Herr Wagner,' },
+    { de: 'Antrag', ko: '신청', ex: 'ich möchte vom 3. bis zum 7. Juni Urlaub beantragen.' },
+    { de: 'Grund', ko: '이유', ex: 'Meine Schwester heiratet in Seoul.' },
+    { de: 'Vertretung', ko: '업무 대리', ex: 'Frau Becker hat schon zugesagt, mich zu vertreten.' },
+    { de: 'Frage', ko: '확인 부탁', ex: 'Wäre das möglich?' },
+    { de: 'Gruß', ko: '끝인사', ex: 'Mit freundlichen Grüßen / Minsu Choi' }
+  ],
+  tipps: [
+    '40–60단어 과제는 문장마다 할 일을 하나씩 맡겨요. 신청 → 이유 → 대리 → 질문 순서면 충분해요.',
+    '날짜는 vom 3. bis zum 7. Juni처럼 써요. vom = von dem, zum = zu dem이에요. 서수 뒤에는 점을 찍어요.',
+    '「휴가를 신청하다」는 Urlaub beantragen 또는 Urlaub nehmen이에요.',
+    '상사에게는 대리할 사람이나 일을 미리 끝내 두겠다는 말을 넣으면 신청이 쉽게 받아들여져요.'
+  ],
+  fehler: [
+    { f: 'Ich möchte von 3. bis 7. Juni Urlaub beantragen.', r: 'Ich möchte vom 3. bis zum 7. Juni Urlaub beantragen.', e: '날짜 앞에서는 vom … bis zum …을 써요.' },
+    { f: 'Ich möchte Urlaub beantragen vom 3. bis zum 7. Juni.', r: 'Ich möchte vom 3. bis zum 7. Juni Urlaub beantragen.', e: '원형 beantragen은 맨 끝에 와요.' },
+    { f: 'Frau Becker kann mich vertreten mich.', r: 'Frau Becker kann mich vertreten.', e: 'mich를 두 번 썼어요. 목적어는 한 번만 써요.' },
+    { f: 'Ist das möglich, dass ich Urlaub nehme?', r: 'Wäre es möglich, dass ich in dieser Zeit Urlaub nehme?', e: '상사에게는 접속법 II Wäre es möglich …?가 더 정중해요.' }
+  ],
+  redemittel: [
+    { g: '신청하기', items: [['Ich möchte vom 3. bis zum 7. Juni Urlaub beantragen.', '6월 3일부터 7일까지 휴가를 신청하고 싶습니다.'], ['Ich würde gern eine Woche Urlaub nehmen.', '한 주 휴가를 내고 싶습니다.']] },
+    { g: '이유 말하기', items: [['Meine Schwester heiratet in Seoul.', '언니가 서울에서 결혼합니다.'], ['Ich muss aus familiären Gründen nach Korea fliegen.', '집안 사정으로 한국에 가야 합니다.']] },
+    { g: '업무 대리', items: [['Frau Becker hat schon zugesagt, mich zu vertreten.', '베커 씨가 저를 대신해 주기로 이미 약속했습니다.'], ['Ich erledige alle wichtigen Aufgaben vorher.', '중요한 일은 미리 모두 끝내 두겠습니다.']] },
+    { g: '확인 부탁', items: [['Wäre das möglich?', '가능하겠습니까?'], ['Ich freue mich auf Ihre Rückmeldung.', '답을 기다리겠습니다.']] }
+  ],
+  uebung: [
+    { t: 'fill', q: 'Ich möchte vom 3. bis ___ 7. Juni Urlaub nehmen.', a: ['zum'], e: 'bis zu dem → bis zum이에요.' },
+    { t: 'fix', q: 'Ich möchte Urlaub beantragen vom 3. bis zum 7. Juni.', a: ['Ich möchte vom 3. bis zum 7. Juni Urlaub beantragen.'], e: '원형 beantragen이 맨 끝에 와요.' },
+    { t: 'mc', q: '상사에게 묻는 가장 정중한 문장은?', o: ['Geht das?', 'Wäre das möglich?', 'Das ist okay, oder?'], a: 1, e: '접속법 II wäre로 정중하게 물어요.' },
+    { t: 'fill', q: 'Frau Becker hat schon zugesagt, mich ___ vertreten.', a: ['zu'], e: 'zusagen 뒤의 부정사 문장에는 zu가 와요.' },
+    { t: 'mc', q: '「휴가를 신청하다」로 알맞은 것은?', o: ['Urlaub beantragen', 'Urlaub bestellen', 'Urlaub buchen beim Chef'], a: 0, e: 'beantragen = 신청하다예요. buchen은 여행을 예약할 때 써요.' },
+    { t: 'fill', q: 'Ich muss aus familiären ___ nach Korea fliegen.', a: ['Gründen'], e: 'aus … Gründen = …한 이유로. aus + 3격 복수라 Gründen이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie möchten im Juni eine Woche Urlaub nehmen. Schreiben Sie Ihrem Chef, Herrn Wagner.',
+    punkte: ['Nennen Sie die genauen Daten.', 'Begründen Sie Ihren Wunsch.', 'Schreiben Sie, wer Ihre Arbeit in dieser Zeit macht.'],
+    close: 'Schreiben Sie eine E-Mail (etwa 40–60 Wörter). Vergessen Sie nicht die Anrede und den Gruß am Schluss.',
+    ko: {
+      lead: '6월에 한 주 휴가를 내고 싶어요. 상사 바그너 씨에게 메일을 쓰세요.',
+      punkte: ['정확한 날짜를 쓰세요.', '휴가가 필요한 이유를 쓰세요.', '그동안 누가 내 일을 하는지 쓰세요.'],
+      close: '이메일을 쓰세요(40–60단어 정도). 부르는 말과 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['Sehr geehrter Herr Wagner,로 시작했어요.', 'vom … bis zum …로 날짜를 썼어요.', '휴가가 필요한 이유를 썼어요.', '업무 대리나 준비를 썼어요.', 'Wäre das möglich?처럼 정중하게 물었어요.', 'Mit freundlichen Grüßen과 내 이름으로 끝냈어요.'],
+  muster: {
+    de: [
+      'Sehr geehrter Herr Wagner,',
+      'ich möchte vom 3. bis zum 7. Juni Urlaub beantragen. Meine Schwester heiratet in Seoul, und ich möchte gern dabei sein. Frau Becker hat schon zugesagt, mich in dieser Zeit zu vertreten. Wäre das möglich?',
+      'Mit freundlichen Grüßen\nMinsu Choi'
+    ],
+    ko: [
+      '바그너 님께,',
+      '6월 3일부터 7일까지 휴가를 신청하고 싶습니다. 여동생이 서울에서 결혼하는데 꼭 함께하고 싶습니다. 베커 씨가 그동안 저를 대신해 주기로 이미 약속했습니다. 가능하겠습니까?',
+      '안녕히 계십시오.\n최민수 드림'
+    ],
+    notes: [
+      { de: 'vom 3. bis zum 7. Juni', ko: '날짜를 정확하게 써서 첫 번째 점에 답했어요. 서수 뒤에 점을 찍어요.' },
+      { de: '…, und ich möchte gern dabei sein.', ko: 'dabei sein = 그 자리에 함께하다. 이유를 따뜻하게 덧붙였어요.' },
+      { de: 'Frau Becker hat schon zugesagt, mich … zu vertreten.', ko: '대리할 사람을 미리 정해 두어서 상사가 결정하기 쉬워요.' },
+      { de: 'Wäre das möglich?', ko: '짧지만 정중한 질문으로 결정을 상사에게 맡겼어요.' }
     ]
   }
 },
@@ -3139,6 +4237,399 @@ window.SCHREIB_DATA = [
       { de: 'die Ihnen erteilte Einzugsermächtigung', ko: '분사 구문이에요. 「귀사에 드린 자동이체 동의」. 관계문 die ich Ihnen erteilt habe를 줄인 꼴이에요.' },
       { de: 'Bitte buchen Sie … keine Beiträge mehr von meinem Konto ab.', ko: 'abbuchen은 분리동사예요. kein … mehr는 「더는 ~않다」.' },
       { de: 'Bitte bestätigen Sie mir den Eingang dieses Schreibens … schriftlich.', ko: 'jemandem etwas bestätigen이에요. dieses Schreibens는 2격이에요.' }
+    ]
+  }
+},
+{
+  id: 'b2-11', level: 'B2', no: 11,
+  title: 'Forumsbeitrag: Ein soziales Pflichtjahr für alle?', titleKo: '포럼에 의견 글 쓰기: 의무 사회봉사',
+  type: 'Forumsbeitrag', typeKo: '의견 글',
+  exam: 'Goethe-Zertifikat B2 쓰기 Teil 1(포럼 글) 유형',
+  time: 30, words: [140, 180],
+  intro: '학교를 마친 젊은이 모두가 1년 동안 병원, 요양원, 환경 단체 등에서 의무로 일해야 하는지에 대한 포럼 글을 써요. 의견, 근거, 반대 의견에 대한 반박, 대안 제안까지 네 가지 요구 사항을 모두 다루면서 근거를 구체적인 예로 뒷받침하는 연습을 해요.',
+  goals: ['zwar … aber, einerseits … andererseits로 양쪽을 견줘요', '근거를 구체적인 예로 뒷받침해요(etwa, beispielsweise)', '반대 의견을 인정한 뒤 반박하고 대안을 제안해요'],
+  aufbau: [
+    { de: 'Einstieg und Position', ko: '도입과 입장', ex: 'Ob ein soziales Pflichtjahr sinnvoll ist, wird gerade heiß diskutiert. Ich sehe die Idee eher skeptisch.' },
+    { de: 'Argument 1 mit Beispiel', ko: '근거 1과 예', ex: 'Zwar können junge Menschen dabei wichtige Erfahrungen sammeln, aber …' },
+    { de: 'Argument 2', ko: '근거 2', ex: 'Hinzu kommt, dass …' },
+    { de: 'Gegenargument und Reaktion', ko: '반대 의견과 반박', ex: 'Befürworter weisen darauf hin, dass … Das stimmt, allerdings …' },
+    { de: 'Vorschlag', ko: '대안 제안', ex: 'Sinnvoller wäre es, freiwillige Dienste attraktiver zu machen, etwa durch …' },
+    { de: 'Fazit', ko: '결론', ex: 'Alles in allem …' }
+  ],
+  tipps: [
+    '과제의 요구 사항 네 개를 문단 네 개로 나눠 쓰면 빠뜨리지 않아요.',
+    '근거마다 예를 하나씩 붙여요. 「도움이 된다」보다 「요양원에서 일하면 노인 돌봄이 얼마나 힘든지 알게 된다」가 B2다운 근거예요.',
+    '반대 의견은 먼저 인정하고(Das stimmt zwar, …) 그다음 반박해요(…, allerdings …).',
+    'Pflicht(의무)와 freiwillig(자발적인)를 짝지어 쓰면 논점이 또렷해져요.'
+  ],
+  fehler: [
+    { f: 'Zwar junge Menschen sammeln Erfahrungen, aber …', r: 'Zwar sammeln junge Menschen Erfahrungen, aber …', e: 'zwar가 첫 자리에 오면 동사가 바로 뒤에 와요.' },
+    { f: 'Ich bin gegen dem Pflichtjahr.', r: 'Ich bin gegen das Pflichtjahr.', e: 'gegen은 4격 전치사예요.' },
+    { f: 'Befürworter weisen darauf hin, dass das Pflichtjahr stärkt den Zusammenhalt.', r: 'Befürworter weisen darauf hin, dass das Pflichtjahr den Zusammenhalt stärkt.', e: 'dass 문장에서 동사 stärkt는 맨 끝에 와요.' },
+    { f: 'Es wäre sinnvoller, wenn man freiwillige Dienste attraktiver machen.', r: 'Es wäre sinnvoller, freiwillige Dienste attraktiver zu machen.', e: 'wenn 문장에는 주어에 맞는 동사가 필요해요. 주어 없이 쓰려면 zu 부정사로 바꿔요.' }
+  ],
+  redemittel: [
+    { g: '도입과 입장', items: [['Ob …, wird zurzeit heiß diskutiert.', '…인지가 요즘 뜨겁게 논의되고 있어요.'], ['Ich sehe die Idee eher skeptisch.', '저는 이 생각을 다소 회의적으로 봐요.'], ['Ich halte ein Pflichtjahr für (nicht) sinnvoll.', '저는 의무 복무 1년이 의미 있다고(없다고) 봐요.']] },
+    { g: '근거와 예', items: [['Zwar …, aber …', '…하기는 하지만 …'], ['Hinzu kommt, dass …', '게다가 …'], ['Wer etwa in einem Pflegeheim arbeitet, erlebt …', '예를 들어 요양원에서 일하는 사람은 …을 겪어요.'], ['Das zeigt sich beispielsweise daran, dass …', '그것은 예를 들어 …에서 드러나요.']] },
+    { g: '반대 의견과 반박', items: [['Befürworter weisen darauf hin, dass …', '찬성하는 사람들은 …라는 점을 지적해요.'], ['Das stimmt zwar, allerdings …', '그 말이 맞기는 하지만 …'], ['Dabei wird jedoch übersehen, dass …', '하지만 그때 …라는 점이 간과돼요.']] },
+    { g: '제안', items: [['Sinnvoller wäre es, … zu …', '…하는 편이 더 의미 있을 거예요.'], ['etwa durch eine bessere Bezahlung', '예를 들어 더 나은 보수를 통해'], ['Man könnte zum Beispiel …', '예를 들어 …할 수 있을 거예요.']] },
+    { g: '결론', items: [['Alles in allem …', '모든 것을 종합하면 …'], ['Aus diesen Gründen spreche ich mich gegen … aus.', '이런 이유로 저는 …에 반대해요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Zwar junge Menschen sammeln wichtige Erfahrungen, aber sie verlieren ein Jahr.', a: ['Zwar sammeln junge Menschen wichtige Erfahrungen, aber sie verlieren ein Jahr.'], e: 'zwar 뒤에 동사 sammeln이 바로 와요.' },
+    { t: 'mc', q: 'Ich bin gegen ___ Pflichtjahr.', o: ['dem', 'das', 'des'], a: 1, e: 'gegen + 4격, 중성이라 das예요.' },
+    { t: 'fill', q: 'Befürworter weisen ___ hin, dass das Jahr den Zusammenhalt stärkt.', a: ['darauf'], e: 'auf etwas hinweisen → darauf hinweisen, dass …예요.' },
+    { t: 'mc', q: '반대 의견을 인정한 뒤 반박을 시작하는 말은?', o: ['Das stimmt zwar, allerdings …', 'Erstens …', 'Deshalb bin ich dafür.'], a: 0, e: '먼저 인정하고 allerdings로 반박을 이어요.' },
+    { t: 'fill', q: 'Dabei wird jedoch ___, dass viele junge Menschen schon jobben müssen. (übersehen)', a: ['übersehen'], e: '수동태 wird + 과거분사예요. übersehen의 과거분사는 원형과 같아요.' },
+    { t: 'fix', q: 'Es wäre sinnvoller, wenn man freiwillige Dienste attraktiver machen.', a: ['Es wäre sinnvoller, freiwillige Dienste attraktiver zu machen.', 'Es wäre sinnvoller, wenn man freiwillige Dienste attraktiver machen würde.', 'Es wäre sinnvoller, wenn man freiwillige Dienste attraktiver machte.'], e: '주어 없이 쓰려면 zu 부정사, wenn을 쓰려면 주어에 맞는 동사가 필요해요.' }
+  ],
+  aufgabe: {
+    lead: 'In einem Online-Forum wird diskutiert: „Sollen alle jungen Menschen nach der Schule ein soziales Pflichtjahr machen – zum Beispiel im Krankenhaus, im Altenheim oder im Umweltschutz?“ Schreiben Sie einen Beitrag.',
+    punkte: ['Äußern Sie Ihre Meinung zu einem sozialen Pflichtjahr.', 'Nennen Sie Gründe für Ihre Meinung.', 'Nennen Sie ein Argument der Gegenseite und reagieren Sie darauf.', 'Machen Sie einen anderen Vorschlag, wie man junge Menschen für soziales Engagement gewinnen kann.'],
+    close: 'Schreiben Sie etwa 150 Wörter.',
+    ko: {
+      lead: '온라인 포럼에서 「모든 젊은이가 학교를 마친 뒤 1년 동안 병원, 요양원, 환경 보호 단체 같은 곳에서 의무로 사회봉사를 해야 할까요?」를 두고 토론하고 있어요. 글을 쓰세요.',
+      punkte: ['의무 사회봉사에 대한 내 의견을 밝히세요.', '의견의 근거를 쓰세요.', '반대쪽 논거를 하나 들고 반박하세요.', '젊은이들이 사회 활동에 참여하게 할 다른 방법을 제안하세요.'],
+      close: '150단어 정도로 쓰세요.'
+    }
+  },
+  check: ['첫 문단에서 입장을 밝혔어요.', '근거를 두 가지 쓰고 예를 붙였어요.', '반대 의견을 인정한 뒤 반박했어요.', '다른 방법을 구체적으로 제안했어요.', 'zwar … aber, hinzu kommt처럼 연결어를 다양하게 썼어요.', '결론으로 글을 마쳤어요.', '140단어 이상 썼어요.'],
+  muster: {
+    de: [
+      'Ob ein soziales Pflichtjahr für alle sinnvoll ist, wird zurzeit heiß diskutiert. Ich sehe die Idee eher skeptisch.',
+      'Zwar können junge Menschen dabei wertvolle Erfahrungen sammeln. Wer etwa in einem Altenheim arbeitet, erlebt, wie anstrengend Pflege ist. Aber Hilfe, die erzwungen wird, ist oft keine gute Hilfe. Wer keine Lust hat, wird kaum freundlich mit Kranken oder alten Menschen umgehen. Hinzu kommt, dass viele junge Leute ein Jahr später studieren oder Geld verdienen könnten.',
+      'Befürworter weisen darauf hin, dass ein Pflichtjahr den Zusammenhalt in der Gesellschaft stärkt, weil Menschen aus ganz unterschiedlichen Familien zusammenarbeiten. Das stimmt zwar, allerdings lässt sich dieses Ziel auch ohne Zwang erreichen.',
+      'Sinnvoller wäre es, freiwillige Dienste attraktiver zu machen, etwa durch eine bessere Bezahlung oder Vorteile bei der Studienplatzvergabe. Auch Schulen könnten schon früher kurze soziale Praktika anbieten. Alles in allem halte ich Anreize für den besseren Weg als eine Pflicht.'
+    ],
+    ko: [
+      '모두를 위한 의무 사회봉사 1년이 의미 있는지가 요즘 뜨겁게 논의되고 있어요. 저는 이 생각을 다소 회의적으로 봐요.',
+      '물론 젊은이들은 그 과정에서 값진 경험을 할 수 있어요. 예를 들어 요양원에서 일하는 사람은 돌봄이 얼마나 힘든지 겪게 돼요. 하지만 억지로 하는 도움은 좋은 도움이 아닌 경우가 많아요. 하고 싶지 않은 사람이 환자나 어르신을 친절하게 대하기는 어려워요. 게다가 많은 젊은이가 1년 늦게 대학에 가거나 돈을 벌 수 있는 기회를 놓치게 돼요.',
+      '찬성하는 사람들은 서로 아주 다른 가정에서 자란 사람들이 함께 일하기 때문에 의무 복무가 사회의 결속을 강하게 한다고 지적해요. 그 말이 맞기는 하지만, 이 목표는 강제하지 않고도 이룰 수 있어요.',
+      '자발적인 봉사를 더 매력 있게 만드는 편이 더 의미 있을 거예요. 예를 들어 보수를 더 주거나 대학 입학 때 혜택을 주는 방법이 있어요. 학교도 더 일찍부터 짧은 사회봉사 실습을 마련할 수 있을 거예요. 모든 것을 종합하면 저는 의무보다 유인책이 더 나은 길이라고 봐요.'
+    ],
+    notes: [
+      { de: 'Ich sehe die Idee eher skeptisch.', ko: '입장을 짧고 분명하게 밝혔어요. eher가 단정을 조금 누그러뜨려요.' },
+      { de: 'Wer etwa in einem Altenheim arbeitet, erlebt, …', ko: '근거에 구체적인 예를 붙였어요. wer … 문장이 주어 역할을 해요.' },
+      { de: 'Hilfe, die erzwungen wird, …', ko: '관계문 안에 수동태를 넣어 「억지로 하는 도움」을 표현했어요.' },
+      { de: 'Das stimmt zwar, allerdings lässt sich …', ko: '상대 논거를 인정한 뒤 sich lassen + 원형으로 반박했어요.' },
+      { de: 'etwa durch eine bessere Bezahlung oder …', ko: 'etwa durch로 제안을 구체적으로 만들었어요.' }
+    ]
+  }
+},
+{
+  id: 'b2-12', level: 'B2', no: 12,
+  title: 'Übergabe vor dem Urlaub', titleKo: '휴가 전 동료에게 업무 인계 메일 쓰기',
+  type: 'Übergabenachricht', typeKo: '업무 인계 메일',
+  exam: 'Goethe-Zertifikat B2 쓰기 Teil 2(직장 메시지)와 비슷한 유형 · 직장에서 실제로 쓰는 메일',
+  time: 25, words: [100, 140],
+  intro: '휴가를 떠나기 전 내 일을 맡아 줄 동료에게 업무 인계 메일을 써요. 무엇이 끝났고 무엇이 남았는지, 급한 일은 무엇인지, 문제가 생기면 어떻게 하면 되는지를 한눈에 알아보게 정리하는 연습을 해요.',
+  goals: ['bereits / noch nicht로 끝난 일과 남은 일을 나눠요', 'bis spätestens, dringend로 우선순위를 분명히 해요', 'Falls …, 조건문으로 문제가 생길 때의 방법을 알려요'],
+  aufbau: [
+    { de: 'Betreff und Anrede', ko: '제목과 부르는 말', ex: 'Betreff: Übergabe Projekt „Messe Leipzig“ (14.–25. Juli) / Liebe Frau Yilmaz,' },
+    { de: 'Anlass und Dank', ko: '용건과 감사', ex: 'vielen Dank, dass Sie mich während meines Urlaubs vertreten.' },
+    { de: 'Erledigt', ko: '끝난 일', ex: 'Der Stand ist bereits gebucht, die Flyer sind gedruckt.' },
+    { de: 'Offen und dringend', ko: '남은 일과 급한 일', ex: 'Noch offen ist …, das muss bis spätestens 18. Juli …' },
+    { de: 'Bei Problemen', ko: '문제가 생기면', ex: 'Falls es Probleme mit der Spedition gibt, wenden Sie sich bitte an …' },
+    { de: 'Schluss', ko: '마무리', ex: 'Alle Unterlagen finden Sie im Ordner … Viele Grüße' }
+  ],
+  tipps: [
+    '인계 메일은 읽는 사람이 바로 일을 이어받을 수 있어야 해요. 「끝난 일 → 남은 일 → 문제 생길 때」 순서로 문단을 나눠요.',
+    '날짜와 이름, 파일 위치를 구체적으로 써요. 「나중에」보다 「7월 18일까지」가 훨씬 쓸모 있어요.',
+    '이미 끝난 일은 상태 수동(ist gebucht, sind gedruckt)으로 간단히 써요.',
+    '동료에게 쓰는 메일은 Liebe Frau …, / Viele Grüße 정도의 반격식이 잘 어울려요.'
+  ],
+  fehler: [
+    { f: 'Der Stand ist bereits buchen.', r: 'Der Stand ist bereits gebucht.', e: '「이미 예약된 상태」는 sein + 과거분사예요.' },
+    { f: 'Das muss bis spätestens 18. Juli erledigt.', r: 'Das muss bis spätestens 18. Juli erledigt werden.', e: '화법조동사가 있는 수동태는 과거분사 + werden이 끝에 와요.' },
+    { f: 'Falls gibt es Probleme, rufen Sie Herrn Lang an.', r: 'Falls es Probleme gibt, rufen Sie Herrn Lang an.', e: 'falls는 종속접속사예요. 동사 gibt가 맨 끝에 와요.' },
+    { f: 'Vielen Dank, dass Sie mich während meinem Urlaub vertreten.', r: 'Vielen Dank, dass Sie mich während meines Urlaubs vertreten.', e: '글말에서 während는 2격을 써요.' }
+  ],
+  redemittel: [
+    { g: '용건과 감사', items: [['Vielen Dank, dass Sie mich während meines Urlaubs vertreten.', '휴가 동안 저를 대신해 주셔서 감사합니다.'], ['Hier eine kurze Übersicht über den aktuellen Stand.', '현재 상황을 짧게 정리해 드립니다.']] },
+    { g: '끝난 일', items: [['Der Stand ist bereits gebucht.', '부스는 이미 예약되어 있습니다.'], ['Die Flyer sind gedruckt und liegen im Büro.', '전단지는 인쇄되어 사무실에 있습니다.'], ['Mit dem Hotel ist alles geklärt.', '호텔과는 모두 정리되었습니다.']] },
+    { g: '남은 일과 급한 일', items: [['Noch offen ist die Bestellung der Getränke.', '음료 주문이 아직 남아 있습니다.'], ['Das muss bis spätestens 18. Juli erledigt werden.', '늦어도 7월 18일까지는 끝내야 합니다.'], ['Besonders dringend ist …', '특히 급한 것은 …입니다.']] },
+    { g: '문제가 생기면', items: [['Falls es Probleme gibt, wenden Sie sich bitte an Herrn Lang.', '문제가 생기면 랑 씨에게 연락해 주십시오.'], ['In dringenden Fällen bin ich per SMS erreichbar.', '급한 경우에는 문자로 연락하실 수 있습니다.']] },
+    { g: '마무리', items: [['Alle Unterlagen finden Sie im Ordner „Messe 2026“.', '모든 자료는 「Messe 2026」 폴더에 있습니다.'], ['Ab dem 28. Juli bin ich wieder im Büro.', '7월 28일부터 다시 출근합니다.']] }
+  ],
+  uebung: [
+    { t: 'fill', q: 'Der Stand ist bereits ___. (buchen)', a: ['gebucht'], e: '상태 수동은 sein + 과거분사예요.' },
+    { t: 'fix', q: 'Das muss bis spätestens 18. Juli erledigt.', a: ['Das muss bis spätestens 18. Juli erledigt werden.'], e: '화법조동사 + 수동태는 「과거분사 + werden」이 끝에 와요.' },
+    { t: 'mc', q: '___ es Probleme gibt, wenden Sie sich bitte an Herrn Lang.', o: ['Falls', 'Deshalb', 'Trotzdem'], a: 0, e: 'falls = 「~한 경우에」, 동사 gibt가 끝에 와요.' },
+    { t: 'mc', q: 'während meines ___ (der Urlaub)', o: ['Urlaub', 'Urlaubs', 'Urlauben'], a: 1, e: 'während + 2격, 남성 명사에는 -s가 붙어요.' },
+    { t: 'fill', q: 'Wenden Sie sich bitte ___ Herrn Lang.', a: ['an'], e: 'sich wenden an + 4격 = ~에게 연락하다예요.' },
+    { t: 'mc', q: '「아직 남아 있는 일」을 소개하는 말은?', o: ['Noch offen ist …', 'Bereits erledigt ist …', 'Zum Glück fertig …'], a: 0, e: 'offen = 아직 끝나지 않은이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie organisieren in Ihrer Firma den Auftritt auf einer Messe in Leipzig. Vom 14. bis 25. Juli sind Sie im Urlaub. Ihre Kollegin, Frau Yilmaz, übernimmt das Projekt in dieser Zeit. Schreiben Sie ihr eine E-Mail.',
+    punkte: ['Danken Sie Frau Yilmaz.', 'Beschreiben Sie, was schon erledigt ist.', 'Erklären Sie, was noch zu tun ist und was besonders dringend ist.', 'Schreiben Sie, was sie bei Problemen tun soll.'],
+    close: 'Schreiben Sie etwa 100–140 Wörter.',
+    ko: {
+      lead: '회사에서 라이프치히 박람회 참가를 준비하고 있어요. 7월 14일부터 25일까지 휴가예요. 그동안 동료 일마즈 씨가 프로젝트를 맡아요. 일마즈 씨에게 메일을 쓰세요.',
+      punkte: ['일마즈 씨에게 고맙다고 하세요.', '이미 끝난 일을 설명하세요.', '남은 일과 특히 급한 일을 설명하세요.', '문제가 생기면 어떻게 하면 되는지 쓰세요.'],
+      close: '100–140단어 정도로 쓰세요.'
+    }
+  },
+  check: ['제목에 프로젝트와 기간을 썼어요.', '대신해 줘서 고맙다고 했어요.', '끝난 일을 상태 수동으로 정리했어요.', '남은 일과 기한을 구체적으로 썼어요.', '문제가 생길 때 연락할 사람을 썼어요.', '자료가 있는 곳과 복귀 날짜를 썼어요.', 'falls 문장에서 동사가 맨 끝에 있어요.'],
+  muster: {
+    de: [
+      'Betreff: Übergabe Projekt „Messe Leipzig“ (14.–25. Juli)',
+      'Liebe Frau Yilmaz,',
+      'vielen Dank, dass Sie mich während meines Urlaubs vertreten! Hier eine kurze Übersicht: Der Stand ist bereits gebucht, und die Flyer sind gedruckt. Mit dem Hotel ist ebenfalls alles geklärt.',
+      'Noch offen ist die Bestellung der Getränke für unseren Stand. Das muss bis spätestens 18. Juli erledigt werden, sonst bekommen wir keinen Rabatt mehr. Außerdem sollte die Präsentation noch einmal von Herrn Lang geprüft werden.',
+      'Falls es Probleme mit der Lieferung gibt, wenden Sie sich bitte direkt an Herrn Lang. In dringenden Fällen bin ich per SMS erreichbar. Alle Unterlagen finden Sie im Ordner „Messe 2026“.',
+      'Viele Grüße\nJiwon Park'
+    ],
+    ko: [
+      '제목: 「라이프치히 박람회」 프로젝트 인계 (7월 14–25일)',
+      '일마즈 님께,',
+      '휴가 동안 저를 대신해 주셔서 감사합니다! 짧게 정리해 드리겠습니다. 부스는 이미 예약되어 있고 전단지도 인쇄되었습니다. 호텔과도 모두 정리되었습니다.',
+      '우리 부스에 둘 음료 주문이 아직 남아 있습니다. 늦어도 7월 18일까지 끝내야 하고, 그렇지 않으면 할인을 받을 수 없습니다. 또 발표 자료를 랑 씨가 한 번 더 검토해야 합니다.',
+      '배송에 문제가 생기면 랑 씨에게 바로 연락해 주십시오. 급한 경우에는 문자로 저에게 연락하실 수 있습니다. 모든 자료는 「Messe 2026」 폴더에 있습니다.',
+      '안녕히 계십시오.\n박지원 드림'
+    ],
+    notes: [
+      { de: 'Hier eine kurze Übersicht:', ko: '동사 없이 쓰는 짧은 안내 문장이에요. 메일에서 정리를 시작할 때 자주 써요.' },
+      { de: 'Der Stand ist bereits gebucht, …', ko: '끝난 일은 상태 수동으로 간결하게 썼어요.' },
+      { de: '…, sonst bekommen wir keinen Rabatt mehr.', ko: 'sonst(그렇지 않으면)로 왜 급한지 이유를 붙였어요. sonst 뒤에는 동사가 바로 와요.' },
+      { de: 'sollte … von Herrn Lang geprüft werden', ko: '화법조동사 + 수동태예요. 누가 할지는 von + 3격으로 밝혔어요.' },
+      { de: 'Falls es Probleme … gibt, wenden Sie sich …', ko: 'falls 문장이 앞에 오면 주문장의 동사 wenden이 바로 이어져요.' }
+    ]
+  }
+},
+{
+  id: 'b2-13', level: 'B2', no: 13,
+  title: 'Eine Online-Bewertung schreiben', titleKo: '어학연수 기관 후기 쓰기',
+  type: 'Bewertung', typeKo: '이용 후기',
+  exam: '여행·교육 사이트에 올리는 후기(Rezension) · B2 수업에서 쓰는 평가 글',
+  time: 30, words: [130, 170],
+  intro: '독일에서 다녀온 4주 여름 어학 캠프에 대해 온라인 후기를 써요. 좋았던 점과 아쉬웠던 점을 균형 있게 평가하고, 근거를 구체적으로 들고, 앞으로 갈 사람에게 조언하는 연습을 해요. 칭찬과 비판을 부드럽게 섞는 표현을 익혀요.',
+  goals: ['überzeugen, enttäuschen, positiv auffallen으로 평가해요', '형용사 비교와 정도 부사(ausgesprochen, eher, leider etwas)로 평가를 조절해요', '앞으로 이용할 사람에게 구체적으로 조언해요'],
+  aufbau: [
+    { de: 'Überschrift mit Gesamturteil', ko: '한 줄 평가', ex: 'Toller Unterricht, aber Unterkunft mit Schwächen – 4 von 5 Sternen' },
+    { de: 'Rahmen', ko: '언제, 무엇을', ex: 'Im August habe ich vier Wochen lang einen Intensivkurs (B2) besucht.' },
+    { de: 'Positives', ko: '좋았던 점', ex: 'Besonders überzeugt hat mich der Unterricht: …' },
+    { de: 'Negatives', ko: '아쉬웠던 점', ex: 'Weniger begeistert war ich von der Unterkunft.' },
+    { de: 'Empfehlung', ko: '추천과 조언', ex: 'Wer vor allem sein Deutsch verbessern will, ist hier richtig. Mein Tipp: …' }
+  ],
+  tipps: [
+    '제목에 전체 평가를 한 줄로 담아요. 별점도 함께 쓰면 읽는 사람이 바로 이해해요.',
+    '좋은 점과 아쉬운 점을 모두 써야 믿을 만한 후기가 돼요. 아쉬운 점은 사실 + 부드러운 평가로 써요.',
+    '형용사를 정도 부사로 조절해요. ausgesprochen gut(아주), ziemlich laut(꽤), etwas teuer(조금)',
+    '마지막 조언은 Wer …, sollte …(…하려는 사람은 …하는 게 좋아요) 형태가 잘 어울려요.'
+  ],
+  fehler: [
+    { f: 'Ich war von dem Unterricht sehr überzeugend.', r: 'Der Unterricht hat mich sehr überzeugt.', e: 'überzeugend는 「설득력 있는」이에요. 「마음에 쏙 들었다」는 etwas überzeugt mich예요.' },
+    { f: 'Die Lehrer waren sehr engagiert und haben uns viel geholfen uns.', r: 'Die Lehrer waren sehr engagiert und haben uns viel geholfen.', e: 'uns를 두 번 썼어요. helfen은 3격 목적어를 한 번만 받아요.' },
+    { f: 'Wer will sein Deutsch verbessern, sollte diesen Kurs buchen.', r: 'Wer sein Deutsch verbessern will, sollte diesen Kurs buchen.', e: 'wer 문장은 종속절이라 동사 will이 맨 끝에 와요.' },
+    { f: 'Die Unterkunft hat mich enttäuschend.', r: 'Die Unterkunft hat mich enttäuscht.', e: '「실망시켰다」는 enttäuschen의 현재완료 hat … enttäuscht예요.' }
+  ],
+  redemittel: [
+    { g: '전체 평가', items: [['Insgesamt bin ich sehr zufrieden.', '전반적으로 아주 만족해요.'], ['4 von 5 Sternen', '별 다섯 개 중 네 개'], ['Ein Kurs mit kleinen Schwächen', '작은 아쉬움이 있는 과정']] },
+    { g: '좋았던 점', items: [['Besonders überzeugt hat mich …', '특히 …이 마음에 쏙 들었어요.'], ['Positiv aufgefallen ist mir …', '좋게 눈에 띈 것은 …이에요.'], ['Die Lehrkräfte waren ausgesprochen engagiert.', '선생님들이 아주 열성적이었어요.']] },
+    { g: '아쉬웠던 점', items: [['Weniger begeistert war ich von …', '…은 덜 마음에 들었어요.'], ['Leider etwas enttäuschend war …', '아쉽게도 조금 실망스러웠던 것은 …이에요.'], ['Das Preis-Leistungs-Verhältnis stimmt nicht ganz.', '가격에 비해 아쉬운 면이 있어요.']] },
+    { g: '추천과 조언', items: [['Wer …, ist hier genau richtig.', '…하려는 사람에게 딱 맞아요.'], ['Wer …, sollte …', '…하려는 사람은 …하는 게 좋아요.'], ['Mein Tipp: …', '제 조언은 …예요.']] }
+  ],
+  uebung: [
+    { t: 'mc', q: '「특히 수업이 마음에 쏙 들었어요」로 알맞은 것은?', o: ['Besonders überzeugt hat mich der Unterricht.', 'Besonders überzeugend war ich vom Unterricht.', 'Der Unterricht hat mich überzeugend.'], a: 0, e: 'etwas überzeugt mich = 무엇이 나를 납득시키다, 마음에 들다예요.' },
+    { t: 'fix', q: 'Wer will sein Deutsch verbessern, sollte diesen Kurs buchen.', a: ['Wer sein Deutsch verbessern will, sollte diesen Kurs buchen.'], e: 'wer 문장에서는 동사가 맨 끝이에요.' },
+    { t: 'fill', q: 'Weniger begeistert war ich ___ der Unterkunft.', a: ['von'], e: 'begeistert sein von + 3격이에요.' },
+    { t: 'fill', q: 'Positiv ___ ist mir die gute Organisation. (auffallen, 현재완료)', a: ['aufgefallen'], e: 'auffallen → aufgefallen, sein과 함께 현재완료를 만들어요.' },
+    { t: 'mc', q: '비판을 가장 부드럽게 표현한 것은?', o: ['Die Zimmer waren eine Katastrophe.', 'Die Zimmer waren leider etwas laut.', 'Die Zimmer waren total schlecht.'], a: 1, e: 'leider etwas로 사실을 전하면서 어조를 누그러뜨렸어요.' },
+    { t: 'fix', q: 'Die Unterkunft hat mich enttäuschend.', a: ['Die Unterkunft hat mich enttäuscht.'], e: '현재완료는 haben + 과거분사 enttäuscht예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben im Sommer einen vierwöchigen Sprachkurs mit Unterkunft an der Sprachschule „Deutsch am See“ in Konstanz besucht. Schreiben Sie eine Bewertung für ein Online-Portal.',
+    punkte: ['Was hat Ihnen besonders gut gefallen?', 'Was hat Ihnen weniger gefallen?', 'Wie bewerten Sie den Kurs insgesamt?', 'Geben Sie zukünftigen Teilnehmenden einen Tipp.'],
+    close: 'Schreiben Sie etwa 130–170 Wörter. Schreiben Sie auch eine Überschrift.',
+    ko: {
+      lead: '여름에 콘스탄츠의 어학원 「Deutsch am See」에서 숙소가 포함된 4주 어학 과정을 들었어요. 온라인 사이트에 후기를 쓰세요.',
+      punkte: ['무엇이 특히 좋았나요?', '무엇이 덜 마음에 들었나요?', '전체적으로 이 과정을 어떻게 평가하나요?', '앞으로 갈 사람에게 조언을 하나 하세요.'],
+      close: '130–170단어 정도로 쓰세요. 제목도 쓰세요.'
+    }
+  },
+  check: ['제목에 전체 평가(별점)를 썼어요.', '언제, 어떤 과정을 들었는지 썼어요.', '좋았던 점을 구체적인 예와 함께 썼어요.', '아쉬웠던 점을 부드럽게 썼어요.', '전체 평가를 다시 정리했어요.', 'Wer …, sollte …로 조언했어요.', 'wer 문장에서 동사가 맨 끝에 있어요.'],
+  muster: {
+    de: [
+      'Toller Unterricht, Unterkunft mit Schwächen – 4 von 5 Sternen',
+      'Im August habe ich an der Sprachschule „Deutsch am See“ vier Wochen lang einen Intensivkurs auf B2-Niveau besucht. Besonders überzeugt hat mich der Unterricht: Die Lehrkräfte waren ausgesprochen engagiert, die Gruppen mit acht Personen angenehm klein. Wir haben viel diskutiert, und meine Fehler wurden sofort korrigiert. Positiv aufgefallen ist mir auch das Freizeitprogramm mit Ausflügen auf die Insel Mainau.',
+      'Weniger begeistert war ich dagegen von der Unterkunft. Die Zimmer im Wohnheim waren zwar sauber, aber ziemlich hellhörig, und das WLAN hat oft nicht funktioniert. Für den Preis hätte ich mehr erwartet.',
+      'Insgesamt kann ich die Schule trotzdem empfehlen. Wer vor allem sein Deutsch verbessern will, ist hier genau richtig. Mein Tipp: Buchen Sie lieber ein Zimmer in einer Gastfamilie – dort spricht man auch abends Deutsch.'
+    ],
+    ko: [
+      '훌륭한 수업, 아쉬운 숙소 – 별 다섯 개 중 네 개',
+      '8월에 어학원 「Deutsch am See」에서 4주 동안 B2 집중 과정을 들었어요. 특히 수업이 마음에 쏙 들었어요. 선생님들은 아주 열성적이었고, 여덟 명인 반은 알맞게 작았어요. 토론을 많이 했고, 제 실수는 바로바로 고쳐 주셨어요. 마이나우섬 나들이가 들어 있는 여가 프로그램도 좋게 눈에 띄었어요.',
+      '반면 숙소는 덜 마음에 들었어요. 기숙사 방은 깨끗하기는 했지만 방음이 꽤 안 됐고, 와이파이도 자주 안 됐어요. 가격에 비하면 더 나을 거라고 기대했어요.',
+      '그래도 전체적으로 이 어학원을 추천할 수 있어요. 무엇보다 독일어를 늘리고 싶은 사람에게 딱 맞아요. 제 조언은 차라리 홈스테이 방을 예약하라는 거예요. 그러면 저녁에도 독일어로 이야기하게 돼요.'
+    ],
+    notes: [
+      { de: 'Toller Unterricht, Unterkunft mit Schwächen – 4 von 5 Sternen', ko: '좋은 점과 아쉬운 점, 별점을 제목 한 줄에 담았어요.' },
+      { de: 'Besonders überzeugt hat mich der Unterricht:', ko: '평가할 대상(der Unterricht)을 문장 끝에 두어 강조했어요. 콜론 뒤에 근거가 이어져요.' },
+      { de: 'die Gruppen mit acht Personen angenehm klein', ko: '앞 문장의 waren이 생략됐어요. 같은 동사를 되풀이하지 않는 B2다운 압축이에요.' },
+      { de: 'zwar sauber, aber ziemlich hellhörig', ko: '비판 앞에 좋은 점을 하나 두어 어조를 누그러뜨렸어요. hellhörig = 방음이 잘 안 되는이에요.' },
+      { de: 'Für den Preis hätte ich mehr erwartet.', ko: '접속법 II 과거로 「더 기대했는데 아니었다」는 아쉬움을 정중하게 표현했어요.' }
+    ]
+  }
+},
+{
+  id: 'b2-14', level: 'B2', no: 14,
+  title: 'Auf eine Kundenbeschwerde antworten', titleKo: '고객 항의에 답장 쓰기',
+  type: 'Antwort auf eine Beschwerde', typeKo: '항의 답장',
+  exam: 'telc Deutsch B2 쓰기의 격식 편지 유형 · 직장에서 고객에게 쓰는 답장',
+  time: 30, words: [140, 180],
+  intro: '자전거 대여점 직원이 되어 고객의 항의 메일에 답장을 써요. 항의를 쓰는 연습과 반대로, 사과하고, 무슨 일이 있었는지 설명하고, 보상을 제안하고, 다시 이용해 달라고 부탁하는 격식 있는 답장의 흐름을 익혀요.',
+  goals: ['Wir bedauern sehr, dass …, Wir bitten vielmals um Entschuldigung으로 사과해요', '원인을 설명하되 변명처럼 들리지 않게 써요', '보상과 재발 방지책을 구체적으로 제안해요'],
+  aufbau: [
+    { de: 'Betreff und Anrede', ko: '제목과 부르는 말', ex: 'Betreff: Ihre Beschwerde vom 12. Mai / Sehr geehrte Frau Neumann,' },
+    { de: 'Dank für die Rückmeldung', ko: '연락에 감사', ex: 'vielen Dank für Ihre E-Mail und Ihre offene Rückmeldung.' },
+    { de: 'Entschuldigung', ko: '사과', ex: 'Wir bedauern sehr, dass Ihr Ausflug nicht so verlaufen ist, wie Sie es sich gewünscht hatten.' },
+    { de: 'Erklärung', ko: '원인 설명', ex: 'Wie wir inzwischen festgestellt haben, …' },
+    { de: 'Angebot', ko: '보상 제안', ex: 'Als Entschädigung erstatten wir Ihnen …' },
+    { de: 'Maßnahmen und Schluss', ko: '재발 방지와 마무리', ex: 'Künftig werden alle Räder vor jeder Ausleihe geprüft. Wir würden uns freuen, Sie wieder begrüßen zu dürfen.' }
+  ],
+  tipps: [
+    '먼저 연락해 준 것에 감사하고, 그다음 사과해요. 고객의 화를 누그러뜨리는 순서예요.',
+    '원인 설명은 짧게, 우리 책임을 인정하는 말과 함께 써요. 「고객님이 잘못 쓰셨다」는 식은 피해요.',
+    '보상은 구체적으로 써요. 금액, 쿠폰, 기한을 분명히 하면 성의가 전해져요.',
+    '회사를 대표해서 쓰는 글이라 ich보다 wir를 주로 써요.'
+  ],
+  fehler: [
+    { f: 'Wir bedauern sehr, dass Ihr Fahrrad war kaputt.', r: 'Wir bedauern sehr, dass Ihr Fahrrad defekt war.', e: 'dass 문장에서 동사 war가 맨 끝에 와요. 격식 글에서는 kaputt보다 defekt가 어울려요.' },
+    { f: 'Wir entschuldigen uns für den Unannehmlichkeiten.', r: 'Wir entschuldigen uns für die Unannehmlichkeiten.', e: 'für는 4격 전치사예요. 복수 4격 관사는 die예요.' },
+    { f: 'Als Entschädigung erstatten wir Ihnen die Miete zurückzahlen.', r: 'Als Entschädigung erstatten wir Ihnen die Miete.', e: 'erstatten 자체가 「돌려주다」라서 zurückzahlen을 겹쳐 쓰지 않아요.' },
+    { f: 'Das war nicht unsere Schuld, weil der Mitarbeiter neu war.', r: 'Leider wurde das Rad vor der Ausleihe nicht gründlich genug geprüft. Dafür übernehmen wir die Verantwortung.', e: '변명처럼 들리는 말 대신 원인을 사실대로 쓰고 책임을 인정해요.' }
+  ],
+  redemittel: [
+    { g: '감사와 사과', items: [['Vielen Dank für Ihre offene Rückmeldung.', '솔직하게 알려 주셔서 감사합니다.'], ['Wir bedauern sehr, dass …', '…하게 되어 매우 유감입니다.'], ['Dafür bitten wir vielmals um Entschuldigung.', '이에 대해 깊이 사과드립니다.']] },
+    { g: '원인 설명', items: [['Wie wir inzwischen festgestellt haben, …', '그사이 확인해 보니 …'], ['Leider wurde das Rad nicht gründlich genug geprüft.', '유감스럽게도 자전거 점검이 충분히 꼼꼼하지 않았습니다.'], ['Dafür übernehmen wir die volle Verantwortung.', '이에 대한 책임은 전적으로 저희에게 있습니다.']] },
+    { g: '보상 제안', items: [['Als Entschädigung erstatten wir Ihnen die Leihgebühr.', '보상으로 대여료를 돌려 드리겠습니다.'], ['Außerdem erhalten Sie einen Gutschein über 30 Euro.', '또한 30유로 상품권을 드립니다.'], ['Der Gutschein ist bis Ende des Jahres gültig.', '상품권은 올해 말까지 쓰실 수 있습니다.']] },
+    { g: '재발 방지와 마무리', items: [['Künftig werden alle Räder vor jeder Ausleihe geprüft.', '앞으로는 대여 전마다 모든 자전거를 점검하겠습니다.'], ['Wir würden uns freuen, Sie bald wieder bei uns begrüßen zu dürfen.', '곧 다시 찾아 주시면 기쁘겠습니다.'], ['Mit freundlichen Grüßen', '안녕히 계십시오 (격식 있는 끝인사)']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Wir bedauern sehr, dass Ihr Fahrrad war defekt.', a: ['Wir bedauern sehr, dass Ihr Fahrrad defekt war.'], e: 'dass 문장에서는 동사가 맨 끝이에요.' },
+    { t: 'mc', q: 'Wir entschuldigen uns für ___ Unannehmlichkeiten.', o: ['den', 'die', 'der'], a: 1, e: 'für + 4격, 복수라 die예요.' },
+    { t: 'fill', q: 'Dafür bitten wir vielmals ___ Entschuldigung.', a: ['um'], e: 'um Entschuldigung bitten이에요.' },
+    { t: 'fill', q: 'Künftig ___ alle Räder vor jeder Ausleihe geprüft. (werden)', a: ['werden'], e: '수동태 현재, 주어가 복수라 werden이에요.' },
+    { t: 'mc', q: '항의 답장에 가장 알맞은 문장은?', o: ['Das war nicht unsere Schuld.', 'Dafür übernehmen wir die volle Verantwortung.', 'Sie hätten das Rad besser prüfen müssen.'], a: 1, e: '책임을 인정하는 말이 고객의 신뢰를 되찾아요.' },
+    { t: 'fill', q: 'Wir würden uns freuen, Sie bald wieder bei uns begrüßen zu ___.', a: ['dürfen'], e: 'begrüßen zu dürfen = 「맞이할 수 있다면」. 정중한 마무리의 고정 표현이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie arbeiten beim Fahrradverleih „Radlust“. Eine Kundin, Frau Neumann, hat sich beschwert: Bei ihrer Tagestour ist nach zehn Kilometern die Kette ihres Leihrads gerissen. Sie musste zwei Stunden auf Hilfe warten und konnte die Tour nicht beenden. Antworten Sie Frau Neumann.',
+    punkte: ['Entschuldigen Sie sich.', 'Erklären Sie, wie es zu dem Problem kommen konnte.', 'Machen Sie ein Angebot als Entschädigung.', 'Beschreiben Sie, was Sie in Zukunft anders machen.'],
+    close: 'Schreiben Sie etwa 140–180 Wörter. Denken Sie an Betreff, Anrede und Gruß.',
+    ko: {
+      lead: '자전거 대여점 「라트루스트」에서 일하고 있어요. 고객 노이만 씨가 항의했어요. 하루 투어 중 10킬로미터를 달렸을 때 빌린 자전거의 체인이 끊어졌대요. 두 시간이나 도움을 기다려야 했고 투어를 끝내지 못했어요. 노이만 씨에게 답장을 쓰세요.',
+      punkte: ['사과하세요.', '어떻게 그런 문제가 생겼는지 설명하세요.', '보상을 제안하세요.', '앞으로 무엇을 다르게 할지 쓰세요.'],
+      close: '140–180단어 정도로 쓰세요. 제목, 부르는 말, 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['제목에 항의 날짜를 넣었어요.', '연락에 감사하고 사과했어요.', '원인을 사실대로 설명하고 책임을 인정했어요.', '보상을 금액이나 기한까지 구체적으로 썼어요.', '앞으로의 대책을 썼어요.', '회사를 대표해 wir로 썼어요.', '다시 이용해 달라는 말로 끝냈어요.'],
+  muster: {
+    de: [
+      'Betreff: Ihre Beschwerde vom 12. Mai',
+      'Sehr geehrte Frau Neumann,',
+      'vielen Dank für Ihre E-Mail und Ihre offene Rückmeldung. Wir bedauern sehr, dass Ihre Tagestour so unangenehm verlaufen ist und Sie zwei Stunden auf Hilfe warten mussten. Dafür bitten wir vielmals um Entschuldigung.',
+      'Wie wir inzwischen festgestellt haben, wurde Ihr Rad vor der Ausleihe nicht gründlich genug geprüft. Außerdem war unser Pannendienst an diesem Tag nur mit einer Person besetzt. Dafür übernehmen wir die volle Verantwortung.',
+      'Als Entschädigung erstatten wir Ihnen die gesamte Leihgebühr von 25 Euro. Zusätzlich erhalten Sie einen Gutschein über eine kostenlose Tagestour, der bis Ende des Jahres gültig ist.',
+      'Künftig wird jedes Rad vor der Ausleihe von zwei Mitarbeitenden kontrolliert, und am Wochenende ist der Pannendienst doppelt besetzt. Wir würden uns sehr freuen, Sie bald wieder bei uns begrüßen zu dürfen.',
+      'Mit freundlichen Grüßen\nJihoon Lim\nKundenservice Radlust'
+    ],
+    ko: [
+      '제목: 5월 12일에 보내 주신 항의 건',
+      '노이만 님께,',
+      '메일과 솔직한 의견에 감사드립니다. 하루 투어가 그렇게 불쾌하게 진행되고 두 시간이나 도움을 기다리셔야 했던 점, 매우 유감스럽게 생각합니다. 이에 대해 깊이 사과드립니다.',
+      '그사이 확인해 보니 고객님의 자전거는 대여 전에 충분히 꼼꼼하게 점검되지 않았습니다. 또한 그날 긴급 출동 서비스에 직원이 한 명뿐이었습니다. 이에 대한 책임은 전적으로 저희에게 있습니다.',
+      '보상으로 대여료 25유로 전액을 돌려 드리겠습니다. 덧붙여 올해 말까지 쓰실 수 있는 무료 하루 투어 상품권을 드립니다.',
+      '앞으로는 대여 전에 모든 자전거를 직원 두 명이 점검하고, 주말에는 긴급 출동 서비스 인원을 두 배로 늘리겠습니다. 곧 다시 찾아 주신다면 정말 기쁘겠습니다.',
+      '안녕히 계십시오.\n임지훈\n라트루스트 고객 서비스'
+    ],
+    notes: [
+      { de: 'vielen Dank für Ihre E-Mail und Ihre offene Rückmeldung.', ko: '항의를 「솔직한 의견」으로 받아들여 고객을 존중하는 태도를 보였어요.' },
+      { de: 'Wir bedauern sehr, dass … verlaufen ist und Sie … warten mussten.', ko: '고객이 겪은 일을 구체적으로 다시 말해서 사과가 진심으로 들려요.' },
+      { de: 'Wie wir inzwischen festgestellt haben, wurde …', ko: '조사한 결과임을 밝히고 수동태로 원인을 객관적으로 설명했어요.' },
+      { de: 'einen Gutschein …, der bis Ende des Jahres gültig ist', ko: '관계문으로 상품권의 기한을 덧붙였어요. der Gutschein → der예요.' },
+      { de: '… Sie bald wieder bei uns begrüßen zu dürfen.', ko: '고객 응대 글의 정해진 마무리예요. dürfen이 겸손함을 더해요.' }
+    ]
+  }
+},
+{
+  id: 'b2-15', level: 'B2', no: 15,
+  title: 'Ein Vorschlag an die Stadt', titleKo: '시청에 공동 텃밭 만들기 제안하기',
+  type: 'Antrag / Vorschlag', typeKo: '제안서',
+  exam: '관청·단체에 보내는 격식 제안 편지 · telc Deutsch B2 쓰기의 격식 편지와 같은 분량',
+  time: 35, words: [150, 190],
+  intro: '동네의 빈 땅에 주민이 함께 가꾸는 공동 텃밭(Gemeinschaftsgarten)을 만들자고 시청에 제안하는 편지를 써요. 현재 상황, 제안 내용, 기대 효과, 필요한 지원을 논리적으로 이어서 상대가 받아들이고 싶게 만드는 연습을 해요.',
+  goals: ['현재 문제를 짧게 설명하고 제안으로 이어요', 'Davon würden … profitieren, Dadurch könnte …로 기대 효과를 말해요', '필요한 지원을 구체적으로 요청하고 대화를 제안해요'],
+  aufbau: [
+    { de: 'Betreff und Anrede', ko: '제목과 부르는 말', ex: 'Betreff: Vorschlag für einen Gemeinschaftsgarten in der Ahornstraße / Sehr geehrte Damen und Herren,' },
+    { de: 'Wer schreibt?', ko: '쓰는 사람', ex: 'im Namen der Nachbarschaftsinitiative „Grünes Viertel“ wende ich mich mit einem Vorschlag an Sie.' },
+    { de: 'Ausgangslage', ko: '현재 상황', ex: 'Die Fläche hinter dem Spielplatz liegt seit Jahren brach.' },
+    { de: 'Vorschlag', ko: '제안 내용', ex: 'Wir schlagen vor, dort einen Gemeinschaftsgarten anzulegen.' },
+    { de: 'Vorteile', ko: '기대 효과', ex: 'Davon würden vor allem Familien und ältere Menschen profitieren.' },
+    { de: 'Bitte und Schluss', ko: '요청과 마무리', ex: 'Wir bitten Sie, uns die Fläche zur Verfügung zu stellen. Gern stellen wir Ihnen unser Konzept persönlich vor.' }
+  ],
+  tipps: [
+    '처음에 누가, 어떤 자격으로 쓰는지 밝혀요. 단체를 대표하면 im Namen + 2격을 써요.',
+    '제안은 「문제 → 해결책 → 효과 → 필요한 것」 순서로 쓰면 읽는 사람이 따라오기 쉬워요.',
+    '기대 효과는 접속법 II로 써요. 아직 일어나지 않은 일이에요. Dadurch könnte …, Davon würden … profitieren.',
+    '우리가 직접 할 일도 함께 써요. 시청이 모든 것을 해 줘야 하는 제안보다 받아들여지기 쉬워요.'
+  ],
+  fehler: [
+    { f: 'Im Namen der Nachbarschaftsinitiative ich wende mich an Sie.', r: 'Im Namen der Nachbarschaftsinitiative wende ich mich an Sie.', e: '첫 자리 다음에는 동사 wende가 와요.' },
+    { f: 'Wir schlagen vor, einen Gemeinschaftsgarten anlegen.', r: 'Wir schlagen vor, einen Gemeinschaftsgarten anzulegen.', e: 'vorschlagen 뒤의 부정사 문장에는 zu가 필요해요. 분리동사는 an-zu-legen처럼 zu가 가운데 들어가요.' },
+    { f: 'Davon würden vor allem Familien profitieren davon.', r: 'Davon würden vor allem Familien profitieren.', e: 'davon을 두 번 썼어요. profitieren von → davon profitieren이에요.' },
+    { f: 'Wir bitten Sie, uns die Fläche zur Verfügung stellen.', r: 'Wir bitten Sie, uns die Fläche zur Verfügung zu stellen.', e: 'Wir bitten Sie, … 뒤에는 zu + 원형이 와요.' }
+  ],
+  redemittel: [
+    { g: '쓰는 사람 밝히기', items: [['Im Namen der Initiative „Grünes Viertel“ wende ich mich an Sie.', '「초록 동네」 모임을 대표하여 연락드립니다.'], ['Wir sind eine Gruppe von etwa 30 Anwohnerinnen und Anwohnern.', '저희는 주민 30명가량으로 이루어진 모임입니다.']] },
+    { g: '현재 상황', items: [['Die Fläche liegt seit Jahren brach.', '이 땅은 몇 년째 비어 있습니다.'], ['Im Viertel gibt es kaum Grünflächen.', '동네에 녹지가 거의 없습니다.'], ['Viele Bewohner wünschen sich einen Treffpunkt.', '많은 주민이 모일 곳을 바라고 있습니다.']] },
+    { g: '제안하기', items: [['Wir schlagen vor, dort einen Gemeinschaftsgarten anzulegen.', '그곳에 공동 텃밭을 만들 것을 제안합니다.'], ['Unser Vorschlag sieht vor, dass …', '저희 제안은 …하는 것입니다.']] },
+    { g: '기대 효과', items: [['Davon würden vor allem Familien profitieren.', '특히 가족들이 이로부터 혜택을 볼 것입니다.'], ['Dadurch könnte die Nachbarschaft zusammenwachsen.', '그렇게 하면 이웃끼리 가까워질 수 있을 것입니다.'], ['Außerdem würde das Viertel grüner und schöner.', '또한 동네가 더 푸르고 아름다워질 것입니다.']] },
+    { g: '요청과 마무리', items: [['Wir bitten Sie, uns die Fläche zur Verfügung zu stellen.', '저희에게 이 땅을 쓸 수 있게 해 주시기를 부탁드립니다.'], ['Die Pflege übernehmen wir selbst.', '관리는 저희가 직접 맡겠습니다.'], ['Gern stellen wir Ihnen unser Konzept persönlich vor.', '기꺼이 저희 계획을 직접 설명드리겠습니다.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Wir schlagen vor, einen Gemeinschaftsgarten anlegen.', a: ['Wir schlagen vor, einen Gemeinschaftsgarten anzulegen.'], e: '분리동사의 zu 부정사는 anzulegen이에요.' },
+    { t: 'fill', q: 'Im Namen ___ Initiative wende ich mich an Sie. (die Initiative)', a: ['der'], e: 'im Namen + 2격, 여성 명사라 der예요.' },
+    { t: 'mc', q: '기대 효과를 말할 때 알맞은 것은?', o: ['Davon profitieren alle sicher.', 'Davon würden vor allem Familien profitieren.', 'Davon profitiert man gestern.'], a: 1, e: '아직 일어나지 않은 효과라 접속법 II würden을 써요.' },
+    { t: 'fill', q: 'Wir bitten Sie, uns die Fläche zur Verfügung ___ stellen.', a: ['zu'], e: 'zur Verfügung stellen의 zu 부정사예요.' },
+    { t: 'mc', q: '「몇 년째 비어 있다」로 알맞은 것은?', o: ['liegt seit Jahren brach', 'liegt vor Jahren brach', 'lag seit Jahren brach gewesen'], a: 0, e: 'seit + 현재형으로 지금까지 이어지는 상태를 말해요. brachliegen = 놀리다, 비어 있다예요.' },
+    { t: 'fill', q: '___ könnte die Nachbarschaft zusammenwachsen. (그렇게 함으로써)', a: ['Dadurch'], e: 'dadurch = 그것을 통해, 그렇게 함으로써예요.' }
+  ],
+  aufgabe: {
+    lead: 'In Ihrem Viertel gibt es hinter dem Spielplatz in der Ahornstraße eine Fläche, die seit Jahren ungenutzt ist. Ihre Nachbarschaftsinitiative möchte dort einen Gemeinschaftsgarten anlegen. Schreiben Sie im Namen der Initiative an das Umweltamt der Stadt.',
+    punkte: ['Stellen Sie sich und die Initiative kurz vor.', 'Beschreiben Sie die aktuelle Situation und Ihren Vorschlag.', 'Erläutern Sie, welche Vorteile der Garten hätte.', 'Formulieren Sie, welche Unterstützung Sie von der Stadt brauchen.'],
+    close: 'Schreiben Sie etwa 150–190 Wörter. Denken Sie an Betreff, Anrede und Gruß.',
+    ko: {
+      lead: '우리 동네 아호른 거리 놀이터 뒤에 몇 년째 쓰지 않는 땅이 있어요. 동네 주민 모임은 그곳에 공동 텃밭을 만들고 싶어 해요. 모임을 대표해서 시청 환경과에 편지를 쓰세요.',
+      punkte: ['나와 모임을 짧게 소개하세요.', '현재 상황과 제안을 설명하세요.', '텃밭이 생기면 어떤 좋은 점이 있을지 설명하세요.', '시청에 어떤 지원이 필요한지 쓰세요.'],
+      close: '150–190단어 정도로 쓰세요. 제목, 부르는 말, 끝인사를 잊지 마세요.'
+    }
+  },
+  check: ['제목에 제안 내용과 장소를 썼어요.', 'im Namen …으로 누구를 대표하는지 밝혔어요.', '현재 상황을 짧게 설명했어요.', 'Wir schlagen vor, … zu …로 제안했어요.', '기대 효과를 접속법 II로 썼어요.', '우리가 직접 할 일과 시청에 바라는 지원을 나눠 썼어요.', '직접 만나 설명하겠다는 말로 끝냈어요.'],
+  muster: {
+    de: [
+      'Betreff: Vorschlag für einen Gemeinschaftsgarten in der Ahornstraße',
+      'Sehr geehrte Damen und Herren,',
+      'im Namen der Nachbarschaftsinitiative „Grünes Viertel“ wende ich mich mit einem Vorschlag an Sie. Wir sind eine Gruppe von etwa 30 Anwohnerinnen und Anwohnern, die sich für ein lebenswerteres Viertel einsetzen.',
+      'Die Fläche hinter dem Spielplatz in der Ahornstraße liegt seit Jahren brach und wird inzwischen leider als Müllplatz genutzt. Wir schlagen vor, dort einen Gemeinschaftsgarten anzulegen, in dem Nachbarn gemeinsam Gemüse und Blumen anbauen.',
+      'Davon würden vor allem Familien ohne eigenen Garten und ältere Menschen profitieren. Dadurch könnte die Nachbarschaft zusammenwachsen, und Kinder würden lernen, woher unser Essen kommt. Außerdem würde das Viertel grüner und sauberer.',
+      'Die Pflege des Gartens übernehmen wir selbst. Von der Stadt bräuchten wir lediglich die Genehmigung zur Nutzung der Fläche sowie einen Wasseranschluss. Gern stellen wir Ihnen unser Konzept in einem persönlichen Gespräch vor.',
+      'Mit freundlichen Grüßen\nNari Song\nfür die Initiative „Grünes Viertel“'
+    ],
+    ko: [
+      '제목: 아호른 거리 공동 텃밭 조성 제안',
+      '담당자님께,',
+      '동네 주민 모임 「초록 동네」를 대표하여 제안을 드리고자 연락드립니다. 저희는 더 살기 좋은 동네를 만들려고 애쓰는 주민 30명가량의 모임입니다.',
+      '아호른 거리 놀이터 뒤의 땅은 몇 년째 비어 있고, 유감스럽게도 지금은 쓰레기장처럼 쓰이고 있습니다. 저희는 그곳에 이웃들이 함께 채소와 꽃을 기르는 공동 텃밭을 만들 것을 제안합니다.',
+      '특히 정원이 없는 가족과 어르신들이 이로부터 혜택을 볼 것입니다. 그렇게 하면 이웃끼리 가까워질 수 있고, 아이들은 우리 음식이 어디서 오는지 배울 것입니다. 또한 동네가 더 푸르고 깨끗해질 것입니다.',
+      '텃밭 관리는 저희가 직접 맡겠습니다. 시청에서는 땅 사용 허가와 수도 연결만 해 주시면 됩니다. 기꺼이 직접 만나 뵙고 저희 계획을 설명드리겠습니다.',
+      '안녕히 계십시오.\n송나리\n「초록 동네」 모임 대표'
+    ],
+    notes: [
+      { de: 'im Namen der Nachbarschaftsinitiative …', ko: 'im Namen + 2격으로 단체를 대표한다는 것을 밝혀 제안에 무게를 실었어요.' },
+      { de: '… liegt seit Jahren brach und wird inzwischen … genutzt.', ko: '현재 상황을 문제로 보여 줘서 제안이 왜 필요한지 자연스럽게 이었어요.' },
+      { de: 'einen Gemeinschaftsgarten anzulegen, in dem …', ko: '관계문 in dem으로 텃밭에서 무엇을 할지 바로 설명했어요.' },
+      { de: 'Davon würden … profitieren. Dadurch könnte …', ko: '아직 일어나지 않은 효과라 접속법 II로 썼어요.' },
+      { de: 'Von der Stadt bräuchten wir lediglich …', ko: 'bräuchten(접속법 II)과 lediglich(~만)로 요구가 크지 않다는 인상을 줬어요.' }
     ]
   }
 },
@@ -3979,6 +5470,400 @@ window.SCHREIB_DATA = [
       { de: 'Anfangs fiel es mir schwer, … Dank der Unterstützung … gewann ich jedoch rasch an Sicherheit.', ko: '어려움을 쓰고 곧바로 어떻게 풀렸는지를 붙였어요. dank + 2격.' },
       { de: '…, was sich als weitaus wirkungsvoller erwies als jeder Sprachkurs.', ko: 'was는 앞 문장 전체를 받는 관계대명사예요. 앞의 als는 sich erweisen als, 뒤의 als는 비교예요.' },
       { de: 'Künftigen Austauschstudierenden würde ich raten, … zu belegen und … zu suchen, statt … zu bleiben.', ko: 'raten + 3격 + zu 원형이에요. 조언 두 가지와 피할 일 한 가지를 한 문장에 담았어요.' }
+    ]
+  }
+},
+{
+  id: 'c1-11', level: 'C1', no: 11,
+  title: 'Kommentar: Fast Fashion', titleKo: '신문 칼럼(Kommentar) 쓰기: 패스트 패션',
+  type: 'Kommentar', typeKo: '칼럼',
+  exam: '신문·온라인 매체의 의견 칼럼(Kommentar) · C1 수업과 Goethe-Zertifikat C1 쓰기 Teil 1의 의견 글을 넓힌 유형',
+  time: 45, words: [230, 290],
+  intro: '대학 신문의 의견란에 패스트 패션에 대한 칼럼을 써요. 논증문(Erörterung)이 찬반을 고르게 다룬다면, 칼럼은 처음부터 분명한 입장을 세우고 인상적인 도입, 날카로운 근거, 기억에 남는 마지막 문장으로 독자를 설득해요. 수사 의문문과 대비 표현으로 글에 힘을 싣는 법을 익혀요.',
+  goals: ['장면이나 숫자로 시작하는 인상적인 도입을 써요', '수사 의문문, 대비(nicht … sondern), 강조 구문으로 주장에 힘을 실어요', '반론을 짧게 꺾고 독자에게 행동을 촉구하며 끝내요'],
+  aufbau: [
+    { de: 'Schlagzeile', ko: '제목', ex: 'Billig gekauft, teuer bezahlt' },
+    { de: 'Einstieg', ko: '도입: 장면이나 숫자', ex: 'Fünf Euro für ein T-Shirt – an der Kasse wirkt das wie ein Schnäppchen.' },
+    { de: 'These', ko: '주장', ex: 'Doch dieser Preis ist eine Täuschung: Bezahlt wird er woanders.' },
+    { de: 'Argumente', ko: '근거', ex: 'Bezahlt wird er von Näherinnen in Bangladesch … Bezahlt wird er von der Umwelt …' },
+    { de: 'Einwand und Entkräftung', ko: '반론과 반박', ex: 'Nun lässt sich einwenden, nicht jeder könne sich Bio-Mode leisten. Das ist richtig – und trotzdem …' },
+    { de: 'Pointe / Appell', ko: '마무리 일침', ex: 'Das nachhaltigste Kleidungsstück ist das, das schon im Schrank hängt.' }
+  ],
+  tipps: [
+    '칼럼은 처음부터 입장을 밝혀요. 「한편으로는 … 다른 한편으로는 …」을 길게 늘어놓지 않아요.',
+    '같은 말을 문장 첫머리에 되풀이하는 수법(Bezahlt wird er … Bezahlt wird er …)은 칼럼에서 효과적이에요. 단, 한 번만 쓰세요.',
+    '반론은 간접화법(접속법 I)으로 짧게 소개하고 바로 반박해요. … einwenden, nicht jeder könne …',
+    '마지막 문장은 짧고 기억에 남게 써요. 질문이나 뒤집기(Pointe)가 좋아요.'
+  ],
+  fehler: [
+    { f: 'Man kann einwenden, dass nicht jeder kann sich Bio-Mode leisten.', r: 'Man kann einwenden, dass sich nicht jeder Bio-Mode leisten kann.', e: 'dass 문장에서 동사 kann은 맨 끝에 오고, 재귀대명사 sich는 앞쪽으로 와요.' },
+    { f: 'Das ist nicht ein Problem der Armen, sondern der Gewohnheit.', r: 'Das ist kein Problem der Armut, sondern eines der Gewohnheit.', e: '부정관사가 붙은 명사는 kein으로 부정해요. sondern 뒤에서는 eines로 명사를 받아요.' },
+    { f: 'Je billiger die Kleidung ist, desto öfter man kauft sie.', r: 'Je billiger die Kleidung ist, desto öfter kauft man sie.', e: 'desto + 비교급 다음에 동사가 바로 와요.' },
+    { f: 'Wir alle sind verantwortlich dafür, was passiert in den Fabriken.', r: 'Wir alle sind mitverantwortlich für das, was in den Fabriken passiert.', e: 'was 문장에서는 동사가 끝에 와요. 「함께 책임이 있다」는 mitverantwortlich가 더 정확해요.' }
+  ],
+  redemittel: [
+    { g: '도입', items: [['Fünf Euro für ein T-Shirt – an der Kasse wirkt das wie ein Schnäppchen.', '티셔츠 한 장에 5유로, 계산대에서는 횡재처럼 보여요.'], ['Man stelle sich vor: …', '이런 장면을 떠올려 보세요. …'], ['Jedes Jahr landen … in Altkleidercontainern.', '해마다 …이 헌 옷 수거함에 버려져요.']] },
+    { g: '주장 세우기', items: [['Doch dieser Preis ist eine Täuschung.', '그러나 이 가격은 착각이에요.'], ['Es ist höchste Zeit, …', '이제 정말 …할 때예요.'], ['Das Problem ist nicht …, sondern …', '문제는 …이 아니라 …이에요.']] },
+    { g: '힘 싣기', items: [['Wer zahlt eigentlich den Preis?', '그렇다면 대가는 대체 누가 치를까요?'], ['Was als Freiheit verkauft wird, ist in Wahrheit …', '자유라고 팔리는 것은 사실 …이에요.'], ['Gerade das ist der Punkt.', '바로 그것이 핵심이에요.']] },
+    { g: '반론과 반박', items: [['Nun lässt sich einwenden, …', '물론 …라고 반박할 수 있어요.'], ['Das ist richtig – und trotzdem greift das Argument zu kurz.', '맞는 말이에요. 그래도 이 논거는 핵심을 비껴가요.'], ['Wer so argumentiert, übersieht, dass …', '그렇게 주장하는 사람은 …라는 점을 놓쳐요.']] },
+    { g: '마무리', items: [['Am Ende entscheidet nicht …, sondern …', '결국 결정하는 것은 …이 아니라 …이에요.'], ['Das nachhaltigste Kleidungsstück ist das, das schon im Schrank hängt.', '가장 지속 가능한 옷은 이미 옷장에 걸려 있는 옷이에요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Man kann einwenden, dass nicht jeder kann sich Bio-Mode leisten.', a: ['Man kann einwenden, dass sich nicht jeder Bio-Mode leisten kann.', 'Man kann einwenden, dass nicht jeder sich Bio-Mode leisten kann.'], e: 'dass 문장에서 화법조동사 kann은 맨 끝이에요.' },
+    { t: 'mc', q: '간접화법으로 반론을 소개한 문장은?', o: ['Kritiker sagen, nicht jeder könne sich teure Kleidung leisten.', 'Kritiker sagen, nicht jeder kann teure Kleidung.', 'Kritiker sagen: Nicht jeder konnte es sich leisten gehabt.'], a: 0, e: '접속법 I könne로 남의 주장임을 표시해요.' },
+    { t: 'fix', q: 'Je billiger die Kleidung ist, desto öfter man kauft sie.', a: ['Je billiger die Kleidung ist, desto öfter kauft man sie.'], e: 'desto + 비교급 다음에 동사 kauft가 와요.' },
+    { t: 'fill', q: 'Das ist richtig – und trotzdem ___ das Argument zu kurz.', a: ['greift'], e: 'zu kurz greifen = 핵심을 비껴가다, 불충분하다예요.' },
+    { t: 'mc', q: '칼럼의 마지막 문장으로 가장 알맞은 것은?', o: ['Es gibt viele Meinungen zu diesem Thema.', 'Das nachhaltigste Kleidungsstück ist das, das schon im Schrank hängt.', 'Vielen Dank fürs Lesen.'], a: 1, e: '짧고 기억에 남는 뒤집기(Pointe)로 끝냈어요.' },
+    { t: 'fill', q: 'Was als Freiheit ___ wird, ist in Wahrheit eine Abhängigkeit. (verkaufen)', a: ['verkauft'], e: 'was 문장 안의 수동태 wird + verkauft예요. 과거분사가 wird 앞에 와요.' }
+  ],
+  aufgabe: {
+    lead: 'Die Studierendenzeitung Ihrer Hochschule bittet um Kommentare zum Thema „Fast Fashion – Freiheit für alle oder Wegwerfkultur?“. Schreiben Sie einen Kommentar.',
+    punkte: ['Beginnen Sie mit einem Einstieg, der Interesse weckt.', 'Formulieren Sie eine klare These und begründen Sie sie.', 'Gehen Sie auf einen möglichen Einwand ein und entkräften Sie ihn.', 'Schließen Sie mit einer Pointe oder einem Appell.'],
+    close: 'Schreiben Sie etwa 230–290 Wörter. Geben Sie Ihrem Kommentar eine Überschrift.',
+    ko: {
+      lead: '대학 신문이 「패스트 패션 – 모두를 위한 자유인가, 쓰고 버리는 문화인가?」를 주제로 칼럼을 모집해요. 칼럼을 쓰세요.',
+      punkte: ['관심을 끄는 도입으로 시작하세요.', '분명한 주장을 세우고 근거를 대세요.', '나올 만한 반론을 하나 다루고 반박하세요.', '일침이나 촉구로 끝내세요.'],
+      close: '230–290단어 정도로 쓰세요. 칼럼에 제목을 다세요.'
+    }
+  },
+  check: ['짧고 인상적인 제목을 달았어요.', '장면이나 숫자로 도입을 시작했어요.', '첫 문단에서 분명한 입장을 밝혔어요.', '근거를 구체적인 사실로 뒷받침했어요.', '반론을 접속법 I로 소개하고 반박했어요.', '수사 의문문이나 대비 표현을 한 번 이상 썼어요.', '짧고 기억에 남는 문장으로 끝냈어요.', '230단어 이상 썼어요.'],
+  muster: {
+    de: [
+      'Billig gekauft, teuer bezahlt',
+      'Fünf Euro für ein T-Shirt – an der Kasse wirkt das wie ein Schnäppchen. Ein paar Wochen später ist das Shirt aus der Mode, nach drei Wäschen aus der Form, und es landet im Altkleidercontainer. Was bleibt, ist das gute Gefühl, wenig ausgegeben zu haben – und die Gewissheit, dass es im nächsten Monat wieder neue Kollektionen gibt. Doch dieser Preis ist eine Täuschung: Bezahlt wird er nur woanders.',
+      'Bezahlt wird er von Näherinnen in Bangladesch, die für einen Hungerlohn in Fabriken arbeiten, deren Sicherheitsstandards diesen Namen nicht verdienen. Bezahlt wird er von der Umwelt: Für ein einziges Baumwoll-T-Shirt werden mehrere Tausend Liter Wasser verbraucht, und die Modeindustrie verursacht Schätzungen zufolge mehr Treibhausgase als internationale Flüge und Schifffahrt zusammen. Und bezahlt wird er schließlich von uns selbst, denn wer ständig Neues kauft, lernt, Dinge nicht mehr wertzuschätzen.',
+      'Nun lässt sich einwenden, nicht jeder könne sich fair produzierte Mode leisten. Das ist richtig – und trotzdem greift das Argument zu kurz. Das Problem ist nicht, dass Menschen mit wenig Geld günstig einkaufen, sondern dass viele von uns mehr kaufen, als sie je tragen werden. Wer zehn billige Teile weniger kauft, kann sich ein gutes leisten. Secondhand-Läden, Tauschbörsen und Reparaturcafés zeigen, dass es auch günstig anders geht. Und von der Politik darf man erwarten, dass sie Konzerne endlich für die Bedingungen in ihren Lieferketten haftbar macht.',
+      'Am Ende entscheidet nicht das Preisschild, sondern unsere Gewohnheit. Das nachhaltigste Kleidungsstück ist das, das schon im Schrank hängt.'
+    ],
+    ko: [
+      '싸게 사고 비싸게 치르다',
+      '티셔츠 한 장에 5유로, 계산대에서는 횡재처럼 보여요. 몇 주 뒤면 그 티셔츠는 유행이 지나고, 세 번 빨면 모양이 망가지고, 결국 헌 옷 수거함으로 가요. 남는 것은 돈을 적게 썼다는 기분, 그리고 다음 달이면 또 새 컬렉션이 나온다는 확신뿐이에요. 그러나 이 가격은 착각이에요. 대가는 다른 곳에서 치러질 뿐이에요.',
+      '그 대가는 이름뿐인 안전 기준을 가진 공장에서 굶주림을 겨우 면할 임금을 받고 일하는 방글라데시의 재봉사들이 치러요. 그 대가는 환경이 치러요. 면 티셔츠 한 장에 물이 몇천 리터나 쓰이고, 패션 산업은 추정에 따르면 국제선 항공과 해운을 합친 것보다 더 많은 온실가스를 내뿜어요. 그리고 마지막으로 그 대가는 우리 자신이 치러요. 늘 새것을 사는 사람은 물건을 소중히 여기지 않게 되니까요.',
+      '물론 누구나 공정하게 만든 옷을 살 형편이 되는 것은 아니라고 반박할 수 있어요. 맞는 말이에요. 그래도 이 논거는 핵심을 비껴가요. 문제는 돈이 적은 사람이 싸게 사는 것이 아니라, 우리 가운데 많은 사람이 평생 입을 것보다 더 많이 산다는 거예요. 싼 옷을 열 벌 덜 사는 사람은 좋은 옷 한 벌을 살 수 있어요. 중고 가게, 옷 교환 장터, 수선 카페는 싸게도 다르게 살 수 있다는 것을 보여 줘요. 그리고 정치에는 기업이 공급망의 노동 조건에 마침내 책임을 지게 하라고 요구할 수 있어요.',
+      '결국 결정하는 것은 가격표가 아니라 우리의 습관이에요. 가장 지속 가능한 옷은 이미 옷장에 걸려 있는 옷이에요.'
+    ],
+    notes: [
+      { de: 'nach drei Wäschen aus der Form, und es landet …', ko: '앞 문장의 ist를 생략하고 짧은 구를 이어 붙여 속도감을 냈어요.' },
+      { de: 'Bezahlt wird er von … Bezahlt wird er von … Und bezahlt wird er schließlich von uns selbst', ko: '과거분사를 맨 앞에 둔 수동태를 세 번 되풀이해 근거를 강조했어요. 마지막에 「우리 자신」을 둬서 독자를 끌어들였어요.' },
+      { de: 'deren Sicherheitsstandards diesen Namen nicht verdienen', ko: '2격 관계대명사 deren이에요. 「이름값을 못 한다」는 비꼬는 표현으로 비판을 날카롭게 했어요.' },
+      { de: 'Nun lässt sich einwenden, nicht jeder könne …', ko: '반론을 접속법 I로 소개해서 내 주장이 아님을 분명히 했어요.' },
+      { de: 'Das Problem ist nicht, dass …, sondern dass …', ko: 'nicht … sondern으로 논점을 「가난」에서 「과소비」로 옮겼어요.' },
+      { de: 'Das nachhaltigste Kleidungsstück ist das, das schon im Schrank hängt.', ko: '짧은 뒤집기로 끝냈어요. 앞의 das는 지시대명사, 뒤의 das는 관계대명사예요.' }
+    ]
+  }
+},
+{
+  id: 'c1-12', level: 'C1', no: 12,
+  title: 'Eine Expertin als Gastrednerin einladen', titleKo: '전문가에게 강연 요청 메일 쓰기',
+  type: 'Formelle Anfrage', typeKo: '격식 요청 메일',
+  exam: 'Goethe-Zertifikat C1 쓰기 Teil 2(격식 메시지)와 같은 유형',
+  time: 25, words: [120, 160],
+  intro: '대학 학생회 행사에 외부 전문가를 강연자로 모시는 요청 메일을 써요. 처음 연락하는 상대에게 우리를 소개하고, 왜 하필 그 사람인지 설명하고, 행사 조건을 정확히 알리고, 부담 없이 거절할 수 있는 여지도 남기는 C1 수준의 정중한 요청을 익혀요.',
+  goals: ['처음 연락하는 이유와 상대를 고른 이유를 설득력 있게 써요', '일시·형식·사례비 같은 조건을 명사 중심 문체로 정확하게 전해요', 'Wir würden uns außerordentlich freuen, wenn …처럼 격 높은 정중 표현을 써요'],
+  aufbau: [
+    { de: 'Betreff und Anrede', ko: '제목과 부르는 말', ex: 'Betreff: Anfrage Gastvortrag „Klimaanpassung in Städten“ am 14. November / Sehr geehrte Frau Prof. Dr. Albers,' },
+    { de: 'Vorstellung', ko: '우리 소개', ex: 'ich wende mich im Namen der Fachschaft Geographie der Universität Mainz an Sie.' },
+    { de: 'Anliegen und Begründung', ko: '요청과 그 사람을 고른 이유', ex: 'Ihr Beitrag zur Hitzevorsorge in Großstädten hat in unserem Seminar große Resonanz gefunden.' },
+    { de: 'Rahmenbedingungen', ko: '행사 조건', ex: 'Vorgesehen ist ein Vortrag von etwa 45 Minuten mit anschließender Diskussion.' },
+    { de: 'Bitte und Ausblick', ko: '요청과 마무리', ex: 'Wir würden uns außerordentlich freuen, wenn Sie … Selbstverständlich haben wir Verständnis, falls …' }
+  ],
+  tipps: [
+    '처음 연락하는 상대에게는 첫 문단에서 누구이며 왜 연락하는지를 바로 밝혀요.',
+    '왜 하필 그 사람인지 구체적으로 쓰면(글, 강연, 연구) 상대가 요청을 진지하게 받아들여요.',
+    '날짜, 시간, 장소, 길이, 형식, 청중, 사례비를 빠짐없이 써요. 상대가 한 번에 판단할 수 있어야 해요.',
+    '거절할 여지를 남기는 문장(Selbstverständlich haben wir Verständnis, falls …)은 C1 격식 글의 품격을 보여 줘요.'
+  ],
+  fehler: [
+    { f: 'Sehr geehrte Frau Albers,', r: 'Sehr geehrte Frau Professorin Albers, / Sehr geehrte Frau Prof. Dr. Albers,', e: '교수에게는 직함을 함께 써요. 박사 학위도 부르는 말에 넣어요.' },
+    { f: 'Wir würden uns freuen, wenn Sie bei uns einen Vortrag halten würden könnten.', r: 'Wir würden uns sehr freuen, wenn Sie bei uns einen Vortrag halten könnten.', e: 'würden과 könnten을 겹쳐 쓰지 않아요. 화법조동사는 접속법 II 형태(könnten)만 써요.' },
+    { f: 'Ihr Artikel hat bei uns auf großes Interesse gestoßen.', r: 'Ihr Artikel ist bei uns auf großes Interesse gestoßen.', e: 'auf etwas stoßen은 이동을 뜻해 현재완료에 sein을 써요.' },
+    { f: 'Für Ihre Reisekosten wir übernehmen selbstverständlich.', r: 'Ihre Reisekosten übernehmen wir selbstverständlich.', e: 'übernehmen은 4격을 바로 받아요. 첫 자리 다음에 동사가 와요.' }
+  ],
+  redemittel: [
+    { g: '소개와 요청', items: [['Ich wende mich im Namen der Fachschaft … an Sie.', '… 학생회를 대표하여 연락드립니다.'], ['Wir möchten Sie herzlich einladen, einen Gastvortrag zu halten.', '초청 강연을 해 주시기를 정중히 요청드립니다.']] },
+    { g: '그 사람을 고른 이유', items: [['Ihr Beitrag zu … hat in unserem Seminar große Resonanz gefunden.', '… 에 관한 교수님의 글은 저희 세미나에서 큰 반향을 얻었습니다.'], ['Gerade Ihre Forschung zu … ist für unsere Veranstaltung von besonderem Interesse.', '특히 …에 관한 교수님의 연구가 저희 행사에 각별한 관심사입니다.']] },
+    { g: '행사 조건', items: [['Vorgesehen ist ein Vortrag von etwa 45 Minuten mit anschließender Diskussion.', '약 45분 강연과 이어지는 토론을 계획하고 있습니다.'], ['Die Veranstaltung findet am … um … im Hörsaal … statt.', '행사는 …일 …시 … 강의실에서 열립니다.'], ['Wir rechnen mit etwa 150 Teilnehmenden.', '참석자는 150명가량으로 예상합니다.'], ['Ihre Reisekosten übernehmen wir selbstverständlich; zudem können wir ein Honorar von … anbieten.', '여비는 물론 저희가 부담하며, 사례비로 …을 드릴 수 있습니다.']] },
+    { g: '정중한 마무리', items: [['Wir würden uns außerordentlich freuen, wenn Sie unsere Einladung annehmen könnten.', '초청을 받아 주신다면 더없이 기쁘겠습니다.'], ['Selbstverständlich haben wir Verständnis, falls Ihr Terminkalender dies nicht zulässt.', '일정상 어려우시더라도 물론 충분히 이해합니다.'], ['Für Rückfragen stehe ich Ihnen jederzeit gern zur Verfügung.', '궁금하신 점이 있으시면 언제든 말씀해 주십시오.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Wir würden uns freuen, wenn Sie einen Vortrag halten würden könnten.', a: ['Wir würden uns freuen, wenn Sie einen Vortrag halten könnten.', 'Wir würden uns freuen, wenn Sie einen Vortrag halten würden.'], e: 'würden과 könnten 가운데 하나만 써요.' },
+    { t: 'mc', q: 'Ihr Artikel ___ bei uns auf großes Interesse gestoßen.', o: ['hat', 'ist', 'wird'], a: 1, e: 'auf etwas stoßen은 sein과 현재완료를 만들어요.' },
+    { t: 'fill', q: 'Ihr Beitrag hat in unserem Seminar große ___ gefunden. (반향)', a: ['Resonanz'], e: 'Resonanz finden = 반향을 얻다예요. 격식 글에서 자주 써요.' },
+    { t: 'fill', q: '___ ist ein Vortrag von etwa 45 Minuten. (계획되어 있다)', a: ['Vorgesehen'], e: 'vorgesehen sein = 계획되어 있다. 과거분사를 앞에 두어 명사 중심 문체로 썼어요.' },
+    { t: 'mc', q: '거절할 여지를 남기는 문장은?', o: ['Bitte sagen Sie unbedingt zu.', 'Selbstverständlich haben wir Verständnis, falls Ihr Terminkalender dies nicht zulässt.', 'Wir erwarten Ihre Zusage bis Freitag.'], a: 1, e: '상대의 사정을 미리 헤아리는 정중한 표현이에요.' },
+    { t: 'fill', q: 'Für Rückfragen stehe ich Ihnen jederzeit gern zur ___.', a: ['Verfügung'], e: 'zur Verfügung stehen = 응할 준비가 되어 있다예요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie sind Mitglied der Fachschaft Geographie Ihrer Universität. Für die Vortragsreihe „Stadt im Klimawandel“ möchten Sie Frau Prof. Dr. Albers, eine bekannte Klimaforscherin, als Gastrednerin gewinnen. Schreiben Sie ihr eine E-Mail.',
+    punkte: ['Stellen Sie sich und die Veranstaltung vor.', 'Begründen Sie, warum Sie gerade Frau Prof. Albers einladen.', 'Informieren Sie über die Rahmenbedingungen.', 'Bitten Sie um eine Rückmeldung.'],
+    close: 'Schreiben Sie etwa 120–160 Wörter.',
+    ko: {
+      lead: '대학 지리학과 학생회 회원이에요. 「기후 변화 속의 도시」 강연 시리즈에 유명한 기후 연구자 알버스 교수를 강연자로 모시고 싶어요. 알버스 교수에게 메일을 쓰세요.',
+      punkte: ['나와 행사를 소개하세요.', '왜 하필 알버스 교수를 초청하는지 설명하세요.', '행사 조건을 알리세요.', '답을 부탁하세요.'],
+      close: '120–160단어 정도로 쓰세요.'
+    }
+  },
+  check: ['제목에 요청 내용과 날짜를 썼어요.', '직함을 넣어 부르는 말을 썼어요.', '누구를 대표하는지, 무슨 행사인지 밝혔어요.', '그 사람을 고른 이유를 구체적으로 썼어요.', '일시, 장소, 길이, 청중, 비용을 빠짐없이 썼어요.', '거절할 여지를 남기는 문장을 넣었어요.', 'würden과 könnten을 겹쳐 쓰지 않았어요.'],
+  muster: {
+    de: [
+      'Betreff: Anfrage Gastvortrag „Klimaanpassung in Städten“ am 14. November',
+      'Sehr geehrte Frau Prof. Dr. Albers,',
+      'ich wende mich im Namen der Fachschaft Geographie der Universität Mainz an Sie. Im Wintersemester veranstalten wir die Vortragsreihe „Stadt im Klimawandel“, zu der wir Sie herzlich als Gastrednerin einladen möchten. Ihr Beitrag zur Hitzevorsorge in Großstädten hat in unserem Seminar große Resonanz gefunden, und gerade Ihre Verbindung von Forschung und Praxis wäre für unsere Studierenden besonders wertvoll.',
+      'Vorgesehen ist ein Vortrag von etwa 45 Minuten mit anschließender Diskussion am 14. November um 18 Uhr im Hörsaal P1. Wir rechnen mit rund 150 Teilnehmenden. Ihre Reisekosten übernehmen wir selbstverständlich.',
+      'Wir würden uns außerordentlich freuen, wenn Sie unsere Einladung annehmen könnten. Selbstverständlich haben wir Verständnis, falls Ihr Terminkalender dies nicht zulässt.',
+      'Mit freundlichen Grüßen\nHyunwoo Jang\nFachschaft Geographie'
+    ],
+    ko: [
+      '제목: 11월 14일 초청 강연 「도시의 기후 적응」 요청',
+      '알버스 교수님께,',
+      '마인츠 대학교 지리학과 학생회를 대표하여 연락드립니다. 저희는 겨울 학기에 「기후 변화 속의 도시」 강연 시리즈를 열며, 교수님을 강연자로 정중히 모시고자 합니다. 대도시 폭염 대비에 관한 교수님의 글은 저희 세미나에서 큰 반향을 얻었고, 특히 연구와 실무를 잇는 교수님의 관점은 저희 학생들에게 각별히 값질 것입니다.',
+      '11월 14일 오후 6시 P1 강의실에서 약 45분 강연과 이어지는 토론을 계획하고 있습니다. 참석자는 150명가량으로 예상합니다. 여비는 물론 저희가 부담합니다.',
+      '초청을 받아 주신다면 더없이 기쁘겠습니다. 일정상 어려우시더라도 물론 충분히 이해합니다.',
+      '안녕히 계십시오.\n장현우\n지리학과 학생회'
+    ],
+    notes: [
+      { de: 'Sehr geehrte Frau Prof. Dr. Albers,', ko: '교수에게는 Prof.와 Dr.를 함께 써요. 글에서는 줄여 써도 돼요.' },
+      { de: '…, zu der wir Sie herzlich als Gastrednerin einladen möchten.', ko: '관계문 zu der로 행사 소개와 초청을 한 문장에 담았어요.' },
+      { de: 'gerade Ihre Verbindung von Forschung und Praxis wäre …', ko: 'gerade(바로, 특히)로 왜 이 사람이어야 하는지 강조했어요.' },
+      { de: 'Vorgesehen ist ein Vortrag von etwa 45 Minuten …', ko: '과거분사를 맨 앞에 두어 조건을 객관적이고 간결하게 전했어요.' },
+      { de: 'Selbstverständlich haben wir Verständnis, falls …', ko: '거절해도 괜찮다는 여지를 남겨 상대에게 부담을 덜어 줬어요.' }
+    ]
+  }
+},
+{
+  id: 'c1-13', level: 'C1', no: 13,
+  title: 'Ein Exposé für eine Hausarbeit', titleKo: '학기 과제 연구 계획서(Exposé) 쓰기',
+  type: 'Exposé', typeKo: '연구 계획서',
+  exam: '독일 대학에서 학기 과제·졸업 논문을 쓰기 전에 지도 교수에게 내는 연구 계획서(Exposé)',
+  time: 40, words: [200, 260],
+  intro: '학기 과제(Hausarbeit)를 쓰기 전에 지도 교수에게 내는 연구 계획서를 써요. 주제와 문제 제기, 연구 질문, 방법, 예상 구성을 짧고 정확하게 제시하는 학술 문체를 익혀요. ich를 줄이고 명사구와 수동, 비인칭 표현으로 객관적으로 쓰는 연습을 해요.',
+  goals: ['넓은 주제를 좁혀 하나의 연구 질문으로 만들어요', 'Im Mittelpunkt steht …, Ziel der Arbeit ist es, … zu …처럼 학술 문체로 써요', '방법과 구성을 동사 대신 명사구로 압축해 써요'],
+  aufbau: [
+    { de: 'Arbeitstitel', ko: '가제', ex: 'Mehrsprachigkeit im Kindergarten: Wie gehen Erzieherinnen mit Herkunftssprachen um?' },
+    { de: 'Thema und Problemstellung', ko: '주제와 문제 제기', ex: 'Mehr als ein Fünftel der Kinder in deutschen Kitas spricht zu Hause vorwiegend eine andere Sprache als Deutsch. …' },
+    { de: 'Forschungsfrage', ko: '연구 질문', ex: 'Die Arbeit geht der Frage nach, …' },
+    { de: 'Methode', ko: '방법', ex: 'Grundlage der Untersuchung bilden leitfadengestützte Interviews mit …' },
+    { de: 'Gliederung', ko: '예상 구성', ex: 'Nach einer Einführung in … folgt …' },
+    { de: 'Zeitplan / Literatur', ko: '일정과 참고 문헌', ex: 'Die Interviews sollen bis Ende Januar durchgeführt werden.' }
+  ],
+  tipps: [
+    '연구 질문은 하나의 물음표 문장으로 써요. 너무 넓은 질문(「다언어 교육은 좋을까?」)은 학기 과제로 답할 수 없어요.',
+    'Exposé에서는 ich를 거의 쓰지 않아요. 「die vorliegende Arbeit」, 「es soll untersucht werden」처럼 써요.',
+    '앞으로 할 일은 sollen + 수동 또는 미래형으로 써요. Es sollen fünf Erzieherinnen befragt werden.',
+    '문제 제기에는 숫자나 연구 결과를 하나 넣어 주제가 왜 중요한지 보여 줘요.'
+  ],
+  fehler: [
+    { f: 'In meiner Arbeit ich will untersuchen, wie …', r: 'Die vorliegende Arbeit untersucht, wie … / In der Arbeit soll untersucht werden, wie …', e: '학술 글에서는 ich will 대신 객관적인 표현을 써요. 어순도 첫 자리 다음에 동사예요.' },
+    { f: 'Die Arbeit geht nach der Frage, …', r: 'Die Arbeit geht der Frage nach, …', e: 'einer Frage nachgehen(분리동사, 3격)이에요. nach를 전치사로 쓰지 않아요.' },
+    { f: 'Es sollen fünf Erzieherinnen befragen werden.', r: 'Es sollen fünf Erzieherinnen befragt werden.', e: '수동태는 과거분사 + werden이에요.' },
+    { f: 'Im Mittelpunkt steht, wie Erzieherinnen damit umgehen und was sind ihre Erfahrungen.', r: 'Im Mittelpunkt steht die Frage, wie Erzieherinnen damit umgehen und welche Erfahrungen sie machen.', e: '간접의문문에서는 동사가 끝에 와요. die Frage를 넣으면 문장이 더 분명해요.' }
+  ],
+  redemittel: [
+    { g: '주제와 문제 제기', items: [['Mehr als ein Fünftel der Kinder … spricht zu Hause vorwiegend eine andere Sprache.', '… 아이들의 5분의 1 이상이 집에서 주로 다른 언어를 써요.'], ['Während …, ist bislang wenig darüber bekannt, wie …', '…한 반면, …에 대해서는 아직 알려진 것이 적어요.'], ['Hier setzt die vorliegende Arbeit an.', '이 과제는 바로 이 지점에서 출발해요.']] },
+    { g: '연구 질문과 목표', items: [['Die Arbeit geht der Frage nach, …', '이 과제는 …라는 물음을 탐구해요.'], ['Im Mittelpunkt steht die Frage, …', '중심에는 …라는 물음이 있어요.'], ['Ziel der Arbeit ist es, … zu …', '이 과제의 목표는 …하는 것이에요.']] },
+    { g: '방법', items: [['Grundlage der Untersuchung bilden Interviews mit …', '조사의 바탕은 …와의 인터뷰예요.'], ['Es sollen fünf Erzieherinnen befragt werden.', '보육 교사 다섯 명을 인터뷰할 예정이에요.'], ['Die Auswertung erfolgt mithilfe der qualitativen Inhaltsanalyse.', '분석은 질적 내용 분석으로 해요.']] },
+    { g: '구성', items: [['Nach einer Einführung in … folgt …', '…에 대한 도입에 이어 …이 와요.'], ['Den Abschluss bildet …', '마지막은 …이에요.'], ['Im Hauptteil werden … dargestellt.', '본론에서는 …을 제시해요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'Die Arbeit geht nach der Frage, wie Erzieherinnen mit Mehrsprachigkeit umgehen.', a: ['Die Arbeit geht der Frage nach, wie Erzieherinnen mit Mehrsprachigkeit umgehen.'], e: 'einer Frage nachgehen, 분리동사라 nach가 뒤로 가요.' },
+    { t: 'fill', q: 'Es sollen fünf Erzieherinnen ___ werden. (befragen)', a: ['befragt'], e: '수동태는 과거분사 befragt + werden이에요.' },
+    { t: 'mc', q: '학술 문체에 가장 알맞은 문장은?', o: ['Ich will mal schauen, wie das so läuft.', 'Ziel der Arbeit ist es, den Umgang mit Herkunftssprachen zu untersuchen.', 'Mich interessiert das Thema total.'], a: 1, e: 'Ziel der Arbeit ist es, … zu …는 Exposé의 기본 표현이에요.' },
+    { t: 'fill', q: '___ der Untersuchung bilden leitfadengestützte Interviews. (바탕)', a: ['Grundlage'], e: 'Grundlage bilden = 바탕을 이루다. 주어는 복수 Interviews라 bilden이에요.' },
+    { t: 'mc', q: '「본론에서는 결과를 제시해요」를 수동으로 쓴 것은?', o: ['Im Hauptteil werden die Ergebnisse dargestellt.', 'Im Hauptteil stelle ich die Ergebnisse dar.', 'Im Hauptteil die Ergebnisse darstellen.'], a: 0, e: '수동태로 ich를 피했어요. darstellen → dargestellt예요.' },
+    { t: 'fix', q: 'Im Mittelpunkt steht, was sind ihre Erfahrungen.', a: ['Im Mittelpunkt steht die Frage, welche Erfahrungen sie machen.', 'Im Mittelpunkt steht die Frage, was ihre Erfahrungen sind.', 'Im Mittelpunkt steht, was ihre Erfahrungen sind.'], e: '간접의문문에서는 동사가 맨 끝이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie studieren Erziehungswissenschaft und möchten im Seminar „Sprache und Bildung“ eine Hausarbeit zum Thema Mehrsprachigkeit in Kindertagesstätten schreiben. Ihre Dozentin bittet vorab um ein kurzes Exposé.',
+    punkte: ['Formulieren Sie einen Arbeitstitel.', 'Beschreiben Sie das Thema und die Problemstellung.', 'Formulieren Sie eine konkrete Forschungsfrage.', 'Stellen Sie die geplante Methode und die Gliederung vor.'],
+    close: 'Schreiben Sie etwa 200–260 Wörter.',
+    ko: {
+      lead: '교육학을 전공하고 있고, 세미나 「언어와 교육」에서 어린이집의 다언어 환경을 주제로 학기 과제를 쓰려고 해요. 담당 교수가 먼저 짧은 연구 계획서를 내라고 했어요.',
+      punkte: ['가제를 정하세요.', '주제와 문제 제기를 설명하세요.', '구체적인 연구 질문을 하나 쓰세요.', '계획한 방법과 구성을 소개하세요.'],
+      close: '200–260단어 정도로 쓰세요.'
+    }
+  },
+  check: ['질문 형식이나 콜론을 쓴 가제를 달았어요.', '숫자나 연구 결과로 주제의 중요성을 보였어요.', '연구 질문을 하나의 구체적인 질문으로 썼어요.', '방법(누구를, 어떻게)을 썼어요.', '구성을 순서대로 소개했어요.', 'ich 대신 수동, die vorliegende Arbeit 같은 객관적 표현을 썼어요.', '200단어 이상 썼어요.'],
+  muster: {
+    de: [
+      'Arbeitstitel: Mehrsprachigkeit im Kita-Alltag – Wie gehen Erzieherinnen mit den Herkunftssprachen der Kinder um?',
+      'Mehr als ein Fünftel der Kinder in deutschen Kindertagesstätten spricht zu Hause vorwiegend eine andere Sprache als Deutsch. Während die Sprachwissenschaft die Förderung der Herkunftssprache seit Langem als Vorteil für den Spracherwerb betrachtet, ist bislang wenig darüber bekannt, wie pädagogische Fachkräfte im Alltag tatsächlich damit umgehen. Gerade in der Ausbildung von Erzieherinnen spielt das Thema bislang nur eine untergeordnete Rolle. Hier setzt die vorliegende Arbeit an.',
+      'Die Arbeit geht der Frage nach, welche Haltungen Erzieherinnen gegenüber den Herkunftssprachen der Kinder haben und wie sich diese in ihrem pädagogischen Handeln zeigen. Ziel ist es, mögliche Widersprüche zwischen wissenschaftlichen Empfehlungen und der Praxis sichtbar zu machen.',
+      'Grundlage der Untersuchung bilden leitfadengestützte Interviews mit fünf Erzieherinnen aus zwei Mainzer Kitas. Die Auswertung erfolgt mithilfe der qualitativen Inhaltsanalyse nach Mayring.',
+      'Nach einer Einführung in den Forschungsstand zur frühkindlichen Mehrsprachigkeit wird das methodische Vorgehen erläutert. Im Hauptteil werden die Ergebnisse der Interviews dargestellt und mit der Forschungsliteratur verglichen. Den Abschluss bildet ein Fazit mit Empfehlungen für die Aus- und Weiterbildung pädagogischer Fachkräfte.',
+      'Zeitplan: Die Interviews sollen bis Ende Januar durchgeführt und transkribiert werden; die Abgabe der Arbeit ist für Ende März vorgesehen. Eine vorläufige Literaturliste ist beigefügt.'
+    ],
+    ko: [
+      '가제: 어린이집 일상 속의 다언어 – 보육 교사는 아이들의 출신 언어를 어떻게 다루는가?',
+      '독일 어린이집 아이들의 5분의 1 이상이 집에서 주로 독일어가 아닌 다른 언어를 써요. 언어학은 오래전부터 출신 언어를 키워 주는 것이 언어 습득에 이롭다고 보아 왔지만, 보육 교사들이 일상에서 실제로 이를 어떻게 다루는지에 대해서는 아직 알려진 것이 적어요. 특히 보육 교사 양성 과정에서 이 주제는 아직 부차적인 역할에 머물러 있어요. 이 과제는 바로 이 지점에서 출발해요.',
+      '이 과제는 보육 교사들이 아이들의 출신 언어에 대해 어떤 태도를 지니며, 그 태도가 교육 활동에서 어떻게 드러나는지를 탐구해요. 목표는 학계의 권고와 현장 사이에 있을 수 있는 모순을 드러내는 것이에요.',
+      '조사의 바탕은 마인츠의 어린이집 두 곳에서 일하는 보육 교사 다섯 명과의 반구조화 인터뷰예요. 분석은 마이링의 질적 내용 분석으로 해요.',
+      '먼저 유아기 다언어에 관한 연구 현황을 소개한 뒤 연구 방법을 설명해요. 본론에서는 인터뷰 결과를 제시하고 연구 문헌과 비교해요. 마지막은 보육 교사 양성과 연수를 위한 제언을 담은 결론이에요.',
+      '일정: 인터뷰는 1월 말까지 진행하고 녹취록을 만들 예정이에요. 과제 제출은 3월 말로 계획하고 있어요. 임시 참고 문헌 목록을 함께 붙였어요.'
+    ],
+    notes: [
+      { de: 'Arbeitstitel: … – Wie gehen Erzieherinnen … um?', ko: '주제어와 질문을 줄표로 이어 범위가 좁고 분명한 가제를 만들었어요.' },
+      { de: 'Während …, ist bislang wenig darüber bekannt, wie …', ko: 'während로 「이미 아는 것」과 「아직 모르는 것」을 대비해 연구의 빈틈을 보여 줬어요.' },
+      { de: 'Hier setzt die vorliegende Arbeit an.', ko: '문제 제기에서 연구 질문으로 넘어가는 학술 글의 전형적인 연결 문장이에요.' },
+      { de: 'Grundlage der Untersuchung bilden leitfadengestützte Interviews …', ko: '주어(Interviews)를 뒤로 보내고 Grundlage를 앞에 두어 명사 중심 문체를 만들었어요.' },
+      { de: 'wird … erläutert / werden … dargestellt / Den Abschluss bildet …', ko: '구성을 수동과 비인칭 표현으로 소개해서 ich를 한 번도 쓰지 않았어요.' }
+    ]
+  }
+},
+{
+  id: 'c1-14', level: 'C1', no: 14,
+  title: 'Protokoll einer Seminarsitzung', titleKo: '세미나 회의록(Protokoll) 쓰기',
+  type: 'Ergebnisprotokoll', typeKo: '결과 회의록',
+  exam: '독일 대학 세미나에서 돌아가며 맡는 회의록(Protokoll) · 직장 회의록에도 쓰는 형식',
+  time: 35, words: [180, 240],
+  intro: '세미나에서 오간 토론을 결과 회의록(Ergebnisprotokoll)으로 정리해요. 말한 순서대로 받아 적는 것이 아니라 핵심 논점과 결론을 주제별로 묶고, 남의 말을 간접화법(접속법 I)으로 옮기고, 현재형으로 객관적으로 쓰는 연습을 해요.',
+  goals: ['머리글(날짜, 참석자, 주제)과 안건별 구성을 갖춰요', '발언을 접속법 I로 옮겨요(Sie betonte, der Begriff sei …)', '결론과 다음 할 일을 명사구로 짧게 정리해요'],
+  aufbau: [
+    { de: 'Protokollkopf', ko: '머리글', ex: 'Seminar: Medien und Gesellschaft · Sitzung vom 21.11. · Leitung: Dr. Krüger · Protokoll: …' },
+    { de: 'TOP 1: Referat', ko: '안건 1: 발표', ex: 'Frau Weber stellte in ihrem Referat die These vor, …' },
+    { de: 'TOP 2: Diskussion', ko: '안건 2: 토론', ex: 'In der anschließenden Diskussion wurde vor allem die Frage erörtert, ob …' },
+    { de: 'Ergebnisse', ko: '결과', ex: 'Als Ergebnis lässt sich festhalten, dass …' },
+    { de: 'Aufgaben für die nächste Sitzung', ko: '다음 시간 과제', ex: 'Lektüre: … / Referat: …' }
+  ],
+  tipps: [
+    '결과 회의록은 누가 언제 무엇을 말했는지보다 무엇이 논의되고 결정됐는지를 써요. 비슷한 발언은 하나로 묶어요.',
+    '남의 발언을 옮길 때는 접속법 I을 써요. Er meinte, die Studie sei nicht repräsentativ.',
+    '접속법 I이 직설법과 같아지면 접속법 II로 바꿔요. sie haben → sie hätten',
+    '개인 의견이나 평가(「흥미로운 발표였다」)는 쓰지 않아요. 회의록은 객관적인 기록이에요.'
+  ],
+  fehler: [
+    { f: 'Herr Lee sagte, dass die Studie ist nicht repräsentativ.', r: 'Herr Lee wandte ein, die Studie sei nicht repräsentativ.', e: '회의록에서는 접속법 I로 옮겨요. dass를 쓰면 동사가 끝에 와야 해요(dass die Studie nicht repräsentativ sei).' },
+    { f: 'Mehrere Teilnehmende meinten, sie haben andere Erfahrungen.', r: 'Mehrere Teilnehmende meinten, sie hätten andere Erfahrungen gemacht.', e: '복수 접속법 I(haben)이 직설법과 같아서 접속법 II hätten으로 바꿔요.' },
+    { f: 'Das Referat war sehr spannend und gut gemacht.', r: 'Frau Weber stellte in ihrem Referat die These vor, dass …', e: '회의록에는 내 평가를 쓰지 않고 내용만 기록해요.' },
+    { f: 'Es wurde diskutiert, ob soziale Medien die Demokratie gefährden oder nicht gefährden.', r: 'Es wurde diskutiert, ob soziale Medien die Demokratie gefährden.', e: 'ob 자체에 「~인지 아닌지」의 뜻이 있어요. oder nicht를 덧붙이지 않아도 돼요.' }
+  ],
+  redemittel: [
+    { g: '발표 정리', items: [['Frau Weber stellte in ihrem Referat die These vor, …', '베버 씨는 발표에서 …라는 논제를 제시했어요.'], ['Sie stützte sich dabei auf eine Studie von …', '이때 …의 연구에 근거했어요.'], ['Sie betonte, der Begriff sei …', '그 개념이 …라고 강조했어요.']] },
+    { g: '토론 정리', items: [['In der anschließenden Diskussion wurde vor allem die Frage erörtert, ob …', '이어진 토론에서는 주로 …인지가 논의됐어요.'], ['Herr Lee wandte ein, …', '이 씨는 …라고 반론했어요.'], ['Mehrere Teilnehmende gaben zu bedenken, dass …', '여러 참석자가 …라는 점을 고려해야 한다고 말했어요.'], ['Dem wurde entgegengehalten, …', '이에 대해 …라는 반론이 나왔어요.']] },
+    { g: '결과', items: [['Als Ergebnis lässt sich festhalten, dass …', '결과로 …라고 정리할 수 있어요.'], ['Einigkeit bestand darüber, dass …', '…라는 점에는 의견이 일치했어요.'], ['Offen blieb die Frage, …', '…라는 물음은 열린 채로 남았어요.']] },
+    { g: '다음 시간', items: [['Für die nächste Sitzung ist … zu lesen.', '다음 시간까지 …을 읽어 와야 해요.'], ['Das nächste Referat hält …', '다음 발표는 …이 해요.']] }
+  ],
+  uebung: [
+    { t: 'mc', q: 'Herr Lee wandte ein, die Studie ___ nicht repräsentativ.', o: ['ist', 'sei', 'wäre gewesen'], a: 1, e: 'sein의 접속법 I은 sei예요.' },
+    { t: 'fix', q: 'Mehrere Teilnehmende meinten, sie haben andere Erfahrungen gemacht.', a: ['Mehrere Teilnehmende meinten, sie hätten andere Erfahrungen gemacht.'], e: '복수 haben은 직설법과 같아서 접속법 II hätten을 써요.' },
+    { t: 'fill', q: 'In der Diskussion wurde vor allem die Frage ___, ob … (erörtern)', a: ['erörtert'], e: '수동태 과거 wurde + 과거분사 erörtert예요.' },
+    { t: 'fill', q: '___ bestand darüber, dass weitere Studien nötig sind. (의견 일치)', a: ['Einigkeit'], e: 'Einigkeit besteht darüber, dass … = …에 의견이 일치하다예요.' },
+    { t: 'mc', q: '회의록에 들어가면 안 되는 문장은?', o: ['Offen blieb die Frage, wie man das messen kann.', 'Das Referat war wirklich langweilig.', 'Frau Weber stützte sich auf eine Studie von 2024.'], a: 1, e: '개인 평가는 회의록에 쓰지 않아요.' },
+    { t: 'fill', q: 'Dem wurde ___, die Studie sei schon zehn Jahre alt. (entgegenhalten)', a: ['entgegengehalten'], e: 'entgegenhalten → entgegengehalten. 반론을 소개하는 수동 표현이에요.' }
+  ],
+  aufgabe: {
+    lead: 'Sie haben in der letzten Sitzung des Seminars „Medien und Gesellschaft“ das Protokoll übernommen. Thema war das Referat von Laura Weber zur Frage „Machen soziale Medien politisch aktiver?“. Ihre Notizen:',
+    brief: '– Weber: Studie (2024, 2.000 Jugendliche): Wer politischen Accounts folgt, geht häufiger zu Demos\n– Lee: Studie nur online durchgeführt → nicht repräsentativ\n– mehrere: Likes ≠ echtes Engagement („Klick-Aktivismus“)\n– Weber: Online-Kontakt oft erster Schritt zum Engagement\n– Einigkeit: Wirkung hängt stark von der Plattform ab\n– offen: Wie misst man politisches Engagement?\n– nächste Sitzung (28.11.): Text Müller (2023) lesen, Referat: Jisoo Kim',
+    punkte: ['Schreiben Sie einen Protokollkopf.', 'Fassen Sie das Referat zusammen.', 'Geben Sie die wichtigsten Positionen der Diskussion in indirekter Rede wieder.', 'Halten Sie Ergebnisse, offene Fragen und Aufgaben fest.'],
+    close: 'Schreiben Sie ein Ergebnisprotokoll von etwa 180–240 Wörtern.',
+    ko: {
+      lead: '세미나 「미디어와 사회」 지난 시간에 회의록을 맡았어요. 주제는 「소셜 미디어는 사람들을 정치적으로 더 적극적으로 만드는가?」에 관한 라우라 베버의 발표였어요. 내 메모는 이래요.',
+      brief: '– 베버: 연구(2024년, 청소년 2,000명): 정치 계정을 팔로하는 사람이 시위에 더 자주 나감\n– 이: 온라인으로만 한 연구 → 대표성 없음\n– 여러 명: 좋아요 ≠ 진짜 참여(「클릭 행동주의」)\n– 베버: 온라인 접촉이 참여의 첫걸음인 경우가 많음\n– 의견 일치: 효과는 플랫폼에 따라 크게 다름\n– 열린 질문: 정치 참여를 어떻게 측정하나?\n– 다음 시간(11월 28일): 뮐러(2023) 글 읽기, 발표: 김지수',
+      punkte: ['회의록 머리글을 쓰세요.', '발표 내용을 요약하세요.', '토론의 주요 입장을 간접화법으로 옮기세요.', '결과, 열린 질문, 과제를 정리하세요.'],
+      close: '180–240단어 정도의 결과 회의록을 쓰세요.'
+    }
+  },
+  check: ['머리글에 세미나, 날짜, 진행자, 작성자를 썼어요.', '안건(TOP)별로 나눴어요.', '발표의 논제와 근거를 요약했어요.', '토론 발언을 접속법 I(또는 II)로 옮겼어요.', '의견이 일치한 점과 열린 질문을 썼어요.', '다음 시간 과제를 썼어요.', '내 평가를 쓰지 않았어요.'],
+  muster: {
+    de: [
+      'Ergebnisprotokoll\nSeminar: Medien und Gesellschaft · Sitzung vom 21.11.2026\nLeitung: Dr. Krüger · Protokoll: Minjae Oh',
+      'TOP 1: Referat „Machen soziale Medien politisch aktiver?“ (Laura Weber)\nFrau Weber stellte die These vor, soziale Medien könnten politisches Engagement fördern. Sie stützte sich dabei auf eine Studie aus dem Jahr 2024, in der 2.000 Jugendliche befragt wurden. Demnach nehmen Jugendliche, die politischen Accounts folgen, häufiger an Demonstrationen teil.',
+      'TOP 2: Diskussion\nIn der anschließenden Diskussion wurde vor allem die Aussagekraft der Studie erörtert. Herr Lee wandte ein, die Befragung sei ausschließlich online durchgeführt worden und daher nicht repräsentativ. Mehrere Teilnehmende gaben zu bedenken, ein Like sei noch kein echtes Engagement; man spreche in diesem Zusammenhang auch von „Klick-Aktivismus“. Frau Weber hielt dem entgegen, der Kontakt im Netz sei häufig der erste Schritt zu einem Engagement außerhalb des Internets. Dr. Krüger ergänzte, entscheidend sei weniger die Zahl der Likes als die Frage, ob aus ihnen langfristiges Handeln entstehe.',
+      'Ergebnisse\nEinigkeit bestand darüber, dass die Wirkung stark von der jeweiligen Plattform abhängt. Offen blieb die Frage, wie sich politisches Engagement überhaupt zuverlässig messen lässt.',
+      'Für die nächste Sitzung (28.11.)\nLektüre: Müller (2023) · Referat: Jisoo Kim'
+    ],
+    ko: [
+      '결과 회의록\n세미나: 미디어와 사회 · 2026년 11월 21일 수업\n진행: 크뤼거 박사 · 작성: 오민재',
+      '안건 1: 발표 「소셜 미디어는 사람들을 정치적으로 더 적극적으로 만드는가?」(라우라 베버)\n베버 씨는 소셜 미디어가 정치 참여를 북돋울 수 있다는 논제를 제시했어요. 이때 청소년 2,000명을 조사한 2024년 연구에 근거했어요. 그 연구에 따르면 정치 계정을 팔로하는 청소년이 시위에 더 자주 참여해요.',
+      '안건 2: 토론\n이어진 토론에서는 주로 이 연구의 설득력이 논의됐어요. 이 씨는 조사가 온라인으로만 이루어져 대표성이 없다고 반론했어요. 여러 참석자는 좋아요 하나가 아직 진짜 참여는 아니며, 이와 관련해 「클릭 행동주의」라는 말도 쓴다는 점을 고려해야 한다고 말했어요. 베버 씨는 이에 맞서 온라인 접촉이 인터넷 밖에서의 참여로 이어지는 첫걸음인 경우가 많다고 말했어요. 크뤼거 박사는 중요한 것은 좋아요의 수보다 그것이 오래가는 행동으로 이어지는지라고 덧붙였어요.',
+      '결과\n효과가 플랫폼에 따라 크게 달라진다는 점에는 의견이 일치했어요. 정치 참여를 대체 어떻게 믿을 만하게 측정할 수 있는지는 열린 질문으로 남았어요.',
+      '다음 시간(11월 28일)\n읽을 글: 뮐러(2023) · 발표: 김지수'
+    ],
+    notes: [
+      { de: 'Frau Weber stellte die These vor, soziale Medien könnten …', ko: '발표자의 논제를 간접화법으로 옮겼어요. können의 복수 접속법 I(können)이 직설법과 같아서 접속법 II könnten을 썼어요.' },
+      { de: 'Demnach nehmen Jugendliche … teil.', ko: '연구 결과는 사실로 소개하니까 직설법이에요. demnach = 그에 따르면이에요.' },
+      { de: 'die Befragung sei ausschließlich online durchgeführt worden', ko: '접속법 I 과거 수동이에요(sei + 과거분사 + worden).' },
+      { de: 'gaben zu bedenken, ein Like sei noch kein echtes Engagement', ko: '여러 사람의 비슷한 발언을 하나로 묶어 결과 회의록답게 정리했어요.' },
+      { de: 'Einigkeit bestand darüber … / Offen blieb die Frage …', ko: '결과를 「합의된 것」과 「남은 물음」으로 나눠서 다음 시간에 이어 갈 수 있게 했어요.' }
+    ]
+  }
+},
+{
+  id: 'c1-15', level: 'C1', no: 15,
+  title: 'Erörterung: Wahlrecht ab 16?', titleKo: '논증문 쓰기: 16세 선거권',
+  type: 'Erörterung', typeKo: '논증문',
+  exam: 'C1 시험과 대학 과제에서 쓰는 논증문(Erörterung) 유형 · 반대 근거부터 쓰는 구성(Sanduhr-Prinzip) 연습',
+  time: 50, words: [250, 320],
+  intro: '연방 선거의 선거권 나이를 16세로 낮춰야 하는지에 대한 논증문을 써요. 이번에는 내 입장과 반대되는 근거를 먼저 쓰고, 가장 약한 근거에서 가장 강한 근거로 쌓아 올리는 구성(모래시계 원칙)을 연습해요. 양보 표현과 근거의 무게를 다는 표현을 넓혀요.',
+  goals: ['반대 근거 → 찬성 근거 순으로 쌓아 내 입장으로 이어요', 'Zwar mag es zutreffen, dass …, doch …, So berechtigt … auch sein mag, …처럼 양보 표현을 써요', '근거를 사실, 비교, 예로 뒷받침해 무게를 실어요'],
+  aufbau: [
+    { de: 'Einleitung', ko: '도입: 현재 상황과 질문', ex: 'Bei Europawahlen dürfen in Deutschland inzwischen schon 16-Jährige wählen, bei Bundestagswahlen dagegen erst Volljährige.' },
+    { de: 'Gegenargumente', ko: '내 입장과 반대되는 근거', ex: 'Gegen eine Absenkung wird häufig angeführt, …' },
+    { de: 'Überleitung', ko: '전환', ex: 'So berechtigt diese Bedenken auch sein mögen, sie halten einer genaueren Prüfung nur bedingt stand.' },
+    { de: 'Pro-Argumente (steigernd)', ko: '내 입장의 근거(약한 것부터)', ex: 'Zunächst … Hinzu kommt … Das gewichtigste Argument ist jedoch …' },
+    { de: 'Fazit', ko: '결론', ex: 'In der Gesamtschau spricht daher vieles dafür, …' }
+  ],
+  tipps: [
+    '모래시계 원칙: 반대쪽 근거를 먼저 쓰고, 전환 문장을 거쳐 내 쪽 근거를 쓰면 마지막 인상이 내 입장으로 남아요.',
+    '내 쪽 근거는 약한 것부터 강한 것 순서로 써요. 마지막 근거 앞에 Das gewichtigste Argument ist jedoch …을 두세요.',
+    '반대 근거를 무시하지 말고 인정하면서 넘어가요. Zwar mag es zutreffen, dass …, doch …',
+    '실제 사례(오스트리아는 2007년부터 16세 선거권, 몇몇 독일 주의 지방·주 선거)를 근거로 쓰면 설득력이 커져요.'
+  ],
+  fehler: [
+    { f: 'So berechtigt diese Bedenken auch sind mögen, …', r: 'So berechtigt diese Bedenken auch sein mögen, …', e: 'mögen과 함께 쓰는 동사는 원형 sein이에요. 「so … auch + 원형 + mögen」 구문이에요.' },
+    { f: 'Zwar mag es zutreffen, dass Jugendliche sind weniger informiert, doch …', r: 'Zwar mag es zutreffen, dass Jugendliche weniger informiert sind, doch …', e: 'dass 문장에서는 동사 sind가 맨 끝에 와요.' },
+    { f: 'Gegen eine Absenkung wird häufig angeführt, dass Jugendliche zu leicht beeinflussbar wären.', r: 'Gegen eine Absenkung wird häufig angeführt, Jugendliche seien zu leicht beeinflussbar.', e: '남의 주장은 접속법 I(seien)로 옮겨요. wären은 사실이 아닌 가정처럼 들려요.' },
+    { f: 'Das wichtigste Argument ist jedoch, weil Politik betrifft die Zukunft der Jugend.', r: 'Das gewichtigste Argument ist jedoch, dass politische Entscheidungen vor allem die Zukunft der Jugend betreffen.', e: '「근거는 …라는 것이다」는 dass 문장이에요. weil을 쓰지 않아요. 동사 betreffen은 끝에 와요.' }
+  ],
+  redemittel: [
+    { g: '도입', items: [['Seit einigen Jahren wird verstärkt darüber diskutiert, ob …', '몇 년 전부터 …인지에 대한 논의가 거세지고 있어요.'], ['…, bei … dagegen erst …', '…에서는 그런데 …에서는 …부터예요.']] },
+    { g: '반대 근거 소개', items: [['Gegen … wird häufig angeführt, …', '…에 반대하는 근거로 흔히 …이 거론돼요.'], ['Kritiker geben zu bedenken, …', '비판하는 사람들은 …라는 점을 고려해야 한다고 해요.'], ['Ein weiteres Argument der Gegner lautet, …', '반대하는 쪽의 또 다른 논거는 …이에요.']] },
+    { g: '양보와 전환', items: [['So berechtigt diese Bedenken auch sein mögen, …', '이런 우려가 아무리 타당하다 해도 …'], ['Zwar mag es zutreffen, dass …, doch …', '…가 맞을 수는 있지만 …'], ['… halten einer genaueren Prüfung nur bedingt stand.', '…은 자세히 따져 보면 일부만 들어맞아요.']] },
+    { g: '근거 쌓기', items: [['Zunächst einmal …', '우선 …'], ['Hinzu kommt, dass …', '게다가 …'], ['Das gewichtigste Argument ist jedoch, dass …', '그러나 가장 무게 있는 논거는 …라는 점이에요.'], ['Dies zeigt sich etwa in Österreich, wo …', '이는 예를 들어 …한 오스트리아에서 드러나요.']] },
+    { g: '결론', items: [['In der Gesamtschau spricht daher vieles dafür, …', '그러므로 전체적으로 보면 …하는 편에 무게가 실려요.'], ['Voraussetzung dafür wäre allerdings, dass …', '다만 그 전제는 …일 거예요.']] }
+  ],
+  uebung: [
+    { t: 'fix', q: 'So berechtigt diese Bedenken auch sind mögen, sie überzeugen nicht.', a: ['So berechtigt diese Bedenken auch sein mögen, sie überzeugen nicht.'], e: 'mögen 앞에는 원형 sein이 와요.' },
+    { t: 'mc', q: '반대쪽 주장을 간접화법으로 옮긴 것은?', o: ['Kritiker sagen, Jugendliche seien zu leicht beeinflussbar.', 'Kritiker sagen, Jugendliche sind zu leicht beeinflussbar gewesen wären.', 'Kritiker sagen, dass Jugendliche zu leicht beeinflussbar sein.'], a: 0, e: '복수 sein의 접속법 I은 seien이에요.' },
+    { t: 'fill', q: 'Diese Bedenken halten einer genaueren Prüfung nur bedingt ___.', a: ['stand'], e: 'einer Sache standhalten = 무엇을 견뎌 내다. 분리동사라 stand가 끝에 와요.' },
+    { t: 'mc', q: '내 쪽 근거 가운데 마지막(가장 강한) 근거를 꺼내는 말은?', o: ['Zunächst einmal …', 'Das gewichtigste Argument ist jedoch, dass …', 'Ein kleiner Punkt am Rande ist …'], a: 1, e: '가장 무게 있는 논거를 마지막에 두어 결론으로 이어요.' },
+    { t: 'fix', q: 'Zwar mag es zutreffen, dass Jugendliche sind weniger informiert, doch das gilt auch für viele Erwachsene.', a: ['Zwar mag es zutreffen, dass Jugendliche weniger informiert sind, doch das gilt auch für viele Erwachsene.'], e: 'dass 문장에서 동사 sind는 맨 끝에 와요.' },
+    { t: 'fill', q: 'In der ___ spricht daher vieles dafür, das Wahlalter zu senken. (전체적으로 봄)', a: ['Gesamtschau'], e: 'in der Gesamtschau = 전체적으로 보면. C1 결론에 잘 어울려요.' }
+  ],
+  aufgabe: {
+    lead: 'Bei der Europawahl 2024 durften in Deutschland erstmals 16-Jährige wählen, und in mehreren Bundesländern dürfen sie bei Kommunal- oder Landtagswahlen abstimmen. Bei der Bundestagswahl liegt das Wahlalter dagegen bei 18 Jahren. Schreiben Sie eine Erörterung zum Thema „Sollte das Wahlalter bei Bundestagswahlen auf 16 Jahre gesenkt werden?“',
+    punkte: ['Führen Sie in das Thema ein.', 'Stellen Sie zuerst die Argumente dar, die gegen Ihre eigene Position sprechen.', 'Entwickeln Sie dann Ihre Argumente vom schwächsten zum stärksten.', 'Ziehen Sie ein begründetes Fazit.'],
+    close: 'Schreiben Sie etwa 250–320 Wörter.',
+    ko: {
+      lead: '독일에서는 2024년 유럽 의회 선거에서 처음으로 16세가 투표했고, 여러 주에서는 16세가 지방 선거나 주 선거에서 투표할 수 있어요. 하지만 연방 의회 선거의 선거권 나이는 18세예요. 「연방 의회 선거의 선거권 나이를 16세로 낮춰야 할까요?」를 주제로 논증문을 쓰세요.',
+      punkte: ['주제를 소개하세요.', '먼저 내 입장과 반대되는 근거를 제시하세요.', '그다음 내 근거를 가장 약한 것부터 가장 강한 것 순서로 펼치세요.', '근거를 든 결론을 내리세요.'],
+      close: '250–320단어 정도로 쓰세요.'
+    }
+  },
+  check: ['도입에서 현재 상황과 질문을 밝혔어요.', '반대쪽 근거를 먼저 두 가지 이상 썼어요.', '반대 근거를 접속법 I로 소개했어요.', '양보 표현으로 내 쪽 근거로 넘어갔어요.', '내 근거를 약한 것부터 강한 것 순서로 썼어요.', '사례나 사실로 근거를 뒷받침했어요.', '결론에서 입장을 분명히 했어요.', '250단어 이상 썼어요.'],
+  muster: {
+    de: [
+      'Wahlrecht ab 16 – überfällig oder verfrüht?',
+      'Bei der Europawahl durften in Deutschland 2024 erstmals 16-Jährige ihre Stimme abgeben, bei Bundestagswahlen dagegen bleibt das Wahlrecht Volljährigen vorbehalten. Seit einigen Jahren wird daher verstärkt darüber diskutiert, ob das Wahlalter auch hier gesenkt werden sollte.',
+      'Gegen eine Absenkung wird häufig angeführt, Jugendliche seien politisch noch zu wenig informiert und ließen sich leicht beeinflussen, etwa durch Kampagnen in sozialen Medien. Kritiker geben außerdem zu bedenken, es sei widersprüchlich, 16-Jährigen das Wahlrecht zu geben, während sie in anderen Bereichen, beispielsweise bei Verträgen, noch nicht voll geschäftsfähig sind. Zudem sei zu befürchten, dass die Wahlbeteiligung in dieser Altersgruppe niedrig ausfalle.',
+      'So berechtigt diese Bedenken auch sein mögen, sie halten einer genaueren Prüfung nur bedingt stand. Zwar mag es zutreffen, dass manche Jugendliche wenig über Politik wissen, doch dasselbe gilt für viele Erwachsene, denen niemand das Wahlrecht abspricht.',
+      'Zunächst einmal zeigen die Erfahrungen in Österreich, wo bereits seit 2007 ab 16 gewählt wird, dass junge Wählerinnen und Wähler keineswegs extremer oder unüberlegter abstimmen als ältere. Hinzu kommt, dass Jugendliche mit 16 meist noch zur Schule gehen; politische Bildung könnte dort unmittelbar an die erste Wahl anknüpfen. Das gewichtigste Argument ist jedoch, dass gerade langfristige Entscheidungen – etwa zum Klimaschutz oder zur Rente – vor allem die junge Generation betreffen. Ihr die Mitsprache zu verweigern, schwächt das Vertrauen in die Demokratie.',
+      'In der Gesamtschau spricht daher vieles dafür, das Wahlalter auch bei Bundestagswahlen auf 16 Jahre zu senken. Voraussetzung dafür wäre allerdings, die politische Bildung an Schulen deutlich zu stärken, damit junge Menschen ihre erste Wahl gut vorbereitet treffen können.'
+    ],
+    ko: [
+      '16세 선거권 – 이미 늦었을까, 아직 이를까?',
+      '독일에서는 2024년 유럽 의회 선거에서 처음으로 16세가 투표했지만, 연방 의회 선거의 선거권은 여전히 성인에게만 주어져요. 그래서 몇 년 전부터 이 선거에서도 선거권 나이를 낮춰야 하는지에 대한 논의가 거세지고 있어요.',
+      '선거권 나이를 낮추는 데 반대하는 근거로는, 청소년이 정치에 대해 아직 너무 모르고 예를 들어 소셜 미디어 캠페인 같은 것에 쉽게 휘둘린다는 점이 흔히 거론돼요. 비판하는 사람들은 또 16세가 계약 같은 다른 영역에서는 아직 완전한 행위 능력이 없는데 선거권을 주는 것은 모순이라는 점도 고려해야 한다고 해요. 게다가 이 나이대의 투표율이 낮을 것이라는 우려도 있어요.',
+      '이런 우려가 아무리 타당하다 해도, 자세히 따져 보면 일부만 들어맞아요. 정치를 잘 모르는 청소년이 있을 수는 있지만, 누구도 선거권을 빼앗지 않는 많은 성인도 마찬가지예요.',
+      '우선 2007년부터 16세 선거권이 있는 오스트리아의 경험을 보면, 젊은 유권자가 나이 든 유권자보다 결코 더 극단적이거나 경솔하게 투표하지 않아요. 게다가 16세는 대부분 아직 학교에 다녀서, 학교의 정치 교육이 첫 투표와 바로 이어질 수 있어요. 그러나 가장 무게 있는 논거는 기후 보호나 연금처럼 바로 장기적인 결정이 무엇보다 젊은 세대에게 영향을 준다는 점이에요. 그들에게 발언권을 주지 않으면 민주주의에 대한 신뢰가 약해져요.',
+      '그러므로 전체적으로 보면 연방 의회 선거에서도 선거권 나이를 16세로 낮추는 편에 무게가 실려요. 다만 그 전제는 젊은이들이 잘 준비된 상태에서 첫 투표를 할 수 있도록 학교의 정치 교육을 크게 강화하는 것일 거예요.'
+    ],
+    notes: [
+      { de: '…, bei Bundestagswahlen dagegen bleibt das Wahlrecht Volljährigen vorbehalten.', ko: 'dagegen으로 두 선거를 대비해 문제를 또렷하게 세웠어요. jemandem vorbehalten bleiben = 누구에게만 허락되다예요.' },
+      { de: 'Gegen eine Absenkung wird häufig angeführt, Jugendliche seien … und ließen sich …', ko: '반대쪽 근거를 접속법 I로 옮겼어요. lassen의 복수 접속법 I이 직설법과 같아서 ließen(접속법 II)을 썼어요.' },
+      { de: 'So berechtigt diese Bedenken auch sein mögen, sie halten …', ko: '모래시계의 허리에 해당하는 전환 문장이에요. 양보절 뒤에 주문장이 도치 없이 이어져요.' },
+      { de: '…, denen niemand das Wahlrecht abspricht.', ko: '3격 복수 관계대명사 denen이에요. jemandem etwas absprechen = 누구에게 무엇을 인정하지 않다예요.' },
+      { de: 'Zunächst einmal … Hinzu kommt … Das gewichtigste Argument ist jedoch …', ko: '내 근거를 약한 것에서 강한 것으로 쌓아 결론 직전에 가장 큰 무게를 뒀어요.' },
+      { de: 'Ihr die Mitsprache zu verweigern, schwächt …', ko: 'zu 부정사구가 문장의 주어예요. Ihr는 die junge Generation을 가리키는 3격이에요.' }
     ]
   }
 }
