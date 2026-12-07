@@ -280,11 +280,22 @@ def main():
             p = 'jugend/%s/index.html' % pid
             if os.path.exists(os.path.join(ROOT, p)):
                 urls.append((url_of(p), lastmod(p), '0.6'))
-    # 성인 교재에서 공개한 교재의 과 화면 (erwachsene/tools/lektion.py site 가 적어 둔 목록. 과 화면은 모두 basis/ 에 있습니다)
+    # 성인 교재에서 공개한 교재의 과 화면 (erwachsene/tools/lektion.py site 가 적어 둔 목록).
+    # 화면 id 는 <단계 id>/<이름>(a1-1/1, s-b2-1/1 …)이고, 파일은 <교재 폴더>/<단계 코드>/<이름>/ 에 있습니다(basis/a1-1/1/, studium/b2-1/1/).
     opn = os.path.join(ROOT, 'erwachsene', 'tools', 'open.json')
-    if os.path.exists(opn) and 'basis' in ERWACHSENE_PUBLIC:
+    if os.path.exists(opn) and ERWACHSENE_PUBLIC:
+        inh = json.load(open(os.path.join(ROOT, 'erwachsene', 'tools', 'inhalt.json'), encoding='utf-8'))
+        code = {lv['id']: lv['code'] for lv in inh['levels']}
+        where = {}
+        for b in inh['books']:
+            for ref in b['levels']:
+                lid = ref if isinstance(ref, str) else ref['id']
+                where[lid] = (b['id'], code[lid].lower().replace('.', '-'))      # lektion.py 의 lvdir 과 같은 규칙: B2.1 -> b2-1
         for pid in json.load(open(opn))['open']:
-            p = 'basis/%s/index.html' % pid
+            lid, name = pid.split('/')
+            if lid not in where or where[lid][0] not in ERWACHSENE_PUBLIC:
+                continue
+            p = '%s/%s/%s/index.html' % (where[lid][0], where[lid][1], name)
             if os.path.exists(os.path.join(ROOT, p)):
                 urls.append((url_of(p), lastmod(p), '0.6'))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',

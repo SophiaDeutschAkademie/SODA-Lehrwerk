@@ -1,6 +1,6 @@
 # 성인 교재 세 권: SODA Basis, SODA Studium, SODA Beruf
 
-성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 지금은 세 권의 목차와 「성인 독일어」 본문 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」 B2.1과 B2.2 본문 22화면(과 16개, 복습 4개, 단계 평가 2개)이 있습니다. 「성인 독일어」는 2026.11.29에 공개했고(`tools/status.json` 의 `public` 이 `["basis"]`), 「대학생 독일어」「직장인 독일어」는 비공개입니다(「직장인 독일어」는 목차만 있습니다). 음성은 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄)과 「대학생 독일어」 B2.1과 B2.2의 22화면(2026.12.03에 만든 1,609줄과 1,692줄)에 모두 있습니다. B2.1과 B2.2의 그림(장면 16장, 인물 얼굴 5개)도 같은 날 넣었습니다. `status.json` 의 `ohne_audio`, `ohne_bild` 는 비어 있습니다.
+성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 지금은 세 권의 목차와 「성인 독일어」 본문 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」 B2.1과 B2.2 본문 22화면(과 16개, 복습 4개, 단계 평가 2개)이 있습니다. 「성인 독일어」는 2026.11.29에, 「대학생 독일어」는 만든 부분(B2.1과 B2.2)까지 2026.12.07에 공개했습니다(`tools/status.json` 의 `public` 이 `["basis", "studium"]`). 「직장인 독일어」는 목차만 있고 비공개입니다. 음성은 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄)과 「대학생 독일어」 B2.1과 B2.2의 22화면(2026.12.03에 만든 1,609줄과 1,692줄)에 모두 있습니다. B2.1과 B2.2의 그림(장면 16장, 인물 얼굴 5개)도 같은 날 넣었습니다. `status.json` 의 `ohne_audio`, `ohne_bild` 는 비어 있습니다.
 
 | 교재 | 이름 | 대상 | 범위 | 목차 주소 |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | SODA Studium | 대학생 독일어 | 독일 유학과 교환 학기를 준비하는 대학생 | B2–C1 Hochschule, 네 단계 28과 | https://sophiadeutschakademie.github.io/SODA-Lehrwerk/studium/ |
 | SODA Beruf | 직장인 독일어 | 독일 취업과 이직을 준비하는 직장인과 성인 | B2, 두 단계 16과 | https://sophiadeutschakademie.github.io/SODA-Lehrwerk/beruf/ |
 
-Lehrwerk 목차에서는 세 교재 모두 「작업 중」 칸으로 보이고 링크가 없습니다. 위 주소를 직접 열면 목차를 볼 수 있습니다.
+Lehrwerk 목차에서는 「성인 독일어」와 「대학생 독일어」 칸이 링크로 열립니다. 「직장인 독일어」는 「작업 중」 칸으로 보이고 링크가 없으며, 위 주소를 직접 열면 목차를 볼 수 있습니다.
 
 2026.11.27에 분류를 바꿨습니다. 그전에는 대학생용(A1–C1 Hochschule, 68과)과 직장인용(A1–B2, 56과) 두 권이었고, A1–B1 40과가 두 권에 똑같이 들어 있었습니다. 같은 과가 두 번 나오지 않게 공통 과정을 「성인 독일어」 한 권으로 떼고, B2부터 두 권으로 나눴습니다. 교재 이름은 2026.11.28에 「성인 독일어 밑바탕」「대학생 독일어 디딤돌」「직장인 독일어 길잡이」에서 뒤의 낱말을 떼어 「성인 독일어」「대학생 독일어」「직장인 독일어」로 줄였습니다(청소년 교재도 「청소년 독일어 발돋움」에서 「청소년 독일어」로). 폴더 이름 `basis` 는 임시로 정한 것입니다. 이름이나 폴더를 바꾸려면 `tools/inhalt.json` 의 `books` 와 `tools/seo.py`, 루트 `index.html` 의 칸을 고치고 폴더를 옮깁니다. `studium/a1-…`, `beruf/a1-…` 주소는 없앴습니다(비공개 상태라 옛 주소에서 넘겨 주는 화면은 두지 않았습니다).
 
@@ -200,14 +200,16 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 
 ## 공개할 때
 
-`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis"]` 입니다.
+`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis", "studium"]` 입니다. 공개는 교재 단위입니다. 「대학생 독일어」는 2026.12.07에 B2.1과 B2.2만 화면이 있는 채로 공개했으므로, C1.1과 C1.2는 화면을 만들어 `site` 를 돌리면 바로 공개 화면이 됩니다.
 
-1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium"]`).
-2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. `basis` 가 공개이면 `tools/open.json` 의 과 화면 주소(58개)도 사이트맵에 들어갑니다.
-3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="studium/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인 칸과 같은 모양).
+1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium", "beruf"]`).
+2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
+3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="beruf/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
 4. `notices.json` 에 공지를 올립니다.
 
 비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon buch" aria-disabled="true">` 와 `<span class="meta st">작업 중</span>` 으로 되돌립니다.
+
+과 화면 틀(`tools/page.html`)과 목차 틀(`tools/shell.html`)에는 GoatCounter 줄(`#soda-analytics`) 바로 아래에 접속자 카운터(`#soda-presence`)가 들어 있습니다. 2026.12.06에 카운터를 화면에만 넣고 틀에는 넣지 않아서 다시 만들 때 빠졌던 것을 2026.12.07에 틀에도 넣었습니다(`jugend/tools/`, `kinder/tools/` 의 틀도 같이 고침).
 
 ## 본문
 
