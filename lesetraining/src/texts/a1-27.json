@@ -1,0 +1,197 @@
+{
+  "id": "a1-27",
+  "level": "A1",
+  "no": 27,
+  "title": "Meine Stadt: Lübeck",
+  "titleKo": "나의 도시: 뤼베크",
+  "type": "Projektseite einer Sprachschule",
+  "typeKo": "어학원 프로젝트 글",
+  "intro": "부산에서 온 지원이 지금 사는 도시 뤼베크를 소개하는 글이에요.",
+  "focus": ["im Norden von · nicht weit von", "큰 수 읽기", "sehr · zu · nicht so … wie"],
+  "paragraphs": [
+    {
+      "style": "h",
+      "de": "Meine Stadt: Lübeck",
+      "ko": "나의 도시: 뤼베크"
+    },
+    {
+      "de": "Ich heiße Jiwon und komme aus Busan in Südkorea. Seit einem Jahr wohne ich in Lübeck. Die Stadt liegt im Norden von Deutschland, nicht weit von Hamburg. Nach Hamburg fährt man mit dem Zug nur 45 Minuten.",
+      "ko": "저는 지원이고 한국 부산에서 왔어요. 1년 전부터 뤼베크에 살고 있어요. 이 도시는 독일 북쪽에 있고, 함부르크에서 멀지 않아요. 함부르크까지 기차로 45분밖에 안 걸려요."
+    },
+    {
+      "de": "Hier wohnen ungefähr 220.000 Menschen. Busan ist viel größer, dort wohnen über drei Millionen Menschen. Die Altstadt ist sehr alt und schön. Sie liegt auf einer Insel, und dort gibt es sieben Kirchtürme.",
+      "ko": "여기에는 사람이 22만 명쯤 살아요. 부산은 훨씬 커요. 거기에는 300만 명이 넘게 살아요. 구시가지는 아주 오래되었고 아름다워요. 구시가지는 섬 위에 있고, 거기에는 교회 탑이 일곱 개 있어요."
+    },
+    {
+      "de": "Das Holstentor ist sehr bekannt. Es ist über 500 Jahre alt. Lübeck ist auch die Stadt vom Marzipan. Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
+      "ko": "홀슈텐 문은 아주 유명해요. 500년도 넘었어요. 뤼베크는 마르지판의 도시이기도 해요. 저는 마르지판이 너무 달다고 생각하지만, 한국에 있는 제 친구들은 마르지판을 아주 좋아해요."
+    },
+    {
+      "de": "Im Sommer fahre ich oft nach Travemünde. Das ist ein Teil von Lübeck und liegt am Meer, an der Ostsee. Im Winter ist es hier oft kalt und windig, aber nicht so kalt wie in Seoul.",
+      "ko": "여름에는 자주 트라베뮌데에 가요. 트라베뮌데는 뤼베크의 한 지역이고 바닷가, 발트해에 있어요. 겨울에 여기는 자주 춥고 바람이 많이 불지만, 서울만큼 춥지는 않아요."
+    }
+  ],
+  "questions": [
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Jiwon lebt schon zwölf Monate in Lübeck.",
+      "answer": 0,
+      "evidence": "Seit einem Jahr wohne ich in Lübeck.",
+      "pairs": [["Seit einem Jahr", "schon zwölf Monate"], ["wohne ich", "lebt"]],
+      "explain": "지원은 1년 전부터 뤼베크에 살고 있어요(Seit einem Jahr wohne ich in Lübeck). 1년은 열두 달(zwölf Monate)이에요. wohnen(살다)을 leben(살다)으로 바꿔 말했어요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Wie lange fährt man mit dem Zug von Lübeck nach Hamburg?",
+      "options": ["weniger als eine Stunde", "ungefähr zwei Stunden", "mehr als drei Stunden"],
+      "answer": 0,
+      "evidence": "Nach Hamburg fährt man mit dem Zug nur 45 Minuten.",
+      "pairs": [["nur 45 Minuten", "weniger als eine Stunde"]],
+      "explain": "함부르크까지 기차로 45분밖에 안 걸려요(nur 45 Minuten). 45분은 한 시간보다 짧아요. 그래서 weniger als eine Stunde(한 시간이 안 되는 시간)가 맞아요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was stimmt über Busan?",
+      "options": ["Busan liegt im Norden von Südkorea.", "Dort leben mehr Menschen als in Lübeck.", "Busan ist kleiner als die Stadt Lübeck."],
+      "answer": 1,
+      "evidence": "Busan ist viel größer, dort wohnen über drei Millionen Menschen.",
+      "pairs": [["Busan ist viel größer", "Dort leben mehr Menschen als in Lübeck"], ["ungefähr 220.000 Menschen", "mehr Menschen als in Lübeck"]],
+      "explain": "뤼베크에는 22만 명쯤 살고, 부산에는 300만 명이 넘게 살아요(über drei Millionen Menschen). 그러니까 부산에 사람이 더 많이 살아요(mehr Menschen als in Lübeck). 부산은 뤼베크보다 작지 않고 훨씬 커요(viel größer). 독일 북쪽에 있는 도시는 뤼베크예요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Das Holstentor ist ein neues Gebäude.",
+      "answer": 1,
+      "evidence": "Es ist über 500 Jahre alt.",
+      "pairs": [["über 500 Jahre alt", "ein neues Gebäude"]],
+      "explain": "홀슈텐 문은 500년도 넘었어요(über 500 Jahre alt). 아주 오래된 건물이에요. 문장은 새 건물(ein neues Gebäude)이라고 해서 틀려요."
+    },
+    {
+      "type": "mc",
+      "kind": "inference",
+      "q": "Was denkt Jiwon über Marzipan?",
+      "options": ["Sie isst es sehr gern.", "Es schmeckt ihr zu süß.", "Sie kennt es aus Korea."],
+      "answer": 1,
+      "evidence": "Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
+      "pairs": [["Ich finde Marzipan zu süß", "Es schmeckt ihr zu süß"], ["meine Freunde in Korea lieben es", "Sie isst es sehr gern"]],
+      "explain": "지원은 마르지판이 너무 달다고 생각해요(Ich finde Marzipan zu süß). 이것을 Es schmeckt ihr zu süß(그녀에게는 맛이 너무 달아요)로 바꿔 말했어요. 마르지판을 아주 좋아하는 사람은 한국에 있는 친구들이에요(meine Freunde in Korea lieben es)."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Im Winter ist es in Lübeck kälter als in Seoul.",
+      "answer": 1,
+      "evidence": "Im Winter ist es hier oft kalt und windig, aber nicht so kalt wie in Seoul.",
+      "pairs": [["nicht so kalt wie in Seoul", "kälter als in Seoul"]],
+      "explain": "겨울에 뤼베크는 자주 춥지만 서울만큼 춥지는 않아요(nicht so kalt wie in Seoul). 그러니까 서울이 더 추워요. 문장은 뤼베크가 더 춥다고(kälter als in Seoul) 해서 틀려요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "im Norden von · nicht weit von – 어디에 있어요?",
+      "term": "Ortsangaben: im Norden von, nicht weit von, am Meer",
+      "explain": "도시가 어디에 있는지 말할 때는 liegen(~에 있다)을 써요. 방향은 im Norden(북쪽에), im Süden(남쪽에), im Osten(동쪽에), im Westen(서쪽에)이에요. 나라 이름은 von과 함께 써요(im Norden von Deutschland). nicht weit von은 '~에서 멀지 않은'이라는 뜻이에요. am Meer는 '바닷가에'예요.",
+      "pattern": "도시 + liegt + im Norden/Süden/Osten/Westen von + 나라 · nicht weit von + 도시",
+      "examples": [
+        {
+          "de": "Die Stadt liegt im Norden von Deutschland, nicht weit von Hamburg.",
+          "ko": "이 도시는 독일 북쪽에 있고, 함부르크에서 멀지 않아요.",
+          "mark": ["im Norden von", "nicht weit von"],
+          "parts": [["Die Stadt", "주어"], ["liegt", "동사"], ["im Norden von Deutschland,", "부사어(장소)"], ["nicht weit von Hamburg.", "부사어(장소)"]]
+        },
+        {
+          "de": "Das ist ein Teil von Lübeck und liegt am Meer, an der Ostsee.",
+          "ko": "트라베뮌데는 뤼베크의 한 지역이고 바닷가, 발트해에 있어요.",
+          "mark": ["am Meer", "an der Ostsee"],
+          "parts": [["Das", "주어"], ["ist", "동사"], ["ein Teil von Lübeck", "보어"], ["und", "접속사"], ["liegt", "동사"], ["am Meer,", "부사어(장소)"], ["an der Ostsee.", "부사어(장소)"]]
+        }
+      ],
+      "tip": "am은 an dem을 줄인 말이에요(am Meer = an dem Meer). Meer와 See는 남성·중성이라 am, Ostsee는 여성이라 an der를 써요."
+    },
+    {
+      "title": "큰 수 읽기 – 500 · 220.000 · 3 Millionen",
+      "term": "Große Zahlen",
+      "explain": "독일어에서는 천 단위를 점(.)으로 나눠요. 220.000은 22만이고 zweihundertzwanzigtausend라고 읽어요. 띄어 쓰지 않고 한 단어로 붙여 써요. 500은 fünfhundert, 3.000.000은 drei Millionen이에요. 반대로 소수점은 쉼표(,)로 써요(1,5 = eins Komma fünf).",
+      "pattern": "hundert(100) · tausend(1.000) · zweihundertzwanzigtausend(220.000) · eine Million(1.000.000)",
+      "examples": [
+        {
+          "de": "Hier wohnen ungefähr 220.000 Menschen.",
+          "ko": "여기에는 사람이 22만 명쯤 살아요.",
+          "mark": ["220.000"],
+          "parts": [["Hier", "부사어(장소)"], ["wohnen", "동사"], ["ungefähr 220.000 Menschen.", "주어"]]
+        },
+        {
+          "de": "Es ist über 500 Jahre alt.",
+          "ko": "500년도 넘었어요.",
+          "mark": ["über 500 Jahre alt"],
+          "parts": [["Es", "주어"], ["ist", "동사"], ["über 500 Jahre alt.", "보어"]]
+        }
+      ],
+      "tip": "ungefähr는 '대략, ~쯤', über는 숫자 앞에서 '~가 넘는'이라는 뜻이에요. 나이도 같은 모양으로 말해요(Ich bin 25 Jahre alt)."
+    },
+    {
+      "title": "sehr · zu · nicht so … wie – 정도 말하기",
+      "term": "sehr, zu, nicht so … wie",
+      "explain": "sehr는 '아주'예요. 좋거나 나쁜 느낌은 없어요. zu는 형용사 앞에서 '너무 ~해서 좋지 않다'라는 뜻이에요. zu süß는 '너무 달아서 싫다'는 느낌이에요. nicht so … wie는 '~만큼 ~하지 않다'예요. nicht so kalt wie in Seoul은 서울이 더 춥다는 뜻이에요.",
+      "pattern": "sehr + 형용사 · zu + 형용사 · nicht so + 형용사 + wie …",
+      "examples": [
+        {
+          "de": "Die Altstadt ist sehr alt und schön.",
+          "ko": "구시가지는 아주 오래되었고 아름다워요.",
+          "mark": ["sehr"],
+          "parts": [["Die Altstadt", "주어"], ["ist", "동사"], ["sehr alt und schön.", "보어"]]
+        },
+        {
+          "de": "Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
+          "ko": "저는 마르지판이 너무 달다고 생각하지만, 한국에 있는 제 친구들은 마르지판을 아주 좋아해요.",
+          "mark": ["zu süß"],
+          "parts": [["Ich", "주어"], ["finde", "동사"], ["Marzipan", "4격 목적어"], ["zu süß,", "보어"], ["aber", "접속사"], ["meine Freunde in Korea", "주어"], ["lieben", "동사"], ["es.", "4격 목적어"]]
+        },
+        {
+          "de": "Im Winter ist es hier oft kalt und windig, aber nicht so kalt wie in Seoul.",
+          "ko": "겨울에 여기는 자주 춥고 바람이 많이 불지만, 서울만큼 춥지는 않아요.",
+          "mark": ["nicht so kalt wie"]
+        }
+      ],
+      "tip": "nicht sehr groß는 '아주 크지는 않다'는 뜻이에요. 작다고 딱 잘라 말하지 않고 부드럽게 말하는 표현이에요."
+    }
+  ],
+  "vocab": [
+    { "de": "liegen (liegt, hat gelegen)", "ko": "(장소에) 있다, 위치하다" },
+    { "de": "der Norden (Sg.)", "ko": "북쪽" },
+    { "de": "ungefähr", "ko": "대략, ~쯤" },
+    { "de": "die Altstadt, -¨e", "ko": "구시가지" },
+    { "de": "die Insel, -n", "ko": "섬" },
+    { "de": "der Kirchturm, -¨e", "ko": "교회 탑" },
+    { "de": "das Tor, -e", "ko": "문, 성문" },
+    { "de": "bekannt", "ko": "유명한, 잘 알려진" },
+    { "de": "süß", "ko": "단, 달콤한" },
+    { "de": "der Teil, -e", "ko": "부분, 일부" },
+    { "de": "das Meer, -e", "ko": "바다" },
+    { "de": "windig", "ko": "바람이 부는" }
+  ],
+  "phrases": [
+    {
+      "de": "nicht weit von …",
+      "ko": "~에서 멀지 않은",
+      "ex": "Die Stadt liegt im Norden von Deutschland, nicht weit von Hamburg.",
+      "exko": "이 도시는 독일 북쪽에 있고, 함부르크에서 멀지 않아요."
+    },
+    {
+      "de": "mit dem Zug fahren",
+      "ko": "기차를 타고 가다",
+      "ex": "Nach Hamburg fährt man mit dem Zug nur 45 Minuten.",
+      "exko": "함부르크까지 기차로 45분밖에 안 걸려요."
+    },
+    {
+      "de": "etwas zu … finden",
+      "ko": "~이 너무 ~하다고 생각하다",
+      "ex": "Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
+      "exko": "저는 마르지판이 너무 달다고 생각하지만, 한국에 있는 제 친구들은 마르지판을 아주 좋아해요."
+    }
+  ]
+}

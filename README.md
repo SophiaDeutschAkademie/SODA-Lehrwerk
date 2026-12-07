@@ -7,7 +7,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | 폴더 | 자료 | 내용 |
 |---|---|---|
 | `grammatik/` | Syntalab | 문법 교재, Lektion 37개와 부록「암기 노트」, 과마다 연습문제 37개(보강 포함)와 통합 복습 4세트. 별도 항목 「C1 문법」에 Lektion 38~46의 교재와 연습 9개, 통합 복습 5. 교재와 연습 모두 인쇄용 PDF(전체·과별) |
-| `lesetraining/` | SODA Lesetraining | 독해 훈련, A1–C1, 텍스트 125개 |
+| `lesetraining/` | SODA Lesetraining | 독해 훈련, A1–C1, 텍스트 135개 |
 | `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 100세트 |
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 10챕터(총 50개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `sprechtraining/` | SODA Sprechtraining | 말하기 훈련, A1–C1과 MZ 구어체, 대화 60개, 독일어 음성 721줄 |
