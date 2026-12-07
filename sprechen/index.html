@@ -5582,9 +5582,153 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   })));
 })();
 
+/* 시험 데이터 확장: C1 Übung (챕터별 말하기 연습) · Kapitel 01~02 (2026-12-07)
+   - 챕터 제목·주제는 SODA C1 과정의 index.html(meta)에서 가져왔습니다. 챕터 본문은 비밀번호로 잠겨 있어 열지 못했으므로,
+     핵심 어휘·표현·문법 목표·배경 사실은 챕터 주제에 맞춰 이 파일에서 새로 썼습니다(챕터 Wortschatz와 다를 수 있습니다).
+   - 각 Übung은 Teil 하나로 이루어진 약 6분의 토론입니다. 구조와 평가 기준은 telc C1 Hochschule Modelltest 1 Teil 2(Diskussion)를 따르되,
+     인용문 대신 챕터의 토론 질문을 다룹니다. 파트너는 연습마다 pro / contra / gemischt 중 하나의 입장을 맡습니다.
+   - 앱은 hidden, eyebrow, rowLabel, tag를 사용합니다(챕터 Übungen의 Sprechen 탭에서 sprechen/#ueb-c1-NN 으로 열림). 새 챕터를 만들면 CH에 같은 형식으로 더하고 Worker의 EXAM_MAP에도 넣습니다. */
+(function () {
+  const BASE = EXAMS.find(e => e.id === 'telc-c1-hs').teile[1];
+  const R0 = BASE.rubric;
+  const RUB = Object.assign({}, R0, {
+    criteria: [Object.assign({}, R0.criteria[0], {
+      de: 'Inhalt (Diskussion zum Kapitel)', ko: '내용: 챕터 주제 토론',
+      desc_ko: '질문에 대해 분명한 입장을 정하고 논거와 예로 뒷받침했는가, 파트너의 논거에 반응하며 양쪽을 비교했는가, 해결책이나 절충안을 찾았는가(A 6 · B 4 · C 2 · D 0점)'
+    })].concat(R0.criteria.slice(1)),
+    notes: [
+      'SODA C1 챕터 말하기 연습입니다. 공식 시험은 아니지만 telc C1 Hochschule 말하기 Teil 2(토론)와 같은 기준으로 추정합니다: 내용 6점(A 6 · B 4 · C 2 · D 0점), 언어 세 기준(Flüssigkeit, Repertoire, Grammatische Richtigkeit) 각 8점(A 8 · B 5 · C 2 · D 0점).',
+      '인용문 대신 챕터의 토론 질문을 다룹니다. 분명한 입장, 논거와 예, 부분 동의와 반박, 되묻기, 가정 질문(Was wäre, wenn …?)에 대한 대답, 마지막의 해결책이나 절충안을 봅니다. 파트너의 말에 반응하지 않고 자기 의견만 이어 말하면 낮게 평가합니다.',
+      'C1에서는 복잡한 구조(간접화법의 접속법 I, 접속법 II, 수동, 명사화, 분사 구문)와 정교한 연결어(zumal, wohingegen, folglich, dennoch, insofern)를 시도했는지, 추상적인 내용을 정확한 어휘로 말했는지 봅니다. 6분 토론에서 학생 발화가 180단어보다 크게 적으면 유창성과 내용을 낮춥니다.'
+    ],
+    note_ko: '기준별 점수가 다릅니다(내용 6점, 언어 세 기준 각 8점, 합계 30점 만점). 발음·억양은 제외합니다. 공식 채점이 아닙니다.'
+  });
+
+  const RULES = [
+    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).',
+    'Reagiere zuerst konkret auf das, was A gesagt hat, und greife einen Gedanken oder ein Wort von A auf. Danach nennst du in drei bis vier Sätzen dein eigenes Argument mit einer Begründung oder einem Beispiel, wägst dabei ab („zwar …, aber …“, „einerseits …, andererseits …“) und gibst das Wort zurück.',
+    'Jeder Beitrag von dir hat höchstens vier Sätze und eine Frage. Du hältst keinen Vortrag, erklärst nichts und korrigierst A nicht.',
+    'Bleibt A an der Oberfläche oder antwortet nur kurz, hake nach („Woran machst du das fest?“, „Kannst du das an einem Beispiel zeigen?“, „Was würden Kritiker dazu sagen?“). Versteht A etwas nicht, sage es noch einmal mit anderen Worten.',
+    'Widersprich A im Lauf des Gesprächs mindestens zweimal höflich und begründet („Da muss ich dir widersprechen, denn …“, „Das sehe ich etwas differenzierter: …“) und stimme einmal teilweise zu („Das mag zwar stimmen, allerdings …“). Gib deine Haltung nur auf, wenn A dich mit einem guten Argument überzeugt, und sage dann, was dich überzeugt hat.',
+    'Stelle im Lauf des Gesprächs einmal eine hypothetische Frage („Was wäre, wenn …?“) und frage einmal nach einer Lösung oder einem Kompromiss. Wenn ein [Hinweis:] dazu kommt, dass die Zeit fast um ist, fasse in zwei Sätzen zusammen, worin ihr euch einig seid und worin nicht.',
+    'Bleibe ungefähr beim Thema des Kapitels (Nebenthemen siehe nächste Regel). Sprich auf C1-Niveau: abwechslungsreicher, genauer Wortschatz, Nebensätze, Konnektoren wie zumal, wohingegen, folglich und dennoch, gelegentlich Konjunktiv I in der indirekten Rede, Konjunktiv II, Passiv oder Nominalisierungen. Sprich dabei klar und gut verständlich, nicht wie in einem Fachvortrag, und duze A.',
+    UEB_FREE
+  ];
+
+  function build(c) {
+    const label = 'Kapitel ' + c.no;
+    const pqs = [c.question].concat(c.leit);
+    const persona = 'Deine erfundenen Angaben (bleibe dabei): Du heißt {n}, bist einunddreißig und lebst seit sieben Jahren in Deutschland. Du hast in Berlin studiert und arbeitest jetzt in der Forschung. ' + c.facts;
+    const stance = 'Deine Haltung zur Frage „' + c.question + '“: {STANCE} („pro“ = du bist eher dafür, „contra“ = du bist eher dagegen, „gemischt“ = du siehst Vor- und Nachteile). Vertritt sie freundlich, sachlich und mit Argumenten.';
+    const head = 'Ihr führt eine freie Diskussion von etwa sechs Minuten zum Kapitel „' + c.title + '“ (Thema: ' + c.topicDe + '). A übt Sprechen auf C1-Niveau, es gibt kein richtig oder falsch bei den Inhalten.\n' + persona + '\n' + stance +
+      '\nDiese Wörter bringst du im Gespräch ganz natürlich vor, aber nur wenn sie passen: ' + c.pwords + '.\nMögliche Fragen an A (nur Ideen, wähle frei und passe sie an das an, was A sagt): ' + pqs.map(q => '„' + q + '“').join(' ');
+    const rules = RULES.map((r, i) => (i + 3) + '. ' + r).join('\n');
+    const say = c.say.map(s => '„' + s + '“');
+    return Object.assign({}, BASE, {
+      askStarter: false, starterFixed: 'partner',
+      n: 1, no: 'Teil 1', name: 'Diskussion zum Kapitel', ko: '챕터 주제 토론',
+      summary_ko: c.ko1,
+      timing: { official: 360, extra: 60, prep: 90 }, minFinish: 120, prepLabel: '카드 읽기(약 1분 30초)',
+      stance: true,
+      rubric: RUB, evalNotes: ['이 연습의 문법 목표: ' + c.gramKo, '토론 질문: ' + c.question],
+      instruction: 'Sie diskutieren mit Ihrer Partnerin/Ihrem Partner etwa sechs Minuten über das Thema des Kapitels: „' + c.title + '“. Die Frage, die Leitpunkte und die Wörter helfen Ihnen. Beziehen Sie Stellung, begründen Sie Ihre Meinung mit Argumenten und Beispielen, gehen Sie auf die Argumente Ihrer Partnerin/Ihres Partners ein, wägen Sie ab und suchen Sie am Ende gemeinsam nach einer Lösung oder einem Kompromiss.',
+      instruction_ko: '파트너와 약 6분 동안 이 챕터의 주제 「' + c.titleKo + '」에 대해 토론합니다. 질문과 단어를 참고하십시오. 분명한 입장을 정하고 논거와 예로 뒷받침하며, 파트너의 논거에 반응하고 양쪽을 비교한 뒤, 마지막에 함께 해결책이나 절충안을 찾으십시오. 파트너는 연습할 때마다 찬성·반대·절충 가운데 하나의 입장을 맡습니다.',
+      sheet: [
+        { t: 'h', s: label + ' · ' + c.title, ko: c.titleKo },
+        { t: 'i', s: c.question, ko: c.questionKo },
+        { t: 'ul', items: c.leit, ko: c.leitKo },
+        { t: 'p', x: true, s: '아래 카드는 이 주제의 핵심 어휘와 표현입니다. 가능한 한 많이 사용하십시오. 의견에는 이유와 예를 붙이고, 「Das mag zwar stimmen, allerdings …」처럼 상대의 논거를 인정하면서 반박해 보십시오. 간접화법·접속법·명사화 같은 C1 구조를 시도하고, 대답만 하지 말고 파트너에게도 되물어 보십시오.' },
+        { t: 'cards', items: c.cards, ko: c.cardsKo },
+        { t: 'redemittel', items: c.say, ko: c.sayKo }
+      ],
+      choice: null,
+      intro: 'Wir machen eine Übung zum ' + label + ': „' + c.title + '“. Sie diskutieren etwa sechs Minuten mit {dat} über die Frage: ' + c.question + ' Beziehen Sie Stellung, begründen Sie Ihre Meinung und suchen Sie am Ende gemeinsam nach einer Lösung.',
+      procedure: 'Sie und die Partnerin diskutieren frei über die Frage des Kapitels. Man bezieht Stellung, begründet sie mit Argumenten und Beispielen, geht auf die Argumente der anderen Person ein und sucht am Ende nach einer Lösung. Ich sage Bescheid, wenn die Zeit um ist.',
+      flow: {
+        student: head + '\n1. A beginnt und sagt etwas zum Thema oder stellt dir eine Frage. Reagiere konkret darauf, nenne deine Haltung mit einem Grund und stelle dann die erste Frage aus deiner Liste.\n2. Führe das Gespräch weiter, aber nur eine Frage pro Beitrag.\n' + rules,
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute diskutieren wir über ' + c.topicShort + '.“ und stelle sofort die erste Frage: „' + pqs[0] + '“\n2. Höre die Antwort, reagiere konkret darauf, nenne deine Haltung mit einem Grund und führe das Gespräch weiter, aber nur eine Frage pro Beitrag.\n' + rules
+      },
+      redemittel: 'Meinung und Argumente: ' + say.join(' · ') + ' · „Wie stehst du dazu?“ · „Das mag zwar stimmen, allerdings …“ · „Woran machst du das fest?“ · „Ein denkbarer Kompromiss wäre, …“',
+      phrases: c.phrases.concat([
+        ['Wie stehst du dazu? / Wie siehst du das?', /\b(wie siehst du|was hältst du|was meinst du|wie stehst du|und du|wie ist das bei dir|siehst du das anders|woran machst du)\b/],
+        ['Das mag zwar stimmen, allerdings … / Da muss ich widersprechen', /(\bzwar\b|allerdings|widersprech|sehe das (anders|genauso|differenzierter)|hast (du )?recht|berechtigt|einwand|stimme (ich )?(dir )?(nur )?(teilweise |bedingt |völlig )?zu|dem halte ich)/],
+        ['Meines Erachtens … / Ich vertrete die Auffassung, dass …', /\b(meines erachtens|meiner ansicht nach|meiner meinung nach|aus meiner sicht|ich vertrete die (auffassung|ansicht|meinung)|ich bin (fest )?davon überzeugt|ich halte|ich bin der (meinung|auffassung))\b/],
+        ['zumal / wohingegen / folglich / dennoch / insofern', /\b(zumal|wohingegen|folglich|infolgedessen|insofern|dennoch|nichtsdestotrotz|demzufolge|wobei)\b/],
+        ['Ein denkbarer Kompromiss … / Man könnte …', /(kompromiss|lösung|man könnte|könnte man|vorschlag|mittelweg|wie wäre es|denkbar)/]
+      ]),
+      checks: [
+        { ko: '파트너에게 질문을 2개 이상 했다', kind: 'questions', yes: 2, maybe: 1 },
+        { ko: '파트너의 질문에 예·아니요보다 길게 답했다', kind: 'answers', yes: 8, maybe: 4 },
+        { ko: '자기 입장을 밝히고 이유를 네 번 이상 덧붙였다(weil, denn, da, zumal, deshalb, folglich)', kind: 'count', re: /\b(weil|denn|da|zumal|deshalb|deswegen|daher|folglich|sodass)\b/, yes: 4, maybe: 2, note: '이유 표현 {v}회' },
+        { ko: '주제 어휘를 사용했다(' + c.groupsKo + ')', kind: 'topics', groups: c.groups },
+        { ko: c.gramKo, kind: 'count', re: c.gramRe, yes: c.gramYes || 2, maybe: c.gramYes ? 0 : 1, note: c.gramNote },
+        { ko: 'C1 수준의 연결어를 사용했다(zumal, wohingegen, folglich, dennoch, insofern …)', kind: 'count', re: /\b(zumal|wohingegen|folglich|infolgedessen|insofern|dennoch|nichtsdestotrotz|demzufolge|wobei|einerseits|andererseits)\b/, yes: 2, maybe: 1, note: '연결어 {v}회' },
+        { ko: '파트너의 논거에 직접 반응했다(부분 동의·반박·되묻기)', kind: 'count', re: /(\bzwar\b|stimme|sehe das (genauso|anders|differenzierter)|widersprech|hast recht|berechtigt|einwand|da ist etwas dran|einverstanden|allerdings|andererseits|dem halte ich|woran machst du)/, yes: 2, maybe: 1, note: '반응 표현 {v}회' },
+        { ko: '가능한 해결책이나 절충안을 제안했다', kind: 'has', re: /(lösung|man könnte|könnte man|vorschlag|kompromiss|mittelweg|wie wäre es|sollte man|sollten wir|denkbar wäre)/, yesNote: '해결책을 제안하는 표현이 있습니다.', noNote: '해결책을 제안하는 표현이 없습니다.' },
+        { ko: '6분 토론에 맞는 분량으로 말했다', kind: 'words', yes: 180, maybe: 110, note: '내 단어 수 {v}(6분 토론에서 180단어 이상이 목표)' }
+      ]
+    });
+  }
+
+  const CH = [
+    {
+      no: '01', title: 'Wem gehört der Döner?', topicDe: 'Herkunft des Döners, Erfinderstreit und EU-Antrag', topicShort: 'den Döner und die Frage, ob man ihn mit EU-Regeln schützen sollte',
+      titleKo: '되너는 누구의 것인가', topicKo: '기원, 발명자 논쟁, EU 신청',
+      question: 'Sollten traditionelle Gerichte wie der Döner durch verbindliche EU-Regeln geschützt werden?',
+      questionKo: '되너 같은 전통 음식을 구속력 있는 EU 규정으로 보호해야 합니까?',
+      ko1: '되너의 기원과 발명자 논쟁을 바탕으로, 전통 음식을 EU 규정으로 보호해야 하는지를 파트너와 약 6분 동안 토론합니다.',
+      leit: ['Welche Rolle spielt der Döner in deinem Alltag oder in deinem Heimatland, und was verbindest du mit ihm?', 'Ist es überhaupt wichtig, wer den Döner im Brot erfunden hat? Wem „gehört“ ein Gericht, das durch Migration entstanden ist?', 'Was spricht für verbindliche Regeln, etwa Qualität und Tradition, und was dagegen, etwa Vielfalt und die Lage kleiner Imbisse?', 'Wie ließe sich eine Tradition schützen, ohne die Weiterentwicklung eines Gerichts zu verhindern?'],
+      leitKo: ['되너는 당신의 일상이나 고국에서 어떤 의미가 있고, 되너 하면 무엇이 떠오릅니까?', '빵에 넣은 되너를 누가 발명했는지가 정말 중요합니까? 이주를 통해 생겨난 음식은 누구의 것입니까?', '품질과 전통처럼 구속력 있는 규정을 지지하는 논거는 무엇이고, 다양성과 작은 가게의 사정처럼 반대하는 논거는 무엇입니까?', '음식이 계속 발전하는 것을 막지 않으면서 전통을 보호하려면 어떻게 할 수 있겠습니까?'],
+      cards: ['die Herkunft', 'der Erfinderstreit', 'etwas für sich beanspruchen', 'das kulturelle Erbe', 'Einspruch einlegen', 'sich weiterentwickeln', 'Mehrere Gastronomen behaupten, sie hätten den Döner im Brot erfunden.', 'Würde der Antrag angenommen, müssten viele Imbisse womöglich ihr Rezept ändern.'],
+      cardsKo: ['기원, 출신', '발명자 논쟁', '~을 자기 것이라고 주장하다', '문화유산', '이의를 제기하다', '계속 발전하다', '여러 요식업자가 빵에 넣은 되너를 자신이 발명했다고 주장합니다.', '신청이 받아들여진다면 많은 가게가 아마 조리법을 바꿔야 할 것입니다.'],
+      say: ['Der Verband argumentiert, man müsse … schützen.', 'Man darf nicht vergessen, dass …', 'Das mag zwar stimmen, allerdings …', 'Ich gebe zu bedenken, dass …', 'Ein denkbarer Kompromiss bestünde darin, …'],
+      sayKo: ['협회는 …을(를) 보호해야 한다고 주장합니다.', '…라는 점을 잊어서는 안 됩니다.', '그 말이 맞을 수도 있지만, …', '…라는 점도 생각해 보셨으면 합니다.', '생각해 볼 수 있는 절충안은 …하는 것입니다.'],
+      facts: 'Während deines Studiums hast du zwei Jahre lang in einem Dönerimbiss in Berlin-Kreuzberg gejobbt. Dein damaliger Chef hat neben Kalbfleisch auch Hähnchen- und Putenfleisch angeboten, weil die Kundschaft das wollte. ' +
+        'Hintergrund (nenne nur, was gerade passt, und erfinde keine weiteren Zahlen, Namen oder Jahreszahlen): Fleisch an einem senkrechten Drehspieß zu garen, stammt aus der osmanisch-türkischen Küche. Der Döner im Fladenbrot mit Salat und Soße ist dagegen in Deutschland entstanden, meist wird Berlin Anfang der Siebzigerjahre genannt. Mehrere türkischstämmige Gastronomen haben für sich beansprucht, ihn erfunden zu haben; einen eindeutigen Beweis gibt es nicht. ' +
+        'Ein türkischer Döner-Verband hat bei der EU beantragt, den Döner als garantiert traditionelle Spezialität eintragen zu lassen. Dann wäre genau vorgeschrieben, welches Fleisch verwendet und wie es zubereitet und geschnitten wird. Deutschland hat dagegen Einspruch eingelegt. ' +
+        'Für verbindliche Regeln spricht: Sie sichern Qualität und erkennen die türkische Tradition an. Dagegen spricht: Der Döner im Brot hat sich in Deutschland mit seiner Kundschaft weiterentwickelt, und strenge Vorschriften würden kleine Imbisse belasten. Eine mögliche Lösung: den Namen „Döner“ frei lassen, aber eine geschützte Zusatzbezeichnung für die traditionelle Zubereitung einführen.',
+      pwords: 'die Herkunft, der Erfinderstreit, für sich beanspruchen, das kulturelle Erbe, Einspruch einlegen, sich weiterentwickeln',
+      phrases: [['Herkunft / kulturelles Erbe / Tradition', /(herkunft|ursprung|erbe|tradition|stammt)/], ['für sich beanspruchen / erfunden haben', /(beanspruch|erfunden|erfinder|erfindung)/], ['Einspruch / Vorschriften / Antrag', /(einspruch|vorschrift|antrag|verordnung|regelung|regeln|schützen|geschützt)/]],
+      groupsKo: '되너와 음식 문화·기원과 발명 논쟁·EU 규정과 절충안',
+      groups: [/(döner|kebab|imbiss|gericht|fleisch|brot|essen|küche|rezept)/, /(herkunft|ursprung|erfind|tradition|erbe|migration|gastarbeiter|türk|beanspruch)/, /(\beu\b|europ|antrag|einspruch|vorschrift|regel|schutz|schütz|spezialität|kompromiss|qualität)/],
+      gramKo: '간접화법으로 남의 주장을 전했다(접속법 I·II: er habe … erfunden, sie hätten …, man müsse …)', gramRe: /\b(sei|seien|habe|hätten|müsse|könne|solle|dürfe|werde|wolle)\b/, gramNote: '간접화법 표지 {v}회'
+    },
+    {
+      no: '02', title: 'Der Kluge Hans', topicDe: 'der Kluge Hans, Erwartungseffekte und die Intelligenz von Tieren', topicShort: 'den Klugen Hans und die Frage, wie klug Tiere wirklich sind',
+      titleKo: '영리한 한스', topicKo: '계산하는 말, 착오, 그리고 그 결과',
+      question: 'Werden die geistigen Fähigkeiten von Tieren eher überschätzt?',
+      questionKo: '동물의 지적 능력은 과대평가되는 편입니까?',
+      ko1: '계산하는 말 「영리한 한스」의 착오를 바탕으로, 우리가 동물의 지능을 과대평가하는지, 연구에서 기대가 결과를 어떻게 바꾸는지를 파트너와 약 6분 동안 토론합니다.',
+      leit: ['Hast du schon einmal erlebt, dass ein Tier scheinbar etwas verstanden hat? Wie hast du dir das erklärt?', 'Was lässt sich aus dem Irrtum um den Klugen Hans für die Wissenschaft lernen?', 'Sehen wir in Tieren oft mehr, als tatsächlich da ist, oder unterschätzen wir sie eher?', 'Wie müsste man Versuche gestalten, damit Erwartungen das Ergebnis nicht beeinflussen?'],
+      leitKo: ['동물이 무언가를 알아듣는 것처럼 보인 적이 있습니까? 그것을 어떻게 설명했습니까?', '영리한 한스를 둘러싼 착오에서 과학은 무엇을 배울 수 있습니까?', '우리는 동물에게서 실제보다 더 많은 것을 보는 편입니까, 아니면 오히려 과소평가합니까?', '기대가 결과에 영향을 주지 않으려면 실험을 어떻게 설계해야 하겠습니까?'],
+      cards: ['der Trugschluss', 'unbewusste Signale aussenden', 'die Erwartungshaltung', 'jemanden überschätzen', 'einer Sache auf den Grund gehen', 'der Doppelblindversuch', 'Das Pferd soll sogar Brüche berechnet haben.', 'Hätte Pfungst nicht so genau hingesehen, wäre der Irrtum vielleicht nie aufgefallen.'],
+      cardsKo: ['잘못된 결론, 착각', '무의식적인 신호를 보내다', '기대하는 태도', '~을 과대평가하다', '~의 진상을 끝까지 파고들다', '이중맹검 실험', '그 말은 심지어 분수까지 계산했다고 합니다.', '풍스트가 그렇게 꼼꼼히 살펴보지 않았다면 그 착오는 아마 끝내 드러나지 않았을 것입니다.'],
+      say: ['… soll … gekonnt haben.', 'Das dürfte daran liegen, dass …', 'Man darf nicht außer Acht lassen, dass …', 'Dem halte ich entgegen, dass …', 'Hätte man …, wäre … nicht passiert.'],
+      sayKo: ['…은(는) …을(를) 할 수 있었다고 합니다.', '그것은 아마 …때문일 것입니다.', '…라는 점을 간과해서는 안 됩니다.', '그에 대해 저는 …라고 반박합니다.', '…했더라면 …은(는) 일어나지 않았을 것입니다.'],
+      facts: 'Du arbeitest an einem Institut für Verhaltensbiologie und testest dort, wie Rabenvögel Aufgaben lösen. Bei euch kennt die Person, die einen Vogel testet, die richtige Lösung nicht, genau wegen des Klugen Hans. Dein Hund zu Hause scheint jedes Wort zu verstehen, aber du weißt, dass er vor allem auf Tonfall und Gesten reagiert. ' +
+        'Hintergrund (nenne nur, was gerade passt, und erfinde keine weiteren Zahlen, Namen oder Jahreszahlen): Anfang des zwanzigsten Jahrhunderts führte der ehemalige Lehrer Wilhelm von Osten in Berlin sein Pferd Hans vor. Hans schien zu rechnen und Fragen zu beantworten, indem er mit dem Huf klopfte. Eine Kommission fand zunächst keinen Betrug. ' +
+        'Der Psychologe Oskar Pfungst wies dann nach, dass Hans nur richtig antwortete, wenn der Fragende die Lösung kannte und Hans ihn sehen konnte: Das Pferd reagierte auf winzige, unbewusste Bewegungen der Menschen. Seitdem spricht man vom Kluger-Hans-Effekt, und in vielen Versuchen achtet man darauf, dass die Versuchsleitung die richtige Lösung oder die Gruppeneinteilung nicht kennt, zum Beispiel im Doppelblindversuch. ' +
+        'Für die These, dass wir Tiere überschätzen: Wir deuten tierisches Verhalten menschlich und sehen, was wir sehen wollen. Dagegen spricht: Heutige Studien zeigen, dass zum Beispiel Rabenvögel, Menschenaffen oder Bienen erstaunliche Fähigkeiten haben, die man lange unterschätzt hat. Eine mögliche Lösung: Versuche konsequent verblindet durchführen und von anderen Teams wiederholen lassen.',
+      pwords: 'der Trugschluss, unbewusste Signale, die Erwartungshaltung, überschätzen, einer Sache auf den Grund gehen, der Doppelblindversuch',
+      phrases: [['… soll … haben (Behauptung wiedergeben)', /\b(soll|sollen|will|wollen)\b[^.?!]{0,60}\b(haben|sein)\b/], ['unbewusste Signale / Erwartungshaltung', /(signal|unbewusst|erwartung|körpersprache|geste)/], ['überschätzen / unterschätzen', /(überschätz|unterschätz)/]],
+      groupsKo: '동물의 지능·기대와 무의식적 신호·연구 방법',
+      groups: [/(pferd|hans|tier|hund|katze|rabe|affe|vogel|biene|intelligen|klug|rechnen|zählen)/, /(erwartung|signal|unbewusst|irrtum|trugschluss|täusch|beobacht|beeinfluss|körpersprache)/, /(wissenschaft|forsch|versuch|experiment|studie|blind|methode|kontroll|beweis|wiederhol)/],
+      gramKo: '주장이나 추측을 화법조동사로 표현했다(soll … gekonnt haben, muss … gesehen haben, dürfte … sein)', gramRe: /\b(soll|sollen|will|wollen|muss|müssen|dürfte|dürften|könnte|könnten|mag)\b[^.?!]{0,60}\b(haben|sein|worden)\b/, gramNote: '화법조동사(전언·추측) {v}회', gramYes: 1
+    }
+  ];
+
+  EXAMS.push(...CH.map(c => ({
+    id: 'ueb-c1-' + c.no, org: 'Übung', level: 'C1', access: 'C1', hidden: true, mdt: parseInt(c.no, 10),
+    name: 'Übung · Kapitel ' + c.no, short: 'C1 Übung', label: 'C1 Übung Kapitel ' + c.no + ' · ' + c.title,
+    ko: 'C1 · 챕터 말하기 연습', lead_ko: c.ko1,
+    eyebrow: 'ÜBUNG · KAPITEL ' + c.no, rowLabel: 'Kapitel ' + c.no, tag: 'C1 Kapitel ' + c.no,
+    teile: [build(c)]
+  })));
+})();
+
 /* 마지막에 실행: 표시 순서(A2 → B1 → B2, 같은 레벨은 Goethe → telc, 각 시험 안에서 Modelltest 번호순) */
 (function () {
-  const ORDER = { 'goethe-a2': 0, 'goethe-b1': 1, 'telc-b1': 2, 'goethe-b2': 3, 'telc-b2': 4, 'telc-c1-hs': 4.2, 'ueb-a1': 4.5, 'ueb-a2': 5, 'ueb-b1': 6, 'ueb-b2': 7 };
+  const ORDER = { 'goethe-a2': 0, 'goethe-b1': 1, 'telc-b1': 2, 'goethe-b2': 3, 'telc-b2': 4, 'telc-c1-hs': 4.2, 'ueb-a1': 4.5, 'ueb-a2': 5, 'ueb-b1': 6, 'ueb-b2': 7, 'ueb-c1': 8 };
   const fam = e => e.id.replace(/-\d+$/, '');
   EXAMS.sort((a, b) => ORDER[fam(a)] - ORDER[fam(b)] || a.mdt - b.mdt);
 })();
@@ -5637,6 +5781,8 @@ const PARTNERS = {
 const SLOW_MODEL = 'eleven_v3_conversational';
 /* 연습(Übung): 학생이 독일어로 "더 천천히" 하고 말하면 파트너가 문장을 짧게 끊어 천천히 다시 말합니다. */
 const SLOW_RULE = ' Sprich von Anfang an ruhig und deutlich, in kurzen Sätzen. Sagt A „Langsamer, bitte“, „Bitte langsamer“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, dann wiederhole sofort deinen letzten Satz langsamer: nur kurze Hauptsätze, einfache Wörter, nach jeder kleinen Wortgruppe eine Pause (Komma oder „…“). Bei „Noch langsamer“ oder „Sehr langsam“ sprichst du fast Wort für Wort mit deutlichen Pausen. Bleibe danach bei diesem langsameren Stil, bis A sagt, dass du normal sprechen kannst. Erkläre dabei nichts und entschuldige dich nicht lange.';
+/* C1 연습: 처음부터 짧은 문장으로 말하면 C1 토론이 되지 않으므로, 평소에는 완전한 문장으로 말하고 학생이 요청할 때만 천천히·쉽게 말합니다. */
+const SLOW_RULE_C1 = ' Sprich ruhig und deutlich, in vollständigen, gut gegliederten Sätzen. Sagt A „Langsamer, bitte“, „Bitte langsamer“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, dann wiederhole sofort deinen letzten Gedanken langsamer und einfacher: kürzere Sätze, häufigere Wörter, nach jeder Wortgruppe eine kleine Pause. Bleibe danach bei diesem Stil, bis A sagt, dass du normal sprechen kannst. Erkläre dabei nichts und entschuldige dich nicht lange.';
 const SLOW_HINT = "상대의 말이 너무 빠르면 독일어로 'Langsamer, bitte.'(더 천천히), 'Noch langsamer, bitte.'(더더 천천히), 'Sehr langsam, bitte.'(아주 천천히)라고 말하십시오. 상대가 문장을 짧게 끊어 천천히 다시 말해 줍니다.";
 const SLOW_VOICE = { examiner: 'x9tGbxYQaoX72Y8bvqBh', f: 'Z7EQwZlWLHEUmVlc3zrw', m: 'NbcmfEb55Wznc9QUicaX' };
 const SKILLS = {
@@ -5758,12 +5904,12 @@ const AudioIO = {
 };
 
 /* ------------------------------------------------------------------ 대화 녹음
-   - 대화를 녹음하는 연습: REC_ON(ex)가 참인 연습(SODA GRAMMATIK KURS 과제의 말하기 연습 ueb-a1-NN, SODA A2·B1·B2 챕터 연습 ueb-a2-NN·ueb-b1-NN·ueb-b2-NN).
+   - 대화를 녹음하는 연습: REC_ON(ex)가 참인 연습(SODA GRAMMATIK KURS 과제의 말하기 연습 ueb-a1-NN, SODA A2·B1·B2·C1 챕터 연습 ueb-a2-NN·ueb-b1-NN·ueb-b2-NN·ueb-c1-NN).
    - 마이크 소리와 상대(파트너) 목소리를 한 파일로 녹음합니다. 녹음은 서버로 보내지 않고, 어디에도 저장하지 않고 메모리에만 둡니다.
    - 연습이 끝난 화면(v-after)에서 다시 듣고 파일로 내려받습니다. 이 화면을 나가거나(다른 화면으로 이동) 창을 닫으면 녹음은 지워집니다.
      내려받지 않은 녹음이 있을 때 창을 닫으려 하면 브라우저가 한 번 묻습니다.
    - 예전 판(IndexedDB 'soda-sprechen-rec'에 저장하던 판)이 남긴 녹음은 페이지를 열 때 지웁니다. */
-const REC_ON = ex => !!ex && /^ueb-(a1|a2|b1|b2)-\d\d$/.test(ex.id);
+const REC_ON = ex => !!ex && /^ueb-(a1|a2|b1|b2|c1)-\d\d$/.test(ex.id);
 try { if (window.indexedDB) indexedDB.deleteDatabase('soda-sprechen-rec'); } catch (e) { }
 const Rec = {
   mr: null, dest: null, chunks: [], type: '', t0: 0, pending: null,
@@ -6185,6 +6331,7 @@ function renderToc() {
   }
   $('#tocWho').textContent = S.user.id + ' 님, 연습할 시험을 고르십시오. ' + (unlimited() ? '이 계정은 연습 횟수 제한이 없습니다.' : 'Teil마다 최대 ' + maxA() + '회 연습할 수 있습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.');
   const noAccess = S.target && !mine.some(e => e.id === S.target) ? EXAMS.find(e => e.id === S.target) : null;
+  if (S.targetMiss) { const n = document.createElement('div'); n.className = 'card'; n.innerHTML = '<p><b>' + esc(S.targetMiss.replace(/^ueb-(\w\d)-(\d\d)$/, (m, l, k) => l.toUpperCase() + ' Kapitel ' + k)) + '</b> 말하기 연습은 아직 준비 중입니다. 준비되면 같은 링크로 열 수 있습니다.</p>'; box.appendChild(n); }
   if (noAccess) { const n = document.createElement('div'); n.className = 'card'; n.innerHTML = '<p><b>' + esc(noAccess.label) + '</b> 연습은 이 아이디로 아직 열려 있지 않습니다. 선생님께 문의해 주십시오.</p>'; box.appendChild(n); }
   groupsOf(mine).forEach(g => {
     const card = document.createElement('div'); card.className = 'card exam-card pick';
@@ -6450,6 +6597,8 @@ const gdHelpText = h => h ? [['ex', '예시 대답 듣기'], ['rep', '질문 다
 /* ------------------------------------------------------------------ 준비 */
 function startPrep(ex, tn) {
   S.openEx = ex.id;
+  /* 말 속도를 직접 고르지 않았으면 연습 레벨에 맞는 기본값을 씁니다(C1 연습 0.95배, 그 밖 0.8배). 고른 속도는 그대로 둡니다. */
+  if (!Pref.speedSet) setSpeed(ex.hidden && ex.level === 'C1' ? 0.95 : 0.8, false);
   const T = ex.teile[tn - 1], tm = T.timing;
   S.cur = { ex, t: tn };
   $('#prepEyebrow').textContent = ex.label + ' · ' + T.no;
@@ -6523,7 +6672,7 @@ function partnerVars(A) {
   const T = A.T;
   if (gdOf(T)) return { partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: gdLevelRules(A), teil_label: T.no + ' · ' + T.name, task_text: gdTaskDe(A.ex, T), flow: gdFlow(A), redemittel: T.redemittel };
   return {
-    partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: APP.levels[A.ex.level] + SKILLS[A.skill].rule + (A.partner.gender === 'm' ? ' Du bist männlich: Teilnehmer B, nicht Teilnehmerin.' : '') + (A.ex.hidden ? SLOW_RULE : ''),
+    partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: APP.levels[A.ex.level] + SKILLS[A.skill].rule + (A.partner.gender === 'm' ? ' Du bist männlich: Teilnehmer B, nicht Teilnehmerin.' : '') + (A.ex.hidden ? (A.ex.level === 'C1' ? SLOW_RULE_C1 : SLOW_RULE) : ''),
     teil_label: T.no + ' · ' + T.name, task_text: taskTextDe(A.ex, T, A.studentItem && A.studentItem.id),
     flow: fill(A.starter === 'student' ? T.flow.student : T.flow.partner, A), redemittel: T.redemittel
   };
@@ -7573,6 +7722,8 @@ $('#btnResultAll').onclick = () => makeResultFile(myExams().map(e => e.id));
 $('#exNotes').addEventListener('input', () => { if (S.cur) S.notes[ckey(S.cur.ex, S.cur.t)] = $('#exNotes').value; });
 /* 모의고사 페이지의 「말하기 실전 연습」 링크로 들어오면(주소 끝 #goethe-b1-2 등) 로그인부터 보여 주고, 로그인 뒤 그 시험을 맨 위에 둡니다. */
 S.target = (() => { const h = decodeURIComponent((location.hash || '').replace(/^#(exam=)?/, '')); return EXAMS.some(e => e.id === h) ? h : null; })();
+/* 챕터에서 아직 만들지 않은 말하기 연습(#ueb-…)으로 들어온 경우: 목록 위에 「준비 중」 안내를 보입니다. */
+S.targetMiss = (() => { const h = decodeURIComponent((location.hash || '').replace(/^#(exam=)?/, '')); return /^ueb-[a-c][12]-\d\d$/.test(h) && !EXAMS.some(e => e.id === h) ? h : null; })();
 show(S.target ? 'v-login' : 'v-cover');
 /* 학습 포탈에 로그인되어 있으면 로그인 화면을 거치지 않습니다. */
 portalLogin(true);
