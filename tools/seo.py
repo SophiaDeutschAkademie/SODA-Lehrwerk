@@ -44,8 +44,8 @@ PAGES = [
      '독일어 문법을 Lektion 37개로 정리한 무료 교재. 과마다 연습문제가 있고 통합 복습 4세트와 부록 암기 노트가 있습니다. C1 문법 9개 과와 연습도 함께 있습니다. 소피아 독일어학원.',
      'grammatik/icons/icon-512.png'),
     ('lesetraining/index.html',
-     '독일어 독해 훈련 · A1–C1 텍스트 125개 | SODA Lesetraining',
-     'A1부터 C1까지 레벨별 독일어 텍스트 125개로 하는 독해 훈련. 독해 문제, 패러프레이징, 주요 문법, 단어와 숙어를 함께 공부합니다. 소피아 독일어학원.',
+     '독일어 독해 훈련 · A1–C1 텍스트 135개 | SODA Lesetraining',
+     'A1부터 C1까지 레벨별 독일어 텍스트 135개로 하는 독해 훈련. 독해 문제, 패러프레이징, 주요 문법, 단어와 숙어를 함께 공부합니다. 소피아 독일어학원.',
      'lesetraining/assets/icon-512.png'),
     ('hoertraining/index.html',
      '독일어 듣기 훈련 · A1–C1 100세트 | SODA Hörtraining',
@@ -125,7 +125,7 @@ PAGES = [
      'assets/icons/icon-512.png'),
     ('lernmethoden/index.html',
      '독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원',
-     '독일어를 효과적으로 공부하는 방법을 연구를 근거로 정리한 글 42편. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 직전 한 달까지 다룹니다.',
+     '독일어를 효과적으로 공부하는 방법을 연구를 근거로 정리한 글 43편. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 직전 한 달까지 다룹니다.',
      'lernmethoden/icons/icon-512.png'),
 ]
 

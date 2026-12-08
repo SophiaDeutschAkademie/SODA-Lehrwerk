@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script id="soda-theme-js">
+(function(){
+  var KEY='soda-theme', d=document.documentElement, t='dark';
+  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s;}catch(e){}
+  function apply(v){
+    d.setAttribute('data-theme',v); d.style.colorScheme=v;
+    var m=document.querySelector('meta[name="color-scheme"]'); if(m) m.setAttribute('content',v);
+    var c=document.querySelector('meta[name="theme-color"]'); if(c) c.setAttribute('content',v==='dark'?'#14181E':'#FAFAF8');
+  }
+  apply(t);
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  function mount(){
+    if(document.getElementById('soda-theme-btn')) return;
+    var b=document.createElement('button'); b.type='button'; b.id='soda-theme-btn'; b.className='soda-theme-btn';
+    function paint(){ var dk=d.getAttribute('data-theme')==='dark'; b.innerHTML=dk?SUN:MOON; b.setAttribute('aria-pressed',dk?'true':'false'); b.setAttribute('aria-label','다크 모드 '+(dk?'끄기':'켜기')); b.title='다크 모드 '+(dk?'켜짐':'꺼짐')+' · 누르면 '+(dk?'라이트':'다크')+'로 바뀌어요'; }
+    b.addEventListener('click',function(){ var n=d.getAttribute('data-theme')==='dark'?'light':'dark'; apply(n); try{localStorage.setItem(KEY,n);}catch(e){} paint(); });
+    paint(); document.body.appendChild(b);
+    if(!document.getElementById('soda-toc-btn')){ var a=document.createElement('a'); a.id='soda-toc-btn'; a.className='soda-toc-btn'; a.href='../../#inhalt'; a.setAttribute('aria-label','홈(목차)으로 돌아가기'); a.title='홈 · 목차로'; a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>'; document.body.appendChild(a); }
+  }
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모래시계 훈련법: 같은 이야기를 4분, 3분, 2분 동안 세 번 말하기 · 독일어 공부법 | 소피아 독일어학원</title>
+<meta name="description" content="같은 내용을 시간을 줄여 가며 세 번 말하는 훈련의 근거와 혼자 하는 순서, 틀린 형태를 고치는 점검 단계">
+<link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/sprechen-5.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="모래시계 훈련법: 같은 이야기를 4분, 3분, 2분 동안 세 번 말하기">
+<meta property="og:description" content="같은 내용을 시간을 줄여 가며 세 번 말하는 훈련의 근거와 혼자 하는 순서, 틀린 형태를 고치는 점검 단계">
+<meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/sprechen-5.html">
+<meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/icons/icon-512.png">
+<meta property="article:published_time" content="2026-12-09">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14181E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/pretendard.css">
+<link rel="stylesheet" href="article.css?v=aaa837f8c1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "모래시계 훈련법: 같은 이야기를 4분, 3분, 2분 동안 세 번 말하기", "description": "같은 내용을 시간을 줄여 가며 세 번 말하는 훈련의 근거와 혼자 하는 순서, 틀린 형태를 고치는 점검 단계", "inLanguage": "ko", "datePublished": "2026-12-09", "mainEntityOfPage": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/sprechen-5.html", "image": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/icons/icon-512.png", "articleSection": "말하기 (Sprechen)", "author": {"@type": "Organization", "name": "Sophia Deutsch Akademie (소피아 독일어학원)", "url": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/"}, "publisher": {"@type": "Organization", "name": "Sophia Deutsch Akademie (소피아 독일어학원)", "logo": {"@type": "ImageObject", "url": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/icons/icon-512.png"}}}</script>
+<script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<article class="reader">
+<nav class="crumbs" aria-label="위치"><a class="pill" href="../#inhalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>독일어 공부법 목록</a></nav>
+<p class="a-eb">Sprechen<i>·</i>말하기 5/5</p>
+<h1>모래시계 훈련법: 같은 이야기를 4분, 3분, 2분 동안 세 번 말하기</h1>
+<p class="a-sum">같은 내용을 시간을 줄여 가며 세 번 말하는 훈련의 근거와 혼자 하는 순서, 틀린 형태를 고치는 점검 단계</p>
+<p class="a-meta">약 13분 · 소피아 독일어학원</p>
+<div class="body">
+<p>수업에서 B1 학생에게 지난 주말 이야기를 해 보라고 하면 첫 문장은 금방 나옵니다. 둘째 문장부터 말이 끊깁니다. 동사를 어디에 둘지, 과거분사가 어떤 형태인지 하나씩 떠올리느라 문장마다 몇 초씩 멈춥니다. 그 이야기를 한 번 더 해 보라고 하면 두 번째에는 확실히 덜 멈춥니다. 세 번째에는 더 빨라집니다.</p>
+<p>이 글에서는 이 변화를 이용한 훈련을 소개합니다. 같은 이야기를 세 번 하되, 말하는 시간을 4분, 3분, 2분으로 줄입니다. 연구에서는 4/3/2라고 하고, 소피아 독일어학원에서는 시간이 점점 줄어드는 모양을 따서 모래시계 훈련법이라고 부릅니다. <a class="xref" href="sprechen-3.html">말하기 공부법 3편</a>에서 유창성을 기르는 훈련으로 잠깐 소개했습니다. 결론을 먼저 적습니다.</p>
+<ul><li>같은 내용을 되풀이하면 앞에서 쓴 단어와 문장 구조를 다시 쓰게 됩니다. 같은 주제로 세 번 말한 학습자는 새 주제로 말할 때도 덜 끊겼습니다.</li><li>시간을 같게 두었을 때보다 줄였을 때 유창성이 더 많이 늘었습니다. 혼자 말하는 연습에서도 결과는 같았습니다.</li><li>시간을 줄이는 것만으로는 정확성이 늘지 않았습니다. 틀린 형태를 짚어 주는 단계를 더한 집단은 유창성과 함께 정확성도 일부 늘었습니다. 그래서 이 훈련에는 점검 단계가 들어 있습니다.</li></ul>
+<h2 id="sprechen-5-4-3-2는-어떤-훈련인가">4/3/2는 어떤 훈련인가</h2>
+<p>4/3/2는 1983년에 모리스(Maurice)가 수업 활동으로 처음 제안했고, 네이션(Nation)이 1989년에 그 효과를 조사했습니다. 원래 방식은 이렇습니다. 잘 아는 주제 하나를 정해 잠깐 준비한 뒤, 같은 내용을 세 사람에게 차례로 말합니다. 첫 번째 상대에게는 4분, 두 번째 상대에게는 3분, 세 번째 상대에게는 2분 동안 말합니다. 상대가 매번 바뀌므로 듣는 사람은 늘 그 이야기를 처음 듣습니다.</p>
+<p>네이션은 유창성 연습이 되려면 갖춰야 할 조건을 이렇게 정리했습니다.</p>
+<ul><li>내용을 전하는 데 집중합니다.</li><li>평소보다 빠르게 해야 한다는 압박이 있습니다.</li><li>말하는 양이 많습니다.</li><li>모르는 단어나 문법이 없습니다.</li></ul>
+<p>4/3/2는 네 조건을 모두 갖췄습니다. 전할 내용이 있고, 시간이 줄어들고, 세 번에 걸쳐 9분을 말하고, 아는 주제를 고르므로 새 단어가 필요 없습니다.</p>
+<p>초기 연구(Nation 1989, Arevart &amp; Nation 1991)에서는 첫 번째와 세 번째 발화를 비교했고, 세 번째에 말이 더 빠르고 머뭇거림이 적었습니다. 다만 같은 활동 안에서 비교했기 때문에, 훈련이 끝난 뒤에도 효과가 남는지는 알 수 없었습니다.</p>
+<h2 id="sprechen-5-같은-이야기를-되풀이했는데-왜-다른-주제에서도-빨라질까">같은 이야기를 되풀이했는데 왜 다른 주제에서도 빨라질까</h2>
+<h3 id="sprechen-5-훈련-효과가-새-주제로-옮겨-갔습니다">훈련 효과가 새 주제로 옮겨 갔습니다</h3>
+<p>더 용(de Jong)과 퍼페티(Perfetti)는 2011년에 미국 대학의 영어 학습자에게 시간을 4분, 3분, 2분으로 줄여 가며 말하게 했습니다. 한 집단은 같은 주제로 세 번, 다른 집단은 회차마다 새 주제로 말했습니다. 훈련이 끝난 뒤 처음 보는 주제로 말하게 하자, 같은 주제를 되풀이한 집단만 말이 끊기는 시간이 줄었습니다. 이 변화는 한 주 뒤와 네 주 뒤에도 남아 있었습니다. 이 연구는 <a class="xref" href="lernplanung-3.html">학습 계획 3편</a>에서 자세히 다뤘습니다.</p>
+<h3 id="sprechen-5-되풀이하면-앞에서-쓴-단어와-구조를-다시-씁니다">되풀이하면 앞에서 쓴 단어와 구조를 다시 씁니다</h3>
+<p>더 용과 퍼페티의 실험에서 훈련 때 쓴 단어와 훈련 뒤 검사에서 쓴 단어는 거의 겹치지 않았습니다. 그래서 효과가 단어가 아니라 문법 구조에서 왔을 수 있다는 해석이 나왔습니다. 더 용은 2018년에 틸만(Tillman)과 함께 이 해석을 살폈습니다. 같은 내용을 바로 이어서 말할 때, 앞에서 쓴 단어와 세 단어 묶음을 얼마나 다시 쓰는지 쟀습니다. 세 단어 묶음에는 the red car 같은 단어 세 개의 묶음과, 관사-형용사-명사처럼 품사 세 개의 순서가 있습니다. 품사의 순서가 같으면 단어가 달라도 문장 구조는 같습니다.</p>
+<ul><li>같은 내용을 되풀이할 때 단어와 세 단어 묶음을 많이 다시 썼습니다.</li><li>시간을 줄여도 다시 쓰는 양은 늘지 않았습니다.</li><li>말이 잘 이어지지 않는 학습자일수록 앞에서 쓴 표현을 더 많이 다시 썼습니다.</li></ul>
+<p>두 연구의 설명은 이렇습니다. 같은 구조를 짧은 간격으로 여러 번 꺼내 쓰면 그 구조를 꺼내는 속도가 빨라집니다. 새 주제로 말할 때도 그 구조를 쓰므로 효과가 옮겨 갑니다.</p>
+<h3 id="sprechen-5-독일어에서-다시-쓰게-되는-구조">독일어에서 다시 쓰게 되는 구조</h3>
+<p>독일어로 지난 휴가 이야기를 세 번 하면 이런 틀이 거듭 나옵니다.</p>
+<div class="de" lang="de"><p>Letzten Sommer bin ich nach … gefahren.</p><p>Am ersten Tag haben wir … gemacht.</p><p>Das hat mir gefallen, weil …</p></div>
+<p>이 세 문장에는 한국인 학습자가 규칙은 알지만 말할 때 자주 놓치는 구조가 들어 있습니다.</p>
+<ul><li>부사구로 시작하면 동사가 둘째 자리에 오는 어순</li><li>조동사는 둘째 자리에, 과거분사는 문장 끝에 두는 현재완료</li><li>동사를 끝에 두는 weil 부문장</li></ul>
+<p>잭슨(Jackson)과 루프(Ruf)의 독일어 학습자 연구에서는 부사구로 시작하는 문장을 소리 내어 따라 말한 학습자들이 그 어순을 더 많이 썼습니다. 이 경향은 실험이 끝난 뒤에도 남았습니다(<a class="xref" href="sprechen-4.html">말하기 공부법 4편</a>). 모래시계 훈련법을 한 번 하면 이런 구조를 세 번씩 소리 내어 쓰게 됩니다.</p>
+<h2 id="sprechen-5-시간은-왜-줄일까">시간은 왜 줄일까</h2>
+<h3 id="sprechen-5-시간을-줄인-쪽에서-유창성이-가장-많이-늘었습니다">시간을 줄인 쪽에서 유창성이 가장 많이 늘었습니다</h3>
+<p>타이(Thai)와 보어스(Boers)는 2016년에 베트남의 영어 학습자 20명에게 같은 발표를 세 번 하게 했습니다. 한 조건에서는 시간을 4분, 3분, 2분으로 줄였고, 다른 조건에서는 시간을 줄이지 않았습니다. 유창성은 시간을 줄인 조건에서 가장 뚜렷하게 늘었습니다. 그러나 그 조건에서도 문장의 복잡성과 정확성에는 눈에 띄는 변화가 없었습니다. 보어스의 2014년 연구도 시간을 같게 두고 되풀이한 조건과 줄여 가며 되풀이한 조건을 비교했습니다. 유창성은 두 조건에서 모두 좋아졌고, 시간을 줄여 간 쪽이 더 좋아졌습니다.</p>
+<h3 id="sprechen-5-혼자-말할-때도-시간을-줄이는-것이-핵심이었습니다">혼자 말할 때도 시간을 줄이는 것이 핵심이었습니다</h3>
+<p>원래 4/3/2는 듣는 사람이 있는 활동입니다. 황(Huang)과 리우(Liu)는 2022년에 듣는 사람 없이 혼자 소리 내어 말하는 연습으로도 유창성이 느는지 알아봤습니다. 영어를 배우는 대학생 28명(CEFR B1)이 4주 동안 혼자 말하는 연습을 했습니다. 연구진은 두 가지를 바꿔 가며 네 조건을 만들었습니다. 하나는 말하는 시간을 회차마다 줄이는지, 다른 하나는 영어의 um, uh 같은 군말을 쓰지 못하게 하는지였습니다. 유창성은 말의 속도로 쟀는데, 같은 말을 되풀이하거나 고쳐 말한 부분과 군말은 빼고 셌습니다.</p>
+<ul><li>군말을 막아도 유창성에는 큰 차이가 없었습니다.</li><li>유창성을 끌어올린 것은 회차마다 시간을 줄이는 조건이었습니다.</li><li>시간을 줄인 조건에서 학습자들은 연습에 더 긍정적이었고 더 적극적으로 참여했습니다.</li></ul>
+<p>독일어로 말할 때 äh, ähm이 자주 나온다고 걱정하는 학생이 많습니다. 이 결과로 보면, 군말을 줄이는 데 힘을 쓰기보다 시간을 줄이는 규칙을 지키는 편이 낫습니다.</p>
+<h3 id="sprechen-5-말하는-속도는-처음-세-번에서-가장-많이-늘었습니다">말하는 속도는 처음 세 번에서 가장 많이 늘었습니다</h3>
+<p>램버트(Lambert), 코르모스(Kormos), 민(Minn)은 2017년에 일본의 영어 학습자 32명에게 말하기 과제 세 가지를 각각 여섯 번씩 되풀이하게 했습니다. 말하는 속도는 처음 세 번에서 가장 많이 늘었고, 다섯 번째까지 계속 늘었습니다. 절 중간의 군말은 네 번째까지 줄었습니다.</p>
+<p class="tagp"><span class="tg">제안</span> 세 번을 마친 다음 날, 같은 주제로 2분 동안 한 번 더 말합니다. 네 번째까지 절 중간의 군말이 줄고 다섯 번째까지 말하는 속도가 늘었다는 결과를 따른 것입니다. 연구에서는 바로 이어서 되풀이했습니다. 다음 날로 나누는 것은 간격을 둔 복습(<a class="xref" href="allgemein-2.html">일반 공부법 2편</a>)의 효과도 함께 얻으려는 제 제안입니다.</p>
+<h2 id="sprechen-5-시간만-줄이면-정확성은-늘지-않습니다">시간만 줄이면 정확성은 늘지 않습니다</h2>
+<p>트란(Tran)과 사이토(Saito)는 2021년에 베트남 대학생 36명을 세 집단으로 나누어 20분짜리 수업을 세 번 진행했습니다. 수업마다 잘 아는 주제 하나로 말했습니다.</p>
+<div class="tbl c2"><table><thead><tr><th>집단</th><th>한 일</th></tr></thead><tbody><tr><td>비교 집단</td><td>같은 내용을 3분씩 세 번 말했습니다.</td></tr><tr><td>4/3/2 집단</td><td>같은 내용을 4분, 3분, 2분 동안 세 번 말했습니다.</td></tr><tr><td>4/3/2 + 교정 집단</td><td>4분, 3분, 2분으로 세 번 말하고, 과거 시제 오류를 교정받았습니다.</td></tr></tbody></table></div>
+<p>교정 집단에서는 연구자가 과거 시제 오류를 적어 두었다가, 말이 끝난 뒤에 문법 설명과 함께 알려 주었습니다. 말하는 도중에는 끊지 않았습니다.</p>
+<ul><li>4/3/2 집단은 유창성이 늘었습니다. 말하는 속도가 빨라지고 끊김과 고쳐 말하기가 줄었습니다. 정확성은 늘지 않았습니다.</li><li>4/3/2 + 교정 집단도 유창성이 늘었고, 불규칙 동사 과거형의 정확성까지 늘었습니다. 규칙 동사 과거형의 정확성은 그대로였습니다.</li><li>교정 집단에서도 절 안에서 멈추는 횟수는 줄지 않았습니다.</li></ul>
+<p>앞에서 보았듯이 같은 내용을 되풀이하면 이전 회차의 표현을 다시 씁니다. 처음에 틀린 형태로 말했다면 그 틀린 형태도 다시 쓰게 됩니다. 이 부분은 실험으로 확인한 것이 아니라 앞의 연구 결과에서 끌어낸 제 해석입니다. 그래서 모래시계 훈련법에서는 1회차가 끝나면 그날 점검하기로 정한 형태 하나를 녹음으로 확인하고, 고친 뒤에 2회차로 넘어갑니다.</p>
+<h2 id="sprechen-5-혼자-하는-순서">혼자 하는 순서</h2>
+<p>준비물은 스마트폰 하나입니다. 타이머와 녹음기를 씁니다. 한 번에 15분 남짓 걸립니다.</p>
+<div class="tbl c2"><table><thead><tr><th>단계</th><th>할 일</th></tr></thead><tbody><tr><td>준비 2분</td><td>주제 하나를 정하고, 키워드 다섯 개와 오늘 점검할 형태 하나를 적습니다.</td></tr><tr><td>1회차 4분</td><td>녹음하면서 말합니다.</td></tr><tr><td>점검 3분</td><td>녹음을 들으며 점검할 형태만 확인하고, 고칠 곳을 세 개까지 적습니다.</td></tr><tr><td>2회차 3분</td><td>같은 내용을 고친 형태로 말합니다.</td></tr><tr><td>3회차 2분</td><td>같은 내용을 빠뜨리지 않고 말하며 녹음합니다.</td></tr><tr><td>확인 2분</td><td>3회차 녹음의 첫 1분을 받아 적고, 점검한 형태를 바르게 말했는지 봅니다.</td></tr></tbody></table></div>
+<h3 id="sprechen-5-주제는-아는-단어로-말할-수-있는-것으로-고릅니다">주제는 아는 단어로 말할 수 있는 것으로 고릅니다</h3>
+<p>모르는 단어를 찾아 가며 말하면 유창성 연습이 되지 않습니다. 지난 휴가, 내 일, 사는 도시, 좋아하는 음식처럼 아는 단어로 4분을 채울 수 있는 주제가 좋습니다. Goethe·telc 말하기 시험에서 자기 경험과 의견을 말하는 주제도 잘 맞습니다.</p>
+<h3 id="sprechen-5-메모에는-키워드만-적습니다">메모에는 키워드만 적습니다</h3>
+<p>완성된 문장을 적어 두고 읽으면 말하기 연습이 아니라 낭독 연습이 됩니다. <a class="xref" href="sprechen-3.html">말하기 공부법 3편</a>의 설계 조건에서 대본을 금지한 것과 같은 이유입니다.</p>
+<h3 id="sprechen-5-점검할-형태는-하루에-하나만-정합니다">점검할 형태는 하루에 하나만 정합니다</h3>
+<p>트란과 사이토의 연구도 과거 시제 하나만 교정했습니다. 마찬가지로 하루에 형태 하나만 정합니다. 현재완료의 조동사(haben/sein)와 과거분사, weil 뒤의 동사 자리, 부사구로 시작할 때의 동사 자리처럼 규칙은 알지만 말할 때 틀리는 형태가 좋습니다. 점검할 때는 그 형태만 봅니다. 다른 오류가 들리더라도 적지 않습니다.</p>
+<h3 id="sprechen-5-시간이-줄어도-내용은-줄이지-않습니다">시간이 줄어도 내용은 줄이지 않습니다</h3>
+<p>2분 안에 4분 동안 했던 내용을 모두 전합니다. 내용을 빼면 말이 빨라지는 것이 아니라 짧아질 뿐입니다. 키워드 다섯 개가 모두 나왔는지 확인합니다.</p>
+<h3 id="sprechen-5-h는-신경-쓰지-않습니다">äh는 신경 쓰지 않습니다</h3>
+<p>황과 리우의 연구에서 군말을 막아도 유창성에는 큰 차이가 없었습니다. 막히면 äh 하고 넘어갑니다. 한국어로 바꿔 말하지는 않습니다.</p>
+<p class="tagp"><span class="tg">제안</span> A2 수준이라면 3분, 2분, 1분 30초로 시작하고, 익숙해지면 4분, 3분, 2분으로 늘립니다. 이 시간은 연구에서 정한 것이 아니라 수업에서 쓰는 것입니다. 시간이 줄어든다는 점이 중요하므로 길이는 레벨에 맞춰 정합니다.</p>
+<h2 id="sprechen-5-예시-지난-휴가-이야기">예시: 지난 휴가 이야기</h2>
+<p>주제는 Mein letzter Urlaub(지난 휴가)입니다.</p>
+<div class="de" lang="de"><p>키워드: Busan · drei Tage · Strand · Fischmarkt · Wetter</p><p>점검할 형태: 현재완료(haben/sein과 과거분사)</p></div>
+<p>1회차(4분)의 앞부분입니다.</p>
+<div class="de" lang="de"><p>Letzten Sommer bin ich mit meinen Freunden nach Busan gefahren. Wir haben … äh … drei Tage dort geblieben. Am ersten Tag wir sind zum Strand gegangen. Am Abend haben wir auf dem Fischmarkt Fisch … gegesst.</p></div>
+<p>녹음을 들으며 현재완료만 확인합니다.</p>
+<div class="tbl c3 fit"><table><thead><tr><th>1회차</th><th>고친 형태</th><th>이유</th></tr></thead><tbody><tr><td>haben … geblieben</td><td>sind … geblieben</td><td>bleiben은 sein과 씁니다</td></tr><tr><td>gegesst</td><td>gegessen</td><td>essen의 과거분사는 불규칙</td></tr></tbody></table></div>
+<p>Am ersten Tag wir sind도 어순이 틀렸지만, 오늘 점검할 형태가 아니므로 적지 않습니다.</p>
+<p>3회차(2분)의 앞부분입니다.</p>
+<div class="de" lang="de"><p>Letzten Sommer bin ich mit meinen Freunden nach Busan gefahren. Wir sind drei Tage dort geblieben. Am ersten Tag wir sind zum Strand gegangen, und am Abend haben wir auf dem Fischmarkt frischen Fisch gegessen. Das Wetter war heiß, aber am Meer war es angenehm.</p></div>
+<p>점검한 두 곳은 고쳐졌고, 말이 멈춤 없이 이어졌습니다. 키워드 다섯 개도 모두 나왔습니다. 반면 어순은 3회차에서도 틀린 그대로입니다. 되풀이한다고 해서 보지 않은 오류가 저절로 고쳐지지는 않습니다. 이 어순은 다음 날 같은 이야기를 2분 동안 다시 할 때 점검할 형태로 정합니다.</p>
+<h2 id="sprechen-5-둘이-할-때">둘이 할 때</h2>
+<p>4/3/2의 원래 방식에서는 듣는 사람이 매번 바뀝니다. 세 명 이상이면 상대를 바꿔 가며 합니다. 1:1 말하기 스터디처럼 둘이 할 때는 듣는 사람이 같으므로, 듣는 사람에게 다른 일을 맡깁니다.</p>
+<ul><li>듣는 사람은 시간을 재고, 키워드가 모두 나왔는지 표시합니다.</li><li>말하는 사람이 정한 형태가 틀린 곳만 적어 두었다가, 회차가 끝나면 알려 줍니다. 말하는 도중에는 끊지 않습니다.</li><li>세 회차가 끝나면 역할을 바꿉니다.</li></ul>
+<p><a class="xref" href="sprechen-3.html">말하기 공부법 3편</a>의 3분할 훈련과 함께 할 때는 즉발 조건의 날에 이 훈련을 넣습니다.</p>
+<h2 id="sprechen-5-알아-둘-점">알아 둘 점</h2>
+<ul><li><strong>정확성은 따로 챙겨야 합니다.</strong> 시간을 줄여 되풀이한 연구에서 유창성은 늘었지만 정확성은 저절로 늘지 않았습니다. 점검 단계를 빼지 않습니다.</li><li><strong>절 안에서 멈추는 습관은 쉽게 줄지 않습니다.</strong> 트란과 사이토의 연구에서는 세 번의 수업이 끝난 뒤에도 절 안의 멈춤이 그대로였습니다. 램버트 연구팀의 연구에서 절 중간의 군말은 네 번째 발화까지 줄었습니다. 독일어는 과거분사와 분리 전철이 문장 끝에 오기 때문에 그 앞에서 멈추기 쉽습니다. 이 부분은 연구 결과가 아니라 제 분석입니다. 같은 주제를 다음 날 한 번 더 말하고, 이런 구조는 <a class="xref" href="sprechen-4.html">말하기 공부법 4편</a>의 방법으로 따로 연습합니다.</li><li><strong>새 단어를 익히는 훈련이 아닙니다.</strong> 모르는 단어가 필요한 주제는 먼저 단어와 표현을 공부한 뒤에 이 훈련으로 가져옵니다.</li></ul>
+<h2 id="sprechen-5-연구가-확인한-것">연구가 확인한 것</h2>
+<ul><li><strong>확인된 것.</strong> 같은 내용을 시간을 줄여 가며 세 번 말한 학습자는 유창성이 늘었습니다. 시간을 같게 두고 되풀이한 학습자보다 더 많이 늘었습니다(Boers 2014, Thai &amp; Boers 2016). 혼자 말하는 연습에서도 유창성을 끌어올린 것은 시간을 줄이는 조건이었습니다(Huang &amp; Liu 2022).</li><li><strong>확인된 것.</strong> 같은 주제를 되풀이한 학습자는 새 주제에서도 덜 끊겼고, 그 효과는 네 주 뒤에도 남았습니다(de Jong &amp; Perfetti 2011). 같은 내용을 되풀이할 때 학습자들은 앞에서 쓴 단어와 구조를 많이 다시 썼습니다(de Jong &amp; Tillman 2018).</li><li><strong>확인된 것.</strong> 시간을 줄이는 것만으로는 정확성이 늘지 않았습니다. 오류를 짚어 주는 교정을 더하자 일부 형태의 정확성이 함께 늘었습니다(Tran &amp; Saito 2021).</li></ul>
+<h2 id="sprechen-5-정리">정리</h2>
+<ol><li>모래시계 훈련법은 같은 내용을 4분, 3분, 2분 동안 세 번 말하는 4/3/2 훈련입니다.</li><li>같은 내용을 되풀이하면 앞에서 쓴 단어와 구조를 다시 쓰고, 그 효과는 새 주제로도 옮겨 갑니다.</li><li>시간을 줄여 가며 말하면 유창성이 더 많이 늘었고, 혼자 말할 때도 마찬가지였습니다. äh 같은 군말은 신경 쓰지 않습니다.</li><li>시간만 줄여서는 정확성이 늘지 않습니다. 1회차가 끝나면 점검할 형태 하나를 녹음으로 확인해 고친 뒤 다음 회차로 넘어갑니다.</li><li>주제는 아는 단어로 말할 수 있는 것으로 고르고, 메모에는 키워드만 적고, 2분 안에도 내용을 줄이지 않습니다.</li><li>세 번을 마친 다음 날 같은 주제로 한 번 더 말합니다. 절 안에서 멈추는 습관은 더 많이 되풀이해야 줄어듭니다.</li></ol>
+</div>
+<nav class="pn" aria-label="같은 분류의 글"><a class="pv" href="sprechen-4.html"><small>← 이전 글</small><b>들은 문장 구조가 내 입에서 나온다: 구조 점화로 말하기 훈련하기</b></a></nav>
+<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 43편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul><li><a href="../../grammatik/">문법 교재</a></li><li><a href="../../lesetraining/">독해 훈련</a></li><li><a href="../../hoertraining/">듣기 훈련</a></li><li><a href="../../schreibtraining/">쓰기 훈련</a></li><li><a href="../../sprechtraining/">말하기 훈련</a></li><li><a href="../../vokalab/">단어장 A1–C1</a></li><li><a href="../../#inhalt">전체 목차</a></li></ul></aside>
+<p class="a-end"><a class="pill" href="../#inhalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>독일어 공부법 목록</a></p>
+<p class="a-note">소피아 독일어학원 · 독일어 공부법</p>
+</article>
+<script>
+(function(){
+  var au=null, cur=null;
+  function stop(){if(au){au.pause();au=null;} if(cur){cur.classList.remove('on');cur=null;}}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.snd'); if(!b)return;
+    var same=b===cur; stop(); if(same)return;
+    au=new Audio(b.getAttribute('data-snd')); cur=b; b.classList.add('on');
+    au.addEventListener('ended',stop); au.addEventListener('error',stop);
+    var pr=au.play(); if(pr&&pr.catch)pr.catch(stop);
+  });
+})();
+</script>
+</body>
+</html>
