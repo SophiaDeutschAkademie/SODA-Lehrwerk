@@ -33,7 +33,7 @@
       "ko": "대출"
     },
     {
-      "de": "Bücher kann man vier Wochen behalten, DVDs nur eine Woche, und verlängern kann man alles online. Man muss aber alles pünktlich zurückgeben, sonst kostet jedes Buch und jede DVD einen Euro pro Woche.",
+      "de": "Bücher kann man vier Wochen behalten, DVDs nur eine Woche, und verlängern kann man alles online. Man muss aber alles pünktlich zurückgeben, sonst zahlt man für jedes Buch und jede DVD einen Euro pro Woche.",
       "ko": "책은 4주 동안, DVD는 1주일 동안만 가지고 있을 수 있으며, 연장은 모두 온라인으로 할 수 있습니다. 하지만 모두 제때 반납해야 합니다. 그렇지 않으면 책과 DVD 한 개마다 1주일에 1유로를 내야 합니다."
     },
     {
@@ -143,10 +143,10 @@
       "pattern": "man + kann / darf / muss + … + 동사원형(문장 끝)",
       "examples": [
         {
-          "de": "Man muss aber alles pünktlich zurückgeben, sonst kostet jedes Buch und jede DVD einen Euro pro Woche.",
+          "de": "Man muss aber alles pünktlich zurückgeben, sonst zahlt man für jedes Buch und jede DVD einen Euro pro Woche.",
           "ko": "하지만 모두 제때 반납해야 합니다. 그렇지 않으면 책과 DVD 한 개마다 1주일에 1유로를 내야 합니다.",
           "mark": ["Man muss", "zurückgeben"],
-          "parts": [["Man", "주어"], ["muss", "동사"], ["aber", "접속부사"], ["alles", "4격 목적어"], ["pünktlich", "부사어(방법)"], ["zurückgeben,", "동사(끝)"], ["sonst", "접속부사"], ["kostet", "동사"], ["jedes Buch und jede DVD", "주어"], ["einen Euro", "4격 목적어"], ["pro Woche.", "부사어(빈도)"]]
+          "parts": [["Man", "주어"], ["muss", "동사"], ["aber", "접속부사"], ["alles", "4격 목적어"], ["pünktlich", "부사어(방법)"], ["zurückgeben,", "동사(끝)"], ["sonst", "접속부사"], ["zahlt", "동사"], ["man", "주어"], ["für jedes Buch und jede DVD", "전치사 목적어"], ["einen Euro", "4격 목적어"], ["pro Woche.", "부사어(빈도)"]]
         },
         {
           "de": "Essen darf man in der Bibliothek nicht, trinken nur am Eingang.",
@@ -174,7 +174,7 @@
           "parts": [["Der Ausweis", "주어"], ["kostet", "동사"], ["15 Euro", "4격 목적어"], ["pro Jahr,", "부사어(빈도)"], ["aber", "접속사"], ["Kinder und Schüler", "주어"], ["zahlen", "동사"], ["nichts.", "4격 목적어"]]
         },
         {
-          "de": "Man muss aber alles pünktlich zurückgeben, sonst kostet jedes Buch und jede DVD einen Euro pro Woche.",
+          "de": "Man muss aber alles pünktlich zurückgeben, sonst zahlt man für jedes Buch und jede DVD einen Euro pro Woche.",
           "ko": "하지만 모두 제때 반납해야 합니다. 그렇지 않으면 책과 DVD 한 개마다 1주일에 1유로를 내야 합니다.",
           "mark": ["jedes Buch", "jede DVD", "pro Woche"]
         },

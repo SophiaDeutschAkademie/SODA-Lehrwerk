@@ -11,8 +11,8 @@
   "paragraphs": [
     {
       "label": "Lea Brandt",
-      "de": "Letzten Monat habe ich mein Smartphone für eine Woche in eine Schublade gelegt – nicht ausgeschaltet, sondern weggeschlossen, und den Schlüssel hatte meine Mitbewohnerin. Ich wollte herausfinden, wie abhängig ich wirklich bin.",
-      "ko": "지난달에 저는 스마트폰을 일주일 동안 서랍에 넣어 두었어요. 끈 게 아니라 아예 잠가 두었고, 열쇠는 룸메이트가 가지고 있었어요. 제가 정말 얼마나 휴대폰에 의존하고 있는지 알아보고 싶었거든요."
+      "de": "Letzten Monat habe ich mein Smartphone für eine Woche in eine Schublade gelegt – nicht nur ausgeschaltet, sondern weggeschlossen, und den Schlüssel hatte meine Mitbewohnerin. Ich wollte herausfinden, wie abhängig ich wirklich bin.",
+      "ko": "지난달에 저는 스마트폰을 일주일 동안 서랍에 넣어 두었어요. 그냥 끈 게 아니라 아예 잠가 두었고, 열쇠는 룸메이트가 가지고 있었어요. 제가 정말 얼마나 휴대폰에 의존하고 있는지 알아보고 싶었거든요."
     },
     {
       "style": "h",
@@ -66,7 +66,7 @@
       "kind": "inference",
       "q": "Während des Experiments konnte die Autorin ihr Handy selbst nicht benutzen.",
       "answer": 0,
-      "evidence": "nicht ausgeschaltet, sondern weggeschlossen, und den Schlüssel hatte meine Mitbewohnerin",
+      "evidence": "nicht nur ausgeschaltet, sondern weggeschlossen, und den Schlüssel hatte meine Mitbewohnerin",
       "pairs": [["weggeschlossen, und den Schlüssel hatte meine Mitbewohnerin", "konnte die Autorin ihr Handy selbst nicht benutzen"], ["für eine Woche", "Während des Experiments"]],
       "explain": "필자는 휴대폰을 그냥 끈 것이 아니라 서랍에 잠가 두었고(weggeschlossen), 열쇠는 룸메이트가 가지고 있었어요. 그러니 실험하는 동안 필자는 스스로 휴대폰을 꺼내 쓸 수 없었어요. 6일째에 메시지가 '잠가 둔 휴대폰'에 와 있었다는 내용도 이와 맞아요."
     },

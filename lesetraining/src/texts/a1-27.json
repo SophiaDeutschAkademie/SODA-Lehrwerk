@@ -19,12 +19,12 @@
       "ko": "저는 지원이고 한국 부산에서 왔어요. 1년 전부터 뤼베크에 살고 있어요. 이 도시는 독일 북쪽에 있고, 함부르크에서 멀지 않아요. 함부르크까지 기차로 45분밖에 안 걸려요."
     },
     {
-      "de": "Hier wohnen ungefähr 220.000 Menschen. Busan ist viel größer, dort wohnen über drei Millionen Menschen. Die Altstadt ist sehr alt und schön. Sie liegt auf einer Insel, und dort gibt es sieben Kirchtürme.",
-      "ko": "여기에는 사람이 22만 명쯤 살아요. 부산은 훨씬 커요. 거기에는 300만 명이 넘게 살아요. 구시가지는 아주 오래되었고 아름다워요. 구시가지는 섬 위에 있고, 거기에는 교회 탑이 일곱 개 있어요."
+      "de": "Hier wohnen ungefähr 220.000 Menschen. Busan ist viel größer, dort wohnen über drei Millionen Menschen. Die Altstadt ist klein und sehr schön. Sie liegt auf einer Insel, und dort gibt es sieben Kirchtürme.",
+      "ko": "여기에는 사람이 22만 명쯤 살아요. 부산은 훨씬 커요. 거기에는 300만 명이 넘게 살아요. 구시가지는 작고 아주 아름다워요. 구시가지는 섬 위에 있고, 거기에는 교회 탑이 일곱 개 있어요."
     },
     {
-      "de": "Das Holstentor ist sehr bekannt. Es ist über 500 Jahre alt. Lübeck ist auch die Stadt vom Marzipan. Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
-      "ko": "홀슈텐 문은 아주 유명해요. 500년도 넘었어요. 뤼베크는 마르지판의 도시이기도 해요. 저는 마르지판이 너무 달다고 생각하지만, 한국에 있는 제 친구들은 마르지판을 아주 좋아해요."
+      "de": "Das Holstentor ist sehr bekannt. Es ist über 500 Jahre alt. Lübeck ist auch für Marzipan berühmt. Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",
+      "ko": "홀슈텐 문은 아주 유명해요. 500년도 넘었어요. 뤼베크는 마르지판으로도 유명해요. 저는 마르지판이 너무 달다고 생각하지만, 한국에 있는 제 친구들은 마르지판을 아주 좋아해요."
     },
     {
       "de": "Im Sommer fahre ich oft nach Travemünde. Das ist ein Teil von Lübeck und liegt am Meer, an der Ostsee. Im Winter ist es hier oft kalt und windig, aber nicht so kalt wie in Seoul.",
@@ -54,7 +54,7 @@
     {
       "type": "mc",
       "kind": "detail",
-      "q": "Was stimmt über Busan?",
+      "q": "Welche Aussage über Busan stimmt?",
       "options": ["Busan liegt im Norden von Südkorea.", "Dort leben mehr Menschen als in Lübeck.", "Busan ist kleiner als die Stadt Lübeck."],
       "answer": 1,
       "evidence": "Busan ist viel größer, dort wohnen über drei Millionen Menschen.",
@@ -140,10 +140,10 @@
       "pattern": "sehr + 형용사 · zu + 형용사 · nicht so + 형용사 + wie …",
       "examples": [
         {
-          "de": "Die Altstadt ist sehr alt und schön.",
-          "ko": "구시가지는 아주 오래되었고 아름다워요.",
+          "de": "Die Altstadt ist klein und sehr schön.",
+          "ko": "구시가지는 작고 아주 아름다워요.",
           "mark": ["sehr"],
-          "parts": [["Die Altstadt", "주어"], ["ist", "동사"], ["sehr alt und schön.", "보어"]]
+          "parts": [["Die Altstadt", "주어"], ["ist", "동사"], ["klein und sehr schön.", "보어"]]
         },
         {
           "de": "Ich finde Marzipan zu süß, aber meine Freunde in Korea lieben es.",

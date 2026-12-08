@@ -23,8 +23,8 @@
       "ko": "오후 3시부터 5시까지는 커피와 케이크가 있어요. 케이크를 구워 주실 분 계세요? 아래 목록에 이름을 적어 주세요. 아이들은 마당에서 그림을 그리고 공놀이를 할 수 있어요. 3층에 사는 일마즈 씨가 기타를 연주해요."
     },
     {
-      "de": "Ab 18 Uhr grillen wir. Wir haben einen Grill, aber wir haben keine Teller und keine Gläser. Bitte bringen Sie Ihre eigenen Teller und Gläser mit. Getränke kaufen wir zusammen, sie kosten nichts.",
-      "ko": "저녁 6시부터는 고기를 구워요. 그릴은 있지만 접시와 컵은 없어요. 각자 쓸 접시와 컵을 가져와 주세요. 음료는 우리가 함께 사요. 돈은 안 내셔도 돼요."
+      "de": "Ab 18 Uhr grillen wir. Wir haben einen Grill, aber wir haben keine Teller und keine Gläser. Bitte bringen Sie Ihre eigenen Teller und Gläser mit. Getränke kaufen wir für alle, sie kosten nichts.",
+      "ko": "저녁 6시부터는 고기를 구워요. 그릴은 있지만 접시와 컵은 없어요. 각자 쓸 접시와 컵을 가져와 주세요. 음료는 우리가 모두를 위해 사요. 돈은 안 내셔도 돼요."
     },
     {
       "de": "Regnet es? Dann feiern wir im Keller. Haben Sie noch Fragen? Rufen Sie mich an: 0176 4482 1190.",
@@ -53,8 +53,8 @@
       "options": ["Getränke für alle Gäste", "einen Grill für den Hof", "Teller und Gläser für sich"],
       "answer": 2,
       "evidence": "Bitte bringen Sie Ihre eigenen Teller und Gläser mit.",
-      "pairs": [["Ihre eigenen Teller und Gläser", "Teller und Gläser für sich"], ["Getränke kaufen wir zusammen", "Getränke für alle Gäste"], ["Wir haben einen Grill", "einen Grill für den Hof"]],
-      "explain": "안나는 각자 쓸 접시와 컵을 가져와 달라고 해요(Bitte bringen Sie Ihre eigenen Teller und Gläser mit). eigen(자기의)을 für sich(자기를 위해)로 바꿔 말했어요. 그릴은 이미 있고(Wir haben einen Grill), 음료는 다 같이 사요(Getränke kaufen wir zusammen)."
+      "pairs": [["Ihre eigenen Teller und Gläser", "Teller und Gläser für sich"], ["Getränke kaufen wir für alle", "Getränke für alle Gäste"], ["Wir haben einen Grill", "einen Grill für den Hof"]],
+      "explain": "안나는 각자 쓸 접시와 컵을 가져와 달라고 해요(Bitte bringen Sie Ihre eigenen Teller und Gläser mit). eigen(자기의)을 für sich(자기를 위해)로 바꿔 말했어요. 그릴은 이미 있고(Wir haben einen Grill), 음료는 우리가 모두를 위해 사요(Getränke kaufen wir für alle)."
     },
     {
       "type": "rf",
@@ -80,9 +80,9 @@
       "kind": "detail",
       "q": "Für die Getränke muss man bezahlen.",
       "answer": 1,
-      "evidence": "Getränke kaufen wir zusammen, sie kosten nichts.",
+      "evidence": "Getränke kaufen wir für alle, sie kosten nichts.",
       "pairs": [["sie kosten nichts", "muss man bezahlen"]],
-      "explain": "음료는 다 같이 사고, 손님은 돈을 내지 않아요(sie kosten nichts). nichts kosten은 '공짜다'라는 뜻이에요. 문장은 돈을 내야 한다고(muss man bezahlen) 해서 틀려요."
+      "explain": "음료는 우리가 모두를 위해 사고, 손님은 돈을 내지 않아요(sie kosten nichts). nichts kosten은 '공짜다'라는 뜻이에요. 문장은 돈을 내야 한다고(muss man bezahlen) 해서 틀려요."
     },
     {
       "type": "mc",
@@ -136,10 +136,10 @@
           "parts": [["Wir", "주어"], ["haben", "동사"], ["einen Grill,", "4격 목적어"], ["aber", "접속사"], ["wir", "주어"], ["haben", "동사"], ["keine Teller und keine Gläser.", "4격 목적어"]]
         },
         {
-          "de": "Getränke kaufen wir zusammen, sie kosten nichts.",
-          "ko": "음료는 우리가 함께 사요. 돈은 안 내셔도 돼요.",
+          "de": "Getränke kaufen wir für alle, sie kosten nichts.",
+          "ko": "음료는 우리가 모두를 위해 사요. 돈은 안 내셔도 돼요.",
           "mark": ["nichts"],
-          "parts": [["Getränke", "4격 목적어"], ["kaufen", "동사"], ["wir", "주어"], ["zusammen,", "부사어(방법)"], ["sie", "주어"], ["kosten", "동사"], ["nichts.", "부정어"]]
+          "parts": [["Getränke", "4격 목적어"], ["kaufen", "동사"], ["wir", "주어"], ["für alle,", "부사어"], ["sie", "주어"], ["kosten", "동사"], ["nichts.", "부정어"]]
         }
       ],
       "tip": "두 번째 예문은 4격 목적어 Getränke가 맨 앞에 왔어요. 그래도 동사 kaufen은 두 번째 자리에 있고, 주어 wir는 동사 뒤로 가요."

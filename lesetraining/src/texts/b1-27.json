@@ -20,7 +20,7 @@
       "ko": "야외 수영장, 일찍 문 열어요"
     },
     {
-      "de": "Wegen des warmen Wetters öffnet das Freibad am Mühlenteich schon am 1. Mai, zwei Wochen früher als geplant. Laut Bäderchef Tobias Renz sind die Becken bereits gereinigt und gefüllt. Die Eintrittspreise steigen in diesem Jahr um 50 Cent auf 4,50 Euro, für Kinder bleibt der Eintritt bei zwei Euro. Wer eine Saisonkarte kauft, zahlt 80 Euro. Geöffnet ist täglich von 9 bis 20 Uhr.",
+      "de": "Wegen des warmen Wetters öffnet das Freibad am Mühlenteich schon am 1. Mai, zwei Wochen früher als geplant. Laut Bäderchef Tobias Renz sind die Becken bereits gereinigt und gefüllt. Der Eintrittspreis steigt in diesem Jahr um 50 Cent auf 4,50 Euro, für Kinder bleibt der Eintritt bei zwei Euro. Wer eine Saisonkarte kauft, zahlt 80 Euro. Geöffnet ist täglich von 9 bis 20 Uhr.",
       "ko": "날씨가 따뜻해서 뮐렌타이히 야외 수영장이 계획보다 2주 이른 5월 1일에 문을 열어요. 수영장 책임자 토비아스 렌츠에 따르면 수영장은 이미 청소를 마치고 물을 채웠어요. 입장료는 올해 50센트 올라 4.50유로가 되고, 어린이 입장료는 2유로 그대로예요. 시즌권을 사면 80유로를 내요. 수영장은 매일 오전 9시부터 저녁 8시까지 열어요."
     },
     {
@@ -67,7 +67,7 @@
       "kind": "detail",
       "q": "Erwachsene zahlen im Freibad jetzt vier Euro fünfzig.",
       "answer": 0,
-      "evidence": "Die Eintrittspreise steigen in diesem Jahr um 50 Cent auf 4,50 Euro",
+      "evidence": "Der Eintrittspreis steigt in diesem Jahr um 50 Cent auf 4,50 Euro",
       "pairs": [["auf 4,50 Euro", "vier Euro fünfzig"], ["für Kinder bleibt der Eintritt bei zwei Euro", "Erwachsene"]],
       "explain": "입장료는 50센트 올라서 4.50유로가 돼요(um 50 Cent auf 4,50 Euro). um은 오른 만큼, auf는 오른 뒤의 값이에요. 어린이는 2유로 그대로라고 따로 말하니까 4.50유로는 어른 요금이에요. 4,50 Euro는 vier Euro fünfzig라고 읽어요. 그래서 맞는 말이에요."
     },
@@ -185,10 +185,10 @@
       "pattern": "steigen/sinken + um (폭) + auf (결과) · bleiben + bei (그대로)",
       "examples": [
         {
-          "de": "Die Eintrittspreise steigen in diesem Jahr um 50 Cent auf 4,50 Euro, für Kinder bleibt der Eintritt bei zwei Euro.",
+          "de": "Der Eintrittspreis steigt in diesem Jahr um 50 Cent auf 4,50 Euro, für Kinder bleibt der Eintritt bei zwei Euro.",
           "ko": "입장료는 올해 50센트 올라 4.50유로가 되고, 어린이 입장료는 2유로 그대로예요.",
           "mark": ["um 50 Cent", "auf 4,50 Euro", "bei zwei Euro"],
-          "parts": [["Die Eintrittspreise", "주어"], ["steigen", "동사"], ["in diesem Jahr", "부사어(시간)"], ["um 50 Cent", "부사어"], ["auf 4,50 Euro,", "부사어"], ["für Kinder", "부사어"], ["bleibt", "동사"], ["der Eintritt", "주어"], ["bei zwei Euro.", "부사어"]]
+          "parts": [["Der Eintrittspreis", "주어"], ["steigt", "동사"], ["in diesem Jahr", "부사어(시간)"], ["um 50 Cent", "부사어"], ["auf 4,50 Euro,", "부사어"], ["für Kinder", "부사어"], ["bleibt", "동사"], ["der Eintritt", "주어"], ["bei zwei Euro.", "부사어"]]
         },
         {
           "de": "Die Zahl der Fahrgäste im städtischen Nahverkehr ist im vergangenen Jahr um rund zwölf Prozent gestiegen.",

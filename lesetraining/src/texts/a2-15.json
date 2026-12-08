@@ -19,7 +19,7 @@
       "ko": "아침 6시에 첫 손님들이 지점에 들어설 때면 미리암 코발스키(34) 씨는 브뢰트헨을 벌써 다 구워 놓은 뒤입니다. 오랫동안 빵 굽기는 그녀에게 퇴근 뒤에 즐기는 취미일 뿐이었습니다."
     },
     {
-      "de": "Als Kind hat sie jeden Sonntag mit ihrer Großmutter Kuchen gebacken. „Am schönsten war es, wenn ich den Kuchenteig probieren durfte“, erzählt sie. Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung als Bürokauffrau gemacht.",
+      "de": "Als Kind hat sie jeden Sonntag mit ihrer Großmutter Kuchen gebacken. „Am schönsten war es, wenn ich den Kuchenteig probieren durfte“, erzählt sie. Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung zur Bürokauffrau gemacht.",
       "ko": "어릴 때 그녀는 일요일마다 할머니와 함께 케이크를 구웠습니다. “케이크 반죽을 맛봐도 될 때가 제일 좋았어요.”라고 그녀는 이야기합니다. 하지만 학교를 마친 뒤에는 ‘안정적인’ 직업을 원해서 사무직 직원이 되는 직업 교육을 받았습니다."
     },
     {
@@ -45,8 +45,8 @@
       "kind": "detail",
       "q": "Miriam hat gleich nach ihrem Schulabschluss als Bäckerin angefangen.",
       "answer": 1,
-      "evidence": "Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung als Bürokauffrau gemacht.",
-      "pairs": [["eine Ausbildung als Bürokauffrau gemacht", "als Bäckerin angefangen"]],
+      "evidence": "Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung zur Bürokauffrau gemacht.",
+      "pairs": [["eine Ausbildung zur Bürokauffrau gemacht", "als Bäckerin angefangen"]],
       "explain": "학교를 마친 뒤 미리암 씨는 '안정적인' 직업을 원해서 사무직 직원(Bürokauffrau) 교육을 받았어요. 제빵 교육은 서른 살이 되어서야 시작했으므로 이 문장은 틀려요."
     },
     {
@@ -129,7 +129,7 @@
           "parts": [["Nach dieser Nachricht", "부사어(시간)"], ["konnte", "동사"], ["Miriam", "주어"], ["die ganze Nacht", "부사어(시간)"], ["nicht", "부정어"], ["schlafen.", "동사(끝)"]]
         },
         {
-          "de": "Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung als Bürokauffrau gemacht.",
+          "de": "Nach dem Schulabschluss wollte sie aber einen „sicheren“ Beruf und hat eine Ausbildung zur Bürokauffrau gemacht.",
           "ko": "하지만 학교를 마친 뒤에는 ‘안정적인’ 직업을 원해서 사무직 직원이 되는 직업 교육을 받았습니다.",
           "mark": ["Nach dem Schulabschluss"]
         }

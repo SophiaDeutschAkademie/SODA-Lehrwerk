@@ -38,8 +38,8 @@
       "ko": "시립 공원에서"
     },
     {
-      "de": "Von 12 bis 17 Uhr ist der Park nur für Kinder da: Es gibt eine Hüpfburg, Kinderschminken und ein Puppentheater. Eltern können sich in der Zwischenzeit ins Café unter den großen Bäumen setzen. Achtung: Hunde dürfen heute nicht in den Park!",
-      "ko": "낮 12시부터 오후 5시까지 공원은 아이들만을 위한 곳이에요. 에어바운스, 페이스페인팅, 인형극이 있어요. 그동안 부모님들은 큰 나무 아래 카페에 앉아 쉬실 수 있어요. 주의하세요. 오늘은 개를 데리고 공원에 들어갈 수 없어요!"
+      "de": "Von 12 bis 17 Uhr gehört der Park den Kindern: Es gibt eine Hüpfburg, Kinderschminken und ein Puppentheater. Eltern können sich in der Zwischenzeit ins Café unter den großen Bäumen setzen. Achtung: Hunde dürfen heute nicht in den Park!",
+      "ko": "낮 12시부터 오후 5시까지 공원은 아이들 차지예요. 에어바운스, 페이스페인팅, 인형극이 있어요. 그동안 부모님들은 큰 나무 아래 카페에 앉아 쉬실 수 있어요. 주의하세요. 오늘은 개를 데리고 공원에 들어갈 수 없어요!"
     },
     {
       "style": "h",
@@ -80,7 +80,7 @@
       "kind": "detail",
       "q": "Im Park gibt es den ganzen Tag ein Programm für Kinder.",
       "answer": 1,
-      "evidence": "Von 12 bis 17 Uhr ist der Park nur für Kinder da",
+      "evidence": "Von 12 bis 17 Uhr gehört der Park den Kindern",
       "pairs": [["Von 12 bis 17 Uhr", "den ganzen Tag"]],
       "explain": "아이들 프로그램은 낮 12시부터 오후 5시까지만 있어요(Von 12 bis 17 Uhr). 축제는 오전 11시부터 밤 10시까지 하니까 하루 종일(den ganzen Tag)은 아니에요. 그래서 틀린 말이에요."
     },

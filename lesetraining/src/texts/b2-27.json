@@ -27,7 +27,7 @@
       "ko": "1937년 그녀는 남편과 다가오는 나치즘을 피해 런던으로 도망쳤고, 그곳에서 영화 제작자 루이스 B. 메이어를 만났어요. 메이어는 그녀에게 할리우드 계약을 제안했고 헤디 라마르라는 이름을 지어 주었어요. 1년 뒤에는 영화 ‘알제’로 미국에서도 스타가 되었어요. 하지만 그녀에게 주어진 배역들은 지루했어요. 저녁이면 그녀는 파티에 가기보다 제도대 앞에 앉아 있는 쪽을 좋아했어요."
     },
     {
-      "de": "Als der Zweite Weltkrieg ausbrach, hatte sie den Wunsch, gegen Hitler etwas beizutragen. Gemeinsam mit dem Komponisten George Antheil entwickelte sie ein System, das die Funksteuerung von Torpedos vor Störungen schützen sollte: Sender und Empfänger wechselten ständig und synchron die Frequenz, sodass der Feind das Signal nicht finden konnte. Die Idee zur Synchronisierung lieferte ein mechanisches Klavier – genau wie eine Klaviatur hatte ihr System 88 Frequenzen. 1942 erhielten die beiden ein Patent, doch die US-Marine zeigte kein Interesse daran, die Erfindung einer Schauspielerin zu nutzen. Man riet ihr stattdessen, mit ihrem berühmten Gesicht Kriegsanleihen zu verkaufen.",
+      "de": "Als der Zweite Weltkrieg ausbrach, hatte sie den Wunsch, etwas zum Kampf gegen Hitler beizutragen. Gemeinsam mit dem Komponisten George Antheil entwickelte sie ein System, das die Funksteuerung von Torpedos vor Störungen schützen sollte: Sender und Empfänger wechselten ständig und synchron die Frequenz, sodass der Feind das Signal nicht finden konnte. Die Idee zur Synchronisierung lieferte ein mechanisches Klavier – genau wie eine Klaviatur hatte ihr System 88 Frequenzen. 1942 erhielten die beiden ein Patent, doch die US-Marine zeigte kein Interesse daran, die Erfindung einer Schauspielerin zu nutzen. Man riet ihr stattdessen, mit ihrem berühmten Gesicht Kriegsanleihen zu verkaufen.",
       "ko": "제2차 세계 대전이 일어나자 그녀는 히틀러에 맞서 무언가 힘을 보태고 싶었어요. 그녀는 작곡가 조지 앤타일과 함께 어뢰의 무선 조종을 방해로부터 지키는 장치를 개발했어요. 송신기와 수신기가 끊임없이 동시에 주파수를 바꾸어서 적이 신호를 찾을 수 없게 하는 방식이었어요. 동기화 아이디어는 자동 연주 피아노에서 나왔어요. 피아노 건반처럼 그들의 장치에도 주파수가 88개 있었어요. 1942년 두 사람은 특허를 받았지만, 미 해군은 여배우의 발명을 쓰는 데 관심을 보이지 않았어요. 대신 그녀에게 유명한 얼굴로 전쟁 채권을 팔라고 권했어요."
     },
     {
@@ -171,10 +171,10 @@
       "pattern": "명사, + … zu + 동사원형 · 명사 + da(r)+전치사, + … zu + 동사원형",
       "examples": [
         {
-          "de": "Als der Zweite Weltkrieg ausbrach, hatte sie den Wunsch, gegen Hitler etwas beizutragen.",
+          "de": "Als der Zweite Weltkrieg ausbrach, hatte sie den Wunsch, etwas zum Kampf gegen Hitler beizutragen.",
           "ko": "제2차 세계 대전이 일어나자 그녀는 히틀러에 맞서 무언가 힘을 보태고 싶었어요.",
           "mark": ["den Wunsch", "beizutragen"],
-          "parts": [["Als der Zweite Weltkrieg ausbrach,", "종속절"], ["hatte", "동사"], ["sie", "주어"], ["den Wunsch,", "4격 목적어"], ["gegen Hitler etwas beizutragen.", "zu 부정사구"]]
+          "parts": [["Als der Zweite Weltkrieg ausbrach,", "종속절"], ["hatte", "동사"], ["sie", "주어"], ["den Wunsch,", "4격 목적어"], ["etwas zum Kampf gegen Hitler beizutragen.", "zu 부정사구"]]
         },
         {
           "de": "1942 erhielten die beiden ein Patent, doch die US-Marine zeigte kein Interesse daran, die Erfindung einer Schauspielerin zu nutzen.",
