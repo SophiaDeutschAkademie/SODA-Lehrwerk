@@ -8772,7 +8772,7 @@ var VSPACE = (function () {
    그래서 기록에 그 기록을 만든 배치 span = [시작 자리, 자리 수] 를 함께 적는다(2026.12.03).
    · 주차를 열 때 기록의 span 이 지금 목표의 주차와 다르면(다른 기기·창에 남아 있던 예전 배치 기록) 지금 배치로 바꿔 적는다.
    · 서버 동기화에서 두 기록의 span 이 다르면 칸끼리 합치지 않고, 지금 목표에 맞는 쪽 배치로 다른 쪽을 바꾼 뒤 합친다.
-   바꿔 적을 때 옮기는 것은 목표 수정(applyTarget)과 같다: 학습됨·오답·복습 완료·한→독 주관식 통과. 객관식·독→한 답과 Day 안 복습 결과는 옮기지 않는다.
+   바꿔 적을 때 옮기는 것은 목표 수정(applyTarget)과 같다: 학습됨·오답·복습 완료·한→독 주관식 통과(이월 단어의 통과 포함). 객관식·독→한 답과 Day 안 복습 결과는 옮기지 않는다.
    span 이 없는 예전 기록은 지금 배치의 기록으로 본다(예전과 같은 동작). */
 var VokaSpan = (function () {
   function spread(size) { var b = Math.floor(size / 7), r = size % 7, a = []; for (var i = 0; i < 7; i++) a.push(b + (i < r ? 1 : 0)); return a; }
@@ -8804,6 +8804,8 @@ var VokaSpan = (function () {
     var res = {};
     Object.keys(st.results || {}).forEach(function (key) {
       if (st.results[key] !== true) return;
+      var c = key.match(/^fkd-\d+-c-(\d+)$/);                         // 이월 단어의 한→독 주관식 통과: 이월 목록 순서로 적혀 있어 배치와 상관없다
+      if (c) { if (+c[1] < carry.length) res[key] = true; return; }
       var m = key.match(/^fkd-(\d+)-(n|r)-(\d+)$/); if (!m) return;
       var g = m[2] === 'n' ? off(fs, +m[1]) + (+m[3]) : +m[3];
       if (g >= from.size) return;
@@ -9202,11 +9204,19 @@ function makeLevel(L, shell) {
     upd(t);
   }
   function goalInfo(v) {
-    var s = plan ? plan.weeks[plan.cur].start : 0, rem = realFrom(s);
+    var pc = plan ? planCut() : null, cut = pc ? pc.cut : null;
+    var s = !pc ? 0 : cut.day >= 7 ? plan.weeks[pc.k].start + plan.weeks[pc.k].size : cut.at, rem = realFrom(s);
     var wk = layout(s, v).length, perDay = spread(v);
     var days = Math.ceil(rem / (v / 7)), end = new Date(Date.now() + days * DAYMS);
-    var base = plan ? '현재 ' + (plan.cur + 1) + '주차부터 적용 · 남은 단어 ' + fmtN(rem) + '개 → ' : '전체 ' + fmtN(REAL) + '개 → ';
-    return '<b>' + base + wk + '주</b> · 하루 ' + perDay[0] + (perDay[0] !== perDay[6] ? '~' + perDay[6] : '') + '개<br>꾸준히 하면 ' + dateFull(end.getTime()) + ' 무렵 완료 예상';
+    var head = '<b>' + (plan ? '남은 단어 ' + fmtN(rem) : '전체 ' + fmtN(REAL)) + '개 → ' + wk + '주</b> · 하루 ' + perDay[0] + (perDay[0] !== perDay[6] ? '~' + perDay[6] : '') + '개';
+    var note = '';
+    if (pc) {
+      var nc = cut.day === 0 ? pc.k : pc.k + 1;                          // 바꾼 뒤 현재 주차(0부터)
+      if (cut.day >= 7 && !rem) note = '모든 주차의 단어를 공부해서 다시 나눌 단어가 없습니다.';
+      else if (nc === plan.cur) note = (plan.cur + 1) + '주차 처음부터 새 목표로 나눕니다.';
+      else note = '이미 공부한 단어는 ' + nc + '주차까지 그대로 두고, 아직 공부하지 않은 단어부터 ' + (nc + 1) + '주차로 이어서 공부합니다.';
+    }
+    return head + (note ? '<br>' + note : '') + (rem ? '<br>꾸준히 하면 ' + dateFull(end.getTime()) + ' 무렵 완료 예상' : '');
   }
 
   function renderDash() {
@@ -9283,42 +9293,105 @@ function makeLevel(L, shell) {
     };
   }
 
-  /* ---------- 목표 수정 ---------- */
+  /* ---------- 목표 수정 ----------
+     목표(주차별 단어 수)를 바꾸면 아직 공부하지 않은 단어부터 새 목표로 다시 나눈다. 학생이 이미 공부한 진도는 그대로 둔다(2026.12.09).
+     · 이번 주차의 Day 1부터 공부를 마친 Day(그 Day 단어의 90% 넘게 알아요·몰라요 기록이나 한→독 주관식 통과가 있는 Day)가 이어지면,
+       그 Day 들과 다음 Day 앞부분에서 이어 공부한 단어까지는 이번 주차에 남기고, 그다음 단어부터 새 목표로 나눠 다음 주차로 만든다.
+       현재 주차는 그 다음 주차가 되고, 학생은 그 주차 Day 1에서 아직 공부하지 않은 단어부터 이어 간다.
+     · 공부를 마친 Day가 없으면 이번 주차 처음부터 나누고, 모든 Day를 마쳤으면 이번 주차는 그대로 두고 다음 주차부터 나눈다.
+     · 예전에는 늘 이번 주차 처음부터 다시 나눠, 이미 공부한 단어가 새 Day와 다음 주차에 섞여 나왔다(누적 복습 결과도 Day 구성이 바뀌어 Day 버튼의 % 가 줄어 보였다).
+     · 이번 주차의 이월 단어와 그 기록(학습됨·오답·복습 통과·한→독 주관식 통과)은 그대로 남긴다. 예전에는 버리고 새로 뽑아,
+       이미 복습 테스트를 통과한 이월 단어가 다시 나왔다. 새로 나눈 다음 주차부터는 열 때 이월 단어를 뽑는다(carryInit 을 그 주차부터 지움).
+     · 다시 나눈 주차의 기록은 단어 자리를 따라 옮긴다: 학습됨·오답·복습 완료·한→독 주관식 통과. 객관식·독→한 답과 Day 안 누적 복습 결과는 Day 구성이 바뀌므로 옮기지 않는다. */
+  /* 이번 주차(i)를 어디서 나눌지. 반환 { at: 나눌 자리(레벨 자리 번호), day: 공부를 마친 Day 수(0 = 처음부터, 7 = 모두 마침), kept: 이번 주차에 남는 실제 단어 수 }.
+     Day 는 화면의 Day(빈 자리를 뺀 실제 단어를 7일에 나눈 것). 공부했는지는 이 주차 기록으로 본다 */
+  function weekCut(i) {
+    var w = plan && plan.weeks[i]; if (!w) return { at: 0, day: 0, kept: 0 };
+    var st = ls.get(sk(i + 1), null) || {};
+    var sp = VokaSpan.of(st); if (sp && !VokaSpan.same(sp, w)) st = VokaSpan.convert(st, sp, w);   // 예전 배치 기록이면 지금 배치로 읽는다
+    var m = st.mastery || {}, res = st.results || {}, disk = spread(w.size), seen = {};
+    Object.keys(m).forEach(function (g) { if (m[g] && m[g].rated && +g < w.size) seen[+g] = 1; });
+    Object.keys(res).forEach(function (k) {
+      if (res[k] !== true) return;
+      var x = k.match(/^fkd-(\d+)-(n|r)-(\d+)$/); if (!x) return;
+      var g = x[2] === 'n' ? offOf(disk, +x[1]) + (+x[3]) : +x[3]; if (g < w.size) seen[g] = 1;
+    });
+    var real = []; for (var g = 0; g < w.size; g++) if (SEQ[w.start + g]) real.push(g);
+    var ds = spread(real.length), o = 0, d = 0;
+    for (; d < 7; d++) {
+      var miss = 0; for (var q = o; q < o + ds[d]; q++) if (!seen[real[q]]) miss++;
+      if (miss > Math.floor(ds[d] / 10)) break;                          // 90% 넘게 공부하지 않은 첫 Day
+      o += ds[d];
+    }
+    if (d === 0) return { at: w.start, day: 0, kept: 0 };
+    if (d >= 7) return { at: w.start + w.size, day: 7, kept: real.length };
+    var k = o; while (k < o + ds[d] && seen[real[k]]) k++;                 // 그 Day 앞부분에서 이어 공부한 단어까지 남긴다
+    return { at: w.start + real[k], day: d, kept: k };
+  }
   function openGoalModal() {
-    modal('<h2>주차별 목표 단어 수 수정</h2><p class="muted">현재 ' + (plan.cur + 1) + '주차부터 새 목표로 단어가 다시 배정됩니다. 이전 주차는 그대로 두고, 이미 학습한 단어의 기록(학습됨·오답·복습·한→독 주관식 통과)은 새 주차로 옮겨집니다. 현재 주차부터의 테스트 답안(객관식과 독→한 문항에 적은 답)은 지워집니다.</p>' + goalPicker(plan.target) +
+    modal('<h2>주차별 목표 단어 수 수정</h2><p class="muted">이미 공부한 단어는 원래 주차에 그대로 두고, 아직 공부하지 않은 단어부터 새 목표로 다시 나눕니다. 학습 기록(학습됨·오답·복습·한→독 주관식 통과)과 이번 주차의 이월 단어도 그대로 남습니다. 새로 나눈 주차의 테스트 답안(객관식과 독→한 문항에 적은 답)은 지워집니다.</p>' + goalPicker(plan.target) +
       '<div class="row"><button class="btn" id="m-no">취소</button><button class="btn primary" id="m-yes">적용</button></div>', function () {
       bindGoal(plan.target);
       document.getElementById('m-no').onclick = closeModal;
       document.getElementById('m-yes').onclick = function () { var v = readGoal(); closeModal(); applyTarget(v); render(); };
     });
   }
+  /* 목표를 바꿀 때 나눌 주차: 현재 주차부터 보되, 모든 Day 를 마친 주차는 그대로 두고 다음 주차를 본다
+     (현재 주차를 넘기지 않고 「학습하기」로 다음 주차를 공부하던 경우). 반환 { k: 나눌 주차 번호(0부터), cut: weekCut(k) } */
+  function planCut() {
+    var k = plan.cur, c = weekCut(k);
+    while (c.day >= 7 && k < plan.weeks.length - 1) { k++; c = weekCut(k); }
+    return { k: k, cut: c };
+  }
   function applyTarget(t) {
     if (t === plan.target) return;
-    var cur = plan.cur, oldW = plan.weeks;
-    var newW = oldW.slice(0, cur).concat(layout(oldW[cur].start, t));
-    var rec = {}, bases = {};
-    for (var i = cur; i < oldW.length; i++) {
+    shell.tick++;
+    var cur = plan.cur, oldW = plan.weeks, pc = planCut(), k = pc.k, cut = pc.cut, ck = oldW[k], keepK = cut.day >= 7;
+    var head = oldW.slice(0, k), newW, newCur = k;
+    if (cut.day === 0) newW = head.concat(layout(ck.start, t));                     // 공부를 마친 Day 가 없음: 그 주차 처음부터
+    else if (keepK) newW = head.concat([ck], layout(ck.start + ck.size, t));        // 마지막 주차까지 모두 마침: 그대로
+    else { newW = head.concat([{ start: ck.start, size: cut.at - ck.start }], layout(cut.at, t)); newCur = k + 1; }   // 공부한 데까지 그 주차, 그다음부터 새 주차
+    /* 나눌 주차부터의 기록을 단어 자리(레벨 자리 번호)별로 모은다. 같은 자리에 기록이 둘이면(다른 기기의 예전 배치 기록) 나중 것 */
+    var old = {}, rec = {};
+    var newer = function (a, b) { return !a || ((b && b.ts) || 0) >= ((a && a.ts) || 0) ? b : a; };
+    for (var i = k; i < oldW.length; i++) {
       var st = ls.get(sk(i + 1), null);
-      if (!st || !Object.keys(st).length) continue;
+      if (!st || typeof st !== 'object' || !Object.keys(st).length) continue;
+      old[i] = st;
       var ow = VokaSpan.of(st) || oldW[i], sizes = spread(ow.size);
-      bases[i] = { name: st.name, mode: st.mode, dir: st.dir };
-      var put = function (g, key, val) { var G = ow.start + g; (rec[G] = rec[G] || {})[key] = val; };
+      var put = function (g, key, val) {
+        var G = ow.start + g, r = rec[G] || (rec[G] = {});
+        r[key] = key === 'm' || key === 'w' ? newer(r[key], val) : (r[key] || val);
+      };
       Object.keys(st.mastery || {}).forEach(function (g) { g = parseInt(g); if (g < ow.size) put(g, 'm', st.mastery[g]); });
       Object.keys(st.wrongMap || {}).forEach(function (g) { g = parseInt(g); if (g < ow.size) put(g, 'w', st.wrongMap[g]); });
       Object.keys(st.reviewCleared || {}).forEach(function (g) { g = parseInt(g); if (g < ow.size) put(g, 'c', st.reviewCleared[g]); });
-      Object.keys(st.results || {}).forEach(function (k) {
-        if (!st.results[k]) return;
-        var m = k.match(/^fkd-(\d+)-(n|r)-(\d+)$/);
+      Object.keys(st.results || {}).forEach(function (key) {
+        if (!st.results[key]) return;
+        var m = key.match(/^fkd-(\d+)-(n|r)-(\d+)$/);
         if (!m) return;
         var g = m[2] === 'n' ? offOf(sizes, parseInt(m[1])) + parseInt(m[3]) : parseInt(m[3]);
         if (g < ow.size) put(g, 't', true);
       });
     }
-    var anyBase = null; Object.keys(bases).forEach(function (k) { anyBase = anyBase || bases[k]; });
-    for (var j = cur; j < Math.max(newW.length, oldW.length); j++) {
+    /* 새 기록의 이름·테스트 유형·방향: 나누는 주차, 현재 주차, 그 밖의 주차 기록 순서로 */
+    var bsrc = old[k] || ls.get(sk(cur + 1), null) || old[Object.keys(old)[0]] || {}, bs = { name: bsrc.name, mode: bsrc.mode, dir: bsrc.dir };
+    /* 나누는 주차의 이월 단어와 그 기록은 그 주차에 그대로 남긴다(이월 단어 자리 = 주차 자리 수 + 이월 순서) */
+    var keepCarry = null, cst = old[k];
+    if (!keepK && cst && Array.isArray(cst.carry) && cst.carry.length) {
+      var cow = VokaSpan.of(cst) || ck, cl = cst.carry;
+      keepCarry = { list: cl, m: {}, w: {}, c: {}, res: {} };
+      [['mastery', 'm'], ['wrongMap', 'w'], ['reviewCleared', 'c']].forEach(function (p) {
+        var src = cst[p[0]] || {};
+        Object.keys(src).forEach(function (g) { var x = parseInt(g) - cow.size; if (x >= 0 && x < cl.length) keepCarry[p[1]][x] = src[g]; });
+      });
+      Object.keys(cst.results || {}).forEach(function (key) { var x = key.match(/^fkd-\d+-c-(\d+)$/); if (x && cst.results[key] === true && +x[1] < cl.length) keepCarry.res[key] = true; });
+    }
+    for (var j = k; j < Math.max(newW.length, oldW.length); j++) {
       if (j >= newW.length) { ls.del(sk(j + 1)); continue; }
+      if (j === k && keepK) continue;                                                 // 모두 마친 주차 기록은 손대지 않는다
       var nw = newW[j], nsz = spread(nw.size), has = false;
-      var ns = { day: 0, tab: 'study', mode: (bases[j] || anyBase || {}).mode || 'mc', dir: (bases[j] || anyBase || {}).dir || 'dk', revealed: {}, answers: {}, results: {}, mastery: {}, name: (bases[j] || anyBase || {}).name || '', wrongMap: {}, reviewCleared: {}, accepted: {}, carry: [], layout: 6, span: [nw.start, nw.size] };
+      var ns = { day: 0, tab: 'study', mode: bs.mode || 'mc', dir: bs.dir || 'dk', revealed: {}, answers: {}, results: {}, mastery: {}, name: bs.name || '', wrongMap: {}, reviewCleared: {}, accepted: {}, carry: [], layout: 6, span: [nw.start, nw.size] };
       for (var g = 0; g < nw.size; g++) {
         var r = rec[nw.start + g];
         if (!r) continue;
@@ -9328,10 +9401,21 @@ function makeLevel(L, shell) {
         if (r.c) ns.reviewCleared[g] = r.c;
         if (r.t) { var dp = dayPos(nsz, g); ns.results['fkd-' + dp[0] + '-n-' + dp[1]] = true; }
       }
-      if (has || bases[j]) ls.set(sk(j + 1), ns); else ls.del(sk(j + 1));
+      if (j === k && keepCarry) {
+        var cbase = nw.size;
+        ns.carry = keepCarry.list; has = true;
+        Object.keys(keepCarry.m).forEach(function (x) { ns.mastery[cbase + +x] = keepCarry.m[x]; });
+        Object.keys(keepCarry.w).forEach(function (x) { ns.wrongMap[cbase + +x] = keepCarry.w[x]; });
+        Object.keys(keepCarry.c).forEach(function (x) { ns.reviewCleared[cbase + +x] = keepCarry.c[x]; });
+        Object.keys(keepCarry.res).forEach(function (key) { ns.results[key] = true; });
+      }
+      if (has || old[j] || j === newCur) ls.set(sk(j + 1), ns); else ls.del(sk(j + 1));
     }
-    plan.weeks = newW; plan.target = t; plan.carryInit = {};
-    plan.history = (plan.history || []).concat([{ ts: Date.now(), target: t, cur: cur }]);
+    /* 이월 단어를 뽑았다는 표시: 나누는 주차까지는 그대로(이월 단어를 남겼으므로), 새로 나눈 다음 주차부터는 지워 열 때 새로 뽑게 한다 */
+    var ci = plan.carryInit || {}, nci = {};
+    Object.keys(ci).forEach(function (x) { if (+x <= k) nci[x] = ci[x]; });
+    plan.weeks = newW; plan.target = t; plan.cur = newCur; plan.carryInit = nci;
+    plan.history = (plan.history || []).concat([{ ts: Date.now(), target: t, cur: newCur, at: keepK ? ck.start + ck.size : cut.at }]);
     ls.set(PK, plan);
   }
 
