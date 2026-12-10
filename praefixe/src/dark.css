@@ -32,3 +32,4 @@ html[data-theme="dark"] .cta:hover{background:#C8D0EA}
 html[data-theme="dark"] .cover{--navy:#AEB9DD;--bg:#14181E;--ink:#ECEAE4;--muted:#A9B0BA;--line:#2A313B}
 html[data-theme="dark"] .tile:hover,html[data-theme="dark"] .tile:focus-visible{box-shadow:none}
 html[data-theme="dark"] .ilw img{filter:brightness(.95)}
+html[data-theme="dark"] .gp img{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
