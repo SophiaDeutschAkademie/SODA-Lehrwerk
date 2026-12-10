@@ -27,13 +27,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원</title>
 <!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->
-<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사·연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원">
-<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사·연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -247,7 +247,9 @@ h1:focus{outline:none}
 #inhalt .cat.zert .grid li{flex:1 1 240px}
 @media (min-width:701px){#inhalt .cat.zert .grid{display:grid;grid-template-columns:repeat(3,1fr)}}
 @media (min-width:901px){#inhalt .cat.zert .grid li.wide{grid-column:span 2}}
-@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}#inhalt .cat.zert.wort .grid li:last-child:nth-child(odd){grid-column:auto}}
+/* Wortschatz: Vokalab 한 줄 아래에 일곱 칸을 2칸·3칸·2칸으로 놓음(.half 는 반 줄) */
+@media (min-width:901px){#inhalt .cat.zert.wort .grid{grid-template-columns:repeat(6,1fr)}#inhalt .cat.zert.wort .grid li{grid-column:span 2}#inhalt .cat.zert.wort .grid li.half{grid-column:span 3}}
+@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}#inhalt .cat.zert.wort .grid li:last-child{grid-column:1/-1}}
 /* Modelltest: 시험 기관(Goethe · telc · TestDaF · DTZ)별로 소제목을 두고 묶음 */
 #inhalt .cat.mt{gap:0}
 #inhalt .cat.mt .mt-group{margin-top:22px}
@@ -490,27 +492,31 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
           <span class="lab">Vokalab</span><b class="ttl">독일어 단어장 A1–C1</b><span class="dsc">주차별 목표, 테스트, 관사·복수 훈련, Business·Pflege·Medizin·Technik·Musik·Kunst·Philosophie 분야 단어</span>
           <span class="tile-foot"><span class="metas"></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+        <li class="half"><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b><span class="dsc">전치사 설명, 비교, 퀴즈</span>
           <span class="tile-foot"><span class="metas"><span class="meta">전치사 80개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="verben-mit-praepositionen/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+        <li class="half"><a class="tile" href="praefixe/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
+          <span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b><span class="dsc">분리·비분리 전철(접두사) 설명, 동사 가족, 비교, 퀴즈</span>
+          <span class="tile-foot"><span class="metas"><span class="meta">전철 47항목</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
+<li><a class="tile" href="verben-mit-praepositionen/" style="--i:7"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Verben mit Präpositionen</span><b class="ttl">동사와 전치사 결합</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A1–C2 · 324장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="nomen-verb-verbindungen/" style="--i:7"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+<li><a class="tile" href="nomen-verb-verbindungen/" style="--i:8"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Nomen-Verb-Verbindungen</span><b class="ttl">명사와 동사 연어</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A1–C2 · 317장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="redemittel/" style="--i:8"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+<li><a class="tile" href="redemittel/" style="--i:9"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A1–B2 · 279장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="kuerze-wuerze/" style="--i:9"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+<li class="half"><a class="tile" href="kuerze-wuerze/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 256장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="business-deutsch/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
+<li class="half"><a class="tile" href="business-deutsch/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
           <span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 270장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>

@@ -1,6 +1,6 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물네 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물다섯 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
@@ -14,6 +14,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `diktattraining/` | SODA Diktattraining | 받아쓰기 훈련, A1–C1, 문장 563개(56세트), 문장마다 음성, 틀린 곳을 종류별로 표시(어미·관사·철자·빠진 단어 등), 다시 쓸 문장, 나의 기록, 「선생님께 기록 보내기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `vokalab/` | SODA Vokalab | 독일어 단어장, A1–C1 12,641단어와 분야별 단어(레벨 구분 없음) Business 330단어·Pflege 363단어·Musik 236단어·Philosophie 607단어·Kunst 289단어·Technik 314단어·Medizin 287단어, 모두 15,067단어, 주차별 목표와 테스트, 간격을 둔 복습(오늘 복습), 학습·복습 단어를 목록이나 플래시카드로 보기(아래 「VOKALAB 플래시카드 보기」), 명사의 관사·복수 훈련(아래 「VOKALAB 관사·복수 훈련」), 레벨별 농장 키우기와 크레딧 SODA(아래 「VOKALAB 농장」). 파일 구성과 단어를 고치는 방법은 아래 「VOKALAB 파일 구성과 단어 번호」. 학습 포탈에 로그인한 브라우저에서는 기록이 서버에 자동 저장되어 다른 기기에서 이어서 학습(아래 「VOKALAB 학습 기록 자동 저장」) |
 | `praepositionen/` | SODA Präpositionen | 독일어 전치사의 모든 것, 전치사 80개, 비교, 퀴즈 |
+| `praefixe/` | SODA Präfixe | 독일어 전철의 모든 것, 분리·비분리·겸용 전철과 명사·형용사의 전철(접두사) 47항목(낱말 1,638개). 전철마다 핵심 그림과 뜻 갈래별 그림, 대표 동사와 예문, 비슷한 말과 구분, 자주 틀리는 문장. 기본 규칙, 동사 가족 40개(497개 동사), 전철 비교 51묶음, 퀴즈 205문제 |
 | `verben-mit-praepositionen/` | Verben mit Präpositionen | 동사와 전치사 결합 플래시카드, A1–C2, 324장 |
 | `nomen-verb-verbindungen/` | Nomen-Verb-Verbindungen | 명사와 동사 연어 플래시카드, A1–C2, 317장 |
 | `redemittel/` | SODA Alltagsredemittel | 회화 패턴과 상황별 반응 표현 플래시카드, A1–B2, 279장 |
@@ -31,7 +32,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | 별도 저장소 `SODA-Goethe` | Goethe A2·B1·B2 모의고사 | Modelltest 10·10·7개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, A2·B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
 | 별도 저장소 `SODA-TELC` | telc B1·B2·C1 Hochschule 모의고사 | Modelltest 8·7·8개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
 
-루트의 `index.html`이 표지와 목차입니다. 목차는 맨 위에 세 묶음(Grammatik / Lehrbuch / Training)을 가로 패널 세 개로 보여 주고, 어린이 교재 SODA Kinder는 Lehrbuch 묶음에, 말하기 훈련은 Training 묶음에 들어 있어요. Lehrbuch 묶음에는 청소년 교재 SODA Jugendliche(「청소년 독일어」, `jugend/`), 성인 기초 교재 SODA Basis(「성인 독일어」 A1–B1, `basis/`), 대학생 교재 SODA Studium(「대학생 독일어」 B2–C1, `studium/`, 지금은 B2.1과 B2.2까지)도 열려 있고, 직장인 교재 SODA Beruf(「직장인 독일어」 B2, `beruf/`) 자리가 「작업 중」 표시로 함께 있습니다(`<div class="tile soon buch">`, 링크 없음, 지금 비공개). Lehrbuch 타일 다섯 개는 `buch` 클래스의 같은 틀을 씁니다. 윗줄에 분류(`.lab`)와 상태(업데이트 날짜 `.upd` 또는 `<span class="meta st">작업 중</span>`), 아랫줄에 그림(`.tic`), 제목과 설명(`.txt` 안의 `.ttl`·`.dsc`), 화살표(`.go`)가 놓이고 다섯 타일의 높이가 같습니다(스타일은 `index.html`의 「Lehrbuch 타일(.buch)」 주석 아래에 있고, 그림과 글자 크기는 타일 너비에 맞춰 바뀝니다). 교재를 올릴 때는 그 자리를 어린이·청소년 타일처럼 `<a class="tile buch" href="폴더/">`로 바꾸고, 「작업 중」 대신 업데이트 날짜를 넣고, 끝에 화살표를 넣습니다. Training 타일 다섯 개(독해·듣기·말하기·쓰기·받아쓰기 훈련)에는 설명과 개수 표시를 두지 않습니다. 분류(`.lab`, 독일어)와 제목(`.ttl`, 한국어)은 붙여서 왼쪽 정렬하고, 두 줄 묶음을 칸 전체 높이의 가운데에 놓습니다. 업데이트 날짜(`.upd`)는 오른쪽 위, 화살표(`.go`)는 오른쪽 아래에 놓습니다. 세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠 옆 Lehrbuch 타일 다섯 개와 줄이 맞습니다(스타일은 `index.html`의 「Training 타일」 주석 아래에 있습니다). 그 아래에 전체 너비의 「Wortschatz」 묶음이 있습니다. 맨 위에 Vokalab이 한 줄을 다 쓰고, 그 아래에 여섯 항목이 세 칸씩 두 줄로 놓입니다(이 묶음에는 `wort` 클래스가 있고, 휴대폰에서 이 묶음의 칸만 더 작게 줄이는 규칙이 이 클래스에 걸려 있습니다). 그 아래에 「Lernmethoden」(독일어 공부법) 묶음이 있고, 그 아래에 전체 너비의 「SODA Modelltest」 묶음이 있고, 시험 기관마다 소제목(`div.mt-group` 안의 `h3.mt-h`)을 두고 항목을 묶습니다. 차례는 Goethe-Zertifikat(A2·B1·B2), telc Deutsch(B1·B2·C1 Hochschule), TestDaF(디지털 TestDaF, `testdaf/`, 이 저장소, 제목 TDN 3–5), DTZ · Deutsch-Test für Zuwanderer(페이퍼 DTZ, `dtz/`, 이 저장소, 제목 A2–B1), SODA Sprechen(「말하기 실전 연습」 타일, `sprechen/`, 수강생 전용 로그인)입니다. 「말하기 실전 연습」 타일은 `li.wide`라서 넓은 화면(901px 이상)에서는 두 칸 너비로, 핸드폰에서는 한 줄을 다 씁니다. TestDaF나 DTZ에 Modelltest를 더하면 그 칸의 「Modelltest N개」와 업데이트 날짜를 고칩니다. Goethe·telc 여섯 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다. 주소 끝에 `#inhalt`를 붙이면 목차가 바로 열려요. 목차 오른쪽 위에는 「공지사항」과 「표지」 버튼이 있습니다(아래 「공지사항」).
+루트의 `index.html`이 표지와 목차입니다. 목차는 맨 위에 세 묶음(Grammatik / Lehrbuch / Training)을 가로 패널 세 개로 보여 주고, 어린이 교재 SODA Kinder는 Lehrbuch 묶음에, 말하기 훈련은 Training 묶음에 들어 있어요. Lehrbuch 묶음에는 청소년 교재 SODA Jugendliche(「청소년 독일어」, `jugend/`), 성인 기초 교재 SODA Basis(「성인 독일어」 A1–B1, `basis/`), 대학생 교재 SODA Studium(「대학생 독일어」 B2–C1, `studium/`, 지금은 B2.1과 B2.2까지)도 열려 있고, 직장인 교재 SODA Beruf(「직장인 독일어」 B2, `beruf/`) 자리가 「작업 중」 표시로 함께 있습니다(`<div class="tile soon buch">`, 링크 없음, 지금 비공개). Lehrbuch 타일 다섯 개는 `buch` 클래스의 같은 틀을 씁니다. 윗줄에 분류(`.lab`)와 상태(업데이트 날짜 `.upd` 또는 `<span class="meta st">작업 중</span>`), 아랫줄에 그림(`.tic`), 제목과 설명(`.txt` 안의 `.ttl`·`.dsc`), 화살표(`.go`)가 놓이고 다섯 타일의 높이가 같습니다(스타일은 `index.html`의 「Lehrbuch 타일(.buch)」 주석 아래에 있고, 그림과 글자 크기는 타일 너비에 맞춰 바뀝니다). 교재를 올릴 때는 그 자리를 어린이·청소년 타일처럼 `<a class="tile buch" href="폴더/">`로 바꾸고, 「작업 중」 대신 업데이트 날짜를 넣고, 끝에 화살표를 넣습니다. Training 타일 다섯 개(독해·듣기·말하기·쓰기·받아쓰기 훈련)에는 설명과 개수 표시를 두지 않습니다. 분류(`.lab`, 독일어)와 제목(`.ttl`, 한국어)은 붙여서 왼쪽 정렬하고, 두 줄 묶음을 칸 전체 높이의 가운데에 놓습니다. 업데이트 날짜(`.upd`)는 오른쪽 위, 화살표(`.go`)는 오른쪽 아래에 놓습니다. 세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠 옆 Lehrbuch 타일 다섯 개와 줄이 맞습니다(스타일은 `index.html`의 「Training 타일」 주석 아래에 있습니다). 그 아래에 전체 너비의 「Wortschatz」 묶음이 있습니다. 맨 위에 Vokalab이 한 줄을 다 쓰고, 그 아래에 일곱 항목이 두 칸·세 칸·두 칸으로 세 줄에 놓입니다(901px 이상. 반 줄을 쓰는 칸에는 `li.half`를 붙입니다. 701–900px에서는 두 칸씩 놓이고 마지막 항목이 한 줄을 다 씁니다. 이 묶음에는 `wort` 클래스가 있고, 휴대폰에서 이 묶음의 칸만 더 작게 줄이는 규칙이 이 클래스에 걸려 있습니다). 그 아래에 「Lernmethoden」(독일어 공부법) 묶음이 있고, 그 아래에 전체 너비의 「SODA Modelltest」 묶음이 있고, 시험 기관마다 소제목(`div.mt-group` 안의 `h3.mt-h`)을 두고 항목을 묶습니다. 차례는 Goethe-Zertifikat(A2·B1·B2), telc Deutsch(B1·B2·C1 Hochschule), TestDaF(디지털 TestDaF, `testdaf/`, 이 저장소, 제목 TDN 3–5), DTZ · Deutsch-Test für Zuwanderer(페이퍼 DTZ, `dtz/`, 이 저장소, 제목 A2–B1), SODA Sprechen(「말하기 실전 연습」 타일, `sprechen/`, 수강생 전용 로그인)입니다. 「말하기 실전 연습」 타일은 `li.wide`라서 넓은 화면(901px 이상)에서는 두 칸 너비로, 핸드폰에서는 한 줄을 다 씁니다. TestDaF나 DTZ에 Modelltest를 더하면 그 칸의 「Modelltest N개」와 업데이트 날짜를 고칩니다. Goethe·telc 여섯 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다. 주소 끝에 `#inhalt`를 붙이면 목차가 바로 열려요. 목차 오른쪽 위에는 「공지사항」과 「표지」 버튼이 있습니다(아래 「공지사항」).
 
 ## 웹 주소로 열기 (GitHub Pages)
 
@@ -60,6 +61,7 @@ schreibtraining/  쓰기 훈련 (챕터 데이터는 data/chapters.js, 화면은
 diktattraining/   받아쓰기 훈련 (문장은 data/saetze.js, 문장별 음성은 audio/, 채점은 assets/grade.js, 만드는 스크립트는 tools/build.py)
 vokalab/          VOKALAB 단어장 (A1–C1, 단일 HTML)
 praepositionen/   이 저장소(SODA-PRP)에 있던 전치사 앱
+praefixe/         독일어 전철의 모든 것 (원고와 화면 코드는 src/, build.py가 index.html 한 파일로 만듦, 아래 「전철의 모든 것 고치기」)
 verben-mit-praepositionen/   SODA-VP 저장소의 내용
 nomen-verb-verbindungen/     SODA-NVV 저장소의 내용
 sprechen/                    말하기 실전 연습(단일 HTML). 서버(Cloudflare Worker)가 로그인, 연습 횟수, 음성 연결을 맡습니다. 주소 끝의 #goethe-b1-2 같은 시험 id로 시험을 지정해 엽니다
@@ -185,6 +187,22 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 학습 모드(독일어 → 한국어, 한국어 → 독일어, 뜻 고르기 퀴즈)는 `soda-business-prefs-v1`에 저장돼요.
 - 듣기는 기기의 독일어 음성(브라우저 음성 합성)으로 읽어요. 녹음 파일을 쓰려면 `business-deutsch/audio/`에 mp3를 두고 코드의 `AU`에 `"문장": "파일 이름"`을 적으면 그 파일을 먼저 재생해요(`kuerze-wuerze/`와 같은 방식).
 - 한국어 뜻과 예문 해석은 말하는 상황이면 해요체, 메일·공문·발표처럼 격식 있는 글이면 합니다체로 써요. 노트는 해요체로 쓰고 반말은 쓰지 않아요.
+
+## 전철의 모든 것(`praefixe/`) 고치기
+
+「독일어 전철의 모든 것」(표지 SODA PRÄFIXE)은 원고와 화면 코드를 `praefixe/src/`에 나눠 두고, `python3 praefixe/build.py`가 `praefixe/index.html` 한 파일로 만듭니다. `index.html`을 직접 고치지 않습니다. 빌드는 먼저 원고를 검사하고(`src/check.js`, node가 있어야 함), 끝에 `tools/seo.py`를 실행합니다. 검사만 하려면 `python3 praefixe/build.py --check`입니다.
+
+- **화면.** 표지 다음에 탭 다섯 개(전철 목록, 기본 규칙, 동사 가족, 전철 비교, 퀴즈)가 있습니다. 주소는 `#inhalt`(목록), `#p/<열쇠>`(전철 한 항목, 예: `#p/auf`), `#regeln`, `#familien`, `#f/<동사>`(예: `#f/gehen`), `#vergleich`, `#quiz`입니다. 학습 기록은 저장하지 않으므로 `soda-sync`는 넣지 않았습니다.
+- **파일.** `src/shell.html`(틀), `src/style.css`, `src/dark.css`(다크 모드 색, `soda-dark` 블록), `src/bilder.js`(그림), `src/app-core.js`(전철 표시와 강세 밑줄), `src/regeln.js`(기본 규칙 본문), `src/app.js`(화면), `src/blocks/`(다크 모드 버튼, 접속 통계, 홈 화면에 앱 추가 공통 블록), `src/daten/`(원고).
+- **전철 항목**(`src/daten/01`~`05`). `P.push({k, p, g, lv, core, src, mv, s, dp, t, vs, form, err, nom})` 꼴입니다. `k`는 주소에 쓰는 열쇠, `p`는 화면에 보이는 이름, `g`는 묶음(`sep1` 분리·기본, `sep2` 분리·방향, `ins` 비분리, `dual` 겸용, `nom` 명사·형용사), `core`는 핵심 뜻 한 줄, `mv`는 `[종류, 원형, 문장, 과거분사, zu 부정사]`, `s`는 뜻 갈래 `{i 그림 이름, n 이름, d 설명, v "낱말=뜻|낱말=뜻", e [[독일어, 해석]]}`입니다. 겸용 전철의 갈래에는 `ty:"분리"`나 `ty:"비분리"`를 적고, 명사·형용사만 든 갈래는 `ty:"-"`로 표시를 끕니다. `dp`는 같은 낱말의 분리·비분리 짝, `vs`는 `[견줄 말, 구분 기준, 독일어 예, 해석]`, `err`는 `[틀린 문장, 맞는 문장, 까닭]`, `nom`은 `"명사=뜻|…"`입니다.
+- **동사 가족**(`src/daten/10`~`13`). `F.push({v, ko, lv, fm, d, it})`이고 `it`의 한 줄은 `[동사, 종류, 그림 이름, 뜻, 뉘앙스 설명, 예문, 해석]`입니다. 종류는 `"분리"`, `"비분리"`, 두 낱말로 띄어 쓰는 것은 `""`입니다.
+- **전철 비교**(`src/daten/20`). `{cat 갈래, t 묶음 이름, it:[[동사, 종류, 그림 이름, 설명, 예문, 해석]]}` 또는 표로 보이는 `{cat, t, th:[머리 셋], tab:[[왼쪽, 오른쪽, 뜻]]}`입니다. 「겸용 전철의 두 얼굴」 갈래는 전철 항목의 `dp`를 모아 자동으로 만듭니다.
+- **퀴즈**(`src/daten/30`). `[전철 열쇠, 유형, 문제, [보기…], 해설]`이고 첫 보기가 정답입니다. 유형은 `p`(빈칸 `___`에 알맞은 전철), `f`(형태), `m`(뜻)입니다.
+- **그림.** 그림은 모두 `src/bilder.js`가 코드로 그리는 SVG이고 색은 `style.css`·`dark.css`의 `--g-…` 변수를 따라 다크 모드에서 함께 바뀝니다. 전철 항목의 큰 그림은 `B`에 열쇠 이름으로(160×100), 뜻 갈래의 작은 그림은 `I`에 그림 이름으로(48×48) 적습니다. 새 항목을 더하면 큰 그림도 하나 그려야 검사를 통과합니다.
+- **전철 색과 강세 밑줄.** 동사에 종류(`분리`·`비분리`)를 적으면 `app-core.js`의 `mk()`가 전철에 색을 넣고 강세가 오는 모음에 밑줄을 긋습니다. 전철 목록은 `SEP`·`INS`, 전철 안에서 강세가 뒤에 오는 것(zurück, hinein, voraus …)의 자리는 `ST`에 있습니다. 새 전철이 붙은 동사를 더하면 이 목록에도 더합니다(목록에 없는 전철은 검사에서 「전철 표시 없음」으로 알려 줍니다).
+- **말투.** 설명은 합니다체, 말하는 상황의 예문 해석은 해요체로 쓰고 반말(…다.)은 쓰지 않습니다. 검사가 반말로 끝나는 문장을 「말투」로 알려 줍니다.
+- **수를 고칠 곳.** 항목·낱말·문제 수는 화면에서 자동으로 셉니다. 목차 칸의 「전철 47항목」, 이 문서의 자료 표, `tools/seo.py`의 설명 문장은 직접 고칩니다.
+- **확인(2026.12.10).** Chromium에서 폭 320·360·390·768·1280px로 모든 화면(다섯 탭, 전철 47항목, 동사 가족 40개, 비교 갈래 13개, 퀴즈 205문제)을 열어 가로 넘침과 스크립트 오류가 없는지 확인했고, 폭 390·1280px에서 다크·라이트 모드의 화면을 눈으로 확인했습니다. 좁은 화면(640px 이하)에서는 탭 이름을 두 글자로 줄이고 왼쪽에 붙여, 오른쪽 위에 고정된 목차·다크 모드 버튼과 겹치지 않습니다. Safari와 Firefox에서는 확인하지 못했습니다.
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
@@ -406,7 +424,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`, 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 이거나 목록에 없는 동안 noindex 가 들어가고 사이트맵에서 빠집니다(지금 비공개인 교재는 `beruf/` 하나).
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 18개, 청소년·성인 교재의 과 화면 124개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 21개, 청소년·성인 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인 코드는 `tools/seo.py`의 `VERIFY`에 적고 스크립트를 실행하면 목차(`index.html`) 머리에 들어갑니다.
 
