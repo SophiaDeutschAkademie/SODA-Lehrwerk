@@ -1,6 +1,6 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물다섯 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물여섯 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
@@ -12,6 +12,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 15챕터(총 75개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `sprechtraining/` | SODA Sprechtraining | 말하기 훈련, A1–C1과 MZ 구어체, 대화 60개, 독일어 음성 721줄 |
 | `diktattraining/` | SODA Diktattraining | 받아쓰기 훈련, A1–C1, 문장 563개(56세트), 문장마다 음성, 틀린 곳을 종류별로 표시(어미·관사·철자·빠진 단어 등), 다시 쓸 문장, 나의 기록, 「선생님께 기록 보내기」(소피아 독일어학원 수강생 전용 안내 팝업) |
+| `nuancentraining/` | SODA Nuancentraining | 뉘앙스 훈련, A1–C1, 세트 12개(동사·명사·형용사 4개씩), 단어 184개, 문제 288개, 바꿔 쓰기 96문장. 기본 단어 하나에서 출발해 레벨마다 더해지는 비슷한 단어의 차이를 단어 카드·문제·바꿔 쓰기·세트 복습으로 익힘, 풀던 단계 이어 풀기, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `vokalab/` | SODA Vokalab | 독일어 단어장, A1–C1 12,641단어와 분야별 단어(레벨 구분 없음) Business 330단어·Pflege 363단어·Musik 236단어·Philosophie 607단어·Kunst 289단어·Technik 314단어·Medizin 287단어, 모두 15,067단어, 주차별 목표와 테스트, 간격을 둔 복습(오늘 복습), 학습·복습 단어를 목록이나 플래시카드로 보기(아래 「VOKALAB 플래시카드 보기」), 명사의 관사·복수 훈련(아래 「VOKALAB 관사·복수 훈련」), 레벨별 농장 키우기와 크레딧 SODA(아래 「VOKALAB 농장」). 파일 구성과 단어를 고치는 방법은 아래 「VOKALAB 파일 구성과 단어 번호」. 학습 포탈에 로그인한 브라우저에서는 기록이 서버에 자동 저장되어 다른 기기에서 이어서 학습(아래 「VOKALAB 학습 기록 자동 저장」) |
 | `praepositionen/` | SODA Präpositionen | 독일어 전치사의 모든 것, 전치사 80개, 비교, 퀴즈 |
 | `praefixe/` | SODA Präfixe | 독일어 전철의 모든 것, 분리·비분리·겸용 전철과 명사·형용사의 전철(접두사) 47항목(낱말 1,638개). 전철마다 핵심 그림과 뜻 갈래별 그림, 대표 동사와 예문, 비슷한 말과 구분, 자주 틀리는 문장. 대표 문장 48개에는 장면 그림과 방향 화살표. 기본 규칙, 동사 가족 40개(497개 동사), 전철 비교 51묶음, 퀴즈 205문제 |
@@ -59,6 +60,7 @@ hoertraining/     SODA-Lehrwerk-Hoertraining 저장소의 내용. 89번째 세�
 sprechtraining/   SODA-SPRECHTRAINING 저장소의 내용 (대화 앱, 음성 mp3 포함)
 schreibtraining/  쓰기 훈련 (챕터 데이터는 data/chapters.js, 화면은 assets/app.js)
 diktattraining/   받아쓰기 훈련 (문장은 data/saetze.js, 문장별 음성은 audio/, 채점은 assets/grade.js, 만드는 스크립트는 tools/build.py)
+nuancentraining/  뉘앙스 훈련 (세트는 data/<세트 id>.js 하나씩, 화면은 assets/app.js, 내용 점검은 tools/check.js, 세트 목록과 ?v= 값은 tools/build.py가 index.html에 적음, 아래 「뉘앙스 훈련 고치기」)
 vokalab/          VOKALAB 단어장 (A1–C1, 단일 HTML)
 praepositionen/   이 저장소(SODA-PRP)에 있던 전치사 앱
 praefixe/         독일어 전철의 모든 것 (원고와 화면 코드는 src/, build.py가 index.html 한 파일로 만듦, 대표 문장 그림은 img/, 전철의 핵심 그림은 img/k/, 아래 「전철의 모든 것 고치기」)
@@ -178,6 +180,20 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 「선생님께 기록 보내기」는 Lesetraining·Hörtraining·Schreibtraining과 같은 Apps Script 주소로 보냅니다. 학습 포탈에 로그인해야 눌리고, 이름은 포탈 아이디로 갑니다. 앱 이름은 `Diktattraining`으로 가고, 본문에 끝낸 세트, 1차·최종 정확도, 틀린 종류, 1차에서 틀린 문장(정답과 학생이 쓴 문장)이 들어 있습니다.
 - 한국어 설명은 해요체로 씁니다.
 
+## 뉘앙스 훈련(`nuancentraining/`) 고치기
+
+- 세트 하나가 `nuancentraining/data/<세트 id>.js` 파일 하나입니다. 기본 단어(`word`), 품사(`pos`), 단계 네 개(`levels`, id는 `a`·`b1`·`b2`·`c1`)가 있고, 단계마다 단어 카드(`cards`) 3–5개, 문제(`qs`) 6개, 바꿔 쓰기(`rws`) 2개가 있습니다. 문제 유형은 고르기(`pick`), 한 단어 차이(`pair`), 강도 순서(`order`), 결합 고치기(`frame`), 격식(`reg`)입니다.
+- 세트를 고치거나 더한 뒤에는 `python3 nuancentraining/tools/build.py`를 실행합니다. 내용 점검(`tools/check.js`, node 필요)을 먼저 돌리고, `index.html`의 `<!-- nu:data:begin -->` … `<!-- nu:data:end -->` 사이에 세트 파일을 `tools/build.py`의 `ORDER` 순서대로 적고, `app.js`·`nuance.css`·세트 파일의 `?v=` 값을 파일 내용으로 만든 값으로 바꿉니다. `assets/app.js`나 `assets/nuance.css`만 고쳤을 때도 실행해야 학생 기기에 새 파일이 나옵니다. 새 세트는 `ORDER`에 id를 더합니다.
+- `node nuancentraining/tools/check.js`가 보는 것은 파일 맨 위 설명에 있습니다. 단어가 Vokalab(`vokalab/data/words.js`)의 레벨보다 앞 단계에 나오면 오류이고, Vokalab에 없는 단어는 카드에 `neu: true`를 적습니다. 정답 선지만 눈에 띄게 길면 주의가 나옵니다. `--de <세트 id>`는 그 세트의 독일어 문장만 한 줄씩 찍어 교정할 때 씁니다.
+- `python3 nuancentraining/tools/browser-check.py [스크린샷 폴더] [quick]`는 핸드폰 크기 화면(폭 320·360·390·430px)에서 모든 세트의 모든 단계를 실제로 눌러 풀어 보며 화면 밖으로 나간 요소와 칸보다 긴 글자를 찾고, 기록 저장·제출 창·뒤로 가기·풀던 단계 이어 풀기·목차의 칸을 확인합니다(playwright와 크롬 필요). 바깥으로 가는 요청은 모두 막고 제출 주소에는 가짜 응답을 주므로 선생님께 메일이 가지 않습니다. 화면이나 문제를 고친 뒤에 돌립니다.
+- 바꿔 쓰기는 문장이 맞는지 채점하지 않고 목표 단어(`key`)가 들어 있는지만 봅니다. 문장 첨삭은 제출된 기록으로 선생님이 합니다.
+- 학생의 기록은 학생 기기의 브라우저(localStorage `soda-nuance:<세트 id>`, 세트마다 하나)에 저장됩니다. 단계마다 맞은 수, 틀린 문제 번호와 고른 답, 바꿔 쓴 문장, 푼 때, 보낸 때가 들어 있어요. 저장 이름에 세트 id가 들어가고 단계는 단계 id로 저장되므로, 이미 올린 세트의 `id`와 단계 id(`a`·`b1`·`b2`·`c1`)는 바꾸지 않습니다. 문제나 바꿔 쓰기를 고치면 그 단계의 옛 기록은 점수만 그대로 보이고, 틀린 문제 번호는 새 문제와 어긋나므로 복습과 제출 내용에 쓰지 않습니다(단계의 문제로 만든 표시 `g`로 구분).
+- 풀던 단계는 그 탭의 sessionStorage `soda-nuance-run`(한 칸)에 적어 둡니다. 휴대폰이 탭을 다시 불러오거나, 새로 고치거나, 뒤로 갔다 오거나, 학습 저장(`sync.js`)이 다른 기기의 기록을 받아 페이지를 새로 불러와도 풀던 문제와 쓰던 문장에서 이어집니다. 탭을 닫으면 없어지고 서버로 올라가지 않습니다. 세트 복습(섞어 풀기)은 적어 두지 않습니다.
+- 학습 저장(`sync.js`)과 맞춘 것: 앱이 `window.SODA_SYNC_BUSY`를 기록을 쓰는 순간에만 참으로 돌려줍니다. `sync.js`는 다른 기기에서 바뀐 기록을 받으면 페이지를 새로 불러올 때까지 그 기록을 다시 쓰지 못하게 막는데(막힌 쓰기는 버려짐), 이 표시가 없으면 학생이 마지막 문장을 쓰는 동안 다른 기기의 기록이 들어왔을 때 방금 끝낸 단계의 결과가 저장되지 않습니다. 앱은 쓸 때마다 저장된 값을 다시 읽어 그 단계 칸만 고치므로 받은 기록을 지우지 않습니다. 단계를 푸는 내내 참으로 돌려주게 바꾸면 안 됩니다(그 페이지가 읽어 둔 다른 세트의 옛 기록이 서버의 새 기록을 덮어씁니다).
+- 결과 화면의 주소는 세트 화면(`#/<세트 id>`)과 같습니다. 결과 화면에서 새로 고치거나 학습 포탈에 로그인하고 돌아오면 세트 화면이 열리고, 거기서 「선생님께 기록 보내기」로 끝낸 단계를 한꺼번에 보낼 수 있습니다.
+- 「선생님께 제출하기」는 Lesetraining·Hörtraining·Schreibtraining·Diktattraining과 같은 Apps Script 주소로 보냅니다. 학습 포탈에 로그인해야 눌리고(아래 「선생님께 제출하기와 학습 포탈 로그인」), 이름은 포탈 아이디로 갑니다. 앱 이름은 결과 화면에서 보내면 `Nuancentraining sagen B1`(세트의 기본 단어와 단계), 세트 화면에서 보내면 `Nuancentraining sagen`(끝낸 단계 모두)으로 가고, 본문에 단계별 점수, 틀린 문제(고른 답과 정답), 바꿔 쓴 문장(조건, 바탕 문장, 학생 문장, 모범 문장)이 들어 있습니다.
+- 한국어 설명은 해요체로 씁니다.
+
 ## 비즈니스 독일어 표현(`business-deutsch/`) 고치기
 
 - 카드는 `business-deutsch/index.html`의 `var D=` 한 줄에 들어 있어요. `chapters`는 상황 14개(키, 번호, 한국어 이름, 독일어 이름), `cards`는 카드, `pairs`는 부록 「헷갈리는 비즈니스 어휘」예요.
@@ -210,7 +226,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생이 푼 내용은 서버에 저장되어, 다른 기기에서 포탈에 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생이 푼 내용은 서버에 저장되어, 다른 기기에서 포탈에 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -222,11 +238,11 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 2026.11.30부터 이 저장소의 모든 제출 버튼은 학습 포탈(`SODA-LERNPORTAL`)에 로그인한 브라우저에서만 눌리고, 보내는 이름은 학습 포탈 아이디입니다. 이름 칸은 없앴습니다.
 
-- **대상.** Lesetraining(「학습 결과 내보내기」 창의 「메일로 보내기」), Hörtraining(「선생님께 기록 보내기」 칸의 「메일로 보내기」), Schreibtraining(쓰기 탭의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Diktattraining(결과·나의 기록 화면의 「선생님께 기록 보내기」와 창의 「메일로 보내기」), Vokalab(주차 「기록」 탭의 「선생님께 제출하기」). 「복사」·「파일로 저장」은 로그인 없이 그대로 씁니다.
+- **대상.** Lesetraining(「학습 결과 내보내기」 창의 「메일로 보내기」), Hörtraining(「선생님께 기록 보내기」 칸의 「메일로 보내기」), Schreibtraining(쓰기 탭의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Diktattraining(결과·나의 기록 화면의 「선생님께 기록 보내기」와 창의 「메일로 보내기」), Nuancentraining(결과 화면의 「선생님께 제출하기」, 세트 화면의 「선생님께 기록 보내기」와 창의 「메일로 제출하기」), Vokalab(주차 「기록」 탭의 「선생님께 제출하기」). 「복사」·「파일로 저장」은 로그인 없이 그대로 씁니다.
 - **확인 방법.** `assets/portal-login.js`가 같은 주소의 localStorage `soda-portal:session`(포탈이 12시간 남기는 로그인 정보)을 읽어 `v`·`sid`·`k`가 있고 유효 시각(`exp`)이 지나지 않았으면 로그인으로 봅니다. 보내는 이름은 그 값의 `id`(학생이 포탈에서 입력한 아이디)이고, 관리자 화면에서 남긴 선생님 통과 로그인(`t:1`)이면 「관리자」입니다. 값을 읽기만 하고 서버에 확인하지 않습니다.
 - **화면.** 로그인하지 않았으면 버튼이 꺼지고 아래에 「학습 포탈에 로그인해야 제출할 수 있어요. 학습 포탈에서 로그인」이 나옵니다. 링크는 `/SODA-LERNPORTAL/?next=지금 주소`이고, 로그인하면 보던 화면으로 돌아옵니다. 로그인했으면 「제출 이름 ○○ · 학습 포탈 아이디로 제출돼요.」가 나옵니다(Hörtraining은 합니다체). Vokalab은 사이드바와 휴대폰 위쪽의 이름 칸에 포탈 아이디가 들어가고 고칠 수 없습니다.
 - **바로 반영.** 다른 탭에서 로그인·로그아웃하거나 화면으로 돌아오면(1분마다도 확인) 이미 그려진 안내 줄(`data-portal-line`)과 버튼(`data-portal-gate`)을 바로 바꿉니다. 보낼 내용이 있는 버튼에만 `data-portal-gate`를 붙입니다.
-- **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 다섯 앱의 `?v=` 값과 디지털 TestDaF(`testdaf/digital-src/build-digital.py`의 `PORTAL_V`, 고친 뒤 다시 빌드)·DTZ(`dtz/src/build-index.py`의 `PORTAL_V`, 고친 뒤 다시 빌드)의 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
+- **고칠 때.** 각 앱은 `<script id="soda-portal-login" src="../assets/portal-login.js?v=…">`로 불러옵니다. 이 파일을 고치면 여섯 앱의 `?v=` 값과 디지털 TestDaF(`testdaf/digital-src/build-digital.py`의 `PORTAL_V`, 고친 뒤 다시 빌드)·DTZ(`dtz/src/build-index.py`의 `PORTAL_V`, 고친 뒤 다시 빌드)의 값을 함께 올립니다(Hörtraining은 서비스워커가 `?v=` 붙은 파일을 저장하므로 꼭 올리고 `python3 hoertraining/tools/sets.py merge`를 실행합니다). 새 제출 버튼을 만들면 `SODAPortal.user()`가 있을 때만 켜고 이름은 `SODAPortal.user().id`를 씁니다.
 - 디지털 TestDaF(`testdaf/digital.html`)도 같은 규칙입니다. 시작 화면에 「선생님께 제출 · 학습 포탈 로그인」 안내와 로그인 줄이 있고, 로그인하지 않으면 시험은 볼 수 있지만 제출 버튼이 꺼지고 자동 제출도 하지 않습니다. 다른 탭에서 로그인·로그아웃하면 시작 화면의 이름 칸과 결과 화면의 버튼이 바로 바뀝니다. 영역이 끝나면(마지막 과제를 제출하거나 시간이 다 되면) 결과가 자동 제출되고, 결과 화면의 「선생님께 제출하기」로 다시 보냅니다. 제출 주소와 형식은 SODA Modelltest와 같아서(Apps Script, `kind:'modelltest'`) 메일 제목은 「[SODA Modelltest] TestDaF Modelltest 1 · Lesen · 아이디」입니다. 말하기 녹음 파일은 보내지 않고(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다) 진행 기록만 보내며, 녹음은 결과 화면에서 내려받습니다.
 - 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC)도 같은 규칙입니다(디지털 시험 결과·자동 제출, 페이퍼 시험 풀이 PDF 제출, 작문 연습). 두 저장소의 `assets/portal-login.js`는 이 파일의 사본이므로 고칠 때 세 곳을 함께 바꿉니다. 자세한 내용은 각 저장소 README 「선생님께 제출하기」.
 - DTZ 모의고사(`dtz/`)의 Modelltest 페이지 맨 아래 「풀이 PDF 제출하기」도 같은 규칙입니다. 종이에 푼 답안을 PDF(최대 5개, 합계 15MB)로 올리면 SODA-Goethe·SODA-TELC의 페이퍼 시험과 같은 Apps Script(`kind:'modelltest-paper'`)로 선생님 메일에 첨부해 보냅니다. 메일 제목은 「[SODA Modelltest 답안 PDF] DTZ Modelltest 1 · 아이디」입니다. DTZ에는 말하기 실전 연습이 없어서 말하기 기록은 보내지 않습니다.
@@ -428,7 +444,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`, 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 이거나 목록에 없는 동안 noindex 가 들어가고 사이트맵에서 빠집니다(지금 비공개인 교재는 `beruf/` 하나).
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 21개, 청소년·성인 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 22개, 청소년·성인 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인 코드는 `tools/seo.py`의 `VERIFY`에 적고 스크립트를 실행하면 목차(`index.html`) 머리에 들어갑니다.
 
