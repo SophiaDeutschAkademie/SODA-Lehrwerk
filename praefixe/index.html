@@ -152,6 +152,25 @@ a.plink:hover,button.plink:hover{border-bottom-style:solid}
 .mvr{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
 .mvr .fs{display:flex;gap:6px 18px;flex-wrap:wrap}
 .mvr .f i{font-style:normal;font-size:12px;color:var(--muted);margin-right:5px}
+/* 대표 문장 그림: 흰 바탕 그림 + 문장. 화살표는 그림 위에 SVG 로 얹습니다 */
+.illw{margin-top:12px}
+.illw.one{max-width:440px}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.ill figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;min-width:0}
+.ilw{position:relative;background:#fff}
+.ilw img{display:block;width:100%;height:auto}
+.arw{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.arw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.arw .h{stroke:#fff;stroke-width:3.4;opacity:.92}
+.arw .c{stroke:#2F7FE6;stroke-width:1.7}
+.noarw .arw{display:none}
+.ill figcaption{background:var(--soft);padding:8px 12px 9px;font-size:14.5px;line-height:1.5;flex:1}
+.ill figcaption .pill{margin-bottom:4px}
+.ill figcaption b{display:block;font-weight:600}
+.ill figcaption .ko{display:block;font-size:13.5px}
+.arwbar{display:flex;justify-content:flex-end;margin-top:6px}
+.arwbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:5px 12px;border-radius:99px;font:inherit;font-size:13px;cursor:pointer}
+.arwbtn[aria-pressed="false"]{color:var(--ink)}
 .sh{font-size:16px;color:var(--navy);margin:22px 0 8px;font-weight:700}
 .sn{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
 .sn .gi{width:56px;height:56px}
@@ -413,6 +432,7 @@ html[data-theme="dark"] .cta{color:#14181E;background:#AEB9DD}
 html[data-theme="dark"] .cta:hover{background:#C8D0EA}
 html[data-theme="dark"] .cover{--navy:#AEB9DD;--bg:#14181E;--ink:#ECEAE4;--muted:#A9B0BA;--line:#2A313B}
 html[data-theme="dark"] .tile:hover,html[data-theme="dark"] .tile:focus-visible{box-shadow:none}
+html[data-theme="dark"] .ilw img{filter:brightness(.95)}
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
@@ -441,12 +461,17 @@ html[data-theme="dark"] .tile:hover,html[data-theme="dark"] .tile:focus-visible{
 <nav id="nav" aria-label="화면 고르기"></nav>
 <main id="main"></main>
 </div>
+<!-- 대표 문장 그림 위에 얹는 화살표의 화살촉(흰 테두리 + 파랑) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="pfx-ah" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="6.2" markerHeight="6.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9.5 5L1 9L3.2 5Z" fill="#2F7FE6"/></marker>
+<marker id="pfx-ahw" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="6.2" markerHeight="6.2" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M1 1L9.5 5L1 9L3.2 5Z" fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></marker>
+</defs></svg>
 <noscript><p style="padding:24px">이 학습 자료는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 
 <script>
 /* 이 파일은 praefixe/build.py 가 src/ 의 파일을 모아 만듭니다. 고칠 때는 src/ 를 고치고 다시 빌드하세요. */
 "use strict";
-const P=[],F=[],V=[],Q=[];
+const P=[],F=[],V=[],Q=[],IL={};
 /* 분리전철 · 기본 (전치사에서 온 전철 10개)
    항목 형식은 praefixe/README.md 「원고 형식」에 있습니다. */
 P.push(
@@ -3325,6 +3350,59 @@ Q.push(
 ["wieder","m","Ich hole mir das Buch wieder.",["책을 다시 가져와요.","책을 한 번 더 읽어요.","책을 돌려줘요.","책을 빌려줘요."],"wieder가 떨어졌으므로 ‘다시 가져오다’입니다."],
 ["unter","m","Er unterstellt mir einen Fehler.",["제가 실수했다고 몰아요.","제 실수를 덮어 줘요.","제 실수를 고쳐 줘요.","제 실수를 못 보고 지나쳐요."],"떨어지지 않는 unterstellen은 ‘하지 않은 일을 했다고 몰다’입니다."]
 );
+/* 대표 문장 그림.  IL[원형] = [우리말 문장, 화살표, 화살표 …]
+   그림 파일은 img/<원형>.webp 입니다(ä→ae, ö→oe, ü→ue, ß→ss).
+   화살표는 그림 위 좌표(가로 0–100, 세로 0–75)로 쓴 SVG 경로입니다. 전철의 방향이 장면에 보일 때만 넣습니다. */
+Object.assign(IL,{
+ "abholen":["여덟 시에 데리러 갈게요.","M25 33 C34 22 48 24 56 38"],
+ "anrufen":["내일 전화할게요.","M31 13 Q48 3 66 18"],
+ "aufstehen":["저는 여섯 시에 일어나요.","M30 36 L30 12"],
+ "aussteigen":["우리는 여기서 내려요.","M73 44 L90 60"],
+ "beibringen":["그가 저에게 독일어를 가르쳐 줘요.","M50 31 Q58 33 64 42"],
+ "einsteigen":["우리는 버스에 타요.","M31 69 Q38 66 44 57"],
+ "mitkommen":["같이 갈래요?","M49 18 Q42 7 31 11"],
+ "nachfragen":["내일 한 번 더 물어볼게요."],
+ "vorstellen":["제 여자 친구를 소개할게요."],
+ "zumachen":["창문을 닫을게요.","M27 20 Q38 12 47 17"],
+ "losfahren":["우리는 여덟 시에 출발해요.","M36 66 Q28 70 16 71"],
+ "wegwerfen":["신문을 버려요.","M78 24 Q83 35 73 43"],
+ "fortsetzen":["이야기는 내일 이어서 해요."],
+ "weitermachen":["내일 계속해요.","M36 12 L72 12"],
+ "zurückkommen":["여섯 시에 돌아올게요.","M62 14 Q48 2 34 12"],
+ "zusammenfassen":["글을 요약할게요.","M20 52 Q32 46 44 55","M26 69 Q38 70 46 61"],
+ "festhalten":["저는 난간을 꼭 잡아요."],
+ "vorbeikommen":["내일 잠깐 들를게요."],
+ "herkommen":["이리 와 주세요!","M70 70 Q58 72 46 68"],
+ "hingehen":["내일 거기에 갈게요.","M54 62 Q46 54 41 47"],
+ "herausfinden":["제가 알아낼게요."],
+ "entgegenkommen":["그가 제 쪽으로 마주 걸어와요.","M33 11 L45 11","M67 10 L55 10"],
+ "voraussetzen":["이 과정은 기초 지식을 전제로 합니다."],
+ "teilnehmen":["저는 그 수업에 참가해요."],
+ "besuchen":["할머니를 뵈러 가요.","M38 13 L64 13"],
+ "empfehlen":["그 영화를 추천해요."],
+ "entscheiden":["내일 결정할게요."],
+ "erklären":["그 규칙을 설명해 줄게요."],
+ "gefallen":["그 영화가 마음에 들어요."],
+ "missachten":["그는 규칙을 무시해요."],
+ "verstehen":["무슨 말인지 이해해요."],
+ "zerbrechen":["유리잔이 깨져요.","M46 46 L36 40","M56 46 L66 40","M52 63 L52 70"],
+ "reservieren":["테이블을 예약할게요."],
+ "durchlesen":["계약서를 끝까지 읽어요.","M73 37 L87 62"],
+ "durchsuchen":["경찰이 집을 샅샅이 뒤져요."],
+ "überkochen":["우유가 끓어 넘쳐요.","M60 16 Q76 12 74 38"],
+ "übersetzen":["그녀는 편지를 번역해요.","M20 67 Q31 74 43 68"],
+ "umziehen":["우리는 쾰른으로 이사해요.","M24 13 Q45 2 66 19"],
+ "umarmen":["그녀는 친구를 껴안아요.","M26 56 A32 30 0 1 1 74 56"],
+ "untergehen":["해가 져요.","M41 19 L41 37"],
+ "unterschreiben":["계약서에 서명할게요.","M36 40 L47 55"],
+ "widersprechen":["저는 그 말에 반대해요.","M33 8 L47 8","M71 8 L53 8"],
+ "widerspiegeln":["수치가 상황을 그대로 보여 줘요."],
+ "wiedersehen":["우리 곧 다시 만나요.","M56.8 11 A6 6 0 1 1 59 19.2"],
+ "wiederholen":["그 문장을 다시 말할게요.","M41.8 17 A6 6 0 1 1 44 25.2"],
+ "hinterlassen":["그는 메모를 남겨요."],
+ "volltanken":["차에 기름을 가득 넣어요.","M41 56 Q50 50 59 41"],
+ "vollenden":["그는 작품을 완성해요."]
+});
 /* ===================== 그림 =====================
    모든 그림은 클래스에만 색을 걸어 두었습니다. 색은 style.css 의 --g-… 변수가 정하므로
    다크·라이트 모드에서 함께 바뀝니다.
@@ -3570,6 +3648,16 @@ function mk(word,type,fr){
 const exHTML=(de,ko)=>`<div class="ex"><div class="de" lang="de">${esc(de)}</div><div class="ko">${esc(ko)}</div></div>`;
 const chips=(v,type,fr)=>`<div class="vc">`+pv(v).map(([w,g])=>`<span class="v"><b lang="de">${mk(w,type,fr)}</b>${g?`<span>${esc(g)}</span>`:""}</span>`).join("")+`</div>`;
 
+/* ---------- 대표 문장 그림 ----------
+   IL[원형] = [우리말 문장, 화살표 …]. 화살표는 그림 위 좌표(가로 0–100, 세로 0–75)의 SVG 경로입니다. */
+const ilFile=w=>"img/"+w.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")+".webp";
+const arwSVG=a=>a.length?`<svg class="arw" viewBox="0 0 100 75" aria-hidden="true">`+a.map(d=>`<path class="h" d="${d}" marker-end="url(#pfx-ahw)"/>`).join("")+a.map(d=>`<path class="c" d="${d}" marker-end="url(#pfx-ah)"/>`).join("")+`</svg>`:"";
+/* m = 대표 문장 한 줄 [종류, 원형, 문장, …]. pill 이 참이면 분리·비분리 표시를 붙입니다(겸용 전철). */
+function illHTML(m,pill){
+ const il=IL[m[1]];if(!il)return"";
+ return `<figure><div class="ilw"><img src="${ilFile(m[1])}" width="640" height="480" alt="" loading="lazy" decoding="async">${arwSVG(il.slice(1))}</div><figcaption>${pill?tyPill(m[0]):""}<b lang="de">${esc(m[2])}</b><span class="ko">${esc(il[0])}</span></figcaption></figure>`;
+}
+
 /* ---------- 전철 글자로 항목 찾기 (동사 가족에서 전철 항목으로 가는 링크) ---------- */
 const KEYMAP={};
 "hinein herein hinaus heraus hinauf herauf hinunter herunter hinüber herüber heran herum hervor herbei hinzu hindurch hinweg rein raus rauf runter rüber ran rum herab hinab".split(" ").forEach(x=>KEYMAP[x]="hinher");
@@ -3729,8 +3817,16 @@ function show(id){
  Object.keys(SEC).forEach(k=>SEC[k].classList.toggle("on",k==id));
 }
 function go(h){if(location.hash=="#"+h)route();else location.hash=h}
+/* 그림 위 화살표 켜고 끄기(저장하지 않습니다) */
+let arwOn=true;
+const arwLabel=()=>arwOn?"화살표 숨기기":"화살표 보기";
+function setArw(on){
+ arwOn=on;main.classList.toggle("noarw",!on);
+ document.querySelectorAll("[data-arw]").forEach(b=>{b.setAttribute("aria-pressed",on);b.textContent=arwLabel()});
+}
 /* data-go="p/auf" 처럼 적힌 곳을 누르면 그 주소로 갑니다 */
 document.addEventListener("click",ev=>{
+ if(ev.target.closest("[data-arw]")){setArw(!arwOn);return}
  const a=ev.target.closest("[data-go],[data-tab]");if(!a)return;
  if(a.dataset.pcat)setPcat(a.dataset.pcat);
  if(a.dataset.go!=null){const g=a.dataset.go;go(/^(p|f)\//.test(g)?g:BY[g]?"p/"+g:g)}
@@ -3797,6 +3893,12 @@ const dpHTML=d=>`<div class="dp"><b lang="de">${esc(d[0])}</b>`+[d[1],d[2]].map(
 function entryHTML(e){
  let h=`<div class="entry"><div class="eh">${G.pic(e.k)}<div class="t"><div class="p${isLong(e)?" s":""}"><span lang="de">${esc(e.p)}</span>${typePill(e.g)}<span class="pill lv">${e.lv}</span></div><div class="core">${esc(e.core)}</div>${e.src?`<div class="src">${esc(e.src)}</div>`:""}</div></div>`;
  if(e.mv)h+=`<div class="mv">`+e.mv.map(([t,inf,sen,pp,zu])=>`<div class="mvr">${tyPill(t)}<div class="fs"><span class="f"><i>원형</i><b lang="de">${mk(inf,t,e.k=="fremd")}</b></span><span class="f"><i>문장</i><b lang="de">${esc(sen)}</b></span><span class="f"><i>과거분사</i><b lang="de">${esc(pp)}</b></span><span class="f"><i>zu 부정사</i><b lang="de">${esc(zu)}</b></span></div></div>`).join("")+`</div>`;
+ const ils=(e.mv||[]).filter(m=>IL[m[1]]);
+ if(ils.length){
+  h+=`<div class="illw${ils.length==1?" one":""}"><div class="ill">`+ils.map(m=>illHTML(m,ils.length>1)).join("")+`</div>`;
+  if(ils.some(m=>IL[m[1]].length>1))h+=`<div class="arwbar"><button type="button" class="arwbtn" data-arw aria-pressed="${arwOn}">${arwLabel()}</button></div>`;
+  h+=`</div>`;
+ }
  h+=`<div class="sh">뜻 갈래</div>`+e.s.map(s=>`<div class="sn">${G.ico(s.i)}<div><div class="nm"><span>${esc(s.n)}</span>${s.ty&&s.ty!="-"?tyPill(s.ty):""}</div><div class="ds">${esc(s.d)}</div>${chips(s.v,typeOf(e,s),e.k=="fremd")}${s.e.map(x=>exHTML(x[0],x[1])).join("")}</div></div>`).join("");
  if(e.dp)h+=`<div class="sh">같은 낱말, 두 가지 뜻</div>`+e.dp.map(dpHTML).join("");
  h+=`<div class="tipline">한 줄 정리: ${esc(e.t)}</div>`;

@@ -67,6 +67,16 @@ function mk(word,type,fr){
 const exHTML=(de,ko)=>`<div class="ex"><div class="de" lang="de">${esc(de)}</div><div class="ko">${esc(ko)}</div></div>`;
 const chips=(v,type,fr)=>`<div class="vc">`+pv(v).map(([w,g])=>`<span class="v"><b lang="de">${mk(w,type,fr)}</b>${g?`<span>${esc(g)}</span>`:""}</span>`).join("")+`</div>`;
 
+/* ---------- 대표 문장 그림 ----------
+   IL[원형] = [우리말 문장, 화살표 …]. 화살표는 그림 위 좌표(가로 0–100, 세로 0–75)의 SVG 경로입니다. */
+const ilFile=w=>"img/"+w.replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss")+".webp";
+const arwSVG=a=>a.length?`<svg class="arw" viewBox="0 0 100 75" aria-hidden="true">`+a.map(d=>`<path class="h" d="${d}" marker-end="url(#pfx-ahw)"/>`).join("")+a.map(d=>`<path class="c" d="${d}" marker-end="url(#pfx-ah)"/>`).join("")+`</svg>`:"";
+/* m = 대표 문장 한 줄 [종류, 원형, 문장, …]. pill 이 참이면 분리·비분리 표시를 붙입니다(겸용 전철). */
+function illHTML(m,pill){
+ const il=IL[m[1]];if(!il)return"";
+ return `<figure><div class="ilw"><img src="${ilFile(m[1])}" width="640" height="480" alt="" loading="lazy" decoding="async">${arwSVG(il.slice(1))}</div><figcaption>${pill?tyPill(m[0]):""}<b lang="de">${esc(m[2])}</b><span class="ko">${esc(il[0])}</span></figcaption></figure>`;
+}
+
 /* ---------- 전철 글자로 항목 찾기 (동사 가족에서 전철 항목으로 가는 링크) ---------- */
 const KEYMAP={};
 "hinein herein hinaus heraus hinauf herauf hinunter herunter hinüber herüber heran herum hervor herbei hinzu hindurch hinweg rein raus rauf runter rüber ran rum herab hinab".split(" ").forEach(x=>KEYMAP[x]="hinher");

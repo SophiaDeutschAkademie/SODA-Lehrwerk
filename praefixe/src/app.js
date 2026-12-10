@@ -13,8 +13,16 @@ function show(id){
  Object.keys(SEC).forEach(k=>SEC[k].classList.toggle("on",k==id));
 }
 function go(h){if(location.hash=="#"+h)route();else location.hash=h}
+/* 그림 위 화살표 켜고 끄기(저장하지 않습니다) */
+let arwOn=true;
+const arwLabel=()=>arwOn?"화살표 숨기기":"화살표 보기";
+function setArw(on){
+ arwOn=on;main.classList.toggle("noarw",!on);
+ document.querySelectorAll("[data-arw]").forEach(b=>{b.setAttribute("aria-pressed",on);b.textContent=arwLabel()});
+}
 /* data-go="p/auf" 처럼 적힌 곳을 누르면 그 주소로 갑니다 */
 document.addEventListener("click",ev=>{
+ if(ev.target.closest("[data-arw]")){setArw(!arwOn);return}
  const a=ev.target.closest("[data-go],[data-tab]");if(!a)return;
  if(a.dataset.pcat)setPcat(a.dataset.pcat);
  if(a.dataset.go!=null){const g=a.dataset.go;go(/^(p|f)\//.test(g)?g:BY[g]?"p/"+g:g)}
@@ -81,6 +89,12 @@ const dpHTML=d=>`<div class="dp"><b lang="de">${esc(d[0])}</b>`+[d[1],d[2]].map(
 function entryHTML(e){
  let h=`<div class="entry"><div class="eh">${G.pic(e.k)}<div class="t"><div class="p${isLong(e)?" s":""}"><span lang="de">${esc(e.p)}</span>${typePill(e.g)}<span class="pill lv">${e.lv}</span></div><div class="core">${esc(e.core)}</div>${e.src?`<div class="src">${esc(e.src)}</div>`:""}</div></div>`;
  if(e.mv)h+=`<div class="mv">`+e.mv.map(([t,inf,sen,pp,zu])=>`<div class="mvr">${tyPill(t)}<div class="fs"><span class="f"><i>원형</i><b lang="de">${mk(inf,t,e.k=="fremd")}</b></span><span class="f"><i>문장</i><b lang="de">${esc(sen)}</b></span><span class="f"><i>과거분사</i><b lang="de">${esc(pp)}</b></span><span class="f"><i>zu 부정사</i><b lang="de">${esc(zu)}</b></span></div></div>`).join("")+`</div>`;
+ const ils=(e.mv||[]).filter(m=>IL[m[1]]);
+ if(ils.length){
+  h+=`<div class="illw${ils.length==1?" one":""}"><div class="ill">`+ils.map(m=>illHTML(m,ils.length>1)).join("")+`</div>`;
+  if(ils.some(m=>IL[m[1]].length>1))h+=`<div class="arwbar"><button type="button" class="arwbtn" data-arw aria-pressed="${arwOn}">${arwLabel()}</button></div>`;
+  h+=`</div>`;
+ }
  h+=`<div class="sh">뜻 갈래</div>`+e.s.map(s=>`<div class="sn">${G.ico(s.i)}<div><div class="nm"><span>${esc(s.n)}</span>${s.ty&&s.ty!="-"?tyPill(s.ty):""}</div><div class="ds">${esc(s.d)}</div>${chips(s.v,typeOf(e,s),e.k=="fremd")}${s.e.map(x=>exHTML(x[0],x[1])).join("")}</div></div>`).join("");
  if(e.dp)h+=`<div class="sh">같은 낱말, 두 가지 뜻</div>`+e.dp.map(dpHTML).join("");
  h+=`<div class="tipline">한 줄 정리: ${esc(e.t)}</div>`;

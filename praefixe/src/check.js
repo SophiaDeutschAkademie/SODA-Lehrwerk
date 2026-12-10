@@ -113,6 +113,20 @@
   if(/[가-힣]/.test(q[2])&&/[.!?]$/.test(q[2])&&!/^\(/.test(q[2]))polite(w+" 문제",q[2]);
  });
 
+ /* ---------- 대표 문장 그림 ---------- */
+ const infs=new Set();P.forEach(e=>(e.mv||[]).forEach(r=>infs.add(r[1])));
+ let arws=0;
+ Object.keys(IL).forEach(k=>{
+  const w="IL["+k+"]",v=IL[k];
+  if(!infs.has(k))E(w,"대표 문장(mv)에 없는 원형입니다");
+  if(!Array.isArray(v)||!isStr(v[0]))return E(w,"[우리말 문장, 화살표 …] 형식이어야 합니다");
+  polite(w,/[.!?]$/.test(v[0].trim())?v[0]:v[0]+".");
+  v.slice(1).forEach(d=>{arws++;if(!/^M[0-9 .,\-LQCASTHVZ]+$/i.test(d))E(w,"화살표 경로:",d)});
+ });
+ const noil=[...infs].filter(k=>!IL[k]);
+ if(noil.length)W("그림 없는 대표 문장:",noil.join(", "));
+ console.log("IMG "+JSON.stringify(Object.keys(IL).map(ilFile)));
+
  /* ---------- 전철 표시(색과 강세 밑줄)가 붙지 않는 낱말 ---------- */
  const nomark=[];
  const tryMark=(word,t,where)=>{if(!t||/\s/.test(word.replace(/^sich /,""))||/^[A-ZÄÖÜ]/.test(word))return;if(!/class="(pf|sx)/.test(mk(word,t,/^fremd/.test(where))))nomark.push(where+" "+word+"("+t+")")};
@@ -122,7 +136,7 @@
  nomark.forEach(x=>W("전철 표시 없음:",x));
 
  const words=new Set();P.forEach(e=>e.s.forEach(s=>pv(s.v).forEach(([a])=>words.add(a))));F.forEach(f=>f.it.forEach(it=>words.add(it[0])));
- console.log(`원고: 전철 항목 ${P.length} · 뜻 갈래 ${P.reduce((n,e)=>n+e.s.length,0)} · 낱말 ${words.size} · 동사 가족 ${F.length}(${F.reduce((n,f)=>n+f.it.length,0)}개) · 비교 ${V.length}묶음 · 퀴즈 ${Q.length}문제`);
+ console.log(`원고: 전철 항목 ${P.length} · 뜻 갈래 ${P.reduce((n,e)=>n+e.s.length,0)} · 낱말 ${words.size} · 동사 가족 ${F.length}(${F.reduce((n,f)=>n+f.it.length,0)}개) · 비교 ${V.length}묶음 · 퀴즈 ${Q.length}문제 · 그림 ${Object.keys(IL).length}장(화살표 ${arws}개)`);
  if(process.env.PRAEFIXE_WARN!="0")warn.forEach(x=>console.log("  확인 "+x));
  else if(warn.length)console.log(`  확인할 곳 ${warn.length}개 (자세히 보려면 PRAEFIXE_WARN=1)`);
  err.forEach(x=>console.error("  오류 "+x));

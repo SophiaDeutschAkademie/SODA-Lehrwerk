@@ -45,12 +45,17 @@
 <nav id="nav" aria-label="화면 고르기"></nav>
 <main id="main"></main>
 </div>
+<!-- 대표 문장 그림 위에 얹는 화살표의 화살촉(흰 테두리 + 파랑) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="pfx-ah" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="6.2" markerHeight="6.2" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L9.5 5L1 9L3.2 5Z" fill="#2F7FE6"/></marker>
+<marker id="pfx-ahw" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="6.2" markerHeight="6.2" markerUnits="userSpaceOnUse" orient="auto" overflow="visible"><path d="M1 1L9.5 5L1 9L3.2 5Z" fill="#fff" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></marker>
+</defs></svg>
 <noscript><p style="padding:24px">이 학습 자료는 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
 
 <script>
 /* 이 파일은 praefixe/build.py 가 src/ 의 파일을 모아 만듭니다. 고칠 때는 src/ 를 고치고 다시 빌드하세요. */
 "use strict";
-const P=[],F=[],V=[],Q=[];
+const P=[],F=[],V=[],Q=[],IL={};
 /*FILES:daten*/
 /*FILE:bilder.js*/
 /*FILE:app-core.js*/

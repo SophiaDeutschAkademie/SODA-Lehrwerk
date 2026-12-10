@@ -10,7 +10,10 @@ src/shell.html 의 자리 표시
     <!--BLOCK:이름-->   src/blocks/이름.html
     /*FILE:이름*/       src/이름
     /*FILES:daten*/     src/daten/*.js (파일 이름 순서)
+
+대표 문장 그림은 img/*.webp 에 따로 둡니다(src/daten/40-bilder.js 가 가리킵니다).
 """
+import json
 import os
 import re
 import shutil
@@ -33,16 +36,33 @@ def daten():
 
 
 def check():
-    """원고(전철 항목, 동사 가족, 비교, 퀴즈)를 node 로 읽어 빠진 칸과 틀린 이름을 찾습니다."""
+    """원고(전철 항목, 동사 가족, 비교, 퀴즈, 그림)를 node 로 읽어 빠진 칸과 틀린 이름을 찾습니다."""
     node = shutil.which('node')
     if not node:
         print('검사 건너뜀: node 가 없습니다')
         return True
-    js = '\n'.join(['"use strict";const P=[],F=[],V=[],Q=[];', daten(), read('bilder.js'), read('app-core.js'), read('check.js')])
+    js = '\n'.join(['"use strict";const P=[],F=[],V=[],Q=[],IL={};', daten(), read('bilder.js'), read('app-core.js'), read('check.js')])
     r = subprocess.run([node, '-'], input=js, capture_output=True, text=True)   # 원고가 길어 표준 입력으로 넘깁니다
-    sys.stdout.write(r.stdout)
+    ok = r.returncode == 0
+    for line in r.stdout.splitlines():
+        if line.startswith('IMG '):          # check.js 가 알려 주는 그림 파일 이름
+            ok = bilder(json.loads(line[4:])) and ok
+        else:
+            print(line)
     sys.stderr.write(r.stderr)
-    return r.returncode == 0
+    return ok
+
+
+def bilder(names):
+    """img/ 에 그림 파일이 있는지, 쓰지 않는 파일이 남았는지 봅니다."""
+    d = os.path.join(HERE, 'img')
+    have = set(os.listdir(d)) if os.path.isdir(d) else set()
+    want = {n.split('/')[-1] for n in names}
+    for n in sorted(want - have):
+        print('  오류 그림 파일이 없습니다: img/' + n, file=sys.stderr)
+    for n in sorted(have - want):
+        print('  확인 쓰지 않는 그림 파일: img/' + n)
+    return not (want - have)
 
 
 def build():
