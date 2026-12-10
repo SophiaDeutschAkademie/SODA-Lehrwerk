@@ -1494,13 +1494,17 @@ html[data-theme="dark"] #hub .l4-farm-go{color:#0F241F}
 
 /* 단어 퀴즈 */
 #hub .fm-qrun{display:flex;flex-direction:column;min-height:100%}
-#hub .fq-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px}
-#hub .fq-bar i{display:block;height:6px;border-radius:4px;background:var(--fm-bar)}
+#hub .fq-bar{display:flex;gap:5px;margin:0 0 14px}
+#hub .fq-bar.thin{gap:3px}
+#hub .fq-bar i{display:block;flex:1 1 0;min-width:0;height:6px;border-radius:4px;background:var(--fm-bar)}
 #hub .fq-bar i.cur{background:var(--fm-bar-i);opacity:.55}
 #hub .fq-bar i.ok{background:var(--fm-ok)}
 #hub .fq-bar i.no{background:var(--fm-bad)}
 #hub .fq-card{background:var(--fm-panel);border:1px solid var(--fm-line);border-radius:16px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#hub .fq-tags{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px}
 #hub .fq-dir{font-size:12px;font-weight:700;color:var(--fm-sub);letter-spacing:.02em}
+#hub .fq-tag{font-size:11.5px;font-weight:700;line-height:1;padding:5px 9px;border-radius:20px;background:var(--fm-soda-bg);color:var(--fm-soda);white-space:nowrap}
+#hub .fq-tag.pr{background:var(--fm-soft);color:var(--fm-sub)}
 #hub .fq-q{font-size:clamp(23px,6.6vw,31px);font-weight:700;color:var(--fm-ink);text-align:center;line-height:1.3;overflow-wrap:anywhere}
 #hub .fq-say{min-height:38px;padding:0 14px;border-radius:20px;border:1.5px solid var(--fm-line);background:var(--fm-panel2);color:var(--fm-acc);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 #hub .fq-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%}
@@ -1525,9 +1529,10 @@ html[data-theme="dark"] #hub .fq-act{background:linear-gradient(to top,#14181E 7
 #hub .fq-big b{font-size:40px;line-height:1}
 #hub .fq-big .fm-coin{width:36px;height:40px}
 #hub .fq-list{list-style:none;padding:0;margin:12px 0 6px;text-align:left}
-#hub .fq-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:8px;padding:8px 4px;border-bottom:1px dashed var(--fm-line);font-size:14px;color:var(--fm-ink)}
+#hub .fq-list li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 5.2em;gap:8px;padding:8px 4px;border-bottom:1px dashed var(--fm-line);font-size:14px;color:var(--fm-ink)}
 #hub .fq-list span{color:var(--fm-sub)}
-#hub .fq-list em{font-style:normal;font-size:12px;font-weight:700}
+#hub .fq-list em{font-style:normal;font-size:12px;font-weight:700;text-align:right;white-space:nowrap}
+#hub .fq-list em i{display:block;font-style:normal;font-weight:600;font-size:11px;color:var(--fm-sub)}
 #hub .fq-list li.ok em{color:var(--fm-ok)}
 #hub .fq-list li.no em{color:var(--fm-bad)}
 #hub .fq-end .row{justify-content:center}
@@ -6562,7 +6567,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 자동 모드(au: [켜짐 1/0, 바꾼 시각], 농장마다 따로): 켠 뒤로 흐른 시간 동안 배부름이 35 아래로 내려간 동물에게 가진 먹이를 하나씩 줍니다.
      아무것도 사지 않고(상점 물건은 학생이 직접 삼), 수확·약 먹이기도 하지 않습니다. 먹인 수는 「자동 모드: …」 소식(세 번째 칸 {f})에 남깁니다.
    - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
-   - 단어 퀴즈: 레벨마다 하루 3번. 학습됨·테스트 통과 단어에서 3개를 무작위로 뽑아 객관식으로 내고, 모두 맞히면 SODA +10.
+   - 단어 퀴즈: 횟수 제한 없음. 학습됨·테스트 통과 단어에서 한 번에 10개(오늘 아직 안 나온 단어부터)를 객관식으로 내고, 그날 처음 나온 단어를 맞히면 1개마다 SODA +1.
+     같은 단어는 하루에 한 번만 셉니다(qz.w: 오늘 나온 단어, 1 맞힘 0 틀림). SODA는 기기마다 하루 한 칸 cl['q'+날짜+'.'+기기]에 더합니다.
    - 하늘과 계절: 기기의 시간대(Intl)로 지역을 정하고 해의 높이를 계산합니다. 남반구는 계절이 반대이고, 위도 15도 안쪽은 겨울이 없습니다.
    각 레벨 화면(목표·기록 허브의 「나의 농장」, 레벨 선택 칸의 농장 줄, 농장 화면)에는 그 레벨의 농장 하나만 보입니다.
    허브가 window.VokaFarm 을 부릅니다. 자세한 것은 README 「VOKALAB 농장」 */
@@ -6571,7 +6577,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   var LEVELS = window.LEVELS || [];
   var hub = document.getElementById('hub');
   var DAYMS = 86400000, HOUR = 3600000, RAD = Math.PI / 180;
-  var GOAL_SODA = 30, QUIZ_SODA = 10, WELCOME_SODA = 50, QUIZ_MAX = 3, QUIZ_N = 3, PACK = 5;
+  var GOAL_SODA = 30, QUIZ_WORD = 1, WELCOME_SODA = 50, QUIZ_N = 10, QUIZ_MIN = 3, PACK = 5;   // 단어 퀴즈: 횟수 제한 없음. 한 번에 QUIZ_N문제, 그날 처음 나온 단어를 맞히면 1개마다 SODA +QUIZ_WORD
   var FDECAY = 100 / 36, HUNGER = 1.0, COLD = 0.8, HEAL = 0.6, WELL_H = 12, PR_MAX = 3, CATCH = 30 * DAYMS, EV_MAX = 40;
 
   /* 동물: 이름, 자라는 단계 이름, 단계가 바뀌는 날(자란 날 수), 수확물 [이름, SODA], 값, 상점 이름 */
@@ -6631,7 +6637,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function dnum(ts) { var d = new Date(ts); return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / DAYMS); }
   function nextMid(t) { var d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(); }
   /* 받침에 따라 조사를 고릅니다: jo('몽실', '이', '가') → '몽실이' */
-  function bat(w) { var c = String(w || '').charCodeAt(String(w || '').length - 1); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0; }
+  function bat(w) {
+    var s = String(w == null ? '' : w), m = s.match(/(\d[\d,]*)$/);
+    if (m) {                                                        // 숫자로 끝나면 읽는 소리로: 8 팔(ㄹ), 10 십(ㅂ), 100 백(ㄱ), 1000 천(ㄴ), 10000 만(ㄴ)
+      var d = m[1].replace(/,/g, '').replace(/^0+(?=\d)/, ''), z = d.length - d.replace(/0+$/, '').length;
+      if (d === '0') return 21;
+      return z ? (z >= 12 ? 0 : z >= 8 ? 1 : z >= 4 ? 4 : [0, 17, 1, 4][z]) : [0, 8, 0, 16, 0, 0, 1, 8, 8, 0][+d.slice(-1)];
+    }
+    var c = s.charCodeAt(s.length - 1); return c >= 0xAC00 && c <= 0xD7A3 ? (c - 0xAC00) % 28 : 0;
+  }
   function jo(w, a, b) { return w + (bat(w) ? a : b); }
   function ro(w) { var b = bat(w); return w + (b && b !== 8 ? '으로' : '로'); }   // 8: ㄹ 받침
 
@@ -7014,7 +7028,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (!out.au) delete out.au;
     var qa = od.qz && typeof od.qz === 'object' ? od.qz : null, qb = nw.qz && typeof nw.qz === 'object' ? nw.qz : null;
     if (qa && qb) {
-      if (qa.d === qb.d) { var qn = (+qb.m || 0) >= (+qa.m || 0) ? qb : qa, qc = {}; for (k in qn) qc[k] = qn[k]; qc.n = Math.max(+qa.n || 0, +qb.n || 0); out.qz = qc; }
+      if (qa.d === qb.d) {
+        var qn = (+qb.m || 0) >= (+qa.m || 0) ? qb : qa, qc = {}; for (k in qn) qc[k] = qn[k]; qc.n = Math.max(+qa.n || 0, +qb.n || 0);
+        if (qa.w || qb.w) qc.w = maxMap(qa.w, qb.w);               // 오늘 나온 단어(1 맞힘, 0 틀림): 두 기기에서 나온 단어를 모두 모읍니다
+        out.qz = qc;
+      }
       else out.qz = (+qa.d || 0) > (+qb.d || 0) ? qa : qb;
     } else out.qz = qa || qb || null;
     var seen = {}, evs = [];
@@ -8290,7 +8308,14 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
 
   /* ---------- 오늘의 목표 · 퀴즈 칸 ---------- */
-  function quizLeft(id) { var F = load(id), T = dnum(now()), q = F && F.qz && F.qz.d === T ? F.qz : null; return { left: Math.max(0, QUIZ_MAX - (q ? +q.n || 0 : 0)), cur: q && q.cur && !q.cur.done ? q.cur : null }; }
+  function hasKey(o, k) { return !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); }
+  /* 오늘의 단어 퀴즈: 받은 SODA(모든 기기), 아직 안 나온 외운 단어 수. qz.w = 오늘 나온 단어(1 맞힘, 0 틀림) */
+  function quizToday(id, info) {
+    var F = load(id), T = dnum(now()), q = F && F.qz && F.qz.d === T ? F.qz : null, w = q && q.w, soda = 0, seen = Object.create(null), pool = 0, avail = 0;
+    if (F) for (var k in F.cl) if (k.indexOf('q' + T + '.') === 0 || k.indexOf('q' + T + '-') === 0) soda += +F.cl[k] || 0;
+    (info && info.pool || []).forEach(function (x) { if (!x || !x.de || seen[x.de]) return; seen[x.de] = 1; pool++; if (!hasKey(w, x.de)) avail++; });
+    return { cur: q && q.cur && !q.cur.done ? q.cur : null, soda: soda, pool: pool, avail: avail };
+  }
   function goalBox(info) {
     if (!info || !(info.quota > 0)) return '<div class="fm-goal"><div class="fm-g-h"><span>오늘의 목표</span><b>목표 설정 전</b></div><p>주차별 목표를 정하면 하루 목표가 생깁니다.</p></div>';
     var F = load(info.id), T = dnum(now()), got = !!(F && F.cl['g' + T]), n = Math.min(info.today, info.quota);
@@ -8298,10 +8323,12 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<p>' + (got ? '오늘 ' + fmtN(info.today) + '단어를 학습했습니다. 내일 다시 SODA를 받을 수 있습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(info.target) + '개 ÷ 7). 채우면 SODA +' + GOAL_SODA) + '</p></div>';
   }
   function quizBox(info) {
-    var ql = quizLeft(info ? info.id : ''), pool = info && info.pool ? info.pool.length : 0, off = !info || pool < QUIZ_N || (!ql.left && !ql.cur);
-    var why = !info ? '' : pool < QUIZ_N ? '학습됨이나 테스트 통과 단어가 ' + QUIZ_N + '개 이상이면 풀 수 있습니다(지금 ' + pool + '개).' : !ql.left && !ql.cur ? '오늘 퀴즈를 모두 풀었습니다. 내일 다시 3번 풀 수 있습니다.' : '외운 단어 ' + QUIZ_N + '개를 모두 맞히면 SODA +' + QUIZ_SODA;
-    return '<div class="fm-qz"><div class="fm-g-h"><span>단어 퀴즈</span><b>' + (ql.cur ? '푸는 중' : '오늘 ' + ql.left + '번 남음') + '</b></div><p>' + why + '</p>' +
-      '<button type="button" class="btn' + (off ? '' : ' primary') + ' fm-qbtn"' + (off ? ' disabled' : '') + '>' + (ql.cur ? '이어서 풀기' : '퀴즈 풀기') + '</button></div>';
+    var z = quizToday(info ? info.id : '', info), off = !info || z.pool < QUIZ_MIN;
+    var why = !info ? '' : z.pool < QUIZ_MIN ? '학습됨이나 테스트 통과 단어가 ' + QUIZ_MIN + '개 이상이면 풀 수 있습니다(지금 ' + z.pool + '개).'
+      : z.avail ? '오늘 처음 나온 단어를 맞히면 1개마다 SODA +' + QUIZ_WORD + '. 아직 안 나온 단어 ' + fmtN(z.avail) + '개'
+      : '오늘은 외운 단어가 모두 나왔습니다. 연습은 계속할 수 있고 SODA는 내일 다시 받습니다.';
+    return '<div class="fm-qz"><div class="fm-g-h"><span>단어 퀴즈</span><b>' + (z.cur ? '푸는 중' : z.soda ? '오늘 SODA +' + fmtN(z.soda) : '횟수 제한 없음') + '</b></div><p>' + why + '</p>' +
+      '<button type="button" class="btn' + (off ? '' : ' primary') + ' fm-qbtn"' + (off ? ' disabled' : '') + '>' + (z.cur ? '이어서 풀기' : '퀴즈 풀기') + '</button></div>';
   }
 
   /* ---------- 목표·기록 허브의 「나의 농장」 ----------
@@ -8357,8 +8384,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (live && autoOf(F)) bits.push('자동 모드');
     var line2 = '';
     if (live && ctx.info && ctx.info.quota > 0) {
-      var T = dnum(t), got = !!F.cl['g' + T], ql = quizLeft(ctx.id);
-      line2 = (got ? '오늘의 목표 달성' : '오늘의 목표 ' + Math.min(ctx.info.today, ctx.info.quota) + '/' + ctx.info.quota) + ' · 퀴즈 ' + ql.left + '번 남음';
+      var T = dnum(t), got = !!F.cl['g' + T], z = quizToday(ctx.id, ctx.info);
+      line2 = (got ? '오늘의 목표 달성' : '오늘의 목표 ' + Math.min(ctx.info.today, ctx.info.quota) + '/' + ctx.info.quota) + ' · 퀴즈 SODA +' + fmtN(z.soda);
     } else if (!live) line2 = '이 레벨의 목표를 정하면 ' + jo(FM[ctx.id].name, '이', '가') + ' 열립니다.';
     var warn = a.sick ? '아픈 동물이 있습니다' : a.cold ? '추워요 · 난방 장치가 필요합니다' : a.hungry ? '배고픈 동물 ' + a.hungry + '마리' : a.prodN ? '수확물 ' + a.prodN + '개' : '';
     el.className = 'l4-farm';
@@ -8470,17 +8497,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<p class="muted">SODA는 모든 농장이 함께 씁니다. 산 물건은 고른 농장(' + esc(farmTitle(id)) + ')에서 씁니다.</p>' + items + '</section>';
   }
   function logHtml(ids, farms) {
-    var g = 0, gn = 0, q = 0, qn = 0, w = 0, e = 0, s = 0, evs = [];
+    var g = 0, gn = 0, q = 0, w = 0, e = 0, s = 0, evs = [];
     IDS.forEach(function (id) {
       var F = farms[id] || load(id); if (!F) return;
-      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') { q += v; qn++; } else w += v; });
+      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') q += v; else w += v; });
       e += sum(F.bank.e); s += sum(F.bank.s);
       F.ev.forEach(function (x) { if (Array.isArray(x)) evs.push([x[0], id, x[1]]); });
     });
     evs.sort(function (a, b) { return b[0] - a[0]; });
     var rows = evs.slice(0, 40).map(function (x) { return '<li><time>' + dateLabel(x[0]) + '</time><span class="fm-lg-f">' + esc((lvl(x[1]) || {}).label || '') + '</span><span>' + esc(x[2]) + '</span></li>'; }).join('');
     return '<section class="card fm-log"><h2>SODA 기록</h2><div class="fm-sum">' +
-      '<div><span>오늘의 목표</span><b>+' + fmtN(g) + '</b><em>' + gn + '번 달성</em></div><div><span>단어 퀴즈</span><b>+' + fmtN(q) + '</b><em>' + qn + '번 모두 맞힘</em></div>' +
+      '<div><span>오늘의 목표</span><b>+' + fmtN(g) + '</b><em>' + gn + '번 달성</em></div><div><span>단어 퀴즈</span><b>+' + fmtN(q) + '</b><em>맞힌 단어 1개마다 +' + QUIZ_WORD + '</em></div>' +
       '<div><span>수확</span><b>+' + fmtN(e) + '</b><em>달걀·양털 등</em></div><div><span>선물 · 행운</span><b>+' + fmtN(w) + '</b><em>새 농장 선물, 별똥별</em></div>' +
       '<div><span>쓴 SODA</span><b>−' + fmtN(s) + '</b><em>먹이·동물·시설</em></div><div class="tot"><span>남은 SODA</span><b>' + fmtN(g + q + e + w - s) + '</b><em>모든 농장 합계</em></div></div>' +
       '<h3>최근 소식</h3><ul class="fm-lg">' + (rows || '<li><span>아직 소식이 없습니다.</span></li>') + '</ul></section>';
@@ -8489,7 +8516,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var r = region();
     return '<section class="card fm-help"><h2>농장 안내</h2>' +
       '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받습니다. 레벨마다 하루 한 번입니다.</li>' +
-      '<li><b>단어 퀴즈</b>: 하루에 3번 풀 수 있습니다. 학습됨·테스트 통과 단어에서 3개가 무작위로 나오고, 모두 맞히면 SODA ' + QUIZ_SODA + '을 받습니다. 시작한 퀴즈는 횟수에 들어갑니다.</li>' +
+      '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 학습됨·테스트 통과 단어에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
       '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 별가루 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
       '<li><b>새 농장 선물</b>: 농장이 처음 열릴 때 SODA ' + WELCOME_SODA + '을 받습니다.</li></ul>' +
       '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 하루에 한 번 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
@@ -8583,13 +8610,16 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (!ctx || !ctx.info) return;
     var info = ctx.info, id = ctx.id, T = dnum(now()), F = ensure(id, true), q = F.qz && F.qz.d === T ? F.qz : { d: T, n: 0, cur: null };
     if (!(q.cur && !q.cur.done)) {
-      if ((+q.n || 0) >= QUIZ_MAX) { toast('오늘 퀴즈를 모두 풀었습니다.'); return; }
-      var seen = {}, pick = shuffle(info.pool.slice()).filter(function (w) { if (!w || seen[w.de]) return false; seen[w.de] = 1; return true; }).slice(0, QUIZ_N);
-      if (pick.length < QUIZ_N) { toast('외운 단어가 ' + QUIZ_N + '개 이상이면 퀴즈를 풀 수 있습니다.'); return; }
+      var seen = Object.create(null), fresh = [], old = [];
+      shuffle(info.pool.slice()).forEach(function (w) { if (!w || !w.de || seen[w.de]) return; seen[w.de] = 1; (hasKey(q.w, w.de) ? old : fresh).push(w); });
+      if (fresh.length + old.length < QUIZ_MIN) { toast('외운 단어가 ' + QUIZ_MIN + '개 이상이면 퀴즈를 풀 수 있습니다.'); return; }
+      // 오늘 아직 안 나온 단어부터 냅니다. 몇 개만 남았으면 그만큼만(적어도 QUIZ_MIN문제), 다 나왔으면 연습 QUIZ_N문제
+      var len = fresh.length >= QUIZ_N ? QUIZ_N : fresh.length ? Math.max(fresh.length, QUIZ_MIN) : QUIZ_N;
+      var pick = shuffle(fresh.concat(old).slice(0, len));
       act(id, function (F2, t) {
         var q2 = F2.qz && F2.qz.d === T ? F2.qz : { d: T, n: 0 };
         q2.n = (+q2.n || 0) + 1;
-        q2.cur = { a: q2.n, at: 0, ans: [], qs: pick.map(function (w) { var dir = Math.random() < 0.5 ? 'dk' : 'kd', o = genOpts(w, dir, info.words || info.pool); return { i: w.i, de: w.de, ko: w.ko, ex: w.ex || '', exKo: w.exKo || '', dir: dir, op: o.op, ok: o.ok }; }) };
+        q2.cur = { a: q2.n, at: 0, ans: [], sd: [], qs: pick.map(function (w) { var dir = Math.random() < 0.5 ? 'dk' : 'kd', o = genOpts(w, dir, info.words || info.pool); return { i: w.i, de: w.de, ko: w.ko, ex: w.ex || '', exKo: w.exKo || '', dir: dir, op: o.op, ok: o.ok }; }) };
         q2.m = t; F2.qz = q2;
       });
     }
@@ -8597,24 +8627,29 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     closeDialog();
     drawQuiz();
   }
+  /* 문제마다 받은 SODA: 숫자면 그날 처음 나온 단어(0은 틀림), -1은 이미 나온 단어(연습), 비어 있으면 알 수 없음(예전 퀴즈) */
+  function sdOf(c, i) { var v = c && c.sd ? c.sd[i] : null; return typeof v === 'number' ? v : null; }
+  function sdSum(c) { var g = 0; (c.qs || []).forEach(function (x, i) { var v = sdOf(c, i); if (v > 0) g += v; }); return g; }
   function curQuiz() { var F = load(Q.ctx.id), T = dnum(now()); return F && F.qz && F.qz.d === T && F.qz.cur ? F.qz : null; }
   function drawQuiz() {
     var q = curQuiz(); if (!q || !hub) { quitQuiz(); return; }
     var c = q.cur, L0 = lvl(Q.ctx.id);
     if (c.done || c.at >= c.qs.length) return quizEnd(q);
     var it = c.qs[c.at], ans = c.ans[c.at], answered = ans !== undefined && ans !== null && ans >= 0, ok = answered && ans === it.ok;
+    var sv = sdOf(c, c.at), fresh = answered ? (sv === null ? null : sv >= 0) : !hasKey(q.w, it.de), got = sdSum(c);
     var T = window.VokaTTS, tts = !!(T && T.ok), prompt = it.dir === 'dk' ? it.de : meaningOf(it.ko);
-    hub.innerHTML = '<div class="wrap narrow fm-qrun"><header class="hd"><div><h1>단어 퀴즈</h1><p class="sub">' + esc(L0 ? L0.label : '') + ' · 오늘 ' + c.a + '번째 · ' + (c.at + 1) + ' / ' + c.qs.length + '</p></div>' +
+    hub.innerHTML = '<div class="wrap narrow fm-qrun"><header class="hd"><div><h1>단어 퀴즈</h1><p class="sub">' + esc(L0 ? L0.label : '') + ' · 오늘 ' + c.a + '번째 · ' + (c.at + 1) + ' / ' + c.qs.length + (got ? ' · SODA +' + got : '') + '</p></div>' +
       '<div class="hd-a"><button class="btn" id="fq-quit" type="button">← 그만하기</button></div></header>' +
-      '<div class="fq-bar">' + c.qs.map(function (x, i) { var a2 = c.ans[i]; return '<i class="' + (i < c.at || (i === c.at && answered) ? (a2 === x.ok ? 'ok' : 'no') : i === c.at ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
-      '<section class="fq-card"><span class="fq-dir">' + (it.dir === 'dk' ? '독일어 → 한국어' : '한국어 → 독일어') + '</span>' +
+      '<div class="fq-bar' + (c.qs.length > 12 ? ' thin' : '') + '">' + c.qs.map(function (x, i) { var a2 = c.ans[i]; return '<i class="' + (i < c.at || (i === c.at && answered) ? (a2 === x.ok ? 'ok' : 'no') : i === c.at ? 'cur' : '') + '"></i>'; }).join('') + '</div>' +
+      '<section class="fq-card"><div class="fq-tags"><span class="fq-dir">' + (it.dir === 'dk' ? '독일어 → 한국어' : '한국어 → 독일어') + '</span>' +
+      (fresh === true ? '<span class="fq-tag">맞히면 SODA +' + QUIZ_WORD + '</span>' : fresh === false ? '<span class="fq-tag pr">연습 · 오늘 이미 나온 단어</span>' : '') + '</div>' +
       '<div class="fq-q"' + (it.dir === 'dk' ? ' lang="de"' : '') + '>' + esc(prompt) + '</div>' +
       (tts && (it.dir === 'dk' || answered) ? '<button class="fq-say" type="button" id="fq-say">발음</button>' : '') +
       '<div class="fq-opts">' + it.op.map(function (o, i) {
         var cls = 'fq-o'; if (answered) { if (i === it.ok) cls += ' ok'; else if (i === ans) cls += ' no'; }
         return '<button type="button" class="' + cls + '" data-o="' + i + '"' + (it.dir === 'kd' ? ' lang="de"' : '') + (answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
       }).join('') + '</div>' +
-      (answered ? '<div class="fq-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답입니다' : '정답: ' + esc(it.dir === 'dk' ? meaningOf(it.ko) : it.de)) + '</b>' + (it.dir === 'kd' || !ok ? '<span lang="de">' + esc(it.de) + '</span>' : '') +
+      (answered ? '<div class="fq-fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '정답입니다' + (sv > 0 ? ' · SODA +' + sv : '') : '정답: ' + esc(it.dir === 'dk' ? meaningOf(it.ko) : it.de)) + '</b>' + (it.dir === 'kd' || !ok ? '<span lang="de">' + esc(it.de) + '</span>' : '') +
         (it.ex ? '<p lang="de">' + esc(it.ex) + '</p><p class="ko">' + esc(it.exKo) + '</p>' : '') + '</div>' : '') + '</section>' +
       (answered ? '<div class="fq-act"><button class="btn primary" id="fq-next" type="button">' + (c.at + 1 < c.qs.length ? '다음 문제' : '결과 보기') + '</button></div>' : '') + '</div>';
     window.scrollTo(0, 0); hub.scrollTop = 0;
@@ -8623,7 +8658,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     hub.querySelectorAll('.fq-o').forEach(function (b) {
       b.onclick = function () {
         var i = +b.getAttribute('data-o');
-        act(Q.ctx.id, function (F, t) { var qq = F.qz; if (!qq || !qq.cur || qq.cur.at !== c.at || qq.cur.ans[c.at] >= 0) return false; qq.cur.ans[c.at] = i; qq.m = t; return true; });
+        act(Q.ctx.id, function (F, t) {
+          var qq = F.qz; if (!qq || !qq.cur || qq.cur.at !== c.at || qq.cur.ans[c.at] >= 0) return false;
+          qq.cur.ans[c.at] = i; qq.m = t;
+          var w = qq.w && typeof qq.w === 'object' ? qq.w : (qq.w = {}), sd = Array.isArray(qq.cur.sd) ? qq.cur.sd : (qq.cur.sd = []), good = i === it.ok;
+          if (hasKey(w, it.de)) sd[c.at] = -1;                       // 오늘 이미 나온 단어: 연습
+          else {
+            w[it.de] = good ? 1 : 0; sd[c.at] = good ? QUIZ_WORD : 0;
+            if (good) { var ck = 'q' + qq.d + '.' + dev(); F.cl[ck] = (+F.cl[ck] || 0) + QUIZ_WORD; }   // 기기마다 하루 한 칸: 합칠 때 빠지거나 두 번 세지 않습니다
+          }
+          return true;
+        });
         drawQuiz();
         if (i === it.ok && tts && it.dir === 'dk') { try { T.speak(T.prepWord ? T.prepWord(it.de) : it.de); } catch (e) {} }
       };
@@ -8632,28 +8677,33 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (nx) { nx.onclick = function () { act(Q.ctx.id, function (F, t) { var qq = F.qz; if (!qq || !qq.cur || qq.cur.at !== c.at) return false; qq.cur.at++; qq.m = t; if (qq.cur.at >= qq.cur.qs.length) finishQuiz(F, t); return true; }); drawQuiz(); }; nx.focus(); }
   }
   function finishQuiz(F, t) {
-    var c = F.qz.cur, n = 0;
+    var c = F.qz.cur, n = 0, got = sdSum(c);
     c.qs.forEach(function (x, i) { if (c.ans[i] === x.ok) n++; });
     c.done = 1; c.okN = n;
-    if (n === c.qs.length) { F.cl['q' + F.qz.d + '-' + c.a] = QUIZ_SODA; ev(F, t, '단어 퀴즈 ' + c.a + '번째 모두 정답 SODA +' + QUIZ_SODA); }
-    else ev(F, t, '단어 퀴즈 ' + c.a + '번째 ' + n + '/' + c.qs.length + ' 정답');
+    ev(F, t, '단어 퀴즈 ' + c.qs.length + '문제 중 ' + n + '개 정답' + (got ? ' · SODA +' + got : ''));
   }
   function quizEnd(q) {
-    var c = q.cur, n = 0, left = Math.max(0, QUIZ_MAX - (+q.n || 0)), all = true;
-    c.qs.forEach(function (x, i) { if (c.ans[i] === x.ok) n++; else all = false; });
-    var rows = c.qs.map(function (x, i) { var good = c.ans[i] === x.ok; return '<li class="' + (good ? 'ok' : 'no') + '"><b lang="de">' + esc(x.de) + '</b><span>' + esc(meaningOf(x.ko)) + '</span><em>' + (good ? '맞힘' : '틀림') + '</em></li>'; }).join('');
-    var pool = Q.ctx.info && Q.ctx.info.pool ? Q.ctx.info.pool.length : 0;
+    var c = q.cur, n = 0, all = true, got = sdSum(c), fresh = 0, z = quizToday(Q.ctx.id, Q.ctx.info);
+    c.qs.forEach(function (x, i) { if (c.ans[i] === x.ok) n++; else all = false; if (sdOf(c, i) !== null && sdOf(c, i) >= 0) fresh++; });
+    var rows = c.qs.map(function (x, i) {
+      var good = c.ans[i] === x.ok, v = sdOf(c, i);
+      return '<li class="' + (good ? 'ok' : 'no') + '"><b lang="de">' + esc(x.de) + '</b><span>' + esc(meaningOf(x.ko)) + '</span><em>' + (good ? (v > 0 ? 'SODA +' + v : '맞힘') : '틀림') + (v === -1 ? '<i>연습</i>' : '') + '</em></li>';
+    }).join('');
+    var msg = got ? jo('SODA ' + got, '을', '를') + ' 받았습니다. 지금 SODA ' + fmtN(wallet()) + '.'
+      : !fresh ? '오늘 이미 나온 단어로 연습했습니다. SODA는 그날 처음 나온 단어를 맞힐 때 받습니다.'
+      : '맞힌 단어가 없어 SODA를 받지 못했습니다. 틀린 단어는 주차 학습과 오늘 복습에서 다시 확인해 보세요.';
+    var next = z.avail ? '오늘 아직 안 나온 단어 ' + fmtN(z.avail) + '개 · 맞히면 1개마다 SODA +' + QUIZ_WORD : '오늘은 외운 단어가 모두 나왔습니다. 연습은 계속할 수 있고 SODA는 내일 다시 받습니다.';
     hub.innerHTML = '<div class="wrap narrow fm-qrun"><header class="hd"><div><h1>단어 퀴즈</h1><p class="sub">' + esc((lvl(Q.ctx.id) || {}).label || '') + ' · 오늘 ' + c.a + '번째</p></div></header>' +
-      '<section class="card fq-end' + (all ? ' win' : '') + '"><div class="fq-big">' + (all ? COIN + '<b>+' + QUIZ_SODA + '</b>' : '<b>' + n + ' / ' + c.qs.length + '</b>') + '</div>' +
-      '<h2>' + (all ? c.qs.length + '문제를 모두 맞혔습니다' : n + '문제를 맞혔습니다') + '</h2><p class="muted">' + (all ? 'SODA ' + QUIZ_SODA + '을 받았습니다. 지금 SODA ' + fmtN(wallet()) + '.' : '모두 맞혀야 SODA를 받습니다. 틀린 단어는 주차 학습과 오늘 복습에서 다시 확인해 보세요.') + '</p>' +
-      '<ul class="fq-list">' + rows + '</ul><p class="muted">오늘 남은 퀴즈 ' + left + '번</p><div class="row">' +
-      (left && pool >= QUIZ_N ? '<button class="btn primary" id="fq-again" type="button">한 번 더 풀기</button>' : '') +
+      '<section class="card fq-end' + (got ? ' win' : '') + '"><div class="fq-big">' + (got ? COIN + '<b>+' + got + '</b>' : '<b>' + n + ' / ' + c.qs.length + '</b>') + '</div>' +
+      '<h2>' + (all ? c.qs.length + '문제를 모두 맞혔습니다' : n ? c.qs.length + '문제 중 ' + n + '문제를 맞혔습니다' : '맞힌 문제가 없습니다') + '</h2><p class="muted">' + msg + '</p>' +
+      '<ul class="fq-list">' + rows + '</ul><p class="muted">' + next + '</p><div class="row">' +
+      (z.pool >= QUIZ_MIN ? '<button class="btn primary" id="fq-again" type="button">한 번 더 풀기</button>' : '') +
       '<button class="btn" id="fq-farm" type="button">농장으로</button><button class="btn" id="fq-back" type="button">' + esc(Q.ctx.backLabel || '돌아가기') + '</button></div></section></div>';
     window.scrollTo(0, 0); hub.scrollTop = 0;
     var ag = hub.querySelector('#fq-again'); if (ag) ag.onclick = function () { var c2 = Q.ctx, f2 = Q.from; Q = null; quiz(c2, f2); };
     hub.querySelector('#fq-farm').onclick = function () { var c2 = Q.ctx; Q = null; open(c2); };
     hub.querySelector('#fq-back').onclick = function () { var c2 = Q.ctx; Q = null; V = null; c2.back(); };
-    if (all) toast('단어 퀴즈를 모두 맞혔습니다 · SODA +' + QUIZ_SODA);
+    if (got && !Q.shown) { Q.shown = true; toast('단어 퀴즈 SODA +' + got); }
   }
   function quitQuiz() {
     if (!Q) return;
