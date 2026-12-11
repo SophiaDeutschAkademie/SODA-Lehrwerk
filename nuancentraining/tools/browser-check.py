@@ -3,6 +3,7 @@
 
 준비: pip install playwright, 크롬(경로는 환경 변수 CHROME, 없으면 /usr/bin/google-chrome)
 실행: python3 nuancentraining/tools/browser-check.py [스크린샷 폴더] [quick]
+      NU_ONLY=gehen,geben python3 nuancentraining/tools/browser-check.py   ← 끝까지 푸는 세트를 이것들로만 줄임
 
 하는 일
 - 저장소를 http://127.0.0.1:<포트>/SODA-Lehrwerk/ 로 열어 GitHub Pages 와 같은 경로에서 봅니다.
@@ -11,6 +12,8 @@
 - 첫 세트는 눌러 가며 끝까지 봅니다: 오답, 다시 풀기, 세트 복습, 기록 저장, 학습 포탈 로그인에 따른 제출 단추,
   제출 창과 보내는 내용, 다크 모드, 목차의 칸, 뒤로 가기, 풀던 단계 이어 풀기(새로 고침·뒤로 갔다 오기).
 - 나머지 세트는 모든 단계를 정답으로 끝까지 풉니다(quick 을 주면 건너뜀).
+  세트가 많아 한 번에 다 돌리면 오래 걸립니다(세트 하나에 화면 폭마다 5초쯤). 새로 더한 세트만 보려면
+  환경 변수 NU_ONLY 에 세트 id 를 쉼표로 적습니다. 첫 세트를 눌러 가며 보는 점검은 그대로 합니다.
 - 화면마다 가로 넘침, 화면이나 카드 밖으로 나간 요소, 칸보다 긴 글자를 찾습니다(폭 390·320px, quick 이 아니면 360·430px 도).
 끝에 「문제: 없음」이 나오면 통과입니다.
 """
@@ -32,6 +35,7 @@ shots = args[0] if args else None
 if shots:
     os.makedirs(shots, exist_ok=True)
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
+ONLY = [x for x in os.environ.get("NU_ONLY", "").replace(" ", "").split(",") if x]
 PREFIX = "/SODA-Lehrwerk/"
 SUBMIT_HOST = "script.google.com"
 QUIET_HOSTS = ("gc.zgo.at", "sodadeutsch.goatcounter.com", "soda-counter.windschlaf.workers.dev")
@@ -431,6 +435,10 @@ def main():
             page.evaluate("document.fonts.ready")
             sets = page.evaluate("window.NU_SETS")
             st = sets[0]
+            unknown = [x for x in ONLY if x not in [s0["id"] for s0 in sets]]
+            assert not unknown, "NU_ONLY 에 없는 세트 id: %s" % unknown
+            rest = [s0 for s0 in sets[1:] if not ONLY or s0["id"] in ONLY]
+            every = [s0 for s0 in sets if not ONLY or s0["id"] in ONLY]
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark", "처음은 다크 모드"
             assert page.evaluate("getComputedStyle(document.body).fontFamily").startswith('"Pretendard Variable"'), "글꼴"
             if mobile:
@@ -531,7 +539,7 @@ def main():
                 page.wait_for_selector('a.tile[href="nuancentraining/"]', state="attached")
                 assert page.url.startswith(base) and "nuancentraining" not in page.url, "집 모양 단추로 목차에"
                 if not quick:
-                    for si, s2 in enumerate(sets[1:], 1):
+                    for si, s2 in enumerate(rest, 1):
                         page.goto(app_url + "#/" + s2["id"]); page.wait_for_selector(".nu-lvs")
                         for li in range(4):
                             goto_hash(page, "#/%s/%s" % (s2["id"], s2["levels"][li]["id"]))
@@ -555,7 +563,7 @@ def main():
                 if name == "small":
                     resume_check(page, st, app_url)
                 if not quick and mobile:
-                    for s2 in sets:
+                    for s2 in every:
                         page.goto(app_url + "#/" + s2["id"]); page.wait_for_selector(".nu-lvs")
                         for li2 in range(4):
                             goto_hash(page, "#/%s/%s" % (s2["id"], s2["levels"][li2]["id"]))

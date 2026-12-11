@@ -4,12 +4,15 @@
    node nuancentraining/tools/check.js            모든 세트(data/*.js)를 점검합니다. 오류가 있으면 끝날 때 1을 돌려줍니다.
    node nuancentraining/tools/check.js --de gut   그 세트의 독일어 문장만 한 줄씩 찍습니다(소리 내어 읽으며 교정할 때).
    node nuancentraining/tools/check.js --fmt      모든 세트 파일을 같은 줄 모양으로 다시 적습니다(내용은 그대로).
+   node nuancentraining/tools/check.js --voka Grund Ursache anfragen
+                                                  단어마다 Vokalab 레벨을 찍습니다(없으면 '-'). 새 세트의 단어를 단계에 나눌 때 씁니다.
 
    보는 것
    - 세트 구조: 단계 a·b1·b2·c1, 단계마다 카드 3~5개 · 문제 6개 · 바꿔 쓰기 2개, 기본 단어는 첫 단계 첫 카드 하나
    - 카드: 동사는 변화(forms), 명사는 관사(art)와 복수(pl), 기본 단어가 아니면 더해진 뜻(plus), 예문 강조(<b>)
    - 단어 레벨: ../vokalab/data/words.js 의 레벨보다 앞 단계에 나오면 오류. Vokalab에 없는 단어는 neu: true 가 있어야 함
    - 문제: 유형마다 필요한 칸, 오답마다 풀이(why), 정답 선지가 혼자 눈에 띄게 길지 않은지
+   - 단계마다 새 단어가 그 단계의 문제나 바꿔 쓰기에서 한 번은 답이 되는지(풀이·정답 선지·모범 문장에서 단어를 찾음)
    - 바꿔 쓰기: 모범 문장은 key 를 통과하고, 바탕 문장은 통과하지 않는지(앱과 같은 판정)
    - 한국어 설명이 해요체인지('~다.' 끝맺음 찾기) */
 'use strict';
@@ -22,6 +25,7 @@ const WORDS = path.join(APP, '..', 'vokalab', 'data', 'words.js');
 const args = process.argv.slice(2);
 const deOnly = args[0] === '--de' ? args[1] : null;
 const fmt = args[0] === '--fmt';
+const vokaAsk = args[0] === '--voka' ? args.slice(1) : null;
 
 const RANK = { a12: 0, b1: 1, b2: 2, c1: 3 }, STAGE = { a: 0, b1: 1, b2: 2, c1: 3 };
 const TAGS = ['base', 'manner', 'degree', 'stance', 'scope', 'register', 'frame'];
@@ -48,6 +52,13 @@ function vokaIndex() {
     if (h && (!(h in idx) || RANK[level] < RANK[idx[h]])) idx[h] = level;
   }
   return idx;
+}
+
+if (vokaAsk) {
+  const V = vokaIndex(), low = {};
+  for (const k in V) if (!(k.toLowerCase() in low)) low[k.toLowerCase()] = V[k];
+  console.log(vokaAsk.map(w => w + ':' + (V[w] || low[w.toLowerCase()] || '-')).join('  '));
+  process.exit(0);
 }
 
 /* ── 바꿔 쓰기 판정: assets/app.js 의 keyRe·hasKey 와 같아야 합니다 ── */
@@ -251,6 +262,17 @@ for (const st of NU_SETS) {
         if (mx > 11) { const others = len.filter((x, k) => k !== q.ans); if (len[q.ans] > Math.max(...others) * 1.25) W(Q, '정답 선지가 눈에 띄게 김'); }
       }
     });
+    /* 새 단어마다 이 단계의 문제나 바꿔 쓰기에서 한 번은 답이 되어야 함(풀이·정답 선지·견주는 두 문장·순서·모범 문장에서 단어의 앞부분을 찾음) */
+    {
+      const hay = (lv.qs.map(q => [q.exp, q.fixed, (q.type === 'pair' || q.type === 'reg') ? q.opts.join(' ') : (q.opts ? q.opts[q.ans] : ''), (q.items || []).join(' ')].join(' ')).join(' ') + ' ' +
+        lv.rws.map(w => [w.model, w.exp, (w.key || []).join(' ')].join(' ')).join(' ')).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u');
+      lv.cards.forEach(c => {
+        if ((c.tags || []).includes('base')) return;
+        const head = c.w.replace(/^sich\s+/, '').split(/\s+/).sort((x, y) => y.length - x.length)[0].toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u'); /* 복수형의 움라우트(Grund → Gründe)도 찾게 */
+        const stem = head.length > 6 ? head.slice(0, head.length - 2) : head;
+        if (!hay.includes(stem)) W(L + ' 카드 ' + c.w, '이 단계의 문제와 바꿔 쓰기에서 이 단어가 답이 되는 곳이 없음');
+      });
+    }
     lv.rws.forEach((w, wi) => {
       const R = L + ' 바꿔 쓰기 ' + (wi + 1);
       for (const k of ['base', 'cond', 'model', 'exp', 'ko']) if (!w[k]) E(R, k + ' 없음');
