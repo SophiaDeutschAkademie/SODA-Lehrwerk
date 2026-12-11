@@ -252,7 +252,7 @@ window.NU_SETS.push({
         frame: ["Unterlagen anfordern", "ein Angebot anfordern", "Verstärkung anfordern"],
         ex: "Bitte <b>fordern</b> Sie die Unterlagen schriftlich <b>an</b>.", exKo: "서류는 서면으로 요청해 주십시오.",
         vsT: "fordern과 비교", vs: "B1의 fordern은 권리를 내세워 요구하는 것이에요. anfordern은 업무에서 필요한 것을 보내 달라는 것이에요." },
-      { w: "in Frage stellen", forms: "stellt in Frage · stellte in Frage · hat in Frage gestellt", neu: true, tags: ["stance", "frame"], ko: "의문을 제기하다",
+      { w: "in Frage stellen", forms: "stellt in Frage · stellte in Frage · hat in Frage gestellt", voka: "infrage stellen", tags: ["stance", "frame"], ko: "의문을 제기하다",
         plus: "옳거나 유효한지 의심하며",
         nu: "어떤 주장, 결정, 결과가 정말 옳거나 유효한지 의심한다는 말이에요.",
         frame: ["etw. grundsätzlich in Frage stellen", "eine Theorie in Frage stellen"],

@@ -181,7 +181,7 @@ window.NU_SETS.push({
         frame: ["eine Strecke zurücklegen", "20 Kilometer zurücklegen", "den Weg zu Fuß zurücklegen"],
         ex: "Die Pilger <b>legen</b> täglich etwa 25 Kilometer <b>zurück</b>.", exKo: "순례자들은 날마다 25킬로미터쯤 걸어요.",
         vs: "걷는 모습이 아니라 거리에 초점이 있어요. 차나 기차로 간 거리에도 써요." },
-      { w: "sich nähern", forms: "nähert sich · näherte sich · hat sich genähert", neu: true, tags: ["scope", "frame"], ko: "다가가다, 가까워지다",
+      { w: "sich nähern", forms: "nähert sich · näherte sich · hat sich genähert", voka: "nähern", tags: ["scope", "frame"], ko: "다가가다, 가까워지다",
         plus: "어떤 곳이나 사람 쪽으로",
         nu: "아직 닿지 않았고, 조금씩 가까워지고 있다는 말이에요. 3격과 써요.",
         frame: ["sich jdm. / einer Sache nähern", "sich dem Ziel nähern", "sich dem Ende nähern"],

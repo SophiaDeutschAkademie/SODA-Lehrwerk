@@ -245,7 +245,7 @@ window.NU_SETS.push({
         frame: ["einen Sieg erringen", "die absolute Mehrheit erringen", "einen Titel erringen"],
         ex: "Nach hartem Kampf <b>errang</b> das Team den Sieg.", exKo: "힘든 싸움 끝에 그 팀은 승리를 거뒀어요.",
         vsT: "gewinnen과 비교", vs: "A2의 gewinnen은 운으로 얻은 것에도 써요. erringen에는 힘든 싸움이 들어 있어요." },
-      { w: "sich verschaffen", forms: "verschafft sich · verschaffte sich · hat sich verschafft", neu: true, tags: ["manner", "frame"], ko: "(스스로 애써) 마련하다, 확보하다",
+      { w: "sich verschaffen", forms: "verschafft sich · verschaffte sich · hat sich verschafft", voka: "verschaffen", tags: ["manner", "frame"], ko: "(스스로 애써) 마련하다, 확보하다",
         plus: "자기 힘으로 손에 넣어",
         nu: "기다리지 않고 스스로 움직여서 필요한 것을 손에 넣는다는 말이에요.",
         frame: ["sich Zugang verschaffen", "sich einen Überblick verschaffen", "sich Respekt / Gehör verschaffen"],

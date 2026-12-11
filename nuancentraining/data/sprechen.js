@@ -234,7 +234,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "erörtern", forms: "erörtert · erörterte · hat erörtert", neu: true, tags: ["manner", "register"], ko: "(여러 면에서 자세히) 논의하다, 논하다",
+      { w: "erörtern", forms: "erörtert · erörterte · hat erörtert", tags: ["manner", "register"], ko: "(여러 면에서 자세히) 논의하다, 논하다",
         plus: "찬반과 여러 면을 빠짐없이 따져",
         nu: "어떤 문제를 찬성과 반대, 여러 면에서 빠짐없이 따져 가며 논의한다는 격식 있는 말이에요.",
         frame: ["eine Frage erörtern", "ein Problem ausführlich erörtern", "die Vor- und Nachteile erörtern"],

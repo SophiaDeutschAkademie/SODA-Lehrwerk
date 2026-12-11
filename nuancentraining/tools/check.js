@@ -10,7 +10,8 @@
    보는 것
    - 세트 구조: 단계 a·b1·b2·c1, 단계마다 카드 3~5개 · 문제 6~7개(단어를 더할 때는 문제를 맨 뒤에 덧붙임 — 그래야 옛 기록의 문제 번호가 그대로 맞음) · 바꿔 쓰기 2개, 기본 단어는 첫 단계 첫 카드 하나
    - 카드: 동사는 변화(forms), 명사는 관사(art)와 복수(pl), 기본 단어가 아니면 더해진 뜻(plus), 예문 강조(<b>)
-   - 단어 레벨: ../vokalab/data/words.js 의 레벨보다 앞 단계에 나오면 오류. Vokalab에 없는 단어는 neu: true 가 있어야 함
+   - 단어 레벨: ../vokalab/data/words.js 의 레벨별 단어장(A1–C1)에서 찾음. "(sich) ändern", "gewähren + D" 처럼 적힌 표제어는 ändern, gewähren 으로 찾고,
+     재귀동사 카드는 voka 에 sich 를 뺀 표제어를 적음. 레벨보다 앞 단계에 나오면 오류. 없는 단어(분야별 단어장에만 있는 단어 포함)는 neu: true 가 있어야 함
    - 문제: 유형마다 필요한 칸, 오답마다 풀이(why), 정답 선지가 혼자 눈에 띄게 길지 않은지
    - 단계마다 새 단어가 그 단계의 문제나 바꿔 쓰기에서 한 번은 답이 되는지(풀이·정답 선지·모범 문장에서 단어를 찾음)
    - 바꿔 쓰기: 모범 문장은 key 를 통과하고, 바탕 문장은 통과하지 않는지(앱과 같은 판정)
@@ -33,9 +34,9 @@ const strip = s => String(s).replace(/<[^>]+>/g, '');
 
 /* ── Vokalab 표제어 → 가장 낮은 레벨 (레벨 구분 없는 분야 단어는 보지 않음) ── */
 /* 표제어 뒤의 전치사 표시를 떼어 냄. 움라우트도 글자로 세도록 \b 대신 유니코드 글자 검사를 씀(gegenüber 의 gegen 을 전치사로 보지 않게) */
-const PREP = /\s+(?:(?:auf|über|an|von|mit|zu|für|um|nach|bei|vor|aus|in|gegen|unter|als)(?![\p{L}\p{N}_])|\+(?=[\p{L}\p{N}_])).*$/u;
+const PREP = /\s+(?:(?:auf|über|an|von|mit|zu|für|um|nach|bei|vor|aus|in|gegen|unter|als)(?![\p{L}\p{N}_])|\+\s*(?=[\p{L}\p{N}_])).*$/u;
 function headOf(de) {
-  let h = de.split(/[,/(]/)[0].replace(/\|/g, '').trim();
+  let h = de.replace(/^\((sich|sich \(D\)|sich \(A\))\)\s+/, '').split(/[,/(]/)[0].replace(/\|/g, '').trim();
   h = h.replace(/^(sich|der|die|das)\s+/, '');
   return h.replace(PREP, '').trim();
 }
@@ -57,7 +58,8 @@ function vokaIndex() {
 if (vokaAsk) {
   const V = vokaIndex(), low = {};
   for (const k in V) if (!(k.toLowerCase() in low)) low[k.toLowerCase()] = V[k];
-  console.log(vokaAsk.map(w => w + ':' + (V[w] || low[w.toLowerCase()] || '-')).join('  '));
+  /* 대소문자만 다른 낱말로 찾았으면 '?' 를 붙임(wagen ↔ der Wagen 처럼 다른 단어일 수 있음) */
+  console.log(vokaAsk.map(w => w + ':' + (V[w] || (low[w.toLowerCase()] ? low[w.toLowerCase()] + '?' : '-'))).join('  '));
   process.exit(0);
 }
 
@@ -172,7 +174,6 @@ if (deOnly) {
 
 /* ── 점검 ── */
 const VOKA = vokaIndex();
-const VLOW = {}; for (const k in VOKA) if (!(k.toLowerCase() in VLOW)) VLOW[k.toLowerCase()] = VOKA[k];
 let errors = 0, warns = 0;
 const E = (w, m) => { errors++; console.log('  오류 [' + w + '] ' + m); };
 const W = (w, m) => { warns++; console.log('  주의 [' + w + '] ' + m); };
@@ -212,7 +213,9 @@ for (const st of NU_SETS) {
       if (st.pos === 'noun' && !c.art) E(C, '관사 없음');
       if (st.pos === 'noun' && c.pl === undefined) E(C, '복수형 없음');
       for (const k of ['nu', 'vs', 'exKo']) if (c[k] && plainEnding(c[k])) W(C, k + ' 끝맺음: ' + c[k]);
-      const v = VOKA[c.voka || c.w] || VLOW[(c.voka || c.w).toLowerCase()];
+      const vk = c.voka || c.w;
+      /* 명사 카드(Stolz)가 Vokalab에 소문자 낱말(stolz)로만 있으면 아는 단어로 봄. 반대(wagen ↔ der Wagen)는 다른 단어라 보지 않음 */
+      const v = VOKA[vk] || (/^\p{Lu}/u.test(vk) ? VOKA[vk.toLowerCase()] : undefined);
       if (!v) { if (!c.neu) E(C, 'Vokalab에 없는데 새 단어 표시(neu)가 없음'); }
       else {
         if (RANK[v] > STAGE[lv.id]) E(C, 'Vokalab ' + v + ' 단어가 앞 단계에 있음');

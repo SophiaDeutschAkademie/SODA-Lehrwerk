@@ -231,7 +231,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "gewähren", forms: "gewährt · gewährte · hat gewährt", neu: true, tags: ["stance", "register"], ko: "(청을 받아들여) 허락해 주다",
+      { w: "gewähren", forms: "gewährt · gewährte · hat gewährt", tags: ["stance", "register"], ko: "(청을 받아들여) 허락해 주다",
         plus: "권한 있는 쪽이 받아들여",
         nu: "줄 권한이 있는 쪽이 청을 받아들여 준다는 말이에요.",
         frame: ["jdm. Asyl / Zutritt gewähren", "einen Rabatt / Kredit gewähren", "Einblick gewähren"],

@@ -15,7 +15,7 @@ window.NU_SETS.push({
   levels: [
   { id: "a", code: "A1·A2", add: "뜻이 뚜렷이 갈리는 단어",
     cards: [
-      { w: "ändern", forms: "ändert · änderte · hat geändert", neu: true, tags: ["base"], ko: "바꾸다, 고치다",
+      { w: "ändern", forms: "ändert · änderte · hat geändert", tags: ["base"], ko: "바꾸다, 고치다",
         nu: "어떤 것을 전과 다르게 한다는 것을 통틀어 말해요.",
         frame: ["den Termin ändern", "seine Meinung ändern", "Das Wetter ändert sich."],
         ex: "Ich möchte meine Adresse <b>ändern</b>.", exKo: "주소를 바꾸고 싶어요.",

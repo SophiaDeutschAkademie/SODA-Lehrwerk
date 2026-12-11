@@ -25,7 +25,7 @@ window.NU_SETS.push({
         frame: ["jdm. etw. erklären", "die Regel erklären", "Kannst du mir erklären, wie …?"],
         ex: "Die Lehrerin <b>erklärt</b> uns die Grammatik.", exKo: "선생님이 우리에게 문법을 설명해 주세요.",
         vs: "zeigen은 눈으로 보게 하고, erklären은 말로 이해하게 해요." },
-      { w: "vorstellen", forms: "stellt vor · stellte vor · hat vorgestellt", neu: true, tags: ["scope"], ko: "소개하다",
+      { w: "vorstellen", forms: "stellt vor · stellte vor · hat vorgestellt", tags: ["scope"], ko: "소개하다",
         plus: "모르던 사람이나 새것을 처음 알려",
         nu: "모르던 사람이나 새 물건, 새 계획을 처음으로 알려 준다는 말이에요.",
         frame: ["jdm. jdn. vorstellen", "sich vorstellen", "ein neues Produkt vorstellen"],

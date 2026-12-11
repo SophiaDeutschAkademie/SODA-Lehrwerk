@@ -455,7 +455,7 @@
       '<h1 class="nu-w' + (withArt(c).length > 16 ? ' long' : '') + '" lang="de">' + headHTML(c) + '</h1>' +
       (c.forms ? '<p class="nu-forms" lang="de">' + esc(c.forms) + '</p>' : '') +
       '<p class="nu-ko">' + esc(c.ko) + '</p>' +
-      (c.neu ? '<p class="nu-newl">Vokalab 단어장에 없는 단어예요.</p>' : '') +
+      (c.neu ? '<p class="nu-newl">Vokalab 레벨별 단어장(A1–C1)에 없는 단어예요.</p>' : '') +
       (c.plus ? '<p class="nu-plus"><b>' + esc(S.set.ko) + '</b><i>＋</i><span>' + esc(c.plus) + '</span></p>' : '') +
       '<p class="nu-nu">' + esc(c.nu) + '</p>' +
       '<p class="pattern" lang="de">' + c.frame.map(esc).join('<span class="sep"> · </span>') + '</p>' +
