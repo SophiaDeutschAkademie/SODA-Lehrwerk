@@ -38,7 +38,13 @@ window.NU_SETS.push({
         nu: "어떤 일이 일어난 횟수나 차례를 말해요.",
         frame: ["zum ersten Mal", "dieses Mal", "jedes Mal", "einmal, zweimal"],
         ex: "Ich bin zum ersten <b>Mal</b> in Deutschland.", exKo: "저는 독일에 처음 왔어요.",
-        vs: "영어 time 때문에 Zeit와 헷갈리기 쉬워요. ‘이번에는’은 dieses Mal이에요." }
+        vs: "영어 time 때문에 Zeit와 헷갈리기 쉬워요. ‘이번에는’은 dieses Mal이에요." },
+      { w: "Pause", art: "die", pl: "-n", tags: ["scope"], ko: "쉬는 시간, 휴식",
+        plus: "하던 일을 잠깐 멈추는",
+        nu: "일이나 수업을 하다가 잠깐 멈추고 쉬는 시간이에요.",
+        frame: ["eine Pause machen", "in der Pause", "ohne Pause"],
+        ex: "Wir machen jetzt zehn Minuten <b>Pause</b>.", exKo: "지금부터 10분 쉬어요.",
+        vs: "‘eine Pause machen’이라고 해요." }
     ],
     qs: [
       { type: "pick", sit: "기차가 몇 시에 떠나는지 말해요.",
@@ -72,7 +78,12 @@ window.NU_SETS.push({
         fixed: "<b>Dieses Mal</b> komme ich bestimmt pünktlich.",
         exp: "‘이번에는’은 ‘dieses Mal’이에요.",
         why: { 1: "Uhr는 몇 시인지를 말해요.", 2: "Stunde는 60분 단위예요." },
-        ko: "이번에는 꼭 제시간에 올게요." }
+        ko: "이번에는 꼭 제시간에 올게요." },
+      { type: "pick", sit: "수업 중에 선생님이 말해요.",
+        de: "Ihr seid müde, oder? Dann machen wir jetzt eine kurze ___.", opts: ["Pause", "Uhr", "Stunde"], ans: 0, tag: "scope",
+        exp: "하던 일을 잠깐 멈추고 쉬는 시간은 Pause예요. ‘eine Pause machen’",
+        why: { 1: "Uhr는 시계나 시각을 말해요.", 2: "Stunde는 60분, 또는 수업 한 시간이에요." },
+        ko: "피곤하죠? 그러면 지금 잠깐 쉬어요." }
     ],
     rws: [
       { base: "Ich habe <u>lange Zeit</u> auf den Bus gewartet.", cond: "한 시간이라고 세어 말해요.",
@@ -108,7 +119,13 @@ window.NU_SETS.push({
         nu: "아주 짧은 시간이에요. ‘im Moment’는 ‘지금은’이라는 뜻이에요.",
         frame: ["Einen Moment, bitte!", "im Moment", "in diesem Moment"],
         ex: "Einen <b>Moment</b> bitte, ich bin gleich fertig.", exKo: "잠깐만요, 금방 끝나요.",
-        vsT: "Zeitpunkt와 비교", vs: "Zeitpunkt는 달력이나 시계로 짚는 한 점이고, Moment는 몸으로 느끼는 짧은 순간이에요." }
+        vsT: "Zeitpunkt와 비교", vs: "Zeitpunkt는 달력이나 시계로 짚는 한 점이고, Moment는 몸으로 느끼는 짧은 순간이에요." },
+      { w: "Zeitplan", art: "der", pl: "¨-e", tags: ["scope"], ko: "일정표, 시간 계획",
+        plus: "언제 무엇을 할지 짜 놓은",
+        nu: "어떤 일을 언제까지 어떤 순서로 할지 짜 놓은 계획이에요.",
+        frame: ["einen Zeitplan erstellen", "im Zeitplan liegen", "den Zeitplan einhalten"],
+        ex: "Wir liegen genau im <b>Zeitplan</b>.", exKo: "우리는 정확히 일정대로 가고 있어요.",
+        vs: "‘im Zeitplan liegen’은 ‘계획한 대로 진행되다’예요." }
     ],
     qs: [
       { type: "pick", sit: "병원에 전화해요.",
@@ -140,7 +157,12 @@ window.NU_SETS.push({
         fixed: "Der Kurs hat eine <b>Dauer</b> von sechs Monaten.",
         exp: "‘여섯 달이라는 길이’는 ‘eine Dauer von sechs Monaten’이에요.",
         why: { 1: "Uhr는 몇 시인지, 또는 시계를 말해요.", 2: "Woche는 7일을 세는 단위예요." },
-        ko: "그 강좌의 기간은 여섯 달이에요." }
+        ko: "그 강좌의 기간은 여섯 달이에요." },
+      { type: "pick", sit: "공사 책임자가 말해요.",
+        de: "Trotz des schlechten Wetters liegen wir noch im ___: Das Haus wird im Mai fertig.", opts: ["Zeitplan", "Zeitpunkt", "Moment"], ans: 0, tag: "scope",
+        exp: "계획한 대로 진행된다는 말은 ‘im Zeitplan liegen’이에요.",
+        why: { 1: "Zeitpunkt는 어떤 일이 일어나는 한 시점이에요.", 2: "Moment는 아주 짧은 순간이에요." },
+        ko: "날씨가 나빴지만 우리는 아직 일정대로 가고 있어요. 집은 5월에 다 지어져요." }
     ],
     rws: [
       { base: "Können wir <u>eine Zeit</u> für das Gespräch ausmachen?", cond: "날짜와 시각을 정해 두는 공적인 약속이에요.",
@@ -176,7 +198,13 @@ window.NU_SETS.push({
         nu: "길이를 정확히 말하지 않는 얼마 동안이에요.",
         frame: ["eine Weile", "nach einer Weile", "seit einer Weile", "Das dauert eine Weile."],
         ex: "Wir haben eine <b>Weile</b> gewartet und sind dann gegangen.", exKo: "우리는 한동안 기다리다가 갔어요.",
-        vsT: "Moment와 비교", vs: "B1의 Moment보다 길어요. 몇 분일 수도, 몇 달일 수도 있어요." }
+        vsT: "Moment와 비교", vs: "B1의 Moment보다 길어요. 몇 분일 수도, 몇 달일 수도 있어요." },
+      { w: "Verzögerung", art: "die", pl: "-en", tags: ["stance"], ko: "지연",
+        plus: "계획보다 늦어져서",
+        nu: "일이 계획한 때보다 늦어지는 것이에요.",
+        frame: ["zu Verzögerungen führen", "mit Verzögerung", "eine Verzögerung von zwei Wochen"],
+        ex: "Wegen des Streiks kommt es zu <b>Verzögerungen</b> bei der Lieferung.", exKo: "파업 때문에 배송이 늦어지고 있어요.",
+        vs: "기차와 버스가 늦는 것은 Verspätung이라고 해요. Verzögerung은 일, 공사, 배송에 써요." }
     ],
     qs: [
       { type: "pick", sit: "서류 제출 마감을 안내해요.",
@@ -208,7 +236,12 @@ window.NU_SETS.push({
         fixed: "Die Frist <b>läuft</b> am 30. Juni ab.",
         exp: "‘기한이 끝나다’는 ‘Die Frist läuft ab.’이에요.",
         why: { 1: "abfahren은 ‘(차가) 출발하다’예요.", 2: "‘Die Frist kommt ab.’이라고 하지 않아요." },
-        ko: "기한은 6월 30일에 끝나요." }
+        ko: "기한은 6월 30일에 끝나요." },
+      { type: "pick", sit: "공사 소식이에요.",
+        de: "Weil Material fehlte, kam es beim Bau der Brücke zu einer ___ von drei Monaten.", opts: ["Verzögerung", "Frist", "Phase"], ans: 0, tag: "stance",
+        exp: "일이 계획보다 늦어지는 것은 Verzögerung이에요.",
+        why: { 1: "Frist는 그때까지 해야 하는 기한이에요.", 2: "Phase는 과정 가운데 한 단계예요." },
+        ko: "자재가 모자라서 그 다리 공사는 석 달 늦어졌어요." }
     ],
     rws: [
       { base: "Die <u>Zeit</u> für die Anmeldung endet am Montag.", cond: "넘기면 안 되는 기한이라는 뜻으로 써요.",
@@ -244,7 +277,13 @@ window.NU_SETS.push({
         nu: "두 시점 사이가 얼마나 긴지를 말해요. 길이에 눈길을 둬요.",
         frame: ["eine Zeitspanne von zehn Jahren", "in einer kurzen Zeitspanne", "über eine lange Zeitspanne"],
         ex: "In einer <b>Zeitspanne</b> von nur fünf Jahren hat sich die Stadt völlig verändert.", exKo: "겨우 5년 사이에 그 도시는 완전히 달라졌어요.",
-        vsT: "Zeitraum과 비교", vs: "B2의 Zeitraum은 ‘언제부터 언제까지’이고, Zeitspanne는 ‘그 사이가 얼마나 긴가’예요." }
+        vsT: "Zeitraum과 비교", vs: "B2의 Zeitraum은 ‘언제부터 언제까지’이고, Zeitspanne는 ‘그 사이가 얼마나 긴가’예요." },
+      { w: "Ewigkeit", art: "die", pl: "-en", tags: ["degree"], ko: "영원; 아주 긴 시간",
+        plus: "끝이 없거나 끝이 없게 느껴지는",
+        nu: "끝이 없는 시간이에요. 입말에서는 끝없이 길게 느껴지는 시간을 과장해서 말해요.",
+        frame: ["eine Ewigkeit dauern", "seit einer Ewigkeit", "bis in alle Ewigkeit"],
+        ex: "Wir haben eine <b>Ewigkeit</b> auf den Bus gewartet.", exKo: "우리는 버스를 한없이 기다렸습니다.",
+        vs: "‘Das dauert ja eine Ewigkeit!’는 ‘정말 끝도 없이 걸리네요!’라는 뜻이에요." }
     ],
     qs: [
       { type: "pick", sit: "기사예요. 한 총리가 16년 동안 이끈 시기가 끝났어요.",
@@ -276,7 +315,12 @@ window.NU_SETS.push({
         fixed: "Die Stadt hat sich in einer Zeitspanne <b>von</b> zehn Jahren stark verändert.",
         exp: "길이는 ‘eine Zeitspanne von + 3격’으로 말해요.",
         why: { 1: "seit는 ‘~부터 지금까지’예요. Zeitspanne 뒤에 붙이지 않아요.", 2: "bis는 끝나는 때를 말해요." },
-        ko: "그 도시는 10년 사이에 크게 달라졌어요." }
+        ko: "그 도시는 10년 사이에 크게 달라졌어요." },
+      { type: "pick", sit: "관청에 다녀와서 말해요.",
+        de: "Bis mein Antrag bearbeitet war, hat es eine ___ gedauert – fast ein halbes Jahr!", opts: ["Ewigkeit", "Epoche", "Ära"], ans: 0, tag: "degree",
+        exp: "끝없이 길게 느껴지는 시간을 과장해서 말할 때는 Ewigkeit를 써요. ‘eine Ewigkeit dauern’",
+        why: { 1: "Epoche는 역사나 예술의 한 시대예요.", 2: "Ära는 한 인물이나 체제가 이끈 시대예요." },
+        ko: "제 신청이 처리되기까지 한없이 오래 걸렸습니다. 거의 반년이었습니다!" }
     ],
     rws: [
       { base: "<u>In der Zeit</u> des Internets verbreiten sich Nachrichten in Sekunden.", cond: "‘무엇의 시대’라고 특징으로 부르는 단어로 써요.",

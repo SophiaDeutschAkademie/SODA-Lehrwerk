@@ -38,7 +38,13 @@ window.NU_SETS.push({
         nu: "한쪽 옆에서 다른 쪽 옆까지가 넓다는 말이에요.",
         frame: ["eine breite Straße", "zwei Meter breit", "breite Schultern"],
         ex: "Das Bett ist zwei Meter <b>breit</b>.", exKo: "그 침대는 폭이 2미터예요.",
-        vs: "폭을 말해요. 면적이 넓은 방은 ‘ein großes Zimmer’예요." }
+        vs: "폭을 말해요. 면적이 넓은 방은 ‘ein großes Zimmer’예요." },
+      { w: "tief", tags: ["scope"], ko: "깊다",
+        plus: "아래로, 안으로 길게",
+        nu: "위에서 아래까지, 또는 겉에서 안까지의 거리가 크다는 말이에요.",
+        frame: ["ein tiefer See", "zwei Meter tief", "tief schlafen"],
+        ex: "Vorsicht, das Wasser ist hier sehr <b>tief</b>!", exKo: "조심해요, 여기는 물이 아주 깊어요!",
+        vs: "hoch는 위로, tief는 아래로 잰 크기예요. ‘tief schlafen’은 ‘깊이 자다’예요." }
     ],
     qs: [
       { type: "pick", sit: "독일에서 가장 높은 산을 말해요.",
@@ -72,7 +78,12 @@ window.NU_SETS.push({
         fixed: "Wir haben <b>lange</b> Zeit auf den Bus gewartet.",
         exp: "시간이 길다는 말은 lang이에요. ‘lange Zeit’, ‘lange warten’으로 써요.",
         why: { 1: "hoch는 시간에 쓰지 않아요.", 2: "breit는 시간에 쓰지 않아요." },
-        ko: "우리는 버스를 오래 기다렸어요." }
+        ko: "우리는 버스를 오래 기다렸어요." },
+      { type: "pick", sit: "수영장에서 말해요.",
+        de: "Kannst du hier stehen? – Nein, das Becken ist drei Meter ___.", opts: ["tief", "hoch", "breit"], ans: 0, tag: "scope",
+        exp: "위에서 아래까지의 거리는 tief로 말해요.",
+        why: { 1: "hoch는 바닥에서 위로 잰 크기예요.", 2: "breit는 옆으로 잰 크기예요. 발이 닿는지와 상관없어요." },
+        ko: "여기서 발이 닿아요? – 아니요, 이 수영장은 깊이가 3미터예요." }
     ],
     rws: [
       { base: "Das ist ein <u>großer</u> Berg.", cond: "위로 솟은 높이를 말해요.",
@@ -108,7 +119,13 @@ window.NU_SETS.push({
         nu: "담긴 양이 많거나 다루는 범위가 넓다는 말이에요.",
         frame: ["umfangreiche Erfahrungen / Kenntnisse", "ein umfangreiches Angebot", "ein umfangreicher Bericht"],
         ex: "Die Bibliothek hat ein <b>umfangreiches</b> Angebot an Zeitschriften.", exKo: "그 도서관은 잡지를 아주 많이 갖추고 있어요.",
-        vs: "책, 자료, 지식, 프로그램의 ‘크다’예요. 글에서 많이 써요." }
+        vs: "책, 자료, 지식, 프로그램의 ‘크다’예요. 글에서 많이 써요." },
+      { w: "geräumig", neu: true, tags: ["scope"], ko: "널찍하다",
+        plus: "안에 자리가 넉넉해서",
+        nu: "방, 집, 차, 가방 안에 자리가 넉넉하다는 말이에요.",
+        frame: ["eine geräumige Wohnung", "ein geräumiges Auto", "hell und geräumig"],
+        ex: "Die Küche ist hell und <b>geräumig</b>.", exKo: "부엌이 밝고 널찍해요.",
+        vs: "Raum(공간)에서 온 말이에요. 안쪽 공간에만 써요." }
     ],
     qs: [
       { type: "pick", sit: "아파서 일을 못 해요.",
@@ -138,7 +155,12 @@ window.NU_SETS.push({
         ko: "주말에 바닷가에 바람이 세게 불어요." },
       { type: "order", ask: "작은 쪽에서 큰 쪽으로 차례로 누르세요.", lo: "작게", hi: "크게",
         items: ["riesig", "groß", "sehr groß"], order: ["groß", "sehr groß", "riesig"], tag: "degree",
-        exp: "riesig는 sehr groß보다도 커요. 그래서 ‘sehr riesig’라고 하지 않아요." }
+        exp: "riesig는 sehr groß보다도 커요. 그래서 ‘sehr riesig’라고 하지 않아요." },
+      { type: "pick", sit: "집 광고예요.",
+        de: "Die Wohnung hat vier ___ Zimmer, in denen auch große Möbel Platz haben.", opts: ["geräumige", "starke", "umfangreiche"], ans: 0, tag: "scope",
+        exp: "방 안에 자리가 넉넉하다는 말은 geräumig예요.",
+        why: { 1: "stark는 힘이나 정도가 세다는 말이에요.", 2: "umfangreich는 내용이나 양이 많다는 말이에요. 방에는 쓰지 않아요." },
+        ko: "그 집에는 큰 가구도 들어가는 널찍한 방이 네 개 있어요." }
     ],
     rws: [
       { base: "Das neue Einkaufszentrum ist <u>sehr groß</u>.", cond: "보통을 훨씬 넘는다는 것을 한 단어로 말해요.",
@@ -174,7 +196,13 @@ window.NU_SETS.push({
         nu: "갑자기 세게 몰아친다는 말이에요. 비바람, 통증, 반응, 다툼에 써요.",
         frame: ["heftige Kritik", "ein heftiger Streit", "heftig regnen / reagieren"],
         ex: "Der Vorschlag stieß auf <b>heftige</b> Kritik.", exKo: "그 제안은 거센 비판에 부딪혔어요.",
-        vsT: "stark와 비교", vs: "B1의 stark보다 세고, 갑작스럽고 거칠다는 느낌이 있어요." }
+        vsT: "stark와 비교", vs: "B1의 stark보다 세고, 갑작스럽고 거칠다는 느낌이 있어요." },
+      { w: "umfassend", tags: ["scope"], ko: "포괄적인, 전반에 걸친",
+        plus: "빠진 데 없이 전부를 아울러",
+        nu: "한 부분만이 아니라 관련된 것 전부를 빠짐없이 아우른다는 말이에요.",
+        frame: ["eine umfassende Reform", "umfassende Informationen", "jdn. umfassend informieren"],
+        ex: "Der Bericht gibt einen <b>umfassenden</b> Überblick über das Thema.", exKo: "그 보고서는 그 주제를 전반에 걸쳐 살펴볼 수 있게 해 줘요.",
+        vsT: "umfangreich와 비교", vs: "B1의 umfangreich는 양이 많다는 말이에요. umfassend는 빠진 데 없이 다 다룬다는 말이에요." }
     ],
     qs: [
       { type: "pick", sit: "경기가 끝난 뒤 팬들이 맞붙었어요.",
@@ -204,7 +232,12 @@ window.NU_SETS.push({
       { type: "pair", ask: "갑자기 세게 몰아친다는 느낌이 더 강한 문장을 고르세요.",
         opts: ["In der Nacht hat es <b>stark</b> geregnet.", "In der Nacht hat es <b>heftig</b> geregnet."], ans: 1, tag: "manner",
         exp: "stark는 세기가 크다는 말이에요. heftig는 거기에 갑작스럽고 거칠다는 느낌이 더해져요.",
-        ko: "밤에 비가 많이 왔어요 / 비가 거세게 퍼부었어요." }
+        ko: "밤에 비가 많이 왔어요 / 비가 거세게 퍼부었어요." },
+      { type: "pick", sit: "관청 안내문이에요.",
+        de: "Auf unserer Website werden Sie ___ über alle Angebote für Familien informiert.", opts: ["umfassend", "heftig", "beträchtlich"], ans: 0, tag: "scope",
+        exp: "관련된 것 전부를 빠짐없이 아우른다는 말은 umfassend예요. ‘umfassend informieren’",
+        why: { 1: "heftig는 비, 다툼, 아픔이 세다는 말이에요.", 2: "beträchtlich는 양이나 정도가 꽤 크다는 말이에요." },
+        ko: "저희 누리집에서 가족을 위한 모든 지원을 빠짐없이 안내받으실 수 있어요." }
     ],
     rws: [
       { base: "Zwischen den beiden Modellen gibt es einen <u>großen</u> Unterschied.", cond: "보고서예요. 무시할 수 없을 만큼 크다는 뜻으로 써요.",
@@ -240,7 +273,13 @@ window.NU_SETS.push({
         nu: "양이 많고 힘이 세서 묵직하게 밀어붙인다는 말이에요. 비판, 압력, 감축, 투자에 써요.",
         frame: ["massive Kritik", "massiven Druck ausüben", "massiv investieren / kürzen"],
         ex: "Die Regierung will <b>massiv</b> in die Bahn investieren.", exKo: "정부는 철도에 대규모로 투자하려고 해요.",
-        vsT: "heftig와 비교", vs: "B2의 heftig는 갑작스럽고 거친 것이고, massiv는 양과 무게로 밀어붙이는 것이에요." }
+        vsT: "heftig와 비교", vs: "B2의 heftig는 갑작스럽고 거친 것이고, massiv는 양과 무게로 밀어붙이는 것이에요." },
+      { w: "monumental", neu: true, tags: ["degree", "register"], ko: "웅대한, 기념비적인",
+        plus: "보는 사람을 압도할 만큼",
+        nu: "건물이나 작품이 보는 사람을 압도할 만큼 크고 웅장하다는 말이에요.",
+        frame: ["ein monumentales Bauwerk", "ein monumentales Gemälde", "von monumentaler Größe"],
+        ex: "Der Dom ist ein <b>monumentales</b> Bauwerk aus dem Mittelalter.", exKo: "그 대성당은 중세에 지은 웅대한 건축물입니다.",
+        vs: "Monument(기념물)에서 온 말이에요. 건축, 미술, 큰 업적에 써요." }
     ],
     qs: [
       { type: "pick", sit: "위생 검사 결과예요.",
@@ -270,7 +309,12 @@ window.NU_SETS.push({
       { type: "reg", ask: "같은 내용이에요. 격식 있는 보고서에 맞는 문장을 고르세요.",
         opts: ["Das kostet <b>wahnsinnig viel</b> Geld.", "Das verursacht <b>immense</b> Kosten."], ans: 1, tag: "register",
         exp: "‘wahnsinnig viel’은 입말이에요. 보고서에서는 ‘immense Kosten verursachen’이라고 써요.",
-        ko: "그 일에는 막대한 비용이 듭니다." }
+        ko: "그 일에는 막대한 비용이 듭니다." },
+      { type: "pick", sit: "건축 안내서예요.",
+        de: "Mit seinen 157 Meter hohen Türmen ist der Kölner Dom ein ___ Bauwerk der Gotik.", opts: ["monumentales", "gravierendes", "weitreichendes"], ans: 0, tag: "degree",
+        exp: "보는 사람을 압도할 만큼 크고 웅장하다는 말은 monumental이에요.",
+        why: { 1: "gravierend는 문제나 잘못이 심각하다는 말이에요.", 2: "weitreichend는 영향이 멀리까지 미친다는 말이에요." },
+        ko: "높이 157미터의 탑이 있는 쾰른 대성당은 고딕 양식의 웅대한 건축물입니다." }
     ],
     rws: [
       { base: "Die Reform hat <u>große</u> Folgen für das ganze Bildungssystem.", cond: "영향이 멀리, 여러 곳에 미친다는 뜻으로 써요.",

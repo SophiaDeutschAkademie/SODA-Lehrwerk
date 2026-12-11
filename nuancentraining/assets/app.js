@@ -46,11 +46,16 @@
     no: '<svg ' + S20 + '><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>',
     mail: '<svg ' + S20 + '><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="m3.5 6 6.5 5 6.5-5"/></svg>',
     copy: '<svg ' + S20 + '><rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5a2 2 0 0 0-2-2H5.5a2 2 0 0 0-2 2V11a2 2 0 0 0 2 2H7"/></svg>',
-    info: '<svg ' + S20 + '><circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.4v.2"/></svg>'
+    info: '<svg ' + S20 + '><circle cx="10" cy="10" r="7"/><path d="M10 9v4.5M10 6.4v.2"/></svg>',
+    list: '<svg ' + S20 + '><path d="M7.5 5.5h9M7.5 10h9M7.5 14.5h9M3.6 5.5h.01M3.6 10h.01M3.6 14.5h.01"/></svg>'
   };
 
   var app = document.getElementById('app');
-  var state = { route: { v: 'cover' }, tab: 'verb' };
+  var state = { route: { v: 'cover' }, tab: 'verb', words: false };
+  /* 세트 목록에서 단어를 펼쳐 두었는지. 그 탭에서만 기억합니다(sessionStorage). localStorage 에 두지 않는 까닭:
+     학습 포탈에 로그인한 브라우저에서는 localStorage 의 값이 학습 기록과 함께 서버로 가기 때문 */
+  var WORDS = 'soda-nuance-words';
+  try { state.words = sessionStorage.getItem(WORDS) === '1'; } catch (e) {}
   var S = null;            /* 진행 중인 회차 */
   var mem = {};            /* 저장소를 쓸 수 없을 때의 기록 (세트 id → 기록) */
   var M = null;            /* 열려 있는 제출 창이 보내는 범위 { set, lvs } */
@@ -126,16 +131,21 @@
   }
   /* 단계의 문제와 바꿔 쓰기 지문으로 만든 짧은 표시. 문제를 고치면 달라져서, 옛 기록의 문제 번호를 새 문제에 잘못 잇지 않음 */
   var sigs = {};
-  function sig(set, l) {
-    var k = set.id + '/' + l.id;
+  function sig(set, l, n) {
+    var k = set.id + '/' + l.id + (n ? '/' + n : '');
     if (!sigs[k]) {
-      var t = JSON.stringify([l.qs, l.rws]), h = 0, i;
+      var t = JSON.stringify([n ? l.qs.slice(0, n) : l.qs, l.rws]), h = 0, i;
       for (i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
       sigs[k] = (h >>> 0).toString(36);
     }
     return sigs[k];
   }
-  function fresh(set, l, d) { return !!d && d.g === sig(set, l); }
+  /* 기록이 지금의 문제와 맞는지. 문제를 뒤에 덧붙이기만 했으면 옛 기록의 문제 번호가 그대로 맞으므로, 그때의 문제 수(d.t)만큼만 견주어 맞는 것으로 봄 */
+  function fresh(set, l, d) {
+    if (!d) return false;
+    if (d.g === sig(set, l)) return true;
+    return d.t > 0 && d.t < l.qs.length && d.g === sig(set, l, d.t);
+  }
   /* 제출은 학습 포탈에 로그인한 학생만 할 수 있고, 이름은 포탈 아이디로 갑니다 (../assets/portal-login.js) */
   function portalUser() { return window.SODAPortal ? window.SODAPortal.user() : null; }
   function portalLine() { return window.SODAPortal ? window.SODAPortal.lineHtml() : '<p class="pl-line pl-need">학습 포탈에 로그인해야 제출할 수 있어요.</p>'; }
@@ -293,29 +303,50 @@
       '<span>A1 – C1 · Wortfelder</span></footer></main>';
   }
 
-  /* ───────── 세트 선택 ───────── */
+  /* ───────── 세트 선택 ─────────
+     세트를 목록으로 보여 줍니다. 한 줄에 한 세트: 기본 단어와 뜻, 끝낸 단계(막대), 단어 수.
+     「단어 펼치기」를 누르면 세트마다 들어 있는 단어가 단계별로 펼쳐집니다(목록을 다시 그리지 않고 클래스만 바꿈).
+     줄 전체가 눌리도록 단추의 ::after 가 줄을 덮고, 단어 목록은 단추 밖에 둡니다(화면 낭독기가 단어를 따로 읽을 수 있게) */
   function renderSets() {
     document.title = '세트 선택 · SODA NUANCENTRAINING';
     var tabs = POS.map(function (p) {
       return '<button class="tab" role="tab" aria-selected="' + (state.tab === p.id) + '" data-tab="' + p.id + '">' + p.ko + '<small lang="de">' + p.de + '</small></button>';
     }).join('');
-    var list = SETS.filter(function (s) { return s.pos === state.tab; });
-    var cards = list.map(function (s, i) {
+    var list = SETS.filter(function (s) { return s.pos === state.tab; }), all = 0;
+    var rows = list.map(function (s, i) {
       var p = prog(s), nw = 0;
       s.levels.forEach(function (l) { nw += l.cards.length; });
-      return '<li><button class="card" data-go="set:' + s.id + '" style="--i:' + i + '">' +
-        '<span class="card-top"><span class="steps" aria-hidden="true">' + s.levels.map(function (l) { return '<i class="' + (p.by[l.id] ? 'on' : '') + '"></i>'; }).join('') + '</span>' +
-        '<span class="chip">' + POS_BY[s.pos].ko + '</span></span>' +
-        '<span class="card-de de" lang="de">' + esc(s.word) + '</span>' +
-        '<span class="card-ko">' + esc(s.ko) + '</span>' +
-        '<span class="card-foot"><span class="tag">' + s.levels.length + '단계</span><span class="tag">단어 ' + nw + '개</span>' +
-        (p.done ? '<span class="meta done">' + ICON.ok + '완료 ' + p.done + ' / ' + p.total + '</span>' : '') + '</span></button></li>';
+      all += nw;
+      var words = s.levels.map(function (l) {
+        var d = p.by[l.id];
+        return '<li><b class="sw-c' + (d ? ' on' : '') + '">' + esc(l.code) + (d ? ICON.ok + '<span class="vh">끝냄</span>' : '') + '</b>' +
+          '<span class="nu-words sw-w" lang="de">' + l.cards.map(function (c, k) {
+            return '<span class="w">' + (c.art ? '<small>' + esc(c.art) + '</small> ' : '') + esc(c.w) + (k < l.cards.length - 1 ? '<i>·</i>' : '') + '</span>';
+          }).join(' ') + '</span></li>';
+      }).join('');
+      return '<li class="sitem" style="--i:' + i + '"><button class="srow" data-go="set:' + s.id + '">' +
+        '<span class="srow-main"><span class="srow-de de" lang="de">' + (s.art ? '<small>' + esc(s.art) + '</small> ' : '') + esc(s.word) + '</span><span class="srow-ko">' + esc(s.ko) + '</span></span>' +
+        '<span class="srow-side"><span class="steps" aria-hidden="true">' + s.levels.map(function (l) { return '<i class="' + (p.by[l.id] ? 'on' : '') + '"></i>'; }).join('') + '</span>' +
+        '<span class="srow-n">' + (p.done ? '<span class="vh">완료 ' + p.done + ' / ' + p.total + ', </span>' : '') + '단어 ' + nw + '개</span></span>' +
+        '<span class="srow-go">' + ICON.arrowR + '</span></button>' +
+        '<ul class="swords" aria-label="' + esc(s.word) + ' 세트의 단어">' + words + '</ul></li>';
     }).join('');
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + brandTop('cover', '표지') +
       '<div class="sec-h"><span class="kicker">WORTFELD</span><h1>세트 선택</h1>' +
       '<p>기본 단어 하나가 레벨마다 어떻게 넓어지는지 연습해요. 레벨이 오르면 같은 세트로 돌아와 다음 단계를 풀어요.</p></div>' +
       '<div class="tablist" role="tablist">' + tabs + '</div>' +
-      (list.length ? '<ul class="grid">' + cards + '</ul>' : '<p class="nu-empty">이 품사는 아직 세트가 없어요.</p>') + '</main>';
+      (list.length ? '<div class="sl-bar"><span class="sl-n">세트 ' + list.length + '개 · 단어 ' + all + '개</span>' +
+        '<button class="pill sl-tog" id="nu-words-btn" data-act="words" aria-expanded="' + state.words + '" aria-controls="nu-sets">' + ICON.list +
+        '<span>' + (state.words ? '단어 접기' : '단어 펼치기') + '</span></button></div>' +
+        '<ul class="slist' + (state.words ? ' open' : '') + '" id="nu-sets" style="--rows:' + Math.ceil(list.length / 2) + '">' + rows + '</ul>'
+        : '<p class="nu-empty">이 품사는 아직 세트가 없어요.</p>') + '</main>';
+  }
+  function toggleWords() {
+    state.words = !state.words;
+    try { if (state.words) sessionStorage.setItem(WORDS, '1'); else sessionStorage.removeItem(WORDS); } catch (e) {}
+    var ul = document.getElementById('nu-sets'), b = document.getElementById('nu-words-btn');
+    if (ul) ul.classList.toggle('open', state.words);
+    if (b) { b.setAttribute('aria-expanded', String(state.words)); b.querySelector('span').textContent = state.words ? '단어 접기' : '단어 펼치기'; }
   }
 
   /* ───────── 세트 화면 ───────── */
@@ -833,7 +864,8 @@
       return;
     }
     var a = t.getAttribute('data-act');
-    if (a === 'submit') openSubmit();
+    if (a === 'words') toggleWords();
+    else if (a === 'submit') openSubmit();
     else if (a === 'send') sendMail();
     else if (a === 'copyrec') copyRec();
     else if (a === 'saverec') saveFile();

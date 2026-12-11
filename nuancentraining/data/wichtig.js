@@ -31,7 +31,13 @@ window.NU_SETS.push({
         nu: "미룰 수 없어서 지금 바로 해야 한다는 말이에요.",
         frame: ["etw. dringend brauchen", "ein dringender Termin", "Es ist dringend."],
         ex: "Ich muss <b>dringend</b> mit dem Chef sprechen.", exKo: "저는 급히 사장님과 이야기해야 해요.",
-        vs: "중요한 일이 다 급하지는 않아요. dringend는 시간이 없다는 말이에요." }
+        vs: "중요한 일이 다 급하지는 않아요. dringend는 시간이 없다는 말이에요." },
+      { w: "unbedingt", tags: ["degree"], ko: "꼭, 반드시",
+        plus: "다른 것은 몰라도 이것만은",
+        nu: "다른 것은 몰라도 이것만은 꼭 해야 한다는 말이에요.",
+        frame: ["Das musst du unbedingt sehen.", "unbedingt nötig", "nicht unbedingt"],
+        ex: "Du musst <b>unbedingt</b> zum Arzt gehen!", exKo: "꼭 병원에 가야 해요!",
+        vs: "부사예요. ‘nicht unbedingt’는 ‘꼭 그런 것은 아니다’예요." }
     ],
     qs: [
       { type: "pick", sit: "급하게 도움을 청해요.",
@@ -62,7 +68,12 @@ window.NU_SETS.push({
         fixed: "Diese Prüfung ist sehr wichtig <b>für mich</b>.",
         exp: "‘나에게 중요하다’는 ‘wichtig für mich’ 또는 ‘mir wichtig’예요.",
         why: { 1: "an은 wichtig와 쓰지 않아요.", 2: "bei는 wichtig와 쓰지 않아요." },
-        ko: "이 시험은 저에게 아주 중요해요." }
+        ko: "이 시험은 저에게 아주 중요해요." },
+      { type: "pick", sit: "친구에게 영화를 권해요.",
+        de: "Der Film ist fantastisch. Den musst du ___ sehen!", opts: ["unbedingt", "notwendig", "wichtig"], ans: 0, tag: "degree",
+        exp: "이것만은 꼭 해야 한다는 말은 unbedingt예요.",
+        why: { 1: "notwendig는 형용사예요. ‘Es ist notwendig.’처럼 써요.", 2: "wichtig는 형용사예요. 동사를 꾸미지 않아요." },
+        ko: "그 영화는 정말 멋져요. 꼭 봐야 해요!" }
     ],
     rws: [
       { base: "Die Sache ist <u>wichtig</u>. Bitte antworten Sie noch heute.", cond: "미룰 수 없이 급하다는 뜻으로 말해요.",
@@ -98,7 +109,13 @@ window.NU_SETS.push({
         nu: "규정이나 조건 때문에 꼭 갖춰야 한다는 말이에요. 안내문과 공문에서 써요.",
         frame: ["erforderlich sein", "die erforderlichen Unterlagen", "Eine Anmeldung ist erforderlich."],
         ex: "Für die Teilnahme ist eine Anmeldung <b>erforderlich</b>.", exKo: "참가하려면 등록이 필요합니다.",
-        vsT: "notwendig와 비교", vs: "notwendig보다 격식이 높아요. 규정이나 기관이 요구한다는 느낌이 있어요." }
+        vsT: "notwendig와 비교", vs: "notwendig보다 격식이 높아요. 규정이나 기관이 요구한다는 느낌이 있어요." },
+      { w: "ernst", tags: ["degree"], ko: "심각하다; 진지하다",
+        plus: "가볍게 넘길 수 없게",
+        nu: "가볍게 넘길 수 없을 만큼 무겁다는 말이에요. 사람이 웃지 않고 진지하다는 뜻도 있어요.",
+        frame: ["eine ernste Sache", "etw. ernst nehmen", "Das meine ich ernst."],
+        ex: "Die Lage ist <b>ernst</b>, aber nicht hoffnungslos.", exKo: "상황은 심각하지만 희망이 없지는 않아요.",
+        vs: "‘etw. ernst nehmen’은 ‘무엇을 진지하게 받아들이다’예요." }
     ],
     qs: [
       { type: "pick", sit: "축구 경기 기사예요.",
@@ -129,7 +146,13 @@ window.NU_SETS.push({
         fixed: "Vielen Dank für das Geschenk, aber das war wirklich nicht <b>nötig</b>!",
         exp: "‘그러실 것까지 없었는데요’는 ‘Das war nicht nötig.’예요.",
         why: { 1: "bedeutend는 가치가 커서 널리 인정받는다는 말이에요.", 2: "entscheidend는 결과를 가른다는 말이에요." },
-        ko: "선물 정말 고마워요. 그런데 이러실 것까지 없었어요!" }
+        ko: "선물 정말 고마워요. 그런데 이러실 것까지 없었어요!" },
+      { type: "frame",
+        de: "Du solltest die Warnung des Arztes ernst <u>machen</u>.", opts: ["nehmen", "geben", "halten"], ans: 0, tag: "frame",
+        fixed: "Du solltest die Warnung des Arztes ernst <b>nehmen</b>.",
+        exp: "‘진지하게 받아들이다’는 ‘etw. ernst nehmen’이에요.",
+        why: { 1: "geben은 이 표현에 쓰지 않아요.", 2: "halten은 이 표현에 쓰지 않아요." },
+        ko: "의사의 경고를 진지하게 받아들이는 게 좋겠어요." }
     ],
     rws: [
       { base: "Der Preis war <u>wichtig</u> für unsere Wahl. Deshalb haben wir das kleinere Auto gekauft.", cond: "결과를 가른 한 가지라는 뜻으로 말해요.",
@@ -165,7 +188,13 @@ window.NU_SETS.push({
         nu: "다른 모든 것의 밑바탕이 된다는 말이에요.",
         frame: ["grundlegende Kenntnisse", "eine grundlegende Veränderung", "etw. grundlegend ändern"],
         ex: "Für den Kurs brauchen Sie <b>grundlegende</b> Kenntnisse in Mathematik.", exKo: "그 강좌를 들으려면 수학의 기초 지식이 필요해요.",
-        vsT: "wesentlich와 비교", vs: "wesentlich는 핵심이고, grundlegend는 밑바탕이에요. ‘뿌리부터 바꾸다’는 ‘grundlegend ändern’이에요." }
+        vsT: "wesentlich와 비교", vs: "wesentlich는 핵심이고, grundlegend는 밑바탕이에요. ‘뿌리부터 바꾸다’는 ‘grundlegend ändern’이에요." },
+      { w: "vorrangig", neu: true, tags: ["degree"], ko: "우선적인, 먼저 해야 하는",
+        plus: "다른 것보다 먼저",
+        nu: "여러 가지 가운데 다른 것보다 먼저 다뤄야 한다는 말이에요.",
+        frame: ["ein vorrangiges Ziel", "etw. vorrangig behandeln", "von vorrangiger Bedeutung"],
+        ex: "Die Sicherheit der Kinder ist unser <b>vorrangiges</b> Ziel.", exKo: "아이들의 안전이 우리의 우선 목표예요.",
+        vs: "Vorrang(우선권)에서 온 말이에요. 얼마나 중요한지보다 순서를 말해요." }
     ],
     qs: [
       { type: "pick", sit: "채용 담당자가 지원자에게 안내해요.",
@@ -198,7 +227,12 @@ window.NU_SETS.push({
         fixed: "Die Arbeit ist <b>im Wesentlichen</b> fertig.",
         exp: "‘큰 줄기는, 대체로’는 ‘im Wesentlichen’이에요.",
         why: { 1: "‘im Zentralen’이라고 하지 않아요.", 2: "‘im Relevanten’이라고 하지 않아요." },
-        ko: "그 일은 큰 줄기는 끝났어요." }
+        ko: "그 일은 큰 줄기는 끝났어요." },
+      { type: "pick", sit: "병원 안내문이에요.",
+        de: "Notfälle werden ___ behandelt; alle anderen Patienten bitten wir um Geduld.", opts: ["vorrangig", "relevant", "wesentlich"], ans: 0, tag: "degree",
+        exp: "다른 것보다 먼저 다룬다는 말은 vorrangig예요. ‘etw. vorrangig behandeln’",
+        why: { 1: "relevant는 어떤 일과 관련이 있다는 말이에요.", 2: "wesentlich는 핵심을 이룬다는 말이에요. 순서를 말하지 않아요." },
+        ko: "응급 환자를 먼저 진료해요. 다른 환자분들은 조금 기다려 주세요." }
     ],
     rws: [
       { base: "Für diese Aufgabe sind nur zwei Punkte <u>wichtig</u>.", cond: "‘이 일과 관련이 있다’는 뜻으로 말해요.",
@@ -234,7 +268,13 @@ window.NU_SETS.push({
         nu: "그것이나 그 사람 없이는 해 나갈 수 없다는 말이에요.",
         frame: ["für jdn. / etw. unverzichtbar sein", "ein unverzichtbarer Teil", "unverzichtbar werden"],
         ex: "Das Handy ist für viele Menschen <b>unverzichtbar</b> geworden.", exKo: "휴대 전화는 많은 사람에게 없어서는 안 되는 것이 됐어요.",
-        vsT: "unerlässlich와 비교", vs: "unerlässlich는 조건에, unverzichtbar는 사람과 물건에 더 자주 써요. 동사 verzichten(포기하다)에서 왔어요." }
+        vsT: "unerlässlich와 비교", vs: "unerlässlich는 조건에, unverzichtbar는 사람과 물건에 더 자주 써요. 동사 verzichten(포기하다)에서 왔어요." },
+      { w: "existenziell", neu: true, tags: ["degree"], ko: "존립이 걸린, 생존에 직결되는",
+        plus: "살아남느냐 마느냐가 걸릴 만큼",
+        nu: "그것에 살아남느냐 마느냐가 걸려 있다는 말이에요.",
+        frame: ["von existenzieller Bedeutung", "eine existenzielle Bedrohung", "existenziell wichtig"],
+        ex: "Für kleine Betriebe ist diese Entscheidung von <b>existenzieller</b> Bedeutung.", exKo: "작은 업체에는 이 결정에 존립이 걸려 있습니다.",
+        vs: "Existenz(존재, 생계)에서 온 말이에요." }
     ],
     qs: [
       { type: "pick", sit: "기사예요. 누가 큰 몫을 했는지 말해요.",
@@ -263,7 +303,12 @@ window.NU_SETS.push({
         ko: "좋은 협력에는 신뢰가 중요해요 / 반드시 있어야 해요." },
       { type: "order", ask: "‘크게 여긴다’에서 ‘없으면 절대 안 된다’까지 차례로 누르세요.", lo: "약하게", hi: "강하게",
         items: ["unerlässlich", "wichtig", "notwendig"], order: ["wichtig", "notwendig", "unerlässlich"], tag: "degree",
-        exp: "wichtig는 크게 여긴다, notwendig는 없으면 안 된다, unerlässlich는 그것 없이는 절대 이룰 수 없다는 말이에요." }
+        exp: "wichtig는 크게 여긴다, notwendig는 없으면 안 된다, unerlässlich는 그것 없이는 절대 이룰 수 없다는 말이에요." },
+      { type: "pick", sit: "농업 기사예요.",
+        de: "Für viele Bauern ist der Wassermangel eine ___ Bedrohung: Ohne Regen müssen sie ihre Höfe aufgeben.", opts: ["existenzielle", "unerlässliche", "ausschlaggebende"], ans: 0, tag: "degree",
+        exp: "살아남느냐 마느냐가 걸려 있다는 말은 existenziell이에요. ‘eine existenzielle Bedrohung’",
+        why: { 1: "unerlässlich는 반드시 있어야 한다는 말이에요. 위협에는 쓰지 않아요.", 2: "ausschlaggebend는 결과를 가르는 결정타가 된다는 말이에요." },
+        ko: "많은 농민에게 물 부족은 생존이 걸린 위협입니다. 비가 오지 않으면 농장을 포기해야 합니다." }
     ],
     rws: [
       { base: "Der Preis war am Ende <u>wichtig</u> für die Wahl des Anbieters.", cond: "팽팽하던 결정을 한쪽으로 기울게 한 요인이라는 뜻으로 말해요.",

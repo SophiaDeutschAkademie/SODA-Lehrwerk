@@ -31,7 +31,13 @@ window.NU_SETS.push({
         nu: "다른 사람에게 이렇게 하자고 내놓는 생각이에요.",
         frame: ["einen Vorschlag machen", "einen Vorschlag annehmen / ablehnen"],
         ex: "Darf ich <b>einen Vorschlag</b> machen?", exKo: "제안 하나 해도 될까요?",
-        vsT: "Idee와 비교", vs: "Idee는 머릿속에 떠오른 것이고, Vorschlag는 그것을 남에게 내놓은 것이에요." }
+        vsT: "Idee와 비교", vs: "Idee는 머릿속에 떠오른 것이고, Vorschlag는 그것을 남에게 내놓은 것이에요." },
+      { w: "Tipp", art: "der", pl: "-s", tags: ["scope"], ko: "조언, 팁",
+        plus: "해 본 사람이 알려 주는",
+        nu: "먼저 해 본 사람이 이렇게 하면 좋다고 알려 주는 짧은 말이에요.",
+        frame: ["jdm. einen Tipp geben", "ein guter Tipp", "Hast du einen Tipp für mich?"],
+        ex: "Danke für den <b>Tipp</b> mit dem Restaurant!", exKo: "그 식당 알려 줘서 고마워요!",
+        vs: "Vorschlag는 함께 정하자고 내놓는 것이고, Tipp은 도움이 되라고 알려 주는 것이에요." }
     ],
     qs: [
       { type: "pick", sit: "친구가 주말 계획으로 좋은 생각을 냈어요.",
@@ -64,7 +70,11 @@ window.NU_SETS.push({
         fixed: "<b>Meiner Meinung</b> nach ist das zu teuer.",
         exp: "nach는 3격과 써요. 그래서 ‘meiner Meinung nach’예요.",
         why: { 1: "이 표현은 복수로 쓰지 않아요.", 2: "Meinung은 여성 명사라서 mein이 될 수 없어요." },
-        ko: "제 생각에는 그것이 너무 비싸요." }
+        ko: "제 생각에는 그것이 너무 비싸요." },
+      { type: "pair", ask: "‘함께 정하자고 내놓는 것’이 아니라 ‘도움이 되라고 알려 주는 것’을 말하는 문장을 고르세요.",
+        opts: ["Das war ein guter <b>Tipp</b>.", "Das war ein guter <b>Vorschlag</b>."], ans: 0, tag: "scope",
+        exp: "Tipp은 도움이 되라고 알려 주는 것이고, Vorschlag는 함께 정하자고 내놓는 것이에요.",
+        ko: "좋은 조언이었어요 / 좋은 제안이었어요." }
     ],
     rws: [
       { base: "Ich <u>weiß was</u>: Wir kochen heute zusammen!", cond: "‘좋은 생각이 떠올랐다’는 것을 명사로 말해요.",
@@ -94,7 +104,13 @@ window.NU_SETS.push({
         nu: "보거나 겪고 나서 받은 느낌이에요. 확실한 판단은 아니에요.",
         frame: ["den Eindruck haben, dass …", "einen guten Eindruck machen", "mein erster Eindruck"],
         ex: "Ich habe <b>den Eindruck</b>, dass er nicht zufrieden ist.", exKo: "그가 만족하지 못하는 것 같다는 느낌이 들어요.",
-        vs: "Meinung보다 조심스러워요. ‘그렇게 보인다’는 정도의 말이에요." }
+        vs: "Meinung보다 조심스러워요. ‘그렇게 보인다’는 정도의 말이에요." },
+      { w: "Kritik", art: "die", pl: "-en", tags: ["stance"], ko: "비판, 평",
+        plus: "좋지 않은 점을 짚어",
+        nu: "어떤 일이나 작품의 좋지 않은 점을 짚어 말하는 의견이에요. 책이나 영화의 평이라는 뜻도 있어요.",
+        frame: ["Kritik an etw. (Dat.) üben", "Kritik bekommen", "eine gute Kritik"],
+        ex: "Es gab viel <b>Kritik</b> an dem neuen Gesetz.", exKo: "새 법에 대해 비판이 많았어요.",
+        vs: "‘an + 3격’과 써요. ‘Kritik üben’은 ‘비판하다’예요." }
     ],
     qs: [
       { type: "pick", sit: "면접을 보고 나서 받은 느낌을 말해요.",
@@ -125,7 +141,13 @@ window.NU_SETS.push({
         de: "Plötzlich kam mir ein ___: Vielleicht hat sie den Schlüssel im Auto vergessen.", opts: ["Gedanke", "Eindruck", "Vorschlag"], ans: 0, tag: "scope",
         exp: "머릿속에 문득 떠오른 생각은 Gedanke예요.",
         why: { 1: "Eindruck은 보고 받은 느낌이에요.", 2: "Vorschlag는 남에게 이렇게 하자고 내놓는 것이에요." },
-        ko: "문득 이런 생각이 들었어요. 어쩌면 그녀가 열쇠를 차에 두고 왔을지도 몰라요." }
+        ko: "문득 이런 생각이 들었어요. 어쩌면 그녀가 열쇠를 차에 두고 왔을지도 몰라요." },
+      { type: "frame",
+        de: "Die Opposition übt scharfe Kritik <u>über die</u> Regierung.", opts: ["an der", "für die", "zu der"], ans: 0, tag: "frame",
+        fixed: "Die Opposition übt scharfe Kritik <b>an der</b> Regierung.",
+        exp: "Kritik은 ‘an + 3격’과 써요. ‘Kritik an etw. üben’",
+        why: { 1: "für는 이 명사와 쓰지 않아요.", 2: "zu는 이 명사와 쓰지 않아요." },
+        ko: "야당은 정부를 날카롭게 비판해요." }
     ],
     rws: [
       { base: "Ich <u>bin der Meinung</u>, dass die Kollegen müde sind.", cond: "확실하지는 않고, 보고 받은 느낌을 말해요.",
@@ -161,7 +183,13 @@ window.NU_SETS.push({
         nu: "상황이나 가능성을 따져 보고 내린 판단이에요.",
         frame: ["nach Einschätzung der Experten", "eine Einschätzung abgeben", "die Einschätzung der Lage"],
         ex: "Nach <b>Einschätzung</b> der Experten wird die Zahl weiter steigen.", exKo: "전문가들의 판단으로는 그 수치가 계속 오를 거예요.",
-        vs: "좋다·나쁘다는 의견이 아니라, 얼마나·어떻게 될지를 가늠한 결과예요." }
+        vs: "좋다·나쁘다는 의견이 아니라, 얼마나·어떻게 될지를 가늠한 결과예요." },
+      { w: "Urteil", art: "das", pl: "-e", tags: ["degree"], ko: "판단, 평가; 판결",
+        plus: "따져 본 끝에 내린",
+        nu: "여러 가지를 따져 본 끝에 좋은지 나쁜지, 옳은지 그른지 내린 결론이에요.",
+        frame: ["sich ein Urteil bilden", "ein Urteil über etw. (Akk.) fällen", "ein hartes Urteil"],
+        ex: "Ich möchte mir erst selbst ein <b>Urteil</b> bilden.", exKo: "먼저 제 스스로 판단을 내리고 싶어요.",
+        vs: "법원의 ‘판결’이라는 뜻도 있어요. Meinung보다 따져 봤다는 느낌이 세요." }
     ],
     qs: [
       { type: "pick", sit: "토론이에요. 한쪽 편에 서서 주장을 내세워요.",
@@ -193,7 +221,13 @@ window.NU_SETS.push({
       { type: "pair", ask: "밑에 깔린 태도가 아니라, 한 가지 일에 대한 판단을 말하는 문장을 고르세요.",
         opts: ["Ihre <b>Meinung</b> zu Tieren hat sich geändert.", "Ihre <b>Einstellung</b> zu Tieren hat sich geändert."], ans: 0, tag: "scope",
         exp: "Meinung은 한 가지 일에 대한 판단이고, Einstellung은 대상을 대하는 기본 태도예요.",
-        ko: "동물에 대한 그녀의 의견이 / 태도가 달라졌어요." }
+        ko: "동물에 대한 그녀의 의견이 / 태도가 달라졌어요." },
+      { type: "frame",
+        de: "Die Kritiker haben ein hartes Urteil <u>an den</u> Film gefällt.", opts: ["über den", "für den", "zu dem"], ans: 0, tag: "frame",
+        fixed: "Die Kritiker haben ein hartes Urteil <b>über den</b> Film gefällt.",
+        exp: "Urteil은 ‘über + 4격’과 써요. ‘ein Urteil über etw. fällen’",
+        why: { 1: "für는 이 명사와 쓰지 않아요.", 2: "zu는 이 명사와 쓰지 않아요." },
+        ko: "평론가들은 그 영화에 혹독한 평가를 내렸어요." }
     ],
     rws: [
       { base: "Nach <u>Meinung</u> der Ärzte kann der Patient nächste Woche nach Hause.", cond: "전문가가 상태를 따져 내린 판단이에요.",
@@ -229,7 +263,13 @@ window.NU_SETS.push({
         nu: "기관이나 사람이 어떤 일에 대해 공식적으로 밝힌 입장이에요. 말이나 문서로 내놓아요.",
         frame: ["eine Stellungnahme abgeben", "um eine Stellungnahme bitten", "in einer Stellungnahme"],
         ex: "Das Ministerium hat noch keine <b>Stellungnahme</b> abgegeben.", exKo: "그 부처는 아직 입장을 내놓지 않았어요.",
-        vs: "머릿속 생각이 아니라 밖으로 내놓은 말이나 문서예요. 시험 쓰기 과제의 이름으로도 써요." }
+        vs: "머릿속 생각이 아니라 밖으로 내놓은 말이나 문서예요. 시험 쓰기 과제의 이름으로도 써요." },
+      { w: "Gesinnung", art: "die", pl: "-en", tags: ["scope", "register"], ko: "(정치적·도덕적) 성향, 신조",
+        plus: "사람의 바탕에 깔린 생각으로",
+        nu: "한 가지 일에 대한 의견이 아니라, 사람의 행동 바탕에 깔린 정치적·도덕적 생각이에요.",
+        frame: ["eine demokratische Gesinnung", "seine Gesinnung zeigen", "jds. politische Gesinnung"],
+        ex: "Niemand darf wegen seiner politischen <b>Gesinnung</b> benachteiligt werden.", exKo: "누구도 정치적 성향 때문에 불이익을 받아서는 안 됩니다.",
+        vsT: "Überzeugung과 비교", vs: "Überzeugung은 어떤 것이 옳다는 굳은 믿음이에요. Gesinnung은 그 사람의 바탕이 되는 성향 전체예요." }
     ],
     qs: [
       { type: "pick", sit: "뉴스예요. 회사가 공식 입장을 내놓지 않았어요.",
@@ -261,7 +301,11 @@ window.NU_SETS.push({
         fixed: "Die Ministerin hat eine Stellungnahme <b>abgegeben</b>.",
         exp: "‘입장을 내놓다’는 ‘eine Stellungnahme abgeben’이에요.",
         why: { 1: "einnehmen은 Haltung과 써요.", 2: "vertreten은 Standpunkt나 Meinung과 써요." },
-        ko: "장관이 입장을 내놓았어요." }
+        ko: "장관이 입장을 내놓았어요." },
+      { type: "pair", ask: "‘한 가지 일에 대해 밝힌 입장’이 아니라 ‘바탕에 깔린 성향’을 말하는 문장을 고르세요.",
+        opts: ["Seine <b>Stellungnahme</b> ist bekannt.", "Seine <b>Gesinnung</b> ist bekannt."], ans: 1, tag: "scope",
+        exp: "Stellungnahme는 한 가지 일에 대해 밝힌 공식 입장이고, Gesinnung은 그 사람의 바탕이 되는 정치적·도덕적 성향이에요.",
+        ko: "그의 입장 표명은 잘 알려져 있습니다 / 그의 성향은 잘 알려져 있습니다." }
     ],
     rws: [
       { base: "Die Universität hat zu dem Vorfall noch <u>nichts gesagt</u>.", cond: "뉴스예요. 공식적으로 입장을 내놓는다는 뜻으로 써요.",

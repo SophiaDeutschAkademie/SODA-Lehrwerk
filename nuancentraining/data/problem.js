@@ -36,7 +36,13 @@ window.NU_SETS.push({
         nu: "틀린 곳, 잘못한 행동, 기계의 결함을 말해요.",
         frame: ["einen Fehler machen / finden / korrigieren"],
         ex: "In deinem Text sind nur zwei <b>Fehler</b>.", exKo: "그 글에는 틀린 곳이 두 군데뿐이에요.",
-        vs: "‘문제가 있다’가 ‘틀린 곳이 있다’는 뜻이면 Fehler예요." }
+        vs: "‘문제가 있다’가 ‘틀린 곳이 있다’는 뜻이면 Fehler예요." },
+      { w: "Ärger", art: "der", pl: "(kein Pl.)", tags: ["scope"], ko: "말썽, 골칫거리; 화",
+        plus: "사람이나 관청과 얽혀 속상한",
+        nu: "다른 사람이나 관청과 얽혀서 생긴 속상하고 귀찮은 일이에요.",
+        frame: ["Ärger haben", "Ärger bekommen", "Ärger mit jdm. haben"],
+        ex: "Ich habe <b>Ärger</b> mit meinem Vermieter.", exKo: "집주인하고 문제가 있어요.",
+        vs: "‘화’라는 뜻도 있어요. ‘Ärger bekommen’은 ‘혼나다, 말썽이 생기다’예요." }
     ],
     qs: [
       { type: "pick", sit: "수학 시험지예요.",
@@ -70,7 +76,12 @@ window.NU_SETS.push({
         fixed: "Im Diktat habe ich viele <b>Fehler</b> gemacht.",
         exp: "‘틀리다, 실수하다’는 ‘Fehler machen’이에요.",
         why: { 1: "‘Fragen machen’이라고 하지 않아요.", 2: "‘Antworten machen’이라고 하지 않아요. 답은 geben과 써요." },
-        ko: "받아쓰기에서 저는 많이 틀렸어요." }
+        ko: "받아쓰기에서 저는 많이 틀렸어요." },
+      { type: "pick", sit: "친구에게 주의를 줘요.",
+        de: "Wenn du wieder zu spät kommst, bekommst du ___ mit dem Chef.", opts: ["Ärger", "Aufgaben", "Fragen"], ans: 0, tag: "scope",
+        exp: "사람과 얽혀 생긴 속상한 일은 Ärger예요. ‘Ärger bekommen’",
+        why: { 1: "Aufgabe는 풀거나 해야 할 일이에요.", 2: "Frage는 묻는 말이에요." },
+        ko: "또 지각하면 사장님한테 혼날 거예요." }
     ],
     rws: [
       { base: "In meinem Text gibt es noch <u>einige Probleme</u>: Drei Wörter sind falsch geschrieben.", cond: "틀린 곳이라는 뜻으로 말해요.",
@@ -100,7 +111,13 @@ window.NU_SETS.push({
         nu: "기계나 일의 진행이 정상으로 돌아가지 못하게 방해하는 것이에요.",
         frame: ["eine technische Störung", "Entschuldigen Sie die Störung."],
         ex: "Wegen einer technischen <b>Störung</b> fährt die U-Bahn nicht.", exKo: "기계 장애로 지하철이 운행하지 않아요.",
-        vs: "기계·교통·통신의 문제는 Problem보다 Störung이 정확해요." }
+        vs: "기계·교통·통신의 문제는 Problem보다 Störung이 정확해요." },
+      { w: "Krise", art: "die", pl: "-n", tags: ["degree"], ko: "위기",
+        plus: "크게 무너질 수 있을 만큼 위태로운",
+        nu: "잘못되면 크게 무너질 수 있는 위태로운 때예요.",
+        frame: ["in einer Krise stecken", "eine Krise überwinden", "die Wirtschaftskrise"],
+        ex: "Die Firma steckt in einer schweren <b>Krise</b>.", exKo: "그 회사는 심각한 위기에 빠져 있어요.",
+        vs: "Problem보다 훨씬 크고, 얼마 동안 이어지는 상태예요." }
     ],
     qs: [
       { type: "pick", sit: "역 안내 방송이에요.",
@@ -132,7 +149,12 @@ window.NU_SETS.push({
         de: "Entschuldigen Sie bitte die ___, haben Sie kurz Zeit?", opts: ["Störung", "Schwierigkeit", "Aufgabe"], ans: 0, tag: "scope",
         exp: "하던 일을 방해해서 미안하다는 말은 ‘Entschuldigen Sie die Störung.’이에요.",
         why: { 1: "Schwierigkeit는 어려움이에요.", 2: "Aufgabe는 풀라고 낸 문제나 맡은 일이에요." },
-        ko: "방해해서 죄송합니다, 잠깐 시간 있으세요?" }
+        ko: "방해해서 죄송합니다, 잠깐 시간 있으세요?" },
+      { type: "pick", sit: "경제 뉴스예요.",
+        de: "Tausende Arbeitsplätze sind in Gefahr: Die Autoindustrie steckt in einer tiefen ___.", opts: ["Krise", "Störung", "Schwierigkeit"], ans: 0, tag: "degree",
+        exp: "크게 무너질 수 있는 위태로운 때는 Krise예요. ‘in einer Krise stecken’",
+        why: { 1: "Störung은 잘되던 것이 잠깐 끊기는 것이에요.", 2: "Schwierigkeit는 ‘in Schwierigkeiten stecken’처럼 복수로 써요. ‘tief’와 쓰지 않아요." },
+        ko: "일자리 수천 개가 위험해요. 자동차 산업은 깊은 위기에 빠져 있어요." }
     ],
     rws: [
       { base: "Das Internet funktioniert nicht. Es gibt <u>ein technisches Problem</u>.", cond: "기계·통신이 정상으로 작동하지 않는다는 것을 정확한 단어로 말해요.",
@@ -168,7 +190,13 @@ window.NU_SETS.push({
         nu: "사람이나 집단의 이익·의견이 서로 부딪치는 상태예요.",
         frame: ["einen Konflikt lösen", "ein Konflikt zwischen A und B", "in Konflikt mit jdm. geraten"],
         ex: "Zwischen den Kollegen gibt es schon lange einen <b>Konflikt</b>.", exKo: "동료들 사이에 오래전부터 갈등이 있어요.",
-        vs: "Problem은 한쪽의 일일 수 있지만, Konflikt는 늘 둘 이상이 맞서요." }
+        vs: "Problem은 한쪽의 일일 수 있지만, Konflikt는 늘 둘 이상이 맞서요." },
+      { w: "Belastung", art: "die", pl: "-en", tags: ["manner"], ko: "부담",
+        plus: "오래 짓누르는 짐으로",
+        nu: "사람이나 환경을 오래 짓누르는 짐이에요.",
+        frame: ["eine große Belastung sein", "die finanzielle Belastung", "unter einer Belastung leiden"],
+        ex: "Die Pflege der Eltern ist für viele eine große <b>Belastung</b>.", exKo: "부모를 간호하는 일은 많은 사람에게 큰 부담이에요.",
+        vs: "한 번에 풀 문제가 아니라, 견뎌야 하는 무게를 말해요." }
     ],
     qs: [
       { type: "pair", ask: "글쓴이가 이 일을 ‘곤란한 일’로 보는 문장을 고르세요.",
@@ -201,7 +229,12 @@ window.NU_SETS.push({
         fixed: "In dieser Region gibt es einen Mangel <b>an</b> Ärzten.",
         exp: "무엇이 모자란지는 ‘Mangel an + 3격’으로 말해요.",
         why: { 1: "für는 Mangel과 쓰지 않아요.", 2: "mit은 Mangel과 쓰지 않아요." },
-        ko: "이 지역에는 의사가 부족해요." }
+        ko: "이 지역에는 의사가 부족해요." },
+      { type: "pick", sit: "건강 기사예요.",
+        de: "Lärm, Schichtarbeit und Zeitdruck: Solche ___ machen auf Dauer krank.", opts: ["Belastungen", "Hindernisse", "Konflikte"], ans: 0, tag: "manner",
+        exp: "사람을 오래 짓누르는 짐은 Belastung이에요.",
+        why: { 1: "Hindernis는 길을 가로막는 것이에요.", 2: "Konflikt는 사람들 사이의 다툼이에요." },
+        ko: "소음, 교대 근무, 시간 압박. 이런 부담은 오래되면 사람을 병들게 해요." }
     ],
     rws: [
       { base: "Die neue Stelle im Ausland ist <u>ein großes Problem</u> für mich, aber ich freue mich darauf.", cond: "어렵지만 해내고 싶은 과제로 봐요.",
@@ -237,7 +270,13 @@ window.NU_SETS.push({
         nu: "둘 가운데 하나를 골라야 하는데 어느 쪽도 나쁜 상황이에요.",
         frame: ["in einem Dilemma stecken", "vor einem Dilemma stehen"],
         ex: "Die Regierung steckt in einem <b>Dilemma</b>: sparen oder investieren?", exKo: "정부는 딜레마에 빠져 있어요. 아낄 것인가, 투자할 것인가?",
-        vs: "해결책이 없는 문제가 아니라, 해결책마다 대가가 따르는 문제예요." }
+        vs: "해결책이 없는 문제가 아니라, 해결책마다 대가가 따르는 문제예요." },
+      { w: "Notlage", art: "die", pl: "-n", tags: ["degree", "register"], ko: "궁지, 곤경",
+        plus: "스스로 벗어나기 어려운",
+        nu: "돈이나 살 곳이 없어 스스로 벗어나기 어려운 처지예요.",
+        frame: ["in eine Notlage geraten", "eine finanzielle Notlage", "jds. Notlage ausnutzen"],
+        ex: "Durch die Krankheit geriet die Familie in eine finanzielle <b>Notlage</b>.", exKo: "병 때문에 그 가족은 경제적 곤경에 빠졌습니다.",
+        vs: "공문, 기사, 법률에서 써요. 도움이 필요한 처지라는 뜻이 들어 있어요." }
     ],
     qs: [
       { type: "pick", sit: "신문 기사예요. 책임을 따지며 비판해요.",
@@ -269,7 +308,12 @@ window.NU_SETS.push({
       { type: "pair", ask: "글쓴이가 책임을 물으며 비판하는 문장을 고르세요.",
         opts: ["Die Studie zeigt <b>Probleme</b> in der Pflege.", "Die Studie zeigt <b>Missstände</b> in der Pflege."], ans: 1, tag: "stance",
         exp: "Problem은 중립이에요. Missstand에는 누군가 책임지고 고쳐야 할 잘못이라는 비판이 들어 있어요.",
-        ko: "그 연구는 간호 분야의 문제를 / 폐단을 보여 줘요." }
+        ko: "그 연구는 간호 분야의 문제를 / 폐단을 보여 줘요." },
+      { type: "pick", sit: "복지 안내문이에요.",
+        de: "Wer unverschuldet in eine finanzielle ___ gerät, kann Hilfe beim Sozialamt beantragen.", opts: ["Notlage", "Hürde", "Herausforderung"], ans: 0, tag: "degree",
+        exp: "스스로 벗어나기 어려운 처지는 Notlage예요. ‘in eine Notlage geraten’",
+        why: { 1: "Hürde는 넘어야 할 문턱이에요. ‘in eine Hürde geraten’이라고 하지 않아요.", 2: "Herausforderung은 힘을 다해 해내야 할 일이에요." },
+        ko: "자기 잘못 없이 경제적 곤경에 빠진 사람은 사회복지과에 도움을 신청할 수 있습니다." }
     ],
     rws: [
       { base: "Der Journalist schreibt über <u>Probleme</u> in deutschen Schlachthöfen.", cond: "고쳐야 할 잘못된 상태를 비판하는 글이에요.",

@@ -38,7 +38,13 @@ window.NU_SETS.push({
         nu: "회사나 기관에 있는 자리 하나를 말해요. 지원해서 얻는 대상이에요.",
         frame: ["eine Stelle suchen / finden / bekommen", "sich um eine Stelle bewerben", "eine freie Stelle"],
         ex: "Ich habe mich um eine <b>Stelle</b> als Verkäuferin beworben.", exKo: "저는 판매원 자리에 지원했어요.",
-        vs: "Arbeit는 셀 수 없는 ‘일’이고, Stelle는 하나씩 셀 수 있는 ‘자리’예요." }
+        vs: "Arbeit는 셀 수 없는 ‘일’이고, Stelle는 하나씩 셀 수 있는 ‘자리’예요." },
+      { w: "Praktikum", art: "das", pl: "Praktika", tags: ["scope"], ko: "인턴십, 실습",
+        plus: "배우려고 얼마 동안 하는",
+        nu: "직업을 배우거나 알아보려고 회사에서 얼마 동안 일해 보는 것이에요.",
+        frame: ["ein Praktikum machen", "ein Praktikum bei einer Firma", "ein dreimonatiges Praktikum"],
+        ex: "Im Sommer mache ich ein <b>Praktikum</b> bei einer Zeitung.", exKo: "여름에 신문사에서 인턴을 해요.",
+        vs: "돈을 벌려는 것보다 배우려는 것이에요. ‘ein Praktikum machen’이라고 해요." }
     ],
     qs: [
       { type: "pick", sit: "처음 만난 사람에게 직업을 말해요.",
@@ -70,7 +76,13 @@ window.NU_SETS.push({
       { type: "pair", ask: "지금 하는 일이 아니라, 배워서 가진 직업을 말하는 문장을 고르세요.",
         opts: ["Meine <b>Arbeit</b> gefällt mir.", "Mein <b>Beruf</b> gefällt mir."], ans: 1, tag: "scope",
         exp: "Arbeit는 지금 하는 일이에요. Beruf는 교육을 받아 갖게 된 직업이에요.",
-        ko: "저는 제 일이 마음에 들어요 / 제 직업이 마음에 들어요." }
+        ko: "저는 제 일이 마음에 들어요 / 제 직업이 마음에 들어요." },
+      { type: "frame",
+        de: "Ich möchte bei einer Zeitung ein Praktikum <u>arbeiten</u>.", opts: ["machen", "geben", "tun"], ans: 0, tag: "frame",
+        fixed: "Ich möchte bei einer Zeitung ein Praktikum <b>machen</b>.",
+        exp: "‘인턴을 하다’는 ‘ein Praktikum machen’이에요.",
+        why: { 1: "geben은 이 표현에 쓰지 않아요.", 2: "tun은 이 표현에 쓰지 않아요." },
+        ko: "신문사에서 인턴을 하고 싶어요." }
     ],
     rws: [
       { base: "Ich habe mich um <u>eine Arbeit</u> als Fahrer beworben.", cond: "회사에 있는 자리 하나에 지원했어요.",
@@ -100,7 +112,13 @@ window.NU_SETS.push({
         nu: "고객이나 상사가 해 달라고 맡긴 일이에요.",
         frame: ["einen Auftrag bekommen / erteilen / ausführen", "im Auftrag von jdm."],
         ex: "Die Firma hat einen großen <b>Auftrag</b> aus Japan bekommen.", exKo: "그 회사는 일본에서 큰 주문을 받았어요.",
-        vsT: "Aufgabe와 비교", vs: "Aufgabe는 자리에 따라 맡은 일이고, Auftrag는 누군가 따로 맡기거나 주문한 일이에요." }
+        vsT: "Aufgabe와 비교", vs: "Aufgabe는 자리에 따라 맡은 일이고, Auftrag는 누군가 따로 맡기거나 주문한 일이에요." },
+      { w: "Dienst", art: "der", pl: "-e", tags: ["scope"], ko: "근무, 복무",
+        plus: "정해진 시간에 자리를 지키는",
+        nu: "의사, 경찰, 간호사, 공무원처럼 정해진 시간에 자리를 지키며 하는 근무예요.",
+        frame: ["Dienst haben", "im Dienst sein", "der öffentliche Dienst"],
+        ex: "Die Ärztin hat heute Nacht <b>Dienst</b>.", exKo: "그 의사는 오늘 밤 근무예요.",
+        vs: "‘der öffentliche Dienst’는 공공 부문의 일자리예요." }
     ],
     qs: [
       { type: "pick", sit: "고객이 일을 맡겼어요.",
@@ -131,7 +149,12 @@ window.NU_SETS.push({
         fixed: "Wer möchte diese Aufgabe <b>übernehmen</b>?",
         exp: "‘일을 맡다’는 ‘eine Aufgabe übernehmen’이에요.",
         why: { 1: "unternehmen은 ‘(여행·시도를) 하다’라는 다른 동사예요.", 2: "teilnehmen은 ‘참가하다’예요. ‘an + 3격’과 써요." },
-        ko: "이 일을 누가 맡으시겠어요?" }
+        ko: "이 일을 누가 맡으시겠어요?" },
+      { type: "pick", sit: "병원에서 물어봐요.",
+        de: "Welcher Arzt hat am Wochenende ___? – Dr. Klein, er ist bis Sonntagabend hier.", opts: ["Dienst", "Auftrag", "Tätigkeit"], ans: 0, tag: "scope",
+        exp: "정해진 시간에 자리를 지키는 근무는 Dienst예요. ‘Dienst haben’",
+        why: { 1: "Auftrag는 누가 맡긴 일이에요.", 2: "Tätigkeit는 하는 일의 내용이에요." },
+        ko: "주말에는 어느 의사가 근무해요? – 클라인 선생님이에요. 일요일 저녁까지 계세요." }
     ],
     rws: [
       { base: "Die Firma hat <u>viel Arbeit</u> von der Stadt bekommen.", cond: "시가 맡긴 큰 일감 하나를 말해요.",
@@ -167,7 +190,13 @@ window.NU_SETS.push({
         nu: "어떤 일을 잘하려고 애쓰는 수고예요.",
         frame: ["sich (Dat.) Mühe geben", "sich die Mühe machen, … zu …", "Vielen Dank für Ihre Mühe!"],
         ex: "Sie hat sich mit dem Geschenk viel <b>Mühe</b> gegeben.", exKo: "그녀는 그 선물에 정성을 많이 들였어요.",
-        vsT: "Aufwand와 비교", vs: "Aufwand는 든 것을 따지는 말이고, Mühe에는 애쓴 사람을 알아주는 마음이 들어 있어요." }
+        vsT: "Aufwand와 비교", vs: "Aufwand는 든 것을 따지는 말이고, Mühe에는 애쓴 사람을 알아주는 마음이 들어 있어요." },
+      { w: "Ehrenamt", art: "das", pl: "¨-er", tags: ["stance"], ko: "무보수 봉사직, 명예직",
+        plus: "돈을 받지 않고 맡아서",
+        nu: "돈을 받지 않고 단체나 지역을 위해 맡아서 하는 일이에요.",
+        frame: ["ein Ehrenamt übernehmen", "im Ehrenamt tätig sein", "sich im Ehrenamt engagieren"],
+        ex: "Neben dem Beruf hat sie ein <b>Ehrenamt</b> bei der Feuerwehr.", exKo: "그녀는 직장 일 말고도 소방대에서 무보수로 봉사해요.",
+        vs: "형용사는 ehrenamtlich예요. ‘ehrenamtlich arbeiten’" }
     ],
     qs: [
       { type: "pick", sit: "대회가 끝난 뒤 팀이 이룬 결과를 칭찬해요.",
@@ -198,7 +227,11 @@ window.NU_SETS.push({
         fixed: "Die Firma erwartet, dass alle Mitarbeiter gute Leistungen <b>erbringen</b>.",
         exp: "‘성과를 내다’는 ‘Leistungen erbringen’이에요.",
         why: { 1: "‘Leistungen geben’이라고 하지 않아요.", 2: "‘Leistungen nehmen’이라고 하지 않아요." },
-        ko: "회사는 모든 직원이 좋은 성과를 내기를 기대해요." }
+        ko: "회사는 모든 직원이 좋은 성과를 내기를 기대해요." },
+      { type: "pair", ask: "‘돈을 받지 않고 맡아서 하는 일’을 말하는 문장을 고르세요.",
+        opts: ["Das ist ihr <b>Ehrenamt</b>.", "Das ist ihre <b>Beschäftigung</b>."], ans: 0, tag: "stance",
+        exp: "Ehrenamt는 돈을 받지 않고 맡아서 하는 일이고, Beschäftigung은 고용돼 하는 일이에요.",
+        ko: "그것은 그녀가 무보수로 맡은 일이에요 / 그녀가 고용돼 하는 일이에요." }
     ],
     rws: [
       { base: "Die Prüfung in nur drei Monaten zu bestehen, war <u>gute Arbeit</u>.", cond: "과정이 아니라 이루어 낸 결과를 평가해요.",
@@ -234,7 +267,13 @@ window.NU_SETS.push({
         nu: "힘을 많이 들여야 하는 노력이에요. 몸이나 정신이 힘든 것도 말해요.",
         frame: ["große Anstrengungen unternehmen", "mit großer Anstrengung", "sich von den Anstrengungen erholen"],
         ex: "Die Regierung unternimmt große <b>Anstrengungen</b>, um die Arbeitslosigkeit zu senken.", exKo: "정부는 실업을 줄이려고 큰 노력을 기울이고 있어요.",
-        vsT: "Mühe와 비교", vs: "Mühe보다 힘이 더 들어요. 정부나 기업의 노력을 말하는 기사에서 복수로 자주 써요." }
+        vsT: "Mühe와 비교", vs: "Mühe보다 힘이 더 들어요. 정부나 기업의 노력을 말하는 기사에서 복수로 자주 써요." },
+      { w: "Berufung", art: "die", pl: "-en", tags: ["stance"], ko: "소명, 천직",
+        plus: "이 일을 하도록 부름받았다는",
+        nu: "돈 때문이 아니라 이 일을 하려고 태어났다고 느끼는 일이에요.",
+        frame: ["seine Berufung finden", "Beruf und Berufung", "etw. als Berufung sehen"],
+        ex: "Für sie ist der Lehrerberuf nicht nur ein Job, sondern eine <b>Berufung</b>.", exKo: "그녀에게 교직은 그저 일자리가 아니라 소명입니다.",
+        vs: "교수로 ‘초빙’한다는 뜻과 법원에 ‘항소’한다는 뜻도 있어요." }
     ],
     qs: [
       { type: "pick", sit: "사회 통계 보고서예요.",
@@ -266,7 +305,12 @@ window.NU_SETS.push({
       { type: "pair", ask: "논문이나 과제물이 아니라 예술가의 작품을 말하는 문장을 고르세요.",
         opts: ["Ich habe <b>seine Arbeit</b> gelesen.", "Ich habe <b>sein Werk</b> gelesen."], ans: 1, tag: "scope",
         exp: "Arbeit는 과제물과 논문에도 써요. Werk는 작가나 예술가가 남긴 작품이에요.",
-        ko: "저는 그의 논문을 / 그의 작품을 읽었어요." }
+        ko: "저는 그의 논문을 / 그의 작품을 읽었어요." },
+      { type: "pick", sit: "어느 의사의 인터뷰예요.",
+        de: "Menschen zu helfen war für mich nie nur ein Beruf, sondern immer eine ___.", opts: ["Berufung", "Erwerbstätigkeit", "Anstrengung"], ans: 0, tag: "stance",
+        exp: "이 일을 하려고 태어났다고 느끼는 일은 Berufung이에요.",
+        why: { 1: "Erwerbstätigkeit는 돈을 벌려고 하는 일을 가리키는 통계와 행정의 말이에요.", 2: "Anstrengung은 힘이 드는 노력이에요. ‘직업 이상의 것’이라는 뜻이 되지 않아요." },
+        ko: "사람을 돕는 일은 저에게 한 번도 그저 직업이 아니었고 언제나 소명이었습니다." }
     ],
     rws: [
       { base: "Die <u>Arbeit</u> von Frauen hat in den letzten Jahren zugenommen.", cond: "사회 통계 보고서예요. 돈을 버는 경제 활동을 가리켜요.",

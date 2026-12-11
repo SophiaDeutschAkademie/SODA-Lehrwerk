@@ -36,7 +36,13 @@ window.NU_SETS.push({
         nu: "상대가 이해하도록 뜻·이유·방법을 풀어서 말해요.",
         frame: ["jdm. etw. erklären", "erklären, wie/warum …"],
         ex: "Können Sie mir dieses Wort <b>erklären</b>?", exKo: "이 단어를 설명해 주실 수 있나요?",
-        vs: "sagen은 전하기만 하고, erklären은 이해시키는 것이 목적이에요." }
+        vs: "sagen은 전하기만 하고, erklären은 이해시키는 것이 목적이에요." },
+      { w: "antworten", forms: "antwortet · antwortete · hat geantwortet", tags: ["manner"], ko: "대답하다",
+        plus: "물음이나 말을 받고",
+        nu: "누가 묻거나 말을 건넨 것에 맞춰 말한다는 말이에요.",
+        frame: ["jdm. antworten", "auf eine Frage antworten", "mit Ja antworten"],
+        ex: "Warum <b>antwortest</b> du nicht auf meine Frage?", exKo: "왜 제 질문에 대답하지 않아요?",
+        vs: "‘누구에게’는 3격, ‘무엇에’는 ‘auf + 4격’으로 써요." }
     ],
     qs: [
       { type: "pick", sit: "언어 능력을 말해요.",
@@ -70,7 +76,13 @@ window.NU_SETS.push({
         fixed: "Wir sprechen oft <b>über</b> das Wetter.",
         exp: "‘~에 대해 이야기하다’는 über + 4격이에요. von을 쓰려면 3격으로 ‘vom Wetter’라고 해야 해요.",
         why: { 1: "mit은 이야기하는 상대 앞에 써요(mit jdm. sprechen).", 2: "für에는 ‘~에 대해’라는 뜻이 없어요." },
-        ko: "우리는 날씨 이야기를 자주 해요." }
+        ko: "우리는 날씨 이야기를 자주 해요." },
+      { type: "frame",
+        de: "Er hat <u>meine Frage</u> nicht geantwortet.", opts: ["auf meine Frage", "zu meiner Frage", "an meine Frage"], ans: 0, tag: "frame",
+        fixed: "Er hat <b>auf meine Frage</b> nicht geantwortet.",
+        exp: "antworten은 ‘auf + 4격’과 써요. ‘auf eine Frage antworten’",
+        why: { 1: "zu는 이 동사와 쓰지 않아요.", 2: "an은 이 동사와 쓰지 않아요." },
+        ko: "그는 제 질문에 대답하지 않았어요." }
     ],
     rws: [
       { base: "Mein Opa <u>sagt</u> mir oft, wie es früher war.", cond: "옛날 일을 이야기로 들려주세요.",
@@ -100,7 +112,13 @@ window.NU_SETS.push({
         nu: "말하기 싫은 사실(실수·잘못)을 맞다고 인정해요.",
         frame: ["etw. zugeben", "zugeben, dass …"],
         ex: "Er hat <b>zugegeben</b>, dass er den Termin vergessen hat.", exKo: "그는 약속을 잊었다고 인정했어요.",
-        vs: "sagen에는 태도가 없어요. zugeben에는 ‘숨기고 싶었지만 인정한다’는 뜻이 들어 있어요." }
+        vs: "sagen에는 태도가 없어요. zugeben에는 ‘숨기고 싶었지만 인정한다’는 뜻이 들어 있어요." },
+      { w: "versprechen", forms: "verspricht · versprach · hat versprochen", tags: ["stance"], ko: "약속하다",
+        plus: "꼭 하겠다고 다짐하며",
+        nu: "앞으로 꼭 그렇게 하겠다고 상대에게 다짐해서 말한다는 말이에요.",
+        frame: ["jdm. etw. versprechen", "versprechen, etw. zu tun", "Das verspreche ich dir."],
+        ex: "Er hat <b>versprochen</b>, pünktlich zu kommen.", exKo: "그는 제시간에 오겠다고 약속했어요.",
+        vs: "sagen은 말했다는 사실이고, versprechen은 지켜야 할 약속이에요." }
     ],
     qs: [
       { type: "pick", sit: "회사가 고객에게 보내는 메일이에요.",
@@ -131,7 +149,12 @@ window.NU_SETS.push({
       { type: "reg", ask: "같은 내용이에요. 관청에 보내는 편지에 맞는 문장을 고르세요.",
         opts: ["Ich <b>sage</b> Ihnen noch <b>Bescheid</b>, wann ich umziehe.", "Ich <b>teile</b> Ihnen meinen Umzugstermin noch <b>mit</b>."], ans: 1, tag: "register",
         exp: "Bescheid sagen은 일상 대화와 가벼운 메일에서 써요. 관청이나 회사에 보내는 격식 있는 글에는 mitteilen이 맞아요.",
-        ko: "이사 날짜는 추후 알려 드리겠습니다." }
+        ko: "이사 날짜는 추후 알려 드리겠습니다." },
+      { type: "pick", sit: "아이가 엄마에게 말해요.",
+        de: "Ich räume heute Abend mein Zimmer auf. Das ___ ich dir!", opts: ["verspreche", "berichte", "erzähle"], ans: 0, tag: "stance",
+        exp: "꼭 그렇게 하겠다고 다짐하는 말은 versprechen이에요.",
+        why: { 1: "berichten은 있었던 일을 차례대로 알린다는 말이에요.", 2: "erzählen은 이야기를 들려준다는 말이에요." },
+        ko: "오늘 저녁에 방을 치울게요. 약속해요!" }
     ],
     rws: [
       { base: "Der Mann <u>sagt</u> endlich, dass er das Geld genommen hat.", cond: "숨기던 잘못을 인정해요.",
@@ -167,7 +190,13 @@ window.NU_SETS.push({
         nu: "생각이나 근거를 차례대로 자세히 펼쳐 보여요. 발표·보고서·논문에서 써요.",
         frame: ["(jdm.) etw. darlegen", "darlegen, wie/warum …"],
         ex: "Die Autorin <b>legt</b> im ersten Kapitel ihre Gründe <b>dar</b>.", exKo: "저자는 1장에서 자신의 근거를 자세히 밝혀요.",
-        vsT: "erklären과 비교", vs: "A2의 erklären이 글말로 올라간 단어예요. 이해시키기보다 논리를 펼치는 데 중심이 있어요." }
+        vsT: "erklären과 비교", vs: "A2의 erklären이 글말로 올라간 단어예요. 이해시키기보다 논리를 펼치는 데 중심이 있어요." },
+      { w: "bestreiten", forms: "bestreitet · bestritt · hat bestritten", tags: ["stance"], ko: "부인하다, 아니라고 하다",
+        plus: "사실이 아니라고 맞서며",
+        nu: "다른 사람이 말한 것이 사실이 아니라고 맞서서 말한다는 말이에요.",
+        frame: ["etw. bestreiten", "die Vorwürfe bestreiten", "bestreiten, etw. getan zu haben"],
+        ex: "Der Politiker <b>bestreitet</b> alle Vorwürfe.", exKo: "그 정치인은 모든 혐의를 부인해요.",
+        vsT: "behaupten과 비교", vs: "behaupten은 그렇다고 내세우는 것이고, bestreiten은 그렇지 않다고 맞서는 것이에요. B1의 zugeben과 반대예요." }
     ],
     qs: [
       { type: "pair", ask: "글쓴이가 장관의 말을 믿지 않는 문장을 고르세요.",
@@ -196,7 +225,12 @@ window.NU_SETS.push({
       { type: "pair", ask: "회사의 문제가 연설의 중심 내용인 문장을 고르세요.",
         opts: ["In seiner Rede <b>erwähnte</b> er die Probleme der Firma.", "In seiner Rede <b>betonte</b> er die Probleme der Firma."], ans: 1, tag: "degree",
         exp: "erwähnen은 지나가며 짧게 말한 것이고, betonen은 힘주어 말한 것이에요.",
-        ko: "그는 연설에서 회사의 문제를 언급했어요 / 강조했어요." }
+        ko: "그는 연설에서 회사의 문제를 언급했어요 / 강조했어요." },
+      { type: "pick", sit: "재판 기사예요.",
+        de: "Der Angeklagte ___ die Tat: Er sei an diesem Abend gar nicht in der Stadt gewesen.", opts: ["bestreitet", "betont", "erwähnt"], ans: 0, tag: "stance",
+        exp: "사실이 아니라고 맞서서 말하는 것은 bestreiten이에요.",
+        why: { 1: "betonen은 힘주어 말한다는 말이에요.", 2: "erwähnen은 지나가며 짧게 말한다는 말이에요." },
+        ko: "피고인은 범행을 부인해요. 그날 저녁에는 그 도시에 있지도 않았다고 해요." }
     ],
     rws: [
       { base: "Der Zeuge <u>sagt</u>, dass er den Täter nicht gesehen hat.", cond: "신문 기사예요. 기자는 이 말이 사실인지 확인하지 못했어요.",
@@ -232,7 +266,13 @@ window.NU_SETS.push({
         nu: "이미 나온 내용에 짧은 의견이나 보충을 덧붙여요.",
         frame: ["etw. (zu etw.) anmerken", "anmerken, dass …"],
         ex: "Dazu möchte ich <b>anmerken</b>, dass die Daten aus dem Jahr 2019 stammen.", exKo: "이에 대해, 그 자료가 2019년 것이라는 점을 덧붙이고 싶습니다.",
-        vsT: "erwähnen과 비교", vs: "B2의 erwähnen처럼 짧게 말하지만, 앞의 내용에 대한 의견이나 보충이라는 점이 달라요." }
+        vsT: "erwähnen과 비교", vs: "B2의 erwähnen처럼 짧게 말하지만, 앞의 내용에 대한 의견이나 보충이라는 점이 달라요." },
+      { w: "beteuern", forms: "beteuert · beteuerte · hat beteuert", tags: ["degree", "stance"], ko: "(거듭) 다짐하듯 말하다, 간곡히 주장하다",
+        plus: "믿어 달라고 거듭 힘주어",
+        nu: "의심받는 일이 참이라고, 믿어 달라며 거듭 힘주어 말한다는 말이에요.",
+        frame: ["seine Unschuld beteuern", "immer wieder beteuern, dass …", "jdm. etw. beteuern"],
+        ex: "Er <b>beteuerte</b> bis zuletzt seine Unschuld.", exKo: "그는 끝까지 자신의 결백을 거듭 주장했습니다.",
+        vsT: "behaupten과 비교", vs: "B2의 behaupten은 증거 없이 내세운다는 말이에요. beteuern에는 믿어 달라는 간절함이 실려 있어요." }
     ],
     qs: [
       { type: "pick", sit: "토론에서 상대 주장의 일부를 받아들여요.",
@@ -263,7 +303,12 @@ window.NU_SETS.push({
         de: "Die Regierung lobt die Maßnahme. Kritiker würden jedoch ___, dass sie vor allem ärmere Familien belastet.", opts: ["einwenden", "einräumen", "darlegen"], ans: 0, tag: "stance",
         exp: "정부의 평가에 맞서는 점을 내놓으므로 einwenden이에요.",
         why: { 1: "einräumen은 상대의 말이 맞다고 인정할 때 써요. 여기서는 방향이 반대예요.", 2: "darlegen에는 반대한다는 뜻이 없어요." },
-        ko: "정부는 그 조치를 높이 평가해요. 그러나 비판하는 사람들은 그 조치가 무엇보다 저소득 가정에 부담을 준다고 반론할 거예요." }
+        ko: "정부는 그 조치를 높이 평가해요. 그러나 비판하는 사람들은 그 조치가 무엇보다 저소득 가정에 부담을 준다고 반론할 거예요." },
+      { type: "pick", sit: "재판 기사예요.",
+        de: "Das Gericht verurteilte ihn, obwohl er unter Tränen seine Unschuld ___.", opts: ["beteuerte", "einwandte", "anmerkte"], ans: 0, tag: "degree",
+        exp: "의심받는 일이 참이라고 거듭 힘주어 말하는 것은 beteuern이에요. ‘seine Unschuld beteuern’",
+        why: { 1: "einwenden은 반대하는 까닭을 대며 말한다는 말이에요.", 2: "anmerken은 덧붙여 한마디 한다는 말이에요." },
+        ko: "그는 눈물로 결백을 거듭 주장했지만 법원은 그에게 유죄를 선고했습니다." }
     ],
     rws: [
       { base: "Man kann <u>sagen</u>, dass an der Studie nur 50 Personen teilgenommen haben.", cond: "논증문이에요. 앞에서 소개한 연구 결과에 맞서는 점을 내놓아요.",

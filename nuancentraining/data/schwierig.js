@@ -107,7 +107,13 @@ window.NU_SETS.push({
         nu: "여러 요소가 서로 이어져 이루어져 있다는 말이에요. 주제, 체계, 문제에 써요.",
         frame: ["ein komplexes Thema / System", "komplexe Zusammenhänge"],
         ex: "Das Thema Klimawandel ist sehr <b>komplex</b>.", exKo: "기후 변화라는 주제는 아주 복합적이에요.",
-        vsT: "kompliziert와 비교", vs: "A2의 kompliziert에는 ‘쓸데없이 어렵다’는 불만이 섞일 수 있어요. komplex는 대상이 원래 그렇다는 중립적인 말이에요." }
+        vsT: "kompliziert와 비교", vs: "A2의 kompliziert에는 ‘쓸데없이 어렵다’는 불만이 섞일 수 있어요. komplex는 대상이 원래 그렇다는 중립적인 말이에요." },
+      { w: "unmöglich", tags: ["degree"], ko: "불가능하다",
+        plus: "아무리 해도 할 수 없게",
+        nu: "어렵다는 정도를 넘어 아무리 해도 할 수 없다는 말이에요.",
+        frame: ["Das ist unmöglich.", "fast unmöglich", "Es ist unmöglich, … zu …"],
+        ex: "Es ist fast <b>unmöglich</b>, hier einen Parkplatz zu finden.", exKo: "여기서 주차할 곳을 찾기는 거의 불가능해요.",
+        vs: "사람에게 쓰면 ‘말도 안 되게 군다’는 뜻이에요. ‘Du bist unmöglich!’" }
     ],
     qs: [
       { type: "pick", sit: "약속이 많아서 쉴 틈이 없었어요.",
@@ -139,7 +145,11 @@ window.NU_SETS.push({
         fixed: "Sie hat für die Prüfung sehr <b>hart</b> gearbeitet.",
         exp: "‘고되게, 열심히 일하다’는 ‘hart arbeiten’이에요.",
         why: { 1: "stressig는 arbeiten을 꾸미는 말로 쓰지 않아요.", 2: "komplex는 arbeiten을 꾸미는 말로 쓰지 않아요." },
-        ko: "그녀는 시험을 위해 아주 열심히 공부했어요." }
+        ko: "그녀는 시험을 위해 아주 열심히 공부했어요." },
+      { type: "pair", ask: "‘힘이 든다’를 넘어 ‘할 수 없다’는 뜻의 문장을 고르세요.",
+        opts: ["Das ist <b>mühsam</b>.", "Das ist <b>unmöglich</b>."], ans: 1, tag: "degree",
+        exp: "mühsam은 힘이 많이 들지만 할 수는 있다는 말이고, unmöglich는 아무리 해도 할 수 없다는 말이에요.",
+        ko: "그건 힘겨워요 / 불가능해요." }
     ],
     rws: [
       { base: "Die letzte Woche im Büro war <u>schwierig</u>: zu viele Termine, zu wenig Zeit.", cond: "시간에 쫓기고 신경 쓸 일이 많았다는 뜻으로, 입말로 말해요.",
@@ -175,7 +185,13 @@ window.NU_SETS.push({
         nu: "어렵지는 않지만 번거롭고 성가시다는 말이에요.",
         frame: ["eine lästige Pflicht", "lästige Fragen", "jdm. lästig sein / werden"],
         ex: "Das ständige Ändern der Passwörter ist wirklich <b>lästig</b>.", exKo: "비밀번호를 자꾸 바꾸는 일은 정말 귀찮아요.",
-        vs: "힘든 것이 아니라 하기 싫은 것이에요." }
+        vs: "힘든 것이 아니라 하기 싫은 것이에요." },
+      { w: "knifflig", neu: true, tags: ["manner", "register"], ko: "(풀기) 까다롭다",
+        plus: "머리를 써야 풀리게",
+        nu: "퀴즈, 과제, 작은 문제가 머리를 꽤 써야 풀리도록 꼬여 있다는 입말이에요.",
+        frame: ["eine knifflige Aufgabe", "eine knifflige Frage", "Das ist ganz schön knifflig."],
+        ex: "Die letzte Aufgabe im Test war ziemlich <b>knifflig</b>.", exKo: "시험의 마지막 문제는 꽤 까다로웠어요.",
+        vs: "힘들다는 것보다 풀기에 재미있게 꼬였다는 느낌이에요." }
     ],
     qs: [
       { type: "pair", ask: "‘수준이 높아서 해 볼 만하다’는 긍정적인 문장을 고르세요.",
@@ -207,7 +223,12 @@ window.NU_SETS.push({
         fixed: "Viele halten die Idee <b>für</b> problematisch.",
         exp: "‘~을 …하다고 여기다’는 ‘etw. für + 형용사 halten’이에요.",
         why: { 1: "wie는 halten과 쓰지 않아요.", 2: "zu는 halten과 쓰지 않아요." },
-        ko: "많은 사람이 그 생각에 문제가 있다고 봐요." }
+        ko: "많은 사람이 그 생각에 문제가 있다고 봐요." },
+      { type: "pick", sit: "퀴즈 이야기를 해요.",
+        de: "Für das Rätsel habe ich eine Stunde gebraucht. Es war wirklich ___, aber es hat Spaß gemacht.", opts: ["knifflig", "lästig", "problematisch"], ans: 0, tag: "manner",
+        exp: "머리를 써야 풀리도록 꼬여 있다는 말은 knifflig예요.",
+        why: { 1: "lästig는 성가시고 귀찮다는 말이에요. 재미있었다는 말과 맞지 않아요.", 2: "problematisch는 문제가 있어 걱정스럽다는 말이에요." },
+        ko: "그 수수께끼를 푸는 데 한 시간이 걸렸어요. 정말 까다로웠지만 재미있었어요." }
     ],
     rws: [
       { base: "Die Stelle ist <u>schwierig</u>, aber genau das suche ich.", cond: "높은 능력을 요구해서 해 볼 만하다는 뜻으로 말해요.",
@@ -243,7 +264,13 @@ window.NU_SETS.push({
         nu: "알려지거나 다뤄지면 큰 논란을 부를 수 있다는 말이에요. 정치·사회 주제, 문서, 정보에 써요.",
         frame: ["ein brisantes Thema", "brisante Informationen / Dokumente", "politisch brisant"],
         ex: "Die Zeitung veröffentlichte <b>brisante</b> Dokumente aus dem Ministerium.", exKo: "그 신문은 부처에서 나온 민감한 문서를 공개했어요.",
-        vsT: "heikel과 비교", vs: "heikel은 다루기 조심스럽다는 것이고, brisant는 터지면 큰 논란이 된다는 것이에요." }
+        vsT: "heikel과 비교", vs: "heikel은 다루기 조심스럽다는 것이고, brisant는 터지면 큰 논란이 된다는 것이에요." },
+      { w: "tückisch", neu: true, tags: ["stance"], ko: "(겉보기와 달리) 함정이 있는, 방심할 수 없는",
+        plus: "겉으로는 괜찮아 보여서 더",
+        nu: "겉으로는 대수롭지 않아 보이지만 뜻밖의 위험이나 어려움이 숨어 있다는 말이에요.",
+        frame: ["eine tückische Krankheit", "tückische Kurven", "Das Tückische daran ist, dass …"],
+        ex: "Die Krankheit ist <b>tückisch</b>, weil man sie lange nicht bemerkt.", exKo: "그 병은 오랫동안 알아차리지 못해서 방심할 수 없습니다.",
+        vs: "Tücke(숨은 함정)에서 온 말이에요. 병, 길, 날씨, 문제에 써요." }
     ],
     qs: [
       { type: "pick", sit: "꺼내기 조심스러운 이야깃거리예요.",
@@ -275,7 +302,12 @@ window.NU_SETS.push({
         fixed: "Das ist eine <b>heikle</b> Frage.",
         exp: "heikel은 어미가 붙으면 e가 빠져요: heikle, heikles, heikler.",
         why: { 1: "명사 앞에서는 어미가 있어야 해요.", 2: "heikels라는 꼴은 없어요." },
-        ko: "그것은 민감한 질문이에요." }
+        ko: "그것은 민감한 질문이에요." },
+      { type: "pick", sit: "산악 안내서예요.",
+        de: "Der Weg sieht harmlos aus, ist aber ___: Nach Regen werden die Steine extrem glatt.", opts: ["tückisch", "umständlich", "brisant"], ans: 0, tag: "stance",
+        exp: "겉으로는 괜찮아 보이지만 위험이 숨어 있다는 말은 tückisch예요.",
+        why: { 1: "umständlich는 번거롭고 돌아가야 한다는 말이에요.", 2: "brisant는 터지면 논란이 될 만큼 민감하다는 말이에요." },
+        ko: "그 길은 대수롭지 않아 보이지만 방심할 수 없습니다. 비가 온 뒤에는 돌이 몹시 미끄러워집니다." }
     ],
     rws: [
       { base: "Die Frage nach dem Alter ist im Bewerbungsgespräch <u>schwierig</u>.", cond: "잘못 건드리면 탈이 날 수 있어서 조심스럽다는 뜻으로 써요.",

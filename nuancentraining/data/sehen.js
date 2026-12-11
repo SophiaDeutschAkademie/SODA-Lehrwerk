@@ -37,7 +37,13 @@ window.NU_SETS.push({
         nu: "관광지, 건물, 집을 직접 가서 둘러봐요.",
         frame: ["etw. besichtigen"],
         ex: "Morgen <b>besichtigen</b> wir das Schloss.", exKo: "내일 우리는 그 성을 구경해요.",
-        vs: "장소와 건물에만 써요. 사람이나 영화에는 쓰지 않아요." }
+        vs: "장소와 건물에만 써요. 사람이나 영화에는 쓰지 않아요." },
+      { w: "entdecken", forms: "entdeckt · entdeckte · hat entdeckt", tags: ["manner"], ko: "발견하다",
+        plus: "몰랐던 것을 처음 찾아내어",
+        nu: "거기 있는 줄 몰랐던 것을 처음으로 찾아낸다는 말이에요.",
+        frame: ["etw. Neues entdecken", "einen Fehler entdecken", "ein Land entdecken"],
+        ex: "Im Keller habe ich alte Fotos <b>entdeckt</b>.", exKo: "지하실에서 오래된 사진을 발견했어요.",
+        vs: "bemerken은 눈에 들어와 알아차리는 것이고, entdecken은 몰랐던 것을 찾아내는 것이에요." }
     ],
     qs: [
       { type: "pick", sit: "여행 중이에요. 유명한 건물을 둘러봐요.",
@@ -71,7 +77,12 @@ window.NU_SETS.push({
         fixed: "Am Abend <b>lese</b> ich gern ein Buch.",
         exp: "한국어로는 ‘책을 보다’라고 하지만 독일어에서는 lesen을 써요.",
         why: { 1: "gucken도 책에는 쓰지 않아요.", 2: "besichtigen은 장소를 둘러볼 때 써요." },
-        ko: "저녁에 저는 책을 즐겨 읽어요." }
+        ko: "저녁에 저는 책을 즐겨 읽어요." },
+      { type: "pick", sit: "여행 이야기를 해요.",
+        de: "In der Altstadt haben wir ein kleines Café ___, das in keinem Reiseführer steht.", opts: ["entdeckt", "besichtigt", "geguckt"], ans: 0, tag: "manner",
+        exp: "몰랐던 것을 처음 찾아낸다는 말은 entdecken이에요.",
+        why: { 1: "besichtigen은 볼거리를 찾아가 둘러본다는 말이에요.", 2: "gucken은 일부러 쳐다보는 것이에요. ‘찾아내다’의 뜻이 없어요." },
+        ko: "구시가지에서 우리는 어느 여행 안내서에도 없는 작은 카페를 발견했어요." }
     ],
     rws: [
       { base: "Im Urlaub <u>sehen</u> wir viele alte Kirchen.", cond: "관광지를 직접 가서 둘러봐요.",
@@ -107,7 +118,13 @@ window.NU_SETS.push({
         nu: "남이 하는 일을 끼어들지 않고 옆에서 봐요. 3격과 써요.",
         frame: ["jdm. (bei etw.) zuschauen"],
         ex: "Ich <b>schaue</b> meiner Mutter gern beim Kochen <b>zu</b>.", exKo: "저는 어머니가 요리하시는 것을 즐겨 구경해요.",
-        vsT: "beobachten과 비교", vs: "beobachten은 4격, zuschauen은 3격이에요. zuschauen에는 ‘나는 하지 않고 본다’는 뜻이 있어요." }
+        vsT: "beobachten과 비교", vs: "beobachten은 4격, zuschauen은 3격이에요. zuschauen에는 ‘나는 하지 않고 본다’는 뜻이 있어요." },
+      { w: "übersehen", forms: "übersieht · übersah · hat übersehen", tags: ["manner"], ko: "못 보고 지나치다",
+        plus: "있는데도 보지 못하고",
+        nu: "거기 있는데도 주의하지 않아 보지 못하고 지나친다는 말이에요.",
+        frame: ["einen Fehler übersehen", "ein Schild übersehen", "Das habe ich übersehen."],
+        ex: "Entschuldigung, ich habe das Stoppschild <b>übersehen</b>.", exKo: "죄송해요, 정지 표지판을 못 봤어요.",
+        vs: "erkennen, bemerken과 반대예요. 분리되지 않아요." }
     ],
     qs: [
       { type: "pick", sit: "오랜만에 만난 친구가 많이 달라졌어요.",
@@ -139,7 +156,12 @@ window.NU_SETS.push({
         de: "Gestern habe ich meine Lehrerin zufällig in der Stadt ___.", opts: ["gesehen", "beobachtet", "zugeschaut"], ans: 0, tag: "scope",
         exp: "우연히 눈에 들어온 것이므로 sehen이에요.",
         why: { 1: "beobachten은 일부러 오래 지켜보는 것이라 zufällig와 맞지 않아요.", 2: "zuschauen은 3격과 쓰고, 남이 하는 일을 구경할 때 써요." },
-        ko: "어제 시내에서 우연히 선생님을 봤어요." }
+        ko: "어제 시내에서 우연히 선생님을 봤어요." },
+      { type: "pick", sit: "교정을 본 뒤에 말해요.",
+        de: "Ich habe den Text dreimal gelesen und den Fehler trotzdem ___.", opts: ["übersehen", "beobachtet", "zugeschaut"], ans: 0, tag: "manner",
+        exp: "있는데도 보지 못하고 지나친다는 말은 übersehen이에요.",
+        why: { 1: "beobachten은 오래 주의 깊게 지켜본다는 말이에요.", 2: "zuschauen은 남이 하는 것을 구경한다는 말이에요." },
+        ko: "그 글을 세 번이나 읽었는데도 틀린 곳을 못 보고 지나쳤어요." }
     ],
     rws: [
       { base: "Die Kinder <u>sehen</u> im Zoo die Affen.", cond: "원숭이들이 무엇을 하는지 오랫동안 주의 깊게 지켜봐요.",
@@ -169,7 +191,13 @@ window.NU_SETS.push({
         nu: "어느 쪽으로 눈길을 보내요. 4격 목적어 없이 방향과 함께 쓰고, 글에서 많이 써요.",
         frame: ["auf/in etw. (Akk.) blicken", "aus dem Fenster blicken", "in die Zukunft blicken"],
         ex: "Er <b>blickte</b> kurz auf die Uhr.", exKo: "그는 시계를 잠깐 쳐다봤어요.",
-        vsT: "gucken과 비교", vs: "A2의 gucken과 뜻이 같고 격식이 높아요. 입말은 gucken, 글말은 blicken이에요." }
+        vsT: "gucken과 비교", vs: "A2의 gucken과 뜻이 같고 격식이 높아요. 입말은 gucken, 글말은 blicken이에요." },
+      { w: "überblicken", forms: "überblickt · überblickte · hat überblickt", neu: true, tags: ["scope"], ko: "한눈에 내려다보다; 전체를 파악하다",
+        plus: "전체를 한눈에",
+        nu: "높은 곳에서 넓은 곳을 한눈에 본다는 말이에요. 일의 전체를 파악한다는 뜻으로도 써요.",
+        frame: ["die ganze Stadt überblicken", "die Lage überblicken", "etw. nicht mehr überblicken"],
+        ex: "Vom Turm aus kann man die ganze Stadt <b>überblicken</b>.", exKo: "탑에서는 도시 전체를 한눈에 볼 수 있어요.",
+        vs: "‘Ich überblicke das nicht mehr.’는 ‘전체가 어떻게 돌아가는지 모르겠어요’라는 뜻이에요." }
     ],
     qs: [
       { type: "order", ask: "가볍게 보는 것부터 강하게 보는 것까지 차례로 누르세요.", lo: "가볍게", hi: "강하게",
@@ -199,7 +227,12 @@ window.NU_SETS.push({
         de: "Viele Experten ___ die Reform als gescheitert.", opts: ["betrachten", "starren", "blicken"], ans: 0, tag: "frame",
         exp: "‘etw. als … betrachten’은 ‘~로 여기다’라는 뜻이에요.",
         why: { 1: "starren은 als와 쓰지 않아요.", 2: "blicken은 als와 쓰지 않아요." },
-        ko: "많은 전문가가 그 개혁을 실패한 것으로 봐요." }
+        ko: "많은 전문가가 그 개혁을 실패한 것으로 봐요." },
+      { type: "pick", sit: "회사 이야기를 해요.",
+        de: "Es gibt so viele neue Regeln, dass niemand mehr die Lage ___ kann.", opts: ["überblicken", "starren", "blicken"], ans: 0, tag: "scope",
+        exp: "일의 전체를 파악한다는 말은 überblicken이에요. ‘die Lage überblicken’",
+        why: { 1: "starren은 한곳을 뚫어지게 본다는 말이에요.", 2: "blicken은 어느 쪽으로 눈길을 준다는 말이에요. 목적어를 바로 쓰지 않아요." },
+        ko: "새 규칙이 너무 많아서 이제 아무도 상황 전체를 파악할 수 없어요." }
     ],
     rws: [
       { base: "Sie <u>sah sich</u> lange das alte Foto ihrer Großeltern <u>an</u>.", cond: "소설이에요. 말없이 찬찬히 바라봐요.",
@@ -235,7 +268,13 @@ window.NU_SETS.push({
         nu: "사람이나 물건을 평가하듯 위아래로 훑어봐요.",
         frame: ["jdn./etw. mustern", "jdn. von oben bis unten mustern"],
         ex: "Der Chef <b>musterte</b> den Bewerber von Kopf bis Fuß.", exKo: "사장은 지원자를 머리부터 발끝까지 훑어봤어요.",
-        vsT: "betrachten과 비교", vs: "betrachten은 차분히 바라보는 것이고, mustern에는 ‘평가한다’는 태도가 들어 있어요." }
+        vsT: "betrachten과 비교", vs: "betrachten은 차분히 바라보는 것이고, mustern에는 ‘평가한다’는 태도가 들어 있어요." },
+      { w: "durchschauen", forms: "durchschaut · durchschaute · hat durchschaut", tags: ["stance"], ko: "꿰뚫어 보다, 속셈을 알아차리다",
+        plus: "겉에 속지 않고 속을",
+        nu: "겉으로 보이는 것에 속지 않고 감춰진 속셈이나 참모습을 알아차린다는 말이에요.",
+        frame: ["jdn. durchschauen", "einen Trick durchschauen", "jds. Absichten durchschauen"],
+        ex: "Sie hat seinen Plan sofort <b>durchschaut</b>.", exKo: "그녀는 그의 계획을 곧바로 꿰뚫어 보았습니다.",
+        vs: "눈으로 보는 것이 아니라 머리로 알아차리는 것이에요. 분리되지 않아요." }
     ],
     qs: [
       { type: "pick", sit: "연구 보고서예요. 소리를 느끼는 것을 말해요.",
@@ -267,7 +306,12 @@ window.NU_SETS.push({
         fixed: "Er hat sofort <b>wahrgenommen</b>, dass die Stimmung schlecht war.",
         exp: "wahrnehmen은 분리동사예요. 과거분사는 wahr-ge-nommen이에요.",
         why: { 1: "nehmen의 과거분사는 genommen이에요.", 2: "hat과 함께 쓰려면 과거분사가 필요해요." },
-        ko: "그는 분위기가 좋지 않다는 것을 바로 알아챘어요." }
+        ko: "그는 분위기가 좋지 않다는 것을 바로 알아챘어요." },
+      { type: "pick", sit: "사기 사건 기사예요.",
+        de: "Die Betrüger arbeiteten geschickt, doch eine Bankangestellte hat den Trick ___ und die Polizei gerufen.", opts: ["durchschaut", "gemustert", "erblickt"], ans: 0, tag: "stance",
+        exp: "감춰진 속셈을 알아차린다는 말은 durchschauen이에요.",
+        why: { 1: "mustern은 위아래로 훑어본다는 말이에요.", 2: "erblicken은 문득 눈에 들어온다는 글말이에요." },
+        ko: "사기꾼들은 솜씨 좋게 움직였지만 한 은행 직원이 그 수법을 꿰뚫어 보고 경찰을 불렀습니다." }
     ],
     rws: [
       { base: "Viele Patienten <u>spüren</u> ihre Schmerzen nachts stärker.", cond: "의학 기사예요. 감각으로 인지한다는 뜻의 글말로 써요.",

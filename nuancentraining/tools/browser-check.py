@@ -9,6 +9,7 @@
 - 저장소를 http://127.0.0.1:<포트>/SODA-Lehrwerk/ 로 열어 GitHub Pages 와 같은 경로에서 봅니다.
 - 바깥으로 가는 요청은 모두 막습니다. 접속 집계와 제출 주소에는 가짜 응답을 주므로,
   이 점검을 돌려도 접속자 수가 늘지 않고 선생님께 메일이 가지 않습니다.
+- 세트 선택 화면: 세트가 목록으로 나오는지, 「단어 펼치기」로 세트마다 단어가 단계별로 펼쳐지는지, 새로 고쳐도 펼친 채인지 봅니다.
 - 첫 세트는 눌러 가며 끝까지 봅니다: 오답, 다시 풀기, 세트 복습, 기록 저장, 학습 포탈 로그인에 따른 제출 단추,
   제출 창과 보내는 내용, 다크 모드, 목차의 칸, 뒤로 가기, 풀던 단계 이어 풀기(새로 고침·뒤로 갔다 오기).
 - 나머지 세트는 모든 단계를 정답으로 끝까지 풉니다(quick 을 주면 건너뜀).
@@ -252,7 +253,8 @@ def submit_from_result(page, st, name):
     page.wait_for_selector("#xp")
     overflow(page, name + " 제출 창")
     assert page.locator("#xp .nu-sum li b").nth(0).inner_text() == "1", "창: 단계 수"
-    assert page.locator("#xp .nu-sum li b").nth(1).inner_text() == "6 / 6", "창: 문제"
+    nq = len(lv["qs"])
+    assert page.locator("#xp .nu-sum li b").nth(1).inner_text() == "%d / %d" % (nq, nq), "창: 문제"
     snap(page, name + "-submit-modal", full=False)
     n0 = len(sent)
     page.locator('#xp [data-act="send"]').click()
@@ -264,7 +266,7 @@ def submit_from_result(page, st, name):
     assert pl["name"] == "점검 학생" and pl["count"] == 1 and pl["module"] == "학습 기록" and pl["speaking"] is None, "제출 이름·개수"
     assert pl["page"].endswith("/SODA-Lehrwerk/nuancentraining/"), "제출 주소 칸: " + pl["page"]
     body = pl["body"]
-    for need_s in ("학생: 점검 학생", "앱: SODA-Lehrwerk Nuancentraining", "세트: %s (%s)" % (st["word"], st["ko"]), "==== " + lv["code"], "문제: 6 / 6", "바꿔 쓰기: 2문장 가운데 2문장에 목표 단어"):
+    for need_s in ("학생: 점검 학생", "앱: SODA-Lehrwerk Nuancentraining", "세트: %s (%s)" % (st["word"], st["ko"]), "==== " + lv["code"], "문제: %d / %d" % (nq, nq), "바꿔 쓰기: 2문장 가운데 2문장에 목표 단어"):
         assert need_s in body, "본문에 없음: " + need_s
     for w in lv["rws"]:
         assert "학생: " + plain(w["model"]) in body and "조건: " + w["cond"] in body, "본문에 바꿔 쓴 문장"
@@ -309,11 +311,72 @@ def submit_from_set(page, st, name):
     page.locator('#xp [data-act="send"]').click()
     page.wait_for_selector("#xp .xp-msg.ok")
     assert "그 뒤에 문제가 바뀌어 내용은 적지 않음" in sent[-1]["body"], "옛 기록 표시"
+    page.locator('#xp [data-act="xpclose"]').click()
+    # 문제를 맨 뒤에 덧붙이기만 한 뒤의 옛 기록(그때의 문제 수 t 가 지금보다 적음): 문제 번호가 그대로 맞으므로 틀린 문제를 그대로 적는다
+    n_old = page.evaluate("""id => { const set = window.NU_SETS.find(x => x.id === id), l = set.levels[1], n = l.qs.length - 1;
+        const t = JSON.stringify([l.qs.slice(0, n), l.rws]); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0;
+        const k = 'soda-nuance:' + id, o = JSON.parse(localStorage.getItem(k));
+        o.b1.g = (h >>> 0).toString(36); o.b1.t = n; o.b1.s = n - o.b1.w.length; localStorage.setItem(k, JSON.stringify(o)); return n; }""", st["id"])
+    sub.locator('[data-act="submit"]').click()
+    page.wait_for_selector("#xp")
+    page.locator('#xp [data-act="send"]').click()
+    page.wait_for_selector("#xp .xp-msg.ok")
+    body = sent[-1]["body"]
+    assert "그 뒤에 문제가 바뀌어" not in body and "문제: %d / %d" % (n_old - 2, n_old) in body, "문제를 덧붙이기 전의 기록은 그대로 읽어야 함"
+    for i in (3, 4):
+        q = b1["qs"][i]
+        wrong = " → ".join(reversed(q["order"])) if q["type"] == "order" else plain(q["opts"][(q["ans"] + 1) % len(q["opts"])])
+        assert "%d번 " % (i + 1) in body and "고른 답: " + wrong in body, "문제를 덧붙이기 전의 기록: 틀린 문제"
     page.locator("#xp").click(position={"x": 4, "y": 4})
     assert page.locator("#xp").count() == 0, "바깥을 눌러 창 닫기"
     portal(page, None)
     assert sub.locator('[data-act="submit"]').is_disabled() and sub.locator(".pl-need").count() == 1, "로그아웃하면 다시 꺼져야 함"
     portal(page, "점검 학생")
+
+
+def set_list(page, name, sets):
+    """세트 선택: 세트가 목록으로 나오고(한 줄에 한 세트), 「단어 펼치기」를 누르면 세트마다 단어가 단계별로 펼쳐진다."""
+    read = """() => [...document.querySelectorAll('.sitem')].map(li => ({ go: li.querySelector('.srow').getAttribute('data-go'),
+        head: li.querySelector('.srow').innerText, lv: [...li.querySelectorAll('.swords li')].map(x => x.innerText),
+        shown: !!li.querySelector('.swords').offsetParent }))"""
+    btn = page.locator("#nu-words-btn")
+    assert btn.get_attribute("aria-expanded") == "false" and page.locator(".slist.open").count() == 0, "처음에는 단어가 접혀 있어야 함"
+    for opened in (False, True):
+        if opened:
+            btn.click()
+            assert btn.get_attribute("aria-expanded") == "true" and btn.inner_text().strip() == "단어 접기", "펼친 뒤의 단추"
+        for ti, ps in enumerate(["verb", "noun", "adj"]):
+            page.locator(".tab").nth(ti).click()
+            mine = [s for s in sets if s["pos"] == ps]
+            got = page.evaluate(read)
+            assert [g["go"] for g in got] == ["set:" + s["id"] for s in mine], "세트 목록의 줄 " + ps
+            nw = sum(len(l["cards"]) for s in mine for l in s["levels"])
+            assert page.locator(".sl-n").inner_text().strip() == "세트 %d개 · 단어 %d개" % (len(mine), nw), "세트 수와 단어 수 " + ps
+            assert page.locator("#nu-words-btn").get_attribute("aria-expanded") == ("true" if opened else "false"), "탭을 바꿔도 펼침 여부는 그대로"
+            for s, g in zip(mine, got):
+                n = sum(len(l["cards"]) for l in s["levels"])
+                assert s["word"] in g["head"] and s["ko"] in g["head"] and "단어 %d개" % n in g["head"], "줄 내용 " + s["id"]
+                assert not s.get("art") or s["art"] + " " in g["head"], "명사 세트는 관사와 함께 " + s["id"]
+                assert g["shown"] == opened, "단어 펼침 " + s["id"]
+                assert len(g["lv"]) == len(s["levels"]), "단계 줄 수 " + s["id"]
+                for l, t in zip(s["levels"], g["lv"]):
+                    assert t.startswith(l["code"]) and all(c["w"] in t for c in l["cards"]), "단계의 단어 %s %s" % (s["id"], l["code"])
+            overflow(page, "%s 세트 목록%s 탭 %d" % (name, "(단어 펼침)" if opened else "", ti)); fixed_overlap(page, "%s 세트 목록" % name)
+            snap(page, "%s-02-sets-%d%s" % (name, ti, "-open" if opened else ""))
+    # 펼친 채로 새로 고쳐도 그대로(그 탭에서만 기억). localStorage 에는 쓰지 않는다 — 학습 포탈이 학습 기록처럼 서버로 보내기 때문
+    page.reload(); page.wait_for_selector(".slist.open")
+    assert page.evaluate("Object.keys(localStorage).filter(k => k.indexOf('words') >= 0).length") == 0, "펼침 여부를 localStorage 에 두면 안 됨"
+    # 줄의 어디를 눌러도(단어가 있는 자리도) 그 세트로 간다
+    last = [s for s in sets if s["pos"] == "adj"][0]
+    box = page.locator(".sitem").first.locator(".swords").bounding_box()
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.wait_for_selector(".nu-lvs")
+    assert page.evaluate("location.hash") == "#/" + last["id"], "단어 자리를 눌러 세트로"
+    page.go_back(); page.wait_for_selector(".slist.open")
+    btn.click()
+    assert btn.get_attribute("aria-expanded") == "false" and btn.inner_text().strip() == "단어 펼치기", "접은 뒤의 단추"
+    assert page.locator(".slist.open").count() == 0 and page.evaluate("sessionStorage.getItem('soda-nuance-words')") is None, "접으면 표시도 지움"
+    page.locator(".tab").nth(0).click()
 
 
 def back_button(page, st):
@@ -330,7 +393,9 @@ def back_button(page, st):
     assert page.locator(".nu-lvs").count() == 1 and page.locator(".score").count() == 0, "앞으로: 세트 화면 그대로"
     hop(page.go_back, ".tablist", "세트 화면에서 한 번에 세트 목록으로")
     assert page.evaluate("location.hash").startswith("#/sets/"), "세트 목록 주소"
-    page.locator(".card").first.click()
+    row = page.locator('.srow[data-go="set:%s"]' % st["id"])
+    assert row.locator(".steps i.on").count() >= 1 and "완료 " in row.inner_text(), "세트 목록에 끝낸 단계 표시"
+    row.click()
     page.wait_for_selector(".nu-lvs")
     page.locator(".nu-lv").nth(0).click()                            # 단계에 들어갔다가 뒤로 → 세트 화면
     page.wait_for_selector(".nu-card")
@@ -448,12 +513,8 @@ def main():
             snap(page, name + "-01-cover", full=False)
             page.locator(".cta").click()
             page.wait_for_selector(".tablist")
-            for ti in range(3):
-                page.locator(".tab").nth(ti).click()
-                overflow(page, "%s 세트 목록 탭 %d" % (name, ti)); fixed_overlap(page, "%s 세트 목록" % name)
-                snap(page, "%s-02-sets-%d" % (name, ti))
-            page.locator(".tab").nth(0).click()
-            page.locator(".card").first.click()
+            set_list(page, name, sets)
+            page.locator(".srow").first.click()
             page.wait_for_selector(".nu-lvs")
             assert page.locator(".nu-lv.rev").is_disabled(), "끝낸 단계가 없으면 복습은 닫혀 있어야 함"
             assert page.locator(".nu-sub").count() == 0, "끝낸 단계가 없으면 기록 보내기 칸이 없음"

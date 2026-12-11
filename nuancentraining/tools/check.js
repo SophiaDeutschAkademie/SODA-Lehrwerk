@@ -8,7 +8,7 @@
                                                   단어마다 Vokalab 레벨을 찍습니다(없으면 '-'). 새 세트의 단어를 단계에 나눌 때 씁니다.
 
    보는 것
-   - 세트 구조: 단계 a·b1·b2·c1, 단계마다 카드 3~5개 · 문제 6개 · 바꿔 쓰기 2개, 기본 단어는 첫 단계 첫 카드 하나
+   - 세트 구조: 단계 a·b1·b2·c1, 단계마다 카드 3~5개 · 문제 6~7개(단어를 더할 때는 문제를 맨 뒤에 덧붙임 — 그래야 옛 기록의 문제 번호가 그대로 맞음) · 바꿔 쓰기 2개, 기본 단어는 첫 단계 첫 카드 하나
    - 카드: 동사는 변화(forms), 명사는 관사(art)와 복수(pl), 기본 단어가 아니면 더해진 뜻(plus), 예문 강조(<b>)
    - 단어 레벨: ../vokalab/data/words.js 의 레벨보다 앞 단계에 나오면 오류. Vokalab에 없는 단어는 neu: true 가 있어야 함
    - 문제: 유형마다 필요한 칸, 오답마다 풀이(why), 정답 선지가 혼자 눈에 띄게 길지 않은지
@@ -195,7 +195,7 @@ for (const st of NU_SETS) {
     const L = at + ' ' + lv.code;
     if (!lv.add) E(L, 'add 없음');
     if (lv.cards.length < 3 || lv.cards.length > 5) E(L, '카드 수 ' + lv.cards.length);
-    if (lv.qs.length !== 6) E(L, '문제 수 ' + lv.qs.length);
+    if (lv.qs.length < 6 || lv.qs.length > 7) E(L, '문제 수 ' + lv.qs.length);
     if (lv.rws.length !== 2) E(L, '바꿔 쓰기 수 ' + lv.rws.length);
     allQs += lv.qs.length; allRws += lv.rws.length;
     lv.cards.forEach((c, ci) => {

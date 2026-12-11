@@ -38,7 +38,13 @@ window.NU_SETS.push({
         nu: "보기에 좋거나, 겪어서 즐거웠다는 말이에요.",
         frame: ["schön sein / aussehen", "schönes Wetter", "Schönes Wochenende!"],
         ex: "Wir hatten einen <b>schönen</b> Urlaub in Italien.", exKo: "우리는 이탈리아에서 좋은 휴가를 보냈어요.",
-        vs: "날씨, 풍경, 보낸 시간이 좋다고 할 때는 schön을 많이 써요." }
+        vs: "날씨, 풍경, 보낸 시간이 좋다고 할 때는 schön을 많이 써요." },
+      { w: "toll", tags: ["degree", "register"], ko: "멋지다, 대단하다",
+        plus: "입말에서, 기뻐하며 아주",
+        nu: "아주 좋아서 기쁘다는 것을 입말로 힘주어 말해요.",
+        frame: ["Das ist ja toll!", "eine tolle Idee", "Toll gemacht!"],
+        ex: "Du hast die Prüfung bestanden? Das ist ja <b>toll</b>!", exKo: "시험에 붙었어요? 정말 대단해요!",
+        vs: "gut보다 세고 감정이 실려 있어요. 격식 있는 글에는 쓰지 않아요." }
     ],
     qs: [
       { type: "pick", sit: "케이크 맛을 말해요.",
@@ -70,7 +76,11 @@ window.NU_SETS.push({
         fixed: "Danke für die Blumen! Das ist sehr nett <b>von dir</b>.",
         exp: "‘그렇게 해 줘서 고맙다’는 ‘Das ist nett von dir.’예요.",
         why: { 1: "‘nett zu jdm. sein’은 누구에게 상냥하게 대한다는 뜻이에요.", 2: "mit은 쓰지 않아요." },
-        ko: "꽃 고마워요! 정말 친절하네요." }
+        ko: "꽃 고마워요! 정말 친절하네요." },
+      { type: "pair", ask: "같은 일을 두고 한 말이에요. 기뻐하는 마음이 더 세게 실린 문장을 고르세요.",
+        opts: ["Du kommst mit? Das ist <b>gut</b>.", "Du kommst mit? Das ist <b>toll</b>!"], ans: 1, tag: "degree",
+        exp: "gut은 좋다는 평가예요. toll은 아주 좋아서 기쁘다는 것을 힘주어 말하는 입말이에요.",
+        ko: "같이 가요? 좋아요 / 정말 잘됐어요!" }
     ],
     rws: [
       { base: "Die Suppe ist sehr <u>gut</u>.", cond: "맛이 좋다는 것을 분명하게 말해요.",
@@ -106,7 +116,13 @@ window.NU_SETS.push({
         nu: "어떤 목적이나 사람에게 알맞다는 말이에요.",
         frame: ["für etw. / jdn. geeignet sein", "für Kinder geeignet", "ein geeigneter Ort"],
         ex: "Der Film ist für Kinder nicht <b>geeignet</b>.", exKo: "그 영화는 아이들에게 알맞지 않아요.",
-        vs: "그냥 좋은 것이 아니라 ‘무엇에’ 좋은지를 말해요. für와 써요." }
+        vs: "그냥 좋은 것이 아니라 ‘무엇에’ 좋은지를 말해요. für와 써요." },
+      { w: "ideal", tags: ["degree"], ko: "이상적이다, 딱 알맞다",
+        plus: "더 바랄 것 없이 꼭 맞아서",
+        nu: "어떤 목적이나 사람에게 더 바랄 것 없이 꼭 맞는다는 말이에요.",
+        frame: ["ideal für Familien", "der ideale Ort", "ideale Bedingungen"],
+        ex: "Die Wohnung ist <b>ideal</b> für Studenten.", exKo: "그 집은 대학생에게 딱 알맞아요.",
+        vsT: "geeignet와 비교", vs: "geeignet는 쓸 만하다는 말이에요. ideal은 그보다 훨씬 세서, 더 좋을 수 없다는 말이에요." }
     ],
     qs: [
       { type: "pick", sit: "장난감 포장에 적힌 안내예요.",
@@ -137,7 +153,11 @@ window.NU_SETS.push({
         fixed: "Dieser Film ist <b>für</b> Kinder nicht geeignet.",
         exp: "누구에게 알맞은지는 ‘für + 4격’으로 말해요.",
         why: { 1: "mit은 geeignet와 쓰지 않아요.", 2: "bei는 geeignet와 쓰지 않아요." },
-        ko: "이 영화는 아이들에게 알맞지 않아요." }
+        ko: "이 영화는 아이들에게 알맞지 않아요." },
+      { type: "pair", ask: "‘쓸 만하다’보다 센, ‘더 좋을 수 없다’는 뜻의 문장을 고르세요.",
+        opts: ["Der Platz ist für ein Picknick <b>geeignet</b>.", "Der Platz ist für ein Picknick <b>ideal</b>."], ans: 1, tag: "degree",
+        exp: "geeignet는 쓸 만하다는 말이고, ideal은 더 바랄 것 없이 꼭 맞는다는 말이에요.",
+        ko: "그 자리는 소풍하기에 알맞아요 / 소풍에 딱 알맞아요." }
     ],
     rws: [
       { base: "Die Wohnung ist <u>gut</u> für eine Familie mit zwei Kindern.", cond: "‘이 목적에 알맞다’는 뜻으로 말해요.",
@@ -173,7 +193,13 @@ window.NU_SETS.push({
         nu: "근거나 솜씨가 좋아서 듣는 사람을 믿게 만든다는 말이에요.",
         frame: ["ein überzeugendes Argument", "überzeugend wirken / klingen", "eine überzeugende Leistung"],
         ex: "Sie hat <b>überzeugende</b> Argumente genannt.", exKo: "그녀는 설득력 있는 근거를 댔어요.",
-        vs: "주장, 근거, 발표, 연기에 써요." }
+        vs: "주장, 근거, 발표, 연기에 써요." },
+      { w: "empfehlenswert", tags: ["stance"], ko: "추천할 만하다",
+        plus: "남에게 권할 만큼",
+        nu: "직접 겪어 보니 다른 사람에게 권할 만큼 좋다는 말이에요.",
+        frame: ["ein empfehlenswertes Buch", "sehr empfehlenswert", "nicht empfehlenswert"],
+        ex: "Das Restaurant ist wirklich <b>empfehlenswert</b>.", exKo: "그 식당은 정말 추천할 만해요.",
+        vs: "empfehlen(추천하다)에서 온 말이에요. 후기와 안내서에 많이 나와요." }
     ],
     qs: [
       { type: "order", ask: "칭찬이 약한 것부터 강한 것까지 차례로 누르세요.", lo: "약하게", hi: "강하게",
@@ -203,7 +229,11 @@ window.NU_SETS.push({
         fixed: "Das Konzept <b>wirkt</b> überzeugend.",
         exp: "‘설득력 있어 보이다’는 ‘überzeugend wirken’이에요.",
         why: { 1: "sehen은 aus가 있어야 해요(sieht … aus).", 2: "geben과 쓰지 않아요." },
-        ko: "그 구상은 설득력 있어 보여요." }
+        ko: "그 구상은 설득력 있어 보여요." },
+      { type: "reg", ask: "같은 내용이에요. 여행 안내서에 맞는 문장을 고르세요.",
+        opts: ["Das Museum ist sehr <b>empfehlenswert</b>.", "Ins Museum <b>musst du unbedingt mal</b>."], ans: 0, tag: "register",
+        exp: "안내서에서는 empfehlenswert를 써요. ‘musst du unbedingt mal’은 친구에게 하는 입말이에요.",
+        ko: "그 박물관은 매우 추천할 만합니다." }
     ],
     rws: [
       { base: "Es ist <u>gut</u>, die Unterlagen vor dem Termin noch einmal zu prüfen.", cond: "그렇게 하는 것이 타당하다는 판단으로 말해요.",
@@ -239,7 +269,13 @@ window.NU_SETS.push({
         nu: "만들거나 해 본 결과가 잘 나왔다는 말이에요.",
         frame: ["ein gelungener Abend", "eine gelungene Überraschung", "Das ist dir gelungen."],
         ex: "Das war ein rundum <b>gelungenes</b> Fest.", exKo: "모든 면에서 성공적인 잔치였어요.",
-        vs: "행사, 작품, 시도처럼 결과물을 평가할 때 써요. 동사 gelingen의 과거분사예요." }
+        vs: "행사, 작품, 시도처럼 결과물을 평가할 때 써요. 동사 gelingen의 과거분사예요." },
+      { w: "ausgereift", tags: ["stance"], ko: "(충분히 다듬어져) 완성도가 높다",
+        plus: "오래 다듬어 더는 손볼 데 없이",
+        nu: "기술, 계획, 제품이 오래 다듬어져서 더는 손볼 데가 없다는 말이에요.",
+        frame: ["eine ausgereifte Technik", "ein ausgereiftes Konzept", "noch nicht ausgereift"],
+        ex: "Die Technik ist noch nicht <b>ausgereift</b>.", exKo: "그 기술은 아직 충분히 다듬어지지 않았습니다.",
+        vs: "reif(익은)에서 온 말이에요. ‘noch nicht ausgereift’로 많이 써요." }
     ],
     qs: [
       { type: "pick", sit: "수리 보고서예요.",
@@ -269,7 +305,12 @@ window.NU_SETS.push({
       { type: "reg", ask: "같은 내용이에요. 추천서에 맞는 문장을 고르세요.",
         opts: ["Sie hat wirklich immer <b>super</b> mit dem ganzen Team gearbeitet.", "Ihre Zusammenarbeit mit dem Team war stets <b>vorbildlich</b>."], ans: 1, tag: "register",
         exp: "super는 입말이에요. 추천서에서는 vorbildlich와 stets를 써요.",
-        ko: "그녀는 팀과 언제나 모범적으로 협력했습니다." }
+        ko: "그녀는 팀과 언제나 모범적으로 협력했습니다." },
+      { type: "pick", sit: "기술 기사예요.",
+        de: "Das Auto fährt zwar ohne Fahrer, doch die Technik ist noch nicht ___: Bei Regen macht sie Fehler.", opts: ["ausgereift", "fundiert", "vorbildlich"], ans: 0, tag: "stance",
+        exp: "오래 다듬어져 더는 손볼 데가 없다는 말은 ausgereift예요. ‘noch nicht ausgereift’",
+        why: { 1: "fundiert는 지식이나 주장의 근거가 탄탄하다는 말이에요.", 2: "vorbildlich는 남이 본받을 만하다는 말이에요." },
+        ko: "그 차는 운전자 없이 달리지만 기술은 아직 충분히 다듬어지지 않았습니다. 비가 오면 실수를 합니다." }
     ],
     rws: [
       { base: "Der Bericht enthält eine <u>gute</u> Analyse der Wirtschaftslage.", cond: "지식과 근거가 탄탄하다는 뜻으로 말해요.",

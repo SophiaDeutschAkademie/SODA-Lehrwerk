@@ -37,7 +37,13 @@ window.NU_SETS.push({
         nu: "자기 의견을 말해요. ‘무엇을 뜻하다, 가리키다’라는 뜻도 있어요.",
         frame: ["meinen, dass …", "Was meinst du (dazu)?", "jdn./etw. meinen"],
         ex: "Was <b>meinst</b> du, sollen wir ein Taxi nehmen?", exKo: "어떻게 생각해요, 택시를 탈까요?",
-        vs: "denken은 머릿속 생각이고, meinen은 입 밖으로 내는 의견이에요." }
+        vs: "denken은 머릿속 생각이고, meinen은 입 밖으로 내는 의견이에요." },
+      { w: "wissen", forms: "weiß · wusste · hat gewusst", tags: ["degree"], ko: "알다",
+        plus: "사실로 확실히",
+        nu: "그렇다고 생각하는 것이 아니라 사실로 확실히 안다는 말이에요.",
+        frame: ["Ich weiß es nicht.", "wissen, dass …", "Weißt du, wo …?"],
+        ex: "Ich <b>weiß</b>, dass er heute Geburtstag hat.", exKo: "오늘이 그의 생일이라는 것을 알아요.",
+        vs: "glauben은 그럴 것이라고 생각하는 것이고, wissen은 확실히 아는 것이에요." }
     ],
     qs: [
       { type: "pick", sit: "새 식당에서 먹어 본 음식을 평가해요.",
@@ -69,7 +75,11 @@ window.NU_SETS.push({
         fixed: "Ich <b>finde</b> den Film sehr spannend.",
         exp: "‘4격 + 형용사’로 평가하는 틀은 finden만 써요.",
         why: { 1: "glauben은 이 틀로 쓰지 않아요.", 2: "meinen은 이 틀로 쓰지 않아요." },
-        ko: "저는 그 영화가 아주 흥미진진하다고 생각해요." }
+        ko: "저는 그 영화가 아주 흥미진진하다고 생각해요." },
+      { type: "pair", ask: "‘그럴 것 같다’가 아니라 ‘확실히 안다’는 뜻의 문장을 고르세요.",
+        opts: ["Ich <b>glaube</b>, dass der Laden offen ist.", "Ich <b>weiß</b>, dass der Laden offen ist."], ans: 1, tag: "degree",
+        exp: "glauben은 그럴 것이라고 생각한다는 말이고, wissen은 사실로 확실히 안다는 말이에요.",
+        ko: "가게가 열려 있을 것 같아요 / 가게가 열려 있다는 걸 알아요." }
     ],
     rws: [
       { base: "Mein Bruder sagt, er hat keine Zeit. Ich <u>denke</u>, das stimmt nicht.", cond: "그의 말을 사실로 믿지 않아요.",
@@ -99,7 +109,13 @@ window.NU_SETS.push({
         nu: "확실한 근거 없이 그럴 것이라고 짐작해요.",
         frame: ["etw. vermuten", "vermuten, dass …"],
         ex: "Die Polizei <b>vermutet</b>, dass der Täter aus der Nähe kommt.", exKo: "경찰은 범인이 근처에 사는 사람이라고 추측해요.",
-        vsT: "glauben과 비교", vs: "A2의 glauben보다 객관적으로 들려요. 뉴스와 보고에서 써요." }
+        vsT: "glauben과 비교", vs: "A2의 glauben보다 객관적으로 들려요. 뉴스와 보고에서 써요." },
+      { w: "erwarten", forms: "erwartet · erwartete · hat erwartet", tags: ["manner"], ko: "예상하다, 기대하다",
+        plus: "앞으로 그럴 것이라고",
+        nu: "어떤 일이 일어날 것이라고 미리 생각한다는 말이에요.",
+        frame: ["etw. erwarten", "Ich habe erwartet, dass …", "wie erwartet"],
+        ex: "Das Ergebnis war besser, als ich <b>erwartet</b> hatte.", exKo: "결과는 제가 예상한 것보다 좋았어요.",
+        vs: "vermuten은 지금 모르는 것을 짐작하는 것이고, erwarten은 앞으로 일어날 일을 내다보는 것이에요." }
     ],
     qs: [
       { type: "pick", sit: "중요한 결정을 앞두고 시간이 필요해요.",
@@ -133,7 +149,12 @@ window.NU_SETS.push({
         de: "Ich habe keinen Beweis, aber ich ___, dass er die Wahrheit kennt.", opts: ["vermute", "überlege", "finde"], ans: 0, tag: "stance",
         exp: "증거 없이 그럴 것이라고 짐작하므로 vermuten이에요.",
         why: { 1: "überlegen은 dass절로 짐작을 말하지 않아요.", 2: "finden은 평가할 때 써요. 사실을 짐작할 때는 쓰지 않아요." },
-        ko: "증거는 없지만 그가 진실을 알고 있다고 짐작해요." }
+        ko: "증거는 없지만 그가 진실을 알고 있다고 짐작해요." },
+      { type: "pick", sit: "시험 결과를 받고 말해요.",
+        de: "Eine Zwei! Das habe ich nicht ___ – ich dachte, ich bekomme höchstens eine Vier.", opts: ["erwartet", "überlegt", "nachgedacht"], ans: 0, tag: "manner",
+        exp: "어떤 일이 일어날 것이라고 미리 생각하는 것은 erwarten이에요.",
+        why: { 1: "überlegen은 결정하려고 따져 본다는 말이에요.", 2: "nachdenken은 ‘über + 4격’과 써요. 곰곰이 생각한다는 말이에요." },
+        ko: "2점이라니! 예상하지 못했어요. 기껏해야 4점일 줄 알았어요." }
     ],
     rws: [
       { base: "Ich <u>denke</u> noch <u>darüber nach</u>, ob ich die Stelle annehme.", cond: "받아들일지 말지 정하려고 따져 보는 중이에요.",
@@ -169,7 +190,13 @@ window.NU_SETS.push({
         nu: "상황이나 능력이 어느 정도인지 따져서 판단해요.",
         frame: ["jdn./etw. einschätzen", "etw. richtig/falsch einschätzen", "etw. als … einschätzen"],
         ex: "Wie <b>schätzen</b> Sie die Lage <b>ein</b>?", exKo: "상황을 어떻게 보십니까?",
-        vs: "한 가지 의견이 아니라, 여러 정보를 놓고 내린 판단이에요." }
+        vs: "한 가지 의견이 아니라, 여러 정보를 놓고 내린 판단이에요." },
+      { w: "grübeln", forms: "grübelt · grübelte · hat gegrübelt", tags: ["manner", "stance"], ko: "골똘히 (끙끙대며) 생각하다",
+        plus: "답을 못 찾고 괴롭게 되풀이해",
+        nu: "풀리지 않는 문제를 두고 괴로워하며 같은 생각을 되풀이한다는 말이에요.",
+        frame: ["über etw. (Akk.) grübeln", "nächtelang grübeln", "ins Grübeln kommen"],
+        ex: "Er <b>grübelt</b> seit Tagen über seine Zukunft.", exKo: "그는 며칠째 자기 앞날을 두고 끙끙 앓고 있어요.",
+        vsT: "nachdenken과 비교", vs: "B1의 nachdenken은 차분히 생각하는 것이에요. grübeln은 답을 못 찾고 괴로워하는 것이에요." }
     ],
     qs: [
       { type: "pair", ask: "그 말이 맞지 않을 것이라고 보는 문장을 고르세요.",
@@ -200,7 +227,11 @@ window.NU_SETS.push({
       { type: "reg", ask: "같은 내용이에요. 토론문에 더 어울리는 문장을 고르세요.",
         opts: ["Ich <b>finde</b> das Argument nicht überzeugend.", "Ich <b>halte</b> das Argument <b>für</b> nicht überzeugend."], ans: 1, tag: "register",
         exp: "finden은 일상 대화에서 쓰는 말이에요. 토론문과 논설문에서는 ‘halten für’로 평가를 말해요.",
-        ko: "저는 그 논거가 설득력이 없다고 봐요." }
+        ko: "저는 그 논거가 설득력이 없다고 봐요." },
+      { type: "pair", ask: "‘차분히 생각한다’가 아니라 ‘답을 못 찾고 괴롭게 되풀이한다’는 뜻의 문장을 고르세요.",
+        opts: ["Sie <b>grübelt</b> über das Problem.", "Sie <b>denkt</b> über das Problem <b>nach</b>."], ans: 0, tag: "stance",
+        exp: "grübeln은 답을 못 찾고 괴로워하며 생각한다는 말이고, nachdenken은 차분히 생각한다는 말이에요.",
+        ko: "그녀는 그 문제로 끙끙 앓아요 / 그 문제를 곰곰이 생각해요." }
     ],
     rws: [
       { base: "Ich <u>denke</u>, dass diese Methode nicht funktioniert.", cond: "효과가 없을 것이라는 의심을 동사 하나로 나타내요.",
@@ -236,7 +267,13 @@ window.NU_SETS.push({
         nu: "근거를 대지는 못하지만 느낌으로 어렴풋이 알아요. 앞으로 일어날 일이나 숨겨진 일에 써요.",
         frame: ["etw. ahnen", "ahnen, dass …", "nichts ahnen"],
         ex: "Ich habe schon <b>geahnt</b>, dass etwas nicht stimmt.", exKo: "뭔가 잘못됐다는 것을 이미 어렴풋이 느끼고 있었어요.",
-        vs: "따져서 얻은 결론이 아니라 느낌이에요. ‘Ich hatte keine Ahnung.’은 ‘전혀 몰랐다’는 뜻이에요." }
+        vs: "따져서 얻은 결론이 아니라 느낌이에요. ‘Ich hatte keine Ahnung.’은 ‘전혀 몰랐다’는 뜻이에요." },
+      { w: "folgern", forms: "folgert · folgerte · hat gefolgert", tags: ["manner", "register"], ko: "(근거에서) 결론을 이끌어 내다",
+        plus: "근거에서 차근차근 따져",
+        nu: "알려진 사실을 근거로 차근차근 따져서 결론을 낸다는 말이에요.",
+        frame: ["aus etw. folgern, dass …", "daraus folgern", "zu Recht folgern"],
+        ex: "Aus den Daten lässt sich <b>folgern</b>, dass die Methode wirkt.", exKo: "그 자료에서 그 방법이 효과가 있다는 결론을 이끌어 낼 수 있습니다.",
+        vsT: "mutmaßen과 비교", vs: "mutmaßen은 근거 없이 짐작하는 것이에요. folgern은 근거에서 따져 결론을 내는 것이에요." }
     ],
     qs: [
       { type: "frame",
@@ -267,7 +304,12 @@ window.NU_SETS.push({
       { type: "reg", ask: "같은 내용이에요. 기업 보도 자료에 맞는 문장을 고르세요.",
         opts: ["Wir <b>überlegen</b> gerade, ob wir ein neues Büro aufmachen.", "Wir <b>erwägen</b> derzeit, ein neues Büro zu eröffnen."], ans: 1, tag: "register",
         exp: "überlegen은 일상에서 쓰는 말이에요. 보도 자료와 기사에서는 erwägen을 써요.",
-        ko: "저희는 현재 새 사무실을 여는 것을 검토하고 있습니다." }
+        ko: "저희는 현재 새 사무실을 여는 것을 검토하고 있습니다." },
+      { type: "pick", sit: "토론에서 상대에게 물어요.",
+        de: "Die Zahl der Unfälle ist um 30 Prozent gesunken. Was ___ Sie daraus?", opts: ["folgern", "erwägen", "mutmaßen"], ans: 0, tag: "manner",
+        exp: "근거에서 따져 결론을 낸다는 말은 folgern이에요. ‘aus etw. folgern’",
+        why: { 1: "erwägen은 할지 말지를 신중히 따져 본다는 말이에요. ‘daraus’와 쓰지 않아요.", 2: "mutmaßen은 근거 없이 짐작한다는 말이에요. ‘daraus’와 쓰지 않아요." },
+        ko: "사고 건수가 30퍼센트 줄었습니다. 여기서 어떤 결론을 내리십니까?" }
     ],
     rws: [
       { base: "Wir <u>denken</u>, dass der Umsatz im nächsten Jahr steigt.", cond: "사업 보고서예요. 이 예상을 전제로 계획을 세워요.",

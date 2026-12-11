@@ -38,7 +38,13 @@ window.NU_SETS.push({
         nu: "음식을 불에 익혀서 만들어요. 물·커피·차를 끓일 때도 써요.",
         frame: ["etw. kochen", "für jdn. kochen"],
         ex: "Heute Abend <b>koche</b> ich Suppe.", exKo: "오늘 저녁에는 제가 수프를 끓여요.",
-        vs: "샐러드나 샌드위치처럼 익히지 않는 음식은 machen이에요." }
+        vs: "샐러드나 샌드위치처럼 익히지 않는 음식은 machen이에요." },
+      { w: "schaffen", forms: "schafft · schaffte · hat geschafft", tags: ["degree"], ko: "해내다",
+        plus: "어려운 것을 끝까지",
+        nu: "어렵거나 시간이 모자란 일을 끝까지 해낸다는 말이에요.",
+        frame: ["Ich schaffe das!", "die Prüfung schaffen", "es schaffen, etw. zu tun"],
+        ex: "Keine Angst, du <b>schaffst</b> das!", exKo: "걱정 마요, 해낼 수 있어요!",
+        vs: "machen은 한다는 사실이고, schaffen은 어려운 것을 해낸다는 말이에요." }
     ],
     qs: [
       { type: "pick", sit: "시가 강 위에 새 다리를 놓아요.",
@@ -72,7 +78,12 @@ window.NU_SETS.push({
         fixed: "Mein Kopf <b>tut</b> weh.",
         exp: "‘wehtun(아프다)’은 tun으로만 써요.",
         why: { 1: "bauen은 건물·기계를 지을 때 써요.", 2: "kochen은 음식에만 써요." },
-        ko: "머리가 아파요." }
+        ko: "머리가 아파요." },
+      { type: "pick", sit: "시험을 앞둔 친구에게 말해요.",
+        de: "Du hast so viel gelernt. Die Prüfung ___ du bestimmt!", opts: ["schaffst", "baust", "kochst"], ans: 0, tag: "degree",
+        exp: "어려운 일을 끝까지 해낸다는 말은 schaffen이에요.",
+        why: { 1: "bauen은 집이나 다리를 짓는다는 말이에요.", 2: "kochen은 음식을 만든다는 말이에요." },
+        ko: "정말 열심히 공부했잖아요. 시험은 틀림없이 해낼 거예요!" }
     ],
     rws: [
       { base: "Wir <u>machen</u> im Garten ein kleines Haus für die Vögel.", cond: "나무와 못으로 직접 지어요.",
@@ -108,7 +119,13 @@ window.NU_SETS.push({
         nu: "음식을 손질하고 조리해서 먹을 수 있게 해요. 요리책과 메뉴판에서 써요.",
         frame: ["etw. zubereiten"],
         ex: "Der Koch <b>bereitet</b> den Fisch nach einem alten Rezept <b>zu</b>.", exKo: "요리사는 옛 조리법대로 생선을 조리해요.",
-        vsT: "kochen과 비교", vs: "A2의 kochen은 불에 익히는 것만 말해요. zubereiten은 샐러드처럼 익히지 않는 음식에도 써요." }
+        vsT: "kochen과 비교", vs: "A2의 kochen은 불에 익히는 것만 말해요. zubereiten은 샐러드처럼 익히지 않는 음식에도 써요." },
+      { w: "gestalten", forms: "gestaltet · gestaltete · hat gestaltet", tags: ["manner"], ko: "(모양·내용을) 꾸미다, 구성하다",
+        plus: "생각한 모양으로 꾸며",
+        nu: "어떤 것이 어떤 모양과 내용이 될지 생각해서 꾸민다는 말이에요.",
+        frame: ["einen Raum gestalten", "die Freizeit gestalten", "ein Plakat gestalten"],
+        ex: "Die Kinder haben das Klassenzimmer selbst <b>gestaltet</b>.", exKo: "아이들이 교실을 직접 꾸몄어요.",
+        vs: "없던 것을 만드는 것보다 어떤 모양으로 할지 정해 꾸미는 데 뜻이 있어요." }
     ],
     qs: [
       { type: "pick", sit: "회사 소개예요. 무엇을 생산하는지 말해요.",
@@ -140,7 +157,12 @@ window.NU_SETS.push({
         fixed: "Die Fabrik <b>stellt</b> Schokolade <b>her</b>.",
         exp: "herstellen은 분리동사예요. 주문장에서 stellt가 둘째 자리에, her가 문장 끝에 와요.",
         why: { 1: "her는 문장 맨 끝에 와야 해요.", 2: "hergestellt는 과거분사라서 혼자 동사 자리에 올 수 없어요." },
-        ko: "그 공장은 초콜릿을 생산해요." }
+        ko: "그 공장은 초콜릿을 생산해요." },
+      { type: "pick", sit: "학교에서 과제를 받았어요.",
+        de: "Für das Schulfest sollen wir ein Plakat ___: mit Bildern, Farben und einem guten Titel.", opts: ["gestalten", "veranstalten", "zubereiten"], ans: 0, tag: "manner",
+        exp: "어떤 모양과 내용으로 할지 생각해 꾸민다는 말은 gestalten이에요.",
+        why: { 1: "veranstalten은 행사를 연다는 말이에요.", 2: "zubereiten은 음식을 조리한다는 말이에요." },
+        ko: "학교 축제에 쓸 포스터를 꾸며야 해요. 그림과 색, 좋은 제목을 넣어서요." }
     ],
     rws: [
       { base: "Diese Firma <u>macht</u> Waschmaschinen und Kühlschränke.", cond: "회사가 공장에서 제품을 생산해요.",
@@ -176,7 +198,13 @@ window.NU_SETS.push({
         nu: "문서, 계획, 목록, 통계처럼 정리된 것을 만들어 내요.",
         frame: ["etw. erstellen", "einen Plan / eine Liste / ein Konto erstellen"],
         ex: "Bitte <b>erstellen</b> Sie bis Freitag einen Zeitplan.", exKo: "금요일까지 일정표를 작성해 주세요.",
-        vs: "컴퓨터로 만드는 문서·계정·자료에 가장 많이 써요." }
+        vs: "컴퓨터로 만드는 문서·계정·자료에 가장 많이 써요." },
+      { w: "erzeugen", forms: "erzeugt · erzeugte · hat erzeugt", tags: ["scope"], ko: "(에너지·느낌을) 만들어 내다",
+        plus: "힘이나 느낌이 생겨나게",
+        nu: "전기, 열 같은 에너지나 어떤 느낌과 분위기가 생겨나게 한다는 말이에요.",
+        frame: ["Strom erzeugen", "Wärme erzeugen", "Spannung erzeugen"],
+        ex: "Windräder <b>erzeugen</b> Strom ohne Abgase.", exKo: "풍력 발전기는 배기가스 없이 전기를 만들어 내요.",
+        vsT: "herstellen과 비교", vs: "B1의 herstellen은 물건을 만드는 것이에요. erzeugen은 에너지나 느낌처럼 손에 잡히지 않는 것을 생기게 하는 것이에요." }
     ],
     qs: [
       { type: "pick", sit: "교통사고 보도예요.",
@@ -208,7 +236,12 @@ window.NU_SETS.push({
         fixed: "Rauchen kann schwere Krankheiten <b>verursachen</b>.",
         exp: "병처럼 나쁜 결과를 일으키는 것은 verursachen이에요.",
         why: { 1: "erstellen은 문서·계획을 만들 때 써요.", 2: "anfertigen은 물건이나 문서를 맞춰 만들 때 써요." },
-        ko: "흡연은 심각한 병을 일으킬 수 있어요." }
+        ko: "흡연은 심각한 병을 일으킬 수 있어요." },
+      { type: "pick", sit: "에너지 기사예요.",
+        de: "Die neue Solaranlage ___ genug Strom für 500 Haushalte.", opts: ["erzeugt", "verursacht", "erstellt"], ans: 0, tag: "scope",
+        exp: "전기 같은 에너지가 생겨나게 한다는 말은 erzeugen이에요. ‘Strom erzeugen’",
+        why: { 1: "verursachen은 나쁜 결과를 일으킨다는 말이에요.", 2: "erstellen은 문서나 계획을 작성한다는 말이에요." },
+        ko: "새 태양광 설비는 500가구가 쓸 만큼의 전기를 만들어 내요." }
     ],
     rws: [
       { base: "Das Unwetter hat in der ganzen Region <u>zu großen Schäden geführt</u>.", cond: "신문 기사예요. 나쁜 결과의 원인을 말해요.",
@@ -244,7 +277,13 @@ window.NU_SETS.push({
         nu: "법, 판결, 결정을 실제로 집행해요. ‘sich vollziehen’은 변화가 서서히 일어난다는 뜻이에요.",
         frame: ["etw. vollziehen", "sich vollziehen"],
         ex: "In der Arbeitswelt <b>vollzieht</b> sich ein tiefer Wandel.", exKo: "노동 세계에서 큰 변화가 일어나고 있어요.",
-        vs: "행정·법률 글과 학술 글에서만 써요." }
+        vs: "행정·법률 글과 학술 글에서만 써요." },
+      { w: "bewerkstelligen", forms: "bewerkstelligt · bewerkstelligte · hat bewerkstelligt", neu: true, tags: ["degree", "register"], ko: "(어려운 일을) 해내다, 성사시키다",
+        plus: "어려운 일을 수완 있게",
+        nu: "쉽지 않은 일을 수완을 써서 해낸다는 격식 있는 말이에요.",
+        frame: ["etw. bewerkstelligen", "Wie hat er das bewerkstelligt?", "den Umzug bewerkstelligen"],
+        ex: "Niemand weiß, wie sie das in so kurzer Zeit <b>bewerkstelligt</b> hat.", exKo: "그녀가 그 일을 그렇게 짧은 시간에 어떻게 해냈는지 아무도 모릅니다.",
+        vsT: "schaffen과 비교", vs: "A2의 schaffen은 일상에서 써요. bewerkstelligen은 글에서 쓰는 격식 있는 말이에요." }
     ],
     qs: [
       { type: "pick", sit: "논설문이에요. 조치의 효과를 평가해요.",
@@ -275,7 +314,11 @@ window.NU_SETS.push({
         de: "In den letzten Jahrzehnten hat sich in der Arbeitswelt ein tiefer Wandel ___.", opts: ["vollzogen", "getätigt", "bewirkt"], ans: 0, tag: "register",
         exp: "변화가 일어난다는 뜻의 글말은 ‘sich vollziehen’이에요.",
         why: { 1: "tätigen은 거래·투자에만 써요.", 2: "bewirken은 sich와 쓰지 않아요. ‘무엇이 무엇을 가져온다’는 틀로 써요." },
-        ko: "지난 수십 년 동안 노동 세계에서는 큰 변화가 일어났어요." }
+        ko: "지난 수십 년 동안 노동 세계에서는 큰 변화가 일어났어요." },
+      { type: "reg", ask: "같은 내용이에요. 신문 기사에 맞는 문장을 고르세요.",
+        opts: ["Wie die Stadt den Umbau <b>hinkriegen</b> will, weiß keiner.", "Wie die Stadt den Umbau <b>bewerkstelligen</b> will, ist offen."], ans: 1, tag: "register",
+        exp: "기사에서는 bewerkstelligen을 써요. hinkriegen은 입말이에요.",
+        ko: "시가 그 개조 공사를 어떻게 해낼지는 아직 알 수 없습니다." }
     ],
     rws: [
       { base: "Die neue Kampagne hat wenig <u>gebracht</u>.", cond: "보고서예요. 조치가 가져온 효과를 말해요.",
