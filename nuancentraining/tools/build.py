@@ -29,14 +29,17 @@ ORDER = [
     'sagen', 'sehen', 'denken', 'machen',
     'gehen', 'geben', 'bekommen', 'fragen',
     'helfen', 'zeigen', 'aendern', 'benutzen',
+    'verstehen', 'moegen', 'lernen', 'sprechen',
     # 명사
     'problem', 'meinung', 'arbeit', 'zeit',
     'grund', 'ergebnis', 'ziel', 'moeglichkeit',
     'fehler', 'gefuehl', 'regel', 'gespraech',
+    'angst', 'freude', 'preis', 'ort',
     # 형용사
     'gut', 'wichtig', 'gross', 'schwierig',
     'schlecht', 'klein', 'schnell', 'neu',
     'alt', 'klar', 'sicher', 'schoen',
+    'gluecklich', 'traurig', 'nett', 'interessant',
 ]
 
 BEGIN = '<!-- nu:data:begin (세트 목록과 ?v= 값은 tools/build.py 가 다시 적습니다. 직접 고치지 마세요) -->'
