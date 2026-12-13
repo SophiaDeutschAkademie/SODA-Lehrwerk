@@ -14,10 +14,15 @@
    - 비밀번호 키(pk): 브라우저가 비밀번호와 아이디로 PBKDF2-SHA256을 돌려 만든 32바이트 값(konto/ 페이지). 비밀번호 자체는 서버로 오지 않습니다.
      서버는 회원마다 무작위 소금값을 붙인 SHA-256만 저장합니다.
    - 복구 코드: 가입할 때 서버가 만들어 한 번만 보여 줍니다(16자). 비밀번호를 잊으면 아이디와 복구 코드로 새 비밀번호를 만듭니다. 서버에는 해시만 저장합니다.
+   - 복구 신청: 복구 코드도 잃어버린 회원은 회원 화면에서 선생님께 복구를 신청합니다(아이디, 연락받을 곳, 남긴 말).
+     신청은 표 recovery_requests에 두고 선생님 메일로 알립니다(SODA Modelltest 제출 받기 Apps Script의 lehrwerk 형식, MAIL_URL).
+     선생님이 회원관리 화면에서 「임시 복구 코드 만들기」를 누르면 7일 동안 쓰는 복구 코드가 나오고, 그 코드를 신청자의 연락처로 보냅니다.
+     본인 확인을 돕도록 신청한 기기에 남은 회원 표시(로그인 토큰, 기기 주인 표시 m-uid)를 이 계정과 맞춰 봅니다.
    - 같은 아이디로 비밀번호를 10번 틀리면 15분 동안 그 아이디로 로그인·복구를 할 수 없습니다. 가입은 1시간에 60명까지 받습니다.
 
    요청 (본문은 JSON)
    - GET  /                 상태 확인
+   - GET  /stats            {ok, members}  지금 회원 수(Lehrwerk 목차 맨 위 카운터 줄의 맨 오른쪽에 보임)
    - POST /signup           {login, pk, hp} → {ok, uid, login, tok, exp, rc}       hp: 사람에게 보이지 않는 칸(채워져 오면 거절)
    - POST /login            {login, pk} → {ok, uid, login, tok, exp}
    - POST /me               {tok} → {ok, uid, login, created, lastSync, recs}
@@ -26,13 +31,17 @@
    - POST /recover          {login, rc, npk} → {ok, uid, login, tok, exp, rc}       복구 코드로 새 비밀번호. 새 복구 코드를 줍니다
    - POST /recovery-code    {tok, pk} → {ok, rc}  복구 코드 새로 만들기
    - POST /withdraw         {tok, pk}  회원 탈퇴. 계정과 학습 기록을 바로 지웁니다
+   - POST /recovery-request {login, contact, note, dev:{tok, uids}, hp} → {ok, mailed[, again][, notice]}  복구 신청
+                            서버가 메일을 보내지 못하면 notice(계정 정보를 뺀 알림)를 주어 신청 화면이 대신 보냅니다
    - POST /kv, /sync        학습 기록 저장. 학습 포탈 저장 서버(soda-sync)와 같은 형식이고 tok만 회원 로그인 토큰입니다.
                             /kv: SODA-LERNPORTAL/sync.js(모든 학습 앱), /sync: VOKALAB
-   - GET  /admin            선생님용 회원관리 화면(명단·검색·가입 통계·CSV 내려받기). ADMIN_PASSWORD로 들어갑니다
+   - GET  /admin            선생님용 회원관리 화면(복구 신청·명단·검색·가입 통계·CSV 내려받기). ADMIN_PASSWORD로 들어갑니다
+                            복구 신청 메일의 링크는 /admin#r=신청번호 로 그 신청을 바로 보여 줍니다
    - POST /admin/api        회원관리 화면이 씁니다(이 서버 주소에서 연 화면만)
 
    저장하는 것: 아이디, 비밀번호 키의 해시, 복구 코드의 해시, 가입·마지막 로그인·마지막 학습 시각, 학습 앱이 브라우저에 저장하던 학습 기록,
-   날짜별 가입·탈퇴 수. 이름·이메일·전화번호·IP는 받지도 저장하지도 않습니다. */
+   날짜별 가입·탈퇴 수. 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
+   복구 신청을 할 때만 신청자가 적은 연락처와 남긴 말을 받고, 처리하고 30일(처리하지 않은 신청은 90일)이 지나면 지웁니다. */
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
 const APPS = ['vokalab'];
@@ -47,6 +56,16 @@ const SESSION_TOUCH_MS = 12 * 3600000; // 로그인을 쓴 시각은 12시간에
 const MAX_SESSIONS = 20;               // 회원 한 명이 로그인해 둘 수 있는 기기 수(넘으면 오래 안 쓴 것부터 끝남)
 const LOCK_FAILS = 10, LOCK_MS = 15 * 60000;
 const SIGNUP_PER_HOUR = 60;
+const RC_TEMP_MS = 7 * DAY;            // 선생님이 만든 임시 복구 코드를 쓸 수 있는 기간
+const REQ_PER_HOUR = 20;               // 한 시간에 받는 복구 신청 수(모든 아이디 합계)
+const REQ_PER_DAY = 3;                 // 한 아이디로 24시간에 받는 복구 신청 수
+const REQ_GAP_MS = 10 * 60000;         // 같은 아이디로 이 시간 안에 다시 신청하면 새로 받지 않음(두 번 누름)
+const REQ_KEEP_MS = 30 * DAY;          // 처리한 복구 신청(연락처 포함)을 남겨 두는 기간
+const REQ_MAX_MS = 90 * DAY;           // 처리하지 않은 복구 신청도 이만큼 지나면 지움
+/* 복구 신청 알림 메일: SODA Modelltest 제출 받기(Apps Script, SODA-Goethe tools/제출 받기/Code.gs)의 lehrwerk 형식으로 보내면
+   선생님 메일(info@sophiadeutsch.com)로 「[SODA 학습 기록] 회원 복구 신청 · 아이디」가 갑니다.
+   Worker 변수 MAIL_URL을 넣으면 그 주소를 쓰고, off로 두면 메일을 보내지 않습니다(신청은 회원관리 화면에서만 보임). */
+const MAIL_URL = 'https://script.google.com/macros/s/AKfycbxMAWjrhVgLqgKBYa3tZBIxbfnQ7Y1DYzmKO9fOonJbSdHE6_g1TDEXeykziZo1ujTt7g/exec';
 const SYNC_TOUCH_MS = 10 * 60000;      // 마지막 학습 시각은 10분에 한 번만 고침
 const ADMIN_TTL = 12 * 3600000;
 const LIST_PAGE = 50;
@@ -75,6 +94,7 @@ export default {
     }
     try {
       if (request.method === 'GET' && (path === '/' || path === '/health')) return json(await health(env), 200, cors);
+      if (request.method === 'GET' && path === '/stats') return json(await publicStats(env), env.DB ? 200 : 500, cors);
       if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
       if (origin && !allowed) return json({ error: 'origin' }, 403, cors);
       if (!env.DB) return json({ error: 'nodb', message: 'D1 바인딩(DB)이 없습니다.' }, 500, cors);
@@ -82,7 +102,7 @@ export default {
       if (!route) return json({ error: 'notfound' }, 404, cors);
       const body = await readBody(request);
       await schema(env);
-      return await route(body, env, cors);
+      return await route(body, env, cors, url);
     } catch (e) {
       const status = (e && e.status) || 500;
       return json({ error: (e && e.code) || 'server', message: status === 500 ? '서버에서 처리하지 못했습니다.' : '' }, status, cors);
@@ -133,16 +153,30 @@ async function health(env) {
   catch (e) { return { ok: false, service: 'soda-members', db: 'error' }; }
 }
 
+/* 목차 카운터에 보이는 회원 수(탈퇴한 회원은 빠짐) */
+async function publicStats(env) {
+  if (!env.DB) return { ok: false };
+  await schema(env);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM members').first('n');
+  return { ok: true, members: Number(n) || 0 };
+}
+
 function schema(env) {
   if (!schemaReady) {
     const DB = env.DB;
     schemaReady = DB.batch([
-      DB.prepare('CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0)'),
+      /* rc_exp: 선생님이 만든 임시 복구 코드의 끝 시각(0이면 기한 없는 복구 코드) */
+      DB.prepare('CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, rc_exp INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0)'),
       DB.prepare('CREATE INDEX IF NOT EXISTS members_created ON members (created)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS sessions (th TEXT PRIMARY KEY, uid TEXT NOT NULL, created INTEGER NOT NULL, used INTEGER NOT NULL, exp INTEGER NOT NULL)'),
       DB.prepare('CREATE INDEX IF NOT EXISTS sessions_uid ON sessions (uid)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS daily (day INTEGER PRIMARY KEY, signups INTEGER NOT NULL DEFAULT 0, withdrawals INTEGER NOT NULL DEFAULT 0)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS sys (k TEXT PRIMARY KEY, v TEXT NOT NULL)'),
+      /* 복구 신청. status: open(처리할 신청) · sent(임시 복구 코드를 만듦) · used(회원이 그 코드로 새 비밀번호를 만듦) · closed(닫음)
+         ev: 신청한 기기 확인(session · device · other · none), mailed: 서버가 알림 메일을 보냈는지 */
+      DB.prepare('CREATE TABLE IF NOT EXISTS recovery_requests (id TEXT PRIMARY KEY, uid TEXT NOT NULL, login TEXT NOT NULL, contact TEXT NOT NULL, note TEXT, ev TEXT, created INTEGER NOT NULL, status TEXT NOT NULL, handled INTEGER, used INTEGER, mailed INTEGER NOT NULL DEFAULT 0)'),
+      DB.prepare('CREATE INDEX IF NOT EXISTS recovery_requests_uid ON recovery_requests (uid, created)'),
+      DB.prepare('CREATE INDEX IF NOT EXISTS recovery_requests_created ON recovery_requests (created)'),
       /* 학습 기록: 학습 포탈 저장 서버(soda-sync)와 같은 표. sid 칸에는 회원 uid가 들어갑니다 */
       DB.prepare('CREATE TABLE IF NOT EXISTS head (sid TEXT NOT NULL, app TEXT NOT NULL, rev INTEGER NOT NULL, up INTEGER NOT NULL, PRIMARY KEY (sid, app))'),
       DB.prepare('CREATE TABLE IF NOT EXISTS rec (sid TEXT NOT NULL, app TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, r INTEGER NOT NULL, up INTEGER NOT NULL, PRIMARY KEY (sid, app, k))'),
@@ -150,9 +184,15 @@ function schema(env) {
       DB.prepare('CREATE TABLE IF NOT EXISTS kvrev (sid TEXT PRIMARY KEY, rev INTEGER NOT NULL DEFAULT 0, up INTEGER)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS kv (sid TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, rev INTEGER NOT NULL, sz INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (sid, k))'),
       DB.prepare('CREATE INDEX IF NOT EXISTS kv_rev ON kv (sid, rev, k)')
-    ]).catch(e => { schemaReady = null; throw e; });
+    ]).then(() => migrate(DB)).catch(e => { schemaReady = null; throw e; });
   }
   return schemaReady;
+}
+/* 앞 버전이 만든 표에 새 칸 더하기. 2026-12-13 복구 신청: members.rc_exp(첫 버전의 members 표에는 없음) */
+async function migrate(DB) {
+  try { await DB.prepare('SELECT rc_exp FROM members LIMIT 1').all(); return; } catch (e) { /* 칸이 없음 */ }
+  try { await DB.prepare('ALTER TABLE members ADD COLUMN rc_exp INTEGER NOT NULL DEFAULT 0').run(); }
+  catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; } /* 다른 요청이 먼저 더한 경우 */
 }
 
 /* ---------- 암호 도우미 ---------- */
@@ -213,7 +253,7 @@ async function bump(DB, m, now) {
   return Math.max(0, LOCK_FAILS - n);
 }
 async function member(DB, login) {
-  return DB.prepare('SELECT uid, login, ph, rh, fails, fail_at FROM members WHERE login = ?1').bind(login).first();
+  return DB.prepare('SELECT uid, login, ph, rh, rc_exp, fails, fail_at FROM members WHERE login = ?1').bind(login).first();
 }
 /* 회원의 로그인을 모두 또는 keep(토큰 해시) 하나만 남기고 끝냅니다 */
 function endSessions(DB, uid, keep) {
@@ -308,11 +348,13 @@ async function recover(b, env, cors) {
   const wait = lockLeft(m, now);
   if (wait) return json({ error: 'locked', wait }, 429, cors);
   if (!rc || !(await opens(m.rh, enc.encode(rc)))) return json({ error: 'rc', left: await bump(DB, m, now) }, 401, cors);
+  if (m.rc_exp && now > m.rc_exp) return json({ error: 'rc-expired' }, 401, cors); /* 선생님이 만든 임시 복구 코드의 기한(7일)이 지남 */
   const nrc = newRc(), s = await newSession(env, m.uid, now);
   await DB.batch([
-    DB.prepare('UPDATE members SET ph = ?2, rh = ?3, fails = 0, fail_at = 0, last_login = ?4 WHERE uid = ?1').bind(m.uid, await seal(npk), await seal(enc.encode(rcNorm(nrc))), now),
+    DB.prepare('UPDATE members SET ph = ?2, rh = ?3, rc_exp = 0, fails = 0, fail_at = 0, last_login = ?4 WHERE uid = ?1').bind(m.uid, await seal(npk), await seal(enc.encode(rcNorm(nrc))), now),
     endSessions(DB, m.uid),
-    s.st
+    s.st,
+    DB.prepare("UPDATE recovery_requests SET status = 'used', used = ?2 WHERE uid = ?1 AND status = 'sent'").bind(m.uid, now)
   ]);
   return json({ ok: true, uid: m.uid, login: m.login, tok: s.tok, exp: s.exp, rc: nrc }, 200, cors);
 }
@@ -323,7 +365,7 @@ async function recoveryCode(b, env, cors) {
   const bad = await confirmPk(env, u, pkBytes(b.pk), cors);
   if (bad) return bad;
   const rc = newRc();
-  await env.DB.prepare('UPDATE members SET rh = ?2, fails = 0, fail_at = 0 WHERE uid = ?1').bind(u.uid, await seal(enc.encode(rcNorm(rc)))).run();
+  await env.DB.prepare('UPDATE members SET rh = ?2, rc_exp = 0, fails = 0, fail_at = 0 WHERE uid = ?1').bind(u.uid, await seal(enc.encode(rcNorm(rc)))).run();
   return json({ ok: true, rc }, 200, cors);
 }
 
@@ -340,12 +382,97 @@ async function withdraw(b, env, cors) {
     DB.prepare('DELETE FROM head WHERE sid = ?1').bind(u.uid),
     endSessions(DB, u.uid),
     DB.prepare('DELETE FROM members WHERE uid = ?1').bind(u.uid),
+    DB.prepare('DELETE FROM recovery_requests WHERE uid = ?1').bind(u.uid),
     DB.prepare('INSERT INTO daily (day, signups, withdrawals) VALUES (CAST(?1 AS INTEGER), 0, 1) ON CONFLICT (day) DO UPDATE SET withdrawals = withdrawals + 1').bind(kstDay(now))
   ]);
   return json({ ok: true }, 200, cors);
 }
 
-const ROUTES = { '/signup': signup, '/login': login, '/me': me, '/logout': logout, '/password': password, '/recover': recover, '/recovery-code': recoveryCode, '/withdraw': withdraw, '/kv': kv, '/sync': sync };
+/* ---------- 복구 신청: 복구 코드도 잃어버린 회원이 선생님께 ---------- */
+function cleanText(v, n, multi) {
+  let s = String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+  s = multi ? s.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n') : s.replace(/\s+/g, ' ');
+  return s.trim().slice(0, n);
+}
+/* 신청한 기기에 남은 회원 표시를 이 계정과 맞춰 봅니다. dev.tok: 그 기기의 회원 로그인 토큰, dev.uids: 그 기기의 기기 주인 표시(m-uid)에서 읽은 회원 번호 */
+async function evidence(env, uid, dev) {
+  const d = dev && typeof dev === 'object' ? dev : {};
+  if (typeof d.tok === 'string' && TOK_RE.test(d.tok)) {
+    const s = await env.DB.prepare('SELECT uid, exp FROM sessions WHERE th = ?1').bind(hex(await sha256(enc.encode(d.tok)))).first();
+    if (s && s.uid === uid && s.exp > Date.now()) return 'session';
+  }
+  const uids = Array.isArray(d.uids) ? d.uids.filter(x => typeof x === 'string' && /^[0-9a-f]{20}$/.test(x)).slice(0, 20) : [];
+  if (uids.indexOf(uid) >= 0) return 'device';
+  return uids.length ? 'other' : 'none';
+}
+const EV_TEXT = {
+  session: '이 아이디로 지금도 로그인되어 있는 기기에서 신청했습니다(가장 확실).',
+  device: '이 아이디로 공부한 기록이 남아 있는 기기에서 신청했습니다.',
+  other: '다른 회원의 기록만 남아 있는 기기에서 신청했습니다(공용 기기이거나 본인이 아닐 수 있음).',
+  none: '회원 기록이 없는 기기에서 신청했습니다(새 기기나 다른 브라우저이거나 브라우저 데이터를 지운 경우).'
+};
+function cleanupRequests(DB, now) {
+  return DB.prepare("DELETE FROM recovery_requests WHERE (status <> 'open' AND COALESCE(used, handled, created) < ?1) OR created < ?2").bind(now - REQ_KEEP_MS, now - REQ_MAX_MS);
+}
+function mailUrl(env) { const u = env.MAIL_URL === undefined ? MAIL_URL : String(env.MAIL_URL || '').trim(); return u === 'off' ? '' : u; }
+function mailPayload(login, at, body, link) { return { v: 1, app: 'lehrwerk', appName: '회원 복구 신청', name: login, finished: at, body, count: '1', page: link }; }
+async function sendMail(env, pl) {
+  const to = mailUrl(env);
+  if (!to) return false;
+  try {
+    const r = await fetch(to, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(pl), signal: AbortSignal.timeout(10000) });
+    const j = await r.json().catch(() => null);
+    return !!(j && j.ok);
+  } catch (e) { return false; }
+}
+async function recoveryRequest(b, env, cors, url) {
+  if (b.hp) return json({ ok: true, mailed: true }, 200, cors); /* 사람에게 보이지 않는 칸이 채워져 오면 받은 척만 합니다 */
+  const name = normLogin(b.login), contact = cleanText(b.contact, 100), note = cleanText(b.note, 500, true);
+  if (!LOGIN_RE.test(name)) return json({ error: 'login-format' }, 400, cors);
+  if (contact.length < 3) return json({ error: 'contact' }, 400, cors);
+  const DB = env.DB, now = Date.now();
+  await cleanupRequests(DB, now).run();
+  const m = await DB.prepare('SELECT uid, login, created, last_login, last_sync FROM members WHERE login = ?1').bind(name).first();
+  if (!m) return json({ error: 'nologin' }, 404, cors);
+  const r = await DB.batch([
+    DB.prepare('SELECT COUNT(*) AS n FROM recovery_requests WHERE created > ?1').bind(now - 3600000),
+    DB.prepare('SELECT COUNT(*) AS n, MAX(created) AS last FROM recovery_requests WHERE uid = ?1 AND created > ?2').bind(m.uid, now - DAY),
+    DB.prepare(`SELECT ${RECS} AS n FROM members m WHERE m.uid = ?1`).bind(m.uid)
+  ]);
+  const mine = r[1].results[0] || {}, recs = Number((r[2].results[0] || {}).n) || 0;
+  if (mine.last && now - mine.last < REQ_GAP_MS) return json({ ok: true, again: true, mailed: true }, 200, cors);
+  if ((Number(mine.n) || 0) >= REQ_PER_DAY) return json({ error: 'many' }, 429, cors);
+  if ((Number(r[0].results[0].n) || 0) >= REQ_PER_HOUR) return json({ error: 'busy' }, 429, cors);
+  const ev = await evidence(env, m.uid, b.dev), id = hex(rand(6)), at = kstTime(now), link = url.origin + '/admin#r=' + id;
+  await DB.prepare("INSERT INTO recovery_requests (id, uid, login, contact, note, ev, created, status, mailed) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 'open', 0)")
+    .bind(id, m.uid, m.login, contact, note, ev, now).run();
+  const head = [
+    '아이디: ' + m.login,
+    '신청 시각: ' + at + ' (한국 시간)',
+    '연락처: ' + contact,
+    '남긴 말: ' + (note ? '\n' + note : '없음')
+  ];
+  const body = ['SODA Lehrwerk 회원 복구 신청', '복구 코드를 잃어버린 회원이 회원 화면에서 보낸 신청입니다.', ''].concat(head, [
+    '',
+    '본인 확인 참고',
+    '- 신청한 기기: ' + EV_TEXT[ev],
+    '- 계정: 가입 ' + kstTime(m.created) + ' · 마지막 로그인 ' + (kstTime(m.last_login) || '없음') + ' · 마지막 학습 ' + (kstTime(m.last_sync) || '없음') + ' · 서버에 저장된 학습 기록 ' + recs + '개',
+    '- 이 아이디로 최근 24시간에 받은 신청: ' + ((Number(mine.n) || 0) + 1) + '번째',
+    '',
+    '처리하기',
+    link,
+    '회원관리 화면에서 「임시 복구 코드 만들기」를 누르면 7일 동안 쓸 수 있는 복구 코드와 보낼 안내문이 나옵니다. 그 안내문을 위 연락처로 보내 주십시오.',
+    '본인인지 확실하지 않으면 연락처로 먼저 확인하거나 「신청 닫기」를 누르십시오.'
+  ]).join('\n');
+  const mailed = await sendMail(env, mailPayload(m.login, at, body, link));
+  if (mailed) await DB.prepare('UPDATE recovery_requests SET mailed = 1 WHERE id = ?1').bind(id).run();
+  const out = { ok: true, mailed };
+  /* 서버가 메일을 보내지 못하면(Apps Script 연결 실패 등) 계정 정보를 뺀 알림을 신청 화면이 대신 보냅니다 */
+  if (!mailed && mailUrl(env)) out.notice = { to: mailUrl(env), pl: mailPayload(m.login, at, ['SODA Lehrwerk 회원 복구 신청 (신청 화면에서 보냄)', ''].concat(head, ['', '본인 확인 참고 정보와 처리: ' + link]).join('\n'), link) };
+  return json(out, 200, cors);
+}
+
+const ROUTES = { '/signup': signup, '/login': login, '/me': me, '/logout': logout, '/password': password, '/recover': recover, '/recovery-code': recoveryCode, '/withdraw': withdraw, '/recovery-request': recoveryRequest, '/kv': kv, '/sync': sync };
 
 /* ---------- 기록 저장·불러오기 (VOKALAB, /sync) ---------- */
 async function sync(b, env, cors) {
@@ -535,6 +662,9 @@ async function admin(request, env, url, path, origin) {
     if (op === 'stats') return json(await adminStats(env), 200, {});
     if (op === 'list') return json(await adminList(env, b), 200, {});
     if (op === 'csv') return new Response(await adminCsv(env), { status: 200, headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
+    if (op === 'requests') return json(await adminRequests(env), 200, {});
+    if (op === 'issue') return await adminIssue(env, b);
+    if (op === 'close') return await adminClose(env, b);
     return json({ error: 'op' }, 400, {});
   } catch (e) {
     const status = (e && e.status) || 500;
@@ -594,6 +724,46 @@ async function adminList(env, b) {
     DB.prepare(`SELECT m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs FROM members m ${where} ORDER BY ${order}, m.login LIMIT ?2 OFFSET ?3`).bind(q, LIST_PAGE, page * LIST_PAGE)
   ]);
   return { ok: true, total: r[0].results[0].n, page, per: LIST_PAGE, rows: r[1].results || [] };
+}
+
+/* 복구 신청 목록: 처리할 신청 먼저, 그다음 최근 처리한 신청 */
+async function adminRequests(env) {
+  const DB = env.DB, now = Date.now();
+  await cleanupRequests(DB, now).run();
+  const r = await DB.batch([
+    DB.prepare(`SELECT r.id, r.login, r.contact, r.note, r.ev, r.created, r.status, r.handled, r.used, r.mailed,
+        m.uid AS m_uid, m.created AS m_created, m.last_login, m.last_sync, CASE WHEN m.uid IS NULL THEN 0 ELSE ${RECS} END AS recs,
+        (SELECT COUNT(*) FROM recovery_requests x WHERE x.uid = r.uid AND x.created > ?1) AS n30
+      FROM recovery_requests r LEFT JOIN members m ON m.uid = r.uid
+      ORDER BY CASE r.status WHEN 'open' THEN 0 ELSE 1 END, r.created DESC LIMIT 60`).bind(now - 30 * DAY),
+    DB.prepare("SELECT COUNT(*) AS n FROM recovery_requests WHERE status = 'open'")
+  ]);
+  const rows = (r[0].results || []).map(x => ({
+    id: x.id, login: x.login, contact: x.contact, note: x.note || '', ev: x.ev || 'none', created: x.created, status: x.status,
+    handled: x.handled || 0, used: x.used || 0, mailed: !!x.mailed, member: !!x.m_uid, mCreated: x.m_created || 0,
+    lastLogin: x.last_login || 0, lastSync: x.last_sync || 0, recs: Number(x.recs) || 0, n30: Number(x.n30) || 0
+  }));
+  return { ok: true, now, open: Number(r[1].results[0].n) || 0, rows };
+}
+/* 임시 복구 코드 만들기: 회원의 복구 코드를 바꾸고 7일 기한을 붙입니다. 코드는 이 응답에서만 보입니다 */
+async function adminIssue(env, b) {
+  const DB = env.DB, now = Date.now(), id = String(b.id || '');
+  if (!/^[0-9a-f]{12}$/.test(id)) return json({ error: 'input' }, 400, {});
+  const r = await DB.prepare('SELECT r.id, r.uid, r.login, r.contact, m.uid AS m_uid FROM recovery_requests r LEFT JOIN members m ON m.uid = r.uid WHERE r.id = ?1').bind(id).first();
+  if (!r) return json({ error: 'noreq' }, 404, {});
+  if (!r.m_uid) return json({ error: 'nomember' }, 404, {});
+  const rc = newRc(), exp = now + RC_TEMP_MS;
+  await DB.batch([
+    DB.prepare('UPDATE members SET rh = ?2, rc_exp = ?3, fails = 0, fail_at = 0 WHERE uid = ?1').bind(r.uid, await seal(enc.encode(rcNorm(rc))), exp),
+    DB.prepare("UPDATE recovery_requests SET status = 'sent', handled = ?2, used = NULL WHERE id = ?1").bind(id, now)
+  ]);
+  return json({ ok: true, rc, exp, login: r.login, contact: r.contact }, 200, {});
+}
+async function adminClose(env, b) {
+  const id = String(b.id || '');
+  if (!/^[0-9a-f]{12}$/.test(id)) return json({ error: 'input' }, 400, {});
+  await env.DB.prepare("UPDATE recovery_requests SET status = 'closed', handled = ?2 WHERE id = ?1 AND status = 'open'").bind(id, Date.now()).run();
+  return json({ ok: true }, 200, {});
 }
 
 function kstTime(t) {
@@ -663,6 +833,29 @@ td.empty{text-align:center;color:var(--sub);padding:22px 14px}
 .na{color:var(--faint)}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
 .note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
+#reqBox{margin-bottom:30px}
+h2.first{margin-top:0;display:flex;align-items:center;gap:8px}
+.badge{padding:2px 10px;border-radius:999px;background:var(--warn);color:#fff;font-size:12px;font-weight:700;letter-spacing:0}
+.req{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.req.is-open{border-color:var(--accent)}
+.req.focus{box-shadow:0 0 0 3px var(--track)}
+.req-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.req-h b{font-size:16px}
+.req-t{font-size:13px;color:var(--sub)}
+.tag{margin-left:auto;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--track);color:var(--sub)}
+.tag.open{background:var(--accent);color:var(--onAccent)}
+.tag.ok{color:var(--accent)}
+.req-d{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:12px 0 0;font-size:14px}
+.req-d dt{color:var(--sub);font-weight:600;white-space:nowrap}
+.req-d dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.ev-session,.ev-device{color:var(--accent);font-weight:600}
+.ev-other,.warn{color:var(--warn)}
+button.mini{padding:2px 9px;font-size:12px;margin-left:4px;border-radius:8px}
+a.btn{display:inline-block;font-size:14px;font-weight:700;border-radius:10px;padding:9px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.issued{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--line)}
+.issued .code{margin:2px 0 4px;font:700 22px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--accent)}
+.issued .s{margin:0 0 10px}
+.issued textarea{width:100%;font:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
 @media (max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.card{padding:12px}.v{font-size:23px}th,td{padding:8px 10px}}
 </style>
@@ -682,6 +875,11 @@ td.empty{text-align:center;color:var(--sub);padding:22px 14px}
 </section>
 
 <div id="dash" hidden>
+  <section id="reqBox" hidden>
+    <h2 class="first">복구 신청 <span class="badge" id="reqBadge" hidden></span></h2>
+    <div id="reqList"></div>
+    <p class="note">복구 코드를 잃어버린 회원이 회원 화면에서 보낸 신청입니다. 신청이 오면 선생님 메일로도 알림이 갑니다. 「임시 복구 코드 만들기」를 누르면 7일 동안 쓸 수 있는 코드와 보낼 안내문이 나옵니다. 본인인지 확실하지 않으면 연락처로 먼저 확인하십시오. 처리한 신청은 30일, 처리하지 않은 신청은 90일이 지나면 연락처와 함께 지워집니다.</p>
+  </section>
   <section class="cards" id="cards"></section>
   <h2>날짜별 가입 (최근 30일)</h2>
   <div class="box"><div class="chart" id="chart"></div><div class="axis"><span id="ax0"></span><span id="ax1"></span></div></div>
@@ -759,7 +957,103 @@ td.empty{text-align:center;color:var(--sub);padding:22px 14px}
       $('prev').disabled = j.page <= 0; $('next').disabled = to >= j.total;
     });
   }
-  function load() { show(true); return Promise.all([stats(), list()]).catch(function () {}); }
+  /* ---------- 복구 신청 ---------- */
+  var EV = {
+    session: '이 아이디로 지금도 로그인되어 있는 기기에서 신청했습니다(가장 확실).',
+    device: '이 아이디로 공부한 기록이 남아 있는 기기에서 신청했습니다.',
+    other: '다른 회원의 기록만 남아 있는 기기에서 신청했습니다(공용 기기이거나 본인이 아닐 수 있음).',
+    none: '회원 기록이 없는 기기에서 신청했습니다(새 기기나 다른 브라우저이거나 브라우저 데이터를 지운 경우).'
+  };
+  var KONTO = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/konto/#login';
+  function opt(t) { return t ? when(t) : '<span class="na">—</span>'; }
+  function tagOf(x) {
+    if (x.status === 'open') return '<span class="tag open">처리할 신청</span>';
+    if (x.status === 'sent') return '<span class="tag">임시 복구 코드 만듦 · ' + when(x.handled) + '</span>';
+    if (x.status === 'used') return '<span class="tag ok">회원이 새 비밀번호를 만듦 · ' + when(x.used) + '</span>';
+    return '<span class="tag">닫음 · ' + when(x.handled) + '</span>';
+  }
+  function reqItem(x) {
+    var acct = x.member ? '가입 ' + when(x.mCreated) + ' · 마지막 로그인 ' + opt(x.lastLogin) + ' · 마지막 학습 ' + opt(x.lastSync) + ' · 저장된 기록 ' + fmt(x.recs) + '개'
+      : '<span class="warn">탈퇴했거나 없는 회원입니다.</span>';
+    var btns = '';
+    if (x.member) btns += '<button class="' + (x.status === 'open' ? 'primary' : '') + '" data-issue="' + x.id + '">' + (x.status === 'open' ? '임시 복구 코드 만들기' : '임시 복구 코드 다시 만들기') + '</button>';
+    if (x.status === 'open') btns += '<button data-close="' + x.id + '">신청 닫기</button>';
+    return '<article class="req' + (x.status === 'open' ? ' is-open' : '') + '" data-r="' + x.id + '">' +
+      '<div class="req-h"><b>' + esc(x.login) + '</b><span class="req-t">' + when(x.created) + ' 신청' + (x.n30 > 1 ? ' · 최근 30일 신청 ' + x.n30 + '번' : '') + (x.mailed ? '' : ' · 서버에서 알림 메일을 보내지 못함') + '</span>' + tagOf(x) + '</div>' +
+      '<dl class="req-d"><dt>연락처</dt><dd>' + esc(x.contact) + ' <button class="mini" data-copy="' + esc(x.contact) + '">복사</button></dd>' +
+      '<dt>남긴 말</dt><dd>' + (x.note ? esc(x.note).replace(/\\n/g, '<br>') : '<span class="na">없음</span>') + '</dd>' +
+      '<dt>신청한 기기</dt><dd class="ev-' + esc(x.ev) + '">' + (EV[x.ev] || EV.none) + '</dd>' +
+      '<dt>계정</dt><dd>' + acct + '</dd></dl>' +
+      (btns ? '<div class="row">' + btns + '</div>' : '') + '<div class="issued" hidden></div></article>';
+  }
+  function badge(n) { $('reqBadge').hidden = !n; $('reqBadge').textContent = '처리할 신청 ' + n + '건'; }
+  function requests() {
+    return api('requests').then(function (j) {
+      var rows = j.rows || [];
+      $('reqBox').hidden = !rows.length;
+      badge(j.open || 0);
+      $('reqList').innerHTML = rows.map(reqItem).join('');
+      focusReq();
+    });
+  }
+  /* 메일의 링크(/admin#r=신청번호)로 들어오면 그 신청을 보여 줍니다 */
+  function focusReq() {
+    var m = /^#r=([0-9a-f]{12})$/.exec(location.hash || ''), el = m && document.querySelector('[data-r="' + m[1] + '"]');
+    if (!el) return;
+    el.classList.add('focus');
+    setTimeout(function () { el.scrollIntoView({ block: 'center' }); }, 60);
+  }
+  function guide(login, rc, exp) {
+    return '안녕하세요. 소피아 독일어학원입니다.\\nSODA Lehrwerk 회원 복구 신청을 확인했습니다.\\n\\n아이디: ' + login + '\\n임시 복구 코드: ' + rc + '\\n사용 기한: ' + when(exp) + '까지\\n\\n' +
+      KONTO + ' 에서 「비밀번호를 잊었어요」를 누르고 아이디, 임시 복구 코드, 새 비밀번호를 넣어 주십시오. 새 비밀번호를 만들면 새 복구 코드가 나오니 따로 보관해 주십시오.';
+  }
+  function sendLink(contact, msg) {
+    var c = String(contact || '').trim(), tel = c.replace(/[\\s().-]/g, '');
+    if (/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$/.test(c)) return '<a class="btn" href="mailto:' + c + '?subject=' + encodeURIComponent('[SODA Lehrwerk] 회원 복구 코드 안내') + '&body=' + encodeURIComponent(msg) + '">메일 쓰기</a>';
+    if (/^\\+?[0-9]{9,15}$/.test(tel)) return '<a class="btn" href="sms:' + tel + '?&body=' + encodeURIComponent(msg) + '">문자 쓰기</a>';
+    return '';
+  }
+  function copy(text, btn) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', label);
+    var done = function (ok) { btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다'; setTimeout(function () { btn.textContent = label; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  }
+  $('reqList').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b) return;
+    var art = b.closest('.req');
+    if (b.hasAttribute('data-copy')) { copy(b.getAttribute('data-copy'), b); return; }
+    if (b.hasAttribute('data-copytext')) { copy(art.querySelector('.issued textarea').value, b); return; }
+    if (b.hasAttribute('data-close')) {
+      if (!confirm('이 신청을 닫습니다. 임시 복구 코드는 만들지 않습니다. 계속할까요?')) return;
+      b.disabled = true;
+      api('close', { id: b.getAttribute('data-close') }).then(function () { requests(); }, function () { b.disabled = false; });
+      return;
+    }
+    if (!b.hasAttribute('data-issue')) return;
+    var login = art.querySelector('.req-h b').textContent;
+    if (!confirm(login + '의 임시 복구 코드를 만듭니다.\\n지금 쓰던 복구 코드는 더 쓸 수 없게 되고, 새 코드는 7일 동안 쓸 수 있습니다. 계속할까요?')) return;
+    b.disabled = true;
+    api('issue', { id: b.getAttribute('data-issue') }).then(function (j) {
+      b.disabled = false;
+      if (!j.ok) { alert(j.error === 'nomember' ? '탈퇴했거나 없는 회원이라 만들 수 없습니다.' : '만들지 못했습니다. 다시 해 주십시오.'); return; }
+      var msg = guide(j.login, j.rc, j.exp), box = art.querySelector('.issued');
+      box.innerHTML = '<div class="k">임시 복구 코드</div><p class="code">' + esc(j.rc) + '</p>' +
+        '<p class="s">' + when(j.exp) + '까지 쓸 수 있습니다. 이 코드는 지금 이 화면에서만 보입니다. 다시 만들면 앞 코드는 쓸 수 없습니다.</p>' +
+        '<label>보낼 안내문</label><textarea readonly rows="10">' + esc(msg) + '</textarea>' +
+        '<div class="row"><button class="primary" data-copytext>안내문 복사</button>' + sendLink(j.contact, msg) + '</div>';
+      box.hidden = false;
+      art.classList.remove('is-open');
+      var tag = art.querySelector('.tag'); tag.className = 'tag'; tag.textContent = '임시 복구 코드 만듦 · ' + when(Date.now());
+      var cl = art.querySelector('[data-close]'); if (cl) cl.remove();
+      b.className = ''; b.textContent = '임시 복구 코드 다시 만들기';
+      api('requests').then(function (r) { badge(r.open || 0); }, function () {});
+    }, function () { b.disabled = false; });
+  });
+  window.addEventListener('hashchange', focusReq);
+
+  function load() { show(true); return Promise.all([requests(), stats(), list()]).catch(function () {}); }
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = this.querySelector('button'); btn.disabled = true; $('loginErr').textContent = '';
