@@ -38,6 +38,10 @@ await t('상태 확인', async () => {
   const r = await call(w, '/', null, { method: 'GET' });
   assert.equal(r.st, 200); assert.deepEqual([r.j.ok, r.j.service, r.j.admin], [true, 'soda-members', false]);
 });
+await t('회원 수(GET /stats): 처음에는 0명', async () => {
+  const r = await call(w, '/stats', null, { method: 'GET' });
+  assert.equal(r.st, 200); assert.deepEqual(r.j, { ok: true, members: 0 }); assert.equal(r.h.get('access-control-allow-origin'), ORIGIN);
+});
 await t('가입: 아이디는 소문자로, 토큰·복구 코드를 줌', async () => {
   const r = await call(w, '/signup', { login: '  Mina.Kim ', pk: pk(1), hp: '' });
   assert.equal(r.st, 200, r.text);
@@ -51,6 +55,9 @@ await t('가입: 아이디는 소문자로, 토큰·복구 코드를 줌', async
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE uid = ?').get(A.uid).n, 1);
   assert.ok(!db.prepare('SELECT th FROM sessions').get().th.includes(A.tok));
   assert.equal(db.prepare('SELECT signups FROM daily').get().signups, 1);
+});
+await t('회원 수: 가입하면 늘어남', async () => {
+  assert.equal((await call(w, '/stats', null, { method: 'GET' })).j.members, 1);
 });
 await t('가입: 같은 아이디(대소문자 달라도)·예약어는 409', async () => {
   assert.equal((await call(w, '/signup', { login: 'MINA.KIM', pk: pk(2) })).j.error, 'taken');
@@ -371,6 +378,22 @@ await t('탈퇴하면 그 회원의 복구 신청도 지움', async () => {
 await t('회원관리 화면: 복구 신청 칸과 메일 링크(#r=)', async () => {
   const r = await call(w, '/admin', null, { method: 'GET', origin: '' });
   assert.match(r.text, /id="reqBox"/); assert.match(r.text, /#r=\(\[0-9a-f\]\{12\}\)/); assert.doesNotMatch(r.text, /\$\{/);
+});
+await t('첫 버전이 만든 표(members에 rc_exp 없음)에서도 그대로 동작: 칸을 더함', async () => {
+  const env4 = { DB: makeD1(), MAIL_URL: 'off' }, c4 = mk(env4), db4 = env4.DB._db;
+  /* 첫 버전(2026-12-13 배포)의 members 표 그대로 */
+  db4.exec('CREATE TABLE members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0)');
+  db4.prepare("INSERT INTO members (uid, login, ph, rh, created) VALUES ('0123456789abcdef0123', 'early.bird', 'x$y', 'x$y', ?)").run(NOW);
+  const w4 = await load();
+  const r = await c4(w4, '/signup', { login: 'after.update', pk: pk(1) });
+  assert.equal(r.st, 200, r.text);
+  assert.ok(db4.prepare('PRAGMA table_info(members)').all().some(c => c.name === 'rc_exp'));
+  assert.equal(db4.prepare("SELECT rc_exp FROM members WHERE login = 'early.bird'").get().rc_exp, 0, '전에 있던 회원은 0');
+  assert.equal((await c4(w4, '/login', { login: 'after.update', pk: pk(1) })).st, 200);
+  assert.equal((await c4(w4, '/recover', { login: 'after.update', rc: r.j.rc, npk: pk(2) })).st, 200);
+  assert.equal((await c4(w4, '/recovery-request', { login: 'early.bird', contact: 'eb@example.com' })).st, 200);
+  const w5 = await load(); /* 새 Worker 인스턴스: 칸이 이미 있으면 그대로 */
+  assert.equal((await c4(w5, '/login', { login: 'after.update', pk: pk(2) })).st, 200);
 });
 await t('관리자 비밀번호를 바꾸면 전에 준 토큰은 무효', async () => {
   env.ADMIN_PASSWORD = 'another-secret-9';

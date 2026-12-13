@@ -376,12 +376,13 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:2px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:13px;bottom:10px}
 }
-/* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자, 재방문율, 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker). 서버 답이 오기 전에는 숨김 */
+/* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자, 재방문율, 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker), 맨 오른쪽에 회원 수(soda-members Worker). 서버 답이 오기 전에는 숨김 */
 #inhalt .vc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px 22px;background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;opacity:0;transition:opacity .4s var(--ease)}
 #inhalt .vc.on{opacity:1}
 #inhalt .vc[hidden]{display:none}
 #inhalt .vc-i{display:flex;align-items:baseline;gap:8px;min-width:0}
 #inhalt .vc-i[hidden]{display:none}
+#inhalt .vc-mem{margin-left:auto}
 #inhalt .vc-n{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
 #inhalt .vc-l{font-size:13px;font-weight:600;color:var(--text-m)}
 #inhalt .vc-dot{align-self:center;width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.45);animation:vcp 2.4s ease-out infinite}
@@ -439,6 +440,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <div class="vc-i"><b class="vc-n" id="vc-total">0</b><span class="vc-l">누적 접속자</span></div>
         <div class="vc-i" id="vc-rate-i" hidden><b class="vc-n" id="vc-rate">0%</b><span class="vc-l">재방문율</span></div>
         <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
+        <div class="vc-i vc-mem" id="vc-mem-i" hidden><b class="vc-n" id="vc-mem">0</b><span class="vc-l">회원</span></div>
       </div>
       <section class="cat" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
@@ -901,6 +903,23 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
   function start(){load();if(!timer)timer=setInterval(load,30000);}
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
   start();
+})();
+</script>
+<script>
+/* 회원 수: Lehrwerk 회원 서버(soda-members Worker, tools/members-worker)의 /stats. 카운터 줄 맨 오른쪽에 보이고, 답이 없거나 0명이면 숨깁니다. 5분마다 다시 불러옵니다 */
+(function(){
+  var URL='https://soda-members.windschlaf.workers.dev/stats',it=document.getElementById('vc-mem-i'),n=document.getElementById('vc-mem'),last=0;
+  if(!it||!n||!window.fetch)return;
+  function load(){
+    if(document.visibilityState==='hidden'||Date.now()-last<60000)return;
+    last=Date.now();
+    fetch(URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+      if(!d||!d.ok||!isFinite(d.members))return;
+      n.textContent=Number(d.members).toLocaleString('ko-KR');it.hidden=!(d.members>0);
+    }).catch(function(){});
+  }
+  load();setInterval(load,300000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
 })();
 </script>
 <!-- ===== /접속자 카운터 ===== -->

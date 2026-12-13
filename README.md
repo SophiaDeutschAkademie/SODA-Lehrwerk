@@ -272,7 +272,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 ### 회원 서버(Cloudflare Worker `soda-members`)
 
 - **코드.** `tools/members-worker/worker.js`. 주소는 `https://soda-members.windschlaf.workers.dev`이고 `konto/index.html`, SODA-LERNPORTAL `sync.js`(`MAPI`), `vokalab/index.html`(`voka-sync-js`의 `MAPI`)이 이 주소를 씁니다. 학습 기록 부분(`/kv`, `/sync`, 표 `kvrev`·`kv`·`head`·`rec`)은 학습 포탈 저장 서버 `soda-sync`(SODA-LERNPORTAL `sync-server/soda-sync.js`)의 코드를 그대로 옮기고 학생 확인만 회원 로그인 토큰으로 바꿨습니다. 저 코드를 고치면 이쪽도 같이 고칩니다.
-- **경로.** 회원: `POST /signup /login /me /logout /password /recover /recovery-code /withdraw /recovery-request`. 학습 기록: `POST /kv /sync`. 상태 확인: `GET /`. 관리자: `GET /admin`, `POST /admin/api`. 요청은 `https://sophiadeutschakademie.github.io`에서 온 것만 받습니다(시험할 때는 변수 `EXTRA_ORIGINS`에 주소를 더함). 한 시간에 가입은 60명까지만 받습니다. 아이디 `admin`·`soda`·`sophia`·`teacher` 등은 쓸 수 없습니다(`RESERVED`).
+- **경로.** 회원: `POST /signup /login /me /logout /password /recover /recovery-code /withdraw /recovery-request`. 학습 기록: `POST /kv /sync`. 상태 확인: `GET /`. 회원 수: `GET /stats`(`{ok, members}`, 목차 카운터 줄의 「회원」). 관리자: `GET /admin`, `POST /admin/api`. 요청은 `https://sophiadeutschakademie.github.io`에서 온 것만 받습니다(시험할 때는 변수 `EXTRA_ORIGINS`에 주소를 더함). 한 시간에 가입은 60명까지만 받습니다. 아이디 `admin`·`soda`·`sophia`·`teacher` 등은 쓸 수 없습니다(`RESERVED`).
 - **표.** `members`(회원 번호 `uid`, 아이디, 비밀번호·복구 코드 해시, 임시 복구 코드의 끝 시각 `rc_exp`, 가입·마지막 로그인·마지막 학습 시각, 틀린 횟수), `sessions`(로그인 토큰 해시, 마지막 사용, 끝나는 시각), `daily`(한국 날짜별 가입·탈퇴 수), `recovery_requests`(복구 신청: 아이디, 연락처, 남긴 말, 기기 확인, 신청·처리 시각, 상태 `open`·`sent`·`used`·`closed`, 메일 보냄), `sys`(서버가 처음 만든 비밀 값), 학습 기록 표 네 개. 표는 첫 요청 때 자동으로 만들어집니다.
 - **알림 메일 주소.** `worker.js`의 `MAIL_URL`(제출 받기 Apps Script 웹 앱 주소, 다른 앱의 `SUBMIT_URL`과 같음)입니다. Apps Script를 새로 배포해 주소가 바뀌면 이 값을 고치거나 Worker 변수 `MAIL_URL`에 새 주소를 넣습니다. `off`로 두면 메일 없이 회원관리 화면에만 보입니다. Apps Script의 `lehrwerk` 형식을 바꾸면 복구 신청 메일도 함께 확인합니다.
 - **관리자 화면.** `https://soda-members.windschlaf.workers.dev/admin`. Worker의 비밀 변수 `ADMIN_PASSWORD`로 들어가고 12시간 유지됩니다(비밀번호를 바꾸면 전에 들어온 화면은 끝남). 복구 신청이 있으면 맨 위에 「복구 신청」(처리할 신청 수, 신청마다 연락처·남긴 말·기기 확인·계정, 「임시 복구 코드 만들기」·「신청 닫기」)이 나옵니다. 가입 통계(전체 회원과 지금까지 가입·탈퇴, 오늘·최근 7일·최근 30일 가입, 최근 7일·30일 이용 회원, 학습 기록을 저장한 회원, 최근 30일 가입 그래프), 회원 명단(아이디 검색, 최근 가입·오래된 가입·최근 이용·아이디 순, 50명씩), 「명단 내려받기 (CSV)」(아이디, 가입, 마지막 로그인, 마지막 학습, 저장된 학습 기록 수, 엑셀용 BOM)가 있습니다. 비밀번호와 학습 기록 내용은 보이지 않습니다. 검색에 나오지 않게 막아 두었습니다.
@@ -405,7 +405,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 ## 접속자 카운터
 
-목차 맨 위 한 줄에 「누적 접속자」, 「재방문율」, 「지금 공부 중」 인원이 나옵니다. 서버(Cloudflare Worker `soda-counter`)가 답하지 않으면 이 줄은 숨겨 두고, 재방문율 값이 없으면 그 칸만 숨깁니다. 기간별 숫자는 선생님용 접속 통계 페이지에서 봅니다.
+목차 맨 위 한 줄에 「누적 접속자」, 「재방문율」, 「지금 공부 중」 인원이 나오고, 맨 오른쪽에 「회원」 수가 나옵니다(아래 「Lehrwerk 회원」의 회원 서버 `GET /stats`, 탈퇴한 회원은 빠짐. 답이 없거나 0명이면 그 칸만 숨기고, 5분마다 다시 불러옵니다). 서버(Cloudflare Worker `soda-counter`)가 답하지 않으면 이 줄은 숨겨 두고, 재방문율 값이 없으면 그 칸만 숨깁니다. 기간별 숫자는 선생님용 접속 통계 페이지에서 봅니다.
 
 - 세는 방법: 각 학습 앱 페이지(`index.html`의 `#soda-presence`)가 브라우저에 만든 무작위 id(쿠키 `soda_vid`)를 1분마다 서버로 보냅니다. 탭이 백그라운드이면 보내지 않습니다. 「누적」은 지금까지 온 서로 다른 id 수, 「지금 공부 중」은 최근 2분 안에 신호를 보낸 id 수에 기본 6명을 더해서 보여 줍니다(목차 화면 코드의 `LIVE_BASE`). 같은 학생이 폰과 컴퓨터로 들어오면 2명으로 셉니다. 이름·IP·학습 기록은 저장하지 않습니다.
 - 쿠키: 페이지를 열 때마다 같은 값으로 1년짜리 쿠키를 다시 씁니다. Safari(아이폰·맥)는 스크립트로 쓴 쿠키를 7일까지만 두므로, 7일 안에 다시 오면 같은 사람으로 이어지고 7일 넘게 오지 않으면 새 사람으로 셉니다. 2026.12.13 전에는 처음 한 번만 써서 Safari에서는 계속 오는 학생도 7일마다 새 사람이 됐습니다. 쿠키 대신 localStorage에 두지 않는 까닭은 학습 포탈 `sync.js`가 localStorage 값을 다른 기기로 옮기기 때문입니다.

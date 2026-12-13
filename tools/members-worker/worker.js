@@ -22,6 +22,7 @@
 
    요청 (본문은 JSON)
    - GET  /                 상태 확인
+   - GET  /stats            {ok, members}  지금 회원 수(Lehrwerk 목차 맨 위 카운터 줄의 맨 오른쪽에 보임)
    - POST /signup           {login, pk, hp} → {ok, uid, login, tok, exp, rc}       hp: 사람에게 보이지 않는 칸(채워져 오면 거절)
    - POST /login            {login, pk} → {ok, uid, login, tok, exp}
    - POST /me               {tok} → {ok, uid, login, created, lastSync, recs}
@@ -93,6 +94,7 @@ export default {
     }
     try {
       if (request.method === 'GET' && (path === '/' || path === '/health')) return json(await health(env), 200, cors);
+      if (request.method === 'GET' && path === '/stats') return json(await publicStats(env), env.DB ? 200 : 500, cors);
       if (request.method !== 'POST') return json({ error: 'method' }, 405, cors);
       if (origin && !allowed) return json({ error: 'origin' }, 403, cors);
       if (!env.DB) return json({ error: 'nodb', message: 'D1 바인딩(DB)이 없습니다.' }, 500, cors);
@@ -151,6 +153,14 @@ async function health(env) {
   catch (e) { return { ok: false, service: 'soda-members', db: 'error' }; }
 }
 
+/* 목차 카운터에 보이는 회원 수(탈퇴한 회원은 빠짐) */
+async function publicStats(env) {
+  if (!env.DB) return { ok: false };
+  await schema(env);
+  const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM members').first('n');
+  return { ok: true, members: Number(n) || 0 };
+}
+
 function schema(env) {
   if (!schemaReady) {
     const DB = env.DB;
@@ -174,9 +184,15 @@ function schema(env) {
       DB.prepare('CREATE TABLE IF NOT EXISTS kvrev (sid TEXT PRIMARY KEY, rev INTEGER NOT NULL DEFAULT 0, up INTEGER)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS kv (sid TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, rev INTEGER NOT NULL, sz INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (sid, k))'),
       DB.prepare('CREATE INDEX IF NOT EXISTS kv_rev ON kv (sid, rev, k)')
-    ]).catch(e => { schemaReady = null; throw e; });
+    ]).then(() => migrate(DB)).catch(e => { schemaReady = null; throw e; });
   }
   return schemaReady;
+}
+/* 앞 버전이 만든 표에 새 칸 더하기. 2026-12-13 복구 신청: members.rc_exp(첫 버전의 members 표에는 없음) */
+async function migrate(DB) {
+  try { await DB.prepare('SELECT rc_exp FROM members LIMIT 1').all(); return; } catch (e) { /* 칸이 없음 */ }
+  try { await DB.prepare('ALTER TABLE members ADD COLUMN rc_exp INTEGER NOT NULL DEFAULT 0').run(); }
+  catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; } /* 다른 요청이 먼저 더한 경우 */
 }
 
 /* ---------- 암호 도우미 ---------- */
