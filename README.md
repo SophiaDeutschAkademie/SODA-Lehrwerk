@@ -8,7 +8,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 |---|---|---|
 | `grammatik/` | Syntalab | 문법 교재, Lektion 37개와 부록「암기 노트」, 과마다 연습문제 37개(보강 포함)와 통합 복습 4세트. 별도 항목 「C1 문법」에 Lektion 38~46의 교재와 연습 9개, 통합 복습 5. 교재와 연습 모두 인쇄용 PDF(전체·과별) |
 | `lesetraining/` | SODA Lesetraining | 독해 훈련, A1–C1, 텍스트 135개 |
-| `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 100세트 |
+| `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 113세트 |
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 15챕터(총 75개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `sprechtraining/` | SODA Sprechtraining | 말하기 훈련, A1–C1과 MZ 구어체, 대화 60개, 독일어 음성 721줄 |
 | `diktattraining/` | SODA Diktattraining | 받아쓰기 훈련, A1–C1, 문장 563개(56세트), 문장마다 음성, 틀린 곳을 종류별로 표시(어미·관사·철자·빠진 단어 등), 다시 쓸 문장, 나의 기록, 「선생님께 기록 보내기」(소피아 독일어학원 수강생 전용 안내 팝업) |
@@ -156,6 +156,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 - 처음 88세트는 듣기 훈련 루틴 빌더로 만든 것이고 원고가 이 저장소에 없습니다. 자료는 `hoertraining/index.html`의 `routine-data`에만 있습니다.
 - 89번째 세트부터는 `hoertraining/tools/sets.py`로 만들어 그 자료 뒤에 덧붙입니다. 원고는 `hoertraining/tools/src/<세트>.txt`이고, 원고 형식과 쓰는 규칙은 `hoertraining/tools/README.md`에 있습니다.
+- 2026-12-13에 지문이 둘 이상이던 A2·B1·B2 Set 01–04를 한 세트에 지문 하나로 나눴습니다. 첫 지문은 그 세트에 남고, 나머지 지문 13개는 A2 Set 21–25, B1 Set 21–24, B2 Set 21–24가 되었습니다(내역은 `hoertraining/tools/README.md` 「세트 나누기」). 지문 id와 음원은 그대로라 학생 기록이 이어집니다. 새 세트 번호는 A2_26, B1_25, B2_25부터 씁니다.
 - 순서는 `check`(원고 검사) → `tts`(화자별 음성 대본) → 음성 만들기 → `mix`(음원) → `merge`(앱에 넣기) → `walk.py`(브라우저에서 7단계 눌러 보기)입니다.
 - `merge`는 `sw.js`의 음원 목록과 `VERSION`, 그리고 세트 수가 적힌 곳(앱 제목·설명, `manifest.webmanifest`, `tools/seo.py`, 이 문서의 자료 표, 목차 칸, `lernmethoden/`의 바로가기 칸)을 함께 고칩니다. 목차 칸의 업데이트 날짜와 공지는 직접 고칩니다.
 - 처음 88세트의 글을 고칠 때는 `routine-data`를 직접 고친 뒤 `python3 hoertraining/tools/sets.py merge`를 실행합니다. `sw.js`의 `VERSION`이 바뀌어 학생 기기가 새 내용을 받습니다.

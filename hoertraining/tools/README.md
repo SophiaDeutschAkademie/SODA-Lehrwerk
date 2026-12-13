@@ -4,6 +4,8 @@
 
 2026.11.04까지 만든 88세트는 원고(spec)가 이 저장소에 없습니다. 그래서 새 세트는 이 폴더의 `sets.py`로 만들어 기존 자료 뒤에 덧붙입니다. 앱 코드는 건드리지 않습니다.
 
+2026.12.13에 지문이 둘 이상이던 세트(A2·B1·B2 Set 01–04)를 한 세트에 지문 하나로 나눴습니다(맨 아래 「세트 나누기」). 그래서 새로 만드는 세트 번호는 A2_26, B1_25, B2_25부터입니다. `merge`는 이미 다른 지문이 든 세트 번호를 쓰면 멈춥니다.
+
 ## 파일
 
 ```
@@ -18,13 +20,13 @@ tts/<이름>_<파일>_s<화자>_<번호>.json   화자별 음성 대본 묶음, 
 ## 순서
 
 ```
-python3 hoertraining/tools/sets.py check a2-21            # 오류 0이 될 때까지 원고를 고칩니다. -v를 붙이면 공통 낱말에서 채운 낱말도 보여 줍니다
-python3 hoertraining/tools/sets.py tts h2 a2-21           # tts/h2_*.json (화자마다 760자쯤으로 나눈 대본)
+python3 hoertraining/tools/sets.py check a2-26            # 오류 0이 될 때까지 원고를 고칩니다. -v를 붙이면 공통 낱말에서 채운 낱말도 보여 줍니다
+python3 hoertraining/tools/sets.py tts h2 a2-26           # tts/h2_*.json (화자마다 760자쯤으로 나눈 대본)
 #   묶음마다 ElevenLabs(Eleven v3, language_code de)로 음성을 만들고, 같은 음성의 낱말별 시각을 받아
 #   한 폴더에 <묶음 이름>.mp3 와 <묶음 이름>.words.json 으로 저장합니다
-python3 hoertraining/tools/sets.py mix 받은폴더 a2-21      # audio/a2-21-a.mp3, src/a2-21.t.json. 마지막 줄이 "NEEDS ATTENTION: none"이어야 합니다
+python3 hoertraining/tools/sets.py mix 받은폴더 a2-26      # audio/a2-26-a.mp3, src/a2-26.t.json. 마지막 줄이 "NEEDS ATTENTION: none"이어야 합니다
 python3 hoertraining/tools/sets.py merge                  # index.html, sw.js, 세트 수가 적힌 곳을 모두 고칩니다. 여러 번 실행해도 결과가 같습니다
-python3 hoertraining/tools/walk.py A2_21                  # "ALL PASS"
+python3 hoertraining/tools/walk.py A2_26                  # "ALL PASS"
 ```
 
 그다음 목차(`index.html`)의 Hörtraining 칸 업데이트 날짜를 고치고 `notices.json` 맨 앞에 공지를 더한 뒤 커밋합니다.
@@ -126,3 +128,27 @@ richtig / falsch 문항은 선택지 대신 `= richtig` 또는 `= falsch` 한 �
 | B2_20 | Dialekte | 인터뷰, 3지선다 | Moderator = Toni, Frau Lenz = Ithaka | 3분 03초 |
 
 2026.11.28에 만들었습니다. 음성 대본은 묶음 56개, 33,563자입니다.
+
+## 세트 나누기 (2026.12.13)
+
+처음 만든 A2·B1·B2 Set 01–04는 시험 형식대로 지문이 두세 개씩 들어 있었습니다. 한 세트에 지문 하나만 있도록 첫 지문은 그 세트에 남기고, 나머지 지문은 같은 레벨 맨 뒤의 새 세트로 옮겼습니다. 이 새 세트는 원고(`src/`)가 없습니다.
+
+| 세트 | 남은 지문 | 새 세트 | 옮긴 지문 (문항 번호) |
+|---|---|---|---|
+| A2_01 | Nachricht von Marie | A2_21 | Durchsage im Kaufhaus (4–5 → 1–2) |
+| | | A2_22 | Interview mit einem Koch (6–12 → 1–7) |
+| A2_02 | Ausflug nach Lübeck | A2_23 | Anruf wegen einer Wohnung (6–12 → 1–7) |
+| A2_03 | Wochenende | A2_24 | Angebote im Fitnessstudio (6–12 → 1–7) |
+| A2_04 | Ausflug zum Bodensee | A2_25 | Wohnungsbesichtigung (6–12 → 1–7) |
+| B1_01 | Stadtbibliothek | B1_21 | Ohne Auto (6–12 → 1–7) |
+| B1_02 | Neuanfang | B1_22 | Flohmarkt (6–12 → 1–7) |
+| B1_03 | Ohne Smartphone | B1_23 | Wandern (6–12 → 1–7) |
+| B1_04 | Wohnen für Hilfe | B1_24 | Reklamation (6–12 → 1–7) |
+| B2_01 | Bezahlen ohne Bargeld | B2_21 | Aufschieben (7–12 → 1–6) |
+| B2_02 | Vier-Tage-Woche | B2_22 | Stadthitze (7–12 → 1–6) |
+| B2_03 | Handyverbot | B2_23 | Lebensmittel (7–12 → 1–6) |
+| B2_04 | Autofreie Innenstadt | B2_24 | Gewohnheiten (7–12 → 1–6) |
+
+- 표의 이름은 세트 목록에 나오는 설명(`description`)입니다. 나뉜 세트의 설명과 `meta`(지문 종류·문항 수·길이)는 지문 하나에 맞게 다시 썼습니다. 이름이 같은 세트가 생기지 않게 A2_01–04와 B2_01은 지문 제목에서 이름을 새로 지었습니다(B2_10이 이미 Bargeld입니다).
+- 지문 id, 음원, 지문 순서(`items`)는 그대로입니다. 옮긴 지문은 `sec`, 문항 번호(1부터), 상황 설명의 `Aufgabe` 범위, 화자 색 열쇠(`세트|화자`)만 바뀌었습니다.
+- 학생 기록은 지문 id로 이어집니다. 완료 표시는 원래 지문 id로 셉니다. 기록에 적힌 세트(`section`, `sectionLabel`)는 공부한 때의 세트이므로, 앱은 기록 화면·메일·내보내기에서 지문 id로 지금 세트를 찾아 씁니다(`index.html`의 `recNow`). 저장된 기록은 고치지 않습니다.
