@@ -387,10 +387,11 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .vc-mem{margin-left:auto}
 #inhalt .vc-n{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
 #inhalt .vc-l{font-size:13px;font-weight:600;color:var(--text-m)}
+#inhalt .vc-u{margin-left:1px;font-size:15px;font-weight:700;letter-spacing:0}
 #inhalt .vc-dot{align-self:center;width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.45);animation:vcp 2.4s ease-out infinite}
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 @media (prefers-reduced-motion:reduce){#inhalt .vc-dot{animation:none}#inhalt .vc{transition:none}}
-@media (max-width:620px){#inhalt .vc{padding:9px 14px;gap:4px 20px;border-radius:14px}#inhalt .vc-n{font-size:18px}#inhalt .vc-l{font-size:12px}}
+@media (max-width:620px){#inhalt .vc{padding:9px 14px;gap:4px 20px;border-radius:14px}#inhalt .vc-n{font-size:18px}#inhalt .vc-l{font-size:12px}#inhalt .vc-u{font-size:13px}}
 /* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
    맨 위: 공지사항·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
    접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
@@ -477,7 +478,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <div class="vc-i"><b class="vc-n" id="vc-total">0</b><span class="vc-l">누적 접속자</span></div>
         <div class="vc-i" id="vc-rate-i" hidden><b class="vc-n" id="vc-rate">0%</b><span class="vc-l">재방문율</span></div>
         <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
-        <div class="vc-i vc-mem" id="vc-mem-i" hidden><b class="vc-n" id="vc-mem">0</b><span class="vc-l">회원</span></div>
+        <div class="vc-i vc-mem" id="vc-mem-i" hidden><span class="vc-l">회원</span><b class="vc-n"><span id="vc-mem">0</span><span class="vc-u">명</span></b></div>
       </div>
       <section class="cat" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
@@ -946,7 +947,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 })();
 </script>
 <script>
-/* 회원 수: Lehrwerk 회원 서버(soda-members Worker, tools/members-worker)의 /stats. 카운터 줄 맨 오른쪽에 보이고, 답이 없거나 0명이면 숨깁니다. 5분마다 다시 불러옵니다 */
+/* 회원 수: Lehrwerk 회원 서버(soda-members Worker, tools/members-worker)의 /stats. 카운터 줄 맨 오른쪽에 「회원 ○명」으로 보이고, 답이 없거나 0명이면 숨깁니다. 5분마다 다시 불러옵니다 */
 (function(){
   var URL='https://soda-members.windschlaf.workers.dev/stats',it=document.getElementById('vc-mem-i'),n=document.getElementById('vc-mem'),last=0;
   if(!it||!n||!window.fetch)return;
