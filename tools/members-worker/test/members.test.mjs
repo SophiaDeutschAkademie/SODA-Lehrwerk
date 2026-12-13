@@ -248,7 +248,7 @@ await t('회원관리: CSV 내려받기(엑셀용 BOM, 한국 시간)', async ()
   assert.equal(r.st, 200); assert.match(r.h.get('content-type'), /text\/csv/);
   assert.equal(r.text.charCodeAt(0), 0xFEFF);
   const lines = r.text.slice(1).trim().split('\r\n');
-  assert.equal(lines[0], '아이디,가입(한국 시간),마지막 로그인,마지막 학습,저장된 학습 기록 수');
+  assert.equal(lines[0], '아이디,가입(한국 시간),마지막 로그인,마지막 학습,저장된 학습 기록 수,학습 현황 보기 동의');
   assert.equal(lines.length - 1, db.prepare('SELECT COUNT(*) AS n FROM members').get().n);
   assert.match(lines[1], /^[a-z0-9][a-z0-9._-]+,2026-12-\d\d \d\d:\d\d,/);
 });
@@ -385,15 +385,253 @@ await t('첫 버전이 만든 표(members에 rc_exp 없음)에서도 그대로 �
   db4.exec('CREATE TABLE members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0)');
   db4.prepare("INSERT INTO members (uid, login, ph, rh, created) VALUES ('0123456789abcdef0123', 'early.bird', 'x$y', 'x$y', ?)").run(NOW);
   const w4 = await load();
-  const r = await c4(w4, '/signup', { login: 'after.update', pk: pk(1) });
+  const r = await c4(w4, '/signup', { login: 'after.update', pk: pk(1), agree: 2 });
   assert.equal(r.st, 200, r.text);
-  assert.ok(db4.prepare('PRAGMA table_info(members)').all().some(c => c.name === 'rc_exp'));
-  assert.equal(db4.prepare("SELECT rc_exp FROM members WHERE login = 'early.bird'").get().rc_exp, 0, '전에 있던 회원은 0');
+  const cols = db4.prepare('PRAGMA table_info(members)').all().map(c => c.name);
+  for (const c of ['rc_exp', 'agree', 'agree_at']) assert.ok(cols.includes(c), c);
+  const eb = db4.prepare("SELECT rc_exp, agree, agree_at FROM members WHERE login = 'early.bird'").get();
+  assert.deepEqual([eb.rc_exp, eb.agree, eb.agree_at], [0, 1, null], '전에 있던 회원: 기한 없는 복구 코드, 새 안내에 동의 전');
+  assert.equal(db4.prepare("SELECT agree FROM members WHERE login = 'after.update'").get().agree, 2);
+  assert.ok(Number(db4.prepare("SELECT v FROM sys WHERE k = 'act_since'").get().v) > 0, '날짜별 학습 시각을 모으기 시작한 때');
   assert.equal((await c4(w4, '/login', { login: 'after.update', pk: pk(1) })).st, 200);
   assert.equal((await c4(w4, '/recover', { login: 'after.update', rc: r.j.rc, npk: pk(2) })).st, 200);
   assert.equal((await c4(w4, '/recovery-request', { login: 'early.bird', contact: 'eb@example.com' })).st, 200);
   const w5 = await load(); /* 새 Worker 인스턴스: 칸이 이미 있으면 그대로 */
   assert.equal((await c4(w5, '/login', { login: 'after.update', pk: pk(2) })).st, 200);
+});
+/* ───── 회원별 학습 기록: 회원 안내 동의, 날짜별 학습 시각(act), 회원관리 화면 ───── */
+const H = 3600000, DAYMS = 86400000;
+const kday = (t) => Math.floor((t + 9 * H) / DAYMS);
+const slotOf = (t) => Math.floor(((t + 9 * H) % DAYMS) / 300000);
+let B, C;
+await t('가입: 새 안내에 동의(agree 2)하면 동의 시각을 남기고, agree가 없으면(예전 화면) 1', async () => {
+  B = (await call(w, '/signup', { login: 'rec.new', pk: pk(1), agree: 2 })).j;
+  C = (await call(w, '/signup', { login: 'rec.old', pk: pk(1) })).j;
+  const rb = db.prepare('SELECT agree, agree_at FROM members WHERE uid = ?').get(B.uid);
+  assert.deepEqual([rb.agree, rb.agree_at], [2, NOW]);
+  const ro = db.prepare('SELECT agree, agree_at FROM members WHERE uid = ?').get(C.uid);
+  assert.deepEqual([ro.agree, ro.agree_at], [1, null]);
+  assert.equal((await call(w, '/signup', { login: 'rec.weird', pk: pk(1), agree: 7 })).st, 200);
+  assert.equal(db.prepare("SELECT agree FROM members WHERE login = 'rec.weird'").get().agree, 1, '모르는 판은 1');
+  assert.equal((await call(w, '/me', { tok: B.tok })).j.agree, 2);
+  assert.equal((await call(w, '/me', { tok: C.tok })).j.agree, 1);
+});
+await t('날짜별 학습 시각: 동의한 회원만, 한국 날짜·앱·5분 칸으로. 전부터 있던 값(o:1)·이름·설정·지운 값·모르는 키는 빼고 셈', async () => {
+  const t0 = NOW;
+  let r = await call(w, '/kv', { tok: B.tok, now: NOW, since: 0, items: [
+    { k: 'sda-lehrwerk-grammatik-v1', v: '{"v":1,"ls":{"03":{"p":0.4}}}', t: t0 - 20 * 60000 },
+    { k: 'soda-lese-log', v: '[]', t: t0 - 2 * 60000 },
+    { k: 'soda-lese-done', v: '{}', t: t0 - 60000 },
+    { k: 'soda-lese-name', v: '"민아"', t: t0 },
+    { k: 'zdz-level', v: '"b1"', t: t0 },
+    { k: 'soda-basis-v1', v: '{"v":1,"l":{}}', t: t0, o: 1 },
+    { k: 'soda-kinder-v1', v: null, t: t0 },
+    { k: 'something-else', v: '1', t: t0 }
+  ] });
+  assert.equal(r.st, 200, r.text);
+  const rows = db.prepare('SELECT * FROM act WHERE uid = ? ORDER BY app').all(B.uid);
+  assert.deepEqual(rows.map(x => x.app), ['lese', 'syntalab']);
+  assert.deepEqual([rows[0].day, rows[0].n, rows[0].t0, rows[0].t1], [kday(t0), 2, t0 - 2 * 60000, t0 - 60000]);
+  assert.deepEqual(JSON.parse(rows[0].sl).sort((a, b) => a - b), [...new Set([slotOf(t0 - 2 * 60000), slotOf(t0 - 60000)])].sort((a, b) => a - b));
+  assert.deepEqual(JSON.parse(rows[1].sl), [slotOf(t0 - 20 * 60000)]);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM kv WHERE sid = ?').get(B.uid).n, 8, '값 저장은 그대로');
+  r = await call(w, '/kv', { tok: C.tok, now: NOW, since: 0, items: [{ k: 'soda-lese-log', v: '[]', t: NOW }] });
+  assert.equal(r.st, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(C.uid).n, 0, '동의 전 회원은 모으지 않음');
+});
+await t('날짜별 학습 시각: 같은 날·앱이면 더하고 시각을 넓히고 5분 칸을 합침. 기기 시계 차이는 맞추고 30일보다 오래된 시각은 뺌', async () => {
+  const before = db.prepare("SELECT * FROM act WHERE uid = ? AND app = 'lese'").get(B.uid);
+  const late = NOW - 40 * 60000; /* 서버 시각으로 40분 전 */
+  const r = await call(w, '/kv', { tok: B.tok, now: NOW - 2 * H, since: 0, items: [ /* 기기 시계가 2시간 늦음 */
+    { k: 'soda-lese-log', v: '[1]', t: late - 2 * H },
+    { k: 'soda-lese-done', v: '{"a":1}', t: NOW - 2 * H - 40 * DAYMS }
+  ] });
+  assert.equal(r.st, 200, r.text);
+  const after = db.prepare("SELECT * FROM act WHERE uid = ? AND app = 'lese'").get(B.uid);
+  assert.equal(after.n, before.n + 1);
+  assert.equal(after.t0, Math.min(before.t0, late)); assert.equal(after.t1, before.t1);
+  const sl = JSON.parse(after.sl).sort((a, b) => a - b);
+  assert.deepEqual(sl, [...new Set([...JSON.parse(before.sl), slotOf(late)])].sort((a, b) => a - b));
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(B.uid).n, 2, '40일 전 시각은 날짜별 학습에 넣지 않음');
+});
+await t('회원관리: 회원별 학습 기록(member·vals). 동의 전 회원은 계정만', async () => {
+  let r = await call(w, '/admin/api', { op: 'member', atok, login: 'rec.old' }, { origin: SELF });
+  assert.equal(r.st, 200, r.text); assert.equal(r.j.agree, false); assert.equal(r.j.act, undefined); assert.equal(r.j.recs, 1);
+  r = await call(w, '/admin/api', { op: 'vals', atok, login: 'rec.old' }, { origin: SELF });
+  assert.equal(r.st, 403); assert.equal(r.j.error, 'agree');
+  assert.equal((await call(w, '/admin/api', { op: 'member', atok, login: 'nobody.here' }, { origin: SELF })).st, 404);
+  assert.equal((await call(w, '/admin/api', { op: 'member', atok, login: 'x' }, { origin: SELF })).st, 400);
+  assert.equal((await call(w, '/admin/api', { op: 'member', login: 'rec.new' }, { origin: SELF })).st, 401);
+  await call(w, '/sync', { tok: B.tok, app: 'vokalab', rev: 0, ch: [['voka-all-plan', '{"weeks":[{}],"cur":0}', NOW], ['~bak:x:s:voka-all-w1-state', '{}', NOW]] });
+  r = await call(w, '/admin/api', { op: 'member', atok, login: 'REC.new' }, { origin: SELF });
+  assert.equal(r.j.agree, true); assert.equal(r.j.login, 'rec.new');
+  assert.deepEqual(r.j.act.map(x => x[1]).sort(), ['lese', 'syntalab']);
+  const lese = r.j.act.find(x => x[1] === 'lese');
+  assert.equal(lese[0], kday(NOW)); assert.equal(lese[5], JSON.parse(db.prepare("SELECT sl FROM act WHERE uid = ? AND app = 'lese'").get(B.uid).sl).length);
+  assert.deepEqual(r.j.names.vokalab, ['Vokalab', '독일어 단어장']); assert.equal(r.j.actSince, Math.max(Number(db.prepare("SELECT v FROM sys WHERE k = 'act_since'").get().v), B && db.prepare('SELECT agree_at FROM members WHERE uid = ?').get(B.uid).agree_at));
+  r = await call(w, '/admin/api', { op: 'vals', atok, login: 'rec.new' }, { origin: SELF });
+  assert.equal(r.st, 200, r.text); assert.equal(r.j.more, false);
+  const ks = r.j.rows.map(x => x[0] + ':' + x[1] + ':' + x[4]);
+  for (const k of ['0:soda-lese-log:lese', '0:sda-lehrwerk-grammatik-v1:syntalab', '0:soda-lese-name:', '0:something-else:other', '1:voka-all-plan:vokalab']) assert.ok(ks.includes(k), k);
+  assert.ok(!ks.some(k => k.includes('~bak')), '보관용 기록은 뺌');
+  assert.ok(!ks.some(k => k.includes('soda-kinder-v1')), '지운 값은 뺌');
+});
+await t('회원관리: 학습 기록 값은 나누어 줌(60줄·50만 자까지)', async () => {
+  const big = JSON.stringify('x'.repeat(200000)), items = [];
+  for (let i = 0; i < 70; i++) items.push({ k: 'zz-test-' + String(i).padStart(3, '0'), v: i < 3 ? big : '1', t: NOW });
+  assert.equal((await call(w, '/kv', { tok: B.tok, now: NOW, since: 0, items })).st, 200);
+  const got = []; let cur = null, pages = 0;
+  for (;;) {
+    const r = await call(w, '/admin/api', { op: 'vals', atok, login: 'rec.new', cur }, { origin: SELF });
+    assert.equal(r.st, 200, r.text); assert.ok(r.text.length < 700000, '한 번에 너무 많이 주지 않음');
+    r.j.rows.forEach(x => got.push(x[0] + ':' + x[1]));
+    pages++;
+    if (!r.j.more) break;
+    cur = r.j.next; assert.ok(pages < 20);
+  }
+  const n = db.prepare('SELECT COUNT(*) AS n FROM kv WHERE sid = ? AND v IS NOT NULL').get(B.uid).n + db.prepare("SELECT COUNT(*) AS n FROM rec WHERE sid = ? AND v IS NOT NULL AND substr(k, 1, 1) <> '~'").get(B.uid).n;
+  assert.equal(got.length, n); assert.equal(new Set(got).size, n); assert.ok(pages >= 3, 'pages ' + pages);
+  assert.equal(got[got.length - 1], '1:voka-all-plan');
+});
+await t('회원 안내 동의·거두기: 거두면 날짜별 학습 시각을 지우고 선생님 화면에서 다시 잠김', async () => {
+  let r = await call(w, '/agree', { tok: C.tok, on: true });
+  assert.deepEqual(r.j, { ok: true, agree: 2 });
+  const at = db.prepare('SELECT agree_at FROM members WHERE uid = ?').get(C.uid).agree_at;
+  assert.equal(at, NOW);
+  NOW += 1000;
+  await call(w, '/agree', { tok: C.tok });
+  assert.equal(db.prepare('SELECT agree_at FROM members WHERE uid = ?').get(C.uid).agree_at, at, '이미 동의했으면 시각을 바꾸지 않음');
+  await call(w, '/kv', { tok: C.tok, now: NOW, since: 0, items: [{ k: 'soda-diktat-v1', v: '{"v":1}', t: NOW }] });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(C.uid).n, 1);
+  r = await call(w, '/admin/api', { op: 'member', atok, login: 'rec.old' }, { origin: SELF });
+  assert.equal(r.j.agree, true); assert.equal(r.j.actSince, at, '이 회원이 동의한 때부터');
+  r = await call(w, '/agree', { tok: C.tok, on: false });
+  assert.deepEqual(r.j, { ok: true, agree: 1 });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(C.uid).n, 0);
+  assert.deepEqual(Object.values(db.prepare('SELECT agree, agree_at FROM members WHERE uid = ?').get(C.uid)), [1, null]);
+  assert.equal((await call(w, '/admin/api', { op: 'member', atok, login: 'rec.old' }, { origin: SELF })).j.agree, false);
+  assert.equal((await call(w, '/agree', { tok: 'x'.repeat(43) })).st, 401);
+});
+await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 날짜별 학습', async () => {
+  const page = (await call(w, '/admin', null, { method: 'GET', origin: '' })).text;
+  assert.doesNotMatch(page, /\$\{/);
+  const m = /<script id="rec-lib">var REC = \(([\s\S]*?)\)\(\);<\/script>/.exec(page);
+  assert.ok(m, 'rec-lib');
+  const REC = new Function('return (' + m[1] + ')();')();
+  const now = Date.UTC(2026, 11, 13, 9, 0), today = kday(now), at = (d, h, mi) => (today + d) * DAYMS - 9 * H + h * H + (mi || 0) * 60000;
+  const names = (await call(w, '/admin/api', { op: 'member', atok, login: 'rec.new' }, { origin: SELF })).j.names;
+  const R = (k, v, a, t) => ({ k, v: typeof v === 'string' ? v : JSON.stringify(v), t: t || at(0, 12), a });
+  const rows = [
+    R('sda-lehrwerk-grammatik-v1', { v: 1, ls: { '03': { p: 0.42, seen: true }, '01': { p: 1, done: true }, '05': { p: 0 } } }, 'syntalab', at(0, 17)),
+    R('sda-lehrwerk-grammatik-ueb-v1', { v: 1, u: { W1: { a: { k: 0 } }, '01': { q1: { k: 2 }, q2: { v: ['a'], c: 1 }, q3: { p: 1 } } }, l: { '03': { x1: 1, x2: 0 } } }, 'uebungen'),
+    R('soda-kinder-v1', { ko: true, name: '하늘', city: '부천', k: { 1: { done: { 1: true, 2: true, 3: false }, stars: 2 }, 2: { done: {} } } }, 'kinder'),
+    R('soda-basis-v1', { v: 1, o: {}, l: { 'a1-1/1': { d: [0, 1, 2], x: { e1: [1, 0, 1, null] }, f: { name: '민아' }, fin: '2026-12-10', t: at(-1, 20) }, 'a1-1/2': { d: [0], t: at(0, 10) } } }, 'basis'),
+    R('soda-lese-done', { 'b1-03': { r: 8, n: 10 } }, 'lese'),
+    R('soda-lese-log', [{ id: 'b1-03', level: 'b1', no: '03', title: 'Der Mauerfall', ts: new Date(at(0, 9, 30)).toISOString(), right: 8, total: 10 }, { id: 'b1-03', level: 'b1', no: '03', title: 'Der Mauerfall', ts: new Date(at(-1, 21)).toISOString(), right: 6, total: 10 }], 'lese'),
+    R('listening-loop-history-soda-hoertraining', [{ v: 2, ts: at(0, 8), itemId: 'A2_03_A', sectionLabel: 'A2', topic: 'Im Café', first: { correct: 5, total: 8 }, final: { correct: 8, total: 8 }, seconds: 720 }], 'hoer'),
+    R('soda-schreib-draft:b1-02', { text: 'Ich wohne in Bucheon und lerne Deutsch.', check: [], secs: 1500, ts: at(-2, 19) }, 'schreib'),
+    R('soda-schreib-ueb', { 'b1-02': { r: 4, n: 5 } }, 'schreib'),
+    R('soda-schreib-sent', { 'b1-02': { at: '2026-12-11 19:30' } }, 'schreib'),
+    R('soda-diktat-v1', { v: 1, sets: { 'a1-01': { n: 2, ts: at(0, 7), best: 92 } }, hist: [{ ts: at(0, 7), name: 'A1 · Set 01', n: 15, a1: 88.4, secs: 600 }], prog: {}, rev: {} }, 'diktat'),
+    R('soda-nuance:teil', { a: { s: 7, t: 8, d: at(0, 6) }, b1: { s: 5, t: 8, d: at(-3, 6) } }, 'nuance'),
+    R('voka-all-plan', { weeks: [{ start: 0, size: 50 }, { start: 50, size: 50 }], cur: 1 }, 'vokalab'),
+    R('voka-all-w1-state', { mastery: { 0: { rated: 1 }, 1: { learned: true }, 2: {} } }, 'vokalab'),
+    R('voka-all-w1-log', [
+      { ts: at(0, 11), type: 'complete', msg: '학습됨 — Haus (집) · 알아요' },
+      { ts: at(0, 11, 1), type: 'review', msg: '학습 필요 — Baum (나무) · 몰라요' },
+      { ts: at(0, 11, 2), type: 'test', msg: '단어 테스트 — 8/10 정답' },
+      { ts: at(-5, 12), type: 'sum', msg: '평가 30회', s: { d: today - 5, r: 30, ld: 5, ms: 900000, tc: 0, tn: 0 } }
+    ], 'vokalab'),
+    R('voka-ex-b1-plan', { weeks: [{}], cur: 0 }, 'vokalab'),
+    R('soda-vmp-leitner-v3', { 'auf|denken an': { b: 1, due: today + 1 }, 'an|glauben an': { b: 3, due: today + 7 }, 'für|sorgen für': { b: 0, due: today - 1 } }, 'vmp'),
+    R('soda-chunking-known', { c1: true, c2: true, c3: false }, 'redemittel'),
+    R('sodaGZB1.v1.mt3.lesen.result', { v: 1, mod: 'lesen', finished: '2026-12-11 19:40', used: 3600, name: '민아', score: { pts: 22, max: 30 } }, 'goethe'),
+    R('sodaGZB1.v1.mt4.hoeren.state', { v: 1 }, 'goethe'),
+    R('zz-unknown', '1', 'other'),
+    R('soda-jugend-v1', '{broken', 'jugend')
+  ];
+  const act = [[today, 'syntalab', 3, at(0, 17), at(0, 17, 20), 4], [today, 'hoer', 2, at(0, 8), at(0, 8, 12), 1], [today - 1, 'kuerze', 5, at(-1, 22), at(-1, 22, 9), 2]];
+  const S = REC.summarize({ rows, act, names, now });
+  const A = {}; S.apps.forEach(a => { A[a.id] = a; });
+  assert.equal(A.syntalab.amount, '다 읽은 Lektion 1개 · 읽는 중 1개');
+  assert.deepEqual(A.syntalab.items, ['Lektion 01 명사의 성과 관사 · 다 읽음', 'Lektion 03 격과 관사 변화 · 42% 읽음']);
+  assert.equal(A.uebungen.amount, '연습 2개 · 3문항 풀이 · 교재 속 문제 2개');
+  assert.deepEqual(A.uebungen.items, ['연습 01 명사의 성과 관사 · 2/38문항 · 답만 본 문항 1개', '통합 복습 1 · 1/16문항']);
+  assert.equal(A.kinder.amount, '챕터 2개 · 마친 단계 2개 · 별 2개');
+  assert.equal(A.basis.amount, '마친 과 1개 · 보는 중 1개 · 문제 2/3');
+  assert.equal(A.basis.items[0], 'A1-1 · 1과 · 마침 12.10 · 본 순서 3개 · 문제 2/3');
+  assert.equal(A.lese.amount, '텍스트 1개 · 정답률 80% · 채점 2번');
+  assert.equal(A.hoer.amount, '지문 1개 · 1번 · 약 12분');
+  assert.equal(A.schreib.amount, '글 1편 · 단어 7개 · 연습 1개 · 제출 1편');
+  assert.equal(A.diktat.amount, '세트 1개 · 연습 1번 · 문장 15개 · 약 10분');
+  assert.equal(A.nuance.amount, '세트 1개 · 단계 2개 · 정답 12/16'); assert.deepEqual(A.nuance.items, ['Teil · A1·A2 7/8, B1 5/8']);
+  assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
+  assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차']);
+  assert.equal(A.vmp.amount, '카드 3장 공부 · 외운 카드 2장 (전체 324장)');
+  assert.equal(A.redemittel.amount, '외운 표현 2개 (전체 279개)');
+  assert.equal(A.goethe.amount, '마친 영역 1개 · 푸는 중 1개');
+  assert.deepEqual(A.goethe.items, ['Goethe B1 Modelltest 3 Lesen · 22/30점 · 12.11', 'Goethe B1 Modelltest 4 Hören · 푸는 중']);
+  assert.equal(A.other.amount, '저장된 기록 1개'); assert.equal(A.other.name, '그 밖의 기록');
+  assert.equal(A.jugend.amount, '마친 과 0개 · 보는 중 0개', '읽지 못한 값도 화면을 멈추지 않음');
+  assert.equal(A.kuerze.amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
+  assert.equal(A.syntalab.name, 'Syntalab'); assert.equal(A.syntalab.sub, '문법 교재');
+  assert.equal(S.apps[0].id, 'syntalab', '마지막 학습이 늦은 앱부터');
+  /* 날짜별 학습 */
+  const D = {}; S.days.forEach(d => { D[d.day] = d; });
+  const d0 = D[today], ap = {}; d0.apps.forEach(x => { ap[x.id] = x; });
+  assert.equal(S.days[0].day, today);
+  assert.equal(ap.syntalab.mins, 20); assert.equal(ap.syntalab.n, 3); assert.deepEqual(ap.syntalab.notes, []);
+  assert.equal(ap.hoer.mins, 12, '앱이 잰 시간(12분)이 5분 칸(5분)보다 크면 앱의 시간');
+  assert.deepEqual(ap.hoer.notes, ['A2 · Im Café · 처음 5/8 → 마지막 8/8']);
+  assert.equal(ap.vokalab.mins, 2); assert.deepEqual(ap.vokalab.notes, ['A1·A2 · 평가 2번 · 학습됨 +1 · 테스트 8/10']);
+  assert.deepEqual(ap.basis.notes, ['A1-1 · 2과']);
+  assert.deepEqual(ap.lese.notes, ['B1 Text 03 「Der Mauerfall」 8/10']);
+  assert.deepEqual(ap.vmp.notes, ['카드 2장 확인']); assert.deepEqual(D[today - 1].apps.find(x => x.id === 'vmp').notes, ['카드 1장 확인']);
+  assert.deepEqual(D[today - 3].apps.find(x => x.id === 'basis').notes, ['A1-1 · 1과 마침']);
+  assert.deepEqual(D[today - 1].apps.find(x => x.id === 'basis').notes, ['A1-1 · 1과 · 문제 2/3']);
+  assert.deepEqual(D[today - 5].apps.find(x => x.id === 'vokalab').notes, ['A1·A2 · 평가 30번 · 학습됨 +5'], '앱이 줄여 둔 하루 요약');
+  assert.equal(D[today - 5].apps.find(x => x.id === 'vokalab').mins, 15);
+  assert.equal(D[today - 2].apps.find(x => x.id === 'goethe').mins, 60);
+  assert.equal(D[today - 1].apps.find(x => x.id === 'kuerze').mins, 10);
+  assert.equal(d0.mins, d0.apps.reduce((a, x) => a + x.mins, 0));
+  assert.equal(S.d30, S.days.length); assert.equal(S.dAll, S.days.length);
+  assert.equal(S.last, at(0, 17, 20), '마지막 학습: 서버가 모은 학습 시각(17:20)');
+  assert.equal(A.basis.last, at(0, 10), '앱이 남긴 시각이 있으면 값이 서버에 저장된 시각(12:00)보다 그 시각');
+  assert.equal(A.redemittel.last, at(0, 12), '시각이 없는 앱은 저장된 시각');
+  assert.equal(A.vokalab.last, at(0, 11, 2), 'Vokalab: 그날 마지막 기록 시각');
+  assert.deepEqual(D[today - 1].apps.find(x => x.id === 'lese').notes, ['B1 Text 03 「Der Mauerfall」 6/10']);
+  const txt = JSON.stringify(S);
+  for (const secret of ['민아', '하늘', '부천', 'Bucheon']) assert.ok(!txt.includes(secret), '학습자가 쓴 글·이름은 보이지 않음: ' + secret);
+  assert.equal(REC.dur(75), '1시간 15분'); assert.equal(REC.dur(0.4), '1분 미만'); assert.equal(REC.dur(60), '1시간');
+});
+await t('날짜별 학습 시각: 1년이 지난 줄은 지움, 탈퇴하면 모두 지움', async () => {
+  const today = kday(NOW);
+  db.prepare("INSERT INTO act (uid, day, app, n, t0, t1, sl) VALUES (?, ?, 'lese', 1, 1, 1, '[0]')").run(B.uid, today - 400);
+  db.prepare("INSERT INTO act (uid, day, app, n, t0, t1, sl) VALUES (?, ?, 'lese', 1, 1, 1, '[0]')").run('ffffffffffffffffffff', today - 400);
+  await call(w, '/admin/api', { op: 'member', atok, login: 'rec.new' }, { origin: SELF });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ? AND day < ?').get(B.uid, today - 366).n, 0);
+  await call(w, '/admin/api', { op: 'stats', atok }, { origin: SELF });
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE day < ?').get(today - 366).n, 0);
+  assert.ok(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(B.uid).n > 0);
+  assert.equal((await call(w, '/withdraw', { tok: B.tok, pk: pk(1) })).st, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM act WHERE uid = ?').get(B.uid).n, 0);
+});
+await t('회원관리: 명단·CSV에 회원 안내 동의 표시', async () => {
+  await call(w, '/agree', { tok: C.tok, on: true });
+  const r = await call(w, '/admin/api', { op: 'list', atok, q: 'rec.' }, { origin: SELF });
+  const by = {}; r.j.rows.forEach(x => { by[x.login] = x.agree; });
+  assert.equal(by['rec.old'], 1); assert.equal(by['rec.weird'], 0);
+  const csv = (await call(w, '/admin/api', { op: 'csv', atok }, { origin: SELF })).text;
+  assert.match(csv, /\r\nrec\.old,[^\r\n]*,동의\r\n/); assert.match(csv, /\r\nrec\.weird,[^\r\n]*,\r\n/);
+});
+await t('/kv: 날짜별 학습 시각을 모아도 더 나중에 고친 값(rej)·쪽 나누기는 그대로', async () => {
+  await call(w, '/kv', { tok: C.tok, now: NOW, since: 0, items: [{ k: 'soda-diktat-v1', v: '{"v":1,"new":1}', t: NOW }] });
+  const r = await call(w, '/kv', { tok: C.tok, now: NOW, since: 0, items: [{ k: 'soda-diktat-v1', v: '{"v":1,"old":1}', t: NOW - 60000 }, { k: 'soda-lese-log', v: '[2]', t: NOW }] });
+  assert.equal(r.st, 200, r.text);
+  assert.deepEqual(r.j.rej.map(x => [x.k, x.v]), [['soda-diktat-v1', '{"v":1,"new":1}']]);
+  assert.equal(db.prepare("SELECT v FROM kv WHERE sid = ? AND k = 'soda-diktat-v1'").get(C.uid).v, '{"v":1,"new":1}');
+  assert.ok(r.j.rev > 0 && Array.isArray(r.j.items));
+  assert.deepEqual(db.prepare('SELECT app FROM act WHERE uid = ? ORDER BY app').all(C.uid).map(x => x.app), ['diktat', 'lese']);
 });
 await t('관리자 비밀번호를 바꾸면 전에 준 토큰은 무효', async () => {
   env.ADMIN_PASSWORD = 'another-secret-9';
