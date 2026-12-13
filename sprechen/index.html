@@ -6194,6 +6194,12 @@ function i16ToB64(i16) {
 }
 
 /* ------------------------------------------------------------------ 세션 */
+/* 음성 서버가 연결을 닫으며 보낸 사유를 학생이 알아볼 말로 바꿉니다. 사용 한도 때문이면 선생님께 알리도록 안내합니다(2026-12-14). */
+function closeMsg(reason) {
+  const r = String(reason || '').slice(0, 120);
+  if (/quota|credit|limit|exceed|insufficient|payment|subscription|billing|concurren/i.test(r)) return '음성 서버의 사용 한도에 걸려 연결하지 못했습니다(' + r + '). 선생님께 알려 주십시오.';
+  return '연결이 끊어졌습니다' + (r ? ' (' + r + ')' : '') + '.';
+}
 class Session {
   constructor(role, vars, ctx, override) {
     this.role = role; this.vars = vars || {}; this.ctx = ctx || {}; this.override = override || null;
@@ -6201,25 +6207,30 @@ class Session {
     this.onUser = null; this.onAgent = null; this.onCorrection = null; this.onClose = null;
     this.closeInfo = null;
   }
+  /* 실패하면 오류에 noconn(대화가 시작되기 전에 실패: 음성 서버가 연결을 받지 않음·시간 초과 등)과 why(원인 기록용)를 붙입니다(2026-12-14).
+     noconn 실패는 서버가 Teil마다 10번까지 따로 돌려주므로, 음성 서버 쪽 문제로 학생의 연습 횟수가 줄지 않습니다. */
   async open(timeout = 15000) {
-    const sg = await api('/sign', { ...cred(), role: this.role, ...this.ctx });
+    let sg;
+    try { sg = await api('/sign', { ...cred(), role: this.role, ...this.ctx }); }
+    catch (e) { if (e.code === 'upstream' || e.code === 'config' || e.code === 'network') e.noconn = true; e.why = 'sign ' + (e.code || '') + ': ' + e.message; throw e; }
+    this.signed = true;
     return new Promise((resolve, reject) => {
       let done = false;
-      const fail = m => { if (!done) { done = true; reject(new Error(m)); } };
-      const timer = setTimeout(() => { fail('연결 시간이 초과되었습니다. 인터넷 연결을 확인해 주십시오.'); this.close(); }, timeout);
+      const fail = (m, why) => { if (!done) { done = true; const er = new Error(m); er.noconn = true; er.why = why || m; reject(er); } };
+      const timer = setTimeout(() => { fail('연결 시간이 초과되었습니다. 인터넷 연결을 확인해 주십시오.', 'timeout ' + timeout + 'ms'); this.close(); }, timeout);
       let ws;
-      try { ws = new WebSocket(sg.url); } catch (e) { clearTimeout(timer); return fail('연결할 수 없습니다.'); }
+      try { ws = new WebSocket(sg.url); } catch (e) { clearTimeout(timer); return fail('연결할 수 없습니다.', 'ws ' + e.message); }
       this.ws = ws;
       ws.onopen = () => {
         const init = { type: 'conversation_initiation_client_data', dynamic_variables: this.vars };
         if (this.override) init.conversation_config_override = this.override;
         ws.send(JSON.stringify(init));
       };
-      ws.onerror = () => fail('서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주십시오.');
+      ws.onerror = () => fail('서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주십시오.', 'ws error');
       ws.onclose = ev => {
         this.isClosed = true; this.ready = false; this.closeInfo = { code: ev.code, reason: ev.reason };
         clearTimeout(timer);
-        if (!done) fail('연결이 끊어졌습니다' + (ev.reason ? ' (' + ev.reason + ')' : '') + '.');
+        if (!done) fail(closeMsg(ev.reason), 'close ' + ev.code + (ev.reason ? ' ' + ev.reason : ''));
         if (this.onClose) this.onClose(this.closeInfo);
       };
       ws.onmessage = ev => {
@@ -6283,6 +6294,11 @@ const Store = {
         t.attempts.push(rec); delete t.pending; changed = true;
       }
     }
+    /* 평가 결과 없이 걸려 있는 잠금은 풉니다. 예전에는 평가를 요청할 때 잠가서, 평가가 실패하면 남은 연습도 막혔습니다(2026-12-14). */
+    for (const ex of EXAMS) for (const T of ex.teile) {
+      const t = r.ex[ex.id][T.n];
+      if (t.locked && !t.evaluation) { t.locked = false; changed = true; }
+    }
     if (!r.mailInit) {   // 자동 전송이 생기기 전의 기록은 다시 보내지 않습니다.
       for (const ex of EXAMS) for (const T of ex.teile) {
         const t = r.ex[ex.id][T.n];
@@ -6320,7 +6336,7 @@ async function refundCut() {
   if (!c || !S.user || c.u !== S.user.id || !c.tk || Date.now() - c.at > 30 * 60000 || !(c.dur < 60)) return;
   const ex = exOf(c.ex); if (!ex) return;
   try {
-    const d = await api('/refund', { ...cred(), ticket: c.tk });
+    const d = await api('/refund', { ...cred(), ticket: c.tk, kind: 'short', why: 'reload ' + Math.round(c.dur) + 's' });
     S.user.used[c.ex + '|' + c.t] = d.used;
     const r = S.rec && S.rec.ex[c.ex] && S.rec.ex[c.ex][c.t];
     if (r) { r.attempts = r.attempts.filter(a => !(a.no === c.no && a.endReason === 'reload')); Store.save(S.rec); }
@@ -7089,6 +7105,13 @@ async function startExam() {
     // 2) 파트너 대화(또는 혼자 말하기)
     setStage('파트너 연결 중', '');
     const res = await runDialog();
+    /* 학생이 끝낸 것이 아닌데 대화가 시작된 뒤 60초 안에 연결이 끊기면 시도로 세지 않고 아래 catch에서 횟수를 돌려받습니다(2026-12-14).
+       예전에는 이 경우가 「끊김」으로 1회 기록되어, 음성 서버가 곧바로 연결을 끊으면 학생의 연습 횟수가 줄었습니다. */
+    if (res === 'disconnect' && A.dialogStart && ((A.dialogEnd || performance.now()) - A.dialogStart) / 1000 < 60) {
+      const ci = (S.session && S.session.closeInfo) || {};
+      const er = new Error(closeMsg(ci.reason)); er.why = 'dialog ' + Math.round(((A.dialogEnd || performance.now()) - A.dialogStart) / 1000) + 's close ' + (ci.code || '') + ' ' + (ci.reason || ''); er.short = true;
+      throw er;
+    }
     // 3) 추가 질문 또는 마무리
     if (!ex.hidden && (res === 'time' || res === 'user')) {
       try {
@@ -7111,23 +7134,24 @@ async function startExam() {
       // 대화가 시작된 뒤 끊긴 경우: 60초 이상 진행했으면 한 번 사용한 것으로 칩니다.
       const dur = ((A.dialogEnd || performance.now()) - A.dialogStart) / 1000;
       if (dur >= 60 || e.message === 'abort') finalizeAttempt(e.message === 'abort' ? 'abort' : 'disconnect');
-      else { Rec.cancel(); $('#exRec').hidden = true; const back = await refund(ex, t); renderToc(); alert('연결이 끊어졌습니다. ' + (back ? '이번 시도는 횟수에 넣지 않았습니다.' : '횟수를 돌려받지 못했습니다. 선생님께 알려 주십시오.')); }
+      else { Rec.cancel(); $('#exRec').hidden = true; const back = await refund(ex, t, 'short', e.why || ('dialog ' + Math.round(dur) + 's: ' + e.message)); renderToc(); alert((e.short ? e.message : '연결이 끊어졌습니다.') + '\n' + (back ? '이번 시도는 횟수에 넣지 않았습니다.' : '횟수를 돌려받지 못했습니다. 선생님께 알려 주십시오.')); }
     } else {
       Rec.cancel(); $('#exRec').hidden = true;
       const msg = e.message === 'abort' ? '시험을 시작하지 않았습니다.' : e.message;
-      const back = await refund(ex, t);
+      const back = await refund(ex, t, e.noconn ? 'noconn' : 'short', e.why || e.message);
       renderToc();
       alert(msg + '\n' + (back ? '이번 시도는 횟수에 넣지 않았습니다.' : '횟수를 돌려받지 못했습니다. 선생님께 알려 주십시오.'));
     }
   }
 }
 
-async function refund(ex, t) {
+/* kind: 'noconn'(대화가 시작되기 전 실패, Teil마다 10번), 그 밖은 'short'(Teil마다 2번). why는 서버의 실패 기록(fail_log)에 남습니다. */
+async function refund(ex, t, kind, why) {
   window.onbeforeunload = null;
   const r = recOf(ex, t); delete r.pending; Store.save(S.rec);
   const A = S.A; S.A = null;
   try {
-    const d = await api('/refund', { ...cred(), ticket: A && A.ticket });
+    const d = await api('/refund', { ...cred(), ticket: A && A.ticket, kind: kind || 'short', why: String(why || '').slice(0, 300) });
     S.user.used[ex.id + '|' + t] = d.used; return true;
   } catch (e) { return false; }
 }
@@ -7327,7 +7351,7 @@ function askEvaluate(ex, t) {
   if (!r.attempts.some(a => a.turns.some(x => x.role === 'student'))) { alert('평가할 발화 기록이 없습니다. 이 Teil은 시험 도중 중단되어 기록이 남지 않았습니다.'); return; }
   if (!unlimited()) {
     if (!r.locked && left > 0 && !confirm('지금 평가를 받으면 이 Teil의 남은 연습 ' + left + '회를 쓸 수 없습니다. 평가를 받을까요?')) return;
-    r.locked = true; Store.save(S.rec);
+    /* 남은 연습을 막는 잠금(locked)은 평가 결과를 받았을 때 겁니다(runEvaluation). 예전에는 요청할 때 걸어서, 평가가 실패해도 연습이 막혔습니다(2026-12-14). */
   }
   runEvaluation(ex, t);
 }
@@ -7351,8 +7375,9 @@ function parseJson(txt) {
   if (a < 0 || b <= a) return null;
   try { return JSON.parse(txt.slice(a, b + 1)); } catch (e) { return null; }
 }
-async function callEvaluator(payload, ex, t) {
+async function callEvaluator(payload, ex, t, st) {
   const s = new Session('evaluator', {}, { exam: ex.id, teil: t });
+  if (st) st.s = s;
   await s.open();
   return new Promise((resolve, reject) => {
     let acc = '', tries = 0;
@@ -7365,7 +7390,7 @@ async function callEvaluator(payload, ex, t) {
         setTimeout(() => { if (!s.isClosed && tries++ < 1 && !parseJson(acc)) { s.sendText('Bitte gib nur das vollständige JSON-Objekt aus.'); acc = ''; } }, 4000);
       }
     };
-    s.onClose = () => { clearTimeout(timer); const j = parseJson(acc); if (j && j.scores) resolve(j); else reject(new Error('평가 서버와의 연결이 끊어졌습니다.')); };
+    s.onClose = (ci) => { clearTimeout(timer); const j = parseJson(acc); if (j && j.scores) resolve(j); else { const er = new Error(ci && ci.reason && closeMsg(ci.reason).indexOf('사용 한도') >= 0 ? closeMsg(ci.reason) : '평가 서버와의 연결이 끊어졌습니다.'); er.why = 'eval close ' + (ci ? ci.code + ' ' + (ci.reason || '') : '') + (acc ? ' got ' + acc.length + ' chars' : ' no reply'); reject(er); } };
     s.sendText(payload);
   });
 }
@@ -7377,14 +7402,20 @@ async function runEvaluation(ex, t) {
   $('#evBody').innerHTML = ''; $('#evButtons').innerHTML = '';
   $('#evStatus').innerHTML = '<span class="spin"></span>발화를 분석하고 있습니다. 30초에서 1분 정도 걸립니다. 이 창을 닫지 마십시오.';
   show('v-eval');
+  const st = {};
   try {
-    r.evaluation = await callEvaluator(evalPayload(ex, t), ex, t);
+    r.evaluation = await callEvaluator(evalPayload(ex, t), ex, t, st);
     r.evaluatedAt = new Date().toISOString();
+    if (!unlimited()) r.locked = true;
     Store.save(S.rec);
     showEval(ex, t);
     submitReport(ex, t, 'eval', 0, '#evMail');
   } catch (e) {
-    $('#evStatus').textContent = '평가를 불러오지 못했습니다: ' + e.message + ' 자동 점검 결과는 그대로 쓸 수 있습니다.';
+    /* 평가 연결을 받은 뒤 결과 없이 끝났으면 평가 요청 횟수를 돌려받습니다(2026-12-14). 예전에는 실패해도 1회가 줄어 네 번 실패하면 더 요청할 수 없었습니다. */
+    let back = false;
+    if (st.s && st.s.signed) { try { await api('/refund', { ...cred(), kind: 'eval', exam: ex.id, teil: t, why: String(e.why || e.message).slice(0, 300) }); back = true; } catch (x) { } }
+    if (!r.evaluation && r.locked) { r.locked = false; Store.save(S.rec); }
+    $('#evStatus').textContent = '평가를 불러오지 못했습니다: ' + e.message + (back ? ' 평가 요청 횟수는 줄지 않았습니다.' : '') + ' 자동 점검 결과는 그대로 쓸 수 있습니다.';
     const row = $('#evButtons');
     const b = document.createElement('button'); b.className = 'primary'; b.type = 'button'; b.textContent = '다시 시도'; b.onclick = () => runEvaluation(ex, t); row.appendChild(b);
     const c = document.createElement('button'); c.className = 'ghost'; c.type = 'button'; c.textContent = 'Teil 목록으로'; c.onclick = renderToc; row.appendChild(c);
@@ -7632,6 +7663,14 @@ async function showAdmin() {
 function renderAdmin(d) {
   const box = $('#admBody'); box.innerHTML = '';
   S.admOpen = S.admOpen || new Set();
+  /* 최근 연결 실패(2026-12-14): 학생 화면이 횟수를 돌려받을 때 보낸 사유입니다. 음성 서버 사용 한도 같은 문제를 여기서 확인합니다. */
+  if (d.fails && d.fails.length) {
+    const KIND = { noconn: '대화 전 연결 실패', short: '60초 안에 끊김', eval: '평가 실패' };
+    const fc = document.createElement('div'); fc.className = 'card adm';
+    fc.innerHTML = '<h2>최근 연결 실패</h2><p class="muted small">학생 화면이 실패한 시도·평가의 횟수를 돌려받으며 보낸 사유입니다. 최근 40건, 30일 동안 남습니다.</p>' +
+      d.fails.map(f => { const e = exOf(f.exam); return '<div class="adm-line"><span><b>' + esc(new Date(f.at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</b> ' + esc(f.id) + ' · ' + esc(e ? exTag(e) : f.exam) + ' T' + f.teil + ' · ' + esc(KIND[f.kind] || f.kind) + '<br><span class="muted small">' + esc(f.why || '') + '</span></span></div>'; }).join('');
+    box.appendChild(fc);
+  }
   d.accounts.forEach(a => {
     const card = document.createElement('div'); card.className = 'card adm';
     const exs = EXAMS.filter(e => a.levels.includes(e.access || e.level));
