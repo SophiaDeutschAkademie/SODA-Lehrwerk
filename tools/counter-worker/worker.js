@@ -1,27 +1,30 @@
 /* SODA 접속자 카운터 서버 (Cloudflare Worker, 이름: soda-counter)
 
-   SODA-Lehrwerk 목차 맨 위에 「누적 접속자」와 「지금 공부 중」 인원을 보여 주고,
-   선생님용 접속 통계 페이지(/report)에 재방문 학습자를 보여 줍니다.
+   SODA-Lehrwerk 목차 맨 위에 「누적 접속자」·「재방문율」·「지금 공부 중」을 보여 주고,
+   선생님용 접속 통계 페이지(/report)에 고른 기간의 방문한 사람·처음 온 사람·다시 온 사람을 보여 줍니다.
    각 학습 앱 페이지가 1분마다 보내는 신호(ping)로 접속 중인 사람과 다시 온 사람을 셉니다.
 
    Cloudflare 설정
    - D1 데이터베이스 soda-counter를 이 Worker에 바인딩합니다. 변수 이름은 DB입니다. 표는 첫 요청 때 자동으로 만들고,
-     예전 표에 없는 칸(방문 일수 days)도 그때 더합니다.
+     예전 표에 없는 칸(방문 일수 days)과 표(온 학습일 visits)도 그때 더합니다.
    - (선택) 텍스트 변수 BASE_TOTAL에 숫자를 넣으면 누적 접속자에 더해서 보여 줍니다.
      이 카운터를 켜기 전의 접속자 수(예: GoatCounter의 방문자 수)를 이어서 보여 줄 때 씁니다.
 
    요청
    - POST /ping    본문: 브라우저가 만든 무작위 id(32자리 16진수). 응답은 쓰지 않습니다.
-   - GET  /stats   {total, live}  total: 누적 접속자(기기·브라우저 기준), live: 최근 2분 안에 신호를 보낸 사람 수
-   - GET  /report  선생님용 접속 통계 페이지: 재방문 학습자, 재방문율, 날짜별 처음 온 사람·다시 온 사람, 방문 일수
+   - GET  /stats   {total, live, rate}  total: 누적 접속자(기기·브라우저 기준), live: 최근 2분 안에 신호를 보낸 사람 수,
+                   rate: 재방문율(%, 소수 한 자리). 어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율
+   - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
+                   ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
    - GET  /        상태 확인 {ok}
 
    재방문을 세는 법
    - 하루(학습일)는 한국 시간 새벽 4시에 바뀝니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다.
-   - 처음 온 학습일 뒤의 다른 학습일에 첫 신호가 오면, 그날의 「다시 온 사람」(returns 표)에 1을 더하고
-     그 브라우저의 방문 일수(days)를 1 늘립니다. 방문 일수가 2일 이상이면 재방문 학습자입니다.
+   - 브라우저가 어떤 학습일에 신호를 보내면 그 학습일을 visits 표에 한 번 적습니다.
+     처음 온 학습일 뒤의 학습일에 적힌 방문이 「다시 온」 방문입니다.
+   - 방문 일수(days)는 브라우저마다 온 학습일 수입니다. 2일 이상이면 재방문 학습자입니다.
 
-   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 날짜별 다시 온 사람 수.
+   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일.
    이름·IP·학습 기록은 저장하지 않습니다. */
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -29,7 +32,7 @@ const LIVE_MS = 150 * 1000;   // 마지막 신호가 이 시간 안이면 접속
 const THROTTLE_MS = 40 * 1000; // 같은 id의 쓰기는 이 간격보다 자주 하지 않음
 const DAY_MS = 86400000;
 const DAY_SHIFT = 5 * 3600000; // 한국 시간(UTC+9) 새벽 4시에 날이 바뀌게: (시각 + 5시간) ÷ 하루
-const REPORT_DAYS = 14;        // 통계 페이지의 날짜별 표에 보여 줄 날 수
+const DEFAULT_RANGE = '14';    // 통계 페이지에서 기간을 고르지 않았을 때 보여 줄 기간(PRESETS의 키)
 
 const dayOf = t => Math.floor((t + DAY_SHIFT) / DAY_MS);           // 학습일 번호
 const dayStart = d => d * DAY_MS - DAY_SHIFT;                     // 그 학습일이 시작되는 시각(새벽 4시)
@@ -45,14 +48,15 @@ export default {
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: allowed ? 204 : 403, headers: { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' } });
     }
-    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
     try {
       if (request.method === 'GET' && path === '/') return json({ ok: !!env.DB, service: 'soda-counter' }, 200, cors);
       if (!env.DB) return json({ error: 'nodb' }, 500, cors);
       if (origin && !allowed) return json({ error: 'origin' }, 403, cors);
       await schema(env);
       if (request.method === 'GET' && path === '/stats') return json(await stats(env), 200, { ...cors, 'Cache-Control': 'public, max-age=15' });
-      if (request.method === 'GET' && path === '/report') return html(await report(env));
+      if (request.method === 'GET' && path === '/report') return html(await report(env, url.searchParams));
       if (request.method === 'POST' && path === '/ping') {
         const vid = (await request.text()).trim();
         if (!/^[0-9a-f]{32}$/.test(vid)) return json({ error: 'input' }, 400, cors);
@@ -80,7 +84,8 @@ function schema(env) {
       await env.DB.batch([
         env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)'),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS returns (day INTEGER PRIMARY KEY, n INTEGER NOT NULL)'),
+        env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)'),
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID'),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)')
       ]);
       /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
@@ -88,71 +93,167 @@ function schema(env) {
       let added = false;
       try { await env.DB.prepare('ALTER TABLE visitors ADD COLUMN days INTEGER NOT NULL DEFAULT 1').run(); added = true; } catch (e) { /* 이미 있음 */ }
       if (added) await env.DB.prepare(`UPDATE visitors SET days = 2 WHERE ${DAY_SQL('last')} > ${DAY_SQL('first')}`).run();
-      /* 방문 일수와 날짜별 「다시 온 사람」을 세기 시작한 시각. 통계 페이지가 그 전 날짜를 「—」로 보여 줍니다 */
-      await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('returns_since', ?1)").bind(Date.now()).run();
+      /* visits 표(온 학습일)는 2026.12.13에 더했습니다. 그 전 기록에는 처음 온 학습일과 마지막 신호의 학습일만 있어 그 둘을 적습니다.
+         한 번만 하도록 meta의 visits_since(학습일을 빠짐없이 적기 시작한 시각)로 표시합니다.
+         여러 곳에서 동시에 시작해도 겹치지 않도록 같은 트랜잭션 안에서 표시가 없는지 다시 확인합니다. */
+      const done = await env.DB.prepare("SELECT 1 AS x FROM meta WHERE k = 'visits_since'").first();
+      if (!done) {
+        const once = "NOT EXISTS (SELECT 1 FROM meta WHERE k = 'visits_since')";
+        await env.DB.batch([
+          env.DB.prepare(`INSERT OR IGNORE INTO visits (day, vid) SELECT ${DAY_SQL('first')}, vid FROM visitors WHERE ${once}`),
+          env.DB.prepare(`INSERT OR IGNORE INTO visits (day, vid) SELECT ${DAY_SQL('last')}, vid FROM visitors WHERE ${once}`),
+          env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('visits_since', ?1)").bind(Date.now())
+        ]);
+      }
     })().catch(e => { schemaReady = null; throw e; });
   }
   return schemaReady;
 }
 
-/* 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행되어, 같은 브라우저의 신호가 겹쳐도 하루에 한 번만 셉니다 */
+/* 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행됩니다 */
 async function ping(env, vid, now) {
   const d = dayOf(now), start = dayStart(d);
   await env.DB.batch([
-    /* 전에 온 브라우저가 오늘(학습일) 처음 보낸 신호이면 오늘의 「다시 온 사람」에 1을 더합니다 */
-    env.DB.prepare('INSERT INTO returns (day, n) SELECT CAST(?2 AS INTEGER), 1 WHERE EXISTS (SELECT 1 FROM visitors WHERE vid = ?1 AND last < ?3) ON CONFLICT (day) DO UPDATE SET n = n + 1').bind(vid, d, start),
+    /* 오늘(학습일) 온 것을 적습니다. 이미 적혀 있으면 그대로 둡니다 */
+    env.DB.prepare('INSERT OR IGNORE INTO visits (day, vid) VALUES (CAST(?1 AS INTEGER), ?2)').bind(d, vid),
     /* 처음 온 브라우저는 새로 적고, 전에 온 브라우저는 마지막 신호 시각을 고칩니다(40초에 한 번까지).
        오늘 처음 보낸 신호이면 40초가 안 지났어도 고치고 방문 일수를 1 늘립니다 */
     env.DB.prepare('INSERT INTO visitors (vid, first, last, days) VALUES (?1, ?2, ?2, 1) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last WHERE visitors.last < ?4 OR visitors.last < ?3').bind(vid, now, start, now - THROTTLE_MS)
   ]);
 }
 
+/* 목차 카운터용 숫자. rate(재방문율, %)는 통계 페이지의 「전체」 기간과 같은 기준입니다:
+   어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율(이전 기록 BASE_TOTAL은 넣지 않음). 셀 사람이 없으면 null */
 async function stats(env) {
   const now = Date.now();
   const r = await env.DB.batch([
-    env.DB.prepare('SELECT COUNT(*) AS n FROM visitors'),
+    env.DB.prepare('SELECT COUNT(*) AS n, SUM(first < ?1) AS prior, SUM(first < ?1 AND days >= 2) AS back FROM visitors').bind(dayStart(dayOf(now))),
     env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE last > ?1').bind(now - LIVE_MS)
   ]);
   const base = Math.max(0, Math.floor(Number(env.BASE_TOTAL) || 0));
-  return { total: base + r[0].results[0].n, live: r[1].results[0].n };
+  const a = r[0].results[0] || {}, prior = num(a.prior);
+  return { total: base + num(a.n), live: num(r[1].results[0].n), rate: prior ? Math.round(num(a.back) / prior * 1000) / 10 : null };
 }
 
 /* ───── 선생님용 접속 통계 페이지(/report) ───── */
 
-async function report(env) {
-  const now = Date.now(), today = dayOf(now), from = today - (REPORT_DAYS - 1);
-  const D = DAY_SQL('first');
-  const r = await env.DB.batch([
-    env.DB.prepare(`SELECT COUNT(*) AS total, SUM(days >= 2) AS back, SUM(${D} < ?1) AS prior, SUM(${D} = ?1) AS newToday,
-      SUM(days = 1) AS d1, SUM(days = 2) AS d2, SUM(days BETWEEN 3 AND 6) AS d3, SUM(days >= 7) AS d7, MIN(first) AS since FROM visitors`).bind(today),
-    env.DB.prepare(`SELECT ${D} AS d, COUNT(*) AS n FROM visitors WHERE first >= ?1 GROUP BY d`).bind(dayStart(from)),
-    env.DB.prepare('SELECT day AS d, n FROM returns WHERE day >= ?1').bind(from),
-    env.DB.prepare("SELECT v FROM meta WHERE k = 'returns_since'")
+/* 기간 바로가기: [?range= 값, 버튼 글자] */
+const PRESETS = [['today', '오늘'], ['7', '최근 7일'], ['14', '최근 14일'], ['30', '최근 30일'], ['month', '이번 달'], ['lastmonth', '지난달'], ['all', '전체']];
+
+/* 바로가기의 [첫 학습일, 끝 학습일]. 모르는 값이면 null */
+function presetRange(key, today, firstDay) {
+  const t = new Date(today * DAY_MS), y = t.getUTCFullYear(), m = t.getUTCMonth();
+  if (key === 'today') return [today, today];
+  if (key === '7' || key === '14' || key === '30') return [today - Number(key) + 1, today];
+  if (key === 'month') return [Date.UTC(y, m, 1) / DAY_MS, today];
+  if (key === 'lastmonth') return [Date.UTC(y, m - 1, 1) / DAY_MS, Date.UTC(y, m, 1) / DAY_MS - 1];
+  if (key === 'all') return [Math.min(firstDay, today), today];
+  return null;
+}
+
+/* '2026-12-13' → 학습일 번호. 없는 날짜(2026-02-30 등)나 다른 꼴이면 null */
+function parseDay(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return null;
+  const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+  const t = Date.UTC(y, mo, d), x = new Date(t);
+  if (x.getUTCFullYear() !== y || x.getUTCMonth() !== mo || x.getUTCDate() !== d) return null;
+  return t / DAY_MS;
+}
+
+/* 주소의 ?range= 또는 ?from=&to= 로 기간을 정합니다. 끝은 오늘을 넘지 않고, 시작이 끝보다 늦으면 서로 바꿉니다 */
+function pickRange(q, today, firstDay) {
+  let r = presetRange(q.get('range') || '', today, firstDay);
+  if (!r) {
+    let from = parseDay(q.get('from')), to = parseDay(q.get('to'));
+    if (from == null && to == null) r = presetRange(DEFAULT_RANGE, today, firstDay);
+    else {
+      if (to == null) to = today;
+      if (from == null) from = to - 13;
+      r = from > to ? [to, from] : [from, to];
+    }
+  }
+  const to = Math.min(r[1], today), from = Math.min(r[0], to);
+  return { from, to };
+}
+
+async function report(env, q) {
+  const now = Date.now(), today = dayOf(now);
+  const h = await env.DB.batch([
+    env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'visits_since'")
   ]);
-  const s = r[0].results[0] || {};
-  const num = k => Number(s[k]) || 0;
-  const total = num('total'), back = num('back'), prior = num('prior');
-  const newBy = {}, backBy = {};
-  for (const x of r[1].results) newBy[x.d] = x.n;
-  for (const x of r[2].results) backBy[x.d] = x.n;
-  const sinceT = s.since == null ? now : Number(s.since);
-  const trackT = r[3].results[0] ? Number(r[3].results[0].v) : now;
-  const trackDay = dayOf(trackT);
+  const head = h[0].results[0] || {};
+  const total = num(head.total);
+  const firstDay = Math.min(dayOf(head.since == null ? now : Number(head.since)), today);   // 기록이 있는 첫 학습일
+  const trackDay = dayOf(h[1].results[0] ? Number(h[1].results[0].v) : now);                 // 이 학습일부터 온 날이 빠짐없이 적혀 있음
+  const { from, to } = pickRange(q, today, firstDay);
+
+  const fs = dayStart(from), te = dayStart(to + 1), ce = dayStart(Math.min(to, today - 1) + 1);
+  const r = await env.DB.batch([
+    /* 0 방문한 사람: 기간 안에 하루라도 온 브라우저 */
+    env.DB.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day BETWEEN ?1 AND ?2').bind(from, to),
+    /* 1 처음 온 사람 */
+    env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2').bind(fs, te),
+    /* 2 다시 온 사람: 처음 온 학습일 뒤의 학습일에 기간 안에서 온 브라우저 */
+    env.DB.prepare(`SELECT COUNT(DISTINCT v.vid) AS n FROM visits v JOIN visitors u ON u.vid = v.vid WHERE v.day BETWEEN ?1 AND ?2 AND v.day > ${DAY_SQL('u.first')}`).bind(from, to),
+    /* 3 재방문율: 기간 안에 처음 온 사람(오늘 처음 온 사람 빼고) 가운데 그 뒤 다른 날 다시 온 사람 */
+    env.DB.prepare('SELECT COUNT(*) AS n, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2').bind(fs, ce),
+    /* 4 날짜별 처음 온 사람 */
+    env.DB.prepare(`SELECT ${DAY_SQL('first')} AS d, COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY d`).bind(fs, te),
+    /* 5 날짜별 방문한 사람 */
+    env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY day').bind(from, to),
+    /* 6 방문 일수: 기간 안에 며칠 왔는지 */
+    env.DB.prepare('SELECT SUM(c = 1) AS d1, SUM(c = 2) AS d2, SUM(c BETWEEN 3 AND 6) AS d3, SUM(c >= 7) AS d7 FROM (SELECT COUNT(*) AS c FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY vid)').bind(from, to)
+  ]);
+  const one = i => r[i].results[0] || {};
+  const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
+  const cohort = num(one(3).n), cohortBack = num(one(3).back);
+  const newBy = {}, visBy = {};
+  for (const x of r[4].results) newBy[x.d] = num(x.n);
+  for (const x of r[5].results) visBy[x.d] = num(x.n);
   const base = Math.max(0, Math.floor(Number(env.BASE_TOTAL) || 0));
+  const trackLabel = dateLabel(dayStart(trackDay));
+
+  /* 학습일을 빠짐없이 적기 전 날짜가 들어가고 오늘까지 오지 않는 기간은 방문한 사람·다시 온 사람이 실제보다 적을 수 있음 */
+  const partial = from < trackDay && to < today && to >= firstDay;
+  const mk = partial ? '<sup class="mk">*</sup>' : '';
+  const rate = cohort ? (Math.round(cohortBack / cohort * 1000) / 10).toFixed(1) + '<small>%</small>' : '—';
+  const rateNote = cohort ? `처음 온 ${fmt(cohort)}명 중 ${fmt(cohortBack)}명`
+    : (to >= today && newcomers > 0 ? '오늘 처음 온 사람은 내일부터 셉니다' : '이 기간에 처음 온 사람이 없습니다');
 
   const rows = [];
-  for (let d = today; d >= Math.max(from, dayOf(sinceT)); d--) {
-    const nNew = newBy[d] || 0, known = d >= trackDay, nBack = backBy[d] || 0;
-    rows.push(`<tr${d === today ? ' class="today"' : ''}><td>${dayLabel(d)}${d === today ? ' <span class="tag">오늘</span>' : ''}</td><td>${fmt(nNew)}</td>` +
-      (known ? `<td>${fmt(nBack)}</td><td>${fmt(nNew + nBack)}</td>` : '<td class="na">—</td><td class="na">—</td>') + '</tr>');
+  for (let d = to; d >= Math.max(from, firstDay); d--) {
+    const nNew = newBy[d] || 0, nVis = Math.max(visBy[d] || 0, nNew), isToday = d === today;
+    rows.push(`<tr${isToday ? ' class="today"' : ''}><td>${dayLabel(d)}${isToday ? ' <span class="tag">오늘</span>' : ''}</td><td>${fmt(nNew)}</td>` +
+      (d >= trackDay ? `<td>${fmt(nVis - nNew)}</td><td>${fmt(nVis)}</td>` : '<td class="na">—</td><td class="na">—</td>') + '</tr>');
   }
-  const dist = [['1일', num('d1')], ['2일', num('d2')], ['3–6일', num('d3')], ['7일 이상', num('d7')]];
-  const bars = dist.map(([k, v]) => {
-    const p = total ? v / total * 100 : 0;
-    return `<div class="bar"><span class="bk">${k}</span><span class="bt"><i style="width:${p.toFixed(1)}%"></i></span><span class="bv">${fmt(v)}명 <em>${pct(p)}</em></span></div>`;
+  if (!rows.length) rows.push('<tr><td colspan="4" class="empty">이 기간에는 기록이 없습니다.</td></tr>');
+  const tableNotes = [];
+  if (Math.max(from, firstDay) < trackDay && to >= firstDay) tableNotes.push(`「다시 온 사람」과 「방문한 사람」은 ${trackLabel}부터 날마다 셉니다. 그 전 날짜는 「—」로 나옵니다.`);
+  if (from < firstDay) tableNotes.push(`기록은 ${dateLabel(dayStart(firstDay))}부터 있습니다.`);
+
+  const dist = [{ k: '1일', v: num(one(6).d1) }, { k: '2일', v: num(one(6).d2) }, { k: '3–6일', v: num(one(6).d3) }, { k: '7일 이상', v: num(one(6).d7) }];
+  const distTotal = dist.reduce((a, x) => a + x.v, 0);
+  const bars = dist.map(x => {
+    const p = distTotal ? x.v / distTotal * 100 : 0;
+    return `<div class="bar"><span class="bk">${x.k}</span><span class="bt"><i style="width:${p.toFixed(1)}%"></i></span><span class="bv">${fmt(x.v)}명 <em>${pct(p)}</em></span></div>`;
   }).join('');
-  const rate = prior ? (Math.round(back / prior * 1000) / 10).toFixed(1) + '<small>%</small>' : '—';
-  const backToday = today >= trackDay ? fmt(backBy[today] || 0) : '—';
+  const barNote = '이 기간 안에 며칠 왔는지 셉니다.' + (from < trackDay && to >= firstDay ? ` ${trackLabel} 전 날짜는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어 실제보다 적게 나올 수 있습니다.` : '');
+
+  /* 기간 바로가기, 이전·다음 기간 */
+  const chips = PRESETS.map(([key, label]) => {
+    const pr = presetRange(key, today, firstDay), on = !!pr && pr[0] === from && pr[1] === to;
+    return `<a class="chip${on ? ' on' : ''}" href="?range=${key}"${on ? ' aria-current="true"' : ''}>${label}</a>`;
+  }).join('');
+  const len = to - from + 1;
+  const prevR = to - len >= firstDay ? [from - len, to - len] : null;
+  const nextR = to < today ? (to + len <= today ? [from + len, to + len] : [today - len + 1, today]) : null;
+  const step = (rr, label, sym) => rr
+    ? `<a class="step" href="?from=${isoDay(rr[0])}&amp;to=${isoDay(rr[1])}" title="${label}" aria-label="${label}">${sym}</a>`
+    : `<span class="step off" aria-hidden="true">${sym}</span>`;
+  const sameYear = ymd(from).y === ymd(to).y;
+  const periodLabel = from === to ? fullDay(from) : `${fullDay(from)} – ${sameYear ? dayLabel(to) : fullDay(to)}`;
 
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -162,20 +263,40 @@ async function report(env) {
 <meta name="robots" content="noindex, nofollow">
 <title>SODA Lehrwerk 접속 통계</title>
 <style>
-:root{--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--track:#ECEDF3}
-@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--track:#232A3D}}
+:root{color-scheme:light dark;--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--onAccent:#fff;--track:#ECEDF3}
+@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--onAccent:#14181E;--track:#232A3D}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
 main{max-width:760px;margin:0 auto;padding:44px 20px 60px}
 .eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
 h1{margin:4px 0 6px;font-size:30px;line-height:1.25;letter-spacing:-.02em}
-.meta{margin:0 0 26px;font-size:13.5px;color:var(--sub)}
+.meta{margin:0 0 22px;font-size:13.5px;color:var(--sub)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 14px}
+.period{display:flex;align-items:center;gap:10px}
+.plabel{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.plabel strong{font-size:17px;letter-spacing:-.01em}
+.plabel span{margin-left:8px;font-size:13px;color:var(--sub);white-space:nowrap}
+.step{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:20px;line-height:1}
+a.step:hover{border-color:var(--accent);color:var(--accent)}
+.step.off{opacity:.28}
+.pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:3px;flex:1 1 140px;min-width:0;font-size:12px;font-weight:600;color:var(--sub)}
+.f input{width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.f input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sep{padding-bottom:8px;color:var(--sub)}
+.pick button{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--onAccent);background:var(--accent);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5}
+a.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
 .k{font-size:13px;font-weight:600;color:var(--sub)}
 .v{margin-top:2px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
 .v small{margin-left:2px;font-size:15px;font-weight:700}
+.mk{margin-left:2px;font-size:15px;font-weight:700;color:var(--sub)}
 .s{margin-top:4px;font-size:12.5px;color:var(--sub)}
+.total{margin:10px 2px 0;font-size:13px;color:var(--sub)}
 h2{margin:36px 0 10px;font-size:17px;letter-spacing:-.01em}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -184,6 +305,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-size:12.5px;font-weight:600;color:var(--sub)}
 tr:last-child td{border-bottom:0}
 tr.today td{font-weight:700}
+td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 .tag{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:var(--track);color:var(--accent);font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
 .na{color:var(--faint)}
 .bars{padding:12px 16px}
@@ -197,35 +319,52 @@ tr.today td{font-weight:700}
 .notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
 .notes li{position:relative;margin:0 0 6px;padding-left:12px}
 .notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
+@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
 </style>
 </head>
 <body>
 <main>
 <p class="eyebrow">SODA LEHRWERK</p>
 <h1>접속 통계</h1>
-<p class="meta">${dateLabel(sinceT)}부터 · 기기·브라우저 기준 · ${timeLabel(now)} 기준</p>
+<p class="meta">${timeLabel(now)} 기준 · 기기·브라우저 기준</p>
+
+<section class="panel" aria-label="기간">
+  <div class="period">
+    ${step(prevR, '이전 기간', '‹')}
+    <div class="plabel"><strong>${periodLabel}</strong><span>${fmt(len)}일</span></div>
+    ${step(nextR, '다음 기간', '›')}
+  </div>
+  <form class="pick" method="get" action="/report">
+    <label class="f">시작<input type="date" name="from" value="${isoDay(from)}" max="${isoDay(today)}" required></label>
+    <span class="sep">–</span>
+    <label class="f">끝<input type="date" name="to" value="${isoDay(to)}" max="${isoDay(today)}" required></label>
+    <button type="submit">보기</button>
+  </form>
+  <nav class="chips" aria-label="기간 바로가기">${chips}</nav>
+</section>
 
 <section class="cards">
-  <div class="card"><div class="k">재방문 학습자</div><div class="v">${fmt(back)}<small>명</small></div><div class="s">처음 온 날 뒤에 다른 날 다시 온 사람</div></div>
-  <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">어제까지 처음 온 ${fmt(prior)}명 중</div></div>
-  <div class="card"><div class="k">오늘 다시 온 사람</div><div class="v">${backToday}<small>명</small></div><div class="s">오늘 처음 온 사람 ${fmt(num('newToday'))}명</div></div>
-  <div class="card"><div class="k">누적 접속자</div><div class="v">${fmt(total)}<small>명</small></div><div class="s">${base ? `목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : '목차의 누적 접속자와 같은 수'}</div></div>
+  <div class="card"><div class="k">방문한 사람</div><div class="v">${fmt(visited)}<small>명</small>${mk}</div><div class="s">이 기간에 하루라도 온 사람</div></div>
+  <div class="card"><div class="k">처음 온 사람</div><div class="v">${fmt(newcomers)}<small>명</small></div><div class="s">이 기간에 처음 온 사람</div></div>
+  <div class="card"><div class="k">다시 온 사람</div><div class="v">${fmt(back)}<small>명</small>${mk}</div><div class="s">처음 온 날 뒤에 이 기간 안에 다시 온 사람</div></div>
+  <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
 </section>
+${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 
 <h2>날짜별</h2>
 <div class="box"><table>
 <thead><tr><th>날짜</th><th>처음 온 사람</th><th>다시 온 사람</th><th>방문한 사람</th></tr></thead>
 <tbody>${rows.join('')}</tbody>
 </table></div>
-<p class="note">「다시 온 사람」은 ${timeLabel(trackT)}부터 셉니다. 그 전 날짜는 「—」로 나옵니다.</p>
+${tableNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
 
 <h2>방문 일수</h2>
 <div class="box bars">${bars}</div>
-<p class="note">${dateLabel(trackT)} 전에 다시 온 사람은 몇 번 왔든 2일에서 시작합니다.</p>
+<p class="note">${barNote}</p>
 
 <ul class="notes">
   <li>하루는 한국 시간 새벽 4시에 바뀝니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다.</li>
+  <li>재방문율은 이 기간에 처음 온 사람 가운데 그 뒤 다른 날 다시 온 사람의 비율입니다. 오늘 처음 온 사람은 넣지 않습니다.</li>
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
   <li>이름·IP·학습 기록은 저장하지 않습니다. 브라우저마다 만든 무작위 번호만 씁니다.</li>
@@ -238,8 +377,12 @@ tr.today td{font-weight:700}
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 function kst(t) { return new Date(t + 9 * 3600000); }
 function two(n) { return (n < 10 ? '0' : '') + n; }
+function num(v) { return Number(v) || 0; }
 function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function pct(p) { return (Math.round(p * 10) / 10).toFixed(1) + '%'; }
-function dayLabel(d) { const x = new Date(d * DAY_MS); return `${two(x.getUTCMonth() + 1)}.${two(x.getUTCDate())} (${WD[x.getUTCDay()]})`; }
+function ymd(d) { const x = new Date(d * DAY_MS); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate(), w: WD[x.getUTCDay()] }; }
+function isoDay(d) { const x = ymd(d); return `${x.y}-${two(x.m)}-${two(x.d)}`; }
+function dayLabel(d) { const x = ymd(d); return `${two(x.m)}.${two(x.d)} (${x.w})`; }
+function fullDay(d) { const x = ymd(d); return `${x.y}.${two(x.m)}.${two(x.d)} (${x.w})`; }
 function dateLabel(t) { const x = kst(t); return `${x.getUTCFullYear()}.${two(x.getUTCMonth() + 1)}.${two(x.getUTCDate())}`; }
 function timeLabel(t) { const x = kst(t); return `${dateLabel(t)} ${two(x.getUTCHours())}:${two(x.getUTCMinutes())}`; }
