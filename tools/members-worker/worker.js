@@ -19,17 +19,15 @@
      선생님이 회원관리 화면에서 「임시 복구 코드 만들기」를 누르면 7일 동안 쓰는 복구 코드가 나오고, 그 코드를 신청자의 연락처로 보냅니다.
      본인 확인을 돕도록 신청한 기기에 남은 회원 표시(로그인 토큰, 기기 주인 표시 m-uid)를 이 계정과 맞춰 봅니다.
    - 같은 아이디로 비밀번호를 10번 틀리면 15분 동안 그 아이디로 로그인·복구를 할 수 없습니다. 가입은 1시간에 60명까지 받습니다.
-   - 회원 안내 동의(agree): 2026-12-13부터 회원 안내에 「선생님이 회원별 학습 현황(어떤 학습을 언제 얼마나 했는지)을 본다」가 들어갔습니다(AGREE_V 2).
-     새 안내로 가입했거나 회원 화면에서 동의한 회원만 회원관리 화면에 학습 기록이 보이고, 앱별로 공부한 날짜·시각(표 act)을 모읍니다.
-     그 전에 가입하고 아직 동의하지 않은 회원(agree 1)은 학습 기록을 저장만 하고 선생님 화면에는 보이지 않습니다. 동의를 거두면 act를 지웁니다.
+   - 회원별 학습 기록: 선생님이 회원관리 화면에서 모든 회원의 학습 현황(어떤 학습을 언제 얼마나 했는지)을 봅니다. 따로 동의를 묻지 않고
+     회원 화면(konto)의 가입 안내 「수집하는 정보와 쓰는 곳」에 적어 둡니다(2026-12-14). 앱별로 공부한 날짜·시각(표 act)을 모으고 1년이 지나면 지웁니다.
 
    요청 (본문은 JSON)
    - GET  /                 상태 확인
    - GET  /stats            {ok, members}  지금 회원 수(Lehrwerk 목차 맨 위 카운터 줄의 맨 오른쪽에 보임)
-   - POST /signup           {login, pk, hp, agree} → {ok, uid, login, tok, exp, rc}  hp: 사람에게 보이지 않는 칸(채워져 오면 거절), agree: 동의한 회원 안내의 판(2)
+   - POST /signup           {login, pk, hp} → {ok, uid, login, tok, exp, rc}       hp: 사람에게 보이지 않는 칸(채워져 오면 거절)
    - POST /login            {login, pk} → {ok, uid, login, tok, exp}
-   - POST /me               {tok} → {ok, uid, login, created, lastSync, recs, agree}
-   - POST /agree            {tok, on} → {ok, agree}  회원 안내(선생님이 학습 현황을 봄)에 동의(on true) 또는 동의 거두기(on false)
+   - POST /me               {tok} → {ok, uid, login, created, lastSync, recs}
    - POST /logout           {tok}
    - POST /password         {tok, pk, npk}  비밀번호 바꾸기. 이 기기 말고 다른 기기의 로그인은 끝납니다
    - POST /recover          {login, rc, npk} → {ok, uid, login, tok, exp, rc}       복구 코드로 새 비밀번호. 새 복구 코드를 줍니다
@@ -39,13 +37,13 @@
                             서버가 메일을 보내지 못하면 notice(계정 정보를 뺀 알림)를 주어 신청 화면이 대신 보냅니다
    - POST /kv, /sync        학습 기록 저장. 학습 포탈 저장 서버(soda-sync)와 같은 형식이고 tok만 회원 로그인 토큰입니다.
                             /kv: SODA-LERNPORTAL/sync.js(모든 학습 앱), /sync: VOKALAB
-                            동의한 회원이면 /kv로 받은 값의 키·시각으로 날짜별 학습 시각(act)을 더합니다. 이 기기에 전부터 있던 값(o:1)은 빼고 셉니다
+                            /kv로 받은 값의 키·시각으로 날짜별 학습 시각(act)을 더합니다. 이 기기에 전부터 있던 값(o:1)은 빼고 셉니다
    - GET  /admin            선생님용 회원관리 화면(복구 신청·명단·검색·가입 통계·CSV 내려받기·회원별 학습 기록). ADMIN_PASSWORD로 들어갑니다
                             복구 신청 메일의 링크는 /admin#r=신청번호, 회원별 학습 기록은 /admin#m=아이디 로 바로 보여 줍니다
    - POST /admin/api        회원관리 화면이 씁니다(이 서버 주소에서 연 화면만)
 
    저장하는 것: 아이디, 비밀번호 키의 해시, 복구 코드의 해시, 가입·마지막 로그인·마지막 학습 시각, 학습 앱이 브라우저에 저장하던 학습 기록,
-   날짜별 가입·탈퇴 수, 회원 안내 동의(판과 시각), 동의한 회원의 앱별 학습 날짜·시각(1년이 지나면 지움). 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
+   날짜별 가입·탈퇴 수, 앱별 학습 날짜·시각(1년이 지나면 지움). 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
    복구 신청을 할 때만 신청자가 적은 연락처와 남긴 말을 받고, 처리하고 30일(처리하지 않은 신청은 90일)이 지나면 지웁니다. */
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -81,7 +79,6 @@ const RC_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 I·O·0·1을
 const RESERVED = ['admin', 'administrator', 'root', 'system', 'soda', 'sodadeutsch', 'sophia', 'sophiadeutsch', 'teacher', 'lehrer', 'support', 'info', 'null', 'undefined'];
 
 /* 회원별 학습 기록(회원관리 화면) */
-const AGREE_V = 2;                      // 지금 회원 안내의 판. 2: 선생님이 회원별 학습 현황(어떤 학습을 언제 얼마나 했는지)을 봄
 const ACT_KEEP_DAYS = 366;              // 날짜별 학습 시각(act)을 남겨 두는 기간
 const ACT_PAST_MS = 30 * DAY;           // 이보다 오래된 시각이 적힌 값은 날짜별 학습에 넣지 않음(오래 꺼 둔 기기, 틀린 시계)
 const SLOT_MS = 5 * 60000;              // 학습 시간은 값을 저장한 5분 칸의 수로 셉니다
@@ -217,8 +214,7 @@ function schema(env) {
     const DB = env.DB;
     schemaReady = DB.batch([
       /* rc_exp: 선생님이 만든 임시 복구 코드의 끝 시각(0이면 기한 없는 복구 코드) */
-      /* agree: 동의한 회원 안내의 판(AGREE_V), agree_at: 그 안내에 동의한 시각 */
-      DB.prepare('CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, rc_exp INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0, agree INTEGER NOT NULL DEFAULT 1, agree_at INTEGER)'),
+      DB.prepare('CREATE TABLE IF NOT EXISTS members (uid TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, ph TEXT NOT NULL, rh TEXT, rc_exp INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, last_login INTEGER, last_sync INTEGER, fails INTEGER NOT NULL DEFAULT 0, fail_at INTEGER NOT NULL DEFAULT 0)'),
       DB.prepare('CREATE INDEX IF NOT EXISTS members_created ON members (created)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS sessions (th TEXT PRIMARY KEY, uid TEXT NOT NULL, created INTEGER NOT NULL, used INTEGER NOT NULL, exp INTEGER NOT NULL)'),
       DB.prepare('CREATE INDEX IF NOT EXISTS sessions_uid ON sessions (uid)'),
@@ -236,7 +232,7 @@ function schema(env) {
       DB.prepare('CREATE TABLE IF NOT EXISTS kvrev (sid TEXT PRIMARY KEY, rev INTEGER NOT NULL DEFAULT 0, up INTEGER)'),
       DB.prepare('CREATE TABLE IF NOT EXISTS kv (sid TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, rev INTEGER NOT NULL, sz INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (sid, k))'),
       DB.prepare('CREATE INDEX IF NOT EXISTS kv_rev ON kv (sid, rev, k)'),
-      /* 날짜별 학습 시각(동의한 회원만): 회원·날짜(한국 날짜)·학습 앱마다 한 줄. n: 저장한 값의 수, t0·t1: 그날 처음·마지막으로 저장한 시각,
+      /* 날짜별 학습 시각: 회원·날짜(한국 날짜)·학습 앱마다 한 줄. n: 저장한 값의 수, t0·t1: 그날 처음·마지막으로 저장한 시각,
          sl: 값을 저장한 5분 칸(하루 0–287)의 JSON 목록. 1년(ACT_KEEP_DAYS)이 지나면 지웁니다 */
       DB.prepare('CREATE TABLE IF NOT EXISTS act (uid TEXT NOT NULL, day INTEGER NOT NULL, app TEXT NOT NULL, n INTEGER NOT NULL, t0 INTEGER NOT NULL, t1 INTEGER NOT NULL, sl TEXT NOT NULL, PRIMARY KEY (uid, day, app))'),
       DB.prepare('CREATE INDEX IF NOT EXISTS act_day ON act (day)')
@@ -244,10 +240,11 @@ function schema(env) {
   }
   return schemaReady;
 }
-/* 앞 버전이 만든 표에 새 칸 더하기. 2026-12-13 복구 신청: members.rc_exp(첫 버전의 members 표에는 없음),
-   2026-12-13 회원별 학습 기록: members.agree, members.agree_at. 날짜별 학습 시각을 모으기 시작한 때는 sys의 act_since */
+/* 앞 버전이 만든 표에 새 칸 더하기. 2026-12-13 복구 신청: members.rc_exp(첫 버전의 members 표에는 없음).
+   날짜별 학습 시각을 모으기 시작한 때는 sys의 act_since.
+   2026-12-14 아침에 잠깐 배포한 버전(회원 안내 동의)이 members에 agree·agree_at 칸을 더했습니다. 지금은 쓰지 않고, 있어도 문제없습니다 */
 async function migrate(DB) {
-  const cols = [['rc_exp', 'INTEGER NOT NULL DEFAULT 0'], ['agree', 'INTEGER NOT NULL DEFAULT 1'], ['agree_at', 'INTEGER']];
+  const cols = [['rc_exp', 'INTEGER NOT NULL DEFAULT 0']];
   for (const [c, type] of cols) {
     try { await DB.prepare('SELECT ' + c + ' FROM members LIMIT 1').all(); continue; } catch (e) { /* 칸이 없음 */ }
     try { await DB.prepare('ALTER TABLE members ADD COLUMN ' + c + ' ' + type).run(); }
@@ -298,13 +295,13 @@ async function newSession(env, uid, now) {
 async function auth(env, tok, opt) {
   if (typeof tok !== 'string' || !TOK_RE.test(tok)) return null;
   const DB = env.DB, th = hex(await sha256(enc.encode(tok))), now = Date.now();
-  const r = await DB.prepare('SELECT s.uid, s.used, s.exp, m.login, m.created, m.last_sync, m.ph, m.agree FROM sessions s JOIN members m ON m.uid = s.uid WHERE s.th = ?1').bind(th).first();
+  const r = await DB.prepare('SELECT s.uid, s.used, s.exp, m.login, m.created, m.last_sync, m.ph FROM sessions s JOIN members m ON m.uid = s.uid WHERE s.th = ?1').bind(th).first();
   if (!r || !(r.exp > now)) return null;
   const st = [];
   if (now - r.used > SESSION_TOUCH_MS) st.push(DB.prepare('UPDATE sessions SET used = ?2, exp = ?3 WHERE th = ?1').bind(th, now, now + SESSION_MS));
   if (opt && opt.sync && !(now - (r.last_sync || 0) < SYNC_TOUCH_MS)) st.push(DB.prepare('UPDATE members SET last_sync = ?2 WHERE uid = ?1').bind(r.uid, now));
   if (st.length) await DB.batch(st);
-  return { uid: r.uid, login: r.login, th, ph: r.ph, created: r.created, lastSync: r.last_sync, agree: Number(r.agree) || 1 };
+  return { uid: r.uid, login: r.login, th, ph: r.ph, created: r.created, lastSync: r.last_sync };
 }
 /* 같은 아이디로 비밀번호·복구 코드를 연달아 틀린 경우 */
 function lockLeft(m, now) { return m.fails >= LOCK_FAILS && now - m.fail_at < LOCK_MS ? LOCK_MS - (now - m.fail_at) : 0; }
@@ -334,9 +331,8 @@ async function signup(b, env, cors) {
   const uid = hex(rand(10)), rc = newRc();
   const ph = await seal(pk), rh = await seal(enc.encode(rcNorm(rc)));
   const s = await newSession(env, uid, now);
-  const ag = b.agree === AGREE_V ? AGREE_V : 1; /* 예전 회원 화면(새 안내 전)으로 가입하면 1 */
   const out = await DB.batch([
-    DB.prepare('INSERT OR IGNORE INTO members (uid, login, ph, rh, created, last_login, agree, agree_at) VALUES (?1, ?2, ?3, ?4, ?5, ?5, ?6, ?7) RETURNING uid').bind(uid, login, ph, rh, now, ag, ag === AGREE_V ? now : null),
+    DB.prepare('INSERT OR IGNORE INTO members (uid, login, ph, rh, created, last_login) VALUES (?1, ?2, ?3, ?4, ?5, ?5) RETURNING uid').bind(uid, login, ph, rh, now),
     DB.prepare('INSERT INTO sessions (th, uid, created, used, exp) SELECT ?1, ?2, ?3, ?3, ?4 WHERE EXISTS (SELECT 1 FROM members WHERE uid = ?2)').bind(s.th, uid, now, s.exp),
     DB.prepare('INSERT INTO daily (day, signups, withdrawals) SELECT CAST(?1 AS INTEGER), 1, 0 WHERE EXISTS (SELECT 1 FROM members WHERE uid = ?2) ON CONFLICT (day) DO UPDATE SET signups = signups + 1').bind(kstDay(now), uid)
   ]);
@@ -368,22 +364,9 @@ async function me(b, env, cors) {
     env.DB.prepare('SELECT COUNT(*) AS n FROM kv WHERE sid = ?1 AND v IS NOT NULL').bind(u.uid),
     env.DB.prepare('SELECT COUNT(*) AS n FROM rec WHERE sid = ?1 AND v IS NOT NULL').bind(u.uid)
   ]);
-  return json({ ok: true, uid: u.uid, login: u.login, created: u.created, lastSync: u.lastSync || 0, recs: r[0].results[0].n + r[1].results[0].n, agree: u.agree }, 200, cors);
+  return json({ ok: true, uid: u.uid, login: u.login, created: u.created, lastSync: u.lastSync || 0, recs: r[0].results[0].n + r[1].results[0].n }, 200, cors);
 }
 
-/* 회원 안내(선생님이 회원별 학습 현황을 봄)에 동의하거나(on true) 동의를 거둡니다(on false).
-   동의를 거두면 날짜별 학습 시각(act)을 지우고, 선생님 화면에 이 회원의 학습 기록이 보이지 않습니다. 학습 기록 저장은 그대로입니다 */
-async function agree(b, env, cors) {
-  const u = await auth(env, b.tok);
-  if (!u) return json({ error: 'token' }, 401, cors);
-  const DB = env.DB, on = b.on !== false;
-  if (on) await DB.prepare('UPDATE members SET agree = ?2, agree_at = ?3 WHERE uid = ?1 AND agree < ?2').bind(u.uid, AGREE_V, Date.now()).run();
-  else await DB.batch([
-    DB.prepare('UPDATE members SET agree = 1, agree_at = NULL WHERE uid = ?1').bind(u.uid),
-    DB.prepare('DELETE FROM act WHERE uid = ?1').bind(u.uid)
-  ]);
-  return json({ ok: true, agree: on ? AGREE_V : 1 }, 200, cors);
-}
 
 async function logout(b, env, cors) {
   if (typeof b.tok === 'string' && TOK_RE.test(b.tok)) await env.DB.prepare('DELETE FROM sessions WHERE th = ?1').bind(hex(await sha256(enc.encode(b.tok)))).run();
@@ -549,7 +532,7 @@ async function recoveryRequest(b, env, cors, url) {
   return json(out, 200, cors);
 }
 
-const ROUTES = { '/signup': signup, '/login': login, '/me': me, '/agree': agree, '/logout': logout, '/password': password, '/recover': recover, '/recovery-code': recoveryCode, '/withdraw': withdraw, '/recovery-request': recoveryRequest, '/kv': kv, '/sync': sync };
+const ROUTES = { '/signup': signup, '/login': login, '/me': me, '/logout': logout, '/password': password, '/recover': recover, '/recovery-code': recoveryCode, '/withdraw': withdraw, '/recovery-request': recoveryRequest, '/kv': kv, '/sync': sync };
 
 /* ---------- 기록 저장·불러오기 (VOKALAB, /sync) ---------- */
 async function sync(b, env, cors) {
@@ -614,7 +597,7 @@ async function sync(b, env, cors) {
    - 값 하나(localStorage 키 하나)가 한 줄입니다. 저장할 때마다 학생별 번호(kvrev.rev)가 1씩 오르고,
      기기는 자기가 받은 마지막 번호(since) 뒤의 줄만 받아 갑니다. 한 번호의 줄을 다 주지 못하고 끊기면 cur(키)부터 이어 줍니다.
    - 같은 키를 두 기기가 고치면 나중에 고친 쪽이 남습니다. 기기 시계가 틀려도 요청의 now로 서버 시계에 맞춰 비교합니다.
-   - 회원 안내에 동의한 회원(agree 2)이면 받은 값의 키와 고친 시각으로 날짜별 학습 시각(act)을 더합니다(actGroups).
+   - 받은 값의 키와 고친 시각으로 날짜별 학습 시각(act)을 더합니다(actGroups).
      sync.js가 o:1을 붙여 보낸 값(이 기능 전부터 이 기기에 있던 값을 처음 올리는 것)과 지운 값은 공부한 것이 아니라 세지 않습니다.
    - 쿼리는 요청마다 8개 이하입니다(D1 무료 요금제 제한 50개). */
 const KV_MAX_ITEMS = 200, KV_MAX_KEY = 400, KV_MAX_VAL = 1000000; // 값 하나의 최대 크기(UTF-8 바이트). 더 크면 저장하지 않고 skip으로 알림
@@ -706,7 +689,7 @@ async function kv(b, env, cors) {
       "SELECT k, v, t, rev FROM kv WHERE sid = ?1 AND k IN (SELECT value FROM json_each(?2)) AND rev <> (SELECT rev FROM kvrev WHERE sid = ?1)"
     ).bind(sid, keys));
   }
-  if (me.agree >= AGREE_V && studied.length) {
+  if (studied.length) {
     const groups = actGroups(studied, now);
     if (groups.length) {
       S.push(DB.prepare(ACT_SQL).bind(sid, JSON.stringify(groups)));
@@ -737,7 +720,7 @@ async function kv(b, env, cors) {
    - 비밀번호는 Cloudflare의 비밀 변수 ADMIN_PASSWORD와 비교합니다. 맞으면 12시간 쓰는 관리자 토큰을 줍니다.
      같은 비밀번호를 10번 틀리면 15분 동안 받지 않습니다. ADMIN_PASSWORD를 바꾸면 전에 준 토큰은 모두 무효입니다.
    - 보여 주는 것: 가입 통계(전체·오늘·최근 7일·30일, 최근 이용, 날짜별 가입·탈퇴), 회원 명단(검색·정렬), 명단 CSV 내려받기,
-     회원별 학습 기록(명단에서 아이디를 누름. 회원 안내에 동의한 회원만): 학습별 요약과 날짜별 학습.
+     회원별 학습 기록(명단에서 아이디를 누름): 학습별 요약과 날짜별 학습.
      서버는 기록 값을 그대로 넘기고(member·vals), 화면이 학습 앱마다 읽어 요약합니다(recLib). Worker의 CPU 시간을 아끼려고 서버에서는 값을 풀지 않습니다. */
 
 async function signKey(env) {
@@ -838,7 +821,7 @@ async function adminList(env, b) {
   const where = "WHERE (?1 = '' OR instr(m.login, ?1) > 0)";
   const r = await DB.batch([
     DB.prepare(`SELECT COUNT(*) AS n FROM members m ${where}`).bind(q),
-    DB.prepare(`SELECT m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs, m.agree >= ${AGREE_V} AS agree FROM members m ${where} ORDER BY ${order}, m.login LIMIT ?2 OFFSET ?3`).bind(q, LIST_PAGE, page * LIST_PAGE)
+    DB.prepare(`SELECT m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs FROM members m ${where} ORDER BY ${order}, m.login LIMIT ?2 OFFSET ?3`).bind(q, LIST_PAGE, page * LIST_PAGE)
   ]);
   return { ok: true, total: r[0].results[0].n, page, per: LIST_PAGE, rows: r[1].results || [] };
 }
@@ -883,25 +866,24 @@ async function adminClose(env, b) {
   return json({ ok: true }, 200, {});
 }
 
-/* 회원별 학습 기록 1: 계정과 날짜별 학습 시각. 회원 안내에 동의하지 않은 회원은 계정만(agree false) 줍니다.
-   act: [한국 날짜 번호, 학습 앱, 저장한 값의 수, 처음 시각, 마지막 시각, 5분 칸 수], actSince: 날짜별 학습 시각을 모으기 시작한 때(이 회원이 동의한 때) */
+/* 회원별 학습 기록 1: 계정과 날짜별 학습 시각.
+   act: [한국 날짜 번호, 학습 앱, 저장한 값의 수, 처음 시각, 마지막 시각, 5분 칸 수], actSince: 날짜별 학습 시각을 모으기 시작한 때 */
 async function adminMember(env, b) {
   const DB = env.DB, now = Date.now(), login = normLogin(b.login);
   if (!LOGIN_RE.test(login)) return json({ error: 'input' }, 400, {});
-  const m = await DB.prepare(`SELECT m.uid, m.login, m.created, m.last_login, m.last_sync, m.agree, m.agree_at, ${RECS} AS recs FROM members m WHERE m.login = ?1`).bind(login).first();
+  const m = await DB.prepare(`SELECT m.uid, m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs FROM members m WHERE m.login = ?1`).bind(login).first();
   if (!m) return json({ error: 'nomember' }, 404, {});
   const out = {
     ok: true, now, login: m.login, created: m.created, lastLogin: m.last_login || 0, lastSync: m.last_sync || 0,
-    recs: Number(m.recs) || 0, agree: m.agree >= AGREE_V, names: APP_NAMES
+    recs: Number(m.recs) || 0, names: APP_NAMES
   };
-  if (!out.agree) return json(out, 200, {});
   const r = await DB.batch([
     DB.prepare('DELETE FROM act WHERE uid = ?1 AND day < ?2').bind(m.uid, kstDay(now) - ACT_KEEP_DAYS),
     DB.prepare('SELECT day, app, n, t0, t1, json_array_length(sl) AS s FROM act WHERE uid = ?1 ORDER BY day DESC, app').bind(m.uid),
     DB.prepare("SELECT v FROM sys WHERE k = 'act_since'")
   ]);
   out.act = (r[1].results || []).map(x => [x.day, x.app, x.n, x.t0, x.t1, x.s]);
-  out.actSince = Math.max(Number((r[2].results[0] || {}).v) || 0, Number(m.agree_at) || 0);
+  out.actSince = Number((r[2].results[0] || {}).v) || 0;
   return json(out, 200, {});
 }
 /* 회원별 학습 기록 2: 저장된 학습 기록 값(kv 다음 rec, 키 순서). 한 번에 VAL_ROWS줄·PAGE_CHARS자까지, 넘으면 more와 next(cur)를 줍니다.
@@ -909,9 +891,8 @@ async function adminMember(env, b) {
 async function adminVals(env, b) {
   const DB = env.DB, login = normLogin(b.login);
   if (!LOGIN_RE.test(login)) return json({ error: 'input' }, 400, {});
-  const m = await DB.prepare('SELECT uid, agree FROM members WHERE login = ?1').bind(login).first();
+  const m = await DB.prepare('SELECT uid FROM members WHERE login = ?1').bind(login).first();
   if (!m) return json({ error: 'nomember' }, 404, {});
-  if (!(m.agree >= AGREE_V)) return json({ error: 'agree' }, 403, {});
   let ph = 0, ck = '';
   if (Array.isArray(b.cur) && (b.cur[0] === 0 || b.cur[0] === 1) && typeof b.cur[1] === 'string') { ph = b.cur[0]; ck = b.cur[1]; }
   const rows = [];
@@ -938,10 +919,10 @@ function kstTime(t) {
   return x.getUTCFullYear() + '-' + p(x.getUTCMonth() + 1) + '-' + p(x.getUTCDate()) + ' ' + p(x.getUTCHours()) + ':' + p(x.getUTCMinutes());
 }
 async function adminCsv(env) {
-  const rows = (await env.DB.prepare(`SELECT m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs, m.agree FROM members m ORDER BY m.created, m.login`).all()).results || [];
+  const rows = (await env.DB.prepare(`SELECT m.login, m.created, m.last_login, m.last_sync, ${RECS} AS recs FROM members m ORDER BY m.created, m.login`).all()).results || [];
   const cell = v => { const s = String(v == null ? '' : v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const lines = [['아이디', '가입(한국 시간)', '마지막 로그인', '마지막 학습', '저장된 학습 기록 수', '학습 현황 보기 동의'].join(',')];
-  for (const x of rows) lines.push([x.login, kstTime(x.created), kstTime(x.last_login), kstTime(x.last_sync), x.recs, x.agree >= AGREE_V ? '동의' : ''].map(cell).join(','));
+  const lines = [['아이디', '가입(한국 시간)', '마지막 로그인', '마지막 학습', '저장된 학습 기록 수'].join(',')];
+  for (const x of rows) lines.push([x.login, kstTime(x.created), kstTime(x.last_login), kstTime(x.last_sync), x.recs].map(cell).join(','));
   return '﻿' + lines.join('\r\n') + '\r\n'; // 엑셀이 한글을 바르게 읽도록 BOM을 붙입니다
 }
 
@@ -1330,7 +1311,6 @@ a.btn{display:inline-block;font-size:14px;font-weight:700;border-radius:10px;pad
 .issued .s{margin:0 0 10px}
 .issued textarea{width:100%;font:inherit;font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical}
 button.link{padding:0;border:0;border-radius:4px;background:none;color:var(--accent);font-size:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.na.agr{font-size:12px}
 .mem{margin-top:34px;padding-top:22px;border-top:2px solid var(--line)}
 .mem-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
 .mem-h h2{margin:2px 0 4px;font-size:24px;letter-spacing:-.02em;overflow-wrap:anywhere}
@@ -1356,8 +1336,6 @@ table.sum .m30{display:block}
 .days ul li{padding:6px 0;border-top:1px dashed var(--line)}
 .days ul li:first-child{border-top:0;padding-top:2px}
 .days .t{display:block;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
-.lock{padding:14px 16px;border-radius:12px;background:var(--card);border:1px dashed var(--line);font-size:14px}
-.lock p{margin:6px 0 0;color:var(--sub)}
 @media (max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.card{padding:12px}.v{font-size:23px}th,td{padding:8px 10px}.mem .v.d{font-size:20px}}
 /* 휴대폰: 학습별 요약은 표 대신 앱마다 한 덩어리(이름 → 학습량 → 마지막 학습 · 최근 30일) */
@@ -1416,7 +1394,7 @@ table.sum .m30::before{content:' · '}
     <tbody id="rows"></tbody>
   </table></div></div>
   <div class="pager"><span id="count"></span><span><button id="prev">이전</button> <button id="next">다음</button></span></div>
-  <p class="note">아이디를 누르면 그 회원의 학습 기록(학습별 요약과 날짜별 학습)이 아래에 열립니다. 「동의 전」은 2026년 12월 13일 전에 가입하고 바뀐 회원 안내에 아직 동의하지 않은 회원이라 학습 기록을 볼 수 없습니다. 「마지막 학습」은 회원으로 로그인한 채 학습 앱을 연 마지막 시각입니다(10분 단위). 「저장된 기록」은 서버에 저장된 학습 기록의 개수입니다.</p>
+  <p class="note">아이디를 누르면 그 회원의 학습 기록(학습별 요약과 날짜별 학습)이 아래에 열립니다. 「마지막 학습」은 회원으로 로그인한 채 학습 앱을 연 마지막 시각입니다(10분 단위). 「저장된 기록」은 서버에 저장된 학습 기록의 개수입니다.</p>
 
   <section class="mem" id="memBox" hidden>
     <div class="mem-h"><div><p class="eyebrow">학습 기록</p><h2 id="memTitle"></h2><p class="meta" id="memMeta"></p></div><button id="memClose">닫기</button></div>
@@ -1474,7 +1452,7 @@ table.sum .m30::before{content:' · '}
       var h = '', i, x;
       for (i = 0; i < j.rows.length; i++) {
         x = j.rows[i];
-        h += '<tr><td><button class="link" data-m="' + esc(x.login) + '" title="학습 기록 보기">' + esc(x.login) + '</button></td><td>' + when(x.created) + '</td><td>' + (x.last_login ? when(x.last_login) : '<span class="na">—</span>') + '</td><td>' + (x.last_sync ? when(x.last_sync) : '<span class="na">—</span>') + '</td><td class="n">' + fmt(x.recs) + (x.agree ? '' : ' <span class="na agr">· 동의 전</span>') + '</td></tr>';
+        h += '<tr><td><button class="link" data-m="' + esc(x.login) + '" title="학습 기록 보기">' + esc(x.login) + '</button></td><td>' + when(x.created) + '</td><td>' + (x.last_login ? when(x.last_login) : '<span class="na">—</span>') + '</td><td>' + (x.last_sync ? when(x.last_sync) : '<span class="na">—</span>') + '</td><td class="n">' + fmt(x.recs) + '</td></tr>';
       }
       $('rows').innerHTML = h || '<tr><td colspan="5" class="empty">' + ($('q').value.trim() ? '찾는 아이디가 없습니다.' : '아직 회원이 없습니다.') + '</td></tr>';
       var from = j.total ? j.page * j.per + 1 : 0, to = Math.min(j.total, (j.page + 1) * j.per);
@@ -1593,10 +1571,6 @@ table.sum .m30::before{content:' · '}
       if (mem.login !== login) return;
       if (!j.ok) { memMsg('<p class="err">' + (j.error === 'nomember' ? '탈퇴했거나 없는 회원입니다.' : '학습 기록을 불러오지 못했습니다. 다시 눌러 주십시오.') + '</p>'); return; }
       $('memMeta').innerHTML = '가입 ' + when(j.created) + ' · 마지막 로그인 ' + opt(j.lastLogin) + ' · 마지막 학습 ' + opt(j.lastSync) + ' · 저장된 기록 ' + fmt(j.recs) + '개';
-      if (!j.agree) {
-        memMsg('<div class="lock"><b>바뀐 회원 안내에 아직 동의하지 않은 회원입니다.</b><p>이 회원이 가입할 때의 안내에는 선생님이 회원별 학습 현황을 본다는 내용이 없었습니다. 회원이 회원 페이지(내 계정)에서 동의하면 이 화면에 학습 기록이 나옵니다. 그때까지 이 회원의 학습 기록은 저장과 다른 기기에서 불러오기에만 쓰입니다.</p></div>');
-        return;
-      }
       var rows = [];
       function page(cur) {
         return api('vals', { login: login, cur: cur }).then(function (v) {
@@ -1653,9 +1627,9 @@ table.sum .m30::before{content:' · '}
       h += '</ol>';
       if (S.days.length > mem.show) h += '<div class="row"><button id="memMore">이전 날짜 더 보기 (' + fmt(S.days.length - mem.show) + '일)</button></div>';
     }
-    h += '<p class="note">날짜별 학습은 학습 앱이 기록에 남긴 날짜(채점·풀이·마친 날)와, 이 회원이 동의한 뒤' + (since ? '(' + since + '부터)' : '') + ' 서버가 모은 저장 시각을 합친 것입니다. ' +
+    h += '<p class="note">날짜별 학습은 학습 앱이 기록에 남긴 날짜(채점·풀이·마친 날)와 서버가 모은 저장 시각' + (since ? '(' + since + '부터)' : '') + '을 합친 것입니다. ' +
       '학습 시간은 대략의 시간입니다. Hörtraining·Diktattraining·Vokalab·Modelltest는 앱이 잰 시간이고, 다른 학습은 기록이 저장된 5분 칸을 셉니다. ' +
-      'Syntalab·Grammatikübungen·SODA Kinder는 날짜를 남기지 않아 동의 전의 학습은 「마지막 학습」으로만 보이고, 단어 카드 앱은 카드마다 마지막으로 확인한 날만 남습니다. ' +
+      'Syntalab·Grammatikübungen·SODA Kinder는 날짜를 남기지 않아 ' + (since ? since + ' 전의' : '그 전의') + ' 학습은 「마지막 학습」으로만 보이고, 단어 카드 앱은 카드마다 마지막으로 확인한 날만 남습니다. ' +
       '기록을 남기지 않는 학습(Sprechtraining, Präpositionen, Präfixe, Lernmethoden)과 이 기기에서 로그인하지 않고 한 학습은 보이지 않습니다.</p>';
     memMsg(h);
   }
