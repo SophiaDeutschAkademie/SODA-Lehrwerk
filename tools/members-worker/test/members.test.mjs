@@ -205,7 +205,9 @@ await t('회원관리: 다른 사이트에서 부르면 403, 틀리면 남은 �
   NOW += 16 * 60000;
   const ok = await call(w, '/admin/api', { op: 'login', pw: env.ADMIN_PASSWORD }, { origin: SELF });
   assert.equal(ok.st, 200); assert.match(ok.j.atok, /^a1\.[0-9a-z]+\.[A-Za-z0-9_-]{43}$/); atok = ok.j.atok;
-  assert.equal((await call(w, '/admin/api', { op: 'stats', atok: atok.slice(0, -1) + (atok.slice(-1) === 'A' ? 'B' : 'A') }, { origin: SELF })).st, 401);
+  /* 서명 가운데 한 글자를 바꿈(마지막 글자는 남는 비트만 바뀔 수 있어 쓰지 않음) */
+  const i = atok.length - 10, forged = atok.slice(0, i) + (atok[i] === 'A' ? 'B' : 'A') + atok.slice(i + 1);
+  assert.equal((await call(w, '/admin/api', { op: 'stats', atok: forged }, { origin: SELF })).st, 401);
   assert.equal((await call(w, '/admin/api', { op: 'stats' }, { origin: SELF })).st, 401);
 });
 await t('회원관리: 가입 통계', async () => {
@@ -242,6 +244,133 @@ await t('회원관리: CSV 내려받기(엑셀용 BOM, 한국 시간)', async ()
   assert.equal(lines[0], '아이디,가입(한국 시간),마지막 로그인,마지막 학습,저장된 학습 기록 수');
   assert.equal(lines.length - 1, db.prepare('SELECT COUNT(*) AS n FROM members').get().n);
   assert.match(lines[1], /^[a-z0-9][a-z0-9._-]+,2026-12-\d\d \d\d:\d\d,/);
+});
+/* ───── 복구 신청(복구 코드도 잃어버린 회원) ───── */
+const mails = [];
+let mailOk = true;
+globalThis.fetch = async (url, init) => { // 선생님 메일(Apps Script)로 가는 요청을 가로챔
+  mails.push({ url: String(url), pl: JSON.parse(init.body) });
+  if (!mailOk) throw new Error('down');
+  return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json' } });
+};
+env.MAIL_URL = 'https://mail.test/exec';
+let R, Rtok, Ruid;
+await t('복구 신청: 없는 아이디·연락처 없음·형식 오류·숨은 칸', async () => {
+  const s = await call(w, '/signup', { login: 'lost.one', pk: pk(3) });
+  Rtok = s.j.tok; Ruid = s.j.uid;
+  assert.equal((await call(w, '/recovery-request', { login: 'nobody9', contact: 'a@b.cd' })).j.error, 'nologin');
+  assert.equal((await call(w, '/recovery-request', { login: 'lost.one', contact: ' x ' })).j.error, 'contact');
+  assert.equal((await call(w, '/recovery-request', { login: 'bad id', contact: 'a@b.cd' })).j.error, 'login-format');
+  const hp = await call(w, '/recovery-request', { login: 'lost.one', contact: 'a@b.cd', hp: 'spam' });
+  assert.equal(hp.st, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recovery_requests').get().n, 0); assert.equal(mails.length, 0);
+});
+await t('복구 신청: 저장하고 선생님 메일(Apps Script의 lehrwerk 형식)로 알림, 기기 확인', async () => {
+  const r = await call(w, '/recovery-request', { login: 'Lost.One', contact: '  mia@example.com ', note: '12월에 가입\r\n\n\n\nVokalab A1', dev: { tok: Rtok, uids: [] } });
+  assert.equal(r.st, 200, r.text); assert.equal(r.j.mailed, true); assert.equal(r.j.notice, undefined);
+  const row = db.prepare('SELECT * FROM recovery_requests').get();
+  assert.deepEqual([row.login, row.uid, row.contact, row.note, row.ev, row.status, row.mailed], ['lost.one', Ruid, 'mia@example.com', '12월에 가입\n\nVokalab A1', 'session', 'open', 1]);
+  assert.match(row.id, /^[0-9a-f]{12}$/);
+  assert.equal(mails.length, 1);
+  const m = mails[0];
+  assert.equal(m.url, 'https://mail.test/exec');
+  assert.deepEqual([m.pl.v, m.pl.app, m.pl.appName, m.pl.name], [1, 'lehrwerk', '회원 복구 신청', 'lost.one']);
+  assert.match(m.pl.body, /아이디: lost\.one/); assert.match(m.pl.body, /연락처: mia@example\.com/); assert.match(m.pl.body, /지금도 로그인되어 있는 기기/);
+  assert.match(m.pl.body, /마지막 로그인/); assert.match(m.pl.body, /1번째/);
+  assert.equal(m.pl.page, 'https://soda-members.example/admin#r=' + row.id); assert.ok(m.pl.body.includes(m.pl.page));
+  R = row;
+});
+await t('복구 신청: 10분 안에 다시 누르면 새로 받지 않음, 기기 확인 종류, 메일 실패 때 대신 보낼 알림, 하루 3번까지', async () => {
+  let r = await call(w, '/recovery-request', { login: 'lost.one', contact: 'mia@example.com' });
+  assert.equal(r.j.again, true); assert.equal(mails.length, 1);
+  NOW += 11 * 60000;
+  r = await call(w, '/recovery-request', { login: 'lost.one', contact: '010-1234-5678', dev: { tok: 'x'.repeat(43), uids: ['f'.repeat(20), Ruid] } });
+  assert.equal(r.st, 200, r.text); assert.equal(mails.length, 2);
+  assert.equal(db.prepare('SELECT ev FROM recovery_requests ORDER BY created DESC').get().ev, 'device');
+  assert.match(mails[1].pl.body, /2번째/);
+  NOW += 11 * 60000;
+  mailOk = false;
+  r = await call(w, '/recovery-request', { login: 'lost.one', contact: 'kakao: mia', dev: { uids: ['a'.repeat(20), 'not-a-uid'] } });
+  assert.equal(r.j.mailed, false); assert.equal(r.j.notice.to, 'https://mail.test/exec'); assert.equal(r.j.notice.pl.app, 'lehrwerk');
+  assert.match(r.j.notice.pl.body, /연락처: kakao: mia/);
+  assert.doesNotMatch(r.j.notice.pl.body, /마지막 로그인|신청한 기기:/, '신청 화면으로 주는 알림에는 계정 정보가 없음');
+  assert.deepEqual({ ...db.prepare('SELECT ev, mailed FROM recovery_requests ORDER BY created DESC').get() }, { ev: 'other', mailed: 0 });
+  mailOk = true;
+  NOW += 11 * 60000;
+  r = await call(w, '/recovery-request', { login: 'lost.one', contact: 'x@y.zz' });
+  assert.equal(r.st, 429); assert.equal(r.j.error, 'many');
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recovery_requests').get().n, 3);
+});
+await t('복구 신청: 한 시간에 20건까지(모든 아이디), 메일 끔(off)', async () => {
+  const env3 = { DB: makeD1(), MAIL_URL: 'off' }, c3 = mk(env3), w3 = await load(), before = mails.length;
+  for (let i = 0; i < 21; i++) assert.equal((await c3(w3, '/signup', { login: 'rqx' + i, pk: pk(1) })).st, 200);
+  for (let i = 0; i < 20; i++) {
+    const r = await c3(w3, '/recovery-request', { login: 'rqx' + i, contact: 'rqx' + i + '@example.com' });
+    assert.equal(r.st, 200, r.text); assert.equal(r.j.mailed, false); assert.equal(r.j.notice, undefined);
+  }
+  const r = await c3(w3, '/recovery-request', { login: 'rqx20', contact: 'rqx20@example.com' });
+  assert.equal(r.st, 429); assert.equal(r.j.error, 'busy');
+  assert.equal(mails.length, before, '메일을 끄면 보내지 않음');
+});
+await t('회원관리: 복구 신청 목록, 임시 복구 코드(7일), 닫기', async () => {
+  let r = await call(w, '/admin/api', { op: 'requests', atok }, { origin: SELF });
+  assert.equal(r.st, 200, r.text); assert.equal(r.j.open, 3); assert.equal(r.j.rows.length, 3);
+  const first = r.j.rows.find(x => x.id === R.id);
+  assert.deepEqual([first.ev, first.member, first.n30, first.contact, first.mailed], ['session', true, 3, 'mia@example.com', true]);
+  assert.equal(r.j.rows.filter(x => !x.mailed).length, 1);
+  assert.equal((await call(w, '/admin/api', { op: 'requests' }, { origin: SELF })).st, 401, '관리자 로그인 없이는 못 봄');
+  assert.equal((await call(w, '/admin/api', { op: 'issue', atok, id: 'zz' }, { origin: SELF })).st, 400);
+  assert.equal((await call(w, '/admin/api', { op: 'issue', atok, id: '0'.repeat(12) }, { origin: SELF })).j.error, 'noreq');
+  const is = await call(w, '/admin/api', { op: 'issue', atok, id: R.id }, { origin: SELF });
+  assert.equal(is.st, 200, is.text); assert.match(is.j.rc, /^[A-HJ-NP-Z2-9]{4}(-[A-HJ-NP-Z2-9]{4}){3}$/);
+  assert.deepEqual([is.j.exp, is.j.login, is.j.contact], [NOW + 7 * 86400000, 'lost.one', 'mia@example.com']);
+  assert.deepEqual({ ...db.prepare('SELECT status, handled FROM recovery_requests WHERE id = ?').get(R.id) }, { status: 'sent', handled: NOW });
+  assert.equal(db.prepare('SELECT rc_exp FROM members WHERE uid = ?').get(Ruid).rc_exp, NOW + 7 * 86400000);
+  const other = r.j.rows.find(x => x.id !== R.id && x.status === 'open');
+  assert.equal((await call(w, '/admin/api', { op: 'close', atok, id: other.id }, { origin: SELF })).st, 200);
+  r = await call(w, '/admin/api', { op: 'requests', atok }, { origin: SELF });
+  assert.equal(r.j.open, 1); assert.equal(r.j.rows.find(x => x.id === other.id).status, 'closed');
+  assert.equal(r.j.rows[0].status, 'open', '처리할 신청이 맨 위');
+  R.rc = is.j.rc;
+});
+await t('임시 복구 코드로 새 비밀번호: 7일 지나면 못 쓰고, 쓰면 신청은 used', async () => {
+  const save = NOW; NOW += 8 * 86400000;
+  let r = await call(w, '/recover', { login: 'lost.one', rc: R.rc, npk: pk(4) });
+  assert.equal(r.st, 401); assert.equal(r.j.error, 'rc-expired');
+  NOW = save + 3600000;
+  r = await call(w, '/recover', { login: 'lost.one', rc: R.rc.toLowerCase(), npk: pk(4) });
+  assert.equal(r.st, 200, r.text); assert.notEqual(r.j.rc, R.rc);
+  assert.equal(db.prepare('SELECT rc_exp FROM members WHERE uid = ?').get(Ruid).rc_exp, 0, '새 복구 코드는 기한 없음');
+  assert.deepEqual({ ...db.prepare('SELECT status, used FROM recovery_requests WHERE id = ?').get(R.id) }, { status: 'used', used: NOW });
+  assert.equal((await call(w, '/login', { login: 'lost.one', pk: pk(4) })).st, 200);
+  assert.equal((await call(w, '/recover', { login: 'lost.one', rc: R.rc, npk: pk(5) })).j.error, 'rc', '쓴 임시 코드는 다시 못 씀');
+  assert.equal((await call(w, '/recover', { login: 'lost.one', rc: r.j.rc, npk: pk(4) })).st, 200, '새 복구 코드는 기한 없이 씀');
+  NOW += 400 * 86400000;
+  const late = await call(w, '/recover', { login: 'lost.one', rc: 'AAAA-AAAA-AAAA-AAAA', npk: pk(4) });
+  assert.equal(late.j.error, 'rc');
+  NOW = save + 3600000;
+});
+await t('복구 신청: 처리한 신청은 30일, 처리하지 않은 신청은 90일 뒤 지움', async () => {
+  const save = NOW, relogin = async () => (await call(w, '/admin/api', { op: 'login', pw: env.ADMIN_PASSWORD }, { origin: SELF })).j.atok;
+  NOW += 31 * 86400000; atok = await relogin();
+  let r = await call(w, '/admin/api', { op: 'requests', atok }, { origin: SELF });
+  assert.deepEqual(r.j.rows.map(x => x.status), ['open']);
+  NOW = save + 91 * 86400000; atok = await relogin();
+  r = await call(w, '/admin/api', { op: 'requests', atok }, { origin: SELF });
+  assert.equal(r.j.rows.length, 0); assert.equal(r.j.open, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recovery_requests').get().n, 0, '연락처도 함께 지워짐');
+  NOW = save; atok = await relogin();
+});
+await t('탈퇴하면 그 회원의 복구 신청도 지움', async () => {
+  const s = await call(w, '/signup', { login: 'bye.bye', pk: pk(2) });
+  assert.equal((await call(w, '/recovery-request', { login: 'bye.bye', contact: 'bye@example.com' })).st, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recovery_requests WHERE uid = ?').get(s.j.uid).n, 1);
+  assert.equal((await call(w, '/withdraw', { tok: s.j.tok, pk: pk(2) })).st, 200);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM recovery_requests WHERE uid = ?').get(s.j.uid).n, 0);
+});
+await t('회원관리 화면: 복구 신청 칸과 메일 링크(#r=)', async () => {
+  const r = await call(w, '/admin', null, { method: 'GET', origin: '' });
+  assert.match(r.text, /id="reqBox"/); assert.match(r.text, /#r=\(\[0-9a-f\]\{12\}\)/); assert.doesNotMatch(r.text, /\$\{/);
 });
 await t('관리자 비밀번호를 바꾸면 전에 준 토큰은 무효', async () => {
   env.ADMIN_PASSWORD = 'another-secret-9';
