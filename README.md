@@ -374,11 +374,15 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 ## 접속자 카운터
 
-목차 맨 위 한 줄에 「누적 접속자」와 「지금 공부 중」 인원이 나옵니다. 서버(Cloudflare Worker `soda-counter`)가 답하지 않으면 이 줄은 숨겨 둡니다.
+목차 맨 위 한 줄에 「누적 접속자」와 「지금 공부 중」 인원이 나옵니다. 서버(Cloudflare Worker `soda-counter`)가 답하지 않으면 이 줄은 숨겨 둡니다. 재방문 학습자는 목차에 내지 않고 선생님용 접속 통계 페이지에서 봅니다.
 
-- 세는 방법: 각 학습 앱 페이지(`index.html`의 `#soda-presence`)가 브라우저에 만든 무작위 id(쿠키 `soda_vid`, 1년)를 1분마다 서버로 보냅니다. 탭이 백그라운드이면 보내지 않습니다. 「누적」은 지금까지 온 서로 다른 id 수, 「지금 공부 중」은 최근 2분 안에 신호를 보낸 id 수에 기본 6명을 더해서 보여 줍니다(목차 화면 코드의 `LIVE_BASE`). 같은 학생이 폰과 컴퓨터로 들어오면 2명으로 셉니다. 이름·IP·학습 기록은 저장하지 않습니다.
+- 세는 방법: 각 학습 앱 페이지(`index.html`의 `#soda-presence`)가 브라우저에 만든 무작위 id(쿠키 `soda_vid`)를 1분마다 서버로 보냅니다. 탭이 백그라운드이면 보내지 않습니다. 「누적」은 지금까지 온 서로 다른 id 수, 「지금 공부 중」은 최근 2분 안에 신호를 보낸 id 수에 기본 6명을 더해서 보여 줍니다(목차 화면 코드의 `LIVE_BASE`). 같은 학생이 폰과 컴퓨터로 들어오면 2명으로 셉니다. 이름·IP·학습 기록은 저장하지 않습니다.
+- 쿠키: 페이지를 열 때마다 같은 값으로 1년짜리 쿠키를 다시 씁니다. Safari(아이폰·맥)는 스크립트로 쓴 쿠키를 7일까지만 두므로, 7일 안에 다시 오면 같은 사람으로 이어지고 7일 넘게 오지 않으면 새 사람으로 셉니다. 2026.12.13 전에는 처음 한 번만 써서 Safari에서는 계속 오는 학생도 7일마다 새 사람이 됐습니다. 쿠키 대신 localStorage에 두지 않는 까닭은 학습 포탈 `sync.js`가 localStorage 값을 다른 기기로 옮기기 때문입니다.
+- 재방문(선생님용 접속 통계): `https://soda-counter.windschlaf.workers.dev/report`. 재방문 학습자, 재방문율, 최근 14일 날짜별 「처음 온 사람」·「다시 온 사람」, 방문 일수를 보여 줍니다. 하루(학습일)는 한국 시간 새벽 4시에 바뀌고, 처음 온 학습일 뒤의 다른 학습일에 신호를 보낸 id를 「다시 온 사람」으로 셉니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다. 어디에도 링크하지 않았고 검색에 나오지 않게 막아 두었습니다(숫자만 있고 학생 정보는 없음).
+- 서버의 표: `visitors`(id, 처음 온 시각, 마지막 신호 시각, 방문 일수 `days`), `returns`(학습일별 다시 온 사람 수), `meta`(`returns_since`: 재방문을 세기 시작한 시각). `days` 칸은 2026.12.13에 더했고, 그 전 기록은 처음 온 날과 마지막 신호의 날이 다르면 2일로 채웠습니다. 그래서 그 전에 다시 온 사람의 방문 일수는 2일에서 시작하고, 날짜별 「다시 온 사람」은 `returns_since`부터 나옵니다.
 - 서버 코드: `tools/counter-worker/worker.js`. 주소는 `https://soda-counter.windschlaf.workers.dev`이고, 목차 카운터(`index.html` 「접속자 카운터」 스크립트)와 각 페이지의 `#soda-presence`가 이 주소를 씁니다.
 - Cloudflare 설정(처음 한 번): Workers & Pages → Create → Hello World로 Worker `soda-counter`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-counter` → Deploy. 표는 첫 요청 때 자동으로 만들어집니다.
+- 서버 코드를 고친 뒤: Worker `soda-counter`의 Edit code에 `worker.js` 내용을 다시 붙여 넣고 Deploy합니다. 바인딩과 `BASE_TOTAL`은 그대로 남고, 표에 없는 칸은 첫 요청 때 더해집니다.
 - 이 카운터를 켜기 전 접속자도 이어서 보여 주려면 Worker의 Settings → Variables and Secrets에 텍스트 변수 `BASE_TOTAL`(숫자)을 넣습니다. 누적 접속자에 그 수가 더해집니다.
 - 새 학습 앱 페이지를 만들 때는 `<head>`의 `#soda-analytics` 줄 바로 아래에 `#soda-presence` 스크립트를 같이 넣습니다(`tools/seo.py`가 쓰는 틀과 같은 자리).
 
