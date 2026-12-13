@@ -112,6 +112,11 @@ details.terms[open] summary::after{content:' 접기'}
 .link{display:inline-block;background:none;border:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
 .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:8px}
 .notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--text-s);background:var(--accent-bg);margin-bottom:16px}
+.notice.agree{padding:14px 16px;margin-bottom:18px}
+.notice.agree b{display:block;font-size:15px;color:var(--text);margin-bottom:4px}
+.notice.agree p+p{margin-top:6px}
+.notice.agree .row{margin-top:12px}
+.notice.agree .msg{margin-top:8px;min-height:0}
 .code{font:700 23px/1.35 var(--f-mono);letter-spacing:.06em;text-align:center;padding:18px 10px;margin:16px 0 4px;border-radius:14px;background:var(--accent-bg);color:var(--accent);-webkit-user-select:all;user-select:all}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;margin:10px 0 4px}
 .kv dt{color:var(--text-m)}
@@ -172,11 +177,11 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
         <summary>수집하는 정보와 쓰는 곳</summary>
         <div class="terms-box">
           <dl>
-            <dt>받는 것</dt><dd>아이디, 비밀번호(이 기기에서 암호화한 값의 해시만 저장), 복구 코드의 해시, 학습 앱이 이 브라우저에 저장하는 학습 기록, 가입·로그인·학습 시각</dd>
-            <dt>쓰는 곳</dt><dd>회원 확인, 학습 기록 저장과 다른 기기에서 불러오기, 회원 수 통계</dd>
-            <dt>보관 기간</dt><dd>회원 탈퇴 때까지. 탈퇴하면 계정과 서버의 학습 기록을 바로 지웁니다.</dd>
+            <dt>받는 것</dt><dd>아이디, 비밀번호(이 기기에서 암호화한 값의 해시만 저장), 복구 코드의 해시, 학습 앱이 이 브라우저에 저장하는 학습 기록, 가입·로그인·학습 시각, 학습 앱별로 공부한 날짜와 시각</dd>
+            <dt>쓰는 곳</dt><dd>회원 확인, 학습 기록 저장과 다른 기기에서 불러오기, 선생님이 회원별 학습 현황(어떤 학습을 언제 얼마나 했는지)을 보고 학습 자료와 안내를 고치는 데, 회원 수 통계</dd>
+            <dt>보관 기간</dt><dd>회원 탈퇴 때까지. 탈퇴하면 계정과 서버의 학습 기록을 바로 지웁니다. 학습 앱별로 공부한 날짜와 시각은 1년이 지나면 지웁니다.</dd>
           </dl>
-          <p>이름·이메일·전화번호는 받지 않습니다. 동의하지 않을 수 있으며, 그 경우 회원 가입은 할 수 없지만 모든 학습 자료는 그대로 쓸 수 있습니다.</p>
+          <p>이름·이메일·전화번호는 받지 않습니다. 선생님이 보는 학습 현황 화면에는 직접 쓴 글과 답, 이름은 나오지 않고 학습량과 날짜만 나옵니다. 동의하지 않을 수 있으며, 그 경우 회원 가입은 할 수 없지만 모든 학습 자료는 그대로 쓸 수 있습니다.</p>
           <p>관리: 소피아 독일어학원(<a href="mailto:info@sophiadeutsch.com">info@sophiadeutsch.com</a>)</p>
         </div>
       </details>
@@ -286,10 +291,19 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 
   <!-- 로그인 뒤: 내 계정 -->
   <section class="card" id="account" hidden>
+    <!-- 회원 안내가 바뀐 뒤(2026.12.13) 아직 동의하지 않은 회원에게: 선생님이 회원별 학습 현황을 봄. 서버 /agree -->
+    <div class="notice agree" id="acAgreeBox" hidden>
+      <b>회원 안내가 바뀌었습니다</b>
+      <p>선생님이 회원별 학습 현황(어떤 학습을 언제 얼마나 했는지)을 보고 학습 자료와 안내를 고치는 데 쓸 수 있도록, 학습 앱별로 공부한 날짜와 시각도 저장합니다. 선생님이 보는 화면에는 직접 쓴 글과 답, 이름은 나오지 않고 학습량과 날짜만 나옵니다. 공부한 날짜와 시각은 1년이 지나면 지웁니다.</p>
+      <p>동의하지 않아도 학습 기록 저장과 다른 기기에서 이어 하기는 지금처럼 쓸 수 있습니다.</p>
+      <div class="row"><button type="button" class="btn" id="agYes">동의합니다</button><button type="button" class="btn ghost" id="agLater">나중에</button></div>
+      <p class="msg" id="agBoxMsg" role="status"></p>
+    </div>
     <dl class="kv" style="margin-top:0">
       <dt>아이디</dt><dd id="acId"></dd>
       <dt>가입한 날</dt><dd id="acSince">—</dd>
       <dt>서버에 저장된 학습 기록</dt><dd id="acRecs">—</dd>
+      <dt>선생님과 학습 현황 공유</dt><dd id="acAgree">—</dd>
     </dl>
     <div class="sync" id="acSync"><i aria-hidden="true"></i><span id="acSyncT">학습 기록 자동 저장을 확인하고 있습니다.</span></div>
     <div class="row">
@@ -299,6 +313,14 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     <p class="msg" id="acMsg" role="status"></p>
     <p class="hint">로그아웃해도 이 기기의 학습 기록은 남습니다. 다른 사람이 이 기기에서 로그인하면 그 사람의 기록으로 바뀌고, 다시 로그인하면 내 기록이 돌아옵니다.</p>
 
+    <details class="sec" id="secAgree">
+      <summary>선생님과 학습 현황 공유</summary>
+      <div class="body">
+        <p id="agState"></p>
+        <button type="button" class="btn ghost" id="agToggle" disabled>확인하고 있습니다…</button>
+        <p class="msg" id="agMsg" role="status"></p>
+      </div>
+    </details>
     <details class="sec" id="secPw">
       <summary>비밀번호 바꾸기</summary>
       <form class="body" id="fPw" novalidate>
@@ -339,11 +361,14 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
    - 비밀번호는 서버로 보내지 않고, 이 브라우저에서 아이디와 함께 PBKDF2-SHA256(150,000번)으로 만든 키(pk)만 보냅니다.
    - 학습 기록 저장은 학습 포탈의 sync.js가 합니다. 로그인할 때 이 기기의 주인을 바꾸고(SodaSync.prepare) 서버 기록을 받아 옵니다(SodaSync.login).
      학습 포탈에 수강생으로 로그인되어 있으면 포탈이 먼저라 회원 로그인은 저장해 두기만 합니다.
-   - 주소에 ?next=상대 주소 를 붙여 오면 로그인한 뒤 그 페이지로 돌아갑니다(Vokalab의 「다시 로그인」 등). */
+   - 주소에 ?next=상대 주소 를 붙여 오면 로그인한 뒤 그 페이지로 돌아갑니다(Vokalab의 「다시 로그인」 등).
+   - 회원 안내 판(AGREE_V 2, 2026.12.13): 선생님이 회원별 학습 현황을 봅니다. 가입하면 동의한 것으로 보내고(/signup agree),
+     그 전에 가입한 회원에게는 내 계정에서 동의를 묻습니다(/agree). 「나중에」는 이 탭을 닫을 때까지만 숨깁니다(sessionStorage). */
 (function () {
   'use strict';
   var API = 'https://soda-members.windschlaf.workers.dev';
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && window.SODA_MEMBER_API) API = String(window.SODA_MEMBER_API).replace(/\/+$/, '');
+  var AGREE_V = 2, LATER = 'soda-member:agree-later';
   var MKEY = 'soda-member:session', PKEY = 'soda-portal:session';
   var ITER = 150000, SALT = 'soda-lehrwerk-member-v1|', DAY = 86400000;
   var LOGIN_RE = /^[a-z0-9][a-z0-9._-]{3,19}$/;
@@ -460,8 +485,42 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
       if (!j.ok) return;
       $('acSince').textContent = day(j.created);
       $('acRecs').textContent = j.recs + '개';
+      paintAgree(j.agree);
     });
   }
+  /* 선생님과 학습 현황 공유(회원 안내 동의) */
+  function paintAgree(a) {
+    var on = a >= AGREE_V, later = false, b = $('agToggle');
+    try { later = sessionStorage.getItem(LATER) === '1'; } catch (e) {}
+    $('acAgree').textContent = on ? '동의함' : '동의하지 않음';
+    $('agState').textContent = on
+      ? '동의했습니다. 선생님이 내 학습 현황(어떤 학습을 언제 얼마나 했는지)을 볼 수 있습니다. 동의를 거두면 선생님 화면에 내 학습 기록이 나오지 않고, 모아 둔 공부한 날짜와 시각도 지웁니다.'
+      : '동의하지 않았습니다. 학습 기록은 저장과 다른 기기에서 불러오기에만 쓰입니다. 동의하면 선생님이 내 학습 현황(어떤 학습을 언제 얼마나 했는지)을 볼 수 있고, 학습 앱별로 공부한 날짜와 시각을 1년 동안 저장합니다. 선생님 화면에는 직접 쓴 글과 답, 이름은 나오지 않습니다.';
+    b.textContent = on ? '동의 거두기' : '동의하기';
+    b.className = on ? 'btn ghost' : 'btn';
+    b.disabled = false; b.dataset.on = on ? '1' : '';
+    $('acAgreeBox').hidden = on || later;
+  }
+  function setAgree(on, btn, msgId) {
+    var m = member(); if (!m) return render();
+    busy(btn, true, on ? '동의하고 있습니다…' : '동의를 거두고 있습니다…');
+    post('/agree', { tok: m.tok, on: on }).then(function (j) {
+      busy(btn, false);
+      if (j._s === 401) { render(); return; }
+      if (!j.ok) { msg(msgId, '서버에 연결하지 못했습니다. 잠시 뒤에 다시 해 주십시오.', 'err'); return; }
+      paintAgree(j.agree);
+      /* 안내 상자에서 동의하면 상자가 닫히므로 알림은 계정 칸 아래(acMsg)에 */
+      msg(msgId === 'agBoxMsg' ? 'acMsg' : 'agMsg', on ? '동의했습니다. 이제부터 선생님이 내 학습 현황을 볼 수 있습니다.' : '동의를 거두었습니다. 모아 둔 공부한 날짜와 시각을 지웠습니다.', 'ok');
+      if (msgId === 'agBoxMsg') msg(msgId, '');
+    }, function () { busy(btn, false); msg(msgId, '서버에 연결하지 못했습니다. 잠시 뒤에 다시 해 주십시오.', 'err'); });
+  }
+  $('agYes').addEventListener('click', function () { setAgree(true, this, 'agBoxMsg'); });
+  $('agLater').addEventListener('click', function () { try { sessionStorage.setItem(LATER, '1'); } catch (e) {} $('acAgreeBox').hidden = true; });
+  $('agToggle').addEventListener('click', function () {
+    var on = this.dataset.on === '1';
+    if (on && !confirm('동의를 거두면 선생님 화면에 내 학습 기록이 나오지 않고, 모아 둔 공부한 날짜와 시각을 지웁니다. 학습 기록 저장과 이어 하기는 그대로입니다. 계속할까요?')) return;
+    setAgree(!on, this, 'agMsg');
+  });
   function paintSync() {
     var el = $('acSync'), t = $('acSyncT'), SY = window.SodaSync, st = SY && SY.status ? SY.status() : null, p = portal();
     el.className = 'sync';
@@ -528,7 +587,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     if (!$('suAgree').checked) { msg('suMsg', '개인정보 수집·이용에 동의해야 회원 가입을 할 수 있습니다.', 'err'); return; }
     busy(btn, true, '가입하고 있습니다…');
     pkOf(id, pw).then(function (pk) {
-      return post('/signup', { login: id, pk: pk, hp: $('suWeb').value });
+      return post('/signup', { login: id, pk: pk, hp: $('suWeb').value, agree: AGREE_V });
     }).then(function (j) {
       if (!j.ok) { busy(btn, false); msg('suMsg', errText(j, '가입'), 'err'); return; }
       msg('suMsg', '가입했습니다. 학습 기록을 맞추고 있습니다…', 'ok');
