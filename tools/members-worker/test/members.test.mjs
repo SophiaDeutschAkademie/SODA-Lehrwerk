@@ -1,0 +1,252 @@
+// 회원 서버(soda-members) 회원 기능 시험: 가입·로그인·잠금·비밀번호·복구 코드·탈퇴·관리자 화면 API
+// 사용: node members.test.mjs ../worker.js   (Node 22.5 이상, node:sqlite 사용)
+import assert from 'node:assert/strict';
+import { makeD1 } from './d1.mjs';
+import { createHash } from 'node:crypto';
+
+const W = process.argv[2];
+let iso = 0;
+const load = async () => (await import(W + '?i=' + (++iso))).default;
+const ORIGIN = 'https://sophiadeutschakademie.github.io';
+const realNow = Date.now;
+let NOW = Date.UTC(2026, 11, 13, 9, 0); // 2026-12-13 18:00 한국 시간
+Date.now = () => NOW;
+
+let pass = 0;
+async function t(name, fn) { try { await fn(); pass++; console.log('  ok  ' + name); } catch (e) { console.log('FAIL  ' + name + '\n      ' + (e && e.stack || e)); process.exitCode = 1; } }
+function mk(env) {
+  return async function call(w, path, body, opt = {}) {
+    const headers = { 'Content-Type': 'application/json' };
+    const o = opt.origin === undefined ? ORIGIN : opt.origin;
+    if (o) headers.Origin = o;
+    const before = env.DB._stats.queries;
+    const r = await w.fetch(new Request('https://soda-members.example' + path, { method: opt.method || 'POST', headers, body: opt.method === 'GET' ? undefined : JSON.stringify(body || {}) }), env);
+    const q = env.DB._stats.queries - before;
+    assert.ok(q <= 50, 'queries ' + q + ' ' + path);
+    const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(new Uint8Array(await r.arrayBuffer()));
+    let j = null; try { j = JSON.parse(text); } catch (e) {}
+    return { st: r.status, j, text, h: r.headers };
+  };
+}
+const pk = (n) => Buffer.alloc(32, n).toString('base64'); // 시험용 비밀번호 키(브라우저가 PBKDF2로 만드는 값과 같은 꼴)
+
+const env = { DB: makeD1() }, call = mk(env), w = await load();
+const db = env.DB._db;
+let A;
+
+await t('상태 확인', async () => {
+  const r = await call(w, '/', null, { method: 'GET' });
+  assert.equal(r.st, 200); assert.deepEqual([r.j.ok, r.j.service, r.j.admin], [true, 'soda-members', false]);
+});
+await t('가입: 아이디는 소문자로, 토큰·복구 코드를 줌', async () => {
+  const r = await call(w, '/signup', { login: '  Mina.Kim ', pk: pk(1), hp: '' });
+  assert.equal(r.st, 200, r.text);
+  assert.equal(r.j.login, 'mina.kim'); assert.match(r.j.uid, /^[0-9a-f]{20}$/); assert.match(r.j.tok, /^[A-Za-z0-9_-]{43}$/);
+  assert.match(r.j.rc, /^[A-HJ-NP-Z2-9]{4}(-[A-HJ-NP-Z2-9]{4}){3}$/);
+  assert.equal(r.h.get('access-control-allow-origin'), ORIGIN);
+  A = r.j;
+  const row = db.prepare('SELECT * FROM members WHERE uid = ?').get(A.uid);
+  assert.match(row.ph, /^[A-Za-z0-9+/]{22}==\$[0-9a-f]{64}$/); assert.ok(!row.ph.includes(pk(1)));
+  assert.ok(!row.rh.includes(A.rc.replace(/-/g, '')));
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE uid = ?').get(A.uid).n, 1);
+  assert.ok(!db.prepare('SELECT th FROM sessions').get().th.includes(A.tok));
+  assert.equal(db.prepare('SELECT signups FROM daily').get().signups, 1);
+});
+await t('가입: 같은 아이디(대소문자 달라도)·예약어는 409', async () => {
+  assert.equal((await call(w, '/signup', { login: 'MINA.KIM', pk: pk(2) })).j.error, 'taken');
+  const r = await call(w, '/signup', { login: 'admin', pk: pk(2) }); assert.equal(r.st, 409);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM members').get().n, 1);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions').get().n, 1, '실패한 가입은 로그인을 만들지 않음');
+  assert.equal(db.prepare('SELECT signups FROM daily').get().signups, 1);
+});
+await t('가입: 형식이 틀린 아이디·비밀번호 키·숨은 칸은 400', async () => {
+  for (const login of ['abc', '-abcd', 'ab cd', 'abcd!', 'a'.repeat(21), '한글아이디', ''])
+    assert.equal((await call(w, '/signup', { login, pk: pk(3) })).j.error, 'login-format', login);
+  assert.equal((await call(w, '/signup', { login: 'good_name', pk: 'abc' })).st, 400);
+  assert.equal((await call(w, '/signup', { login: 'good_name', pk: pk(3), hp: 'http://spam' })).st, 400);
+  assert.equal((await call(w, '/signup', 'not json')).st, 400);
+});
+await t('로그인: 맞으면 새 토큰, 틀리면 남은 횟수', async () => {
+  const ok = await call(w, '/login', { login: 'Mina.Kim', pk: pk(1) });
+  assert.equal(ok.st, 200); assert.notEqual(ok.j.tok, A.tok); assert.equal(ok.j.uid, A.uid);
+  const bad = await call(w, '/login', { login: 'mina.kim', pk: pk(9) });
+  assert.equal(bad.st, 401); assert.equal(bad.j.error, 'login'); assert.equal(bad.j.left, 9);
+  assert.equal((await call(w, '/login', { login: 'nobody', pk: pk(1) })).j.error, 'login');
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).st, 200, '맞히면 틀린 횟수를 지움');
+  assert.equal(db.prepare('SELECT fails FROM members WHERE uid = ?').get(A.uid).fails, 0);
+});
+await t('로그인: 10번 틀리면 15분 잠김, 지나면 풀림', async () => {
+  let r;
+  for (let i = 0; i < 10; i++) r = await call(w, '/login', { login: 'mina.kim', pk: pk(9) });
+  assert.equal(r.j.left, 0);
+  r = await call(w, '/login', { login: 'mina.kim', pk: pk(1) });
+  assert.equal(r.st, 429); assert.equal(r.j.error, 'locked'); assert.ok(r.j.wait > 14 * 60000 && r.j.wait <= 15 * 60000);
+  NOW += 15 * 60000 + 1000;
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).st, 200);
+});
+await t('로그인 기기는 20대까지(오래 안 쓴 것부터 끝남)', async () => {
+  for (let i = 0; i < 25; i++) { NOW += 1000; await call(w, '/login', { login: 'mina.kim', pk: pk(1) }); }
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE uid = ?').get(A.uid).n, 20);
+  assert.equal((await call(w, '/me', { tok: A.tok })).st, 401, '처음 토큰은 끝남');
+});
+let tok1, tok2;
+await t('me: 아이디·가입 시각·저장 기록 수', async () => {
+  tok1 = (await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).j.tok;
+  tok2 = (await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).j.tok;
+  const kv = await call(w, '/kv', { tok: tok1, now: NOW, since: 0, items: [{ k: 'soda-lese:a', v: '{"x":1}', t: NOW }, { k: 'soda-lese:b', v: '2', t: NOW }] });
+  assert.equal(kv.st, 200, kv.text);
+  const r = await call(w, '/me', { tok: tok2 });
+  assert.equal(r.st, 200); assert.equal(r.j.login, 'mina.kim'); assert.equal(r.j.recs, 2); assert.ok(r.j.lastSync > 0);
+  assert.equal((await call(w, '/me', { tok: 'x'.repeat(43) })).st, 401);
+});
+await t('로그인 사용 시각은 12시간에 한 번, 180일 안 쓰면 끝남', async () => {
+  const th = db.prepare('SELECT th, used FROM sessions WHERE th = ?').get(createHash('sha256').update(tok2).digest('hex'));
+  NOW += 3600000; await call(w, '/me', { tok: tok2 });
+  assert.equal(db.prepare('SELECT used FROM sessions WHERE th = ?').get(th.th).used, th.used);
+  NOW += 13 * 3600000; await call(w, '/me', { tok: tok2 });
+  assert.equal(db.prepare('SELECT used FROM sessions WHERE th = ?').get(th.th).used, NOW);
+  const saveNow = NOW;
+  NOW += 181 * 86400000;
+  assert.equal((await call(w, '/me', { tok: tok2 })).st, 401);
+  NOW = saveNow;
+});
+await t('로그아웃: 그 기기의 토큰만 끝남', async () => {
+  assert.equal((await call(w, '/logout', { tok: tok1 })).st, 200);
+  assert.equal((await call(w, '/me', { tok: tok1 })).st, 401);
+  assert.equal((await call(w, '/me', { tok: tok2 })).st, 200);
+  assert.equal((await call(w, '/logout', { tok: 'garbage' })).st, 200);
+});
+await t('비밀번호 바꾸기: 지금 비밀번호 확인, 다른 기기 로그인은 끝남', async () => {
+  const other = (await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).j.tok;
+  assert.equal((await call(w, '/password', { tok: tok2, pk: pk(8), npk: pk(4) })).j.error, 'pw');
+  assert.equal((await call(w, '/password', { tok: tok2, pk: pk(1), npk: 'short' })).st, 400);
+  const r = await call(w, '/password', { tok: tok2, pk: pk(1), npk: pk(4) });
+  assert.equal(r.st, 200, r.text);
+  assert.equal((await call(w, '/me', { tok: tok2 })).st, 200, '이 기기는 그대로');
+  assert.equal((await call(w, '/me', { tok: other })).st, 401, '다른 기기는 끝남');
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(1) })).st, 401);
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(4) })).st, 200);
+});
+let rc;
+await t('복구 코드로 새 비밀번호(소문자·공백·붙임표 무관), 새 복구 코드', async () => {
+  assert.equal((await call(w, '/recover', { login: 'mina.kim', rc: 'AAAA-BBBB-CCCC-DDDD', npk: pk(5) })).j.error, 'rc');
+  const loose = A.rc.toLowerCase().replace(/-/g, ' ');
+  const r = await call(w, '/recover', { login: 'Mina.Kim', rc: loose, npk: pk(5) });
+  assert.equal(r.st, 200, r.text); assert.match(r.j.tok, /^[A-Za-z0-9_-]{43}$/); assert.notEqual(r.j.rc, A.rc); rc = r.j.rc;
+  assert.equal((await call(w, '/me', { tok: tok2 })).st, 401, '전에 로그인한 기기는 모두 끝남');
+  assert.equal((await call(w, '/me', { tok: r.j.tok })).st, 200);
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(5) })).st, 200);
+  assert.equal((await call(w, '/recover', { login: 'mina.kim', rc: A.rc, npk: pk(6) })).j.error, 'rc', '예전 복구 코드는 못 씀');
+  tok2 = r.j.tok;
+});
+await t('복구 코드도 10번 틀리면 잠김', async () => {
+  const fresh = await call(w, '/signup', { login: 'lock.test', pk: pk(7) });
+  let r;
+  for (let i = 0; i < 10; i++) r = await call(w, '/recover', { login: 'lock.test', rc: 'AAAA-BBBB-CCCC-DDD' + (i % 8 + 2), npk: pk(6) });
+  r = await call(w, '/recover', { login: 'lock.test', rc: fresh.j.rc, npk: pk(6) });
+  assert.equal(r.st, 429);
+  r = await call(w, '/login', { login: 'lock.test', pk: pk(7) });
+  assert.equal(r.st, 429, '로그인도 같이 잠김');
+  NOW += 16 * 60000;
+});
+await t('복구 코드 새로 만들기: 비밀번호 확인 필요', async () => {
+  assert.equal((await call(w, '/recovery-code', { tok: tok2, pk: pk(1) })).st, 403);
+  const r = await call(w, '/recovery-code', { tok: tok2, pk: pk(5) });
+  assert.equal(r.st, 200); assert.notEqual(r.j.rc, rc);
+  assert.equal((await call(w, '/recover', { login: 'mina.kim', rc, npk: pk(6) })).j.error, 'rc');
+  rc = r.j.rc;
+});
+await t('회원 탈퇴: 비밀번호 확인 후 계정·로그인·학습 기록을 지움', async () => {
+  await call(w, '/sync', { tok: tok2, app: 'vokalab', rev: 0, ch: [['voka-a1-plan', '{"t":1}', NOW]] });
+  const uid = A.uid;
+  assert.ok(db.prepare('SELECT COUNT(*) AS n FROM rec WHERE sid = ?').get(uid).n > 0);
+  assert.equal((await call(w, '/withdraw', { tok: tok2, pk: pk(1) })).st, 403);
+  const r = await call(w, '/withdraw', { tok: tok2, pk: pk(5) });
+  assert.equal(r.st, 200, r.text);
+  for (const tb of ['kv', 'kvrev', 'rec', 'head']) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${tb} WHERE sid = ?`).get(uid).n, 0, tb);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM members WHERE uid = ?').get(uid).n, 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE uid = ?').get(uid).n, 0);
+  assert.equal(db.prepare('SELECT SUM(withdrawals) AS n FROM daily').get().n, 1);
+  assert.equal((await call(w, '/login', { login: 'mina.kim', pk: pk(5) })).st, 401);
+  assert.equal((await call(w, '/signup', { login: 'mina.kim', pk: pk(1) })).st, 200, '탈퇴한 아이디는 다시 쓸 수 있음');
+});
+await t('허용하지 않은 출처는 403, 모르는 주소는 404', async () => {
+  const r = await call(w, '/login', { login: 'mina.kim', pk: pk(1) }, { origin: 'https://evil.example' });
+  assert.equal(r.st, 403); assert.equal(r.h.get('access-control-allow-origin'), null);
+  assert.equal((await call(w, '/nothing', {})).st, 404);
+  assert.equal((await call(w, '/login', null, { method: 'GET' })).st, 405);
+});
+await t('가입은 1시간에 60명까지', async () => {
+  const env2 = { DB: makeD1() }, c2 = mk(env2), w2 = await load();
+  for (let i = 0; i < 60; i++) assert.equal((await c2(w2, '/signup', { login: 'user' + i, pk: pk(1) })).st, 200);
+  const r = await c2(w2, '/signup', { login: 'user60', pk: pk(1) });
+  assert.equal(r.st, 429); assert.equal(r.j.error, 'busy');
+  NOW += 3600000 + 1;
+  assert.equal((await c2(w2, '/signup', { login: 'user60', pk: pk(1) })).st, 200);
+});
+
+/* ───── 회원관리(/admin) ───── */
+const SELF = 'https://soda-members.example';
+await t('회원관리 화면: 검색 제외, 비밀번호 없으면 들어갈 수 없음', async () => {
+  const r = await call(w, '/admin', null, { method: 'GET', origin: '' });
+  assert.equal(r.st, 200); assert.equal(r.h.get('x-robots-tag'), 'noindex, nofollow'); assert.match(r.text, /회원관리/);
+  assert.doesNotMatch(r.text, /\$\{/);
+  const l = await call(w, '/admin/api', { op: 'login', pw: 'x' }, { origin: SELF });
+  assert.equal(l.st, 503); assert.equal(l.j.error, 'noadmin');
+});
+env.ADMIN_PASSWORD = 'Ki2!correct-horse';
+let atok;
+await t('회원관리: 다른 사이트에서 부르면 403, 틀리면 남은 횟수, 10번이면 잠김', async () => {
+  assert.equal((await call(w, '/admin/api', { op: 'login', pw: env.ADMIN_PASSWORD }, { origin: ORIGIN })).st, 403);
+  const bad = await call(w, '/admin/api', { op: 'login', pw: 'nope' }, { origin: SELF });
+  assert.equal(bad.st, 401); assert.equal(bad.j.left, 9);
+  for (let i = 0; i < 9; i++) await call(w, '/admin/api', { op: 'login', pw: 'nope' }, { origin: SELF });
+  assert.equal((await call(w, '/admin/api', { op: 'login', pw: env.ADMIN_PASSWORD }, { origin: SELF })).st, 429);
+  NOW += 16 * 60000;
+  const ok = await call(w, '/admin/api', { op: 'login', pw: env.ADMIN_PASSWORD }, { origin: SELF });
+  assert.equal(ok.st, 200); assert.match(ok.j.atok, /^a1\.[0-9a-z]+\.[A-Za-z0-9_-]{43}$/); atok = ok.j.atok;
+  assert.equal((await call(w, '/admin/api', { op: 'stats', atok: atok.slice(0, -1) + (atok.slice(-1) === 'A' ? 'B' : 'A') }, { origin: SELF })).st, 401);
+  assert.equal((await call(w, '/admin/api', { op: 'stats' }, { origin: SELF })).st, 401);
+});
+await t('회원관리: 가입 통계', async () => {
+  // 회원 몇 명을 날짜를 달리해 더 가입시킴
+  const base = NOW;
+  for (let i = 0; i < 3; i++) { NOW = base - (i + 2) * 86400000; await call(w, '/signup', { login: 'old' + i, pk: pk(1) }); }
+  NOW = base;
+  const r = await call(w, '/admin/api', { op: 'stats', atok }, { origin: SELF });
+  assert.equal(r.st, 200, r.text);
+  const total = db.prepare('SELECT COUNT(*) AS n FROM members').get().n;
+  assert.equal(r.j.total, total); assert.equal(r.j.days.length, 30); assert.equal(r.j.withdrawals, 1);
+  assert.equal(r.j.signups, total + 1, '지금까지 가입 = 지금 회원 + 탈퇴');
+  assert.equal(r.j.days.reduce((a, x) => a + x.s, 0), r.j.new30, '그래프와 카드가 같은 수');
+  assert.equal(r.j.new30, r.j.signups, '최근 30일 가입에는 탈퇴한 사람의 가입도 들어감');
+  assert.equal(r.j.newToday, r.j.days[29].s);
+  assert.ok(r.j.new7 >= 3 && r.j.active7 >= 1);
+});
+await t('회원관리: 명단 검색·정렬·쪽 나누기', async () => {
+  for (let i = 0; i < 55; i++) await call(w, '/signup', { login: 'page' + String(i).padStart(2, '0'), pk: pk(1) });
+  let r = await call(w, '/admin/api', { op: 'list', atok, q: 'PAGE', sort: 'login', page: 0 }, { origin: SELF });
+  assert.equal(r.j.total, 55); assert.equal(r.j.rows.length, 50); assert.equal(r.j.rows[0].login, 'page00');
+  r = await call(w, '/admin/api', { op: 'list', atok, q: 'page', sort: 'login', page: 1 }, { origin: SELF });
+  assert.equal(r.j.rows.length, 5); assert.equal(r.j.rows[4].login, 'page54');
+  r = await call(w, '/admin/api', { op: 'list', atok, q: 'mina', sort: 'weird' }, { origin: SELF });
+  assert.equal(r.j.total, 1); assert.equal(r.j.rows[0].recs, 0);
+  r = await call(w, '/admin/api', { op: 'list', atok, q: "x' OR 1=1 --" }, { origin: SELF });
+  assert.equal(r.j.total, 0);
+});
+await t('회원관리: CSV 내려받기(엑셀용 BOM, 한국 시간)', async () => {
+  const r = await call(w, '/admin/api', { op: 'csv', atok }, { origin: SELF });
+  assert.equal(r.st, 200); assert.match(r.h.get('content-type'), /text\/csv/);
+  assert.equal(r.text.charCodeAt(0), 0xFEFF);
+  const lines = r.text.slice(1).trim().split('\r\n');
+  assert.equal(lines[0], '아이디,가입(한국 시간),마지막 로그인,마지막 학습,저장된 학습 기록 수');
+  assert.equal(lines.length - 1, db.prepare('SELECT COUNT(*) AS n FROM members').get().n);
+  assert.match(lines[1], /^[a-z0-9][a-z0-9._-]+,2026-12-\d\d \d\d:\d\d,/);
+});
+await t('관리자 비밀번호를 바꾸면 전에 준 토큰은 무효', async () => {
+  env.ADMIN_PASSWORD = 'another-secret-9';
+  assert.equal((await call(w, '/admin/api', { op: 'stats', atok }, { origin: SELF })).st, 401);
+});
+
+Date.now = realNow;
+console.log(`\n${pass}개 통과` + (process.exitCode ? ' (실패 있음)' : ''));

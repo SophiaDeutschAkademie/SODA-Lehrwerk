@@ -229,7 +229,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생이 푼 내용은 서버에 저장되어, 다른 기기에서 포탈에 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -249,6 +249,30 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 디지털 TestDaF(`testdaf/digital.html`)도 같은 규칙입니다. 시작 화면에 「선생님께 제출 · 학습 포탈 로그인」 안내와 로그인 줄이 있고, 로그인하지 않으면 시험은 볼 수 있지만 제출 버튼이 꺼지고 자동 제출도 하지 않습니다. 다른 탭에서 로그인·로그아웃하면 시작 화면의 이름 칸과 결과 화면의 버튼이 바로 바뀝니다. 영역이 끝나면(마지막 과제를 제출하거나 시간이 다 되면) 결과가 자동 제출되고, 결과 화면의 「선생님께 제출하기」로 다시 보냅니다. 제출 주소와 형식은 SODA Modelltest와 같아서(Apps Script, `kind:'modelltest'`) 메일 제목은 「[SODA Modelltest] TestDaF Modelltest 1 · Lesen · 아이디」입니다. 말하기 녹음 파일은 보내지 않고(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다) 진행 기록만 보내며, 녹음은 결과 화면에서 내려받습니다.
 - 별도 저장소의 Modelltest(SODA-Goethe·SODA-TELC)도 같은 규칙입니다(디지털 시험 결과·자동 제출, 페이퍼 시험 풀이 PDF 제출, 작문 연습). 두 저장소의 `assets/portal-login.js`는 이 파일의 사본이므로 고칠 때 세 곳을 함께 바꿉니다. 자세한 내용은 각 저장소 README 「선생님께 제출하기」.
 - DTZ 모의고사(`dtz/`)의 Modelltest 페이지 맨 아래 「풀이 PDF 제출하기」도 같은 규칙입니다. 종이에 푼 답안을 PDF(최대 5개, 합계 15MB)로 올리면 SODA-Goethe·SODA-TELC의 페이퍼 시험과 같은 Apps Script(`kind:'modelltest-paper'`)로 선생님 메일에 첨부해 보냅니다. 메일 제목은 「[SODA Modelltest 답안 PDF] DTZ Modelltest 1 · 아이디」입니다. DTZ에는 말하기 실전 연습이 없어서 말하기 기록은 보내지 않습니다.
+
+## Lehrwerk 회원(`konto/`)
+
+표지의 「회원 가입 · 로그인」 버튼과 목차 위쪽의 「회원」 버튼이 회원 화면 `konto/`로 갑니다(2026.12.13). 회원은 학습 포탈 계정이 없는 학습자가 학습 기록을 서버에 저장해 다른 기기에서 이어서 공부하게 하는 계정입니다. 수강생은 지금처럼 학습 포탈 계정을 쓰고, 선생님께 제출하기는 학습 포탈 학생만 합니다. 회원이 아니어도 모든 학습 자료를 그대로 씁니다.
+
+- **받는 정보.** 아이디(영문 소문자·숫자 4–20자, 마침표·밑줄·붙임표 가능, 대문자는 소문자로 바꿈)와 비밀번호(8자 이상)만 받습니다. 이름·이메일·전화번호는 받지 않습니다. 가입할 때 「만 14세 이상입니다」와 「개인정보 수집·이용에 동의합니다」를 체크해야 하고(만 14세 미만은 보호자가 함께 가입하도록 안내), 동의 내용(받는 것, 쓰는 곳, 보관 기간)은 그 아래 「수집하는 정보와 쓰는 곳」에 있습니다.
+- **비밀번호.** 브라우저가 아이디와 함께 PBKDF2-SHA256(150,000번)으로 만든 키만 서버로 보내고, 서버는 그 키에 무작위 값을 더한 SHA-256만 저장합니다. 비밀번호 원문은 서버에 가지 않습니다. 같은 아이디로 15분 안에 10번 틀리면 15분 동안 막습니다.
+- **복구 코드.** 가입하면 16자 복구 코드(예: ABCD-EFGH-JKLM-NPQR, 헷갈리는 I·O·0·1은 쓰지 않음)를 한 번 보여 주고, 「복사하기」와 「파일로 저장」(`SODA Lehrwerk 복구 코드 아이디.txt`)이 있습니다. 「복구 코드를 따로 보관했습니다」를 체크해야 넘어갑니다. 비밀번호를 잊으면 로그인 탭의 「비밀번호를 잊었어요」에서 아이디·복구 코드·새 비밀번호를 넣습니다. 그러면 새 복구 코드가 나오고 다른 기기의 로그인은 모두 끝납니다. 이메일을 받지 않으므로 복구 코드도 잃으면 계정을 되찾을 수 없습니다.
+- **로그인 정보.** localStorage `soda-member:session`(`{v:1, uid, login, tok, at, exp}`)에 둡니다. 서버는 로그인 토큰의 SHA-256만 저장하고, 180일 동안 쓰지 않으면 그 로그인은 끝납니다(쓸 때마다 다시 180일). 회원 한 명의 로그인은 기기 20개까지 남깁니다.
+- **학습 기록.** 학습 포탈 로그인이 없고 회원으로 로그인한 브라우저에서는 학습 앱(`sync.js`)과 VOKALAB이 회원 서버에 저장하고 받습니다. 주고받는 방식과 합치는 규칙은 학습 포탈 학생과 같습니다. 학습 포탈에도 로그인되어 있으면 학습 포탈이 먼저이고, 회원 화면에 그 안내가 나옵니다. 같은 기기에서 다른 사람이 로그인하면 앞 사람의 기록은 따로 두었다가 그 사람이 다시 로그인하면 돌아옵니다(기기 주인 표시는 `m-`+회원 번호).
+- **내 계정.** 아이디, 가입한 날, 서버에 저장된 학습 기록 수, 저장 상태, 「지금 저장하기」, 「로그아웃」(이 기기의 학습 기록은 남음), 비밀번호 바꾸기(이 기기 말고 다른 기기의 로그인은 끝남), 복구 코드 새로 만들기, 회원 탈퇴가 있습니다. 탈퇴하면 계정과 서버의 학습 기록을 바로 지우고, 이 기기의 학습 기록은 기기 주인 표시만 지워 회원이 아닐 때처럼 씁니다. 다른 기기에서 비밀번호를 바꿔 로그인이 끝난 기기는 회원 화면을 열면 로그인 탭이 나옵니다.
+- **다른 화면에서 오기.** `konto/?next=/SODA-Lehrwerk/vokalab/#login`처럼 부르면 로그인 탭으로 열리고, 로그인한 뒤 `next` 페이지로 돌아갑니다(이 사이트 안의 주소만 받음). VOKALAB의 「회원 로그인」 버튼이 이렇게 부릅니다.
+- **목차·표지 버튼.** 로그인하면 두 버튼의 글자가 아이디로 바뀝니다. 480px 이하 화면의 목차 버튼은 아이콘만 보이고, 로그인하면 아이콘이 채워집니다. 560px 이하에서는 표지의 두 버튼이 같은 폭으로 위아래에 놓입니다. `index.html`의 「회원 버튼」 스크립트는 `soda-member:session`을 읽기만 합니다.
+- **검색.** `konto/index.html`은 `tools/seo.py`의 `NOINDEX`에 있어 검색에 나오지 않습니다.
+
+### 회원 서버(Cloudflare Worker `soda-members`)
+
+- **코드.** `tools/members-worker/worker.js`. 주소는 `https://soda-members.windschlaf.workers.dev`이고 `konto/index.html`, SODA-LERNPORTAL `sync.js`(`MAPI`), `vokalab/index.html`(`voka-sync-js`의 `MAPI`)이 이 주소를 씁니다. 학습 기록 부분(`/kv`, `/sync`, 표 `kvrev`·`kv`·`head`·`rec`)은 학습 포탈 저장 서버 `soda-sync`(SODA-LERNPORTAL `sync-server/soda-sync.js`)의 코드를 그대로 옮기고 학생 확인만 회원 로그인 토큰으로 바꿨습니다. 저 코드를 고치면 이쪽도 같이 고칩니다.
+- **경로.** 회원: `POST /signup /login /me /logout /password /recover /recovery-code /withdraw`. 학습 기록: `POST /kv /sync`. 상태 확인: `GET /`. 관리자: `GET /admin`, `POST /admin/api`. 요청은 `https://sophiadeutschakademie.github.io`에서 온 것만 받습니다(시험할 때는 변수 `EXTRA_ORIGINS`에 주소를 더함). 한 시간에 가입은 60명까지만 받습니다. 아이디 `admin`·`soda`·`sophia`·`teacher` 등은 쓸 수 없습니다(`RESERVED`).
+- **표.** `members`(회원 번호 `uid`, 아이디, 비밀번호·복구 코드 해시, 가입·마지막 로그인·마지막 학습 시각, 틀린 횟수), `sessions`(로그인 토큰 해시, 마지막 사용, 끝나는 시각), `daily`(한국 날짜별 가입·탈퇴 수), `sys`(서버가 처음 만든 비밀 값), 학습 기록 표 네 개. 표는 첫 요청 때 자동으로 만들어집니다.
+- **관리자 화면.** `https://soda-members.windschlaf.workers.dev/admin`. Worker의 비밀 변수 `ADMIN_PASSWORD`로 들어가고 12시간 유지됩니다(비밀번호를 바꾸면 전에 들어온 화면은 끝남). 가입 통계(전체 회원과 지금까지 가입·탈퇴, 오늘·최근 7일·최근 30일 가입, 최근 7일·30일 이용 회원, 학습 기록을 저장한 회원, 최근 30일 가입 그래프), 회원 명단(아이디 검색, 최근 가입·오래된 가입·최근 이용·아이디 순, 50명씩), 「명단 내려받기 (CSV)」(아이디, 가입, 마지막 로그인, 마지막 학습, 저장된 학습 기록 수, 엑셀용 BOM)가 있습니다. 비밀번호와 학습 기록 내용은 보이지 않습니다. 검색에 나오지 않게 막아 두었습니다.
+- **Cloudflare 설정(처음 한 번).** Storage & Databases → D1 → Create database, 이름 `soda-members`. Workers & Pages → Create → Hello World로 Worker `soda-members`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-members` → Settings → Variables and Secrets → Add, Type은 Secret, 이름 `ADMIN_PASSWORD`, 값은 관리자 비밀번호 → Deploy.
+- **서버 코드를 고친 뒤.** Worker `soda-members`의 Edit code에 `worker.js` 내용을 다시 붙여 넣고 Deploy합니다. 바인딩과 비밀 변수는 그대로 남습니다.
+- **시험.** `cd tools/members-worker/test && node members.test.mjs ../worker.js`(Node 22.5 이상). 가입·로그인·잠금·비밀번호·복구 코드·탈퇴·관리자 API를 시험용 D1(`d1.mjs`, node:sqlite)로 확인합니다. 요청 하나가 쓰는 쿼리가 D1 무료 요금제 제한(50개) 안인지도 봅니다.
 
 ## VOKALAB 파일 구성과 단어 번호(`vokalab/`)
 
@@ -289,6 +313,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 처음 연결(그 기기에서 그 학생으로 처음): 서버에 없는 레벨은 이 기기 기록을 올리고, 이 기기에 없는 레벨은 받습니다. 양쪽에 서로 다른 기록이 있는 레벨은 「기록 합치기」 창에서 레벨마다 이어서 쓸 쪽을 고릅니다(학습한 단어가 많은 쪽이 먼저 골라져 있음). 고르지 않은 쪽은 서버에 보관합니다.
 - 같은 브라우저에서 다른 학생이 로그인하면 앞 학생의 기록(서버에 있음)을 이 브라우저에서 지우고 지금 학생의 기록을 받습니다. 「전체 초기화」로 지운 기록은 다른 기기에서도 지워집니다. 브라우저 데이터가 지워진 기기는 서버 기록을 다시 받습니다. 같은 브라우저의 두 창에서 같은 주차를 열어 둔 경우, 뒤에 있는 창은 앞 창이 그 주차를 바꾸면 저장하지 않고 허브로 돌아갑니다.
 - 2026.11.26에 더한 칸: 주차 상태의 `mcGen`(객관식 보기 기준), `mastery`의 `rv`·`due`·`sr`(복습 일정), 이월 단어의 `i`(단어 번호), 활동 기록의 요약 줄(`type: 'sum'`). 모두 기존 형식에 더한 칸이라 예전 화면이 읽어도 되고, 합치는 규칙(단어별로 나중 것)에도 그대로 실립니다. 예전 화면이 저장하면 `mcGen`과 그 화면이 평가한 단어의 `rv`·`due`가 빠지는데, 새 화면은 없는 칸을 기본값으로 읽습니다.
+- Lehrwerk 회원(2026.12.13): 학습 포탈 로그인이 없고 회원으로 로그인한 브라우저(`soda-member:session`)에서도 같은 방식으로 저장합니다. 서버는 회원 서버(`MAPI`, Worker `soda-members`)의 `/sync`이고, 회원은 로그인 토큰을 그대로 써서 `/token`을 부르지 않습니다. 서버가 401을 주면(다른 기기에서 비밀번호를 바꾼 경우 등) 「다시 로그인하면 자동 저장」이 나오고 링크는 `../konto/?next=…#login`입니다. 기록 주인 표시(`voka-sync:meta`의 `sid`)는 `m-`+회원 번호라서 학생과 회원, 회원과 회원이 바뀌어도 아래처럼 처리합니다. 회원이 탈퇴하면 회원 화면이 `voka-sync:meta`를 지워 이 기기의 기록을 주인 없는 기록으로 남깁니다. 로그인하지 않은 브라우저의 데이터 관리 카드에는 「회원 가입 · 로그인」과 「학습 포탈에서 로그인」이 함께 나옵니다(회원 서버가 답할 때만). 학습 기록 제출은 학습 포탈 학생만 합니다.
 - 화면: 레벨 선택, 목표 설정, 목표·기록 허브의 머리말에 저장 상태(「자동 저장됨 · 시각」, 「자동 저장 중」, 「인터넷 연결 없음 · 이 기기에 보관 중」, 「다시 로그인하면 자동 저장」 등)가 나오고, 데이터 관리 카드의 안내 문장이 상태에 맞게 바뀝니다. 로그인하지 않은 브라우저에서는 서버가 준비되어 있을 때만 데이터 관리 카드에 「학습 포탈에서 로그인」 안내가 나옵니다. 서버를 준비하기 전이나 한 번도 연결되지 않은 기기에서는 아무 표시 없이 예전처럼 동작합니다.
 
 ## VOKALAB 관사·복수 훈련(`vokalab/`)

@@ -4823,10 +4823,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 다른 학생이 이 브라우저에서 로그인하면, 앞 학생의 기록(서버에 저장된 것)은 이 브라우저에서 지우고 지금 학생의 기록을 받습니다.
      앞 학생이 아직 보내지 못한 변경은 voka-sync:stash에 두었다가 그 학생이 다시 로그인하면 보냅니다.
    - 지운 기록은 이 앱에서 지운 것을 본 경우에만 서버에서도 지웁니다(「전체 초기화」 등). 브라우저 데이터가 지워진 기기는 서버 기록을 다시 받습니다.
-   시험할 때는 이 스크립트보다 먼저 window.SODA_SYNC_API에 다른 서버 주소를 넣습니다. */
+   - 학습 포탈 로그인이 없고 Lehrwerk 회원(../konto/)으로 로그인한 브라우저(localStorage soda-member:session)에서는 같은 방식으로
+     회원 서버(soda-members Worker)의 /sync에 올리고 받습니다. 회원은 로그인 토큰을 그대로 쓰고(/token 없음), 서버가 401을 주면 다시 로그인하게 합니다.
+     기기 주인 표시(meta.sid)는 'm-'+회원 번호라서 학생과 회원, 회원과 회원이 바뀌어도 위와 같이 처리합니다. 학습 기록 제출은 학습 포탈 학생만 합니다.
+   시험할 때는 이 스크립트보다 먼저 window.SODA_SYNC_API(학습 포탈 저장 서버)·window.SODA_MEMBER_API(회원 서버)에 다른 서버 주소를 넣습니다. */
 (function () {
   'use strict';
   var API = String(window.SODA_SYNC_API || 'https://soda-sync.windschlaf.workers.dev').replace(/\/+$/, '');
+  var MAPI = String(window.SODA_MEMBER_API || 'https://soda-members.windschlaf.workers.dev').replace(/\/+$/, '');
+  var USKEY = 'soda-member:session', KONTO = '../konto/';
   var APP = 'vokalab', SKEY = 'soda-portal:session', TKEY = 'soda-portal:sync', MKEY = 'voka-sync:meta', XKEY = 'voka-sync:stash', HKEY = 'voka-sync:srv';
   var PORTAL = '/SODA-LERNPORTAL/', LOG_MAX = 1500, CH_MAX = 30, CH_CHARS = 450000, VAL_MAX = 1900000;
   var LS = null;
@@ -4882,7 +4887,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
 
   /* ---------- 상태 ---------- */
-  var S = { on: false, mode: 'off', sid: '', name: '', at: 0, pulled: 0, fails: 0, nextTry: 0, failK: '', srv: null, big: {} };
+  var S = { on: false, m: false, mode: 'off', sid: '', name: '', at: 0, pulled: 0, fails: 0, nextTry: 0, failK: '', srv: null, big: {} };
   var meta = null, touched = {}, lastFull = 0, selfHide = false, waiters = [], asking = false;
   function loadMeta() { var m = jget(MKEY); if (m && m.v === 1 && m.sid) { m.base = m.base || {}; m.mt = m.mt || {}; return m; } return null; }
   function saveMeta() { if (meta) { meta.saved = Date.now(); lset(MKEY, JSON.stringify(meta)); } }
@@ -4902,8 +4907,14 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function session() {
     var s = jget(SKEY);
     if (s && s.v === 1 && !s.t && typeof s.sid === 'string' && /^[0-9a-f]{20}$/.test(s.sid) && typeof s.k === 'string' && s.exp > Date.now()) return s;
+    /* 학습 포탈 로그인이 없으면 Lehrwerk 회원 로그인 */
+    var m = jget(USKEY);
+    if (m && m.v === 1 && typeof m.uid === 'string' && /^[0-9a-f]{20}$/.test(m.uid) && typeof m.tok === 'string' && m.tok && m.exp > Date.now())
+      return { v: 1, m: 1, sid: 'm-' + m.uid, k: m.tok, tok: m.tok, at: m.at || 0, exp: m.exp, name: m.login || '' };
     return null;
   }
+  function apiOf(s) { return s && s.m ? MAPI : API; }
+  function wasMember() { var m = loadMeta(); return !!(m && typeof m.sid === 'string' && m.sid.indexOf('m-') === 0); }
 
   /* ---------- 이 브라우저에서 바뀐 것 알아채기 ---------- */
   SP.setItem = function (k) {
@@ -4944,7 +4955,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       var init = { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, credentials: 'omit', cache: 'no-store' };
       if (ctl) init.signal = ctl.signal;
       if (opt.urgent && payload.byteLength < 60000) init.keepalive = true;
-      return fetch(API + path, init).then(function (res) {
+      return fetch((opt.api || API) + path, init).then(function (res) {
         return res.text().then(function (t) {
           clearTimeout(to);
           var j = null;
@@ -4959,6 +4970,10 @@ window.__okKO=__okKO;window.__okDE=__okDE;
 
   /* 저장 토큰: 학습 포탈이 로그인할 때 받아 둔 것(soda-portal:sync)을 쓰고, 없거나 끝나 가면 포탈 로그인 키로 새로 받습니다 */
   function token(s, force) {
+    if (s.m) {   /* 회원: 로그인 토큰을 그대로 씁니다. 서버가 받지 않으면(401) 다시 로그인해야 합니다 */
+      if (force) { S.failK = s.k; return Promise.reject(tag('relogin')); }
+      return Promise.resolve(s.tok);
+    }
     var c = jget(TKEY);
     if (!force && c && c.sid === s.sid && typeof c.tok === 'string' && c.exp > Date.now() + 60000) return Promise.resolve(c.tok);
     return call('/token', { sid: s.sid, k: s.k }, { timeout: 15000 }).then(function (r) {
@@ -4971,9 +4986,12 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* 한 번 주고받기. 401이면 토큰을 새로 받아 한 번 더 */
   function send(s, box, body, opt) {
     body.tok = box.tok;
-    return call('/sync', body, opt).then(function (r) {
+    var o = {}, k;
+    for (k in (opt || {})) o[k] = opt[k];
+    o.api = apiOf(s);
+    return call('/sync', body, o).then(function (r) {
       if (r.status !== 401) return r;
-      return token(s, true).then(function (t) { box.tok = t; body.tok = t; return call('/sync', body, opt); });
+      return token(s, true).then(function (t) { box.tok = t; body.tok = t; return call('/sync', body, o); });
     }).then(function (r) {
       if (r.status === 401) throw tag('relogin');
       if (!r.ok) throw httpErr(r);
@@ -5004,17 +5022,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function quickPush() {
     var s = session();
     if (!s || !meta || !meta.init || meta.sid !== s.sid) return;
-    var c = jget(TKEY);
-    if (!c || c.sid !== s.sid || !(c.exp > Date.now())) return;
+    var tok = s.m ? s.tok : '';
+    if (!s.m) { var c = jget(TKEY); if (!c || c.sid !== s.sid || !(c.exp > Date.now())) return; tok = c.tok; }
     refreshMeta(); saveMeta();
     var part = split(collect(false))[0];
-    if (part) call('/sync', { tok: c.tok, app: APP, rev: meta.rev || 0, ch: part.map(function (x) { return [x.k, x.v, x.t]; }) }, { urgent: true });
+    if (part) call('/sync', { tok: tok, app: APP, rev: meta.rev || 0, ch: part.map(function (x) { return [x.k, x.v, x.t]; }) }, { urgent: true, api: apiOf(s) });
   }
   function cycle(opt) {
     var s = session();
     if (!s) { stop(); return Promise.resolve(); }
     if (S.sid !== s.sid) { S.sid = s.sid; S.failK = ''; S.fails = 0; S.nextTry = 0; }
-    S.name = s.name || '';
+    S.name = s.name || ''; S.m = !!s.m;
     if (S.failK && S.failK === s.k) { S.on = false; setMode('relogin'); release(); return Promise.resolve(); }
     S.on = true;
     var m = refreshMeta();
@@ -5025,6 +5043,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function recent(m) { return !!(m && m.sid && m.init && Date.now() - (m.at || 0) < 30 * 86400000); }
   function stop() {
     S.on = false;
+    S.m = wasMember();
     setMode(recent(loadMeta()) ? 'expired' : 'off');
     release();
   }
@@ -5325,7 +5344,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var box = {}, now = Date.now();
     return token(s).then(function (t) { box.tok = t; return pullAll(s, box, opt); }).then(function (all) {
       var flushed = !!engineKeys();
-      var pre = flushed ? engineFlush('학습 포탈에 저장된 기록을 불러오고 있습니다…') : Promise.resolve();
+      var pre = flushed ? engineFlush(loadingText()) : Promise.resolve();
       return pre.then(function () {
         var old = loadMeta(), srv = {}, local = {}, keys = ownKeys(), base = {}, mt = {}, writes = [], baks = [], k, g;
         all.rows.forEach(function (x) { if (own(x[0])) srv[x[0]] = { v: x[1] === undefined ? null : x[1], t: +x[2] || 0 }; });
@@ -5400,7 +5419,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
           return after.then(function () {
             unbusy();
             if (window.VokaHub) window.VokaHub.refresh();
-            if (got && !opt.quiet) toast('학습 포탈에 저장된 기록을 불러왔습니다.');
+            if (got && !opt.quiet) toast(s.m ? '서버에 저장된 학습 기록을 불러왔습니다.' : '학습 포탈에 저장된 기록을 불러왔습니다.');
             if (quota) throw tag('quota');
             return step(s, opt);
           });
@@ -5467,19 +5486,23 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   var IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="m9.5 13 2 2 3.5-3.5"/></svg>';
   var IC_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 16v-5m-2.2 2L12 10.8l2.2 2.2"/></svg>';
   var IC_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M4 4l16 16"/></svg>';
-  function loginUrl(re) { return PORTAL + '?next=' + encodeURIComponent(location.pathname) + (re ? '&relogin=1' : ''); }
+  function loginUrl(re, member) {
+    if (member) return KONTO + '?next=' + encodeURIComponent(location.pathname) + '#login';
+    return PORTAL + '?next=' + encodeURIComponent(location.pathname) + (re ? '&relogin=1' : '');
+  }
+  function loadingText() { return S.m ? '저장된 학습 기록을 불러오고 있습니다…' : '학습 포탈에 저장된 기록을 불러오고 있습니다…'; }
   function hm(t) { var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function badgeState() {
     var m = S.mode;
     if (m === 'off' || m === 'quiet') return null;
-    if (m === 'wait') return { c: '', i: IC_UP, t: '학습 포탈 기록을 불러오는 중' };
+    if (m === 'wait') return { c: '', i: IC_UP, t: S.m ? '저장된 기록을 불러오는 중' : '학습 포탈 기록을 불러오는 중' };
     if (m === 'pending') return { c: '', i: IC_UP, t: '자동 저장 중' };
     if (m === 'ok') return { c: '', i: IC_OK, t: '자동 저장됨' + (S.at ? ' · ' + hm(S.at) : '') };
     if (m === 'offline') return { c: 'warn', i: IC_OFF, t: '인터넷 연결 없음 · 이 기기에 보관 중' };
     if (m === 'error') return { c: 'warn', i: IC_OFF, t: '서버 저장 실패 · 다시 시도 중' };
     if (m === 'quota') return { c: 'warn', i: IC_OFF, t: '이 기기의 저장 공간 부족' };
-    if (m === 'relogin') return { c: 'warn', i: IC_OFF, t: '다시 로그인하면 자동 저장', href: loginUrl(true) };
-    if (m === 'expired') return { c: 'warn', i: IC_OFF, t: '로그인 시간이 끝나 이 기기에만 저장 중', href: loginUrl(false) };
+    if (m === 'relogin') return { c: 'warn', i: IC_OFF, t: '다시 로그인하면 자동 저장', href: loginUrl(true, S.m) };
+    if (m === 'expired') return { c: 'warn', i: IC_OFF, t: S.m ? '로그아웃 상태 · 이 기기에만 저장 중' : '로그인 시간이 끝나 이 기기에만 저장 중', href: loginUrl(false, S.m) };
     return null;
   }
   function paintBadge(el) {
@@ -5493,12 +5516,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     el.setAttribute('title', b.t);
   }
   function noteHtml(kind) {
-    var m = S.mode, lv = kind === 'levels' ? '모든 레벨의 ' : '';
-    var sub = kind === 'dash' ? ' 학습 기록 제출은 각 주차의 「기록」 탭에서 하던 그대로 사용합니다.' : '';
+    var m = S.mode, lv = kind === 'levels' ? '모든 레벨의 ' : '', mem = !!S.m;
+    var sub = kind !== 'dash' ? '' : mem ? ' 선생님께 학습 기록을 제출하는 기능은 학습 포탈에 로그인한 수강생만 쓸 수 있습니다.' : ' 학습 기록 제출은 각 주차의 「기록」 탭에서 하던 그대로 사용합니다.';
     if (m === 'wait' || m === 'pending' || m === 'ok' || m === 'offline' || m === 'error' || m === 'quota') {
-      return '<p class="muted">학습 포탈 로그인' + (S.name ? '(' + esc(S.name) + ')' : '') + '으로 ' + lv + '기록이 서버에 자동 저장됩니다. 다른 기기에서도 학습 포탈에 같은 아이디로 로그인한 뒤 VOKALAB을 열면 이어서 학습합니다. 농장(SODA·동물)도 함께 옮겨집니다.' +
+      return '<p class="muted">' + (mem ? 'Lehrwerk 회원 로그인' : '학습 포탈 로그인') + (S.name ? '(' + esc(S.name) + ')' : '') + '으로 ' + lv + '기록이 서버에 자동 저장됩니다. 다른 기기에서도 ' + (mem ? '같은 아이디로 회원 로그인한 뒤' : '학습 포탈에 같은 아이디로 로그인한 뒤') + ' VOKALAB을 열면 이어서 학습합니다. 농장(SODA·동물)도 함께 옮겨집니다.' +
         (m === 'offline' ? ' 지금은 인터넷 연결이 없어 이 기기에 보관하고, 연결되면 자동으로 보냅니다.' : '') +
         (m === 'quota' ? ' 이 기기의 브라우저 저장 공간이 부족해 일부 기록을 넣지 못했습니다. 다른 학습 앱의 기록을 정리한 뒤 다시 여십시오.' : '') + sub + '</p>';
+    }
+    if ((m === 'relogin' || m === 'expired') && mem) {
+      return '<p class="muted">' + (m === 'relogin' ? '회원으로 다시 로그인해야 자동 저장이 이어집니다(다른 기기에서 비밀번호를 바꾼 경우 등). ' : '지금은 회원 로그인이 되어 있지 않습니다. ') +
+        '지금은 ' + lv + '기록이 이 브라우저에만 저장되고, 다시 로그인하면 그동안의 기록도 서버에 저장됩니다.' + sub + '</p>' +
+        '<div class="row"><a class="btn primary" href="' + esc(loginUrl(m === 'relogin', true)) + '">회원 로그인</a></div>';
     }
     if (m === 'relogin' || m === 'expired') {
       return '<p class="muted">' + (m === 'relogin' ? '학습 포탈에 다시 로그인해야 자동 저장이 이어집니다(학습 기록이 새로 등록되었거나 비밀번호가 바뀐 경우). ' : '학습 포탈 로그인 시간이 끝났습니다. ') +
@@ -5506,8 +5534,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
         '<div class="row"><a class="btn primary" href="' + esc(loginUrl(m === 'relogin')) + '">학습 포탈에서 로그인</a></div>';
     }
     if (S.srv === true) {
-      return '<p class="muted">지금은 ' + lv + '기록이 이 브라우저에만 저장됩니다. 소피아 독일어학원 수강생은 학습 포탈에 로그인한 뒤 VOKALAB을 열면 기록이 서버에 자동 저장되어, 다른 기기에서도 같은 아이디로 로그인하면 이어서 학습할 수 있습니다.' + sub + '</p>' +
-        '<div class="row"><a class="btn" href="' + esc(loginUrl(false)) + '">학습 포탈에서 로그인</a></div>';
+      return '<p class="muted">지금은 ' + lv + '기록이 이 브라우저에만 저장됩니다. Lehrwerk 회원으로 로그인한 뒤 VOKALAB을 열면 기록이 서버에 자동 저장되어, 다른 기기에서도 같은 아이디로 로그인하면 이어서 학습할 수 있습니다. 소피아 독일어학원 수강생은 학습 포탈 계정으로 로그인합니다.' + sub + '</p>' +
+        '<div class="row"><a class="btn primary" href="' + esc(KONTO + '?next=' + encodeURIComponent(location.pathname)) + '">회원 가입 · 로그인</a><a class="btn" href="' + esc(loginUrl(false)) + '">학습 포탈에서 로그인</a></div>';
     }
     return null;
   }
@@ -5528,7 +5556,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     try { c = sessionStorage.getItem(HKEY); } catch (e) {}
     if (c === '1' || c === '0') { S.srv = c === '1'; return; }
     S.srv = false;
-    fetch(API + '/', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
+    fetch(MAPI + '/', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
       S.srv = !!(j && j.ok);
       try { sessionStorage.setItem(HKEY, S.srv ? '1' : '0'); } catch (e) {}
       paint();
@@ -5599,11 +5627,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       return '<div class="vs-note" data-kind="' + kind + '" data-def="' + esc(def || '') + '">' + (h === null ? def || '' : h) + '</div>';
     },
     /* 전체 초기화 안내에 붙일 말 */
-    resetNote: function () { return S.on ? ' 학습 포탈 서버에 저장된 이 레벨의 기록도 함께 지워져 다른 기기에서도 사라집니다.' : ''; },
+    resetNote: function () { return S.on ? (S.m ? ' 서버에 저장된' : ' 학습 포탈 서버에 저장된') + ' 이 레벨의 기록도 함께 지워져 다른 기기에서도 사라집니다.' : ''; },
     /* 처음 기록을 받는 동안에는 레벨 화면을 열기 전에 기다립니다(최대 10초. 기록 합치기 창이 떠 있으면 고를 때까지) */
     gate: function (fn) {
       if (S.mode !== 'wait') { fn(); return; }
-      busy('학습 포탈에 저장된 기록을 불러오고 있습니다…');
+      busy(loadingText());
       var done = false;
       var go = function () { if (done) return; done = true; if (!asking) unbusy(); fn(); };
       waiters.push(go);
@@ -5632,7 +5660,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   window.addEventListener('online', function () { if (session()) { S.nextTry = 0; kick(); } });
   window.addEventListener('storage', function (e) {
     if (e.storageArea && e.storageArea !== LS) return;
-    if (e.key === SKEY || e.key === null) { setTimeout(function () { if (session() || S.on) kick(); else stop(); }, 50); return; }
+    if (e.key === SKEY || e.key === USKEY || e.key === null) { setTimeout(function () { if (session() || S.on) kick(); else stop(); }, 50); return; }
     if (e.key && own(e.key)) {
       touched[e.key] = touched[e.key] || Date.now();
       /* 같은 브라우저의 다른 창이 이 창에 열려 있는 주차를 바꿈: 이 창이 뒤에 있으면 저장하지 않고 목표·기록 허브로 돌아가, 오래된 화면이 새 기록을 덮어쓰지 않게 합니다 */
@@ -5651,8 +5679,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (Date.now() - S.pulled > 90000) kick();
   }, 30000);
 
-  if (session()) { S.mode = 'wait'; kick(); }
-  else if (recent(loadMeta())) S.mode = 'expired';
+  var s0 = session();
+  if (s0) { S.m = !!s0.m; S.mode = 'wait'; kick(); }
+  else if (recent(loadMeta())) { S.m = wasMember(); S.mode = 'expired'; }
 })();
 </script>
 <script id="voka-art-js">

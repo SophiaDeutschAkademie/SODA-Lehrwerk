@@ -92,6 +92,20 @@ h1:focus{outline:none}
 .cta{margin-top:clamp(40px,7vh,64px);align-self:flex-start;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px 0 30px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;letter-spacing:.2px;transition:background .2s,gap .25s var(--ease);animation:rise 1s .4s var(--ease) both}
 .cta svg{width:18px;height:18px}
 .cta:hover{background:var(--accent-d);gap:20px}
+/* 표지 버튼 줄: 「목차 보기」와 「회원 가입 · 로그인」(Lehrwerk 회원, konto/) */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(40px,7vh,64px)}
+.cta-row .cta{margin-top:0}
+.cta.sub{background:transparent;color:var(--text);border:1px solid var(--bd);padding:0 24px 0 20px;gap:10px;animation-delay:.5s}
+.cta.sub:hover{background:transparent;border-color:var(--accent);color:var(--accent);gap:10px}
+.cta.sub svg{width:19px;height:19px}
+.cta .mem-t,.pill .mem-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta .mem-t{max-width:14em}
+.pill .mem-t{max-width:8em}
+[data-mem][data-on] svg circle{fill:currentColor}
+.pill.mem[data-on]{color:var(--accent)}
+/* 좁은 화면: 표지 버튼 두 개는 같은 폭으로 쌓고, 목차의 회원 버튼은 아이콘만(로그인하면 아이콘이 채워짐) */
+@media (max-width:560px){.cta-row{display:grid;grid-template-columns:minmax(0,max-content)}.cta-row .cta{justify-content:center}.cta-row .cta.sub{padding:0 24px}}
+@media (max-width:480px){#inhalt .toc-tools .pill.mem{width:36px;padding:0;justify-content:center}#inhalt .toc-tools .pill.mem .mem-t{display:none}}
 .cover-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--bd);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-m);font-weight:600;animation:fade 1s .6s ease both}
 
 /* ───────── 목차 ───────── */
@@ -297,6 +311,8 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 @media print{.soda-theme-btn{display:none!important}}
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--text-l:#7C8591;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#242A33}
 html[data-theme="dark"] .cta{color:#14181E}
+html[data-theme="dark"] .cta.sub{color:var(--text)}
+html[data-theme="dark"] .cta.sub:hover{color:var(--accent)}
 html[data-theme="dark"] #inhalt .cat{background:#1A1F27}
 html[data-theme="dark"] #inhalt .cat .grid.one .tile{background:#33416A;border-color:#33416A}
 html[data-theme="dark"] #inhalt .cat .grid.one .tile:hover{background:#3D4D7C}
@@ -385,9 +401,12 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   </div>
   <div class="hero">
     <h1 class="title" tabindex="-1"><span class="t1">SODA</span><span class="t2">Lehrwerk</span></h1>
+    <div class="cta-row">
     <a class="cta" href="#inhalt">목차 보기
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <a class="cta sub" href="konto/" data-mem="cta" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원 가입 · 로그인</span></a>
+    </div>
   </div>
   <div class="cover-foot"><span>Innovative learning beyond the traditional</span><span>9 Lernbereiche</span></div>
 </main>
@@ -399,6 +418,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <button type="button" class="pill ntc" data-ntc aria-haspopup="dialog" aria-label="공지사항">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>공지사항
         </button>
+        <a class="pill mem" href="konto/" data-mem="pill" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원</span></a>
         <a class="pill" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>표지
         </a>
@@ -884,6 +904,29 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 })();
 </script>
 <!-- ===== /접속자 카운터 ===== -->
+<!-- ===== 회원 버튼 (표지 「회원 가입 · 로그인」, 목차 「회원」) ===== -->
+<script>
+/* Lehrwerk 회원(konto/)으로 로그인하면 표지와 목차의 회원 버튼에 아이디를 보여 줍니다. 서버·화면 설명은 README 「회원」.
+   로그인 정보는 localStorage 'soda-member:session'에 있고, 이 스크립트는 읽기만 합니다. */
+(function(){
+  var KEY='soda-member:session';
+  function who(){ try{ var m=JSON.parse(localStorage.getItem(KEY)||'null'); return m&&m.v===1&&typeof m.login==='string'&&m.exp>Date.now()?m.login:''; }catch(e){ return ''; } }
+  function paint(){
+    var id=who(), els=document.querySelectorAll('[data-mem]');
+    for(var i=0;i<els.length;i++){
+      var a=els[i], t=a.querySelector('.mem-t');
+      if(t) t.textContent=id||(a.getAttribute('data-mem')==='pill'?'회원':'회원 가입 · 로그인');
+      a.setAttribute('aria-label',id?'내 계정 '+id:'회원 가입 또는 로그인');
+      if(id) a.setAttribute('data-on',''); else a.removeAttribute('data-on');
+      a.title=id?'내 계정 · '+id:'회원 가입 · 로그인';
+    }
+  }
+  paint();
+  window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===null) paint(); });
+  window.addEventListener('pageshow',paint);
+})();
+</script>
+<!-- ===== /회원 버튼 ===== -->
 <!-- ===== SODA 공통 홈 화면에 앱 추가 ===== -->
 <style id="a2hs-css">
 .a2hs-btn{display:block;width:-webkit-max-content;width:max-content;align-self:flex-start;margin:14px 0 0;padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;line-height:1.4;color:#6B6B66;cursor:pointer;border-radius:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#CFCEC8;-webkit-tap-highlight-color:transparent}
@@ -993,7 +1036,8 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'a2hs-btn'; b.textContent = '홈 화면에 앱 추가'; b.hidden = !can();
       b.addEventListener('click', onClick);
-      cta.parentNode.insertBefore(b, cta.nextSibling);
+      var at = (cta.closest && cta.closest('.cta-row')) || cta; /* 버튼 줄이 있으면 그 아래 */
+      at.parentNode.insertBefore(b, at.nextSibling);
     }
   }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; refresh(); });

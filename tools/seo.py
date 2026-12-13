@@ -138,7 +138,7 @@ PAGES = [
 ]
 
 # 검색에 내보내지 않는 페이지: 수강생 전용 로그인 화면, 새 주소로 넘기는 옛 주소 안내
-NOINDEX = ['sprechen/index.html'] + ['zertifikat/%s/%s' % (d, f)
+NOINDEX = ['sprechen/index.html', 'konto/index.html'] + ['zertifikat/%s/%s' % (d, f)
                                      for d in ('goethe-a2', 'goethe-b1', 'goethe-b2', 'telc-b1', 'telc-b2', 'telc-c1-hs')
                                      for f in ('index.html', 'digital.html')]
 
