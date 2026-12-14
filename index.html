@@ -389,7 +389,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 /* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
    맨 위: 공지사항(종)·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
    접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
-   Grammatik·Training·Wortschatz: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
+   Grammatik·Training·Wortschatz·Modelltest: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
    Lehrbuch: 그림·글자를 조금 작게. 묶음 안팎 여백을 줄임. */
 @media (max-width:620px){
 #inhalt .toc-tools{top:-9px}
@@ -413,11 +413,11 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.mt .mt-h{margin:0 0 8px;font-size:14px}
 #inhalt .cat .grid.one .tile.buch{--pad:11px;--hd:22px;--hg:6px;--pic:52px;--gap:11px;--ttl:17px;--dsc:11.5px;--go:24px}
 }
-/* 핸드폰에서 한 줄에 하나(.zeile): 620px 이하에서 Grammatik·Training·Wortschatz 묶음의 칸을 한 줄에 하나씩 놓습니다.
+/* 핸드폰에서 한 줄에 하나(.zeile): 620px 이하에서 Grammatik·Training·Wortschatz·Modelltest 묶음의 칸을 한 줄에 하나씩 놓습니다.
    왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
    색이 있는 칸(Grammatik의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
    분류·제목 오른쪽 100px은 날짜(폭 50px 안팎)·화살표 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다(360px 이상 핸드폰에서는 모두 한 줄).
-   Training·Wortschatz·Grammatik 모두 2026.12.14에 바꿈. 다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
+   Training·Wortschatz·Grammatik·Modelltest 모두 2026.12.14에 바꿈(Modelltest는 개수 표시를 줄여서 남김, 아래). 다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
 @media (max-width:620px){
 #inhalt .cat.zeile .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 #inhalt .cat.zeile .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
@@ -428,6 +428,16 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.zeile .tile .tile-foot{position:absolute;right:14px;top:50%;bottom:auto;margin:0;padding:0!important;transform:translateY(-50%)}
 #inhalt .cat.zeile .tile .go{width:var(--go);height:var(--go)}
 #inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
+#inhalt .cat.zeile .breit{display:none}
+/* Modelltest: 개수·가이드·해설 표시(.metas)는 제목 아래에 줄여서 남기고, 화살표만 오른쪽 가운데로 보냅니다.
+   줄이는 글자(「Modelltest 」, 「+ 시험 」, 「+ 」)는 .breit로 감싸 두어 넓은 화면에서만 보입니다. 날짜가 없는 칸(말하기 실전 연습)은 오른쪽 여백을 화살표 자리만큼만 둡니다. */
+#inhalt .cat.zeile.mt .mt-group .tile .ttl{margin-top:0;padding-right:100px}
+#inhalt .cat.zeile.mt .tile .tile-foot{position:static;transform:none;margin:5px 0 0;padding:0 100px 0 0!important}
+#inhalt .cat.zeile.mt .tile .metas{display:flex;gap:4px}
+#inhalt .cat.zeile.mt .tile .meta,#inhalt .cat.zeile.mt .tile .tag{font-size:10.5px;padding:2px 8px}
+#inhalt .cat.zeile.mt .tile .go{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+#inhalt .cat.zeile.mt .mt-group .tile:not(:has(.upd)) .ttl{padding-right:40px}
+#inhalt .cat.zeile.mt .tile:not(:has(.upd)) .tile-foot{padding-right:40px!important}
 }
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -599,22 +609,22 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </a></li>
         </ul>
       </section>
-      <section class="cat zert mt" aria-labelledby="cat-modelltest">
+      <section class="cat zert mt zeile" aria-labelledby="cat-modelltest">
         <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-note">페이퍼 시험과 디지털 시험 · 말하기 실전 연습</span></header>
       <div class="mt-group mt-goethe" role="group" aria-labelledby="mt-goethe-h">
         <h3 class="mt-h" id="mt-goethe-h">Goethe-Zertifikat</h3>
         <ul class="grid three">
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">A2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 10개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>10개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" style="--i:12"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 10개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>10개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" style="--i:13"><span class="upd"><span>업데이트</span><span>2026.12.01</span></span>
           <b class="ttl">B2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 7개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>7개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -623,15 +633,15 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" style="--i:14"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 8개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>8개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" style="--i:15"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 7개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>7개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" style="--i:16"><span class="upd"><span>업데이트</span><span>2026.12.01</span></span>
           <b class="ttl">C1 Hochschule</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 8개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>8개</span><span class="tag"><span class="breit">+ 시험 </span>가이드</span><span class="tag"><span class="breit">+ </span>해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -640,7 +650,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="testdaf/" style="--i:17"><span class="upd"><span>업데이트</span><span>2026.12.02</span></span>
           <b class="ttl">TDN 3–5</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 3개</span><span class="tag">디지털 전용</span><span class="tag">+ 전체 시험</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>3개</span><span class="tag">디지털 전용</span><span class="tag"><span class="breit">+ </span>전체 시험</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -649,7 +659,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="dtz/" style="--i:18"><span class="upd"><span>업데이트</span><span>2026.12.02</span></span>
           <b class="ttl">A2–B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 2개</span><span class="tag">페이퍼 전용</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta"><span class="breit">Modelltest </span>2개</span><span class="tag">페이퍼 전용</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
