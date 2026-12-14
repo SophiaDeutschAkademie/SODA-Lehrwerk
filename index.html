@@ -263,9 +263,20 @@ h1:focus{outline:none}
 #inhalt .cat.zert .grid li{flex:1 1 240px}
 @media (min-width:701px){#inhalt .cat.zert .grid{display:grid;grid-template-columns:repeat(3,1fr)}}
 @media (min-width:901px){#inhalt .cat.zert .grid li.wide{grid-column:span 2}}
-/* Wortschatz: Vokalab 한 줄 아래에 일곱 칸을 2칸·3칸·2칸으로 놓음(.half 는 반 줄) */
-@media (min-width:901px){#inhalt .cat.zert.wort .grid{grid-template-columns:repeat(6,1fr)}#inhalt .cat.zert.wort .grid li{grid-column:span 2}#inhalt .cat.zert.wort .grid li.half{grid-column:span 3}}
-@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}#inhalt .cat.zert.wort .grid li:last-child{grid-column:1/-1}}
+/* Wortschatz(621px 이상): 핸드폰과 같이 한 줄에 칸 하나 (2026.12.15)
+   왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜. 설명(.dsc)·개수 표시(.metas)·화살표(.go)는 숨기고 칸 전체가 링크입니다.
+   Vokalab 칸은 초록 바탕을 두고 제목 크기를 다른 칸과 맞춥니다.
+   핸드폰(620px 이하)은 아래 「핸드폰에서 한 줄에 하나(.zeile)」 규칙을 씁니다. */
+@media (min-width:621px){
+#inhalt .cat.zert.wort .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#inhalt .cat.zert.wort .grid li{grid-column:1/-1;min-width:0}
+#inhalt .cat.zert.wort .tile{min-height:0;padding:15px 22px;justify-content:center}
+#inhalt .cat.zert.wort .tile .upd{top:50%;right:22px;transform:translateY(-50%)}
+#inhalt .cat.zert.wort .tile .lab{padding-right:96px;line-height:1.3}
+#inhalt .cat.zert.wort .tile .ttl{margin-top:3px;padding-right:96px;font-size:19px;line-height:1.3}
+#inhalt .cat.zert.wort .tile .tile-foot,#inhalt .cat.zert.wort .tile .dsc,#inhalt .cat.zert.wort .tile .metas{display:none}
+}
+@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}}
 /* Modelltest: 시험 기관(Goethe · telc · TestDaF · DTZ)별로 소제목을 두고 묶음 */
 #inhalt .cat.mt{gap:0}
 #inhalt .cat.mt .mt-group{margin-top:22px}
@@ -574,15 +585,15 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
       <section class="cat zert wort zeile" aria-labelledby="cat-wortschatz">
         <header class="cat-h"><h2 id="cat-wortschatz">Wortschatz</h2></header>
         <ul class="grid three">
-        <li style="grid-column:1/-1"><a class="tile hl" href="vokalab/" style="--i:4"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
+        <li><a class="tile hl" href="vokalab/" style="--i:4"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
           <span class="lab">Vokalab</span><b class="ttl">독일어 단어장 A1–C1</b><span class="dsc">주차별 목표, 테스트, 관사·복수 훈련, Business·Pflege·Medizin·Technik·Musik·Kunst·Philosophie 분야 단어</span>
           <span class="tile-foot"><span class="metas"></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li class="half"><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+        <li><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b><span class="dsc">전치사 설명, 비교, 퀴즈</span>
           <span class="tile-foot"><span class="metas"><span class="meta">전치사 80개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li class="half"><a class="tile" href="praefixe/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
+        <li><a class="tile" href="praefixe/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
           <span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b><span class="dsc">분리·비분리 전철(접두사) 설명과 장면 그림, 동사 가족, 비교, 퀴즈</span>
           <span class="tile-foot"><span class="metas"><span class="meta">전철 47항목</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -598,11 +609,11 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
           <span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A1–B2 · 279장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li class="half"><a class="tile" href="kuerze-wuerze/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+<li><a class="tile" href="kuerze-wuerze/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 256장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li class="half"><a class="tile" href="business-deutsch/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
+<li><a class="tile" href="business-deutsch/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
           <span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 270장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
