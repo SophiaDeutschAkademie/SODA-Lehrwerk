@@ -355,7 +355,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
    칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
    옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다.
-   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜와 화살표를 오른쪽 가운데에 나란히 둡니다(아래 「핸드폰에서 한 줄에 하나(.zeile)」). */
+   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜를 오른쪽 가운데에 둡니다. 화살표는 숨깁니다(아래 「핸드폰에서 한 줄에 하나(.zeile)」). */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
 #inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;justify-content:center;min-height:102px;padding:14px 18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
@@ -389,7 +389,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 /* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
    맨 위: 공지사항(종)·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
    접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
-   Grammatik·Training·Wortschatz·Modelltest: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
+   Grammatik·Training·Wortschatz·Modelltest: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜는 오른쪽 가운데. 모든 칸에서 화살표 없음(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
    Lehrbuch: 그림·글자를 조금 작게. 묶음 안팎 여백을 줄임. */
 @media (max-width:620px){
 #inhalt .toc-tools{top:-9px}
@@ -413,31 +413,34 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.mt .mt-h{margin:0 0 8px;font-size:14px}
 #inhalt .cat .grid.one .tile.buch{--pad:11px;--hd:22px;--hg:6px;--pic:52px;--gap:11px;--ttl:17px;--dsc:11.5px;--go:24px}
 }
-/* 핸드폰에서 한 줄에 하나(.zeile): 620px 이하에서 Grammatik·Training·Wortschatz·Modelltest 묶음의 칸을 한 줄에 하나씩 놓습니다.
-   왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
-   색이 있는 칸(Grammatik의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
-   분류·제목 오른쪽 100px은 날짜(폭 50px 안팎)·화살표 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다(360px 이상 핸드폰에서는 모두 한 줄).
-   Training·Wortschatz·Grammatik·Modelltest 모두 2026.12.14에 바꿈(Modelltest는 개수 표시를 줄여서 남김, 아래). 다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
+/* 핸드폰에서 한 줄에 하나(.zeile)와 화살표 숨김(620px 이하, 2026.12.14)
+   - 목차의 모든 칸에서 오른쪽 화살표(.go)를 숨깁니다. 칸 전체가 링크입니다.
+   - Grammatik·Training·Wortschatz·Modelltest 묶음(section.zeile)의 칸을 한 줄에 하나씩 놓습니다.
+     왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜를 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
+     색이 있는 칸(Grammatik의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
+     분류·제목 오른쪽 64px은 날짜(폭 50px 안팎) 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다.
+     다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
 @media (max-width:620px){
+#inhalt .cat .tile .go{display:none}
+#inhalt .cat .grid.one a.tile.buch .dsc{margin-right:0}
 #inhalt .cat.zeile .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-#inhalt .cat.zeile .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
-#inhalt .cat.zeile .tile .upd{top:50%;right:calc(var(--go) + 26px);transform:translateY(-50%)}
-#inhalt .cat.zeile .tile .lab{padding-right:100px;line-height:1.3}
-#inhalt .cat.zeile .tile .ttl{margin-top:2px;padding-right:100px}
+#inhalt .cat.zeile .tile{min-height:0;padding:11px 14px;justify-content:center}
+#inhalt .cat.zeile .tile .upd{top:50%;right:14px;transform:translateY(-50%)}
+#inhalt .cat.zeile .tile .lab{padding-right:64px;line-height:1.3}
+#inhalt .cat.zeile .tile .ttl{margin-top:2px;padding-right:64px}
 #inhalt .cat.zeile .grid .tile .ttl{font-size:15.5px}
-#inhalt .cat.zeile .tile .tile-foot{position:absolute;right:14px;top:50%;bottom:auto;margin:0;padding:0!important;transform:translateY(-50%)}
-#inhalt .cat.zeile .tile .go{width:var(--go);height:var(--go)}
-#inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
+#inhalt .cat.zeile .tile .tile-foot,#inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
 #inhalt .cat.zeile .breit{display:none}
-/* Modelltest: 개수·가이드·해설 표시(.metas)는 제목 아래에 줄여서 남기고, 화살표만 오른쪽 가운데로 보냅니다.
-   줄이는 글자(「Modelltest 」, 「+ 시험 」, 「+ 」)는 .breit로 감싸 두어 넓은 화면에서만 보입니다. 날짜가 없는 칸(말하기 실전 연습)은 오른쪽 여백을 화살표 자리만큼만 둡니다. */
-#inhalt .cat.zeile.mt .mt-group .tile .ttl{margin-top:0;padding-right:100px}
-#inhalt .cat.zeile.mt .tile .tile-foot{position:static;transform:none;margin:5px 0 0;padding:0 100px 0 0!important}
+/* Modelltest: 레벨 오른쪽에 개수·가이드·해설(.metas)을 붙여 한 줄로 놓습니다(375px 이상 핸드폰에서 모두 한 줄).
+   자리가 모자라면 칩 줄이 레벨 아래로 내려갑니다(말하기 실전 연습, 360px 이하의 C1 Hochschule·TDN 3–5). 오른쪽 74px은 날짜 자리입니다.
+   줄이는 글자(「Modelltest 」, 「+ 시험 」, 「+ 」)는 .breit로 감싸 두어 넓은 화면에서만 보입니다.
+   날짜가 없는 칸(말하기 실전 연습)은 오른쪽에 날짜 자리를 두지 않습니다. */
+#inhalt .cat.zeile.mt .tile{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 8px;padding-right:74px}
+#inhalt .cat.zeile.mt .tile:not(:has(.upd)){padding-right:14px}
+#inhalt .cat.zeile.mt .mt-group .tile .ttl{margin:0;padding-right:0}
+#inhalt .cat.zeile.mt .tile .tile-foot{display:flex;position:static;margin:0;padding:0!important;transform:none;min-width:0}
 #inhalt .cat.zeile.mt .tile .metas{display:flex;gap:4px}
-#inhalt .cat.zeile.mt .tile .meta,#inhalt .cat.zeile.mt .tile .tag{font-size:10.5px;padding:2px 8px}
-#inhalt .cat.zeile.mt .tile .go{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
-#inhalt .cat.zeile.mt .mt-group .tile:not(:has(.upd)) .ttl{padding-right:40px}
-#inhalt .cat.zeile.mt .tile:not(:has(.upd)) .tile-foot{padding-right:40px!important}
+#inhalt .cat.zeile.mt .tile .meta,#inhalt .cat.zeile.mt .tile .tag{font-size:10.5px;padding:2px 7px}
 }
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
