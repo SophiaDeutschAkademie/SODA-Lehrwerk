@@ -343,10 +343,6 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat .tile .meta,.meta{font-size:10.5px;padding:2px 8px}
 #inhalt .cat .tile .go,.go{width:26px;height:26px}
 .go svg{width:13px;height:13px}
-#inhalt .cat.wort .tile .dsc{display:none}
-#inhalt .cat.wort .tile{padding:9px 12px 8px}
-#inhalt .cat.wort .tile .tile-foot{padding-top:5px!important}
-#inhalt .cat.wort .tile .go{width:24px;height:24px}
 .tile .upd{top:9px;right:12px;font-size:10px}
 .tile .upd span:first-child{font-size:9.5px}
 }
@@ -356,7 +352,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
    칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
    옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다.
-   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜와 화살표를 오른쪽 가운데에 나란히 둡니다(아래 「Training(핸드폰)」). */
+   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜와 화살표를 오른쪽 가운데에 나란히 둡니다(아래 「Training·Wortschatz(핸드폰)」). */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
 #inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;justify-content:center;min-height:102px;padding:14px 18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
@@ -390,7 +386,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 /* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
    맨 위: 공지사항(종)·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
    접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
-   Training: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「Training(핸드폰)」, 2026.12.14).
+   Training·Wortschatz: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「Training·Wortschatz(핸드폰)」, 2026.12.14).
    Lehrbuch: 그림·글자를 조금 작게. 묶음 안팎 여백을 줄임. */
 @media (max-width:620px){
 #inhalt .toc-tools{top:-9px}
@@ -414,14 +410,22 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.mt .mt-h{margin:0 0 8px;font-size:14px}
 #inhalt .cat .grid.one .tile.buch{--pad:11px;--hd:22px;--hg:6px;--pic:52px;--gap:11px;--ttl:17px;--dsc:11.5px;--go:24px}
 }
-/* Training(핸드폰): 한 줄에 하나. 왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓습니다(2026.12.14) */
+/* Training·Wortschatz(핸드폰): 한 줄에 하나. 왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓습니다.
+   Training은 2026.12.14, Wortschatz는 같은 날 같은 배치로 바꿈. Wortschatz는 설명(.dsc)과 개수 표시(.metas)를 숨기고,
+   Vokalab 칸(.hl)은 초록 바탕만 두고 제목 크기를 다른 칸과 맞춥니다.
+   분류·제목 오른쪽 100px은 날짜(폭 50px 안팎)·화살표 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다(360px 이상 핸드폰에서는 모두 한 줄). */
 @media (max-width:620px){
-#inhalt .cat[aria-labelledby="cat-training"] .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .upd{top:50%;right:calc(var(--go) + 26px);transform:translateY(-50%)}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .lab{padding-right:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:2px;padding-right:120px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:14px;bottom:auto;top:50%;transform:translateY(-50%)}
+#inhalt .cat[aria-labelledby="cat-training"] .grid,#inhalt .cat.wort .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile,#inhalt .cat.wort .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .upd,#inhalt .cat.wort .tile .upd{top:50%;right:calc(var(--go) + 26px);transform:translateY(-50%)}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .lab,#inhalt .cat.wort .tile .lab{padding-right:100px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl,#inhalt .cat.wort .tile .ttl{margin-top:2px;padding-right:100px}
+#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot,#inhalt .cat.wort .tile .tile-foot{right:14px;bottom:auto;top:50%;transform:translateY(-50%)}
+#inhalt .cat.wort .tile .lab{line-height:1.3}
+#inhalt .cat.wort .tile .dsc,#inhalt .cat.wort .tile .metas{display:none}
+#inhalt .cat.wort .tile .tile-foot{position:absolute;margin:0;padding:0!important}
+#inhalt .cat.wort .tile .go{width:var(--go);height:var(--go)}
+#inhalt .cat.wort .tile.hl .ttl{font-size:15.5px}
 }
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
