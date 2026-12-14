@@ -311,6 +311,9 @@ html[data-theme="dark"] .a2hs-btn{color:#A9B0BA}
 html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 @media (max-width:700px){.uc-brand,.cover .brand{padding-right:50px}.uc-brand-t b,.cover .brand-t b{font-size:17px}.uc-brand-t span,.cover .brand-t span{font-size:14px}}
 @media print{.soda-theme-btn{display:none!important}}
+/* 핸드폰(700px 이하)의 목차·표지에서는 다크 모드 버튼을 화면에 띄우지 않고 맨 위 버튼 줄과 함께 스크롤합니다.
+   띄워 두면 화면을 내렸을 때 접속자 수의 「재방문율」이나 칸의 날짜를 가립니다(2026.12.14) */
+@media (max-width:700px){.soda-theme-btn{position:absolute}}
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--text-l:#7C8591;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#242A33}
 html[data-theme="dark"] .cta{color:#14181E}
 html[data-theme="dark"] .cta.sub{color:var(--text)}
@@ -352,7 +355,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
    칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
    옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다.
-   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜와 화살표를 오른쪽 가운데에 나란히 둡니다(아래 「Training·Wortschatz(핸드폰)」). */
+   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜와 화살표를 오른쪽 가운데에 나란히 둡니다(아래 「핸드폰에서 한 줄에 하나(.zeile)」). */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
 #inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;justify-content:center;min-height:102px;padding:14px 18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
@@ -386,7 +389,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 /* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
    맨 위: 공지사항(종)·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
    접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
-   Training·Wortschatz: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「Training·Wortschatz(핸드폰)」, 2026.12.14).
+   Grammatik·Training·Wortschatz: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜와 화살표는 오른쪽 가운데(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
    Lehrbuch: 그림·글자를 조금 작게. 묶음 안팎 여백을 줄임. */
 @media (max-width:620px){
 #inhalt .toc-tools{top:-9px}
@@ -410,22 +413,21 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.mt .mt-h{margin:0 0 8px;font-size:14px}
 #inhalt .cat .grid.one .tile.buch{--pad:11px;--hd:22px;--hg:6px;--pic:52px;--gap:11px;--ttl:17px;--dsc:11.5px;--go:24px}
 }
-/* Training·Wortschatz(핸드폰): 한 줄에 하나. 왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓습니다.
-   Training은 2026.12.14, Wortschatz는 같은 날 같은 배치로 바꿈. Wortschatz는 설명(.dsc)과 개수 표시(.metas)를 숨기고,
-   Vokalab 칸(.hl)은 초록 바탕만 두고 제목 크기를 다른 칸과 맞춥니다.
-   분류·제목 오른쪽 100px은 날짜(폭 50px 안팎)·화살표 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다(360px 이상 핸드폰에서는 모두 한 줄). */
+/* 핸드폰에서 한 줄에 하나(.zeile): 620px 이하에서 Grammatik·Training·Wortschatz 묶음의 칸을 한 줄에 하나씩 놓습니다.
+   왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜와 화살표를 나란히 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
+   색이 있는 칸(Grammatik의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
+   분류·제목 오른쪽 100px은 날짜(폭 50px 안팎)·화살표 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다(360px 이상 핸드폰에서는 모두 한 줄).
+   Training·Wortschatz·Grammatik 모두 2026.12.14에 바꿈. 다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
 @media (max-width:620px){
-#inhalt .cat[aria-labelledby="cat-training"] .grid,#inhalt .cat.wort .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile,#inhalt .cat.wort .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .upd,#inhalt .cat.wort .tile .upd{top:50%;right:calc(var(--go) + 26px);transform:translateY(-50%)}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .lab,#inhalt .cat.wort .tile .lab{padding-right:100px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl,#inhalt .cat.wort .tile .ttl{margin-top:2px;padding-right:100px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot,#inhalt .cat.wort .tile .tile-foot{right:14px;bottom:auto;top:50%;transform:translateY(-50%)}
-#inhalt .cat.wort .tile .lab{line-height:1.3}
-#inhalt .cat.wort .tile .dsc,#inhalt .cat.wort .tile .metas{display:none}
-#inhalt .cat.wort .tile .tile-foot{position:absolute;margin:0;padding:0!important}
-#inhalt .cat.wort .tile .go{width:var(--go);height:var(--go)}
-#inhalt .cat.wort .tile.hl .ttl{font-size:15.5px}
+#inhalt .cat.zeile .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#inhalt .cat.zeile .tile{--go:24px;min-height:0;padding:11px 14px;justify-content:center}
+#inhalt .cat.zeile .tile .upd{top:50%;right:calc(var(--go) + 26px);transform:translateY(-50%)}
+#inhalt .cat.zeile .tile .lab{padding-right:100px;line-height:1.3}
+#inhalt .cat.zeile .tile .ttl{margin-top:2px;padding-right:100px}
+#inhalt .cat.zeile .grid .tile .ttl{font-size:15.5px}
+#inhalt .cat.zeile .tile .tile-foot{position:absolute;right:14px;top:50%;bottom:auto;margin:0;padding:0!important;transform:translateY(-50%)}
+#inhalt .cat.zeile .tile .go{width:var(--go);height:var(--go)}
+#inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
 }
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -480,7 +482,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
         <div class="vc-i vc-mem" id="vc-mem-i" hidden><span class="vc-l">회원</span><b class="vc-n"><span id="vc-mem">0</span><span class="vc-u">명</span></b></div>
       </div>
-      <section class="cat" aria-labelledby="cat-grammatik">
+      <section class="cat zeile" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
         <ul class="grid one">
         <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.06</span></span>
@@ -522,7 +524,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </div></li>
         </ul>
       </section>
-      <section class="cat" aria-labelledby="cat-training">
+      <section class="cat zeile" aria-labelledby="cat-training">
         <header class="cat-h"><h2 id="cat-training">Training</h2></header>
         <ul class="grid three">
         <li><a class="tile" href="lesetraining/" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.12.07</span></span>
@@ -551,7 +553,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </a></li>
         </ul>
       </section>
-      <section class="cat zert wort" aria-labelledby="cat-wortschatz">
+      <section class="cat zert wort zeile" aria-labelledby="cat-wortschatz">
         <header class="cat-h"><h2 id="cat-wortschatz">Wortschatz</h2></header>
         <ul class="grid three">
         <li style="grid-column:1/-1"><a class="tile hl" href="vokalab/" style="--i:4"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
