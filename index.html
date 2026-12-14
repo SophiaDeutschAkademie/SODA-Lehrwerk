@@ -432,14 +432,14 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat.zeile .tile .tile-foot,#inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
 #inhalt .cat.zeile .breit{display:none}
 /* Modelltest: 레벨 오른쪽에 개수·가이드·해설(.metas)을 붙여 한 줄로 놓습니다(375px 이상 핸드폰에서 모두 한 줄).
-   자리가 모자라면 칩 줄이 레벨 아래로 내려갑니다(말하기 실전 연습, 360px 이하의 C1 Hochschule·TDN 3–5). 오른쪽 74px은 날짜 자리입니다.
+   자리가 모자라면 칩 줄이 레벨 아래로 내려갑니다(말하기 실전 연습, 360px 이하의 C1 Hochschule·TDN 3–5). 레벨과 칩 사이는 20px, 오른쪽 72px은 날짜 자리입니다.
    줄이는 글자(「Modelltest 」, 「+ 시험 」, 「+ 」)는 .breit로 감싸 두어 넓은 화면에서만 보입니다.
    날짜가 없는 칸(말하기 실전 연습)은 오른쪽에 날짜 자리를 두지 않습니다. */
-#inhalt .cat.zeile.mt .tile{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 14px;padding-right:74px}
+#inhalt .cat.zeile.mt .tile{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 20px;padding-right:72px}
 #inhalt .cat.zeile.mt .tile:not(:has(.upd)){padding-right:14px}
 #inhalt .cat.zeile.mt .mt-group .tile .ttl{margin:0;padding-right:0}
 #inhalt .cat.zeile.mt .tile .tile-foot{display:flex;position:static;margin:0;padding:0!important;transform:none;min-width:0}
-#inhalt .cat.zeile.mt .tile .metas{display:flex;gap:4px}
+#inhalt .cat.zeile.mt .tile .metas{display:flex;gap:3px}
 #inhalt .cat.zeile.mt .tile .meta,#inhalt .cat.zeile.mt .tile .tag{font-size:10.5px;padding:2px 6px}
 }
 </style>
