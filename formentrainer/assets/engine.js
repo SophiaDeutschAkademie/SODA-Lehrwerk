@@ -14,7 +14,7 @@
   var D = null;
   var CK = { N: '1격', A: '4격', D: '3격', G: '2격' };
   var GK = { m: '남성', f: '여성', n: '중성', p: '복수' };
-  var CASES = ['N', 'A', 'D', 'G'];
+  var CASES = ['N', 'G', 'D', 'A'];   /* 표와 범위 단추는 1 · 2 · 3 · 4격 순서 */
   var GENS = ['m', 'f', 'n', 'p'];
 
   /* ───── 관사 · 대명사 · 형용사 어미 표 ───── */
@@ -52,8 +52,8 @@
     { id: 'art', grp: 'art', lv: 'A1', ko: '정관사', de: 'der · die · das', link: ['03'], sub: '명사의 성과 격에 맞는 정관사', ask: '알맞은 정관사를 고르세요.', cases: 'N A D', opt: 'case' },
     { id: 'ein', grp: 'art', lv: 'A1', ko: '부정관사와 kein', de: 'ein · kein', link: ['03', '09'], sub: 'ein과 kein의 끝을 성과 격에 맞게', ask: '알맞은 형태를 고르세요.', cases: 'N A D', opt: 'case' },
     { id: 'poss', grp: 'art', lv: 'A1', ko: '소유관사', de: 'mein · sein · ihr …', link: ['08'], sub: '누구의 것인지 고르고 끝을 맞게', ask: '괄호 속 사람의 소유관사를 고르세요.', cases: 'N A D', opt: 'case' },
-    { id: 'pron', grp: 'art', lv: 'A1', ko: '인칭대명사', de: 'mich · mir · ihn · ihm …', link: ['04'], sub: '동사와 전치사가 정하는 4격과 3격', ask: '괄호 속 사람을 알맞은 격으로 고르세요.' },
-    { id: 'refl', grp: 'art', lv: 'A2', ko: '재귀대명사', de: 'mich · mir · sich …', link: ['17'], sub: '재귀대명사의 4격과 3격', ask: '알맞은 재귀대명사를 고르세요.' },
+    { id: 'pron', grp: 'art', lv: 'A1', ko: '인칭대명사', de: 'mich · mir · ihn · ihm …', link: ['04'], sub: '동사와 전치사가 정하는 3격과 4격', ask: '괄호 속 사람을 알맞은 격으로 고르세요.' },
+    { id: 'refl', grp: 'art', lv: 'A2', ko: '재귀대명사', de: 'mich · mir · sich …', link: ['17'], sub: '재귀대명사의 3격과 4격', ask: '알맞은 재귀대명사를 고르세요.' },
     { id: 'rel', grp: 'art', lv: 'B1', ko: '관계대명사', de: 'der · den · dem · dessen …', link: ['29'], sub: '앞 명사의 성 · 수와 관계문 속 역할', ask: '알맞은 관계대명사를 고르세요.' },
     { id: 'adjw', grp: 'adj', lv: 'A2', ko: '정관사 뒤', de: 'der neue Tisch', link: ['23'], sub: 'der · dieser · jeder · alle 뒤의 약변화', ask: '형용사 어미를 고르세요.', cases: 'N A D G', opt: 'case', decl: 'w' },
     { id: 'adjm', grp: 'adj', lv: 'B1', ko: 'ein · kein · mein 뒤', de: 'ein neuer Tisch', link: ['24'], sub: 'ein · kein · 소유관사 뒤의 혼합변화', ask: '형용사 어미를 고르세요.', cases: 'N A D G', opt: 'case', decl: 'm' },
@@ -87,7 +87,7 @@
   var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
   /* 범위 고르기: 연습마다 켜고 끄는 묶음. 하나도 켜지 않으면 모두 냅니다 */
   var OPTS = {
-    case: [{ k: 'N', ko: '1격' }, { k: 'A', ko: '4격' }, { k: 'D', ko: '3격' }, { k: 'G', ko: '2격' }],
+    case: [{ k: 'N', ko: '1격' }, { k: 'G', ko: '2격' }, { k: 'D', ko: '3격' }, { k: 'A', ko: '4격' }],
     vcls: [{ k: 'reg', ko: '규칙' }, { k: 't', ko: 'e 넣기 · -t만' }, { k: 'vc', ko: '모음 변화' }, { k: 'irr', ko: 'sein · haben …' }],
     pcls: [{ k: 'h', ko: 'haben' }, { k: 's', ko: 'sein' }, { k: 'reg', ko: '규칙' }, { k: 'str', ko: '불규칙 · 혼합' }, { k: 'sep', ko: '분리동사' }, { k: 'insep', ko: '비분리 · -ieren' }],
     tcls: [{ k: 'reg', ko: '규칙' }, { k: 'str', ko: '불규칙' }, { k: 'mix', ko: '혼합' }, { k: 'aux', ko: 'sein · haben · 화법조동사' }],
@@ -271,7 +271,7 @@
     var e = EIN[f.c][f.gk];
     var why = [esc(f.t.why), nounLine(f.n, f.num), GK[f.gk] + ' · ' + CK[f.c] + ' → ' + de(ans) + (e ? '' : '(끝 없음)')];
     if (!e) why.push('남성 1격과 중성 1 · 4격에서는 ' + w + '에 끝이 붙지 않아요.');
-    if (w === 'kein' && f.gk === 'p') why.push('kein은 복수에도 써요. 복수의 끝은 정관사 복수(die · die · den · der)와 같아요.');
+    if (w === 'kein' && f.gk === 'p') why.push('kein은 복수에도 써요. 복수의 끝은 정관사 복수(1 · 2 · 3 · 4격 die · der · den · die)와 같아요.');
     if (w === 'ein' && f.c === 'A' && f.gk === 'm') why.push('4격 남성만 1격과 달라요: ein → einen.');
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);
     return {
@@ -328,7 +328,7 @@
     return {
       parts: parts, fills: [i === 0 ? cap(ans) : ans], ans: ans, pad: shuffle(R, opts), cue: P[0], cueKo: P[1],
       why: why,
-      table: { h: P[0] + (P[1] ? '(' + P[1] + ')' : ''), rows: [['1격', P[2], false], ['4격', P[3], t.c === 'A'], ['3격', P[4], t.c === 'D']] },
+      table: { h: P[0] + (P[1] ? '(' + P[1] + ')' : ''), rows: [['1격', P[2], false], ['3격', P[4], t.c === 'D'], ['4격', P[3], t.c === 'A']] },
       cell: who + '|' + t.c, sig: t.t + '|' + who, meta: { k: 'pron', who: who, c: t.c, t: t.t }
     };
   }
@@ -344,14 +344,14 @@
     var txt = t.t.replace('{S}', cap(s.de)).replace('{V}', sp[0]).replace(' {P}', sp[1] ? ' ' + sp[1] : '');
     var i = txt.indexOf('{R}');
     var why = [t.c === 'D' ? '문장에 다른 4격 목적어가 있어서 재귀대명사는 3격이에요.' : t.why ? esc(t.why) : '다른 4격 목적어가 없으면 재귀대명사는 4격이에요.',
-      PK[s.i] + '의 재귀대명사 → 4격 ' + de(REFL.A[s.i]) + ' · 3격 ' + de(REFL.D[s.i])];
-    if (s.i === 2 || s.i === 5) why.push('3인칭과 존칭 Sie의 재귀대명사는 4격 · 3격 모두 sich예요.');
-    else if (s.i === 3 || s.i === 4) why.push('wir · ihr의 재귀대명사는 4격과 3격이 같아요(uns · euch).');
+      PK[s.i] + '의 재귀대명사 → 3격 ' + de(REFL.D[s.i]) + ' · 4격 ' + de(REFL.A[s.i])];
+    if (s.i === 2 || s.i === 5) why.push('3인칭과 존칭 Sie의 재귀대명사는 3격 · 4격 모두 sich예요.');
+    else if (s.i === 3 || s.i === 4) why.push('wir · ihr의 재귀대명사는 3격과 4격이 같아요(uns · euch).');
     return {
       parts: mergeStr([txt.slice(0, i), { b: 0 }, txt.slice(i + 3)]), fills: [ans], ans: ans,
-      pad: ['mich', 'mir', 'dich', 'dir', 'sich', 'uns', 'euch'], cueTag: s.tag,
+      pad: ['mir', 'mich', 'dir', 'dich', 'sich', 'uns', 'euch'], cueTag: s.tag,
       why: why,
-      table: { h: PK[s.i], rows: [['4격', REFL.A[s.i], t.c === 'A'], ['3격', REFL.D[s.i], t.c === 'D']] },
+      table: { h: PK[s.i], rows: [['3격', REFL.D[s.i], t.c === 'D'], ['4격', REFL.A[s.i], t.c === 'A']] },
       cell: t.c + '|' + s.i, sig: t.t + '|' + t.v + '|' + s.i, meta: { k: 'refl', c: t.c, i: s.i, v: t.v, subj: s.de }
     };
   }

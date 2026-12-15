@@ -254,7 +254,7 @@ def build_appos():
                 elif c == 'G' and g == 'm':
                     why.append('2격 남성 명사에는 -(e)s가 붙어요 → ' + de(noun))
                 if c in ('A', 'D') and g == 'm':
-                    why.append('앞 명사의 ' + de('Herr') + '도 n-변화 명사예요 → 4격 · 3격 ' + de('Herrn'))
+                    why.append('앞 명사의 ' + de('Herr') + '도 n-변화 명사예요 → 3격 · 4격 ' + de('Herrn'))
                 out.append(mk(c + '|' + g, [s[:i], {'b': 0}, ' ' + noun + s[i + 4:]], [ans], [ans], why,
                               ch=[[nom, NOUN[role][4]]], t=['def', g, c],
                               m={'k': 'appos', 'case': c, 'g': g, 'n': role, 'adj': adj, 'noun': noun, 'head': h, 'tpl': text}))
