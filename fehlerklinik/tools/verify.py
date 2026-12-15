@@ -31,7 +31,9 @@ hamburg berlin seoul busan daegu köln wien münchen korea deutschland schweiz u
 koreaner koreanisch englisch deutsch e-mail handys handy cafés
 bin bist ist sind war sei wäre gewesen so indem infrage willkommen andere allen
 angekommen ankamen arbeite arbeitest arbeitet aufstehe freue annas chef chefs anfrage firma kritik sitzung tennis tourismus weltreise
-angestellter auszufüllenden dritten gekochtes geschriebenen gestiegenen lachende schnellste regens schriftwechsels studierenden deutschlehrer'''.split())
+angestellter auszufüllenden dritten gekochtes geschriebenen gestiegenen lachende schnellste regens schriftwechsels studierenden deutschlehrer
+anderen anderes ankam ankommst ankommt beste draußen ferien gearbeitet höchste kaum kimchi kopfschmerzen koreanerin krimis kältesten
+renoviertes schlafende seid seien sobald tut wichtigste'''.split())
 WORDS |= {'1998', '10', '14:30'}
 
 

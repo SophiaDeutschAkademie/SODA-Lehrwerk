@@ -1,6 +1,11 @@
 /* SODA FEHLERKLINIK · Sophia Deutsch Akademie
    한국인 학습자가 자주 틀리는 문장을 찾아 고치는 연습. 문장은 assets/data.js(tools/build.py가 tools/*.txt에서 만듦).
-   화면: 표지(#/) → 진료실(#/liste: 레벨 고르기 · 모든 유형 섞어서 · 유형 목록) → 유형 하나(#/t/<유형>) → 풀기 → 결과
+   화면: 표지(#/) → 진료실(#/liste: 독일어 건강 체크 · 레벨 고르기 · 모든 유형 섞어서 · 유형 목록) → 유형 하나(#/t/<유형>) → 풀기 → 결과
+   레벨: 전체 또는 한 레벨만 고릅니다. 한 레벨을 고르면 유형 목록 · 문장 수 · 기록이 모두 그 레벨 문장만으로 바뀌고, 그 레벨 문장이 없는 유형은 숨깁니다.
+   독일어 건강 체크: 이 브라우저의 풀이 기록(레벨과 상관없이 모두)으로 푼 유형마다 정답률과 상태(푼 문장 2개부터: 80% 이상 좋음 · 60% 이상 주의 ·
+     그 아래 관리 필요)를 보여 주고, 챙길 곳(푼 문장 2개 이상 · 정답률 80% 미만 · 다시 볼 문장이 있는 유형 최대 3개) · 종합 의견 ·
+     추천 연습(그 유형 20문장 · Syntalab 복습 · 틀린 문장 다시)을 적습니다. 푼 문장이 20개 미만이면 「간단 체크」, 20개부터 「정밀 체크」.
+     병을 고치는 말투(병명 · 진단 · 처방)는 쓰지 않습니다. 인쇄 단추는 체크 결과만 인쇄합니다.
    한 문장 풀기: ① 틀린 낱말 누르기(빠진 말이 있으면 그 옆 낱말) ② 그 자리를 고쳐 쓰기 ③ 풀이
      처음 누른 낱말이 틀린 곳이면 「찾기」 성공. 찾기와 고치기를 모두 맞혀야 맞힌 문장이에요.
 
@@ -8,7 +13,7 @@
      { v: 1, it: { <문장 번호>: [푼 횟수, 맞힌 횟수, 마지막 결과 0 틀리게 고침 · 1 고쳤지만 찾기는 틀림 · 2 맞힘, 마지막 시각] },
        log: [{ t 끝낸 시각, m 'p' 20문장 · 'w' 틀린 문장 다시, ty 유형(섞으면 ''), n 푼 수, s 맞힌 수, sec 걸린 초 }] (최근 300개) }
      문장 번호는 올린 뒤에 바꾸지 않습니다.
-   설정: localStorage 'soda-fehler:set' { lv: [켠 레벨] }
+   설정: localStorage 'soda-fehler:set' { lv: [고른 레벨 하나] (비었거나 둘 이상이면 전체), nm: 건강 체크에 적을 이름 }
    통계: 한 문장을 이 브라우저에서 처음 푼 결과(맞힘 · 틀림)와 틀리게 고친 말을 이름 없이 soda-counter Worker(POST /ans)로 보냅니다.
      /ans/stats?a=fk에서 문장마다 [푼 사람, 틀린 사람] 수를 받아 5명 이상이면 풀이에 보여 주고, 그 전에는 유형마다 연구에서 나온 내용을 보여 줍니다.
      받은 수는 sessionStorage 'soda-fehler:stats'에 10분 둡니다. 보낸 문장은 localStorage 'soda-ans:sent'(다른 Lehrwerk 앱과 같은 칸)에 적어 두 번 보내지 않습니다.
@@ -35,7 +40,8 @@
     book: '<svg ' + S20 + '><path d="M3.5 4.5h4.5a2 2 0 0 1 2 2v9a1.5 1.5 0 0 0-1.5-1.5h-5zM16.5 4.5H12a2 2 0 0 0-2 2v9a1.5 1.5 0 0 1 1.5-1.5h5z"/></svg>',
     find: '<svg ' + S20 + '><circle cx="8.5" cy="8.5" r="5"/><path d="M12.3 12.3 16.5 16.5"/></svg>',
     chart: '<svg ' + S20 + '><path d="M4 16.5V9.5M10 16.5V4.5M16 16.5v-4"/></svg>',
-    users: '<svg ' + S20 + '><circle cx="7.5" cy="7" r="2.8"/><path d="M2.8 16c.6-2.7 2.4-4.2 4.7-4.2s4.1 1.5 4.7 4.2"/><path d="M13 4.6a2.6 2.6 0 0 1 0 5M14.5 11.9c1.4.5 2.4 1.9 2.8 4.1"/></svg>'
+    users: '<svg ' + S20 + '><circle cx="7.5" cy="7" r="2.8"/><path d="M2.8 16c.6-2.7 2.4-4.2 4.7-4.2s4.1 1.5 4.7 4.2"/><path d="M13 4.6a2.6 2.6 0 0 1 0 5M14.5 11.9c1.4.5 2.4 1.9 2.8 4.1"/></svg>',
+    print: '<svg ' + S20 + '><path d="M5.5 7.5v-4h9v4"/><rect x="2.8" y="7.5" width="14.4" height="6.5" rx="1.6"/><path d="M5.5 11.5h9v5h-9z"/></svg>'
   };
   var app = document.getElementById('app');
   var P = null;          /* 풀고 있는 회차 */
@@ -93,12 +99,14 @@
     write(KEY, o);
   }
   function settings() { var s = memSet || read(SKEY) || {}; return s; }
-  function levelsOn() {
+  function curLv() {   /* 고른 레벨 하나('A1' …), 전체면 '' */
     var v = settings().lv;
+    if (typeof v === 'string') v = [v];
     v = Array.isArray(v) ? v.filter(function (x) { return LV.indexOf(x) >= 0; }) : [];
-    return v.length ? v : LV.slice();
+    return v.length === 1 ? v[0] : '';
   }
-  function setLevels(v) { var s = settings(); s.lv = v; write(SKEY, s); }
+  function levelsOn() { var c = curLv(); return c ? [c] : LV.slice(); }
+  function setLv(v) { var s = settings(); s.lv = v ? [v] : []; write(SKEY, s); }
 
   /* 문장 묶음 */
   function pool(ty) { var on = levelsOn(); return IT.filter(function (x) { return on.indexOf(x.l) >= 0 && (!ty || x.t === ty); }); }
@@ -193,12 +201,23 @@
   function fixedHTML(it, fix) {
     return esc(it.p) + '<span class="fk-o">' + esc(fix) + '</span>' + esc(it.q);
   }
-  function lvToggles(list) {
-    var on = levelsOn();
-    return '<div class="ft-tg fk-lv" role="group" aria-label="레벨">' + LV.map(function (v) {
-      var n = IT.filter(function (x) { return x.l === v && (!list || x.t === list); }).length;
-      return '<button type="button" class="ft-t" data-lv="' + v + '" aria-pressed="' + (on.indexOf(v) >= 0) + '"' + (n ? '' : ' disabled') + '>' + v + '<small>' + n + '</small></button>';
-    }).join('') + '</div><p class="ft-note" id="lv-note">하나 이상 켜 두세요. 켠 레벨의 문장만 나와요.</p>';
+  function lvToggles(ty) {   /* 전체 + 레벨 하나 고르기. 단추의 작은 수는 그 레벨 문장 수(ty가 있으면 그 유형만) */
+    var cur = curLv(), n0 = 0;
+    var btn = function (v, n) {
+      var on = v === cur;
+      return '<button type="button" class="ft-t" data-lv="' + v + '" aria-pressed="' + on + '"' + (n || on ? '' : ' disabled') + '>' + (v || '전체') + '<small>' + n + '</small></button>';
+    };
+    var lv = LV.map(function (v) {
+      var n = IT.filter(function (x) { return x.l === v && (!ty || x.t === ty); }).length;
+      n0 += n;
+      return btn(v, n);
+    }).join('');
+    return '<div class="ft-tg fk-lv" role="group" aria-label="레벨 고르기">' + btn('', n0) + lv + '</div>';
+  }
+  function lvNote(n) {
+    var cur = curLv();
+    if (!n) return '<p class="ft-note fk-none">이 유형에는 ' + cur + ' 문장이 없어요. 다른 레벨을 고르세요.</p>';
+    return '<p class="ft-note">' + (cur ? cur + ' 문장만 나와요. ' + cur + ' 단추를 한 번 더 누르면 전체로 돌아가요.' : '레벨을 누르면 그 레벨 문장만 나와요.') + '</p>';
   }
   function modesHTML(ty) {
     var all = pool(ty), ms = missed(all);
@@ -207,6 +226,133 @@
       (ty ? '이 유형의 문장을 골고루' : '자주 틀리는 유형을 더 자주') + '</span></button>' +
       '<button type="button" class="ft-mode" data-mode="w"' + (ms.length ? '' : ' disabled') + '><span class="ic">' + ICON.redo + '</span><b>틀린 문장 다시</b><span>' +
       (ms.length ? '틀린 문장 ' + ms.length + '개' : '틀린 문장이 생기면 열려요') + '</span></button></div>';
+  }
+
+  /* ───────── 독일어 건강 체크(진료실 맨 위) ───────── */
+  var KNUM = ['', '한', '두', '세'];
+  function ymd(t) { var d = new Date(t); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function ymdK(t) { var d = new Date(t); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function dayKey(t) { var d = new Date(t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+  function checkup() {
+    var o = store(), by = {}, all = { n: 0, c: 0, seen: 0, f0: 0, f1: 0 }, first = 0, last = 0, days = {};
+    function see(t) { if (!(t > 0)) return; if (!first || t < first) first = t; if (t > last) last = t; }
+    Object.keys(o.it).forEach(function (id) {
+      var x = BY[id], r = o.it[id];
+      if (!x || !Array.isArray(r) || !(+r[0] > 0)) return;
+      var b = by[x.t] || (by[x.t] = { t: x.t, n: 0, c: 0, seen: 0, miss: [] });
+      b.n += +r[0]; b.c += +r[1] || 0; b.seen++;
+      all.n += +r[0]; all.c += +r[1] || 0; all.seen++;
+      if (+r[2] === 0) all.f0++; else if (+r[2] === 1) all.f1++;
+      if (+r[2] !== 2) b.miss.push({ x: x, t: +r[3] || 0 });
+      see(+r[3]);
+    });
+    var log = o.log.filter(function (l) { return l && +l.n > 0 && +l.t > 0; });
+    log.forEach(function (l) { days[dayKey(+l.t)] = 1; see(+l.t); });
+    var rows = D.types.filter(function (t) { return by[t.k]; }).map(function (t) {
+      var b = by[t.k];
+      b.acc = b.c / Math.max(1, b.n);
+      b.sc = (1 - b.acc) * Math.min(1, b.seen / 4);   /* 적게 푼 유형은 덜 확실하니 점수를 낮춤 */
+      b.miss.sort(function (p, q) { return q.t - p.t; });
+      return b;
+    });
+    var care = rows.filter(function (b) { return b.seen >= 2 && b.acc < 0.8 && b.miss.length; })
+      .sort(function (p, q) { return q.sc - p.sc || p.acc - q.acc; }).slice(0, 3);
+    return { all: all, rows: rows, care: care, log: log, days: Object.keys(days).length, first: first, last: last, full: all.seen >= 20 };
+  }
+  function state(b) {   /* 푼 문장 2개부터: 정답률 80% 이상 좋음 · 60% 이상 주의 · 그 아래 관리 필요 */
+    if (b.seen < 2) return ['판정 전', 0];
+    return b.acc >= 0.8 ? ['좋음', 1] : b.acc >= 0.6 ? ['주의', 2] : ['관리 필요', 3];
+  }
+  function gaugeHTML(d) {
+    var rest = D.types.length - d.rows.length;
+    return '<ul class="fk-hc-gauge">' + d.rows.map(function (b) {
+      var st = state(b), p = pct(b.c, b.n);
+      return '<li class="s' + st[1] + '"><span class="nm">' + esc(TY[b.t].ko) + '</span><span class="bar" aria-hidden="true"><i style="width:' + p + '%"></i></span>' +
+        '<span class="pc">' + p + '%</span><span class="st">' + st[0] + '</span></li>';
+    }).join('') + '</ul>' + (rest ? '<p class="fk-hc-sm">아직 풀지 않은 유형 ' + rest + '개는 문장을 풀면 더해져요.</p>' : '');
+  }
+  function careHTML(d) {
+    if (!d.care.length) return '<p class="fk-hc-txt">' + (d.full ? '지금 따로 챙길 유형이 없어요.' : '문장을 더 풀면 챙길 유형을 알려 드려요.') + '</p>';
+    return '<ol class="fk-hc-care">' + d.care.map(function (b, i) {
+      var t = TY[b.t], st = state(b), hs = [], x = b.miss[0].x;
+      b.miss.forEach(function (m) { if (hs.length < 2 && hs.indexOf(m.x.h) < 0) hs.push(m.x.h); });
+      return '<li><p class="fk-hc-cn"><b>' + esc(t.ko) + '</b><span lang="de">' + esc(t.de) + '</span><span class="fk-hc-st s' + st[1] + '">' + st[0] + '</span></p>' +
+        '<p class="fk-hc-cs">정답률 <b>' + pct(b.c, b.n) + '%</b> · 푼 문장 ' + b.seen + '개 · 다시 볼 문장 ' + b.miss.length + '개</p>' +
+        '<p class="fk-hc-cs">자주 놓친 곳 ' + hs.map(function (h) { return '<span class="fk-hc-h">' + h + '</span>'; }).join('') + '</p>' +
+        (i === 0 ? '<div class="fk-hc-ex"><p class="w" lang="de">' + wrongHTML(x) + '</p><p class="f" lang="de"><span class="ar" aria-hidden="true">→</span>' + fixedHTML(x, x.f[0]) + '</p></div>' : '') + '</li>';
+    }).join('') + '</ol>';
+  }
+  function opinionHTML(d) {
+    var s = [], a = d.all, good = d.rows.filter(function (b) { return state(b)[1] === 1; }).sort(function (p, q) { return q.acc - p.acc || q.seen - p.seen; });
+    var L = d.log.filter(function (l) { return l.m === 'p' && +l.n >= 5; }), k = L.length >= 4 ? Math.min(3, Math.floor(L.length / 2)) : 0;   /* 경과: 20문장 진료(5문장 이상 푼 것)가 네 번 이상일 때 */
+    var ko = function (b) { return TY[b.t].ko; };
+    if (good.length) s.push(good.slice(0, 3).map(ko).join(' · ') + ' 쪽은 튼튼해요.');
+    if (d.care.length) s.push(d.care.map(ko).join(' · ') + ' 쪽을 조금 더 챙기면 좋아요.');
+    else if (d.full) s.push('지금 따로 챙길 유형이 없어요. 레벨을 한 단계 올려 보세요.');
+    else s.push('문장을 조금 더 풀면 더 정확하게 볼 수 있어요.');
+    if (a.f1 >= 2 && a.f1 >= a.f0) s.push('고칠 말은 아는데 틀린 곳을 못 찾은 문장이 ' + a.f1 + '개예요. 문장을 끝까지 읽고 동사 자리부터 살펴보세요.');
+    else if (a.f0 >= 2) s.push('바르게 고치지 못한 문장이 ' + a.f0 + '개예요. 풀이를 읽고 「틀린 문장 다시」로 한 번 더 풀어 보세요.');
+    if (k) {
+      var acc = function (arr) { var n = 0, c = 0; arr.forEach(function (l) { n += +l.n || 0; c += +l.s || 0; }); return pct(c, n); };
+      var pa = acc(L.slice(0, k)), pb = acc(L.slice(-k));
+      s.push('처음 ' + KNUM[k] + ' 번의 정답률 ' + pa + '% → 최근 ' + KNUM[k] + ' 번 ' + pb + '%' +
+        (pb - pa >= 5 ? ', 나아지고 있어요.' : pb - pa <= -5 ? ', 조금 떨어졌어요. 틀린 문장부터 다시 풀어 보세요.' : ', 비슷해요.'));
+    }
+    if (!d.full) s.push('문장 ' + (20 - a.seen) + '개를 더 풀면 정밀 체크가 돼요.');
+    return s.join(' ');
+  }
+  function goHTML(d) {   /* 추천 연습: 가장 챙길 유형 20문장 · 그 유형에서 많이 틀린 Syntalab 과 · 틀린 문장 다시 */
+    var out = [], top = d.care[0], ms = missed(IT).length;
+    if (top) {
+      out.push('<button type="button" class="fk-hc-go pri" data-go="' + top.t + '">' + ICON.find + '<span>' + esc(TY[top.t].ko) + ' ' + N_SESSION + '문장 진료</span></button>');
+      var cnt = {}, L = '';
+      top.miss.forEach(function (m) { if (m.x.L) cnt[m.x.L] = (cnt[m.x.L] || 0) + 1; });
+      Object.keys(cnt).sort().forEach(function (q) { if (!L || cnt[q] > cnt[L]) L = q; });
+      if (L) out.push('<a class="fk-hc-go" href="../grammatik/#/L' + L + '" target="_blank" rel="noopener">' + ICON.book + '<span>Syntalab L' + L + ' 복습<small>' + esc(D.lessons[L] || '') + '</small></span></a>');
+    } else out.push('<button type="button" class="fk-hc-go pri" data-mode="p">' + ICON.find + '<span>' + N_SESSION + '문장 진료</span></button>');
+    if (ms) out.push('<button type="button" class="fk-hc-go" data-go="w">' + ICON.redo + '<span>틀린 문장 다시 ' + ms + '개</span></button>');
+    return out.join('');
+  }
+  function checkHTML() {
+    var d = checkup(), a = d.all, nm = esc(settings().nm || '');
+    var chk = function (on, txt) {
+      return '<span class="fk-hc-op' + (on ? ' on' : '') + '"><i aria-hidden="true">' + (on ? ICON.ok : '') + '</i>' + txt + (on ? '<span class="vh">(해당)</span>' : '') + '</span>';
+    };
+    var f = new Date(d.first || 0);
+    var no = a.seen && d.first ? 'FK-' + String(f.getFullYear()).slice(2) + ('0' + (f.getMonth() + 1)).slice(-2) + ('0' + f.getDate()).slice(-2) +
+      '-' + ('000' + (Math.floor(d.first / 1000) % 10000)).slice(-4) : '';
+    var head = '<div class="fk-hc-top">' + (no ? '<span>체크 번호 <b>' + no + '</b></span><span><b>제 ' + d.log.length + ' 회</b></span>' : '<span>체크 번호 <b>발급 전</b></span>') + '</div>' +
+      '<h2 class="fk-hc-t" id="hc-t">독일어 건강 체크</h2><p class="fk-hc-de" lang="de">Deutsch-Check-up</p>';
+    var rows = '<div class="k"><label for="hc-nm">이름</label></div><div class="v"><input id="hc-nm" class="fk-hc-nm" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="이름 쓰기" value="' + nm + '"></div>' +
+      '<div class="k">체크 항목</div><div class="v">독일어 문법 ' + D.types.length + '개 유형</div>';
+    if (!a.seen) {
+      return '<section class="fk-hc is-empty" aria-labelledby="hc-t">' + head + '<div class="fk-hc-g">' + rows +
+        '<div class="k kw">체크 기록</div><div class="v w3">아직 없어요</div>' +
+        '<div class="k kw">유형별 결과</div><div class="v w3"><p class="fk-hc-txt">문장을 풀면 유형마다 정답률과 상태(좋음 · 주의 · 관리 필요)를 보여 드려요.</p></div>' +
+        '<div class="k kw">추천 연습</div><div class="v w3"><div class="fk-hc-gos"><button type="button" class="fk-hc-go pri" data-mode="p">' + ICON.find + '<span>첫 체크 받기 · ' + N_SESSION + '문장</span></button></div></div>' +
+        '</div></section>';
+    }
+    var td = todayCount();
+    rows += '<div class="k">첫 체크</div><div class="v num">' + ymd(d.first) + '</div>' +
+      '<div class="k">최근 체크</div><div class="v num">' + ymd(d.last) + (td ? '<small>오늘 ' + td + '문장</small>' : '') + '</div>' +
+      '<div class="k kw">체크 기록</div><div class="v w3 num"><p>체크 <b>' + d.log.length + '</b>회 · <b>' + d.days + '</b>일 · 푼 문장 <b>' + num(a.seen) + '</b>개 · 정답률 <b>' + pct(a.c, a.n) + '%</b></p></div>' +
+      '<div class="k kw">유형별 결과</div><div class="v w3"><p class="fk-hc-ck">' + chk(!d.full, '간단 체크') + chk(d.full, '정밀 체크') + '</p>' + gaugeHTML(d) + '</div>' +
+      '<div class="k kw">챙길 곳</div><div class="v w3">' + careHTML(d) + '</div>' +
+      '<div class="k kw">종합 의견</div><div class="v w3"><p class="fk-hc-txt">' + opinionHTML(d) + '</p></div>' +
+      '<div class="k kw">추천 연습<small>하루 한 번</small></div><div class="v w3"><div class="fk-hc-gos">' + goHTML(d) + '</div></div>';
+    return '<section class="fk-hc" aria-labelledby="hc-t">' + head + '<div class="fk-hc-g">' + rows + '</div>' +
+      '<div class="fk-hc-end"><p class="fk-hc-ok">위와 같이 체크했어요.</p><p class="fk-hc-date">' + ymdK(Date.now()) + '</p>' +
+      '<dl class="fk-hc-org"><dt>체크한 곳</dt><dd>SODA 오류 클리닉<small>Sophia Deutsch Akademie</small></dd>' +
+      '<dt>담당</dt><dd><span class="fk-hc-sign">SODA<span class="fk-hc-seal" aria-hidden="true">SO<br>DA</span></span></dd></dl>' +
+      '<p class="fk-hc-note">이 브라우저에 남은 풀이 기록으로 만든 체크 결과예요.</p>' +
+      '<p class="fk-hc-act"><button type="button" class="fk-hc-pr" data-act="print">' + ICON.print + '결과 인쇄</button></p></div></section>';
+  }
+  function printCheck() {
+    var b = document.body;
+    function off() { b.classList.remove('fk-print-hc'); window.removeEventListener('afterprint', off); }
+    b.classList.add('fk-print-hc');
+    window.addEventListener('afterprint', off);
+    try { window.print(); } catch (e) { off(); }
   }
 
   /* ───────── 표지 ───────── */
@@ -224,22 +370,25 @@
   /* ───────── 진료실(목록) ───────── */
   function renderList() {
     document.title = '진료실 · ' + BRAND;
-    var on = levelsOn(), all = pool(''), sr = sumRec(IT), td = todayCount();
-    var cards = D.types.map(function (t, i) {
-      var list = pool(t.k), tot = IT.filter(function (x) { return x.t === t.k; }).length, r = sumRec(list);
+    var cur = curLv(), all = pool(''), shown = [], hid = [];
+    D.types.forEach(function (t) { (pool(t.k).length ? shown : hid).push(t); });   /* 고른 레벨 문장이 없는 유형은 숨김 */
+    var cards = shown.map(function (t, i) {
+      var list = pool(t.k), r = sumRec(list);
       var st = r.seen ? '<span class="ft-st"><b>' + pct(r.c, r.n) + '%</b> · ' + r.seen + ' / ' + list.length + '문장</span>' + accBar(pct(r.ok, list.length))
-        : '<span class="ft-st new">' + (list.length ? list.length + '문장 · 아직 풀지 않았어요' : '켠 레벨에는 문장이 없어요') + '</span>';
-      return '<li style="--i:' + i + '"><a class="ft-card' + (list.length ? '' : ' is-empty') + '" href="#/t/' + t.k + '">' +
-        '<span class="ft-card-h"><span class="ft-card-de" lang="de">' + esc(t.de) + '</span><span class="fk-n">' + tot + '</span></span>' +
+        : '<span class="ft-st new">아직 풀지 않았어요</span>';
+      return '<li style="--i:' + i + '"><a class="ft-card" href="#/t/' + t.k + '">' +
+        '<span class="ft-card-h"><span class="ft-card-de" lang="de">' + esc(t.de) + '</span><span class="fk-n">' + (cur ? cur + ' · ' : '') + list.length + '문장</span></span>' +
         '<b class="ft-card-t">' + esc(t.ko) + '</b><span class="ft-card-s">' + esc(t.sub) + '</span>' + st + '</a></li>';
     }).join('');
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + topBar() +
       '<div class="sec-h"><span class="kicker">FEHLERKLINIK</span><h1>오류 클리닉</h1>' +
       '<p>한국인 학습자가 자주 틀리는 문장을 고쳐요. 틀린 낱말을 눌러 찾고, 그 자리를 바르게 고쳐 쓰면 풀이가 나와요. 유형은 연구에서 한국인이 많이 틀린다고 본 순서로 놓았어요.</p></div>' +
-      (sr.n ? '<p class="ft-sum">오늘 <b>' + td + '</b>문장 · 지금까지 <b>' + num(sr.n) + '</b>문장 · 정답률 <b>' + pct(sr.c, sr.n) + '%</b></p>' : '') +
-      '<div class="ft-box"><h2 class="ft-box-h">레벨<small>켠 레벨 ' + on.length + '개 · ' + all.length + '문장</small></h2>' + lvToggles('') + '</div>' +
-      '<h2 class="ft-sub fk-h2">모든 유형 섞어서</h2>' + modesHTML('') +
-      '<section class="ft-grp" aria-labelledby="g-ty"><h2 class="ft-grp-h" id="g-ty">유형별로<small lang="de">Fehlertypen</small></h2><ul class="ft-grid">' + cards + '</ul></section>' +
+      checkHTML() +
+      '<div class="ft-box fk-lvbox"><h2 class="ft-box-h">레벨<small>' + (cur || '전체') + ' · ' + all.length + '문장</small></h2>' + lvToggles('') + lvNote(all.length) + '</div>' +
+      '<h2 class="ft-sub fk-h2">모든 유형 섞어서' + (cur ? '<small>' + cur + '</small>' : '') + '</h2>' + modesHTML('') +
+      '<section class="ft-grp" aria-labelledby="g-ty"><h2 class="ft-grp-h" id="g-ty">유형별로<small lang="de">Fehlertypen</small>' + (cur ? '<small>' + cur + ' 문장이 있는 유형 ' + shown.length + '개</small>' : '') + '</h2>' +
+      (hid.length ? '<p class="ft-note fk-hid">' + cur + ' 문장이 없어 숨긴 유형: ' + hid.map(function (t) { return esc(t.ko); }).join(' · ') + '</p>' : '') +
+      '<ul class="ft-grid">' + cards + '</ul></section>' +
       '<p class="fk-foot">문장을 처음 푼 결과와 틀리게 고친 말은 이름 없이 모아 「풀어 본 사람 · 틀린 사람」 수와 새 문장을 만드는 데 써요.</p></main>';
   }
 
@@ -249,9 +398,9 @@
     if (!t) { location.replace('#/liste'); return; }
     stopPlay();
     document.title = t.ko + ' · ' + BRAND;
-    var list = pool(k), tot = IT.filter(function (x) { return x.t === k; }), r = sumRec(list);
+    var cur = curLv(), list = pool(k), tot = IT.filter(function (x) { return x.t === k; }), r = sumRec(list);
     var ms = missed(list).sort(function (a, b) { var ra = rec(a.i), rb = rec(b.i); return (ra[2] - rb[2]) || ((ra[1] / ra[0]) - (rb[1] / rb[0])) || (rb[3] - ra[3]); }).slice(0, 6);
-    var recHTML = r.seen ? '<div class="ft-box"><h2 class="ft-box-h">내 기록</h2><p class="ft-rec"><span><b>' + pct(r.c, r.n) + '%</b> 정답률</span><span><b>' + r.seen + '</b> / ' + list.length + ' 문장</span>' +
+    var recHTML = r.seen ? '<div class="ft-box"><h2 class="ft-box-h">내 기록<small>' + (cur || '전체') + '</small></h2><p class="ft-rec"><span><b>' + pct(r.c, r.n) + '%</b> 정답률</span><span><b>' + r.seen + '</b> / ' + list.length + ' 문장</span>' +
       '<span><b>' + r.ok + '</b> 맞힌 문장</span></p>' +
       (ms.length ? '<h3 class="ft-sub">다시 볼 문장</h3><ul class="fk-ml">' + ms.map(function (x) {
         var rr = rec(x.i);
@@ -264,17 +413,14 @@
       '<h1 class="ft-head-t">' + esc(t.ko) + '</h1><p class="ft-head-s">' + esc(t.sub) + '</p></header>' +
       (t.res ? '<div class="fk-stat res fk-res">' + ICON.chart + '<p class="fk-stat-t">' + t.res + '</p></div>' : '') +
       modesHTML(k) +
-      '<div class="ft-box"><h2 class="ft-box-h">레벨<small>이 유형 ' + list.length + '문장</small></h2>' + lvToggles(k) + '</div>' + recHTML + '</main>';
+      '<div class="ft-box"><h2 class="ft-box-h">레벨<small>' + (cur || '전체') + ' · 이 유형 ' + list.length + '문장</small></h2>' + lvToggles(k) + lvNote(list.length) + '</div>' + recHTML + '</main>';
   }
-  function lvClick(t) {
+  function lvClick(t) {   /* 레벨 하나 고르기. 고른 레벨을 다시 누르면 전체 */
     var b = t.closest('[data-lv]');
     if (!b || b.disabled) return false;
-    var v = b.getAttribute('data-lv'), on = levelsOn().slice(), i = on.indexOf(v);
-    if (i >= 0) {
-      if (on.length === 1) { var n = document.getElementById('lv-note'); if (n) { n.classList.remove('warn'); void n.offsetWidth; n.classList.add('warn'); } return true; }
-      on.splice(i, 1);
-    } else on.push(v);
-    setLevels(LV.filter(function (x) { return on.indexOf(x) >= 0; }));
+    var v = b.getAttribute('data-lv') || '';
+    if (v && v === curLv()) v = '';
+    setLv(v);
     var y = window.scrollY;
     route(true);
     window.scrollTo(0, y);
@@ -283,12 +429,13 @@
   }
 
   /* ───────── 풀기 ───────── */
-  function startPlay(mode, ty) {
-    var list = pool(ty), items;
+  function allOf(ty) { return IT.filter(function (x) { return !ty || x.t === ty; }); }
+  function startPlay(mode, ty, any) {   /* any: 고른 레벨과 상관없이 모든 레벨 문장에서 */
+    var list = any ? allOf(ty) : pool(ty), items;
     if (mode === 'w') items = shuffle(missed(list)).slice(0, N_SESSION);
     else items = pickList(list, N_SESSION, !ty);
     if (!items.length) return;
-    P = { mode: mode, ty: ty || '', items: items, k: -1, it: null, n: 0, s: 0, found: 0, wrong: [], t0: Date.now(), done: false };
+    P = { mode: mode, ty: ty || '', any: !!any, back: hash(), items: items, k: -1, it: null, n: 0, s: 0, found: 0, wrong: [], t0: Date.now(), done: false };
     document.title = (ty ? TY[ty].ko : '모든 유형') + ' · 진료 · ' + BRAND;
     app.innerHTML = '<main id="main" class="page view ft-play fk-play" tabindex="-1">' +
       '<div class="ft-bar"><button type="button" class="pill" data-act="quit">' + ICON.no + '그만하기</button>' +
@@ -456,6 +603,7 @@
   }
   function renderResult() {
     var t = P.ty ? TY[P.ty] : null, label = (t ? t.ko : '모든 유형') + ' · ' + (P.mode === 'w' ? '틀린 문장 다시' : '진료');
+    var back = /^(liste|t\/[a-z]{2})$/.test(P.back) && (P.back === 'liste' || TY[P.back.slice(2)]) ? P.back : (P.ty ? 't/' + P.ty : 'liste');   /* 시작한 화면으로 */
     var wrong = P.wrong.map(function (x) {
       var it = x.it;
       return '<li><p class="fk-ml-s" lang="de">' + wrongHTML(it) + '</p><p class="ft-full" lang="de">' + fixedHTML(it, it.f[0]) + '</p>' +
@@ -463,10 +611,10 @@
         '<details><summary>풀이</summary><p class="fk-name"><span class="fk-lab">실수</span>' + it.h + '</p><ul class="ft-why"><li>' + it.w + '</li>' +
         (it.r ? '<li class="fk-kr"><span class="fk-lab">왜 헷갈릴까</span>' + it.r + '</li>' : '') + '</ul></details></li>';
     }).join('');
-    var ms = missed(pool(P.ty));
+    var ms = missed(P.any ? allOf(P.ty) : pool(P.ty));
     document.title = '결과 · ' + label + ' · ' + BRAND;
     app.innerHTML = '<main id="main" class="page view ft-res" tabindex="-1">' + topBar() +
-      '<a class="pill" href="' + (P.ty ? '#/t/' + P.ty : '#/liste') + '">' + ICON.left + (t ? esc(t.ko) : '진료실') + '</a>' +
+      '<a class="pill" href="#/' + back + '">' + ICON.left + (back === 'liste' ? '진료실' : esc(TY[back.slice(2)].ko)) + '</a>' +
       '<div class="score ft-score-box"><div><span class="ft-res-k">' + esc(label) + '</span><p class="ft-res-big"><b>' + P.s + '</b> / ' + P.n + '</p></div>' +
       '<span>정답률 ' + pct(P.s, P.n) + '% · 틀린 곳 찾기 ' + P.found + ' / ' + P.n + '</span></div>' +
       (wrong ? '<h2 class="ft-sub">다시 볼 문장 ' + P.wrong.length + '개</h2><ul class="ft-wl">' + wrong + '</ul>' : (P.n ? '<p class="ft-allok">모두 맞았어요.</p>' : '')) +
@@ -482,6 +630,7 @@
   function route(keepPlay) {
     var h = hash();
     if (!keepPlay) { if (P && !P.done) stopPlay(); P = null; }
+    document.body.classList.remove('fk-print-hc');
     var m = /^t\/([a-z]{2})$/.exec(h);
     if (m) renderType(m[1]);
     else if (h === 'liste') renderList();
@@ -498,13 +647,16 @@
       if (w && !w.disabled) { tap(+w.getAttribute('data-k')); return; }
       if (t.closest('[data-act="next"]')) { if (P.stage === 'done') nextItem(true); return; }
       if (t.closest('[data-act="quit"]')) {
-        if (P.n) finish(); else { var ty0 = P.ty; P = null; if (ty0) renderType(ty0); else renderList(); window.scrollTo(0, 0); }
+        if (P.n) finish(); else { P = null; route(true); window.scrollTo(0, 0); }   /* 하나도 안 풀었으면 지금 주소의 화면으로 */
         return;
       }
       return;
     }
     var ag = t.closest('[data-again]');
-    if (ag && P) { var ty = P.ty; P = null; startPlay(ag.getAttribute('data-again'), ty); return; }
+    if (ag && P) { var ty = P.ty, any = P.any; P = null; startPlay(ag.getAttribute('data-again'), ty, any); return; }
+    var go = t.closest('[data-go]');   /* 건강 체크의 추천 연습: 그 유형 20문장(고른 레벨에 문장이 없으면 모든 레벨) · 틀린 문장 다시(모든 레벨) */
+    if (go) { var v = go.getAttribute('data-go'); if (v === 'w') startPlay('w', '', true); else if (TY[v]) startPlay('p', v, !pool(v).length); return; }
+    if (t.closest('[data-act="print"]')) { printCheck(); return; }
     var mo = t.closest('[data-mode]');
     if (mo && !mo.disabled) { var m = /^t\/([a-z]{2})$/.exec(hash()); startPlay(mo.getAttribute('data-mode'), m ? m[1] : ''); return; }
     if (lvClick(t)) return;
@@ -512,6 +664,9 @@
       var mm = /^t\/([a-z]{2})$/.exec(hash());
       if (mm && window.confirm(TY[mm[1]].ko + ' 유형의 기록(정답률 · 다시 볼 문장)을 모두 지울까요?')) { clearType(mm[1]); renderType(mm[1]); }
     }
+  });
+  app.addEventListener('input', function (e) {   /* 건강 체크에 적을 이름 */
+    if (e.target && e.target.id === 'hc-nm') { var s = settings(); s.nm = String(e.target.value || '').slice(0, 20); write(SKEY, s); }
   });
   document.addEventListener('keydown', function (e) {
     if (!P || P.done || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -524,6 +679,8 @@
   window.SODA_SYNC_RELOAD = function () {
     memRec = null; memSet = null;
     if (P) return true;
+    var ae = document.activeElement;
+    if (ae && ae.id === 'hc-nm') return true;   /* 이름을 쓰는 중이면 다시 그리지 않음 */
     var y = window.scrollY;
     route(true);
     window.scrollTo(0, y);

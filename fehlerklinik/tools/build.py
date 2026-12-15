@@ -94,7 +94,7 @@ def parse(fn, src, errs, warns):
         if not line.strip() or line.lstrip().startswith('#'):
             continue
         where = '%s:%d' % (fn, no)
-        f = [x.strip() for x in line.split(' | ')]
+        f = [x.strip() for x in line.split('|')]   # 칸은 |로 나눔(빈 칸 끝의 빈칸이 없어도 됨)
         if len(f) not in (7, 8):
             errs.append('%s 칸 수 %d (7 또는 8이어야 함)' % (where, len(f)))
             continue
