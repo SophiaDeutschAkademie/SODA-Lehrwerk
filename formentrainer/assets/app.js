@@ -1,12 +1,14 @@
 /* SODA FORMENTRAINER · Sophia Deutsch Akademie
-   관사 · 형용사 어미 · 동사 변화를 문장 속에서 빠르게 익히는 연습. 문항은 assets/engine.js가 그때그때 만듭니다(낱말 · 변화형은 assets/data.js).
-   화면: 표지(#/) → 연습 목록(#/liste) → 연습 하나(#/d/<연습 id>): 고르기 → 풀기 → 결과
+   관사 · 형용사 어미 · 동사 변화부터 분사 · 접속법 I · 명사체까지 문장 속에서 빠르게 익히는 연습.
+   문항은 assets/engine.js가 고릅니다: A1–B1은 그때그때 만들고, B2 · C1은 tools/b2c1.py가 미리 만든 문항에서(낱말 · 변화형 · 문항은 assets/data.js).
+   화면: 표지(#/) → 연습 목록(#/liste, 레벨 거르기) → 연습 하나(#/d/<연습 id>): 고르기 → 풀기 → 결과
 
    저장: localStorage 'soda-formen:v1' 한 칸
      { v: 1, d: { <연습 id>: { n 푼 수, c 맞힌 수, best 60초 최고 기록, cells: { <칸>: [푼 수, 맞힌 수, 최근 틀림 0–3] } } },
        log: [{ t 끝낸 시각, d 연습 id, m 'p' 20문항 · 't' 60초 · 'w' 약한 칸, n 푼 수, s 맞힌 수, sec 걸린 초 }] (최근 300개) }
      칸(cell)은 engine.js가 정한 이름(예: 'w|D|m' 약변화 · 3격 · 남성)이라 올린 뒤에는 바꾸지 않습니다.
-   설정: localStorage 'soda-formen:set' { hint: 격 · 성 힌트 보기, o: { <연습 id>: { cases · vcls · pcls · tcls · ptense: [켠 것] } } }
+   설정: localStorage 'soda-formen:set' { o: { <연습 id>: { cases · vcls · pcls · tcls · ptense · pxt: [켠 범위] } } }
+   목록의 레벨 거르기는 sessionStorage 'soda-formen:lv'(이 탭에서만).
    학습 포탈에 로그인한 브라우저에서는 /SODA-LERNPORTAL/sync.js가 두 값을 서버와 주고받습니다. 이 앱은 기록을 쓸 때마다 바로 앞에서 다시 읽어
    그 연습 · 그 칸만 고치므로 다른 기기에서 받은 기록을 지우지 않습니다. 그래서 SODA_SYNC_BUSY는 쓰는 그 순간에만 참입니다. */
 (function () {
@@ -22,11 +24,17 @@
   var LESSON = {
     '03': '격과 관사 변화', '04': '인칭대명사', '05': '현재형 동사변화와 명령형', '08': '소유관사', '09': '부정 — kein과 nicht',
     '10': '화법조동사', '12': '현재완료', '13': '과거형', '17': '재귀동사', '23': '형용사 어미 1 — 약변화',
-    '24': '형용사 어미 2 — 혼합변화 · 강변화', '29': '관계문', '30': '접속법 II', '31': '수동태'
+    '24': '형용사 어미 2 — 혼합변화 · 강변화', '29': '관계문', '30': '접속법 II', '31': '수동태',
+    '16': '2격과 n-변화 명사', '32': '분사', '33': '접속법 I과 간접화법', '36': '화법조동사의 추측 용법', '37': '고급 연결어와 2격 전치사',
+    '38': '명사체 1 — 부사절을 전치사구로', '39': '명사체 2 — dass 문장을 명사구로', '41': '분사 구문 심화', '42': '수동의 확장과 대체 표현',
+    '46': '2격의 격식 표현과 동격'
   };
   var MODE = { p: '20문항', t: '60초 도전', w: '약한 칸' };
-  var OPT_KEY = { case: 'cases', vcls: 'vcls', pcls: 'pcls', tcls: 'tcls', ptense: 'ptense' };
-  var OPT_H = { case: '격', vcls: '동사 종류', pcls: '보조 동사 · 동사 종류', tcls: '동사 종류', ptense: '시제' };
+  var OPT_KEY = { case: 'cases', vcls: 'vcls', pcls: 'pcls', tcls: 'tcls', ptense: 'ptense', pxt: 'pxt' };
+  var OPT_H = { case: '격', vcls: '동사 종류', pcls: '보조 동사 · 동사 종류', tcls: '동사 종류', ptense: '시제', pxt: '바꿔 쓰는 방법' };
+  var LVKEY = 'soda-formen:lv';
+  function getLv() { try { var v = sessionStorage.getItem(LVKEY); return E.LEVELS.indexOf(v) >= 0 ? v : ''; } catch (e) { return ''; } }
+  function setLv(v) { try { if (v) sessionStorage.setItem(LVKEY, v); else sessionStorage.removeItem(LVKEY); } catch (e) {} }
 
   var S20 = 'viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var ICON = {
@@ -101,9 +109,9 @@
   function settings() { var s = memSet || read(SKEY) || {}; if (!s.o || typeof s.o !== 'object') s.o = {}; return s; }
   function saveSettings(fn) { var s = settings(); fn(s); write(SKEY, s); }
 
-  /* 연습의 범위 · 힌트 */
+  /* 연습의 범위 */
   function drillOpts(id) {
-    var d = E.BY[id], s = settings(), r = { hint: !!s.hint };
+    var d = E.BY[id], s = settings(), r = {};
     if (d.opt) {
       var k = OPT_KEY[d.opt], v = s.o[id] && s.o[id][k];
       var all = E.OPTS[d.opt].map(function (x) { return x.k; });
@@ -165,17 +173,19 @@
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
       '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">FORMENTRAINER</span></h1>' +
       '<a class="cta" href="#/liste">연습 고르기' + ICON.right + '</a></div>' +
-      '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span><span>A1 – B1 · Formen</span></footer></main>';
+      '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span><span>A1 – C1 · Formen</span></footer></main>';
   }
 
   /* ───────── 연습 목록 ───────── */
   function renderList() {
     document.title = '연습 목록 · SODA FORMENTRAINER';
-    var all = store(), tn = 0, tc = 0;
+    var all = store(), tn = 0, tc = 0, lv = getLv();
     Object.keys(all.d).forEach(function (k) { var r = all.d[k]; if (r && E.BY[k]) { tn += +r.n || 0; tc += +r.c || 0; } });
     var td = todayCount();
     var groups = E.GROUPS.map(function (g) {
-      var items = E.DRILLS.filter(function (d) { return d.grp === g.id; }).map(function (d, i) {
+      var ds = E.DRILLS.filter(function (d) { return d.grp === g.id && (!lv || d.lv === lv); });
+      if (!ds.length) return '';
+      var items = ds.map(function (d, i) {
         var r = rec(d.id), p = pct(r.c, r.n);
         var st = r.n ? '<span class="ft-st"><b>' + p + '%</b> · ' + r.n.toLocaleString('ko-KR') + '문항' + (r.best ? ' · 60초 ' + r.best + '개' : '') + '</span>' + accBar(p)
           : '<span class="ft-st new">아직 풀지 않았어요</span>';
@@ -186,11 +196,27 @@
       return '<section class="ft-grp" aria-labelledby="g-' + g.id + '"><h2 class="ft-grp-h" id="g-' + g.id + '">' + esc(g.ko) +
         '<small lang="de">' + esc(g.de) + '</small></h2><ul class="ft-grid">' + items + '</ul></section>';
     }).join('');
+    var lvBtn = function (v, label) {
+      var n = E.DRILLS.filter(function (d) { return !v || d.lv === v; }).length;
+      return '<button type="button" class="ft-t" data-lv="' + v + '" aria-pressed="' + (lv === v) + '">' + label + '<small>' + n + '</small></button>';
+    };
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + topBar() +
       '<div class="sec-h"><span class="kicker">FORMENTRAINER</span><h1>변화 훈련</h1>' +
-      '<p>관사 · 대명사 · 형용사 어미 · 동사 변화를 문장 속에서 빠르게 익혀요. 문항은 풀 때마다 새로 만들어지고, 틀린 칸은 기록해 두었다가 「약한 칸」 연습에서 다시 나와요.</p></div>' +
+      '<p>관사 · 대명사 · 형용사 어미 · 동사 변화부터 분사 · 접속법 I · 명사체까지 문장 속에서 빠르게 익혀요. 틀린 칸은 기록해 두었다가 「약한 칸」 연습에서 다시 나와요.</p></div>' +
       (tn ? '<p class="ft-sum">오늘 <b>' + td + '</b>문항 · 지금까지 <b>' + tn.toLocaleString('ko-KR') + '</b>문항 · 정답률 <b>' + pct(tc, tn) + '%</b></p>' : '') +
+      '<div class="ft-tg ft-lv" role="group" aria-label="레벨 거르기">' + lvBtn('', '전체') + E.LEVELS.map(function (v) { return lvBtn(v, v); }).join('') + '</div>' +
       groups + '</main>';
+  }
+  function listClick(t) {
+    var b = t.closest('[data-lv]');
+    if (!b) return false;
+    var v = b.getAttribute('data-lv');
+    setLv(getLv() === v ? '' : v);
+    var y = window.scrollY;
+    renderList();
+    window.scrollTo(0, y);
+    var nb = app.querySelector('[data-lv="' + (getLv() === v ? v : '') + '"]'); if (nb) nb.focus();
+    return true;
   }
 
   /* ───────── 연습 하나: 고르기 화면 ───────── */
@@ -208,8 +234,6 @@
           return '<button type="button" class="ft-t" data-opt="' + x.k + '" aria-pressed="' + (on.indexOf(x.k) >= 0) + '">' + esc(x.ko) + '</button>';
         }).join('') + '</div><p class="ft-note" id="opt-note">하나 이상 켜 두세요. 켠 범위에서만 문항이 나와요.</p></div>';
     }
-    var hintHTML = d.input ? '' : '<label class="ft-sw"><input type="checkbox" id="hint"' + (o.hint ? ' checked' : '') + '><span class="ft-sw-k" aria-hidden="true"></span>' +
-      '<span><b>힌트</b> 문장 아래에 격 · 성을 보여 줘요</span></label>';
     var wl = weakList(id).filter(function (x) { return x.r > 0 || x.p < 0.8; }).slice(0, 6);
     var stats = r.n
       ? '<div class="ft-box"><h2 class="ft-box-h">내 기록</h2><p class="ft-rec"><span><b>' + pct(r.c, r.n) + '%</b> 정답률</span><span><b>' + r.n.toLocaleString('ko-KR') + '</b> 문항</span>' +
@@ -227,7 +251,7 @@
       '<button type="button" class="ft-mode pri" data-mode="p"><span class="ic">' + ICON.list + '</span><b>20문항 연습</b><span>문항마다 풀이를 보며 차근차근</span></button>' +
       '<button type="button" class="ft-mode" data-mode="t"><span class="ic">' + ICON.clock + '</span><b>60초 도전</b><span>' + (r.best ? '최고 기록 ' + r.best + '개' : '60초 동안 몇 개 맞힐까요?') + '</span></button>' +
       '<button type="button" class="ft-mode" data-mode="w"' + (wk ? '' : ' disabled') + '><span class="ic">' + ICON.target + '</span><b>약한 칸 연습</b><span>' + (wk ? '틀린 칸 ' + wk.n + '곳을 더 자주 · 20문항' : '틀린 칸이 생기면 열려요') + '</span></button>' +
-      '</div>' + optHTML + hintHTML + stats + '</main>';
+      '</div>' + optHTML + stats + '</main>';
   }
   function lobbyClick(id, t) {
     var b = t.closest('[data-mode]');
@@ -266,7 +290,8 @@
       '<span class="ft-score" id="score" aria-label="맞힌 수">' + ICON.ok + '<b>0</b></span></div>' +
       '<section class="q ft-q" aria-live="polite" aria-atomic="false">' +
       '<p class="ft-ask" id="ask">' + esc(d.ask) + '</p><div class="ft-cue" id="cue"></div>' +
-      '<p class="ft-sent" id="sent" lang="de"></p><div class="ft-tags" id="tags"></div>' +
+      '<p class="ft-src" id="src" hidden></p>' +
+      '<p class="ft-sent" id="sent" lang="de"></p>' +
       '<div class="ft-ans" id="ans"></div><div class="ft-fb" id="fb" role="status"></div></section>' +
       '<div class="ft-foot" id="foot" hidden><div class="ft-foot-in"><button type="button" class="btn pri" data-act="next" id="next">다음' + ICON.right + '</button></div></div>' +
       '</main>';
@@ -307,6 +332,13 @@
   }
   function cueHTML(it) {
     var a = [], d = P.d;
+    if (it.chips) {   /* B2 · C1: [독일어, 한국어] — 독일어가 없으면 한국어만 */
+      it.chips.forEach(function (c) {
+        if (c[0]) a.push('<span class="ft-c v"><b lang="de">' + esc(c[0]) + '</b>' + (c[1] ? '<span>' + esc(c[1]) + '</span>' : '') + '</span>');
+        else a.push('<span class="ft-c">' + esc(c[1]) + '</span>');
+      });
+      return a.join('');
+    }
     if (d.grp === 'verb') {
       a.push('<span class="ft-c v"><b lang="de">' + esc(it.cue) + '</b><span>' + esc(it.cueKo) + '</span></span>');
       if (it.who) a.push('<span class="ft-c">' + esc(it.who) + '에게</span>');
@@ -348,8 +380,10 @@
     P.it = it; it.done = false; P.busy = false; P.given = '';
     P.recent.push(it.sig); if (P.recent.length > 15) P.recent.shift();
     document.getElementById('cue').innerHTML = cueHTML(it);
+    var src = document.getElementById('src');
+    src.hidden = !it.src;
+    src.innerHTML = it.src ? (P.d.srcL ? '<span class="ft-src-l">' + esc(P.d.srcL) + '</span>' : '') + '<span class="ft-src-t" lang="de">' + esc(it.src) + '</span>' : '';
     document.getElementById('sent').innerHTML = sentHTML(it, null);
-    document.getElementById('tags').innerHTML = (it.tags || []).map(function (t) { return '<span class="ft-tag ' + t.k + '">' + esc(t.t) + '</span>'; }).join('');
     document.getElementById('fb').innerHTML = '';
     document.getElementById('foot').hidden = true;
     app.querySelector('.ft-q').classList.remove('ok', 'no');
@@ -363,7 +397,7 @@
       var inp = document.getElementById('inp');
       inp.value = ''; inp.className = 'ft-inp'; inp.removeAttribute('aria-invalid');
       inp.placeholder = it.two ? '낱말 ' + (it.two + 1) + '개를 차례로' : '답을 쓰세요';
-      document.getElementById('in-h').textContent = it.two ? (P.d.id === 'perf' ? '예: hat gemacht · ist gefahren' : P.d.id === 'pass' ? '빈칸에 들어갈 말을 모두 쓰세요.' : it.form === 'würde + 원형' ? '예: würde fahren' : P.d.id === 'imp' ? '예: mach auf' : '') : '';
+      document.getElementById('in-h').textContent = it.two ? (P.d.eg ? P.d.eg : P.d.id === 'perf' ? '예: hat gemacht · ist gefahren' : P.d.id === 'pass' ? '빈칸에 들어갈 말을 모두 쓰세요.' : it.form === 'würde + 원형' ? '예: würde fahren' : P.d.id === 'imp' ? '예: mach auf' : '') : '';
       document.getElementById('go').textContent = '확인';
       if (focusIt !== false) inp.focus({ preventScroll: true });
     }
@@ -410,6 +444,14 @@
       return '<tr' + (r[2] ? ' class="hit"' : '') + (r[3] ? ' class="dim"' : '') + '><th scope="row">' + esc(r[0]) + '</th><td lang="de">' + esc(r[1]) + '</td></tr>';
     }).join('') + '</tbody></table></div>';
   }
+  /* 맞은 답이지만 대소문자나 ä · ö · ü · ß를 정답과 다르게 썼을 때: 정확한 꼴을 보여 줌(첫 글자의 대소문자는 따지지 않음) */
+  function tipHTML(it, given) {
+    var g = String(given).replace(/[!.?。]+\s*$/, '').replace(/\s+/g, ' ').trim(), n = E.norm(g), a = null;
+    it.alts.forEach(function (x) { if (!a && E.norm(x) === n) a = x; });
+    if (!a || g === a || E.cap(g) === E.cap(a)) return '';
+    var why = g.toLowerCase() !== a.toLowerCase() ? 'ä · ö · ü · ß를 그대로 써요' : '대문자 · 소문자를 구별해요(명사는 대문자로)';
+    return '<p class="ft-alt ft-tip">정확한 표기 <span lang="de">' + esc(a) + '</span><small>' + why + '</small></p>';
+  }
   function showFeedback(it, res, given) {
     var fb = document.getElementById('fb');
     var head = res.ok ? '<p class="fb-res ok">' + ICON.ok + '맞았어요</p>'
@@ -419,6 +461,7 @@
     if (it.input === 'text') {
       var others = it.alts.filter(function (a) { return E.norm(a) !== E.norm(res.ok ? given : it.ans); });
       if (others.length) alts = '<p class="ft-alt">이것도 맞아요: ' + others.map(function (a) { return '<span lang="de">' + esc(a) + '</span>'; }).join(' · ') + '</p>';
+      if (res.ok) alts = tipHTML(it, given) + alts;
     }
     fb.innerHTML = head + mine + '<p class="ft-full" lang="de">' + esc(res.full) + '</p>' + alts +
       '<ul class="ft-why">' + it.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>' +
@@ -501,9 +544,7 @@
     }
     var h = location.hash.replace(/^#\/?/, ''), m = /^d\/([a-z0-9]+)$/.exec(h);
     if (m && !P) lobbyClick(m[1], t);
-  });
-  app.addEventListener('change', function (e) {
-    if (e.target.id === 'hint') { var v = e.target.checked; saveSettings(function (s) { s.hint = v; }); }
+    else if (h === 'liste') listClick(t);
   });
   document.addEventListener('keydown', function (e) {
     if (!P || P.done || e.altKey || e.ctrlKey || e.metaKey) return;

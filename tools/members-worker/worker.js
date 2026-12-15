@@ -949,7 +949,9 @@ function recLib() {
   /* Formentrainer 연습 이름(formentrainer/assets/engine.js의 DRILLS)과 푸는 방식 */
   var FM = { art: '정관사', ein: '부정관사와 kein', poss: '소유관사', pron: '인칭대명사', refl: '재귀대명사', rel: '관계대명사',
     adjw: '형용사 어미(정관사 뒤)', adjm: '형용사 어미(ein·kein·mein 뒤)', adjs: '형용사 어미(관사 없이)', adjx: '형용사 어미(섞어서)',
-    praes: '현재형', modal: '화법조동사', imp: '명령형', perf: '현재완료', praet: '과거형', k2: '접속법 II', pass: '수동태' };
+    praes: '현재형', modal: '화법조동사', imp: '명령형', perf: '현재완료', praet: '과거형', k2: '접속법 II', pass: '수동태',
+    part: '분사를 형용사로', pattr: '확장된 분사 수식어', k1: '접속법 I', vermut: '추측의 화법조동사', passx: '수동의 확장과 대체',
+    gpr: '2격 전치사', appos: '동격', nom: '명사체' };
   var FMM = { p: '20문항', t: '60초 도전', w: '약한 칸' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 

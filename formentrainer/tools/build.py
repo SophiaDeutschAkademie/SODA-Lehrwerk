@@ -5,6 +5,8 @@
   - 동사 변화형(현재·과거·명령형·접속법 II·현재완료·수동)은 규칙과 예외로 만들어 data.js 에 모두 풀어 적습니다.
     화면은 규칙을 다시 계산하지 않고 이 표만 씁니다.
   - 관사·형용사 어미는 표(약변화·혼합변화·강변화)가 정하므로 engine.js 가 문장을 만들 때 고릅니다.
+  - B2 · C1 연습(2격 전치사 · 분사 · 접속법 I · 추측 · 동격 · 명사체 · 분사 수식어 · 수동 대체)의 문항은
+    tools/b2c1.py 가 모두 만들어 data.js 의 cur 에 넣습니다. 이 연습들의 문장을 고치려면 b2c1.py 를 고치세요.
 
 실행: python3 formentrainer/tools/build.py   (끝에 tools/stamp.py 로 index.html 의 ?v= 값도 바꿉니다)
 확인: python3 formentrainer/tools/verify_lex.py   동사·명사 형태를 UniMorph 사전과 대조
@@ -187,7 +189,7 @@ T = [
     dict(id='d-nach', c='D', sg='Wir treffen uns nach {NP}.', pl='', cats='event', arts='def', why='nach 뒤에는 3격이 와요.', only='Unterricht Film Spiel Konzert Pause Prüfung'),
     dict(id='d-tag', c='D', sg='Ich fange den Tag mit {NP} an.', pl='', cats='drink', arts='none', why='mit 뒤에는 3격이 와요.', only='Kaffee Tee', adj='heiß stark schwarz grün'),
     dict(id='d-kaese', c='D', sg='Ich esse gern Brot mit {NP}.', pl='', cats='food', arts='none', why='mit 뒤에는 3격이 와요.', only='Käse', adj='französisch frisch'),
-    dict(id='d-koche', c='D', sg='Ich koche Tee mit {NP}.', pl='', cats='drink', arts='none', why='mit 뒤에는 3격이 와요.', only='Wasser Milch'),
+    dict(id='d-koche', c='D', sg='Ich koche Tee mit {NP}.', pl='', cats='drink', arts='none', why='mit 뒤에는 3격이 와요.', only='Wasser Milch', adj='heiß frisch warm'),
     dict(id='g-zimmer', c='G', sg='Das ist das Zimmer {NP}.', pl='Das ist das Zimmer {NP}.', cats='person', arts='def ein poss', why='명사 뒤에서 「~의」를 말할 때는 2격이에요.'),
     dict(id='g-farbe', c='G', sg='Die Farbe {NP} gefällt mir.', pl='Die Farbe {NP} gefällt mir.', cats='thing vehicle', arts='def dies poss', why='명사 뒤에서 「~의」를 말할 때는 2격이에요.', also='Haus', adjno='voll leer schwer offen pünktlich ruhig rot blau schwarz weiß gelb grün bunt braun'),
     dict(id='g-name', c='G', sg='Wie ist der Name {NP}?', pl='', cats='animal', arts='def poss', why='명사 뒤에서 「~의」를 말할 때는 2격이에요.', also='Hotel Restaurant Café Kino Schule Bibliothek'),
@@ -216,7 +218,7 @@ PRON = {
 }
 # (격, 문장, 넣지 않는 대상, 까닭) — {P} 자리에 대명사. es는 사람(das Kind)을 가리킬 때만, 전치사 뒤에는 넣지 않습니다.
 PRON_T = [
-    ('A', 'Ich besuche {P} morgen.', 'ich wir', 'besuchen은 4격 목적어를 받아요.'),
+    ('A', 'Ich besuche {P} morgen.', 'ich wir es', 'besuchen은 4격 목적어를 받아요.'),
     ('A', 'Kennst du {P}?', 'du ihr Sie', 'kennen은 4격 목적어를 받아요.'),
     ('A', 'Der Lehrer fragt {P}.', '', 'fragen은 4격 목적어를 받아요.'),
     ('A', 'Ich vermisse {P}.', 'ich wir', 'vermissen은 4격 목적어를 받아요.'),
@@ -665,6 +667,10 @@ def build_templates():
 
 
 def main():
+    sys.dont_write_bytecode = True   # tools/__pycache__ 를 만들지 않음
+    sys.path.insert(0, HERE)
+    import b2c1   # B2 · C1 연습 문항(미리 만들어 둠)
+    cur = b2c1.for_data(b2c1.build_all())
     data = {
         'v': 1,
         'nouns': build_nouns(),
@@ -677,13 +683,13 @@ def main():
         'pronT': [{'c': c, 't': t, 'ex': ex.split(), 'why': w} for c, t, ex, w in PRON_T],
         'reflT': [{'v': v, 'c': c, 't': t, 'why': REFL_WHY.get(v, '')} for v, c, t in REFL_T],
         'relT': [{'c': c, 'cats': cats.split(), 'sg': sg, 'pl': pl, 'only': only.split()} for c, cats, sg, pl, only in REL_T],
+        'cur': cur,
     }
     js = ('/* SODA Formentrainer 데이터 — tools/build.py 가 만듭니다. 직접 고치지 말고 build.py 를 고친 뒤 다시 실행하세요. */\n'
           'window.FTD = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(os.path.join(APP, 'assets', 'data.js'), 'w', encoding='utf-8').write(js)
-    print('data.js: 명사 %d · 문장 틀 %d · 동사 %d · %d바이트' % (len(data['nouns']), len(data['tpl']), len(data['verbs']), len(js.encode('utf-8'))))
-    sys.dont_write_bytecode = True   # tools/__pycache__ 를 만들지 않음
-    sys.path.insert(0, HERE)
+    print('data.js: 명사 %d · 문장 틀 %d · 동사 %d · B2–C1 문항 %d · %d바이트' % (len(data['nouns']), len(data['tpl']), len(data['verbs']),
+                                                               sum(len(v) for v in cur.values()), len(js.encode('utf-8'))))
     import stamp   # index.html 의 ?v= 값 고치기
     stamp.main()
 

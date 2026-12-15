@@ -1,6 +1,7 @@
 /* SODA Formentrainer · 문항 만들기
    data.js(window.FTD)의 낱말과 변화형으로 연습 문항을 만들고 답을 확인합니다. 화면과 따로 돌아가므로 Node에서도 씁니다
    (tools/dump.js가 문항을 모두 꺼내고 tools/verify.py가 따로 만든 표로 다시 채점합니다).
+   A1–B1 연습은 문장 틀에 낱말을 넣어 그때그때 만들고, B2 · C1 연습(cur: 1)은 tools/b2c1.py가 미리 만든 문항(D.cur)에서 고릅니다.
 
    문항의 「칸」(cell): 한 연습 안에서 같은 규칙을 묻는 문항 묶음. 예) 형용사 어미 'w|D|m' = 약변화 · 3격 · 남성,
    현재형 'vc|1' = 모음이 바뀌는 동사 · du. 칸마다 푼 수와 맞힌 수를 기록하고, 문항은 칸을 고르게 돌아가며 냅니다(약한 칸 연습은 틀린 칸을 더 자주). */
@@ -64,22 +65,34 @@
     { id: 'perf', grp: 'verb', lv: 'A2', ko: '현재완료', de: 'Perfekt', link: ['12'], sub: 'haben · sein과 과거분사', ask: '보조 동사와 과거분사를 쓰세요.', opt: 'pcls', input: 1 },
     { id: 'praet', grp: 'verb', lv: 'A2', ko: '과거형', de: 'Präteritum', link: ['13'], sub: '규칙 · 불규칙 · 혼합 동사의 과거형', ask: '동사를 과거형으로 쓰세요.', opt: 'tcls', input: 1 },
     { id: 'k2', grp: 'verb', lv: 'B1', ko: '접속법 II', de: 'Konjunktiv II', link: ['30'], sub: 'wäre · hätte · könnte와 würde + 원형', ask: '접속법 II로 쓰세요.', input: 1 },
-    { id: 'pass', grp: 'verb', lv: 'B1', ko: '수동태', de: 'Passiv', link: ['31'], sub: 'wird · wurde · ist … worden', ask: '수동태로 쓰세요.', opt: 'ptense', input: 1 }
+    { id: 'pass', grp: 'verb', lv: 'B1', ko: '수동태', de: 'Passiv', link: ['31'], sub: 'wird · wurde · ist … worden', ask: '수동태로 쓰세요.', opt: 'ptense', input: 1 },
+    /* B2 · C1: 미리 만든 문항(D.cur). srcL: 바꾸기 전 문장의 이름, eg: 낱말이 여럿인 답의 보기 */
+    { id: 'part', grp: 'adj', lv: 'B2', ko: '분사를 형용사로', de: 'der bellende Hund', link: ['32'], sub: '관계문을 현재분사 · 과거분사로 바꾸고 어미까지', ask: '관계문을 분사로 바꿔 빈칸에 쓰세요.', input: 1, cur: 1, srcL: '관계문' },
+    { id: 'pattr', grp: 'adj', lv: 'C1', ko: '확장된 분사 수식어', de: 'zu lösende Probleme', link: ['41'], sub: '긴 관계문을 분사 수식어로 · zu + 현재분사', ask: '관계문을 분사 수식어로 바꿔 빈칸에 쓰세요.', input: 1, cur: 1, srcL: '관계문' },
+    { id: 'k1', grp: 'verb', lv: 'B2', ko: '접속법 I', de: 'Konjunktiv I', link: ['33'], sub: '간접 화법: er sei · sie hätten · würden + 원형', ask: '간접 화법(접속법 I)으로 바꿔 쓰세요.', input: 1, cur: 1, srcL: '직접 화법', eg: '예: hätten · würden arbeiten' },
+    { id: 'vermut', grp: 'verb', lv: 'B2', ko: '추측의 화법조동사', de: 'muss vergessen haben', link: ['36'], sub: 'muss · dürfte · könnte · kann nicht · wird로 짐작하기', ask: '상황을 보고 주어진 화법조동사로 짐작하는 말을 쓰세요.', input: 1, cur: 1, srcL: '상황', eg: '예: muss vergessen haben' },
+    { id: 'passx', grp: 'verb', lv: 'C1', ko: '수동의 확장과 대체', de: 'lässt sich lösen', link: ['42'], sub: 'sich lassen · sein + zu · -bar · 접속법 II 수동 · bekommen', ask: '같은 뜻이 되게 빈칸을 채우세요.', opt: 'pxt', input: 1, cur: 1, srcL: '바꾸기 전', eg: '빈칸에 들어갈 말을 모두 쓰세요.' },
+    { id: 'gpr', grp: 'np', lv: 'B2', ko: '2격 전치사', de: 'trotz des Regens', link: ['37', '16'], sub: 'aufgrund · innerhalb · statt · während … 뒤의 2격', ask: '전치사 뒤의 명사를 2격으로 쓰세요.', input: 1, cur: 1, eg: '예: des Streiks' },
+    { id: 'appos', grp: 'np', lv: 'C1', ko: '동격', de: 'dem neuen Chef', link: ['46'], sub: '동격 명사구를 앞 명사와 같은 격으로', ask: '앞 명사와 같은 격으로 관사와 형용사를 쓰세요.', input: 1, cur: 1, eg: '예: dem neuen' },
+    { id: 'nom', grp: 'np', lv: 'C1', ko: '명사체', de: 'nach seiner Ankunft', link: ['38', '39'], sub: '부사절 · dass 문장을 전치사 + 명사구로', ask: '위 명사를 알맞은 꼴로 바꿔 빈칸을 채우세요(관사 · 소유관사까지).', input: 1, cur: 1, srcL: '바꾸기 전', eg: '예: seiner Ankunft' }
   ];
   var BY = {};
   DRILLS.forEach(function (d) { BY[d.id] = d; });
   var GROUPS = [
     { id: 'art', ko: '관사와 대명사', de: 'Artikel · Pronomen' },
-    { id: 'adj', ko: '형용사 어미', de: 'Adjektivendungen' },
-    { id: 'verb', ko: '동사 변화', de: 'Konjugation' }
+    { id: 'adj', ko: '형용사 어미와 분사', de: 'Adjektivendungen · Partizipien' },
+    { id: 'verb', ko: '동사 변화', de: 'Konjugation · Modus · Passiv' },
+    { id: 'np', ko: '격과 명사구', de: 'Genitiv · Apposition · Nominalstil' }
   ];
+  var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
   /* 범위 고르기: 연습마다 켜고 끄는 묶음. 하나도 켜지 않으면 모두 냅니다 */
   var OPTS = {
     case: [{ k: 'N', ko: '1격' }, { k: 'A', ko: '4격' }, { k: 'D', ko: '3격' }, { k: 'G', ko: '2격' }],
     vcls: [{ k: 'reg', ko: '규칙' }, { k: 't', ko: 'e 넣기 · -t만' }, { k: 'vc', ko: '모음 변화' }, { k: 'irr', ko: 'sein · haben …' }],
     pcls: [{ k: 'h', ko: 'haben' }, { k: 's', ko: 'sein' }, { k: 'reg', ko: '규칙' }, { k: 'str', ko: '불규칙 · 혼합' }, { k: 'sep', ko: '분리동사' }, { k: 'insep', ko: '비분리 · -ieren' }],
     tcls: [{ k: 'reg', ko: '규칙' }, { k: 'str', ko: '불규칙' }, { k: 'mix', ko: '혼합' }, { k: 'aux', ko: 'sein · haben · 화법조동사' }],
-    ptense: [{ k: 'prs', ko: '현재' }, { k: 'prt', ko: '과거' }, { k: 'prf', ko: '현재완료' }, { k: 'mod', ko: 'müssen +' }]
+    ptense: [{ k: 'prs', ko: '현재' }, { k: 'prt', ko: '과거' }, { k: 'prf', ko: '현재완료' }, { k: 'mod', ko: 'müssen +' }],
+    pxt: [{ k: 'lassen', ko: 'sich lassen' }, { k: 'zu', ko: 'sein + zu' }, { k: 'bar', ko: '-bar' }, { k: 'k2', ko: '접속법 II 수동' }, { k: 'bek', ko: 'bekommen' }]
   };
   var PASS_SUBJ = {
     bauen: ['das Haus', 'die Häuser'], reparieren: ['das Auto', 'die Autos'], schreiben: ['der Brief', 'die Briefe'],
@@ -139,11 +152,14 @@
   function adjFor(t, n) {
     return n.adj.filter(function (a) { return (!t.adj || t.adj.indexOf(a) >= 0) && (!t.adjno || t.adjno.indexOf(a) < 0); });
   }
-  /* 사람 명사의 쓰임: 가족은 ein · kein과 함께 Ich habe … 에서만(eine Tochter …), 대중교통과 Herr는 소유관사와 쓰지 않음 */
+  /* 사람 명사의 쓰임: 가족은 ein · kein과 함께 Ich habe … 에서만(eine Tochter …), 대중교통과 Herr · Junge · Mädchen · Leute는 소유관사와 쓰지 않음
+     (mein Mädchen · meine Leute는 「내 여자 친구 · 우리 식구」 같은 다른 뜻이 되기 쉬움) */
   var PUBLIC = ['Bus', 'Zug', 'Taxi', 'Straßenbahn', 'U-Bahn'];
+  var NO_POSS = ['Herr', 'Junge', 'Mädchen', 'Leute'];
   function kindOK(t, n, kind) {
     if ((kind === 'ein' || kind === 'kein') && n.cats.indexOf('family') >= 0 && t.id !== 'a-habe') return false;
-    if (kind === 'poss' && (PUBLIC.indexOf(n.w) >= 0 || n.w === 'Herr')) return false;
+    if (kind === 'dies' && n.cats.indexOf('family') >= 0) return false;
+    if (kind === 'poss' && (PUBLIC.indexOf(n.w) >= 0 || NO_POSS.indexOf(n.w) >= 0)) return false;
     return true;
   }
   function nounOK(t, n) {
@@ -197,6 +213,8 @@
       var t = pick(R, ts), cand = [];
       D.nouns.forEach(function (n) {
         if (!nounOK(t, n) || !kindOK(t, n, kind) || (needAdj && !adjFor(t, n).length)) return;
+        /* 가족 + 형용사는 소유관사(meinen kleinen Bruder)나 Ich habe einen …에서만: den jungen Sohn · junge Töchter는 어색함 */
+        if (needAdj && n.cats.indexOf('family') >= 0 && (kind === 'def' || kind === 'dies' || kind === 'none')) return;
         numsFor(n, t, kind).forEach(function (num) { if (!tg || gkey(n, num) === tg.gk) cand.push([n, num]); });
       });
       if (!cand.length) continue;
@@ -227,13 +245,6 @@
     return '';
   }
   function col(tab, gk, c, pre) { return CASES.map(function (k) { return [CK[k], (pre || '') + tab[k][gk], k === c]; }); }
-  function hintTags(o, c, gk, more) {
-    if (!o.hint) return [];
-    var a = [];
-    if (c) a.push({ k: 'case', t: CK[c] });
-    if (gk) a.push({ k: 'gen', t: GK[gk] });
-    return a.concat(more || []);
-  }
   function cueOf(own) { var P = D.pron[own]; return { de: P[0], ko: P[1] }; }
 
   /* ───── 관사 연습 ───── */
@@ -246,7 +257,7 @@
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);
     return {
       parts: fr.parts, fills: [fr.start ? cap(ans) : ans], ans: ans, pad: ['der', 'die', 'das', 'den', 'dem', 'des'],
-      tags: hintTags(o, f.c, f.gk), why: why, table: { h: '정관사 · ' + GK[f.gk], rows: col(DEF, f.gk, f.c) },
+      why: why, table: { h: '정관사 · ' + GK[f.gk], rows: col(DEF, f.gk, f.c) },
       cell: f.c + '|' + f.gk, sig: f.t.id + '|' + f.n.w + '|' + f.num,
       meta: { k: 'np', kind: 'def', c: f.c, g: f.gk, n: f.n.w, num: f.num, tpl: f.t.id, art: ans }
     };
@@ -265,7 +276,7 @@
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);
     return {
       parts: fr.parts, fills: [fr.start ? cap(ans) : ans], ans: ans, pad: ['', 'e', 'en', 'em', 'er', 'es'].map(function (x) { return w + x; }),
-      tags: hintTags(o, f.c, f.gk), why: why, table: { h: w + ' · ' + GK[f.gk], rows: col(EIN, f.gk, f.c, w) },
+      why: why, table: { h: w + ' · ' + GK[f.gk], rows: col(EIN, f.gk, f.c, w) },
       cell: w + '|' + f.c + '|' + f.gk, sig: w + '|' + f.t.id + '|' + f.n.w + '|' + f.num,
       meta: { k: 'np', kind: w, c: f.c, g: f.gk, n: f.n.w, num: f.num, tpl: f.t.id, art: ans }
     };
@@ -290,7 +301,7 @@
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);
     return {
       parts: fr.parts, fills: [fr.start ? cap(ans) : ans], ans: ans, pad: shuffle(R, opts), cue: cue.de, cueKo: cue.ko,
-      tags: hintTags(o, f.c, f.gk), why: why,
+      why: why,
       table: { h: POSS[own] + '- · ' + GK[f.gk], rows: CASES.map(function (k) { return [CK[k], possWith(POSS[own], EIN[k][f.gk]), k === f.c]; }) },
       cell: f.c + '|' + f.gk, sig: own + '|' + f.t.id + '|' + f.n.w + '|' + f.num,
       meta: { k: 'np', kind: 'poss', own: own, c: f.c, g: f.gk, n: f.n.w, num: f.num, tpl: f.t.id, art: ans }
@@ -316,7 +327,7 @@
     if (who === 'sie6' && t.c === 'D') why.push('그들(sie)의 3격 → ihnen. 존칭 Sie의 3격 → Ihnen.');
     return {
       parts: parts, fills: [i === 0 ? cap(ans) : ans], ans: ans, pad: shuffle(R, opts), cue: P[0], cueKo: P[1],
-      tags: hintTags(o, t.c), why: why,
+      why: why,
       table: { h: P[0] + (P[1] ? '(' + P[1] + ')' : ''), rows: [['1격', P[2], false], ['4격', P[3], t.c === 'A'], ['3격', P[4], t.c === 'D']] },
       cell: who + '|' + t.c, sig: t.t + '|' + who, meta: { k: 'pron', who: who, c: t.c, t: t.t }
     };
@@ -332,14 +343,14 @@
     var ans = REFL[t.c][s.i];
     var txt = t.t.replace('{S}', cap(s.de)).replace('{V}', sp[0]).replace(' {P}', sp[1] ? ' ' + sp[1] : '');
     var i = txt.indexOf('{R}');
-    var why = [t.c === 'D' ? '문장에 다른 4격 목적어가 있어서 재귀대명사는 3격이에요.' : esc(t.why),
+    var why = [t.c === 'D' ? '문장에 다른 4격 목적어가 있어서 재귀대명사는 3격이에요.' : t.why ? esc(t.why) : '다른 4격 목적어가 없으면 재귀대명사는 4격이에요.',
       PK[s.i] + '의 재귀대명사 → 4격 ' + de(REFL.A[s.i]) + ' · 3격 ' + de(REFL.D[s.i])];
     if (s.i === 2 || s.i === 5) why.push('3인칭과 존칭 Sie의 재귀대명사는 4격 · 3격 모두 sich예요.');
     else if (s.i === 3 || s.i === 4) why.push('wir · ihr의 재귀대명사는 4격과 3격이 같아요(uns · euch).');
     return {
       parts: mergeStr([txt.slice(0, i), { b: 0 }, txt.slice(i + 3)]), fills: [ans], ans: ans,
       pad: ['mich', 'mir', 'dich', 'dir', 'sich', 'uns', 'euch'], cueTag: s.tag,
-      tags: hintTags(o, t.c), why: why,
+      why: why,
       table: { h: PK[s.i], rows: [['4격', REFL.A[s.i], t.c === 'A'], ['3격', REFL.D[s.i], t.c === 'D']] },
       cell: t.c + '|' + s.i, sig: t.t + '|' + t.v + '|' + s.i, meta: { k: 'refl', c: t.c, i: s.i, v: t.v, subj: s.de }
     };
@@ -374,7 +385,7 @@
       return {
         parts: mergeStr([txt.slice(0, k), { b: 0 }, txt.slice(k + 3)]), fills: [ans], ans: ans,
         pad: ['der', 'die', 'das', 'den', 'dem', 'dessen', 'deren', 'denen'],
-        tags: hintTags(o, t.c, gk), why: why, table: { h: '관계대명사 · ' + GK[gk], rows: col(REL, gk, t.c) },
+        why: why, table: { h: '관계대명사 · ' + GK[gk], rows: col(REL, gk, t.c) },
         cell: t.c + '|' + gk, sig: t.sg + '|' + n.w + '|' + num, meta: { k: 'rel', c: t.c, g: gk, n: n.w, num: num }
       };
     }
@@ -415,11 +426,9 @@
       else why.push(GK[f.gk] + ' · ' + CK[f.c] + ' 정관사 ' + de(DEF[f.c][f.gk]) + ' → 형용사 어미 ' + de('-' + end));
     }
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);
-    var more = [];
-    if (d.decl === 'x') more.push({ k: 'decl', t: DECL_KO[decl] });
     return {
       parts: fr.parts, fills: [end], ans: end, pad: ['e', 'en', 'em', 'er', 'es'], padPre: '-',
-      tags: hintTags(o, f.c, f.gk, more), why: why,
+      why: why,
       table: { h: DECL_KO[decl] + ' · ' + GK[f.gk], rows: col(DECL[decl], f.gk, f.c, '-') },
       cell: decl + '|' + f.c + '|' + f.gk, sig: f.t.id + '|' + f.n.w + '|' + f.num + '|' + decl + '|' + f.kind,
       meta: { k: 'adj', decl: decl, kind: f.kind, art: art, adj: adj, c: f.c, g: f.gk, n: f.n.w, num: f.num, tpl: f.t.id, q: q, own: own }
@@ -464,14 +473,14 @@
     var ans = v.prs[s.i];
     var why = [];
     if (c === 'reg') why.push('규칙 동사: 어간 ' + de(stemOf(inf) + '-') + ' + 인칭어미(-e · -st · -t · -en · -t · -en)');
-    if (c === 't') why.push('어간이 -t · -d나 자음 + m · n으로 끝나면 du · er · ihr 앞에 e를 넣어요 → ' + de(v.prs[1]) + ' · ' + de(v.prs[2]) + ' · ' + de(v.prs[4]));
+    if (c === 't') why.push('어간이 -t · -d로 끝나거나 öffn- · rechn-처럼 자음 + n · m으로 끝나면(l · r · h 뒤는 빼고) du · er · ihr의 어미 앞에 e를 넣어요 → ' + de(v.prs[1]) + ' · ' + de(v.prs[2]) + ' · ' + de(v.prs[4]));
     if (c === 's') why.push('어간이 -s · -ß · -z로 끝나면 du에는 -t만 붙여요 → ' + de(v.prs[1]));
     if (c === 'vc') why.push('du · er에서만 모음이 바뀌어요(' + esc(v.vc) + ') → ' + de(v.prs[1]) + ' · ' + de(v.prs[2]) + '. 나머지는 원형의 모음 그대로예요.');
     if (c === 'irr') why.push(inf + ' → 불규칙 동사. 변화표를 통째로 외워요.');
     if (c === 'mod') {
       why.push('화법조동사: ich와 er · sie · es의 형태가 같고 어미가 없어요 → ' + de(v.prs[0]));
       if (v.prs[0].charAt(1) !== inf.charAt(1) && inf !== 'möchten') why.push('단수(ich · du · er)에서 모음이 바뀌고 복수는 원형 모음 그대로예요.');
-      why.push('함께 쓰는 본동사는 원형으로 문장 끝에 와요.');
+      if (/(^|\s)[a-zäöüß]+en$/.test(v.ctx || '')) why.push('함께 쓰는 본동사는 원형으로 문장 끝에 와요.');
     }
     return textItem({
       parts: mergeStr([cap(s.de) + ' ', { b: 0 }, (v.ctx ? ' ' + v.ctx : '') + '.']), fills: [first(ans)], ans: first(ans), alts: alts(ans),
@@ -534,9 +543,10 @@
     var s = subjOf(R, -1);
     var aux = D.aux[v.aux][s.i];
     var why = [];
-    if (inf === 'sein' || inf === 'bleiben') why.push(inf + ' → 보조 동사 sein (' + de(aux) + ')');
-    else if (v.aux === 's') why.push('장소 이동이나 상태 변화를 나타내는 동사 → 보조 동사 sein (' + de(aux) + ')');
-    else why.push('이동 · 상태 변화가 아닌 동사 → 보조 동사 haben (' + de(aux) + ')');
+    var auxN = v.aux === 's' ? 'sein' : 'haben', auxP = aux === auxN ? '' : ' → ' + de(aux);
+    if (inf === 'sein' || inf === 'bleiben') why.push(inf + ' → 보조 동사 sein' + auxP);
+    else if (v.aux === 's') why.push('장소 이동이나 상태 변화를 나타내는 동사 → 보조 동사 sein' + auxP);
+    else why.push('이동 · 상태 변화가 아닌 동사 → 보조 동사 haben' + auxP);
     if (ty === 'reg') why.push('규칙 동사의 과거분사: ge- + 어간 + ' + (v.t ? '-et' : '-t') + ' → ' + de(v.pp));
     if (ty === 'str') why.push('불규칙 동사의 과거분사: 대개 ge- … -en, 모음이 바뀌기도 해요 → ' + de(v.pp));
     if (ty === 'mix') why.push('혼합 동사의 과거분사: 모음이 바뀌고 -t로 끝나요 → ' + de(v.pp));
@@ -594,11 +604,14 @@
     var allow = v.k2p ? v.k2p.map(function (p) { return ['ich', 'du', 'er', 'wir', 'ihr', 'sie'].indexOf(p); }) : null;
     var s = subjOf(R, -1, allow), S = cap(s.de);
     var syn = k.syn ? k.syn[s.i] : null, wu = k.wuerde ? k.wuerde[s.i] : null;
+    /* 고유 형태가 과거형과 같으면(wir gingen = 과거 wir gingen) 구별이 안 돼서 würde + 원형만 받습니다 */
+    var dup = kind === 'str' && syn && v.prt && first(syn) === first(v.prt[s.i]) ? first(syn) : '';
+    if (dup) syn = null;
     var w1 = wu ? wu.split(' ')[0] : '';
     /* 고유 형태 문장과 würde 문장. str 동사(gehen · kommen · finden)는 둘 다 맞고, 어느 꼴로 묻든 다른 꼴로 써도 맞게 합니다 */
     var synParts = v.k2q ? mergeStr([{ b: 0 }, ' ' + s.de + ' ' + v.k2ctx + '?']) : mergeStr([S + ' ', { b: 0 }, ' ' + v.k2ctx + '.']);
     var wuParts = mergeStr([S + ' ', { b: 0 }, ' ' + v.k2ctx + ' ', { b: 1 }, '.']);
-    var useWu = kind === 'wuerde' || (kind === 'str' && R() < 0.5);
+    var useWu = kind === 'wuerde' || (kind === 'str' && (!!dup || R() < 0.5));
     var full = [];
     if (syn) full.push([alts(syn), join(synParts, [v.k2q ? cap(first(syn)) : first(syn)])]);
     if (wu) full.push([[wu], join(wuParts, [w1, inf])]);
@@ -607,7 +620,8 @@
     var why = [];
     if (kind === 'sh') why.push(inf + ' → würde 대신 고유 형태를 써요. 과거형' + (prt ? '(' + de(prt) + ')' : '') + '에 움라우트 + -e → ' + de(first(syn)));
     if (kind === 'mod') why.push('화법조동사는 고유 형태를 써요. 과거형' + (prt ? '(' + de(prt) + ')' : '') + '에 움라우트를 더해요' + (inf === 'sollen' ? '(sollen · wollen은 움라우트 없음)' : inf === 'mögen' ? '(mögen → möchte)' : '') + ' → ' + de(first(syn)));
-    if (kind === 'str') why.push('고유 형태(' + de(first(syn)) + ')와 würde + 원형(' + de(wu) + ') 모두 맞아요. 말할 때는 würde를 더 많이 써요.');
+    if (kind === 'str' && dup) why.push('고유 형태(' + de(dup) + ')가 과거형과 같아서 헷갈려요 → würde + 원형으로 써요 → ' + de(wu));
+    else if (kind === 'str') why.push('고유 형태(' + de(first(syn)) + ')와 würde + 원형(' + de(wu) + ') 모두 맞아요. 말할 때는 würde를 더 많이 써요.');
     if (kind === 'wuerde') why.push('일반 동사는 würde + 원형으로 말해요 → ' + de(wu) + '. 규칙 동사의 고유 형태는 과거형과 같아서 쓰지 않아요.');
     if (wu) why.push('würde는 둘째 자리, 원형은 문장 끝.');
     var rows = (syn ? k.syn : k.wuerde).map(function (f, i) { return [PK[i], first(f), i === s.i]; });
@@ -623,7 +637,8 @@
   function genPass(R, d, o, tg) {
     var tense = tg ? tg[0] : pick(R, o.ptense && o.ptense.length ? o.ptense : ['prs', 'prt', 'prf', 'mod']);
     var pl = tg ? tg[1] === 'p' : R() < 0.4;
-    var inf = pick(R, verbsFor('pass')), v = D.verbs[inf];
+    /* finden의 수동 현재(Der Schlüssel wird gefunden)는 어색해서 과거 · 현재완료 · müssen과만 */
+    var inf = pick(R, verbsFor('pass').filter(function (k) { return !(k === 'finden' && tense === 'prs'); })), v = D.verbs[inf];
     var subj = PASS_SUBJ[inf][pl ? 1 : 0], i = pl ? 5 : 2;
     var forms = {
       prs: D.werden[i] + ' ' + v.pp, prt: D.wurde[i] + ' ' + v.pp,
@@ -643,6 +658,56 @@
       para: { h: subj + ' · 수동태', rows: ['prs', 'prt', 'prf', 'mod'].map(function (t) { return [PTENSE_KO[t], forms[t], t === tense]; }) },
       cell: tense + '|' + (pl ? 'p' : 's'), sig: inf + '|' + tense + '|' + pl, meta: { k: 'pass', v: inf, tense: tense, pl: pl }
     });
+  }
+
+  /* ───── B2 · C1: 미리 만든 문항(D.cur) ─────
+     문항 하나: c 칸 · p 문장 조각 · f 빈칸마다 들어갈 말 · a 받는 답(첫째가 정답) · fu 답마다 완성 문장 · src 바꾸기 전 문장 ·
+     ch 칩 [[독일어, 한국어]] · w 풀이 · t 표 [종류, 성, 격] · tw 답의 낱말 수 - 1 */
+  var CUR_KO = {
+    gpr: function (p) { return GK[p[0]] + ' · ' + (p[1] === 'ein' ? '부정관사' : '정관사'); },
+    appos: function (p) { return CK[p[0]] + ' · ' + GK[p[1]]; },
+    part: function (p) { return (p[0] === 'I' ? '현재분사' : '과거분사') + ' · ' + DECL_KO[p[1]]; },
+    pattr: { I: '현재분사', II: '과거분사', G: 'zu + 현재분사' },
+    k1: function (p) { return { prs: '지금 일', perf: '지난 일', fut: '앞으로의 일' }[p[0]] + ' · ' + (p[1] === 'sg' ? '단수' : '복수'); },
+    vermut: { muss: 'muss · 틀림없이', 'dürfte': 'dürfte · 아마', 'könnte': 'könnte · 어쩌면', kann: 'kann nicht · ~일 리 없음', wird: 'wird · 짐작' },
+    passx: { lassen: 'sich lassen + 부정형', zu: 'sein + zu + 부정형', bar: '-bar 형용사', k2: '접속법 II 수동', bek: 'bekommen 수동' },
+    nom: { temp: '시간 · nachdem · bevor · während', kaus: '이유 · weil', konz: '양보 · obwohl', kond: '조건 · wenn · falls', zweck: '목적 · 방법 · um … zu · indem', dass: 'dass 문장' }
+  };
+  /* 범위(passx만)에 드는 문항 번호 */
+  function curList(id, o) {
+    var L = (D.cur && D.cur[id]) || [], on = id === 'passx' && o.pxt && o.pxt.length ? o.pxt : null, out = [];
+    L.forEach(function (x, i) { if (!on || on.indexOf(x.c) >= 0) out.push(i); });
+    return out;
+  }
+  function curTable(t) {
+    var k = t[0], g = t[1], c = t[2];
+    if (k === 'def') return { h: '정관사 · ' + GK[g], rows: col(DEF, g, c) };
+    if (k === 'ein') return { h: 'ein · ' + GK[g], rows: col(EIN, g, c, 'ein') };
+    return { h: DECL_KO[k] + ' · ' + GK[g], rows: col(DECL[k], g, c, '-') };
+  }
+  function curItem(id, i) {
+    var x = D.cur[id][i], start = typeof x.p[0] !== 'string' && x.f[0] === cap(x.f[0]);   /* 문장 첫머리(대문자로 쓴 답)만 대문자로 */
+    /* 빈칸이 하나면 받는 답마다 완성 문장을 만들어 둡니다(des Streiks · des Streikes) */
+    var full = x.fu || (x.f.length === 1 ? x.a.map(function (a) { return [[a], join(x.p, [start ? cap(a) : a])]; }) : [[x.a, join(x.p, x.f)]]);
+    return {
+      parts: x.p, fills: x.f, ans: x.a[0], alts: x.a, full: full, input: 'text', two: x.tw || 0,
+      why: x.w, table: x.t ? curTable(x.t) : null, src: x.src || '', chips: x.ch || null,
+      cell: x.c, sig: id + ':' + i, meta: { k: 'cur', d: id, i: i }
+    };
+  }
+  /* 칸 고르기: 약한 칸 연습이면 무게대로, 아니면 칸마다 문항 수의 제곱근만큼(문항이 적은 칸이 너무 자주 나오지 않게) */
+  function genCur(id, o, R, avoid) {
+    var idx = curList(id, o);
+    if (!idx.length) return null;
+    var byC = {}, cs = [];
+    idx.forEach(function (i) { var c = D.cur[id][i].c; if (!byC[c]) { byC[c] = []; cs.push(c); } byC[c].push(i); });
+    var W = o.weights, tot = 0;
+    var ws = cs.map(function (c) { var w = W ? Math.max(0, +W[c] || 0) : Math.sqrt(byC[c].length); tot += w; return w; });
+    if (!tot) { ws = cs.map(function (c) { return Math.sqrt(byC[c].length); }); tot = ws.reduce(function (a, b) { return a + b; }, 0); }
+    var x = R() * tot, cell = cs[cs.length - 1];
+    for (var k = 0; k < cs.length; k++) { x -= ws[k]; if (x < 0) { cell = cs[k]; break; } }
+    var pool = byC[cell], fresh = pool.filter(function (i) { return !avoid || avoid.indexOf(id + ':' + i) < 0; });
+    return curItem(id, pick(R, fresh.length ? fresh : pool));
   }
 
   var GEN = { art: genArt, ein: genEin, poss: genPoss, pron: genPron, refl: genRefl, rel: genRel,
@@ -689,12 +754,17 @@
     return r;
   }
   var FEAS = {};
-  function optKey(id, o) { return id + '|' + [o.cases, o.vcls, o.pcls, o.tcls, o.ptense].map(function (x) { return (x || []).join(','); }).join(';'); }
+  function optKey(id, o) { return id + '|' + [o.cases, o.vcls, o.pcls, o.tcls, o.ptense, o.pxt].map(function (x) { return (x || []).join(','); }).join(';'); }
   /* 이 연습 · 범위에서 실제로 낼 수 있는 칸 */
   function cells(id, o) {
     o = normO(id, o);
     var key = optKey(id, o);
     if (FEAS[key]) return FEAS[key];
+    if (BY[id].cur) {
+      var seen = {}, cc = [];
+      curList(id, o).forEach(function (i) { var c = D.cur[id][i].c; if (!seen[c]) { seen[c] = 1; cc.push(c); } });
+      return (FEAS[key] = cc);
+    }
     var R = rng(20261215), out = [];
     grid(id, o).forEach(function (c) {
       var tg = c.split('|');
@@ -705,6 +775,7 @@
   /* 칸 이름(기록 화면) */
   function cellKo(id, cell) {
     var p = String(cell).split('|');
+    if (CUR_KO[id]) { var f = CUR_KO[id]; return typeof f === 'function' ? f(p) : (f[cell] || cell); }
     switch (id) {
       case 'art': case 'poss': case 'rel': return CK[p[0]] + ' · ' + GK[p[1]];
       case 'ein': return p[0] + ' · ' + CK[p[1]] + ' · ' + GK[p[2]];
@@ -722,10 +793,15 @@
     return cell;
   }
 
-  /* 문항 하나. o: { cases, vcls, pcls, tcls, ptense, hint, weights: {칸: 무게} }, avoid: 최근 문항의 sig 목록 */
+  /* 문항 하나. o: { cases, vcls, pcls, tcls, ptense, weights: {칸: 무게} }, avoid: 최근 문항의 sig 목록 */
   function gen(id, o, R, avoid) {
     var d = BY[id];
     o = normO(id, o);
+    if (d.cur) {
+      var ci = genCur(id, o, R, avoid);
+      if (ci) { ci.drill = id; ci.link = d.link; ci.cellKo = cellKo(id, ci.cell); }
+      return ci;
+    }
     var cs = cells(id, o), target = null;
     if (cs.length) {
       var W = o.weights, tot = 0, ws = cs.map(function (c) { var w = W ? Math.max(0, +W[c] || 0) : 1; tot += w; return w; });
@@ -764,8 +840,10 @@
 
   return {
     init: function (data) { D = data; VCACHE = {}; FEAS = {}; return this; },
-    DRILLS: DRILLS, BY: BY, GROUPS: GROUPS, OPTS: OPTS, CK: CK, GK: GK,
+    DRILLS: DRILLS, BY: BY, GROUPS: GROUPS, LEVELS: LEVELS, OPTS: OPTS, CK: CK, GK: GK,
     gen: gen, check: check, cells: cells, cellKo: cellKo, rng: rng, norm: norm, cap: cap,
+    /* 검사용: 미리 만든 문항을 모두 화면의 꼴로 */
+    curAll: function (id) { return ((D.cur && D.cur[id]) || []).map(function (x, i) { var it = curItem(id, i); it.drill = id; it.link = BY[id].link; it.cellKo = cellKo(id, it.cell); return it; }); },
     tables: { DEF: DEF, EIN: EIN, DIES: DIES, WEAK: WEAK, MIXED: MIXED, STRONG: STRONG, REL: REL, POSS: POSS, REFL: REFL }
   };
 });
