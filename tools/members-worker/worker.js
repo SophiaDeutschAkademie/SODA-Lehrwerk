@@ -98,6 +98,7 @@ const APP_LIST = [
   ['schreib', 'Schreibtraining', '쓰기 훈련', /^soda-schreib-(draft:|ueb$|sent$)/],
   ['diktat', 'Diktattraining', '받아쓰기 훈련', /^soda-diktat-v1$/],
   ['nuance', 'Nuancentraining', '뉘앙스 훈련', /^soda-nuance:/],
+  ['formen', 'Formentrainer', '변화 훈련', /^soda-formen:/],
   ['vokalab', 'Vokalab', '독일어 단어장', /^voka-/],
   ['vmp', 'Verben mit Präpositionen', '동사와 전치사 결합', /^soda-vmp-leitner/],
   ['nvv', 'Nomen-Verb-Verbindungen', '명사와 동사 연어', /^soda-nvv-(leitner|known)/],
@@ -113,7 +114,7 @@ const APP_LIST = [
   ['zdz', 'Zwischen den Zeilen', '독해 텍스트', /^zdz-ans:/],
   ['einstufung', 'Einstufungstest', '레벨 테스트', /^soda-einstufungstest/]
 ];
-const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale)$/; // 이름 칸과 화면 설정(학습 기록이 아님)
+const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set)$/; // 이름 칸과 화면 설정(학습 기록이 아님)
 const APP_NAMES = {};
 APP_LIST.forEach(x => { APP_NAMES[x[0]] = [x[1], x[2]]; });
 APP_NAMES.other = ['그 밖의 기록', ''];
@@ -945,6 +946,11 @@ function recLib() {
   var CARDS = { vmp: 324, nvv: 317, redemittel: 279, kuerze: 256, business: 270 };
   var GAP = [0, 1, 3, 7, 14, 30];
   var NL = { a: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1', rev: '복습' };   /* Nuancentraining 단계 */
+  /* Formentrainer 연습 이름(formentrainer/assets/engine.js의 DRILLS)과 푸는 방식 */
+  var FM = { art: '정관사', ein: '부정관사와 kein', poss: '소유관사', pron: '인칭대명사', refl: '재귀대명사', rel: '관계대명사',
+    adjw: '형용사 어미(정관사 뒤)', adjm: '형용사 어미(ein·kein·mein 뒤)', adjs: '형용사 어미(관사 없이)', adjx: '형용사 어미(섞어서)',
+    praes: '현재형', modal: '화법조동사', imp: '명령형', perf: '현재완료', praet: '과거형', k2: '접속법 II', pass: '수동태' };
+  var FMM = { p: '20문항', t: '60초 도전', w: '약한 칸' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
   function num(x) { x = Number(x); return isFinite(x) ? x : 0; }
@@ -1092,6 +1098,21 @@ function recLib() {
       if (parts.length) items.push(id + ' · ' + parts.join(', '));
     });
     return { amount: '세트 ' + items.length + '개 · 단계 ' + st + '개' + (t ? ' · 정답 ' + s + '/' + t : ''), items: items, events: events };
+  };
+  /* Formentrainer: soda-formen:v1 { d: { 연습 id: { n: 푼 문항, c: 맞힌 문항, best: 60초 최고 } }, log: [{ t, d: 연습 id, m: 'p'·'t'·'w', n, s, sec }] }
+     (soda-formen:set은 화면 설정이라 APP_SKIP) */
+  P.formen = function (R) {
+    var S = obj(first(R, 'soda-formen:v1')), D = obj(S.d), n = 0, c = 0, items = [], events = [];
+    Object.keys(D).forEach(function (id) {
+      var x = obj(D[id]); if (!num(x.n)) return;
+      n += num(x.n); c += num(x.c);
+      items.push((FM[id] || id) + ' · ' + num(x.c) + '/' + num(x.n) + ' · 정답률 ' + pct(num(x.c), num(x.n)) + '%' + (num(x.best) ? ' · 60초 최고 ' + num(x.best) + '개' : ''));
+    });
+    arr(S.log).forEach(function (x) {
+      x = obj(x); var t = num(x.t); if (t <= 0) return;
+      ev(events, t, kday(t), (FM[x.d] || String(x.d || '')) + ' · ' + (FMM[x.m] || '') + ' ' + num(x.s) + '/' + num(x.n), num(x.sec) / 60);
+    });
+    return { amount: '연습 ' + items.length + '개 · 문항 ' + n0(n) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : ''), items: items, events: events };
   };
   /* Vokalab(/sync): 레벨 접두어마다 plan { weeks, cur }, w주-state { mastery: { 단어 자리: { rated, learned } } }, w주-log [{ ts, type, msg }] */
   P.vokalab = function (R) {

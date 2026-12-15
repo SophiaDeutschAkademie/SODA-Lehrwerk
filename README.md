@@ -1,12 +1,13 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물여섯 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물일곱 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
 | 폴더 | 자료 | 내용 |
 |---|---|---|
 | `grammatik/` | Syntalab | 문법 교재, Lektion 37개와 부록「암기 노트」, 과마다 연습문제 37개(보강 포함)와 통합 복습 4세트. 별도 항목 「C1 문법」에 Lektion 38~46의 교재와 연습 9개, 통합 복습 5. 교재와 연습 모두 인쇄용 PDF(전체·과별) |
+| `formentrainer/` | SODA Formentrainer | 변화 훈련, A1–B1, 연습 17가지(관사와 대명사 6 · 형용사 어미 4 · 동사 변화 7). 정관사 · ein과 kein · 소유관사 · 인칭대명사 · 재귀대명사 · 관계대명사, 형용사 어미(약변화 · 혼합변화 · 강변화 · 섞어서), 현재형 · 화법조동사 · 명령형 · 현재완료 · 과거형 · 접속법 II · 수동태를 문장 속 빈칸으로 빠르게 연습. 문항은 풀 때마다 새로 만들어지고(명사 104개 · 문장 틀 46개 · 동사 126개), 20문항 연습(문항마다 풀이와 변화표, Syntalab 과로 가는 링크) · 60초 도전 · 약한 칸 연습, 격 · 동사 종류 범위 고르기, 칸별 기록. 목차 Grammatik 묶음의 셋째 타일 |
 | `lesetraining/` | SODA Lesetraining | 독해 훈련, A1–C1, 텍스트 135개 |
 | `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 113세트 |
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 15챕터(총 75개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
@@ -60,6 +61,7 @@ hoertraining/     SODA-Lehrwerk-Hoertraining 저장소의 내용. 89번째 세�
 sprechtraining/   SODA-SPRECHTRAINING 저장소의 내용 (대화 앱, 음성 mp3 포함)
 schreibtraining/  쓰기 훈련 (챕터 데이터는 data/chapters.js, 화면은 assets/app.js)
 diktattraining/   받아쓰기 훈련 (문장은 data/saetze.js, 문장별 음성은 audio/, 채점은 assets/grade.js, 만드는 스크립트는 tools/build.py)
+formentrainer/    변화 훈련 (낱말 · 문장 틀 · 동사 변화는 tools/build.py가 assets/data.js로 만듦, 문항은 assets/engine.js, 화면은 assets/app.js, 아래 「변화 훈련 고치기」)
 nuancentraining/  뉘앙스 훈련 (세트는 data/<세트 id>.js 하나씩, 화면은 assets/app.js, 내용 점검은 tools/check.js, 세트 목록과 ?v= 값은 tools/build.py가 index.html에 적음, 아래 「뉘앙스 훈련 고치기」)
 vokalab/          VOKALAB 단어장 (A1–C1, 단일 HTML)
 praepositionen/   이 저장소(SODA-PRP)에 있던 전치사 앱
@@ -197,6 +199,20 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 「선생님께 제출하기」는 Lesetraining·Hörtraining·Schreibtraining·Diktattraining과 같은 Apps Script 주소로 보냅니다. 학습 포탈에 로그인해야 눌리고(아래 「선생님께 제출하기와 학습 포탈 로그인」), 이름은 포탈 아이디로 갑니다. 앱 이름은 결과 화면에서 보내면 `Nuancentraining sagen B1`(세트의 기본 단어와 단계), 세트 화면에서 보내면 `Nuancentraining sagen`(끝낸 단계 모두)으로 가고, 본문에 단계별 점수, 틀린 문제(고른 답과 정답), 바꿔 쓴 문장(조건, 바탕 문장, 학생 문장, 모범 문장)이 들어 있습니다.
 - 한국어 설명은 해요체로 씁니다.
 
+## 변화 훈련(`formentrainer/`) 고치기
+
+- 문항은 미리 적어 두지 않고 풀 때마다 만듭니다. 재료는 `formentrainer/tools/build.py`에 적은 명사(성 · 복수 · 2격 · n-변화 · 범주 · 어울리는 형용사), 문장 틀(격 · 단수와 복수 문장 · 넣을 수 있는 명사 범주와 관사 · 격의 까닭), 인칭대명사 · 재귀 · 관계문 문장, 동사(종류 · 과거형 · 과거분사 · 보조 동사 · 문장의 나머지 말)입니다. 동사 변화형은 build.py가 규칙과 예외로 모두 풀어 `assets/data.js`에 적고, 관사와 형용사 어미는 `assets/engine.js`가 표로 고릅니다.
+- 낱말이나 문장 틀을 고친 뒤 `python3 formentrainer/tools/build.py`를 실행합니다(data.js를 새로 쓰고 `tools/stamp.py`로 `index.html`의 `?v=` 값을 바꿈). `engine.js` · `app.js` · `formen.css`만 고쳤을 때는 `python3 formentrainer/tools/stamp.py`만 실행합니다.
+- 확인 세 가지(모두 실행해 잘못 0을 확인한 뒤 올립니다):
+  1. `python3 formentrainer/tools/verify_lex.py` — 동사 현재형 · 과거형 · 과거분사 · 명령형 · 접속법 II와 명사 복수 · 2격 · n-변화 · 3격 복수를 UniMorph 독일어 사전(Wiktionary)과 대조합니다. 사전 파일은 저장소에 넣지 않습니다(https://github.com/unimorph/deu 의 `deu`, 경로는 환경 변수 `UNIMORPH_DEU`). 사전에 없는 낱말(sein · tun · möchten · Regen 등)은 손으로 확인했습니다.
+  2. `node formentrainer/tools/dump.js 60 1 > /tmp/ft-items.json` — 연습마다 낼 수 있는 칸을 모두 찾아 칸마다 문항 60개와 기본 범위 문항 240개를 만들고, 엔진의 답 확인(정답 · 다른 정답 · 대소문자와 ae/oe/ue/ss는 맞고 다른 보기 · 다른 인칭 형태는 틀림)도 함께 시험합니다.
+  3. `python3 formentrainer/tools/verify.py /tmp/ft-items.json` — 2의 문항을 엔진과 따로 적은 표로 다시 채점합니다. 관사 · 대명사 · 형용사 어미의 정답, 문장 속 명사 형태, 빈칸 앞 전치사 · 동사로 정한 격, 1격 주어와 동사의 수, 동사 형태(UniMorph), 현재완료의 보조 동사(sein 동사 목록), 분리 전철과 würde 문장의 어순을 봅니다.
+- 어색한 문장을 막는 규칙(engine.js와 build.py): 가족 명사는 ein · kein과 함께 「Ich habe …」에서만, 대중교통(Bus · Zug …)과 Herr는 소유관사와 쓰지 않고, Vater · Mutter는 단수만, 소유관사와 쓴 Mann · Frau(남편 · 아내)는 단수와 한 사람 주인만. 문장 틀에는 `only`(이 명사만) · `no`(이 명사는 빼기) · `also`(범주 밖 명사 더하기) · `adj`/`adjno`(쓸 형용사 · 뺄 형용사) · `own`(소유관사의 주인) · `jed` · `all`(jeder · alle를 쓸 틀)을 적습니다. 새 틀을 더하면 `dump.js`로 문장을 찍어 읽어 봅니다.
+- 문항의 「칸」(engine.js 맨 위 설명): 한 연습 안에서 같은 규칙을 묻는 묶음입니다(예: 형용사 어미 `w|D|m` = 약변화 · 3격 · 남성, 현재형 `vc|1` = 모음이 바뀌는 동사 · du). 문항은 칸을 고르게 돌아가며 내고, 「약한 칸 연습」은 최근에 틀린 칸과 많이 틀린 칸을 더 자주 냅니다. 학생 기록이 칸 이름으로 저장되므로 이미 올린 칸 이름은 바꾸지 않습니다.
+- 기록: localStorage `soda-formen:v1` 한 칸(연습별 푼 수 · 맞힌 수 · 60초 최고 기록 · 칸별 [푼 수, 맞힌 수, 최근 틀림], 회차 기록 최근 300개)과 `soda-formen:set`(힌트 · 범위). 문항마다 바로 저장하고, 쓰기 바로 앞에서 다시 읽어 그 연습 · 그 칸만 고칩니다. `SODA_SYNC_BUSY`는 쓰는 순간에만 참이고, `SODA_SYNC_RELOAD`는 다른 기기의 기록을 받으면 풀고 있지 않을 때 지금 화면을 다시 그립니다.
+- 화면 점검용 주소: `formentrainer/?fttest=1`이면 `window.__ft.cur()`가 지금 문항을 돌려주고, `&t=4`처럼 쓰면 60초 도전 시간이 줄어듭니다.
+- 한국어 설명은 해요체로 쓰고, 풀이 문장에서는 독일어 낱말 바로 뒤에 조사를 붙이지 않습니다(받침을 알 수 없어 「→」 · 쌍점 · 괄호로 잇습니다).
+
 ## 비즈니스 독일어 표현(`business-deutsch/`) 고치기
 
 - 카드는 `business-deutsch/index.html`의 `var D=` 한 줄에 들어 있어요. `chapters`는 상황 14개(키, 번호, 한국어 이름, 독일어 이름), `cards`는 카드, `pairs`는 부록 「헷갈리는 비즈니스 어휘」예요.
@@ -229,7 +245,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -279,7 +295,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **관리자 화면.** `https://soda-members.windschlaf.workers.dev/admin`. Worker의 비밀 변수 `ADMIN_PASSWORD`로 들어가고 12시간 유지됩니다(비밀번호를 바꾸면 전에 들어온 화면은 끝남). 복구 신청이 있으면 맨 위에 「복구 신청」(처리할 신청 수, 신청마다 연락처·남긴 말·기기 확인·계정, 「임시 복구 코드 만들기」·「신청 닫기」)이 나옵니다. 가입 통계(전체 회원과 지금까지 가입·탈퇴, 오늘·최근 7일·최근 30일 가입, 최근 7일·30일 이용 회원, 학습 기록을 저장한 회원, 최근 30일 가입 그래프), 회원 명단(아이디 검색, 최근 가입·오래된 가입·최근 이용·아이디 순, 50명씩), 「명단 내려받기 (CSV)」(아이디, 가입, 마지막 로그인, 마지막 학습, 저장된 학습 기록 수, 엑셀용 BOM), 회원별 학습 기록(아래)이 있습니다. 비밀번호와 학습자가 쓴 글·답·이름은 보이지 않습니다. 검색에 나오지 않게 막아 두었습니다.
 - **회원별 학습 기록(2026.12.13).** 회원 명단에서 아이디를 누르면(또는 `/admin#m=아이디`) 명단 아래에 그 회원의 학습 기록이 열립니다. 모든 회원의 기록이 보입니다.
   - **보이는 것.** 맨 위 카드(최근 30일 공부한 날, 최근 30일 학습 시간, 공부한 학습 자료 수, 마지막 학습), 「학습별 요약」(학습 자료마다 학습량, 「자세히」, 마지막 학습, 최근 30일 공부한 날·시간), 「날짜별 학습」(날마다 학습 자료별로 무엇을 했는지, 시각, 대략의 시간. 30일씩 「이전 날짜 더 보기」). 휴대폰에서는 학습별 요약이 표 대신 학습 자료마다 한 덩어리로 보입니다.
-  - **학습량.** Syntalab 다 읽은·읽는 중인 Lektion(자세히: Lektion 이름과 읽은 비율), Grammatikübungen 연습별 푼 문항, SODA Kinder 챕터·마친 단계·별, SODA Jugendliche·Basis·Studium·Beruf 마친 과·보는 중인 과·문제 정답, Lesetraining 텍스트별 가장 잘한 채점과 채점 횟수, Hörtraining 지문·횟수·시간, Schreibtraining 글 편수·단어 수·연습·제출, Diktattraining 세트·연습·문장·정확도, Nuancentraining 세트·단계·정답, Vokalab 레벨(시험용 따로)별 공부한 단어·학습됨·주차, 단어 카드 앱(Verben mit Präpositionen, Nomen-Verb-Verbindungen, Kürze, Business-Deutsch) 공부한 카드·외운 카드, Alltagsredemittel 외운 표현, Modelltest(Goethe·telc·TestDaF 디지털) 마친 영역과 점수. 그 밖의 기록은 「저장된 기록 n개」로 보입니다.
+  - **학습량.** Syntalab 다 읽은·읽는 중인 Lektion(자세히: Lektion 이름과 읽은 비율), Grammatikübungen 연습별 푼 문항, SODA Kinder 챕터·마친 단계·별, SODA Jugendliche·Basis·Studium·Beruf 마친 과·보는 중인 과·문제 정답, Lesetraining 텍스트별 가장 잘한 채점과 채점 횟수, Hörtraining 지문·횟수·시간, Schreibtraining 글 편수·단어 수·연습·제출, Diktattraining 세트·연습·문장·정확도, Nuancentraining 세트·단계·정답, Formentrainer 연습별 푼 문항·정답률·60초 최고 기록, Vokalab 레벨(시험용 따로)별 공부한 단어·학습됨·주차, 단어 카드 앱(Verben mit Präpositionen, Nomen-Verb-Verbindungen, Kürze, Business-Deutsch) 공부한 카드·외운 카드, Alltagsredemittel 외운 표현, Modelltest(Goethe·telc·TestDaF 디지털) 마친 영역과 점수. 그 밖의 기록은 「저장된 기록 n개」로 보입니다.
   - **날짜와 시간.** 학습 앱이 기록에 남긴 시각(채점·풀이·마친 날, Vokalab 기록)과 서버가 모은 날짜별 학습 시각(`act`)을 합칩니다. 학습 시간은 대략의 시간입니다: Hörtraining·Diktattraining·Vokalab·Modelltest는 앱이 잰 시간, 나머지는 기록을 저장한 5분 칸 수×5분(둘 다 있으면 큰 쪽, 한 번에 3시간까지). 마지막 학습은 앱이 남긴 시각과 서버가 모은 시각으로 정하고, 둘 다 없을 때만 서버에 저장된 시각을 씁니다(이 기기에 전부터 있던 기록을 처음 올린 시각은 공부한 시각이 아니므로).
   - **날짜별 학습 시각(`act`).** 회원이 `/kv`로 값을 저장할 때마다 키의 학습 앱과 고친 시각으로 한국 날짜·앱마다 저장 수, 처음·마지막 시각, 저장한 5분 칸을 더합니다. SODA-LERNPORTAL `sync.js`가 `o:1`을 붙인 값(이 기기에 전부터 있던 값을 처음 올리거나 서버 값과 합친 것), 지운 값, 이름·화면 설정 키, 모르는 키, 30일보다 오래된 시각은 세지 않습니다. 1년이 지난 줄은 저장할 때와 회원관리 화면을 열 때 지우고, 탈퇴하면 모두 지웁니다. 2026.12.14 아침부터 모읍니다(`sys`의 `act_since`). VOKALAB(`/sync`)은 앱의 주차별 기록(log)에 날짜별 평가·학습 시간이 있어 따로 모으지 않습니다.
   - **보이지 않는 것.** 학습자가 쓴 글·답·이름(값은 받지만 화면에는 수만 나옴), 기록을 남기지 않는 학습(Sprechtraining, Präpositionen, Präfixe, Lernmethoden), 회원으로 로그인하지 않고 한 학습. 날짜를 남기지 않는 앱(Syntalab, Grammatikübungen, SODA Kinder)의 2026.12.14 전 학습은 「마지막 학습」으로만 보이고, 단어 카드 앱은 카드마다 마지막으로 확인한 날만 남습니다.
