@@ -301,7 +301,10 @@ h1:focus{outline:none}
 }
 #inhalt .cat.zert.solo .grid,#inhalt .cat.zert.solo .grid.one{display:flex;flex-direction:column}
 #inhalt .cat.zert.solo .grid.one li{flex:0 0 auto}
-@media (min-width:701px){#inhalt .cat.zert.solo .tile{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab foot" "ttl foot" "dsc foot";column-gap:24px;align-items:center;padding:22px 24px}#inhalt .cat.zert.solo .tile .lab{grid-area:lab}#inhalt .cat.zert.solo .tile .ttl{grid-area:ttl;margin-top:6px}#inhalt .cat.zert.solo .tile .dsc{grid-area:dsc}#inhalt .cat.zert.solo .tile-foot{grid-area:foot;padding-top:0!important;gap:16px}}
+/* Lernmethoden: 칸에는 제목(독일어 공부법)과 업데이트 날짜만 둡니다 (2026.12.15)
+   621px 이상은 왼쪽에 제목, 오른쪽 가운데에 날짜와 화살표를 놓습니다. 제목 오른쪽 84px은 날짜 자리입니다.
+   핸드폰(620px 이하)은 section의 zeile 클래스로 다른 묶음과 같은 한 줄 칸입니다. */
+@media (min-width:621px){#inhalt .cat.zert.solo .tile{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}#inhalt .cat.zert.solo .tile .ttl{flex:1 1 auto;min-width:0;margin:0;padding-right:84px}#inhalt .cat.zert.solo .tile .upd{top:50%;right:84px;transform:translateY(-50%)}#inhalt .cat.zert.solo .tile-foot{margin:0;padding:0!important}}
 @media (max-width:1000px){
   #inhalt .side-r{grid-template-columns:repeat(2,1fr)}
   #inhalt .cat:nth-child(n+3){grid-column:1/-1}
@@ -440,9 +443,9 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 }
 /* 핸드폰에서 한 줄에 하나(.zeile)와 화살표 숨김(620px 이하, 2026.12.14)
    - 목차의 모든 칸에서 오른쪽 화살표(.go)를 숨깁니다. 칸 전체가 링크입니다.
-   - Grammatik·Training·Wortschatz·Modelltest 묶음(section.zeile)의 칸을 한 줄에 하나씩 놓습니다.
+   - Grammatik·Training·Wortschatz·Modelltest·Lernmethoden 묶음(section.zeile)의 칸을 한 줄에 하나씩 놓습니다.
      왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜를 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
-     색이 있는 칸(Grammatik의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
+     색이 있는 칸(Grammatik·Lernmethoden의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
      분류·제목 오른쪽 64px은 날짜(폭 50px 안팎) 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다.
      다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
 @media (max-width:620px){
@@ -628,15 +631,6 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </a></li>
         </ul>
       </section>
-      <section class="cat zert solo" aria-labelledby="cat-lernmethoden">
-        <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
-        <ul class="grid one">
-        <li><a class="tile" href="lernmethoden/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.12.09</span></span>
-          <span class="lab">SODA Lernmethoden</span><b class="ttl">독일어 공부법</b><span class="dsc">연구를 근거로 정리한 어휘, 문법, 읽기, 듣기, 말하기, 쓰기 공부법</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">글 43편</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </a></li>
-        </ul>
-      </section>
       <section class="cat zert mt zeile" aria-labelledby="cat-modelltest">
         <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-note">페이퍼 시험과 디지털 시험 · 말하기 실전 연습</span><span class="tag">가이드·해설 포함</span></header>
       <div class="mt-group mt-goethe" role="group" aria-labelledby="mt-goethe-h">
@@ -700,6 +694,15 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </a></li>
         </ul>
       </div>
+      </section>
+      <section class="cat zert solo zeile" aria-labelledby="cat-lernmethoden">
+        <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
+        <ul class="grid one">
+        <li><a class="tile" href="lernmethoden/" style="--i:20"><span class="upd"><span>업데이트</span><span>2026.12.09</span></span>
+          <b class="ttl">독일어 공부법</b>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
+        </ul>
       </section>
     </nav>
   </div>
