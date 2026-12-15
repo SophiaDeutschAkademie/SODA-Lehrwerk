@@ -17,6 +17,11 @@
    - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
    - GET  /        상태 확인 {ok}
+   - POST /ans     학습 앱의 답 하나(이름 없이). 본문(JSON, 1500자까지): {a 앱, q 문항 열쇠, ok 1 맞음 · 0 틀림, g 틀린 답(60자까지),
+                   x 정답(80자까지), s 문장(200자까지)}. a는 fk(Fehlerklinik) · sx(Syntalab 문법 연습) · ft(Formentrainer).
+                   앱이 같은 브라우저에서 같은 문항을 두 번 보내지 않습니다(처음 푼 결과만). 응답은 쓰지 않습니다.
+   - GET  /ans/stats?a=fk   {a, t, q: {문항 열쇠: [푼 수, 틀린 수]}}  Fehlerklinik이 「풀어 본 사람 · 틀린 사람」을 보여 줄 때 씁니다(5분 캐시).
+   - GET  /ans/top?a=sx&min=3&limit=200[&fmt=tsv]   많이 틀린 문항과 자주 나온 틀린 답(문항마다 5개). 주 2회 새 Fehlerklinik 문장을 만들 때 씁니다.
 
    재방문을 세는 법
    - 하루(학습일)는 한국 시간 새벽 4시에 바뀝니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다.
@@ -25,7 +30,9 @@
    - 방문 일수(days)는 브라우저마다 온 학습일 수입니다. 2일 이상이면 재방문 학습자입니다.
 
    저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일.
-   이름·IP·학습 기록은 저장하지 않습니다. */
+   이름·IP·학습 기록은 저장하지 않습니다.
+   학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
+   누가 보냈는지(id · IP)는 적지 않습니다. */
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
 const LIVE_MS = 150 * 1000;   // 마지막 신호가 이 시간 안이면 접속 중
@@ -33,6 +40,8 @@ const THROTTLE_MS = 40 * 1000; // 같은 id의 쓰기는 이 간격보다 자주
 const DAY_MS = 86400000;
 const DAY_SHIFT = 5 * 3600000; // 한국 시간(UTC+9) 새벽 4시에 날이 바뀌게: (시각 + 5시간) ÷ 하루
 const DEFAULT_RANGE = '14';    // 통계 페이지에서 기간을 고르지 않았을 때 보여 줄 기간(PRESETS의 키)
+const ANS_APPS = { fk: 'Fehlerklinik', sx: 'Syntalab 문법 연습', ft: 'Formentrainer' };   // /ans를 쓰는 학습 앱
+const ANS_MAX_G = 40;          // 문항마다 모아 두는 서로 다른 틀린 답의 수
 
 const dayOf = t => Math.floor((t + DAY_SHIFT) / DAY_MS);           // 학습일 번호
 const dayStart = d => d * DAY_MS - DAY_SHIFT;                     // 그 학습일이 시작되는 시각(새벽 4시)
@@ -57,6 +66,12 @@ export default {
       await schema(env);
       if (request.method === 'GET' && path === '/stats') return json(await stats(env), 200, { ...cors, 'Cache-Control': 'public, max-age=15' });
       if (request.method === 'GET' && path === '/report') return html(await report(env, url.searchParams));
+      if (request.method === 'POST' && path === '/ans') {
+        const st = await ansPost(env, await request.text());
+        return json({ ok: st === 200 }, st, cors);
+      }
+      if (request.method === 'GET' && path === '/ans/stats') return json(await ansStats(env, url.searchParams), 200, { ...cors, 'Cache-Control': 'public, max-age=300' });
+      if (request.method === 'GET' && path === '/ans/top') return ansTop(env, url.searchParams, cors);
       if (request.method === 'POST' && path === '/ping') {
         const vid = (await request.text()).trim();
         if (!/^[0-9a-f]{32}$/.test(vid)) return json({ error: 'input' }, 400, cors);
@@ -86,7 +101,10 @@ function schema(env) {
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)'),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID'),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)')
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)'),
+        /* 학습 앱의 답(/ans): 문항마다 푼 수 · 틀린 수, 서로 다른 틀린 답과 그 수 */
+        env.DB.prepare("CREATE TABLE IF NOT EXISTS ans_q (a TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 0, x TEXT NOT NULL DEFAULT '', s TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q)) WITHOUT ROWID"),
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID')
       ]);
       /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
          칸을 더할 때, 처음 온 학습일과 마지막 신호의 학습일이 다른 브라우저는 2일로 채웁니다(그 사이에 며칠 더 왔는지는 기록이 없음). */
@@ -133,6 +151,66 @@ async function stats(env) {
   const base = Math.max(0, Math.floor(Number(env.BASE_TOTAL) || 0));
   const a = r[0].results[0] || {}, prior = num(a.prior);
   return { total: base + num(a.n), live: num(r[1].results[0].n), rate: prior ? Math.round(num(a.back) / prior * 1000) / 10 : null };
+}
+
+/* ───── 학습 앱의 답(/ans) ───── */
+
+/* 글자 칸 다듬기: 제어 문자 · 겹친 빈칸을 없애고 n자까지 */
+function clip(v, n) {
+  return typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
+}
+
+/* 답 하나를 적습니다. 돌려주는 값은 HTTP 상태 */
+async function ansPost(env, body) {
+  if (!body || body.length > 1500) return 400;
+  let o;
+  try { o = JSON.parse(body); } catch (e) { return 400; }
+  if (!o || typeof o !== 'object') return 400;
+  const a = String(o.a || ''), q = String(o.q || '');
+  if (!Object.prototype.hasOwnProperty.call(ANS_APPS, a) || !/^[\w|.:+\-]{1,80}$/.test(q)) return 400;
+  const ok = o.ok === 1 || o.ok === true ? 1 : 0;
+  const g = ok ? '' : clip(o.g, 60), x = clip(o.x, 80), s = clip(o.s, 200);
+  const list = [
+    env.DB.prepare("INSERT INTO ans_q (a, q, n, w, x, s, t) VALUES (?1, ?2, 1, ?3, ?4, ?5, ?6) ON CONFLICT (a, q) DO UPDATE SET n = ans_q.n + 1, w = ans_q.w + ?3, x = CASE WHEN ?4 <> '' THEN ?4 ELSE ans_q.x END, s = CASE WHEN ?5 <> '' THEN ?5 ELSE ans_q.s END, t = ?6")
+      .bind(a, q, 1 - ok, x, s, Date.now())
+  ];
+  /* 서로 다른 틀린 답은 문항마다 ANS_MAX_G개까지만 새로 적고, 이미 있는 답은 수만 늘립니다 */
+  if (g) list.push(env.DB.prepare('INSERT INTO ans_g (a, q, g, n) SELECT ?1, ?2, ?3, 1 WHERE (SELECT COUNT(*) FROM ans_g WHERE a = ?1 AND q = ?2) < ?4 OR EXISTS (SELECT 1 FROM ans_g WHERE a = ?1 AND q = ?2 AND g = ?3) ON CONFLICT (a, q, g) DO UPDATE SET n = ans_g.n + 1')
+    .bind(a, q, g, ANS_MAX_G));
+  await env.DB.batch(list);
+  return 200;
+}
+
+/* 앱 하나의 문항별 [푼 수, 틀린 수] */
+async function ansStats(env, p) {
+  const a = p.get('a') || '';
+  if (!Object.prototype.hasOwnProperty.call(ANS_APPS, a)) return { a, t: Date.now(), q: {} };
+  const r = await env.DB.prepare('SELECT q, n, w FROM ans_q WHERE a = ?1 AND n > 0').bind(a).all();
+  const q = {};
+  (r.results || []).forEach(x => { q[x.q] = [num(x.n), num(x.w)]; });
+  return { a, t: Date.now(), q };
+}
+
+/* 많이 틀린 문항(틀린 수 min 이상, 많은 순으로 limit개)과 문항마다 자주 나온 틀린 답 5개 */
+async function ansTop(env, p, cors) {
+  const a = p.get('a') || '';
+  if (!Object.prototype.hasOwnProperty.call(ANS_APPS, a)) return json({ error: 'app' }, 400, cors);
+  const min = Math.max(1, Math.min(1000, Math.floor(Number(p.get('min')) || 3)));
+  const limit = Math.max(1, Math.min(500, Math.floor(Number(p.get('limit')) || 200)));
+  const r = await env.DB.batch([
+    env.DB.prepare('SELECT q, n, w, x, s, t FROM ans_q WHERE a = ?1 AND w >= ?2 ORDER BY w DESC, n DESC LIMIT ?3').bind(a, min, limit),
+    env.DB.prepare('SELECT q, g, n FROM ans_g WHERE a = ?1 ORDER BY n DESC LIMIT 20000').bind(a)
+  ]);
+  const gs = {};
+  (r[1].results || []).forEach(x => { const l = gs[x.q] || (gs[x.q] = []); if (l.length < 5) l.push([x.g, num(x.n)]); });
+  const rows = (r[0].results || []).map(x => ({ q: x.q, n: num(x.n), w: num(x.w), x: x.x || '', s: x.s || '', t: num(x.t), g: gs[x.q] || [] }));
+  const head = { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' };
+  if (p.get('fmt') === 'tsv') {
+    const cell = v => String(v).replace(/[\t\n]/g, ' ');
+    const lines = ['q\tn\tw\tx\ts\tg'].concat(rows.map(x => [x.q, x.n, x.w, x.x, x.s, x.g.map(y => y[0] + ' ×' + y[1]).join(' | ')].map(cell).join('\t')));
+    return new Response(lines.join('\n') + '\n', { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8', ...head } });
+  }
+  return json({ a, t: Date.now(), min, rows }, 200, head);
 }
 
 /* ───── 선생님용 접속 통계 페이지(/report) ───── */

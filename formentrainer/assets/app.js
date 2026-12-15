@@ -9,6 +9,9 @@
      칸(cell)은 engine.js가 정한 이름(예: 'w|D|m' 약변화 · 3격 · 남성)이라 올린 뒤에는 바꾸지 않습니다.
    설정: localStorage 'soda-formen:set' { o: { <연습 id>: { cases · vcls · pcls · tcls · ptense · pxt: [켠 범위] } } }
    목록의 레벨 거르기는 sessionStorage 'soda-formen:lv'(이 탭에서만).
+   답 모으기: 한 문항(it.sig)을 이 브라우저에서 처음 풀었을 때의 결과와 답을 이름 없이 soda-counter Worker(POST /ans, a='ft')로 보냅니다
+     (문항 열쇠 '연습 id|칸', 정답 x, 빈칸을 ___로 둔 문장 s, 틀렸으면 쓴 답 g). 60초 도전은 보내지 않습니다.
+     Fehlerklinik이 주 2회 많이 틀린 칸을 새 문장으로 만들 때 씁니다. 보낸 문항은 localStorage 'soda-ans:sent'(Lehrwerk 앱 공통)에 적어 두 번 보내지 않습니다.
    학습 포탈에 로그인한 브라우저에서는 /SODA-LERNPORTAL/sync.js가 두 값을 서버와 주고받습니다. 이 앱은 기록을 쓸 때마다 바로 앞에서 다시 읽어
    그 연습 · 그 칸만 고치므로 다른 기기에서 받은 기록을 지우지 않습니다. 그래서 SODA_SYNC_BUSY는 쓰는 그 순간에만 참입니다. */
 (function () {
@@ -104,6 +107,28 @@
     if (o.log.length > 300) o.log = o.log.slice(-300);
     write(KEY, o);
     return newBest;
+  }
+  var ANS = 'https://soda-counter.windschlaf.workers.dev/ans';
+  function reportAns(it, ok, given) {
+    if (TEST || location.protocol === 'file:' || P.mode === 't') return;
+    var key = 'ft:' + P.id + ':' + it.sig;
+    try {
+      var m = JSON.parse(localStorage.getItem('soda-ans:sent') || '{}');
+      if (!m || typeof m !== 'object') m = {};
+      if (m[key]) return;
+      m[key] = 1;
+      var ks = Object.keys(m);
+      if (ks.length > 4000) ks.slice(0, ks.length - 3000).forEach(function (x) { delete m[x]; });
+      localStorage.setItem('soda-ans:sent', JSON.stringify(m));
+    } catch (e) {}
+    var sent = it.parts.map(function (x) { return typeof x === 'string' ? x : '___'; }).join('');
+    var o = { a: 'ft', q: (P.id + '|' + it.cell).replace(/[^\w|.:+\-]/g, '_').slice(0, 80), ok: ok ? 1 : 0, x: String(it.ans).slice(0, 80), s: sent.slice(0, 200) };
+    if (!ok) o.g = String(given == null ? '' : given).replace(/\s+/g, ' ').trim().slice(0, 60);
+    var body = JSON.stringify(o);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(ANS, new Blob([body], { type: 'text/plain' }))) return;
+      if (window.fetch) fetch(ANS, { method: 'POST', body: body, mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (e) {}
   }
   function clearDrill(id) { var o = store(); delete o.d[id]; o.log = o.log.filter(function (x) { return x && x.d !== id; }); write(KEY, o); }
   function settings() { var s = memSet || read(SKEY) || {}; if (!s.o || typeof s.o !== 'object') s.o = {}; return s; }
@@ -411,6 +436,7 @@
     it.done = true; P.n++; if (res.ok) P.s++;
     P.given = given;
     saveAnswer(P.id, it.cell, res.ok);
+    reportAns(it, res.ok, given);
     if (!res.ok) P.wrong.push({ it: it, given: given });
     document.getElementById('sent').innerHTML = sentHTML(it, res);
     app.querySelector('.ft-q').classList.add(res.ok ? 'ok' : 'no');

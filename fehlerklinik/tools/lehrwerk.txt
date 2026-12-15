@@ -1,0 +1,6 @@
+# Fehlerklinik 문장 · Lehrwerk 사용자가 실제로 많이 틀린 답에서 만든 문장(주 2회 더함, 형식은 research.txt 첫머리 참고)
+# 모으는 곳: soda-counter Worker의 /ans (D1 soda-counter의 표 ans_q · ans_g). 앱 sx = Syntalab 문법 연습(문항 열쇠 '연습 번호:data-id',
+#   문항은 grammatik/uebungen/U<번호>.json에서 data-id로 찾음), ft = Formentrainer(열쇠 '연습 id|칸', 빈칸을 ___로 둔 문장 s와 정답 x가 함께 옴).
+# 문장마다 바로 위에 「# 출처 앱:문항 열쇠 · 틀린 답 · 더한 날」 줄을 둡니다(같은 오답을 두 번 넣지 않게).
+# 번호: u + 더한 날(YYMMDD) + 두 자리 순번(예: u26121801). 여덟째 칸은 더할 때의 「풀어 본 사람/틀린 사람」 수(예: 37/21)이고,
+#   Fehlerklinik에서 그 문장을 푼 사람이 5명이 되기 전까지 풀이 아래에 「Lehrwerk 연습에서」로 보여 줍니다.

@@ -8,6 +8,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 |---|---|---|
 | `grammatik/` | Syntalab | 문법 교재, Lektion 37개와 부록「암기 노트」, 과마다 연습문제 37개(보강 포함)와 통합 복습 4세트. 별도 항목 「C1 문법」에 Lektion 38~46의 교재와 연습 9개, 통합 복습 5. 교재와 연습 모두 인쇄용 PDF(전체·과별) |
 | `formentrainer/` | SODA Formentrainer | 변화 훈련, A1–C1, 연습 25가지(관사와 대명사 6 · 형용사 어미와 분사 6 · 동사 변화 10 · 격과 명사구 3). 정관사 · ein과 kein · 소유관사 · 인칭대명사 · 재귀대명사 · 관계대명사, 형용사 어미(약변화 · 혼합변화 · 강변화 · 섞어서), 현재형 · 화법조동사 · 명령형 · 현재완료 · 과거형 · 접속법 II · 수동태(여기까지 A1–B1, 문항은 풀 때마다 새로 만들어짐: 명사 104개 · 문장 틀 46개 · 동사 126개)와 B2 · C1의 분사를 형용사로 · 확장된 분사 수식어 · 접속법 I · 추측의 화법조동사 · 수동의 확장과 대체 · 2격 전치사 · 동격 · 명사체(미리 만든 문항 500여 개)를 문장 속 빈칸으로 빠르게 연습. 20문항 연습(문항마다 풀이와 변화표, Syntalab 과로 가는 링크) · 60초 도전 · 약한 칸 연습, 범위 고르기, 칸별 기록, 목록의 레벨 거르기. 목차 Grammatik 묶음의 셋째 타일 |
+| `fehlerklinik/` | SODA Fehlerklinik | 오류 클리닉, A1–C1, 한국인 학습자가 자주 틀리는 문장 385개(연구에서 한국인이 많이 틀린다고 본 유형으로 만든 185개 · Syntalab 「가장 많이 하는 실수」에서 옮긴 200개, Lehrwerk 사용자의 오답에서 주 2회 더함)를 12가지 유형(어순 · 관사와 명사 · 격 · 전치사 · 동사 변화 · 시제 · 형용사 · 문장 잇기 · 낱말 고르기 · 철자 · 대명사 · 동사 구문)으로. 틀린 낱말을 눌러 찾고 그 자리를 고쳐 쓰면 바른 문장 · 규칙 · 왜 헷갈릴까 · 풀어 본 사람과 틀린 사람 수 · Syntalab 과 링크가 나옴. 20문장 진료 · 틀린 문장 다시, 레벨 고르기, 유형별 기록. 목차 Grammatik 묶음의 넷째 타일 |
 | `lesetraining/` | SODA Lesetraining | 독해 훈련, A1–C1, 텍스트 135개 |
 | `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 113세트 |
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 15챕터(총 75개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
@@ -215,6 +216,25 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 한국어 설명은 해요체로 쓰고, 풀이 문장에서는 독일어 낱말 바로 뒤에 조사를 붙이지 않습니다(받침을 알 수 없어 「→」 · 쌍점 · 괄호로 잇습니다).
 - 쓰는 답은 대소문자와 ä · ö · ü · ß 대신 ae · oe · ue · ss를 너그럽게 받고, 그렇게 써서 맞았을 때는 풀이 위에 「정확한 표기」를 한 줄 보여 줍니다.
 
+## 오류 클리닉(`fehlerklinik/`) 고치기
+
+- 한국인 학습자가 자주 틀리는 문장을 찾아 고치는 연습입니다. 문장 하나에 틀린 곳이 한 곳 있고, 학생은 ① 틀린 낱말을 누르고(빠진 말이 있으면 그 옆 낱말) ② 그 자리를 고쳐 씁니다. 처음 누른 낱말이 틀린 곳이고 고친 말이 맞아야 맞힌 문장입니다. 고친 뒤에는 바른 문장, 실수 이름, 규칙, 「왜 헷갈릴까」(한국어 · 영어 간섭), 풀어 본 사람 · 틀린 사람 수(또는 유형의 연구 내용), Syntalab 과 링크가 나옵니다.
+- 문장 원본은 `fehlerklinik/tools/`의 글 파일 세 개입니다. `research.txt`(연구에서 한국인 학습자가 많이 틀린다고 본 유형으로 만든 문장 185개), `syntalab.txt`(Syntalab 각 과의 「가장 많이 하는 실수」 199개를 문장으로 옮기고 하나를 더한 200개), `lehrwerk.txt`(Lehrwerk 사용자가 실제로 많이 틀린 답에서 만든 문장, 주 2회 더함). 한 줄에 한 문장이고 형식은 research.txt 첫머리에 있습니다: `번호 레벨 유형 Lektion [cs] | 실수 이름 | 틀린 문장(틀린 곳을 [[ ]]로) | 고친 말(여럿이면 ' / ') | 뜻 | 풀이 | 왜 헷갈릴까 [| 푼 사람/틀린 사람]`. 문장 번호는 학생 기록과 통계의 열쇠라서 올린 뒤에는 바꾸지 않습니다.
+- 유형 12가지(build.py의 `TYPES`): 어순 · 관사와 명사 · 격 · 전치사 · 동사 변화 · 시제 · 형용사 · 문장 잇기 · 낱말 고르기 · 철자 · 대명사 · 동사 구문. 앞의 열 가지는 연구에서 한국인 학습자가 많이 틀린다고 본 순서이고(동사 위치 → 관사 → 격 → 전치사 → 동사 활용 → haben/sein → 형용사 어미 → 접속사 → 낱말 → 철자), 「모든 유형 섞어서」의 20문장 진료는 앞쪽 유형을 더 자주 냅니다(`app.js`의 `PRIO`). 유형마다 `res`에 실제 기록이 쌓이기 전에 풀이 아래에 보여 줄 연구 내용을 적었습니다(출처는 적지 않음).
+- 문장을 고친 뒤 `python3 fehlerklinik/tools/build.py`(모든 문장을 검사하고 `assets/data.js`를 새로 씀, 끝에 stamp.py), 이어서 `python3 fehlerklinik/tools/verify.py`(화면과 같은 방식으로 낱말 단추 · 정답 · 오답을 확인하고, 고친 문장의 낱말을 UniMorph 사전과 낱말 목록에 대 봄)를 실행해 잘못 0을 확인합니다. build.py는 틀린 곳이 하나인지, 고친 말이 틀린 말과 다른지, 같은 틀린 문장이 두 번 있는지, 연구 · Lehrwerk 문장의 한국어 글에서 독일어 낱말 바로 뒤에 받침에 따라 바뀌는 조사(은 · 는 · 이 · 가 · 을 · 를 …)를 붙였는지 봅니다. `app.js` · `fehler.css`만 고쳤을 때는 `python3 fehlerklinik/tools/stamp.py`만 실행합니다.
+- 답 확인: 대소문자와 ä · ö · ü · ß 대신 ae · oe · ue · ss를 너그럽게 받고(그렇게 맞았으면 「정확한 표기」를 보여 줌), 끝의 문장부호는 보지 않습니다. `cs` 표시가 있는 문장(대소문자 · ß를 묻는 문장)은 글자가 똑같아야 정답입니다.
+- 기록: localStorage `soda-fehler:v1`(문장마다 [푼 횟수, 맞힌 횟수, 마지막 결과, 시각], 회차 기록 최근 300개)과 `soda-fehler:set`(켠 레벨). 학습 포탈 · 회원 로그인 브라우저에서는 `sync.js`가 서버와 주고받습니다(`SODA_SYNC_BUSY` · `SODA_SYNC_RELOAD`는 Formentrainer와 같음).
+- 화면 점검용 주소: `fehlerklinik/?fktest=1`이면 답을 보내지 않고, `window.__fk.cur()`가 지금 문장을, `window.__fk.setStats({번호: [푼 사람, 틀린 사람]})`가 통계 숫자를 넣어 줍니다.
+
+### 틀린 답 모으기와 주 2회 문장 더하기
+
+- 오류 클리닉 · 문법 연습(Grammatikübungen) · 변화 훈련(Formentrainer)은 문항을 그 브라우저에서 처음 풀었을 때의 결과(맞음 · 틀림)와 틀린 답을 접속자 카운터 서버(Worker `soda-counter`)의 `POST /ans`로 보냅니다. 이름 · id · IP는 보내지도 적지도 않습니다. 보낸 문항은 localStorage `soda-ans:sent`에 적어 같은 브라우저에서 두 번 보내지 않습니다(회원관리에서 학습 기록으로 보이지 않게 회원 서버의 `APP_SKIP`에 넣음). 문법 연습은 연습(Übung) 화면의 문항만, 변화 훈련은 20문항 · 약한 칸 연습만(60초 도전은 빼고) 보냅니다.
+- 문항 열쇠: 오류 클리닉 `fk` = 문장 번호, 문법 연습 `sx` = `연습 번호:data-id`(예: `14:0521e11e52`, 문항은 `grammatik/uebungen/U14.json`), 변화 훈련 `ft` = `연습 id|칸`(정답 `x`와 빈칸을 `___`로 둔 문장 `s`도 함께 보냄).
+- 서버의 표: `ans_q`(앱 · 문항마다 푼 수 n · 틀린 수 w · 마지막 정답 x · 마지막 문장 s · 시각 t), `ans_g`(문항마다 서로 다른 틀린 답과 그 수, 40개까지). 첫 요청 때 자동으로 만들어집니다.
+- 오류 클리닉은 `GET /ans/stats?a=fk`(5분 캐시)로 문장마다 [푼 사람, 틀린 사람]을 받아, 5명 이상이면 풀이 아래에 「풀어 본 사람 ○명 · 틀린 사람 ○명」을 보여 줍니다. 그 전에는 유형의 연구 내용을, lehrwerk.txt 문장은 더할 때의 숫자를 「Lehrwerk 연습에서」로 보여 줍니다. 지어낸 숫자는 보여 주지 않습니다.
+- 주 2회(월 · 목) 예약 작업이 많이 틀린 문항과 자주 나온 틀린 답(D1 `soda-counter`의 두 표, 또는 `GET /ans/top?a=sx&min=3` · `a=ft`, `&fmt=tsv`면 표 글)을 읽고, 아직 없는 실수를 `lehrwerk.txt`에 문장으로 더한 뒤 build.py · verify.py를 거쳐 올립니다. 문장마다 위에 `# 출처 앱:문항 열쇠 · 틀린 답 · 날짜` 줄을 남깁니다.
+- 서버 시험: `cd tools/counter-worker/test && node ans.test.mjs ../worker.js`(Node 22.5 이상, 회원 서버 시험의 시험용 D1을 씀).
+
 ## 비즈니스 독일어 표현(`business-deutsch/`) 고치기
 
 - 카드는 `business-deutsch/index.html`의 `var D=` 한 줄에 들어 있어요. `chapters`는 상황 14개(키, 번호, 한국어 이름, 독일어 이름), `cards`는 카드, `pairs`는 부록 「헷갈리는 비즈니스 어휘」예요.
@@ -247,7 +267,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -297,7 +317,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **관리자 화면.** `https://soda-members.windschlaf.workers.dev/admin`. Worker의 비밀 변수 `ADMIN_PASSWORD`로 들어가고 12시간 유지됩니다(비밀번호를 바꾸면 전에 들어온 화면은 끝남). 복구 신청이 있으면 맨 위에 「복구 신청」(처리할 신청 수, 신청마다 연락처·남긴 말·기기 확인·계정, 「임시 복구 코드 만들기」·「신청 닫기」)이 나옵니다. 가입 통계(전체 회원과 지금까지 가입·탈퇴, 오늘·최근 7일·최근 30일 가입, 최근 7일·30일 이용 회원, 학습 기록을 저장한 회원, 최근 30일 가입 그래프), 회원 명단(아이디 검색, 최근 가입·오래된 가입·최근 이용·아이디 순, 50명씩), 「명단 내려받기 (CSV)」(아이디, 가입, 마지막 로그인, 마지막 학습, 저장된 학습 기록 수, 엑셀용 BOM), 회원별 학습 기록(아래)이 있습니다. 비밀번호와 학습자가 쓴 글·답·이름은 보이지 않습니다. 검색에 나오지 않게 막아 두었습니다.
 - **회원별 학습 기록(2026.12.13).** 회원 명단에서 아이디를 누르면(또는 `/admin#m=아이디`) 명단 아래에 그 회원의 학습 기록이 열립니다. 모든 회원의 기록이 보입니다.
   - **보이는 것.** 맨 위 카드(최근 30일 공부한 날, 최근 30일 학습 시간, 공부한 학습 자료 수, 마지막 학습), 「학습별 요약」(학습 자료마다 학습량, 「자세히」, 마지막 학습, 최근 30일 공부한 날·시간), 「날짜별 학습」(날마다 학습 자료별로 무엇을 했는지, 시각, 대략의 시간. 30일씩 「이전 날짜 더 보기」). 휴대폰에서는 학습별 요약이 표 대신 학습 자료마다 한 덩어리로 보입니다.
-  - **학습량.** Syntalab 다 읽은·읽는 중인 Lektion(자세히: Lektion 이름과 읽은 비율), Grammatikübungen 연습별 푼 문항, SODA Kinder 챕터·마친 단계·별, SODA Jugendliche·Basis·Studium·Beruf 마친 과·보는 중인 과·문제 정답, Lesetraining 텍스트별 가장 잘한 채점과 채점 횟수, Hörtraining 지문·횟수·시간, Schreibtraining 글 편수·단어 수·연습·제출, Diktattraining 세트·연습·문장·정확도, Nuancentraining 세트·단계·정답, Formentrainer 연습별 푼 문항·정답률·60초 최고 기록, Vokalab 레벨(시험용 따로)별 공부한 단어·학습됨·주차, 단어 카드 앱(Verben mit Präpositionen, Nomen-Verb-Verbindungen, Kürze, Business-Deutsch) 공부한 카드·외운 카드, Alltagsredemittel 외운 표현, Modelltest(Goethe·telc·TestDaF 디지털) 마친 영역과 점수. 그 밖의 기록은 「저장된 기록 n개」로 보입니다.
+  - **학습량.** Syntalab 다 읽은·읽는 중인 Lektion(자세히: Lektion 이름과 읽은 비율), Grammatikübungen 연습별 푼 문항, SODA Kinder 챕터·마친 단계·별, SODA Jugendliche·Basis·Studium·Beruf 마친 과·보는 중인 과·문제 정답, Lesetraining 텍스트별 가장 잘한 채점과 채점 횟수, Hörtraining 지문·횟수·시간, Schreibtraining 글 편수·단어 수·연습·제출, Diktattraining 세트·연습·문장·정확도, Nuancentraining 세트·단계·정답, Formentrainer 연습별 푼 문항·정답률·60초 최고 기록, Fehlerklinik 푼 문장·맞힌 문장·유형별 정답률, Vokalab 레벨(시험용 따로)별 공부한 단어·학습됨·주차, 단어 카드 앱(Verben mit Präpositionen, Nomen-Verb-Verbindungen, Kürze, Business-Deutsch) 공부한 카드·외운 카드, Alltagsredemittel 외운 표현, Modelltest(Goethe·telc·TestDaF 디지털) 마친 영역과 점수. 그 밖의 기록은 「저장된 기록 n개」로 보입니다.
   - **날짜와 시간.** 학습 앱이 기록에 남긴 시각(채점·풀이·마친 날, Vokalab 기록)과 서버가 모은 날짜별 학습 시각(`act`)을 합칩니다. 학습 시간은 대략의 시간입니다: Hörtraining·Diktattraining·Vokalab·Modelltest는 앱이 잰 시간, 나머지는 기록을 저장한 5분 칸 수×5분(둘 다 있으면 큰 쪽, 한 번에 3시간까지). 마지막 학습은 앱이 남긴 시각과 서버가 모은 시각으로 정하고, 둘 다 없을 때만 서버에 저장된 시각을 씁니다(이 기기에 전부터 있던 기록을 처음 올린 시각은 공부한 시각이 아니므로).
   - **날짜별 학습 시각(`act`).** 회원이 `/kv`로 값을 저장할 때마다 키의 학습 앱과 고친 시각으로 한국 날짜·앱마다 저장 수, 처음·마지막 시각, 저장한 5분 칸을 더합니다. SODA-LERNPORTAL `sync.js`가 `o:1`을 붙인 값(이 기기에 전부터 있던 값을 처음 올리거나 서버 값과 합친 것), 지운 값, 이름·화면 설정 키, 모르는 키, 30일보다 오래된 시각은 세지 않습니다. 1년이 지난 줄은 저장할 때와 회원관리 화면을 열 때 지우고, 탈퇴하면 모두 지웁니다. 2026.12.14 아침부터 모읍니다(`sys`의 `act_since`). VOKALAB(`/sync`)은 앱의 주차별 기록(log)에 날짜별 평가·학습 시간이 있어 따로 모으지 않습니다.
   - **보이지 않는 것.** 학습자가 쓴 글·답·이름(값은 받지만 화면에는 수만 나옴), 기록을 남기지 않는 학습(Sprechtraining, Präpositionen, Präfixe, Lernmethoden), 회원으로 로그인하지 않고 한 학습. 날짜를 남기지 않는 앱(Syntalab, Grammatikübungen, SODA Kinder)의 2026.12.14 전 학습은 「마지막 학습」으로만 보이고, 단어 카드 앱은 카드마다 마지막으로 확인한 날만 남습니다.
@@ -441,6 +461,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - 서버 코드: `tools/counter-worker/worker.js`. 주소는 `https://soda-counter.windschlaf.workers.dev`이고, 목차 카운터(`index.html` 「접속자 카운터」 스크립트)와 각 페이지의 `#soda-presence`가 이 주소를 씁니다.
 - Cloudflare 설정(처음 한 번): Workers & Pages → Create → Hello World로 Worker `soda-counter`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-counter` → Deploy. 표는 첫 요청 때 자동으로 만들어집니다.
 - 서버 코드를 고친 뒤: Worker `soda-counter`의 Edit code에 `worker.js` 내용을 다시 붙여 넣고 Deploy합니다. 바인딩과 `BASE_TOTAL`은 그대로 남고, 없는 칸과 표는 첫 요청 때 더해집니다.
+- 학습 앱의 답 모으기(`POST /ans`, `GET /ans/stats`, `GET /ans/top`, 2026.12.16)도 이 서버에 있습니다. 위 「오류 클리닉」의 「틀린 답 모으기와 주 2회 문장 더하기」를 봅니다.
 - 이 카운터를 켜기 전 접속자도 이어서 보여 주려면 Worker의 Settings → Variables and Secrets에 텍스트 변수 `BASE_TOTAL`(숫자)을 넣습니다. 누적 접속자에 그 수가 더해집니다.
 - 새 학습 앱 페이지를 만들 때는 `<head>`의 `#soda-analytics` 줄 바로 아래에 `#soda-presence` 스크립트를 같이 넣습니다(`tools/seo.py`가 쓰는 틀과 같은 자리).
 

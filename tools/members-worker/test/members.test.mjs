@@ -507,6 +507,7 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
     R('soda-schreib-sent', { 'b1-02': { at: '2026-12-11 19:30' } }, 'schreib'),
     R('soda-diktat-v1', { v: 1, sets: { 'a1-01': { n: 2, ts: at(0, 7), best: 92 } }, hist: [{ ts: at(0, 7), name: 'A1 · Set 01', n: 15, a1: 88.4, secs: 600 }], prog: {}, rev: {} }, 'diktat'),
     R('soda-nuance:teil', { a: { s: 7, t: 8, d: at(0, 6) }, b1: { s: 5, t: 8, d: at(-3, 6) } }, 'nuance'),
+    R('soda-fehler:v1', { v: 1, it: { rwo01: [2, 1, 2, at(0, 10)], s011: [1, 0, 0, at(0, 10)], x: 'bad' }, log: [{ t: at(0, 10), m: 'p', ty: '', n: 3, s: 1, sec: 300 }, { t: at(-1, 20), m: 'w', ty: 'wo', n: 2, s: 2, sec: 120 }] }, 'fehler'),
     R('voka-all-plan', { weeks: [{ start: 0, size: 50 }, { start: 50, size: 50 }], cur: 1 }, 'vokalab'),
     R('voka-all-w1-state', { mastery: { 0: { rated: 1 }, 1: { learned: true }, 2: {} } }, 'vokalab'),
     R('voka-all-w1-log', [
@@ -538,6 +539,8 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
   assert.equal(A.schreib.amount, '글 1편 · 단어 7개 · 연습 1개 · 제출 1편');
   assert.equal(A.diktat.amount, '세트 1개 · 연습 1번 · 문장 15개 · 약 10분');
   assert.equal(A.nuance.amount, '세트 1개 · 단계 2개 · 정답 12/16'); assert.deepEqual(A.nuance.items, ['Teil · A1·A2 7/8, B1 5/8']);
+  assert.equal(A.fehler.amount, '푼 문장 2개 · 맞힌 문장 1개 · 정답률 33%'); assert.equal(A.fehler.name, 'Fehlerklinik'); assert.equal(A.fehler.sub, '오류 클리닉');
+  assert.deepEqual(A.fehler.items, ['모든 유형 · 1/3 · 정답률 33%', '어순 · 2/2 · 정답률 100%']);
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
   assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차']);
   assert.equal(A.vmp.amount, '카드 3장 공부 · 외운 카드 2장 (전체 324장)');

@@ -1514,9 +1514,36 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
   window.addEventListener('pagehide', ansFlush);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') ansFlush(); });
 
+  /* 답 모으기: 연습(Übung) 문항을 이 브라우저에서 처음 풀었을 때의 결과와 답을 이름 없이 soda-counter Worker(POST /ans, a='sx')로 보냅니다.
+     문항 열쇠는 '연습 번호:data-id'이고, Fehlerklinik이 주 2회 많이 틀린 문항을 새 문장으로 만들 때 uebungen/U*.json에서 문항을 찾습니다.
+     보낸 문항은 localStorage 'soda-ans:sent'(Lehrwerk 앱 공통)에 적어 두 번 보내지 않습니다. 빈 답은 보내지 않습니다. */
+  var ANS_URL = 'https://soda-counter.windschlaf.workers.dev/ans';
+  function ansLog(it, ok, given) {
+    var id = it && it.getAttribute('data-id');
+    given = String(given == null ? '' : given).replace(/\s+/g, ' ').trim();
+    if (!curU || !id || !given.replace(/[|\s]/g, '') || location.protocol === 'file:') return;
+    var key = 'sx:' + curU + ':' + id;
+    try {
+      var m = JSON.parse(localStorage.getItem('soda-ans:sent') || '{}');
+      if (!m || typeof m !== 'object') m = {};
+      if (m[key]) return;
+      m[key] = 1;
+      var ks = Object.keys(m);
+      if (ks.length > 4000) ks.slice(0, ks.length - 3000).forEach(function (x) { delete m[x]; });
+      localStorage.setItem('soda-ans:sent', JSON.stringify(m));
+    } catch (e) {}
+    var o = { a: 'sx', q: (curU + ':' + id).replace(/[^\w|.:+\-]/g, '_').slice(0, 80), ok: ok ? 1 : 0 };
+    if (!ok) o.g = given.slice(0, 60);
+    var body = JSON.stringify(o);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(ANS_URL, new Blob([body], { type: 'text/plain' }))) return;
+      if (window.fetch) fetch(ANS_URL, { method: 'POST', body: body, mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (e) {}
+  }
   function pickErr(it, w) {
     if (it.classList.contains('done')) return;
     var x = it.getAttribute('data-x'), good = w.getAttribute('data-w') === x;
+    ansLog(it, good, w.textContent);
     it.classList.add('done');
     if (good) it.classList.add('ok');
     w.classList.add('picked', good ? 'right' : 'wrong');
@@ -1586,6 +1613,8 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
         bd.className = 'qbuild ' + (s ? (good ? 'right' : 'wrong') : '');
       }
     }
+    if (!peek) ansLog(it, good, t === 'fill' ? Array.prototype.map.call(it.querySelectorAll('.qin'), function (i) { return i.value; }).join(' | ')
+      : t === 'tr' ? it.querySelector('.qtr').value : Array.prototype.map.call(it.querySelector('.qbuild').children, function (c) { return c.textContent; }).join(' '));
     if (peek) { it.classList.add('done', 'peek'); showSol(it); }
     else if (good) { it.classList.add('done', 'ok'); showSol(it); }
     scoreUpdate();
@@ -1771,6 +1800,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
     }
     it.classList.add('done');
     if (b.dataset.c === '1') it.classList.add('ok');
+    ansLog(it, b.dataset.c === '1', b.textContent.replace(/^\s*[a-h]\)\s*/, ''));
     scoreUpdate();
     b.classList.add(b.dataset.c === '1' ? 'right' : 'wrong');
     it.querySelectorAll('.qo[data-c="1"]').forEach(function (x) { x.classList.add('right'); });

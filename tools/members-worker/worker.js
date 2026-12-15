@@ -99,6 +99,7 @@ const APP_LIST = [
   ['diktat', 'Diktattraining', '받아쓰기 훈련', /^soda-diktat-v1$/],
   ['nuance', 'Nuancentraining', '뉘앙스 훈련', /^soda-nuance:/],
   ['formen', 'Formentrainer', '변화 훈련', /^soda-formen:/],
+  ['fehler', 'Fehlerklinik', '오류 클리닉', /^soda-fehler:/],
   ['vokalab', 'Vokalab', '독일어 단어장', /^voka-/],
   ['vmp', 'Verben mit Präpositionen', '동사와 전치사 결합', /^soda-vmp-leitner/],
   ['nvv', 'Nomen-Verb-Verbindungen', '명사와 동사 연어', /^soda-nvv-(leitner|known)/],
@@ -114,7 +115,7 @@ const APP_LIST = [
   ['zdz', 'Zwischen den Zeilen', '독해 텍스트', /^zdz-ans:/],
   ['einstufung', 'Einstufungstest', '레벨 테스트', /^soda-einstufungstest/]
 ];
-const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set)$/; // 이름 칸과 화면 설정(학습 기록이 아님)
+const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set|soda-fehler:set|soda-ans:sent)$/; // 이름 칸과 화면 설정, 이름 없이 보낸 답의 목록(학습 기록이 아님)
 const APP_NAMES = {};
 APP_LIST.forEach(x => { APP_NAMES[x[0]] = [x[1], x[2]]; });
 APP_NAMES.other = ['그 밖의 기록', ''];
@@ -953,6 +954,9 @@ function recLib() {
     part: '분사를 형용사로', pattr: '확장된 분사 수식어', k1: '접속법 I', vermut: '추측의 화법조동사', passx: '수동의 확장과 대체',
     gpr: '2격 전치사', appos: '동격', nom: '명사체' };
   var FMM = { p: '20문항', t: '60초 도전', w: '약한 칸' };
+  /* Fehlerklinik 유형 이름(fehlerklinik/tools/build.py의 TYPES)과 푸는 방식 */
+  var FK = { wo: '어순', ar: '관사와 명사', ka: '격', pr: '전치사', vf: '동사 변화', te: '시제', aj: '형용사', kn: '문장 잇기', wa: '낱말 고르기', rs: '철자', po: '대명사', vk: '동사 구문' };
+  var FKM = { p: '진료', w: '틀린 문장 다시' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
   function num(x) { x = Number(x); return isFinite(x) ? x : 0; }
@@ -1115,6 +1119,24 @@ function recLib() {
       ev(events, t, kday(t), (FM[x.d] || String(x.d || '')) + ' · ' + (FMM[x.m] || '') + ' ' + num(x.s) + '/' + num(x.n), num(x.sec) / 60);
     });
     return { amount: '연습 ' + items.length + '개 · 문항 ' + n0(n) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : ''), items: items, events: events };
+  };
+  /* Fehlerklinik: soda-fehler:v1 { it: { 문장 번호: [푼 횟수, 맞힌 횟수, 마지막 결과 0 · 1 · 2(맞힘), 마지막 시각] },
+       log: [{ t, m: 'p' · 'w', ty: 유형(섞어서 풀면 ''), n, s, sec }] } (soda-fehler:set은 화면 설정이라 APP_SKIP)
+     문장 번호만으로는 유형을 알 수 없어 유형별 숫자는 회차 기록(log)으로 셉니다. */
+  P.fehler = function (R) {
+    var S = obj(first(R, 'soda-fehler:v1')), I = obj(S.it), n = 0, c = 0, ok = 0, seen = 0, items = [], events = [], by = {};
+    Object.keys(I).forEach(function (id) {
+      var x = arr(I[id]); if (!num(x[0])) return;
+      seen++; n += num(x[0]); c += num(x[1]); if (num(x[2]) === 2) ok++;
+    });
+    arr(S.log).forEach(function (x) {
+      x = obj(x); var t = num(x.t); if (t <= 0) return;
+      var nm = x.ty ? (FK[x.ty] || String(x.ty)) : '모든 유형', b = by[nm] || (by[nm] = { n: 0, s: 0 });
+      b.n += num(x.n); b.s += num(x.s);
+      ev(events, t, kday(t), nm + ' · ' + (FKM[x.m] || '') + ' ' + num(x.s) + '/' + num(x.n), num(x.sec) / 60);
+    });
+    Object.keys(by).forEach(function (k) { items.push(k + ' · ' + by[k].s + '/' + by[k].n + ' · 정답률 ' + pct(by[k].s, by[k].n) + '%'); });
+    return { amount: '푼 문장 ' + n0(seen) + '개 · 맞힌 문장 ' + n0(ok) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : ''), items: items, events: events };
   };
   /* Vokalab(/sync): 레벨 접두어마다 plan { weeks, cur }, w주-state { mastery: { 단어 자리: { rated, learned } } }, w주-log [{ ts, type, msg }] */
   P.vokalab = function (R) {
