@@ -302,9 +302,9 @@ h1:focus{outline:none}
 #inhalt .cat.zert.solo .grid,#inhalt .cat.zert.solo .grid.one{display:flex;flex-direction:column}
 #inhalt .cat.zert.solo .grid.one li{flex:0 0 auto}
 /* Lernmethoden: 칸에는 제목(독일어 공부법)과 업데이트 날짜만 둡니다 (2026.12.15)
-   621px 이상은 왼쪽에 제목, 오른쪽 가운데에 날짜와 화살표를 놓습니다. 제목 오른쪽 84px은 날짜 자리입니다.
+   621px 이상은 왼쪽에 제목, 오른쪽 가운데에 날짜와 화살표를 놓습니다. 제목 오른쪽 84px은 날짜 자리입니다. 제목 글자는 Wortschatz·Modelltest 칸과 같은 19px입니다(2026.12.16).
    핸드폰(620px 이하)은 section의 zeile 클래스로 다른 묶음과 같은 한 줄 칸입니다. */
-@media (min-width:621px){#inhalt .cat.zert.solo .tile{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}#inhalt .cat.zert.solo .tile .ttl{flex:1 1 auto;min-width:0;margin:0;padding-right:84px}#inhalt .cat.zert.solo .tile .upd{top:50%;right:84px;transform:translateY(-50%)}#inhalt .cat.zert.solo .tile-foot{margin:0;padding:0!important}}
+@media (min-width:621px){#inhalt .cat.zert.solo .tile{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}#inhalt .cat.zert.solo .tile .ttl{flex:1 1 auto;min-width:0;margin:0;padding-right:84px;font-size:19px;line-height:1.3}#inhalt .cat.zert.solo .tile .upd{top:50%;right:84px;transform:translateY(-50%)}#inhalt .cat.zert.solo .tile-foot{margin:0;padding:0!important}}
 @media (max-width:1000px){
   #inhalt .side-r{grid-template-columns:repeat(2,1fr)}
   #inhalt .cat:nth-child(n+3){grid-column:1/-1}
