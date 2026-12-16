@@ -1515,7 +1515,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') ansFlush(); });
 
   /* 답 모으기: 연습(Übung) 문항을 이 브라우저에서 처음 풀었을 때의 결과와 답을 이름 없이 soda-counter Worker(POST /ans, a='sx')로 보냅니다.
-     문항 열쇠는 '연습 번호:data-id'이고, Fehlerklinik이 주 2회 많이 틀린 문항을 새 문장으로 만들 때 uebungen/U*.json에서 문항을 찾습니다.
+     문항 열쇠는 '연습 번호:data-id'이고, Fehlerklinik이 주 3회 많이 틀린 문항을 새 문장으로 만들 때 uebungen/U*.json에서 문항을 찾습니다.
      보낸 문항은 localStorage 'soda-ans:sent'(Lehrwerk 앱 공통)에 적어 두 번 보내지 않습니다. 빈 답은 보내지 않습니다. */
   var ANS_URL = 'https://soda-counter.windschlaf.workers.dev/ans';
   function ansLog(it, ok, given) {

@@ -11,7 +11,7 @@ import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(TOOLS)
-# 문장 원본(앞에서부터 차례로). lehrwerk.txt는 Lehrwerk 사용자의 오답에서 만든 문장으로, 주 2회 더합니다(없어도 됩니다).
+# 문장 원본(앞에서부터 차례로). lehrwerk.txt는 Lehrwerk 사용자의 오답에서 만든 문장으로, 주 3회 더합니다(없어도 됩니다).
 SOURCES = [('research.txt', 'r'), ('syntalab.txt', 's'), ('lehrwerk.txt', 'u')]
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
 # 유형: 연구에서 한국인 학습자가 많이 틀린다고 본 순서(동사 위치 → 관사 → 격 → 전치사 → 동사 변화 → haben/sein → 형용사 어미 → 접속사 → 낱말 → 철자),

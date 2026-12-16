@@ -11,7 +11,7 @@
    목록의 레벨 거르기는 sessionStorage 'soda-formen:lv'(이 탭에서만).
    답 모으기: 한 문항(it.sig)을 이 브라우저에서 처음 풀었을 때의 결과와 답을 이름 없이 soda-counter Worker(POST /ans, a='ft')로 보냅니다
      (문항 열쇠 '연습 id|칸', 정답 x, 빈칸을 ___로 둔 문장 s, 틀렸으면 쓴 답 g). 60초 도전은 보내지 않습니다.
-     Fehlerklinik이 주 2회 많이 틀린 칸을 새 문장으로 만들 때 씁니다. 보낸 문항은 localStorage 'soda-ans:sent'(Lehrwerk 앱 공통)에 적어 두 번 보내지 않습니다.
+     Fehlerklinik이 주 3회 많이 틀린 칸을 새 문장으로 만들 때 씁니다. 보낸 문항은 localStorage 'soda-ans:sent'(Lehrwerk 앱 공통)에 적어 두 번 보내지 않습니다.
    학습 포탈에 로그인한 브라우저에서는 /SODA-LERNPORTAL/sync.js가 두 값을 서버와 주고받습니다. 이 앱은 기록을 쓸 때마다 바로 앞에서 다시 읽어
    그 연습 · 그 칸만 고치므로 다른 기기에서 받은 기록을 지우지 않습니다. 그래서 SODA_SYNC_BUSY는 쓰는 그 순간에만 참입니다. */
 (function () {
