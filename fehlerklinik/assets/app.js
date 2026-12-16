@@ -30,7 +30,7 @@
   var LOGO = 'assets/logo.png', TITLE = document.title, BRAND = 'SODA FEHLERKLINIK';
   var KEY = 'soda-fehler:v1', SKEY = 'soda-fehler:set', STKEY = 'soda-fehler:stats', SENT = 'soda-ans:sent';
   var API = 'https://soda-counter.windschlaf.workers.dev/ans', MIN_N = 5, N_SESSION = 20;
-  var PRIO = { wo: 1.5, ar: 1.4, ka: 1.35, pr: 1.3, vf: 1.2, te: 1.2, aj: 1.1, kn: 1.05, wa: 1, rs: 0.95, po: 0.95, vk: 0.95 };
+  var PRIO = { wo: 1.5, ar: 1.4, ka: 1.35, pr: 1.3, vf: 1.2, te: 1.2, aj: 1.1, kn: 1.05, wa: 1, rs: 0.95, po: 0.95, vk: 0.95, ng: 1, zs: 0.95 };
   var TEST = /[?&]fktest=1(&|$)/.test(location.search);
   var S20 = 'viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var ICON = {
