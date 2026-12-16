@@ -400,6 +400,26 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 @supports (width:1cqw){@media (min-width:1001px){#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{font-size:clamp(20px,7.3cqw,25px)}}}
 /* 한 줄로 쌓이는 화면(700px 이하)에서는 칸 높이를 내용에 맞춥니다(621–700px에서 칸이 220px로 늘어나던 것을 막음) */
 @media (max-width:700px){#inhalt .cat[aria-labelledby="cat-training"] .grid li{flex:0 0 auto}}
+/* ── Grammatik 타일(621px 이상, 2026.12.16) ──
+   「Lektion 37개 · C1 문법 9개」 같은 개수 표시는 두지 않습니다.
+   분류(독일어)·제목(한국어)·설명을 붙여서 왼쪽 정렬하고, 세 줄 묶음을 칸 전체 높이의 가운데에 놓습니다.
+   업데이트 날짜는 오른쪽 위, 화살표는 오른쪽 아래에 놓고, 둘은 같은 오른쪽 선에 섭니다(Training 타일과 같은 배치).
+   제목·설명 글자 크기는 옆 Lehrbuch·Training 타일과 같습니다. 1001px 이상에서는 타일 너비에 맞춰 바뀝니다.
+   핸드폰(620px 이하)은 아래 「핸드폰에서 한 줄에 하나(.zeile)」 규칙을 씁니다. */
+@media (min-width:621px){
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one li{min-width:0}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile{--go:36px;justify-content:center;min-height:110px;padding:14px 18px}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .upd{right:18px}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .lab{line-height:1.3}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .ttl{margin-top:4px;padding-right:calc(var(--go) + 10px);font-size:21px;line-height:1.25}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .dsc{margin-top:5px;padding-right:calc(var(--go) + 10px);font-size:13px;line-height:1.45;text-wrap:balance}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .tile-foot{position:absolute;right:18px;bottom:14px;margin:0;padding:0!important}
+}
+@media (min-width:1001px){
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one li{container-type:inline-size}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .tile-foot{bottom:18px}
+}
+@supports (width:1cqw){@media (min-width:1001px){#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .ttl{font-size:clamp(20px,7.3cqw,25px)}#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .dsc{font-size:clamp(12.5px,4.1cqw,13.5px)}}}
 /* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자, 재방문율, 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker), 맨 오른쪽에 회원 수(soda-members Worker). 서버 답이 오기 전에는 숨김 */
 #inhalt .vc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px 22px;background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;opacity:0;transition:opacity .4s var(--ease)}
 #inhalt .vc.on{opacity:1}
@@ -528,19 +548,19 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid one">
         <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.06</span></span>
           <span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">Lektion 37개 · C1 문법 9개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         <li><a class="tile" href="grammatik/#/uebungen" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.11.27</span></span>
           <span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">Lektion별 연습 46개 · 1,667문항</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         <li><a class="tile" href="formentrainer/" style="--i:2"><span class="upd"><span>업데이트</span><span>2026.12.15</span></span>
           <span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">연습 25가지 · A1–C1</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         <li><a class="tile" href="fehlerklinik/" style="--i:3"><span class="upd"><span>업데이트</span><span>2026.12.16</span></span>
           <span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">문장 561개 · A1–C1</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </section>
