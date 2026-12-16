@@ -1,6 +1,8 @@
 /* SODA FEHLERKLINIK · Sophia Deutsch Akademie
    한국인 학습자가 자주 틀리는 문장을 찾아 고치는 연습. 문장은 assets/data.js(tools/build.py가 tools/*.txt에서 만듦).
    화면: 표지(#/) → 진료실(#/liste: 독일어 건강 체크 · 레벨 고르기 · 모든 유형 섞어서 · 유형 목록) → 유형 하나(#/t/<유형>) → 풀기 → 결과
+   유형 목록: 카드마다 「누적 틀린 횟수」(모든 레벨)를 보여 주고 그 수가 많은 순서로 놓습니다(같으면 연구 순서). 누적 틀린 횟수 =
+     data.js types의 base(연구를 바탕으로 정한 기본값, tools/build.py) + /ans/stats?a=fk의 그 유형 문장 「틀린 사람」 수 합.
    레벨: 전체 또는 한 레벨만 고릅니다. 한 레벨을 고르면 유형 목록 · 문장 수 · 기록이 모두 그 레벨 문장만으로 바뀌고, 그 레벨 문장이 없는 유형은 숨깁니다.
    독일어 건강 체크: 이 브라우저의 풀이 기록(레벨과 상관없이 모두)으로 푼 유형마다 정답률과 상태(푼 문장 2개부터: 80% 이상 좋음 · 60% 이상 주의 ·
      그 아래 관리 필요)를 보여 주고, 챙길 곳(푼 문장 2개 이상 · 정답률 80% 미만 · 다시 볼 문장이 있는 유형 최대 3개) · 종합 의견 ·
@@ -16,6 +18,7 @@
    설정: localStorage 'soda-fehler:set' { lv: [고른 레벨 하나] (비었거나 둘 이상이면 전체), nm: 건강 체크에 적을 이름 }
    통계: 한 문장을 이 브라우저에서 처음 푼 결과(맞힘 · 틀림)와 틀리게 고친 말을 이름 없이 soda-counter Worker(POST /ans)로 보냅니다.
      /ans/stats?a=fk에서 문장마다 [푼 사람, 틀린 사람] 수를 받아 5명 이상이면 풀이에 보여 주고, 그 전에는 유형마다 연구에서 나온 내용을 보여 줍니다.
+     같은 수로 진료실 유형 카드의 누적 틀린 횟수를 셉니다(새로 받으면 카드만 다시 그림).
      받은 수는 sessionStorage 'soda-fehler:stats'에 10분 둡니다. 보낸 문장은 localStorage 'soda-ans:sent'(다른 Lehrwerk 앱과 같은 칸)에 적어 두 번 보내지 않습니다.
    학습 포탈 · 회원 로그인 브라우저에서는 /SODA-LERNPORTAL/sync.js가 'soda-fehler:' 값을 서버와 주고받습니다.
    이 앱은 기록을 쓸 때마다 바로 앞에서 다시 읽고 그 문장만 고치므로 다른 기기에서 받은 기록을 지우지 않습니다. */
@@ -140,15 +143,25 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   /* ───────── 통계(이름 없이) ───────── */
-  var ST = null;   /* { q: { id: [푼 사람, 틀린 사람] } } */
-  function loadStats() {
+  var ST = null, stTried = 0;   /* ST: { q: { id: [푼 사람, 틀린 사람] }, at 받은 시각 } */
+  function loadStats() {   /* 시작할 때와 진료실을 그릴 때 부름. 받은 지 10분이 안 됐으면 그대로 쓰고, 못 받았으면 1분 뒤에 다시 */
+    if (ST && Date.now() - ST.at < 600000) return;
     try { var c = JSON.parse(sessionStorage.getItem(STKEY) || 'null'); if (c && c.q && Date.now() - c.at < 600000) { ST = c; return; } } catch (e) {}
-    if (!window.fetch) return;
+    if (!window.fetch || Date.now() - stTried < 60000) return;
+    stTried = Date.now();
     fetch(API + '/stats?a=fk', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.q || typeof j.q !== 'object') return;
       ST = { q: j.q, at: Date.now() };
       try { sessionStorage.setItem(STKEY, JSON.stringify(ST)); } catch (e) {}
+      refreshGrid();
     }).catch(function () {});
+  }
+  /* 유형마다 누적 틀린 횟수: 연구를 바탕으로 정한 기본값(base) + 그 유형 문장의 「틀린 사람」 수 합(모든 레벨, 문장마다 처음 푼 결과) */
+  function wrongCounts() {
+    var c = {};
+    D.types.forEach(function (t) { c[t.k] = Math.max(0, +t.base || 0); });
+    if (ST && ST.q) Object.keys(ST.q).forEach(function (id) { var x = BY[id], q = ST.q[id]; if (x && Array.isArray(q)) c[x.t] += Math.max(0, +q[1] || 0); });
+    return c;
   }
   function sentOnce(k) {
     try {
@@ -368,28 +381,42 @@
   }
 
   /* ───────── 진료실(목록) ───────── */
-  function renderList() {
-    document.title = '진료실 · ' + BRAND;
-    var cur = curLv(), all = pool(''), shown = [], hid = [];
-    D.types.forEach(function (t) { (pool(t.k).length ? shown : hid).push(t); });   /* 고른 레벨 문장이 없는 유형은 숨김 */
-    var cards = shown.map(function (t, i) {
-      var list = pool(t.k), r = sumRec(list);
+  /* 유형 카드: 누적 틀린 횟수가 많은 순서(같으면 연구 순서). 고른 레벨에 문장이 없는 유형은 뺌. still: 다시 그릴 때 등장 움직임 없이 */
+  function typeGrid(still) {
+    var cur = curLv(), wc = wrongCounts(), shown = [];
+    D.types.forEach(function (t, i) { if (pool(t.k).length) shown.push({ t: t, i: i, w: wc[t.k] }); });
+    shown.sort(function (a, b) { return b.w - a.w || a.i - b.i; });
+    return '<ul class="ft-grid fk-grid' + (still ? ' still' : '') + '">' + shown.map(function (o, i) {
+      var t = o.t, list = pool(t.k), r = sumRec(list);
       var st = r.seen ? '<span class="ft-st"><b>' + pct(r.c, r.n) + '%</b> · ' + r.seen + ' / ' + list.length + '문장</span>' + accBar(pct(r.ok, list.length))
         : '<span class="ft-st new">아직 풀지 않았어요</span>';
       return '<li style="--i:' + i + '"><a class="ft-card" href="#/t/' + t.k + '">' +
         '<span class="ft-card-h"><span class="ft-card-de" lang="de">' + esc(t.de) + '</span><span class="fk-n">' + (cur ? cur + ' · ' : '') + list.length + '문장</span></span>' +
-        '<b class="ft-card-t">' + esc(t.ko) + '</b><span class="ft-card-s">' + esc(t.sub) + '</span>' + st + '</a></li>';
-    }).join('');
+        '<b class="ft-card-t">' + esc(t.ko) + '</b>' +
+        '<span class="fk-wc">' + ICON.users + '<span>누적 틀린 횟수 <b>' + num(o.w) + '</b>회</span></span>' + st + '</a></li>';
+    }).join('') + '</ul>';
+  }
+  function refreshGrid() {   /* 통계를 새로 받으면 진료실의 유형 카드만 다시 그림(카드에 초점이 있으면 그대로 둠) */
+    if (P || hash() !== 'liste') return;
+    var ul = app.querySelector('.fk-grid'), ae = document.activeElement;
+    if (!ul || (ae && ul.contains(ae))) return;
+    ul.outerHTML = typeGrid(true);
+  }
+  function renderList() {
+    document.title = '진료실 · ' + BRAND;
+    loadStats();
+    var cur = curLv(), all = pool(''), hid = D.types.filter(function (t) { return !pool(t.k).length; });   /* 고른 레벨 문장이 없는 유형은 숨김 */
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + topBar() +
       '<div class="sec-h"><span class="kicker">FEHLERKLINIK</span><h1>오류 클리닉</h1>' +
-      '<p>한국인 학습자가 자주 틀리는 문장을 고쳐요. 틀린 낱말을 눌러 찾고, 그 자리를 바르게 고쳐 쓰면 풀이가 나와요. 유형은 연구에서 한국인이 많이 틀린다고 본 순서로 놓았어요.</p></div>' +
+      '<p>한국인 학습자가 자주 틀리는 문장을 고쳐요. 틀린 낱말을 눌러 찾고, 그 자리를 바르게 고쳐 쓰면 풀이가 나와요. 유형은 학습자가 많이 틀린 순서로 놓았어요.</p></div>' +
       checkHTML() +
       '<div class="ft-box fk-lvbox"><h2 class="ft-box-h">레벨<small>' + (cur || '전체') + ' · ' + all.length + '문장</small></h2>' + lvToggles('') + lvNote(all.length) + '</div>' +
       '<h2 class="ft-sub fk-h2">모든 유형 섞어서' + (cur ? '<small>' + cur + '</small>' : '') + '</h2>' + modesHTML('') +
-      '<section class="ft-grp" aria-labelledby="g-ty"><h2 class="ft-grp-h" id="g-ty">유형별로<small lang="de">Fehlertypen</small>' + (cur ? '<small>' + cur + ' 문장이 있는 유형 ' + shown.length + '개</small>' : '') + '</h2>' +
+      '<section class="ft-grp" aria-labelledby="g-ty"><h2 class="ft-grp-h" id="g-ty">유형별로<small lang="de">Fehlertypen</small>' + (cur ? '<small>' + cur + ' 문장이 있는 유형 ' + (D.types.length - hid.length) + '개</small>' : '') + '</h2>' +
+      '<p class="ft-note fk-order">많이 틀린 순서예요. 누적 틀린 횟수(모든 레벨)는 연구를 바탕으로 정한 기본값에서 시작해, 학습자가 문장을 처음 풀다 틀릴 때마다 1씩 늘어요.</p>' +
       (hid.length ? '<p class="ft-note fk-hid">' + cur + ' 문장이 없어 숨긴 유형: ' + hid.map(function (t) { return esc(t.ko); }).join(' · ') + '</p>' : '') +
-      '<ul class="ft-grid">' + cards + '</ul></section>' +
-      '<p class="fk-foot">문장을 처음 푼 결과와 틀리게 고친 말은 이름 없이 모아 「풀어 본 사람 · 틀린 사람」 수와 새 문장을 만드는 데 써요.</p></main>';
+      typeGrid(false) + '</section>' +
+      '<p class="fk-foot">문장을 처음 푼 결과와 틀리게 고친 말은 이름 없이 모아 「풀어 본 사람 · 틀린 사람」 수, 유형별 누적 틀린 횟수, 새 문장을 만드는 데 써요.</p></main>';
   }
 
   /* ───────── 유형 하나 ───────── */
@@ -686,7 +713,7 @@
     window.scrollTo(0, y);
     return true;
   };
-  if (TEST) window.__fk = { cur: function () { return P && P.it; }, stage: function () { return P && P.stage; }, items: IT, setStats: function (q) { ST = { q: q, at: Date.now() }; } };
+  if (TEST) window.__fk = { cur: function () { return P && P.it; }, stage: function () { return P && P.stage; }, items: IT, counts: wrongCounts, setStats: function (q) { ST = { q: q, at: Date.now() }; refreshGrid(); } };
   loadStats();
   route(false);
 })();

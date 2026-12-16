@@ -16,29 +16,33 @@ SOURCES = [('research.txt', 'r'), ('syntalab.txt', 's'), ('lehrwerk.txt', 'u')]
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
 # 유형: 연구에서 한국인 학습자가 많이 틀린다고 본 순서(동사 위치 → 관사 → 격 → 전치사 → 동사 변화 → haben/sein → 형용사 어미 → 접속사 → 낱말 → 철자),
 # 그다음 빈도 자료가 없는 대명사 · 동사 구문. res는 실제 기록이 쌓이기 전에 보여 주는 연구 내용(출처는 적지 않음).
+# sub는 유형 화면 제목 아래 설명(진료실 카드에는 쓰지 않음).
+# base는 진료실 「유형별로」의 「누적 틀린 횟수」가 시작하는 기본값(가정, 합 1,000)입니다. 위 연구 순서와 「문법 실수의 약 3분의 1이 낱말 위치
+#   실수」(wo의 res)를 바탕으로 정했고, 화면은 base + 실제로 틀린 사람 수(/ans/stats?a=fk, 문장마다 처음 푼 결과)로 많이 틀린 순서대로 유형을 놓습니다.
+#   올린 뒤에는 base를 바꾸지 않습니다(바꾸면 화면의 누적 수가 갑자기 달라짐).
 TYPES = [
-    {'k': 'wo', 'ko': '어순', 'de': 'Wortstellung', 'sub': '동사 자리 · 문장 틀 · 종속절 동사 끝',
+    {'k': 'wo', 'ko': '어순', 'de': 'Wortstellung', 'sub': '동사 자리 · 문장 틀 · 종속절 동사 끝', 'base': 330,
      'res': '독일어 학습자 작문을 모은 자료에서 문법 실수의 약 3분의 1이 낱말 위치 실수였어요. 영어를 먼저 배운 학습자에게서 “Heute ich lerne …” 같은 실수가 훨씬 많이 나왔어요.'},
-    {'k': 'ar', 'ko': '관사와 명사', 'de': 'Artikel und Nomen', 'sub': '관사 빠뜨리기 · 명사의 성 · 복수',
+    {'k': 'ar', 'ko': '관사와 명사', 'de': 'Artikel und Nomen', 'sub': '관사 빠뜨리기 · 명사의 성 · 복수', 'base': 140,
      'res': '한국인 학습자의 관사 실수 가운데 부정관사(ein)와 관련된 실수가 아주 큰 비중을 차지했어요.'},
-    {'k': 'ka', 'ko': '격', 'de': 'Kasus', 'sub': '전치사 뒤 격 · 동사가 고르는 격 · n-변화',
+    {'k': 'ka', 'ko': '격', 'de': 'Kasus', 'sub': '전치사 뒤 격 · 동사가 고르는 격 · n-변화', 'base': 120,
      'res': '학습자 작문의 전치사구 실수 가운데 약 절반이 격을 잘못 고른 실수였어요.'},
-    {'k': 'pr', 'ko': '전치사', 'de': 'Präpositionen', 'sub': 'nach · zu · bei, 때를 나타내는 전치사, 동사와 짝인 전치사',
+    {'k': 'pr', 'ko': '전치사', 'de': 'Präpositionen', 'sub': 'nach · zu · bei, 때를 나타내는 전치사, 동사와 짝인 전치사', 'base': 100,
      'res': '한국인 학습자 연구에서 전치사는 실수가 많이 나오는 곳으로 꼽혔어요. 한국어는 “~에, ~로”처럼 조사를 명사 뒤에 붙이기 때문이에요.'},
-    {'k': 'vf', 'ko': '동사 변화', 'de': 'Verbformen', 'sub': '주어와 동사 맞추기 · 불규칙 변화 · 명령형',
+    {'k': 'vf', 'ko': '동사 변화', 'de': 'Verbformen', 'sub': '주어와 동사 맞추기 · 불규칙 변화 · 명령형', 'base': 80,
      'res': '한국어에는 주어에 따라 동사 꼴이 바뀌는 규칙이 없어서 한국인 학습자가 특히 어려워한다는 연구가 있어요.'},
-    {'k': 'te', 'ko': '시제', 'de': 'Tempus', 'sub': '완료 조동사 고르기 · 과거분사 · 과거형',
+    {'k': 'te', 'ko': '시제', 'de': 'Tempus', 'sub': '완료 조동사 고르기 · 과거분사 · 과거형', 'base': 60,
      'res': '영어를 먼저 배운 한국인 학습자는 have 하나로 완료를 만드는 영어 때문에 완료 조동사(haben · sein)를 자주 헷갈려요.'},
-    {'k': 'aj', 'ko': '형용사', 'de': 'Adjektive', 'sub': '형용사 어미 · 비교급 · 분사',
+    {'k': 'aj', 'ko': '형용사', 'de': 'Adjektive', 'sub': '형용사 어미 · 비교급 · 분사', 'base': 50,
      'res': '형용사 어미는 학습자 작문에서 고질적으로 나오는 실수로 꼽혀요.'},
-    {'k': 'kn', 'ko': '문장 잇기', 'de': 'Konnektoren', 'sub': 'weil · damit · als · wenn · ob, 관계문, zu 부정형',
+    {'k': 'kn', 'ko': '문장 잇기', 'de': 'Konnektoren', 'sub': 'weil · damit · als · wenn · ob, 관계문, zu 부정형', 'base': 40,
      'res': '한국인 학습자 작문에서 목적(damit)과 원인(weil)을 헷갈린 예가 보고됐어요. 한국어 연결어미는 한 꼴이 여러 뜻을 맡기 때문이에요.'},
-    {'k': 'wa', 'ko': '낱말 고르기', 'de': 'Wortwahl', 'sub': '한국어 · 영어식 표현, 헷갈리는 낱말, 연어',
+    {'k': 'wa', 'ko': '낱말 고르기', 'de': 'Wortwahl', 'sub': '한국어 · 영어식 표현, 헷갈리는 낱말, 연어', 'base': 30,
      'res': '5년 동안 학습자를 지켜본 연구에서 낱말 선택 실수는 학년이 올라가도 줄지 않았어요.'},
-    {'k': 'rs', 'ko': '철자', 'de': 'Rechtschreibung', 'sub': '대문자 · ß · ss · 움라우트',
+    {'k': 'rs', 'ko': '철자', 'de': 'Rechtschreibung', 'sub': '대문자 · ß · ss · 움라우트', 'base': 25,
      'res': '5년 동안 학습자를 지켜본 연구에서 철자 실수는 5년 내내 많이 나온 실수였어요.'},
-    {'k': 'po', 'ko': '대명사', 'de': 'Pronomen', 'sub': '인칭대명사의 격 · 재귀대명사 · es', 'res': ''},
-    {'k': 'vk', 'ko': '동사 구문', 'de': 'Verbkonstruktionen', 'sub': '수동 · 접속법 · 미래 · 화법조동사', 'res': ''},
+    {'k': 'po', 'ko': '대명사', 'de': 'Pronomen', 'sub': '인칭대명사의 격 · 재귀대명사 · es', 'base': 15, 'res': ''},
+    {'k': 'vk', 'ko': '동사 구문', 'de': 'Verbkonstruktionen', 'sub': '수동 · 접속법 · 미래 · 화법조동사', 'base': 10, 'res': ''},
 ]
 TK = [t['k'] for t in TYPES]
 LESSONS = {
@@ -176,6 +180,8 @@ def main():
     for t in TYPES:
         for b in BAD_PART.finditer(t['res'] + ' ' + t['sub']):
             errs.append('유형 %s 글: 낱말 뒤 조사 「%s」' % (t['k'], b.group(0)))
+        if not isinstance(t.get('base'), int) or t['base'] < 0:
+            errs.append('유형 %s: base(누적 틀린 횟수의 기본값)는 0 이상의 정수' % t['k'])
     for w in warns:
         print('참고', w)
     if errs:
@@ -192,7 +198,7 @@ def main():
         print('  %-2s %-6s %3d  %s' % (t['k'], t['ko'], sum(by.get(t['k'], {}).values()), ' '.join('%s %d' % (l, by.get(t['k'], {}).get(l, 0)) for l in LEVELS)))
     if '--check' in sys.argv:
         return
-    types = [{'k': t['k'], 'ko': t['ko'], 'de': t['de'], 'sub': t['sub'], 'res': ko_html(t['res'])} for t in TYPES]
+    types = [{'k': t['k'], 'ko': t['ko'], 'de': t['de'], 'sub': t['sub'], 'base': t['base'], 'res': ko_html(t['res'])} for t in TYPES]
     data = {'levels': LEVELS, 'types': types, 'lessons': LESSONS, 'items': items}
     out = os.path.join(APP, 'assets', 'data.js')
     s = ('/* SODA FEHLERKLINIK 문장 — tools/build.py가 tools/*.txt에서 만듭니다. 직접 고치지 마세요. */\n'

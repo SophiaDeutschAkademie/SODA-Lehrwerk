@@ -312,13 +312,20 @@ a.top-brand{color:inherit}
 .ft-grp-h small + small{letter-spacing:0}
 .fk-none{color:var(--no);font-weight:600}
 .fk-hid{margin:-4px 0 10px}
+/* 진료실 유형 카드: 누적 틀린 횟수(많은 순서로 놓음). 카드 아래 설명 줄은 쓰지 않음 */
+.fk-order{margin:-4px 0 12px}
+.fk-wc{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;font-weight:600;color:var(--text-s);font-variant-numeric:tabular-nums}
+.fk-wc svg{width:16px;height:16px;flex:none;color:var(--no)}
+.fk-wc b{font-weight:800;color:var(--no)}
+.fk-grid .ft-st{margin-top:auto;padding-top:12px}
+.fk-grid.still li{animation:none}
 
-/* 독일어 건강 체크(진료실 맨 위): 종이 서식 · 칸은 1px 틈으로 그은 선 */
+/* 독일어 건강 체크(진료실 맨 위): 종이 서식 · 칸은 1px 틈으로 그은 선 · 글꼴은 독일어 예문까지 모두 고딕(--f-sans, Pretendard) */
 .fk-hc{--hc-ln:#C9C7BF;--hc-k:#F4F2EC;position:relative;margin:4px 0 6px;padding:clamp(18px,3.6vw,28px) clamp(14px,3.8vw,30px) clamp(16px,3vw,22px);background:var(--bg-c);border:1px solid var(--bd);border-radius:6px;box-shadow:0 1px 0 var(--bd-l),0 14px 30px -22px rgba(30,30,30,.32)}
 .fk-hc-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;min-height:22px;font-size:12px;color:var(--text-m)}
 .fk-hc-top b{font-weight:700;color:var(--text-s);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.fk-hc-t{margin-top:10px;text-align:center;font-family:var(--f-serif);font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.25;letter-spacing:.14em;text-indent:.14em;color:var(--text);word-break:keep-all}
-.fk-hc-de{margin-top:2px;text-align:center;font-family:var(--f-serif);font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--text-m)}
+.fk-hc-t{margin-top:10px;text-align:center;font-family:var(--f-sans);font-size:clamp(25px,5vw,33px);font-weight:800;line-height:1.25;letter-spacing:-.025em;color:var(--text);word-break:keep-all}
+.fk-hc-de{margin-top:5px;text-align:center;font-family:var(--f-sans);font-size:11.5px;font-weight:700;line-height:1.4;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--text-m)}
 .fk-hc-g{display:grid;grid-template-columns:6.6em minmax(0,1fr) 6.6em minmax(0,1fr);gap:1px;margin-top:18px;background:var(--hc-ln);border:1.5px solid var(--text)}
 .fk-hc-g > div{min-width:0;background:var(--bg-c);padding:9px 12px}
 .fk-hc-g .k{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 6px;background:var(--hc-k);font-size:12.5px;font-weight:800;line-height:1.35;color:var(--text-s);letter-spacing:.04em;word-break:keep-all}
@@ -363,13 +370,13 @@ a.top-brand{color:inherit}
 .fk-hc-care li::before{content:counter(cr) ".";position:absolute;left:0;top:1px;font-weight:800;color:var(--text-s);font-variant-numeric:tabular-nums}
 .fk-hc-cn{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
 .fk-hc-cn b{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
-.fk-hc-cn [lang="de"]{font-family:var(--f-serif);font-size:13.5px;font-weight:600;color:var(--text-m)}
+.fk-hc-cn [lang="de"]{font-family:var(--f-sans);font-size:13px;font-weight:600;color:var(--text-m)}
 .fk-hc-cs{margin-top:2px;font-size:13px;line-height:1.6;color:var(--text-s)}
 .fk-hc-cs b{font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
 .fk-hc-h{display:inline-block;margin:2px 0 0 6px;padding:0 8px;border-radius:5px;background:var(--bg-s);font-size:12.5px;font-weight:600;color:var(--text-s)}
-.fk-hc-h [lang="de"],.fk-hc-txt [lang="de"]{font-family:var(--f-serif);font-weight:600}
+.fk-hc-h [lang="de"],.fk-hc-txt [lang="de"]{font-family:var(--f-sans);font-weight:600}
 .fk-hc-ex{margin-top:8px;padding:7px 12px;border-left:3px solid var(--hc-ln);background:var(--bg)}
-.fk-hc-ex p{font-family:var(--f-serif);font-size:16px;font-weight:600;line-height:1.5;overflow-wrap:break-word}
+.fk-hc-ex p{font-family:var(--f-sans);font-size:15.5px;font-weight:600;line-height:1.55;overflow-wrap:break-word}
 .fk-hc-ex .f{margin-top:1px;color:var(--text-s)}
 .fk-hc-ex .ar{margin-right:6px;font-family:var(--f-sans);font-weight:700;color:var(--text-l)}
 .fk-hc-txt{font-size:14px;line-height:1.75;color:var(--text)}
@@ -389,8 +396,8 @@ a.top-brand{color:inherit}
 .fk-hc-org dt{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--text-m)}
 .fk-hc-org dd{font-size:14px;font-weight:800;color:var(--text)}
 .fk-hc-org dd small{display:block;font-size:11.5px;font-weight:600;color:var(--text-m)}
-.fk-hc-sign{position:relative;display:inline-block;padding-right:44px;font-family:var(--f-serif);font-size:16px;letter-spacing:.12em}
-.fk-hc-seal{position:absolute;right:0;top:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--no);border-radius:7px;font-family:var(--f-serif);font-size:12.5px;font-weight:700;line-height:1.02;letter-spacing:.08em;text-indent:.08em;text-align:center;color:var(--no);opacity:.88;transform:translateY(-50%) rotate(-8deg);pointer-events:none}
+.fk-hc-sign{position:relative;display:inline-block;padding-right:44px;font-family:var(--f-sans);font-size:15px;font-weight:800;letter-spacing:.06em}
+.fk-hc-seal{position:absolute;right:0;top:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:2.5px solid var(--no);border-radius:7px;font-family:var(--f-sans);font-size:12px;font-weight:800;line-height:1.05;letter-spacing:.06em;text-indent:.06em;text-align:center;color:var(--no);opacity:.88;transform:translateY(-50%) rotate(-8deg);pointer-events:none}
 .fk-hc-note{margin-top:14px;font-size:11.5px;color:var(--text-l);word-break:keep-all}
 .fk-hc-act{margin-top:12px}
 .fk-hc-pr{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border:1px solid var(--bd);border-radius:999px;background:var(--bg-c);font-size:12.5px;font-weight:700;color:var(--text-s);transition:border-color .15s,color .15s}
@@ -407,7 +414,7 @@ a.top-brand{color:inherit}
   .fk-hc-g .kw{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;padding:6px 10px;text-align:left}
   .fk-hc-g .kw small{margin:0}
   .fk-hc-g .w3{grid-column:1 / -1}
-  .fk-hc-t{letter-spacing:.08em;text-indent:.08em}
+  .fk-hc-t{letter-spacing:-.02em}
   .fk-hc-gauge li{grid-template-columns:5.4em minmax(30px,1fr) 3.3em 5.2em;gap:7px}
 }
 @media (max-width:620px){
