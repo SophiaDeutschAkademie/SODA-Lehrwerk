@@ -8,7 +8,8 @@ import { makeD1 } from '../../members-worker/test/d1.mjs';
 const W = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href)).default;
 const env = { DB: makeD1() };
 const O = 'https://sophiadeutschakademie.github.io';
-const req = (m, p, body, origin = O) => W.fetch(new Request('https://soda-counter.example' + p, { method: m, body, headers: origin ? { Origin: origin } : {} }), env);
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';   // 로봇이 아닌 브라우저(2026.12.17부터 User-Agent 없는 신호는 세지 않음)
+const req = (m, p, body, origin = O) => W.fetch(new Request('https://soda-counter.example' + p, { method: m, body, headers: origin ? { Origin: origin, 'User-Agent': UA } : { 'User-Agent': UA } }), env);
 const post = (o, origin) => req('POST', '/ans', typeof o === 'string' ? o : JSON.stringify(o), origin);
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; };

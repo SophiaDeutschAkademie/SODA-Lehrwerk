@@ -13,7 +13,8 @@
    요청
    - POST /ping    본문: 브라우저가 만든 무작위 id(32자리 16진수). 응답은 쓰지 않습니다.
    - GET  /stats   {total, live, rate}  total: 누적 접속자(기기·브라우저 기준), live: 최근 2분 안에 신호를 보낸 사람 수,
-                   rate: 재방문율(%, 소수 한 자리). 어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율
+                   rate: 재방문율(%, 소수 한 자리). 어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율.
+                   한 번 와서 1분이 안 되어 나간 브라우저는 빼고 셉니다(아래 「재방문을 세는 법」)
    - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
    - GET  /        상태 확인 {ok}
@@ -28,9 +29,18 @@
    - 브라우저가 어떤 학습일에 신호를 보내면 그 학습일을 visits 표에 한 번 적습니다.
      처음 온 학습일 뒤의 학습일에 적힌 방문이 「다시 온」 방문입니다.
    - 방문 일수(days)는 브라우저마다 온 학습일 수입니다. 2일 이상이면 재방문 학습자입니다.
+   - 재방문율에서는 「한 번 와서 1분이 안 되어 나간 브라우저」(방문 일수 1일이고 첫 신호 뒤 40초 넘게 신호가 없어
+     마지막 신호 시각이 처음 온 시각과 같은 브라우저)를 뺍니다. 페이지는 열자마자 한 번, 그 뒤 1분마다 신호를 보내므로
+     1분 안에 닫은 브라우저가 여기에 들어갑니다. 잠깐 들른 사람, 다른 앱 안에서 잠깐 연 화면, 로봇이 대부분입니다(2026.12.17).
 
-   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일.
-   이름·IP·학습 기록은 저장하지 않습니다.
+   로봇 가려내기(2026.12.17)
+   - /ping 요청의 User-Agent로 브라우저 종류를 가립니다(kindOf). 검색 로봇·자동 확인 도구(HeadlessChrome 등)와
+     User-Agent가 없는 요청은 접속자로 세지 않고, 학습일마다 신호 수만 bots 표에 적습니다(통계 페이지에 「세지 않은 로봇 신호」로 나옴).
+   - 사람의 브라우저는 visitors 표의 kind 칸에 종류를 적습니다: web(일반 브라우저) · kakao(카카오톡 안에서 연 화면) ·
+     app(네이버·인스타그램·밴드 등 다른 앱 안에서 연 화면). 그 전에 온 브라우저는 비어 있다가 다시 오면 그때 적힙니다.
+
+   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 세 가지 중 하나),
+   학습일별 로봇 신호 수. 이름·IP·학습 기록·User-Agent 원문은 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
 
@@ -46,6 +56,22 @@ const ANS_MAX_G = 40;          // 문항마다 모아 두는 서로 다른 틀�
 const dayOf = t => Math.floor((t + DAY_SHIFT) / DAY_MS);           // 학습일 번호
 const dayStart = d => d * DAY_MS - DAY_SHIFT;                     // 그 학습일이 시작되는 시각(새벽 4시)
 const DAY_SQL = col => `CAST((${col} + ${DAY_SHIFT}) / ${DAY_MS} AS INTEGER)`;
+
+/* 한 번 와서 1분이 안 되어 나간 브라우저(QUICK)와 그 나머지(STAYED: 40초 넘게 머물렀거나 다른 날 다시 옴). 재방문율의 분모는 STAYED */
+const QUICK = '(days = 1 AND last = first)';
+const STAYED = '(days >= 2 OR last > first)';
+
+/* 브라우저 종류. 로봇은 접속자로 세지 않습니다. 순서대로 봅니다: 로봇 → 카카오톡 → 다른 앱 → 일반 브라우저 */
+const BOT_UA = /bot\b|crawl|spider|slurp|yeti|daumoa|daum\/|headless|lighthouse|inspectiontool|googleother|mediapartners|adsbot|apis-google|storebot|feedfetcher|facebookexternalhit|scrap|bytespider|petalbot|python|curl|wget|httpclient|okhttp|axios|node-fetch|undici|go-http|java\/|phantomjs|puppeteer|playwright|selenium|prerender|ptst|gtmetrix|pingdom|uptime/i;
+const APP_UA = /naver\(inapp|instagram|fban|fbav|fb_iab|line\/|daumapps|band\/|barcelona|everytimeapp|micromessenger|musical_ly|bytedancewebview|tiktok|; ?wv\)/i;
+const KINDS = [['web', '일반 브라우저'], ['kakao', '카카오톡'], ['app', '다른 앱'], ['', '종류 기록 전']];
+function kindOf(ua) {
+  ua = String(ua || '');
+  if (!ua || (BOT_UA.test(ua) && !/cubot/i.test(ua))) return 'bot';   // CUBOT은 휴대폰 상표
+  if (/kakaotalk/i.test(ua)) return 'kakao';
+  if (APP_UA.test(ua) || (/\b(iPhone|iPad|iPod)\b/.test(ua) && !/Safari\//.test(ua))) return 'app';   // 아이폰 앱 안의 화면은 Safari/가 없음
+  return 'web';
+}
 
 let schemaReady = null;
 
@@ -75,7 +101,9 @@ export default {
       if (request.method === 'POST' && path === '/ping') {
         const vid = (await request.text()).trim();
         if (!/^[0-9a-f]{32}$/.test(vid)) return json({ error: 'input' }, 400, cors);
-        await ping(env, vid, Date.now());
+        const kind = kindOf(request.headers.get('User-Agent'));
+        if (kind === 'bot') await botPing(env, Date.now());
+        else await ping(env, vid, Date.now(), kind);
         return json({ ok: true }, 200, cors);
       }
       return json({ error: 'notfound' }, 404, cors);
@@ -97,15 +125,21 @@ function schema(env) {
   if (!schemaReady) {
     schemaReady = (async () => {
       await env.DB.batch([
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1)'),
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)'),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID'),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)'),
         /* 학습 앱의 답(/ans): 문항마다 푼 수 · 틀린 수, 서로 다른 틀린 답과 그 수 */
         env.DB.prepare("CREATE TABLE IF NOT EXISTS ans_q (a TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 0, x TEXT NOT NULL DEFAULT '', s TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q)) WITHOUT ROWID"),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID')
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID'),
+        /* 학습일별 로봇 신호 수(접속자로 세지 않음, 2026.12.17) */
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)')
       ]);
+      /* 브라우저 종류(kind) 칸은 2026.12.17에 더했습니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
+         더한 시각을 meta의 kinds_since에 한 번만 적습니다(통계 페이지 안내에 씀) */
+      try { await env.DB.prepare('ALTER TABLE visitors ADD COLUMN kind TEXT').run(); } catch (e) { /* 이미 있음 */ }
+      await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('kinds_since', ?1)").bind(Date.now()).run();
       /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
          칸을 더할 때, 처음 온 학습일과 마지막 신호의 학습일이 다른 브라우저는 2일로 채웁니다(그 사이에 며칠 더 왔는지는 기록이 없음). */
       let added = false;
@@ -128,24 +162,31 @@ function schema(env) {
   return schemaReady;
 }
 
-/* 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행됩니다 */
-async function ping(env, vid, now) {
+/* 사람의 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행됩니다. kind는 web · kakao · app */
+async function ping(env, vid, now, kind) {
   const d = dayOf(now), start = dayStart(d);
   await env.DB.batch([
     /* 오늘(학습일) 온 것을 적습니다. 이미 적혀 있으면 그대로 둡니다 */
     env.DB.prepare('INSERT OR IGNORE INTO visits (day, vid) VALUES (CAST(?1 AS INTEGER), ?2)').bind(d, vid),
     /* 처음 온 브라우저는 새로 적고, 전에 온 브라우저는 마지막 신호 시각을 고칩니다(40초에 한 번까지).
-       오늘 처음 보낸 신호이면 40초가 안 지났어도 고치고 방문 일수를 1 늘립니다 */
-    env.DB.prepare('INSERT INTO visitors (vid, first, last, days) VALUES (?1, ?2, ?2, 1) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last WHERE visitors.last < ?4 OR visitors.last < ?3').bind(vid, now, start, now - THROTTLE_MS)
+       오늘 처음 보낸 신호이면 40초가 안 지났어도 고치고 방문 일수를 1 늘립니다.
+       브라우저 종류는 처음 적은 것을 그대로 두고, 비어 있으면(2026.12.17 전에 온 브라우저) 이번 종류로 채웁니다 */
+    env.DB.prepare('INSERT INTO visitors (vid, first, last, days, kind) VALUES (?1, ?2, ?2, 1, ?5) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last, kind = COALESCE(visitors.kind, excluded.kind) WHERE visitors.last < ?4 OR visitors.last < ?3').bind(vid, now, start, now - THROTTLE_MS, kind)
   ]);
 }
 
+/* 로봇의 신호: 접속자로 세지 않고 학습일별 신호 수만 셉니다 */
+async function botPing(env, now) {
+  await env.DB.prepare('INSERT INTO bots (day, n) VALUES (CAST(?1 AS INTEGER), 1) ON CONFLICT (day) DO UPDATE SET n = bots.n + 1').bind(dayOf(now)).run();
+}
+
 /* 목차 카운터용 숫자. rate(재방문율, %)는 통계 페이지의 「전체」 기간과 같은 기준입니다:
-   어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율(이전 기록 BASE_TOTAL은 넣지 않음). 셀 사람이 없으면 null */
+   어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율. 한 번 와서 1분이 안 되어 나간 브라우저(QUICK)는 빼고 셉니다.
+   이전 기록 BASE_TOTAL은 넣지 않습니다. 셀 사람이 없으면 null */
 async function stats(env) {
   const now = Date.now();
   const r = await env.DB.batch([
-    env.DB.prepare('SELECT COUNT(*) AS n, SUM(first < ?1) AS prior, SUM(first < ?1 AND days >= 2) AS back FROM visitors').bind(dayStart(dayOf(now))),
+    env.DB.prepare(`SELECT COUNT(*) AS n, SUM(first < ?1 AND ${STAYED}) AS prior, SUM(first < ?1 AND days >= 2) AS back FROM visitors`).bind(dayStart(dayOf(now))),
     env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE last > ?1').bind(now - LIVE_MS)
   ]);
   const base = Math.max(0, Math.floor(Number(env.BASE_TOTAL) || 0));
@@ -259,12 +300,14 @@ async function report(env, q) {
   const now = Date.now(), today = dayOf(now);
   const h = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
-    env.DB.prepare("SELECT v FROM meta WHERE k = 'visits_since'")
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'visits_since'"),
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'kinds_since'")
   ]);
   const head = h[0].results[0] || {};
   const total = num(head.total);
   const firstDay = Math.min(dayOf(head.since == null ? now : Number(head.since)), today);   // 기록이 있는 첫 학습일
   const trackDay = dayOf(h[1].results[0] ? Number(h[1].results[0].v) : now);                 // 이 학습일부터 온 날이 빠짐없이 적혀 있음
+  const kindsLabel = dateLabel(h[2].results[0] ? Number(h[2].results[0].v) : now);           // 브라우저 종류를 적고 로봇을 빼기 시작한 날
   const { from, to } = pickRange(q, today, firstDay);
 
   const fs = dayStart(from), te = dayStart(to + 1), ce = dayStart(Math.min(to, today - 1) + 1);
@@ -275,18 +318,27 @@ async function report(env, q) {
     env.DB.prepare('SELECT COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2').bind(fs, te),
     /* 2 다시 온 사람: 처음 온 학습일 뒤의 학습일에 기간 안에서 온 브라우저 */
     env.DB.prepare(`SELECT COUNT(DISTINCT v.vid) AS n FROM visits v JOIN visitors u ON u.vid = v.vid WHERE v.day BETWEEN ?1 AND ?2 AND v.day > ${DAY_SQL('u.first')}`).bind(from, to),
-    /* 3 재방문율: 기간 안에 처음 온 사람(오늘 처음 온 사람 빼고) 가운데 그 뒤 다른 날 다시 온 사람 */
-    env.DB.prepare('SELECT COUNT(*) AS n, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2').bind(fs, ce),
+    /* 3 재방문율: 기간 안에 처음 온 사람(오늘 처음 온 사람 빼고) 가운데 그 뒤 다른 날 다시 온 사람.
+         한 번 와서 1분이 안 되어 나간 브라우저(quick)는 분모에서 뺍니다 */
+    env.DB.prepare(`SELECT SUM(${STAYED}) AS n, SUM(days >= 2) AS back, SUM(${QUICK}) AS quick FROM visitors WHERE first >= ?1 AND first < ?2`).bind(fs, ce),
     /* 4 날짜별 처음 온 사람 */
     env.DB.prepare(`SELECT ${DAY_SQL('first')} AS d, COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY d`).bind(fs, te),
     /* 5 날짜별 방문한 사람 */
     env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY day').bind(from, to),
     /* 6 방문 일수: 기간 안에 며칠 왔는지 */
-    env.DB.prepare('SELECT SUM(c = 1) AS d1, SUM(c = 2) AS d2, SUM(c BETWEEN 3 AND 6) AS d3, SUM(c >= 7) AS d7 FROM (SELECT COUNT(*) AS c FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY vid)').bind(from, to)
+    env.DB.prepare('SELECT SUM(c = 1) AS d1, SUM(c = 2) AS d2, SUM(c BETWEEN 3 AND 6) AS d3, SUM(c >= 7) AS d7 FROM (SELECT COUNT(*) AS c FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY vid)').bind(from, to),
+    /* 7 브라우저 종류: 기간 안에 처음 온 사람을 종류마다 처음 온 수 · 1분 안에 나간 수 · 다른 날 다시 온 수로 */
+    env.DB.prepare(`SELECT COALESCE(kind, '') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
+    /* 8 세지 않은 로봇 신호 */
+    env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM bots WHERE day BETWEEN ?1 AND ?2').bind(from, to)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
-  const cohort = num(one(3).n), cohortBack = num(one(3).back);
+  const cohort = num(one(3).n), cohortBack = num(one(3).back), cohortQuick = num(one(3).quick);
+  const byKind = {};
+  for (const x of r[7].results) byKind[x.k] = { n: num(x.n), quick: num(x.quick), back: num(x.back) };
+  const newQuick = Object.keys(byKind).reduce((a, k) => a + byKind[k].quick, 0);
+  const botN = num(one(8).n);
   const newBy = {}, visBy = {};
   for (const x of r[4].results) newBy[x.d] = num(x.n);
   for (const x of r[5].results) visBy[x.d] = num(x.n);
@@ -297,8 +349,18 @@ async function report(env, q) {
   const partial = from < trackDay && to < today && to >= firstDay;
   const mk = partial ? '<sup class="mk">*</sup>' : '';
   const rate = cohort ? (Math.round(cohortBack / cohort * 1000) / 10).toFixed(1) + '<small>%</small>' : '—';
-  const rateNote = cohort ? `처음 온 ${fmt(cohort)}명 중 ${fmt(cohortBack)}명`
-    : (to >= today && newcomers > 0 ? '오늘 처음 온 사람은 내일부터 셉니다' : '이 기간에 처음 온 사람이 없습니다');
+  const rateNote = cohort ? `${fmt(cohort)}명 중 ${fmt(cohortBack)}명` + (cohortQuick ? ` · 1분 안에 나간 ${fmt(cohortQuick)}명 뺌` : '')
+    : (cohortQuick ? '처음 온 사람이 모두 1분 안에 나갔습니다'
+      : (to >= today && newcomers > 0 ? '오늘 처음 온 사람은 내일부터 셉니다' : '이 기간에 처음 온 사람이 없습니다'));
+
+  /* 브라우저 종류 표: 기록 전(종류 빈칸) 줄은 수가 있을 때만 */
+  const kindRows = KINDS.filter(([k]) => k || (byKind[''] && byKind[''].n)).map(([k, label]) => {
+    const x = byKind[k] || { n: 0, quick: 0, back: 0 };
+    return `<tr><td>${label}</td><td>${fmt(x.n)}</td><td>${fmt(x.quick)}</td><td>${fmt(x.back)}</td></tr>`;
+  }).join('');
+  const kindNotes = [`카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
+    `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
+  if (byKind[''] && byKind[''].n) kindNotes.push(`종류 기록 전은 ${kindsLabel} 전에 처음 온 브라우저입니다. 다시 오면 그때 종류가 적힙니다. 이 가운데에는 로봇도 섞여 있을 수 있습니다.`);
 
   const rows = [];
   for (let d = to; d >= Math.max(from, firstDay); d--) {
@@ -423,7 +485,7 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 
 <section class="cards">
   <div class="card"><div class="k">방문한 사람</div><div class="v">${fmt(visited)}<small>명</small>${mk}</div><div class="s">이 기간에 하루라도 온 사람</div></div>
-  <div class="card"><div class="k">처음 온 사람</div><div class="v">${fmt(newcomers)}<small>명</small></div><div class="s">이 기간에 처음 온 사람</div></div>
+  <div class="card"><div class="k">처음 온 사람</div><div class="v">${fmt(newcomers)}<small>명</small></div><div class="s">이 기간에 처음 온 사람${newQuick ? ` · 1분 안에 나간 ${fmt(newQuick)}명 포함` : ''}</div></div>
   <div class="card"><div class="k">다시 온 사람</div><div class="v">${fmt(back)}<small>명</small>${mk}</div><div class="s">처음 온 날 뒤에 이 기간 안에 다시 온 사람</div></div>
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
 </section>
@@ -440,12 +502,20 @@ ${tableNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
 <div class="box bars">${bars}</div>
 <p class="note">${barNote}</p>
 
+<h2>브라우저 종류</h2>
+<div class="box"><table>
+<thead><tr><th>종류</th><th>처음 온 사람</th><th>1분 안에 나감</th><th>다른 날 다시 옴</th></tr></thead>
+<tbody>${kindRows}</tbody>
+</table></div>
+${kindNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
+
 <ul class="notes">
   <li>하루는 한국 시간 새벽 4시에 바뀝니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다.</li>
-  <li>재방문율은 이 기간에 처음 온 사람 가운데 그 뒤 다른 날 다시 온 사람의 비율입니다. 오늘 처음 온 사람은 넣지 않습니다.</li>
+  <li>재방문율은 이 기간에 처음 온 사람 가운데 그 뒤 다른 날 다시 온 사람의 비율입니다. 한 번 와서 1분이 안 되어 나간 브라우저와 오늘 처음 온 사람은 넣지 않습니다. 목차의 재방문율은 기간 「전체」의 값입니다.</li>
+  <li>1분 안에 나간 브라우저: 다른 날 오지 않았고, 열자마자 보낸 신호 뒤로 40초 넘게 신호가 없는 브라우저입니다. 잠깐 들른 사람, 앱 안에서 잠깐 연 화면, 로봇이 대부분입니다.</li>
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
-  <li>이름·IP·학습 기록은 저장하지 않습니다. 브라우저마다 만든 무작위 번호만 씁니다.</li>
+  <li>이름·IP·학습 기록은 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류(일반 브라우저·카카오톡·다른 앱)만 씁니다.</li>
 </ul>
 </main>
 </body>
