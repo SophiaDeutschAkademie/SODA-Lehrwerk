@@ -54,6 +54,13 @@ notices.json      목차 「공지사항」에 나오는 공지 (아래 「공�
 manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
+tools/lern_build.py  Mein Lernen이 쓰는 파일을 다른 자료에서 만드는 스크립트 (아래 「Mein Lernen」)
+tools/lern-test/  Mein Lernen 공통 모듈 시험 (node tools/lern-test/core.test.js)
+assets/lern/      Mein Lernen 공통 모듈: 복습 일정·내 단어·이어서 하기(core.js), 학습 기록 요약(rec-lib.js), 학습 시각 칸(track.js), 목차의 Mein Lernen 칸(toc.js·toc.css), 네 화면의 공통 모양(base.css·ui.js)
+wiederholung/     오늘 복습 (화면은 app.js·wdh.css)
+meine-woerter/    내 단어 (화면은 app.js·mw.css, Hörtraining 지문별 낱말 뜻은 hoer/<지문 id>.json)
+mein-lernen/      나의 학습 (화면은 app.js·ml.css)
+suche/            검색 (화면은 app.js·suche.css, 색인은 data/)
 assets/           표지와 목차에 쓰는 로고, 글꼴, 홈 화면 아이콘(assets/icons/), 제출 버튼의 학습 포탈 로그인 확인(portal-login.js, 아래 「선생님께 제출하기와 학습 포탈 로그인」)
 grammatik/        SODA-Lehrwerk-Grammatik 저장소의 내용
 grammatik-pdf/    Syntalab 문법 교재와 문법 연습의 인쇄용 PDF — 교재 39개, 문법 연습 42개, C1 문법 21개(교재 10개·연습 11개) (grammatik/tools/pdf-build.py가 만듦, 아래 「Syntalab 인쇄용 PDF」)
@@ -85,7 +92,7 @@ dtz/                         DTZ 모의고사, 페이퍼 시험 (목록 index.ht
 
 Goethe(A2·B1·B2)와 telc(B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-Goethe`, `SODA-TELC` 저장소에 있습니다. 디지털 TestDaF(`testdaf/`)와 DTZ(`dtz/`)는 이 저장소에 있습니다.
 
-각 폴더는 통합 전 저장소와 파일 내용이 같고, 자료끼리 서로 참조하지 않습니다. 파일 경로가 모두 상대 경로라서 폴더 안에서 그대로 동작해요. 통합 전 저장소는 그대로 남아 있습니다.
+각 폴더는 통합 전 저장소와 파일 내용이 같고, 자료끼리 서로 참조하지 않습니다. 파일 경로가 모두 상대 경로라서 폴더 안에서 그대로 동작해요. 통합 전 저장소는 그대로 남아 있습니다. 예외는 2026.12.18에 더한 Mein Lernen입니다(아래 「Mein Lernen」): 학습 앱 페이지가 `../assets/lern/track.js`를 부르고, Lesetraining은 `../assets/lern/core.js`도 부르며, Syntalab·Lesetraining·오류 클리닉이 서로의 화면으로 링크를 겁니다. 이 저장소 밖으로 폴더 하나만 떼어 쓰면 그 파일이 없어 그 기능만 빠지고 나머지는 그대로 돌아갑니다.
 
 ## 고치거나 추가하기
 
@@ -228,6 +235,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 기록: localStorage `soda-fehler:v1`(문장마다 [푼 횟수, 맞힌 횟수, 마지막 결과, 시각], 회차 기록 최근 300개)과 `soda-fehler:set`(고른 레벨 하나 `lv`, 건강 체크에 적을 이름 `nm`). 학습 포탈 · 회원 로그인 브라우저에서는 `sync.js`가 서버와 주고받습니다(`SODA_SYNC_BUSY` · `SODA_SYNC_RELOAD`는 Formentrainer와 같음).
 - 레벨: 진료실과 유형 화면의 레벨 단추는 「전체」 또는 한 레벨만 고릅니다. 한 레벨을 고르면 유형 카드 · 문장 수 · 기록 · 20문장 진료가 모두 그 레벨 문장만으로 바뀌고, 그 레벨 문장이 없는 유형 카드는 숨깁니다(고른 레벨을 다시 누르면 전체).
 - 독일어 건강 체크: 진료실 맨 위에 건강검진 결과지 모양으로 학생의 기록을 보여 줍니다(`app.js`의 `checkup` · `checkHTML`). 레벨과 상관없이 모든 기록으로, 푼 유형마다 정답률 막대와 상태(푼 문장 2개부터: 80% 이상 좋음 · 60% 이상 주의 · 그 아래 관리 필요)를 보여 주고, 「챙길 곳」에는 푼 문장 2개 이상 · 정답률 80% 미만 · 다시 볼 문장이 있는 유형을 점수(틀린 비율 × 푼 문장 수 가중) 순으로 최대 3개 적습니다(자주 놓친 실수 이름, 가장 챙길 유형의 최근 틀린 문장 하나). 푼 문장이 20개 미만이면 「간단 체크」, 20개부터 「정밀 체크」. 종합 의견은 튼튼한 유형 · 챙길 유형 · 찾기와 고치기 실수 수와, 20문장 진료가 네 번 이상이면 처음과 최근의 정답률을 비교합니다. 추천 연습 단추는 가장 챙길 유형 20문장(고른 레벨에 그 유형 문장이 없으면 모든 레벨) · 그 유형에서 가장 많이 틀린 Syntalab 과 · 틀린 문장 다시(모든 레벨)입니다. 「결과 인쇄」는 체크 결과만 인쇄합니다(`body.fk-print-hc`). 기록이 없으면 빈 서식과 「첫 체크 받기」만 보여 줍니다. 학생을 환자처럼 대하는 말(병명 · 진단 · 처방 · 증상)은 쓰지 않습니다. 글꼴은 제목 · 독일어 예문 · 서명 · 도장까지 모두 고딕(Pretendard, `--f-sans`)입니다.
+- Syntalab 과 하나의 문장만 고치는 화면: 주소 `fehlerklinik/#/L/05`(과 번호 두 자리). Syntalab 과 끝의 「이 과 연습하기」가 이 주소로 보냅니다(2026.12.18). 그 과에 이어진 문장(`data.js` 문장의 `L`)이 고른 레벨과 상관없이 모두 나오고, 20문장 진료 · 틀린 문장 다시 · 내 기록이 있습니다. 회차 기록(log)에는 유형 없이(`ty: ''`) 남습니다. 문장이 없는 과 번호는 진료실로 돌아갑니다.
 - 화면 점검용 주소: `fehlerklinik/?fktest=1`이면 답을 보내지 않고, `window.__fk.cur()`가 지금 문장을, `window.__fk.setStats({번호: [푼 사람, 틀린 사람]})`가 통계 숫자를 넣어 줍니다.
 
 ### 틀린 답 모으기와 주 3회 문장 더하기
@@ -269,9 +277,47 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **수를 고칠 곳.** 항목·낱말·문제 수는 화면에서 자동으로 셉니다. 목차 칸의 「전철 47항목」, 이 문서의 자료 표(그림 수 포함), `tools/seo.py`의 설명 문장, `notices.json`의 공지는 직접 고칩니다.
 - **확인(2026.12.10).** Chromium에서 폭 320·360·390·768·1280px로 모든 화면(다섯 탭, 전철 47항목, 동사 가족 40개, 비교 갈래 13개, 퀴즈 205문제)을 열어 가로 넘침과 스크립트 오류가 없는지 확인했고, 폭 390·1280px에서 다크·라이트 모드의 화면을 눈으로 확인했습니다. 좁은 화면(640px 이하)에서는 탭 이름을 두 글자로 줄이고 왼쪽에 붙여, 오른쪽 위에 고정된 목차·다크 모드 버튼과 겹치지 않습니다. 대표 문장 그림은 폭 320·390·768·1280px에서 전철 47항목을 모두 열어 그림 48장이 4:3으로 뜨고 화살표 34개가 그려지는지, 「화살표 숨기기」가 듣는지 확인했습니다. Safari와 Firefox에서는 확인하지 못했습니다.
 
+## Mein Lernen(오늘 복습 · 내 단어 · 나의 학습 · 검색)
+
+2026.12.18에 더했습니다. 학습 자료가 아니라 학습 자료들을 잇는 화면 네 개와 목차의 칸 하나, 그리고 자료 사이의 링크입니다. 네 화면은 학습자마다 내용이 달라 검색엔진에 내보내지 않습니다(`tools/seo.py`의 `NOINDEX`).
+
+- **목차의 Mein Lernen 칸.** 접속자 카운터 아래, 묶음 위의 한 줄입니다(`index.html`의 `<section id="ml">`, 내용은 `assets/lern/toc.js`, 모양은 `assets/lern/toc.css`).
+  - 검색 칸: 넣은 말을 `suche/#q=말`로 보냅니다.
+  - 이어서 하기: 마지막으로 공부한 자리 두 곳까지. 학습 시각 칸(아래)이 적은 주소가 있으면 그 주소로, 없으면 앱 기록의 마지막 시각으로 그 앱(Syntalab 과, Lesetraining 텍스트, Formentrainer 연습은 그 자리)으로 갑니다. 45일이 지난 자리는 내지 않습니다.
+  - 오늘 할 것 세 줄: ① 단어(Vokalab 허브가 적어 둔 `voka-heute`: 오늘 학습한 수 / 하루 목표, 오늘 복습할 단어 수. 목표가 없으면 「하루 목표 정하기」) ② 복습(오늘 복습할 문항 수, 없으면 다음 복습 날) ③ 추천 훈련(지난 2주 동안 학습 시각 칸이 가장 적은 영역의 자료 하나. 기록이 없으면 날마다 돌아가며 권함. 오늘 그 영역을 했으면 마침 표시).
+  - 이 칸은 읽기만 하고 아무 값도 쓰지 않습니다. 다른 기기의 기록을 받았을 때(`soda-sync`)와 학습 앱에서 돌아왔을 때 다시 셉니다.
+- **오늘 복습(`wiederholung/`).** 문법 연습 · 변화 훈련 · 오류 클리닉 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 「내 단어」를 모아 다시 냅니다. Vokalab 단어는 Vokalab의 「오늘 복습」이 맡고, 이 화면에는 그리로 가는 줄만 있습니다.
+  - 일정: 틀린 다음 날 → 맞히면 3일 뒤 → 또 맞히면 7일 뒤 → 세 번째로 맞히면 익힘. 틀리면 다음 날부터 다시입니다. 그날 처음 낸 답만 일정에 반영하고, 틀린 문항은 같은 회차에서 세 문항 뒤에 한 번 더 냅니다(두 번까지, 일정에는 반영하지 않음). 한 회차는 20문항까지이고 자료를 돌아가며 섞습니다.
+  - 틀린 문항 찾기: 다른 앱의 기록을 읽기만 합니다(`assets/lern/core.js`의 `scan`). 오류 클리닉은 마지막 결과가 맞힘이 아닌 문장, 변화 훈련은 최근에 틀린 칸(그 칸의 문항을 새로 만들어 냄), 받아쓰기는 다시 쓸 문장, 뉘앙스 훈련은 단계별 틀린 문제 번호, 문법 연습은 저장된 답을 문항 파일과 맞춰 본 것(`wiederholung/app.js`의 `scanSx`, 연습 파일을 받아야 해서 이 화면에서만 봄). 그래서 목차의 수는 이 화면을 한 번 연 뒤의 수보다 적을 수 있습니다.
+  - 익힌 문항은 지우지 않습니다(지우면 원래 앱에 남은 예전 틀림 기록 때문에 다시 들어옴).
+- **내 단어(`meine-woerter/`).** 담은 단어의 목록입니다. 담는 길은 네 가지: Lesetraining 어휘 탭의 별표, 검색 결과의 별표, 이 화면의 「직접 담기」, Hörtraining에서 체크한 단어(그 앱의 기록 `words`를 읽어 이 화면에서 고른 것만 담음, 낱말 뜻은 `meine-woerter/hoer/<지문 id>.json`). 담은 단어는 다음 날부터 「오늘 복습」에 나옵니다. Vokalab 레벨 선택 화면 머리에 「내 단어」 단추가 있습니다.
+- **나의 학습(`mein-lernen/`).** 최근 30일에 공부한 날 · 학습 시간 · 이어서 공부한 날, 날마다의 막대, 영역별 학습량(어휘 · 문법 · 읽기 · 듣기 · 쓰기 · 말하기, 기록이 없는 영역은 「시작하기」와 함께), 최근 학습(날마다 무엇을 했는지), 자료별 기록입니다. 셈은 선생님 회원관리 화면의 「학습별 요약」과 같습니다(`assets/lern/rec-lib.js`). 맨 위에서 레벨을 고르면 목차의 추천 훈련과 검색의 문장 순서가 그 레벨에 맞춰집니다(고르지 않으면 기록으로 짐작).
+- **검색(`suche/`).** 독일어 낱말이나 한국어 뜻, 문법 용어를 넣으면 자료(Lehrwerk 앱 이름) · 단어(Vokalab 15,067개) · 표현(전치사, 전철과 전철 동사, 전치사와 쓰는 동사, 명사-동사 연어, Redemittel, 일상을 위한 MSG, Business-Deutsch, 뉘앙스 훈련의 낱말) · 문법(Syntalab 과, 변화 훈련 연습, 오류 클리닉 유형, Lesetraining 문법 설명) · 문장(Lesetraining 본문, Hörtraining 대본) · 학습법(Lernmethoden 글)을 한 번에 찾습니다. 주소는 `suche/#q=말`입니다(`?q=`가 아닌 까닭: 방문 통계에 검색어마다 다른 주소가 쌓이지 않게).
+  - ä · ö · ü · ß는 a · o · u · ss로 넣어도 찾고, 움라우트까지 같은 표제어를 앞에 둡니다. 명사의 복수형(Häuser → das Haus), 동사의 변화형(ging → gehen, Formentrainer 동사표와 Syntalab 부록의 불규칙 동사표에서 모음), 꼬리가 붙은 꼴(gehst → gehen)도 표제어로 이어 줍니다.
+  - 오류 클리닉의 틀린 문장은 색인에 넣지 않습니다(검색 결과에 틀린 독일어가 나오면 안 됨).
+  - 색인은 `suche/data/`에 있고 한 번에 다 받지 않습니다: 화면을 열면 `w.json`(단어) · `k.json`(문법 · 표현), 첫 검색 뒤 `s-lese.json` · `s-hoer.json`(문장), 결과에 나온 단어의 레벨만 `wx-<레벨>.json`(예문). `data/version.js`의 값이 주소 뒤 `?v=`로 붙어, 색인을 다시 만들면 브라우저가 새로 받습니다.
+- **자료 사이 연결.** Syntalab 과 끝의 「이 과 연습하기」(그 과의 문법 연습 `#/U05`, 변화 훈련 `../formentrainer/#/d/<연습>`, 오류 클리닉 `../fehlerklinik/#/L/05`. 표는 `grammatik/index.html`의 `sx-links` 블록), Lesetraining 문법 탭의 설명마다 그 문법을 다루는 Syntalab 과 링크(표는 `lesetraining/data/syntalab.js`, 독일어 문법 이름 → 과의 규칙은 `tools/lern_build.py`의 `GRAMMAR_RULES`. 글의 종류나 표현처럼 맞는 과가 없는 항목에는 링크를 내지 않음. 2026.12.18에 486항목 가운데 391항목에 연결).
+- **학습 시각 칸(`assets/lern/track.js`).** 학습 앱 페이지가 `<script id="soda-track" src="../assets/lern/track.js" async></script>`로 부릅니다(`?v=` 없이: 서비스워커가 저장하지 않아 늘 새 파일이 옴). 화면이 보이고 최근 5분 안에 누르기 · 쓰기 · 넘기기가 있었을 때 그 5분 칸을 `soda-act:<YYYY-MM>`에 적고, 마지막으로 본 주소와 제목을 `soda-act:last`에 적습니다. 페이지를 열어만 둔 시간은 세지 않고, 무엇을 풀었는지와 쓴 글은 적지 않습니다. 열두 달이 지난 달은 지웁니다(회원 안내문의 보관 기간 1년과 같게). 「나의 학습」의 학습 시간과 목차의 「이어서 하기」 · 추천 훈련이 이 기록을 씁니다. 부르는 페이지: Grammatik, Formentrainer, Fehlerklinik, Lesetraining, Hörtraining, Diktattraining, Schreibtraining, Sprechtraining, Sprechen, Nuancentraining, Vokalab, Präpositionen, Präfixe, 단어 카드 앱 다섯, 오늘 복습, 내 단어. 교재(Kinder · Jugendliche · Basis · Studium)와 Modelltest, Lernmethoden은 아직 부르지 않습니다(그 자료들의 학습은 앱이 남긴 기록의 날짜로만 「나의 학습」에 나옴).
+- **저장(localStorage).** 모두 학습 포탈 · 회원 로그인 브라우저에서 `sync.js`가 서버와 주고받습니다(`voka-heute`만 그 기기에 둠). 다른 앱의 기록은 읽기만 하고 고치지 않습니다.
+  - `soda-wdh:v1` 복습 일정 `{ q: { 항목: [단계 0–3, 다음 복습 날, 틀린 시각] }, s: 문법 연습을 살핀 표시, log: 회차 기록 }`. 항목 이름: `fk:문장` 오류 클리닉 · `ft:연습|칸` 변화 훈련 · `sx:연습:문항` 문법 연습 · `dk:문장` 받아쓰기 · `nu:세트:단계:문제` 뉘앙스 훈련 · `mw:번호` 내 단어.
+  - `soda-woerter:v1` 내 단어 `{ n: 다음 번호, w: { 번호: { de, ko, ex, exko, src, ref, url, t } }, imp: 가져온 표시 }`.
+  - `soda-lern:set` 고른 레벨. `soda-act:<YYYY-MM>` · `soda-act:last` 학습 시각 칸. `voka-heute` Vokalab이 적는 오늘의 단어 수(레벨 접두어로 시작하지 않아 Vokalab 동기화에도 들어가지 않음).
+  - 다른 기기에서 바뀐 값을 읽은 페이지는 `sync.js`가 새로 불러오므로, 이 화면들은 다른 앱의 기록을 `SodaSync._get`(지켜보지 않는 읽기)으로만 읽고 `SODA_SYNC_RELOAD`에서 화면만 다시 그립니다.
+  - 회원관리 화면: `tools/members-worker/worker.js`의 `APP_LIST`에 「Meine Wörter」 · 「Wiederholung」을 더하고 `soda-lern:set` · `soda-act:` · `voka-heute`는 세지 않게 했습니다(`APP_SKIP`). 이 코드를 Worker `soda-members`에 다시 붙여 넣어 배포하기 전에는 회원관리 화면에서 이 기록들이 「그 밖의 기록」으로 보입니다(학습자 화면과 저장에는 영향 없음).
+- **빌드(`tools/lern_build.py`, node 필요).** 다른 자료에서 이 기능들이 쓰는 파일을 만듭니다. 이름을 주면 그 단계만, 안 주면 모두 실행합니다. 여러 번 실행해도 결과가 같습니다.
+  - `rec`: `assets/lern/rec-lib.js` ← 회원 서버의 `APP_LIST` · `APP_SKIP` · `recLib()`(날짜를 한국 시각이 아니라 기기의 시각으로 나누는 한 줄만 다름). 회원 서버의 그 부분을 고친 뒤.
+  - `links`: Syntalab의 `sx-links` 블록(바뀌면 `sw.js` VERSION도 맞춤)과 `lesetraining/data/syntalab.js`. Formentrainer 연습의 `link`, Fehlerklinik 문장, Syntalab 과, Lesetraining 텍스트를 고치거나 더한 뒤. 맞는 규칙이 없는 문법 이름이 있으면 알려 주므로 `GRAMMAR_RULES`에 규칙을 더합니다(`--table`을 붙이면 모든 항목이 어느 과에 이어졌는지 보여 줌).
+  - `hoer`: `meine-woerter/hoer/<지문 id>.json`. Hörtraining에 세트를 더하거나 낱말 뜻을 고친 뒤.
+  - `suche`: `suche/data/*`. 단어 · 카드 · 텍스트 · 과를 고치거나 더한 뒤(실행하지 않으면 검색 결과만 예전 것이고 다른 기능은 그대로).
+  - `track`: 학습 시각 칸 태그가 없는 학습 앱 페이지에 태그를 넣고(`TRACK_PAGES`), Grammatik · Hörtraining의 `sw.js` VERSION을 맞춥니다. Präfixe는 `src/shell.html`에 넣고 `praefixe/build.py`로 다시 만듭니다.
+  - `stamp`: 네 화면 · 목차 · Lesetraining 페이지가 부르는 이 기능의 js · css 주소 뒤 `?v=`를 파일 내용에 맞춥니다. `assets/lern/`이나 네 화면의 js · css를 고친 뒤.
+- **학습 앱을 새로 만들면.** `assets/lern/core.js`의 `APPS`(이름 · 주소 · 영역), `assets/lern/track.js`의 `IDS`(폴더 → 자료 id), `tools/lern_build.py`의 `TRACK_PAGES`에 더하고 `track`을 실행합니다. 기록을 남기는 앱이면 회원 서버의 `APP_LIST` · `recLib`에도 더한 뒤 `rec`을 실행합니다. 검색에 넣을 내용이 있으면 `build_suche`에 더합니다.
+- **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약 52가지). 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
+- **확인(2026.12.18).** Chromium에서 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 네 화면과 목차 칸, Syntalab 과 끝, Lesetraining 문법 · 어휘 탭, 오류 클리닉의 과 화면을 열어 가로 넘침과 스크립트 오류가 없는지 확인했습니다. 기록이 없는 브라우저, 기록이 있는 브라우저, 값이 망가진 브라우저 모두에서 화면이 뜨는지, 복습 한 회차를 끝까지 풀었을 때 다른 앱의 기록이 바뀌지 않는지, 학습 시각 칸이 스무 개 페이지에서 제 자료 이름으로 적히는지도 봤습니다.
+
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, Redemittel, Kürze-Würze, Business-Deutsch, Nomen-Verb-Verbindungen, Verben mit Präpositionen, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면, Mein Lernen의 네 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -325,7 +371,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - **날짜와 시간.** 학습 앱이 기록에 남긴 시각(채점·풀이·마친 날, Vokalab 기록)과 서버가 모은 날짜별 학습 시각(`act`)을 합칩니다. 학습 시간은 대략의 시간입니다: Hörtraining·Diktattraining·Vokalab·Modelltest는 앱이 잰 시간, 나머지는 기록을 저장한 5분 칸 수×5분(둘 다 있으면 큰 쪽, 한 번에 3시간까지). 마지막 학습은 앱이 남긴 시각과 서버가 모은 시각으로 정하고, 둘 다 없을 때만 서버에 저장된 시각을 씁니다(이 기기에 전부터 있던 기록을 처음 올린 시각은 공부한 시각이 아니므로).
   - **날짜별 학습 시각(`act`).** 회원이 `/kv`로 값을 저장할 때마다 키의 학습 앱과 고친 시각으로 한국 날짜·앱마다 저장 수, 처음·마지막 시각, 저장한 5분 칸을 더합니다. SODA-LERNPORTAL `sync.js`가 `o:1`을 붙인 값(이 기기에 전부터 있던 값을 처음 올리거나 서버 값과 합친 것), 지운 값, 이름·화면 설정 키, 모르는 키, 30일보다 오래된 시각은 세지 않습니다. 1년이 지난 줄은 저장할 때와 회원관리 화면을 열 때 지우고, 탈퇴하면 모두 지웁니다. 2026.12.14 아침부터 모읍니다(`sys`의 `act_since`). VOKALAB(`/sync`)은 앱의 주차별 기록(log)에 날짜별 평가·학습 시간이 있어 따로 모으지 않습니다.
   - **보이지 않는 것.** 학습자가 쓴 글·답·이름(값은 받지만 화면에는 수만 나옴), 기록을 남기지 않는 학습(Sprechtraining, Präpositionen, Präfixe, Lernmethoden), 회원으로 로그인하지 않고 한 학습. 날짜를 남기지 않는 앱(Syntalab, Grammatikübungen, SODA Kinder)의 2026.12.14 전 학습은 「마지막 학습」으로만 보이고, 단어 카드 앱은 카드마다 마지막으로 확인한 날만 남습니다.
-  - **코드.** 서버는 기록 값을 풀지 않고 그대로 넘깁니다(관리자 API `member`: 계정·`act`·앱 이름, `vals`: 값을 한 번에 60줄·50만 자씩). 화면의 `recLib`(worker.js 안의 함수, 회원관리 화면에 그 글을 그대로 넣음)가 학습 앱마다 값을 읽습니다. 키 → 학습 앱은 `APP_LIST`, 앱마다 읽는 법은 `recLib`의 `P`입니다. 학습 앱을 새로 만들거나 저장 키·형식을 바꾸면 두 곳을 함께 고칩니다. Syntalab Lektion 이름·연습 문항 수(`LT`·`UQ`, grammatik/index.html), Vokalab 레벨 이름(`VL`·`VX`), 단어 카드 앱의 카드 수(`CARDS`)도 `recLib`에 적혀 있어 바뀌면 고칩니다.
+  - **코드.** 서버는 기록 값을 풀지 않고 그대로 넘깁니다(관리자 API `member`: 계정·`act`·앱 이름, `vals`: 값을 한 번에 60줄·50만 자씩). 화면의 `recLib`(worker.js 안의 함수, 회원관리 화면에 그 글을 그대로 넣음)가 학습 앱마다 값을 읽습니다. 키 → 학습 앱은 `APP_LIST`, 앱마다 읽는 법은 `recLib`의 `P`입니다. 학습 앱을 새로 만들거나 저장 키·형식을 바꾸면 두 곳을 함께 고칩니다. Syntalab Lektion 이름·연습 문항 수(`LT`·`UQ`, grammatik/index.html), Vokalab 레벨 이름(`VL`·`VX`), 단어 카드 앱의 카드 수(`CARDS`)도 `recLib`에 적혀 있어 바뀌면 고칩니다. `APP_LIST`·`APP_SKIP`·`recLib`를 고친 뒤에는 `python3 tools/lern_build.py rec`도 실행합니다. 학습자의 「나의 학습」(`mein-lernen/`)이 같은 셈을 쓰도록 `assets/lern/rec-lib.js`로 옮겨 적는 단계입니다(아래 「Mein Lernen」).
 - **Cloudflare 설정(처음 한 번).** Storage & Databases → D1 → Create database, 이름 `soda-members`. Workers & Pages → Create → Hello World로 Worker `soda-members`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-members` → Settings → Variables and Secrets → Add, Type은 Secret, 이름 `ADMIN_PASSWORD`, 값은 관리자 비밀번호 → Deploy.
 - **서버 코드를 고친 뒤.** Worker `soda-members`의 Edit code에 `worker.js` 내용을 다시 붙여 넣고 Deploy합니다. 바인딩과 비밀 변수는 그대로 남습니다.
 - **시험.** `cd tools/members-worker/test && node members.test.mjs ../worker.js`(Node 22.5 이상). 가입·로그인·잠금·비밀번호·복구 코드·복구 신청(메일은 가로챔)·임시 복구 코드·탈퇴·관리자 API·날짜별 학습 시각·회원별 학습 기록(`recLib`가 앱마다 읽은 결과)을 시험용 D1(`d1.mjs`, node:sqlite)로 확인합니다. 요청 하나가 쓰는 쿼리가 D1 무료 요금제 제한(50개) 안인지도 봅니다.

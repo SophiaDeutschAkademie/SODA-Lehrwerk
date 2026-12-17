@@ -148,7 +148,9 @@ PAGES = [
 ]
 
 # 검색에 내보내지 않는 페이지: 수강생 전용 로그인 화면, 새 주소로 넘기는 옛 주소 안내
-NOINDEX = ['sprechen/index.html', 'konto/index.html'] + ['zertifikat/%s/%s' % (d, f)
+# 오늘 복습 · 내 단어 · 나의 학습 · 검색은 학습자마다 내용이 다른 화면이라 검색에 내보내지 않습니다
+NOINDEX = ['sprechen/index.html', 'konto/index.html',
+           'wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html'] + ['zertifikat/%s/%s' % (d, f)
                                      for d in ('goethe-a2', 'goethe-b1', 'goethe-b2', 'telc-b1', 'telc-b2', 'telc-c1-hs')
                                      for f in ('index.html', 'digital.html')]
 

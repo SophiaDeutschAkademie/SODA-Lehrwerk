@@ -543,10 +543,11 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
         <div class="vc-i vc-mem" id="vc-mem-i" hidden><span class="vc-l">회원</span><b class="vc-n"><span id="vc-mem">0</span><span class="vc-u">명</span></b></div>
       </div>
+      <section class="ml" id="ml" aria-labelledby="ml-h" hidden></section>
       <section class="cat zeile" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
         <ul class="grid one">
-        <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
+        <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.18</span></span>
           <span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -558,7 +559,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
           <span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li><a class="tile" href="fehlerklinik/" style="--i:3"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
+        <li><a class="tile" href="fehlerklinik/" style="--i:3"><span class="upd"><span>업데이트</span><span>2026.12.18</span></span>
           <span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -596,7 +597,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
       <section class="cat zeile" aria-labelledby="cat-training">
         <header class="cat-h"><h2 id="cat-training">Training</h2></header>
         <ul class="grid three">
-        <li><a class="tile" href="lesetraining/" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.12.07</span></span>
+        <li><a class="tile" href="lesetraining/" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.12.18</span></span>
           <span class="lab">Lesetraining</span><b class="ttl">독해 훈련</b>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -760,6 +761,11 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   window.addEventListener('load',function(){top0();setTimeout(top0,500);});
 })();
 </script>
+<!-- ===== 목차의 Mein Lernen 칸 (검색 · 이어서 하기 · 오늘 할 것, README 「Mein Lernen」) ===== -->
+<link rel="stylesheet" href="assets/lern/toc.css?v=7a9c911008">
+<script src="assets/lern/core.js?v=72fcdca3c0" data-base=""></script>
+<script src="assets/lern/toc.js?v=c8c51b32ea"></script>
+<!-- ===== /목차의 Mein Lernen 칸 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
 .ntc{font-family:inherit;line-height:1.6;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
