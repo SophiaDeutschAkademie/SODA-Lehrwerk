@@ -19,13 +19,13 @@
         "Diesen"
       ],
       "a": 0,
-      "e": "Rucksack은 남성이고 문장의 주어(1격)예요.<br>der Rucksack → dieser Rucksack."
+      "e": "Rucksack는 남성이고 문장의 주어(1격)예요.<br>der Rucksack → dieser Rucksack."
     },
     {
       "lv": 1,
       "t": "fill",
       "q": "Kennst du ___ Restaurant am Marktplatz?",
-      "ko": "시장 광장에 있는 이 식당 알아요?",
+      "ko": "시장 광장에 있는 이 식당 알아?",
       "h": "dies- · Restaurant · 중성",
       "a": [
         "dieses"
@@ -73,7 +73,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Was für ___ Hund habt ihr? — Einen Dackel.",
-      "ko": "너희는 어떤 개를 키워요? — 닥스훈트요.",
+      "ko": "너희는 어떤 개를 키워? — 닥스훈트.",
       "h": "Hund · 남성",
       "a": [
         "einen"
@@ -146,7 +146,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ich brauche ein Ladekabel. Hast du ___?",
-      "ko": "충전 케이블이 필요해요. 하나 있어요?",
+      "ko": "충전 케이블이 필요해. 하나 있어?",
       "h": "Ladekabel · 중성",
       "a": [
         [
@@ -171,7 +171,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Hast du Briefmarken? Ich brauche ___ für die Postkarten.",
-      "ko": "우표 있어요? 엽서에 붙일 게 몇 장 필요해요.",
+      "ko": "우표 있어? 엽서에 붙일 게 몇 장 필요해.",
       "h": "",
       "a": [
         "welche"
@@ -194,7 +194,7 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너희 아버지는 어떤 영화를 즐겨 보세요?",
+      "ko": "너희 아버지는 어떤 영화를 즐겨 보셔?",
       "a": [
         "Was für Filme sieht dein Vater gern?"
       ],
@@ -240,18 +240,18 @@
       "lv": 2,
       "t": "fill",
       "q": "Wie findest du den Kuchen? — ___ hat meine Oma gebacken.",
-      "ko": "그 케이크 어때요? — 그건 우리 할머니가 구우셨어요.",
+      "ko": "그 케이크 어때? — 그건 우리 할머니가 구우셨어.",
       "h": "지시대명사",
       "a": [
         "Den"
       ],
-      "e": "den Kuchen을 대명사로 받았어요. 주어는 meine Oma이고 케이크는 목적어라서 4격 den이에요."
+      "e": "den Kuchen을 대명사로 받았어요. 주어는 meine Oma예요. 케이크는 목적어라서 4격 den이에요."
     },
     {
       "lv": 2,
       "t": "fill",
       "q": "In was für ___ Firma arbeitet deine Kollegin? — In einem Start-up.",
-      "ko": "네 동료는 어떤 회사에서 일해요? — 스타트업에서요.",
+      "ko": "네 동료는 어떤 회사에서 일해? — 스타트업에서.",
       "h": "Firma · 여성",
       "a": [
         "einer"
@@ -312,7 +312,7 @@
       "lv": 3,
       "t": "fill",
       "q": "A: Ich brauche einen Regenschirm. Hast du ___?\nB: Leider nicht, ich habe selbst ___. Aber frag Jonas. ___ hat bestimmt ___.",
-      "ko": "A: 우산이 필요해요. 하나 있어요?\nB: 아니요, 저도 없어요. 그런데 요나스한테 물어봐요. 그 애는 분명 하나 있을 거예요.",
+      "ko": "A: 우산이 필요해. 하나 있어?\nB: 아니, 나도 없어. 그런데 요나스한테 물어봐. 걔는 분명 하나 있을 거야.",
       "h": [
         "Regenschirm · 남성",
         "",
@@ -382,7 +382,7 @@
         "Einer"
       ],
       "a": 0,
-      "e": "hat은 단수 동사예요. alle는 '모든 사람'이라 복수라서 Alle haben angerufen이 돼요."
+      "e": "hat는 단수 동사예요. alle는 '모든 사람'이라 복수라서 Alle haben angerufen이 돼요."
     }
   ],
   "plus": [

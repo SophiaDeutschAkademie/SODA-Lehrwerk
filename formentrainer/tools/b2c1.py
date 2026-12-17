@@ -387,7 +387,7 @@ def build_pattr():
         else:
             sp = PATTR_SEP[verb]
             p = sp + 'zu' + verb[len(sp):] + 'd'
-            what = '「werden müssen」 → zu + 현재분사. 분리동사는 전철 + zu + 동사를 한 낱말로 → ' + de(p)
+            what = '「werden müssen」 → zu + 현재분사. 분리동사는 접두어 + zu + 동사를 한 낱말로 → ' + de(p)
         dk = KIND_DECL[kind]
         e = DECL[dk][c][GI[g]]
         toks = before.split(' ')
@@ -636,7 +636,7 @@ def build_passx():
             sep = not fills[1].startswith('zu ')
             why = ['「müssen · können + 수동」 → sein + zu + 부정형(~되어야 한다 · ~될 수 있다)',
                    '주어 ' + de(subj) + ' → ' + de(fills[0]),
-                   ('분리동사: 전철 + zu + 동사를 한 낱말로 → ' if sep else 'zu + 부정형은 띄어 써요 → ') + de(fills[1])]
+                   ('분리동사: 접두어 + zu + 동사를 한 낱말로 → ' if sep else 'zu + 부정형은 띄어 써요 → ') + de(fills[1])]
         elif typ == 'bar':
             why = ['「können + 수동」 → 동사 어간 + -bar(~될 수 있는)', de(verb) + ' → ' + de(fills[0])]
         elif typ == 'k2':

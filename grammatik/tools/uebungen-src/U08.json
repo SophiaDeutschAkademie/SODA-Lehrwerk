@@ -43,7 +43,7 @@
       "a": [
         "Mein"
       ],
-      "e": "ich → mein-, Name은 남성 1격이라 끝이 없어요."
+      "e": "ich → mein-, Name는 남성 1격이라 끝이 없어요."
     },
     {
       "lv": 1,
@@ -60,12 +60,12 @@
       "lv": 1,
       "t": "fill",
       "q": "Ist das ___ Regenschirm, Herr Roth?",
-      "ko": "로트 씨, 이거 당신 우산이에요?",
+      "ko": "로트 씨, 이거 로트 씨 우산이에요?",
       "h": "Sie(존칭) · Regenschirm 남성",
       "a": [
         "Ihr"
       ],
-      "e": "존칭 Sie의 소유관사는 Ihr이고 늘 대문자로 써요.<br>남성 1격이라 끝이 없어요."
+      "e": "존칭 Sie의 소유관사는 Ihr예요. 늘 대문자로 써요.<br>남성 1격이라 끝이 없어요."
     },
     {
       "lv": 1,
@@ -87,7 +87,7 @@
       "a": [
         "unsere"
       ],
-      "e": "wir → unser-, 복수 4격은 -e예요. unser의 -er은 단어의 일부라서 그대로 남아요."
+      "e": "wir → unser-, 복수 4격은 -e예요. unser의 -er는 단어의 일부라서 그대로 남아요."
     },
     {
       "lv": 1,
@@ -246,7 +246,7 @@
         "meine"
       ],
       "a": 0,
-      "e": "명사 없이 쓰면 끝을 다 붙여요.<br>Löffel은 남성 1격이라 meiner예요.",
+      "e": "명사 없이 쓰면 끝이 없던 자리에도 끝을 붙여요.<br>Löffel은 남성 1격이라 meiner예요.",
       "ok": "쉼표 뒤 das는 지시어 das, 관계대명사 아님"
     },
     {
@@ -289,12 +289,12 @@
       "lv": 2,
       "t": "fill",
       "q": "Wir helfen ___ Tochter gern.",
-      "ko": "우리는 너희 딸을 기꺼이 도와줘요.",
+      "ko": "우리는 너희 딸을 기꺼이 도와줄게.",
       "h": "ihr(너희) · Tochter 여성",
       "a": [
         "eurer"
       ],
-      "e": "helfen은 3격 동사예요. 여성 3격 -er을 붙이면 euer → eurer가 돼요."
+      "e": "helfen은 3격 동사예요. 여성 3격 -er를 붙이면 euer → eurer가 돼요."
     },
     {
       "lv": 3,
@@ -366,7 +366,7 @@
     {
       "lv": 3,
       "t": "mc",
-      "q": "'우리는 우리 손님들과 너희 이웃 아주머니에게 감사해요.'<br>Wir danken ___ Gästen und ___ Nachbarin.",
+      "q": "'우리는 우리 손님들과 너희 이웃 아주머니에게 고마워.'<br>Wir danken ___ Gästen und ___ Nachbarin.",
       "o": [
         "unseren … eurer",
         "unserem … eurer",
@@ -388,7 +388,7 @@
       ],
       "a": 0,
       "ok": "Ja, das …의 쉼표 뒤 das는 관계대명사가 아님",
-      "e": "주인 Lisa가 여성이라 ihr-예요.<br>명사 없이 남성 der Rucksack을 가리키니까 1격 끝 -er을 붙여 ihrer예요."
+      "e": "주인 Lisa가 여성이라 ihr-예요.<br>명사 없이 남성 der Rucksack를 가리키니까 1격 끝 -er를 붙여 ihrer예요."
     }
   ],
   "plus": [

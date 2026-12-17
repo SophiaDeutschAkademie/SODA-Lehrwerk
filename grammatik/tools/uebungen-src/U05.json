@@ -71,7 +71,7 @@
         "haben"
       ],
       "a": 0,
-      "e": "haben은 er에서 hat이 돼요. habt는 ihr, hast는 du 형태예요."
+      "e": "haben은 er에서 hat가 돼요. habt는 ihr, hast는 du 형태예요."
     },
     {
       "lv": 1,
@@ -97,13 +97,13 @@
         "Trink Sie viel Wasser!"
       ],
       "a": 0,
-      "e": "Sie 명령형은 원형 + Sie이고, 동사가 맨 앞에 와요."
+      "e": "Sie 명령형은 '원형 + Sie' 순서라서 동사가 맨 앞에 와요."
     },
     {
       "lv": 1,
       "t": "fill",
       "q": "Du ___ Gitarre.",
-      "ko": "너는 기타를 쳐요.",
+      "ko": "너는 기타를 쳐.",
       "h": "spielen",
       "a": [
         "spielst"
@@ -125,7 +125,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Du ___ gern.",
-      "ko": "너는 여행을 좋아해요.",
+      "ko": "너는 여행을 좋아해.",
       "h": "reisen",
       "a": [
         "reist"
@@ -158,7 +158,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Du ___ den Koffer.",
-      "ko": "네가 그 여행 가방을 들어요.",
+      "ko": "네가 그 여행 가방을 들어.",
       "h": "tragen",
       "a": [
         "trägst"
@@ -233,7 +233,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Du ___ den Termin.",
-      "ko": "너는 그 약속을 잊어요.",
+      "ko": "너는 그 약속을 잊어.",
       "h": "vergessen",
       "a": [
         "vergisst"
@@ -266,7 +266,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Du ___ bald Vater.",
-      "ko": "너는 곧 아빠가 돼요.",
+      "ko": "너는 곧 아빠가 돼.",
       "h": "werden",
       "a": [
         "wirst"
@@ -384,7 +384,7 @@
       "a": [
         "Geben Sie es ihr!"
       ],
-      "e": "Sie 명령형은 동사 + Sie가 맨 앞이에요.<br>das Formular는 4격 es, '그녀에게'는 3격 ihr이고, 대명사 둘은 4격 → 3격 순서예요."
+      "e": "Sie 명령형은 동사 + Sie가 맨 앞이에요.<br>das Formular는 4격 es로, '그녀에게'는 3격 ihr로 받아요. 대명사 둘은 4격 → 3격 순서예요."
     }
   ],
   "plus": [

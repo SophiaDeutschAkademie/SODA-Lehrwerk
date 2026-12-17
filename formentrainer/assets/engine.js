@@ -515,7 +515,7 @@
       else why.push('du 명령형: 어간만, 주어 없이 → ' + de(cap(f0) + '!') + (alts(form).length > 1 ? ' (-e를 붙여 ' + de(cap(alts(form)[1]) + '!') + '도 맞아요)' : ''));
     } else if (ti === 1) why.push('ihr 명령형: ihr의 현재형 그대로, 주어 없이 → ' + de(cap(f0) + '!'));
     else why.push('Sie 명령형: 원형 + Sie → ' + de(cap(f0) + '!') + (inf === 'sein' ? ' (sein만 seien Sie)' : ''));
-    if (v.sep) why.push('분리동사의 전철(' + v.sep + ')은 문장 끝으로 가요.');
+    if (v.sep) why.push('분리동사의 접두어(' + v.sep + ')는 문장 끝으로 가요.');
     return textItem({
       parts: parts, fills: fills, ans: f0, alts: alts(form), who: IMP_T[ti],
       cue: inf, cueKo: v.ko, why: why, two: v.sep ? 1 : 0,
@@ -550,8 +550,8 @@
     if (ty === 'reg') why.push('규칙 동사의 과거분사: ge- + 어간 + ' + (v.t ? '-et' : '-t') + ' → ' + de(v.pp));
     if (ty === 'str') why.push('불규칙 동사의 과거분사: 대개 ge- … -en, 모음이 바뀌기도 해요 → ' + de(v.pp));
     if (ty === 'mix') why.push('혼합 동사의 과거분사: 모음이 바뀌고 -t로 끝나요 → ' + de(v.pp));
-    if (ty === 'sep') why.push('분리동사: 전철 뒤에 ge-가 들어가요 → ' + de(v.pp));
-    if (ty === 'insep') why.push(v.ieren ? '-ieren 동사: ge-를 붙이지 않아요 → ' + de(v.pp) : '비분리 전철(be- · ver- · er- · emp- · ent- · ge- · miss- · zer-)이 있으면 ge-를 붙이지 않아요 → ' + de(v.pp));
+    if (ty === 'sep') why.push('분리동사: 접두어 뒤에 ge-가 들어가요 → ' + de(v.pp));
+    if (ty === 'insep') why.push(v.ieren ? '-ieren 동사: ge-를 붙이지 않아요 → ' + de(v.pp) : '비분리 접두어(be- · ver- · er- · emp- · ent- · ge- · miss- · zer-)이 있으면 ge-를 붙이지 않아요 → ' + de(v.pp));
     if (ty === 'irr') why.push(inf + '의 과거분사 → ' + de(v.pp));
     why.push('보조 동사는 둘째 자리, 과거분사는 문장 끝.');
     return textItem({

@@ -43,7 +43,7 @@ rar02 A1 ar 01 | 부정관사를 빼요 | Wir suchen [[Wohnung]] in Berlin. | ei
 rar03 A1 ar 01 | 직업 앞에 부정관사를 붙여요 | Meine Mutter ist [[eine Ärztin]]. | Ärztin | 우리 어머니는 의사예요. | sein · werden 뒤에서 직업이나 국적을 말할 때는 관사를 쓰지 않아요. | 영어 My mother is a doctor처럼 관사를 넣기 쉬워요.
 rar04 A2 ar 01 | 형용사가 붙은 직업 앞의 관사를 빼요 | Er ist [[guter Koch]]. | ein guter Koch | 그는 훌륭한 요리사예요. | 직업 앞에 형용사가 붙으면 관사가 필요해요. | 직업 앞에는 관사를 빼라는 규칙만 기억하기 쉬워요.
 rar05 A1 ar 01 | 언어 이름 앞에 관사를 붙여요 | Ich lerne [[das Deutsch]]. | Deutsch | 저는 독일어를 배워요. | 언어 이름은 보통 관사 없이 써요. | 명사 앞에는 늘 관사가 필요하다고 생각해 언어 이름에도 붙이기 쉬워요.
-rar06 A1 ar 08 | 관사와 소유관사를 함께 써요 | Das ist [[die meine]] Tasche. | meine | 이건 제 가방이에요. | 소유관사(meine)는 관사 자리에 들어가요. 그래서 정관사와 함께 쓰지 않아요. | 관사와 소유관사가 같은 자리를 놓고 다툰다는 것을 몰라서 둘 다 쓰기 쉬워요.
+rar06 A1 ar 08 | 관사와 소유관사를 함께 써요 | Das ist [[die meine]] Tasche. | meine | 이건 제 가방이에요. | 소유관사(meine)는 관사 자리에 들어가요. 그래서 정관사와 함께 쓰지 않아요. | 관사와 소유관사가 같은 자리에 들어간다는 것을 몰라서 둘 다 쓰기 쉬워요.
 rar07 A1 ar 01 | 끝이 -e인 명사에 남성 관사 | [[Der]] Lampe ist kaputt. | Die | 전등이 고장 났어요. | 끝이 -e인 명사는 대부분 여성이에요 → die Lampe. | 한국어에는 명사의 성이 없어서 관사를 아무거나 고르기 쉬워요.
 rar08 A1 ar 02 | 수를 붙이고 명사는 단수로 둬요 | Ich habe zwei [[Kind]]. | Kinder | 저는 아이가 둘이에요. | 둘 이상이면 명사를 복수형으로 바꿔요 → ein Kind, zwei Kinder. | 한국어는 '아이 둘'처럼 수만 붙이고 명사는 그대로 써요.
 rar09 A2 ar 01 | 관사가 필요한 나라 이름에서 관사를 빼요 | Ich komme aus [[Schweiz]]. | der Schweiz | 저는 스위스에서 왔어요. | 나라 이름은 대부분 관사 없이 쓰지만 die Schweiz · die Türkei · die USA처럼 관사를 쓰는 나라도 있어요. aus 뒤는 3격 → aus der Schweiz. | Korea처럼 관사 없이 쓰는 나라에 익숙해서 모든 나라 이름에서 관사를 빼기 쉬워요.
@@ -177,7 +177,7 @@ rwa07 A2 wa 05 | '되다'에 bekommen | Ich will Lehrerin [[bekommen]]. | werden
 rwa08 A2 wa 05 | '~도'에 also | Ich mag Kaffee und [[also]] Tee. | auch | 저는 커피도 차도 좋아해요. | '~도' → auch, '그러니까 · 그래서' → also. | 영어 also하고 모양이 같아서 헷갈리기 쉬워요.
 rwa09 A2 wa 26 | 미래에 will | Morgen [[will]] es regnen. | wird | 내일 비가 올 거예요. | 미래 · 추측 → werden (es wird regnen), '원하다' → wollen. | 영어 미래 표현(will)을 그대로 옮기기 쉬워요.
 rwa10 B1 wa 22 | 방향에 irgendwo | Ich möchte [[irgendwo]] reisen. | irgendwohin | 어디론가 여행 가고 싶어요. | 어디로(방향) → irgendwohin, 어디에(장소) → irgendwo. | 한국인 독일어 교사의 작문에도 나온 실수예요. 한국어 '어딘가'는 장소와 방향을 가리지 않아요.
-rwa11 B1 wa - | '무엇보다'에 zuerst | Deutsch ist [[zuerst]] interessant. | vor allem | 독일어는 무엇보다 재미있어요. | zuerst → '먼저, 처음에'(순서), vor allem → '무엇보다, 특히'(강조). | 한국인 독일어 교사의 작문에도 나온 실수예요. 한국어 '우선'이 두 뜻을 함께 가져서 헷갈리기 쉬워요.
+rwa11 B1 wa - | '무엇보다'에 zuerst | Deutsch ist [[zuerst]] interessant. | vor allem | 독일어는 무엇보다 재미있어요. | zuerst → '먼저, 처음에'(순서), vor allem → '무엇보다, 특히'(강조). | 한국인 독일어 교사의 작문에도 나온 실수예요. 한국어 '우선'은 두 뜻으로 다 쓰여서 헷갈리기 쉬워요.
 rwa12 B2 wa - | sogar의 자리 | [[Sogar manchmal regnet es]] zu viel. | Manchmal regnet es sogar / Es regnet manchmal sogar | 가끔은 비가 너무 많이 오기까지 해요. | 강조하는 말(zu viel) 바로 앞 → sogar. | 한국인 독일어 교사의 작문에도 나온 실수예요. '심지어'를 문장 맨 앞에 두는 습관 때문이에요.
 rwa13 B1 wa - | '예전'에 gestern | Heute interessieren sich viele Koreaner mehr für Deutschland als [[gestern]]. | früher | 요즘은 많은 한국인이 예전보다 독일에 더 관심이 있어요. | '예전' → früher, '어제' → gestern. | 한국인 독일어 교사의 작문에도 나온 실수예요.
 rwa14 B1 wa - | '결국'에 eventuell | Wir haben lange gespielt und [[eventuell]] gewonnen. | schließlich / am Ende / endlich / letztendlich / zum Schluss | 오래 경기한 끝에 결국 이겼어요. | eventuell → '어쩌면', '결국' → schließlich · am Ende. | 영어 eventually하고 모양이 비슷해서 헷갈리기 쉬워요.
@@ -204,7 +204,7 @@ rpo01 A1 po 04 | 목적어에 1격 du | Ich liebe [[du]]. | dich | 너를 사랑
 rpo02 A1 po 04 | 여성 명사에 쓴 er | Wo ist die Brille? — [[Er]] liegt auf dem Tisch. | Sie / Die | 안경 어디 있어? — 책상 위에 있어. | 사물도 명사의 성에 따라 대명사가 달라요(er · sie · es) → die Brille → sie. | 사물은 영어 it처럼 하나로 받는다고 생각하기 쉬워요.
 rpo03 A2 po 17 | 재귀대명사를 빼요 | Ich [[interessiere]] für Fußball. | interessiere mich | 저는 축구에 관심이 있어요. | sich interessieren에는 재귀대명사가 꼭 필요해요 → ich interessiere mich. | 한국어 '관심이 있다'에는 '자기 자신'에 해당하는 말이 없어요.
 rpo04 A2 po 17 | 재귀대명사를 주어에 안 맞춰요 | Du musst [[mich]] beeilen. | dich | 너 서둘러야 해. | 재귀대명사는 주어에 맞춰요 → du → dich. | '서두르다'에는 '자기'라는 말이 없어서 아무 대명사나 쓰기 쉬워요.
-rpo05 A2 po 04 cs | 존칭 3격에 Sie | Kann ich [[Sie]] helfen? | Ihnen | 도와드릴까요? | 3격 동사(helfen) → 존칭도 3격: Ihnen. | 한국어 '당신을 돕다'처럼 목적어로 생각하기 쉬워요.
+rpo05 A2 po 04 cs | 존칭 3격에 Sie | Kann ich [[Sie]] helfen? | Ihnen | 도와드릴까요? | 3격 동사(helfen) → 존칭도 3격: Ihnen. | 한국어 '~를 돕다'처럼 목적어로 생각하기 쉬워요.
 rpo06 B1 po 18 | 사람을 da-로 받아요 | Ich vermisse meine Oma. Ich denke jeden Tag [[daran]]. | an sie | 할머니가 보고 싶어요. 매일 할머니 생각을 해요. | 사람을 가리킬 때는 da(r)- 대신 '전치사 + 대명사'(an sie)를 써요. | 사물에 쓰는 꼴(daran)을 사람에게도 쓰기 쉬워요.
 rpo07 A2 po 18 | 날씨 문장의 주어 es 빠짐 | Heute [[ist]] sehr kalt. | ist es | 오늘 아주 추워요. | 날씨 문장에도 주어(es)가 꼭 있어야 해요. | 한국어 '추워요'에는 주어가 없어서 빼기 쉬워요.
 
@@ -305,13 +305,13 @@ rvf31 A2 vf 10 | 존칭 Sie에 du 꼴 | [[Kannst]] Sie mir helfen? | Können / K
 rte13 A1 te 12 | '일어났다'에 haben | Ich [[habe]] heute früh aufgestanden. | bin | 오늘 일찍 일어났어요. | 상태가 바뀌는 동사(aufstehen) → sein + 과거분사. | 영어 have 하나로 완료를 만드는 습관이 남기 쉬워요.
 rte14 A1 te 12 | 과거분사의 ge- 빠짐 | Ich habe Fußball [[spielt]]. | gespielt | 축구를 했어요. | 규칙 동사의 과거분사 → ge- + 어간 + -t: gespielt. | 현재형 꼴(spielt)과 헷갈리기 쉬워요.
 rte15 A1 te 13 | '아팠다'에 hatte | Gestern [[hatte]] ich krank. | war | 어제 아팠어요. | '아프다' → krank sein, 과거형 → war. haben의 과거형 → hatte. | 한국어 '아팠다'를 '병이 있었다'처럼 생각해 haben 쪽을 고르기 쉬워요.
-rte16 A2 te 12 | 비분리동사에 ge- | Wir haben das Spiel [[geverloren]]. | verloren | 우리는 그 경기에서 졌어요. | ver- · be- · er- 같은 비분리 전철이 붙은 동사의 과거분사 → ge- 없음: verloren. | 다른 과거분사처럼 앞에 ge-부터 붙이기 쉬워요.
+rte16 A2 te 12 | 비분리동사에 ge- | Wir haben das Spiel [[geverloren]]. | verloren | 우리는 그 경기에서 졌어요. | ver- · be- · er- 같은 비분리 접두어가 붙은 동사의 과거분사 → ge- 없음: verloren. | 다른 과거분사처럼 앞에 ge-부터 붙이기 쉬워요.
 rte17 A2 te 12 | passieren에 haben | Was [[hat]] passiert? | ist | 무슨 일이 있었어? | passieren · bleiben · werden → sein + 과거분사. | 영어 표현(What has happened?)을 그대로 옮기기 쉬워요.
 rte18 A2 te 12 | 불규칙 과거분사 | Ich habe den Zug [[genehmt]]. | genommen | 기차를 탔어요. | 불규칙 동사 nehmen → nahm → genommen. | 규칙 동사처럼 앞뒤(ge-…-t)를 붙이기 쉬워요.
 rte19 A2 te 12 | '일했다'에 sein | Ich [[bin]] gestern viel gearbeitet. | habe | 어제 일을 많이 했어요. | 장소 · 상태가 바뀌지 않는 동사(arbeiten) → haben + 과거분사. | sein 쪽 동사를 익히고 나면 다른 동사에도 넓혀 쓰기 쉬워요.
 rte20 A2 te 17 | 재귀동사에 sein | Wir [[sind]] uns gestern getroffen. | haben | 우리는 어제 만났어요. | 재귀동사(sich treffen) → haben + 과거분사. | 만나러 '갔다'는 느낌 때문에 sein 쪽을 고르기 쉬워요.
 rte21 B1 te 13 | 불규칙 동사에 -te | Er [[fahrte]] gestern nach München. | fuhr | 그는 어제 뮌헨에 갔어요. | 불규칙 동사 fahren → fuhr → ist gefahren. | 규칙 동사처럼 -te만 붙이기 쉬워요.
-rte22 B1 te 26 | 과거완료의 조동사 | Als ich ankam, [[hatte]] der Zug schon abgefahren. | war | 내가 도착했을 때 기차는 이미 떠났어요. | 장소가 바뀌는 동사(abfahren) → 과거완료도 war + 과거분사. |
+rte22 B1 te 26 | 과거완료의 조동사 | Als ich ankam, [[hatte]] der Zug schon abgefahren. | war | 내가 도착했을 때 기차는 이미 떠난 뒤였어요. | 장소가 바뀌는 동사(abfahren) → 과거완료도 war + 과거분사. |
 rte23 B2 te 12 | 목적어가 있는 besteigen에 sein | Ich [[bin]] den Berg bestiegen. | habe | 그 산에 올랐어요. | 4격 목적어가 있는 besteigen → haben, 목적어 없는 steigen → sein (auf den Berg gestiegen). | 오르는 움직임이라 sein 쪽을 고르기 쉬워요.
 rte24 B2 te 12 | schmelzen에 haben | Der Schnee [[hat]] geschmolzen. | ist | 눈이 녹았어요. | 상태가 바뀌는 동사(schmelzen) → sein + 과거분사. |
 rte25 C1 te 26 | kaum 문장의 현재완료 | Kaum [[hat]] er das Haus verlassen, begann es zu regnen. | hatte | 그가 집을 나서자마자 비가 오기 시작했어요. | 과거의 일보다 먼저 일어난 일 → 과거완료(hatte verlassen). | 한국어 '-자마자'에는 시제 표시가 따로 없어요.
@@ -351,7 +351,7 @@ rwa25 A2 wa 05 | 가르칠 때 lernen | Kannst du mir [[lernen]], wie das geht? 
 rwa26 A2 wa 05 | 이야기를 들려줄 때 sagen | Er [[sagt]] mir eine Geschichte. | erzählt | 그가 나에게 이야기를 들려줘요. | 이야기를 들려주다 → erzählen, 짧게 말하다 → sagen. | 한국어 '말해 주다'를 sagen 쪽으로 옮기기 쉬워요.
 rwa27 A2 wa 05 | '선물'에 Gift | Ich habe ein [[Gift]] für dich. | Geschenk | 너에게 줄 선물이 있어. | 선물 → das Geschenk, das Gift → '독'. | 영어 gift(선물)하고 모양이 같아서 헷갈리기 쉬워요.
 rwa28 B1 wa 18 | 시간을 보낼 때 brauchen | Ich [[brauche]] viel Zeit mit meinen Kindern. | verbringe | 아이들과 많은 시간을 보내요. | 시간을 보내다 → Zeit verbringen, 필요하다 → brauchen. | 영어 spend time에 맞는 말을 찾기 어려워요.
-rwa29 B1 wa 05 | '놓치다'에 vermissen | Ich habe den Bus [[vermisst]]. | verpasst | 버스를 놓쳤어요. | 놓치다 → verpassen, 그리워하다 → vermissen. | 영어(miss)는 두 뜻을 다 가져서 헷갈리기 쉬워요.
+rwa29 B1 wa 05 | '놓치다'에 vermissen | Ich habe den Bus [[vermisst]]. | verpasst | 버스를 놓쳤어요. | 놓치다 → verpassen, 그리워하다 → vermissen. | 영어(miss)는 두 뜻으로 다 쓰여서 헷갈리기 쉬워요.
 rwa30 B1 wa 05 | '돈을 쓰다'에 spenden | Ich habe letzten Monat zu viel Geld für Kleidung [[gespendet]]. | ausgegeben | 지난달에 옷에 돈을 너무 많이 썼어요. | 돈을 쓰다 → ausgeben, 기부하다 → spenden. | 영어 spend하고 모양이 비슷해서 헷갈리기 쉬워요.
 rwa31 B1 wa 05 | '용감한'에 brav | Der Feuerwehrmann war sehr [[brav]]. | mutig / tapfer | 그 소방관은 아주 용감했어요. | 용감한 → mutig · tapfer, brav → '말을 잘 듣는(아이)'. | 영어 brave하고 모양이 비슷해서 헷갈리기 쉬워요.
 rwa32 B1 wa 05 | 친절에 고마울 때 sympathisch | Danke, das ist sehr [[sympathisch]] von dir. | nett / lieb / freundlich | 고마워, 정말 친절하구나. | 친절한 행동에 고마울 때 → nett von dir, sympathisch → '호감이 가는(사람)'. | 영어 sympathetic하고 모양이 비슷해서 헷갈리기 쉬워요.
@@ -456,7 +456,7 @@ rar46 B1 ar 25 | meisten 앞의 관사를 빼요 | [[Meisten]] Leute in meinem S
 rar47 C1 ar 01 | '부분'을 뜻하는 Teil에 중성 관사 | [[Das größte]] Teil des Tages verbringe ich in der Bibliothek. | Den größten | 하루의 대부분을 도서관에서 보내요. | '전체의 한 부분' → der Teil (4격 den größten Teil). 떼어 쓰는 부품 · 물건 → das Teil (das Ersatzteil). | 물건을 가리키는 das Teil도 자주 들어서 중성 관사를 쓰기 쉬워요.
 rar48 C1 ar 01 | 책의 '권'을 뜻하는 Band에 여성 관사 | [[Die]] dritte Band der Trilogie erscheint im Herbst. | Der | 그 3부작의 셋째 권은 가을에 나와요. | 책의 '권' → der Band (복수 Bände). 음악 밴드 → die Band, 끈 · 테이프 → das Band. | 영어에서 온 die Band(밴드)가 더 익숙해서 여성 관사를 쓰기 쉬워요.
 rar49 C1 ar 01 | 호수 이름에 여성 관사 | Im Sommer fahren wir oft an [[die]] Bodensee. | den | 여름이면 우리는 자주 보덴 호수에 가요. | '호수' → der See, '바다' → die See. 호수 이름도 남성 → an den Bodensee (der Chiemsee). | die Nordsee · die Ostsee 같은 바다 이름에 끌려 여성 관사를 쓰기 쉬워요.
-rar50 C1 ar 02 | 뜻이 다른 Bank의 복수를 섞어 써요 | Im Stadtpark stehen viele [[Banken]], auf denen man sich ausruhen kann. | Bänke | 시립 공원에는 앉아서 쉴 수 있는 벤치가 많아요. | 앉는 die Bank → 복수 die Bänke, 돈을 맡기는 die Bank → 복수 die Banken. | 은행을 뜻하는 Bank에 더 익숙해서 벤치에도 그 복수를 쓰기 쉬워요.
+rar50 C1 ar 02 | 뜻이 다른 Bank의 복수를 헷갈려요 | Im Stadtpark stehen viele [[Banken]], auf denen man sich ausruhen kann. | Bänke | 시립 공원에는 앉아서 쉴 수 있는 벤치가 많아요. | 앉는 die Bank → 복수 die Bänke, 돈을 맡기는 die Bank → 복수 die Banken. | 은행을 뜻하는 Bank에 더 익숙해서 벤치에도 그 복수를 쓰기 쉬워요.
 rar51 C1 ar 02 | mit anderen Worten에 Wörter | Der Kurs setzt gute Grammatikkenntnisse voraus. Mit anderen [[Wörtern]]: Für Anfänger ist er zu schwer. | Worten | 그 수업은 문법을 잘 알아야 들을 수 있어요. 다시 말해 초급자에게는 너무 어려워요. | das Wort의 복수는 둘이에요. 낱말 하나하나 → Wörter, 이어진 말 · 표현 → Worte. '다시 말해' → 언제나 mit anderen Worten. | Wort의 복수를 Wörter 하나만 알고 있기 쉬워요.
 rar52 C1 ar 40 | 기능동사 구문의 관사를 빼요 | In der Besprechung hat Frau Park ihre Bedenken deutlich [[zu Ausdruck]] gebracht. | zum Ausdruck | 박 씨는 회의에서 자신의 우려를 분명하게 밝혔어요. | 기능동사 구문은 관사까지 정해져 있어요 → zum (= zu dem) Ausdruck bringen. zur Sprache bringen · zur Verfügung stellen도 마찬가지예요. | zu Hause · zu Fuß처럼 관사 없는 zu 표현에 익숙해서 관사를 빼기 쉬워요.
 rka39 B2 ka 16 | n-변화 명사의 2격에 -s | Der Vertrag des neuen [[Praktikants]] liegt auf Ihrem Schreibtisch. | Praktikanten | 새로 온 인턴의 계약서는 책상 위에 있어요. | 사람을 가리키는 -ant · -ent · -ist 남성 명사는 n-변화 명사예요. 2격에도 s 없이 -en만 붙여요 → des neuen Praktikanten. | des Vaters · des Chefs처럼 남성 2격이면 끝에 s 하나를 붙인다고 생각하기 쉬워요.

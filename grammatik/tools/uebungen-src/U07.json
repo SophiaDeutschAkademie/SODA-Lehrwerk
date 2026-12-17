@@ -58,7 +58,7 @@
       "a": [
         "zwanzig"
       ],
-      "e": "가격은 쉼표 앞을 Euro, 쉼표 뒤를 숫자로 읽어요 — drei Euro zwanzig."
+      "e": "가격은 쉼표 앞 숫자에 Euro를 붙이고, 쉼표 뒤 숫자를 이어서 읽어요 — drei Euro zwanzig."
     },
     {
       "lv": 1,
@@ -71,7 +71,7 @@
         "7:06"
       ],
       "a": 0,
-      "e": "halb 뒤에는 다음 시각이 와요. halb sieben은 7시를 향해 절반, 곧 6시 30분이에요."
+      "e": "halb 뒤에는 다음 시각이 와요. halb sieben은 7시가 되기 30분 전, 곧 6시 30분이에요."
     },
     {
       "lv": 1,
@@ -94,7 +94,7 @@
         "Wir grillen am Samstag im Garten.",
         "Im Garten grillen wir am Samstag"
       ],
-      "e": "요일 앞에는 am을 써요.<br>Am Samstag이 첫 자리면 동사 grillen 뒤에 주어 wir가 와요."
+      "e": "요일 앞에는 am을 써요.<br>Am Samstag가 첫 자리면 동사 grillen 뒤에 주어 wir가 와요."
     },
     {
       "lv": 1,
@@ -260,7 +260,7 @@
         "fünf",
         "acht"
       ],
-      "e": "25분은 halb를 기준으로 말해요. 7:30이 halb acht이고, 그 5분 전이라서 fünf vor halb acht예요."
+      "e": "25분은 halb를 기준으로 말해요. 7:30이 halb acht예요. 그 5분 전이라서 fünf vor halb acht예요."
     },
     {
       "lv": 2,
@@ -427,7 +427,7 @@
         "Das Training startet um halb fünf.",
         "Das Training startet um halb 5."
       ],
-      "e": "일상 시각에서 halb fünf는 '다섯 시 반 전', 곧 4시 30분이에요."
+      "e": "일상 시각에서 halb fünf는 5시가 되기 30분 전, 곧 4시 30분이에요."
     },
     {
       "t": "tr",

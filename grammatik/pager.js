@@ -1055,7 +1055,7 @@
     note('fail', err);
     S.failed = true; S.on = true;
     exitPage();
-    try { toast('페이지 보기를 열지 못해 스크롤로 보여 드립니다', 4200); } catch (e) {}
+    try { toast('페이지 보기를 열지 못해 스크롤로 보여 드려요', 4200); } catch (e) {}
   }
 
   function secInfo(sec, kids) {
@@ -2473,7 +2473,7 @@
       if (!S.printing && !hinted && !lsGet(KEY_HINT) && (how || !(pos > 0))) {
         hinted = true; lsSet(KEY_HINT, '1');
         var coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-        toast(coarse ? '옆으로 밀거나 화면 좌우 가장자리를 누르면 페이지가 넘어갑니다' : '방향키(← →)나 마우스 휠, 아래 화살표 버튼으로 페이지를 넘깁니다', 5200);
+        toast(coarse ? '옆으로 밀거나 화면 좌우 가장자리를 누르면 페이지가 넘어가요' : '방향키(← →)나 마우스 휠, 아래 화살표 버튼으로 페이지를 넘겨요', 5200);
       }
     } catch (err) { fail(err); }
   }
@@ -2606,13 +2606,13 @@
     var w = window.innerWidth || root.clientWidth || 0, h = window.innerHeight || root.clientHeight || 0;
     var v = getView(), auto = !!(mq && mq.matches), on = S.on && S.ready, why, err = lastErr, L = [];
     if (!err) { try { err = JSON.parse(lsGet(KEY_ERR) || 'null'); } catch (e) { err = null; } }
-    if (on) why = '페이지 보기가 켜져 있습니다.';
-    else if (S.failed) why = '페이지로 나누다가 오류가 나서 스크롤 보기로 돌아왔습니다.';
-    else if (!S.main || !S.mounted) why = '교재의 과를 연 화면에서만 페이지 보기를 씁니다(목차·연습문제·부록은 스크롤). 과를 하나 연 뒤에 다시 확인하세요.';
-    else if (TRIAL && v === null) why = '시험 운영 중이라 이 기기에서는 꺼져 있습니다.';
-    else if (v === 'scroll') why = '이 기기에서 "스크롤"을 골라 두어 스크롤 보기로 열립니다.';
-    else if (v !== 'page' && !auto) why = w > 820 ? '화면 폭이 ' + w + 'px라서 스크롤 보기로 열립니다(자동 기준: 820px 이하).' : '화면 높이가 ' + h + 'px라서 스크롤 보기로 열립니다(자동 기준: 440px 이상).';
-    else why = '페이지 보기를 여는 중이거나 아직 열리지 않았습니다.';
+    if (on) why = '페이지 보기가 켜져 있어요.';
+    else if (S.failed) why = '페이지로 나누다가 오류가 나서 스크롤 보기로 돌아왔어요.';
+    else if (!S.main || !S.mounted) why = '교재의 과를 연 화면에서만 페이지 보기를 써요(목차·연습문제·부록은 스크롤). 과를 하나 연 뒤에 다시 확인하세요.';
+    else if (TRIAL && v === null) why = '시험 운영 중이라 이 기기에서는 꺼져 있어요.';
+    else if (v === 'scroll') why = '이 기기에서 "스크롤"을 골라 두어 스크롤 보기로 열려요.';
+    else if (v !== 'page' && !auto) why = w > 820 ? '화면 폭이 ' + w + 'px라서 스크롤 보기로 열려요(자동 기준: 820px 이하).' : '화면 높이가 ' + h + 'px라서 스크롤 보기로 열려요(자동 기준: 440px 이상).';
+    else why = '페이지 보기를 여는 중이거나 아직 열리지 않았어요.';
     var vv = window.visualViewport, sc = window.screen || {}, fs = '', T0, r, tw;
     try {
       if (S.main) {
@@ -2658,7 +2658,7 @@
     if (a === 'copy') {
       var L = infoLines(), t = [], i;
       for (i = 0; i < L.length; i++) t.push(L[i][0] + ': ' + L[i][1]);
-      try { navigator.clipboard.writeText(t.join('\n')).then(function () { b.textContent = '복사했습니다'; }, function () { b.textContent = '복사하지 못했습니다'; }); } catch (x) { b.textContent = '복사하지 못했습니다'; }
+      try { navigator.clipboard.writeText(t.join('\n')).then(function () { b.textContent = '복사했어요'; }, function () { b.textContent = '복사하지 못했어요'; }); } catch (x) { b.textContent = '복사하지 못했어요'; }
       return;
     }
     if (a === 'page') { setView('page'); S.failed = false; if (!S.on) enterPage('user'); }
