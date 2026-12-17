@@ -312,7 +312,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - `track`: 학습 시각 칸 태그가 없는 학습 앱 페이지에 태그를 넣고(`TRACK_PAGES`), Grammatik · Hörtraining의 `sw.js` VERSION을 맞춥니다. Präfixe는 `src/shell.html`에 넣고 `praefixe/build.py`로 다시 만듭니다.
   - `stamp`: 네 화면 · 목차 · Lesetraining 페이지가 부르는 이 기능의 js · css 주소 뒤 `?v=`를 파일 내용에 맞춥니다. `assets/lern/`이나 네 화면의 js · css를 고친 뒤.
 - **학습 앱을 새로 만들면.** `assets/lern/core.js`의 `APPS`(이름 · 주소 · 영역), `assets/lern/track.js`의 `IDS`(폴더 → 자료 id), `tools/lern_build.py`의 `TRACK_PAGES`에 더하고 `track`을 실행합니다. 기록을 남기는 앱이면 회원 서버의 `APP_LIST` · `recLib`에도 더한 뒤 `rec`을 실행합니다. 검색에 넣을 내용이 있으면 `build_suche`에 더합니다.
-- **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약 52가지). 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
+- **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약 54가지). 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
 - **확인(2026.12.18).** Chromium에서 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 네 화면과 목차 칸, Syntalab 과 끝, Lesetraining 문법 · 어휘 탭, 오류 클리닉의 과 화면을 열어 가로 넘침과 스크립트 오류가 없는지 확인했습니다. 기록이 없는 브라우저, 기록이 있는 브라우저, 값이 망가진 브라우저 모두에서 화면이 뜨는지, 복습 한 회차를 끝까지 풀었을 때 다른 앱의 기록이 바뀌지 않는지, 학습 시각 칸이 스무 개 페이지에서 제 자료 이름으로 적히는지도 봤습니다.
 
 ## 학습 저장(다른 기기에서 이어 풀기)

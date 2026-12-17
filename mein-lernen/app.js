@@ -106,7 +106,7 @@
     var y = window.scrollY, S = L.summary(true), T = L.today(), has = S.apps.length || S.days.length;
     document.title = '나의 학습 · SODA Lehrwerk';
     var ar = areaRows(S), st = streak(S, T), due = 0;
-    try { due = L.q.due(L.q.load()).n; } catch (e) { due = 0; }
+    try { due = L.q.dueNow().n; } catch (e) { due = 0; }
     var body = !has
       ? '<div class="empty"><b>아직 학습 기록이 없어요</b>학습 앱에서 공부하면 이 화면에 날마다의 학습량이 쌓여요.<div class="actions"><a class="btn pri sm" href="' + L.href('#inhalt') + '">목차에서 고르기' + ICON.right + '</a></div></div>'
       : '<div class="stats ml-stats"><div class="stat"><b>' + S.d30 + '<small>일</small></b><span>최근 30일에 공부한 날</span></div>' +

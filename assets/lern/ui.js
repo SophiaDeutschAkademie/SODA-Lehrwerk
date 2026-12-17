@@ -30,7 +30,7 @@
   /* cur: 지금 화면의 id. 오늘 복습 옆에는 오늘 복습할 수를 붙입니다 */
   function nav(cur) {
     var n = 0;
-    try { n = L.q.due(L.q.load()).n; } catch (e) { n = 0; }
+    try { n = L.q.dueNow().n; } catch (e) { n = 0; }
     return '<nav class="ml-nav" aria-label="Mein Lernen">' + NAV.map(function (x) {
       return '<a href="' + L.base + x[1] + '"' + (x[0] === cur ? ' aria-current="page"' : '') + '>' + ICON[x[3]] + x[2] +
         (x[0] === 'wdh' && n ? '<span class="n" aria-label="오늘 복습할 것 ' + n + '개">' + (n > 99 ? '99+' : n) + '</span>' : '') + '</a>';

@@ -321,6 +321,9 @@
     list.sort(function (a, b) { return a.due - b.due || a.t - b.t || (a.key < b.key ? -1 : 1); });
     return { n: list.length, by: by, list: list };
   }
+  /* 저장하지 않고 지금 기준으로 센 오늘 복습: 일정에 아직 넣지 않은 새 틀림까지 셉니다.
+     목차 · 네 화면의 줄 · 나의 학습이 같은 수를 보여 주도록 모두 이 함수를 씁니다(문법 연습의 새 틀림은 오늘 복습 화면을 연 뒤부터 들어감) */
+  function dueNow() { var o = qLoad(); scan(o); return due(o); }
   /* 앞으로 올 복습(내일부터 n일): [{ day, n }] */
   function upcoming(o, n) {
     o = o || qLoad();
@@ -509,7 +512,7 @@
     now: now, dnum: dnum, today: today, dayStart: dayStart, mmdd: mmdd, wday: wday, ago: ago, inDays: inDays, two: two,
     settings: settings, level: level, setLevel: setLevel, guessLevel: guessLevel,
     summary: summary, areas: areas, lastPlaces: lastPlaces, actRows: actRows,
-    q: { load: qLoad, save: qSave, put: qPut, scan: scan, scanSave: scanSave, due: due, upcoming: upcoming, counts: counts, answer: answer, drop: drop, log: logSession, src: srcOf },
+    q: { load: qLoad, save: qSave, put: qPut, scan: scan, scanSave: scanSave, due: due, dueNow: dueNow, upcoming: upcoming, counts: counts, answer: answer, drop: drop, log: logSession, src: srcOf },
     mw: { load: mwLoad, add: mwAdd, has: mwHas, remove: mwRemove, removeDe: mwRemoveDe, update: mwUpdate, list: mwList, mark: mwMark, marked: mwMarked, norm: mwNorm },
     vokaToday: vokaToday, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
     busy: function () { return writing; }

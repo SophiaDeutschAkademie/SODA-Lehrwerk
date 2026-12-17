@@ -77,6 +77,8 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   eq(JSON.stringify(Array.from(E.store.entries())), before, 'scan 은 아무것도 저장하지 않음(다른 앱의 기록도 그대로)');
   eq(L.q.due(o).n, 7, '모두 어제 틀린 것이라 오늘 복습');
   eq(L.q.scan(o), 0, '다시 살펴도 새로 넣는 것 없음');
+  eq([L.q.due().n, L.q.dueNow().n], [0, 7], 'dueNow 는 일정에 아직 넣지 않은 새 틀림까지 셈(저장된 일정만 보면 0)');
+  eq(JSON.stringify(Array.from(E.store.entries())), before, 'dueNow 도 아무것도 저장하지 않음');
   /* 변화 훈련 칸을 다시 틀리면 새 틀림으로, 그 연습의 기록을 지우면 수만 맞춤 */
   L.q.save(o); L.q.answer('ft:art|m|N', true);
   const f = E.get('soda-formen:v1'); f.d.art.cells['m|N'] = [5, 2, 3]; f.log.push({ t: T0, d: 'art', m: 'p', n: 2, s: 1, sec: 30 }); E.store.set('soda-formen:v1', JSON.stringify(f));
