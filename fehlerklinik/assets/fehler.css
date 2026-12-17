@@ -231,6 +231,7 @@ a.top-brand{color:inherit}
 .ft-tb tr.hit th,.ft-tb tr.hit td{background:var(--hl-soft);color:var(--text)}
 .ft-tb tr.dim td{color:var(--text-l)}
 .ft-fb-l{margin-top:12px}
+.fk-les-l{margin:14px 2px 0}
 .ft-flash{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:800}
 .ft-flash.ok{color:var(--ok)}
 .ft-flash.no{color:var(--no)}

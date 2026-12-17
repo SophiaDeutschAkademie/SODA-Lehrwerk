@@ -313,7 +313,8 @@
     book: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5C8.3 4 6.2 3.7 4 4v11c2.2-.3 4.3 0 6 1 1.7-1 3.8-1.3 6-1V4c-2.2-.3-4.3 0-6 1zM10 5v11"/></svg>',
     arrowR: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>',
     mail: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5.5 7 5.5 7-5.5"/></svg>',
-    out: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M4 11v4.5c0 .8.7 1.5 1.5 1.5h9c.8 0 1.5-.7 1.5-1.5V11"/></svg>'
+    out: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5V3M6.5 6.5 10 3l3.5 3.5"/><path d="M4 11v4.5c0 .8.7 1.5 1.5 1.5h9c.8 0 1.5-.7 1.5-1.5V11"/></svg>',
+    star: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg>'
   };
   function brandTop(backHref, backLabel) {
     return '<div class="top"><a class="top-brand" href="#/levels" aria-label="레벨 선택으로">' +
@@ -488,6 +489,7 @@
       '</nav></main>';
     app.innerHTML = html;
     selectTab(tab, false);
+    mwNote();
     if (state.quiz[t.id] && state.quiz[t.id].graded) showGrades(t, false);
     settle(state.route);
   }
@@ -501,6 +503,7 @@
       b.tabIndex = on ? 0 : -1;
       p.hidden = !on;
     });
+    if (id === 'wortschatz' && scroll) mwNote();
     if (scroll) {
       var tabs = document.querySelector('.tabs');
       if (tabs) {
@@ -702,6 +705,13 @@
     if (r === '부정어') return 'r-neg';
     return 'r-other';
   }
+  /* 문법 항목 → Syntalab 과. 표는 data/syntalab.js(저장소의 tools/lern_build.py links 가 만듦). 표가 없거나 맞는 과가 없으면 링크를 내지 않음 */
+  function syntalabLink(t, i) {
+    var SX = window.LESE_SX, N = window.LESE_SXN, n = SX && SX[t.id] && SX[t.id][i];
+    if (!n || !N || !N[n]) return '';
+    return '<a class="g-sx" href="../grammatik/#/L' + n + '" target="_blank" rel="noopener">' + ICON.book +
+      '<span>Syntalab Lektion ' + n + ' · ' + esc(N[n]) + '</span>' + ICON.arrowR + '</a>';
+  }
   function grammarPanel(t) {
     var cards = t.grammar.map(function (g, i) {
       var exs = (g.examples || []).map(function (ex) {
@@ -717,7 +727,7 @@
         '<div class="g-ex">' + paras(g.explain) + '</div>' +
         (g.pattern ? '<div class="pattern">' + esc(g.pattern) + '</div>' : '') +
         '<div class="exs">' + exs + '</div>' +
-        (g.tip ? '<div class="tip"><b>참고</b><div>' + paras(g.tip) + '</div></div>' : '') + '</article>';
+        (g.tip ? '<div class="tip"><b>참고</b><div>' + paras(g.tip) + '</div></div>' : '') + syntalabLink(t, i) + '</article>';
     }).join('');
     return '<h2 class="print-h">GRAMMATIK · 문법</h2>' +
       '<div class="bar"><p class="hint">본문에 나온 문장으로 주요 문법을 정리했어요. 색 상자는 문장 성분이에요.</p></div>' +
@@ -725,23 +735,55 @@
   }
 
   /* 어휘 */
+  /* 내 단어: 별표를 누르면 목차의 「내 단어」(../meine-woerter/)에 담기고 「오늘 복습」에 나옴. 공통 모듈(../assets/lern/core.js)이 없으면 별표를 내지 않음 */
+  function MW() { var L = window.SodaLern; return L && L.mw ? L.mw : null; }
+  function mwItem(t, k) {
+    var x = k.charAt(0) === 'p' ? t.phrases[+k.slice(1)] : t.vocab[+k.slice(1)];
+    if (!x) return null;
+    var lv = String(t.level || '').toUpperCase(), no = pad(t.no);
+    return { de: x.de, ko: x.ko, ex: x.ex || '', exko: x.exko || '', src: 'lese',
+      ref: 'Lesetraining ' + lv + ' ' + no + ' · ' + t.title, url: 'lesetraining/#/' + lv.toLowerCase() + '/' + no + '/wortschatz' };
+  }
+  function mwSet() {   /* 담아 둔 말(소문자 · 빈칸 정리) */
+    var mw = MW(), set = {};
+    if (!mw) return set;
+    try { var w = mw.load().w; Object.keys(w).forEach(function (id) { set[mw.norm(w[id].de)] = 1; }); } catch (e) {}
+    return set;
+  }
+  function mwBtn(de, k, set) {
+    var mw = MW();
+    if (!mw) return '';
+    var on = !!set[mw.norm(de)];
+    return '<button type="button" class="vadd" data-act="mw" data-k="' + k + '" aria-pressed="' + on + '" title="내 단어에 담기" aria-label="내 단어에 담기: ' + esc(de) + '">' + ICON.star + '</button>';
+  }
+  function mwNote() {   /* 별표와 「내 단어 n개 보기」를 지금 담긴 것에 맞춤(다른 화면에서 빼고 돌아왔을 때도) */
+    var mw = MW(), el = document.getElementById('mwnote'), t = state.current;
+    if (!mw || !el || !t) return;
+    var set = mwSet(), n = Object.keys(set).length;
+    document.querySelectorAll('#vocabbox .vadd').forEach(function (b) {
+      var w = mwItem(t, b.getAttribute('data-k'));
+      if (w) b.setAttribute('aria-pressed', String(!!set[mw.norm(w.de)]));
+    });
+    el.innerHTML = n ? '<a class="linkbtn" href="../meine-woerter/">내 단어 ' + n + '개 보기' + ICON.arrowR + '</a>' : '';
+  }
   function vocabPanel(t) {
-    var on = state.hideVocab;
+    var on = state.hideVocab, mw = MW(), set = mwSet();
     var rows = t.vocab.map(function (v, i) {
-      return '<li><button class="vrow" data-act="peek" data-k="v' + i + '"><span class="vde" lang="de">' + esc(v.de) +
-        '</span><span class="vko">' + esc(v.ko) + '</span></button></li>';
+      return '<li class="vli"><button class="vrow" data-act="peek" data-k="v' + i + '"><span class="vde" lang="de">' + esc(v.de) +
+        '</span><span class="vko">' + esc(v.ko) + '</span></button>' + mwBtn(v.de, 'v' + i, set) + '</li>';
     }).join('');
     var phs = t.phrases.map(function (p, i) {
-      return '<div class="ph" data-act="peek" data-k="p' + i + '" tabindex="0" role="button">' +
+      return '<div class="ph-w"><div class="ph" data-act="peek" data-k="p' + i + '" tabindex="0" role="button">' +
         '<div class="ph-de" lang="de">' + esc(p.de) + '</div><span class="phko">' + esc(p.ko) + '</span>' +
-        '<div class="ph-ex"><p class="de" lang="de">' + esc(p.ex) + '</p><p class="ko">' + esc(p.exko) + '</p></div></div>';
+        '<div class="ph-ex"><p class="de" lang="de">' + esc(p.ex) + '</p><p class="ko">' + esc(p.exko) + '</p></div></div>' + mwBtn(p.de, 'p' + i, set) + '</div>';
     }).join('');
     return '<h2 class="print-h">WORTSCHATZ · 어휘</h2>' +
-      '<div class="bar"><p class="hint">‘뜻 가리기’를 켜면 뜻이 가려져요. 줄을 누르면 그 뜻만 보여요.</p>' +
+      '<div class="bar"><p class="hint">‘뜻 가리기’를 켜면 뜻이 가려져요. 줄을 누르면 그 뜻만 보여요.' + (mw ? ' 별표를 누르면 「내 단어」에 담겨 「오늘 복습」에 나와요.' : '') + '</p>' +
       '<button class="toggle" data-act="hideko" aria-pressed="' + on + '"><span class="dot"></span>뜻 가리기</button></div>' +
       '<div id="vocabbox" class="' + (on ? 'hide-ko' : '') + '">' +
       '<section class="vsec"><h3>단어 <small lang="de">WÖRTER</small></h3><ul class="vlist">' + rows + '</ul></section>' +
-      '<section class="vsec"><h3>숙어·표현 <small lang="de">AUSDRÜCKE</small></h3><div class="phs">' + phs + '</div></section></div>';
+      '<section class="vsec"><h3>숙어·표현 <small lang="de">AUSDRÜCKE</small></h3><div class="phs">' + phs + '</div></section></div>' +
+      (mw ? '<p class="vmw" id="mwnote"></p>' : '');
   }
 
   /* ───────── 이벤트 ───────── */
@@ -848,6 +890,16 @@
       case 'peek':
         if (state.hideVocab) el.classList.toggle('peek');
         break;
+      case 'mw': {   /* 내 단어에 담기 / 빼기 */
+        var mw = MW(), w = mw && mwItem(t, el.getAttribute('data-k'));
+        if (!w) break;
+        try {
+          if (el.getAttribute('aria-pressed') === 'true') { mw.removeDe(w.de); el.setAttribute('aria-pressed', 'false'); }
+          else { mw.add(w); el.setAttribute('aria-pressed', String(mw.has(w.de))); }
+        } catch (er) {}
+        mwNote();
+        break;
+      }
     }
   });
   document.addEventListener('click', function (e) {
@@ -875,6 +927,7 @@
     }
   });
   window.addEventListener('hashchange', route);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) mwNote(); });
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   route();
 })();

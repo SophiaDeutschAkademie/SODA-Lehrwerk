@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="UTF-8">
+<script id="soda-track" src="../assets/lern/track.js" async></script>
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
@@ -9406,6 +9407,18 @@ function makeLevel(L, shell) {
     return { id: BASE.id, label: BASE.label, quota: p && p.target ? Math.ceil(p.target / 7) : 0, target: p && p.target ? p.target : 0, today: today, pool: pool, words: BASE.words, exam: !!L.exam };
   }
 
+  /* ---------- 목차의 「오늘 할 것」에 넘길 값(voka-heute) ----------
+     목차(../index.html)와 「오늘 복습」(../wiederholung/)이 읽는다. 이 기기에만 둔다(레벨 접두어로 시작하지 않아 동기화에 들어가지 않는다).
+     q: 하루 목표(주차별 목표 ÷ 7, 올림) · n: 오늘 학습한 단어 수(farmInfo의 today와 같은 셈) · r: 오늘 복습할 단어 수 */
+  function noteToday() {
+    try {
+      var p = ls.get(PK, null); if (!p || !p.target) return;
+      var C = canon(), T = VSRS.today(), n = 0, seq = BASE.seq || BASE.words;
+      Object.keys(C).forEach(function (id) { var c = C[id]; if (seq[id] && c.m && c.m.ts && VSRS.dnum(c.m.ts) === T) n++; });
+      localStorage.setItem('voka-heute', JSON.stringify({ v: 1, id: BASE.id, label: BASE.label, x: L.exam ? 1 : 0, q: Math.ceil(p.target / 7), n: n, r: srsList().due.length, t: Date.now() }));
+    } catch (e) {}
+  }
+
   /* ---------- 학습 기록 산출 ---------- */
   function computeStats() {
     var logs = allLogs(), days = {};
@@ -9587,6 +9600,7 @@ function makeLevel(L, shell) {
   function renderDash() {
     var S = computeStats(), acc = accuracyAll(), fi = farmInfo();
     if (fi) window.VokaFarm.goal(fi);                       // 오늘의 목표를 채웠으면 SODA를 넣는다(하루 한 번)
+    noteToday();
     var learnedPct = Math.round(S.learnedNow / REAL * 100), testPct = Math.round(S.testNow / REAL * 100);
     var cw = plan.weeks[plan.cur], cs = weekStats(plan.cur);
     var cum = S.cum.map(function (p) { return [p[0], p[1]]; });
@@ -9874,6 +9888,7 @@ function makeLevel(L, shell) {
     if (window.VokaFarm && window.VokaFarm.has(BASE.id)) farmTimer = setInterval(function () {   // 학습하는 동안 오늘의 목표를 채우면 바로 SODA
       if (curWeek === null) { clearInterval(farmTimer); return; }
       shell.tick++; var f = farmInfo(); if (f) window.VokaFarm.goal(f);
+      noteToday();
     }, 20000);
     ['eng-0', 'eng-1', 'eng-2'].forEach(function (id) { (0, eval)(document.getElementById(id).textContent); });
   }
@@ -9963,6 +9978,7 @@ function makeLevel(L, shell) {
     function done() {
       var left = srsList().due.length, f = farmInfo();
       if (f) window.VokaFarm.goal(f);
+      noteToday();
       hub.innerHTML = '<div class="wrap narrow srs-run"><header class="hd"><div><h1>오늘 복습</h1><p class="sub">' + esc(L.label) + '</p></div></header>' +
         '<section class="card srs-end"><h2>' + queue.length + '개를 확인했습니다</h2><div class="srs-sum"><div><b>' + okN + '</b><span>기억함</span></div><div><b>' + noN + '</b><span>다시 외울 단어</span></div></div>' +
         (noN ? '<p class="muted">다시 외울 단어는 학습 필요로 돌아갔고 내일 「오늘 복습」에 다시 나옵니다.</p>' : '') +
@@ -10121,6 +10137,12 @@ function makeLevel(L, shell) {
       b.onclick = function () { var i = +b.dataset.i, k = b.dataset.k; if (k === 'x') enterX(i); else if (k === 'a') artOpen(i); else enter(i); };
     });
   }
+  /* 레벨 선택 화면 머리의 「내 단어」: 다른 학습 앱(Lesetraining · Hörtraining · 검색)에서 담은 단어 목록(../meine-woerter/)으로 간다 */
+  function mwLink() {
+    var a = hub.querySelector('.hd-a'), n = 0; if (!a || a.querySelector('.mw-go')) return;
+    try { var o = JSON.parse(localStorage.getItem('soda-woerter:v1') || 'null'); n = o && o.w ? Object.keys(o.w).length : 0; } catch (e) {}
+    a.insertAdjacentHTML('afterbegin', '<a class="btn mw-go" href="../meine-woerter/" style="margin-right:8px;text-decoration:none">내 단어' + (n ? ' ' + n : '') + '</a>');
+  }
   function showLevels() {
     hub.classList.remove('xmode');
     shell.tick++;
@@ -10157,6 +10179,7 @@ function makeLevel(L, shell) {
     });
     bindPanel();
     farmStrip();
+    mwLink();
     document.getElementById('btn-cover').onclick = function () { showCover(); };
     document.getElementById('btn-bk').onclick = backupAll;
     document.getElementById('file-bk').onchange = function (e) { restoreAll(e.target.files[0]); };

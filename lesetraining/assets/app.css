@@ -457,3 +457,23 @@ html.has-prog .pill,html.has-prog .rd-top .ibtn:last-child{margin-right:0}
 .xp-msg{color:var(--text-m)}
 .xp-msg.ok{color:var(--ok)}
 .xp-msg.no{color:var(--no)}
+
+/* 문법 항목 → Syntalab 과 · 어휘의 「내 단어에 담기」 별표 */
+.g-sx{display:flex;align-items:center;gap:8px;margin-top:14px;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);font-size:14px;font-weight:700;line-height:1.45;color:var(--accent);word-break:keep-all;transition:border-color .15s}
+.g-sx:hover{border-color:var(--accent)}
+.g-sx svg{width:17px;height:17px;flex:none}
+.g-sx span{flex:1;min-width:0}
+.g-sx svg:last-child{width:14px;height:14px;color:var(--text-l)}
+.vli{display:flex;align-items:stretch}
+.vli .vrow{flex:1;min-width:0}
+.vadd{flex:none;width:46px;display:grid;place-items:center;color:var(--text-l);border-radius:10px;transition:color .15s}
+.vadd svg{width:19px;height:19px}
+.vadd:hover{color:var(--accent)}
+.vadd[aria-pressed="true"]{color:var(--accent)}
+.vadd[aria-pressed="true"] svg{fill:currentColor}
+.vadd:focus-visible{outline:3px solid #9DA6C6;outline-offset:-3px}
+.ph-w{position:relative}
+.ph-w .ph-de{padding-right:34px}
+.ph-w .vadd{position:absolute;top:6px;right:4px;height:46px}
+.vmw{margin-top:14px;text-align:right}
+@media print{.g-sx,.vadd,.vmw{display:none!important}.ph-w .ph-de{padding-right:0}}
