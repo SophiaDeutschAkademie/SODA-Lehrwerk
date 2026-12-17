@@ -2,7 +2,7 @@
   "n": "22",
   "level": "A2",
   "goals": [
-    "dieser·jeder·welcher·alle 같은 관사를 정관사처럼 변화시켜요",
+    "dieser·jeder·welcher·alle 같은 관사를 정관사처럼 바꿔요",
     "welcher와 was für ein을 구별하고, ein의 격을 문장에서 정해요",
     "der·die·das와 man·jemand·niemand를 격에 맞게 써요",
     "einer·keiner·eins·welche로 명사를 대신해요"
@@ -91,7 +91,7 @@
         "das"
       ],
       "a": 0,
-      "e": "die Frau를 대명사로 받아요. 4격 여성은 die 그대로예요.",
+      "e": "die Frau를 대명사로 가리켜요. 4격 여성은 die 그대로예요.",
       "ok": "쉼표 뒤 die는 관계대명사가 아니라 지시대명사(22과)"
     },
     {
@@ -154,7 +154,7 @@
           "eines"
         ]
       ],
-      "e": "명사 없이 쓰는 ein은 끝으로 성과 격을 보여 줘요. 중성 4격 → eins."
+      "e": "명사 없이 쓰는 ein은 끝으로 성과 격을 나타내요. 중성 4격 → eins."
     },
     {
       "lv": 1,
@@ -222,7 +222,7 @@
       "a": [
         "niemandem"
       ],
-      "e": "erzählen은 '누구에게'를 3격으로 받아요. niemand의 3격은 niemandem이에요."
+      "e": "erzählen은 '누구에게'를 3격으로 써요. niemand의 3격은 niemandem이에요."
     },
     {
       "lv": 2,
@@ -256,7 +256,7 @@
       "a": [
         "einer"
       ],
-      "e": "für가 아니라 in이 격을 정해요. in + 3격, 여성 → was für einer Firma."
+      "e": "격은 für가 아니라 in에 맞춰요. in + 3격, 여성 → was für einer Firma."
     },
     {
       "lv": 2,
@@ -325,7 +325,7 @@
         "Der",
         "einen"
       ],
-      "e": "Regenschirm은 남성, haben의 목적어라서 4격 einen · keinen이에요.<br>Jonas를 der로 받고, der가 주어라서 1격이에요."
+      "e": "Regenschirm은 남성, haben의 목적어라서 4격 einen · keinen이에요.<br>Jonas를 der로 가리키고, der가 주어라서 1격이에요."
     },
     {
       "lv": 3,
@@ -342,7 +342,7 @@
         "einen",
         "einem"
       ],
-      "e": "man은 er로 바꾸지 않고 man으로 이어 받아요.<br>kosten은 사람을 4격으로 받아서 einen, helfen은 3격을 받아서 einem이에요."
+      "e": "man은 er로 바꾸지 않고 man을 다시 써요.<br>kosten은 사람을 4격으로 써서 einen, helfen은 3격과 써서 einem이에요."
     },
     {
       "lv": 3,
@@ -412,7 +412,7 @@
         "Ich habe keins.",
         "Ich habe keines."
       ],
-      "e": "명사 없이 쓰는 kein은 성을 보여 줘요. 중성 4격 → keins(keines)."
+      "e": "명사 없이 쓰는 kein은 끝으로 성을 나타내요. 중성 4격 → keins(keines)."
     },
     {
       "t": "err",
@@ -436,7 +436,7 @@
       "x": 9,
       "r": "Gibt es hier eine Bank? – Ja, dort ist eine.",
       "ko": "여기 은행 있어요? – 네, 저기 하나 있어요.",
-      "e": "명사 없이 쓰는 ein도 성을 따라요. Bank는 여성이라 eine예요."
+      "e": "명사 없이 쓰는 ein도 명사의 성에 맞춰요. Bank는 여성이라 eine예요."
     }
   ]
 }

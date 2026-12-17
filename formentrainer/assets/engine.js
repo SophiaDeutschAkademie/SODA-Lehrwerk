@@ -410,19 +410,19 @@
     var aw = art ? '관사 ' + de(art) : '관사 없음';
     var why = [esc(f.t.why), nounLine(f.n, f.num)];
     if (decl === 'w') {
-      why.push(aw + ' → 약변화. 관사가 격과 성을 이미 보여 줘서 형용사는 -e나 -en만 받아요.');
+      why.push(aw + ' → 약변화. 관사에서 격과 성을 이미 알 수 있어서 형용사에는 -e나 -en만 붙여요.');
       why.push('약변화 -e: 1격 남성 · 여성 · 중성, 4격 여성 · 중성. 나머지는 모두 -en.');
     } else if (decl === 'm') {
       if ((f.c === 'N' && (f.gk === 'm' || f.gk === 'n')) || (f.c === 'A' && f.gk === 'n')) {
-        why.push(aw + ' → 혼합변화. 이 관사에는 끝이 없어서 형용사가 ' + GK[f.gk] + ' 표시(' + (f.gk === 'm' ? 'der → -er' : 'das → -es') + ')를 대신해요.');
+        why.push(aw + ' → 혼합변화. 이 관사에는 끝이 없어서 형용사 어미로 ' + GK[f.gk] + '을 나타내요(' + (f.gk === 'm' ? 'der → -er' : 'das → -es') + ').');
       } else {
-        why.push(aw + ' → 혼합변화. 관사가 격과 성을 보여 주는 자리라서 약변화와 같아요.');
+        why.push(aw + ' → 혼합변화. 관사에서 격과 성을 알 수 있는 칸이라서 약변화와 같아요.');
       }
       why.push('혼합변화는 남성 1격 -er, 중성 1 · 4격 -es만 약변화와 달라요.');
     } else {
       if (q) why.push(de(q) + ' 같은 수량사 뒤에서도 관사가 없을 때처럼 강변화예요.');
-      else why.push(aw + ' → 강변화. 형용사가 정관사의 끝글자를 대신 보여 줘요.');
-      if (f.c === 'G' && (f.gk === 'm' || f.gk === 'n')) why.push('예외: 2격 남성 · 중성은 명사가 -(e)s로 격을 보여 줘서 형용사는 -en이에요.');
+      else why.push(aw + ' → 강변화. 형용사에 정관사의 끝글자를 붙여요.');
+      if (f.c === 'G' && (f.gk === 'm' || f.gk === 'n')) why.push('예외: 2격 남성 · 중성은 명사의 -(e)s에서 격을 알 수 있어서 형용사는 -en이에요.');
       else why.push(GK[f.gk] + ' · ' + CK[f.c] + ' 정관사 ' + de(DEF[f.c][f.gk]) + ' → 형용사 어미 ' + de('-' + end));
     }
     var nn = nounNote(f.n, f.c, f.num); if (nn) why.push(nn);

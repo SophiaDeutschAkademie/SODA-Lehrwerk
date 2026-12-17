@@ -322,7 +322,7 @@ def build_part():
             before = ' '.join(x for x in (prep, a) if x)
             why = [w0, (('관사 ' + de(a)) if a else '관사 없음') + (' (' + prep + ' + ' + CK[c] + ')' if prep else ' · 1격') + ' → ' +
                    DECL_KO[dk] + ' · ' + GK[g] + ' ' + CK[c] + ' 어미 ' + de('-' + e),
-                   '분사도 형용사처럼 명사 앞에서 어미를 받아요.']
+                   '분사에도 형용사처럼 명사 앞에서 어미를 붙여요.']
             out.append(mk(('I' if typ == 'I' else 'II') + '|' + dk, ([before + ' '] if before else []) + [{'b': 0}, ' ' + noun], [p + e], [p + e], why,
                           src=rel, t=[dk, g, c],
                           m={'k': 'part', 'verb': verb, 'typ': typ, 'kind': kind, 'case': c, 'g': g, 'n': w, 'num': num, 'p': p, 'prep': prep}))
