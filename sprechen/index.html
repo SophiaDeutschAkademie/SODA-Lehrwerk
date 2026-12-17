@@ -5931,10 +5931,10 @@ const PARTNERS = {
   f: { name: 'Mila', gender: 'f', voice: 'ZoxS77tXeRuNRJNif3rR', ko: '여성' },
   m: { name: 'Ben', gender: 'm', voice: 'MMwckqU477oQxnAk1SgA', ko: '남성' }
 };
-/* 초급(A1) 연습은 말이 더 느리게 나오도록 속도를 낮춥니다. */
-/* 말하기 속도: 학생이 막대로 정합니다(0.7~1.2). 연습(Übung)은 항상 이 값을 쓰고, 모의고사는 학생이 막대를 움직인 뒤부터 씁니다. */
-/* 연습(Übung)은 속도 설정이 실제로 적용되는 음성 모델과, 천천히 또렷하게 말하는 목소리를 씁니다. */
-const SLOW_MODEL = 'eleven_v3_conversational';
+/* 음성 모델(2026-12-17): 챕터 연습과 모의고사 모두 에이전트에 정한 모델(Eleven v4 Turbo)을 씁니다. 이 페이지에서는 모델을 따로 정하지 않습니다.
+   v4 Turbo는 말하기 속도(speed) 설정을 받지 않아 속도 막대를 없앴습니다(예전: 챕터 연습은 eleven_v3_conversational에 속도 0.8배).
+   천천히 말하기는 아래 규칙(짧은 문장, 낱말 묶음마다 쉼)과 학생이 독일어로 「Langsamer, bitte」라고 요청하는 방식으로 합니다.
+   챕터 연습은 천천히 또렷하게 말하는 목소리(SLOW_VOICE)를 그대로 씁니다. */
 /* 연습(Übung): 학생이 독일어로 "더 천천히" 하고 말하면 파트너가 문장을 짧게 끊어 천천히 다시 말합니다. */
 const SLOW_RULE = ' Sprich von Anfang an ruhig und deutlich, in kurzen Sätzen. Sagt A „Langsamer, bitte“, „Bitte langsamer“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, dann wiederhole sofort deinen letzten Satz langsamer: nur kurze Hauptsätze, einfache Wörter, nach jeder kleinen Wortgruppe eine Pause (Komma oder „…“). Bei „Noch langsamer“ oder „Sehr langsam“ sprichst du fast Wort für Wort mit deutlichen Pausen. Bleibe danach bei diesem langsameren Stil, bis A sagt, dass du normal sprechen kannst. Erkläre dabei nichts und entschuldige dich nicht lange.';
 /* C1 연습: 처음부터 짧은 문장으로 말하면 C1 토론이 되지 않으므로, 평소에는 완전한 문장으로 말하고 학생이 요청할 때만 천천히·쉽게 말합니다. */
@@ -5942,14 +5942,14 @@ const SLOW_RULE_C1 = ' Sprich ruhig und deutlich, in vollständigen, gut geglied
 const SLOW_HINT = "상대의 말이 너무 빠르면 독일어로 'Langsamer, bitte.'(더 천천히), 'Noch langsamer, bitte.'(더더 천천히), 'Sehr langsam, bitte.'(아주 천천히)라고 말하십시오. 상대가 문장을 짧게 끊어 천천히 다시 말해 줍니다.";
 const SLOW_VOICE = { examiner: 'x9tGbxYQaoX72Y8bvqBh', f: 'Z7EQwZlWLHEUmVlc3zrw', m: 'NbcmfEb55Wznc9QUicaX' };
 const SKILLS = {
-  low: { ko: '하', speed: 0.8, rule: ' Innerhalb dieses Niveaus sprichst du im unteren Bereich: besonders einfache, kurze Sätze, nur sehr häufige Wörter, kaum Nebensätze, wenn möglich nur ein Satz pro Beitrag, deutlich und langsam. Du suchst manchmal nach einem Wort.' },
-  mid: { ko: '중', speed: 0.88, rule: '' },
-  high: { ko: '상', speed: 0.96, rule: ' Innerhalb dieses Niveaus sprichst du im oberen Bereich: abwechslungsreicher Wortschatz, vollständige Nebensätze und Konnektoren, flüssig und gut gegliedert mit Begründungen und Beispielen. Du überschreitest dabei das Niveau nicht.' }
+  low: { ko: '하', rule: ' Innerhalb dieses Niveaus sprichst du im unteren Bereich: besonders einfache, kurze Sätze, nur sehr häufige Wörter, kaum Nebensätze, wenn möglich nur ein Satz pro Beitrag, deutlich und langsam. Du suchst manchmal nach einem Wort.' },
+  mid: { ko: '중', rule: '' },
+  high: { ko: '상', rule: ' Innerhalb dieses Niveaus sprichst du im oberen Bereich: abwechslungsreicher Wortschatz, vollständige Nebensätze und Konnektoren, flüssig und gut gegliedert mit Begründungen und Beispielen. Du überschreitest dabei das Niveau nicht.' }
 };
 const Pref = {
-  sens: 5, skill: 'mid', voice: 'f', speed: 0.8, speedSet: false,
-  load() { try { const p = JSON.parse(localStorage.getItem('soda-sprechen:pref') || 'null') || {}; if (p.sens >= 1 && p.sens <= 9) this.sens = p.sens | 0; if (SKILLS[p.skill]) this.skill = p.skill; if (PARTNERS[p.voice]) this.voice = p.voice; if (p.speed >= 0.7 && p.speed <= 1.2) { this.speed = p.speed; this.speedSet = !!p.speedSet; } } catch (e) { } },
-  save() { try { localStorage.setItem('soda-sprechen:pref', JSON.stringify({ sens: this.sens, skill: this.skill, voice: this.voice, speed: this.speed, speedSet: this.speedSet })); } catch (e) { } }
+  sens: 5, skill: 'mid', voice: 'f',
+  load() { try { const p = JSON.parse(localStorage.getItem('soda-sprechen:pref') || 'null') || {}; if (p.sens >= 1 && p.sens <= 9) this.sens = p.sens | 0; if (SKILLS[p.skill]) this.skill = p.skill; if (PARTNERS[p.voice]) this.voice = p.voice; } catch (e) { } },
+  save() { try { localStorage.setItem('soda-sprechen:pref', JSON.stringify({ sens: this.sens, skill: this.skill, voice: this.voice })); } catch (e) { } }
 };
 Pref.load();
 const CLOSING_TIME = 'Entschuldigung, wenn ich unterbreche. Die Zeit ist leider um. Bitte kommen Sie jetzt zum Schluss.';
@@ -6563,24 +6563,14 @@ function setSens(v, save) {
   $$('[data-sensval]').forEach(b => { b.textContent = sensLabel(v); });
   if (save) Pref.save();
 }
-const speedLabel = v => v.toFixed(2).replace(/0$/, '') + '배';
-function setSpeed(v, save) {
-  v = Math.max(0.7, Math.min(1.2, Math.round(v * 20) / 20));
-  Pref.speed = v; if (save) { Pref.speedSet = true; Pref.save(); }
-  $$('[data-speedrange]').forEach(r => { r.value = v; });
-  $$('[data-speedval]').forEach(b => { b.textContent = speedLabel(v); });
-}
 function mountSens() {
   $$('[data-sens]').forEach(box => {
-    box.innerHTML = '<div data-speedbox><div class="sensrow"><label>말하기 속도 <b data-speedval></b></label><span class="muted small">느리게</span><input type="range" min="0.7" max="1.2" step="0.05" data-speedrange aria-label="말하기 속도"><span class="muted small">빠르게</span></div>' +
-      '<p class="muted small">안내자와 파트너의 말 속도입니다. 바꾼 속도는 다음에 연결되는 안내자·파트너부터 적용됩니다.</p></div>' +
-      '<div class="sensrow"><label>마이크 감도 <b data-sensval></b></label><span class="muted small">낮음</span><input type="range" min="1" max="9" step="1" data-sensrange aria-label="마이크 감도"><span class="muted small">높음</span></div>' +
+    box.innerHTML = '<div class="sensrow"><label>마이크 감도 <b data-sensval></b></label><span class="muted small">낮음</span><input type="range" min="1" max="9" step="1" data-sensrange aria-label="마이크 감도"><span class="muted small">높음</span></div>' +
       '<p class="muted small">조용한데도 "나"가 말하는 중으로 표시되면 감도를 낮추십시오. 말해도 인식되지 않으면 높이십시오.</p>' +
       '<p class="muted small"><b>이어폰 사용을 권장합니다.</b> 상대가 말하는 동안에는 내 마이크 소리를 보내지 않으므로, 상대의 말이 끝난 뒤에 말하십시오.</p>';
     $('[data-sensrange]', box).oninput = e => setSens(+e.target.value, true);
-    $('[data-speedrange]', box).oninput = e => setSpeed(+e.target.value, true);
   });
-  setSens(Pref.sens, false); setSpeed(Pref.speed, false);
+  setSens(Pref.sens, false);
 }
 /* 파트너 목소리·상대 실력 선택(준비 화면). 이 브라우저에 기억합니다. */
 function mountPrefs() {
@@ -6769,8 +6759,6 @@ const gdHelpText = h => h ? [['ex', '예시 대답 듣기'], ['rep', '질문 다
 /* ------------------------------------------------------------------ 준비 */
 function startPrep(ex, tn) {
   S.openEx = ex.id;
-  /* 말 속도를 직접 고르지 않았으면 연습 레벨에 맞는 기본값을 씁니다(C1 연습 0.95배, 그 밖 0.8배). 고른 속도는 그대로 둡니다. */
-  if (!Pref.speedSet) setSpeed(ex.hidden && ex.level === 'C1' ? 0.95 : 0.8, false);
   const T = ex.teile[tn - 1], tm = T.timing;
   S.cur = { ex, t: tn };
   $('#prepEyebrow').textContent = ex.label + ' · ' + T.no;
@@ -6805,8 +6793,6 @@ function startPrep(ex, tn) {
   clearInterval(S.prepTimer); $('#btnPrepTimer').disabled = false;
   const who = ex.hidden ? '시작하면 파트너가 먼저 인사하며 대화를 이끌어 갑니다. 진행자는 없습니다. ' + SLOW_HINT : T.askStarter ? '시작하면 시험관이 먼저 누가 시작할지 묻습니다.' : (T.kind === 'monolog' ? '시작하면 시험관의 안내 뒤에 바로 이야기를 시작합니다.' : '시작하면 시험관의 안내 뒤에 파트너가 먼저 발표합니다.');
   $('#timeInfo').innerHTML = '시험 시간 <b>' + fmt(tm.official) + '</b>에 연장 시간 <b>' + fmt(tm.extra) + '</b>이 더해져 최대 <b>' + fmt(tm.official + tm.extra) + '</b>입니다. ' + (ex.hidden ? '시간이 되면 대화가 끝납니다. ' : '시간이 되면 시험관이 안내합니다. ') + who;
-  /* 준비 화면에는 말하기 속도 막대를 두지 않습니다(모든 연습). 속도는 이 브라우저에 저장된 값을 씁니다. */
-  $$('#v-prep [data-speedbox]').forEach(b => { b.hidden = true; });
   /* 단계 대화(guided): 과제지 대신 대화 순서를 보이고, 상대 실력·준비 메모·준비 타이머는 감춥니다. */
   const G = gdOf(T);
   ['#optSkill', '#skillNote', '#notesCard'].forEach(q => { $(q).hidden = !!G; });
@@ -6896,7 +6882,7 @@ async function runExaminer(phase, o) {
     partner_name: A.partner.name, question2: o.question2 || '', procedure: A.T.procedure
   };
   const label = phase === 'announce' ? 'intro' : phase;
-  const s = new Session('examiner', vars, { ticket: A.ticket }, A.ex.hidden ? { tts: { model_id: SLOW_MODEL, voice_id: SLOW_VOICE.examiner, speed: Pref.speed } } : (Pref.speedSet ? { tts: { model_id: SLOW_MODEL, speed: Pref.speed } } : undefined));
+  const s = new Session('examiner', vars, { ticket: A.ticket }, A.ex.hidden ? { tts: { voice_id: SLOW_VOICE.examiner } } : undefined);
   S.session = s; wireSession(s, 'examiner', label);
   const tk = uiTick();
   try {
@@ -6955,7 +6941,7 @@ function longHint(A) {
 function runDialog() {
   const A = S.A, T = A.T, tm = A.timing, mono = T.kind === 'monolog';
   return new Promise(async (resolve, reject) => {
-    const s = new Session('partner', partnerVars(A), { ticket: A.ticket }, (A.ex.hidden ? { tts: { model_id: SLOW_MODEL, voice_id: SLOW_VOICE[A.partner.gender], speed: Pref.speed } } : (Pref.speedSet ? { tts: { model_id: SLOW_MODEL, voice_id: A.partner.voice, speed: Pref.speed } } : { tts: { voice_id: A.partner.voice, speed: SKILLS[A.skill].speed } })));
+    const s = new Session('partner', partnerVars(A), { ticket: A.ticket }, { tts: { voice_id: A.ex.hidden ? SLOW_VOICE[A.partner.gender] : A.partner.voice } });
     S.session = s; wireSession(s, 'partner', 'dialog');
     const G = gdOf(T);
     if (G) gdWire(s, A);
