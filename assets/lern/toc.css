@@ -1,0 +1,77 @@
+/* SODA Lehrwerk · 목차의 Mein Lernen 칸(index.html 의 <section id="ml">) — 내용은 assets/lern/toc.js 가 채웁니다.
+   색은 목차의 색 이름(--accent · --bg-c · --bd …)을 그대로 씁니다. 접속자 카운터(.vc)와 같은 상자 모양이고 묶음 세 칸에 맞춰 섭니다. */
+#inhalt .ml{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 20px;padding:18px 22px 18px;background:var(--bg-c);border:1px solid var(--bd);border-radius:22px}
+#inhalt .ml[hidden]{display:none}
+#inhalt .ml h2{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.025em;color:var(--accent);line-height:1.2}
+#inhalt .ml h3{margin:2px 0 8px;font-size:12.5px;font-weight:700;color:var(--text-m);letter-spacing:.01em}
+#inhalt .ml-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#inhalt .ml-a{display:flex;flex-direction:column;min-width:0}
+#inhalt .ml-b,#inhalt .ml-c{min-width:0;padding-left:20px;border-left:1px solid var(--bd)}
+/* 검색 칸 */
+#inhalt .ml-s{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:46px;margin-top:12px;padding:0 6px 0 12px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);transition:border-color .15s}
+#inhalt .ml-s:focus-within{border-color:var(--accent)}
+#inhalt .ml-s > svg{width:18px;height:18px;flex:none;color:var(--text-m)}
+#inhalt .ml-s input{flex:1;width:0;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
+#inhalt .ml-s input::placeholder{color:var(--text-l);font-weight:500}
+#inhalt .ml-s input::-webkit-search-cancel-button{display:none}
+#inhalt .ml-s button{flex:none;width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:var(--accent);color:var(--bg-c);cursor:pointer}
+html[data-theme="dark"] #inhalt .ml-s button{background:#33416A;color:#fff}
+#inhalt .ml-s button svg{width:16px;height:16px}
+#inhalt .ml-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+#inhalt .ml-links a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:700;color:var(--text-s);text-decoration:none;transition:border-color .15s,color .15s}
+#inhalt .ml-links a:hover{border-color:var(--accent);color:var(--accent)}
+#inhalt .ml-links b{font-variant-numeric:tabular-nums;color:var(--accent)}
+/* 이어서 하기 */
+#inhalt .ml-hint{font-size:13.5px;line-height:1.6;color:var(--text-m);word-break:keep-all}
+#inhalt .ml-res{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px 9px 14px;border-radius:14px;background:var(--accent);color:var(--bg-c);text-decoration:none;transition:background .15s}
+#inhalt .ml-res:hover{background:var(--accent-d)}
+html[data-theme="dark"] #inhalt .ml-res{background:#33416A;color:#fff}
+html[data-theme="dark"] #inhalt .ml-res:hover{background:#3D4D7C}
+#inhalt .ml-res-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+#inhalt .ml-res-b b{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inhalt .ml-res-b span{font-size:12.5px;line-height:1.35;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inhalt .ml-res em{flex:none;font-style:normal;font-size:12px;font-weight:600;opacity:.82;white-space:nowrap}
+#inhalt .ml-res > svg{flex:none;width:16px;height:16px}
+#inhalt .ml-res.sub{min-height:0;margin-top:6px;padding:8px 12px 8px 14px;background:none;border:1px solid var(--bd);color:var(--text-s)}
+#inhalt .ml-res.sub:hover{border-color:var(--accent);color:var(--accent);background:none}
+html[data-theme="dark"] #inhalt .ml-res.sub{background:none;color:var(--text-s)}
+html[data-theme="dark"] #inhalt .ml-res.sub:hover{background:none;color:var(--accent)}
+#inhalt .ml-res.sub .ml-res-b{flex-direction:row;align-items:baseline;gap:8px}
+#inhalt .ml-res.sub .ml-res-b b{font-size:14px;flex:none}
+#inhalt .ml-res.sub .ml-res-b span{min-width:0}
+/* 오늘 할 것 */
+#inhalt .ml-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+#inhalt .ml-do{display:flex;align-items:center;gap:9px;min-height:38px;padding:5px 8px 5px 6px;margin:0 -8px 0 -6px;border-radius:10px;color:var(--text);text-decoration:none;transition:background .15s}
+#inhalt .ml-do:hover{background:var(--bg-s)}
+#inhalt .ml-do i{flex:none;width:20px;height:20px;display:grid;place-items:center;border:1.5px solid var(--text-l);border-radius:50%;color:var(--bg-c)}
+#inhalt .ml-do i svg{width:12px;height:12px;stroke-width:3.2}
+#inhalt .ml-do.done i{border-color:var(--accent);background:var(--accent)}
+html[data-theme="dark"] #inhalt .ml-do.done i{color:#14181E}
+#inhalt .ml-do b{flex:none;font-size:14.5px;font-weight:800}
+#inhalt .ml-do > span{flex:1;min-width:0;font-size:13.5px;color:var(--text-m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inhalt .ml-do em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+#inhalt .ml-do.done b,#inhalt .ml-do.done > span{color:var(--text-l)}
+#inhalt .ml-do.done em{color:var(--text-m);font-weight:600}
+#inhalt .ml a:focus-visible,#inhalt .ml button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+/* 묶음이 두 칸으로 서는 화면: 첫 줄에 제목 · 검색, 아래에 두 칸 */
+@media (max-width:1000px){
+  #inhalt .ml{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+  #inhalt .ml-a{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px}
+  #inhalt .ml-s{flex:1 1 220px;margin-top:0}
+  #inhalt .ml-links{margin-top:0;padding-top:0}
+  #inhalt .ml-b{padding-left:0;border-left:0}
+}
+/* 핸드폰: 한 칸씩 아래로 */
+@media (max-width:620px){
+  #inhalt .ml{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px 12px;border-radius:16px}
+  #inhalt .ml h2{font-size:20px}
+  #inhalt .ml h3{margin-bottom:6px}
+  #inhalt .ml-a{gap:8px 10px}
+  #inhalt .ml-a h2{flex:1 1 auto}
+  #inhalt .ml-links{order:2;flex:none}
+  #inhalt .ml-links a{height:30px;padding:0 10px;font-size:12.5px}
+  #inhalt .ml-s{order:3;flex:1 1 100%;height:44px}
+  #inhalt .ml-c{padding-left:0;border-left:0;padding-top:10px;border-top:1px solid var(--bd)}
+  #inhalt .ml-res{min-height:52px}
+}
+@media print{#inhalt .ml{display:none}}

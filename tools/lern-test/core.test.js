@@ -1,0 +1,175 @@
+/* SODA Lehrwerk · Mein Lernen 공통 모듈 시험 — node tools/lern-test/core.test.js
+   assets/lern/core.js(복습 일정 · 내 단어 · 이어서 하기 · 오늘의 추천), assets/lern/rec-lib.js(학습 기록 요약), assets/lern/track.js 와 맞물리는 셈을
+   브라우저 없이 봅니다. 화면은 따로 실제 브라우저에서 확인합니다(README 「Mein Lernen」). */
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.resolve(__dirname, '..', '..');
+const DAY = 86400000;
+let fails = 0, n = 0;
+function ok(c, msg) { n++; if (!c) { fails++; console.log('FAIL ' + msg); } else console.log('ok   ' + msg); }
+function eq(a, b, msg) { ok(JSON.stringify(a) === JSON.stringify(b), msg + (JSON.stringify(a) === JSON.stringify(b) ? '' : '\n       got  ' + JSON.stringify(a) + '\n       want ' + JSON.stringify(b))); }
+
+/* 브라우저 흉내: localStorage 와 고칠 수 있는 시계 */
+function makeEnv(seed, nowMs) {
+  const store = new Map(Object.entries(seed || {}).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
+  let clock = nowMs;
+  const localStorage = {
+    getItem: k => (store.has(k) ? store.get(k) : null), setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => { store.delete(k); },
+    key: i => Array.from(store.keys())[i] ?? null, get length() { return store.size; }
+  };
+  class FakeDate extends Date {
+    constructor(...a) { if (a.length) super(...a); else super(clock); }
+    static now() { return clock; }
+  }
+  const win = { localStorage, document: { currentScript: { getAttribute: () => null } } };
+  const ctx = vm.createContext({ window: win, globalThis: win, Date: FakeDate, console });
+  ['assets/lern/rec-lib.js', 'assets/lern/core.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f }));
+  return { L: win.SodaLern, R: win.SodaRec, store, get: k => (store.has(k) ? JSON.parse(store.get(k)) : null), setNow: t => { clock = t; }, now: () => clock };
+}
+const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (이 기기의 시각) */
+
+/* ── 날짜 ── */
+{
+  const { L } = makeEnv({}, T0);
+  eq(L.today(), L.dnum(T0), '오늘의 날 번호');
+  eq(L.dnum(new Date(2026, 11, 18, 0, 0, 5).getTime()), L.dnum(new Date(2026, 11, 18, 23, 59, 50).getTime()), '같은 날의 자정 직후와 자정 직전은 같은 날');
+  eq(L.dnum(new Date(2026, 11, 19, 0, 0, 5).getTime()), L.today() + 1, '자정이 지나면 다음 날');
+  eq([L.ago(T0), L.ago(T0 - DAY), L.ago(T0 - 3 * DAY), L.inDays(L.today()), L.inDays(L.today() + 1), L.inDays(L.today() + 3)], ['오늘', '어제', '3일 전', '오늘', '내일', '3일 뒤'], '오늘 · 어제 · n일 전 · 내일');
+}
+
+/* ── 복습 일정: 틀린 날 → 1일 → 3일 → 7일, 틀리면 처음부터 ── */
+{
+  const E = makeEnv({}, T0), L = E.L, T = L.today();
+  const o = L.q.load();
+  ok(L.q.put(o, 'fk:1', T0 - DAY), '어제 틀린 문장을 넣음');
+  ok(!L.q.put(o, 'fk:1', T0 - 2 * DAY), '더 오래된 틀림은 다시 넣지 않음');
+  L.q.put(o, 'fk:2', T0);
+  L.q.save(o);
+  eq(L.q.due().list.map(x => x.key), ['fk:1'], '어제 틀린 것은 오늘, 오늘 틀린 것은 내일');
+  eq(L.q.upcoming(null, 7), [{ day: T + 1, n: 1 }], '다가오는 복습: 내일 1개');
+  let e = L.q.answer('fk:1', true);
+  eq([e[0], e[1]], [1, T + 3], '맞히면 2단계, 3일 뒤');
+  E.setNow(T0 + 3 * DAY);
+  e = E.L.q.answer('fk:1', true);
+  eq([e[0], e[1]], [2, T + 3 + 7], '또 맞히면 3단계, 7일 뒤');
+  E.setNow(T0 + 10 * DAY);
+  e = E.L.q.answer('fk:1', true);
+  eq(e[0], 3, '세 번 맞히면 익힘');
+  eq(E.L.q.due().list.map(x => x.key), ['fk:2'], '익힌 것은 더 나오지 않음(밀린 것은 계속 나옴)');
+  e = E.L.q.answer('fk:2', false);
+  eq([e[0], e[1]], [0, T + 11], '틀리면 1단계로, 내일 다시');
+  eq(E.L.q.counts(), { wait: 1, done: 1, stage: [1, 0, 0] }, '단계별 수');
+}
+
+/* ── 다른 앱의 기록에서 틀린 것 찾기: 읽기만 하고, 맞힌 것 · 지운 것은 넣지 않음 ── */
+{
+  const seed = {
+    'soda-fehler:v1': { v: 1, it: { a1: [1, 0, 0, T0 - DAY], a2: [2, 2, 2, T0 - DAY], a3: [3, 1, 1, T0 - 2 * DAY] }, log: [] },
+    'soda-formen:v1': { v: 1, d: { art: { n: 5, c: 3, cells: { 'm|N': [3, 1, 2], 'f|A': [2, 2, 0] } } }, log: [{ t: T0 - DAY, d: 'art', m: 'p', n: 5, s: 3, sec: 60 }] },
+    'soda-diktat-v1': { sets: {}, prog: {}, rev: { s1: { lv: 'A2', ts: T0 - DAY } }, hist: [] },
+    'soda-nuance:gehen': { a: { s: 4, t: 6, w: [1, 4], d: T0 - DAY }, sent: 1 },
+    'soda-woerter:v1': { v: 1, n: 2, w: { 1: { de: 'die Abrechnung, -en', ko: '정산', t: T0 - DAY } }, imp: {} }
+  };
+  const E = makeEnv(seed, T0), L = E.L, before = JSON.stringify(Array.from(E.store.entries()));
+  const o = L.q.load(), changed = L.q.scan(o);
+  eq(Object.keys(o.q).sort(), ['dk:s1', 'fk:a1', 'fk:a3', 'ft:art|m|N', 'mw:1', 'nu:gehen:a:1', 'nu:gehen:a:4'], '틀린 항목만 일정에 들어감');
+  ok(changed === 7, '바뀐 수 7');
+  eq(JSON.stringify(Array.from(E.store.entries())), before, 'scan 은 아무것도 저장하지 않음(다른 앱의 기록도 그대로)');
+  eq(L.q.due(o).n, 7, '모두 어제 틀린 것이라 오늘 복습');
+  eq(L.q.scan(o), 0, '다시 살펴도 새로 넣는 것 없음');
+  eq([L.q.due().n, L.q.dueNow().n], [0, 7], 'dueNow 는 일정에 아직 넣지 않은 새 틀림까지 셈(저장된 일정만 보면 0)');
+  eq(JSON.stringify(Array.from(E.store.entries())), before, 'dueNow 도 아무것도 저장하지 않음');
+  /* 변화 훈련 칸을 다시 틀리면 새 틀림으로, 그 연습의 기록을 지우면 수만 맞춤 */
+  L.q.save(o); L.q.answer('ft:art|m|N', true);
+  const f = E.get('soda-formen:v1'); f.d.art.cells['m|N'] = [5, 2, 3]; f.log.push({ t: T0, d: 'art', m: 'p', n: 2, s: 1, sec: 30 }); E.store.set('soda-formen:v1', JSON.stringify(f));
+  const o2 = L.q.load(); L.q.scan(o2);
+  eq([o2.q['ft:art|m|N'][0], o2.q['ft:art|m|N'][1]], [0, L.today() + 1], '맞힌 뒤 원래 앱에서 다시 틀리면 처음 단계, 내일');
+  /* 내 단어를 지우면 일정에서도 빠짐 */
+  L.mw.removeDe('die Abrechnung, -en');
+  const o3 = L.q.load(); L.q.scan(o3);
+  ok(!o3.q['mw:1'], '지운 단어는 복습 일정에서 빠짐');
+}
+
+/* ── 내 단어 ── */
+{
+  const E = makeEnv({}, T0), L = E.L;
+  const a = L.mw.add({ de: '  der  Termin, -e ', ko: '약속', ex: 'Ich habe einen Termin.', exko: '약속이 있어요.', src: 'suche', ref: 'Vokalab A1·A2', url: 'vokalab/' });
+  ok(a.added && a.id === '1', '담기');
+  eq(L.mw.add({ de: 'Der Termin, -e', ko: '다른 뜻' }), { id: '1', added: false }, '같은 말(대소문자 · 빈칸만 다름)은 다시 담지 않음');
+  ok(L.mw.has('der termin, -e') && !L.mw.has('der Termin'), '담겼는지 보기');
+  eq(L.mw.add({ de: '', ko: 'x' }), null, '독일어가 비면 담지 않음');
+  const w = L.mw.list()[0];
+  eq([w.de, w.ko, w.ex, w.src, w.stage, w.due], ['der Termin, -e', '약속', 'Ich habe einen Termin.', 'suche', 0, L.today() + 1], '목록: 담은 다음 날부터 복습');
+  ok(L.mw.update('1', { ko: '약속, 일정' }) && L.mw.list()[0].ko === '약속, 일정', '뜻 고치기');
+  ok(L.mw.removeDe('der Termin, -e') && !L.mw.list().length, '빼기');
+  eq(L.mw.add({ de: 'schlendern', ko: '느긋하게 걷다' }).id, '2', '지운 번호는 다시 쓰지 않음');
+}
+
+/* ── 이어서 하기 ── */
+{
+  const seed = {
+    'sda-lehrwerk-grammatik-v1': { v: 1, ls: { '20': { p: 0.6, seen: true, t: T0 - 5 * DAY } }, last: '20' },
+    'soda-lese-log': [{ id: 'b1-07', level: 'B1', no: 7, title: 'Carsharing: Fragen und Antworten', ts: new Date(T0 - DAY).toISOString(), right: 5, total: 7 }],
+    'soda-formen:v1': { v: 1, d: {}, log: [{ t: T0 - 2 * DAY, d: 'perf', m: 'p', n: 20, s: 15, sec: 300 }] },
+    'voka-heute': { v: 1, id: 'b1', label: 'B1', x: 0, q: 30, n: 12, r: 9, t: T0 - 3600000 },
+    'soda-act:last': { v: 1, a: { fehler: [T0 - 600000, 'fehlerklinik/#/t/wo', '어순 · SODA FEHLERKLINIK'], lese: [T0 - DAY + 60000, 'lesetraining/#/b1/07/aufgaben', 'Carsharing: Fragen und Antworten · B1 · SODA LESETRAINING'], wdh: [T0 - 1000, 'wiederholung/', '오늘 복습'] } }
+  };
+  const { L } = makeEnv(seed, T0), r = L.resume();
+  eq(r.map(x => x.id), ['fehler', 'vokalab', 'lese', 'formen', 'syntalab'], '최근 것부터, 자료마다 하나(오늘 복습 같은 화면은 뺌)');
+  eq([r[0].url, r[0].title], ['fehlerklinik/#/t/wo', '어순'], '학습 시각 칸의 주소와 제목(앱 이름은 뗌)');
+  eq(r[2].url, 'lesetraining/#/b1/07/aufgaben', '같은 자료는 더 자세한 주소(학습 시각 칸) 쪽');
+  eq([r[3].url, r[4].url], ['formentrainer/#/d/perf', 'grammatik/#/L20'], '앱 기록만 있을 때의 주소');
+  eq(L.vokaToday(), { id: 'b1', label: 'B1', exam: false, quota: 30, n: 12, due: 9, fresh: true, t: T0 - 3600000 }, 'Vokalab 오늘');
+  const E2 = makeEnv({ 'voka-heute': seed['voka-heute'] }, T0 + DAY);
+  eq([E2.L.vokaToday().fresh, E2.L.vokaToday().n, E2.L.vokaToday().due], [false, 0, null], '어제 적은 값이면 오늘 수는 0, 목표만 남김');
+  eq(makeEnv({}, T0).L.resume(), [], '기록이 없으면 빈 목록');
+}
+
+/* ── 오늘의 추천 훈련 ── */
+{
+  const E = makeEnv({}, T0), L = E.L, p = L.pickTraining();
+  ok(!p.known && !p.done && L.APP[p.id] && L.AREA[p.area], '기록이 없어도 하나를 권함: ' + p.id);
+  eq(makeEnv({}, T0).L.pickTraining().id, p.id, '같은 날에는 같은 추천');
+  const d = new Date(T0), mk = 'soda-act:' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  const day = dd => String(new Date(T0 - dd * DAY).getDate()).padStart(2, '0');
+  /* 지난 2주: 읽기 60분, 듣기 30분, 문법 20분, 말하기 10분, 쓰기 0분 → 쓰기를 권함 */
+  const act = { v: 1, d: {} };
+  act.d[day(1)] = { lese: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], hoer: [20, 21, 22, 23, 24, 25] };
+  act.d[day(2)] = { fehler: [1, 2, 3, 4], sprechtraining: [5, 6] };
+  const E2 = makeEnv({ [mk]: act, 'soda-lern:set': { lv: 'B1' } }, T0), p2 = E2.L.pickTraining();
+  eq([p2.area, p2.id, p2.known, p2.done, p2.lv], ['sc', 'schreib', true, false, 'B1'], '가장 적게 한 영역(쓰기)');
+  act.d[day(0)] = { schreib: [100] };
+  const p3 = makeEnv({ [mk]: act, 'soda-lern:set': { lv: 'B1' } }, T0).L.pickTraining();
+  eq([p3.area, p3.done], ['sc', true], '오늘 그 영역을 하면 같은 추천에 마침 표시');
+  eq(E2.L.areasLite(14).le, [60, 0], '영역별 분: 지난 2주 · 오늘');
+  eq(E2.L.level(), 'B1', '고른 레벨');
+  E2.L.setLevel(''); eq(E2.L.level(), '', '레벨을 지우면 기록으로(기록이 없으면 빈 값)');
+}
+
+/* ── 학습 기록 요약(나의 학습) ── */
+{
+  const d = new Date(T0), mk = 'soda-act:' + d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  const seed = {
+    'soda-fehler:v1': { v: 1, it: { a1: [1, 0, 0, T0 - 3600000] }, log: [{ t: T0 - 3600000, m: 'p', ty: 'wo', n: 20, s: 14, sec: 540 }] },
+    'soda-wdh:v1': { v: 1, q: { 'fk:1': [3, 0, T0 - 20 * DAY], 'mw:1': [1, 0, T0 - 3 * DAY] }, s: {}, log: [{ t: T0 - 1800000, n: 8, s: 7, sec: 180 }] },
+    'soda-woerter:v1': { v: 1, n: 3, w: { 1: { de: 'a', ko: 'b', src: 'lese', t: T0 - 2 * DAY }, 2: { de: 'c', ko: 'd', src: 'suche', t: T0 - 2 * DAY } }, imp: {} },
+    'soda-lern:set': { lv: 'B1' }, 'voka-heute': { v: 1, id: 'b1', q: 30, n: 1, r: 0, t: T0 },
+    [mk]: { v: 1, d: { [dd]: { fehler: [118, 119, 120], praepositionen: [100] } } },
+    'soda-act:last': { v: 1, a: {} }
+  };
+  const { L, R } = makeEnv(seed, T0), S = L.summary(true), by = {};
+  S.apps.forEach(a => { by[a.id] = a; });
+  eq(Object.keys(by).sort(), ['fehler', 'praepositionen', 'wdh', 'woerter'], '설정 · 학습 시각 칸 · voka-heute 는 자료로 세지 않음');
+  eq(by.wdh.amount, '복습 항목 2개 · 익힘 1개', '오늘 복습 요약');
+  eq(by.woerter.amount, '담은 단어 2개', '내 단어 요약(낱말은 싣지 않음)');
+  ok(!JSON.stringify(S).includes('"de"') && !/\ba\b.*\bc\b/.test(by.woerter.items.join(' ')), '요약에 담은 낱말이 들어가지 않음');
+  eq([by.fehler.area, by.fehler.url, by.wdh.area, by.woerter.area], ['gr', 'fehlerklinik/', 'rv', 'wo'], '자료의 영역과 주소');
+  const today = S.days.find(x => x.day === L.today());
+  eq(today.apps.find(x => x.id === 'fehler').mins, 15, '학습 시간: 풀이 기록(9분)과 5분 칸(15분) 가운데 큰 쪽');
+  eq(L.areas(30, S).gr.mins, 15, '영역별 분');
+  eq([S.d30 >= 1, R.dur(75)], [true, '1시간 15분'], '최근 30일 · 시간 적기');
+  ok(R.appOf('soda-act:2026-12') === '' && R.appOf('soda-lern:set') === '' && R.appOf('voka-heute') === '' && R.appOf('soda-wdh:v1') === 'wdh', '키 → 자료');
+}
+
+console.log('\n' + (fails ? fails + '개 실패 / ' : '') + n + '개 ' + (fails ? '가운데' : '통과'));
+process.exit(fails ? 1 : 0);
