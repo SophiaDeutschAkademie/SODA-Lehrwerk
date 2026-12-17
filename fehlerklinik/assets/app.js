@@ -483,7 +483,7 @@
   function startPlay(mode, ty, any, les) {   /* any: 고른 레벨과 상관없이 모든 레벨 문장에서 · les: Syntalab 과 하나의 문장에서 */
     var list = les ? lesOf(les) : any ? allOf(ty) : pool(ty), items;
     if (mode === 'w') items = shuffle(missed(list)).slice(0, N_SESSION);
-    else items = pickList(list, N_SESSION, !ty);
+    else items = pickList(list, N_SESSION, !ty && !les);   /* 유형별 가중치는 모든 유형을 섞을 때만. 과 하나는 그 과의 문장을 골고루 */
     if (!items.length) return;
     P = { mode: mode, ty: ty || '', any: !!any, les: les || '', back: hash(), items: items, k: -1, it: null, n: 0, s: 0, found: 0, wrong: [], t0: Date.now(), done: false };
     document.title = (les ? 'Lektion ' + les : ty ? TY[ty].ko : '모든 유형') + ' · 진료 · ' + BRAND;
