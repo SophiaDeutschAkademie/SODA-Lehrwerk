@@ -42,9 +42,14 @@ a.plink:hover,button.plink:hover{border-bottom-style:solid}
 .gp,.gi{display:block;background:var(--g-bg);border:1px solid var(--line);border-radius:10px}
 .gi{border-radius:9px}
 .gp *,.gi *{vector-effect:none}
+/* 전철의 핵심 그림(img/k/): 흰 바탕 그림 한 장을 칸 색에 섞어 보입니다. 다크 모드는 밝기를 뒤집습니다(dark.css).
+   글자와 가름선은 그림 위에 얹는 svg 입니다(bilder.js 의 KT) */
+.gp{position:relative;overflow:hidden}
+.gp::before{content:"";display:block;padding-top:62.5%}
+.gp img,.gp svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.gp img{object-fit:contain;mix-blend-mode:multiply}
 .g-o{fill:var(--g-obj);stroke:var(--g-objl);stroke-width:1.2}
 .g-p{fill:var(--g-pale);stroke:var(--g-objl);stroke-width:1.2}
-.g-pf{fill:var(--g-pale)}
 .g-gb{fill:none;stroke:var(--g-line);stroke-width:1.3;stroke-dasharray:3.5 3}
 .g-d{fill:var(--g-dot)}.g-e{fill:var(--g-dot2)}.g-f{fill:var(--g-acc)}
 .g-k0{fill:var(--g-ink)}
@@ -61,8 +66,7 @@ a.plink:hover,button.plink:hover{border-bottom-style:solid}
 .g-lk{fill:none;stroke:var(--g-objl);stroke-width:3.4}
 .g-ha{fill:var(--g-arr)}.g-hw{fill:var(--g-warn)}.g-hm{fill:var(--g-line)}
 .g-t{font-size:9.5px;fill:var(--g-txt);font-family:inherit}
-.g-tb{font-size:11px;font-weight:700;fill:var(--g-dot);font-family:inherit}
-.g-tb2{font-size:17px;font-weight:800;fill:var(--g-dot);font-family:inherit}
+.g-tb{font-size:11px;font-weight:700;fill:var(--g-dot);font-family:inherit}.g-tb.s{font-size:9.5px}
 .g-tw{font-size:13px;font-weight:800;fill:var(--g-warn);font-family:inherit}
 
 /* ───────── 목록 ───────── */

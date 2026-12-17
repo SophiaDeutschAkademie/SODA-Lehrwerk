@@ -38,7 +38,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Fass ___ den Herd nicht an! Er ist heiß.",
-      "ko": "절대 레인지를 만지지 마요! 뜨거워요.",
+      "ko": "레인지 절대 만지지 마! 뜨거워.",
       "h": "경고",
       "a": [
         [
@@ -79,7 +79,7 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "그런데 독일어는 어디서 배웠어요?",
+      "ko": "그런데 독일어는 어디서 배웠어?",
       "a": [
         "Wo hast du eigentlich Deutsch gelernt?"
       ],
@@ -126,7 +126,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Mach dir keine Sorgen, du findest ___ eine Wohnung.",
-      "ko": "걱정 마요, 집은 꼭 구하게 될 거예요.",
+      "ko": "걱정 마, 집은 꼭 구하게 될 거야.",
       "h": "안심 — '잘 될 거예요'",
       "a": [
         "schon"
@@ -148,7 +148,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ruf mich heute Abend ___ an!",
-      "ko": "오늘 저녁에 나한테 한번 전화해요!",
+      "ko": "오늘 저녁에 나한테 한번 전화해!",
       "h": "가볍게 — '좀, 한번'",
       "a": [
         "mal"
@@ -159,7 +159,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Was hast du ___ gemacht? Deine Hose ist ganz nass!",
-      "ko": "도대체 뭘 한 거예요? 바지가 흠뻑 젖었잖아요!",
+      "ko": "도대체 뭘 한 거야? 바지가 흠뻑 젖었잖아!",
       "h": "놀람·답답함이 담긴 질문",
       "a": [
         "denn"
@@ -170,7 +170,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ich habe dir das ___ schon dreimal erklärt!",
-      "ko": "내가 그거 벌써 세 번이나 설명했잖아요!",
+      "ko": "내가 그거 벌써 세 번이나 설명했잖아!",
       "h": "상대를 일깨움 — '-잖아요!'",
       "a": [
         [
@@ -184,7 +184,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Probier ___ den Kuchen! Er ist nicht zu süß.",
-      "ko": "케이크 편하게 먹어 봐요! 너무 달지 않아요.",
+      "ko": "케이크 편하게 먹어 봐! 너무 달지 않아.",
       "h": "허락 — '편하게 ~해도 돼요'",
       "a": [
         "ruhig"
@@ -195,11 +195,11 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "같이 안 가요?",
+      "ko": "같이 안 가?",
       "a": [
         "Kommst du denn nicht mit?"
       ],
-      "e": "불변화사는 주어 뒤, 부정어 nicht 앞에 와요.<br>mit은 분리동사의 접두어라 맨 끝이에요."
+      "e": "불변화사는 주어 뒤, 부정어 nicht 앞에 와요.<br>mit는 분리동사의 접두어라 맨 끝이에요."
     },
     {
       "lv": 1,
@@ -245,7 +245,7 @@
       "lv": 2,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "왜 나한테 전화 안 했어요?",
+      "ko": "왜 나한테 전화 안 했어?",
       "a": [
         "Warum hast du mich denn nicht angerufen?"
       ],
@@ -255,7 +255,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Vergiss ___ nicht, dass morgen die Prüfung ist!",
-      "ko": "내일 시험이라는 거 절대 잊지 마요!",
+      "ko": "내일 시험이라는 거 절대 잊지 마!",
       "h": "경고",
       "a": [
         [
@@ -283,7 +283,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Komm ___ ___ vorbei, wenn du Zeit hast!",
-      "ko": "시간 있으면 한번 들러요!",
+      "ko": "시간 있으면 한번 들러!",
       "h": [
         "권유",
         "가볍게"
@@ -315,7 +315,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Wir kennen uns ___ schon lange, also sag mir die Wahrheit.",
-      "ko": "우리 서로 오래 알았잖아요, 그러니까 사실대로 말해 줘요.",
+      "ko": "우리 서로 오래 알았잖아, 그러니까 사실대로 말해 줘.",
       "h": "서로 아는 사실",
       "a": [
         [
@@ -355,7 +355,7 @@
       "lv": 3,
       "t": "fill",
       "q": "A: Warum kommst du ___ so spät? Ich warte seit einer Stunde!\nB: Entschuldige! Der Bus ist nicht gekommen. Das passiert ___ manchmal.\nA: Schon gut. Komm, setz dich ___! Nimm dir ___ noch einen Kaffee.",
-      "ko": "A: 도대체 왜 이렇게 늦게 와요? 한 시간째 기다리고 있어요!\nB: 미안해요, 버스가 안 왔어요. 그런 일은 원래 가끔 있어요.\nA: 괜찮아요. 자, 어서 앉아요! 커피도 편하게 한 잔 더 마셔요.",
+      "ko": "A: 도대체 왜 이렇게 늦게 와? 한 시간째 기다리고 있어!\nB: 미안해, 버스가 안 왔어. 그런 일은 원래 가끔 있어.\nA: 괜찮아. 자, 어서 앉아! 커피도 편하게 한 잔 더 마셔.",
       "h": [
         "답답함이 담긴 질문",
         "어쩔 수 없음",
@@ -396,7 +396,7 @@
       "lv": 3,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "강좌가 오늘 휴강이라고 내가 말했잖아요.",
+      "ko": "강좌가 오늘 휴강이라고 내가 말했잖아.",
       "a": [
         "Ich habe dir doch gesagt, dass der Kurs heute ausfällt.",
         "Ich habe dir doch gesagt, dass heute der Kurs ausfällt.",
@@ -431,7 +431,7 @@
     },
     {
       "t": "tr",
-      "q": "denn을 넣어 궁금한 마음이 드러나는 질문으로 바꿔 쓰세요.",
+      "q": "denn을 넣어 궁금해하는 말투의 질문으로 바꿔 쓰세요.",
       "s": "Warum lachst du?",
       "a": [
         "Warum lachst du denn?"
@@ -468,7 +468,7 @@
       "q": "Nimm dir bloß noch etwas Suppe!",
       "x": 2,
       "r": "Nimm dir ruhig noch etwas Suppe!",
-      "ko": "수프 좀 더 편하게 드세요.",
+      "ko": "수프 편하게 더 먹어.",
       "e": "bloß는 경고나 강한 요구예요. 편하게 권할 때는 ruhig예요."
     }
   ]

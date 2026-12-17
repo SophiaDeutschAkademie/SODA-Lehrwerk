@@ -96,7 +96,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ich helfe dir beim Umzug, ___, dass du mir rechtzeitig Bescheid sagst.",
-      "ko": "제때 미리 알려 준다는 조건이라면 이사를 도와줄게요.",
+      "ko": "제때 미리 알려 준다는 조건이면 이사 도와줄게.",
       "h": "조건",
       "a": [
         "vorausgesetzt"
@@ -177,7 +177,7 @@
         "Den Experten zufolge die Mieten werden weiter steigen."
       ],
       "a": 0,
-      "e": "zufolge는 명사 뒤에 오고 3격이에요 → den Experten zufolge(der Experten은 2격).<br>이 덩어리가 첫 자리라서 동사 werden이 바로 뒤에 와요."
+      "e": "zufolge는 명사 뒤에 오고 3격이에요 → den Experten zufolge(der Experten은 2격).<br>이 말 전체가 첫 자리라서 동사 werden이 바로 뒤에 와요."
     },
     {
       "lv": 1,
@@ -302,13 +302,13 @@
         "Abgesehen",
         "davon"
       ],
-      "e": "'~⁠만 빼면' → abgesehen davon, dass …. 이 덩어리가 첫 자리라서 뒤에 동사 waren이 와요.",
+      "e": "'~⁠만 빼면' → abgesehen davon, dass …. 이 말 전체가 첫 자리라서 뒤에 동사 waren이 와요.",
       "ok": "abgesehen davon, dass는 이 과의 연습 대상 문형 자체"
     },
     {
       "lv": 2,
       "t": "mc",
-      "q": "'혹시 구시가지에서 길을 잃을 경우에 대비해 내 번호를 줄게요.'",
+      "q": "'혹시 구시가지에서 길을 잃을 경우에 대비해 내 번호 줄게.'",
       "o": [
         "Ich gebe dir meine Nummer für den Fall, dass du dich in der Altstadt verläufst.",
         "Ich gebe dir meine Nummer, vorausgesetzt, dass du dich in der Altstadt verläufst.",
@@ -451,7 +451,7 @@
         "der",
         "gestiegenen"
       ],
-      "e": "aufgrund + 2격 복수 → der Kosten. 동사는 분사가 되어 명사 앞에서 어미를 받아요 → der stark gestiegenen Kosten(32과)."
+      "e": "aufgrund + 2격 복수 → der Kosten. 동사는 분사로 바꾸고 명사 앞에서 어미를 붙여요 → der stark gestiegenen Kosten(32과)."
     }
   ],
   "plus": [
@@ -463,7 +463,7 @@
         "Wegen des dichten Verkehrs kamen wir zu spät.",
         "Aufgrund des dichten Verkehrs kamen wir zu spät."
       ],
-      "e": "weil 문장은 wegen(aufgrund) + 2격으로 바꿀 수 있어요. 형용사도 2격 어미 -en을 받아요."
+      "e": "weil 문장은 wegen(aufgrund) + 2격으로 바꿀 수 있어요. 형용사에도 2격 어미 -en을 붙여요."
     },
     {
       "t": "tr",
@@ -498,7 +498,7 @@
       "x": 5,
       "r": "Zwar ist das Hotel teuer, aber der Service ist gut.",
       "ko": "그 호텔은 비싸긴 하지만 서비스는 좋아요.",
-      "e": "zwar는 aber와 짝이에요."
+      "e": "zwar는 aber와 함께 써요."
     },
     {
       "t": "err",

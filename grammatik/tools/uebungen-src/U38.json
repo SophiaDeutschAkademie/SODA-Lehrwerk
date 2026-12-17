@@ -3,7 +3,7 @@
   "level": "C1",
   "goals": [
     "이유 · 양보 · 조건 · 시간 · 목적 · 방법의 종속절을 알맞은 전치사로 줄여요",
-    "동사를 명사로, 주어를 2격으로, 부사를 형용사로 옮겨요",
+    "동사를 명사로, 주어를 2격으로, 부사를 형용사로 바꿔요",
     "aus · vor · dank처럼 이유를 나타내는 전치사를 구별해요",
     "전치사구를 종속절로 풀고 시제를 맞춰요"
   ],
@@ -84,7 +84,7 @@
         "des Erteilung"
       ],
       "a": 0,
-      "e": "nach는 3격을 받아요. die Erteilung → nach der Erteilung.<br>문장의 주어였던 die Genehmigung은 명사 뒤에서 2격 der Genehmigung이 돼요."
+      "e": "nach는 3격과 써요. die Erteilung → nach der Erteilung.<br>문장의 주어였던 die Genehmigung은 명사 뒤에서 2격 der Genehmigung이 돼요."
     },
     {
       "lv": 1,
@@ -131,7 +131,7 @@
       "a": [
         "Umzug"
       ],
-      "e": "umziehen → der Umzug. 대명사 주어 sie는 소유관사 ihr-가 되고, seit는 3격을 받아요 → seit ihrem Umzug."
+      "e": "umziehen → der Umzug. 대명사 주어 sie는 소유관사 ihr-가 되고, seit는 3격과 써요 → seit ihrem Umzug."
     },
     {
       "lv": 1,
@@ -236,7 +236,7 @@
         "Ohne Ihrer Unterschrift"
       ],
       "a": 0,
-      "e": "wenn … nicht는 ohne + 4격으로 줄여요. ohne는 4격을 받으니 Ihre Unterschrift예요."
+      "e": "wenn … nicht는 ohne + 4격으로 줄여요. ohne는 4격과 쓰니 Ihre Unterschrift예요."
     },
     {
       "lv": 2,
@@ -406,7 +406,7 @@
           "hat"
         ]
       ],
-      "e": "die Schließung → schließen. 2격 der Fabrik이 주어 die Fabrik이 돼요.<br>수동 geschlossen wurde, 상태 geschlossen ist, 능동 geschlossen hat 모두 써요."
+      "e": "die Schließung → schließen. 2격 der Fabrik는 주어 die Fabrik로 바뀌어요.<br>수동 geschlossen wurde, 상태 geschlossen ist, 능동 geschlossen hat 모두 써요."
     },
     {
       "lv": 3,
@@ -431,7 +431,7 @@
         "Die Ministerin blieb trotz der heftigen Kritik im Amt.",
         "Die Ministerin blieb trotz heftiger Kritik im Amt."
       ],
-      "e": "obwohl → trotz + 2격. 서술어였던 heftig는 형용사 어미를 받아요 — der heftigen Kritik, 관사 없이 쓰면 heftiger Kritik."
+      "e": "obwohl → trotz + 2격. 서술어였던 heftig에는 형용사 어미를 붙여요 — der heftigen Kritik, 관사 없이 쓰면 heftiger Kritik."
     },
     {
       "t": "tr",
@@ -464,7 +464,7 @@
       "x": 1,
       "r": "Wegen des anhaltenden Regens wird das Spiel verschoben.",
       "ko": "비가 계속 와서 경기가 미뤄져요.",
-      "e": "wegen은 2격을 받아요. 남성 2격 관사는 des예요."
+      "e": "wegen은 2격과 써요. 남성 2격 관사는 des예요."
     },
     {
       "t": "err",
@@ -472,7 +472,7 @@
       "x": 1,
       "r": "Nach seiner Rückkehr aus Japan eröffnete er ein Restaurant.",
       "ko": "일본에서 돌아온 뒤 그는 식당을 열었어요.",
-      "e": "nach는 3격을 받아요. die Rückkehr → seiner Rückkehr."
+      "e": "nach는 3격과 써요. die Rückkehr → seiner Rückkehr."
     },
     {
       "t": "err",

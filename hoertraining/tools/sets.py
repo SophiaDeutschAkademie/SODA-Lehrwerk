@@ -621,6 +621,12 @@ def cmd_merge(args):
     new = [runtime(S, B) + (S,) for S in all_sets(args)]
     new_secs = {sec['id'] for sec, it, key, S in new}; new_items = {it['id'] for sec, it, key, S in new}
     ids = [it['id'] for it in data['items']]
+    # 이미 있는 세트 번호나 지문 id에 다른 지문이 들어 있으면 멈춘다(2026-12-13 세트를 나누며 원고 없이 만든 A2_21–25, B1_21–24, B2_21–24 등)
+    owner = {ids[i]: s['id'] for s in data['sections'] for i in s['items']}
+    have = {s['id']: [ids[i] for i in s['items']] for s in data['sections']}
+    for sec, it, key, S in new:
+        assert have.get(sec['id'], [it['id']]) == [it['id']], '%s: 이 세트 번호에는 이미 다른 지문(%s)이 있습니다. 다음 번호를 쓰세요' % (sec['id'], ', '.join(have[sec['id']]))
+        assert owner.get(it['id'], sec['id']) == sec['id'], '%s: 지문 id %s 는 이미 %s 세트에 있습니다' % (sec['id'], it['id'], owner.get(it['id']))
     sec_items = {s['id']: [ids[i] for i in s['items']] for s in data['sections']}
     # 이미 들어 있는 같은 세트는 빼고 다시 넣는다
     data['items'] = [it for it in data['items'] if it['id'] not in new_items]

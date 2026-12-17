@@ -5,7 +5,7 @@
     "2격 관사와 명사 어미 -s·-es를 바르게 붙여요",
     "사람 이름의 2격과 von + 3격으로 '~의'를 말해요",
     "wegen·trotz·während·statt·innerhalb·außerhalb 뒤에 2격을 써요",
-    "n-변화 명사를 알아보고 1격 밖의 자리에서 -(e)n을 붙여요"
+    "n-변화 명사를 알아보고 단수 1격이 아닐 때 -(e)n을 붙여요"
   ],
   "items": [
     {
@@ -44,7 +44,7 @@
         "meiner"
       ],
       "e": "여성 2격 소유관사는 meiner예요.<br>여성 명사 Nachbarin에는 2격 어미를 붙이지 않아요.",
-      "ok": "damit은 da- + mit(14과 F), 접속사가 아님"
+      "ok": "damit는 da- + mit(14과 F), 접속사가 아님"
     },
     {
       "lv": 1,
@@ -109,7 +109,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ist das die Jacke von ___ Bruder? Sie liegt schon seit Montag hier.",
-      "ko": "이거 네 형 재킷이에요? 월요일부터 여기 놓여 있어요.",
+      "ko": "이거 네 형 재킷이야? 월요일부터 여기 놓여 있어.",
       "h": "dein- · Bruder · 남성",
       "a": [
         "deinem"
@@ -178,7 +178,7 @@
         "der Journalist"
       ],
       "a": 0,
-      "e": "kennen은 4격 목적어를 받아요.<br>Journalist는 -ist로 끝나는 n-변화 명사라서 4격에서 -en이 붙어요."
+      "e": "kennen은 4격 목적어와 써요.<br>Journalist는 -ist로 끝나는 n-변화 명사라서 4격에서 -en이 붙어요."
     },
     {
       "lv": 1,
@@ -223,7 +223,7 @@
         "der",
         "meines"
       ],
-      "e": "2격이 이어질 때도 '~의'는 꾸미는 명사 뒤에 와요.<br>der Hund ← der Freundin(여성 2격) ← meines Cousins(남성 2격)."
+      "e": "2격이 이어질 때도 2격은 꾸밈을 받는 명사 뒤에 와요.<br>der Hund ← der Freundin(여성 2격) ← meines Cousins(남성 2격)."
     },
     {
       "lv": 2,
@@ -260,7 +260,7 @@
         "Die Gäste hat die Chefin am Anfang der Sitzung begrüßt.",
         "Die Chefin hat die Gäste am Anfang der Sitzung begrüßt."
       ],
-      "e": "der Sitzung(여성 2격)은 Anfang 바로 뒤에 붙어요.<br>현재완료라서 hat은 두 번째, begrüßt는 끝이에요."
+      "e": "der Sitzung(여성 2격)은 Anfang 바로 뒤에 붙어요.<br>현재완료라서 hat는 두 번째, begrüßt는 끝이에요."
     },
     {
       "lv": 2,
@@ -310,7 +310,7 @@
       "a": [
         "Herrn"
       ],
-      "e": "an + 4격의 받는 사람이에요.<br>Herr는 n-변화 명사라서 1격만 Herr이고 나머지는 Herrn이에요."
+      "e": "an + 4격의 받는 사람이에요.<br>Herr는 n-변화 명사라서 1격만 Herr예요. 나머지 격은 모두 Herrn이에요."
     },
     {
       "lv": 3,
@@ -344,7 +344,7 @@
         "der",
         "Kollegen"
       ],
-      "e": "wegen·statt·während은 모두 2격이에요 — des Sturms · des Busses · der Fahrt.<br>anrufen의 목적어는 4격이고, Kollege는 n-변화라서 meinen Kollegen이에요."
+      "e": "wegen·statt·während는 모두 2격이에요 — des Sturms · des Busses · der Fahrt.<br>anrufen의 목적어는 4격이고, Kollege는 n-변화라서 meinen Kollegen이에요."
     },
     {
       "lv": 3,
@@ -380,7 +380,7 @@
       "a": [
         "Das ist die Tochter des Chefs meiner Mutter."
       ],
-      "e": "2격은 꾸미는 명사 뒤에 차례로 와요.<br>die Tochter ← des Chefs ← meiner Mutter: '어머니의 상사의 딸'이에요."
+      "e": "2격은 꾸밈을 받는 명사 뒤에 차례로 와요.<br>die Tochter ← des Chefs ← meiner Mutter: '어머니의 상사의 딸'이에요."
     },
     {
       "lv": 3,

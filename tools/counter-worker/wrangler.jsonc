@@ -1,0 +1,22 @@
+{
+  // SODA 접속자 카운터 Worker · https://soda-counter.windschlaf.workers.dev
+  // Cloudflare Workers Builds가 이 폴더(루트 디렉터리 tools/counter-worker)에 연결되어 있습니다(2026.12.17).
+  // main 브랜치에 이 폴더의 파일을 고쳐 올리면 Cloudflare가 "npx wrangler deploy"로 바로 배포합니다. 자세한 것은 README 「접속자 카운터」.
+  // 배포할 때 이 파일이 Worker 설정이 됩니다. 대시보드에서 바인딩·Observability를 바꾸면 여기에도 적어야 다음 배포 때 되돌아가지 않습니다.
+  "name": "soda-counter",
+  "main": "worker.js",
+  "account_id": "48d08bd2dbbd833f6ebe8f9e03e27dc6",
+  "compatibility_date": "2026-12-06",
+  "workers_dev": true,
+  // 대시보드에서 정한 변수 BASE_TOTAL(카운터를 켜기 전 GoatCounter 기록)을 배포 때 지우지 않습니다.
+  "keep_vars": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "soda-counter", "database_id": "7c852f98-27bc-4b30-839e-740b3d2781ba" }
+  ],
+  // 대시보드 Observability와 같게 둡니다: 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": false }
+  }
+}

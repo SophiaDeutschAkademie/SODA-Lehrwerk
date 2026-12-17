@@ -4,7 +4,7 @@
   "goals": [
     "분리동사의 접두어를 문장 끝에 놓아요",
     "비분리 접두어 여덟 개를 알아보고 떼지 않아요",
-    "화법조동사·명령형·의문문에서 분리동사의 자리를 지켜요",
+    "화법조동사·명령형·의문문에서 분리동사를 알맞은 자리에 놓아요",
     "um·wieder·über·unter·durch가 분리일 때와 비분리일 때의 뜻을 구별해요"
   ],
   "items": [
@@ -21,7 +21,7 @@
         "fährt",
         "ab"
       ],
-      "e": "abfahren은 분리동사예요. fährt가 두 번째 자리, ab은 문장 끝이에요.<br>fahren은 er에서 a → ä로 바뀌어요."
+      "e": "abfahren은 분리동사예요. fährt가 두 번째 자리, ab는 문장 끝이에요.<br>fahren은 er에서 a → ä로 바뀌어요."
     },
     {
       "lv": 1,
@@ -73,7 +73,7 @@
       "a": [
         "verkauft"
       ],
-      "e": "ver-는 비분리 접두어예요. 떨어지지 않고 한 덩어리로 두 번째 자리에 와요."
+      "e": "ver-는 비분리 접두어예요. 떨어지지 않고 동사 전체가 두 번째 자리에 와요."
     },
     {
       "lv": 1,
@@ -157,7 +157,7 @@
     {
       "lv": 1,
       "t": "mc",
-      "q": "(친구에게) '라디오 좀 꺼 줘요!' (ausmachen)",
+      "q": "(친구에게) '라디오 좀 꺼 줘!' (ausmachen)",
       "o": [
         "Mach bitte das Radio aus!",
         "Ausmach bitte das Radio!",
@@ -307,7 +307,7 @@
       "lv": 2,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너는 오늘 네 방을 정리해야 해요.",
+      "ko": "너는 오늘 네 방을 정리해야 해.",
       "a": [
         "Du musst heute dein Zimmer aufräumen.",
         "Heute musst du dein Zimmer aufräumen.",
@@ -320,11 +320,11 @@
       "lv": 2,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너 오늘 저녁에 같이 갈래요?",
+      "ko": "너 오늘 저녁에 같이 갈래?",
       "a": [
         "Kommst du heute Abend mit?"
       ],
-      "e": "mitkommen → Ja/Nein 의문문이라서 Kommst가 맨 앞, mit은 맨 끝이에요."
+      "e": "mitkommen → Ja/Nein 의문문이라서 Kommst가 맨 앞, mit는 맨 끝이에요."
     },
     {
       "lv": 3,
@@ -384,7 +384,7 @@
     {
       "lv": 3,
       "t": "mc",
-      "q": "(친구 한 명에게) '이 편지를 끝까지 읽어 봐요!' (durchlesen)",
+      "q": "(친구 한 명에게) '이 편지를 끝까지 읽어 봐!' (durchlesen)",
       "o": [
         "Lies den Brief durch!",
         "Durchlies den Brief!",
@@ -398,7 +398,7 @@
       "lv": 3,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너는 왜 오늘 아버지께 전화하지 않아요?",
+      "ko": "너는 왜 오늘 아버지께 전화 안 해?",
       "a": [
         "Warum rufst du deinen Vater heute nicht an?",
         "Warum rufst du heute deinen Vater nicht an?"
@@ -409,7 +409,7 @@
       "lv": 3,
       "t": "fill",
       "q": "„___ ihr morgen ___?“ – „Nein, wir ___ leider nicht ___. Wir besuchen unsere Großeltern.“",
-      "ko": "\"너희 내일 같이 갈래요?\" – \"아니요, 아쉽지만 같이 못 가요. 우리는 조부모님 댁을 방문해요.\"",
+      "ko": "\"너희 내일 같이 갈래?\" – \"아니, 아쉽지만 같이 못 가. 우리는 조부모님 댁에 가.\"",
       "h": [
         "mitkommen",
         "",
@@ -422,7 +422,7 @@
         "können",
         "mitkommen"
       ],
-      "e": "현재형에서는 mit이 떨어져 끝으로 가요 — Kommt ihr … mit?<br>화법조동사와 함께면 원형이 붙어서 끝에 와요 — können … mitkommen."
+      "e": "현재형에서는 mit가 떨어져 끝으로 가요 — Kommt ihr … mit?<br>화법조동사와 함께면 원형이 붙어서 끝에 와요 — können … mitkommen."
     }
   ],
   "plus": [

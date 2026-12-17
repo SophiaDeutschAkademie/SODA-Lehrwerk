@@ -2,7 +2,7 @@
   "n": "22",
   "level": "A2",
   "goals": [
-    "dieser·jeder·welcher·alle 같은 관사를 정관사처럼 변화시켜요",
+    "dieser·jeder·welcher·alle 같은 관사를 정관사처럼 바꿔요",
     "welcher와 was für ein을 구별하고, ein의 격을 문장에서 정해요",
     "der·die·das와 man·jemand·niemand를 격에 맞게 써요",
     "einer·keiner·eins·welche로 명사를 대신해요"
@@ -19,13 +19,13 @@
         "Diesen"
       ],
       "a": 0,
-      "e": "Rucksack은 남성이고 문장의 주어(1격)예요.<br>der Rucksack → dieser Rucksack."
+      "e": "Rucksack는 남성이고 문장의 주어(1격)예요.<br>der Rucksack → dieser Rucksack."
     },
     {
       "lv": 1,
       "t": "fill",
       "q": "Kennst du ___ Restaurant am Marktplatz?",
-      "ko": "시장 광장에 있는 이 식당 알아요?",
+      "ko": "시장 광장에 있는 이 식당 알아?",
       "h": "dies- · Restaurant · 중성",
       "a": [
         "dieses"
@@ -73,7 +73,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Was für ___ Hund habt ihr? — Einen Dackel.",
-      "ko": "너희는 어떤 개를 키워요? — 닥스훈트요.",
+      "ko": "너희는 어떤 개를 키워? — 닥스훈트.",
       "h": "Hund · 남성",
       "a": [
         "einen"
@@ -91,7 +91,7 @@
         "das"
       ],
       "a": 0,
-      "e": "die Frau를 대명사로 받아요. 4격 여성은 die 그대로예요.",
+      "e": "die Frau를 대명사로 가리켜요. 4격 여성은 die 그대로예요.",
       "ok": "쉼표 뒤 die는 관계대명사가 아니라 지시대명사(22과)"
     },
     {
@@ -146,7 +146,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ich brauche ein Ladekabel. Hast du ___?",
-      "ko": "충전 케이블이 필요해요. 하나 있어요?",
+      "ko": "충전 케이블이 필요해. 하나 있어?",
       "h": "Ladekabel · 중성",
       "a": [
         [
@@ -154,7 +154,7 @@
           "eines"
         ]
       ],
-      "e": "명사 없이 쓰는 ein은 끝으로 성과 격을 보여 줘요. 중성 4격 → eins."
+      "e": "명사 없이 쓰는 ein은 끝으로 성과 격을 나타내요. 중성 4격 → eins."
     },
     {
       "lv": 1,
@@ -171,7 +171,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Hast du Briefmarken? Ich brauche ___ für die Postkarten.",
-      "ko": "우표 있어요? 엽서에 붙일 게 몇 장 필요해요.",
+      "ko": "우표 있어? 엽서에 붙일 게 몇 장 필요해.",
       "h": "",
       "a": [
         "welche"
@@ -194,7 +194,7 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너희 아버지는 어떤 영화를 즐겨 보세요?",
+      "ko": "너희 아버지는 어떤 영화를 즐겨 보셔?",
       "a": [
         "Was für Filme sieht dein Vater gern?"
       ],
@@ -222,7 +222,7 @@
       "a": [
         "niemandem"
       ],
-      "e": "erzählen은 '누구에게'를 3격으로 받아요. niemand의 3격은 niemandem이에요."
+      "e": "erzählen은 '누구에게'를 3격으로 써요. niemand의 3격은 niemandem이에요."
     },
     {
       "lv": 2,
@@ -240,23 +240,23 @@
       "lv": 2,
       "t": "fill",
       "q": "Wie findest du den Kuchen? — ___ hat meine Oma gebacken.",
-      "ko": "그 케이크 어때요? — 그건 우리 할머니가 구우셨어요.",
+      "ko": "그 케이크 어때? — 그건 우리 할머니가 구우셨어.",
       "h": "지시대명사",
       "a": [
         "Den"
       ],
-      "e": "den Kuchen을 대명사로 받았어요. 주어는 meine Oma이고 케이크는 목적어라서 4격 den이에요."
+      "e": "den Kuchen을 대명사로 받았어요. 주어는 meine Oma예요. 케이크는 목적어라서 4격 den이에요."
     },
     {
       "lv": 2,
       "t": "fill",
       "q": "In was für ___ Firma arbeitet deine Kollegin? — In einem Start-up.",
-      "ko": "네 동료는 어떤 회사에서 일해요? — 스타트업에서요.",
+      "ko": "네 동료는 어떤 회사에서 일해? — 스타트업에서.",
       "h": "Firma · 여성",
       "a": [
         "einer"
       ],
-      "e": "für가 아니라 in이 격을 정해요. in + 3격, 여성 → was für einer Firma."
+      "e": "격은 für가 아니라 in에 맞춰요. in + 3격, 여성 → was für einer Firma."
     },
     {
       "lv": 2,
@@ -312,7 +312,7 @@
       "lv": 3,
       "t": "fill",
       "q": "A: Ich brauche einen Regenschirm. Hast du ___?\nB: Leider nicht, ich habe selbst ___. Aber frag Jonas. ___ hat bestimmt ___.",
-      "ko": "A: 우산이 필요해요. 하나 있어요?\nB: 아니요, 저도 없어요. 그런데 요나스한테 물어봐요. 그 애는 분명 하나 있을 거예요.",
+      "ko": "A: 우산이 필요해. 하나 있어?\nB: 아니, 나도 없어. 그런데 요나스한테 물어봐. 걔는 분명 하나 있을 거야.",
       "h": [
         "Regenschirm · 남성",
         "",
@@ -325,7 +325,7 @@
         "Der",
         "einen"
       ],
-      "e": "Regenschirm은 남성, haben의 목적어라서 4격 einen · keinen이에요.<br>Jonas를 der로 받고, der가 주어라서 1격이에요."
+      "e": "Regenschirm은 남성, haben의 목적어라서 4격 einen · keinen이에요.<br>Jonas를 der로 가리키고, der가 주어라서 1격이에요."
     },
     {
       "lv": 3,
@@ -342,7 +342,7 @@
         "einen",
         "einem"
       ],
-      "e": "man은 er로 바꾸지 않고 man으로 이어 받아요.<br>kosten은 사람을 4격으로 받아서 einen, helfen은 3격을 받아서 einem이에요."
+      "e": "man은 er로 바꾸지 않고 man을 다시 써요.<br>kosten은 사람을 4격으로 써서 einen, helfen은 3격과 써서 einem이에요."
     },
     {
       "lv": 3,
@@ -382,7 +382,7 @@
         "Einer"
       ],
       "a": 0,
-      "e": "hat은 단수 동사예요. alle는 '모든 사람'이라 복수라서 Alle haben angerufen이 돼요."
+      "e": "hat는 단수 동사예요. alle는 '모든 사람'이라 복수라서 Alle haben angerufen이 돼요."
     }
   ],
   "plus": [
@@ -412,7 +412,7 @@
         "Ich habe keins.",
         "Ich habe keines."
       ],
-      "e": "명사 없이 쓰는 kein은 성을 보여 줘요. 중성 4격 → keins(keines)."
+      "e": "명사 없이 쓰는 kein은 끝으로 성을 나타내요. 중성 4격 → keins(keines)."
     },
     {
       "t": "err",
@@ -436,7 +436,7 @@
       "x": 9,
       "r": "Gibt es hier eine Bank? – Ja, dort ist eine.",
       "ko": "여기 은행 있어요? – 네, 저기 하나 있어요.",
-      "e": "명사 없이 쓰는 ein도 성을 따라요. Bank는 여성이라 eine예요."
+      "e": "명사 없이 쓰는 ein도 명사의 성에 맞춰요. Bank는 여성이라 eine예요."
     }
   ]
 }

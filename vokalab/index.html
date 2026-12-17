@@ -744,7 +744,7 @@ html[data-theme="dark"] #hub .srs-act{background:linear-gradient(to top,#14181E 
 html[data-theme="dark"] #hub .srs-img{border-color:#2A313B}
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
+<script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);}document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
 <style id="voka-exam-css">
 /* 레벨 카드: Wortschatz 공통 카드 치수(Verben·NVV·MSG와 같음) */
 #hub .lvs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
@@ -3777,8 +3777,81 @@ function calcStudyProgress(mastery) {
   for (const [g, m] of Object.entries(mastery || {})) {if (m && m.learned && parseInt(g) < TOTAL && WORDS[g]) n++;}
   return n;
 }
-function calcTestBreakdown(results) {
+// 정답률 집계(tally): 판정할 때마다 유형별 [답한 수, 맞힌 수]를 더한다. 「다시 풀기」·「다시 입력」으로 판정을 지워도 앞서 한 답은 남는다.
+// mdk·mkd·fdk·fkd = 테스트(객관식·주관식 × 독→한·한→독), rvm·rvf = 복습 테스트(객관식·주관식).
+// est = 집계가 생기기 전 기록에서 오답 노트 횟수로 추정해 넣은 오답 수
+// (예전에는 지금 남아 있는 판정만 세서, 틀린 문항을 다시 풀어 맞히면 정답률이 늘 100%가 되었다)
+const TEST_KINDS = ['mdk', 'mkd', 'fdk', 'fkd'];
+function tallyKind(key) {
+  let m = String(key).match(/^([mf])(dk|kd)-\d+-(?:n|r|c)-\d+$/);
+  if (m) return m[1] + m[2];
+  m = String(key).match(/^rv([mf])(?:dk|kd)-g\d+$/);
+  return m ? 'rv' + m[1] : null;
+}
+function tallyAdd(t, kind, n, k) {
+  const c = t && Array.isArray(t[kind]) ? t[kind] : [0, 0];
+  const a = (+c[0] || 0) + n;
+  return { ...(t || {}), [kind]: [a, Math.min(a, (+c[1] || 0) + k)] };
+}
+// 테스트 키·복습 테스트 키가 가리키는 단어 번호
+function wordOfKey(key) {
+  let m = String(key).match(/^[mf](?:dk|kd)-(\d+)-(n|r|c)-(\d+)$/);
+  if (m) {const d = +m[1], i = +m[3];return m[2] === 'n' ? dayOffset(d) + i : m[2] === 'c' ? TOTAL + i : i;}
+  m = String(key).match(/^rv[mf](?:dk|kd)-g(\d+)$/);
+  return m ? +m[1] : -1;
+}
+// 집계가 없는 예전 기록: 지금 남은 판정에, 다시 풀어 지워진 오답(오답 노트의 오답 횟수 − 아직 남은 오답 판정)을 더해 추정한다.
+// 복습 테스트 오답은 활동 기록의 「복습 오답」 줄로 가르고, 나머지 오답의 유형은 마지막 입력으로 가른다
+// (한글 = 독→한 주관식, 로마자 = 한→독 주관식, 입력 없음 = 객관식)
+function seedTally(s, log) {
+  const t = {};
+  const add = (kind, n, k) => {const c = t[kind] || [0, 0];t[kind] = [c[0] + n, c[1] + k];};
+  const left = {};                                       // 단어마다 아직 남은 오답 판정: t 테스트, m 복습 객관식, f 복습 주관식
+  Object.entries(s && s.results || {}).forEach(([key, v]) => {
+    const kind = tallyKind(key);
+    if (!kind || v !== true && v !== false) return;
+    add(kind, 1, v ? 1 : 0);
+    if (v) return;
+    const g = wordOfKey(key);
+    if (g < 0) return;
+    const l = left[g] || (left[g] = { t: 0, m: 0, f: 0 });
+    l[kind === 'rvm' ? 'm' : kind === 'rvf' ? 'f' : 't']++;
+  });
+  const byLabel = {}, rvLog = {};
+  WORDS.forEach((w, g) => {if (w) byLabel[wl(w)] = g;});
+  (Array.isArray(log) ? log : []).forEach((e) => {
+    if (!e || e.type !== 'rtest') return;
+    const m = String(e.msg || '').match(/^복습 오답 — (.*?)(?: · (.*))?$/);
+    if (!m || byLabel[m[1]] === undefined) return;
+    const g = byLabel[m[1]], r = rvLog[g] || (rvLog[g] = { m: 0, f: 0 });
+    r[/^객관식/.test(m[2] || '') ? 'm' : 'f']++;
+  });
+  let est = 0;
+  Object.entries(s && s.wrongMap || {}).forEach(([g, v]) => {
+    const l = left[g] || { t: 0, m: 0, f: 0 }, r = rvLog[g] || { m: 0, f: 0 };
+    let x = (v && typeof v === 'object' ? +v.n || 1 : 1) - l.t - l.m - l.f;
+    if (x <= 0) return;
+    const rm = Math.min(x, Math.max(0, r.m - l.m));x -= rm;
+    const rf = Math.min(x, Math.max(0, r.f - l.f));x -= rf;
+    if (rm) add('rvm', rm, 0);
+    if (rf) add('rvf', rf, 0);
+    if (x > 0) {
+      const last = v && typeof v === 'object' ? String(v.last || '') : '';
+      add(/[가-힣ㄱ-ㅎㅏ-ㅣ]/.test(last) ? 'fdk' : /[A-Za-zÄÖÜäöüß]/.test(last) ? 'fkd' : 'mdk', x, 0);
+    }
+    est += rm + rf + x;
+  });
+  if (est) t.est = est;
+  return t;
+}
+// 백분율: 하나라도 틀렸으면 100%로 올려 적지 않는다
+const pctOf = (k, n) => n > 0 ? k >= n ? 100 : Math.min(99, Math.round(k / n * 100)) : 0;
+function calcTestBreakdown(results, tally) {
   const out = {};
+  if (tally) {
+    TEST_KINDS.forEach((id) => {const c = tally[id];if (Array.isArray(c) && +c[0] > 0) out[id] = { checked: +c[0], correct: Math.min(+c[0], +c[1] || 0) };});
+    return out;
+  }
   for (const [k, v] of Object.entries(results)) {
     const m = k.match(/^([mf])(dk|kd)-\d+-(?:n|r|c)-\d+$/);
     if (!m) continue;
@@ -3790,16 +3863,13 @@ function calcTestBreakdown(results) {
 }
 const BREAK_LABEL = { mdk: '객관식 독→한', mkd: '객관식 한→독', fdk: '주관식 독→한', fkd: '주관식 한→독' };
 const TYPE_WEIGHT = { mdk: 1, mkd: 1, fdk: 2, fkd: 2 };   // 정답률 가중치: 객관식 1, 주관식 2
-function calcAccuracy(results) {
+function calcAccuracy(results, tally) {
   let checked = 0, correct = 0, wt = 0, wc = 0;
-  for (const [k, v] of Object.entries(results)) {
-    const m = k.match(/^([mf])(dk|kd)-\d+-(?:n|r|c)-\d+$/);
-    if (!m) continue;
-    const w = TYPE_WEIGHT[m[1] + m[2]] || 1;
-    checked++;wt += w;
-    if (v === true) {correct++;wc += w;}
-  }
-  return { checked, correct, pct: wt > 0 ? Math.round(wc / wt * 100) : 0, ratio: wt > 0 ? wc / wt : 0 };
+  Object.entries(calcTestBreakdown(results, tally)).forEach(([id, b]) => {
+    const w = TYPE_WEIGHT[id] || 1;
+    checked += b.checked;correct += b.correct;wt += w * b.checked;wc += w * b.correct;
+  });
+  return { checked, correct, pct: pctOf(wc, wt), ratio: wt > 0 ? wc / wt : 0 };
 }
 // 오답 노트: wrongMap(테스트 오답) + 학습 '몰라요' + 복습 통과 기록에서 만든다 (활동 기록 길이와 무관)
 function buildWrongNote(wrongMap, mastery, reviewCleared) {
@@ -3949,7 +4019,7 @@ function sessionSummary(log) {
 }
 const PER_WORD_LOG = /^(오답|수정 정답|정답 인정|학습 중|학습됨|학습 필요|복습 통과|복습 오답) /;
 
-function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, reviewCleared, wrongMap, mastery, onImportCarry, onBackup }) {
+function LogView({ log, name, portal, studyProg, testProg, results, tally, reviewPool, reviewCleared, wrongMap, mastery, onImportCarry, onBackup }) {
   const [copyMsg, setCopyMsg] = useState('');
   const [showAllLog, setShowAllLog] = useState(false);
   const [subState, setSubState] = useState('');
@@ -3970,17 +4040,39 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     return { day: d + 1, total: SIZES[d], correct: passed };
   });
 
-  const acc = calcAccuracy(results);
-  const breakdown = calcTestBreakdown(results);
+  const acc = calcAccuracy(results, tally);
+  const breakdown = calcTestBreakdown(results, tally);
+  // 복습 테스트: 정답률은 집계(답할 때마다), 통과 방식은 남은 판정(주관식으로 맞힌 기록이 있으면 주관식 통과)
   let rtChecked = 0,rtCorrect = 0;
+  const rvOk = { m: {}, f: {} };
   for (const [k, v] of Object.entries(results)) {
-    if (!/^rv[mf](?:dk|kd)-g\d+$/.test(k)) continue;
+    const m = k.match(/^rv([mf])(?:dk|kd)-g(\d+)$/);
+    if (!m) continue;
     rtChecked++;
-    if (v === true) rtCorrect++;
+    if (v === true) {rtCorrect++;rvOk[m[1]][m[2]] = 1;}
+  }
+  if (tally) {
+    rtChecked = 0;rtCorrect = 0;
+    ['rvm', 'rvf'].forEach((id) => {const c = tally[id];if (Array.isArray(c)) {rtChecked += +c[0] || 0;rtCorrect += Math.min(+c[0] || 0, +c[1] || 0);}});
   }
   const revDone = Object.keys(reviewCleared || {}).length;
   const revTotal = revDone + (reviewPool ? reviewPool.length : 0);
-  const rtPct = rtChecked > 0 ? Math.round(rtCorrect / rtChecked * 100) : 0;
+  const rtPct = pctOf(rtCorrect, rtChecked);
+  let passF = 0,passM = 0;
+  Object.keys(reviewCleared || {}).forEach((g) => {if (rvOk.f[g]) passF++;else if (rvOk.m[g]) passM++;});
+  // 이월 단어 해결: 복습 테스트 통과, 또는 이번 주에 틀리지 않고 학습됨(다음 주차 이월 목록을 만드는 허브와 같은 기준)
+  const carryDone = CARRY.reduce((n, _, i) => {
+    const g = TOTAL + i, m = mastery && mastery[g];
+    return n + (reviewCleared && reviewCleared[g] || m && m.learned && !(wrongMap && wrongMap[g]) ? 1 : 0);
+  }, 0);
+  // 오답 노트에 들어온 까닭. 오답 기록도 지금의 몰라요도 없는 단어는 몰라요로 복습 대상이 되었다가 학습된 단어다
+  const whyOf = (w) => {
+    const why = [];
+    if (w.wrong > 0) why.push(`오답 ${w.wrong}회`);
+    if (w.dunno) why.push('몰라요');
+    if (!why.length) why.push(mastery && mastery[w.g] && mastery[w.g].learned ? '몰라요 → 학습됨' : '복습 테스트 통과');
+    return why.join(', ');
+  };
   // 진행률은 지금까지 손댄 Day 까지의 단어 수를 기준으로 본다. 주차 전체를 기준으로 하면 Day 1 을 완벽히 끝내도 진행률이 1/7 이라
   // 「오늘의 성취도」가 낮게 나온다. 마지막 Day 까지 가면 예전 계산과 같다.
   let reachedDay = 0;
@@ -4013,13 +4105,16 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     L.push('   (진행률 50% + 정답률 50%)');
     L.push('');
     L.push('── 학습 현황 ────────────────────────');
-    L.push(`학습됨       : ${studyProg} / ${TOTAL} 단어 (${Math.round(studyProg / TOTAL * 100)}%)  — 알아요 2회(4시간 간격)`);
-    L.push(`테스트 통과   : ${testProg} / ${TOTAL} 단어 (${Math.round(testProg / TOTAL * 100)}%)  — 한→독 주관식 정답`);
-    L.push(`테스트 정답률 : ${acc.correct} / ${acc.checked} 문항 (${accPct}%, 객관식 1 : 주관식 2 가중)`);
-    Object.entries(breakdown).forEach(([id, b]) => {L.push(`  · ${BREAK_LABEL[id] || id}: ${b.correct} / ${b.checked} (${Math.round(b.correct / b.checked * 100)}%)`);});
-    L.push(`복습 완료     : ${revDone} / ${revTotal} 단어 (${revTotal > 0 ? Math.round(revDone / revTotal * 100) : 0}%)`);
-    L.push(`복습 테스트 정답률: ${rtCorrect} / ${rtChecked} (${rtPct}%)`);
-    if (carryCount > 0) L.push(`이월 단어     : ${carryCount}개 (지난 주차 미해결) — 이번 주에 해결 ${CARRY.filter((_, i) => reviewCleared && reviewCleared[TOTAL + i]).length}개`);
+    L.push(`학습됨       : ${studyProg} / ${TOTAL} 단어 (${pctOf(studyProg, TOTAL)}%)  — 알아요 2회(4시간 간격)`);
+    L.push(`테스트 통과   : ${testProg} / ${TOTAL} 단어 (${pctOf(testProg, TOTAL)}%)  — 한→독 주관식 정답`);
+    if (acc.checked > 0) {
+      L.push(`테스트 정답률 : ${accPct}% — 답 ${acc.checked}회 중 정답 ${acc.correct}회 (틀린 뒤 다시 푼 답 포함, 객관식 1 : 주관식 2 가중)`);
+      Object.entries(breakdown).forEach(([id, b]) => {L.push(`  · ${BREAK_LABEL[id] || id}: ${b.correct} / ${b.checked}회 (${pctOf(b.correct, b.checked)}%)`);});
+      if (tally && tally.est) L.push(`  ※ 예전 기록에서 다시 풀어 지워진 오답 ${tally.est}회는 오답 노트의 횟수로 추정해 넣었습니다.`);
+    } else L.push('테스트 정답률 : (아직 푼 문항 없음)');
+    L.push(`복습 완료     : ${revDone} / ${revTotal} 단어 (${pctOf(revDone, revTotal)}%)${revDone > 0 ? ` — 객관식으로 통과 ${passM} · 주관식으로 통과 ${passF}` : ''}`);
+    L.push(`복습 테스트 정답률: ${rtChecked > 0 ? `${rtPct}% — 답 ${rtChecked}회 중 정답 ${rtCorrect}회` : '(아직 푼 문항 없음)'}`);
+    if (carryCount > 0) L.push(`이월 단어     : ${carryCount}개 (지난 주차 미해결) — 이번 주에 해결 ${carryDone}개 (학습됨 또는 복습 테스트 통과)`);
     L.push('');
     L.push('── 일자별 성취도 (한→독 주관식 통과) ─');
     dayScores.forEach((ds) => {
@@ -4035,10 +4130,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     L.push('── 오답 노트 ────────────────────────');
     if (wrongNote.length === 0) L.push('(없음)');
     wrongNote.forEach((w) => {
-      const why = [];
-      if (w.wrong > 0) why.push(`오답 ${w.wrong}회`);
-      if (w.dunno) why.push('몰라요');
-      L.push(`[${w.status}]  ${wordLabel(w.g)}  · ${why.join(', ')}${w.last ? ` · 마지막 입력: "${w.last}"` : ''}`);
+      L.push(`[${w.status}]  ${wordLabel(w.g)}  · ${whyOf(w)}${w.last ? ` · 마지막 입력: "${w.last}"` : ''}`);
     });
     L.push('');
     L.push('── 주요 활동 (시작·멈춤·재개·종료·테스트·복습) ──');
@@ -4124,10 +4216,10 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     ),
     React.createElement("div", { style: { fontSize: '12.5px', opacity: .9, marginTop: '3px' } }, ach.msg)
     ),
-    React.createElement("div", { style: { textAlign: 'right', flexShrink: 0 } },
+    React.createElement("div", { style: { textAlign: 'right', flexShrink: 0 }, title: "틀린 뒤 다시 푼 답까지 셉니다 · 객관식 1 : 주관식 2 가중" },
     React.createElement("div", { style: { fontSize: '11px', opacity: .8 } }, "테스트 정답률"),
     React.createElement("div", { style: { fontSize: '24px', fontWeight: 800 } }, accPct, "%"),
-    React.createElement("div", { style: { fontSize: '11px', opacity: .8 } }, acc.correct, "/", acc.checked, " 문항")
+    React.createElement("div", { style: { fontSize: '11px', opacity: .8 } }, "답 ", acc.checked, "회 중 ", acc.correct, "회 정답")
     )
     ),
 
@@ -4172,11 +4264,14 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     React.createElement("div", { className: "log-sum-grid log-sum-grid4", style: { marginTop: '14px' } },
     React.createElement("div", { className: "log-sum-item" }, React.createElement("div", { className: "log-sum-val" }, studyProg, "/", TOTAL), React.createElement("div", { className: "log-sum-label" }, "학습됨")),
     React.createElement("div", { className: "log-sum-item", title: "한→독 주관식에서 맞힌 단어" }, React.createElement("div", { className: "log-sum-val" }, testProg, "/", TOTAL), React.createElement("div", { className: "log-sum-label" }, "테스트 통과", React.createElement("small", null, "한→독 쓰기"))),
-    React.createElement("div", { className: "log-sum-item", title: "객관식 1 : 주관식 2 가중" }, React.createElement("div", { className: "log-sum-val" }, accPct, "%"), React.createElement("div", { className: "log-sum-label" }, "정답률")),
+    React.createElement("div", { className: "log-sum-item", title: "틀린 뒤 다시 푼 답까지 셉니다 · 객관식 1 : 주관식 2 가중" }, React.createElement("div", { className: "log-sum-val" }, accPct, "%"), React.createElement("div", { className: "log-sum-label" }, "정답률")),
     React.createElement("div", { className: "log-sum-item" }, React.createElement("div", { className: "log-sum-val" }, revDone, "/", revTotal), React.createElement("div", { className: "log-sum-label" }, "복습 완료"))
     ),
-    Object.keys(breakdown).length > 0 && React.createElement("div", { style: { display: 'flex', gap: '6px 14px', flexWrap: 'wrap', fontSize: '11.5px', color: '#666', margin: '0 0 14px' } },
-    Object.entries(breakdown).map(([id, b]) => React.createElement("span", { key: id }, BREAK_LABEL[id] || id, " ", React.createElement("b", null, b.correct), "/", b.checked))
+    (Object.keys(breakdown).length > 0 || rtChecked > 0) && React.createElement("div", { style: { display: 'flex', gap: '6px 14px', flexWrap: 'wrap', fontSize: '11.5px', color: '#666', margin: '0 0 14px' } },
+    Object.entries(breakdown).map(([id, b]) => React.createElement("span", { key: id }, BREAK_LABEL[id] || id, " ", React.createElement("b", null, b.correct), "/", b.checked, "회")),
+    rtChecked > 0 && React.createElement("span", { key: "rv" }, "복습 테스트 ", React.createElement("b", null, rtCorrect), "/", rtChecked, "회"),
+    revDone > 0 && React.createElement("span", { key: "rvp" }, "복습 통과: 객관식 ", React.createElement("b", null, passM), " · 주관식 ", React.createElement("b", null, passF)),
+    tally && tally.est > 0 && React.createElement("span", { key: "est", style: { flexBasis: '100%', color: '#8a948f' } }, `※ 예전 기록에서 다시 풀어 지워진 오답 ${tally.est}회는 오답 노트의 횟수로 추정해 넣었습니다.`)
     ),
     React.createElement("div", { style: { fontSize: '11px', color: '#5f6b65', margin: '0 0 8px' } }, "일자별: 한→독 주관식으로 맞힌 새 단어"),
     React.createElement("div", { className: "log-day-grid" },
@@ -4207,7 +4302,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, reviewPool, 
     React.createElement("span", { style: { flexShrink: 0, minWidth: '58px', textAlign: 'center', padding: '2px 7px', borderRadius: '6px', background: w.open ? '#C0392B1f' : '#2B7A4B1f', color: w.open ? '#C0392B' : '#2B7A4B', fontSize: '10.5px', fontWeight: 700 } }, w.status),
     React.createElement("span", { className: "log-msg", style: { color: '#4a544e' } }, React.createElement("b", null, WORDS[w.g].de), " ", meaningOf(WORDS[w.g].ko),
     isCarry(w.g) && React.createElement("span", { className: "badge-carry", style: { marginLeft: '6px' } }, "이월"),
-    React.createElement("span", { style: { color: '#5f6b65' } }, " · ", [w.wrong > 0 ? `오답 ${w.wrong}회` : '', w.dunno ? '몰라요' : ''].filter(Boolean).join(', '), w.last ? ` · 마지막 입력: "${w.last}"` : ''))
+    React.createElement("span", { style: { color: '#5f6b65' } }, " · ", whyOf(w), w.last ? ` · 마지막 입력: "${w.last}"` : ''))
     ))
     )
     ),
@@ -4464,6 +4559,8 @@ function App() {
   // 다른 Day 의 이미 푼 문항과 다음에 다시 열었을 때의 보기 순서는 답할 때 그대로다 (저장된 답은 보기 번호라서 순서가 바뀌면 어긋난다).
   const [mcSeeds, setMcSeeds] = useState(() => saved.mcSeeds && typeof saved.mcSeeds === 'object' ? saved.mcSeeds : {});
   const [log, setLog] = useState(loadLog);
+  // 정답률 집계. 예전 기록에는 없으므로 처음 열 때 한 번 추정해 넣는다(seedTally)
+  const [tally, setTally] = useState(() => saved.tally && typeof saved.tally === 'object' && !Array.isArray(saved.tally) ? saved.tally : seedTally(saved, log));
   const [wrongMap, setWrongMap] = useState(() => normalizeWrongMap(saved.wrongMap));
   const [reviewCleared, setReviewCleared] = useState(saved.reviewCleared || {});
   const [accepted, setAccepted] = useState(saved.accepted || {});
@@ -4498,7 +4595,7 @@ function App() {
   }, []);
 
   const carryRef = useRef(CARRY);
-  const snapshot = () => ({ day, tab, mode, dir, revealed, answers, results, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds, mcGen: MC_GEN, carry: carryRef.current.map(carrySlim), layout: window.LAYOUT_VERSION, span: window.__SPAN });
+  const snapshot = () => ({ day, tab, mode, dir, revealed, answers, results, tally, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds, mcGen: MC_GEN, carry: carryRef.current.map(carrySlim), layout: window.LAYOUT_VERSION, span: window.__SPAN });
   const stateRef = useRef(null);
   stateRef.current = snapshot();
   const timer = useRef(null);
@@ -4508,7 +4605,7 @@ function App() {
       saveKey(STORAGE_KEY, JSON.stringify(toDisk(stateRef.current)));
     }, 400);
     return () => clearTimeout(timer.current);
-  }, [day, tab, mode, dir, revealed, answers, results, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds]);
+  }, [day, tab, mode, dir, revealed, answers, results, tally, mastery, name, wrongMap, reviewCleared, accepted, mcSeeds]);
   const importCarry = useCallback((txt) => {
     const list = parseCarryBackup(txt);
     carryRef.current = list;
@@ -4609,6 +4706,15 @@ function App() {
       prevDay.current = day;
     }
   }, [tab, day]);
+  // 테스트 화면 안에서 유형·방향을 바꾸면 기록에 남긴다(예전에는 탭을 열 때의 유형만 남아 객관식으로 바꿔 푼 것이 보이지 않았다)
+  const prevHow = useRef(mode + dir);
+  useEffect(() => {
+    if (prevHow.current === mode + dir) return;
+    prevHow.current = mode + dir;
+    const how = `${mode === 'mc' ? '객관식' : '주관식'}, ${dir === 'dk' ? '독→한' : '한→독'}`;
+    if (tab === 'test') addLog('test', `Day ${day + 1} 테스트 유형 변경 (${how})`);else
+    if (tab === 'rtest') addLog('rtest', `복습 테스트 유형 변경 (${how})`);
+  }, [mode, dir]);
 
   const off = dayOffset(day);
   const dayWords = WORDS.slice(off, off + SIZES[day]);
@@ -4650,6 +4756,7 @@ function App() {
   const setAnswer = useCallback((key, val) => setAnswers((p) => ({ ...p, [key]: typeof val === 'function' ? val(p[key]) : val })), []);
   const setResult = useCallback((key, val) => {
     setResults((p) => ({ ...p, [key]: val }));
+    if (val === true || val === false) {const kind = tallyKind(key);if (kind) setTally((t) => tallyAdd(t, kind, 1, val ? 1 : 0));}
     const w = wordForKey(key);
     if (!w) return;
     const isFree = key[0] === 'f';
@@ -4683,6 +4790,7 @@ function App() {
     if (rm) {g = parseInt(rm[1]);w = WORDS[g] || null;} else {w = wordForKey(key);if (w) g = WORDS.indexOf(w);}
     setResults((p) => ({ ...p, [key]: true }));
     setAccepted((p) => ({ ...p, [key]: true }));
+    {const kind = tallyKind(key);if (kind) setTally((t) => tallyAdd(t, kind, 0, 1));}   // 오답으로 센 답을 정답으로 고친다
     wrongRef.current.delete(key);
     const av = answersRef.current[key];
     const typed = av && typeof av === 'object' ?
@@ -4724,6 +4832,7 @@ function App() {
     CARRY.forEach((w, i) => handle(w, `${kp}-c-${i}`));
     if (!checked) return;
     setResults((prev) => {const n = { ...prev };Object.keys(marks).forEach((k) => {if (n[k] === undefined) n[k] = marks[k];});return n;});
+    setTally((t) => tallyAdd(t, `f${dir}`, checked, correct));
     const again = [];
     wrongs.forEach(({ w, typed, k }) => {
       wrongRef.current.add(k);
@@ -4796,7 +4905,7 @@ function App() {
       answers: answers, results: results, onAnswer: setAnswer, onResult: setResult, onRetry: retryOne,
       onAccept: acceptOne, accepted: accepted, onPass: reviewPass, onFail: reviewFail }) :
 
-    React.createElement(LogView, { log: log, name: shownName, portal: portalUser, studyProg: studyProg, testProg: testProg, results: results, reviewPool: reviewPool, reviewCleared: reviewCleared,
+    React.createElement(LogView, { log: log, name: shownName, portal: portalUser, studyProg: studyProg, testProg: testProg, results: results, tally: tally, reviewPool: reviewPool, reviewCleared: reviewCleared,
       wrongMap: wrongMap, mastery: mastery, onImportCarry: importCarry, onBackup: () => buildBackup(stateRef.current, log) })
 
     )
@@ -4828,10 +4937,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 다른 학생이 이 브라우저에서 로그인하면, 앞 학생의 기록(서버에 저장된 것)은 이 브라우저에서 지우고 지금 학생의 기록을 받습니다.
      앞 학생이 아직 보내지 못한 변경은 voka-sync:stash에 두었다가 그 학생이 다시 로그인하면 보냅니다.
    - 지운 기록은 이 앱에서 지운 것을 본 경우에만 서버에서도 지웁니다(「전체 초기화」 등). 브라우저 데이터가 지워진 기기는 서버 기록을 다시 받습니다.
-   시험할 때는 이 스크립트보다 먼저 window.SODA_SYNC_API에 다른 서버 주소를 넣습니다. */
+   - 학습 포탈 로그인이 없고 Lehrwerk 회원(../konto/)으로 로그인한 브라우저(localStorage soda-member:session)에서는 같은 방식으로
+     회원 서버(soda-members Worker)의 /sync에 올리고 받습니다. 회원은 로그인 토큰을 그대로 쓰고(/token 없음), 서버가 401을 주면 다시 로그인하게 합니다.
+     기기 주인 표시(meta.sid)는 'm-'+회원 번호라서 학생과 회원, 회원과 회원이 바뀌어도 위와 같이 처리합니다. 학습 기록 제출은 학습 포탈 학생만 합니다.
+   시험할 때는 이 스크립트보다 먼저 window.SODA_SYNC_API(학습 포탈 저장 서버)·window.SODA_MEMBER_API(회원 서버)에 다른 서버 주소를 넣습니다. */
 (function () {
   'use strict';
   var API = String(window.SODA_SYNC_API || 'https://soda-sync.windschlaf.workers.dev').replace(/\/+$/, '');
+  var MAPI = String(window.SODA_MEMBER_API || 'https://soda-members.windschlaf.workers.dev').replace(/\/+$/, '');
+  var USKEY = 'soda-member:session', KONTO = '../konto/';
   var APP = 'vokalab', SKEY = 'soda-portal:session', TKEY = 'soda-portal:sync', MKEY = 'voka-sync:meta', XKEY = 'voka-sync:stash', HKEY = 'voka-sync:srv';
   var PORTAL = '/SODA-LERNPORTAL/', LOG_MAX = 1500, CH_MAX = 30, CH_CHARS = 450000, VAL_MAX = 1900000;
   var LS = null;
@@ -4887,7 +5001,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
 
   /* ---------- 상태 ---------- */
-  var S = { on: false, mode: 'off', sid: '', name: '', at: 0, pulled: 0, fails: 0, nextTry: 0, failK: '', srv: null, big: {} };
+  var S = { on: false, m: false, mode: 'off', sid: '', name: '', at: 0, pulled: 0, fails: 0, nextTry: 0, failK: '', srv: null, big: {} };
   var meta = null, touched = {}, lastFull = 0, selfHide = false, waiters = [], asking = false;
   function loadMeta() { var m = jget(MKEY); if (m && m.v === 1 && m.sid) { m.base = m.base || {}; m.mt = m.mt || {}; return m; } return null; }
   function saveMeta() { if (meta) { meta.saved = Date.now(); lset(MKEY, JSON.stringify(meta)); } }
@@ -4907,8 +5021,14 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function session() {
     var s = jget(SKEY);
     if (s && s.v === 1 && !s.t && typeof s.sid === 'string' && /^[0-9a-f]{20}$/.test(s.sid) && typeof s.k === 'string' && s.exp > Date.now()) return s;
+    /* 학습 포탈 로그인이 없으면 Lehrwerk 회원 로그인 */
+    var m = jget(USKEY);
+    if (m && m.v === 1 && typeof m.uid === 'string' && /^[0-9a-f]{20}$/.test(m.uid) && typeof m.tok === 'string' && m.tok && m.exp > Date.now())
+      return { v: 1, m: 1, sid: 'm-' + m.uid, k: m.tok, tok: m.tok, at: m.at || 0, exp: m.exp, name: m.login || '' };
     return null;
   }
+  function apiOf(s) { return s && s.m ? MAPI : API; }
+  function wasMember() { var m = loadMeta(); return !!(m && typeof m.sid === 'string' && m.sid.indexOf('m-') === 0); }
 
   /* ---------- 이 브라우저에서 바뀐 것 알아채기 ---------- */
   SP.setItem = function (k) {
@@ -4949,7 +5069,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       var init = { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload, credentials: 'omit', cache: 'no-store' };
       if (ctl) init.signal = ctl.signal;
       if (opt.urgent && payload.byteLength < 60000) init.keepalive = true;
-      return fetch(API + path, init).then(function (res) {
+      return fetch((opt.api || API) + path, init).then(function (res) {
         return res.text().then(function (t) {
           clearTimeout(to);
           var j = null;
@@ -4964,6 +5084,10 @@ window.__okKO=__okKO;window.__okDE=__okDE;
 
   /* 저장 토큰: 학습 포탈이 로그인할 때 받아 둔 것(soda-portal:sync)을 쓰고, 없거나 끝나 가면 포탈 로그인 키로 새로 받습니다 */
   function token(s, force) {
+    if (s.m) {   /* 회원: 로그인 토큰을 그대로 씁니다. 서버가 받지 않으면(401) 다시 로그인해야 합니다 */
+      if (force) { S.failK = s.k; return Promise.reject(tag('relogin')); }
+      return Promise.resolve(s.tok);
+    }
     var c = jget(TKEY);
     if (!force && c && c.sid === s.sid && typeof c.tok === 'string' && c.exp > Date.now() + 60000) return Promise.resolve(c.tok);
     return call('/token', { sid: s.sid, k: s.k }, { timeout: 15000 }).then(function (r) {
@@ -4976,9 +5100,12 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* 한 번 주고받기. 401이면 토큰을 새로 받아 한 번 더 */
   function send(s, box, body, opt) {
     body.tok = box.tok;
-    return call('/sync', body, opt).then(function (r) {
+    var o = {}, k;
+    for (k in (opt || {})) o[k] = opt[k];
+    o.api = apiOf(s);
+    return call('/sync', body, o).then(function (r) {
       if (r.status !== 401) return r;
-      return token(s, true).then(function (t) { box.tok = t; body.tok = t; return call('/sync', body, opt); });
+      return token(s, true).then(function (t) { box.tok = t; body.tok = t; return call('/sync', body, o); });
     }).then(function (r) {
       if (r.status === 401) throw tag('relogin');
       if (!r.ok) throw httpErr(r);
@@ -5009,17 +5136,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function quickPush() {
     var s = session();
     if (!s || !meta || !meta.init || meta.sid !== s.sid) return;
-    var c = jget(TKEY);
-    if (!c || c.sid !== s.sid || !(c.exp > Date.now())) return;
+    var tok = s.m ? s.tok : '';
+    if (!s.m) { var c = jget(TKEY); if (!c || c.sid !== s.sid || !(c.exp > Date.now())) return; tok = c.tok; }
     refreshMeta(); saveMeta();
     var part = split(collect(false))[0];
-    if (part) call('/sync', { tok: c.tok, app: APP, rev: meta.rev || 0, ch: part.map(function (x) { return [x.k, x.v, x.t]; }) }, { urgent: true });
+    if (part) call('/sync', { tok: tok, app: APP, rev: meta.rev || 0, ch: part.map(function (x) { return [x.k, x.v, x.t]; }) }, { urgent: true, api: apiOf(s) });
   }
   function cycle(opt) {
     var s = session();
     if (!s) { stop(); return Promise.resolve(); }
     if (S.sid !== s.sid) { S.sid = s.sid; S.failK = ''; S.fails = 0; S.nextTry = 0; }
-    S.name = s.name || '';
+    S.name = s.name || ''; S.m = !!s.m;
     if (S.failK && S.failK === s.k) { S.on = false; setMode('relogin'); release(); return Promise.resolve(); }
     S.on = true;
     var m = refreshMeta();
@@ -5030,6 +5157,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function recent(m) { return !!(m && m.sid && m.init && Date.now() - (m.at || 0) < 30 * 86400000); }
   function stop() {
     S.on = false;
+    S.m = wasMember();
     setMode(recent(loadMeta()) ? 'expired' : 'off');
     release();
   }
@@ -5223,6 +5351,20 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     for (g in om) mm[g] = om[g];
     for (g in nm) if (!om[g] || ((nm[g] && nm[g].ts) || 0) >= ((om[g] && om[g].ts) || 0)) mm[g] = nm[g];
     out.mastery = mm;
+    /* 정답률 집계(tally): 유형마다 답한 수·맞힌 수가 늘기만 하므로 큰 값. 집계를 모르는 예전 앱이 저장한 쪽에는 없을 수 있다 */
+    var tx = x.tally, ty = y.tally;
+    if ((tx && typeof tx === 'object') || (ty && typeof ty === 'object')) {
+      var tm = {};
+      [tx, ty].forEach(function (t) {
+        if (!t || typeof t !== 'object') return;
+        for (var id in t) {
+          var v = t[id];
+          if (Array.isArray(v)) { var c = tm[id] || [0, 0]; tm[id] = [Math.max(c[0], +v[0] || 0), Math.max(c[1], +v[1] || 0)]; }
+          else if (id === 'est') tm.est = Math.max(+tm.est || 0, +v || 0);
+        }
+      });
+      out.tally = tm;
+    }
     var s = JSON.stringify(out);
     return s === b ? b : s;
   }
@@ -5330,7 +5472,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var box = {}, now = Date.now();
     return token(s).then(function (t) { box.tok = t; return pullAll(s, box, opt); }).then(function (all) {
       var flushed = !!engineKeys();
-      var pre = flushed ? engineFlush('학습 포탈에 저장된 기록을 불러오고 있습니다…') : Promise.resolve();
+      var pre = flushed ? engineFlush(loadingText()) : Promise.resolve();
       return pre.then(function () {
         var old = loadMeta(), srv = {}, local = {}, keys = ownKeys(), base = {}, mt = {}, writes = [], baks = [], k, g;
         all.rows.forEach(function (x) { if (own(x[0])) srv[x[0]] = { v: x[1] === undefined ? null : x[1], t: +x[2] || 0 }; });
@@ -5405,7 +5547,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
           return after.then(function () {
             unbusy();
             if (window.VokaHub) window.VokaHub.refresh();
-            if (got && !opt.quiet) toast('학습 포탈에 저장된 기록을 불러왔습니다.');
+            if (got && !opt.quiet) toast(s.m ? '서버에 저장된 학습 기록을 불러왔습니다.' : '학습 포탈에 저장된 기록을 불러왔습니다.');
             if (quota) throw tag('quota');
             return step(s, opt);
           });
@@ -5472,19 +5614,23 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   var IC_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="m9.5 13 2 2 3.5-3.5"/></svg>';
   var IC_UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M12 16v-5m-2.2 2L12 10.8l2.2 2.2"/></svg>';
   var IC_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/><path d="M4 4l16 16"/></svg>';
-  function loginUrl(re) { return PORTAL + '?next=' + encodeURIComponent(location.pathname) + (re ? '&relogin=1' : ''); }
+  function loginUrl(re, member) {
+    if (member) return KONTO + '?next=' + encodeURIComponent(location.pathname) + '#login';
+    return PORTAL + '?next=' + encodeURIComponent(location.pathname) + (re ? '&relogin=1' : '');
+  }
+  function loadingText() { return S.m ? '저장된 학습 기록을 불러오고 있습니다…' : '학습 포탈에 저장된 기록을 불러오고 있습니다…'; }
   function hm(t) { var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function badgeState() {
     var m = S.mode;
     if (m === 'off' || m === 'quiet') return null;
-    if (m === 'wait') return { c: '', i: IC_UP, t: '학습 포탈 기록을 불러오는 중' };
+    if (m === 'wait') return { c: '', i: IC_UP, t: S.m ? '저장된 기록을 불러오는 중' : '학습 포탈 기록을 불러오는 중' };
     if (m === 'pending') return { c: '', i: IC_UP, t: '자동 저장 중' };
     if (m === 'ok') return { c: '', i: IC_OK, t: '자동 저장됨' + (S.at ? ' · ' + hm(S.at) : '') };
     if (m === 'offline') return { c: 'warn', i: IC_OFF, t: '인터넷 연결 없음 · 이 기기에 보관 중' };
     if (m === 'error') return { c: 'warn', i: IC_OFF, t: '서버 저장 실패 · 다시 시도 중' };
     if (m === 'quota') return { c: 'warn', i: IC_OFF, t: '이 기기의 저장 공간 부족' };
-    if (m === 'relogin') return { c: 'warn', i: IC_OFF, t: '다시 로그인하면 자동 저장', href: loginUrl(true) };
-    if (m === 'expired') return { c: 'warn', i: IC_OFF, t: '로그인 시간이 끝나 이 기기에만 저장 중', href: loginUrl(false) };
+    if (m === 'relogin') return { c: 'warn', i: IC_OFF, t: '다시 로그인하면 자동 저장', href: loginUrl(true, S.m) };
+    if (m === 'expired') return { c: 'warn', i: IC_OFF, t: S.m ? '로그아웃 상태 · 이 기기에만 저장 중' : '로그인 시간이 끝나 이 기기에만 저장 중', href: loginUrl(false, S.m) };
     return null;
   }
   function paintBadge(el) {
@@ -5498,12 +5644,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     el.setAttribute('title', b.t);
   }
   function noteHtml(kind) {
-    var m = S.mode, lv = kind === 'levels' ? '모든 레벨의 ' : '';
-    var sub = kind === 'dash' ? ' 학습 기록 제출은 각 주차의 「기록」 탭에서 하던 그대로 사용합니다.' : '';
+    var m = S.mode, lv = kind === 'levels' ? '모든 레벨의 ' : '', mem = !!S.m;
+    var sub = kind !== 'dash' ? '' : mem ? ' 선생님께 학습 기록을 제출하는 기능은 학습 포탈에 로그인한 수강생만 쓸 수 있습니다.' : ' 학습 기록 제출은 각 주차의 「기록」 탭에서 하던 그대로 사용합니다.';
     if (m === 'wait' || m === 'pending' || m === 'ok' || m === 'offline' || m === 'error' || m === 'quota') {
-      return '<p class="muted">학습 포탈 로그인' + (S.name ? '(' + esc(S.name) + ')' : '') + '으로 ' + lv + '기록이 서버에 자동 저장됩니다. 다른 기기에서도 학습 포탈에 같은 아이디로 로그인한 뒤 VOKALAB을 열면 이어서 학습합니다. 농장(SODA·동물)도 함께 옮겨집니다.' +
+      return '<p class="muted">' + (mem ? 'Lehrwerk 회원 로그인' : '학습 포탈 로그인') + (S.name ? '(' + esc(S.name) + ')' : '') + '으로 ' + lv + '기록이 서버에 자동 저장됩니다. 다른 기기에서도 ' + (mem ? '같은 아이디로 회원 로그인한 뒤' : '학습 포탈에 같은 아이디로 로그인한 뒤') + ' VOKALAB을 열면 이어서 학습합니다. 농장(SODA·동물)도 함께 옮겨집니다.' +
         (m === 'offline' ? ' 지금은 인터넷 연결이 없어 이 기기에 보관하고, 연결되면 자동으로 보냅니다.' : '') +
         (m === 'quota' ? ' 이 기기의 브라우저 저장 공간이 부족해 일부 기록을 넣지 못했습니다. 다른 학습 앱의 기록을 정리한 뒤 다시 여십시오.' : '') + sub + '</p>';
+    }
+    if ((m === 'relogin' || m === 'expired') && mem) {
+      return '<p class="muted">' + (m === 'relogin' ? '회원으로 다시 로그인해야 자동 저장이 이어집니다(다른 기기에서 비밀번호를 바꾼 경우 등). ' : '지금은 회원 로그인이 되어 있지 않습니다. ') +
+        '지금은 ' + lv + '기록이 이 브라우저에만 저장되고, 다시 로그인하면 그동안의 기록도 서버에 저장됩니다.' + sub + '</p>' +
+        '<div class="row"><a class="btn primary" href="' + esc(loginUrl(m === 'relogin', true)) + '">회원 로그인</a></div>';
     }
     if (m === 'relogin' || m === 'expired') {
       return '<p class="muted">' + (m === 'relogin' ? '학습 포탈에 다시 로그인해야 자동 저장이 이어집니다(학습 기록이 새로 등록되었거나 비밀번호가 바뀐 경우). ' : '학습 포탈 로그인 시간이 끝났습니다. ') +
@@ -5511,8 +5662,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
         '<div class="row"><a class="btn primary" href="' + esc(loginUrl(m === 'relogin')) + '">학습 포탈에서 로그인</a></div>';
     }
     if (S.srv === true) {
-      return '<p class="muted">지금은 ' + lv + '기록이 이 브라우저에만 저장됩니다. 소피아 독일어학원 수강생은 학습 포탈에 로그인한 뒤 VOKALAB을 열면 기록이 서버에 자동 저장되어, 다른 기기에서도 같은 아이디로 로그인하면 이어서 학습할 수 있습니다.' + sub + '</p>' +
-        '<div class="row"><a class="btn" href="' + esc(loginUrl(false)) + '">학습 포탈에서 로그인</a></div>';
+      return '<p class="muted">지금은 ' + lv + '기록이 이 브라우저에만 저장됩니다. Lehrwerk 회원으로 로그인한 뒤 VOKALAB을 열면 기록이 서버에 자동 저장되어, 다른 기기에서도 같은 아이디로 로그인하면 이어서 학습할 수 있습니다. 소피아 독일어학원 수강생은 학습 포탈 계정으로 로그인합니다.' + sub + '</p>' +
+        '<div class="row"><a class="btn primary" href="' + esc(KONTO + '?next=' + encodeURIComponent(location.pathname)) + '">회원 가입 · 로그인</a><a class="btn" href="' + esc(loginUrl(false)) + '">학습 포탈에서 로그인</a></div>';
     }
     return null;
   }
@@ -5533,7 +5684,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     try { c = sessionStorage.getItem(HKEY); } catch (e) {}
     if (c === '1' || c === '0') { S.srv = c === '1'; return; }
     S.srv = false;
-    fetch(API + '/', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
+    fetch(MAPI + '/', { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
       S.srv = !!(j && j.ok);
       try { sessionStorage.setItem(HKEY, S.srv ? '1' : '0'); } catch (e) {}
       paint();
@@ -5604,11 +5755,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       return '<div class="vs-note" data-kind="' + kind + '" data-def="' + esc(def || '') + '">' + (h === null ? def || '' : h) + '</div>';
     },
     /* 전체 초기화 안내에 붙일 말 */
-    resetNote: function () { return S.on ? ' 학습 포탈 서버에 저장된 이 레벨의 기록도 함께 지워져 다른 기기에서도 사라집니다.' : ''; },
+    resetNote: function () { return S.on ? (S.m ? ' 서버에 저장된' : ' 학습 포탈 서버에 저장된') + ' 이 레벨의 기록도 함께 지워져 다른 기기에서도 사라집니다.' : ''; },
     /* 처음 기록을 받는 동안에는 레벨 화면을 열기 전에 기다립니다(최대 10초. 기록 합치기 창이 떠 있으면 고를 때까지) */
     gate: function (fn) {
       if (S.mode !== 'wait') { fn(); return; }
-      busy('학습 포탈에 저장된 기록을 불러오고 있습니다…');
+      busy(loadingText());
       var done = false;
       var go = function () { if (done) return; done = true; if (!asking) unbusy(); fn(); };
       waiters.push(go);
@@ -5637,7 +5788,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   window.addEventListener('online', function () { if (session()) { S.nextTry = 0; kick(); } });
   window.addEventListener('storage', function (e) {
     if (e.storageArea && e.storageArea !== LS) return;
-    if (e.key === SKEY || e.key === null) { setTimeout(function () { if (session() || S.on) kick(); else stop(); }, 50); return; }
+    if (e.key === SKEY || e.key === USKEY || e.key === null) { setTimeout(function () { if (session() || S.on) kick(); else stop(); }, 50); return; }
     if (e.key && own(e.key)) {
       touched[e.key] = touched[e.key] || Date.now();
       /* 같은 브라우저의 다른 창이 이 창에 열려 있는 주차를 바꿈: 이 창이 뒤에 있으면 저장하지 않고 목표·기록 허브로 돌아가, 오래된 화면이 새 기록을 덮어쓰지 않게 합니다 */
@@ -5656,8 +5807,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (Date.now() - S.pulled > 90000) kick();
   }, 30000);
 
-  if (session()) { S.mode = 'wait'; kick(); }
-  else if (recent(loadMeta())) S.mode = 'expired';
+  var s0 = session();
+  if (s0) { S.m = !!s0.m; S.mode = 'wait'; kick(); }
+  else if (recent(loadMeta())) { S.m = wasMember(); S.mode = 'expired'; }
 })();
 </script>
 <script id="voka-art-js">
@@ -9147,6 +9299,15 @@ function makeLevel(L, shell) {
     var checked = 0, correct = 0, wt = 0, wc = 0, TW = { mdk: 1, mkd: 1, fdk: 2, fkd: 2 };
     for (var i = 0; i < plan.weeks.length; i++) {
       var st = ls.get(sk(i + 1), {}) || {};
+      /* 주차 화면의 정답률 집계(틀린 뒤 다시 푼 답까지 셈)가 있으면 그것을 쓴다. 없으면 남아 있는 판정으로 센다 */
+      if (st.tally && typeof st.tally === 'object') {
+        ['mdk', 'mkd', 'fdk', 'fkd'].forEach(function (id) {
+          var c = st.tally[id]; if (!Array.isArray(c)) return;
+          var n = +c[0] || 0, k = Math.min(n, +c[1] || 0), w = TW[id];
+          checked += n; correct += k; wt += w * n; wc += w * k;
+        });
+        continue;
+      }
       Object.keys(st.results || {}).forEach(function (k) {
         var m = k.match(/^([mf])(dk|kd)-\d+-(?:n|r|c)-\d+$/);
         if (!m) return;
@@ -9155,7 +9316,7 @@ function makeLevel(L, shell) {
         if (st.results[k] === true) { correct++; wc += w; }
       });
     }
-    return { checked: checked, correct: correct, pct: wt > 0 ? Math.round(wc / wt * 100) : 0 };
+    return { checked: checked, correct: correct, pct: wt > 0 ? (wc >= wt ? 100 : Math.min(99, Math.round(wc / wt * 100))) : 0 };
   }
   function allLogs() {
     var out = [];
@@ -9387,7 +9548,7 @@ function makeLevel(L, shell) {
       '<section class="cards">' +
       '<div class="stat"><span>전체 학습됨</span><b>' + fmtN(S.learnedNow) + '<small>/' + fmtN(REAL) + '</small></b>' + bar(learnedPct) + '<em>' + learnedPct + '%</em></div>' +
       '<div class="stat"><span>테스트 통과</span><b>' + fmtN(S.testNow) + '<small>/' + fmtN(REAL) + '</small></b>' + bar(testPct, 'b2') + '<em>' + testPct + '%</em></div>' +
-      '<div class="stat"><span>가중 정답률</span><b>' + (acc.checked ? acc.pct + '<small>%</small>' : '–') + '</b><em>' + fmtN(acc.correct) + ' / ' + fmtN(acc.checked) + '문항</em></div>' +
+      '<div class="stat"><span>가중 정답률</span><b>' + (acc.checked ? acc.pct + '<small>%</small>' : '–') + '</b><em>답 ' + fmtN(acc.checked) + '회 중 ' + fmtN(acc.correct) + '회 정답</em></div>' +
       '<div class="stat"><span>총 학습 시간</span><b>' + (S.totalMs ? mins(S.totalMs) : '–') + '</b><em>학습한 날 ' + S.active + '일 · 연속 ' + S.streak + '일</em></div>' +
       '</section>' +
       '<section class="card"><h2>이번 주차 (' + (plan.cur + 1) + '주차)</h2><p class="muted">단어 ' + fmtN(cw.start + 1) + '–' + fmtN(cw.start + cw.size) + ' · ' + cs.size + '개 · 하루 ' + spread(cs.size)[0] + '개 안팎</p>' +

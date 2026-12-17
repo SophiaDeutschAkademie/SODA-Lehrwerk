@@ -36,20 +36,30 @@ VERIFY = {
 PAGES = [
     ('index.html',
      'SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원',
-     '소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, '
+     '소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, '
      '단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.',
      'assets/icons/icon-512.png'),
     ('grammatik/index.html',
      '독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk',
      '독일어 문법을 Lektion 37개로 정리한 무료 교재. 과마다 연습문제가 있고 통합 복습 4세트와 부록 암기 노트가 있습니다. C1 문법 9개 과와 연습도 함께 있습니다. 소피아 독일어학원.',
      'grammatik/icons/icon-512.png'),
+    ('formentrainer/index.html',
+     '독일어 변화 훈련 A1–C1 · 관사 · 형용사 어미 · 동사 변화 · 명사체 | SODA Formentrainer',
+     '독일어 관사 · 대명사 · 형용사 어미, 현재형부터 접속법 I · II와 수동태, 분사 · 2격 전치사 · 동격 · 명사체까지 '
+     'A1–C1 연습 25가지를 문장 속 빈칸으로 빠르게 푸는 변화 훈련. 바로 채점하고 틀린 칸을 다시 냅니다. 소피아 독일어학원.',
+     'formentrainer/icons/icon-512.png'),
+    ('fehlerklinik/index.html',
+     '독일어 오류 클리닉 A1–C1 · 한국인이 자주 틀리는 문장 고치기 | SODA Fehlerklinik',
+     '한국인 학습자가 자주 틀리는 독일어 문장 709개를 A1–C1, 어순 · 관사 · 격 · 전치사 · 동사 변화 · 시제 · 형용사 어미 · 부정 · 쉼표 등 14가지 유형으로 모은 연습. '
+     '틀린 낱말을 찾아 바르게 고쳐 쓰면 바른 문장과 규칙, 한국어 · 영어 때문에 헷갈리는 까닭을 알려 줍니다. 소피아 독일어학원.',
+     'fehlerklinik/icons/icon-512.png'),
     ('lesetraining/index.html',
      '독일어 독해 훈련 · A1–C1 텍스트 135개 | SODA Lesetraining',
      'A1부터 C1까지 레벨별 독일어 텍스트 135개로 하는 독해 훈련. 독해 문제, 패러프레이징, 주요 문법, 단어와 숙어를 함께 공부합니다. 소피아 독일어학원.',
      'lesetraining/assets/icon-512.png'),
     ('hoertraining/index.html',
-     '독일어 듣기 훈련 · A1–C1 100세트 | SODA Hörtraining',
-     'A1부터 C1까지 독일어 듣기 훈련 100세트. 음원을 나눠 다시 듣고 스크립트와 해석으로 확인하는 듣기 루틴입니다. 소피아 독일어학원.',
+     '독일어 듣기 훈련 · A1–C1 113세트 | SODA Hörtraining',
+     'A1부터 C1까지 독일어 듣기 훈련 113세트. 음원을 나눠 다시 듣고 스크립트와 해석으로 확인하는 듣기 루틴입니다. 소피아 독일어학원.',
      'hoertraining/icons/icon-512.png'),
     ('schreibtraining/index.html',
      '독일어 쓰기 훈련 · A1–C1 구성·표현·모범답안 | SODA Schreibtraining',
@@ -63,6 +73,10 @@ PAGES = [
      '독일어 받아쓰기 훈련 · A1–C1 문장 563개 | SODA Diktattraining',
      'A1부터 C1까지 독일어 문장 563개를 듣고 받아쓰는 훈련. 틀린 곳을 어미, 관사, 철자, 빠진 단어로 나눠 보여 주고 틀린 문장은 다시 씁니다. 독일어 듣기와 맞춤법 연습. 소피아 독일어학원.',
      'diktattraining/assets/icon-512.png'),
+    ('nuancentraining/index.html',
+     '독일어 뉘앙스 훈련 · 비슷한 단어의 차이를 레벨별로 | SODA Nuancentraining',
+     'sagen, behaupten, einräumen처럼 뜻이 비슷한 독일어 동사·명사·형용사의 차이를 A1부터 C1까지 레벨별로 익히는 뉘앙스 훈련. 단어 카드와 문제, 바꿔 쓰기로 유의어를 구별합니다. 소피아 독일어학원.',
+     'nuancentraining/assets/icon-512.png'),
     ('vokalab/index.html',
      '독일어 단어장 A1–C1 · 15,067단어 | SODA Vokalab',
      'A1부터 C1까지의 독일어 단어와 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학 분야 단어 15,067개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.',
@@ -134,7 +148,7 @@ PAGES = [
 ]
 
 # 검색에 내보내지 않는 페이지: 수강생 전용 로그인 화면, 새 주소로 넘기는 옛 주소 안내
-NOINDEX = ['sprechen/index.html'] + ['zertifikat/%s/%s' % (d, f)
+NOINDEX = ['sprechen/index.html', 'konto/index.html'] + ['zertifikat/%s/%s' % (d, f)
                                      for d in ('goethe-a2', 'goethe-b1', 'goethe-b2', 'telc-b1', 'telc-b2', 'telc-c1-hs')
                                      for f in ('index.html', 'digital.html')]
 

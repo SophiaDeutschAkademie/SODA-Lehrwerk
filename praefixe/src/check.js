@@ -35,7 +35,6 @@
   ["k","p","g","lv","core","t"].forEach(f=>{if(!isStr(e[f]))E(w,f,"칸이 비었습니다")});
   if(!GI[e.g])E(w,"묶음 이름이 틀립니다:",e.g);
   if(!LV.includes(e.lv))E(w,"단계가 틀립니다:",e.lv);
-  if(!G.hasPic(e.k))E(w,"큰 그림이 없습니다");
   if(e.g!="nom"&&!Array.isArray(e.mv))E(w,"mv 가 없습니다");
   (e.mv||[]).forEach((r,i)=>{if(r.length!=5||!r.every(isStr))E(w,"mv",i,"는 다섯 칸이어야 합니다");if(!TY.includes(r[0]))E(w,"mv",i,"종류:",r[0])});
   if(!Array.isArray(e.s)||!e.s.length)E(w,"뜻 갈래가 없습니다");
@@ -126,6 +125,9 @@
  const noil=[...infs].filter(k=>!IL[k]);
  if(noil.length)W("그림 없는 대표 문장:",noil.join(", "));
  console.log("IMG "+JSON.stringify(Object.keys(IL).map(ilFile)));
+ /* 전철의 핵심 그림: 항목마다 img/k/ 에 파일이 하나 있어야 합니다(파일은 build.py 가 확인) */
+ G.labels.forEach(k=>{if(!seen.has(k))E("bilder.js KT["+k+"]","에 맞는 전철 항목이 없습니다")});
+ console.log("KERN "+JSON.stringify(P.map(e=>G.kfile(e.k))));
 
  /* ---------- 전철 표시(색과 강세 밑줄)가 붙지 않는 낱말 ---------- */
  const nomark=[];
@@ -136,7 +138,7 @@
  nomark.forEach(x=>W("전철 표시 없음:",x));
 
  const words=new Set();P.forEach(e=>e.s.forEach(s=>pv(s.v).forEach(([a])=>words.add(a))));F.forEach(f=>f.it.forEach(it=>words.add(it[0])));
- console.log(`원고: 전철 항목 ${P.length} · 뜻 갈래 ${P.reduce((n,e)=>n+e.s.length,0)} · 낱말 ${words.size} · 동사 가족 ${F.length}(${F.reduce((n,f)=>n+f.it.length,0)}개) · 비교 ${V.length}묶음 · 퀴즈 ${Q.length}문제 · 그림 ${Object.keys(IL).length}장(화살표 ${arws}개)`);
+ console.log(`원고: 전철 항목 ${P.length} · 뜻 갈래 ${P.reduce((n,e)=>n+e.s.length,0)} · 낱말 ${words.size} · 동사 가족 ${F.length}(${F.reduce((n,f)=>n+f.it.length,0)}개) · 비교 ${V.length}묶음 · 퀴즈 ${Q.length}문제 · 핵심 그림 ${P.length}장(글자 얹음 ${G.labels.length}) · 장면 그림 ${Object.keys(IL).length}장(화살표 ${arws}개)`);
  if(process.env.PRAEFIXE_WARN!="0")warn.forEach(x=>console.log("  확인 "+x));
  else if(warn.length)console.log(`  확인할 곳 ${warn.length}개 (자세히 보려면 PRAEFIXE_WARN=1)`);
  err.forEach(x=>console.error("  오류 "+x));

@@ -41,7 +41,7 @@
       "a": [
         "wird"
       ],
-      "e": "능동문의 4격 목적어 das Rathaus가 수동문의 주어가 돼요.<br>man은 사라지고, 단수 주어라서 wird예요."
+      "e": "능동문의 4격 목적어 das Rathaus가 수동문의 주어가 돼요.<br>man은 빼고, 단수 주어라서 wird예요."
     },
     {
       "lv": 1,
@@ -231,7 +231,7 @@
       "lv": 2,
       "t": "fill",
       "q": "Man schickte dem Kunden ein neues Gerät.\n→ ___ Kunden ___ ein neues Gerät geschickt.",
-      "ko": "그 고객에게 새 기기가 보내졌어요.",
+      "ko": "그 고객에게 새 기기를 보냈어요.",
       "h": [
         "Kunde · 남성",
         "werden"
@@ -274,7 +274,7 @@
       "lv": 2,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "난방기를 급히 고쳐야 해서 우리는 추워요.",
+      "ko": "우리는 추워요. 난방기를 급히 고쳐야 하거든요.",
       "a": [
         "Wir frieren, weil die Heizung dringend repariert werden muss.",
         "Weil die Heizung dringend repariert werden muss, frieren wir"
@@ -345,7 +345,7 @@
       "lv": 3,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "소포가 벌써 발송됐는지 확인해 줄 수 있어요?",
+      "ko": "소포가 벌써 발송됐는지 확인해 줄 수 있어?",
       "a": [
         "Kannst du nachsehen, ob das Paket schon abgeschickt worden ist?"
       ],
@@ -439,7 +439,7 @@
       "q": "Die Fenster wird jeden Tag geputzt.",
       "x": 2,
       "r": "Die Fenster werden jeden Tag geputzt.",
-      "ko": "창문은 매일 닦여요.",
+      "ko": "창문은 매일 닦아요.",
       "e": "주어 die Fenster가 복수라 werden이에요."
     },
     {

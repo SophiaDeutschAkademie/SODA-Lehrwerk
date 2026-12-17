@@ -5,7 +5,7 @@
     "현재분사와 과거분사 가운데 알맞은 것을 골라 어미를 붙여요",
     "관계문을 분사구로, 분사구를 관계문으로 바꿔요",
     "zu + 현재분사로 '~해야 할 · ~할 수 있는'을 말해요",
-    "분사구문으로 종속절을 줄이고, 긴 분사구에서 뼈대를 찾아요"
+    "분사구문으로 종속절을 줄이고, 긴 분사구에서 관사와 명사를 먼저 찾아요"
   ],
   "items": [
     {
@@ -164,7 +164,7 @@
           "Offen"
         ]
       ],
-      "e": "ehrlich gesagt는 굳은 분사구문이에요. 첫 자리를 차지해서 바로 뒤에 동사 hat이 와요."
+      "e": "ehrlich gesagt는 관용적으로 쓰는 분사구문이에요. 첫 자리에 와서 바로 뒤에 동사 hat가 와요."
     },
     {
       "lv": 1,
@@ -175,7 +175,7 @@
       "a": [
         "mit"
       ],
-      "e": "verglichen mit + 3격은 '~와 비교하면'이라는 굳은 분사구문이에요."
+      "e": "verglichen mit + 3격은 '~와 비교하면'이라는 관용적으로 쓰는 분사구문이에요."
     },
     {
       "lv": 1,
@@ -199,7 +199,7 @@
         "Die Mannschaft hat das Spiel wie erwartet gewonnen.",
         "Das Spiel hat die Mannschaft wie erwartet gewonnen."
       ],
-      "e": "wie erwartet는 굳은 분사구문이에요. 첫 자리에 오면 바로 뒤에 동사가 와요."
+      "e": "wie erwartet는 관용적으로 쓰는 분사구문이에요. 첫 자리에 오면 바로 뒤에 동사가 와요."
     },
     {
       "lv": 2,
@@ -321,12 +321,12 @@
         "Laut lachend kamen die Kinder aus der Schule."
       ],
       "a": 0,
-      "e": "분사구문의 숨은 주어는 주문장의 주어예요. 역에 도착한 것은 기차가 아니니 Als wir am Bahnhof ankamen, fuhr der Zug gerade ab라고 써요."
+      "e": "분사구문의 주어는 주문장의 주어와 같아요. 역에 도착한 것은 기차가 아니니 Als wir am Bahnhof ankamen, fuhr der Zug gerade ab라고 써요."
     },
     {
       "lv": 3,
       "t": "mc",
-      "q": "Die vom Ministerium im Mai veröffentlichten, bisher kaum beachteten Zahlen zeigen einen klaren Trend.\n이 문장의 뼈대는?",
+      "q": "Die vom Ministerium im Mai veröffentlichten, bisher kaum beachteten Zahlen zeigen einen klaren Trend.\n분사구를 뺀 문장은?",
       "o": [
         "Die Zahlen zeigen einen klaren Trend.",
         "Das Ministerium zeigt einen klaren Trend.",
@@ -334,7 +334,7 @@
         "Der Mai zeigt die Zahlen."
       ],
       "a": 0,
-      "e": "관사 Die에서 명사 Zahlen으로 건너뛰어 뼈대를 먼저 읽어요. 그 사이의 말은 모두 Zahlen을 꾸며요."
+      "e": "관사 Die와 명사 Zahlen을 먼저 찾아, 분사구를 뺀 문장부터 읽어요. 그 사이의 말은 모두 Zahlen을 꾸며요."
     },
     {
       "lv": 3,
@@ -390,7 +390,7 @@
       "a": [
         "Die bei dem Unwetter beschädigten Häuser müssen schnell repariert werden."
       ],
-      "e": "die Häuser, die bei dem Unwetter beschädigt wurden을 줄인 분사구예요. 뼈대는 Die Häuser müssen repariert werden이에요."
+      "e": "die Häuser, die bei dem Unwetter beschädigt wurden을 줄인 분사구예요. 분사구를 빼면 Die Häuser müssen repariert werden이에요."
     }
   ],
   "plus": [

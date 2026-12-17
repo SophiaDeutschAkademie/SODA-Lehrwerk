@@ -76,12 +76,12 @@
       "lv": 1,
       "t": "fill",
       "q": "___ ihr die Aufgaben schon gelöst, als der Lehrer zurückkam?",
-      "ko": "선생님이 돌아왔을 때 너희는 문제를 이미 다 풀었어요?",
+      "ko": "선생님이 돌아오셨을 때 너희는 문제를 이미 다 풀었어?",
       "h": "haben",
       "a": [
         "Hattet"
       ],
-      "e": "lösen은 haben과 써요. ihr에 맞는 과거형은 hattet이고, 의문문이라서 맨 앞에 와요."
+      "e": "lösen은 haben과 써요. ihr에 맞는 과거형은 hattet예요. 의문문이라서 맨 앞에 와요."
     },
     {
       "lv": 1,
@@ -133,7 +133,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Keine Sorge, ich ___ dir am Samstag beim Umzug helfen.",
-      "ko": "걱정 마세요, 토요일에 이사할 때 도와줄게요.",
+      "ko": "걱정 마, 토요일에 이사할 때 도와줄게.",
       "h": "werden",
       "a": [
         "werde"
@@ -144,7 +144,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Du ___ die Prüfung bestimmt bestehen, du hast ja so viel gelernt.",
-      "ko": "분명 시험에 합격할 거예요. 그렇게 많이 공부했잖아요.",
+      "ko": "너는 분명 시험에 합격할 거야. 그렇게 많이 공부했잖아.",
       "h": "werden",
       "a": [
         "wirst"
@@ -155,7 +155,7 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "너희 내년 여름에 또 스페인에 갈 거예요?",
+      "ko": "너희 내년 여름에 또 스페인에 갈 거야?",
       "a": [
         "Werdet ihr nächsten Sommer wieder nach Spanien fahren?",
         "Werdet ihr wieder nächsten Sommer nach Spanien fahren?"
@@ -223,7 +223,7 @@
       "lv": 1,
       "t": "order",
       "q": "단어를 알맞은 순서로 놓으세요.",
-      "ko": "로마에서 너한테 엽서를 보낼게요.",
+      "ko": "로마에서 너한테 엽서를 보낼게.",
       "a": [
         "Aus Rom werde ich dir eine Postkarte schicken.",
         "Ich werde dir aus Rom eine Postkarte schicken.",
@@ -404,7 +404,7 @@
         "Als ich aufwachte, war mein Mann schon zur Arbeit gefahren."
       ],
       "a": 0,
-      "e": "주문장이 과거형(antwortete)이면 nachdem 절은 과거완료여야 해요 — gelesen hatte.<br>현재완료 + 현재형(늘 하는 일)은 맞는 짝이에요.",
+      "e": "주문장이 과거형(antwortete)이면 nachdem 절은 과거완료여야 해요 — gelesen hatte.<br>현재완료 + 현재형(늘 하는 일)은 맞는 조합이에요.",
       "ok": "nachdem의 시제 짝은 26과 C절에서 배움"
     },
     {
@@ -515,7 +515,7 @@
       "q": "Wir kamen zu spät. Der Bus hat schon losgefahren.",
       "x": 6,
       "r": "Wir kamen zu spät. Der Bus war schon losgefahren.",
-      "ko": "우리는 늦게 왔어요. 버스는 이미 떠나 있었어요.",
+      "ko": "우리는 늦게 도착했어요. 버스는 이미 떠난 뒤였어요.",
       "e": "losfahren은 sein과 써요. 앞 사건보다 먼저 끝난 일이라 과거완료 war + 과거분사예요."
     },
     {

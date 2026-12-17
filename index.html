@@ -27,13 +27,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원</title>
 <!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->
-<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원">
-<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 15,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -92,6 +92,22 @@ h1:focus{outline:none}
 .cta{margin-top:clamp(40px,7vh,64px);align-self:flex-start;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px 0 30px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;letter-spacing:.2px;transition:background .2s,gap .25s var(--ease);animation:rise 1s .4s var(--ease) both}
 .cta svg{width:18px;height:18px}
 .cta:hover{background:var(--accent-d);gap:20px}
+/* 표지 버튼 줄: 「목차 보기」와 「회원 가입 · 로그인」(Lehrwerk 회원, konto/) */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(40px,7vh,64px)}
+.cta-row .cta{margin-top:0}
+.cta.sub{background:transparent;color:var(--text);border:1px solid var(--bd);padding:0 24px 0 20px;gap:10px;animation-delay:.5s}
+.cta.sub:hover{background:transparent;border-color:var(--accent);color:var(--accent);gap:10px}
+.cta.sub svg{width:19px;height:19px}
+.cta .mem-t,.pill .mem-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cta .mem-t{max-width:14em}
+.pill .mem-t{max-width:8em}
+[data-mem][data-on] svg circle{fill:currentColor}
+.pill.mem[data-on]{color:var(--accent)}
+/* 좁은 화면: 표지 버튼 두 개는 같은 폭으로 쌓고, 목차의 회원 버튼은 아이콘만(로그인하면 아이콘이 채워짐) */
+/* 핸드폰: 두 버튼을 한 줄에 나란히(같은 높이, 화면 폭에 맞춤). 아주 좁은 화면(340px 이하)은 위아래로 */
+@media (max-width:560px){.cta-row{flex-wrap:nowrap;gap:10px;margin-top:clamp(28px,5vh,44px)}.cta-row .cta{flex:1 1 auto;min-width:0;justify-content:center;height:50px;padding:0 14px;gap:10px;font-size:15px}.cta-row .cta.sub{padding:0 14px;gap:8px}.cta-row .cta:hover{gap:10px}.cta-row .cta.sub:hover{gap:8px}.cta-row .cta .mem-t{max-width:none}}
+@media (max-width:340px){.cta-row{flex-direction:column;align-items:stretch}.cta-row .cta{align-self:stretch}}
+@media (max-width:480px){#inhalt .toc-tools .pill.mem{width:36px;padding:0;justify-content:center}#inhalt .toc-tools .pill.mem .mem-t{display:none}}
 .cover-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--bd);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-m);font-weight:600;animation:fade 1s .6s ease both}
 
 /* ───────── 목차 ───────── */
@@ -246,10 +262,20 @@ h1:focus{outline:none}
 #inhalt .cat.zert .grid{flex-direction:row;flex-wrap:wrap}
 #inhalt .cat.zert .grid li{flex:1 1 240px}
 @media (min-width:701px){#inhalt .cat.zert .grid{display:grid;grid-template-columns:repeat(3,1fr)}}
-@media (min-width:901px){#inhalt .cat.zert .grid li.wide{grid-column:span 2}}
-/* Wortschatz: Vokalab 한 줄 아래에 일곱 칸을 2칸·3칸·2칸으로 놓음(.half 는 반 줄) */
-@media (min-width:901px){#inhalt .cat.zert.wort .grid{grid-template-columns:repeat(6,1fr)}#inhalt .cat.zert.wort .grid li{grid-column:span 2}#inhalt .cat.zert.wort .grid li.half{grid-column:span 3}}
-@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}#inhalt .cat.zert.wort .grid li:last-child{grid-column:1/-1}}
+/* Wortschatz(621px 이상): 핸드폰과 같이 한 줄에 칸 하나 (2026.12.15)
+   왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜. 설명(.dsc)·개수 표시(.metas)·화살표(.go)는 숨기고 칸 전체가 링크입니다.
+   Vokalab 칸은 초록 바탕을 두고 제목 크기를 다른 칸과 맞춥니다.
+   핸드폰(620px 이하)은 아래 「핸드폰에서 한 줄에 하나(.zeile)」 규칙을 씁니다. */
+@media (min-width:621px){
+#inhalt .cat.zert.wort .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#inhalt .cat.zert.wort .grid li{grid-column:1/-1;min-width:0}
+#inhalt .cat.zert.wort .tile{min-height:0;padding:15px 22px;justify-content:center}
+#inhalt .cat.zert.wort .tile .upd{top:50%;right:22px;transform:translateY(-50%)}
+#inhalt .cat.zert.wort .tile .lab{padding-right:96px;line-height:1.3}
+#inhalt .cat.zert.wort .tile .ttl{margin-top:3px;padding-right:96px;font-size:19px;line-height:1.3}
+#inhalt .cat.zert.wort .tile .tile-foot,#inhalt .cat.zert.wort .tile .dsc,#inhalt .cat.zert.wort .tile .metas{display:none}
+}
+@media (min-width:701px) and (max-width:900px){#inhalt .cat.zert .grid{grid-template-columns:repeat(2,1fr)}#inhalt .cat.zert .grid li:last-child:nth-child(odd){grid-column:1/-1}}
 /* Modelltest: 시험 기관(Goethe · telc · TestDaF · DTZ)별로 소제목을 두고 묶음 */
 #inhalt .cat.mt{gap:0}
 #inhalt .cat.mt .mt-group{margin-top:22px}
@@ -258,9 +284,27 @@ h1:focus{outline:none}
 #inhalt .cat.mt .mt-h::after{content:"";flex:1;height:1px;background:var(--bd)}
 #inhalt .cat.mt .mt-group .grid{flex:none}
 #inhalt .cat.mt .mt-group .tile .ttl{margin-top:2px;padding-right:78px}
+/* Modelltest(621px 이상): 핸드폰과 같이 한 줄에 칸 하나 (2026.12.15)
+   레벨 오른쪽에 개수와 칩(.metas)을 붙여 한 줄로 놓고, 업데이트 날짜는 오른쪽 가운데에 둡니다.
+   레벨과 칩 사이는 24px, 오른쪽 100px은 날짜 자리입니다. 날짜가 없는 칸(말하기 실전 연습)은 날짜 자리를 두지 않습니다.
+   화살표(.go)는 숨기고 칸 전체가 링크입니다. 가이드·해설은 묶음 설명 옆의 「가이드·해설 포함」 칩으로 한 번만 알립니다.
+   핸드폰(620px 이하)은 아래 「핸드폰에서 한 줄에 하나(.zeile)」 규칙을 씁니다. */
+@media (min-width:621px){
+#inhalt .cat.zert.mt .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#inhalt .cat.zert.mt .grid li{grid-column:1/-1;min-width:0}
+#inhalt .cat.zert.mt .tile{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 24px;min-height:0;padding:15px 100px 15px 22px}
+#inhalt .cat.zert.mt .tile:not(:has(.upd)){padding-right:22px}
+#inhalt .cat.zert.mt .tile .upd{top:50%;right:22px;transform:translateY(-50%)}
+#inhalt .cat.zert.mt .mt-group .tile .ttl{margin:0;padding-right:0;font-size:19px;line-height:1.3}
+#inhalt .cat.zert.mt .tile .tile-foot{position:static;margin:0;padding:0!important;min-width:0}
+#inhalt .cat.zert.mt .tile .go{display:none}
+}
 #inhalt .cat.zert.solo .grid,#inhalt .cat.zert.solo .grid.one{display:flex;flex-direction:column}
 #inhalt .cat.zert.solo .grid.one li{flex:0 0 auto}
-@media (min-width:701px){#inhalt .cat.zert.solo .tile{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lab foot" "ttl foot" "dsc foot";column-gap:24px;align-items:center;padding:22px 24px}#inhalt .cat.zert.solo .tile .lab{grid-area:lab}#inhalt .cat.zert.solo .tile .ttl{grid-area:ttl;margin-top:6px}#inhalt .cat.zert.solo .tile .dsc{grid-area:dsc}#inhalt .cat.zert.solo .tile-foot{grid-area:foot;padding-top:0!important;gap:16px}}
+/* Lernmethoden: 칸에는 제목(독일어 공부법)과 업데이트 날짜만 둡니다 (2026.12.15)
+   621px 이상은 왼쪽에 제목, 오른쪽 가운데에 날짜와 화살표를 놓습니다. 제목 오른쪽 84px은 날짜 자리입니다. 제목 글자는 Wortschatz·Modelltest 칸과 같은 19px입니다(2026.12.16).
+   핸드폰(620px 이하)은 section의 zeile 클래스로 다른 묶음과 같은 한 줄 칸입니다. */
+@media (min-width:621px){#inhalt .cat.zert.solo .tile{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px}#inhalt .cat.zert.solo .tile .ttl{flex:1 1 auto;min-width:0;margin:0;padding-right:84px;font-size:19px;line-height:1.3}#inhalt .cat.zert.solo .tile .upd{top:50%;right:84px;transform:translateY(-50%)}#inhalt .cat.zert.solo .tile-foot{margin:0;padding:0!important}}
 @media (max-width:1000px){
   #inhalt .side-r{grid-template-columns:repeat(2,1fr)}
   #inhalt .cat:nth-child(n+3){grid-column:1/-1}
@@ -295,8 +339,13 @@ html[data-theme="dark"] .a2hs-btn{color:#A9B0BA}
 html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 @media (max-width:700px){.uc-brand,.cover .brand{padding-right:50px}.uc-brand-t b,.cover .brand-t b{font-size:17px}.uc-brand-t span,.cover .brand-t span{font-size:14px}}
 @media print{.soda-theme-btn{display:none!important}}
+/* 핸드폰(700px 이하)의 목차·표지에서는 다크 모드 버튼을 화면에 띄우지 않고 맨 위 버튼 줄과 함께 스크롤합니다.
+   띄워 두면 화면을 내렸을 때 접속자 수의 「재방문율」이나 칸의 날짜를 가립니다(2026.12.14) */
+@media (max-width:700px){.soda-theme-btn{position:absolute}}
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--text-l:#7C8591;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#242A33}
 html[data-theme="dark"] .cta{color:#14181E}
+html[data-theme="dark"] .cta.sub{color:var(--text)}
+html[data-theme="dark"] .cta.sub:hover{color:var(--accent)}
 html[data-theme="dark"] #inhalt .cat{background:#1A1F27}
 html[data-theme="dark"] #inhalt .cat .grid.one .tile{background:#33416A;border-color:#33416A}
 html[data-theme="dark"] #inhalt .cat .grid.one .tile:hover{background:#3D4D7C}
@@ -325,10 +374,6 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 #inhalt .cat .tile .meta,.meta{font-size:10.5px;padding:2px 8px}
 #inhalt .cat .tile .go,.go{width:26px;height:26px}
 .go svg{width:13px;height:13px}
-#inhalt .cat.wort .tile .dsc{display:none}
-#inhalt .cat.wort .tile{padding:9px 12px 8px}
-#inhalt .cat.wort .tile .tile-foot{padding-top:5px!important}
-#inhalt .cat.wort .tile .go{width:24px;height:24px}
 .tile .upd{top:9px;right:12px;font-size:10px}
 .tile .upd span:first-child{font-size:9.5px}
 }
@@ -337,7 +382,8 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
    업데이트 날짜는 오른쪽 위, 화살표는 오른쪽 아래에 놓고, 둘은 같은 오른쪽 선에 섭니다.
    칸 높이는 날짜와 화살표가 겹치지 않는 높이(min-height) 이상입니다.
    세 묶음이 한 줄에 놓이는 넓은 화면(1001px 이상)에서는 다섯 타일이 묶음 높이를 똑같이 나눠
-   옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다. */
+   옆 Lehrbuch 타일 다섯 개와 위아래 선, 날짜 줄, 화살표 줄, 제목 크기가 맞습니다.
+   핸드폰(620px 이하)에서는 한 줄에 하나씩 놓고 날짜를 오른쪽 가운데에 둡니다. 화살표는 숨깁니다(아래 「핸드폰에서 한 줄에 하나(.zeile)」). */
 #inhalt .cat[aria-labelledby="cat-training"] .grid li{min-width:0}
 #inhalt .cat[aria-labelledby="cat-training"] .tile{--go:36px;justify-content:center;min-height:102px;padding:14px 18px}
 #inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:18px}
@@ -354,26 +400,99 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 @supports (width:1cqw){@media (min-width:1001px){#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{font-size:clamp(20px,7.3cqw,25px)}}}
 /* 한 줄로 쌓이는 화면(700px 이하)에서는 칸 높이를 내용에 맞춥니다(621–700px에서 칸이 220px로 늘어나던 것을 막음) */
 @media (max-width:700px){#inhalt .cat[aria-labelledby="cat-training"] .grid li{flex:0 0 auto}}
-@media (max-width:620px){
-#inhalt .cat[aria-labelledby="cat-training"] .tile{--go:26px;min-height:79px;padding:9px 13px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .upd{right:13px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .ttl{margin-top:2px}
-#inhalt .cat[aria-labelledby="cat-training"] .tile .tile-foot{right:13px;bottom:10px}
+/* ── Grammatik 타일(621px 이상, 2026.12.16) ──
+   「Lektion 37개 · C1 문법 9개」 같은 개수 표시는 두지 않습니다.
+   분류(독일어)·제목(한국어)·설명을 붙여서 왼쪽 정렬하고, 세 줄 묶음을 칸 전체 높이의 가운데에 놓습니다.
+   업데이트 날짜는 오른쪽 위, 화살표는 오른쪽 아래에 놓고, 둘은 같은 오른쪽 선에 섭니다(Training 타일과 같은 배치).
+   제목·설명 글자 크기는 옆 Lehrbuch·Training 타일과 같습니다. 1001px 이상에서는 타일 너비에 맞춰 바뀝니다.
+   핸드폰(620px 이하)은 아래 「핸드폰에서 한 줄에 하나(.zeile)」 규칙을 씁니다. */
+@media (min-width:621px){
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one li{min-width:0}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile{--go:36px;justify-content:center;min-height:110px;padding:14px 18px}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .upd{right:18px}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .lab{line-height:1.3}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .ttl{margin-top:4px;padding-right:calc(var(--go) + 10px);font-size:21px;line-height:1.25}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .dsc{margin-top:5px;padding-right:calc(var(--go) + 10px);font-size:13px;line-height:1.45;text-wrap:balance}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .tile-foot{position:absolute;right:18px;bottom:14px;margin:0;padding:0!important}
 }
-/* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자와 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker). 서버 답이 오기 전에는 숨김 */
+@media (min-width:1001px){
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one li{container-type:inline-size}
+#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .tile-foot{bottom:18px}
+}
+@supports (width:1cqw){@media (min-width:1001px){#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .ttl{font-size:clamp(20px,7.3cqw,25px)}#inhalt .cat[aria-labelledby="cat-grammatik"] .grid.one .tile .dsc{font-size:clamp(12.5px,4.1cqw,13.5px)}}}
+/* 접속자 카운터: 목차 맨 위 한 줄. 누적 접속자, 재방문율, 지금 공부 중인 인원(soda-counter Worker, tools/counter-worker), 맨 오른쪽에 회원 수(soda-members Worker). 서버 답이 오기 전에는 숨김 */
 #inhalt .vc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:12px 22px;background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;opacity:0;transition:opacity .4s var(--ease)}
 #inhalt .vc.on{opacity:1}
 #inhalt .vc[hidden]{display:none}
 #inhalt .vc-i{display:flex;align-items:baseline;gap:8px;min-width:0}
+#inhalt .vc-i[hidden]{display:none}
+#inhalt .vc-mem{margin-left:auto}
 #inhalt .vc-n{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
 #inhalt .vc-l{font-size:13px;font-weight:600;color:var(--text-m)}
+#inhalt .vc-u{margin-left:1px;font-size:15px;font-weight:700;letter-spacing:0}
 #inhalt .vc-dot{align-self:center;width:8px;height:8px;border-radius:50%;background:#2FA36B;box-shadow:0 0 0 0 rgba(47,163,107,.45);animation:vcp 2.4s ease-out infinite}
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 7px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 @media (prefers-reduced-motion:reduce){#inhalt .vc-dot{animation:none}#inhalt .vc{transition:none}}
-@media (max-width:620px){#inhalt .vc{padding:9px 14px;gap:4px 20px;border-radius:14px}#inhalt .vc-n{font-size:18px}#inhalt .vc-l{font-size:12px}}
+@media (max-width:620px){#inhalt .vc{padding:9px 14px;gap:4px 20px;border-radius:14px}#inhalt .vc-n{font-size:18px}#inhalt .vc-l{font-size:12px}#inhalt .vc-u{font-size:13px}}
+/* ── 핸드폰(620px 이하) 목차 정리 (2026.12.13) ──
+   맨 위: 공지사항(종)·회원·표지 버튼 줄을 다크 모드 버튼과 같은 높이에 두고, 제목 「SODA Lehrwerk」는 한 줄로 작게.
+   접속자 카운터: 2칸 × 2줄(왼쪽 누적 접속자·지금 공부 중, 오른쪽 재방문율·회원).
+   Grammatik·Training·Wortschatz·Modelltest: 한 줄에 하나. 분류·제목은 왼쪽, 업데이트 날짜는 오른쪽 가운데. 모든 칸에서 화살표 없음(아래 「핸드폰에서 한 줄에 하나(.zeile)」, 2026.12.14).
+   Lehrbuch: 그림·글자를 조금 작게. 묶음 안팎 여백을 줄임. */
+@media (max-width:620px){
+#inhalt .toc-tools{top:-9px}
+#inhalt .top-brand{margin:38px 0 14px}
+#inhalt .big{font-size:clamp(30px,10.4vw,46px);line-height:1.05}
+#inhalt .big span{display:inline}
+#inhalt .big .t1{margin-right:.22em}
+#inhalt .lead{margin-top:6px;font-size:14px}
+#inhalt .side-main{padding-bottom:14px}
+#inhalt .side-r{gap:12px}
+#inhalt .vc{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:6px 16px;padding:10px 14px}
+#inhalt .vc>.vc-i:nth-child(1){grid-area:1/1}
+#inhalt .vc>.vc-i:nth-child(2){grid-area:1/2;justify-self:end}
+#inhalt .vc>.vc-i:nth-child(3){grid-area:2/1}
+#inhalt .vc>.vc-i:nth-child(4){grid-area:2/2;justify-self:end;margin-left:0}
+#inhalt .cat{padding:12px 10px 10px}
+#inhalt .cat-h{margin:0 0 8px}
+#inhalt .cat .grid,#inhalt .cat .grid.three,#inhalt .cat .grid.one{gap:6px}
+#inhalt .cat .grid.one .tile .ttl{font-size:18px}
+#inhalt .cat.mt .mt-group{margin-top:16px}
+#inhalt .cat.mt .mt-h{margin:0 0 8px;font-size:14px}
+#inhalt .cat .grid.one .tile.buch{--pad:11px;--hd:22px;--hg:6px;--pic:52px;--gap:11px;--ttl:17px;--dsc:11.5px;--go:24px}
+}
+/* 핸드폰에서 한 줄에 하나(.zeile)와 화살표 숨김(620px 이하, 2026.12.14)
+   - 목차의 모든 칸에서 오른쪽 화살표(.go)를 숨깁니다. 칸 전체가 링크입니다.
+   - Grammatik·Training·Wortschatz·Modelltest·Lernmethoden 묶음(section.zeile)의 칸을 한 줄에 하나씩 놓습니다.
+     왼쪽에 분류·제목, 오른쪽 가운데에 업데이트 날짜를 놓고, 설명(.dsc)과 개수 표시(.metas)는 숨깁니다.
+     색이 있는 칸(Grammatik·Lernmethoden의 남색, Vokalab의 초록)은 바탕색을 두고 제목 크기를 다른 칸과 맞춥니다.
+     분류·제목 오른쪽 64px은 날짜(폭 50px 안팎) 자리이고, 글자가 그보다 길면 자르지 않고 줄을 바꿉니다.
+     다른 묶음도 같은 배치로 하려면 section에 zeile 클래스를 붙입니다. */
+@media (max-width:620px){
+#inhalt .cat .tile .go{display:none}
+#inhalt .cat .grid.one a.tile.buch .dsc{margin-right:0}
+#inhalt .cat.zeile .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#inhalt .cat.zeile .tile{min-height:0;padding:11px 14px;justify-content:center}
+#inhalt .cat.zeile .tile .upd{top:50%;right:14px;transform:translateY(-50%)}
+#inhalt .cat.zeile .tile .lab{padding-right:64px;line-height:1.3}
+#inhalt .cat.zeile .tile .ttl{margin-top:2px;padding-right:64px}
+#inhalt .cat.zeile .grid .tile .ttl{font-size:15.5px}
+#inhalt .cat.zeile .tile .tile-foot,#inhalt .cat.zeile .tile .dsc,#inhalt .cat.zeile .tile .metas{display:none}
+/* Modelltest: 레벨 오른쪽에 개수와 칩(.metas)을 붙여 한 줄로 놓습니다(375px 이상 핸드폰에서 모두 한 줄).
+   자리가 모자라면 칩 줄이 레벨 아래로 내려갑니다(말하기 실전 연습, 360px 이하의 C1 Hochschule·TDN 3–5). 레벨과 칩 사이는 20px, 오른쪽 72px은 날짜 자리입니다.
+   날짜가 없는 칸(말하기 실전 연습)은 오른쪽에 날짜 자리를 두지 않습니다.
+   묶음 설명 옆의 「가이드·해설 포함」 칩은 설명 옆에 자리가 없으면 통째로 다음 줄로 내려갑니다(.cat-h는 줄 바꿈이 되는 flex).
+   넓은 화면(621px 이상)도 같은 배치입니다(위 「Modelltest(621px 이상)」). */
+#inhalt .cat.zeile.mt .tile{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px 20px;padding-right:72px}
+#inhalt .cat.zeile.mt .tile:not(:has(.upd)){padding-right:14px}
+#inhalt .cat.zeile.mt .mt-group .tile .ttl{margin:0;padding-right:0}
+#inhalt .cat.zeile.mt .tile .tile-foot{display:flex;position:static;margin:0;padding:0!important;transform:none;min-width:0}
+#inhalt .cat.zeile.mt .tile .metas{display:flex;gap:3px}
+#inhalt .cat.zeile.mt .tile .meta,#inhalt .cat.zeile.mt .tile .tag{font-size:10.5px;padding:2px 6px}
+}
 </style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
+<script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',v,m=(document.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);}document.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';}catch(e){}if(!v||!window.fetch)return;function p(){if(document.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}}p();setInterval(p,60000);document.addEventListener('visibilitychange',p);})();</script>
 </head>
 <body>
 
@@ -384,9 +503,12 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   </div>
   <div class="hero">
     <h1 class="title" tabindex="-1"><span class="t1">SODA</span><span class="t2">Lehrwerk</span></h1>
+    <div class="cta-row">
     <a class="cta" href="#inhalt">목차 보기
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
+    <a class="cta sub" href="konto/" data-mem="cta" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원 가입 · 로그인</span></a>
+    </div>
   </div>
   <div class="cover-foot"><span>Innovative learning beyond the traditional</span><span>9 Lernbereiche</span></div>
 </main>
@@ -395,9 +517,10 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   <div class="split">
     <aside class="side-l">
       <div class="toc-tools">
-        <button type="button" class="pill ntc" data-ntc aria-haspopup="dialog" aria-label="공지사항">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>공지사항
+        <button type="button" class="pill ntc" data-ntc aria-haspopup="dialog" aria-label="공지사항" title="공지사항">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         </button>
+        <a class="pill mem" href="konto/" data-mem="pill" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원</span></a>
         <a class="pill" href="#">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>표지
         </a>
@@ -416,18 +539,28 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
     <nav class="side-r" aria-label="학습 자료">
       <div class="vc" id="vc" hidden role="group" aria-label="접속자 수">
         <div class="vc-i"><b class="vc-n" id="vc-total">0</b><span class="vc-l">누적 접속자</span></div>
+        <div class="vc-i" id="vc-rate-i" hidden><b class="vc-n" id="vc-rate">0%</b><span class="vc-l">재방문율</span></div>
         <div class="vc-i"><span class="vc-dot" aria-hidden="true"></span><b class="vc-n" id="vc-live">0</b><span class="vc-l">지금 공부 중</span></div>
+        <div class="vc-i vc-mem" id="vc-mem-i" hidden><span class="vc-l">회원</span><b class="vc-n"><span id="vc-mem">0</span><span class="vc-u">명</span></b></div>
       </div>
-      <section class="cat" aria-labelledby="cat-grammatik">
+      <section class="cat zeile" aria-labelledby="cat-grammatik">
         <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
         <ul class="grid one">
-        <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.06</span></span>
+        <li><a class="tile" href="grammatik/" style="--i:0"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
           <span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">Lektion 37개 · C1 문법 9개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li><a class="tile" href="grammatik/#/uebungen" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.11.27</span></span>
+        <li><a class="tile" href="grammatik/#/uebungen" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
           <span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">Lektion별 연습 46개 · 1,667문항</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
+        <li><a class="tile" href="formentrainer/" style="--i:2"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
+          <span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
+        <li><a class="tile" href="fehlerklinik/" style="--i:3"><span class="upd"><span>업데이트</span><span>2026.12.17</span></span>
+          <span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </section>
@@ -460,14 +593,14 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         </div></li>
         </ul>
       </section>
-      <section class="cat" aria-labelledby="cat-training">
+      <section class="cat zeile" aria-labelledby="cat-training">
         <header class="cat-h"><h2 id="cat-training">Training</h2></header>
         <ul class="grid three">
         <li><a class="tile" href="lesetraining/" style="--i:1"><span class="upd"><span>업데이트</span><span>2026.12.07</span></span>
           <span class="lab">Lesetraining</span><b class="ttl">독해 훈련</b>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li><a class="tile" href="hoertraining/" style="--i:2"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
+<li><a class="tile" href="hoertraining/" style="--i:2"><span class="upd"><span>업데이트</span><span>2026.12.13</span></span>
           <span class="lab">Hörtraining</span><b class="ttl">듣기 훈련</b>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -483,20 +616,24 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
           <span class="lab">Diktattraining</span><b class="ttl">받아쓰기 훈련</b>
           <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
+<li><a class="tile" href="nuancentraining/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.11</span></span>
+          <span class="lab">Nuancentraining</span><b class="ttl">뉘앙스 훈련</b>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
         </ul>
       </section>
-      <section class="cat zert wort" aria-labelledby="cat-wortschatz">
+      <section class="cat zert wort zeile" aria-labelledby="cat-wortschatz">
         <header class="cat-h"><h2 id="cat-wortschatz">Wortschatz</h2></header>
         <ul class="grid three">
-        <li style="grid-column:1/-1"><a class="tile hl" href="vokalab/" style="--i:4"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
+        <li><a class="tile hl" href="vokalab/" style="--i:4"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
           <span class="lab">Vokalab</span><b class="ttl">독일어 단어장 A1–C1</b><span class="dsc">주차별 목표, 테스트, 관사·복수 훈련, Business·Pflege·Medizin·Technik·Musik·Kunst·Philosophie 분야 단어</span>
           <span class="tile-foot"><span class="metas"></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li class="half"><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+        <li><a class="tile" href="praepositionen/" style="--i:5"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b><span class="dsc">전치사 설명, 비교, 퀴즈</span>
           <span class="tile-foot"><span class="metas"><span class="meta">전치사 80개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-        <li class="half"><a class="tile" href="praefixe/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
+        <li><a class="tile" href="praefixe/" style="--i:6"><span class="upd"><span>업데이트</span><span>2026.12.10</span></span>
           <span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b><span class="dsc">분리·비분리 전철(접두사) 설명과 장면 그림, 동사 가족, 비교, 퀴즈</span>
           <span class="tile-foot"><span class="metas"><span class="meta">전철 47항목</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
@@ -512,41 +649,32 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
           <span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A1–B2 · 279장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li class="half"><a class="tile" href="kuerze-wuerze/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
+<li><a class="tile" href="kuerze-wuerze/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.11.05</span></span>
           <span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 256장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
-<li class="half"><a class="tile" href="business-deutsch/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
+<li><a class="tile" href="business-deutsch/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.16</span></span>
           <span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b><span class="dsc">플래시카드 학습</span>
           <span class="tile-foot"><span class="metas"><span class="meta">A2–C1 · 270장</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </section>
-      <section class="cat zert solo" aria-labelledby="cat-lernmethoden">
-        <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
-        <ul class="grid one">
-        <li><a class="tile" href="lernmethoden/" style="--i:10"><span class="upd"><span>업데이트</span><span>2026.12.09</span></span>
-          <span class="lab">SODA Lernmethoden</span><b class="ttl">독일어 공부법</b><span class="dsc">연구를 근거로 정리한 어휘, 문법, 읽기, 듣기, 말하기, 쓰기 공부법</span>
-          <span class="tile-foot"><span class="metas"><span class="meta">글 43편</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-        </a></li>
-        </ul>
-      </section>
-      <section class="cat zert mt" aria-labelledby="cat-modelltest">
-        <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-note">페이퍼 시험과 디지털 시험 · 말하기 실전 연습</span></header>
+      <section class="cat zert mt zeile" aria-labelledby="cat-modelltest">
+        <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-note">페이퍼 시험과 디지털 시험 · 말하기 실전 연습</span><span class="tag">가이드·해설 포함</span></header>
       <div class="mt-group mt-goethe" role="group" aria-labelledby="mt-goethe-h">
         <h3 class="mt-h" id="mt-goethe-h">Goethe-Zertifikat</h3>
         <ul class="grid three">
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" style="--i:11"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">A2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 10개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">10개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" style="--i:12"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 10개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">10개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" style="--i:13"><span class="upd"><span>업데이트</span><span>2026.12.01</span></span>
           <b class="ttl">B2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 7개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">7개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -555,15 +683,15 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" style="--i:14"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 8개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">8개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" style="--i:15"><span class="upd"><span>업데이트</span><span>2026.11.30</span></span>
           <b class="ttl">B2</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 7개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">7개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
 <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" style="--i:16"><span class="upd"><span>업데이트</span><span>2026.12.01</span></span>
           <b class="ttl">C1 Hochschule</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 8개</span><span class="tag">+ 시험 가이드</span><span class="tag">+ 해설</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">8개</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -572,7 +700,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="testdaf/" style="--i:17"><span class="upd"><span>업데이트</span><span>2026.12.02</span></span>
           <b class="ttl">TDN 3–5</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 3개</span><span class="tag">디지털 전용</span><span class="tag">+ 전체 시험</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">3개</span><span class="tag">디지털 전용</span><span class="tag">전체 시험</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
@@ -581,19 +709,28 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
         <ul class="grid three">
 <li><a class="tile" href="dtz/" style="--i:18"><span class="upd"><span>업데이트</span><span>2026.12.02</span></span>
           <b class="ttl">A2–B1</b>
-          <span class="tile-foot"><span class="metas"><span class="meta">Modelltest 2개</span><span class="tag">페이퍼 전용</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+          <span class="tile-foot"><span class="metas"><span class="meta">2개</span><span class="tag">페이퍼 전용</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
       <div class="mt-group mt-sprechen" role="group" aria-labelledby="mt-sprechen-h">
         <h3 class="mt-h" id="mt-sprechen-h">SODA Sprechen</h3>
         <ul class="grid three">
-<li class="wide"><a class="tile" href="sprechen/" style="--i:19">
+<li><a class="tile" href="sprechen/" style="--i:19">
           <b class="ttl">말하기 실전 연습</b>
           <span class="tile-foot"><span class="metas"><span class="meta">시험관·파트너와 Teil별 연습</span><span class="tag">수강생 전용 · 로그인</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
         </a></li>
         </ul>
       </div>
+      </section>
+      <section class="cat zert solo zeile" aria-labelledby="cat-lernmethoden">
+        <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
+        <ul class="grid one">
+        <li><a class="tile" href="lernmethoden/" style="--i:20"><span class="upd"><span>업데이트</span><span>2026.12.09</span></span>
+          <b class="ttl">독일어 공부법</b>
+          <span class="tile-foot"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        </a></li>
+        </ul>
       </section>
     </nav>
   </div>
@@ -618,13 +755,19 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   }
   window.addEventListener('hashchange',function(){route(true);});
   route(false);
+  /* 주소에 #inhalt를 붙여 바로 열면 브라우저가 목차가 나타나는 움직임(위로 12px) 중간에 맞춰 몇 px 내려 둡니다. 맨 위로 되돌림(사용자가 스크롤한 경우는 그대로) */
+  function top0(){if(location.hash==='#inhalt'&&window.scrollY>0&&window.scrollY<16)window.scrollTo(0,0);}
+  window.addEventListener('load',function(){top0();setTimeout(top0,500);});
 })();
 </script>
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
 .ntc{font-family:inherit;line-height:1.6;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .ntc.on{color:var(--accent)}
-.ntc .nb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin:0 -6px 0 2px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+/* 공지사항 버튼은 종 모양만(2026.12.14). 이름은 aria-label·title로. 읽지 않은 공지가 있으면 종 옆에 수 */
+.pill.ntc{min-width:36px;padding:0 9px;gap:0;justify-content:center}
+.pill.ntc svg{width:16px;height:16px}
+.ntc .nb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin:0 -3px 0 5px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
 html.nt-lock,html.nt-lock body{overflow:hidden}
 .nt-sheet{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:var(--f-sans);color:var(--text)}
 .nt-bg{position:absolute;inset:0;background:rgba(20,24,36,.45)}
@@ -853,13 +996,14 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 })();
 </script>
 <!-- ===== /목차 공지사항 ===== -->
-<!-- ===== 접속자 카운터 (누적 접속자 · 지금 공부 중) ===== -->
+<!-- ===== 접속자 카운터 (누적 접속자 · 재방문율 · 지금 공부 중) ===== -->
 <script>
 /* 서버(Cloudflare Worker soda-counter)의 /stats를 불러와 목차 맨 위 카운터에 표시합니다. 만드는 법·설정은 README 「접속자 카운터」.
    - 각 학습 앱 페이지가 1분마다 보내는 신호로 접속 중인 사람을 셉니다(페이지 head의 #soda-presence).
+   - 재방문율은 서버가 보내 준 rate(%)를 그대로 씁니다. 값이 없으면 그 칸만 숨깁니다.
    - 서버가 답하지 않으면 카운터는 숨겨 둔 채로 두고, 한 번 나온 뒤 잠시 끊기면 마지막 숫자를 그대로 둡니다. */
 (function(){
-  var URL='https://soda-counter.windschlaf.workers.dev/stats',box=document.getElementById('vc'),t=document.getElementById('vc-total'),l=document.getElementById('vc-live'),timer=null,LIVE_BASE=6;/* 지금 공부 중 = 기본 6명 + 실제 접속 인원 */
+  var URL='https://soda-counter.windschlaf.workers.dev/stats',box=document.getElementById('vc'),t=document.getElementById('vc-total'),l=document.getElementById('vc-live'),rt=document.getElementById('vc-rate'),ri=document.getElementById('vc-rate-i'),timer=null,LIVE_BASE=6;/* 지금 공부 중 = 기본 6명 + 실제 접속 인원 */
   if(!box||!t||!l||!window.fetch)return;
   function fmt(n){return Number(n).toLocaleString('ko-KR');}
   function load(){
@@ -867,6 +1011,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
     fetch(URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
       if(!d||!isFinite(d.total)||!isFinite(d.live))return;
       t.textContent=fmt(d.total);l.textContent=fmt(LIVE_BASE+Number(d.live));
+      if(rt&&ri){if(d.rate!=null&&isFinite(d.rate)){rt.textContent=Number(d.rate).toFixed(1)+'%';ri.hidden=false;}else ri.hidden=true;}
       if(box.hidden){box.hidden=false;requestAnimationFrame(function(){box.classList.add('on');});}
     }).catch(function(){});
   }
@@ -875,7 +1020,47 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
   start();
 })();
 </script>
+<script>
+/* 회원 수: Lehrwerk 회원 서버(soda-members Worker, tools/members-worker)의 /stats. 카운터 줄 맨 오른쪽에 「회원 ○명」으로 보이고, 답이 없거나 0명이면 숨깁니다. 5분마다 다시 불러옵니다 */
+(function(){
+  var URL='https://soda-members.windschlaf.workers.dev/stats',it=document.getElementById('vc-mem-i'),n=document.getElementById('vc-mem'),last=0;
+  if(!it||!n||!window.fetch)return;
+  function load(){
+    if(document.visibilityState==='hidden'||Date.now()-last<60000)return;
+    last=Date.now();
+    fetch(URL,{credentials:'omit'}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(d){
+      if(!d||!d.ok||!isFinite(d.members))return;
+      n.textContent=Number(d.members).toLocaleString('ko-KR');it.hidden=!(d.members>0);
+    }).catch(function(){});
+  }
+  load();setInterval(load,300000);
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load();});
+})();
+</script>
 <!-- ===== /접속자 카운터 ===== -->
+<!-- ===== 회원 버튼 (표지 「회원 가입 · 로그인」, 목차 「회원」) ===== -->
+<script>
+/* Lehrwerk 회원(konto/)으로 로그인하면 표지와 목차의 회원 버튼에 아이디를 보여 줍니다. 서버·화면 설명은 README 「회원」.
+   로그인 정보는 localStorage 'soda-member:session'에 있고, 이 스크립트는 읽기만 합니다. */
+(function(){
+  var KEY='soda-member:session';
+  function who(){ try{ var m=JSON.parse(localStorage.getItem(KEY)||'null'); return m&&m.v===1&&typeof m.login==='string'&&m.exp>Date.now()?m.login:''; }catch(e){ return ''; } }
+  function paint(){
+    var id=who(), els=document.querySelectorAll('[data-mem]');
+    for(var i=0;i<els.length;i++){
+      var a=els[i], t=a.querySelector('.mem-t');
+      if(t) t.textContent=id||(a.getAttribute('data-mem')==='pill'?'회원':'회원 가입 · 로그인');
+      a.setAttribute('aria-label',id?'내 계정 '+id:'회원 가입 또는 로그인');
+      if(id) a.setAttribute('data-on',''); else a.removeAttribute('data-on');
+      a.title=id?'내 계정 · '+id:'회원 가입 · 로그인';
+    }
+  }
+  paint();
+  window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===null) paint(); });
+  window.addEventListener('pageshow',paint);
+})();
+</script>
+<!-- ===== /회원 버튼 ===== -->
 <!-- ===== SODA 공통 홈 화면에 앱 추가 ===== -->
 <style id="a2hs-css">
 .a2hs-btn{display:block;width:-webkit-max-content;width:max-content;align-self:flex-start;margin:14px 0 0;padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;line-height:1.4;color:#6B6B66;cursor:pointer;border-radius:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#CFCEC8;-webkit-tap-highlight-color:transparent}
@@ -985,7 +1170,8 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'a2hs-btn'; b.textContent = '홈 화면에 앱 추가'; b.hidden = !can();
       b.addEventListener('click', onClick);
-      cta.parentNode.insertBefore(b, cta.nextSibling);
+      var at = (cta.closest && cta.closest('.cta-row')) || cta; /* 버튼 줄이 있으면 그 아래 */
+      at.parentNode.insertBefore(b, at.nextSibling);
     }
   }
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; refresh(); });

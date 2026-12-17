@@ -11,7 +11,8 @@ src/shell.html 의 자리 표시
     /*FILE:이름*/       src/이름
     /*FILES:daten*/     src/daten/*.js (파일 이름 순서)
 
-대표 문장 그림은 img/*.webp 에 따로 둡니다(src/daten/40-bilder.js 가 가리킵니다).
+대표 문장 그림은 img/*.webp 에(src/daten/40-bilder.js 가 가리킵니다), 전철의 핵심 그림은 img/k/*.webp 에
+따로 둡니다(파일 이름은 전철 열쇠, src/bilder.js 의 kfile).
 """
 import json
 import os
@@ -47,21 +48,24 @@ def check():
     for line in r.stdout.splitlines():
         if line.startswith('IMG '):          # check.js 가 알려 주는 그림 파일 이름
             ok = bilder(json.loads(line[4:])) and ok
+        elif line.startswith('KERN '):       # 전철의 핵심 그림(img/k/)
+            ok = bilder(json.loads(line[5:]), 'k') and ok
         else:
             print(line)
     sys.stderr.write(r.stderr)
     return ok
 
 
-def bilder(names):
-    """img/ 에 그림 파일이 있는지, 쓰지 않는 파일이 남았는지 봅니다."""
-    d = os.path.join(HERE, 'img')
-    have = set(os.listdir(d)) if os.path.isdir(d) else set()
+def bilder(names, sub=''):
+    """img/(대표 문장 그림)와 img/k/(전철의 핵심 그림)에 그림 파일이 있는지, 쓰지 않는 파일이 남았는지 봅니다."""
+    d = os.path.join(HERE, 'img', sub)
+    where = 'img/' + (sub + '/' if sub else '')
+    have = {f for f in os.listdir(d) if os.path.isfile(os.path.join(d, f))} if os.path.isdir(d) else set()
     want = {n.split('/')[-1] for n in names}
     for n in sorted(want - have):
-        print('  오류 그림 파일이 없습니다: img/' + n, file=sys.stderr)
+        print('  오류 그림 파일이 없습니다: ' + where + n, file=sys.stderr)
     for n in sorted(have - want):
-        print('  확인 쓰지 않는 그림 파일: img/' + n)
+        print('  확인 쓰지 않는 그림 파일: ' + where + n)
     return not (want - have)
 
 

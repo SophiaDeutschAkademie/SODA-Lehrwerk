@@ -78,7 +78,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Bleib bitte im Auto, ___ ich zurück bin.",
-      "ko": "내가 돌아올 때까지 차에 있어 주세요.",
+      "ko": "내가 돌아올 때까지 차에 있어 줘.",
       "h": "~할 때까지",
       "a": [
         "bis"
@@ -160,7 +160,7 @@
         "Bevor"
       ],
       "a": 0,
-      "e": "명사(dem Konzert) 앞에는 전치사 nach를 써요.<br>nachdem은 문장 앞, danach는 혼자 첫 자리에 와요."
+      "e": "명사(dem Konzert) 앞에는 전치사 nach를 써요.<br>nachdem 뒤에는 문장이 오고, danach는 혼자 첫 자리에 와요."
     },
     {
       "lv": 1,
@@ -173,7 +173,7 @@
         "Bevor"
       ],
       "a": 0,
-      "e": "앞 문장을 받는 접속부사 danach가 첫 자리에 오고 바로 동사가 와요."
+      "e": "앞 문장을 가리키는 접속부사 danach가 첫 자리에 오고 바로 동사가 와요."
     },
     {
       "lv": 1,
@@ -203,7 +203,7 @@
       "lv": 1,
       "t": "fill",
       "q": "Ruf mich bitte an, ___ dein Zug in Köln ankommt.",
-      "ko": "기차가 쾰른에 도착하면 전화해 주세요.",
+      "ko": "기차가 쾰른에 도착하면 전화해 줘.",
       "h": "",
       "a": [
         [
@@ -271,7 +271,7 @@
     {
       "lv": 2,
       "t": "mc",
-      "q": "'일이 끝나자마자 너한테 갈게요.'",
+      "q": "'일이 끝나자마자 너한테 갈게.'",
       "o": [
         "Sobald ich mit der Arbeit fertig bin, komme ich zu dir.",
         "Sobald ich mit der Arbeit fertig bin, ich komme zu dir.",
@@ -322,7 +322,7 @@
         "Bevor"
       ],
       "a": 0,
-      "e": "앞 문장을 받아 '그 뒤로 지금까지'는 접속부사 seitdem이에요. 바로 뒤에 동사가 와요."
+      "e": "앞 문장을 가리키면서 '그 뒤로 지금까지'를 뜻하는 접속부사는 seitdem이에요. 바로 뒤에 동사가 와요."
     },
     {
       "lv": 2,
@@ -429,7 +429,7 @@
       "lv": 3,
       "t": "fill",
       "q": "___ hast du Zeit? – ___ ich morgen früher Feierabend habe, rufe ich dich an. Letzte Woche, ___ du angerufen hast, war ich leider beim Sport.",
-      "ko": "언제 시간 있어요? – 내일 일찍 퇴근하면 전화할게요. 지난주에 네가 전화했을 때는 아쉽게도 운동 중이었어요.",
+      "ko": "언제 시간 있어? – 내일 일찍 퇴근하면 전화할게. 지난주에 네가 전화했을 때는 아쉽게도 운동 중이었어.",
       "h": [
         "",
         "",
