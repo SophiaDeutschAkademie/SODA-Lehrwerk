@@ -1411,7 +1411,8 @@ html[data-theme="dark"] .fm-bar.fl i{background:#E0B26E}
   #hub .fm-world[data-n="2"]{grid-template-columns:minmax(0,1fr)}
   #hub .fm-world[data-n="1"] .fm-sc{aspect-ratio:1.5/1}
   #hub .fm-world[data-n="2"] .fm-sc{aspect-ratio:1.7/1}
-  #hub .fm-env{order:3;width:100%}
+  #hub .fm-env{order:3;flex:1 1 calc(100% - 120px);min-width:0}
+  #hub .fm-card-h .fm-offbtn{order:4;margin-left:auto}
 }
 
 /* 레벨 선택 칸의 농장 줄 */
@@ -1569,6 +1570,17 @@ html[data-theme="dark"] .fm-toast{background:#D3EEE6;color:#0F241F}
 .fm-au{font-size:11px;font-weight:800;color:#fff;background:rgba(43,132,115,.94);padding:3px 7px;border-radius:3px;white-space:nowrap}
 #hub .fm-card-h .fm-auto{margin-left:auto}
 #hub .fm-card-h .fm-auto+.fm-soda{margin-left:0}
+/* 농장 끄기·켜기 */
+.fm-offbtn{display:inline-flex;align-items:center;border:1px solid var(--fm-line);background:transparent;color:var(--fm-sub);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap}
+.fm-offbtn:hover{border-color:var(--fm-sub);color:var(--fm-ink)}
+.fm-offbtn:focus-visible{outline:2px solid var(--fm-acc);outline-offset:2px}
+#hub .fm-card.fm-off{padding:13px 16px}
+#hub .fm-card.fm-off .fm-card-h{margin-bottom:6px}
+#hub .fm-off-k{font-size:12px;font-weight:700;color:var(--fm-sub);border:1px solid var(--fm-line);border-radius:999px;padding:2px 10px;line-height:1.4}
+#hub .fm-card-h .fm-on{margin-left:auto}
+#hub .fm-off-p{margin:0;font-size:13px;line-height:1.6;color:var(--fm-sub)}
+#hub .l4-farm.off{grid-template-columns:minmax(0,1fr) auto}
+#hub .l4-farm.off .l4-farm-k{color:var(--fm-sub)}
 #hub .fm-root .fm-top-a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
 @media(max-width:700px){#hub .fm-root .fm-top-a{flex-direction:row;align-items:center;flex-wrap:wrap}}
 @media(max-width:600px){#hub .fm-card-h .fm-auto{padding:4px 10px 4px 5px;font-size:12.5px}#hub .fm-card-h .fm-auto b{display:none}}
@@ -6719,6 +6731,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 자동 모드(au: [켜짐 1/0, 바꾼 시각], 농장마다 따로): 켠 뒤로 흐른 시간 동안 배부름이 35 아래로 내려간 동물에게 가진 먹이를 하나씩 줍니다.
      아무것도 사지 않고(상점 물건은 학생이 직접 삼), 수확·약 먹이기도 하지 않습니다. 먹인 수는 「자동 모드: …」 소식(세 번째 칸 {f})에 남깁니다.
    - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
+   - 농장 끄기: 농장마다 off = [1 꺼짐 / 0 켜짐, 바꾼 시각](합칠 때 나중 쪽). 꺼 둔 동안 sim은 아무것도 하지 않고(시간 멈춤),
+     목표 SODA·퀴즈도 멈춤. 다시 켜면 동물마다 st 를 켠 시각으로 옮김. 허브 카드·레벨 칸은 한 줄로 접히고 「농장 켜기」.
    - 단어 퀴즈: 횟수 제한 없음. 학습됨·테스트 통과 단어에서 한 번에 10개(오늘 아직 안 나온 단어부터)를 객관식으로 내고, 그날 처음 나온 단어를 맞히면 1개마다 SODA +1.
      같은 단어는 하루에 한 번만 셉니다(qz.w: 오늘 나온 단어, 1 맞힘 0 틀림). SODA는 기기마다 하루 한 칸 cl['q'+날짜+'.'+기기]에 더합니다.
    - 하늘과 계절: 기기의 시간대(Intl)로 지역을 정하고 해의 높이를 계산합니다. 남반구는 계절이 반대이고, 위도 15도 안쪽은 겨울이 없습니다.
@@ -6870,6 +6884,19 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var t = now();
     act(id, function (F) { F.au = [on ? 1 : 0, t]; ev(F, t, on ? '자동 모드를 켰습니다.' : '자동 모드를 껐습니다.'); });
   }
+  /* 농장 끄기: 농장마다 off = [꺼짐 1/켜짐 0, 바꾼 시각]. 꺼 둔 동안에는 시간이 흐르지 않고(배고픔·건강·자람·돌발 상황 없음),
+     오늘의 목표 SODA와 단어 퀴즈도 멈춥니다. 다시 켜면 동물마다 st 를 켠 시각으로 옮겨 끈 때 모습 그대로 이어집니다 */
+  function offOf(F) { return !!(F && F.off && +F.off[0]); }
+  function farmOff(id) { return offOf(load(id)); }
+  function setOff(id, off) {
+    var t = now();
+    return act(id, function (F) {
+      if (offOf(F) === !!off) return false;
+      F.off = [off ? 1 : 0, t];
+      if (!off) Object.keys(F.an).forEach(function (k) { var a = F.an[k]; a.st = t; a.m = Math.max(+a.m || 0, t); });
+      ev(F, t, off ? '농장을 껐습니다. 다시 켤 때까지 동물은 배고파지지 않고 자라지도 않습니다.' : '농장을 다시 켰습니다.');
+    });
+  }
   function create(id, t) {
     var C = FM[id], F = norm({ v: 1, lv: id, c: t, m: t, an: {} });
     F.cl['w' + Math.round(t).toString(36)] = WELCOME_SODA;          // 농장을 연 시각을 붙여 둡니다(같은 농장은 한 번, 로그인 전에 따로 연 농장은 따로)
@@ -6950,6 +6977,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     return '';
   }
   function sim(F, until) {
+    if (offOf(F)) return 0;                                         // 꺼 둔 농장: 시간이 흐르지 않습니다
     var news = 0, autoT = autoOf(F) ? +F.au[1] || 0 : Infinity, fed = 0, ks = Object.keys(F.an), minSt = until;
     ks.forEach(function (k) { minSt = Math.min(minSt, Math.max(+F.an[k].st || until, until - CATCH)); });
     var EVS = ks.length && minSt < until ? eventsIn(F, minSt, until) : [];
@@ -7134,6 +7162,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var T = dnum(now()), F = ensure(info.id, true);
     if (!F) return null;
     if (F.cl['g' + T]) return 'done';
+    if (offOf(F)) return 'off';                                     // 꺼 둔 농장은 목표 SODA를 받지 않습니다
     if (!(info.today >= info.quota)) return 'todo';
     F = load(info.id) || F;
     if (F.cl['g' + T]) return 'done';
@@ -7145,7 +7174,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
 
   /* ---------- 합치기(다른 기기의 같은 농장 기록) ----------
      동물: 동물마다 나중에 바뀐 쪽. 산 시설: 먼저 산 시각. 누적값(inv·bank): 기기마다 큰 값. 보상(cl): 둘을 모두.
-     퀴즈: 같은 날이면 쓴 횟수는 큰 쪽, 진행 중인 문제는 나중 쪽. 소식(ev): 둘을 합쳐 최근 것만. */
+     퀴즈: 같은 날이면 쓴 횟수는 큰 쪽, 진행 중인 문제는 나중 쪽. 자동 모드·농장 끄기: 나중에 바꾼 쪽. 소식(ev): 둘을 합쳐 최근 것만. */
   function maxMap(a, b) { var o = {}, k; a = a || {}; b = b || {}; for (k in a) o[k] = +a[k] || 0; for (k in b) o[k] = Math.max(+o[k] || 0, +b[k] || 0); return o; }
   function merge(a, at, b, bt) {
     var x, y;
@@ -7178,6 +7207,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var ax = Array.isArray(x.au) ? x.au : null, ay = Array.isArray(y.au) ? y.au : null;
     out.au = ax && ay ? ((+ay[1] || 0) >= (+ax[1] || 0) ? ay : ax) : ax || ay || undefined;
     if (!out.au) delete out.au;
+    var fx = Array.isArray(x.off) ? x.off : null, fy = Array.isArray(y.off) ? y.off : null;   // 농장 끄기: 나중에 바꾼 쪽
+    out.off = fx && fy ? ((+fy[1] || 0) >= (+fx[1] || 0) ? fy : fx) : fx || fy || undefined;
+    if (!out.off) delete out.off;
     var qa = od.qz && typeof od.qz === 'object' ? od.qz : null, qb = nw.qz && typeof nw.qz === 'object' ? nw.qz : null;
     if (qa && qb) {
       if (qa.d === qb.d) {
@@ -8374,6 +8406,10 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       };
     });
   }
+  function offBtn(id) {
+    return '<button type="button" class="fm-offbtn" data-off="' + id + '" title="농장을 끄면 다시 켤 때까지 동물은 배고파지지 않고 자라지도 않습니다. 오늘의 목표 SODA와 단어 퀴즈도 멈춥니다">농장 끄기</button>';
+  }
+  var OFF_MSG = '농장을 껐습니다. 다시 켤 때까지 동물은 배고파지지 않고 자라지도 않습니다.', ON_MSG = '농장을 다시 켰습니다. 끈 때 모습 그대로 이어집니다.';
   /* 자리를 비운 동안 자동 모드가 한 일(이 기기에서 아직 알리지 않은 것)을 한 번 알립니다 */
   function awaySummary(ids) {
     var seen = 0; try { seen = +localStorage.getItem('voka-farm-seen') || 0; } catch (e) {}
@@ -8489,9 +8525,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function card(el, ctx) {
     if (!el || !ctx || !FM[ctx.id]) return;
     cardCtx = ctx;
+    if (farmOff(ctx.id)) { offCard(el, ctx); return; }
+    el.classList.remove('fm-off');
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now(), anyProd = false, anyHungry = false;
     ids.forEach(function (id) { var a = alerts(farms[id], t); if (a.prodN) anyProd = true; if (a.hungry) anyHungry = true; });
-    var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(ctx.id) + sodaTag(wallet()) + '</div>';
+    var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(ctx.id) + sodaTag(wallet()) + offBtn(ctx.id) + '</div>';
     var side = goalBox(ctx.info) + quizBox(ctx.info) + '<div class="fm-acts">' +
       '<button type="button" class="btn' + (anyHungry ? ' fm-hot' : '') + '" data-fm="feed">먹이 주기</button>' +
       '<button type="button" class="btn' + (anyProd ? ' fm-hot' : '') + '" data-fm="collect"' + (anyProd ? '' : ' disabled') + '>수확하기</button>' +
@@ -8517,6 +8555,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       Object.keys(el.__fmScenes).forEach(function (id) { refreshScene(el.__fmScenes[id], farms[id]); });
     }
     bindAuto(el, function () { card(el, ctx); });
+    el.querySelector('[data-off]').onclick = function () { setOff(ctx.id, true); toast(OFF_MSG); card(el, ctx); };
     if (!keep) awaySummary(ids);
     el.querySelector('[data-fm="feed"]').onclick = function () { var r = feedAll(ids); toast(feedMsg(r)); card(el, ctx); };
     el.querySelector('[data-fm="collect"]').onclick = function () { var r = collectAll(ids); if (r.soda) toast(r.n + '개를 수확했습니다 · SODA +' + r.soda); card(el, ctx); };
@@ -8524,10 +8563,26 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var qb = el.querySelector('.fm-qbtn'); if (qb) qb.onclick = function () { quiz(ctx, 'card'); };
   }
 
+  function offCard(el, ctx) {
+    el.classList.add('fm-card'); el.classList.add('fm-off');
+    el.__fmIds = null; el.__fmScenes = null;                         // 다시 켜면 그림부터 새로 그립니다
+    el.innerHTML = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-off-k">꺼짐</span>' +
+      '<button type="button" class="btn primary fm-on" data-on="' + ctx.id + '">농장 켜기</button></div>' +
+      '<p class="fm-off-p">' + esc(jo(FM[ctx.id].name, '을', '를')) + ' 꺼 두었습니다. 다시 켤 때까지 동물은 배고파지지 않고 자라지도 않으며, 오늘의 목표 SODA와 단어 퀴즈도 멈춥니다. 켜면 끈 때 모습 그대로 이어집니다.</p>';
+    el.querySelector('[data-on]').onclick = function () { setOff(ctx.id, false); toast(ON_MSG); card(el, ctx); };
+  }
+
   /* ---------- 레벨 선택 칸의 농장 줄 ----------
      ctx: { id, info, planned(목표가 있는지), back, backLabel, setup(목표 정하러 가기) } */
   function strip(el, ctx) {
     if (!el || !ctx || !FM[ctx.id]) return;
+    if (farmOff(ctx.id)) {
+      el.className = 'l4-farm off';
+      el.innerHTML = '<div class="l4-farm-t"><span class="l4-farm-k">농장 · 꺼짐</span><b>' + esc(FM[ctx.id].name) + '</b><span>다시 켜면 끈 때 모습 그대로 이어집니다.</span></div>' +
+        '<button type="button" class="l4-farm-go">농장 켜기</button>';
+      el.querySelector('.l4-farm-go').onclick = function () { setOff(ctx.id, false); toast(ON_MSG); strip(el, ctx); };
+      return;
+    }
     var exists = !!load(ctx.id), live = exists || ctx.planned, F = live ? view(ctx.id, true) : create(ctx.id, now()), t = now(), a = alerts(F, t);
     var by = {}, ord = [];
     list(F).forEach(function (an) { var n = SP[an.sp].n; if (!by[n]) { by[n] = 0; ord.push(n); } by[n]++; });
@@ -8559,9 +8614,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
   function renderView(full) {
     if (!V || !hub) return;
-    var ctx = V.ctx, ids = worldIds(ctx.id), farms = viewAll(ids), t = now();
+    var ctx = V.ctx;
+    if (farmOff(ctx.id)) { var bk = ctx.back; V = null; closeDialog(); bk(); return; }   // 다른 기기나 이 화면에서 농장을 껐을 때
+    var ids = worldIds(ctx.id), farms = viewAll(ids), t = now();
     if (V.shop && ids.indexOf(V.shop) < 0) V.shop = ctx.id;
-    var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(ctx.id) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
+    var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(ctx.id) + offBtn(ctx.id) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
     var tabs = '<div class="fm-tabs" role="tablist">' + [['care', '돌보기'], ['shop', '상점'], ['log', 'SODA 기록'], ['help', '농장 안내']].map(function (x) {
       return '<button type="button" role="tab" class="fm-tab' + (V.tab === x[0] ? ' on' : '') + '" data-t="' + x[0] + '" aria-selected="' + (V.tab === x[0]) + '">' + x[1] + '</button>';
     }).join('') + '</div>';
@@ -8589,6 +8646,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
   function bindView(root, ids) {
     bindAuto(root, function () { renderView(); });
+    var ob = root.querySelector('#fm-top [data-off]'); if (ob) ob.onclick = function () { setOff(V.ctx.id, true); toast(OFF_MSG); renderView(); };
     root.querySelectorAll('.fm-tab').forEach(function (b) { b.onclick = function () { V.tab = b.getAttribute('data-t'); renderView(); }; });
     var qb = root.querySelector('#fm-top .fm-qbtn'); if (qb) qb.onclick = function () { quiz(V.ctx, 'view'); };
     root.querySelectorAll('[data-feed]').forEach(function (b) { b.onclick = function () { var r = feedAll([b.getAttribute('data-feed')]); toast(feedMsg(r)); renderView(); }; });
@@ -8682,12 +8740,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<li>좋은 일: 무지개(다 자란 동물이 수확물 하나 더), 포근한 햇살(건강 +20), 별똥별(밤, SODA +5).</li></ul>' +
       '<h3>자동 모드</h3><ul><li>자동 모드를 켜면 농장을 비워 두어도 배고픈 동물에게 가진 먹이를 줍니다. 자동 모드는 농장마다 따로 켜고 끕니다.</li>' +
       '<li>먹이, 약, 난방 장치 같은 상점 물건은 자동으로 사지 않습니다. 먹이가 떨어지면 동물이 굶으니 상점에서 직접 사 두세요. 수확과 약 먹이기도 직접 합니다.</li></ul>' +
+      '<h3>농장 끄기</h3><ul><li>농장 칸과 농장 화면의 「농장 끄기」를 누르면 농장이 한 줄로 접힙니다. 농장은 레벨마다 따로 켜고 끕니다.</li>' +
+      '<li>꺼 둔 동안에는 동물이 배고파지거나 아프지 않고 자라지도 않으며, 돌발 상황도 일어나지 않습니다. 오늘의 목표 SODA와 단어 퀴즈도 멈춥니다.</li>' +
+      '<li>「농장 켜기」를 누르면 끈 때 모습 그대로 이어집니다. 가진 SODA와 물건은 그대로 남습니다.</li></ul>' +
       '<h3>계절과 하늘</h3><ul><li>하늘과 계절은 이 기기의 지역 시간대(지금 ' + esc(r.name) + ')에 맞춰 바뀝니다. 해가 뜨고 지는 시각도 그 지역 기준입니다.</li>' +
       '<li>겨울에는 난방 장치(보온등, 축사 난로 등)가 있어야 동물이 자라고 건강을 지킵니다. 난방 장치는 농장마다 한 번 사면 계속 씁니다.</li>' +
       (Math.abs(r.lat) < 15 ? '<li>지금 지역은 1년 내내 따뜻해서 겨울이 오지 않습니다.</li>' : '') + '</ul>' +
       '<h3>레벨마다 농장</h3><ul><li>레벨마다 농장이 하나씩 있습니다. A1·A2는 닭과 오리, B1은 양, B2는 유니콘, C1은 라마를 키웁니다.</li>' +
       '<li>레벨 화면에는 그 레벨의 농장만 보입니다. 지난 레벨의 농장은 그 레벨을 열어 돌봅니다. SODA는 모든 농장이 함께 씁니다.</li></ul>' +
-      '<h3>다른 기기로 옮기기</h3><ul><li>학습 포탈에 로그인한 상태라면 농장도 학습 기록과 함께 자동 저장되어 다른 기기에서 이어집니다.</li>' +
+      '<h3>다른 기기로 옮기기</h3><ul><li>학습 포탈이나 Lehrwerk 회원으로 로그인한 상태라면 농장도 학습 기록과 함께 자동 저장되어 다른 기기에서 이어집니다.</li>' +
       '<li>로그인하지 않았다면 레벨 선택 화면의 「전체 백업 저장」 파일에 농장도 함께 들어갑니다. 다른 기기에서 「전체 백업 불러오기」로 옮깁니다.</li></ul></section>';
   }
   function buyDialog(id, k) {
@@ -8760,6 +8821,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   var Q = null;   // { ctx, from }
   function quiz(ctx, from) {
     if (!ctx || !ctx.info) return;
+    if (farmOff(ctx.id)) { toast('농장을 켜면 단어 퀴즈를 풀 수 있습니다.'); return; }
     var info = ctx.info, id = ctx.id, T = dnum(now()), F = ensure(id, true), q = F.qz && F.qz.d === T ? F.qz : { d: T, n: 0, cur: null };
     if (!(q.cur && !q.cur.done)) {
       var seen = Object.create(null), fresh = [], old = [];
@@ -8871,6 +8933,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
   window.VokaFarm = {
     has: function (id) { return !!FM[id]; },
+    off: function (id) { return farmOff(id); },                      // 그 레벨의 농장을 꺼 두었는지
     card: card, strip: strip, open: open, goal: goalCheck, merge: merge, toast: toast,
     isOpen: function () { return !!(hub && hub.querySelector('.fm-root, .fm-qrun')); },
     /* 다른 기기의 기록을 받았을 때: 농장 화면이면 다시 그리고, 퀴즈를 푸는 중이면 그대로 둡니다 */
@@ -8881,7 +8944,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     __t: { sim: sim, create: create, merge: merge, wallet: wallet, load: load, save: save, view: view, act: act, season: season, skyAt: skyAt, region: region,
       sunPos: sunPos, sunTimes: sunTimes, buy: buy, goal: goal, feedAll: feedAll, collectAll: collectAll, stage: stage, FM: FM, SP: SP, dnum: dnum, ensure: ensure,
       worldIds: worldIds, useVit: useVit, useMed: useMed, rename: rename, doFeed: doFeed, stock: stock, cold: cold, key: key, envText: envText, genOpts: genOpts, jo: jo, ro: ro, sprPixels: sprPixels, SPR: SPR, setAuto: setAuto, autoOn: autoOn, autoOf: autoOf,
-      eventOn: eventOn, eventsIn: eventsIn, eventNow: eventNow, has: has, prMax: prMax, FAC: FAC, EVK: EVK, scale2x: scale2x, sprHex: sprHex }
+      eventOn: eventOn, eventsIn: eventsIn, eventNow: eventNow, has: has, prMax: prMax, FAC: FAC, EVK: EVK, scale2x: scale2x, sprHex: sprHex,
+      setOff: setOff, farmOff: farmOff, offOf: offOf }
   };
 })();
 </script>
