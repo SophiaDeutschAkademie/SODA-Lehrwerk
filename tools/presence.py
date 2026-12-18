@@ -13,6 +13,11 @@
 이 코드가 하는 일
   1. 접속자 카운터(Cloudflare Worker soda-counter)
      브라우저마다 무작위 번호(쿠키 soda_vid, 1년)를 만들고, 화면이 보일 때 열자마자 한 번, 그 뒤 1분마다 /ping 으로 보냅니다.
+     신호의 본문(2026.12.18): 전에 온 브라우저는 번호만 보냅니다. 이 화면에서 번호를 새로 만든 브라우저는 번호 다음에 줄을 바꿔
+       둘째 줄 들어온 묶음, 셋째 줄 들어온 경로(document.referrer 에서 ? 뒤를 뺀 주소, 200자까지), 넷째 줄 표시를 붙여 보냅니다.
+     표시: w 자동화 브라우저(navigator.webdriver) · s 홈 화면에 추가한 앱으로 연 화면 · c 쿠키를 저장하지 못한 브라우저.
+       전에 온 브라우저도 표시가 있으면 번호 다음에 빈 줄 둘과 표시를 붙여 보냅니다.
+     서버는 묶음 · 들어온 경로를 그 브라우저를 처음 적을 때만 적고, 통계 페이지(/report)의 들어온 페이지 · 들어온 경로 표에 씁니다.
   2. GoatCounter 이벤트(2026.12.18)
      처음 온 브라우저(이 화면에서 번호를 새로 만들었고 쿠키에 실제로 남은 브라우저)만 두 가지 이벤트를 보냅니다.
        neu/<묶음>        첫 신호를 보낼 때 한 번
@@ -35,7 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 줄 끝은 ; { } , 가운데 하나로 끝냅니다(아래 minify 가 줄을 그대로 이어 붙입니다). 주석은 /* */ 만 씁니다.
 SRC = r"""
 (function(){
-var U='https://soda-counter.windschlaf.workers.dev/ping',d=document,v,neu,
+var U='https://soda-counter.windschlaf.workers.dev/ping',d=document,N=navigator,v,ok,neu,s,r,f='',B,
 m=(d.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);
 try{
 if(m)v=m[1];
@@ -47,10 +52,26 @@ for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);
 }
 /* 열 때마다 같은 값으로 다시 써서 기한을 1년으로 늘린다(Safari 는 스크립트로 쓴 쿠키를 7일까지만 둠) */
 d.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';
-/* 처음 온 브라우저: 번호를 이 화면에서 새로 만들었고 쿠키에 실제로 남았을 때만(쿠키를 막은 브라우저는 화면마다 새 번호가 되므로 뺌) */
-neu=!m&&d.cookie.indexOf('soda_vid='+v)>=0;
+/* 쿠키에 실제로 남았는지(쿠키를 막은 브라우저는 화면마다 새 번호가 됨) */
+ok=d.cookie.indexOf('soda_vid='+v)>=0;
 }catch(e){}
 if(!v||!window.fetch)return;
+/* 표시: w 자동화 브라우저, s 홈 화면에 추가한 앱으로 연 화면, c 쿠키를 저장하지 못함 */
+try{
+if(N.webdriver)f+='w';
+if(N.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))f+='s';
+}catch(e){}
+/* 신호의 본문. 전에 온 브라우저는 번호만(표시가 있으면 빈 줄 둘 뒤에 표시).
+   이 화면에서 번호를 새로 만든 브라우저는 번호 · 들어온 묶음 · 들어온 경로(? 뒤는 뺌) · 표시를 한 줄씩 */
+B=v;
+if(!m){
+s=(location.pathname.replace(/^\/SODA-Lehrwerk(?=\/)/,'').match(/^\/([a-z0-9-]+)\//)||[])[1]||'inhalt';
+r=(d.referrer||'').split(/[?#]/)[0].slice(0,200);
+if(!ok)f+='c';
+B+='\n'+s+'\n'+r+'\n'+f;
+}else if(f)B+='\n\n\n'+f;
+/* 처음 온 브라우저: 번호를 이 화면에서 새로 만들었고 쿠키에 실제로 남았을 때만 */
+neu=!m&&ok;
 /* GoatCounter 이벤트 보내기. count.js 는 async 라 늦게 올 수 있어 0.2초마다 10초까지 기다린다 */
 function gc(name,title,ref){
 var i=0,t=setInterval(function(){
@@ -62,11 +83,9 @@ else if(++i>50)clearInterval(t);
 /* 처음 온 브라우저의 첫 신호 때 neu/<묶음>, 그 뒤 40초 넘어 신호를 보낼 때 neu-1min/<묶음>. 한 번씩만 */
 function ev(){
 try{
-var x,s,r,n=Date.now();
+var x,n=Date.now();
 if(neu){
 neu=0;
-s=(location.pathname.replace(/^\/SODA-Lehrwerk(?=\/)/,'').match(/^\/([a-z0-9-]+)\//)||[])[1]||'inhalt';
-r=(d.referrer||'').split(/[?#]/)[0].slice(0,200);
 d.cookie='soda_neu='+n+'.'+s+'.'+encodeURIComponent(r)+';path=/;max-age=86400;SameSite=Lax;Secure';
 gc('neu/'+s,'처음 온 브라우저 · '+s,r);
 }else if((x=(d.cookie||'').match(/(?:^|; )soda_neu=(\d+)\.([a-z0-9-]+)\.([^;]*)/))&&n-x[1]>=40000){
@@ -78,7 +97,7 @@ gc('neu-1min/'+x[2],'처음 온 브라우저가 1분 넘게 머묾 · '+x[2],dec
 /* 화면이 보일 때만 신호를 보낸다: 열자마자, 1분마다, 다른 탭 · 앱에서 돌아올 때 */
 function p(){
 if(d.visibilityState==='hidden')return;
-try{fetch(U,{method:'POST',body:v,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}
+try{fetch(U,{method:'POST',body:B,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}
 ev();
 }
 p();
