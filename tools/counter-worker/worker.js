@@ -12,6 +12,10 @@
 
    요청
    - POST /ping    본문: 브라우저가 만든 무작위 id(32자리 16진수). 응답은 쓰지 않습니다.
+                   id 뒤에 줄을 바꿔 세 가지를 더 보낼 수 있습니다(2026.12.18, 아래 「들어온 페이지 · 들어온 경로 · 나라」):
+                   둘째 줄 들어온 묶음(첫 폴더 이름, 목차는 inhalt), 셋째 줄 들어온 경로(document.referrer 에서 ? 뒤를 뺀 주소),
+                   넷째 줄 표시(w 자동화 브라우저, s 홈 화면에 추가한 앱, c 쿠키를 저장하지 못한 브라우저).
+                   id만 보내는 예전 화면의 신호도 그대로 받습니다.
    - GET  /stats   {total, live, rate}  total: 누적 접속자(기기·브라우저 기준), live: 최근 2분 안에 신호를 보낸 사람 수,
                    rate: 재방문율(%, 소수 한 자리). 어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율.
                    한 번 와서 1분이 안 되어 나간 브라우저는 빼고 셉니다(아래 「재방문을 세는 법」)
@@ -37,10 +41,29 @@
    - /ping 요청의 User-Agent로 브라우저 종류를 가립니다(kindOf). 검색 로봇·자동 확인 도구(HeadlessChrome 등)와
      User-Agent가 없는 요청은 접속자로 세지 않고, 학습일마다 신호 수만 bots 표에 적습니다(통계 페이지에 「세지 않은 로봇 신호」로 나옴).
    - 사람의 브라우저는 visitors 표의 kind 칸에 종류를 적습니다: web(일반 브라우저) · kakao(카카오톡 안에서 연 화면) ·
-     app(네이버·인스타그램·밴드 등 다른 앱 안에서 연 화면). 그 전에 온 브라우저는 비어 있다가 다시 오면 그때 적힙니다.
+     app(네이버·인스타그램·밴드 등 다른 앱 안에서 연 화면) · pwa(홈 화면에 추가한 Lehrwerk 앱, 2026.12.18).
+     그 전에 온 브라우저는 비어 있다가 다시 오면 그때 적힙니다.
+   - 화면이 자동화 브라우저라고 알려 온 신호(넷째 줄의 w, navigator.webdriver)도 로봇으로 셉니다(2026.12.18).
+     User-Agent를 보통 브라우저처럼 꾸민 자동 확인 도구가 여기에 걸립니다.
+   - 아이폰의 홈 화면 앱은 User-Agent만으로는 「다른 앱」과 구분되지 않습니다. 화면이 넷째 줄에 s를 보내면 pwa로 적고,
+     전에 app · web으로 적힌 브라우저도 pwa로 고칩니다.
 
-   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 세 가지 중 하나),
-   학습일별 로봇 신호 수. 이름·IP·학습 기록·User-Agent 원문은 저장하지 않습니다.
+   들어온 페이지 · 들어온 경로 · 나라(2026.12.18)
+   - 처음 온 브라우저가 어느 페이지로, 어디서 들어와서 1분 안에 나가는지 통계 페이지에서 보려고 적습니다.
+   - 화면은 id를 새로 만든 때에만 들어온 묶음과 들어온 경로를 함께 보냅니다. 서버는 그 브라우저를 처음 적을 때만
+     visitors 의 land(묶음)와 src(들어온 경로를 줄인 값)에 적고, 그 뒤로는 고치지 않습니다.
+   - src 에는 주소 전체가 아니라 줄인 값만 적습니다(srcOf): 다른 사이트는 호스트 이름(search.naver.com), 같은 주소 안의
+     다른 저장소 · 폴더는 self/SODA-LERNPORTAL · self/SODA-Lehrwerk/lernmethoden, 안드로이드 앱은 app/com.kakao.talk,
+     들어온 경로가 없으면 빈 글자. 검색어는 화면이 보내지 않습니다.
+   - 쿠키를 저장하지 못하는 브라우저(넷째 줄의 c)는 페이지를 열 때마다 id가 새로 만들어져 처음 온 사람으로 다시 세어집니다.
+     들어온 경로 대신 x/nocookie 라고 적어 통계 페이지에서 따로 보이게 합니다.
+   - cc(나라)는 Cloudflare가 요청마다 알려 주는 나라 코드(request.cf.country)입니다. 처음 적을 때 적고,
+     그 전에 온 브라우저는 다시 오면 그때 적힙니다.
+   - id만 보내는 예전 화면(기기에 남아 있던 화면)으로 처음 온 브라우저는 land · src 가 비어 통계 페이지에 「기록 없음」으로 나옵니다.
+
+   저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 네 가지 중 하나),
+   들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수.
+   이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
 
@@ -64,13 +87,93 @@ const STAYED = '(days >= 2 OR last > first)';
 /* 브라우저 종류. 로봇은 접속자로 세지 않습니다. 순서대로 봅니다: 로봇 → 카카오톡 → 다른 앱 → 일반 브라우저 */
 const BOT_UA = /bot\b|crawl|spider|slurp|yeti|daumoa|daum\/|headless|lighthouse|inspectiontool|googleother|mediapartners|adsbot|apis-google|storebot|feedfetcher|facebookexternalhit|scrap|bytespider|petalbot|python|curl|wget|httpclient|okhttp|axios|node-fetch|undici|go-http|java\/|phantomjs|puppeteer|playwright|selenium|prerender|ptst|gtmetrix|pingdom|uptime/i;
 const APP_UA = /naver\(inapp|instagram|fban|fbav|fb_iab|line\/|daumapps|band\/|barcelona|everytimeapp|micromessenger|musical_ly|bytedancewebview|tiktok|; ?wv\)/i;
-const KINDS = [['web', '일반 브라우저'], ['kakao', '카카오톡'], ['app', '다른 앱'], ['', '종류 기록 전']];
+const KINDS = [['web', '일반 브라우저'], ['pwa', '홈 화면 앱'], ['kakao', '카카오톡'], ['app', '다른 앱'], ['', '종류 기록 전']];
 function kindOf(ua) {
   ua = String(ua || '');
   if (!ua || (BOT_UA.test(ua) && !/cubot/i.test(ua))) return 'bot';   // CUBOT은 휴대폰 상표
   if (/kakaotalk/i.test(ua)) return 'kakao';
   if (APP_UA.test(ua) || (/\b(iPhone|iPad|iPod)\b/.test(ua) && !/Safari\//.test(ua))) return 'app';   // 아이폰 앱 안의 화면은 Safari/가 없음
   return 'web';
+}
+
+/* ───── 들어온 페이지 · 들어온 경로 · 나라 ───── */
+
+const SELF_HOST = 'sophiadeutschakademie.github.io';
+const NOCOOKIE = 'x/nocookie';   // 쿠키를 저장하지 못한 브라우저. srcOf 가 만들 수 없는 값
+
+/* 들어온 묶음(첫 폴더 이름)과 통계 페이지에 보여 줄 이름. 여기에 없는 폴더는 폴더 이름 그대로 보여 줍니다 */
+const LANDS = {
+  inhalt: '목차', grammatik: 'Syntalab(문법 교재)', formentrainer: 'Formentrainer(변화 훈련)', fehlerklinik: 'Fehlerklinik(오류 클리닉)',
+  kinder: '어린이 독일어', jugend: '청소년 독일어', basis: '성인 독일어', studium: '대학생 독일어', beruf: '직장인 독일어',
+  lesetraining: '독해 훈련', hoertraining: '듣기 훈련', sprechtraining: '말하기 훈련', schreibtraining: '쓰기 훈련',
+  diktattraining: '받아쓰기 훈련', nuancentraining: '뉘앙스 훈련', vokalab: 'Vokalab(단어장)', praepositionen: '전치사', praefixe: '전철',
+  'verben-mit-praepositionen': '동사와 전치사 결합', 'nomen-verb-verbindungen': '명사와 동사 연어', redemittel: '회화 표현',
+  'kuerze-wuerze': '일상을 위한 MSG', 'business-deutsch': '비즈니스 독일어', testdaf: 'TestDaF 모의고사', dtz: 'DTZ 모의고사',
+  sprechen: 'Sprechen(말하기 연습)', wiederholung: '오늘 복습', 'meine-woerter': '내 단어', 'mein-lernen': '나의 학습', suche: '검색',
+  konto: '회원 가입·로그인', lernmethoden: '독일어 공부법'
+};
+function landOf(s) {
+  s = String(s || '').trim();
+  return /^[a-z0-9-]{1,40}$/.test(s) ? s : null;
+}
+
+/* 들어온 경로(주소)를 줄인 값으로. 주소 전체는 저장하지 않습니다. 경로가 없거나 읽을 수 없으면 빈 글자 */
+function srcOf(ref) {
+  ref = String(ref || '').trim();
+  if (!ref) return '';
+  let u;
+  try { u = new URL(ref); } catch (e) { return ''; }
+  const host = u.hostname.toLowerCase();
+  if (u.protocol === 'android-app:') return /^[a-z0-9._]{1,80}$/.test(host) ? 'app/' + host : '';    // 안드로이드 앱에서 연 링크
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return '';
+  if (host === SELF_HOST) {                                                                           // 같은 주소 안의 다른 저장소 · 폴더
+    const seg = u.pathname.split('/').filter(Boolean).filter(x => /^[A-Za-z0-9._-]{1,60}$/.test(x) && !/\.html?$/i.test(x));
+    if (!seg.length) return 'self';
+    return 'self/' + seg[0] + (seg[0] === 'SODA-Lehrwerk' && seg[1] ? '/' + seg[1] : '');
+  }
+  const h = host.replace(/^(www|m|mobile)\./, '');
+  return /^[a-z0-9.-]{1,60}$/.test(h) ? h : '';
+}
+
+/* 줄인 값을 통계 페이지에 보여 줄 이름으로. 여러 값이 한 이름으로 묶입니다 */
+const APP_SRC = { 'com.kakao.talk': '카카오톡', 'com.nhn.android.search': '네이버 검색', 'com.google.android.googlequicksearchbox': '구글 검색',
+  'com.google.android.gm': '메일', 'com.instagram.android': '인스타그램', 'com.instagram.barcelona': '스레드', 'com.facebook.katana': '페이스북',
+  'com.nhn.android.band': '밴드', 'com.google.android.youtube': '유튜브', 'org.telegram.messenger': '텔레그램', 'jp.naver.line.android': '라인' };
+function srcLabel(k) {
+  if (!k) return '링크 없음';
+  if (k === NOCOOKIE) return '쿠키를 저장하지 않는 브라우저';
+  if (k === 'self' || k.startsWith('self/')) {
+    const p = k.slice(5);
+    if (p === 'SODA-LERNPORTAL') return '학습 포탈';
+    if (p === 'SODA-Lehrwerk/lernmethoden') return '공부법 글';
+    if (p === 'SODA-Lehrwerk' || p.startsWith('SODA-Lehrwerk/')) return 'Lehrwerk의 다른 페이지';
+    return '다른 SODA 사이트';
+  }
+  if (k.startsWith('app/')) return APP_SRC[k.slice(4)] || '그 밖의 앱';
+  const is = (...names) => names.some(n => k === n || k.endsWith('.' + n));
+  if (is('chatgpt.com', 'openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com')) return 'AI 검색';
+  if (/(^|\.)google\.[a-z.]{2,6}$/.test(k)) return '구글 검색';
+  if (is('search.naver.com')) return '네이버 검색';
+  if (is('blog.naver.com', 'cafe.naver.com', 'post.naver.com', 'in.naver.com')) return '네이버 블로그·카페';
+  if (is('naver.com')) return '네이버';
+  if (is('daum.net')) return '다음';
+  if (is('bing.com', 'duckduckgo.com', 'yahoo.com', 'yahoo.co.jp', 'ecosia.org', 'yandex.com', 'zum.com')) return '그 밖의 검색';
+  if (is('instagram.com')) return '인스타그램';
+  if (is('threads.net', 'threads.com')) return '스레드';
+  if (is('facebook.com')) return '페이스북';
+  if (is('youtube.com', 'youtu.be')) return '유튜브';
+  if (is('kakao.com')) return '카카오';
+  if (is('sophiadeutsch.com')) return '학원 홈페이지';
+  return k;
+}
+
+const COUNTRIES = { KR: '한국', DE: '독일', AT: '오스트리아', CH: '스위스', US: '미국', JP: '일본', CN: '중국', TW: '대만', HK: '홍콩', SG: '싱가포르',
+  VN: '베트남', TH: '태국', IN: '인도', ID: '인도네시아', PH: '필리핀', AU: '호주', NZ: '뉴질랜드', CA: '캐나다', GB: '영국', IE: '아일랜드', FR: '프랑스',
+  NL: '네덜란드', BE: '벨기에', LU: '룩셈부르크', IT: '이탈리아', ES: '스페인', PT: '포르투갈', SE: '스웨덴', NO: '노르웨이', DK: '덴마크', FI: '핀란드',
+  PL: '폴란드', CZ: '체코', HU: '헝가리', RU: '러시아', UA: '우크라이나', TR: '튀르키예', BR: '브라질', MX: '멕시코' };
+function ccOf(request) {
+  const c = request.cf && request.cf.country;
+  return typeof c === 'string' && /^[A-Z0-9]{2}$/.test(c) ? c : null;
 }
 
 let schemaReady = null;
@@ -99,11 +202,21 @@ export default {
       if (request.method === 'GET' && path === '/ans/stats') return json(await ansStats(env, url.searchParams), 200, { ...cors, 'Cache-Control': 'public, max-age=300' });
       if (request.method === 'GET' && path === '/ans/top') return ansTop(env, url.searchParams, cors);
       if (request.method === 'POST' && path === '/ping') {
-        const vid = (await request.text()).trim();
+        /* 본문: id [줄바꿈 들어온 묶음 [줄바꿈 들어온 경로 [줄바꿈 표시]]]. 예전 화면은 id만 보냅니다 */
+        const body = await request.text();
+        if (body.length > 800) return json({ error: 'input' }, 400, cors);
+        const f = body.split('\n');
+        const vid = (f[0] || '').trim();
         if (!/^[0-9a-f]{32}$/.test(vid)) return json({ error: 'input' }, 400, cors);
-        const kind = kindOf(request.headers.get('User-Agent'));
-        if (kind === 'bot') await botPing(env, Date.now());
-        else await ping(env, vid, Date.now(), kind);
+        const flags = (f[3] || '').trim();
+        let kind = kindOf(request.headers.get('User-Agent'));
+        if (kind === 'bot' || flags.indexOf('w') >= 0) await botPing(env, Date.now());
+        else {
+          if (flags.indexOf('s') >= 0) kind = 'pwa';
+          const land = landOf(f[1]);
+          const src = !land ? null : (flags.indexOf('c') >= 0 ? NOCOOKIE : srcOf(f[2]));
+          await ping(env, vid, Date.now(), kind, land, src, ccOf(request));
+        }
         return json({ ok: true }, 200, cors);
       }
       return json({ error: 'notfound' }, 404, cors);
@@ -125,7 +238,7 @@ function schema(env) {
   if (!schemaReady) {
     schemaReady = (async () => {
       await env.DB.batch([
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT)'),
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT, land TEXT, src TEXT, cc TEXT)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)'),
         env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)'),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID'),
@@ -136,15 +249,24 @@ function schema(env) {
         /* 학습일별 로봇 신호 수(접속자로 세지 않음, 2026.12.17) */
         env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)')
       ]);
-      /* 브라우저 종류(kind) 칸은 2026.12.17에 더했습니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
-         더한 시각을 meta의 kinds_since에 한 번만 적습니다(통계 페이지 안내에 씀) */
-      try { await env.DB.prepare('ALTER TABLE visitors ADD COLUMN kind TEXT').run(); } catch (e) { /* 이미 있음 */ }
-      await env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('kinds_since', ?1)").bind(Date.now()).run();
-      /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다. 칸이 이미 있으면 오류가 나므로 그냥 넘어갑니다.
+      /* 예전에 만든 visitors 표에 없는 칸을 더합니다. 있는 칸을 먼저 읽어 없는 것만 더하고,
+         여러 곳에서 동시에 더하다 「이미 있음」 오류가 나면 그냥 넘어갑니다 */
+      const cols = {};
+      for (const x of (await env.DB.prepare("SELECT name FROM pragma_table_info('visitors')").all()).results) cols[x.name] = 1;
+      const add = async def => { try { await env.DB.prepare('ALTER TABLE visitors ADD COLUMN ' + def).run(); return true; } catch (e) { return false; } };
+      /* 브라우저 종류(kind) 칸은 2026.12.17에 더했습니다. 더한 시각을 meta의 kinds_since에 한 번만 적습니다(통계 페이지 안내에 씀) */
+      if (!cols.kind) await add('kind TEXT');
+      /* 들어온 묶음(land) · 들어온 경로(src) · 나라(cc) 칸은 2026.12.18에 더했습니다. 시각은 lands_since */
+      if (!cols.land) await add('land TEXT');
+      if (!cols.src) await add('src TEXT');
+      if (!cols.cc) await add('cc TEXT');
+      await env.DB.batch([
+        env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('kinds_since', ?1)").bind(Date.now()),
+        env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('lands_since', ?1)").bind(Date.now())
+      ]);
+      /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다.
          칸을 더할 때, 처음 온 학습일과 마지막 신호의 학습일이 다른 브라우저는 2일로 채웁니다(그 사이에 며칠 더 왔는지는 기록이 없음). */
-      let added = false;
-      try { await env.DB.prepare('ALTER TABLE visitors ADD COLUMN days INTEGER NOT NULL DEFAULT 1').run(); added = true; } catch (e) { /* 이미 있음 */ }
-      if (added) await env.DB.prepare(`UPDATE visitors SET days = 2 WHERE ${DAY_SQL('last')} > ${DAY_SQL('first')}`).run();
+      if (!cols.days && await add('days INTEGER NOT NULL DEFAULT 1')) await env.DB.prepare(`UPDATE visitors SET days = 2 WHERE ${DAY_SQL('last')} > ${DAY_SQL('first')}`).run();
       /* visits 표(온 학습일)는 2026.12.13에 더했습니다. 그 전 기록에는 처음 온 학습일과 마지막 신호의 학습일만 있어 그 둘을 적습니다.
          한 번만 하도록 meta의 visits_since(학습일을 빠짐없이 적기 시작한 시각)로 표시합니다.
          여러 곳에서 동시에 시작해도 겹치지 않도록 같은 트랜잭션 안에서 표시가 없는지 다시 확인합니다. */
@@ -162,16 +284,19 @@ function schema(env) {
   return schemaReady;
 }
 
-/* 사람의 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행됩니다. kind는 web · kakao · app */
-async function ping(env, vid, now, kind) {
+/* 사람의 신호 하나를 적습니다. 두 문장은 한 번에(하나의 트랜잭션으로) 실행됩니다. kind는 web · pwa · kakao · app.
+   land(들어온 묶음) · src(들어온 경로를 줄인 값)는 화면이 id를 새로 만든 때에만 오고(그 밖에는 null), cc는 나라 코드입니다 */
+async function ping(env, vid, now, kind, land, src, cc) {
   const d = dayOf(now), start = dayStart(d);
   await env.DB.batch([
     /* 오늘(학습일) 온 것을 적습니다. 이미 적혀 있으면 그대로 둡니다 */
     env.DB.prepare('INSERT OR IGNORE INTO visits (day, vid) VALUES (CAST(?1 AS INTEGER), ?2)').bind(d, vid),
     /* 처음 온 브라우저는 새로 적고, 전에 온 브라우저는 마지막 신호 시각을 고칩니다(40초에 한 번까지).
        오늘 처음 보낸 신호이면 40초가 안 지났어도 고치고 방문 일수를 1 늘립니다.
-       브라우저 종류는 처음 적은 것을 그대로 두고, 비어 있으면(2026.12.17 전에 온 브라우저) 이번 종류로 채웁니다 */
-    env.DB.prepare('INSERT INTO visitors (vid, first, last, days, kind) VALUES (?1, ?2, ?2, 1, ?5) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last, kind = COALESCE(visitors.kind, excluded.kind) WHERE visitors.last < ?4 OR visitors.last < ?3').bind(vid, now, start, now - THROTTLE_MS, kind)
+       브라우저 종류는 처음 적은 것을 그대로 두고, 비어 있으면(2026.12.17 전에 온 브라우저) 이번 종류로 채웁니다.
+       홈 화면 앱(pwa)으로 온 신호는 전에 적은 종류를 pwa로 고칩니다. 나라는 비어 있을 때만 채웁니다.
+       들어온 묶음 · 들어온 경로는 처음 적을 때만 적고 그 뒤로는 고치지 않습니다 */
+    env.DB.prepare("INSERT INTO visitors (vid, first, last, days, kind, land, src, cc) VALUES (?1, ?2, ?2, 1, ?5, ?6, ?7, ?8) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last, kind = CASE WHEN excluded.kind = 'pwa' THEN 'pwa' ELSE COALESCE(visitors.kind, excluded.kind) END, cc = COALESCE(visitors.cc, excluded.cc) WHERE visitors.last < ?4 OR visitors.last < ?3").bind(vid, now, start, now - THROTTLE_MS, kind, land == null ? null : land, src == null ? null : src, cc == null ? null : cc)
   ]);
 }
 
@@ -301,13 +426,15 @@ async function report(env, q) {
   const h = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
     env.DB.prepare("SELECT v FROM meta WHERE k = 'visits_since'"),
-    env.DB.prepare("SELECT v FROM meta WHERE k = 'kinds_since'")
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'kinds_since'"),
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'lands_since'")
   ]);
   const head = h[0].results[0] || {};
   const total = num(head.total);
   const firstDay = Math.min(dayOf(head.since == null ? now : Number(head.since)), today);   // 기록이 있는 첫 학습일
   const trackDay = dayOf(h[1].results[0] ? Number(h[1].results[0].v) : now);                 // 이 학습일부터 온 날이 빠짐없이 적혀 있음
   const kindsLabel = dateLabel(h[2].results[0] ? Number(h[2].results[0].v) : now);           // 브라우저 종류를 적고 로봇을 빼기 시작한 날
+  const landsLabel = dateLabel(h[3].results[0] ? Number(h[3].results[0].v) : now);           // 들어온 페이지 · 들어온 경로 · 나라를 적기 시작한 날
   const { from, to } = pickRange(q, today, firstDay);
 
   const fs = dayStart(from), te = dayStart(to + 1), ce = dayStart(Math.min(to, today - 1) + 1);
@@ -330,7 +457,11 @@ async function report(env, q) {
     /* 7 브라우저 종류: 기간 안에 처음 온 사람을 종류마다 처음 온 수 · 1분 안에 나간 수 · 다른 날 다시 온 수로 */
     env.DB.prepare(`SELECT COALESCE(kind, '') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
     /* 8 세지 않은 로봇 신호 */
-    env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM bots WHERE day BETWEEN ?1 AND ?2').bind(from, to)
+    env.DB.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM bots WHERE day BETWEEN ?1 AND ?2').bind(from, to),
+    /* 9 들어온 페이지(묶음) · 10 들어온 경로 · 11 나라: 기간 안에 처음 온 사람을 7과 같은 세 가지 수로. 적히지 않은 것은 '?' */
+    env.DB.prepare(`SELECT COALESCE(land, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
+    env.DB.prepare(`SELECT CASE WHEN land IS NULL THEN '?' ELSE COALESCE(src, '') END AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
+    env.DB.prepare(`SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
@@ -353,14 +484,33 @@ async function report(env, q) {
     : (cohortQuick ? '처음 온 사람이 모두 1분 안에 나갔습니다'
       : (to >= today && newcomers > 0 ? '오늘 처음 온 사람은 내일부터 셉니다' : '이 기간에 처음 온 사람이 없습니다'));
 
+  /* 표의 한 줄: 이름 · 처음 온 사람 · 1분 안에 나감(그 비율) · 다른 날 다시 옴 */
+  const row3 = (label, x, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td>${fmt(x.n)}</td><td>${fmt(x.quick)}${x.n ? ` <em class="p">${Math.round(x.quick / x.n * 100)}%</em>` : ''}</td><td>${fmt(x.back)}</td></tr>`;
   /* 브라우저 종류 표: 기록 전(종류 빈칸) 줄은 수가 있을 때만 */
-  const kindRows = KINDS.filter(([k]) => k || (byKind[''] && byKind[''].n)).map(([k, label]) => {
-    const x = byKind[k] || { n: 0, quick: 0, back: 0 };
-    return `<tr><td>${label}</td><td>${fmt(x.n)}</td><td>${fmt(x.quick)}</td><td>${fmt(x.back)}</td></tr>`;
-  }).join('');
-  const kindNotes = [`카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
+  const kindRows = KINDS.filter(([k]) => k || (byKind[''] && byKind[''].n)).map(([k, label]) => row3(label, byKind[k] || { n: 0, quick: 0, back: 0 })).join('');
+  const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
   if (byKind[''] && byKind[''].n) kindNotes.push(`종류 기록 전은 ${kindsLabel} 전에 처음 온 브라우저입니다. 다시 오면 그때 종류가 적힙니다. 이 가운데에는 로봇도 섞여 있을 수 있습니다.`);
+
+  /* 들어온 페이지 · 들어온 경로 · 나라 표. 이름이 같은 값은 한 줄로 묶고, 많은 순으로 max 줄까지 보여 주고 나머지는 「그 밖」으로 묶습니다.
+     적히지 않은 브라우저('?')는 맨 아래 「기록 없음」 한 줄 */
+  const group = (results, labelOf, max) => {
+    const by = {}, none = { n: 0, quick: 0, back: 0 };
+    for (const x of results) {
+      const t = x.k === '?' ? none : (by[labelOf(x.k)] = by[labelOf(x.k)] || { n: 0, quick: 0, back: 0 });
+      t.n += num(x.n); t.quick += num(x.quick); t.back += num(x.back);
+    }
+    const list = Object.keys(by).map(k => [k, by[k]]).sort((a, b) => b[1].n - a[1].n || (a[0] < b[0] ? -1 : 1));
+    const rest = list.slice(max).reduce((a, [, x]) => ({ n: a.n + x.n, quick: a.quick + x.quick, back: a.back + x.back }), { n: 0, quick: 0, back: 0 });
+    let out = list.slice(0, max).map(([k, x]) => row3(esc(k), x)).join('');
+    if (rest.n) out += row3('그 밖', rest);
+    if (none.n) out += row3('기록 없음', none, 'none');
+    return { html: out || '<tr><td colspan="4" class="empty">이 기간에 처음 온 사람이 없습니다.</td></tr>', none: none.n, seen: list.length };
+  };
+  const lands = group(r[9].results, k => LANDS[k] || k, 20);
+  const srcs = group(r[10].results, srcLabel, 14);
+  const ccs = group(r[11].results, k => COUNTRIES[k] || k, 10);
+  const noneNote = `기록 없음은 ${landsLabel} 전에 처음 온 브라우저이거나, 예전 화면이 기기에 남아 있던 브라우저입니다.`;
 
   const rows = [];
   for (let d = to; d >= Math.max(from, firstDay); d--) {
@@ -455,6 +605,9 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 .bt i{display:block;height:100%;border-radius:999px;background:var(--accent)}
 .bv{text-align:right;font-variant-numeric:tabular-nums}
 .bv em{font-style:normal;color:var(--sub);font-size:12.5px;margin-left:2px}
+em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
+table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
+tr.none td{color:var(--faint)}
 .note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
 .notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
 .notes li{position:relative;margin:0 0 6px;padding-left:12px}
@@ -509,13 +662,36 @@ ${tableNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
 </table></div>
 ${kindNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
 
+<h2>들어온 페이지</h2>
+<div class="box"><table class="wide">
+<thead><tr><th>처음 연 페이지</th><th>처음 온 사람</th><th>1분 안에 나감</th><th>다른 날 다시 옴</th></tr></thead>
+<tbody>${lands.html}</tbody>
+</table></div>
+<p class="note">처음 온 브라우저가 처음 연 페이지입니다. 교재는 책마다, 학습 앱은 앱마다 묶었습니다. 「1분 안에 나감」 옆의 %는 그 줄의 처음 온 사람 가운데 비율입니다.</p>
+${lands.none ? `<p class="note">${noneNote}</p>` : ''}
+
+<h2>들어온 경로</h2>
+<div class="box"><table class="wide">
+<thead><tr><th>어디서 왔나</th><th>처음 온 사람</th><th>1분 안에 나감</th><th>다른 날 다시 옴</th></tr></thead>
+<tbody>${srcs.html}</tbody>
+</table></div>
+<p class="note">처음 온 브라우저가 Lehrwerk로 넘어오기 바로 전에 있던 곳입니다. 링크 없음은 주소를 직접 넣었거나 즐겨찾기·홈 화면·메신저 앱에서 연 경우입니다. 카카오톡 같은 앱은 들어온 경로를 알려 주지 않는 일이 많습니다. 검색어는 기록하지 않습니다.</p>
+${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장하지 않는 브라우저는 페이지를 열 때마다 처음 온 사람으로 다시 세어집니다. 이 줄의 수는 사람 수가 아니라 연 페이지 수에 가깝습니다.</p>' : ''}
+
+<h2>나라</h2>
+<div class="box"><table class="wide">
+<thead><tr><th>접속한 나라</th><th>처음 온 사람</th><th>1분 안에 나감</th><th>다른 날 다시 옴</th></tr></thead>
+<tbody>${ccs.html}</tbody>
+</table></div>
+<p class="note">이 기간에 처음 온 브라우저가 접속한 나라입니다. VPN을 쓰면 다른 나라로 나옵니다.${ccs.none ? ` 기록 없음은 나라를 적기 시작한 ${landsLabel} 뒤로 신호를 보내지 않은 브라우저입니다.` : ''}</p>
+
 <ul class="notes">
   <li>하루는 한국 시간 새벽 4시에 바뀝니다. 밤 12시를 넘겨 이어서 공부한 것은 다시 온 것으로 세지 않습니다.</li>
   <li>재방문율은 이 기간에 처음 온 사람 가운데 그 뒤 다른 날 다시 온 사람의 비율입니다. 한 번 와서 1분이 안 되어 나간 브라우저와 오늘 처음 온 사람은 넣지 않습니다. 목차의 재방문율은 기간 「전체」의 값입니다.</li>
   <li>1분 안에 나간 브라우저: 다른 날 오지 않았고, 열자마자 보낸 신호 뒤로 40초 넘게 신호가 없는 브라우저입니다. 잠깐 들른 사람, 앱 안에서 잠깐 연 화면, 로봇이 대부분입니다.</li>
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
-  <li>이름·IP·학습 기록은 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류(일반 브라우저·카카오톡·다른 앱)만 씁니다.</li>
+  <li>이름·IP·학습 기록·들어온 주소 전체는 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라만 씁니다.</li>
 </ul>
 </main>
 </body>
@@ -526,6 +702,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 function kst(t) { return new Date(t + 9 * 3600000); }
 function two(n) { return (n < 10 ? '0' : '') + n; }
 function num(v) { return Number(v) || 0; }
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function fmt(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function pct(p) { return (Math.round(p * 10) / 10).toFixed(1) + '%'; }
 function ymd(d) { const x = new Date(d * DAY_MS); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate(), w: WD[x.getUTCDay()] }; }

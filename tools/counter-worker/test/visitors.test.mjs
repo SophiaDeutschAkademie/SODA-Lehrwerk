@@ -91,7 +91,11 @@ ok(res.status === 200, '통계 페이지');
 ok(env.DB._stats.queries - q0 <= 50, '통계 페이지 쿼리 수 ' + (env.DB._stats.queries - q0));
 ok(page.includes('>100.0<small>%</small>') && page.includes('3명 중 3명 · 1분 안에 나간 2명 뺌'), '재방문율 카드');
 ok(page.includes('<h2>브라우저 종류</h2>'), '브라우저 종류 표');
-const rowOf = label => (page.match(new RegExp('<tr><td>' + label + '</td><td>([\\d,]+)</td><td>([\\d,]+)</td><td>([\\d,]+)</td></tr>')) || []).slice(1).join('/');
+/* 표의 한 줄에서 「처음 온 사람/1분 안에 나감/다른 날 다시 옴」을 읽음. title 을 주면 그 제목의 표 안에서만 찾음 */
+const sect = (html, title) => { const a = html.indexOf('<h2>' + title + '</h2>'); if (a < 0) return ''; const b = html.indexOf('<h2>', a + 4), c = html.indexOf('<ul class="notes">', a); return html.slice(a, b > 0 ? b : c); };
+const rx = t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const rowIn = (html, label) => (html.match(new RegExp('<tr(?: class="[a-z]+")?><td>' + rx(label) + '</td><td>([\\d,]+)</td><td>([\\d,]+)(?: <em class="p">\\d+%</em>)?</td><td>([\\d,]+)</td></tr>')) || []).slice(1).join('/');
+const rowOf = label => rowIn(sect(page, '브라우저 종류'), label);
 ok(rowOf('일반 브라우저') === '5/4/1', '일반 브라우저 줄 ' + rowOf('일반 브라우저'));   // chrome · safari · samsung · cubot(오늘, 1분 안) + C(다시 옴)
 ok(rowOf('카카오톡') === '4/3/1', '카카오톡 줄 ' + rowOf('카카오톡'));               // kakao · kakaoIos(오늘) + E(1분 안) + F(다시 옴)
 ok(rowOf('다른 앱') === '3/3/0', '다른 앱 줄 ' + rowOf('다른 앱'));                   // naver · insta · iosWebview(오늘)
@@ -100,4 +104,113 @@ ok(page.includes('로봇 신호는 8회'), '로봇 신호 수');
 ok(page.includes('1분 안에 나간 11명 포함'), '처음 온 사람 카드');   // 오늘 9 + B · E
 res = await req('GET', '/report?range=today');
 ok(res.status === 200 && (await res.text()).includes('오늘 처음 온 사람은 내일부터 셉니다'), '오늘만 고른 통계 페이지');
+
+/* ───── 들어온 페이지 · 들어온 경로 · 나라 · 표시(2026.12.18) ───── */
+const send = (body, ua, country) => {
+  const r = new Request('https://soda-counter.example/ping', { method: 'POST', body, headers: { Origin: O, 'User-Agent': ua } });
+  if (country) Object.defineProperty(r, 'cf', { value: { country } });
+  return W.fetch(r, env);
+};
+const rowv = v => db.prepare('SELECT kind, land, src, cc, days FROM visitors WHERE vid = ?').get(v);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+ok(db.prepare("SELECT v FROM meta WHERE k = 'lands_since'").get(), 'lands_since 적음');
+
+/* 새 화면의 첫 신호: id · 들어온 묶음 · 들어온 경로 · 표시 */
+const G1 = vid();
+ok((await send(G1 + '\njugend\nhttps://search.naver.com/search.naver\n', UA.chrome, 'KR')).status === 200, '새 형식 신호');
+ok(same(rowv(G1), { kind: 'web', land: 'jugend', src: 'search.naver.com', cc: 'KR', days: 1 }), '묶음 · 들어온 경로 · 나라를 적음 ' + JSON.stringify(rowv(G1)));
+
+/* 들어온 경로 줄이기 */
+const SRC = [
+  ['https://www.google.com/', 'google.com'],
+  ['https://m.blog.naver.com/sodadeutsch/223700000000', 'blog.naver.com'],
+  ['https://l.instagram.com/', 'l.instagram.com'],
+  ['android-app://com.kakao.talk/', 'app/com.kakao.talk'],
+  ['https://sophiadeutschakademie.github.io/SODA-LERNPORTAL/', 'self/SODA-LERNPORTAL'],
+  ['https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/lesen-1.html', 'self/SODA-Lehrwerk/lernmethoden'],
+  ['https://sophiadeutschakademie.github.io/SODA-Lehrwerk/', 'self/SODA-Lehrwerk'],
+  ['https://sophiadeutschakademie.github.io/SODA-A2/', 'self/SODA-A2'],
+  ['https://chatgpt.com/', 'chatgpt.com'],
+  ['https://xn--9d0b92mjqf.example.co.kr/board/view', 'xn--9d0b92mjqf.example.co.kr'],
+  ['', ''],
+  ['not a url', ''],
+  ['javascript:alert(1)', '']
+];
+for (const [ref, want2] of SRC) {
+  const v = vid();
+  await send(v + '\ninhalt\n' + ref + '\n', UA.safari, 'KR');
+  const got = rowv(v);
+  ok(got && got.land === 'inhalt' && got.src === want2, 'src ' + JSON.stringify(ref) + ' → ' + JSON.stringify(got && got.src));
+}
+
+/* id만 보내는 예전 화면: 묶음 · 들어온 경로는 비고 나라는 적음 */
+const G2 = vid();
+await send(G2, UA.chrome, 'DE');
+ok(same(rowv(G2), { kind: 'web', land: null, src: null, cc: 'DE', days: 1 }), '예전 형식은 기록 없음 ' + JSON.stringify(rowv(G2)));
+/* 묶음이 이상하면 묶음 · 들어온 경로 없이 접속자로만 셈 */
+const G3 = vid();
+await send(G3 + '\nJugend!\nhttps://www.google.com/\n', UA.chrome);
+ok(same(rowv(G3), { kind: 'web', land: null, src: null, cc: null, days: 1 }), '이상한 묶음은 버림 ' + JSON.stringify(rowv(G3)));
+ok((await send(vid() + '\ninhalt\n' + 'x'.repeat(900) + '\n', UA.chrome)).status === 400, '너무 긴 본문은 받지 않음');
+
+/* 표시 w(자동화 브라우저): 접속자로 세지 않고 로봇 신호로 셈 */
+const botsBefore = db.prepare('SELECT SUM(n) AS n FROM bots').get().n;
+const G4 = vid();
+await send(G4 + '\ninhalt\n\nw', UA.chrome, 'US');
+ok(!rowv(G4) && db.prepare('SELECT SUM(n) AS n FROM bots').get().n === botsBefore + 1, '자동화 브라우저는 로봇 신호로');
+/* 표시 s(홈 화면 앱): 아이폰 홈 화면 앱은 User-Agent 로는 「다른 앱」이지만 pwa 로 적음 */
+const G5 = vid();
+await send(G5 + '\ninhalt\n\ns', UA.iosWebview, 'KR');
+ok(same(rowv(G5), { kind: 'pwa', land: 'inhalt', src: '', cc: 'KR', days: 1 }), '홈 화면 앱 ' + JSON.stringify(rowv(G5)));
+/* 전에 「다른 앱」으로 적힌 브라우저가 홈 화면 앱 표시를 보내면 pwa 로 고치고, 비어 있던 나라도 채움 */
+db.prepare('UPDATE visitors SET first = first - 120000, last = last - 120000 WHERE vid = ?').run(ids.iosWebview);
+await send(ids.iosWebview + '\n\n\ns', UA.iosWebview, 'AT');
+ok(same(rowv(ids.iosWebview), { kind: 'pwa', land: null, src: null, cc: 'AT', days: 1 }), '다른 앱 → 홈 화면 앱 ' + JSON.stringify(rowv(ids.iosWebview)));
+/* 표시 c(쿠키를 저장하지 못한 브라우저): 접속자로 세되 들어온 경로 대신 x/nocookie */
+const G6 = vid();
+await send(G6 + '\nbasis\nhttps://www.google.com/\nc', UA.chrome, 'KR');
+ok(same(rowv(G6), { kind: 'web', land: 'basis', src: 'x/nocookie', cc: 'KR', days: 1 }), '쿠키를 저장하지 못한 브라우저 ' + JSON.stringify(rowv(G6)));
+/* 묶음 · 들어온 경로 · 나라는 처음 적은 것을 그대로 둠 */
+db.prepare('UPDATE visitors SET first = first - 120000, last = last - 120000 WHERE vid = ?').run(G1);
+await send(G1 + '\nvokalab\nhttps://www.google.com/\n', UA.chrome, 'JP');
+ok(same(rowv(G1), { kind: 'web', land: 'jugend', src: 'search.naver.com', cc: 'KR', days: 1 }), '다시 보내도 처음 것 그대로 ' + JSON.stringify(rowv(G1)));
+
+/* 통계 페이지의 표: DB 에서 직접 센 수와 같은지 */
+q0 = env.DB._stats.queries;
+const page2 = await (await req('GET', '/report?range=all')).text();
+ok(env.DB._stats.queries - q0 <= 50, '통계 페이지 쿼리 수 ' + (env.DB._stats.queries - q0));
+const cnt = (where, ...a) => { const x = db.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(days = 1 AND last = first), 0) AS q, COALESCE(SUM(days >= 2), 0) AS b FROM visitors WHERE ' + where).get(...a); return x.n + '/' + x.q + '/' + x.b; };
+const sLand = sect(page2, '들어온 페이지'), sSrc = sect(page2, '들어온 경로'), sCc = sect(page2, '나라');
+ok(sLand && sSrc && sCc, '세 표가 있음');
+ok(rowIn(sLand, '청소년 독일어') === cnt("land = 'jugend'") && rowIn(sLand, '청소년 독일어') === '1/0/0', '들어온 페이지: 청소년 독일어 ' + rowIn(sLand, '청소년 독일어'));
+ok(rowIn(sLand, '목차') === cnt("land = 'inhalt'"), '들어온 페이지: 목차 ' + rowIn(sLand, '목차') + ' = ' + cnt("land = 'inhalt'"));
+ok(rowIn(sLand, '기록 없음') === cnt('land IS NULL'), '들어온 페이지: 기록 없음 ' + rowIn(sLand, '기록 없음'));
+ok(rowIn(sSrc, '네이버 검색') === cnt("src = 'search.naver.com'"), '들어온 경로: 네이버 검색 ' + rowIn(sSrc, '네이버 검색'));
+for (const [label, key] of [['구글 검색', 'google.com'], ['네이버 블로그·카페', 'blog.naver.com'], ['인스타그램', 'l.instagram.com'], ['카카오톡', 'app/com.kakao.talk'],
+  ['학습 포탈', 'self/SODA-LERNPORTAL'], ['공부법 글', 'self/SODA-Lehrwerk/lernmethoden'], ['Lehrwerk의 다른 페이지', 'self/SODA-Lehrwerk'], ['다른 SODA 사이트', 'self/SODA-A2'],
+  ['AI 검색', 'chatgpt.com'], ['xn--9d0b92mjqf.example.co.kr', 'xn--9d0b92mjqf.example.co.kr']]) {
+  ok(rowIn(sSrc, label) === '1/1/0' && rowIn(sSrc, label) === cnt('src = ?', key), '들어온 경로: ' + label + ' ' + rowIn(sSrc, label));
+}
+ok(rowIn(sSrc, '쿠키를 저장하지 않는 브라우저') === '1/1/0' && /연 페이지 수에 가깝습니다/.test(page2), '들어온 경로: 쿠키를 저장하지 않는 브라우저 ' + rowIn(sSrc, '쿠키를 저장하지 않는 브라우저'));
+ok(!/연 페이지 수에 가깝습니다/.test(page), '쿠키 줄이 없으면 그 안내도 없음');
+ok(rowIn(sSrc, '링크 없음') === cnt("land IS NOT NULL AND src = ''"), '들어온 경로: 링크 없음 ' + rowIn(sSrc, '링크 없음') + ' = ' + cnt("land IS NOT NULL AND src = ''"));
+ok(rowIn(sSrc, '기록 없음') === cnt('land IS NULL'), '들어온 경로: 기록 없음 ' + rowIn(sSrc, '기록 없음'));
+ok(rowIn(sCc, '한국') === cnt("cc = 'KR'") && rowIn(sCc, '독일') === '1/1/0' && rowIn(sCc, '오스트리아') === cnt("cc = 'AT'"), '나라: 한국 ' + rowIn(sCc, '한국') + ' · 독일 ' + rowIn(sCc, '독일') + ' · 오스트리아 ' + rowIn(sCc, '오스트리아'));
+ok(rowIn(sCc, '기록 없음') === cnt('cc IS NULL'), '나라: 기록 없음 ' + rowIn(sCc, '기록 없음'));
+ok(rowIn(sect(page2, '브라우저 종류'), '홈 화면 앱') === cnt("kind = 'pwa'"), '브라우저 종류: 홈 화면 앱 ' + rowIn(sect(page2, '브라우저 종류'), '홈 화면 앱'));
+ok(/<td>18<\/td><td>18 <em class="p">100%<\/em><\/td>|<em class="p">\d+%<\/em>/.test(page2), '1분 안에 나감 옆에 비율');
+ok(!/<script/i.test(page2), '통계 페이지에 스크립트 없음');
+
+/* 예전 표(칸이 없는 표)로 시작해도 칸을 더하고 기록은 그대로 */
+const W2 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?old')).default;
+const env2 = { DB: makeD1() };
+env2.DB._db.exec('CREATE TABLE visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL)');
+env2.DB._db.prepare('INSERT INTO visitors VALUES (?, ?, ?)').run('a'.repeat(32), start(today - 2) + H, start(today - 1) + H);
+const r2 = await W2.fetch(new Request('https://soda-counter.example/stats', { headers: { Origin: O, 'User-Agent': UA.chrome } }), env2);
+const cols2 = env2.DB._db.prepare("SELECT name FROM pragma_table_info('visitors')").all().map(x => x.name).join(',');
+ok(r2.status === 200 && cols2 === 'vid,first,last,kind,land,src,cc,days', '예전 표에 칸을 더함: ' + cols2);
+ok(env2.DB._db.prepare('SELECT days FROM visitors').get().days === 2, '예전 기록의 방문 일수 채움');
+const r3 = await W2.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { 'User-Agent': UA.chrome } }), env2);
+ok(r3.status === 200 && (await r3.text()).includes('<h2>들어온 경로</h2>'), '예전 기록만 있어도 통계 페이지가 나옴');
+
 console.log('접속자 시험 %d개 통과', n);
