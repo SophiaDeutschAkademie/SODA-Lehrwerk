@@ -1,7 +1,7 @@
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
-  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s;}catch(e){}
+  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s; else if(!localStorage.length&&!/(?:^|; )soda_vid=/.test(document.cookie||'')){ if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches) t='light'; localStorage.setItem(KEY,t); }}catch(e){}
   function apply(v){
     d.setAttribute('data-theme',v); d.style.colorScheme=v;
     var m=document.querySelector('meta[name="color-scheme"]'); if(m) m.setAttribute('content',v);

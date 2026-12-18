@@ -188,7 +188,7 @@
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">SCHREIBTRAINING</span></h1>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">SCHREIBTRAINING</span></h1><p class="hero-desc">A1부터 C1까지 직접 쓴 글을 모범 답안과 비교하며 구성과 표현을 익히는 쓰기 훈련입니다.</p>' +
       '<a class="cta" href="#/levels">레벨 선택하기' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span>' +
       '<span>A1 – C1 · ' + DATA.length + ' Kapitel</span></footer></main>';

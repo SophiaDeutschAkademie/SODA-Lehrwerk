@@ -297,7 +297,7 @@
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="' + LOGO + '" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">NUANCENTRAINING</span></h1>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">NUANCENTRAINING</span></h1><p class="hero-desc">뜻이 비슷한 독일어 동사, 명사, 형용사의 차이를 레벨별로 구별하는 뉘앙스 훈련입니다.</p>' +
       '<button class="cta" data-go="sets">세트 고르기' + ICON.right + '</button></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span>' +
       '<span>A1 – C1 · Wortfelder</span></footer></main>';

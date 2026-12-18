@@ -5,7 +5,7 @@
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
-  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s;}catch(e){}
+  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s; else if(!localStorage.length&&!/(?:^|; )soda_vid=/.test(document.cookie||'')){ if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches) t='light'; localStorage.setItem(KEY,t); }}catch(e){}
   function apply(v){
     d.setAttribute('data-theme',v); d.style.colorScheme=v;
     var m=document.querySelector('meta[name="color-scheme"]'); if(m) m.setAttribute('content',v);
@@ -238,7 +238,7 @@ html[data-theme="dark"] .cta{color:#14181E}
 .soda-theme-btn{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 .soda-theme-btn svg{width:20px;height:20px}
 html[data-theme="dark"] .soda-theme-btn{background:rgba(27,32,40,.94);color:#E3E6F0;border-color:#3A4350;box-shadow:0 2px 12px rgba(0,0,0,.5)}
-.soda-theme-btn:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+.soda-theme-btn:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}.soda-theme-btn::after,.soda-toc-btn::after{content:'';position:absolute;inset:-3px;border-radius:inherit}
 .soda-toc-btn{position:fixed;top:max(10px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + 46px);z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;justify-content:center;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;display:inline-flex;align-items:center;gap:4px;font:600 13px/1 "Pretendard Variable","Pretendard","Noto Sans KR",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 .soda-toc-btn svg{width:20px;height:20px;flex:none}
 html[data-theme="dark"] .soda-toc-btn{background:rgba(27,32,40,.94);color:#E3E6F0;border-color:#3A4350;box-shadow:0 2px 12px rgba(0,0,0,.5)}
@@ -2447,6 +2447,8 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 .a2hs-btn{display:block;width:-webkit-max-content;width:max-content;align-self:flex-start;margin:14px 0 0;padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;line-height:1.4;color:#6B6B66;cursor:pointer;border-radius:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#CFCEC8;-webkit-tap-highlight-color:transparent}
 .a2hs-btn:hover{color:#1E1E1E}
 .a2hs-btn[hidden]{display:none}
+.a2hs-btn{position:relative}
+.a2hs-btn::after{content:'';position:absolute;inset:-7px -6px}
 .a2hs-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .a2hs-sheet[hidden]{display:none}
 .a2hs-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(20,22,30,.4)}
@@ -2475,9 +2477,10 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
   var kakao = /KAKAOTALK/i.test(ua);
-  var inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps/i.test(ua);
+  var inapp = kakao || /NAVER\(inapp|Instagram|Barcelona|FBAN|FBAV|FB_IAB|Line\/|DaumApps/i.test(ua);
   var deferred = null, sheet = null, lastFocus = null;
   function can(){ return !standalone && !!(deferred || ios || android || inapp); }
+  window.SodaA2HS = { can: function(){ return can(); }, open: function(){ onClick(); } };
   function name(){ var m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); return (m && m.content) || document.title; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';

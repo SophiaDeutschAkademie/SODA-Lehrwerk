@@ -258,6 +258,7 @@ def main():
     <p class="eyebrow">Prüfungsvorbereitung</p>
     <h1 lang="de">TestDaF</h1>
     <p class="lead">Modelltest {rng} · digital</p>
+    <p class="desc">TestDaF 시험 형식 그대로 디지털 화면으로 풀어 보는 모의고사입니다.</p>
     <div class="rule" aria-hidden="true"></div>
     <a class="start" href="#digital" id="start" style="text-decoration:none">시작하기 {ARROW_R}</a>
   </div>

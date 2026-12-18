@@ -375,7 +375,7 @@
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="' + LOGO + '" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">FEHLERKLINIK</span></h1>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">FEHLERKLINIK</span></h1><p class="hero-desc">한국인 학습자가 자주 틀리는 독일어 문장을 찾아 바르게 고쳐 쓰는 훈련입니다.</p>' +
       '<a class="cta" href="#/liste">진료 시작' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span><span>A1 – C1 · Fehler</span></footer></main>';
   }

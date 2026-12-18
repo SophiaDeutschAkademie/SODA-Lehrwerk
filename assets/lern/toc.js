@@ -4,6 +4,7 @@
      이어서 하기    마지막으로 공부한 자리(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각)
      오늘 할 것     단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
      내 단어 · 나의 학습으로 가는 링크
+     처음 온 사람   이 기기에 공부한 기록이 없으면 「이어서 하기」 · 「오늘 할 것」 대신 「어디서 시작할까요?」 네 칸(교재 · 단어 · 문법 · 시험)
    이 칸은 읽기만 합니다(아무 값도 쓰지 않음). 모양은 assets/lern/toc.css. 셈은 assets/lern/core.js. */
 (function () {
   'use strict';
@@ -47,22 +48,49 @@
     out += row(p.url, p.done, esc(ar.ko), '<span lang="de">' + esc(ap.de) + '</span>' + (p.id === 'lese' && p.lv ? ' ' + p.lv : ''), p.done ? '오늘 했어요' : p.known ? '요즘 가장 적게 한 영역' : '오늘의 추천');
     return '<ol class="ml-list">' + out + '</ol>';
   }
+  /* 처음 온 사람: 어디서 시작할지 네 칸. 교재와 시험은 목차의 그 묶음으로 내려가고(주소는 그대로), 단어와 문법은 그 자료로 갑니다 */
+  function startHTML() {
+    var it = [
+      ['cat-lehrbuch', '', '처음 배워요', '나이에 맞는 교재로 A1부터'],
+      ['', 'vokalab/', '단어', 'Vokalab 단어장'],
+      ['', 'grammatik/', '문법', 'Syntalab 문법 교재'],
+      ['cat-modelltest', '', '시험 준비', 'Goethe · telc · TestDaF 모의고사']
+    ];
+    return '<div class="ml-b ml-new"><h3>어디서 시작할까요?</h3><ul class="ml-start">' + it.map(function (x) {
+      var inner = '<b>' + x[2] + '</b><span>' + x[3] + '</span>';
+      return '<li>' + (x[0] ? '<button type="button" class="ml-go" data-jump="' + x[0] + '">' + inner + '</button>' : '<a class="ml-go" href="' + x[1] + '">' + inner + '</a>') + '</li>';
+    }).join('') + '</ul><p class="ml-hint">공부를 시작하면 이 자리에 마지막으로 하던 곳과 오늘 할 것이 나와요.</p></div>';
+  }
+  function isNew(words) {
+    try { return !words && !L.resume().length && !L.vokaToday(); } catch (e) { return false; }
+  }
   function render() {
     var q = box.querySelector('#ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0;
     try { words = Object.keys(L.mw.load().w).length; } catch (e) { words = 0; }
+    var fresh = isNew(words);
     box.innerHTML =
       '<div class="ml-a"><h2 id="ml-h">Mein Lernen</h2>' +
         '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="ml-vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
         '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
         '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>' +
         '<p class="ml-links"><a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a></p></div>' +
+      (fresh ? startHTML() :
       '<div class="ml-b"><h3>이어서 하기</h3>' + resumeHTML() + '</div>' +
-      '<div class="ml-c"><h3>오늘 할 것</h3>' + todoHTML() + '</div>';
+      '<div class="ml-c"><h3>오늘 할 것</h3>' + todoHTML() + '</div>');
     q = box.querySelector('#ml-q');
     q.value = val;
     if (had) q.focus();
     box.hidden = false;
   }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-jump]') : null, h, sec, calm;
+    if (!b || !(h = document.getElementById(b.getAttribute('data-jump')))) return;
+    sec = h.closest('section') || h;
+    calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); } catch (x) { sec.scrollIntoView(); }
+    h.setAttribute('tabindex', '-1');
+    try { h.focus({ preventScroll: true }); } catch (x) {}
+  });
   box.addEventListener('submit', function (e) {
     e.preventDefault();
     var q = String(box.querySelector('#ml-q').value || '').replace(/\s+/g, ' ').trim();

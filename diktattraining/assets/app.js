@@ -195,7 +195,7 @@
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">DIKTATTRAINING</span></h1>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">DIKTATTRAINING</span></h1><p class="hero-desc">A1부터 C1까지 독일어 문장을 듣고 받아쓰며 틀린 곳을 바로 확인하는 받아쓰기 훈련입니다.</p>' +
       '<a class="cta" href="#/levels">레벨 선택하기' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span>' +
       '<span>A1 – C1 · ' + TOTAL + ' Sätze</span></footer></main>';

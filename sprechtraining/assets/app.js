@@ -276,7 +276,7 @@
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div>' +
       (window.TOC_URL ? '<a class="pill toc-pill" href="' + window.TOC_URL + '">' + ICON.left + '목차로</a>' : '') + '</header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2">SPRECHTRAINING</span></h1>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2">SPRECHTRAINING</span></h1><p class="hero-desc">A1부터 C1까지 레벨별 대화문을 듣고 역할을 나눠 말해 보는 말하기 훈련입니다.</p>' +
       '<a class="cta" href="#/levels">레벨 선택하기' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span>' +
       '<span>A1 – C1 · MZ' + (total ? ' · ' + total + ' Dialoge' : '') + '</span></footer></main>';

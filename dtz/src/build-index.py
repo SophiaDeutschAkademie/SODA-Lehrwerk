@@ -236,6 +236,7 @@ def main():
     <p class="eyebrow">Prüfungsvorbereitung</p>
     <h1 lang="de">DTZ</h1>
     <p class="lead" lang="de">Deutsch-Test für Zuwanderer A2–B1 · Modelltest {rng} · Papier</p>
+    <p class="desc">통합 과정(Integrationskurs) 마지막 시험인 DTZ를 시험 형식 그대로 종이에 풀어 보는 모의고사입니다.</p>
     <div class="rule" aria-hidden="true"></div>
     <a class="start" href="#list" id="start" style="text-decoration:none">시작하기 {ARROW_R}</a>
   </div>

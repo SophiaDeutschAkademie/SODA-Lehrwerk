@@ -5,7 +5,7 @@
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
-  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s;}catch(e){}
+  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s; else if(!localStorage.length&&!/(?:^|; )soda_vid=/.test(document.cookie||'')){ if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches) t='light'; localStorage.setItem(KEY,t); }}catch(e){}
   function apply(v){
     d.setAttribute('data-theme',v); d.style.colorScheme=v;
     var m=document.querySelector('meta[name="color-scheme"]'); if(m) m.setAttribute('content',v);
@@ -85,7 +85,7 @@ h1:focus{outline:none}
 .brand-t b{font-size:21px;font-weight:700;letter-spacing:.2px}
 .brand-t span{font-size:15px;color:var(--text-m);font-weight:500}
 .hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,10vh,120px) 0}
-.title{font-size:clamp(52px,17vw,188px);line-height:1.02;letter-spacing:-.045em;color:var(--accent);animation:rise 1s .15s var(--ease) both}
+.title{font-size:clamp(52px,17vw,188px);line-height:1.02;letter-spacing:-.045em;color:var(--accent);animation:rise 1s .15s var(--ease) both}.cv-desc{margin-top:clamp(18px,3vh,28px);max-width:30em;font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:var(--text-s);word-break:keep-all;animation:rise 1s .28s var(--ease) both}
 .title span{display:block}
 .title .t1{font-weight:800}
 .title .t2{font-weight:300;color:var(--text);letter-spacing:-.04em}
@@ -192,7 +192,7 @@ h1:focus{outline:none}
 /* ───────── 목차 레이아웃: 상단 제목 + 세 묶음 패널 ───────── */
 #inhalt .split{display:block;max-width:1320px;padding:clamp(20px,3.5vw,44px) clamp(16px,5vw,64px) 72px}
 #inhalt .side-l{position:relative;min-height:0;display:block;padding:0}
-#inhalt .toc-tools{position:absolute;top:0;right:0;z-index:2;display:flex;align-items:center;gap:8px}
+#inhalt .toc-tools{position:absolute;top:0;right:0;z-index:2;display:flex;align-items:center;gap:10px}
 #inhalt .toc-tools .pill{align-self:auto}
 /* 오른쪽 위에 고정된 다크 모드 버튼(오른쪽 끝에서 10–48px)과 겹치지 않게, 화면 오른쪽 끝에서 58px 안쪽에 둡니다 */
 @media (min-width:701px){#inhalt .toc-tools{right:max(0px,calc(58px - clamp(16px,5vw,64px)))}}
@@ -328,7 +328,7 @@ h1:focus{outline:none}
 .soda-theme-btn{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 .soda-theme-btn svg{width:20px;height:20px}
 html[data-theme="dark"] .soda-theme-btn{background:rgba(27,32,40,.94);color:#E3E6F0;border-color:#3A4350;box-shadow:0 2px 12px rgba(0,0,0,.5)}
-.soda-theme-btn:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+.soda-theme-btn:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}.soda-theme-btn::after,.soda-toc-btn::after{content:'';position:absolute;inset:-3px;border-radius:inherit}
 html[data-theme="dark"] .a2hs-box{background:#1B2028;color:#C9CCD3;box-shadow:0 24px 60px rgba(0,0,0,.6)}
 html[data-theme="dark"] .a2hs-t,html[data-theme="dark"] .a2hs-c b{color:#ECEAE4}
 html[data-theme="dark"] .a2hs-c li,html[data-theme="dark"] .a2hs-c p{color:#C9CCD3}
@@ -503,6 +503,7 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
   </div>
   <div class="hero">
     <h1 class="title" tabindex="-1"><span class="t1">SODA</span><span class="t2">Lehrwerk</span></h1>
+    <p class="cv-desc">단어, 문법, 훈련, 교재, 모의고사를 한곳에 모은 무료 독일어 학습 자료입니다.</p>
     <div class="cta-row">
     <a class="cta" href="#inhalt">목차 보기
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -762,16 +763,16 @@ html[data-theme="dark"] .tile:hover .go,html[data-theme="dark"] .tile:focus-visi
 })();
 </script>
 <!-- ===== 목차의 Mein Lernen 칸 (검색 · 이어서 하기 · 오늘 할 것, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=7a9c911008">
+<link rel="stylesheet" href="assets/lern/toc.css?v=c9ff0bd830">
 <script src="assets/lern/core.js?v=522678d6cb" data-base=""></script>
-<script src="assets/lern/toc.js?v=c8c51b32ea"></script>
+<script src="assets/lern/toc.js?v=59afc37af1"></script>
 <!-- ===== /목차의 Mein Lernen 칸 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
 .ntc{font-family:inherit;line-height:1.6;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .ntc.on{color:var(--accent)}
 /* 공지사항 버튼은 종 모양만(2026.12.14). 이름은 aria-label·title로. 읽지 않은 공지가 있으면 종 옆에 수 */
-.pill.ntc{min-width:36px;padding:0 9px;gap:0;justify-content:center}
+.pill.ntc{min-width:36px;padding:0 9px;gap:0;justify-content:center}.pill{position:relative}.pill::after{content:'';position:absolute;inset:-4px}.nt-x{position:relative}.nt-x::after{content:'';position:absolute;inset:-3px}
 .pill.ntc svg{width:16px;height:16px}
 .ntc .nb{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin:0 -3px 0 5px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
 html.nt-lock,html.nt-lock body{overflow:hidden}
@@ -823,6 +824,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 /* 목차 공지사항: 목차 오른쪽 위 「공지사항」 버튼(읽지 않은 공지 수)과 공지 목록 창.
    - 공지는 저장소 루트의 notices.json에 씁니다. 형식과 규칙은 README 「공지사항」에 있습니다.
    - 새 공지: 이 기기에서 아직 열어 보지 않았고 올린 지 30일이 안 된 공지(중요 공지는 기간 없이). 버튼에 그 수가 나옵니다.
+   - 이 기기에서 공지를 처음 받을 때(읽음 기록이 없을 때)는 그때 있던 공지를 모두 읽은 것으로 둡니다(중요 공지는 빼고). 처음 온 사람에게는 0이 나오고, 그 뒤에 올라온 공지부터 셉니다.
    - 읽음 표시는 이 기기의 localStorage 'soda-lehrwerk:notice'(읽은 공지 id 목록)에만 남깁니다.
      학습 포탈 sync.js의 SKIP_EXACT에 들어 있어 서버로 올라가지 않습니다(학습 포탈 공지와 같은 방식).
    - 창은 휴대폰에서 아래에서 올라오고 컴퓨터에서 가운데에 열립니다. 닫기, 창 바깥, Esc, 휴대폰의 뒤로 가기로 닫힙니다. */
@@ -848,7 +850,15 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
   function setList(j){
     var list=norm(j), raw=JSON.stringify(list), ch=raw!==NT.raw;
     NT.list=list; NT.raw=raw; NT.state='ok'; NT.at=Date.now();
+    firstSeen(list);
     badge(); if(ch) render();
+  }
+  /* 이 기기에 읽음 기록이 아직 없으면(처음 온 사람) 지금 있는 공지는 읽은 것으로 둡니다. 중요 공지만 새 공지로 남습니다 */
+  function firstSeen(list){
+    var has=true; try{has=localStorage.getItem(KEY)!==null;}catch(e){}
+    if(has) return;
+    var ids=list.filter(function(n){return !n.pin;}).map(function(n){return n.id;});
+    if(ids.length) markRead(ids); else try{localStorage.setItem(KEY,'[]');}catch(e){}
   }
   /* GitHub Pages는 파일을 몇 분 동안 캐시하므로 1분마다 바뀌는 값을 주소에 붙여 받습니다. 파일이 없으면(404) 공지가 없는 것으로 봅니다 */
   function load(force){
@@ -1072,6 +1082,8 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 .a2hs-btn{display:block;width:-webkit-max-content;width:max-content;align-self:flex-start;margin:14px 0 0;padding:6px 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;line-height:1.4;color:#6B6B66;cursor:pointer;border-radius:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#CFCEC8;-webkit-tap-highlight-color:transparent}
 .a2hs-btn:hover{color:#1E1E1E}
 .a2hs-btn[hidden]{display:none}
+.a2hs-btn{position:relative}
+.a2hs-btn::after{content:'';position:absolute;inset:-7px -6px}
 .a2hs-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .a2hs-sheet[hidden]{display:none}
 .a2hs-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(20,22,30,.4)}
@@ -1100,9 +1112,10 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/i.test(ua);
   var kakao = /KAKAOTALK/i.test(ua);
-  var inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|FB_IAB|Line\/|DaumApps/i.test(ua);
+  var inapp = kakao || /NAVER\(inapp|Instagram|Barcelona|FBAN|FBAV|FB_IAB|Line\/|DaumApps/i.test(ua);
   var deferred = null, sheet = null, lastFocus = null;
   function can(){ return !standalone && !!(deferred || ios || android || inapp); }
+  window.SodaA2HS = { can: function(){ return can(); }, open: function(){ onClick(); } };
   function name(){ var m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); return (m && m.content) || document.title; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
