@@ -117,6 +117,7 @@
     });
     (raw.ft || []).forEach(function (r) { add({ g: 'gr', src: '변화 훈련', de: r[2], ko: r[1], lv: r[4], url: 'formentrainer/#/d/' + r[0], more: r[3], kx: r[3], rank: 2 }); });
     (raw.fk || []).forEach(function (r) { add({ g: 'gr', src: '오류 클리닉', de: r[2], ko: r[1] + ' 실수 고치기', kt: r[1], lv: '', url: 'fehlerklinik/#/t/' + r[0], more: r[3], kx: r[3], rank: 1 }); });
+    (raw.sw || []).forEach(function (r) { add({ g: 'gr', src: '문장 강화', de: r[2], ko: r[1], lv: r[4], url: 'satzwerkstatt/#/s/' + r[0], more: r[3], kx: r[3], ex: r[5], rank: 2 }); });
     (raw.lg || []).forEach(function (r) { add({ g: 'gr', src: 'Lesetraining 문법', de: r[0], ko: r[1], lv: r[2], url: 'lesetraining/#/' + r[3] + '/grammatik', sx: r[4], rank: 0 }); });
     (raw.pp || []).forEach(function (r) { add({ g: 'ex', src: '전치사', de: r[0], ko: r[1], lv: r[3], url: 'praepositionen/#inhalt', ex: r[4], exko: r[5], tag: r[2], keys: [fold(r[0])], rank: 3 }); });
     (raw.px || []).forEach(function (r) { add({ g: 'ex', src: '전철', de: r[1], ko: r[2], lv: r[3], url: 'praefixe/#p/' + r[0], keys: [fold(r[0])], rank: 3 }); });

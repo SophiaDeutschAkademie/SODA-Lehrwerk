@@ -16,7 +16,7 @@
   try { if (W.top !== W) return; } catch (e) { return; }
   if (!/^https?:$/.test(location.protocol)) return;
 
-  var IDS = { grammatik: 'syntalab', formentrainer: 'formen', fehlerklinik: 'fehler', lesetraining: 'lese', hoertraining: 'hoer',
+  var IDS = { grammatik: 'syntalab', formentrainer: 'formen', fehlerklinik: 'fehler', satzwerkstatt: 'satz', lesetraining: 'lese', hoertraining: 'hoer',
     diktattraining: 'diktat', schreibtraining: 'schreib', sprechtraining: 'sprechtraining', sprechen: 'sprechen', nuancentraining: 'nuance',
     vokalab: 'vokalab', 'meine-woerter': 'woerter', praepositionen: 'praepositionen', praefixe: 'praefixe',
     'verben-mit-praepositionen': 'vmp', 'nomen-verb-verbindungen': 'nvv', redemittel: 'redemittel', 'kuerze-wuerze': 'kuerze',

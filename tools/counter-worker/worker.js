@@ -22,8 +22,8 @@
    - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
    - GET  /        상태 확인 {ok}
-   - POST /ans     학습 앱의 답 하나(이름 없이). 본문(JSON, 1500자까지): {a 앱, q 문항 열쇠, ok 1 맞음 · 0 틀림, g 틀린 답(60자까지),
-                   x 정답(80자까지), s 문장(200자까지)}. a는 fk(Fehlerklinik) · sx(Syntalab 문법 연습) · ft(Formentrainer).
+   - POST /ans     학습 앱의 답 하나(이름 없이). 본문(JSON, 1500자까지): {a 앱, q 문항 열쇠, ok 1 맞음 · 0 틀림, g 틀린 답(60자까지, sw는 문장이라 160자까지),
+                   x 정답(80자까지), s 문장(200자까지)}. a는 fk(Fehlerklinik) · sx(Syntalab 문법 연습) · ft(Formentrainer) · sw(Satzwerkstatt 문장 강화).
                    앱이 같은 브라우저에서 같은 문항을 두 번 보내지 않습니다(처음 푼 결과만). 응답은 쓰지 않습니다.
    - GET  /ans/stats?a=fk   {a, t, q: {문항 열쇠: [푼 수, 틀린 수]}}  Fehlerklinik이 「풀어 본 사람 · 틀린 사람」을 보여 줄 때 씁니다(5분 캐시).
    - GET  /ans/top?a=sx&min=3&limit=200[&fmt=tsv]   많이 틀린 문항과 자주 나온 틀린 답(문항마다 5개). 주 2회 새 Fehlerklinik 문장을 만들 때 씁니다.
@@ -73,7 +73,8 @@ const THROTTLE_MS = 40 * 1000; // 같은 id의 쓰기는 이 간격보다 자주
 const DAY_MS = 86400000;
 const DAY_SHIFT = 5 * 3600000; // 한국 시간(UTC+9) 새벽 4시에 날이 바뀌게: (시각 + 5시간) ÷ 하루
 const DEFAULT_RANGE = '14';    // 통계 페이지에서 기간을 고르지 않았을 때 보여 줄 기간(PRESETS의 키)
-const ANS_APPS = { fk: 'Fehlerklinik', sx: 'Syntalab 문법 연습', ft: 'Formentrainer' };   // /ans를 쓰는 학습 앱
+const ANS_APPS = { fk: 'Fehlerklinik', sx: 'Syntalab 문법 연습', ft: 'Formentrainer', sw: 'Satzwerkstatt' };   // /ans를 쓰는 학습 앱
+const ANS_G_LEN = { sw: 160 };  // 틀린 답을 적는 길이(앱마다). 없으면 60자. 문장 강화는 답이 문장 하나라 길게 둠
 const ANS_MAX_G = 40;          // 문항마다 모아 두는 서로 다른 틀린 답의 수
 
 const dayOf = t => Math.floor((t + DAY_SHIFT) / DAY_MS);           // 학습일 번호
@@ -335,7 +336,7 @@ async function ansPost(env, body) {
   const a = String(o.a || ''), q = String(o.q || '');
   if (!Object.prototype.hasOwnProperty.call(ANS_APPS, a) || !/^[\w|.:+\-]{1,80}$/.test(q)) return 400;
   const ok = o.ok === 1 || o.ok === true ? 1 : 0;
-  const g = ok ? '' : clip(o.g, 60), x = clip(o.x, 80), s = clip(o.s, 200);
+  const g = ok ? '' : clip(o.g, ANS_G_LEN[a] || 60), x = clip(o.x, 80), s = clip(o.s, 200);
   const list = [
     env.DB.prepare("INSERT INTO ans_q (a, q, n, w, x, s, t) VALUES (?1, ?2, 1, ?3, ?4, ?5, ?6) ON CONFLICT (a, q) DO UPDATE SET n = ans_q.n + 1, w = ans_q.w + ?3, x = CASE WHEN ?4 <> '' THEN ?4 ELSE ans_q.x END, s = CASE WHEN ?5 <> '' THEN ?5 ELSE ans_q.s END, t = ?6")
       .bind(a, q, 1 - ok, x, s, Date.now())

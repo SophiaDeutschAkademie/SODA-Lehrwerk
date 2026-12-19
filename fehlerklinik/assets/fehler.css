@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
 .de{font-family:var(--f-serif)}
-.view{animation:viewIn .45s var(--ease) both}
+.view{animation:viewIn .45s var(--ease) backwards}   /* both가 아니라 backwards: both로 두면 움직임이 끝난 뒤에도 main에 transform이 남아, 그 안의 「다음」 막대(position:fixed)가 화면이 아니라 main 아래에 붙음 */
 @keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}

@@ -1,0 +1,16 @@
+{
+  "name": "SODA SATZWERKSTATT",
+  "short_name": "SATZWERKSTATT",
+  "description": "Sophia Deutsch Akademie · 독일어 문장 강화(문형과 구조로 문장 만들기)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#FAFAF8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,909 @@
+#!/usr/bin/env python3
+"""SODA SATZWERKSTATT(문장 강화) 문항 만들기: tools/saetze.txt → assets/data.js
+   만들기 전에 모든 문항을 검사하고, 틀린 곳이 있으면 data.js를 쓰지 않고 멈춥니다. 끝에 tools/stamp.py를 부릅니다.
+   실행: python3 satzwerkstatt/tools/build.py   (검사만: --check, 성분 조각까지 찍어 보기: --dump)
+
+   묶음(FAMS: 문형 · 자리 · 늘리기 · 잇기 · 구문) → 문형(PATS) → 문항. 문법 항목이 아니라 문장의 구조(자리 · 틀)로 나눕니다.
+   문항은 두 가지: (1) 기본 문장이 있는 문항(바꾸기 · 늘리기 · 잇기) (2) 한국어 뜻과 성분 조각만 주는 문항(만들기, 기본 문장 자리에 -).
+   「문장 키우기」(% 줄)는 뼈대 문장 하나를 단계마다 키우는 사슬로, 앞 단계의 모범 문장이 다음 단계의 기본 문장이 됩니다.
+   문형의 k(열쇠)와 기본 문장 번호는 학생 기록의 열쇠라서 올린 뒤에는 바꾸지 않습니다."""
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+APP = os.path.dirname(TOOLS)
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+LESSONS = {
+    '01': '명사의 성과 관사', '02': '명사의 복수', '03': '격과 관사 변화', '04': '인칭대명사', '05': '현재형 동사변화와 명령형',
+    '06': '어순과 의문문', '07': '수와 시간', '08': '소유관사', '09': '부정 — kein과 nicht', '10': '화법조동사',
+    '11': '분리동사와 비분리동사', '12': '현재완료', '13': '과거형', '14': '전치사 1 — 4격 지배와 3격 지배',
+    '15': '전치사 2 — 3·4격 지배와 장소 표현', '16': '2격과 n-변화 명사', '17': '재귀동사',
+    '18': '동사의 목적어 — 3격 동사·전치사 동사·비인칭 es', '19': '등위접속사와 접속부사', '20': '종속절', '21': '화법 불변화사',
+    '22': 'dieser·welcher와 부정대명사', '23': '형용사 어미 1 — 약변화', '24': '형용사 어미 2 — 혼합변화·강변화',
+    '25': '비교급과 최상급', '26': '과거완료와 미래', '27': '시간의 종속절', '28': 'zu 부정형', '29': '관계문', '30': '접속법 II',
+    '31': '수동태', '32': '분사', '33': '접속법 I과 간접화법', '34': '형용사·명사와 전치사', '35': '단어 만들기',
+    '36': '화법조동사의 추측 용법', '37': '고급 연결어와 2격 전치사', '38': '명사체 1 — 부사절을 전치사구로',
+    '39': '명사체 2 — dass 문장을 명사구로', '40': '기능동사 구문', '41': '분사 구문 심화 — zu + 현재분사와 분사구문', '42': '수동의 확장과 대체 표현',
+    '43': '화법조동사 바꿔 쓰기', '44': '양보와 조건의 고급 구문', '45': '어순 심화 — 가운데 자리와 뒷자리', '46': '2격의 격식 표현과 동격',
+}
+
+FAMS = [
+    {'k': 'mu', 'ko': '문형', 'de': 'Satzmuster', 'sub': '동사가 정하는 문장의 뼈대'},
+    {'k': 'po', 'ko': '자리', 'de': 'Wortstellung', 'sub': '첫 자리 · 동사 · 가운데 자리 · 문장 끝'},
+    {'k': 'er', 'ko': '늘리기', 'de': 'Erweitern', 'sub': '뼈대에 말을 더해 길게'},
+    {'k': 've', 'ko': '잇기', 'de': 'Verbinden', 'sub': '연결어마다 다른 동사 자리'},
+    {'k': 'ra', 'ko': '구문', 'de': 'Satzrahmen', 'sub': '통째로 익혀 두는 문장 틀'},
+]
+
+# 문형: k 열쇠 · f 묶음 · l 레벨 · L Syntalab 과(없으면 '') · t 이름 「이름 — 한 줄 풀이」 · ko 덧붙이는 풀이(없으면 '') · how 기본 문장이 있는 문항의 방식(바꾸기 · 늘리기 · 잇기, 없으면 만들기만)
+#       ask 기본 문장이 있는 문항의 지시문 · note 구조 설명
+#       slots 구조 그림: 줄마다 [(자리 이름, 보기 글, 종류 '' · 'v' 동사 · 'k' 연결어 · 넣은 말)]. 한 줄이 절 하나(주문장 한 줄, 종속절 한 줄)이고,
+#             줄은 휴대폰 화면 한 줄에 들어가는 길이로 씁니다(아래 row_px로 검사). 자리 이름이 ''이면 이름 없이 글만 나옵니다.
+#       alt  줄들이 한 문장이 아니라 따로따로인 보기 문장일 때 1(그때는 mini를 따로 적음). 없으면 줄을 이은 것이 한 문장이고 그 문장이 mini
+#       ex   보기(기본 문장, 모범 문장[, 제시어]) — 모범 문장은 구조 그림의 문장과 같아야 함. 보기는 문항으로 내지 않는 문장
+PATS = [
+    # ── 문형: 동사가 정하는 뼈대
+    {'k': 'sein', 'f': 'mu', 'l': 'A1', 'L': '', 't': '주어 + sein + 명사 · 형용사 — ~이다 · ~하다 · ~이 되다', 'ko': '', 'how': '',
+     'note': 'sein · werden · bleiben 뒤에는 주어를 설명하는 말이 와요. 명사는 1격 그대로 쓰고, 직업 · 국적 앞에는 관사를 쓰지 않아요.',
+     'slots': [[('주어', 'Mein Bruder'), ('동사', 'ist', 'v'), ('설명하는 말', 'Koch.')]]},
+    {'k': 'akk', 'f': 'mu', 'l': 'A1', 'L': '03', 't': '주어 + 동사 + 4격 — ~을 ~하다', 'ko': '', 'how': '',
+     'note': '대부분의 동사는 4격 목적어를 받아요. 4격에서는 남성 명사의 관사만 바뀌어요: der → den, ein → einen.',
+     'slots': [[('주어', 'Ich'), ('동사', 'suche', 'v'), ('4격 · 무엇을', 'meinen Schlüssel.')]]},
+    {'k': 'dat', 'f': 'mu', 'l': 'A2', 'L': '18', 't': '주어 + 동사 + 3격 — ~에게 맞다 · ~을 돕다 · ~의 것이다', 'ko': '', 'how': '바꾸기',
+     'ask': '표시한 동사로 같은 뜻의 문장을 쓰세요.',
+     'note': '3격만 받는 동사가 있어요: helfen · danken · gefallen · gehören · passen · schmecken · antworten · gratulieren. 한국어로는 「~를」이라도 3격으로 써요.',
+     'slots': [[('주어', 'Das Lied'), ('동사', 'gefällt', 'v'), ('3격 · 누구에게', 'mir.')]],
+     'ex': ('Ich mag das Lied.', 'Das Lied {gefällt} mir.', 'gefallen')},
+    {'k': 'datakk', 'f': 'mu', 'l': 'A2', 'L': '18', 't': '주어 + 동사 + 3격 + 4격 — ~에게 ~을 주다 · 보여 주다', 'ko': '', 'how': '늘리기',
+     'ask': '표시한 말을 알맞은 자리에 넣으세요.',
+     'note': '「누구에게」(3격)가 먼저, 「무엇을」(4격)이 뒤예요: geben · schenken · zeigen · schicken · erklären · leihen · empfehlen · bringen.',
+     'slots': [[('주어', 'Ich'), ('동사', 'schreibe', 'v'), ('3격 · 누구에게', 'meiner Oma', 'k'), ('4격 · 무엇을', 'eine Karte.')]],
+     'ex': ('Ich schreibe eine Karte.', 'Ich {schreibe} [meiner Oma] eine Karte.', 'meiner Oma')},
+    {'k': 'ort', 'f': 'mu', 'l': 'A2', 'L': '15', 't': '장소 (어디에) · 방향 (어디로) — 어디에는 3격, 어디로는 4격', 'ko': '있다 + 3격 · 놓다 · 가다 + 4격', 'how': '', 'alt': 1,
+     'note': '「어디에」는 3격, 「어디로」는 4격이에요. 어디에: liegen · stehen · hängen · sitzen · sein. 어디로: legen · stellen · hängen · setzen · gehen · fahren.',
+     'slots': [[('주어', 'Das Handy'), ('동사', 'liegt', 'v'), ('어디에 · 3격', 'auf dem Bett.')],
+               [('주어', 'Ich'), ('동사', 'lege', 'v'), ('4격', 'das Handy'), ('어디로 · 4격', 'auf das Bett.')]],
+     'mini': 'Ich lege das Handy auf das Bett.'},
+    {'k': 'es', 'f': 'mu', 'l': 'A2', 'L': '18', 't': 'es 문형 — Es gibt · Es geht um · Es ist', 'ko': '~이 있다 · ~에 관한 것이다 · 날씨와 상태', 'how': '',
+     'note': '이 문형의 es(뜻 없는 주어)는 빠지지 않아요. 다른 말이 첫 자리에 오면 동사 바로 뒤로 가요. Es gibt 뒤에는 4격이 와요.',
+     'slots': [[('첫 자리', 'In der Nähe'), ('동사', 'gibt', 'v'), ('', 'es', 'k'), ('4격', 'einen Park.')]]},
+    {'k': 'prap', 'f': 'mu', 'l': 'B1', 'L': '18', 't': '주어 + 동사 + 전치사 목적어 — 동사마다 정해진 전치사', 'ko': '', 'how': '',
+     'note': '동사와 전치사는 한 묶음이에요: warten auf · denken an · sich freuen auf · sich interessieren für · teilnehmen an · sich kümmern um · träumen von · sich erinnern an.',
+     'slots': [[('주어', 'Wir'), ('동사', 'warten', 'v'), ('전치사 + 명사', 'auf den Bus.')]]},
+    {'k': 'akkadj', 'f': 'mu', 'l': 'B1', 'L': '', 't': '4격 + 설명하는 말 — finden · halten für · nennen', 'ko': '~을 ~라고 생각하다 · 부르다', 'how': '',
+     'note': '4격 목적어 뒤에 그것을 설명하는 말(형용사 · 명사)이 와요. 「~라고 여기다」는 halten + 4격 + für 순서예요.',
+     'slots': [[('주어', 'Ich'), ('동사', 'finde', 'v'), ('4격', 'den Film'), ('설명하는 말', 'spannend.')]]},
+    {'k': 'lassen', 'f': 'mu', 'l': 'B1', 'L': '', 't': 'lassen + 원형 — 맡기기 · 시키기 · 그대로 두기', 'ko': '직접 하지 않고 하게 하다', 'how': '',
+     'note': '직접 하지 않고 맡기거나 시킬 때, 그대로 둘 때(stehen lassen) 써요. 둘째 자리에는 lassen, 문장 끝에는 원형이 와요. 자기 몸이나 자기 것에 해 주는 일이면 sich(3격)를 넣어요.',
+     'slots': [[('주어', 'Wir'), ('동사', 'lassen', 'v'), ('4격', 'die Küche'), ('원형 · 끝', 'renovieren.', 'v')]]},
+
+    # ── 자리: 동사와 첫 자리
+    {'k': 'inv', 'f': 'po', 'l': 'A1', 'L': '06', 't': '첫 자리 바꾸기 — 동사는 그대로 둘째', 'ko': '시간 · 장소로 문장 시작하기', 'how': '바꾸기',
+     'ask': '표시한 말을 첫 자리에 두고 다시 쓰세요.',
+     'note': '평서문에서 동사는 늘 둘째 자리예요. 주어가 아닌 말이 첫 자리에 오면 주어는 동사 바로 뒤로 가요.',
+     'slots': [[('첫 자리', 'Morgens', 'k'), ('동사', 'trinke', 'v'), ('주어', 'ich'), ('가운데 자리', 'Kaffee.')]],
+     'ex': ('Ich trinke morgens Kaffee.', '[Morgens] {trinke} ich Kaffee.', 'morgens')},
+    {'k': 'frage', 'f': 'po', 'l': 'A1', 'L': '06', 't': '묻는 문장 — 동사가 맨 앞 · 의문사 다음', 'ko': '예 · 아니요 질문과 의문사 질문', 'how': '바꾸기', 'alt': 1,
+     'ask': '표시한 종류의 질문으로 바꿔 쓰세요.',
+     'note': '예 · 아니요로 답하는 질문은 동사가 맨 앞에 와요. 의문사가 있는 질문은 의문사가 첫 자리, 동사가 둘째 자리예요.',
+     'slots': [[('동사', 'Wohnst', 'v'), ('주어', 'du'), ('가운데 자리', 'in Seoul?')], [('의문사', 'Wo', 'k'), ('동사', 'wohnst', 'v'), ('주어', 'du?')]],
+     'mini': 'Wohnst du in Seoul?', 'ex': ('Du wohnst in Seoul.', '{Wohnst} du in Seoul?', 'Ja/Nein-Frage')},
+    {'k': 'klammer', 'f': 'po', 'l': 'A2', 'L': '10', 't': '문장 괄호 — 동사가 둘로 나뉘어요', 'ko': '조동사 … 원형 · haben … 분사 · 분리동사', 'how': '바꾸기',
+     'ask': '표시한 조동사를 넣거나 현재완료(Perfekt)로 바꿔 다시 쓰세요.',
+     'note': '동사가 두 부분이면 하나는 둘째 자리, 하나는 문장 끝에 와요. 나머지 말은 모두 그 사이에 들어가요.',
+     'slots': [[('첫 자리', 'Sie'), ('동사 1', 'kann', 'v'), ('가운데 자리', 'sehr gut'), ('동사 2 · 끝', 'tanzen.', 'v')]],
+     'ex': ('Sie tanzt sehr gut.', 'Sie {kann} sehr gut {tanzen}.', 'können')},
+    {'k': 'mitte', 'f': 'po', 'l': 'A2', 'L': '06', 't': '가운데 자리 — 대명사가 먼저', 'ko': '3격과 4격의 순서', 'how': '바꾸기', 'alt': 1,
+     'ask': '표시한 명사를 대명사로 바꿔 다시 쓰세요.',
+     'note': '대명사는 가운데 자리의 맨 앞에 와요. 명사 둘이면 3격 → 4격, 대명사 둘이면 4격 → 3격 순서예요.',
+     'slots': [[('주어', 'Ich'), ('동사', 'schicke', 'v'), ('대명사', 'es', 'k'), ('명사', 'dem Kunden.')],
+               [('주어', 'Ich'), ('동사', 'schicke', 'v'), ('4격', 'es', 'k'), ('3격', 'ihm.', 'k')]],
+     'mini': 'Ich schicke es dem Kunden.', 'ex': ('Ich schicke dem Kunden das Angebot.', 'Ich {schicke} [es] dem Kunden.', 'das Angebot → es')},
+    {'k': 'nicht', 'f': 'po', 'l': 'A2', 'L': '09', 't': '부정어 nicht — 어디에 놓나요', 'ko': '문장 전체를 부정하기', 'how': '바꾸기',
+     'ask': '문장 전체를 부정하세요.',
+     'note': '문장 전체를 부정할 때 nicht 자리는 가운데 자리의 끝이에요. 문장 끝의 동사(분사 · 원형 · 접두어), 형용사, 방향 · 전치사 목적어보다는 앞에 와요.',
+     'slots': [[('주어', 'Ich'), ('동사 1', 'habe', 'v'), ('가운데 자리', 'den Film'), ('부정어', 'nicht', 'k'), ('동사 2 · 끝', 'gesehen.', 'v')]],
+     'ex': ('Ich habe den Film gesehen.', 'Ich {habe} den Film [nicht] {gesehen}.')},
+
+    # ── 늘리기: 뼈대에 말을 더하기
+    {'k': 'angabe', 'f': 'er', 'l': 'A2', 'L': '06', 't': '언제 · 어떻게 · 어디서 넣기 — 시간 → 이유 → 방법 → 장소', 'ko': '', 'how': '늘리기',
+     'ask': '표시한 말을 기본 순서(시간 → 이유 → 방법 → 장소)에 맞게 넣으세요. 하나를 첫 자리에 둬도 돼요.',
+     'note': '가운데 자리에서는 시간 → 이유 → 방법 → 장소 순서가 기본이에요. 그중 하나를 첫 자리로 옮겨도 돼요.',
+     'slots': [[('주어', 'Ich'), ('동사', 'gehe', 'v'), ('시간', 'heute', 'k'), ('방법', 'zu Fuß', 'k'), ('장소', 'zur Uni.')]],
+     'ex': ('Ich gehe zur Uni.', 'Ich {gehe} [heute] [zu Fuß] zur Uni.', 'zu Fuß · heute')},
+    {'k': 'nomen', 'f': 'er', 'l': 'B1', 'L': '', 't': '명사 늘리기 — 형용사 · 전치사구 · 2격', 'ko': '명사 앞뒤에 말 붙이기', 'how': '늘리기',
+     'ask': '표시한 말로 명사를 꾸며 다시 쓰세요.',
+     'note': '형용사는 관사와 명사 사이에 들어가고, 전치사구와 2격은 명사 바로 뒤에 붙어요. 꾸미는 말이 붙어도 한 성분이라 함께 움직여요.',
+     'slots': [[('주어 + 동사', 'Wir mieten'), ('관사', 'ein'), ('형용사', 'kleines', 'k'), ('명사', 'Haus'), ('뒤에 붙는 말', 'am See.', 'k')]],
+     'ex': ('Wir mieten ein Haus.', 'Wir {mieten} ein [kleines] Haus [am See].', 'klein · am See')},
+    {'k': 'objsatz', 'f': 'er', 'l': 'A2', 'L': '20', 't': '문장을 목적어로 — dass · ob · 의문사', 'ko': '~라고 · ~인지 말하고 묻기', 'how': '잇기',
+     'ask': '표시한 말을 써서, 문장을 종속절로 만들어 주문장 뒤에 이으세요.',
+     'note': '「무엇을」 자리에 문장이 통째로 들어가요. 들어간 문장은 종속절이라 동사가 맨 끝으로 가요. 예 · 아니요 질문은 ob, 의문사 질문은 그 의문사로 시작해요.',
+     'slots': [[('주문장', 'Paul sagt,'), ('연결어', 'dass', 'k'), ('주어 …', 'er müde'), ('동사 · 끝', 'ist.', 'v')]],
+     'ex': ('Paul sagt: „Ich bin müde.“', 'Paul {sagt}, [dass] er müde {ist}.')},
+    {'k': 'zuinf', 'f': 'er', 'l': 'B1', 'L': '28', 't': 'zu + 원형 — 문장을 줄여 붙이기', 'ko': '~하는 것을 · ~하기를', 'how': '바꾸기',
+     'ask': 'zu 부정형을 써서 한 문장으로 쓰세요.',
+     'note': '주문장과 주어가 같으면 주어와 접속사를 빼고 줄여 붙여요. zu + 원형은 맨 끝에 오고, 분리동사는 한 단어로 써요(kennenzulernen).',
+     'slots': [[('주문장', 'Ich hoffe,'), ('가운데 자리', 'bald fertig'), ('zu + 원형 · 끝', 'zu sein.', 'v')]],
+     'ex': ('Ich hoffe, dass ich bald fertig bin.', 'Ich {hoffe}, bald fertig {zu sein}.')},
+    {'k': 'rel', 'f': 'er', 'l': 'B1', 'L': '29', 't': '관계문 — 명사 바로 뒤에 문장 붙이기', 'ko': '~하는 · ~한 + 명사', 'how': '잇기',
+     'ask': '둘째 문장을 관계문으로 바꿔 첫 문장의 명사 뒤에 넣으세요.',
+     'note': '관계문은 꾸미는 명사 바로 뒤에 와요. 관계대명사(전치사가 있으면 전치사 + 관계대명사)로 시작하고 동사는 맨 끝이에요. 앞뒤에 쉼표를 써요.',
+     'slots': [[('주문장', 'Das ist'), ('명사', 'die Kollegin,')], [('관계대명사', 'die', 'k'), ('가운데 자리', 'aus Wien'), ('동사 · 끝', 'kommt.', 'v')]],
+     'ex': ('Das ist die Kollegin. Sie kommt aus Wien.', 'Das {ist} die Kollegin, [die] aus Wien {kommt}.')},
+    {'k': 'part', 'f': 'er', 'l': 'B2', 'L': '32', 't': '명사 앞 긴 수식어 — 관계문을 명사 앞으로', 'ko': '현재분사 · 과거분사', 'how': '바꾸기',
+     'ask': '둘째 문장을 분사 수식어로 바꿔 첫 문장의 명사 앞에 넣으세요.',
+     'note': '관사와 명사 사이에 수식어가 통째로 들어가요: 관사 + 딸린 말 + 분사 + 명사. 지금 하고 있는 일은 현재분사, 끝난 일과 수동은 과거분사예요.',
+     'slots': [[('관사', 'Der'), ('딸린 말 + 분사', 'laut bellende', 'k'), ('명사', 'Hund'), ('동사', 'gehört', 'v'), ('', 'mir.')]],
+     'ex': ('Der Hund gehört mir. Er bellt laut.', 'Der [laut bellende] Hund {gehört} mir.')},
+
+    # ── 잇기: 두 문장을 하나로
+    {'k': 'null', 'f': 've', 'l': 'A1', 'L': '19', 't': '그대로 잇기 — und · aber · oder · denn', 'ko': '뒤 문장의 순서는 그대로', 'how': '잇기',
+     'ask': '표시한 연결어로 두 문장을 이으세요.',
+     'note': '이 연결어(und · aber · oder · denn · sondern)는 자리를 차지하지 않아요(0자리). 뒤 문장은 순서 그대로예요: 연결어 + 첫 자리 + 동사.',
+     'slots': [[('앞 문장', 'Ich esse ein Brötchen,')], [('0자리', 'denn', 'k'), ('첫 자리', 'ich'), ('동사', 'habe', 'v'), ('', 'Hunger.')]],
+     'ex': ('Ich habe Hunger. Ich esse ein Brötchen.', 'Ich {esse} ein Brötchen, [denn] ich {habe} Hunger.', 'denn')},
+    {'k': 'adv', 'f': 've', 'l': 'A2', 'L': '19', 't': '연결어가 첫 자리 — deshalb · trotzdem · dann', 'ko': '연결어 바로 뒤에 동사', 'how': '잇기',
+     'ask': '둘째 문장을 표시한 연결어로 시작해 이으세요.',
+     'note': '이 연결어(deshalb · trotzdem · dann · außerdem · sonst)는 첫 자리를 차지해요. 그래서 바로 뒤에 동사가 오고 주어는 그 뒤로 가요.',
+     'slots': [[('앞 문장', 'Ich habe Hunger,')], [('첫 자리', 'deshalb', 'k'), ('동사', 'esse', 'v'), ('주어', 'ich'), ('', 'ein Brötchen.')]],
+     'ex': ('Ich habe Hunger. Ich esse ein Brötchen.', 'Ich {habe} Hunger, [deshalb] {esse} ich ein Brötchen.', 'deshalb')},
+    {'k': 'sub', 'f': 've', 'l': 'A2', 'L': '20', 't': '종속절 잇기 1 — weil · wenn · obwohl', 'ko': '연결어 뒤에서는 동사가 맨 끝', 'how': '잇기',
+     'ask': '표시한 연결어로 종속절을 만들어 두 문장을 이으세요.',
+     'note': 'weil · wenn · obwohl 뒤는 종속절이라 활용된 동사가 맨 끝으로 가요. 주문장과 종속절 사이에는 쉼표를 써요.',
+     'slots': [[('주문장', 'Ich esse ein Brötchen,')], [('연결어', 'weil', 'k'), ('주어 …', 'ich Hunger'), ('동사 · 끝', 'habe.', 'v')]],
+     'ex': ('Ich habe Hunger. Ich esse ein Brötchen.', 'Ich {esse} ein Brötchen, [weil] ich Hunger {habe}.', 'weil')},
+    {'k': 'sub2', 'f': 've', 'l': 'B1', 'L': '27', 't': '종속절 잇기 2 — als · bevor · nachdem · während · damit · falls', 'ko': '때 · 목적 · 조건도 같은 틀', 'how': '잇기',
+     'ask': '표시한 연결어로 종속절을 만들어 두 문장을 이으세요.',
+     'note': '연결어가 달라도 틀은 같아요: 연결어 + 주어 + … + 동사(끝). 기본 문장에만 있는 말(dann · vorher · vielleicht · sollen)은 빼요.',
+     'slots': [[('주문장', 'Ich rufe dich an,')], [('연결어', 'bevor', 'k'), ('주어 …', 'ich'), ('동사 · 끝', 'losfahre.', 'v')]],
+     'ex': ('Ich fahre los. Vorher rufe ich dich an.', 'Ich {rufe} dich {an}, [bevor] ich {losfahre}.', 'bevor')},
+    {'k': 'vorn', 'f': 've', 'l': 'B1', 'L': '20', 't': '종속절을 앞에 — 동사와 동사가 만나요', 'ko': '종속절이 첫 자리', 'how': '잇기',
+     'ask': '표시한 연결어로 종속절을 만들고, 종속절로 문장을 시작하세요.',
+     'note': '종속절 전체가 첫 자리를 차지해요. 그래서 쉼표 바로 뒤에 주문장의 동사가 와요: … 동사, 동사 + 주어 ….',
+     'slots': [[('종속절 = 첫 자리', 'Da heute Feiertag ist,', 'k')], [('동사', 'sind', 'v'), ('주어', 'die Geschäfte'), ('', 'geschlossen.')]],
+     'ex': ('Heute ist Feiertag. Die Geschäfte sind geschlossen.', '[Da] heute Feiertag {ist}, {sind} die Geschäfte geschlossen.', 'da')},
+    {'k': 'umzu', 'f': 've', 'l': 'B1', 'L': '28', 't': 'zu + 원형으로 잇기 — um … zu · ohne … zu · statt … zu', 'ko': '~하려고 · ~하지 않고 · ~하는 대신', 'how': '잇기',
+     'ask': '둘째 문장을 표시한 틀로 바꿔 이으세요.',
+     'note': '두 문장의 주어가 같을 때 써요. 둘째 문장의 주어(와 wollen · möchten · nicht)를 빼고, 맨 끝에 zu + 원형을 둬요.',
+     'slots': [[('주문장', 'Ich gehe zur Post,')], [('연결어', 'um', 'k'), ('가운데 자리', 'ein Paket'), ('zu + 원형 · 끝', 'abzuholen.', 'v')]],
+     'ex': ('Ich gehe zur Post. Ich will ein Paket abholen.', 'Ich {gehe} zur Post, [um] ein Paket {abzuholen}.', 'um … zu')},
+    {'k': 'kurz', 'f': 've', 'l': 'B2', 'L': '37', 't': '문장을 전치사구로 줄이기 — wegen · trotz · bei · nach · vor', 'ko': '종속절 대신 전치사 + 명사', 'how': '바꾸기',
+     'ask': '문장 하나를 표시한 전치사구로 줄여 한 문장으로 쓰세요.',
+     'note': '문장 하나가 성분 하나(전치사 + 명사)로 줄어요. 전치사구가 첫 자리에 오면 바로 뒤에 동사가 와요. 동사 · 형용사는 명사로, 부사는 형용사로 바꿔요.',
+     'slots': [[('전치사구 = 첫 자리', 'Wegen des Staus', 'k'), ('동사', 'kommen', 'v'), ('주어', 'wir'), ('', 'später.')]],
+     'ex': ('Es gibt einen Stau. Wir kommen später.', '[Wegen des Staus] {kommen} wir später.', 'wegen')},
+    {'k': 'kurz2', 'f': 've', 'l': 'C1', 'L': '38', 't': '종속절을 명사구로 — 명사 중심 문장', 'ko': '접속사 → 전치사, 동사 → 명사', 'how': '바꾸기',
+     'ask': '표시한 전치사가 이끄는 명사구로 줄여 한 문장으로 쓰세요.',
+     'note': '네 가지가 바뀌어요: 접속사 → 전치사, 동사 → 명사, 주어 → 명사 뒤의 2격(대명사면 소유관사), 부사 → 형용사. 명사구가 첫 자리에 오면 바로 뒤에 동사가 와요.',
+     'slots': [[('명사구 = 첫 자리', 'Nach der Abfahrt des Zuges', 'k')], [('동사', 'wurde', 'v'), ('주어', 'der Bahnsteig'), ('', 'leer.')]],
+     'ex': ('Nachdem der Zug abgefahren war, wurde der Bahnsteig leer.', '[Nach der Abfahrt des Zuges] {wurde} der Bahnsteig leer.', 'nach')},
+
+    # ── 구문: 통째로 익히는 틀
+    {'k': 'esist', 'f': 'ra', 'l': 'B1', 'L': '28', 't': 'Es ist + 형용사, … zu + 원형 — ~하는 것은 ~하다', 'ko': '', 'how': '',
+     'note': '먼저 평가(Es ist wichtig · schwer · schön)를 말하고, 쉼표 뒤에 무엇이 그런지를 zu + 원형으로 이어요. zu + 원형은 맨 끝에 와요. Es lohnt sich · Es macht Spaß도 같은 틀이에요.',
+     'slots': [[('Es ist + 형용사', 'Es ist wichtig,', 'k'), ('가운데 자리', 'viel'), ('zu + 원형 · 끝', 'zu lesen.', 'v')]]},
+    {'k': 'sodass', 'f': 'ra', 'l': 'B1', 'L': '20', 't': 'so + 형용사, dass … — 너무 ~해서 …하다', 'ko': '', 'how': '잇기',
+     'ask': 'so …, dass … 틀로 두 문장을 이으세요.',
+     'note': '첫 문장에서는 sehr 대신 so + 형용사를 써요. 결과는 쉼표 뒤 dass 문장으로 말하고, 그 동사는 맨 끝에 와요.',
+     'slots': [[('so + 형용사', 'Es ist so kalt,', 'k')], [('연결어', 'dass', 'k'), ('주어 …', 'der See'), ('동사 · 끝', 'zufriert.', 'v')]],
+     'ex': ('Es ist sehr kalt. Der See friert zu.', 'Es {ist} [so] kalt, [dass] der See {zufriert}.')},
+    {'k': 'zuum', 'f': 'ra', 'l': 'B2', 'L': '28', 't': 'zu + 형용사, um … zu + 원형 — ~하기에는 너무 ~하다', 'ko': '', 'how': '잇기',
+     'ask': 'zu …, um … zu 틀로 두 문장을 이으세요.',
+     'note': '「너무 ~해서 ~할 수 없다」를 한 문장으로 말하는 틀이에요. 첫 문장의 sehr 대신 zu + 형용사를 쓰고, 둘째 문장에서는 주어, 화법조동사, 부정어(nicht)를 빼고 um … zu + 원형으로 바꿔요.',
+     'slots': [[('zu + 형용사', 'Der Tee ist zu heiß,', 'k')], [('연결어', 'um', 'k'), ('가운데 자리', 'ihn gleich'), ('zu + 원형 · 끝', 'zu trinken.', 'v')]],
+     'ex': ('Der Tee ist sehr heiß. Ich kann ihn nicht gleich trinken.', 'Der Tee {ist} [zu] heiß, [um] ihn gleich {zu trinken}.')},
+    {'k': 'je', 'f': 'ra', 'l': 'B1', 'L': '25', 't': 'je + 비교급, desto + 비교급 — ~할수록 더 ~하다', 'ko': '', 'how': '잇기',
+     'ask': 'je …, desto … 틀로 두 문장을 이으세요.',
+     'note': '앞은 종속절이라 동사가 맨 끝, 뒤는 desto + 비교급 바로 다음에 동사가 와요.',
+     'slots': [[('je + 비교급', 'Je länger', 'k'), ('주어 …', 'ich'), ('동사 · 끝', 'schlafe,', 'v')], [('desto + 비교급', 'desto besser', 'k'), ('동사', 'fühle', 'v'), ('주어 …', 'ich mich.')]],
+     'ex': ('Ich schlafe länger. Ich fühle mich besser.', '[Je länger] ich {schlafe}, [desto besser] {fühle} ich mich.')},
+    {'k': 'paar', 'f': 'ra', 'l': 'B1', 'L': '19', 't': '짝 연결어 — nicht nur … sondern auch · weder … noch', 'ko': '둘 다 · 둘 다 아님 · 둘 중 하나', 'how': '잇기',
+     'ask': '표시한 짝 연결어로 한 문장으로 쓰세요.',
+     'note': '겹치는 부분(주어 · 동사)은 한 번만 쓰고, 달라지는 두 부분 앞에 짝 연결어를 하나씩 놓아요. sondern · aber 앞에는 쉼표를 써요. 짝은 다섯 가지예요: nicht nur … sondern auch · sowohl … als auch · weder … noch · entweder … oder · zwar … aber.',
+     'slots': [[('주어 + 동사', 'Sie liest'), ('짝 1', 'nicht nur', 'k'), ('첫 부분', 'Romane,')], [('짝 2', 'sondern auch', 'k'), ('둘째 부분', 'Gedichte.')]],
+     'ex': ('Sie liest Romane. Sie liest auch Gedichte.', 'Sie {liest} [nicht nur] Romane, [sondern auch] Gedichte.', 'nicht nur … sondern auch')},
+    {'k': 'dadass', 'f': 'ra', 'l': 'B2', 'L': '18', 't': 'da(r)- + dass · zu — 전치사 뒤에 문장 잇기', 'ko': 'darauf, dass … · davon, ob …', 'how': '',
+     'note': '전치사와 함께 쓰는 동사 뒤에 문장을 이을 때는 전치사 자리에 da(r) + 전치사를 두고, 쉼표 뒤에 dass 문장 · ob 문장 · zu 부정형을 이어요.',
+     'slots': [[('주문장', 'Ich freue mich'), ('da(r) + 전치사', 'darauf,', 'k')], [('가운데 자리', 'euch'), ('zu + 원형 · 끝', 'zu besuchen.', 'v')]]},
+    {'k': 'wenn2', 'f': 'ra', 'l': 'B1', 'L': '30', 't': '가정의 틀 — Wenn … hätte · wäre, würde …', 'ko': '사실과 반대로 가정하기', 'how': '바꾸기',
+     'ask': '사실과 반대로 가정하는 문장으로 쓰세요.',
+     'note': '틀은 조건문과 같아요: Wenn + 주어 + … + 동사(끝), 동사 + 주어 + …. 동사만 가정의 형태(hätte · wäre · könnte · würde + 원형)로 바꾸고, 부정과 긍정을 뒤집어요.',
+     'slots': [[('연결어', 'Wenn', 'k'), ('주어 …', 'ich einen Hund'), ('동사 · 끝', 'hätte,', 'v')], [('동사', 'würde', 'v'), ('주어 …', 'ich jeden Tag'), ('끝', 'spazieren gehen.', 'v')]],
+     'ex': ('Ich habe keinen Hund. Ich gehe nicht jeden Tag spazieren.', '[Wenn] ich einen Hund {hätte}, {würde} ich jeden Tag {spazieren gehen}.')},
+    {'k': 'v1', 'f': 'ra', 'l': 'B2', 'L': '44', 't': '동사로 시작하는 조건문 — Sollte … · Hätte … · Wäre …', 'ko': '접속사 없이 조건 · 가정 말하기', 'how': '바꾸기',
+     'ask': '접속사를 빼고 동사로 시작하는 조건문으로 쓰세요.',
+     'note': '접속사(wenn · falls)를 빼면 동사가 문장 맨 앞으로 와요. 뒤의 주문장은 그대로 동사로 시작해요. sollte + 원형은 「혹시 ~한다면」이라는 뜻이에요.',
+     'slots': [[('동사 · 맨 앞', 'Sollte', 'v'), ('주어 …', 'der Laden geschlossen'), ('끝', 'sein,', 'v')], [('동사', 'bestellen', 'v'), ('주어 …', 'wir online.')]],
+     'ex': ('Vielleicht ist der Laden geschlossen. Dann bestellen wir online.', '{Sollte} der Laden geschlossen {sein}, {bestellen} wir online.', 'Sollte …')},
+    {'k': 'passiv', 'f': 'ra', 'l': 'B1', 'L': '31', 't': 'werden … 과거분사 — 하는 사람 없이 말하기', 'ko': '~되다 · ~되어야 하다', 'how': '바꾸기',
+     'ask': '하는 사람(man · jemand)을 빼고 werden + 과거분사로 바꿔 쓰세요. 시제와 화법조동사는 그대로 둬요.',
+     'note': '「무엇을」이던 말이 주어 자리에 와요. 둘째 자리에는 werden, 문장 끝에는 과거분사가 와요. 화법조동사가 있으면 화법조동사가 둘째 자리, 끝은 과거분사 + werden 순서예요.',
+     'slots': [[('주어 · 대상', 'Die Schule'), ('werden', 'wird', 'v'), ('가운데 자리', 'gerade'), ('과거분사 · 끝', 'renoviert.', 'v')]],
+     'ex': ('Man renoviert gerade die Schule.', 'Die Schule {wird} gerade {renoviert}.')},
+    {'k': 'lassen2', 'f': 'ra', 'l': 'B2', 'L': '42', 't': 'sich lassen · sein + zu + 원형 — ~될 수 있다 · ~되어야 한다', 'ko': '', 'how': '바꾸기',
+     'ask': '표시한 틀로 같은 뜻을 나타내세요.',
+     'note': '「~될 수 있다」는 sich lassen + 원형, sein + zu + 원형, -bar 형용사로 말할 수 있어요. 「~되어야 한다」는 sein + zu + 원형이에요. 세 틀 모두 화법조동사 없이 써요.',
+     'slots': [[('주어 · 대상', 'Das Glas'), ('동사', 'lässt', 'v'), ('', 'sich', 'k'), ('', 'nicht'), ('원형 · 끝', 'öffnen.', 'v')]],
+     'ex': ('Man kann das Glas nicht öffnen.', 'Das Glas {lässt} [sich] nicht {öffnen}.', 'sich lassen')},
+    {'k': 'soauch', 'f': 'ra', 'l': 'C1', 'L': '44', 't': 'so + 형용사 … auch — 아무리 ~해도', 'ko': '양보를 강하게 말하기', 'how': '바꾸기',
+     'ask': '「아무리 ~해도」 틀로 바꿔 쓰세요.',
+     'note': 'so + 형용사가 맨 앞에 오고, 주어 뒤에 auch, 맨 끝에 동사가 와요. 뒤의 주문장은 보통 도치하지 않고 주어부터 시작해요.',
+     'slots': [[('so + 형용사', 'So hoch', 'k'), ('주어', 'die Miete'), ('', 'auch', 'k'), ('동사 · 끝', 'ist,', 'v')], [('주문장 · 주어부터', 'wir bleiben in der Wohnung.')]],
+     'ex': ('Die Miete ist hoch. Wir bleiben in der Wohnung.', '[So hoch] die Miete [auch] {ist}, wir {bleiben} in der Wohnung.')},
+    {'k': 'was', 'f': 'ra', 'l': 'C1', 'L': '', 't': '강조하는 틀 — Was …, ist …', 'ko': '~하는 것은 바로 ~이다', 'how': '바꾸기',
+     'ask': 'Was …, ist … 틀로 표시한 말을 강조해서 쓰세요.',
+     'note': '강조할 말을 맨 뒤로 보내는 틀이에요. 앞부분(Was + … + 동사)은 종속절이라 동사가 끝에 오고, 쉼표 뒤에 ist + 강조할 말이 와요.',
+     'slots': [[('', 'Was', 'k'), ('가운데 자리', 'mir hier'), ('동사 · 끝', 'fehlt,', 'v'), ('동사', 'ist', 'v'), ('강조할 말', 'das Meer.', 'k')]],
+     'ex': ('Mir fehlt hier das Meer.', '[Was] mir hier {fehlt}, {ist} das Meer.', 'das Meer')},
+]
+
+HOWS = ['잇기', '바꾸기', '늘리기']
+CUE = {'dat', 'datakk', 'inv', 'frage', 'klammer', 'mitte', 'angabe', 'nomen', 'null', 'adv', 'sub', 'sub2', 'vorn', 'umzu', 'kurz', 'kurz2', 'paar', 'v1', 'lassen2', 'was'}   # 기본 문장이 있는 문항마다 제시어가 있어야 하는 문형
+CUE_OPT = {'objsatz'}   # 제시어가 있어도 되고 없어도 되는 문형
+MAIN_FIRST = {'sub', 'sub2'}   # 주문장이 앞인 답을 모범 문장으로 삼는 문형(종속절이 앞인 답도 받음. 종속절을 앞에 두는 연습은 vorn)
+AUTO_DANN = {'sub', 'sub2', 'vorn', 'v1', 'wenn2'}   # 「…, dann + 동사 …」 꼴도 받는 문형(조건 · 가정이 앞에 올 때)
+NAMES = {'Anna', 'Peter', 'Maria', 'Paul'}   # 문장 맨 앞에만 나와도 대문자로 두는 이름
+ASK_MAKE = '주어진 말로 이 뜻의 문장을 만드세요.'
+
+LAT = 'A-Za-zÄÖÜäöüßéè'
+# 독일어 낱말 바로 뒤에 붙으면 안 되는 조사(받침에 따라 모양이 바뀌는 것). 띄어 써도 안 됩니다(BAD_GAP).
+BAD_PART = re.compile(r'[%s][.…\'’]?(은|는|이|가|을|를|와|과|로|으|예|라|나|랑|란|야)' % LAT)
+BAD_GAP = re.compile(r'[%s] (은|는|이|가|을|를|와|과|로|으로|예요|이에요|이라서|라서|이면|이나|이란|란)(?=[\s.,·:)]|$)' % LAT)
+RUN = re.compile(r"(?:(?<=\s)|(?<=^)|(?<=[(\[“‘'\"·→=/+「]))([%s0-9][%s0-9'’\-]*[.?!,…]*(?: [%s0-9][%s0-9'’\-]*[.?!,…]*)*)" % (LAT, LAT, LAT, LAT))
+PUNCT = '.,;:!?…„“”"\'’‘()«»'
+
+
+def fold(s):
+    return s.lower().replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ß', 'ss')
+
+
+def clean(s):
+    """문장부호를 뺀 글(assets/engine.js의 clean과 같게)."""
+    s = re.sub(r'[–—]', ' ', s or '')
+    s = re.sub('[%s]' % re.escape(PUNCT), ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def norm(s):
+    return fold(clean(s))
+
+
+def plain(m):
+    return re.sub(r'[\[\]{}]', '', m)
+
+
+def ko_html(s):
+    """한국어 글 → HTML: 독일어 낱말 묶음을 lang 표시한 span으로 감쌉니다."""
+    t = html.escape(s, quote=False)
+    out, last = [], 0
+    for m in RUN.finditer(t):
+        w = m.group(1)
+        if not re.search('[%s]' % LAT, w):
+            continue
+        tail = re.search(r'[.?!,…]+$', w)   # 묶음 끝의 문장부호는 span 밖에 둠
+        end = m.end() - (len(tail.group(0)) if tail else 0)
+        out.append(t[last:m.start()])
+        out.append('<span lang="de">%s</span>' % t[m.start():end])
+        last = end
+    out.append(t[last:])
+    return ''.join(out)
+
+
+def bad_ko(txt):
+    return [b.group(0) for b in BAD_PART.finditer(txt)] + [b.group(0) for b in BAD_GAP.finditer(txt)]
+
+
+def marks_ok(m):
+    """[ ] · { } 가 짝이 맞고 겹치지 않는지."""
+    depth = ''
+    for ch in m:
+        if ch in '[{':
+            if depth:
+                return False
+            depth = ch
+        elif ch in ']}':
+            if depth != {']': '[', '}': '{'}[ch]:
+                return False
+            depth = ''
+    return not depth
+
+
+def marked_words(m):
+    """표시된 낱말: [(접은 낱말, 'k' 또는 'v')]"""
+    out = []
+    for g in re.finditer(r'\[([^\]]*)\]|\{([^}]*)\}', m):
+        kind = 'k' if g.group(1) is not None else 'v'
+        for w in clean(g.group(1) if kind == 'k' else g.group(2)).split():
+            out.append((fold(w), kind))
+    return out
+
+
+def auto_mark(canon, variant):
+    """표시가 없는 변형 문장에, 모범 문장에서 표시한 낱말과 같은 낱말을 찾아 표시합니다. 못 하면 (None, 까닭)."""
+    need = {}
+    for w, k in marked_words(canon):
+        need.setdefault(w, []).append(k)
+    for w, ks in need.items():
+        if len(set(ks)) > 1:
+            return None, '낱말 %r 가 연결어와 동사 두 가지로 표시됨' % w
+    toks = variant.split(' ')
+    have = {}
+    for t in toks:
+        w = fold(clean(t))
+        if w:
+            have[w] = have.get(w, 0) + 1
+    for w, ks in need.items():
+        if have.get(w, 0) < len(ks):
+            return None, '표시한 낱말 %r 가 이 문장에 없음(직접 표시하세요)' % w
+        if have.get(w, 0) > len(ks):
+            return None, '낱말 %r 가 표시한 수보다 많이 나옴(직접 표시하세요)' % w
+    kinds = [(need[fold(clean(t))][0] if fold(clean(t)) in need else '') for t in toks]
+    out, i = [], 0
+    while i < len(toks):
+        k = kinds[i]
+        if not k:
+            out.append(toks[i])
+            i += 1
+            continue
+        j = i
+        # 같은 종류가 붙어 있으면(사이에 쉼표가 없을 때) 한 묶음으로. 동사는 낱말마다 따로.
+        while k == 'k' and j + 1 < len(toks) and kinds[j + 1] == 'k' and not re.search(r'[,;:]$', toks[j]):
+            j += 1
+        seg = ' '.join(toks[i:j + 1])
+        lead = re.match(r'^[„“"(]*', seg).group(0)
+        trail = re.search(r'[.,;:!?…“”")]*$', seg).group(0)
+        core = seg[len(lead):len(seg) - len(trail)] if trail else seg[len(lead):]
+        out.append(lead + ('[%s]' if k == 'k' else '{%s}') % core + trail)
+        i = j + 1
+    return ' '.join(out), ''
+
+
+def sentence_tokens(text):
+    """[(낱말(문장부호 뺌), 문장의 첫 낱말인가)]"""
+    out, start = [], True
+    for t in text.split():
+        w = t.strip(PUNCT)
+        if w:
+            out.append((w, start))
+            start = False
+        if re.search(r'[.?!:]["“”]?$', t) or t.endswith('„'):
+            start = True
+        if t.startswith('„'):
+            # 인용문의 첫 낱말은 문장의 첫 낱말
+            if out and out[-1][0] == w:
+                out[-1] = (w, True)
+    return out
+
+
+FORMAL = {'Sie', 'Ihnen', 'Ihr', 'Ihre', 'Ihren', 'Ihrem', 'Ihrer', 'Ihres'}
+
+
+def tiles_of(sentence, keep):
+    """모범 문장 → 낱말 조각. 문장 맨 앞 낱말은 명사 · 이름이 아니면 소문자로(첫 낱말이 무엇인지 드러나지 않게)."""
+    toks = sentence_tokens(sentence)
+    out = []
+    for i, (w, start) in enumerate(toks):
+        if start and w[:1].isupper():
+            if w == 'Sie':
+                if not any(x in FORMAL for x, _ in toks[:i] + toks[i + 1:]):
+                    w = 'sie'
+            elif w not in keep:
+                w = w[:1].lower() + w[1:]
+        out.append(w)
+    return out
+
+
+# ── 성분 조각: 모범 문장을 성분(관사 + 형용사 + 명사, 전치사구, 표시한 묶음)으로 나눕니다. 모범 문장에 「 + 」가 있으면 그 자리에서만 나눕니다.
+DET = set('''der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner keines mein meine meinen meinem meiner meines
+dein deine deinen deinem deiner deines seine seinen seinem seiner seines ihre ihren ihrem ihrer ihres unser unsere unseren unserem unserer unseres
+euer eure euren eurem eurer eures dieser diese dieses diesen diesem jeder jede jedes jeden jedem alle allen viele vielen einige wenige mehrere beide beiden
+manche welche welcher welches welchen welchem'''.split())
+GEN_DET = {'des', 'eines', 'meines', 'deines', 'seines', 'ihres', 'unseres', 'eures', 'keines'}
+NUM = set('zwei drei vier fünf sechs sieben acht neun zehn elf zwölf fünfzehn zwanzig dreißig vierzig fünfzig hundert tausend halb'.split())
+PREP = set('''in an auf unter über vor hinter neben zwischen mit nach bei von zu aus seit gegenüber für durch gegen ohne um bis ab wegen trotz während
+statt außer innerhalb außerhalb laut dank pro im am ins ans aufs vom zum zur beim fürs ums'''.split())
+PRON_OBJ = set('mir dir ihm ihr uns euch ihnen Ihnen mich dich ihn sie es sich dem der denen'.split())
+ADV_AFTER = set('gestern heute morgen dort hier oben unten links rechts damals jetzt dahin dorthin hinten vorn draußen drinnen'.split())
+DEGREE = {'sehr', 'ganz', 'besonders', 'ziemlich', 'wirklich', 'viel'}
+QUANT = {'viel', 'wenig', 'mehr', 'weniger', 'etwas', 'genug'}   # 관사 없이 명사 앞에 오는 양 표현
+NOT_ADJ = set('''aber oder immer wieder gestern morgen heute gerne lange leider später weiter lieber besser eher außer ohne unter hinter über neben gegen wegen
+zwischen diesen einen keinen meinen deinen seinen ihren unseren euren jeden allen vielen beiden welchen er es wir sie nie schon noch gerade
+werden wurden worden waren wären hätten haben hatten können konnten müssen mussten wollen wollten sollen sollten dürfen durften mögen
+gehen gegangen kommen gekommen machen gemacht sehen gesehen geben gegeben nehmen genommen bleiben geblieben fahren gefahren essen gegessen
+lesen gelesen kaufen lernen arbeiten spielen bringen holen zeigen schenken schicken erklären helfen'''.split())
+TITLES = {'Herr', 'Herrn', 'Frau', 'Familie', 'Dr.', 'Professor', 'Professorin'}
+DAYPART = {'Morgen', 'Vormittag', 'Mittag', 'Nachmittag', 'Abend', 'Nacht', 'früh'}
+DAYS = {'heute', 'gestern', 'morgen', 'übermorgen', 'vorgestern'}
+FORCE_LOWER = {'Morgen'}   # 문장 맨 앞에 관사 없이 오면 부사(내일)라서 소문자 조각으로
+
+
+def mark_tokens(m):
+    """표시한 문장 → 낱말 줄: [{'t' 글(문장부호 포함), 'w' 낱말(문장부호 뺌), 'k' '' · 'k' 연결어 · 'v' 동사, 'start' 문장의 첫 낱말, 'end' 뒤에 문장부호}]
+    표시한 묶음([ ] · { })은 낱말이 여럿이어도 한 낱말로 칩니다."""
+    out, start = [], True
+    for g in re.finditer(r'\[([^\]]*)\]|\{([^}]*)\}|([^\s\[\]{}]+)', m):
+        kind = 'k' if g.group(1) is not None else 'v' if g.group(2) is not None else ''
+        txt = g.group(1) if kind == 'k' else g.group(2) if kind == 'v' else g.group(3)
+        w = txt.strip(PUNCT + '–—')
+        if not w:   # 문장부호만: 앞 낱말에 붙임
+            if out:
+                out[-1]['t'] += txt
+                out[-1]['end'] = True
+                if re.search(r'[.?!:]', txt):
+                    start = True
+            if txt.startswith('„'):
+                start = True
+            continue
+        if kind == '' and out and m[g.start() - 1:g.start()] not in (' ', ''):   # 표시 바로 뒤에 붙은 글자(문장부호가 아닌 것)는 없어야 함
+            pass
+        end = kind == '' and bool(re.search(r'[.,;:!?…]["“”]?$', txt))
+        out.append({'t': txt, 'w': w, 'k': kind, 'start': start, 'end': end})
+        start = bool(re.search(r'[.?!:]["“”]?$', txt)) if kind == '' else False
+        if kind == '' and txt.startswith('„'):
+            out[-1]['start'] = True
+    return out
+
+
+def chunk_groups(toks, keep):
+    n, i, groups = len(toks), 0, []
+
+    def low(j):
+        return toks[j]['w'].lower()
+
+    def plain_tok(j):
+        return j < n and toks[j]['k'] == ''
+
+    def is_noun(j):
+        w = toks[j]['w']
+        return plain_tok(j) and w[:1].isupper() and (not toks[j]['start'] or w in keep)
+
+    def adjlike(j):
+        w = toks[j]['w']
+        if not plain_tok(j) or toks[j]['end'] or not w[:1].islower():
+            return False
+        if low(j) in NUM or low(j) in DEGREE or re.match(r'^\d+$', w):
+            return True
+        return low(j) not in NOT_ADJ and low(j) not in DET and low(j) not in PREP and bool(re.search(r'(e|en|er|es|em)$', w))
+
+    def np_end(j):   # j부터 (형용사 · 수)* + 명사 — 명사의 자리, 없으면 -1
+        k = j
+        while k < n and k - j < 4 and adjlike(k):
+            k += 1
+        if k < n and is_noun(k):
+            return k
+        return -1
+
+    while i < n:
+        t = toks[i]
+        e = i
+        if low(i) == 'zu' and not t['end'] and i + 1 < n and toks[i + 1]['k'] == 'v':   # zu + 원형은 한 조각
+            e = i + 1
+        elif t['k'] == '' and not t['end']:
+            w = low(i)
+            if w in PREP and plain_tok(i + 1):
+                j = i + 1
+                if low(j) in PREP and not toks[j]['end'] and plain_tok(j + 1):   # bis zum …
+                    j += 1
+                if j < n and low(j) in DET and not toks[j]['end'] and np_end(j + 1) >= 0:
+                    e = np_end(j + 1)
+                elif j < n and np_end(j) >= 0:
+                    e = np_end(j)
+                elif j < n and (toks[j]['w'] in PRON_OBJ or low(j) in ADV_AFTER):
+                    e = j
+                elif j < n and (low(j) in NUM or re.match(r'^\d', toks[j]['w'])):   # um halb sechs · bis zehn
+                    k = j
+                    while k < n and plain_tok(k) and (low(k) in NUM or re.match(r'^\d', toks[k]['w'])):
+                        k += 1
+                        if toks[k - 1]['end']:
+                            break
+                    e = k - 1
+                elif w == 'zu' and j == i + 1:
+                    e = j
+                elif w == 'am' and j == i + 1 and low(j).endswith('sten'):
+                    e = j
+            elif w == 'ein' and plain_tok(i + 1) and low(i + 1) in ('paar', 'bisschen', 'wenig'):
+                e = i + 1
+                if low(i + 1) == 'paar' and not toks[i + 1]['end'] and np_end(i + 2) >= 0:
+                    e = np_end(i + 2)
+            elif w in DET and np_end(i + 1) >= 0:
+                e = np_end(i + 1)
+            elif w in NUM and np_end(i + 1) >= 0:
+                e = np_end(i + 1)
+            elif w in DAYS and plain_tok(i + 1) and toks[i + 1]['w'] in DAYPART:
+                e = i + 1
+            elif t['w'] in TITLES and plain_tok(i + 1) and toks[i + 1]['w'][:1].isupper():
+                e = i + 1
+            elif w in QUANT and plain_tok(i + 1) and is_noun(i + 1):   # viel Verkehr · wenig Zeit · mehr Praxis
+                e = i + 1
+            elif adjlike(i) and w not in NUM and w not in DEGREE and np_end(i) >= 0 and np_end(i) > i:   # 관사 없는 형용사 + 명사(letzte Woche · gutes Wetter)
+                e = np_end(i)
+            # 명사 뒤의 2격(des … · eines …)은 앞 성분에 붙임
+            while e + 1 < n and not toks[e]['end'] and is_noun(e) and plain_tok(e + 1) and low(e + 1) in GEN_DET and np_end(e + 2) >= 0:
+                e = np_end(e + 2)
+        groups.append(list(range(i, e + 1)))
+        i = e + 1
+    return groups
+
+
+def tile_text(toks, idx, keep, all_toks):
+    s = ' '.join(toks[j]['t'] for j in idx).strip(PUNCT + '–— ')
+    first = toks[idx[0]]
+    w = first['w']
+    if first['start'] and w[:1].isupper():
+        lower = False
+        if w == 'Sie':
+            lower = not any(x['w'] in FORMAL for x in all_toks if x is not first)
+        elif w not in keep or w in FORCE_LOWER:
+            lower = True
+        if lower:
+            k = s.find(w)
+            s = s[:k] + w[:1].lower() + w[1:] + s[k + len(w):]
+    return re.sub(r'\s+', ' ', s)
+
+
+def chunk_tiles(model, keep):
+    """모범 문장(표시 포함, 「 + 」로 직접 나눌 수 있음) → 성분 조각"""
+    if ' + ' in model:
+        out, all_toks, parts = [], mark_tokens(model.replace(' + ', ' ')), []
+        pos = 0
+        for part in model.split(' + '):
+            pt = mark_tokens(part)
+            parts.append(list(range(pos, pos + len(pt))))
+            pos += len(pt)
+        if pos != len(all_toks):
+            return None
+        return [tile_text(all_toks, idx, keep, all_toks) for idx in parts if idx]
+    toks = mark_tokens(model)
+    return [tile_text(toks, idx, keep, toks) for idx in chunk_groups(toks, keep)]
+
+
+ROW_MAX = 326   # 구조 그림 한 줄의 어림 너비 한도(px): 390px 휴대폰의 문형 화면에서 한 줄에 들어가는 폭
+
+
+def row_px(row):
+    """구조 그림 한 줄의 어림 너비: 칸마다 max(보기 글, 자리 이름) + 칸 사이 12px. 보기 글은 세리프 17px(글자당 약 8.3px), 자리 이름은 11px(한글 11, 그 밖 6)."""
+    tot = 0
+    for c in row:
+        lab = sum(11 if '가' <= ch <= '힣' else 4 if ch == ' ' else 6 for ch in c[0])
+        tot += max(lab, round(len(c[1]) * 8.3))
+    return tot + 12 * (len(row) - 1)
+
+
+def main():
+    errs, warns = [], []
+    SK = {s['k']: s for s in PATS}
+    FK = {f['k']: f for f in FAMS}
+    order = {s['k']: i for i, s in enumerate(PATS)}
+    if len(SK) != len(PATS):
+        errs.append('문형 열쇠가 겹침')
+    for s in PATS:
+        w = '문형 %s' % s['k']
+        if s['f'] not in FK:
+            errs.append('%s: 묶음 %r' % (w, s['f']))
+        if s['l'] not in LEVELS:
+            errs.append('%s: 레벨 %r' % (w, s['l']))
+        if s['L'] and s['L'] not in LESSONS:
+            errs.append('%s: Lektion %r' % (w, s['L']))
+        if s['how'] and s['how'] not in HOWS:
+            errs.append('%s: 방식 %r' % (w, s['how']))
+        if bool(s['how']) != ('ask' in s) or bool(s['how']) != ('ex' in s):
+            errs.append('%s: 기본 문장이 있는 문형은 how · ask · ex가 모두 있어야 하고, 만들기만 하는 문형은 모두 없어야 함' % w)
+        for key in ('t', 'ko', 'ask', 'note'):
+            for b in bad_ko(s.get(key, '')):
+                errs.append('%s %s: 낱말 뒤 조사 「%s」' % (w, key, b))
+        for row in s['slots']:
+            for cell in row:
+                for b in bad_ko(cell[0]):
+                    errs.append('%s 구조 그림: 낱말 뒤 조사 「%s」' % (w, b))
+                if len(cell) == 3 and cell[2] not in ('v', 'k'):
+                    errs.append('%s 구조 그림: 종류 %r' % (w, cell[2]))
+        rows = [' '.join(c[1] for c in row) for row in s['slots']]
+        if s.get('alt'):
+            if s.get('mini') not in rows:
+                errs.append('%s: alt 문형의 mini는 구조 그림의 한 줄이어야 함' % w)
+        else:
+            if 'mini' in s and s['mini'] != ' '.join(rows):
+                errs.append('%s: mini가 구조 그림의 문장과 다름' % w)
+            s['mini'] = ' '.join(rows)
+        if not re.search(r'[.?!]$', s.get('mini', '')):
+            errs.append('%s: mini 끝에 문장부호가 없음' % w)
+        for row in s['slots']:
+            px = row_px(row)
+            if px > ROW_MAX:
+                errs.append('%s 구조 그림: 한 줄이 길어요(어림 %dpx > %d) — %s' % (w, px, ROW_MAX, ' '.join(c[1] for c in row)))
+        if 'ex' in s and plain(s['ex'][1]) not in rows + [' '.join(rows)]:
+            errs.append('%s: 보기의 모범 문장이 구조 그림의 문장과 다름' % w)
+        if 'ex' in s:
+            ex = s['ex']
+            if not marks_ok(ex[1]) or not marked_words(ex[1]):
+                errs.append('%s: 보기의 표시' % w)
+            if len(ex) == 3 and s['k'] not in CUE and s['k'] not in CUE_OPT:
+                errs.append('%s: 보기에 제시어가 필요 없음' % w)
+            if len(ex) == 2 and s['k'] in CUE:
+                errs.append('%s: 보기에 제시어가 없음' % w)
+            if norm(plain(ex[1])) == norm(ex[0]):
+                errs.append('%s: 보기의 모범 문장이 기본 문장과 같음' % w)
+    for f in FAMS:
+        for b in bad_ko(f['ko'] + ' ' + f['sub']):
+            errs.append('묶음 %s: 낱말 뒤 조사 「%s」' % (f['k'], b))
+
+    bases, items, cur = [], [], None
+    seen_base, seen_item = {}, {}
+    chains, chain = [], None
+    last_model = None
+    for no, line in enumerate(open(os.path.join(TOOLS, 'saetze.txt'), encoding='utf-8'), 1):
+        line = line.rstrip('\n')
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        where = 'saetze.txt:%d' % no
+        if '  ' in line or line != line.strip():
+            errs.append('%s 빈칸이 이상함' % where)
+        f = [x.strip() for x in line.split(' | ')]
+        if line.startswith('%'):
+            if line.strip() == '%end':
+                if chain is None:
+                    errs.append('%s 열린 사슬이 없음' % where)
+                chain = None
+                continue
+            if len(f) != 4 or chain is not None:
+                errs.append('%s 사슬 줄은 「%% 번호 | 레벨 | 이름 | 다 키운 문장의 뜻」, 앞 사슬은 %%end로 닫아야 함' % where)
+                continue
+            cid = f[0][1:].strip()
+            if not re.match(r'^k\d{2}$', cid) or any(c['k'] == cid for c in chains):
+                errs.append('%s 사슬 번호 %r' % (where, cid))
+            if f[1] not in LEVELS:
+                errs.append('%s 사슬 레벨 %r' % (where, f[1]))
+            for b in bad_ko(f[2] + ' ' + f[3]):
+                errs.append('%s 낱말 뒤 조사 「%s」' % (where, b))
+            chain = {'k': cid, 'l': f[1], 'ko': f[2], 'end': f[3], 'steps': []}
+            chains.append(chain)
+            last_model = None
+            continue
+        if line.startswith('@'):
+            plus = line.startswith('@+')
+            if len(f) != 3:
+                errs.append('%s 기본 문장 줄은 「@ 번호 | 문장(만들기는 -) | 뜻」' % where)
+                cur = None
+                continue
+            bid = f[0][2 if plus else 1:].strip()
+            if not re.match(r'^[a-z]{1,3}\d{2}[a-z]?$', bid):
+                errs.append('%s 번호 %r' % (where, bid))
+            if bid in seen_base:
+                errs.append('%s 번호 겹침 %s' % (where, bid))
+            seen_base[bid] = 1
+            btxt = f[1]
+            if plus:
+                if last_model is None:
+                    errs.append('%s @+ 앞에 문항이 없음' % where)
+                    cur = None
+                    continue
+                btxt = last_model + ('' if f[1] == '-' else ' ' + f[1])
+            make = btxt == '-'
+            if not make and not re.search(r'[.?!“]$', btxt):
+                errs.append('%s 기본 문장 끝에 문장부호가 없음' % where)
+            for b in bad_ko(f[2]):
+                errs.append('%s 뜻: 낱말 뒤 조사 「%s」' % (where, b))
+            cur = {'i': bid, 'b': '' if make else btxt, 'k': f[2], 'm': make}
+            bases.append(cur)
+            continue
+        if cur is None:
+            errs.append('%s 기본 문장(@) 없이 문항이 나옴' % where)
+            continue
+        if len(f) not in (2, 3):
+            errs.append('%s 문항 줄은 「문형 | 모범 문장 [| 풀이]」' % where)
+            continue
+        m = re.match(r'^([a-z0-9]+)(?:\((.+)\))?$', f[0])
+        if not m or m.group(1) not in SK:
+            errs.append('%s 문형 %r' % (where, f[0]))
+            continue
+        sk, cue = m.group(1), (m.group(2) or '')
+        st = SK[sk]
+        if cur['m']:
+            if cue:
+                errs.append('%s 만들기 문항에는 제시어를 쓰지 않음' % where)
+        else:
+            if not st['how']:
+                errs.append('%s 문형 %s는 만들기만 하는 문형인데 기본 문장이 있음' % (where, sk))
+            if sk in CUE and not cue:
+                errs.append('%s 제시어가 없음' % where)
+            if cue and sk not in CUE and sk not in CUE_OPT:
+                errs.append('%s 제시어가 필요 없음' % where)
+        iid = '%s.%s' % (cur['i'], sk)
+        if iid in seen_item:
+            errs.append('%s 문항 겹침 %s' % (where, iid))
+        seen_item[iid] = 1
+        raw = [x.strip() for x in f[1].split(' / ')]
+        if not all(raw):
+            errs.append('%s 빈 모범 문장' % where)
+            continue
+        extra = [x[1:].strip() for x in raw if x.startswith('^')]
+        off = [x[1:].strip() for x in raw if x.startswith('~')]
+        raw = [x for x in raw if x[:1] not in '^~']
+        if not raw:
+            errs.append('%s 모범 문장이 없음' % where)
+            continue
+        model_src = raw[0]
+        raw = [x.replace(' + ', ' ') for x in raw]
+        ans = []
+        for k, a in enumerate(raw):
+            if not marks_ok(a):
+                errs.append('%s 표시 [ ] { } 가 맞지 않음: %s' % (where, a))
+                continue
+            if not re.search(r'[.?!]$', plain(a)):
+                errs.append('%s 문장 끝에 문장부호가 없음: %s' % (where, a))
+            if k == 0:
+                if not marked_words(a):
+                    errs.append('%s 모범 문장에 표시가 없음' % where)
+            elif not re.search(r'[\[{]', a):
+                am, why = auto_mark(raw[0], a)
+                if am is None:
+                    errs.append('%s 변형 문장 자동 표시 실패 — %s: %s' % (where, why, a))
+                    continue
+                a = am
+            ans.append(a)
+        if not ans:
+            continue
+        if sk in MAIN_FIRST and ans[0].startswith('['):   # 구조 그림(주문장, 연결어 … 동사)과 같은 순서를 모범 문장으로
+            for k2 in range(1, len(ans)):
+                if not ans[k2].startswith('['):
+                    ans.insert(0, ans.pop(k2)); model_src = ans[0]
+                    break
+        if sk in AUTO_DANN:
+            for a in list(ans):
+                mm = re.match(r'^((?:\[(?:Wenn|Falls)\]|\{[A-ZÄÖÜ][a-zäöüß]+\})[^,]*,) (\{)', a)   # 조건이 앞, 쉼표 뒤가 동사
+                if mm:
+                    ans.append(a[:mm.end(1)] + ' dann ' + a[mm.start(2):])
+        ns = [norm(plain(a)) for a in ans]
+        if len(set(ns)) != len(ns):
+            errs.append('%s 같은 모범 문장이 두 번' % where)
+        if not cur['m'] and norm(cur['b']) in ns:
+            errs.append('%s 모범 문장이 기본 문장과 같음' % where)
+        for o in off:
+            if norm(o) in ns:
+                errs.append('%s 「~」 문장이 받는 답과 같음: %s' % (where, o))
+            if not re.search(r'[.?!]$', o):
+                errs.append('%s 「~」 문장 끝에 문장부호가 없음: %s' % (where, o))
+        note = f[2] if len(f) == 3 else ''
+        for b in bad_ko(note):
+            errs.append('%s 풀이: 낱말 뒤 조사 「%s」 → 바꿔 쓰세요' % (where, b))
+        it = {'i': iid, 'b': cur['i'], 's': sk, 'c': cue, 'a': ans, 'n': note, 'x0': extra, 'o': off, 'm': cur['m'], 'src': model_src if ' + ' in model_src else ans[0], '_w': where}
+        items.append(it)
+        last_model = plain(ans[0])
+        if chain is not None:
+            chain['steps'].append(iid)
+
+    if chain is not None:
+        errs.append('마지막 사슬을 %end로 닫지 않음')
+    for c in chains:
+        if len(c['steps']) < 3:
+            errs.append('사슬 %s: 단계가 %d개(3개 이상이어야 함)' % (c['k'], len(c['steps'])))
+    used = {}
+    for it in items:
+        used[it['s']] = used.get(it['s'], 0) + 1
+    for s in PATS:
+        if used.get(s['k'], 0) < 2:
+            errs.append('문형 %s: 문항이 %d개(2개 이상이어야 함)' % (s['k'], used.get(s['k'], 0)))
+    for b in bases:
+        if not any(it['b'] == b['i'] for it in items):
+            errs.append('기본 문장 %s: 문항이 없음' % b['i'])
+
+    # 문장 가운데에서도 대문자로 쓰는 낱말(명사 · 이름): 문장 맨 앞에서도 대문자 그대로 둠
+    keep = set(NAMES)
+    texts = [b['b'] for b in bases if b['b']] + [plain(a) for it in items for a in it['a']] + [s['mini'] for s in PATS]
+    texts += [s['ex'][0] for s in PATS if 'ex' in s] + [plain(s['ex'][1]) for s in PATS if 'ex' in s]
+    for t in texts:
+        for w, start in sentence_tokens(t):
+            if not start and w[:1].isupper():
+                keep.add(w)
+    BY_BASE = {b['i']: b for b in bases}
+    for it in items:
+        canon = plain(it['a'][0])
+        tl = chunk_tiles(it['src'], keep)
+        if tl is None or norm(' '.join(tl)) != norm(canon):
+            errs.append('%s 성분 조각이 모범 문장과 다름: %s' % (it['_w'], tl))
+            continue
+        it['t'] = tl
+        inans = set()
+        for a in it['a']:
+            inans.update(fold(w) for w in clean(plain(a)).split())
+        extra = list(it['x0'])
+        for x in extra:
+            if norm(x) in [norm(t) for t in tl]:
+                errs.append('%s 덤 조각 %r 가 모범 문장의 조각과 같음' % (it['_w'], x))
+        if not it['m']:
+            # 덤 조각: 기본 문장의 낱말 가운데 어느 답에도 없고, 모범 문장의 낱말과 앞 세 글자 이상이 같은 것(꼴만 바뀐 낱말) 두 개까지
+            ct = [fold(w) for w in clean(canon).split()]
+            auto = []
+            for w in tiles_of(BY_BASE[it['b']]['b'], keep):
+                fw = fold(w)
+                if fw in inans or len(fw) < 4 or fw in [fold(x) for x in auto]:
+                    continue
+                for c in ct:
+                    if len(c) >= 4 and c != fw and len(os.path.commonprefix([c, fw])) >= 3:
+                        auto.append(w)
+                        break
+            extra += auto[:max(0, 2 - len(extra))]
+        it['x'] = extra
+
+    for w in warns:
+        print('참고', w)
+    if errs:
+        print('\n'.join(errs))
+        print('틀린 곳 %d개 — data.js를 쓰지 않았어요.' % len(errs))
+        sys.exit(1)
+
+    by = {}
+    for it in items:
+        s = SK[it['s']]
+        by.setdefault(s['f'], {}).setdefault(s['l'], 0)
+        by[s['f']][s['l']] += 1
+    print('문형 %d가지 · 문항 %d개(만들기 %d) · 받는 답 %d개 · 문장 키우기 %d줄(%d단계)' % (
+        len(PATS), len(items), sum(1 for it in items if it['m']), sum(len(it['a']) for it in items), len(chains), sum(len(c['steps']) for c in chains)))
+    for f in FAMS:
+        print('  %-2s %-4s %3d  %s' % (f['k'], f['ko'], sum(by.get(f['k'], {}).values()), ' '.join('%s %d' % (l, by.get(f['k'], {}).get(l, 0)) for l in LEVELS)))
+    print('  레벨별: ' + ' · '.join('%s %d' % (l, sum(1 for it in items if SK[it['s']]['l'] == l)) for l in LEVELS))
+    print('  문형별: ' + ' '.join('%s %d' % (s['k'], used.get(s['k'], 0)) for s in PATS))
+    if '--dump' in sys.argv:
+        only = [a for a in sys.argv[1:] if not a.startswith('--')]
+        for it in sorted(items, key=lambda o: (order[o['s']], o['i'])):
+            if only and it['s'] not in only:
+                continue
+            b = BY_BASE[it['b']]
+            print('%s%s | %s ‖ %s' % (it['i'], '(%s)' % it['c'] if it['c'] else '', b['b'] or '—', b['k']))
+            print('      [' + '] ['.join(it['t']) + ']' + (('  덤: ' + ' / '.join(it['x'])) if it['x'] else ''))
+            for a in it['a'][1:]:
+                print('      = ' + plain(a))
+            for o in it['o']:
+                print('      ~ ' + o)
+            if it['n']:
+                print('      ※ ' + it['n'])
+    if '--check' in sys.argv:
+        return
+
+    pats = []
+    for s in PATS:
+        tt = s['t'].split(' — ', 1)
+        p = {'k': s['k'], 'f': s['f'], 'l': s['l'], 'L': s['L'], 't1': ko_html(tt[0]), 't2': ko_html(tt[1]) if len(tt) == 2 else '', 'tp': tt[0], 'ko': s['ko'], 'how': s['how'],
+             'note': ko_html(s['note']), 'slots': [[[ko_html(c[0]), c[1], c[2] if len(c) == 3 else ''] for c in row] for row in s['slots']], 'mini': s['mini']}
+        if s.get('alt'):
+            p['alt'] = 1
+        if 'ask' in s:
+            p['ask'] = s['ask']
+            p['ex'] = {'b': s['ex'][0], 'a': s['ex'][1]}
+            if len(s['ex']) == 3:
+                p['ex']['c'] = s['ex'][2]
+        pats.append(p)
+    out_items = []
+    for it in items:
+        o = {'i': it['i'], 'b': it['b'], 's': it['s'], 'a': it['a'], 't': it['t']}
+        if it['c']:
+            o['c'] = it['c']
+        if it['n']:
+            o['n'] = ko_html(it['n'])
+        if it['x']:
+            o['x'] = it['x']
+        if it['o']:
+            o['o'] = it['o']
+        if it['m']:
+            o['m'] = 1
+        out_items.append(o)
+    out_items.sort(key=lambda o: (order[o['s']], o['i']))
+    lessons = {k: v for k, v in LESSONS.items() if any(s['L'] == k for s in PATS)}
+    data = {'levels': LEVELS, 'lessons': lessons, 'fams': FAMS, 'structs': pats,
+            'bases': [{'i': b['i'], 'b': b['b'], 'k': b['k']} for b in bases], 'items': out_items, 'chains': chains, 'askMake': ASK_MAKE}
+    out = os.path.join(APP, 'assets', 'data.js')
+    s = ('/* SODA SATZWERKSTATT 문항 — tools/build.py가 tools/saetze.txt에서 만듭니다. 직접 고치지 마세요. */\n'
+         'window.SWD=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    open(out, 'w', encoding='utf-8').write(s)
+    print('assets/data.js %d KB' % (len(s.encode('utf-8')) // 1024))
+    if os.path.exists(os.path.join(APP, 'index.html')):
+        subprocess.run([sys.executable, os.path.join(TOOLS, 'stamp.py')], check=False)
+
+
+if __name__ == '__main__':
+    main()
