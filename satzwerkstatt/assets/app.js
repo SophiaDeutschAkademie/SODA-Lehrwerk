@@ -1,8 +1,9 @@
 /* SODA SATZWERKSTATT(문장 강화) · Sophia Deutsch Akademie
    문법 항목이 아니라 문장의 구조(자리 · 틀)와 문형으로 문장을 만드는 연습. 문항은 assets/data.js(tools/build.py가 tools/saetze.txt에서 만듦), 채점은 assets/engine.js.
-   화면: 표지(#/) → 목록(#/liste[/<탭>]: 레벨 · 섞어서 강화 · 묶음 탭(문형 · 자리 · 늘리기 · 잇기 · 구문 · 문장 키우기) · 탭의 문형 카드) → 문형 하나(#/s/<문형>) → 풀기 → 결과
+   화면: 표지(#/) → 목록(#/liste[/<탭>]: 레벨 · 섞어서 강화 · 묶음 탭(문형 · 자리 · 늘리기 · 잇기 · 구문 · 품사 · 전치사 · 문장 키우기) · 탭의 문형 카드) → 문형 하나(#/s/<문형>) → 풀기 → 결과
          Syntalab 과 하나에 이어진 문형(#/L/20)은 Syntalab 과 끝의 「이 과 연습하기」에서 옵니다.
-   묶음 다섯: 문형(동사가 정하는 뼈대) · 자리(첫 자리 · 동사 · 가운데 자리) · 늘리기(말 더하기) · 잇기(연결어마다 다른 동사 자리) · 구문(통째로 익히는 틀).
+   묶음 일곱: 문형(동사가 정하는 뼈대) · 자리(첫 자리 · 동사 · 가운데 자리) · 늘리기(말 더하기) · 잇기(연결어마다 다른 동사 자리) · 구문(통째로 익히는 틀)
+         · 품사(같은 뜻을 다른 품사로) · 전치사(전치사와 전치사구의 자리). 좁은 화면에서는 탭 여덟 개가 네 개씩 두 줄로 나옵니다(satz.css).
    문형마다 구조 그림이 있습니다: 보기 문장을 자리(성분)마다 끊어 쓰고 자리 이름을 그 아래에 붙인 것(한 줄이 절 하나). 목록 카드 · 문형 화면에 나오고, 풀이에는 자리 이름만 나옵니다.
    문항 두 가지: ① 기본 문장을 문형에 맞게 바꾸기 · 늘리기 · 잇기 ② 만들기 — 한국어 뜻과 성분 조각만 보고 문장을 만듦(문항의 m).
    답하는 방식: 조각 배열(성분 조각을 차례로 누름) 또는 직접 쓰기. 조각은 낱말이 아니라 성분(관사 + 명사, 전치사구 …) 단위이고, 쓰지 않는 조각(문항의 x)이 섞일 수 있습니다.
@@ -287,14 +288,14 @@
       '<header class="brand"><img src="' + LOGO + '" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
       '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">SATZWERKSTATT</span></h1>' +
-      '<p class="hero-desc">문형으로 뼈대를 세우고, 자리를 바꾸고, 말을 더하고, 문장을 이으며 독일어 문장 구조를 익히는 훈련입니다.</p>' +
+      '<p class="hero-desc">문형으로 뼈대를 세우고, 자리를 바꾸고, 말을 더하고, 문장을 이으며 품사의 쓰임과 전치사의 자리까지 익히는 독일어 문장 구조 훈련입니다.</p>' +
       '<div class="hero-gl" aria-hidden="true">' + glossHTML(HERO) + '</div>' +
       '<a class="cta" href="#/liste">강화 시작' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span><span>A1 – C1 · Satzbau</span></footer></main>';
   }
 
   /* ───────── 목록 ───────── */
-  var TABS = D.fams.map(function (f) { return f.k; }).concat(['ch']);   /* 묶음 다섯 + 문장 키우기 */
+  var TABS = D.fams.map(function (f) { return f.k; }).concat(['ch']);   /* 묶음 일곱 + 문장 키우기 */
   function tabCount(t) { return t === 'ch' ? chainsOn().length : structsOn().filter(function (s) { return s.f === t; }).length; }
   function curTab() {   /* 주소(#/liste/ve) → 설정에 남은 탭 → 문형이 있는 첫 탭 */
     var m = /^liste\/([a-z]+)$/.exec(hash()), t = m && TABS.indexOf(m[1]) >= 0 ? m[1] : settings().tab;

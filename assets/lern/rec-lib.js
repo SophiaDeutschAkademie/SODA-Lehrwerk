@@ -66,13 +66,15 @@
   var FK = { wo: '어순', ar: '관사와 명사', ka: '격', pr: '전치사', vf: '동사 변화', te: '시제', aj: '형용사', kn: '문장 잇기', wa: '낱말 고르기', rs: '철자', po: '대명사', vk: '동사 구문' };
   var FKM = { p: '진료', w: '틀린 문장 다시' };
   /* Satzwerkstatt 문형 이름(satzwerkstatt/tools/build.py의 PATS, 화면 제목 tp) */
-  var SW = { sein: '주어 + sein + 명사 · 형용사', akk: '주어 + 동사 + 4격', dat: '주어 + 동사 + 3격', datakk: '주어 + 동사 + 3격 + 4격', ort: '장소 (어디에) · 방향 (어디로)', es: 'es 문형',
-    prap: '주어 + 동사 + 전치사 목적어', akkadj: '4격 + 설명하는 말', lassen: 'lassen + 원형', inv: '첫 자리 바꾸기', frage: '묻는 문장', klammer: '문장 괄호', mitte: '가운데 자리',
-    nicht: '부정어 nicht', angabe: '언제 · 어떻게 · 어디서 넣기', nomen: '명사 늘리기', objsatz: '문장을 목적어로', zuinf: 'zu + 원형', rel: '관계문', part: '명사 앞 긴 수식어',
-    null: '그대로 잇기', adv: '연결어가 첫 자리', sub: '종속절 잇기 1', sub2: '종속절 잇기 2', vorn: '종속절을 앞에', umzu: 'zu + 원형으로 잇기', kurz: '문장을 전치사구로 줄이기',
-    kurz2: '종속절을 명사구로', esist: 'Es ist + 형용사, … zu + 원형', sodass: 'so + 형용사, dass …', zuum: 'zu + 형용사, um … zu + 원형', je: 'je + 비교급, desto + 비교급',
-    paar: '짝 연결어', dadass: 'da(r)- + dass · zu', wenn2: '가정의 틀', v1: '동사로 시작하는 조건문', passiv: 'werden … 과거분사', lassen2: 'sich lassen · sein + zu + 원형',
-    soauch: 'so + 형용사 … auch', was: '강조하는 틀' };
+  var SW = { sein: '주어 + sein + 명사 · 형용사', akk: '주어 + 동사 + 4격', dat: '주어 + 동사 + 3격', datakk: '주어 + 동사 + 3격 + 4격', ort: '장소 (어디에) · 방향 (어디로)', es: 'es 문형', refl: '주어 + 동사 + sich', infv: '동사 + 원형',
+    prap: '주어 + 동사 + 전치사 목적어', akkadj: '4격 + 설명하는 말', lassen: 'lassen + 원형', als: '주어 + 동사 + als + 명사', brauchen: 'brauchen + nicht · nur + zu + 원형', scheinen: 'scheinen + zu + 원형', inv: '첫 자리 바꾸기',
+    frage: '묻는 문장', imp: '시키는 문장', klammer: '문장 괄호', mitte: '가운데 자리', nicht: '부정어 nicht', vergl: '비교하는 말의 자리', nsverb: '종속절 끝의 동사', angabe: '언제 · 어떻게 · 어디서 넣기', partikel: '작은 말 넣기', nomen: '명사 늘리기',
+    objsatz: '문장을 목적어로', zuinf: 'zu + 원형', rel: '관계문', appos: '동격', part: '명사 앞 긴 수식어', gerundiv: '명사 앞 긴 수식어 2', null: '그대로 잇기', adv: '연결어가 첫 자리', sub: '종속절 잇기 1', sub2: '종속절 잇기 2', sub3: '종속절 잇기 3',
+    vorn: '종속절을 앞에', umzu: 'zu + 원형으로 잇기', kurz: '문장을 전치사구로 줄이기', kurz2: '종속절을 명사구로', bitte: '공손한 부탁', esist: 'Es ist + 형용사, … zu + 원형', sodass: 'so + 형용사, dass …', zuum: 'zu + 형용사, um … zu + 원형',
+    je: 'je + 비교급, desto + 비교급', paar: '짝 연결어', einer: 'einerseits …, andererseits …', dadass: 'da(r)- + dass · zu', wenn2: '가정의 틀', wunsch: '소망을 말하는 틀', v1: '동사로 시작하는 조건문', alsob: 'als ob + 가정의 형태',
+    passiv: 'werden … 과거분사', lassen2: 'sich lassen · sein + zu + 원형', wer: 'Wer …, (der) …', soauch: 'so + 형용사 … auch', was: '강조하는 틀', gern: '좋아하는 일', adjadv: '형용사로 동사 꾸미기', satzadv: '생각을 부사 하나로',
+    infnom: '동사를 명사로', adjnom: '형용사를 명사로', partadv: '분사로 동작 덧붙이기', fvg: '동사를 명사 + 동사로', verbal: '명사구를 문장으로 풀기', vonbis: '짝으로 쓰는 전치사', klprap: '전치사구와 분리 전철', pfrage: '전치사로 묻기', dapro: '전치사 + 대명사',
+    akkprap: '사람 + 전치사 목적어', relprap: '전치사 + 관계대명사', adjprap: '형용사 · 명사에 딸린 전치사', postp: '명사 뒤에 오는 전치사', zirkum: '명사를 감싸는 전치사' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
   function num(x) { x = Number(x); return isFinite(x) ? x : 0; }
