@@ -65,6 +65,12 @@
   function deList(a) { return a.map(deHTML).join(' · '); }
   function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* 섞은 조각이 쓰지 않는 조각을 빼고 보면 모범 문장 순서 그대로인지 */
+  function inOrder(it, order) {
+    if (it.t.length < 2) return false;
+    var rest = (it.x || []).slice();
+    return order.filter(function (t) { var k = rest.indexOf(t); if (k < 0) return true; rest.splice(k, 1); return false; }).join('\n') === it.t.join('\n');
+  }
   function read(k) { try { var s = localStorage.getItem(k); if (s) { var o = JSON.parse(s); if (o && typeof o === 'object') return o; } } catch (e) {} return null; }
   var writing = false, memRec = null, memSet = null;
   function write(k, o) {
@@ -454,9 +460,10 @@
     P.k++;
     var it = P.it = P.items[P.k], s = ST[it.s], b = BA[it.b], ch = P.mode === 'c';
     P.stage = 'ans'; P.given = ''; P.line = [];
-    P.bank = shuffle(it.t.concat(it.x || [])).map(function (t) { return { t: t, u: false }; });
-    /* 조각이 우연히 모범 문장 순서로 섞였으면 한 번 더 섞음 */
-    if (P.bank.length > 2 && P.bank.map(function (x) { return x.t; }).join(' ') === it.t.join(' ')) P.bank.reverse();
+    /* 조각이 우연히 모범 문장 순서로 섞였으면(쓰지 않는 조각은 빼고 봄) 다시 섞음 */
+    var order = shuffle(it.t.concat(it.x || []));
+    for (var tries = 0; tries < 10 && inOrder(it, order); tries++) order = shuffle(order);
+    P.bank = order.map(function (t) { return { t: t, u: false }; });
     document.getElementById('meta').innerHTML = '<span class="sw-lvb">' + s.l + '</span><b class="sw-t">' + s.t1 + '</b>';
     var st = document.getElementById('steps');
     st.hidden = !ch; st.innerHTML = ch ? stepsHTML(it) : '';

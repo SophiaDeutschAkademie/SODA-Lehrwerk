@@ -1176,7 +1176,7 @@ function recLib() {
   /* 오늘 복습(wiederholung/): soda-wdh:v1 { q: { 항목: [단계 0–3(3 = 익힘), 다음 복습 날, 틀린 시각] }, log: [{ t, n, s, sec }] }
      항목 이름의 앞머리가 어느 학습에서 왔는지입니다(assets/lern/core.js). */
   P.wdh = function (R) {
-    var SRC = { fk: '오류 클리닉', ft: '변화 훈련', sx: '문법 연습', dk: '받아쓰기', nu: '뉘앙스 훈련', mw: '내 단어' };
+    var SRC = { fk: '오류 클리닉', ft: '변화 훈련', sx: '문법 연습', sw: '문장 강화', dk: '받아쓰기', nu: '뉘앙스 훈련', mw: '내 단어' };
     var S = obj(first(R, 'soda-wdh:v1')), Q = obj(S.q), n = 0, done = 0, by = {}, items = [], events = [];
     Object.keys(Q).forEach(function (k) {
       var x = arr(Q[k]), s = SRC[k.slice(0, k.indexOf(':'))] || '그 밖', b = by[s] || (by[s] = { n: 0, d: 0 });
