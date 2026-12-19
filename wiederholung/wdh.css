@@ -1,5 +1,6 @@
 /* SODA WIEDERHOLUNG · 오늘 복습 — 공통 모양은 ../assets/lern/base.css
-   문항 모양은 각 앱의 것을 옮겨 왔습니다: ft-(formentrainer/assets/formen.css) · fk-(fehlerklinik/assets/fehler.css) · q(grammatik/index.html 의 sx-lesson-css · sx-ux-css).
+   문항 모양은 각 앱의 것을 옮겨 왔습니다: ft-(formentrainer/assets/formen.css) · fk-(fehlerklinik/assets/fehler.css) · sw-(satzwerkstatt/assets/satz.css) ·
+   q(grammatik/index.html 의 sx-lesson-css · sx-ux-css).
    그 앱들의 문항 모양을 고치면 여기도 같이 봅니다. */
 
 /* ───────── 변화 훈련의 문항 모양(formen.css 에서) ───────── */
@@ -169,6 +170,68 @@ html[data-theme="dark"] .wd-qi .qb.is-ghost{color:var(--text-m)}
 .wd-qi.done:not(.ok) .qe::before{content:"틀렸어요";display:block;margin-bottom:6px;font-size:15px;font-weight:800;color:var(--no)}
 .wd-qi.done.ok .qe::before{content:"맞았어요";display:block;margin-bottom:6px;font-size:15px;font-weight:800;color:var(--ok)}
 .wd-sxl[hidden]{display:none}
+
+/* ───────── 문장 강화의 문항 모양(satz.css 에서) ───────── */
+.wd-play{--rail:#D3D1C9}
+html[data-theme="dark"] .wd-play{--rail:#3B4350}
+.sw-t [lang="de"],.sw-de{font-family:var(--f-serif);font-size:1.07em}
+.sw-lab{display:inline-block;flex:none;padding:1px 8px;border-radius:999px;background:var(--bg-s);font-size:11.5px;font-weight:800;line-height:1.6;color:var(--text-m);white-space:nowrap;letter-spacing:.02em}
+.sw-cue{display:inline-block;min-height:30px;padding:4px 12px;border-radius:15px;background:var(--hl-soft);box-shadow:inset 0 0 0 1.5px var(--hl);font-size:14px;font-weight:700;line-height:1.5;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
+.sw-cue [lang="de"]{font-size:1.14em}
+.sw-k{font-weight:700;color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--accent-bd)}
+.sw-v{padding:.02em .16em;border-radius:5px;background:var(--hl-soft);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sw-leg{margin-top:6px;font-size:12px;color:var(--text-m)}
+.sw-leg .sw-v,.sw-leg .sw-k{font-size:12px;font-weight:700}
+.sw-sk{display:grid;gap:6px;justify-items:start;margin-top:8px}
+.sw-sk-r{display:flex;flex-wrap:wrap;gap:6px 8px}
+.sw-sk i{padding-top:3px;border-top:2px solid var(--rail);font-style:normal;font-size:11.5px;font-weight:700;line-height:1.35;color:var(--text-m);white-space:nowrap}
+.sw-sk i.v{border-top-color:var(--hl);color:var(--text-s)}
+.sw-sk i.k{border-top-color:var(--accent);color:var(--accent)}
+.sw-base{margin-top:14px}
+.sw-base-de{font-family:var(--f-serif);font-size:clamp(20px,4.6vw,24px);line-height:1.45;font-weight:600;color:var(--text);overflow-wrap:break-word}
+.sw-base-ko{margin-top:4px;font-size:14px;line-height:1.55;color:var(--text-s);word-break:keep-all}
+.sw-base.make .sw-base-ko{margin-top:0;font-size:clamp(19px,4.6vw,22px);font-weight:700;line-height:1.5;color:var(--text)}
+.sw-task{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin-top:14px;padding-top:13px;border-top:1px solid var(--bd-l)}
+.sw-ask{flex:1 1 210px;font-size:14px;font-weight:600;line-height:1.5;color:var(--text-s);word-break:keep-all}
+.sw-ans{margin-top:10px}
+.sw-line{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:60px;padding:8px 0 9px;border-bottom:2px solid var(--rail);transition:border-color .15s}
+.sw-line.is-ok{border-bottom-color:var(--ok)}
+.sw-line.is-no{border-bottom-color:var(--no)}
+.sw-line.nudge{animation:sw-shake .35s}
+@keyframes sw-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.sw-line-ph{align-self:center;font-size:13.5px;color:var(--text-l);word-break:keep-all}
+.sw-bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sw-tile{min-height:42px;padding:4px 12px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg-c);font-family:var(--f-serif);font-size:18px;font-weight:600;line-height:1.2;color:var(--text);transition:border-color .15s,background .15s,transform .1s}
+.sw-tile:not([disabled]):active{transform:scale(.96)}
+.sw-tile.on{border-color:var(--accent-bd);background:var(--accent-l)}
+.sw-tile.used{visibility:hidden}
+.sw-tile[disabled]{cursor:default}
+.sw-line.is-ok .sw-tile{border-color:var(--ok-bd);background:var(--ok-bg)}
+.sw-line.is-no .sw-tile{border-color:var(--no-bd);background:var(--no-bg)}
+.sw-given{margin-bottom:10px}
+.sw-given p[lang]{display:flex;flex-wrap:wrap;gap:6px}
+.sw-given p[lang] span{padding:4px 11px;border:1.5px dashed var(--bd);border-radius:10px;background:var(--bg);font-family:var(--f-serif);font-size:16.5px;font-weight:600;line-height:1.4}
+.sw-ta{display:block;width:100%;min-height:92px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--text);font:600 19px/1.5 var(--f-serif);resize:none;-webkit-appearance:none;appearance:none}
+.sw-ta:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.sw-ta::placeholder{font:500 15px/1.9 var(--f-sans);color:var(--text-l)}
+.sw-ta.is-ok{border-color:var(--ok);background:var(--ok-bg);box-shadow:none}
+.sw-ta.is-no{border-color:var(--no);background:var(--no-bg);box-shadow:none}
+.sw-act{display:flex;align-items:center;gap:8px;margin-top:12px}
+.sw-act .btn{height:48px}
+.sw-act .btn.pri{flex:1}
+.sw-act .btn.sec{padding:0 18px}
+.sw-bank + .sw-act,.ft-in-h + .sw-act{margin-top:18px}
+.sw-sw{display:inline-flex;flex:none;align-items:center;gap:6px;height:44px;padding:0 10px 0 2px;font-size:13px;font-weight:700;color:var(--text-m);white-space:nowrap;transition:color .15s}
+.sw-sw:hover{color:var(--accent)}
+.sw-sw svg{width:19px;height:19px;flex:none}
+.fb-res.off{color:var(--accent)}
+.sw-full{margin-top:10px;font-size:18.5px;line-height:1.7}
+.sw-mine{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;margin-top:2px}
+.sw-mine-t{min-width:0;font-family:var(--f-serif);font-size:16.5px;font-weight:600;line-height:1.55;color:var(--text-s);overflow-wrap:break-word}
+.sw-dx{color:var(--no);text-decoration:underline wavy;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sw-dn{margin-top:3px;font-size:12.5px;color:var(--text-m);word-break:keep-all}
+.sw-why{margin-top:14px}
+.wd-sw-l{display:flex;flex-wrap:wrap;gap:6px 18px}
 
 /* ───────── 오늘 복습 화면 ───────── */
 .wd-today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:center}

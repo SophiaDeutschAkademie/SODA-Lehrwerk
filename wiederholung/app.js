@@ -1,15 +1,16 @@
 /* SODA WIEDERHOLUNG · 오늘 복습 — Sophia Deutsch Akademie
-   문법 연습 · 변화 훈련 · 오류 클리닉 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어를 1일 · 3일 · 7일 뒤에 한 화면에서 섞어 다시 냅니다.
+   문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어를 1일 · 3일 · 7일 뒤에 한 화면에서 섞어 다시 냅니다.
    화면: 오늘 복습(#/) → 풀기(#/run) → 결과. 일정과 기록 읽기는 ../assets/lern/core.js(SodaLern.q)에 있습니다.
 
    다른 앱의 기록은 읽기만 하고 고치지 않습니다. 문항은 각 앱의 자료 파일을 그대로 받아 씁니다.
      오류 클리닉  fehlerklinik/assets/data.js(window.FKD)            — 틀린 낱말 누르기 → 고쳐 쓰기(그 앱과 같은 채점)
      변화 훈련    formentrainer/assets/data.js · engine.js(FTD · FTE) — 틀린 칸의 문항을 새로 만들어 냄(그 앱의 엔진이 만들고 채점)
      문법 연습    grammatik/uebungen/U<번호>.json(문항이 들어 있는 HTML) — 고르기 · 빈칸 · 단어 배열 · 바꿔 쓰기 · 틀린 곳 찾기
+     문장 강화    satzwerkstatt/assets/data.js · engine.js(SWD · SWE)   — 문형에 맞게 문장 만들기: 조각 배열이나 직접 쓰기(그 앱과 같은 채점)
      받아쓰기     diktattraining/data/saetze.js · assets/grade.js      — 문장 음성을 듣고 받아쓰기(그 앱과 같은 채점)
      뉘앙스 훈련  nuancentraining/data/<세트>.js(window.NU_SETS)        — 고르기 문제(순서 놓기 문제는 복습에 내지 않음)
      내 단어      localStorage soda-woerter:v1                          — 뜻을 떠올린 뒤 알아요 · 몰라요
-   각 앱의 자료 형식이나 채점 규칙을 바꾸면 이 파일의 해당 부분(A.fk · A.ft · A.sx · A.dk · A.nu)도 함께 봅니다.
+   각 앱의 자료 형식이나 채점 규칙을 바꾸면 이 파일의 해당 부분(A.fk · A.ft · A.sx · A.sw · A.dk · A.nu)도 함께 봅니다.
 
    한 회차: 오늘까지 복습할 문항에서 20개까지, 종류를 번갈아 냅니다. 그날 처음 낸 답만 일정에 적고(맞으면 다음 단계, 틀리면 내일부터 다시),
    틀린 문항은 세 문제 뒤에 한 번 더 냅니다(이 답은 일정에 적지 않음). */
@@ -24,11 +25,12 @@
     fk: { ko: '오류 클리닉', url: 'fehlerklinik/' },
     ft: { ko: '변화 훈련', url: 'formentrainer/' },
     sx: { ko: '문법 연습', url: 'grammatik/#/uebungen' },
+    sw: { ko: '문장 강화', url: 'satzwerkstatt/' },
     dk: { ko: '받아쓰기', url: 'diktattraining/' },
     nu: { ko: '뉘앙스 훈련', url: 'nuancentraining/' },
     mw: { ko: '내 단어', url: 'meine-woerter/' }
   };
-  var ORDER = ['sx', 'ft', 'fk', 'dk', 'nu', 'mw'];
+  var ORDER = ['sx', 'ft', 'fk', 'sw', 'dk', 'nu', 'mw'];
   var STAGE = ['1차 복습', '2차 복습', '3차 복습'];
   var TEST = /[?&]wdtest=1(&|$)/.test(location.search);   /* 검사용: window.__wd 로 지금 문항의 정답을 읽음 */
   var P = null;          /* 풀고 있는 회차 */
@@ -159,6 +161,208 @@
           '<div class="ft-fb-l">' + lessonLink(it.L, obj(window.FKD.lessons)[it.L]) + '</div>';
         done(ok);
       }
+    }
+  };
+
+  /* ───── 문장 강화 ─────
+     satzwerkstatt/assets/data.js(SWD)의 문항을 그 앱의 풀기 화면처럼 냅니다: 기본 문장(만들기 문항은 한국어 뜻) + 제시어 → 조각 배열이나 직접 쓰기.
+     채점과 풀이 글은 그 앱의 engine.js(SWE)를 씁니다. 문장으로는 맞지만 이 문형의 구조가 아닌 답은 그 앱처럼 틀림으로 셉니다.
+     답하는 방식은 문장 강화에서 이 기기 종류로 고른 것(soda-satz:set)을 따르고, 여기서 바꾸면 이 화면을 닫을 때까지만 갑니다(그 설정은 고치지 않음). */
+  var SW = null;
+  var SW_TOUCH = (function () { try { return !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || window.innerWidth <= 620; } catch (e) { return false; } })();
+  var SW_S20 = 'viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  var SW_ICON = {
+    key: '<svg ' + SW_S20 + '><rect x="2.5" y="5.5" width="15" height="9" rx="2"/><path d="M5.5 8.5h.01M8.5 8.5h.01M11.5 8.5h.01M14.5 8.5h.01M6.5 11.5h7"/></svg>',
+    tiles: '<svg ' + SW_S20 + '><rect x="2.5" y="4" width="9" height="5" rx="1.4"/><rect x="14" y="4" width="3.5" height="5" rx="1.4"/><rect x="2.5" y="11" width="4.5" height="5" rx="1.4"/><rect x="9.5" y="11" width="8" height="5" rx="1.4"/></svg>'
+  };
+  var SW_LEGEND = '<p class="sw-leg"><span class="sw-v">색칠</span> 동사 · <b class="sw-k">밑줄</b> 연결어 · 넣은 말</p>';
+  var SW_LAT = /[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*(?: [A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*)*/g;
+  function swMix(t) {   /* 한국어와 독일어가 섞인 제시어: 독일어 낱말 묶음만 lang 표시(세리프) */
+    var out = '', last = 0, m;
+    t = String(t == null ? '' : t); SW_LAT.lastIndex = 0;
+    while ((m = SW_LAT.exec(t))) { out += esc(t.slice(last, m.index)) + '<span lang="de">' + esc(m[0]) + '</span>'; last = m.index + m[0].length; }
+    return out + esc(t.slice(last));
+  }
+  function swDe(a) { return a.map(function (t) { return '<span class="sw-de" lang="de">' + esc(t) + '</span>'; }).join(' · '); }
+  function swInMode() {   /* 't' 조각 배열 · 'w' 직접 쓰기 */
+    if (SW.mode) return SW.mode;
+    var m = obj(obj(L.get('soda-satz:set')).in)[SW_TOUCH ? 't' : 'd'];
+    return m === 't' || m === 'w' ? m : (SW_TOUCH ? 't' : 'w');
+  }
+  function swSkel(s) {   /* 구조 그림의 자리 이름만 */
+    return '<span class="sw-sk" role="img" aria-label="구조">' + arr(s.slots).map(function (row) {
+      var cells = arr(row).filter(function (c) { return c && c[0]; });
+      return cells.length ? '<span class="sw-sk-r">' + cells.map(function (c) { return '<i class="sw-t' + (c[2] ? ' ' + c[2] : '') + '">' + c[0] + '</i>'; }).join('') + '</span>' : '';
+    }).join('') + '</span>';
+  }
+  /* 섞은 조각이 쓰지 않는 조각을 빼고 보면 모범 문장 순서 그대로인지(문장 강화와 같음) */
+  function swInOrder(it, order) {
+    if (it.t.length < 2) return false;
+    var rest = (it.x || []).slice();
+    return order.filter(function (t) { var k = rest.indexOf(t); if (k < 0) return true; rest.splice(k, 1); return false; }).join('\n') === it.t.join('\n');
+  }
+  function swDiffHTML(d) { return d.g.map(function (x) { return x[1] ? esc(x[0]) : '<span class="sw-dx">' + esc(x[0]) + '</span>'; }).join(' '); }
+  /* 쓴 답과 모범 문장의 차이를 한두 줄로: 낱말은 같고 자리만 다르면 자리만, 낱말이 다르면 확인할 낱말을 알려 줌 */
+  function swDiffNote(d) {
+    var E = window.SWE;
+    var gx = d.g.filter(function (x) { return !x[1]; }).map(function (x) { return E.fold(x[0]); }).sort();
+    var tw = d.t.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; });
+    var tx = tw.map(E.fold).sort();
+    if (!gx.length && !tx.length) return '';
+    if (gx.join(' ') === tx.join(' ')) return '<p class="sw-dn">빨간 낱말의 자리가 달라요.</p>';
+    return (gx.length ? '<p class="sw-dn">빨간 낱말은 모범 문장과 다르거나 자리가 달라요.</p>' : '') +
+      (tw.length > 4 ? '<p class="sw-dn">모범 문장과 다른 낱말이 ' + tw.length + '개 있어요.</p>'
+        : tw.length ? '<p class="sw-dn">모범 문장에서 확인할 낱말: <span lang="de">' + tw.map(esc).join(' · ') + '</span></p>' : '');
+  }
+  A.sw = {
+    load: function () {
+      var b = L.base + 'satzwerkstatt/assets/';
+      return Promise.all([window.SWD ? null : U.loadScript(b + 'data.js'), window.SWE ? null : U.loadScript(b + 'engine.js')]).then(function () {
+        var D = window.SWD;
+        if (!D || !Array.isArray(D.items) || !Array.isArray(D.structs) || !Array.isArray(D.bases) || !window.SWE) throw new Error('SWD');
+        if (!SW) {
+          SW = { by: {}, st: {}, ba: {}, mode: '' };
+          D.items.forEach(function (x) { SW.by[x.i] = x; });
+          D.structs.forEach(function (s) { SW.st[s.k] = s; });
+          D.bases.forEach(function (x) { SW.ba[x.i] = x; });
+        }
+      });
+    },
+    has: function (key) { var it = SW.by[key.slice(3)]; return !!(it && SW.st[it.s] && SW.ba[it.b]); },
+    answerOf: function (key) { var it = SW.by[key.slice(3)]; return { kind: 'sw', text: window.SWE.plain(it.a[0]), tiles: it.t.slice(), make: !!it.m, mode: swInMode() }; },
+    render: function (key, host, done) {
+      var E = window.SWE, D = window.SWD, it = SW.by[key.slice(3)], s = SW.st[it.s], b = SW.ba[it.b];
+      /* 조각이 우연히 모범 문장 순서로 섞였으면(쓰지 않는 조각은 빼고 봄) 다시 섞음 */
+      var order = shuffle(it.t.concat(it.x || []));
+      for (var tries = 0; tries < 10 && swInOrder(it, order); tries++) shuffle(order);
+      var st = { stage: 'ans', in: '', line: [], bank: order.map(function (t) { return { t: t, u: false }; }) };
+      host.innerHTML = '<div class="fk-meta"><span class="chip g">' + esc(s.l) + '</span><span class="fk-ty sw-t">' + s.t1 + '</span></div>' +
+        '<div class="sw-base' + (it.m ? ' make' : '') + '" role="group" aria-label="' + (it.m ? '이 뜻의 문장' : '기본 문장') + '">' +
+        (it.m ? '' : '<p class="sw-base-de" lang="de">' + esc(b.b) + '</p>') + '<p class="sw-base-ko">' + esc(b.k) + '</p></div>' +
+        '<div class="sw-task">' + (it.c ? '<span class="sw-cue sw-t">' + swMix(it.c) + '</span>' : '') + '<p class="sw-ask">' + esc(it.m ? D.askMake : s.ask) + '</p></div>' +
+        '<div class="sw-ans"></div><div class="ft-fb"></div>';
+      var ans = $('.sw-ans', host), fb = $('.ft-fb', host);
+      function reset() { st.line = []; st.bank.forEach(function (x) { x.u = false; }); }
+      /* 조각 배열로 만든 답: 답 줄과 똑같이 첫 조각의 첫 글자는 대문자로 */
+      function lineText() { return st.line.map(function (bi, i) { return i === 0 ? cap1(st.bank[bi].t) : st.bank[bi].t; }).join(' '); }
+      function drawTiles(fin) {
+        var line = $('.sw-line', ans), bank = $('.sw-bank', ans);
+        if (!line || !bank) return;
+        line.innerHTML = st.line.length ? st.line.map(function (bi, i) {
+          return '<button type="button" class="sw-tile on" data-li="' + i + '" lang="de"' + (fin ? ' disabled' : '') + '>' + esc(i === 0 ? cap1(st.bank[bi].t) : st.bank[bi].t) + '</button>';
+        }).join('') : '<span class="sw-line-ph">아래 조각을 차례로 눌러 문장을 만드세요</span>';
+        bank.innerHTML = st.bank.map(function (x, i) {
+          return '<button type="button" class="sw-tile' + (x.u ? ' used' : '') + '" data-bi="' + i + '" lang="de"' + (x.u || fin ? ' disabled' : '') + (x.u ? ' aria-hidden="true" tabindex="-1"' : '') + '>' + esc(x.t) + '</button>';
+        }).join('');
+      }
+      function drawInput(focusIt) {
+        var m = st.in = swInMode(), extra = (it.x || []).length;
+        if (m === 't') {
+          ans.innerHTML = '<div class="sw-line" role="group" aria-label="만든 문장"></div><div class="sw-bank" role="group" aria-label="성분 조각"></div>' +
+            (extra ? '<p class="ft-in-h">쓰지 않는 조각이 ' + extra + '개 섞여 있어요.</p>' : '') +
+            '<div class="sw-act"><button type="button" class="sw-sw" data-in="w">' + SW_ICON.key + '<span>직접 쓰기</span></button>' +
+            '<button type="button" class="btn sec" data-sw="clear">지우기</button><button type="button" class="btn pri" data-sw="check">확인</button></div>';
+          drawTiles();
+          if (focusIt && byKey) { var bt = $('.sw-bank .sw-tile', ans); if (bt) bt.focus({ preventScroll: true }); }
+          return;
+        }
+        /* 만들기 문항은 직접 쓸 때도 주어진 말(성분 조각)을 보여 줌 */
+        var given = it.m ? '<div class="sw-given"><p lang="de" aria-label="주어진 말">' + st.bank.map(function (x) { return '<span>' + esc(x.t) + '</span>'; }).join('') + '</p>' +
+          (extra ? '<p class="ft-in-h">쓰지 않는 말이 ' + extra + '개 섞여 있어요.</p>' : '') + '</div>' : '';
+        ans.innerHTML = given + '<form class="sw-form" autocomplete="off"><label class="vh" for="sw-inp">만든 문장</label>' +
+          '<textarea id="sw-inp" class="sw-ta" rows="2" lang="de" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="문장을 쓰세요"></textarea>' +
+          '<div class="ft-uml" role="group" aria-label="특수 문자 넣기">' + ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(function (c) {
+            return '<button type="button" class="ft-k" data-ch="' + c + '" tabindex="-1">' + c + '</button>';
+          }).join('') + '</div>' +
+          '<div class="sw-act"><button type="button" class="sw-sw" data-in="t">' + SW_ICON.tiles + '<span>조각 배열</span></button><button type="submit" class="btn pri">확인</button></div></form>';
+        var f = $('form', ans), inp = $('#sw-inp', ans), um = $('.ft-uml', ans);
+        f.addEventListener('submit', function (e) { e.preventDefault(); if (st.stage === 'ans') check(inp.value); });
+        inp.addEventListener('keydown', function (e) {   /* Enter = 확인(줄바꿈 없음), 답한 뒤에는 「다음」 */
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (st.stage === 'ans') check(inp.value); else nextItem(); }
+        });
+        um.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        um.addEventListener('click', function (e) {
+          var k = e.target.closest('[data-ch]');
+          if (!k || st.stage !== 'ans') return;
+          var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, z = inp.selectionEnd == null ? a : inp.selectionEnd;
+          inp.value = inp.value.slice(0, a) + k.getAttribute('data-ch') + inp.value.slice(z);
+          inp.focus(); try { inp.setSelectionRange(a + 1, a + 1); } catch (er) {}
+        });
+        if (!SW_TOUCH || focusIt) inp.focus({ preventScroll: true });
+      }
+      function tap(t) {
+        var foc;
+        if (t.hasAttribute('data-bi')) {
+          var bi = +t.getAttribute('data-bi');
+          if (st.bank[bi].u) return;
+          st.bank[bi].u = true; st.line.push(bi);
+          drawTiles();
+          if (byKey) { foc = $('.sw-bank .sw-tile:not(.used)', ans) || $('[data-sw="check"]', ans); if (foc) foc.focus({ preventScroll: true }); }
+        } else if (t.hasAttribute('data-li')) {
+          st.bank[st.line[+t.getAttribute('data-li')]].u = false; st.line.splice(+t.getAttribute('data-li'), 1);
+          drawTiles();
+          if (byKey) { foc = $('.sw-line .sw-tile', ans) || $('.sw-bank .sw-tile:not(.used)', ans); if (foc) foc.focus({ preventScroll: true }); }
+        }
+      }
+      ans.addEventListener('click', function (e) {
+        if (st.stage !== 'ans') return;
+        var t = e.target.closest('.sw-tile, [data-in], [data-sw]');
+        if (!t || t.disabled) return;
+        if (t.classList.contains('sw-tile')) { if (st.in === 't') tap(t); return; }
+        if (t.hasAttribute('data-in')) {   /* 답하는 방식 바꾸기: 조각 배열 ↔ 직접 쓰기 */
+          var m0 = t.getAttribute('data-in');
+          if (m0 !== st.in) { SW.mode = m0; reset(); drawInput(true); }
+          return;
+        }
+        if (t.getAttribute('data-sw') === 'clear') { reset(); drawTiles(); }
+        else check(lineText());
+      });
+      P.keys = function (e) {   /* 조각 배열: Backspace = 마지막 조각 빼기, Enter = 확인(조각 · 단추 위에서는 그 단추) */
+        if (st.stage !== 'ans' || st.in !== 't') return false;
+        if (e.key === 'Backspace' && st.line.length) { st.bank[st.line.pop()].u = false; drawTiles(); return true; }
+        if (e.key === 'Enter' && !(e.target && e.target.tagName === 'BUTTON')) { check(lineText()); return true; }
+        return false;
+      };
+      function check(given) {
+        if (st.stage !== 'ans') return;
+        given = String(given == null ? '' : given).replace(/\s+/g, ' ').trim();
+        var inp = $('#sw-inp', ans), line = $('.sw-line', ans);
+        if (!given) {
+          if (inp) inp.focus();
+          if (line) { line.classList.remove('nudge'); void line.offsetWidth; line.classList.add('nudge'); }
+          return;
+        }
+        var hit = E.match(it, given), ok = hit >= 0, off = !ok && E.off(it, given) >= 0, typed = st.in === 'w';
+        st.stage = 'done';
+        if (inp) { inp.readOnly = true; inp.classList.add(ok ? 'is-ok' : 'is-no'); if (!ok) inp.setAttribute('aria-invalid', 'true'); inp.blur(); }
+        if (line) { line.classList.add(ok ? 'is-ok' : 'is-no'); drawTiles(true); $('.sw-bank', ans).hidden = true; }
+        ans.querySelectorAll('.sw-act, .ft-uml, .ft-in-h, .sw-given').forEach(function (x) { x.hidden = true; });
+        var show = ok ? hit : (off ? 0 : E.closest(it, given)), model = it.a[show], mp = E.plain(model);
+        var head = ok ? resHead(true, '맞았어요')
+          : off ? '<p class="fb-res no off">' + ICON.no + '문장은 되지만, 이 문형의 구조가 아니에요</p>'
+            : resHead(false, '모범 문장과 견주어 보세요');
+        var mine = '';
+        if (!ok) {
+          var d = E.diff(given, mp);
+          mine = '<p class="sw-mine"><span class="sw-lab">쓴 답</span><span class="sw-mine-t" lang="de">' + (off ? esc(given) : swDiffHTML(d)) + '</span></p>' + (off ? '' : swDiffNote(d));
+        }
+        var tips = '';
+        if (ok && typed) {
+          var sp = E.spelling(given, mp);
+          if (sp.length) tips += '<p class="ft-alt ft-tip">정확한 표기 <span lang="de">' + sp.slice(0, 4).map(function (x) { return esc(x[1]); }).join(' · ') + '</span><small>' +
+            (sp.some(function (x) { return x[0].toLowerCase() !== x[1].toLowerCase(); }) ? swDe(['ä', 'ö', 'ü', 'ß']) + ' 글자를 그대로 써요' : '명사는 대문자로 써요') + '</small></p>';
+          if (E.commas(given) < E.commas(mp)) tips += '<p class="ft-alt ft-tip">쉼표 <small>모범 문장의 쉼표 자리를 확인하세요</small></p>';
+        }
+        var others = it.a.filter(function (x, i) { return i !== show; });
+        var alts = others.length ? '<p class="ft-alt">이것도 맞아요: ' + others.slice(0, 3).map(function (a) { return '<span lang="de">' + esc(E.plain(a)) + '</span>'; }).join(' · ') +
+          (others.length > 3 ? ' 외 ' + (others.length - 3) + '개' : '') + '</p>' : '';
+        fb.innerHTML = head + mine + '<p class="ft-full sw-full" lang="de">' + E.html(model) + '</p>' + SW_LEGEND + tips + alts +
+          '<div class="sw-why"><span class="sw-lab">구조</span>' + swSkel(s) + '<ul class="ft-why"><li>' + s.note + '</li>' + (it.n ? '<li>' + it.n + '</li>' : '') + '</ul></div>' +
+          '<div class="ft-fb-l wd-sw-l">' + lessonLink(s.L, obj(D.lessons)[s.L]) +
+          '<a class="ft-les sm" href="' + L.base + 'satzwerkstatt/#/s/' + esc(s.k) + '" target="_blank" rel="noopener">' + SW_ICON.tiles + '<span>문장 강화 · ' + esc(s.tp) + '</span></a></div>';
+        done(ok);
+      }
+      drawInput(false);
     }
   };
 
@@ -651,8 +855,8 @@
       main = '<section class="card wd-today is-none"><div class="wd-big"><b>' + ICON.ok + '</b><span>오늘 복습할 문항이 없어요</span></div>' +
         '<p class="note">' + (up.length ? '다음 복습은 ' + L.inDays(up[0].day) + '(' + L.mmdd(up[0].day) + ') ' + up[0].n + '문항이에요.' : '') + '</p></section>';
     } else {
-      main = '<div class="empty"><b>아직 복습할 문항이 없어요</b>문법 연습 · 변화 훈련 · 오류 클리닉 · 받아쓰기 · 뉘앙스 훈련을 풀다가 틀린 문항이 생기면 다음 날부터 여기에 나와요.' +
-        '<div class="actions"><a class="btn sec sm" href="' + L.base + 'grammatik/#/uebungen">문법 연습</a><a class="btn sec sm" href="' + L.base + 'formentrainer/">변화 훈련</a><a class="btn sec sm" href="' + L.base + 'fehlerklinik/">오류 클리닉</a></div></div>';
+      main = '<div class="empty"><b>아직 복습할 문항이 없어요</b>문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련을 풀다가 틀린 문항이 생기면 다음 날부터 여기에 나와요.' +
+        '<div class="actions"><a class="btn sec sm" href="' + L.base + 'grammatik/#/uebungen">문법 연습</a><a class="btn sec sm" href="' + L.base + 'formentrainer/">변화 훈련</a><a class="btn sec sm" href="' + L.base + 'fehlerklinik/">오류 클리닉</a><a class="btn sec sm" href="' + L.base + 'satzwerkstatt/">문장 강화</a></div></div>';
     }
     var voka = '';
     if (vt) {
@@ -674,7 +878,7 @@
       '<header class="sec-h"><span class="kicker">WIEDERHOLUNG</span><h1>오늘 복습</h1>' +
       '<p>틀린 문항을 1일 · 3일 · 7일 뒤에 다시 풀어요. 세 번 모두 맞히면 익힌 문항으로 옮겨요.</p></header>' +
       main + '<p class="note wd-sx" role="status">' + (scanning ? '문법 연습의 틀린 문항을 확인하고 있어요…' : esc(sxNote)) + '</p>' + voka + upHTML + stats +
-      '<p class="foot-note">문법 연습 · 변화 훈련 · 오류 클리닉 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어가 모여요. 틀린 다음 날 처음 나오고, 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나와요. 틀리면 다음 날부터 다시 시작해요. ' +
+      '<p class="foot-note">문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어가 모여요. 틀린 다음 날 처음 나오고, 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나와요. 틀리면 다음 날부터 다시 시작해요. ' +
       '변화 훈련은 틀린 칸의 문항을 새로 만들어 내요. 기록은 이 브라우저에 저장되고, 학습 포탈이나 회원으로 로그인하면 다른 기기에서도 이어져요.</p></main>';
     hubSig = sigNow();
   }
