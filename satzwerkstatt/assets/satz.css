@@ -364,6 +364,12 @@ button.sw-pc{cursor:pointer}
   .cover .brand-t span{font-size:14px}
   .sw-hh h1{font-size:22px}
   .sw-hh-t > p{font-size:14px}
+  /* 탭 여덟 개: 좁은 화면에서는 옆으로 밀지 않고 네 개씩 두 줄(모든 묶음이 한 화면에 보이게). 고른 탭은 칸 아래 선이 굵어짐 */
+  .sw-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:0;overflow:visible}
+  .sw-tabs button{padding:0 2px;box-shadow:inset 0 -1px 0 var(--bd)}
+  .sw-tabs button[aria-selected="true"]::after{left:0;right:0;border-radius:0}
+  .sw-tabs button.ch{margin-left:0}
+  .sw-tabs button.ch::before{display:none}
   .ft-bar{padding:12px 96px 10px 0;gap:8px}
   .ft-bar .pill{padding:0 10px}
   .q{padding:16px 14px;border-radius:16px}
@@ -379,10 +385,13 @@ button.sw-pc{cursor:pointer}
   .top-brand > div{display:none}
   .ft-bar .pill{font-size:0;gap:0;width:36px;padding:0;justify-content:center}
   .ft-bar .pill svg{width:16px;height:16px}
-  .sw-tabs button{padding:0 7px;font-size:14.5px}
+  .sw-tabs button{font-size:14.5px}
   .sw-pc{padding:12px 12px 13px}
   .sw-pc-t{font-size:14.5px}
   .sw-go .btn{padding:0 12px;font-size:14.5px}
+}
+@media (max-width:340px){
+  .sw-tabs button{font-size:13.5px;letter-spacing:-.01em}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}

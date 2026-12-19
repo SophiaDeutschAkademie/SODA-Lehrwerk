@@ -29,7 +29,7 @@ const note = (...a) => console.log('  ', ...a);
 
 let nAns = 0, nMut = 0, nMake = 0, nOff = 0;
 const swapsOk = [];
-const SUB = { sub: 1, sub2: 1, vorn: 1, objsatz: 1, sodass: 1, dadass: 1, wenn2: 1 };   /* 종속절이 있는 문형: 동사를 둘째 자리로 옮긴 문장은 오답이어야 함 */
+const SUB = { sub: 1, sub2: 1, sub3: 1, vorn: 1, objsatz: 1, sodass: 1, dadass: 1, wenn2: 1, nsverb: 1, alsob: 1, verbal: 1 };   /* 종속절이 있는 문형: 동사를 둘째 자리로 옮긴 문장은 오답이어야 함 */
 for (const it of D.items) {
   const st = ST[it.s], base = BA[it.b];
   if (!st || !base) { err(it.i, '문형이나 기본 문장이 없음'); continue; }
@@ -205,7 +205,15 @@ D.structs.forEach(s => {
   const NEW_WORDS = ('chef damals deutschkurs einmal ferien praxis rückenschmerzen schultag schweiz seitdem spanien stimmung studierenden volkshochschule zuerst zweimal ' +
     'ab allein allem außerdem dafür danach daran darauf davon deinen halben losfahre nachts pro rechtzeitig sonst tut unseren versteht viert ' +
     'weiterarbeiten weiterzuarbeiten wieder zufriert zurück').split(' ');
-  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS));
+  /* 구조 · 품사 · 전치사 묶음을 더하면서 넣은 낱말(2026-12-19 눈으로 확인) */
+  const MORE_WORDS = ('berger dresden euro jan kim köln lisa lotto mia tom zugspitze deutschlands internet stress podcasts ' +
+    'autofahren autofirma geldautomaten großstadt lieblingsessen lieblingsgetränk läuferin lügnerin unterstützung wanderweg überraschung ' +
+    'angeblich anscheinend einerseits andererseits hoffentlich unbedingt jederzeit genauso täglich tägliches hierher herum vorbei entlang zufolge zuliebe aufs ' +
+    'sobald solange sodass doch her ganz ganze gerne weniger darum denen wem wen wobei wofür womit woran worauf wovor zwischen ' +
+    'angestellten arbeitslose erwachsene studierende schönste bester höchste höchsten dritten letztes nächstes liebsten andere ' +
+    'abfährt abreisten ankomme ankommt arbeitest arbeitete aufhört ausschaltet besteht bist gearbeitet gewesen verstehst wärest wärst bestandenen ' +
+    'auszufüllenden einzuhaltenden klärenden lösende unterschätzendes zahlende übersetzende lesende singende unten reisende reisenden').split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
     const l = w.toLowerCase();
