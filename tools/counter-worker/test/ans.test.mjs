@@ -27,6 +27,14 @@ ok((await post('{"a":"fk"' + ' '.repeat(1600) + '}')).status === 400, '본문 �
 ok((await post('not json')).status === 400, 'JSON 아님');
 ok((await post({ a: 'fk', q: 'rwo02', ok: 0 }, 'https://evil.example')).status === 403, '다른 사이트에서 보냄');
 ok((await post({ a: 'ft', q: 'adj|w|D|m', ok: 0, g: 'em', x: 'en', s: 'mit dem alt___ Mann' }, '')).status === 200, 'Origin 없이(앱 밖) · ft 열쇠');
+// 문장 강화(sw): 문항 열쇠는 「기본 문장 번호.문형」, 틀린 답은 문장이라 160자까지(다른 앱은 60자)
+const long = 'Ich habe gestern Abend mit meiner Schwester lange telefoniert, weil sie nächste Woche nach Hamburg umzieht und noch viele Fragen zu ihrer neuen Wohnung hatte, aber dann';
+ok(long.length > 160 && (await post({ a: 'sw', q: 'dk01.datakk', ok: 0, g: long })).status === 200, 'sw 열쇠 · 긴 틀린 답');
+ok((await post({ a: 'fk', q: 'rwo09', ok: 0, g: long })).status === 200, '다른 앱의 긴 틀린 답');
+g = env.DB._db.prepare("SELECT a, LENGTH(g) AS l FROM ans_g WHERE (a='sw' AND q='dk01.datakk') OR (a='fk' AND q='rwo09') ORDER BY a").all();
+ok(g.length === 2 && g[0].a === 'fk' && g[0].l === 60 && g[1].a === 'sw' && g[1].l === 160, '틀린 답 길이: sw 160자 · 다른 앱 60자 ' + JSON.stringify(g));
+st = await (await req('GET', '/ans/stats?a=sw')).json();
+ok(JSON.stringify(st.q) === '{"dk01.datakk":[1,1]}', 'sw 통계 ' + JSON.stringify(st.q));
 // 서로 다른 틀린 답은 40개까지
 for (let i = 0; i < 45; i++) await post({ a: 'sx', q: 'abc123', ok: 0, g: 'w' + i });
 for (let i = 0; i < 3; i++) await post({ a: 'sx', q: 'abc123', ok: 0, g: 'w0' });

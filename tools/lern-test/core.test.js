@@ -171,5 +171,20 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   ok(R.appOf('soda-act:2026-12') === '' && R.appOf('soda-lern:set') === '' && R.appOf('voka-heute') === '' && R.appOf('soda-wdh:v1') === 'wdh', '키 → 자료');
 }
 
+/* ── 문장 강화(Satzwerkstatt): 자료 목록 · 이어서 하기 · 학습 기록 요약 ── */
+{
+  const seed = {
+    'soda-satz:v1': { v: 1, it: { 'dk01.datakk': [1, 1, 1, T0 - 2 * 3600000], 'dk02.datakk': [1, 0, 0, T0 - 2 * 3600000] }, log: [{ t: T0 - 2 * 3600000, m: 'p', k: 'datakk', n: 2, s: 1, sec: 120 }] },
+    'soda-satz:set': { lv: ['A2'], tab: 'mu' }
+  };
+  const { L, R } = makeEnv(seed, T0), r = L.resume(), S = L.summary(true), a = S.apps.find(x => x.id === 'satz');
+  eq([L.APP.satz.url, L.APP.satz.ko, L.APP.satz.area], ['satzwerkstatt/', '문장 강화', 'gr'], '자료 목록에 문장 강화');
+  eq(r.map(x => [x.id, x.url]), [['satz', 'satzwerkstatt/#/s/datakk']], '이어서 하기: 마지막으로 푼 문형');
+  eq([a.amount, a.area, a.url], ['푼 문장 2개 · 맞힌 문장 1개 · 정답률 50%', 'gr', 'satzwerkstatt/'], '문장 강화 요약');
+  ok(R.appOf('soda-satz:v1') === 'satz' && R.appOf('soda-satz:set') === '', '키 → 자료(화면 설정은 세지 않음)');
+  const E2 = makeEnv({ 'soda-satz:v1': { v: 1, it: {}, log: [{ t: T0 - 3600000, m: 'm', k: '', n: 10, s: 8, sec: 300 }] } }, T0);
+  eq(E2.L.resume()[0].url, 'satzwerkstatt/#/liste', '섞어서 푼 회차는 목록으로');
+}
+
 console.log('\n' + (fails ? fails + '개 실패 / ' : '') + n + '개 ' + (fails ? '가운데' : '통과'));
 process.exit(fails ? 1 : 0);

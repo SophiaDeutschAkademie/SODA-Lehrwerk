@@ -80,6 +80,7 @@
     ['uebungen', 'grammatik/#/uebungen', 'Grammatikübungen', '문법 연습', 'gr'],
     ['formen', 'formentrainer/', 'Formentrainer', '변화 훈련', 'gr'],
     ['fehler', 'fehlerklinik/', 'Fehlerklinik', '오류 클리닉', 'gr'],
+    ['satz', 'satzwerkstatt/', 'Satzwerkstatt', '문장 강화', 'gr'],
     ['lese', 'lesetraining/', 'Lesetraining', '독해 훈련', 'le'],
     ['hoer', 'hoertraining/', 'Hörtraining', '듣기 훈련', 'ho'],
     ['diktat', 'diktattraining/', 'Diktattraining', '받아쓰기 훈련', 'ho'],
@@ -454,6 +455,8 @@
       put('hoer', x.ts, '', [x.sectionLabel, x.topic].filter(Boolean).join(' · '));
       log = arr(obj(jget('soda-fehler:v1')).log); x = obj(log[log.length - 1]);
       put('fehler', x.t, 'fehlerklinik/#/liste', '');
+      log = arr(obj(jget('soda-satz:v1')).log); x = obj(log[log.length - 1]);
+      put('satz', x.t, x.m === 'p' && /^[a-z0-9]+$/.test(String(x.k)) ? 'satzwerkstatt/#/s/' + x.k : 'satzwerkstatt/#/liste', '');
       log = arr(obj(jget('soda-formen:v1')).log); x = obj(log[log.length - 1]);
       put('formen', x.t, /^[a-z0-9]+$/.test(String(x.d)) ? 'formentrainer/#/d/' + x.d : '', '');
       log = arr(obj(jget('soda-diktat-v1')).hist); x = obj(log[log.length - 1]);

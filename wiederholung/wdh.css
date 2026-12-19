@@ -89,6 +89,8 @@
 .ft-tb tr.dim td{color:var(--text-l)}
 .ft-fb-l{margin-top:12px}
 .ft-err{color:var(--no);font-weight:700}
+/* 복습 화면(.wd-play)은 들어오는 움직임이 끝난 뒤 transform을 남기지 않게 함: 남으면 아래 「다음」 막대(position:fixed)가 화면이 아니라 main 아래에 붙음 */
+.wd-play.view{animation-fill-mode:backwards}
 .ft-foot{position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px clamp(16px,4vw,32px) max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--bd-l)}
 .ft-foot-in{max-width:656px;margin:0 auto;display:flex}
 .ft-foot .btn{flex:1}

@@ -508,6 +508,9 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
     R('soda-diktat-v1', { v: 1, sets: { 'a1-01': { n: 2, ts: at(0, 7), best: 92 } }, hist: [{ ts: at(0, 7), name: 'A1 · Set 01', n: 15, a1: 88.4, secs: 600 }], prog: {}, rev: {} }, 'diktat'),
     R('soda-nuance:teil', { a: { s: 7, t: 8, d: at(0, 6) }, b1: { s: 5, t: 8, d: at(-3, 6) } }, 'nuance'),
     R('soda-fehler:v1', { v: 1, it: { rwo01: [2, 1, 2, at(0, 10)], s011: [1, 0, 0, at(0, 10)], x: 'bad' }, log: [{ t: at(0, 10), m: 'p', ty: '', n: 3, s: 1, sec: 300 }, { t: at(-1, 20), m: 'w', ty: 'wo', n: 2, s: 2, sec: 120 }] }, 'fehler'),
+    R('soda-satz:v1', { v: 1, it: { 'dk01.datakk': [2, 1, 1, at(0, 12)], 'dk02.datakk': [1, 0, 0, at(0, 12)], 'su01.sub': [1, 1, 1, at(-1, 21)], 'nu01.null': [1, 1, 1, at(-1, 21)], 'zz01.neu': [1, 0, 0, at(-1, 21)], x: 'bad' },
+      log: [{ t: at(0, 12), m: 'p', k: 'datakk', n: 3, s: 1, sec: 240 }, { t: at(-1, 21), m: 'm', k: '', n: 3, s: 2, sec: 180 }, { t: at(-1, 21, 5), m: 'c', k: 'k05', n: 5, s: 5, sec: 200 }, { t: at(-1, 21, 9), m: 'L', k: '20', n: 4, s: 3, sec: 100 }, { t: at(-1, 21, 12), m: 'w', k: 'null', n: 1, s: 1, sec: 20 }] }, 'satz'),
+    R('soda-satz:set', { lv: ['B1'], tab: 've', in: { t: 't' } }, ''),
     R('voka-all-plan', { weeks: [{ start: 0, size: 50 }, { start: 50, size: 50 }], cur: 1 }, 'vokalab'),
     R('voka-all-w1-state', { mastery: { 0: { rated: 1 }, 1: { learned: true }, 2: {} } }, 'vokalab'),
     R('voka-all-w1-log', [
@@ -541,6 +544,10 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
   assert.equal(A.nuance.amount, '세트 1개 · 단계 2개 · 정답 12/16'); assert.deepEqual(A.nuance.items, ['Teil · A1·A2 7/8, B1 5/8']);
   assert.equal(A.fehler.amount, '푼 문장 2개 · 맞힌 문장 1개 · 정답률 33%'); assert.equal(A.fehler.name, 'Fehlerklinik'); assert.equal(A.fehler.sub, '오류 클리닉');
   assert.deepEqual(A.fehler.items, ['모든 유형 · 1/3 · 정답률 33%', '어순 · 2/2 · 정답률 100%']);
+  assert.equal(A.satz.amount, '푼 문장 5개 · 맞힌 문장 3개 · 정답률 50%'); assert.equal(A.satz.name, 'Satzwerkstatt'); assert.equal(A.satz.sub, '문장 강화');
+  assert.deepEqual(A.satz.items, ['주어 + 동사 + 3격 + 4격 · 맞힌 문장 1/2', '그대로 잇기 · 맞힌 문장 1/1', '종속절 잇기 1 · 맞힌 문장 1/1', 'neu · 맞힌 문장 0/1']);
+  assert.deepEqual(S.days.reduce((l, d) => l.concat(d.apps.filter(x => x.id === 'satz').map(x => x.notes)), []).reduce((l, n) => l.concat(n), []).sort(),
+    ['Lektion 20 · 3/4', '그대로 잇기 · 틀린 문장 다시 1/1', '모든 문형 · 2/3', '문장 키우기 · 5/5', '주어 + 동사 + 3격 + 4격 · 1/3'].sort());
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
   assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차']);
   assert.equal(A.vmp.amount, '카드 3장 공부 · 외운 카드 2장 (전체 324장)');

@@ -1,0 +1,230 @@
+#!/usr/bin/env node
+/* SODA SATZWERKSTATT 문항 확인 — 화면과 같은 채점(assets/engine.js)으로 assets/data.js의 모든 문항을 풀어 봅니다.
+   실행: node satzwerkstatt/tools/verify.js            (build.py를 먼저 실행해 data.js를 새로 만든 뒤)
+         UNIMORPH_DEU=/…/deu node satzwerkstatt/tools/verify.js   (낱말 꼴을 UniMorph 독일어 사전과도 견줌. 사전 파일은 저장소에 넣지 않음: https://github.com/unimorph/deu 의 deu)
+   보는 것
+     1. 받는 답은 모두 정답으로, 기본 문장 · 낱말을 하나 뺀 문장 · 종속절 동사를 둘째 자리에 둔 문장은 오답으로 채점되는지
+     2. 성분 조각을 모범 문장 순서로 놓으면 정답인지, 덤 조각은 어느 답에도 없는 말인지, 덤 조각을 넣은 배열이 정답이 되지 않는지
+     3. 「~」 문장(문장은 되지만 이 문형의 구조가 아닌 답)이 정답으로 채점되지 않고 따로 잡히는지
+     4. 옆 낱말 둘을 바꾼 문장 가운데 정답으로 받는 것(받는 답끼리 그만큼만 다른 경우)을 찍어 눈으로 확인
+     5. 소문자로만 쓴 답 · 문장부호 없는 답 · ae/oe/ue/ss로 쓴 답도 정답인지, 표시([ ] { })가 HTML로 바르게 바뀌는지
+     6. 문장 키우기: 단계가 이어지는지(앞 단계의 모범 문장이 다음 단계 기본 문장의 앞부분인지)
+     7. Syntalab 교재 · 문법 연습(../grammatik)에 똑같은 문장이 있는지(있으면 문장을 바꿈)
+     8. (사전이 있으면) 문장에 쓴 낱말이 사전이나 아래 낱말 목록에 있는지 — 없는 낱말은 오타일 수 있으니 확인하고, 바른 낱말이면 OK_WORDS에 더함 */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const APP = path.dirname(__dirname);
+global.window = {};
+require(path.join(APP, 'assets', 'data.js'));
+const E = require(path.join(APP, 'assets', 'engine.js'));
+const D = global.window.SWD;
+const ST = {}, BA = {}, BY = {};
+D.structs.forEach(s => { ST[s.k] = s; });
+D.bases.forEach(b => { BA[b.i] = b; });
+D.items.forEach(it => { BY[it.i] = it; });
+let bad = 0;
+const err = (...a) => { bad++; console.log('✗', ...a); };
+const note = (...a) => console.log('  ', ...a);
+
+let nAns = 0, nMut = 0, nMake = 0, nOff = 0;
+const swapsOk = [];
+const SUB = { sub: 1, sub2: 1, vorn: 1, objsatz: 1, sodass: 1, dadass: 1, wenn2: 1 };   /* 종속절이 있는 문형: 동사를 둘째 자리로 옮긴 문장은 오답이어야 함 */
+for (const it of D.items) {
+  const st = ST[it.s], base = BA[it.b];
+  if (!st || !base) { err(it.i, '문형이나 기본 문장이 없음'); continue; }
+  if (!!it.m !== !base.b) err(it.i, '만들기 표시와 기본 문장이 맞지 않음');
+  if (it.m) { nMake++; if (!base.k) err(it.i, '만들기 문항에 뜻이 없음'); if (it.c) err(it.i, '만들기 문항에 제시어가 있음'); }
+  else if (!st.how) err(it.i, '만들기만 하는 문형인데 기본 문장이 있음');
+  const canon = E.plain(it.a[0]);
+  if (/ \+ /.test(it.a.join(' '))) err(it.i, '받는 답에 나눔 표시( + )가 남음');
+  it.a.forEach((a, k) => {
+    nAns++;
+    const p = E.plain(a);
+    if (E.match(it, p) !== k) err(it.i, '받는 답이 제 번호로 채점되지 않음:', p);
+    if (E.match(it, p.toLowerCase().replace(/[.,?!]/g, '')) !== k) err(it.i, '소문자 · 문장부호 없는 답:', p);
+    if (E.match(it, p.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')) !== k) err(it.i, 'ae/oe/ue/ss로 쓴 답:', p);
+    const h = E.html(a);
+    if ((h.match(/<b class="sw-k">/g) || []).length !== (h.match(/<\/b>/g) || []).length || (h.match(/<span class="sw-v">/g) || []).length !== (h.match(/<\/span>/g) || []).length || /[\[\]{}]/.test(h)) err(it.i, '표시 HTML:', a);
+    if (h.replace(/<[^>]+>/g, '') !== E.esc(p)) err(it.i, '표시를 뺀 글이 다름:', a);
+    /* 낱말 하나 빼기 */
+    const w = E.words(p);
+    for (let i = 0; i < w.length; i++) {
+      const cut = w.slice(0, i).concat(w.slice(i + 1)).join(' ');
+      nMut++;
+      const m = E.match(it, cut);
+      if (m >= 0 && E.norm(E.plain(it.a[m])) !== E.norm(cut)) err(it.i, '낱말을 뺀 문장이 정답:', cut);
+    }
+    /* 옆 낱말 둘 바꾸기 */
+    for (let i = 0; i + 1 < w.length; i++) {
+      if (E.fold(w[i]) === E.fold(w[i + 1])) continue;
+      const sw = w.slice(); const t = sw[i]; sw[i] = sw[i + 1]; sw[i + 1] = t;
+      nMut++;
+      if (E.match(it, sw.join(' ')) >= 0 && k === 0) swapsOk.push(it.i + ': ' + sw.join(' '));
+    }
+  });
+  if (base.b && E.match(it, base.b) >= 0) err(it.i, '기본 문장이 정답으로 채점됨');
+  if (SUB[it.s]) {
+    const m = /\[([^\]]+)\] (\S+) (.*?)\{([^}]+)\}([,.?])/.exec(it.a[0]);
+    if (m && m[3].trim() && !/[\[\]{}]/.test(m[2] + m[3])) {
+      const wrong = E.plain(it.a[0].replace(m[0], '[' + m[1] + '] ' + m[2] + ' {' + m[4] + '} ' + m[3].trim() + m[5]));
+      nMut++;
+      if (E.match(it, wrong) >= 0) err(it.i, '종속절 동사를 둘째 자리에 둔 문장이 정답:', wrong);
+    }
+  }
+  /* 성분 조각 */
+  if (!Array.isArray(it.t) || it.t.some(t => !t || /[\[\]{}+]/.test(t))) err(it.i, '성분 조각이 이상함', JSON.stringify(it.t));
+  else {
+    if (E.norm(it.t.join(' ')) !== E.norm(canon)) err(it.i, '성분 조각 ≠ 모범 문장');
+    if (E.match(it, it.t.join(' ')) !== 0) err(it.i, '성분 조각을 차례로 놓아도 모범 문장으로 채점되지 않음');
+    if (it.t.length < 3) err(it.i, '성분 조각이 3개 미만');
+    const all = it.a.map(a => ' ' + E.norm(E.plain(a)) + ' ');
+    (it.x || []).forEach(x => {
+      const nx = ' ' + E.norm(x) + ' ';
+      if (all.some(a => a.indexOf(nx) >= 0)) err(it.i, '덤 조각이 받는 답에 들어 있는 말:', x);
+      /* 덤 조각을 모범 문장의 조각 하나와 바꿔 놓은 배열은 오답이어야 함 */
+      it.t.forEach((t, k) => { const arr = it.t.slice(); arr[k] = x; nMut++; if (E.match(it, arr.join(' ')) >= 0) err(it.i, '덤 조각을 넣은 배열이 정답:', arr.join(' ')); });
+    });
+  }
+  /* 「~」 문장 */
+  (it.o || []).forEach(o => {
+    nOff++;
+    if (E.match(it, o) >= 0) err(it.i, '「~」 문장이 정답으로 채점됨:', o);
+    if (E.off(it, o) < 0 || E.off(it, o.toLowerCase().replace(/[.,?!]/g, '')) < 0) err(it.i, '「~」 문장이 잡히지 않음:', o);
+  });
+  /* spelling: 명사를 소문자로 쓴 답에서 그 낱말을 짚는지 */
+  const low = canon.replace(/(\s)([A-ZÄÖÜ])/g, (m, a, b) => a + b.toLowerCase());
+  if (low !== canon && !E.spelling(low, canon).length) err(it.i, 'spelling이 소문자로 쓴 명사를 못 찾음');
+  const df = E.diff(canon, canon);
+  if (df.g.some(x => !x[1]) || df.t.some(x => !x[1])) err(it.i, 'diff: 같은 문장인데 다른 낱말이 있음');
+}
+/* 채점 예 */
+(function () {
+  const it = BY['gr01.sub'];
+  if (!it) { err('예로 쓰는 문항 gr01.sub가 없음'); return; }
+  if (E.match(it, 'ich gehe früh ins bett weil ich müde bin') < 0) err('예: 소문자 답');
+  if (E.match(it, 'Ich gehe früh ins Bett, weil ich bin müde.') >= 0) err('예: weil + 주문장 어순이 정답');
+  if (E.match(it, 'Weil ich müde bin, ich gehe früh ins Bett.') >= 0) err('예: 종속절 뒤 도치 없음이 정답');
+  const d = E.diff('Ich gehe früh ins Bett, weil ich bin müde.', E.plain(it.a[E.closest(it, 'Ich gehe früh ins Bett, weil ich bin müde.')]));
+  if (d.g.filter(x => !x[1]).length !== 1) err('예: diff가 틀린 낱말 하나를 짚지 못함', JSON.stringify(d.g));
+  const v = BY['vo01.vorn'];
+  if (!v || E.match(v, 'Ich gehe früh ins Bett, weil ich müde bin.') >= 0 || E.off(v, 'Ich gehe früh ins Bett, weil ich müde bin.') < 0) err('예: 종속절을 앞에 두는 문형에서 뒤에 둔 답이 따로 잡히지 않음');
+})();
+
+/* 문형 · 묶음 */
+const perS = {};
+D.items.forEach(it => { perS[it.s] = (perS[it.s] || 0) + 1; });
+const FK = {}; D.fams.forEach(f => { FK[f.k] = 1; });
+D.structs.forEach(s => {
+  if ((perS[s.k] || 0) < 2) err('문형', s.k, '문항이 2개 미만');
+  if (!FK[s.f]) err('문형', s.k, '묶음 없음');
+  if (s.L && !D.lessons[s.L]) err('문형', s.k, 'Lektion 이름 없음');
+  if (!s.t1 || !s.tp || !s.note || !s.mini) err('문형', s.k, '이름 · 설명 · 보기 문장이 빔');
+  if (!Array.isArray(s.slots) || !s.slots.length || s.slots.some(r => !r.length || r.some(c => c.length !== 3 || !c[1]))) err('문형', s.k, '구조 그림이 이상함');
+  else {
+    const rows = s.slots.map(r => r.map(c => c[1]).join(' '));
+    if (s.alt ? rows.indexOf(s.mini) < 0 : rows.join(' ') !== s.mini) err('문형', s.k, 'mini가 구조 그림의 문장과 다름');
+    if (s.ex && rows.concat([rows.join(' ')]).indexOf(E.plain(s.ex.a)) < 0) err('문형', s.k, '보기의 모범 문장이 구조 그림의 문장과 다름');
+  }
+  if (!!s.how !== !!s.ex || !!s.how !== !!s.ask) err('문형', s.k, 'how · ask · ex가 맞지 않음');
+  if (s.ex && /[\[\]{}]/.test(E.html(s.ex.a))) err('문형', s.k, '보기 표시');
+  if (/[①②③]/.test(JSON.stringify(s))) err('문형', s.k, '동그라미 숫자(글꼴에 없음)');
+});
+
+/* 6 · 문장 키우기 */
+(D.chains || []).forEach(c => {
+  if (!c.steps || c.steps.length < 3) err('사슬', c.k, '단계가 3개 미만');
+  c.steps.forEach((id, n) => {
+    const it = BY[id];
+    if (!it) { err('사슬', c.k, '없는 문항', id); return; }
+    if (it.m) err('사슬', c.k, id, '만들기 문항은 단계로 쓰지 않음');
+    if (n > 0) {
+      const prev = E.plain(BY[c.steps[n - 1]].a[0]), b = BA[it.b].b;
+      if (b !== prev && b.indexOf(prev + ' ') !== 0) err('사슬', c.k, id, '앞 단계의 모범 문장으로 시작하지 않음');
+    }
+  });
+});
+
+/* 7 · Syntalab과 같은 문장 */
+(function () {
+  const G = path.join(APP, '..', 'grammatik');
+  if (!fs.existsSync(path.join(G, 'lessons'))) { note('grammatik/ 이 없어 교재와 견주지 않았어요.'); return; }
+  let corpus = '';
+  for (const dir of ['lessons', 'uebungen']) {
+    for (const f of fs.readdirSync(path.join(G, dir))) {
+      if (!/\.json$/.test(f)) continue;
+      let s = fs.readFileSync(path.join(G, dir, f), 'utf8');
+      try { const j = JSON.parse(s); s = typeof j === 'string' ? j : JSON.stringify(j); } catch (e) {}
+      s = s.replace(/\\n|\\t|\\"/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ');
+      corpus += ' ' + E.norm(s) + ' ';
+    }
+  }
+  const seen = new Set();
+  let hits = 0;
+  const look = (id, txt, what) => {
+    const n = E.norm(txt);
+    if (n.split(' ').length < 4 || seen.has(n)) return;
+    seen.add(n);
+    if (corpus.indexOf(' ' + n + ' ') >= 0) { hits++; console.log('  Syntalab에 같은 문장:', id, what, '|', txt); }
+  };
+  D.items.forEach(it => it.a.forEach(a => look(it.i, E.plain(a), '답')));
+  D.structs.forEach(s => { if (s.ex) look(s.k, E.plain(s.ex.a), '보기'); look(s.k, s.mini, '구조 그림'); if (s.alt) s.slots.forEach(r => look(s.k, r.map(c => c[1]).join(' '), '구조 그림')); });   /* 줄은 절 하나라 문장 조각임: 따로 선 문장(alt)일 때만 줄마다 견줌 */
+  D.bases.forEach(b => { if (b.b) look(b.i, b.b, '기본'); });
+  note('Syntalab 교재 · 문법 연습과 같은 문장: ' + hits + '개(네 낱말 이상인 문장만 견줌)');
+  if (hits) err('교재와 같은 문장이 있어요. 문장을 바꾸세요.');
+})();
+
+/* 8 · 낱말 */
+(function () {
+  const p = process.env.UNIMORPH_DEU;
+  if (!p || !fs.existsSync(p)) { note('UNIMORPH_DEU가 없어 낱말 검사는 건너뛰었어요.'); return; }
+  const forms = new Set();
+  for (const line of fs.readFileSync(p, 'utf8').split('\n')) {
+    const f = line.split('\t');
+    if (f.length < 2) continue;
+    forms.add(f[0].toLowerCase()); forms.add(f[1].toLowerCase());
+  }
+  /* 사전에 없는 기능어 · 부사 · 수 · 이름과, 눈으로 확인한 낱말 */
+  const FUNC = ('der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner mein meine meinen meinem meiner meines dein deine sein seine seiner seines seinem seinen ihr ihre ihren ihrer ihres ihrem unser unsere unserer unseres unserem euer ' +
+    'ich du er sie es wir ihr mich dich sich uns euch mir dir ihm ihn ihnen man jemand niemand alle aller alles nichts etwas viel viele vielen wenig mehr diese dieser dieses diesem ' +
+    'und oder aber denn sondern weil da dass ob wenn falls als obwohl damit bevor nachdem während seit bis um zu ohne statt anstatt je desto umso so auch zwar trotzdem deshalb dann nicht nur sowohl weder noch entweder ' +
+    'in im ins an am ans auf aus bei beim mit nach von vom vor zur zum über unter neben durch für wegen trotz gegen ' +
+    'wo wann wie warum was wer worüber darüber dabei vorher hier dort heute morgen gestern jetzt bald schon noch sehr gerade früh früher spät später oft öfter immer ständig weiter kaum leicht gern bitte genau pünktlich draußen links rechts weg ' +
+    'sieben neun zwanzig zwei 1900 1990 b1-prüfung ja nein').split(' ');
+  const OK_WORDS = ('busan seoul korea berlin hamburg münchen wien österreich japan deutschland maria anna peter paul ' +
+    'zugverspätung straßensperrung pilotenstreiks studienabschluss sitzungsbeginn schlafengehen luftqualität energieverbrauch abendessen mittagessen ' +
+    'infrage einzukaufen wiederzusehen abzuschließen auszugehen abzuholen aufzuräumen anzuschnallen auszufüllende ' +
+    'zusammenarbeite podcast wecker picknick gitarre klavier feiertag umweg filialen nachfrage rückgangs ' +
+    'bügle bügele bügeln geöffnet unterschrift unterschreiben unterschreibenden lösenden lösendes beachtenden erreichbar lesbar ' +
+    'heirat hochzeit abreise ankunft zunahme arbeitslosigkeit ehrlichkeit rücksicht einfluss wirtschaft opposition ' +
+    /* UniMorph에 없지만 바른 낱말(2026-12 눈으로 확인) */
+    'firma indem jede jeden kritik nein-frage pasta regens sitzung sprecherin tennis vielleicht bin ist sind war sei wäre wären ' +
+    'abgeschickt abschicken angekommen ankamen arbeite arbeitet arbeiten bellende deren dessen einschläft ersten freuen freut ganzen gebaute gefreut gekaufte gesunkenen ' +
+    'frankfurt leipzig halb online freue kennenlerne jemandem kommende nächste plötzlich plötzliche plötzlichen schließt sinkenden sofort stehe steht steigenden telefonierende wartenden wiedersehe wohnende zunimmt zusammen').split(' ');
+  /* 문형 중심으로 다시 짜면서 더한 낱말(2026-12 눈으로 확인) */
+  const NEW_WORDS = ('chef damals deutschkurs einmal ferien praxis rückenschmerzen schultag schweiz seitdem spanien stimmung studierenden volkshochschule zuerst zweimal ' +
+    'ab allein allem außerdem dafür danach daran darauf davon deinen halben losfahre nachts pro rechtzeitig sonst tut unseren versteht viert ' +
+    'weiterarbeiten weiterzuarbeiten wieder zufriert zurück').split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS));
+  const unknown = {};
+  const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
+    const l = w.toLowerCase();
+    if (forms.has(l) || ok.has(l) || /^\d+$/.test(l) || /[가-힣]/.test(l)) return;
+    (unknown[w] = unknown[w] || []).push(id);
+  });
+  D.items.forEach(it => {
+    it.a.forEach(a => see(it.i, E.plain(a))); (it.x || []).forEach(x => see(it.i, x)); (it.o || []).forEach(o => see(it.i, o));
+    if (it.c) see(it.i, it.c.replace(/[+…/·→]|-bar/g, ' '));
+  });
+  D.bases.forEach(b => see(b.i, b.b));
+  D.structs.forEach(s => { if (s.ex) { see(s.k, s.ex.b); see(s.k, E.plain(s.ex.a)); } see(s.k, s.mini); s.slots.forEach(r => r.forEach(c => see(s.k, c[1]))); });
+  const ks = Object.keys(unknown).sort();
+  note('사전 · 낱말 목록에 없는 낱말 ' + ks.length + '개' + (ks.length ? ' (오타가 아니면 NEW_WORDS에 더하세요):' : ''));
+  ks.forEach(k => console.log('    ' + k + '  ← ' + unknown[k].slice(0, 3).join(', ')));
+})();
+
+console.log('문형 ' + D.structs.length + '가지 · 문항 ' + D.items.length + '개(만들기 ' + nMake + ') · 받는 답 ' + nAns + '개 · 「~」 문장 ' + nOff + '개 · 문장 키우기 ' + (D.chains || []).length + '줄 · 바꿔 본 문장 ' + nMut + '개');
+console.log('옆 낱말을 바꿔도 정답인 문장 ' + swapsOk.length + '개(받는 답끼리 그만큼만 다른 경우, 눈으로 확인):');
+swapsOk.forEach(s => console.log('    ' + s));
+console.log(bad ? '잘못 ' + bad + '개' : '잘못 0');
+process.exit(bad ? 1 : 0);

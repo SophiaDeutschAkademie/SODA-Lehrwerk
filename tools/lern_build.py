@@ -6,7 +6,7 @@
 
   python3 tools/lern_build.py            모두 실행(아래 순서)
   python3 tools/lern_build.py rec        assets/lern/rec-lib.js        ← tools/members-worker/worker.js 의 APP_LIST · APP_SKIP · recLib()
-  python3 tools/lern_build.py links      grammatik/index.html 의 sx-links 블록(과 끝의 「이 과 연습하기」) ← Formentrainer 연습 · Fehlerklinik 문장 · Syntalab 과
+  python3 tools/lern_build.py links      grammatik/index.html 의 sx-links 블록(과 끝의 「이 과 연습하기」) ← Formentrainer 연습 · Fehlerklinik 문장 · Satzwerkstatt 문형 · Syntalab 과
                                          lesetraining/data/syntalab.js ← Lesetraining 문법 항목마다 맞는 Syntalab 과(규칙: GRAMMAR_RULES)
                                          --table 을 붙이면 모든 문법 항목이 어느 과에 이어졌는지 보여 줍니다
   python3 tools/lern_build.py hoer       meine-woerter/hoer/<지문 id>.json ← Hörtraining 지문의 낱말 뜻(체크한 단어를 내 단어로 옮길 때 씀)
@@ -16,7 +16,7 @@
 
 언제 다시 실행하나
   - 회원 서버의 recLib · APP_LIST 를 고쳤을 때: rec
-  - Formentrainer 연습 목록, Fehlerklinik 문장, Syntalab 과, Lesetraining 텍스트를 고치거나 더했을 때: links
+  - Formentrainer 연습 목록, Fehlerklinik 문장, Satzwerkstatt 문형 · 문장, Syntalab 과, Lesetraining 텍스트를 고치거나 더했을 때: links
   - Hörtraining 세트를 더하거나 낱말 뜻을 고쳤을 때: hoer
   - 단어 · 카드 · 텍스트를 고치거나 더했을 때: suche (색인이 예전 것이어도 검색 결과만 예전 것이고 다른 기능은 그대로 돌아갑니다)
   - 학습 앱을 새로 만들었을 때: TRACK_PAGES 에 더하고 track
@@ -298,6 +298,7 @@ def grammar_lesson(term, level):
 def build_links():
     lessons = syntalab_lessons()
     # Formentrainer: 연습마다 이어진 Syntalab 과(engine.js DRILLS 의 link). Fehlerklinik: 과마다 문장 수(data.js items 의 L)
+    # Satzwerkstatt: 과마다 [문형 수, 문장 수](data.js structs 의 L, 문항의 s)
     info = node("""
       global.window = {};
       require('./formentrainer/assets/data.js');
@@ -306,20 +307,26 @@ def build_links():
       const ft = {}, fk = {};
       E.DRILLS.forEach(d => (d.link || []).forEach(n => { (ft[n] = ft[n] || []).push([d.id, d.ko]); }));
       window.FKD.items.forEach(x => { if (x.L) fk[x.L] = (fk[x.L] || 0) + 1; });
+      require('./satzwerkstatt/assets/data.js');
+      const sw = {}, swL = {};
+      window.SWD.structs.forEach(s => { if (s.L) { swL[s.k] = s.L; (sw[s.L] = sw[s.L] || [0, 0])[0]++; } });
+      window.SWD.items.forEach(x => { if (swL[x.s]) sw[swL[x.s]][1]++; });
       const lese = {};
       ['a1', 'a2', 'b1', 'b2', 'c1'].forEach(l => require('./lesetraining/data/' + l + '.js'));
       Object.keys(window.LESE_DATA).forEach(lv => window.LESE_DATA[lv].forEach(t => { lese[t.id] = { lv: lv, g: t.grammar.map(g => g.term) }; }));
-      process.stdout.write(JSON.stringify({ ft, fk, lese }));
+      process.stdout.write(JSON.stringify({ ft, fk, sw, lese }));
     """)
     table = {}
-    for n in sorted(set(list(info['ft']) + list(info['fk']))):
+    for n in sorted(set(list(info['ft']) + list(info['fk']) + list(info['sw']))):
         if n not in lessons:
-            sys.exit('links: Syntalab 에 없는 과 번호 %s (Formentrainer link 또는 Fehlerklinik L)' % n)
+            sys.exit('links: Syntalab 에 없는 과 번호 %s (Formentrainer link, Fehlerklinik L 또는 Satzwerkstatt L)' % n)
         row = {}
         if n in info['ft']:
             row['ft'] = info['ft'][n]
         if n in info['fk']:
             row['fk'] = info['fk'][n]
+        if n in info['sw']:
+            row['sw'] = info['sw'][n]
         table[n] = row
     # 1) Syntalab: 과 끝의 「이 과 연습하기」가 읽는 표를 grammatik/index.html 에 넣습니다(sx-links). 바뀌면 sw.js 의 VERSION 도 맞춥니다.
     block = '<script type="application/json" id="sx-links">' + json.dumps(table, ensure_ascii=False, separators=(',', ':')) + '</script>'
@@ -355,7 +362,7 @@ def build_links():
           'window.LESE_SX=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
           'window.LESE_SXN=' + json.dumps(lessons, ensure_ascii=False, separators=(',', ':')) + ';\n')
     ch = wr('lesetraining/data/syntalab.js', js)
-    print('links: Syntalab 과 %d개에 연습 연결(변화 훈련 %d과 · 오류 클리닉 %d과)' % (len(table), len(info['ft']), len(info['fk'])))
+    print('links: Syntalab 과 %d개에 연습 연결(변화 훈련 %d과 · 오류 클리닉 %d과 · 문장 강화 %d과)' % (len(table), len(info['ft']), len(info['fk']), len(info['sw'])))
     print('links: lesetraining/data/syntalab.js %s — 문법 항목 %d개 중 %d개에 과 연결' % ('고침' if ch else '그대로', n_all, n_link))
     if miss:
         print('links: 맞는 규칙이 없는 문법 항목 %d개(GRAMMAR_RULES 에 규칙을 더하세요):' % len(miss))
@@ -518,6 +525,15 @@ def build_suche():
       out.ftv = Object.keys(window.FTD.verbs).map(k => { const v = window.FTD.verbs[k]; return [k, [].concat(v.prs || [], v.prt || [], [v.pp || ''], (v.k2 && Array.isArray(v.k2.syn)) ? v.k2.syn : [])]; });
       require('./fehlerklinik/assets/data.js');
       out.fk = window.FKD.types.map(t => [t.k, t.ko, t.de || '', t.sub || '']);
+      // 문장 강화의 문형: [id, 이름, 이름 · 풀이에 나온 독일어 낱말(' / '로 이음), 묶음 · 풀이, 레벨, 보기 문장]
+      require('./satzwerkstatt/assets/data.js');
+      const swFam = {}; window.SWD.fams.forEach(f => { swFam[f.k] = f.ko; });
+      out.sw = window.SWD.structs.map(s => {
+        const de = [], t2 = String(s.t2 || ''), plain = h => h.replace(/<[^>]+>/g, '');
+        (String(s.t1) + ' ' + t2).replace(/<span lang="de">([^<]*)<\/span>/g, (m, w) => { w = w.replace(/\s*(\.\.\.|…)\s*/g, ' ').trim(); if (w.length > 1 && de.indexOf(w) < 0) de.push(w); return m; });
+        const more = [swFam[s.f], /lang="de"/.test(t2) ? '' : plain(t2), s.ko].filter(Boolean).join(' · ');
+        return [s.k, s.tp, de.join(' / '), more, s.l, s.mini];
+      });
       ['a1', 'a2', 'b1', 'b2', 'c1'].forEach(l => require('./lesetraining/data/' + l + '.js'));
       out.lese = [];
       Object.keys(window.LESE_DATA).forEach(lv => window.LESE_DATA[lv].forEach(t => out.lese.push({ id: t.id, lv: lv, no: t.no, title: t.title,
@@ -560,6 +576,7 @@ def build_suche():
     K['sx'] = _syntalab_index(lessons)
     K['ft'] = raw['ft']
     K['fk'] = raw['fk']
+    K['sw'] = raw['sw']
     lg = []
     for t in raw['lese']:
         for term, title in t['g']:
@@ -648,7 +665,7 @@ def build_suche():
 # praefixe 는 src/shell.html 을 고친 뒤 praefixe/build.py 로 index.html 을 다시 만듭니다.
 TRACK_TAG = '<script id="soda-track" src="../assets/lern/track.js" async></script>'
 TRACK_PAGES = [
-    'grammatik/index.html', 'formentrainer/index.html', 'fehlerklinik/index.html',
+    'grammatik/index.html', 'formentrainer/index.html', 'fehlerklinik/index.html', 'satzwerkstatt/index.html',
     'lesetraining/index.html', 'hoertraining/index.html', 'diktattraining/index.html', 'schreibtraining/index.html',
     'sprechtraining/index.html', 'sprechen/index.html', 'nuancentraining/index.html',
     'vokalab/index.html', 'praepositionen/index.html', 'praefixe/src/shell.html',
