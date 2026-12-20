@@ -760,6 +760,27 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
 .sx-fv-hint:empty{display:none}
 @media print{.sx-fzb,.sx-fzp,.sx-fv{display:none!important}}
 </style>
+<style id="sx-wide-css">
+/* ── 컴퓨터 화면에서 교재·연습 본문을 넓게 (2026.12.20) ─────────
+   · 본문 단(#lx-main)을 700px(글 폭 636px)에서 1024px(글 폭 960px)로. SODA GRAMMATIK KURS의 교재·연습과 같은 글 폭.
+     창이 좁으면 오른쪽 아래 버튼이 들어갈 자리(양쪽 104px씩)를 남기고 그만큼만 넓힘.
+     창 908px까지는 전처럼 700px, 그 위로는 창과 함께 넓어지고(창 1024px → 단 816px), 창 1232px부터 1024px.
+   · 과·연습 화면의 위쪽 바와 페이지 보기의 종이·아래 바도 같은 폭으로 맞춤.
+   · 오른쪽 아래 버튼 줄(책·A−·A+·인쇄)은 창 폭 821~1639px에서 세로로 쌓아 넓어진 본문을 가리지 않게(1640px부터는 전처럼 가로 한 줄).
+   · 긴 문단은 마지막 줄에 낱말 하나만 남지 않게(text-wrap:pretty, 지원하는 브라우저에서만).
+   핸드폰·태블릿 세로(907px 이하)의 본문 폭과 인쇄·PDF는 그대로. 목차 화면도 그대로(700px). */
+@media screen and (min-width:908px){
+  #lx-main{max-width:min(1024px,calc(100% - 208px))}
+  .sx-lesson .sx-bar-in{max-width:min(1024px,calc(100% - 208px))}
+  #lx-main .pg-stage{max-width:min(1024px,calc(100% - 208px))}
+  html.pg-on .pg-bar{padding-left:max(104px,calc(50% - 512px));padding-right:max(104px,calc(50% - 512px))}
+  html.pg-on .pg-pop{right:max(104px,calc(50% - 512px))}
+  #lx-main p{text-wrap:pretty}
+}
+@media screen and (min-width:821px) and (max-width:1639px){
+  .sx-lesson .fc{flex-direction:column;align-items:flex-end}
+}
+</style>
 </head>
 <body>
 
