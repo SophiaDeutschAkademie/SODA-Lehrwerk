@@ -422,6 +422,21 @@ function pickRange(q, today, firstDay) {
   return { from, to };
 }
 
+/* 추이 그래프 바로가기 */
+const TPRESETS = [['7', '7일'], ['14', '14일'], ['30', '30일'], ['month', '이번 달'], ['all', '전체']];
+const TREND_MAX = 366;
+
+/* 추이 그래프 기간: ?trange= 또는 ?tfrom=&tto=. 없으면 위 기간과 같습니다. 끝은 오늘을 넘지 않고, 길이는 TREND_MAX일까지 */
+function pickTrendRange(q, today, firstDay, from, to) {
+  let r = TPRESETS.some(([k]) => k === q.get('trange')) ? presetRange(q.get('trange'), today, firstDay) : null;
+  if (!r) {
+    const a = parseDay(q.get('tfrom')), b = parseDay(q.get('tto'));
+    r = a == null && b == null ? [from, to] : (a == null ? [b - 13, b] : (b == null ? [a, today] : (a > b ? [b, a] : [a, b])));
+  }
+  const e = Math.min(r[1], today);
+  return { from: Math.max(Math.min(r[0], e), e - TREND_MAX + 1), to: e };
+}
+
 async function report(env, q) {
   const now = Date.now(), today = dayOf(now);
   const h = await env.DB.batch([
@@ -437,6 +452,8 @@ async function report(env, q) {
   const kindsLabel = dateLabel(h[2].results[0] ? Number(h[2].results[0].v) : now);           // 브라우저 종류를 적고 로봇을 빼기 시작한 날
   const landsLabel = dateLabel(h[3].results[0] ? Number(h[3].results[0].v) : now);           // 들어온 페이지 · 들어온 경로 · 나라를 적기 시작한 날
   const { from, to } = pickRange(q, today, firstDay);
+  const tr = pickTrendRange(q, today, firstDay, from, to);
+  const tfs = dayStart(tr.from), tte = dayStart(tr.to + 1);
 
   const fs = dayStart(from), te = dayStart(to + 1), ce = dayStart(Math.min(to, today - 1) + 1);
   const r = await env.DB.batch([
@@ -462,7 +479,10 @@ async function report(env, q) {
     /* 9 들어온 페이지(묶음) · 10 들어온 경로 · 11 나라: 기간 안에 처음 온 사람을 7과 같은 세 가지 수로. 적히지 않은 것은 '?' */
     env.DB.prepare(`SELECT COALESCE(land, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
     env.DB.prepare(`SELECT CASE WHEN land IS NULL THEN '?' ELSE COALESCE(src, '') END AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
-    env.DB.prepare(`SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te)
+    env.DB.prepare(`SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
+    /* 12 · 13 접속자 추이 그래프 기간의 날짜별 처음 온 사람 · 방문한 사람 */
+    env.DB.prepare(`SELECT ${DAY_SQL('first')} AS d, COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY d`).bind(tfs, tte),
+    env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY day').bind(tr.from, tr.to)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
@@ -524,7 +544,18 @@ async function report(env, q) {
   if (Math.max(from, firstDay) < trackDay && to >= firstDay) tableNotes.push(`「다시 온 사람」과 「방문한 사람」은 ${trackLabel}부터 날마다 셉니다. 그 전 날짜는 「—」로 나옵니다.`);
   if (from < firstDay) tableNotes.push(`기록은 ${dateLabel(dayStart(firstDay))}부터 있습니다.`);
 
-  const trend = trendChart(Math.max(from, firstDay), to, today, trackDay, newBy, visBy, trackLabel);
+  const tNew = {}, tVis = {};
+  for (const x of r[12].results) tNew[x.d] = num(x.n);
+  for (const x of r[13].results) tVis[x.d] = num(x.n);
+  const trend = trendChart(Math.max(tr.from, firstDay), tr.to, today, trackDay, tNew, tVis, trackLabel);
+  /* 추이 기간 고르기: 바로가기 · 날짜. 위쪽 기간(from·to)은 그대로 두고 trange · tfrom · tto 만 바꿉니다 */
+  const base0 = `from=${isoDay(from)}&amp;to=${isoDay(to)}`;
+  const tsame = !q.get('trange') && !q.get('tfrom') && !q.get('tto');
+  const tchips = `<a class="chip${tsame ? ' on' : ''}" href="?${base0}#trend"${tsame ? ' aria-current="true"' : ''}>위 기간과 같게</a>` +
+    TPRESETS.map(([key, label]) => {
+      const pr = presetRange(key, today, firstDay), on = !tsame && !!pr && pr[0] === tr.from && pr[1] === tr.to;
+      return `<a class="chip${on ? ' on' : ''}" href="?${base0}&amp;trange=${key}#trend"${on ? ' aria-current="true"' : ''}>${label}</a>`;
+    }).join('');
 
   const dist = [{ k: '1일', v: num(one(6).d1) }, { k: '2일', v: num(one(6).d2) }, { k: '3–6일', v: num(one(6).d3) }, { k: '7일 이상', v: num(one(6).d7) }];
   const distTotal = dist.reduce((a, x) => a + x.v, 0);
@@ -614,6 +645,9 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 .legend .ln{background:var(--accent2)}
 .legend .lb{background:var(--accent)}
 .trend svg{display:block;width:100%;height:auto;font-family:inherit;font-variant-numeric:tabular-nums}
+.trend .tc{margin:0 4px 10px}
+.trend .tp{margin:0 4px 12px;padding-top:12px}
+.trend .emp{margin:14px 6px 8px}
 .trend .gl{stroke:var(--line);stroke-width:1}
 .trend .gt{font-size:12px;fill:var(--sub)}
 .trend .cn{fill:var(--accent2)}
@@ -660,9 +694,19 @@ tr.none td{color:var(--faint)}
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 
-<h2>접속자 추이</h2>
-${trend.svg ? `<div class="box trend"><div class="legend"><span><i class="ln"></i>처음 온 사람</span><span><i class="lb"></i>다시 온 사람</span><span>막대 전체 높이 = 방문한 사람</span></div>${trend.svg}</div>
-<p class="note">${trend.note}</p>` : '<p class="note">추이는 이틀 이상을 고르면 보입니다.</p>'}
+<h2 id="trend">접속자 추이</h2>
+<div class="box trend">
+  <nav class="chips tc" aria-label="추이 기간 바로가기">${tchips}</nav>
+  <form class="pick tp" method="get" action="/report#trend">
+    <input type="hidden" name="from" value="${isoDay(from)}"><input type="hidden" name="to" value="${isoDay(to)}">
+    <label class="f">시작<input type="date" name="tfrom" value="${isoDay(tr.from)}" max="${isoDay(today)}" required></label>
+    <span class="sep">–</span>
+    <label class="f">끝<input type="date" name="tto" value="${isoDay(tr.to)}" max="${isoDay(today)}" required></label>
+    <button type="submit">보기</button>
+  </form>
+  ${trend.svg ? `<div class="legend"><span><i class="ln"></i>처음 온 사람</span><span><i class="lb"></i>다시 온 사람</span><span>막대 전체 높이 = 방문한 사람</span></div>${trend.svg}` : '<p class="note emp">추이는 이틀 이상을 고르면 보입니다.</p>'}
+</div>
+${trend.note ? `<p class="note">${trend.note}</p>` : ''}
 
 <h2>날짜별</h2>
 <div class="box"><table>
