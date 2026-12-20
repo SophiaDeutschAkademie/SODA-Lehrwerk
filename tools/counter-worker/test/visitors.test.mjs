@@ -215,11 +215,17 @@ ok(r3.status === 200 && (await r3.text()).includes('<h2>들어온 경로</h2>'),
 
 /* 접속자 추이 그래프: 오늘까지 여러 날이면 막대, 하루만 고르면 안내 문구. 막대 수 = 기록이 있는 날짜 수(최근 7일 안) */
 const multi = await (await req('GET', '/report?range=7')).text(), single = await (await req('GET', '/report?range=today')).text();
-ok(/<h2>접속자 추이<\/h2>\s*<div class="box trend">[\s\S]*?<svg viewBox/.test(multi), '여러 날이면 추이 그래프');
+ok(/<h2 id="trend">접속자 추이<\/h2>\s*<div class="box trend">[\s\S]*?<svg viewBox/.test(multi), '여러 날이면 추이 그래프');
 const spanDays = Math.min(7, today - Math.floor((db.prepare('SELECT MIN(first) AS f FROM visitors').get().f + SHIFT) / DAY) + 1);
 ok((multi.match(/<g(?: class="tdy")?><title>/g) || []).length === spanDays && spanDays >= 2, '기록이 있는 날만큼 막대 ' + spanDays + '개');
 ok(/class="tdy"><title>[^<]*오늘\(집계 중\)/.test(multi), '오늘 막대는 집계 중 표시');
-ok(single.includes('추이는 이틀 이상을 고르면 보입니다.') && !single.includes('class="box trend"'), '하루만 고르면 그래프 없이 안내');
+ok(single.includes('추이는 이틀 이상을 고르면 보입니다.') && !single.includes('<svg viewBox'), '하루만 고르면 그래프 없이 안내');
+/* 추이 기간은 위 기간과 따로 고름 */
+const sep = await (await req('GET', '/report?range=today&trange=7')).text();
+ok(sep.includes('<svg viewBox') && (sep.match(/<g(?: class="tdy")?><title>/g) || []).length === spanDays, '위 기간이 오늘이어도 추이는 7일');
+const byDate = await (await req('GET', '/report?range=7&tfrom=' + new Date(Date.now() + 9 * 3600000 - 5 * 86400000).toISOString().slice(0, 10) + '&tto=2999-01-01')).text();
+ok(byDate.includes('name="tfrom"') && byDate.includes('<svg viewBox'), '추이 날짜 직접 고르기(끝은 오늘로 자름)');
+ok(!(await (await req('GET', '/report?range=7&trange=abc')).text()).includes('Error'), '모르는 trange는 위 기간을 따름');
 
 console.log('접속자 시험 %d개 통과', n);
 
