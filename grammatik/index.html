@@ -586,6 +586,8 @@ html[data-theme="dark"] .f-wt{fill:var(--warn)}
 @media (max-width:400px){.sx-bar-in{gap:8px}.sx-brand{font-size:14px;gap:7px}.sx-brand svg{height:20px}.sx-count{font-size:13px}.sx-count b{font-size:14.5px}}
 /* 부록 (암기 노트) */
 .sx-list .sx-li-ax{margin-top:32px;border-top:1px solid var(--sx-line)}
+.sx-page .sx-axlist{margin-top:48px}
+.sx-axlist .sx-li-ax{margin-top:0;border-top:0}
 .sx-row-ax .sx-num{font-size:13px;letter-spacing:-.04em;white-space:nowrap;color:var(--sx-navy)}
 .ax-toc{margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(56,69,104,.18)}
 .ax-toc-t{font-size:.78em;font-weight:700;color:var(--accent);margin-bottom:6px}
@@ -684,7 +686,10 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
 .sx-c1b:hover{border-color:var(--sx-navy);color:var(--sx-navy)}
 .sx-c1b svg{width:17px;height:17px;flex:none;color:var(--sx-navy)}
 .sx-c1b small{font-size:12.5px;font-weight:600;color:var(--sx-mute);font-variant-numeric:tabular-nums}
-.sx-c1pdfs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.sx-c1hrow{flex-wrap:wrap}
+.sx-c1pdfs{display:flex;gap:8px;margin-left:auto}
+.sx-c1pdfs[hidden]{display:none}
+@media (max-width:360px){.sx-c1pdfs{margin-left:0}}
 .sx-c1cell{flex:1 1 0;min-width:0;display:flex}
 .sx-c1cell .sx-c1b{flex-wrap:wrap;align-content:flex-start;overflow:hidden;line-height:40px;border-radius:10px 0 0 10px}
 .sx-c1cell .sx-c1b:only-child{border-radius:10px}
@@ -743,6 +748,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
     <h2 class="sx-h sx-h2" id="sx-c1h" hidden>C1 문법<em>Grammatik C1</em></h2>
     <p class="sx-sub" id="sx-c1sub" hidden>B2까지 마친 뒤 배우는 글말 문법이에요. 교재와 연습이 한곳에 묶여 있어요.</p>
     <a class="sx-resume sx-c1go" id="sx-c1card" href="#/c1" hidden></a>
+    <ol class="sx-list sx-axlist" id="sx-axlist"></ol>
     <div class="sx-foot"><button type="button" class="sx-reset" id="sx-reset">진행 상황 초기화</button></div>
   </div>
 </div>
@@ -775,9 +781,8 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
     </div>
   </header>
   <div class="sx-page">
-    <h1 class="sx-h">C1 문법</h1>
+    <div class="sx-hrow sx-c1hrow"><h1 class="sx-h">C1 문법</h1><div class="sx-c1pdfs" id="sx-c1pdfs" hidden></div></div>
     <p class="sx-sub">B2까지 마친 뒤 배우는 글말 문법이에요. 과마다 교재를 읽고 바로 연습을 풀어요.</p>
-    <div class="sx-c1pdfs" id="sx-c1pdfs" hidden></div>
     <div class="sx-prog" id="sx-c1prog" role="img" aria-label="C1 학습 진행">
       <div class="sx-sheets" id="sx-c1sheets"></div>
       <div class="sx-legend" aria-hidden="true">
@@ -952,12 +957,13 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
         '<span class="sx-tt"><span class="sx-ko">' + esc(m.ko) + '</span><span class="sx-de">' + esc(m.de) + '</span></span>' +
         '<span class="sx-st"></span></a>' + pdfButton('L' + m.n, 'Lektion ' + m.n + ' ' + m.ko) + '</li>';
     });
-    li += '<li class="sx-li sx-li-ax"><a class="sx-row sx-row-ax" href="#/anhang">' +
+    var axli = '<li class="sx-li sx-li-ax"><a class="sx-row sx-row-ax" href="#/anhang">' +
       '<span class="sx-num">부록</span>' +
       '<span class="sx-tt"><span class="sx-ko">' + esc(AX.ko) + '</span><span class="sx-de">' + esc(AX.de) + '</span></span>' +
       '<span class="sx-st"></span></a>' + pdfButton('anhang', '부록 ' + AX.ko) + '</li>';
     sheetsEl.innerHTML = sh;
     listEl.innerHTML = li;
+    $('sx-axlist').innerHTML = axli;
     var book = pdfOf('book'), hrow = document.querySelector('#toc .sx-hrow');
     if (book && hrow) {
       hrow.insertAdjacentHTML('beforeend', '<a class="sx-pdf-all" href="' + pdfHref(book) + '" download="SODA Syntalab 문법 교재.pdf"' +
@@ -1056,9 +1062,9 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
     $('sx-c1wlist').innerHTML = wl;
     var pd = '', cb = pdfOf('c1book'), cu = pdfOf('c1ubook');
     if (cb) pd += '<a class="sx-pdf-all" href="' + pdfHref(cb) + '" download="SODA Syntalab C1 문법 교재.pdf"' +
-      ' aria-label="C1 교재 전체 PDF 내려받기, ' + cb.p + '쪽, ' + cb.mb + 'MB" title="C1 교재 전체 · ' + cb.p + '쪽 · ' + cb.mb + 'MB">' + PDF_ICON + '교재 전체 PDF</a>';
+      ' aria-label="C1 교재 전체 PDF 내려받기, ' + cb.p + '쪽, ' + cb.mb + 'MB" title="C1 교재 전체 · ' + cb.p + '쪽 · ' + cb.mb + 'MB">' + PDF_ICON + '교재 PDF</a>';
     if (cu) pd += '<a class="sx-pdf-all" href="' + pdfHref(cu) + '" download="SODA Grammatikübungen C1 문법 연습.pdf"' +
-      ' aria-label="C1 연습 전체 PDF 내려받기, ' + cu.p + '쪽, ' + cu.mb + 'MB" title="C1 연습 전체 · ' + cu.p + '쪽 · ' + cu.mb + 'MB">' + PDF_ICON + '연습 전체 PDF</a>';
+      ' aria-label="C1 연습 전체 PDF 내려받기, ' + cu.p + '쪽, ' + cu.mb + 'MB" title="C1 연습 전체 · ' + cu.p + '쪽 · ' + cu.mb + 'MB">' + PDF_ICON + '연습 PDF</a>';
     $('sx-c1pdfs').innerHTML = pd;
     $('sx-c1pdfs').hidden = !pd;
     $('sx-c1wh').hidden = $('sx-c1wsub').hidden = $('sx-c1wlist').hidden = !C1W.length;
