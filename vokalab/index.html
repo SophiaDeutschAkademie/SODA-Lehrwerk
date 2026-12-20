@@ -1655,6 +1655,26 @@ html[data-theme="dark"] .fm-toast{background:#D3EEE6;color:#0F241F}
 #hub .fm-warn.good{border-color:#B7A2E6;background:rgba(183,162,230,.14)}
 #hub .fm-shop-g{font-size:15px;font-weight:800;margin:16px 0 8px;color:var(--fm-ink)}
 #hub .fm-shop-g span{font-size:12.5px;font-weight:600;color:var(--fm-sub);margin-left:6px}
+/* 처음 할 일 · 연속 목표 · 학습 이정표 (2026.12.20) */
+#hub .fm-ms{background:var(--fm-soft);border-radius:12px;padding:11px 13px}
+#hub .fm-ms ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+#hub .fm-ms li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;color:var(--fm-ink);line-height:1.35}
+#hub .fm-ms li i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--fm-line);box-sizing:border-box;position:relative}
+#hub .fm-ms li.ok{color:var(--fm-sub)}
+#hub .fm-ms li.ok span{text-decoration:line-through;text-decoration-thickness:1px}
+#hub .fm-ms li.ok i{background:var(--fm-acc);border-color:var(--fm-acc)}
+#hub .fm-ms li.ok i::after{content:"";position:absolute;left:3.5px;top:0.5px;width:3.5px;height:7.5px;border:solid var(--fm-panel);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#hub .fm-ms li em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--fm-soda);white-space:nowrap}
+#hub .fm-ms li.ok em{color:var(--fm-sub)}
+#hub .fm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#hub .fm-stk{display:inline-block;margin-left:7px;font-size:11px;font-weight:700;line-height:1;padding:3px 7px;border-radius:999px;background:var(--fm-soda-bg);color:var(--fm-soda);vertical-align:1px}
+#hub .fm-mile{margin-top:9px;padding-top:9px;border-top:1px dashed var(--fm-line)}
+#hub .fm-mile>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--fm-sub)}
+#hub .fm-mile>div b{font-size:12.5px;color:var(--fm-ink)}
+#hub .fm-mile p{margin:4px 0 0}
+#hub .fm-a-cold{color:var(--fm-sub)}
+#hub .fm-sum .tot{grid-column:1/-1}
+#hub .fm-bar.ml i{background:var(--fm-soda)}
 </style>
 </head>
 <body>
@@ -6860,6 +6880,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
    - 농장 끄기: 농장마다 off = [1 꺼짐 / 0 켜짐, 바꾼 시각](합칠 때 나중 쪽). 꺼 둔 동안 sim은 아무것도 하지 않고(시간 멈춤),
      목표 SODA·퀴즈도 멈춤. 다시 켜면 동물마다 st 를 켠 시각으로 옮김. 허브 카드·레벨 칸은 한 줄로 접히고 「농장 켜기」.
+   - 연속 목표·학습 이정표·처음 할 일·다시 온 날(2026.12.20): 목표를 채우면 동물이 배불리 먹음(건강 +GOAL_HP), 연속 3·7·14·30일 보너스(cl k+날짜),
+     외운 단어 수 이정표(cl l+단어 수), 처음 할 일 다섯 가지(cl n+이름표, ms에 먹이·퀴즈 처음 한 시각), 3일 넘게 비웠다 오면 7일에 한 번 돌봄(vt·cb).
    - 단어 퀴즈: 횟수 제한 없음. 학습됨·테스트 통과 단어에서 한 번에 10개(오늘 아직 안 나온 단어부터)를 객관식으로 내고, 그날 처음 나온 단어를 맞히면 1개마다 SODA +1.
      같은 단어는 하루에 한 번만 셉니다(qz.w: 오늘 나온 단어, 1 맞힘 0 틀림). SODA는 기기마다 하루 한 칸 cl['q'+날짜+'.'+기기]에 더합니다.
    - 하늘과 계절: 기기의 시간대(Intl)로 지역을 정하고 해의 높이를 계산합니다. 남반구는 계절이 반대이고, 위도 15도 안쪽은 겨울이 없습니다.
@@ -6959,7 +6981,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     return F;
   }
   function load(id) { var F = rd(key(id)); return valid(F) ? norm(F) : null; }
-  function save(F) { F.m = now(); try { localStorage.setItem(key(F.lv), JSON.stringify(F, function (k, v) { return k.charAt(0) === '_' && k.charAt(1) === '_' ? undefined : v; })); return true; } catch (e) { return false; } }
+  function save(F) { if (F.vt == null) F.vt = +F.m || +F.c || now(); F.m = now(); try { localStorage.setItem(key(F.lv), JSON.stringify(F, function (k, v) { return k.charAt(0) === '_' && k.charAt(1) === '_' ? undefined : v; })); return true; } catch (e) { return false; } }
   function hasPlan(id) {
     var l = lvl(id); if (!l) return false;
     try { return !!(localStorage.getItem(l.prefix + 'plan') || localStorage.getItem('voka-ex-' + id + '-plan')); } catch (e) { return false; }
@@ -7291,12 +7313,97 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (F.cl['g' + T]) return 'done';
     if (offOf(F)) return 'off';                                     // 꺼 둔 농장은 목표 SODA를 받지 않습니다
     if (!(info.today >= info.quota)) return 'todo';
-    F = load(info.id) || F;
-    if (F.cl['g' + T]) return 'done';
-    F.cl['g' + T] = GOAL_SODA;
-    ev(F, now(), '오늘의 목표 달성 SODA +' + GOAL_SODA);
-    save(F);
-    return 'new';
+    var res = 'done';
+    act(info.id, function (F2, t) {
+      var T2 = dnum(t);
+      if (F2.cl['g' + T2]) return false;
+      F2.cl['g' + T2] = GOAL_SODA; res = 'new';
+      /* 공부하면 동물이 먹습니다: 모든 동물이 배불리 먹고, 아프지 않은 동물은 건강이 오릅니다 */
+      list(F2).forEach(function (a) { a.f = 100; if (!a.sk) a.h = Math.min(100, (+a.h || 0) + GOAL_HP); a.m = t; });
+      ev(F2, t, '오늘의 목표 달성 SODA +' + GOAL_SODA + (count(F2) ? ' · 동물들이 배불리 먹었어요' : ''));
+      var n = streakOf(F2, T2), b = streakBonus(n);
+      if (b) { F2.cl['k' + T2] = b; ev(F2, t, '연속 ' + n + '일 목표 달성 보너스 SODA +' + b); }
+    });
+    return res;
+  }
+
+  /* ---------- 연속 목표 · 학습 이정표 · 처음 할 일 · 다시 온 날 (2026.12.20) ----------
+     연속 목표: 오늘의 목표(cl의 g+날짜)를 이어서 채운 날 수. 3·7·14·30일째(그 뒤로 30일마다) 보너스 SODA를 cl의 k+날짜에 적습니다.
+     학습 이정표: 그 레벨에서 외운 단어(학습됨·테스트 통과) 수가 MILES를 넘을 때마다 SODA(단어 10개마다 1, 10~200). cl의 l+단어 수.
+     처음 할 일: 다섯 가지를 처음 하면 SODA. cl의 n+이름표. 먹이 주기·퀴즈는 ms에 처음 한 시각을 적어 둡니다.
+     다시 온 날: 3일 넘게 오지 않았다가 오면, 아프거나 굶은 동물을 한 번 돌보고 먹입니다(7일에 한 번). 다녀간 시각 vt, 돌본 시각 cb */
+  var GOAL_HP = 20, STREAK_B = { 3: 10, 7: 30, 14: 50, 30: 100 }, STREAK_AT = [3, 7, 14, 30];
+  var MILES = [50, 100, 200, 300, 500, 700, 1000, 1500, 2000, 2500, 3000];
+  var MISS = [
+    { k: 'goal', n: '오늘의 목표 채우기', s: 10 },
+    { k: 'feed', n: '먹이 주기', s: 10 },
+    { k: 'quiz', n: '단어 퀴즈 풀기', s: 10 },
+    { k: 'shop', n: '상점에서 물건 사기', s: 10 },
+    { k: 'streak3', n: '3일 연속 목표 채우기', s: 20 }
+  ];
+  var AWAY = 3 * DAYMS, CARE_GAP = 7 * DAYMS;
+  function streakBonus(n) { return STREAK_B[n] || (n > 30 && n % 30 === 0 ? 100 : 0); }
+  function nextStreak(n) { for (var i = 0; i < STREAK_AT.length; i++) if (STREAK_AT[i] > n) return STREAK_AT[i]; return (Math.floor(n / 30) + 1) * 30; }
+  /* 그날까지 이어진 연속 목표 일수. 그날 아직 못 채웠으면 전날까지 센 값(아직 끊기지 않음) */
+  function streakOf(F, T) {
+    if (!F || !F.cl) return 0;
+    var d = F.cl['g' + T] ? T : F.cl['g' + (T - 1)] ? T - 1 : null, n = 0;
+    if (d === null) return 0;
+    while (F.cl['g' + d]) { n++; d--; }
+    return n;
+  }
+  function bestStreak(F) {
+    var ds = Object.keys(F.cl).filter(function (k) { return /^g\d+$/.test(k); }).map(function (k) { return +k.slice(1); }).sort(function (a, b) { return a - b; }), best = 0, run = 0, prev = null;
+    ds.forEach(function (d) { run = prev !== null && d === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+    return best;
+  }
+  function mileSoda(m) { return Math.max(10, Math.min(200, Math.round(m / 10))); }
+  function nextMile(n) { for (var i = 0; i < MILES.length; i++) if (MILES[i] > n) return MILES[i]; return null; }
+  function prevMile(n) { var p = 0; MILES.forEach(function (m) { if (m <= n) p = m; }); return p; }
+  function wordsOf(info) {
+    var seen = Object.create(null), n = 0;
+    (info && info.pool || []).forEach(function (x) { if (x && x.de && !seen[x.de]) { seen[x.de] = 1; n++; } });
+    return n;
+  }
+  function missDone(F, k) {
+    var ms = F.ms || {}, ks = Object.keys(F.cl);
+    if (k === 'goal') return ks.some(function (x) { return /^g\d+$/.test(x); });
+    if (k === 'feed') return !!ms.feed;
+    if (k === 'quiz') return !!ms.quiz || ks.some(function (x) { return /^q\d/.test(x); });
+    if (k === 'shop') return sum(F.bank.s) > 0;
+    if (k === 'streak3') return bestStreak(F) >= 3;
+    return false;
+  }
+  function markDone(F, k, t) { if (!F.ms || typeof F.ms !== 'object') F.ms = {}; if (!F.ms[k]) F.ms[k] = t; }
+  /* 목표·학습 이정표·처음 할 일 보상을 한 번에 확인해 새로 받은 것을 돌려줍니다(여러 번 불러도 한 번만 받음) */
+  function perks(info) {
+    var out = { goal: null, miles: [], miss: [] };
+    if (!info || !FM[info.id]) return out;
+    out.goal = goal(info);
+    var F0 = load(info.id); if (!F0 || offOf(F0)) return out;
+    var n = wordsOf(info);
+    var due = MILES.some(function (m) { return m <= n && !F0.cl['l' + m]; }) || MISS.some(function (m) { return !F0.cl['n' + m.k] && missDone(F0, m.k); });
+    if (due) act(info.id, function (F, t) {
+      var any = false;
+      MILES.forEach(function (m) { if (m <= n && !F.cl['l' + m]) { var x = mileSoda(m); F.cl['l' + m] = x; out.miles.push([m, x]); ev(F, t, '학습 이정표: 외운 단어 ' + fmtN(m) + '개 SODA +' + x); any = true; } });
+      MISS.forEach(function (m) { if (!F.cl['n' + m.k] && missDone(F, m.k)) { F.cl['n' + m.k] = m.s; out.miss.push(m); ev(F, t, '처음 할 일: ' + m.n + ' SODA +' + m.s); any = true; } });
+      return any;
+    });
+    return out;
+  }
+  /* 다녀가기: 레벨 칸·농장 칸을 열 때 부릅니다. 3일 넘게 오지 않았다가 왔으면(7일에 한 번) 아프거나 굶은 동물을 돌봅니다.
+     돌본 동물 수를 돌려줍니다. 다녀간 시각은 한 시간에 한 번만 적습니다 */
+  function visit(id) {
+    var F = load(id); if (!F || offOf(F)) return 0;
+    var t = now(), last = +F.vt || +F.m || t, n = 0;
+    if (t - last < HOUR) return 0;
+    var care = t - last >= AWAY && t - (+F.cb || 0) >= CARE_GAP;
+    act(id, function (F2, t2) {
+      if (care) list(F2).forEach(function (a) { if (a.sk || a.f <= 0) { a.sk = 0; a.h = Math.max(+a.h || 0, 60); a.f = 100; a.m = t2; n++; } });
+      if (n) { F2.cb = t2; ev(F2, t2, '오랜만이에요. 아프거나 배고픈 동물 ' + n + '마리를 돌보고 먹이를 주었습니다.'); }
+      F2.vt = t2;
+    });
+    return n;
   }
 
   /* ---------- 합치기(다른 기기의 같은 농장 기록) ----------
@@ -7334,6 +7441,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var ax = Array.isArray(x.au) ? x.au : null, ay = Array.isArray(y.au) ? y.au : null;
     out.au = ax && ay ? ((+ay[1] || 0) >= (+ax[1] || 0) ? ay : ax) : ax || ay || undefined;
     if (!out.au) delete out.au;
+    if (x.ms || y.ms) out.ms = maxMap(x.ms, y.ms);                   // 처음 할 일: 처음 한 시각(큰 쪽이어도 '했음'은 같음)
+    ['vt', 'cb'].forEach(function (f) { var v = Math.max(+x[f] || 0, +y[f] || 0); if (v) out[f] = v; else delete out[f]; });
     var fx = Array.isArray(x.off) ? x.off : null, fy = Array.isArray(y.off) ? y.off : null;   // 농장 끄기: 나중에 바꾼 쪽
     out.off = fx && fy ? ((+fy[1] || 0) >= (+fx[1] || 0) ? fy : fx) : fx || fy || undefined;
     if (!out.off) delete out.off;
@@ -8543,18 +8652,37 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var f = 0, last = seen;
     ids.forEach(function (id) { var F = load(id); if (F) F.ev.forEach(function (x) { if (Array.isArray(x) && x[2] && x[0] > seen) { f += +x[2].f || 0; last = Math.max(last, x[0]); } }); });
     try { localStorage.setItem('voka-farm-seen', String(Math.max(last, now()))); } catch (er) {}
-    if (!seen || !f) return;
-    toast('자리를 비운 사이 자동 모드가 먹이를 ' + f + '번 주었습니다.');
+    if (!seen || !f) return '';
+    return '자리를 비운 사이 자동 모드가 먹이를 ' + f + '번 주었습니다.';
+  }
+  /* 새로 받은 보상과 돌본 동물을 알림 글로 */
+  function perkLines(r, id, careN) {
+    var out = [], F = load(id), T = dnum(now());
+    if (careN) out.push('오랜만이에요. 아프거나 배고픈 동물 ' + careN + '마리를 돌보고 먹이를 주었습니다.');
+    if (r && r.goal === 'new') {
+      out.push('오늘의 목표 달성 · SODA +' + GOAL_SODA + (F && count(F) ? ' · 동물들이 배불리 먹었어요' : ''));
+      var b = F && F.cl['k' + T]; if (b) out.push('연속 ' + streakOf(F, T) + '일 목표 달성 · 보너스 SODA +' + b);
+    }
+    if (r && r.miles.length) {
+      var ms = r.miles, s1 = ms.reduce(function (a, m) { return a + m[1]; }, 0);
+      out.push('학습 이정표 · 외운 단어 ' + fmtN(ms[ms.length - 1][0]) + '개' + (ms.length > 1 ? '(이정표 ' + ms.length + '개)' : '') + ' · SODA +' + s1);
+    }
+    if (r && r.miss.length) {
+      var s2 = r.miss.reduce(function (a, m) { return a + m.s; }, 0);
+      out.push('처음 할 일 ' + (r.miss.length > 1 ? r.miss.length + '가지 완료' : '「' + r.miss[0].n + '」 완료') + ' · SODA +' + s2);
+    }
+    return out;
   }
   function farmTitle(id) { var l = lvl(id); return (l ? l.label + ' ' : '') + FM[id].name; }
   var toastEl = null, toastT = 0;
   function toast(msg) {
     if (toastEl) toastEl.remove();
     toastEl = document.createElement('div'); toastEl.className = 'fm-toast'; toastEl.setAttribute('role', 'status');
-    toastEl.innerHTML = COIN + '<span>' + esc(msg) + '</span>';
+    var lines = (Array.isArray(msg) ? msg : [msg]).filter(Boolean);
+    toastEl.innerHTML = COIN + '<span>' + lines.map(esc).join('<br>') + '</span>';
     document.body.appendChild(toastEl);
     clearTimeout(toastT);
-    var el = toastEl; toastT = setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); if (toastEl === el) toastEl = null; }, 400); }, 3800);
+    var el = toastEl; toastT = setTimeout(function () { el.classList.add('out'); setTimeout(function () { el.remove(); if (toastEl === el) toastEl = null; }, 400); }, 3800 + 1600 * Math.max(0, lines.length - 1));
   }
   var dlgEl = null;
   function dialog(html, after) {
@@ -8598,13 +8726,14 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (h) out.push('<span class="fm-a fm-a-hun">배고픈 동물 ' + h + '마리</span>');
     if (empty.length) out.push('<span class="fm-a fm-a-emp">' + esc(empty.join('·')) + ' 다 떨어짐</span>');
     if (prod) out.push('<span class="fm-a fm-a-pr">수확물 ' + prod + '개</span>');
+    if (cold.length) out.push('<span class="fm-a fm-a-cold">추워요 · 난방 장치가 없으면 자라지 않고 건강이 줄어듭니다</span>');
     return out.length ? out.join('') : cold.length ? '' : '<span class="fm-a fm-a-ok">모든 동물이 잘 지내고 있습니다</span>';
   }
   /* 모든 농장에서: 배고픈 동물에게 먹이 / 수확물 모으기 */
   function feedAll(ids) {
     var fed = 0, none = [];
     ids.forEach(function (id) {
-      var r = act(id, function (F, t) { var hungry = list(F).filter(function (a) { return a.f < 90; }).length; if (!hungry) return false; var n = doFeed(F, t); if (n < hungry) none.push(FM[id].food[0]); return n ? n : false; });
+      var r = act(id, function (F, t) { var hungry = list(F).filter(function (a) { return a.f < 90; }).length; if (!hungry) return false; var n = doFeed(F, t); if (n < hungry) none.push(FM[id].food[0]); if (n) markDone(F, 'feed', t); return n ? n : false; });
       if (r) fed += r;
     });
     return { fed: fed, none: none };
@@ -8631,11 +8760,37 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     (info && info.pool || []).forEach(function (x) { if (!x || !x.de || seen[x.de]) return; seen[x.de] = 1; pool++; if (!hasKey(w, x.de)) avail++; });
     return { cur: q && q.cur && !q.cur.done ? q.cur : null, soda: soda, pool: pool, avail: avail };
   }
+  function missBox(id) {
+    var F = load(id); if (!F) return '';
+    var done = MISS.filter(function (m) { return F.cl['n' + m.k]; }).length;
+    if (done >= MISS.length) return '';
+    return '<div class="fm-ms"><div class="fm-g-h"><span>처음 할 일</span><b>' + done + ' / ' + MISS.length + '</b></div><ul>' +
+      MISS.map(function (m) { var ok = !!F.cl['n' + m.k]; return '<li class="' + (ok ? 'ok' : '') + '"><i aria-hidden="true"></i><span>' + esc(m.n) + (ok ? '<span class="fm-sr"> 완료</span>' : '') + '</span><em>SODA +' + m.s + '</em></li>'; }).join('') +
+      '</ul></div>';
+  }
+  function mileRow(info) {
+    var w = wordsOf(info), nm = nextMile(w), pm = prevMile(w);
+    return '<div class="fm-mile"><div><span>학습 이정표</span><b>외운 단어 ' + fmtN(w) + '개</b></div>' + (nm ? bar((w - pm) / (nm - pm) * 100, 'ml') +
+      '<p>' + fmtN(nm) + '개가 되면 SODA +' + mileSoda(nm) + '</p>' : '<p>모든 이정표를 지났습니다.</p>') + '</div>';
+  }
+  function streakTxt(F, T, got) {
+    var sk = streakOf(F, T), nx = nextStreak(sk), nb = streakBonus(nx), left = nx - sk;
+    return nb ? (left === 1 && !got ? '오늘 목표를 채우면 연속 ' + nx + '일 보너스 SODA +' + nb + '을 받습니다.' : '연속 ' + nx + '일이 되면 보너스 SODA +' + nb + '.') : '';
+  }
+  /* 허브 맨 위에 오늘의 목표가 있을 때(noGoal): 농장 카드에는 연속 목표와 학습 이정표만 */
+  function streakBox(info) {
+    if (!info || !(info.quota > 0)) return '';
+    var F = load(info.id), T = dnum(now()), got = !!(F && F.cl['g' + T]), sk = streakOf(F, T);
+    return '<div class="fm-goal fm-streak' + (got ? ' done' : '') + '"><div class="fm-g-h"><span>연속 목표</span><b>' + (sk ? sk + '일째' : '오늘부터 시작') + '</b></div>' +
+      '<p>' + (got ? '오늘 목표를 채워 동물들이 배불리 먹었어요. ' : '오늘의 목표를 채우면 동물들이 배불리 먹습니다. ') + streakTxt(F, T, got) + '</p>' + mileRow(info) + '</div>';
+  }
   function goalBox(info) {
     if (!info || !(info.quota > 0)) return '<div class="fm-goal"><div class="fm-g-h"><span>오늘의 목표</span><b>목표 설정 전</b></div><p>주차별 목표를 정하면 하루 목표가 생깁니다.</p></div>';
     var F = load(info.id), T = dnum(now()), got = !!(F && F.cl['g' + T]), n = Math.min(info.today, info.quota);
-    return '<div class="fm-goal' + (got ? ' done' : '') + '"><div class="fm-g-h"><span>오늘의 목표</span><b>' + (got ? '달성 · SODA +' + GOAL_SODA : n + ' / ' + info.quota + ' 단어') + '</b></div>' + bar(n / info.quota * 100) +
-      '<p>' + (got ? '오늘 ' + fmtN(info.today) + '단어를 학습했습니다. 내일 다시 SODA를 받을 수 있습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(info.target) + '개 ÷ 7). 채우면 SODA +' + GOAL_SODA) + '</p></div>';
+    var sk = streakOf(F, T), stk = sk ? '<span class="fm-stk">연속 ' + sk + '일</span>' : '';
+    var nextTxt = streakTxt(F, T, got), mile = mileRow(info);
+    return '<div class="fm-goal' + (got ? ' done' : '') + '"><div class="fm-g-h"><span>오늘의 목표' + stk + '</span><b>' + (got ? '달성 · SODA +' + GOAL_SODA : n + ' / ' + info.quota + ' 단어') + '</b></div>' + bar(n / info.quota * 100) +
+      '<p>' + (got ? '오늘 ' + fmtN(info.today) + '단어를 학습해 동물들이 배불리 먹었어요.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(info.target) + '개 ÷ 7). 채우면 SODA +' + GOAL_SODA + ', 동물들이 배불리 먹습니다.') + (nextTxt ? ' ' + nextTxt : '') + '</p>' + mile + '</div>';
   }
   function quizBox(info) {
     var z = quizToday(info ? info.id : '', info), off = !info || z.pool < QUIZ_MIN;
@@ -8654,10 +8809,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     cardCtx = ctx;
     if (farmOff(ctx.id)) { offCard(el, ctx); return; }
     el.classList.remove('fm-off');
+    var careN = load(ctx.id) ? visit(ctx.id) : 0, news = perkLines(perks(ctx.info), ctx.id, careN);
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now(), anyProd = false, anyHungry = false;
     ids.forEach(function (id) { var a = alerts(farms[id], t); if (a.prodN) anyProd = true; if (a.hungry) anyHungry = true; });
     var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(ctx.id) + sodaTag(wallet()) + offBtn(ctx.id) + '</div>';
-    var side = (ctx.noGoal ? '' : goalBox(ctx.info)) + quizBox(ctx.info) + '<div class="fm-acts">' +
+    var side = missBox(ctx.id) + (ctx.noGoal ? streakBox(ctx.info) : goalBox(ctx.info)) + quizBox(ctx.info) + '<div class="fm-acts">' +
       '<button type="button" class="btn' + (anyHungry ? ' fm-hot' : '') + '" data-fm="feed">먹이 주기</button>' +
       '<button type="button" class="btn' + (anyProd ? ' fm-hot' : '') + '" data-fm="collect"' + (anyProd ? '' : ' disabled') + '>수확하기</button>' +
       '<button type="button" class="btn primary" data-fm="open">농장 · 상점</button></div>';
@@ -8683,7 +8839,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     }
     bindAuto(el, function () { card(el, ctx); });
     el.querySelector('[data-off]').onclick = function () { setOff(ctx.id, true); toast(OFF_MSG); card(el, ctx); };
-    if (!keep) awaySummary(ids);
+    if (!keep) news.push(awaySummary(ids));
+    if (news.filter(Boolean).length) toast(news);
     el.querySelector('[data-fm="feed"]').onclick = function () { var r = feedAll(ids); toast(feedMsg(r)); card(el, ctx); };
     el.querySelector('[data-fm="collect"]').onclick = function () { var r = collectAll(ids); if (r.soda) toast(r.n + '개를 수확했습니다 · SODA +' + r.soda); card(el, ctx); };
     el.querySelector('[data-fm="open"]').onclick = function () { open(ctx); };
@@ -8710,6 +8867,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       el.querySelector('.l4-farm-go').onclick = function () { setOff(ctx.id, false); toast(ON_MSG); strip(el, ctx); };
       return;
     }
+    var careS = load(ctx.id) ? visit(ctx.id) : 0;
+    if (careS) toast(perkLines(null, ctx.id, careS));
     var exists = !!load(ctx.id), live = exists || ctx.planned, F = live ? view(ctx.id, true) : create(ctx.id, now()), t = now(), a = alerts(F, t);
     var by = {}, ord = [];
     list(F).forEach(function (an) { var n = SP[an.sp].n; if (!by[n]) { by[n] = 0; ord.push(n); } by[n]++; });
@@ -8743,6 +8902,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (!V || !hub) return;
     var ctx = V.ctx;
     if (farmOff(ctx.id)) { var bk = ctx.back; V = null; closeDialog(); bk(); return; }   // 다른 기기나 이 화면에서 농장을 껐을 때
+    var pl = perkLines(perks(ctx.info), ctx.id, 0); if (pl.length) toast(pl);
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now();
     if (V.shop && ids.indexOf(V.shop) < 0) V.shop = ctx.id;
     var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(ctx.id) + offBtn(ctx.id) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
@@ -8834,10 +8994,10 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<p class="muted">SODA는 모든 농장이 함께 씁니다. 산 물건은 고른 농장(' + esc(farmTitle(id)) + ')에서 씁니다.</p>' + items + '</section>';
   }
   function logHtml(ids, farms) {
-    var g = 0, gn = 0, q = 0, w = 0, e = 0, s = 0, evs = [];
+    var g = 0, gn = 0, q = 0, w = 0, bo = 0, e = 0, s = 0, evs = [];
     IDS.forEach(function (id) {
       var F = farms[id] || load(id); if (!F) return;
-      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') q += v; else w += v; });
+      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') q += v; else if (k[0] === 'k' || k[0] === 'l' || k[0] === 'n') bo += v; else w += v; });
       e += sum(F.bank.e); s += sum(F.bank.s);
       F.ev.forEach(function (x) { if (Array.isArray(x)) evs.push([x[0], id, x[1]]); });
     });
@@ -8845,18 +9005,23 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var rows = evs.slice(0, 40).map(function (x) { return '<li><time>' + dateLabel(x[0]) + '</time><span class="fm-lg-f">' + esc((lvl(x[1]) || {}).label || '') + '</span><span>' + esc(x[2]) + '</span></li>'; }).join('');
     return '<section class="card fm-log"><h2>SODA 기록</h2><div class="fm-sum">' +
       '<div><span>오늘의 목표</span><b>+' + fmtN(g) + '</b><em>' + gn + '번 달성</em></div><div><span>단어 퀴즈</span><b>+' + fmtN(q) + '</b><em>맞힌 단어 1개마다 +' + QUIZ_WORD + '</em></div>' +
-      '<div><span>수확</span><b>+' + fmtN(e) + '</b><em>달걀·양털 등</em></div><div><span>선물 · 행운</span><b>+' + fmtN(w) + '</b><em>새 농장 선물, 별똥별</em></div>' +
-      '<div><span>쓴 SODA</span><b>−' + fmtN(s) + '</b><em>먹이·동물·시설</em></div><div class="tot"><span>남은 SODA</span><b>' + fmtN(g + q + e + w - s) + '</b><em>모든 농장 합계</em></div></div>' +
+      '<div><span>수확</span><b>+' + fmtN(e) + '</b><em>달걀·양털 등</em></div><div><span>보너스</span><b>+' + fmtN(bo) + '</b><em>연속 목표·학습 이정표·처음 할 일</em></div>' +
+      '<div><span>선물 · 행운</span><b>+' + fmtN(w) + '</b><em>새 농장 선물, 별똥별</em></div><div><span>쓴 SODA</span><b>−' + fmtN(s) + '</b><em>먹이·동물·시설</em></div>' +
+      '<div class="tot"><span>남은 SODA</span><b>' + fmtN(g + q + e + w + bo - s) + '</b><em>모든 농장 합계</em></div></div>' +
       '<h3>최근 소식</h3><ul class="fm-lg">' + (rows || '<li><span>아직 소식이 없습니다.</span></li>') + '</ul></section>';
   }
   function helpHtml() {
     var r = region();
     return '<section class="card fm-help"><h2>농장 안내</h2>' +
-      '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받습니다. 레벨마다 하루 한 번입니다.</li>' +
+      '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받고, 그 레벨 농장의 동물이 모두 배불리 먹습니다(아프지 않은 동물은 건강도 +' + GOAL_HP + '). 레벨마다 하루 한 번입니다.</li>' +
+      '<li><b>연속 목표</b>: 오늘의 목표를 이어서 채우면 3일째 SODA +10, 7일째 +30, 14일째 +50, 30일째 +100을 더 받습니다. 그 뒤로는 30일마다 +100입니다. 하루를 건너뛰면 다시 1일부터 셉니다.</li>' +
+      '<li><b>학습 이정표</b>: 그 레벨에서 외운 단어(학습됨·테스트 통과)가 ' + MILES.slice(0, 4).join('·') + '개… 를 넘을 때마다 SODA를 받습니다. 단어 10개마다 1(10~200)입니다.</li>' +
+      '<li><b>처음 할 일</b>: 오늘의 목표 채우기, 먹이 주기, 단어 퀴즈 풀기, 상점에서 물건 사기는 처음 할 때 SODA +10, 3일 연속 목표 채우기는 +20을 받습니다. 다 하면 칸이 사라집니다.</li>' +
       '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 학습됨·테스트 통과 단어에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
       '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 별가루 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
       '<li><b>새 농장 선물</b>: 농장이 처음 열릴 때 SODA ' + WELCOME_SODA + '을 받습니다.</li></ul>' +
-      '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 하루에 한 번 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
+      '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 오늘의 목표를 채우면 동물이 배불리 먹고, 그렇지 않은 날에는 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
+      '<li>3일 넘게 오지 않았다가 다시 오면, 아프거나 배고픈 동물을 한 번 돌보고 먹여 줍니다(7일에 한 번).</li>' +
       '<li>굶거나 추우면 건강이 줄어듭니다. 건강이 0이 되면 아파서 약이 필요합니다. 배부르고 따뜻하면 건강이 다시 오릅니다.</li>' +
       '<li>하루에 12시간 넘게 배부르고 따뜻하게 지내면 하루만큼 자랍니다. 닭·오리는 7일, 양은 10일, 유니콘·라마는 14일이면 다 자랍니다. 영양제를 먹이면 하루 더 자랍니다.</li></ul>' +
       '<h3>시설</h3><ul><li>상점의 시설은 농장마다 한 번 사면 계속 쓰고, 산 자리에 그림으로 나타납니다.</li>' +
@@ -8914,7 +9079,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       box.querySelectorAll('[data-x]').forEach(function (b) {
         b.onclick = function () {
           var x = b.getAttribute('data-x'), r;
-          if (x === 'feed') { r = act(id, function (F2, t2) { return doFeed(F2, t2, aid) || false; }); toast(r ? a.nm + '에게 먹이를 주었습니다.' : '먹이가 없습니다.'); }
+          if (x === 'feed') { r = act(id, function (F2, t2) { var fn = doFeed(F2, t2, aid); if (fn) markDone(F2, 'feed', t2); return fn || false; }); toast(r ? a.nm + '에게 먹이를 주었습니다.' : '먹이가 없습니다.'); }
           else if (x === 'vit') { r = useVit(id, aid); toast(r.ok ? (r.grew ? jo(a.nm, '이', '가') + ' 자랐어요!' : jo(a.nm, '이', '가') + ' 영양제를 먹었습니다.') : r.why); }
           else if (x === 'med') { r = useMed(id, aid); toast(r.ok ? jo(a.nm, '이', '가') + ' 나았어요.' : r.why); }
           else if (x === 'name') { var nm = box.querySelector('#fm-nm').value; if (rename(id, aid, nm)) toast('이름을 바꿨습니다.'); }
@@ -9020,7 +9185,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function finishQuiz(F, t) {
     var c = F.qz.cur, n = 0, got = sdSum(c);
     c.qs.forEach(function (x, i) { if (c.ans[i] === x.ok) n++; });
-    c.done = 1; c.okN = n;
+    c.done = 1; c.okN = n; markDone(F, 'quiz', t);
     ev(F, t, '단어 퀴즈 ' + c.qs.length + '문제 중 ' + n + '개 정답' + (got ? ' · SODA +' + got : ''));
   }
   function quizEnd(q) {
@@ -9053,11 +9218,13 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
 
   /* ---------- 허브가 부르는 곳 ---------- */
-  /* quiet: 플래시카드를 마친 화면처럼 달성을 화면에 따로 보여 주는 곳에서는 알림 띠를 띄우지 않는다 */
+  /* quiet: 플래시카드를 마친 화면처럼 달성을 화면에 따로 보여 주는 곳에서는 목표 달성 알림을 띄우지 않는다
+     (연속 목표 보너스·학습 이정표·처음 할 일처럼 그 화면이 보여 주지 않는 것은 알린다) */
   function goalCheck(info, quiet) {
-    var r = goal(info);
-    if (r === 'new' && !quiet) toast('오늘의 목표를 달성했습니다 · SODA +' + GOAL_SODA);
-    return r;
+    var r = perks(info), lines = perkLines(r, info && info.id, 0);
+    if (quiet && r.goal === 'new') lines = lines.slice(1);
+    if (lines.length) toast(lines);
+    return r.goal;
   }
   window.VokaFarm = {
     has: function (id) { return !!FM[id]; },
@@ -9073,7 +9240,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       sunPos: sunPos, sunTimes: sunTimes, buy: buy, goal: goal, feedAll: feedAll, collectAll: collectAll, stage: stage, FM: FM, SP: SP, dnum: dnum, ensure: ensure,
       worldIds: worldIds, useVit: useVit, useMed: useMed, rename: rename, doFeed: doFeed, stock: stock, cold: cold, key: key, envText: envText, genOpts: genOpts, jo: jo, ro: ro, sprPixels: sprPixels, SPR: SPR, setAuto: setAuto, autoOn: autoOn, autoOf: autoOf,
       eventOn: eventOn, eventsIn: eventsIn, eventNow: eventNow, has: has, prMax: prMax, FAC: FAC, EVK: EVK, scale2x: scale2x, sprHex: sprHex,
-      setOff: setOff, farmOff: farmOff, offOf: offOf }
+      setOff: setOff, farmOff: farmOff, offOf: offOf, perks: perks, visit: visit, streakOf: streakOf, bestStreak: bestStreak, streakBonus: streakBonus,
+      wordsOf: wordsOf, mileSoda: mileSoda, MILES: MILES, MISS: MISS, missDone: missDone, markDone: markDone }
   };
 })();
 </script>
@@ -9739,7 +9907,7 @@ function makeLevel(L, shell) {
     var goal = !q ? '' :
       '<div class="m td-goal' + (done ? ' done' : '') + '"><span>오늘의 목표 <b>' + (done ? '달성' + (soda ? ' · SODA&nbsp;+' + soda : '') : Math.min(n, q) + ' / ' + q + ' 단어') + '</b></span>' +
       bar(Math.round(Math.min(n, q) / q * 100), done ? 'b3' : '') + '</div>' +
-      '<p class="muted td-note">' + (done ? '오늘 ' + fmtN(n) + '단어를 학습했습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(plan.target) + '개 ÷ 7).' + (soda ? ' 채우면 SODA&nbsp;+' + soda : '')) + '</p>';
+      '<p class="muted td-note">' + (done ? '오늘 ' + fmtN(n) + '단어를 학습했습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(plan.target) + '개 ÷ 7).' + (soda ? ' 채우면 SODA&nbsp;+' + soda + ', 농장 동물들이 배불리 먹습니다.' : '')) + '</p>';
     return '<section class="card today"><h2>오늘의 학습</h2>' + goal +
       '<button class="btn primary big" data-open="' + plan.cur + '">' + (plan.cur + 1) + '주차 학습하기</button>' +
       '<p class="muted td-wk">' + (plan.cur + 1) + '주차 · 단어 ' + fmtN(cw.start + 1) + '–' + fmtN(cw.start + cw.size) + ' · 학습됨 ' + cs.learned + '/' + cs.size + ' · 테스트 통과 ' + cs.test + '/' + cs.size + '</p></section>';
