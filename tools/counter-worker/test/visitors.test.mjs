@@ -213,4 +213,13 @@ ok(env2.DB._db.prepare('SELECT days FROM visitors').get().days === 2, '예전 �
 const r3 = await W2.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { 'User-Agent': UA.chrome } }), env2);
 ok(r3.status === 200 && (await r3.text()).includes('<h2>들어온 경로</h2>'), '예전 기록만 있어도 통계 페이지가 나옴');
 
+/* 접속자 추이 그래프: 오늘까지 여러 날이면 막대, 하루만 고르면 안내 문구. 막대 수 = 기록이 있는 날짜 수(최근 7일 안) */
+const multi = await (await req('GET', '/report?range=7')).text(), single = await (await req('GET', '/report?range=today')).text();
+ok(/<h2>접속자 추이<\/h2>\s*<div class="box trend">[\s\S]*?<svg viewBox/.test(multi), '여러 날이면 추이 그래프');
+const spanDays = Math.min(7, today - Math.floor((db.prepare('SELECT MIN(first) AS f FROM visitors').get().f + SHIFT) / DAY) + 1);
+ok((multi.match(/<g(?: class="tdy")?><title>/g) || []).length === spanDays && spanDays >= 2, '기록이 있는 날만큼 막대 ' + spanDays + '개');
+ok(/class="tdy"><title>[^<]*오늘\(집계 중\)/.test(multi), '오늘 막대는 집계 중 표시');
+ok(single.includes('추이는 이틀 이상을 고르면 보입니다.') && !single.includes('class="box trend"'), '하루만 고르면 그래프 없이 안내');
+
 console.log('접속자 시험 %d개 통과', n);
+
