@@ -2,6 +2,7 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <script id="soda-track" src="../assets/lern/track.js" async></script>
+<script id="soda-mine" src="../assets/lern/mine.js?v=dd3eef2dfa"></script>
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
@@ -1673,7 +1674,42 @@ html[data-theme="dark"] .fm-toast{background:#D3EEE6;color:#0F241F}
 #hub .fm-mile>div b{font-size:12.5px;color:var(--fm-ink)}
 #hub .fm-mile p{margin:4px 0 0}
 #hub .fm-a-cold{color:var(--fm-sub)}
-#hub .fm-sum .tot{grid-column:1/-1}
+#hub .fm-sum .tot{grid-column:span 2}
+@media(max-width:600px){#hub .fm-sum .tot{grid-column:auto}}
+/* SODA 캐기(2026.12.20): 농장 칸의 칸, 농장 화면의 탭 */
+#hub .fm-tabs[data-n="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:600px){#hub .fm-tabs[data-n="5"] .fm-tab{font-size:12.5px;padding:10px 2px;letter-spacing:-.02em}}
+#hub .fm-mnb.on{border-color:var(--fm-soda)}
+#hub .fm-mnb.on .fm-g-h b{color:var(--fm-soda)}
+#hub .fm-mn-sc{aspect-ratio:192/84;background:#17120F;cursor:pointer;max-width:860px;margin:4px auto 0}
+@supports not (aspect-ratio:1/1){#hub .fm-mn-sc{height:0;padding-top:43.75%}}
+@media(max-width:600px){#hub .fm-mn-sc{aspect-ratio:150/84}}
+#hub .fm-mn-n{font-size:11.5px;font-weight:800;color:#0F3029;background:rgba(190,240,226,.95);padding:3px 8px;border-radius:3px;white-space:nowrap;margin-left:auto}
+#hub .fm-mn-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);z-index:3;width:min(86%,360px);text-align:center;color:#F3ECE3;background:rgba(18,14,12,.72);border-radius:10px;padding:12px 14px;pointer-events:none;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#hub .fm-mn-empty[hidden]{display:none}
+#hub .fm-mn-empty b{display:block;font-size:15px;margin-bottom:3px}
+#hub .fm-mn-empty span{display:block;font-size:12.5px;line-height:1.5;color:#D8CEC2;word-break:keep-all}
+#hub .fm-mn-a{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+#hub .fm-mn-a .btn{min-width:7.5em}
+#hub .fm-mn-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
+#hub .fm-mn-sum div{background:var(--fm-soft);border-radius:10px;padding:10px 12px;min-width:0}
+#hub .fm-mn-sum span{display:block;font-size:12px;color:var(--fm-sub)}
+#hub .fm-mn-sum b{display:block;font-size:21px;color:var(--fm-ink);font-variant-numeric:tabular-nums;margin:2px 0}
+#hub .fm-mn-sum em{font-style:normal;font-size:11.5px;color:var(--fm-sub)}
+#hub .fm-mn-sum .tot{background:var(--fm-soda-bg)}
+#hub .fm-mn-sum .tot b{color:var(--fm-soda)}
+#hub .fm-mine h3{margin:16px 0 6px}
+#hub .fm-mn-t{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#hub .fm-mn-t th{font-size:12px;font-weight:700;color:var(--fm-sub);text-align:left;padding:6px 6px;border-bottom:1px solid var(--fm-line);white-space:nowrap}
+#hub .fm-mn-t td{padding:7px 6px;border-bottom:1px dashed var(--fm-line);color:var(--fm-ink);vertical-align:top}
+#hub .fm-mn-t td small{display:block;font-size:11px;color:var(--fm-sub)}
+#hub .fm-mn-t td:last-child{color:var(--fm-soda);font-weight:700}
+#hub .fm-mn-apps{margin:0;font-size:13.5px;line-height:1.7;color:var(--fm-ink);word-break:keep-all}
+#hub .fm-mn-apps span{font-weight:700}
+#hub .fm-mn-r{margin:0 0 4px 18px;padding:0}
+#hub .fm-mn-r li{font-size:13px;line-height:1.65;color:var(--fm-ink);margin:3px 0;word-break:keep-all}
+@media(max-width:600px){#hub .fm-mn-sum{grid-template-columns:repeat(2,minmax(0,1fr))}#hub .fm-mn-sum .tot{grid-column:1/-1}#hub .fm-mn-t{font-size:12.5px}#hub .fm-mn-t th,#hub .fm-mn-t td{padding-left:4px;padding-right:4px}}
+.fm-float.big{color:#FFE08A;font-size:17px}
 #hub .fm-bar.ml i{background:var(--fm-soda)}
 </style>
 </head>
@@ -7021,8 +7057,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function bump(o, n) { var d = dev(); o[d] = (+o[d] || 0) + n; }
   function stock(F, it) { var x = F.inv[it]; return x ? Math.max(0, sum(x.b) - sum(x.u)) : 0; }
   function inv(F, it, f, n) { var x = F.inv[it] || (F.inv[it] = { b: {}, u: {} }); x.b = x.b || {}; x.u = x.u || {}; bump(x[f], n); }
-  function farmSoda(F) { return sum(F.cl) + sum(F.bank.e) - sum(F.bank.s); }
-  function wallet() { var s = 0; IDS.forEach(function (id) { var F = load(id); if (F) s += farmSoda(F); }); return s; }
+  /* SODA = 받은 것(cl) + 수확(bank.e) − 쓴 것(bank.s). SODA 캐기(cl의 m+날)는 어느 농장에 적혀 있어도 날마다 가장 큰 값 하나만 셉니다 */
+  function isMineK(k) { return k.charAt(0) === 'm'; }
+  function farmSoda(F) { var s = 0; for (var k in F.cl) if (!isMineK(k)) s += +F.cl[k] || 0; return s + sum(F.bank.e) - sum(F.bank.s); }
+  function mineCl(fs) { var o = {}; fs.forEach(function (F) { for (var k in F.cl) if (isMineK(k)) o[k] = Math.max(o[k] || 0, +F.cl[k] || 0); }); return o; }
+  function wallet() { var s = 0, fs = []; IDS.forEach(function (id) { var F = load(id); if (F) { s += farmSoda(F); fs.push(F); } }); return s + sum(mineCl(fs)); }
   function ev(F, ts, msg) { F.ev.push([ts, msg]); if (F.ev.length > EV_MAX) F.ev = F.ev.slice(-EV_MAX); }
 
   /* ---------- 동물 ---------- */
@@ -7362,7 +7401,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* ---------- 연속 목표 · 학습 이정표 · 처음 할 일 · 다시 온 날 (2026.12.20) ----------
      연속 목표: 오늘의 목표(cl의 g+날짜)를 이어서 채운 날 수. 3·7·14·30일째(그 뒤로 30일마다) 보너스 SODA를 cl의 k+날짜에 적습니다.
      학습 이정표: 그 레벨에서 외운 단어(학습됨·테스트 통과) 수가 MILES를 넘을 때마다 SODA(단어 10개마다 1, 10~200). cl의 l+단어 수.
-     처음 할 일: 다섯 가지를 처음 하면 SODA. cl의 n+이름표. 먹이 주기·퀴즈는 ms에 처음 한 시각을 적어 둡니다.
+     처음 할 일: 여섯 가지를 처음 하면 SODA. cl의 n+이름표. 먹이 주기·퀴즈는 ms에 처음 한 시각을 적어 둡니다(SODA 광석 캐기는 2026.12.20 더함).
      다시 온 날: 3일 넘게 오지 않았다가 오면, 아프거나 굶은 동물을 한 번 돌보고 먹입니다(7일에 한 번). 다녀간 시각 vt, 돌본 시각 cb */
   var GOAL_HP = 20, STREAK_B = { 3: 10, 7: 30, 14: 50, 30: 100 }, STREAK_AT = [3, 7, 14, 30];
   var MILES = [50, 100, 200, 300, 500, 700, 1000, 1500, 2000, 2500, 3000];
@@ -7371,6 +7410,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     { k: 'feed', n: '먹이 주기', s: 10 },
     { k: 'quiz', n: '단어 퀴즈 풀기', s: 10 },
     { k: 'shop', n: '상점에서 물건 사기', s: 10 },
+    { k: 'mine', n: 'SODA 광석 캐기', s: 10 },
     { k: 'streak3', n: '3일 연속 목표 채우기', s: 20 }
   ];
   var AWAY = 3 * DAYMS, CARE_GAP = 7 * DAYMS;
@@ -7403,6 +7443,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (k === 'feed') return !!ms.feed;
     if (k === 'quiz') return !!ms.quiz || ks.some(function (x) { return /^q\d/.test(x); });
     if (k === 'shop') return sum(F.bank.s) > 0;
+    if (k === 'mine') return ks.some(function (x) { return /^m\d+$/.test(x); });
     if (k === 'streak3') return bestStreak(F) >= 3;
     return false;
   }
@@ -7437,6 +7478,44 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     });
     return n;
   }
+
+  /* ---------- SODA 캐기 (2026.12.20) ----------
+     Lehrwerk 학습 앱에서 공부한 5분마다 광석 1개(셈은 assets/lern/mine.js 의 window.SodaMine, README 「SODA 캐기」).
+     광석은 캐는 차례(오래된 날부터, 그날 앞에서부터)대로 캡니다. 캔 기록은 지금 농장의 cl['m'+날] = 그날 앞에서부터 캔 만큼의 SODA 합.
+     기기끼리는 큰 값으로 합치고(merge 의 cl), 농장이 여럿이면 날마다 가장 큰 값 하나만 셉니다(wallet). 그래서 같은 광석을 두 번 받지 않습니다.
+     소식(ev)은 캐는 동안 모았다가 잠시 멈추면 한 줄로 적습니다 */
+  function mineOn() { return !!(window.SodaMine && window.SodaMine.state); }
+  function mineState() { if (!mineOn()) return null; try { return window.SodaMine.state(now()); } catch (e) { return null; } }
+  /* id 농장에서 광석 k개(없으면 1, Infinity 면 모두)를 캡니다. { n, soda, big, list } */
+  var MEV = null, MEV_T = 0;
+  function dig(id, k) {
+    var M = window.SodaMine, st = mineState();
+    if (!st || !FM[id]) return null;
+    var take = st.list.slice(0, k === Infinity ? st.list.length : Math.max(1, k || 1)), by = {}, soda = 0, big = 0;
+    if (!take.length) return { n: 0, soda: 0, big: 0, list: [] };
+    take.forEach(function (o) { by[o.d] = (by[o.d] || 0) + 1; soda += o.y; if (o.big) big++; });
+    act(id, function (F, t) {
+      st.days.forEach(function (x) {
+        if (!by[x.d]) return;
+        var c = M.sum(x.d, x.mined + by[x.d]), ck = 'm' + x.d;
+        if (c > (+F.cl[ck] || 0)) F.cl[ck] = c;
+      });
+      return true;
+    });
+    if (!MEV || MEV.id !== id) { mineLog(); MEV = { id: id, n: 0, s: 0, b: 0 }; }
+    MEV.n += take.length; MEV.s += soda; MEV.b += big;
+    clearTimeout(MEV_T); MEV_T = setTimeout(mineLog, 2500);
+    return { n: take.length, soda: soda, big: big, list: take };
+  }
+  /* 캔 광석을 소식 한 줄로 */
+  function mineLog() {
+    clearTimeout(MEV_T); MEV_T = 0;
+    var e = MEV; MEV = null;
+    if (!e || !e.n || !load(e.id)) return;
+    act(e.id, function (F, t) { ev(F, t, 'SODA 캐기: 광석 ' + e.n + '개' + (e.b ? '(큰 광석 ' + e.b + '개)' : '') + ' SODA +' + e.s); });
+  }
+  window.addEventListener('pagehide', mineLog);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) mineLog(); });
 
   /* ---------- 합치기(다른 기기의 같은 농장 기록) ----------
      동물: 동물마다 나중에 바뀐 쪽. 산 시설: 먼저 산 시각. 누적값(inv·bank): 기기마다 큰 값. 보상(cl): 둘을 모두.
@@ -8743,6 +8822,376 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     box.appendChild(el);
     setTimeout(function () { el.remove(); }, 1400);
   }
+  /* ---------- SODA 광산(도트 그림, 2026.12.20) ----------
+     설계는 W×MH 칸(W 는 상자 비율에 맞춰 120~192, 높이 84칸)이고 캔버스는 S배 촘촘하게 그립니다.
+     바위벽·버팀목·등불·선로·광차는 배경(sc.bg)에 한 번 그리고, 광석·곡괭이·조각·등불 빛·광차의 SODA는 매 장면(초당 20장) 그립니다.
+     광석은 모두 같은 모양이고, 캐면 값(보통 SODA 2, 큰 광석 SODA 5)이 드러납니다. 값은 캐는 차례로 정해집니다(10-core 의 dig).
+     o: { dig(k) → { n, soda, big, list }, after(r) }. 화면에 보이지 않으면 멈춥니다. 움직임 줄이기 설정이면 곡괭이·조각 없이 바로 캡니다. */
+  var MH = 84, MCAP = 30, MSC = null, MRAF = 0, MIO = null;
+  var MC = { lit: '#63CFB6', mid: '#2F9C85', dk: '#1C6C5C', edge: '#0F3A32', hi: '#E3FFF8' };
+  var MTONE = ['#17120F', '#1E1814', '#251E19', '#2D241E', '#352A23', '#3E3128', '#48392E', '#534134'];
+  function mineW(box) { var w = box.clientWidth, h = box.clientHeight; return w && h ? clamp(Math.round(MH * w / h), 120, 192) : 192; }
+  function mineLX(W) { return Math.round(W * 0.5); }                 // 등불 자리
+  function cartX(W) { return W - 41; }                              // 광차 왼쪽 끝
+  function floorY(x) { return 67 + Math.round(vnz(x, 0, 7, 1, 77) * 2); }
+  /* 부드러운 잡음(0~1): 격자점 값을 이어 붙입니다 */
+  function vnz(x, y, sx, sy, seed) {
+    var gx = x / sx, gy = y / sy, x0 = Math.floor(gx), y0 = Math.floor(gy), fx = gx - x0, fy = gy - y0;
+    var a = hsh(x0 + seed, y0), b = hsh(x0 + 1 + seed, y0), c = hsh(x0 + seed, y0 + 1), d = hsh(x0 + 1 + seed, y0 + 1);
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
+  }
+  /* 광석 자리: 벽에 엇갈린 격자를 깔고, 이미 고른 자리에서 가장 먼 곳부터 고릅니다(몇 개든 벽에 고르게 흩어짐) */
+  var MSPOT = {};
+  function mineSpots(W) {
+    if (MSPOT[W]) return MSPOT[W];
+    var cand = [], x1 = cartX(W) - 12, LX = mineLX(W), r, x, y, i;
+    for (r = 0; r < 5; r++) for (x = 15 + (r % 2 ? 5.5 : 0); x <= x1; x += 11) {
+      var X = Math.round(x + (hsh(Math.round(x), r + 3) - 0.5) * 5), Y = Math.round(24 + r * 9.5 + (hsh(r + 7, Math.round(x)) - 0.5) * 3);
+      if (Math.abs(X - LX) < 8 && Y - 10 < 21) continue;            // 등불과 겹치는 자리
+      cand.push([X, Y]);
+    }
+    var out = [], used = {}, mid = (15 + x1) / 2, best = 1e9, first = 0;
+    cand.forEach(function (p, j) { var d = Math.abs(p[0] - mid) + Math.abs(p[1] - 44) * 1.5; if (d < best) { best = d; first = j; } });
+    out.push(cand[first]); used[first] = 1;
+    while (out.length < cand.length) {
+      var bi = -1, bd = -1;
+      for (i = 0; i < cand.length; i++) {
+        if (used[i]) continue;
+        var md = 1e9;
+        for (var q = 0; q < out.length; q++) { var dx = cand[i][0] - out[q][0], dy = (cand[i][1] - out[q][1]) * 1.3; md = Math.min(md, dx * dx + dy * dy); }
+        md += hsh(i, W);
+        if (md > bd) { bd = md; bi = i; }
+      }
+      out.push(cand[bi]); used[bi] = 1;
+    }
+    return (MSPOT[W] = out);
+  }
+
+  /* ---------- 배경 ---------- */
+  function paintMineBg(sc) {
+    var W = sc.W, cv = sc.bg || (sc.bg = document.createElement('canvas'));
+    cv.width = W * S; cv.height = MH * S;
+    var g = cv.getContext('2d'), LX = mineLX(W), LY = 15, R = Math.max(70, W * 0.62), x, y, i;
+    g.setTransform(S, 0, 0, S, 0, 0); g.imageSmoothingEnabled = false;
+    /* 바위벽: 덩어리 무늬 + 잔무늬. 위에서 빛이 오는 것처럼 덩어리의 윗면은 밝게, 아랫면은 어둡게(돋을새김),
+       등불에 가까울수록 밝게. 단계 사이는 점무늬로 섞습니다 */
+    function rock(x, y) { return vnz(x, y, 9, 6, 0) * 0.6 + vnz(x, y, 4, 3, 50) * 0.4; }
+    for (y = 0; y < MH; y++) for (x = 0; x < W; x++) {
+      var n = rock(x, y), relief = (n - rock(x, y - 1.6)) * 2.4;
+      var dx = x - LX, dy = (y - LY) * 1.5, lit = clamp(1 - Math.sqrt(dx * dx + dy * dy) / R, 0, 1);
+      var v = 0.2 + n * 0.42 + relief * (0.5 + lit * 0.5) + lit * lit * 0.55 + hsh(x, y) * 0.08 - (y < 12 ? (12 - y) * 0.025 : 0) - (x < 12 || x > W - 12 ? 0.08 : 0);
+      var ti = Math.floor(v * MTONE.length + (BAYER[y % 4][x % 4] / 16 - 0.5) * 0.9);
+      px(g, MTONE[clamp(ti, 0, MTONE.length - 1)], x, y);
+    }
+    /* 바위 틈의 작은 돌: 밝은 윗면 한 칸 */
+    for (i = 0; i < Math.round(W * 0.35); i++) {
+      x = Math.round(10 + hsh(i, 91) * (W - 20)); y = Math.round(12 + hsh(91, i) * 52);
+      px(g, '#4E3F34', x, y, 2, 1); dp(g, '#625041', x, y, 1.5, 0.5); px(g, '#1E1814', x, y + 1, 2, 1);
+    }
+    /* 바닥: 자갈, 등불 빛을 받는 윗줄 */
+    for (x = 0; x < W; x++) {
+      var fy = floorY(x);
+      for (y = fy; y < MH; y++) px(g, hsh(x * 3, y * 5) < 0.14 ? '#3A2F27' : hsh(x, y * 3) < 0.08 ? '#181310' : '#251E19', x, y);
+      px(g, '#4E3F34', x, fy); dp(g, '#5F4D3F', x, fy, 1, 0.5);
+    }
+    /* 선로: 침목과 레일 */
+    for (x = -2; x < W; x += 8) { px(g, '#4F3826', x, 76, 5, 2); dp(g, '#6A4C33', x, 76, 5, 0.5); dp(g, '#3A2819', x, 77.5, 5, 0.5); }
+    px(g, '#7F858E', 0, 75, W, 1); dp(g, '#C4C9CF', 0, 75, W, 0.5); dp(g, '#4A4F56', 0, 76, W, 0.5);
+    /* 버팀목: 기둥 둘과 위 들보, 모서리 받침 */
+    function wood(x0, y0, w, h, vert) {
+      px(g, '#6B4A30', x0, y0, w, h);
+      if (vert) { px(g, '#8E6945', x0, y0, 1, h); px(g, '#4A321F', x0 + w - 1, y0, 1, h); for (var j = y0 + 3; j < y0 + h; j += 7) dp(g, '#553923', x0 + 1.5, j, 1, 0.5); }
+      else { px(g, '#8E6945', x0, y0, w, 1); px(g, '#4A321F', x0, y0 + h - 1, w, 1); for (var j2 = x0 + 4; j2 < x0 + w; j2 += 11) dp(g, '#553923', j2, y0 + 1.5, 3, 0.5); }
+    }
+    wood(2, 5, 4, 71, true); wood(W - 6, 5, 4, 71, true);
+    wood(0, 2, W, 4, false);
+    [[6, 1], [W - 6, -1]].forEach(function (p) { for (var j = 0; j < 5; j++) { px(g, '#5C3F28', p[0] + (p[1] > 0 ? j : -j - 1), 6 + 4 - j); dp(g, '#8E6945', p[0] + (p[1] > 0 ? j : -j - 1), 6 + 4 - j, 1, 0.5); } });
+    [4, W - 4].forEach(function (xx) { dp(g, '#A9AFB7', xx - 0.5, 3.5, 1, 1); });
+    /* 등불: 사슬, 갓, 유리, 받침 */
+    for (y = 6; y < 11; y++) dp(g, y % 2 ? '#7A7F87' : '#4F535A', LX - 0.25, y, 0.5, 1);
+    px(g, '#2B2724', LX - 3, 11, 6, 1); dp(g, '#4A443F', LX - 3, 11, 6, 0.5);
+    px(g, '#F7C66A', LX - 2, 12, 4, 5); px(g, '#FFE8B0', LX - 1, 13, 2, 3); dp(g, '#FFFBEA', LX - 0.5, 13.5, 1, 1.5);
+    dp(g, '#2B2724', LX - 2, 12, 0.5, 5); dp(g, '#2B2724', LX + 1.5, 12, 0.5, 5);
+    px(g, '#2B2724', LX - 3, 17, 6, 1); dp(g, '#2B2724', LX - 1, 18, 2, 0.5);
+    /* 광차: 위가 넓은 상자, 테두리와 못, 바퀴 */
+    var cx = cartX(W);
+    for (y = 61; y < 72; y++) { var ins = Math.floor((y - 61) / 4); px(g, '#4C5562', cx + ins, y, 28 - ins * 2, 1); }
+    px(g, '#7E8997', cx - 1, 60, 30, 2); dp(g, '#B7C0CB', cx - 1, 60, 30, 0.5); dp(g, '#3A414B', cx - 1, 61.5, 30, 0.5);
+    px(g, '#3F4752', cx + 2, 66, 24, 1);
+    [cx + 2, cx + 25, cx + 3.5, cx + 23.5].forEach(function (xx, j) { dp(g, '#A3ADB9', xx, j < 2 ? 63.5 : 69); });
+    [cx + 7, cx + 21].forEach(function (wx) { discD(g, '#26292E', wx, 73.5, 2.6); discD(g, '#3B3F46', wx, 73.5, 1.6); dp(g, '#9AA1AA', wx - 0.25, 73.25); });
+    /* 등불 빛(따뜻한 둥근 빛, 매끄럽게) */
+    var gr = g.createRadialGradient(LX, 15, 1, LX, 15, 30);
+    gr.addColorStop(0, 'rgba(255,214,140,0.30)'); gr.addColorStop(0.45, 'rgba(255,190,110,0.10)'); gr.addColorStop(1, 'rgba(255,170,90,0)');
+    g.fillStyle = gr; g.fillRect(LX - 30, 0, 60, 46);
+  }
+
+  /* ---------- 광석 그림(세 가지 모양, 한 번만 만듭니다) ---------- */
+  var MCV = {};
+  function prism(g, bx, by, h, w, dx) {                            // 뾰족한 기둥 하나: 왼쪽 면은 밝게, 오른쪽 면은 어둡게
+    var top = by - h;
+    for (var Y = Math.floor(top * S); Y < Math.round(by * S); Y++) {
+      var y = (Y + 0.5) / S, k = (y - top) / h, hw = w * Math.min(1, k / 0.38), cx = bx + dx * (1 - k);
+      var L = Math.round((cx - hw) * S) / S, R = Math.round((cx + hw) * S) / S, M = Math.round((cx - hw * 0.1) * S) / S;
+      if (R - L < 0.5) { dp(g, MC.hi, Math.round(cx * S) / S, Y / S); continue; }
+      dp(g, MC.edge, L - 0.5, Y / S); dp(g, MC.edge, R, Y / S);
+      dp(g, k < 0.5 ? MC.lit : MC.mid, L, Y / S, Math.max(0.5, M - L), 0.5);
+      dp(g, MC.dk, M, Y / S, Math.max(0.5, R - M), 0.5);
+      if (k > 0.2 && k < 0.75 && M - L >= 1) dp(g, MC.hi, L + 0.5, Y / S);
+    }
+    dp(g, MC.edge, Math.round((bx + dx) * S) / S, Math.round((top - 0.5) * S) / S);
+  }
+  function crystalCv(v) {
+    if (MCV[v]) return MCV[v];
+    var cv = document.createElement('canvas'); cv.width = 14 * S; cv.height = 13 * S;
+    var g = cv.getContext('2d'); g.setTransform(S, 0, 0, S, 0, 0); g.imageSmoothingEnabled = false;
+    ellD(g, '#1C1613', 7, 12, 5.6, 1.6); ellD(g, '#3B2F27', 7, 11.6, 4.6, 1.1);
+    if (v === 0) { prism(g, 4.2, 12, 6, 1.6, -1.4); prism(g, 9.8, 12, 7, 1.7, 1.1); prism(g, 7, 12, 10, 2.3, 0.3); }
+    else if (v === 1) { prism(g, 9.4, 12, 6.5, 1.8, 1.3); prism(g, 6.4, 12, 9.5, 2.4, -0.8); prism(g, 3.6, 12, 4.5, 1.4, -1.2); }
+    else { prism(g, 5, 12, 8, 2, -1); prism(g, 9, 12, 8.5, 2, 0.9); prism(g, 7.2, 12, 5, 1.5, 0); }
+    ellD(g, '#2A211C', 7, 12.3, 5, 0.7);
+    return (MCV[v] = cv);
+  }
+  var MGLOW = null;
+  function glowCv() {
+    if (MGLOW) return MGLOW;
+    var cv = document.createElement('canvas'); cv.width = 24 * S; cv.height = 24 * S;
+    var g = cv.getContext('2d'), gr = g.createRadialGradient(12 * S, 12 * S, 0, 12 * S, 12 * S, 12 * S);
+    gr.addColorStop(0, 'rgba(110,230,200,0.55)'); gr.addColorStop(0.5, 'rgba(80,200,170,0.16)'); gr.addColorStop(1, 'rgba(60,180,150,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 24 * S, 24 * S);
+    return (MGLOW = cv);
+  }
+  var MLAMP = null;
+  function lampCv() {
+    if (MLAMP) return MLAMP;
+    var cv = document.createElement('canvas'); cv.width = 80 * S; cv.height = 80 * S;
+    var g = cv.getContext('2d'), gr = g.createRadialGradient(40 * S, 40 * S, 0, 40 * S, 40 * S, 40 * S);
+    gr.addColorStop(0, 'rgba(255,200,120,0.5)'); gr.addColorStop(0.4, 'rgba(255,180,100,0.14)'); gr.addColorStop(1, 'rgba(255,160,80,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 80 * S, 80 * S);
+    return (MLAMP = cv);
+  }
+
+  /* ---------- 곡괭이(손잡이 끝 gx·gy, 각 a: 손잡이가 가리키는 쪽) ---------- */
+  function drawPick(g, gx, gy, a) {
+    var L = 9, ca = Math.cos(a), sa = Math.sin(a), hx = gx + ca * L, hy = gy + sa * L, px_ = -sa, py_ = ca;
+    lineD(g, '#5A3B23', gx + px_ * 0.5, gy + py_ * 0.5, hx + px_ * 0.5, hy + py_ * 0.5);
+    lineD(g, '#A57A4E', gx, gy, hx, hy);
+    var R = 4.6, B = 1.8, t1x = hx + px_ * R - ca * B, t1y = hy + py_ * R - sa * B, t2x = hx - px_ * R - ca * B, t2y = hy - py_ * R - sa * B;
+    lineD(g, '#5E6672', t1x + ca * 0.5, t1y + sa * 0.5, hx + ca * 0.5, hy + sa * 0.5); lineD(g, '#5E6672', hx + ca * 0.5, hy + sa * 0.5, t2x + ca * 0.5, t2y + sa * 0.5);
+    lineD(g, '#C3CAD4', t1x, t1y, hx, hy); lineD(g, '#C3CAD4', hx, hy, t2x, t2y);
+    dp(g, '#EEF2F6', Math.round(t2x * S) / S, Math.round(t2y * S) / S);
+    dp(g, '#3B2A1E', Math.round(hx * S) / S - 0.25, Math.round(hy * S) / S - 0.25, 1, 1);
+  }
+
+  /* ---------- 장면 ---------- */
+  function sizeMine(sc) { sc.cv.width = sc.W * S; sc.cv.height = MH * S; sc.ctx.setTransform(S, 0, 0, S, 0, 0); sc.ctx.imageSmoothingEnabled = false; }
+  function mineSpot(sc, c) { var p = mineSpots(sc.W)[c.s]; return p || [20, 40]; }
+  function alive(sc) { return sc.cr.filter(function (c) { return !c.gone && !c.hit && !c.out; }); }
+  /* 남은 광석 수에 맞춥니다(벽에는 MCAP개까지).
+     모자라면 빈 자리에 새로 드러나고, 벽의 광석을 다 캤는데 더 남았으면 구멍을 치우고 새 광맥이 드러납니다.
+     많으면(다른 기기에서 캠) 끝에서부터 사라집니다. pile: 광차에 담긴 SODA(7일 동안 캔 광석 수) */
+  function mineSync(sc, left, pile) {
+    var spots = mineSpots(sc.W), cap = Math.min(MCAP, spots.length), t = performance.now() / 1000, al = alive(sc), want = Math.min(left, cap);
+    sc.left = left; sc.pileT = pile;
+    if (al.length < want) {
+      if (!al.length) sc.cr = sc.cr.filter(function (c) { return c.hit && !c.gone; });   // 다 캔 벽: 새 광맥
+      var taken = {};
+      sc.cr.forEach(function (c) { taken[c.s] = 1; });
+      for (var i = 0; i < spots.length && alive(sc).length < want; i++) {
+        if (taken[i]) continue;
+        sc.cr.push({ s: i, v: Math.floor(hsh(i, sc.W + sc.gen * 7) * 3), born: t, ph: hsh(i, 17 + sc.gen) * 6.28 });
+      }
+      sc.gen++;
+    } else if (al.length > want) {
+      al.slice(want).forEach(function (c) { c.out = t; });
+    }
+    if (!MOTION) { sc.pile = pile; sc.cr = sc.cr.filter(function (c) { return !c.out; }); }
+  }
+  function nearest(sc, x, y) {
+    var best = null, bd = 1e9;
+    alive(sc).forEach(function (c) { var p = mineSpot(sc, c), dx = p[0] - x, dy = p[1] - 5 - y, d = dx * dx + dy * dy * 1.4; if (d < bd) { bd = d; best = c; } });
+    return best;
+  }
+  /* 누른 자리(설계 칸) ↔ 화면 좌표 */
+  function mineFit(sc) { var r = sc.cv.getBoundingClientRect(), k = Math.max(r.width / sc.W, r.height / MH); return { r: r, k: k, ox: (r.width - sc.W * k) / 2, oy: r.height - MH * k }; }
+  function mineAt(sc, x, y, txt, big) {
+    var f = mineFit(sc);
+    floatText(sc.box, f.r.left + f.ox + x * f.k, f.r.top + f.oy + y * f.k, txt);
+    var el = sc.box.lastElementChild; if (big && el && el.classList.contains('fm-float')) el.classList.add('big');
+  }
+  /* 광석 하나를 깨뜨립니다: 조각, 반짝임, 광차로 날아가는 SODA, 값 글자 */
+  function crack(sc, c, it, quiet) {
+    var t = performance.now() / 1000, p = mineSpot(sc, c), cx = p[0], cy = p[1] - 5, i;
+    c.gone = t;
+    if (MOTION) {
+      for (i = 0; i < 12; i++) {
+        var an = Math.PI * (1.05 + hsh(i, c.s + sc.gen) * 0.9), sp = 16 + hsh(c.s, i) * 26;
+        sc.fx.push({ x: cx, y: cy, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp, t0: t, life: 0.5 + hsh(i, 3) * 0.35, c: [MC.lit, MC.mid, MC.hi, '#4A3A30'][i % 4], s: i % 3 ? 0.5 : 1 });
+      }
+      if (it.big) for (i = 0; i < 10; i++) sc.fx.push({ x: cx + (hsh(i, 9) - 0.5) * 10, y: cy + (hsh(9, i) - 0.5) * 6, vx: 0, vy: -8 - hsh(i, 4) * 8, t0: t + i * 0.03, life: 0.9, c: '#FFD45E', star: 1 });
+      sc.fx.push({ x: cx, y: cy, t0: t, life: 0.18, flash: 1 });
+      sc.coins.push({ x0: cx, y0: cy, t0: t + 0.05, dur: 0.55 });
+    } else sc.pile = sc.pileT;
+    if (!quiet || it.big) mineAt(sc, cx, cy - 4, '+' + it.y + ' SODA' + (it.big ? ' · 큰 광석' : ''), it.big);
+    if (!MOTION) renderMine(sc, t);
+  }
+  /* 곡괭이를 휘둘러 광석 c를 캡니다(움직임 줄이기면 바로) */
+  function swing(sc, c, it) {
+    c.hit = 1;
+    if (!MOTION) { crack(sc, c, it); return; }
+    var p = mineSpot(sc, c), tx = p[0], ty = p[1] - 5, gx = tx + 7, gy = ty + 5, a1 = Math.atan2(ty - gy, tx - gx);
+    sc.picks.push({ c: c, it: it, gx: gx, gy: gy, a0: a1 + 1.35, a1: a1, t0: performance.now() / 1000, done: 0 });
+    mineLoop();
+  }
+  function stepMine(sc, t) {
+    sc.picks = sc.picks.filter(function (k) {
+      var p = (t - k.t0) / 0.2;
+      if (p >= 0.62 && !k.done) { k.done = 1; crack(sc, k.c, k.it, k.quiet); }
+      return t - k.t0 < 0.38;
+    });
+    sc.fx = sc.fx.filter(function (f) { return t - f.t0 < f.life; });
+    sc.coins = sc.coins.filter(function (q) { if (t - q.t0 >= q.dur) { sc.pile = Math.min(sc.pileT, sc.pile + 1); return false; } return true; });
+    if (!sc.coins.length && !sc.picks.length) sc.pile = sc.pileT;
+    sc.cr = sc.cr.filter(function (c) { return !(c.out && t - c.out > 0.5); });
+  }
+  function renderMine(sc, t) {
+    var g = sc.ctx, W = sc.W, LX = mineLX(W);
+    g.clearRect(0, 0, W, MH);
+    g.drawImage(sc.bg, 0, 0, W, MH);
+    var fl = MOTION ? 0.75 + 0.12 * Math.sin(t * 6.3) + 0.07 * Math.sin(t * 17.3 + 1) : 0.8;
+    g.globalAlpha = fl * 0.55; g.drawImage(lampCv(), LX - 40, -25, 80, 80); g.globalAlpha = 1;
+    /* 캔 자리: 파인 구멍과 부스러기 */
+    sc.cr.forEach(function (c) {
+      if (!c.gone) return;
+      var p = mineSpot(sc, c);
+      ellD(g, '#120E0C', p[0], p[1] - 3, 3.2, 2.2); ellD(g, '#1D1714', p[0], p[1] - 2.6, 2.4, 1.4);
+      dp(g, '#4A3A30', p[0] - 3, p[1] - 0.5, 1, 0.5); dp(g, '#3A2E26', p[0] + 2, p[1], 0.5, 0.5);
+    });
+    /* 광석 */
+    sc.cr.forEach(function (c) {
+      if (c.gone) return;
+      var p = mineSpot(sc, c), a = 1;
+      if (MOTION && c.born) a = clamp((t - c.born) / 0.45, 0, 1);
+      if (c.out) a = MOTION ? clamp(1 - (t - c.out) / 0.45, 0, 1) : 0;
+      if (a <= 0) return;
+      var pulse = MOTION ? 0.45 + 0.25 * Math.sin(t * 1.7 + c.ph) : 0.55;
+      g.globalAlpha = a * pulse; g.drawImage(glowCv(), p[0] - 12, p[1] - 17, 24, 24);
+      g.globalAlpha = a; g.drawImage(crystalCv(c.v), p[0] - 7, p[1] - 12, 14, 13);
+      g.globalAlpha = 1;
+      if (MOTION) {                                                   // 반짝임: 광석마다 다른 때에 끝이 반짝
+        var tw = (t * 0.55 + c.ph) % 3.2;
+        if (tw < 0.35) { var s = Math.sin(tw / 0.35 * Math.PI), sx = p[0] + (c.v === 1 ? -0.5 : 0), sy = p[1] - 11.5;
+          g.globalAlpha = s; dp(g, '#FFFFFF', sx, sy - 1, 0.5, 2.5); dp(g, '#FFFFFF', sx - 1, sy, 2.5, 0.5); g.globalAlpha = 1; }
+      }
+    });
+    /* 광차의 SODA(7일 동안 캔 광석 하나에 하나, 15개까지) */
+    var cx = cartX(W), n = Math.min(15, sc.pile), rows = [[6, 59], [5, 57.5], [4, 56]], k = 0;
+    rows.forEach(function (rw, ri) {
+      for (var j = 0; j < rw[0] && k < n; j++, k++) {
+        var x = cx + 4 + ri * 2 + j * 4 + (hsh(j, ri) - 0.5);
+        ellD(g, '#15453C', x, rw[1] + 0.6, 2.1, 1.3); ellD(g, '#2E8A78', x, rw[1] + 0.3, 1.8, 1); dp(g, '#86DCC7', x - 1, rw[1], 1.5, 0.5);
+      }
+    });
+    /* 곡괭이 */
+    sc.picks.forEach(function (k2) {
+      var p = clamp((t - k2.t0) / 0.2, 0, 1), e = p < 0.62 ? (p / 0.62) * (p / 0.62) : 1, a = k2.a0 + (k2.a1 - k2.a0) * e;
+      if (t - k2.t0 > 0.28) g.globalAlpha = clamp(1 - (t - k2.t0 - 0.28) / 0.1, 0, 1);
+      drawPick(g, k2.gx, k2.gy, a); g.globalAlpha = 1;
+    });
+    /* 조각 · 반짝 · 날아가는 SODA */
+    sc.fx.forEach(function (f) {
+      var u = t - f.t0; if (u < 0) return;
+      var a = clamp(1 - u / f.life, 0, 1);
+      if (f.flash) { g.globalAlpha = a * 0.8; discD(g, '#E9FFF9', f.x, f.y, 3 + u * 14); g.globalAlpha = 1; return; }
+      var x = f.x + f.vx * u, y = f.y + f.vy * u + (f.star ? 0 : 70 * u * u);
+      g.globalAlpha = a;
+      if (f.star) { var s = 0.5 + 0.5 * Math.sin(u * 22); dp(g, f.c, Math.round(x * S) / S, Math.round(y * S) / S - 0.5 * s, 0.5, 0.5 + s); dp(g, f.c, Math.round(x * S) / S - 0.5 * s, Math.round(y * S) / S, 0.5 + s, 0.5); }
+      else dp(g, f.c, Math.round(x * S) / S, Math.round(y * S) / S, f.s, f.s);
+      g.globalAlpha = 1;
+    });
+    sc.coins.forEach(function (q) {
+      var u = clamp((t - q.t0) / q.dur, 0, 1); if (t < q.t0) return;
+      var x1 = cx + 14, y1 = 57, x = q.x0 + (x1 - q.x0) * u, y = q.y0 + (y1 - q.y0) * u - Math.sin(u * Math.PI) * 14;
+      ellD(g, '#15453C', x, y + 0.3, 1.9, 1.9); ellD(g, '#3FA48D', x, y, 1.6, 1.6); dp(g, '#C9F5EA', x - 0.5, y - 1, 1, 0.5);
+    });
+  }
+  function mineLoop() { if (!MRAF && MOTION) MRAF = requestAnimationFrame(mineFrame); }
+  var MLAST = 0;
+  function mineFrame(ts) {
+    MRAF = 0;
+    var sc = MSC;
+    if (!sc || !sc.box.isConnected) { if (sc && sc.ro) sc.ro.disconnect(); if (sc && MIO) MIO.unobserve(sc.box); MSC = null; return; }
+    if (document.hidden) return;                                       // 다시 보일 때 visibilitychange 가 이어 줍니다
+    var t = ts / 1000, busy = sc.picks.length || sc.fx.length || sc.coins.length;
+    if (sc.vis && sc.box.offsetParent !== null && (busy || t - MLAST >= 0.05)) { MLAST = t; stepMine(sc, t); renderMine(sc, t); }
+    if (sc.vis) MRAF = requestAnimationFrame(mineFrame);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && MSC) mineLoop(); });
+  /* 상자 크기가 바뀌면 너비를 다시 맞춥니다(광석은 새 자리로) */
+  function mineFitW(sc) {
+    if (!sc.box.isConnected || sc.box.offsetParent === null) return;
+    var W = mineW(sc.box); if (W === sc.W) return;
+    sc.W = W; sizeMine(sc); paintMineBg(sc);
+    sc.cr = []; sc.picks = []; sc.fx = []; sc.coins = []; sc.pile = sc.pileT;
+    mineSync(sc, sc.left, sc.pileT);
+    sc.cr.forEach(function (c) { c.born = 0; });
+    renderMine(sc, performance.now() / 1000);
+  }
+  function minedAll(st) { return st.days.reduce(function (a, x) { return a + x.mined; }, 0); }
+  /* 상자(box) 안에 광산을 그립니다. st: SodaMine.state(), o: { dig, after } */
+  function mountMine(box, st, o) {
+    var host = box.querySelector('.fm-sv') || box, cv = document.createElement('canvas');
+    cv.className = 'fm-cv'; cv.setAttribute('role', 'img');
+    host.innerHTML = ''; host.appendChild(cv);
+    var sc = { box: box, cv: cv, ctx: cv.getContext('2d'), o: o || {}, W: mineW(box), cr: [], fx: [], picks: [], coins: [], vis: true, left: 0, pile: 0, pileT: 0, gen: 0 };
+    sizeMine(sc); paintMineBg(sc);
+    sc.pile = minedAll(st);
+    mineSync(sc, st.left, sc.pile);
+    sc.cr.forEach(function (c) { c.born = 0; });                       // 처음 그릴 때는 바로 보이게
+    if (MSC && MSC !== sc && MSC.ro) MSC.ro.disconnect();
+    MSC = sc; box.__mn = sc;
+    cv.setAttribute('aria-label', 'SODA 광산. 남은 광석 ' + st.left + '개');
+    renderMine(sc, performance.now() / 1000);
+    if (window.ResizeObserver) { var rq = 0; sc.ro = new ResizeObserver(function () { cancelAnimationFrame(rq); rq = requestAnimationFrame(function () { mineFitW(sc); }); }); sc.ro.observe(box); }
+    if ('IntersectionObserver' in window) {
+      if (!MIO) MIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.target.__mn) e.target.__mn.vis = e.isIntersecting; }); mineLoop(); });
+      MIO.observe(box);
+    }
+    box.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a,button')) return;
+      var f = mineFit(sc), c = nearest(sc, (e.clientX - f.r.left - f.ox) / f.k, (e.clientY - f.r.top - f.oy) / f.k);
+      if (!c) return;
+      var r = sc.o.dig ? sc.o.dig(1) : null;
+      if (!r || !r.n) return;
+      swing(sc, c, r.list[0]);
+      if (sc.o.after) sc.o.after(r);
+    });
+    mineLoop();
+    return sc;
+  }
+  /* 하나 캐기(단추): 남은 광석 가운데 왼쪽 위에서 가장 가까운 것 */
+  function mineOne(sc) {
+    var al = alive(sc); if (!al.length) return null;
+    var c = al.slice().sort(function (a, b) { var p = mineSpot(sc, a), q = mineSpot(sc, b); return (p[0] + p[1] * 0.4) - (q[0] + q[1] * 0.4); })[0];
+    var r = sc.o.dig(1); if (!r || !r.n) return r;
+    swing(sc, c, r.list[0]);
+    if (sc.o.after) sc.o.after(r);
+    return r;
+  }
+  /* 모두 캐기: 벽의 광석이 차례로 깨집니다(값 글자는 큰 광석만) */
+  function mineAll(sc) {
+    var r = sc.o.dig(Infinity); if (!r || !r.n) return r;
+    var al = alive(sc).sort(function (a, b) { return mineSpot(sc, a)[0] - mineSpot(sc, b)[0]; });
+    al.forEach(function (c, i) {
+      var it = r.list[i] || { y: 0, big: false };
+      c.hit = 1;
+      if (!MOTION) { crack(sc, c, it, true); return; }
+      setTimeout(function () { if (sc.box.isConnected) { crack(sc, c, it, true); mineLoop(); } }, i * 95);
+    });
+    if (sc.o.after) sc.o.after(r);
+    return r;
+  }
 
   /* ---------- 화면 공통 ---------- */
   var COIN = coinSvg();
@@ -8921,19 +9370,31 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<button type="button" class="btn' + (off ? '' : ' primary') + ' fm-qbtn"' + (off ? ' disabled' : '') + '>' + (z.cur ? '이어서 풀기' : '퀴즈 풀기') + '</button></div>';
   }
 
+  /* ---------- SODA 캐기 칸(농장 칸 옆) ---------- */
+  function minTxt(m) { return m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분'; }
+  function mineBox() {
+    var st = mineState(); if (!st) return '';
+    var td = st.today, has = st.left > 0;
+    var head = has ? '광석 ' + st.left + '개' : td.ore ? '오늘 ' + td.mined + '개 캠' : '광석 없음';
+    var p = 'Lehrwerk 학습 앱에서 5분 공부할 때마다 광석이 하나 쌓입니다. ' + (td.min ? '오늘은 ' + minTxt(td.min) + ' 공부했습니다.' : '광석 하나에 SODA 2, 큰 광석은 5.');
+    return '<div class="fm-qz fm-mnb' + (has ? ' on' : '') + '"><div class="fm-g-h"><span>SODA 캐기</span><b>' + head + '</b></div><p>' + esc(p) + '</p>' +
+      '<button type="button" class="btn' + (has ? ' primary' : '') + ' fm-mnbtn">' + (has ? '캐러 가기' : '광산 보기') + '</button></div>';
+  }
+
   /* ---------- 목표·기록 허브의 「나의 농장」 ----------
      ctx: { id(지금 레벨), info(허브가 만든 레벨 정보), back(허브 다시 그리기), backLabel } */
-  var cardCtx = null;
+  var cardCtx = null, WANT = null;
   function card(el, ctx) {
     if (!el || !ctx || !FM[ctx.id]) return;
     cardCtx = ctx;
+    var want = WANT && now() - WANT.t < 20000 ? WANT.tab : null; WANT = null;   // 목차의 SODA 줄(vokalab/#mine)에서 왔을 때
     if (farmOff(ctx.id)) { offCard(el, ctx); return; }
     el.classList.remove('fm-off');
     var careN = load(ctx.id) ? visit(ctx.id) : 0, news = perkLines(perks(ctx.info), ctx.id, careN);
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now(), anyProd = false, anyHungry = false;
     ids.forEach(function (id) { var a = alerts(farms[id], t); if (a.prodN) anyProd = true; if (a.hungry) anyHungry = true; });
     var head = '<div class="fm-card-h"><h2>나의 농장</h2><span class="fm-env"><span class="fm-env-t">' + esc(envText(t)) + '</span></span>' + autoBtn(ctx.id) + sodaTag(wallet()) + offBtn(ctx.id) + '</div>';
-    var side = missBox(ctx.id) + (ctx.noGoal ? streakBox(ctx.info) : goalBox(ctx.info)) + quizBox(ctx.info) + '<div class="fm-acts">' +
+    var side = missBox(ctx.id) + (ctx.noGoal ? streakBox(ctx.info) : goalBox(ctx.info)) + quizBox(ctx.info) + mineBox() + '<div class="fm-acts">' +
       '<button type="button" class="btn' + (anyHungry ? ' fm-hot' : '') + '" data-fm="feed">먹이 주기</button>' +
       '<button type="button" class="btn' + (anyProd ? ' fm-hot' : '') + '" data-fm="collect"' + (anyProd ? '' : ' disabled') + '>수확하기</button>' +
       '<button type="button" class="btn primary" data-fm="open">농장 · 상점</button></div>';
@@ -8965,6 +9426,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     el.querySelector('[data-fm="collect"]').onclick = function () { var r = collectAll(ids); if (r.soda) toast(r.n + '개를 수확했습니다 · SODA +' + r.soda); card(el, ctx); };
     el.querySelector('[data-fm="open"]').onclick = function () { open(ctx); };
     var qb = el.querySelector('.fm-qbtn'); if (qb) qb.onclick = function () { quiz(ctx, 'card'); };
+    var mb = el.querySelector('.fm-mnbtn'); if (mb) mb.onclick = function () { open(ctx, { tab: 'mine' }); };
+    if (want && mineOn()) open(ctx, { tab: want });
   }
 
   function offCard(el, ctx) {
@@ -8999,6 +9462,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (live && ctx.info && ctx.info.quota > 0) {
       var T = dnum(t), got = !!F.cl['g' + T], z = quizToday(ctx.id, ctx.info);
       line2 = (got ? '오늘의 목표 달성' : '오늘의 목표 ' + Math.min(ctx.info.today, ctx.info.quota) + '/' + ctx.info.quota) + ' · 퀴즈 SODA +' + fmtN(z.soda);
+      var ms = mineState(); if (ms && ms.left) line2 += ' · 광석 ' + ms.left + '개';
     } else if (!live) line2 = '이 레벨의 목표를 정하면 ' + jo(FM[ctx.id].name, '이', '가') + ' 열립니다.';
     var warn = a.sick ? '아픈 동물이 있습니다' : a.cold ? '추워요 · 난방 장치가 필요합니다' : a.hungry ? '배고픈 동물 ' + a.hungry + '마리' : a.prodN ? '수확물 ' + a.prodN + '개' : '';
     el.className = 'l4-farm';
@@ -9013,11 +9477,15 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   /* ---------- 농장 화면 ---------- */
   var V = null;   // { ctx, tab, shop, world, scenes }
   function open(ctx, focus) {
-    V = { ctx: ctx, tab: (V && V.ctx === ctx && V.tab) || 'care', shop: ctx.id, focus: focus || null };
+    V = { ctx: ctx, tab: (focus && focus.tab) || (V && V.ctx === ctx && V.tab) || 'care', shop: ctx.id, focus: focus || null };
+    if (V.tab === 'mine' && !mineOn()) V.tab = 'care';
     renderView(true);
     window.scrollTo(0, 0); if (hub) hub.scrollTop = 0;
     if (focus && focus.an) { var p = focus.an.split(':'); setTimeout(function () { animalDialog(p[0], p[1]); }, 60); }
   }
+  document.addEventListener('visibilitychange', function () {   // 다른 앱에서 공부하고 돌아오면 SODA 캐기 탭의 광석을 다시 셉니다
+    if (!document.hidden && V && V.tab === 'mine' && V.mine && V.mine.box.isConnected && V.mineFresh) V.mineFresh();
+  });
   function renderView(full) {
     if (!V || !hub) return;
     var ctx = V.ctx;
@@ -9026,10 +9494,13 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var ids = worldIds(ctx.id), farms = viewAll(ids), t = now();
     if (V.shop && ids.indexOf(V.shop) < 0) V.shop = ctx.id;
     var top = '<div class="fm-top"><div class="fm-top-a">' + sodaTag(wallet(), true) + autoBtn(ctx.id) + offBtn(ctx.id) + '</div>' + goalBox(ctx.info) + quizBox(ctx.info) + '</div>';
-    var tabs = '<div class="fm-tabs" role="tablist">' + [['care', '돌보기'], ['shop', '상점'], ['log', 'SODA 기록'], ['help', '농장 안내']].map(function (x) {
+    var TABS = [['care', '돌보기'], ['mine', 'SODA 캐기'], ['shop', '상점'], ['log', 'SODA 기록'], ['help', '농장 안내']].filter(function (x) { return x[0] !== 'mine' || mineOn(); });
+    var tabs = '<div class="fm-tabs" role="tablist" data-n="' + TABS.length + '">' + TABS.map(function (x) {
       return '<button type="button" role="tab" class="fm-tab' + (V.tab === x[0] ? ' on' : '') + '" data-t="' + x[0] + '" aria-selected="' + (V.tab === x[0]) + '">' + x[1] + '</button>';
     }).join('') + '</div>';
-    var body = V.tab === 'shop' ? shopHtml(ids, farms) : V.tab === 'log' ? logHtml(ids, farms) : V.tab === 'help' ? helpHtml() : careHtml(ids, farms, t);
+    var mst = V.tab === 'mine' ? mineState() : null;
+    if (V.tab === 'mine' && !mst) V.tab = 'care';
+    var body = V.tab === 'mine' ? mineHtml(mst) : V.tab === 'shop' ? shopHtml(ids, farms) : V.tab === 'log' ? logHtml(ids, farms) : V.tab === 'help' ? helpHtml() : careHtml(ids, farms, t);
     var root = hub.querySelector('.fm-root');
     if (full || !root) {
       hub.innerHTML = '<div class="wrap fm-root"><header class="hd"><img class="logo" src="' + (window.__LOGO || '') + '" alt=""><div><h1>나의 농장</h1><p class="sub"><span class="fm-env-t">' + esc(envText(t)) + '</span></p></div>' +
@@ -9050,6 +9521,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       Object.keys(V.scenes).forEach(function (id) { refreshScene(V.scenes[id], farms[id]); });
     }
     bindView(root, ids);
+    if (V.tab === 'mine') bindMine(root, mst);
   }
   function bindView(root, ids) {
     bindAuto(root, function () { renderView(); });
@@ -9099,6 +9571,63 @@ window.__okKO=__okKO;window.__okDE=__okDE;
         '<div class="fm-ans-list">' + (rows || '<p class="muted">아직 동물이 없습니다. 상점에서 데려올 수 있습니다.</p>') + '</div></section>';
     }).join('');
   }
+  /* ---------- SODA 캐기 탭 ---------- */
+  var MINE_RULES = ['학습 앱에서 화면을 보며 누르거나 쓰거나 넘긴 5분마다 광석이 하나 생깁니다. 「나의 학습」의 학습 시간과 같은 기록입니다. 같은 5분에 학습 앱을 여러 개 열어도 광석은 하나입니다.',
+    'Vokalab 학습 시간은 광석으로 세지 않습니다. Vokalab에서는 오늘의 목표와 단어 퀴즈로 SODA를 받습니다.',
+    '광석은 하루 24개(2시간)까지 생기고, 7일 동안 캘 수 있습니다. 7일이 지난 광석은 사라집니다.',
+    '광석을 캐면 보통 SODA 2, 가끔 나오는 큰 광석은 SODA 5를 받습니다. 캔 SODA는 모든 농장이 함께 씁니다.',
+    '학습 포탈이나 Lehrwerk 회원으로 로그인했다면, 다른 기기에서 공부한 시간은 이 기기에서 Lehrwerk 목차나 학습 앱을 연 뒤에 함께 셉니다.'];
+  function mineHtml(st) {
+    return '<section class="card fm-mine"><div class="fm-farm-h"><h2>SODA 캐기</h2>' + sodaTag(wallet()) + '</div>' +
+      '<p class="muted">Lehrwerk 학습 앱에서 5분 공부할 때마다 SODA 광석이 하나 쌓입니다. 광석을 누르면 캐서 SODA가 됩니다.</p>' +
+      '<div class="fm-sc fm-mn-sc"><div class="fm-sv"></div><div class="fm-ov"><span class="fm-tag">SODA 광산</span><span class="fm-mn-n"></span></div>' +
+      '<div class="fm-mn-empty" hidden><b>캘 광석이 없습니다</b><span>Lehrwerk 학습 앱에서 5분 공부할 때마다 광석이 하나 생깁니다.</span></div></div>' +
+      '<div class="fm-mn-a"><button type="button" class="btn primary" data-mine="1">하나 캐기</button><button type="button" class="btn" data-mine="all">모두 캐기</button>' +
+      '<a class="btn" href="../#inhalt">Lehrwerk에서 공부하기</a></div>' +
+      '<div class="fm-mn-info">' + mineInfo(st) + '</div></section>';
+  }
+  function mineInfo(st) {
+    var td = st.today, rows = st.days.slice().reverse().filter(function (x) { return x.raw || x.got; }), apps = Object.keys(td.apps).sort(function (a, b) { return td.apps[b] - td.apps[a]; });
+    var tbl = rows.length ? '<table class="fm-mn-t"><thead><tr><th>날짜</th><th>공부한 시간</th><th>광석</th><th>캔 광석</th><th>받은 SODA</th></tr></thead><tbody>' + rows.map(function (x) {
+      return '<tr><td>' + esc(x.label) + '</td><td>' + minTxt(x.min) + '</td><td>' + x.ore + '개' + (x.raw > x.ore ? '<small>하루 24개까지</small>' : '') + '</td><td>' + x.mined + '개' + (x.left ? '<small>남은 ' + x.left + '개</small>' : '') + '</td><td>+' + fmtN(x.got) + '</td></tr>';
+    }).join('') + '</tbody></table>' : '<p class="muted">최근 7일 동안 Lehrwerk 학습 앱에서 공부한 기록이 없습니다.</p>';
+    return '<div class="fm-mn-sum"><div><span>오늘 공부한 시간</span><b>' + minTxt(td.min) + '</b><em>Vokalab 제외</em></div><div><span>오늘 생긴 광석</span><b>' + td.ore + '개</b><em>하루 24개까지</em></div>' +
+      '<div class="tot"><span>캘 수 있는 광석</span><b>' + st.left + '개</b><em>7일 동안 캘 수 있음</em></div></div>' +
+      '<h3>최근 7일</h3>' + tbl +
+      (apps.length ? '<h3>오늘 공부한 곳</h3><p class="fm-mn-apps">' + apps.map(function (a) { return '<span lang="de">' + esc(window.SodaMine.name(a)) + '</span> ' + minTxt(td.apps[a] * window.SodaMine.MIN); }).join(' · ') + '</p>' : '') +
+      '<h3>SODA 캐기 안내</h3><ul class="fm-mn-r">' + MINE_RULES.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>';
+  }
+  /* 광산 그림을 붙이고 단추를 잇습니다. 캘 때마다 그림은 그대로 두고 숫자·표만 고칩니다 */
+  function bindMine(root, st) {
+    var box = root.querySelector('.fm-mn-sc'); if (!box || !st) return;
+    var id = V.ctx.id;
+    function paint(s) {
+      box.querySelector('.fm-mn-n').textContent = s.left ? '광석 ' + s.left + '개' : '광석 없음';
+      box.querySelector('.fm-mn-empty').hidden = s.left > 0;
+      root.querySelectorAll('[data-mine]').forEach(function (b) { b.disabled = !s.left; });
+    }
+    /* 숫자·표·광석을 지금 기록에 맞춥니다(캔 뒤, 다른 앱에서 공부하고 돌아왔을 때) */
+    function fresh() {
+      var s = mineState(); if (!s || !V || !V.mine) return null;
+      mineSync(V.mine, s.left, minedAll(s));
+      var bal = fmtN(wallet());
+      root.querySelectorAll('.fm-soda b').forEach(function (b) { b.textContent = bal; });
+      var info = root.querySelector('.fm-mn-info'); if (info) info.innerHTML = mineInfo(s);
+      paint(s);
+      return s;
+    }
+    function after(r) {
+      var news = perkLines(perks(V.ctx.info), id, 0);                 // 처음 할 일: SODA 광석 캐기
+      fresh();
+      if (r && r.n > 1) news.unshift('광석 ' + r.n + '개를 캤습니다' + (r.big ? '(큰 광석 ' + r.big + '개)' : '') + ' · SODA +' + r.soda);
+      if (news.length) toast(news);
+    }
+    V.mine = mountMine(box, st, { dig: function (k) { return dig(id, k); }, after: after });
+    V.mineFresh = fresh;
+    paint(st);
+    root.querySelector('[data-mine="1"]').onclick = function () { if (V && V.mine) mineOne(V.mine); };
+    root.querySelector('[data-mine="all"]').onclick = function () { if (V && V.mine) mineAll(V.mine); };
+  }
   function shopHtml(ids, farms) {
     var id = V.shop, F = farms[id], bal = wallet(), sea = season(now());
     var chips = ids.length > 1 ? '<div class="fm-shop-f">' + ids.map(function (x) { return '<button type="button" class="chip' + (x === id ? ' on' : '') + '" data-shop="' + x + '">' + esc(farmTitle(x)) + '</button>'; }).join('') + '</div>' : '';
@@ -9118,20 +9647,22 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<p class="muted">SODA는 모든 농장이 함께 씁니다. 산 물건은 고른 농장(' + esc(farmTitle(id)) + ')에서 씁니다.</p>' + items + '</section>';
   }
   function logHtml(ids, farms) {
-    var g = 0, gn = 0, q = 0, w = 0, bo = 0, e = 0, s = 0, evs = [];
+    var g = 0, gn = 0, q = 0, w = 0, bo = 0, e = 0, s = 0, evs = [], mc = {};
     IDS.forEach(function (id) {
       var F = farms[id] || load(id); if (!F) return;
-      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') q += v; else if (k[0] === 'k' || k[0] === 'l' || k[0] === 'n') bo += v; else w += v; });
+      Object.keys(F.cl).forEach(function (k) { var v = +F.cl[k] || 0; if (k[0] === 'g') { g += v; gn++; } else if (k[0] === 'q') q += v; else if (k[0] === 'm') mc[k] = Math.max(mc[k] || 0, v); else if (k[0] === 'k' || k[0] === 'l' || k[0] === 'n') bo += v; else w += v; });
       e += sum(F.bank.e); s += sum(F.bank.s);
       F.ev.forEach(function (x) { if (Array.isArray(x)) evs.push([x[0], id, x[1]]); });
     });
     evs.sort(function (a, b) { return b[0] - a[0]; });
+    var mn = sum(mc);
     var rows = evs.slice(0, 40).map(function (x) { return '<li><time>' + dateLabel(x[0]) + '</time><span class="fm-lg-f">' + esc((lvl(x[1]) || {}).label || '') + '</span><span>' + esc(x[2]) + '</span></li>'; }).join('');
     return '<section class="card fm-log"><h2>SODA 기록</h2><div class="fm-sum">' +
       '<div><span>오늘의 목표</span><b>+' + fmtN(g) + '</b><em>' + gn + '번 달성</em></div><div><span>단어 퀴즈</span><b>+' + fmtN(q) + '</b><em>맞힌 단어 1개마다 +' + QUIZ_WORD + '</em></div>' +
+      '<div><span>SODA 캐기</span><b>+' + fmtN(mn) + '</b><em>Lehrwerk 학습 5분마다 광석 1개</em></div>' +
       '<div><span>수확</span><b>+' + fmtN(e) + '</b><em>달걀·양털 등</em></div><div><span>보너스</span><b>+' + fmtN(bo) + '</b><em>연속 목표·학습 이정표·처음 할 일</em></div>' +
       '<div><span>선물 · 행운</span><b>+' + fmtN(w) + '</b><em>새 농장 선물, 별똥별</em></div><div><span>쓴 SODA</span><b>−' + fmtN(s) + '</b><em>먹이·동물·시설</em></div>' +
-      '<div class="tot"><span>남은 SODA</span><b>' + fmtN(g + q + e + w + bo - s) + '</b><em>모든 농장 합계</em></div></div>' +
+      '<div class="tot"><span>남은 SODA</span><b>' + fmtN(g + q + mn + e + w + bo - s) + '</b><em>모든 농장 합계</em></div></div>' +
       '<h3>최근 소식</h3><ul class="fm-lg">' + (rows || '<li><span>아직 소식이 없습니다.</span></li>') + '</ul></section>';
   }
   function helpHtml() {
@@ -9140,8 +9671,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받고, 그 레벨 농장의 동물이 모두 배불리 먹습니다(아프지 않은 동물은 건강도 +' + GOAL_HP + '). 레벨마다 하루 한 번입니다.</li>' +
       '<li><b>연속 목표</b>: 오늘의 목표를 이어서 채우면 3일째 SODA +10, 7일째 +30, 14일째 +50, 30일째 +100을 더 받습니다. 그 뒤로는 30일마다 +100입니다. 하루를 건너뛰면 다시 1일부터 셉니다.</li>' +
       '<li><b>학습 이정표</b>: 그 레벨에서 외운 단어(학습됨·테스트 통과)가 ' + MILES.slice(0, 4).join('·') + '개… 를 넘을 때마다 SODA를 받습니다. 단어 10개마다 1(10~200)입니다.</li>' +
-      '<li><b>처음 할 일</b>: 오늘의 목표 채우기, 먹이 주기, 단어 퀴즈 풀기, 상점에서 물건 사기는 처음 할 때 SODA +10, 3일 연속 목표 채우기는 +20을 받습니다. 다 하면 칸이 사라집니다.</li>' +
+      '<li><b>처음 할 일</b>: 오늘의 목표 채우기, 먹이 주기, 단어 퀴즈 풀기, 상점에서 물건 사기, SODA 광석 캐기는 처음 할 때 SODA +10, 3일 연속 목표 채우기는 +20을 받습니다. 다 하면 칸이 사라집니다.</li>' +
       '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 학습됨·테스트 통과 단어에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
+      (mineOn() ? '<li><b>SODA 캐기</b>: Lehrwerk 학습 앱(Vokalab 제외)에서 5분 공부할 때마다 광석이 하나 쌓입니다. 「SODA 캐기」에서 광석을 캐면 SODA 2, 가끔 나오는 큰 광석은 SODA 5를 받습니다. 광석은 하루 24개까지 생기고 7일 동안 캘 수 있습니다.</li>' : '') +
       '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 별가루 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
       '<li><b>새 농장 선물</b>: 농장이 처음 열릴 때 SODA ' + WELCOME_SODA + '을 받습니다.</li></ul>' +
       '<h3>돌보기</h3><ul><li>배부름은 36시간이면 다 떨어집니다. 오늘의 목표를 채우면 동물이 배불리 먹고, 그렇지 않은 날에는 먹이를 주세요. 한 마리가 하루에 먹이 1개를 먹습니다.</li>' +
@@ -9173,7 +9705,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var it = itemOf(id, k), bal = wallet(), F = load(id);
     if (!it || !F) return;
     var why = canBuy(F, it, bal);
-    if (why) { toast(why === 'SODA 부족' ? 'SODA가 모자랍니다. 오늘의 목표와 단어 퀴즈로 SODA를 모아 보세요.' : why); return; }
+    if (why) { toast(why === 'SODA 부족' ? 'SODA가 모자랍니다. 오늘의 목표, 단어 퀴즈, SODA 캐기로 SODA를 모아 보세요.' : why); return; }
     var go = function () {
       closeDialog();
       var r = buy(id, k);
@@ -9352,8 +9884,21 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (lines.length) toast(lines);
     return r.goal;
   }
+  /* 목차의 SODA 줄(vokalab/#mine)에서 왔을 때 열 레벨: 마지막으로 연 레벨에 켜 둔 농장이 있으면 그 레벨, 없으면 가장 최근에 쓴 농장의 레벨.
+     lp: 허브의 마지막 자리 { i, x }. 돌려주는 값 { i, x } 또는 null */
+  function mineLevel(lp) {
+    if (!mineOn()) return null;
+    function on(id) { var F = load(id); return F && !offOf(F) ? F : null; }
+    if (lp && LEVELS[lp.i] && FM[LEVELS[lp.i].id] && on(LEVELS[lp.i].id)) return { i: lp.i, x: lp.x ? 1 : 0 };
+    var best = null, bm = -1;
+    IDS.forEach(function (id) { var F = on(id); if (F && (+F.m || 0) > bm) { bm = +F.m || 0; best = id; } });
+    for (var i = 0; best && i < LEVELS.length; i++) if (LEVELS[i].id === best) return { i: i, x: 0 };
+    return null;
+  }
   window.VokaFarm = {
     has: function (id) { return !!FM[id]; },
+    mineLevel: mineLevel,
+    want: function (tab) { WANT = { tab: tab, t: now() }; },          // 다음에 그리는 농장 칸에서 바로 그 탭을 엽니다(20초 안)
     off: function (id) { return farmOff(id); },                      // 그 레벨의 농장을 꺼 두었는지
     card: card, strip: strip, open: open, goal: goalCheck, merge: merge, toast: toast, goalSoda: GOAL_SODA,
     isOpen: function () { return !!(hub && hub.querySelector('.fm-root, .fm-qrun')); },
@@ -9368,7 +9913,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       eventOn: eventOn, eventsIn: eventsIn, eventNow: eventNow, has: has, prMax: prMax, FAC: FAC, EVK: EVK, scale2x: scale2x, sprHex: sprHex,
       setOff: setOff, farmOff: farmOff, offOf: offOf, perks: perks, visit: visit, streakOf: streakOf, bestStreak: bestStreak, streakBonus: streakBonus,
       wordsOf: wordsOf, mileSoda: mileSoda, MILES: MILES, MISS: MISS, missDone: missDone, markDone: markDone,
-      DECO: DECO, RARE: RARE, RARE_W: RARE_W, hasRare: hasRare, prOf: prOf, WORDS: WORDS, shopItems: shopItems, canBuy: canBuy, stName: stName }
+      DECO: DECO, RARE: RARE, RARE_W: RARE_W, hasRare: hasRare, prOf: prOf, WORDS: WORDS, shopItems: shopItems, canBuy: canBuy, stName: stName,
+      dig: dig, mineLog: mineLog, mineState: mineState, mineOn: mineOn, mineCl: mineCl, farmSoda: farmSoda, mineLevel: mineLevel, mineSpots: mineSpots }
   };
 })();
 </script>
@@ -10700,6 +11246,12 @@ function makeLevel(L, shell) {
   setTimeout(autoSpace, 3000);
   rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine');
   showCover(true);
+  /* 목차 「오늘 할 것」의 SODA 줄(vokalab/#mine): 켜 둔 농장이 있는 레벨(마지막으로 연 레벨 먼저)을 열고 SODA 캐기로 갑니다 */
+  if (location.hash === '#mine') {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    var mp = window.VokaFarm && window.VokaFarm.mineLevel ? window.VokaFarm.mineLevel(lastPlace()) : null;
+    if (mp) { window.VokaFarm.want('mine'); if (mp.x) enterX(mp.i); else enter(mp.i); }
+  }
 })();
 </script>
 <!-- ===== SODA 공통 홈 화면에 앱 추가 ===== -->
