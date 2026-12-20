@@ -700,6 +700,66 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
 @media (max-width:640px){.sx-c1top{gap:14px}.sx-c1act{margin-left:38px}.sx-c1b{height:44px;font-size:14px}.sx-c1cell{flex:1 1 auto}.sx-c1cell .sx-c1b{padding:0 6px;gap:0 6px;line-height:42px}.sx-c1dl{width:40px}.sx-c1mark{width:42px;height:42px;font-size:15px}}
 @media (max-width:340px){.sx-c1act{margin-left:0}.sx-c1cell{flex:1 1 0}.sx-c1cell .sx-c1b small{display:none}}
 </style>
+<style id="sx-phone-css">
+/* ── 핸드폰 가독성 보정 (2026.12.20) ─────────────────────────────
+   · 폭 640px 이하에서는 양쪽 정렬 대신 왼쪽 정렬: 낱말 단위 줄바꿈(keep-all)과 양쪽 정렬이 겹치면 좁은 줄에서 낱말 사이가 크게 벌어짐.
+     위 lesson-css의 양쪽 정렬 규칙(p, .callout>div 등)과 같은 선택자로 덮어씀. 넓은 화면과 인쇄·PDF는 그대로 양쪽 정렬.
+   · 표 속 한국어 번역(.tc-ko)은 핸드폰에서 12px보다 작아지지 않게, 한 단계 진한 글자색으로.
+   · 입력칸은 16px 이상: 더 작으면 아이폰(iOS)이 칸을 누를 때 화면을 확대함.
+   · 그림(SVG)은 핸드폰에서 눌러 크게 봄(앱 스크립트의 「그림 크게 보기」). 설명 끝에 「크게 보기」 표시.
+   · 연습·부록·스크롤 보기의 글자 크기 단추: 핸드폰에서는 오른쪽 아래에 떠서 문제를 가리던 A−·A+·인쇄 대신 위쪽 「가」 단추.
+   · 다크 모드의 연습 끝 「다음 연습」 버튼: 밝은 바탕(--sx-navy)에 흰 글자라 읽기 어려워 어두운 글자로. */
+@media screen and (max-width:640px){
+  p{text-align:left}
+  .bq,.dgm-note,.dgm-lead,.trap p,.trap-note,.lk-intro,.summary-card .sum-title~div>div,.summary-card div div,.qe,.gt .gt-tip,.dgm-step-b>div:not(.dgm-step-t){text-align:left}
+  .callout>div,.callout>div p{text-align:left!important}
+  .tc-ko{font-size:max(12px,.86em);color:var(--text-s)}
+  .fig.fig-zoom{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fig.fig-zoom figcaption::after,.fig.fig-zoom.fz-nocap::after{content:'크게 보기';display:inline-block;margin-left:8px;padding:2px 9px 2px 24px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:0;white-space:nowrap;vertical-align:1px;color:var(--sx-navy);background:rgba(56,69,104,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23384568' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") 8px 50%/13px no-repeat}
+  .fig.fig-zoom.fz-nocap::after{display:block;width:max-content;margin:8px auto 0}
+  html[data-theme="dark"] .fig.fig-zoom figcaption::after,html[data-theme="dark"] .fig.fig-zoom.fz-nocap::after{background-color:rgba(174,185,221,.12);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23AEB9DD' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 20 20M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E")}
+  html:not(.pg-on) .sx-lesson .fc{display:none!important}
+  html:not(.pg-on) .sx-lesson .sx-bar-in{padding-right:calc(max(10px,env(safe-area-inset-right)) + 142px)}
+  html:not(.pg-on) .sx-lesson #sx-mini{display:none!important}
+  html:not(.pg-on) .sx-fzb{display:inline-flex}
+  html:not(.pg-on) .sx-fzp:not([hidden]){display:flex}
+}
+@media screen{
+  .qin{font-size:max(16px,.95em)}
+  .qtr{font-size:max(16px,.98em)}
+}
+.sx-fzb,.sx-fzp{display:none}
+.sx-fzb{position:fixed;top:max(10px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + 92px);z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;align-items:center;justify-content:center;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;font:700 16px/1 "Pretendard Variable","Pretendard","Noto Sans KR",system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.sx-fzb::after{content:'';position:absolute;inset:-3px;border-radius:inherit}
+.sx-fzb[aria-expanded="true"]{background:#384568;color:#fff;border-color:#384568}
+.sx-fzb:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+html[data-theme="dark"] .sx-fzb{background:rgba(27,32,40,.94);color:#E3E6F0;border-color:#3A4350;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+html[data-theme="dark"] .sx-fzb[aria-expanded="true"]{background:#AEB9DD;color:#14181E;border-color:#AEB9DD}
+.sx-fzp{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 48px);right:max(10px,env(safe-area-inset-right));z-index:2147482001;align-items:center;gap:6px;padding:6px 6px 6px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--bg-c);color:var(--text-s);box-shadow:0 8px 28px rgba(0,0,0,.16);font-size:14px;font-weight:600}
+.sx-fzp>span{margin-right:4px;white-space:nowrap}
+.sx-fzp b{min-width:26px;text-align:center;font-size:15px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.sx-fzp button{min-width:52px;height:44px;padding:0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--text);font:600 16px/1 inherit;cursor:pointer}
+.sx-fzp button:disabled{opacity:.4;cursor:default}
+.sx-fzp :focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+html[data-theme="dark"] .sx-fzp{box-shadow:0 8px 28px rgba(0,0,0,.5)}
+html[data-theme="dark"] .sx-end-nav .is-go span,html[data-theme="dark"] .sx-end-nav .is-go span em{color:#14181E}
+html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
+/* 그림 크게 보기 */
+.sx-fv{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+.sx-fv:focus{outline:none}
+.sx-fv-bar{flex:none;display:flex;align-items:center;gap:8px;min-height:54px;box-sizing:border-box;padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--bd);background:var(--bg-c)}
+.sx-fv-t{flex:1;min-width:0;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-fv-x{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sx-fv-x svg{width:24px;height:24px}
+.sx-fv-x:focus-visible{outline:3px solid #9DA6C6;outline-offset:-3px}
+.sx-fv-sc{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:22px 16px 26px;box-sizing:border-box}
+.sx-fv-in{margin:0 auto}
+.sx-fv-in svg{display:block;max-width:none;font-family:inherit}
+.sx-fv-cap{margin:14px auto 0;max-width:560px;text-align:center;font-size:14px;line-height:1.6;color:var(--text-m);word-break:keep-all}
+.sx-fv-hint{flex:none;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;line-height:1.5;color:var(--text-m);text-align:center;border-top:1px solid var(--bd);background:var(--bg-c);word-break:keep-all}
+.sx-fv-hint:empty{display:none}
+@media print{.sx-fzb,.sx-fzp,.sx-fv{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -809,6 +869,8 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
   </header>
   <main id="lx-main"></main>
   <div class="fc" data-no-print><button type="button" id="fb" class="fc-btn" aria-label="글자 작게">A−</button><button type="button" id="fa" class="fc-btn" aria-label="글자 크게">A+</button><button type="button" id="fp" class="fc-btn fc-print"><span style="font-size:15px" aria-hidden="true">⎙</span> 인쇄</button></div>
+  <button type="button" class="sx-fzb" id="sx-fzb" aria-label="글자 크기" title="글자 크기" aria-haspopup="dialog" aria-expanded="false" aria-controls="sx-fzp" data-no-print>가</button>
+  <div class="sx-fzp" id="sx-fzp" role="dialog" aria-label="글자 크기" hidden data-no-print><span>글자 크기</span><button type="button" data-fz="-1" aria-label="글자 작게">A−</button><b id="sx-fzv" aria-live="polite"></b><button type="button" data-fz="1" aria-label="글자 크게">A+</button></div>
   <div class="sx-toast" id="sx-toast" role="status" data-no-print><span>읽던 곳으로 이동했어요.</span><button type="button" id="sx-toast-top">처음부터</button></div>
 </div>
 
@@ -830,7 +892,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
 <script type="application/json" id="sx-links">{"01":{"fk":34},"02":{"fk":13},"03":{"ft":[["art","정관사"],["ein","부정관사와 kein"]],"fk":14,"sw":[1,6]},"04":{"ft":[["pron","인칭대명사"]],"fk":10},"05":{"ft":[["praes","현재형"],["imp","명령형"]],"fk":57,"sw":[1,12]},"06":{"fk":16,"sw":[4,55]},"07":{"fk":17},"08":{"ft":[["poss","소유관사"]],"fk":8},"09":{"ft":[["ein","부정관사와 kein"]],"fk":25,"sw":[1,8]},"10":{"ft":[["modal","화법조동사"]],"fk":21,"sw":[2,30]},"11":{"fk":9,"sw":[1,14]},"12":{"ft":[["perf","현재완료"]],"fk":33},"13":{"ft":[["praet","과거형"]],"fk":15},"14":{"fk":20,"sw":[1,10]},"15":{"fk":14,"sw":[1,8]},"16":{"ft":[["gpr","2격 전치사"]],"fk":13},"17":{"ft":[["refl","재귀대명사"]],"fk":14,"sw":[1,10]},"18":{"fk":33,"sw":[8,79]},"19":{"fk":17,"sw":[4,60]},"20":{"fk":33,"sw":[5,71]},"21":{"fk":4,"sw":[1,12]},"22":{"fk":15},"23":{"ft":[["adjw","정관사 뒤"],["adjx","세 가지 섞어서"]],"fk":11},"24":{"ft":[["adjm","ein · kein · mein 뒤"],["adjs","관사 없이"],["adjx","세 가지 섞어서"]],"fk":20,"sw":[1,12]},"25":{"fk":17,"sw":[2,16]},"26":{"fk":13},"27":{"fk":8,"sw":[2,38]},"28":{"fk":22,"sw":[5,40]},"29":{"ft":[["rel","관계대명사"]],"fk":17,"sw":[3,35]},"30":{"ft":[["k2","접속법 II"]],"fk":15,"sw":[4,31]},"31":{"ft":[["pass","수동태"]],"fk":10,"sw":[1,14]},"32":{"ft":[["part","분사를 형용사로"]],"fk":8,"sw":[2,16]},"33":{"ft":[["k1","접속법 I"]],"fk":6},"34":{"fk":14,"sw":[1,12]},"35":{"fk":16,"sw":[1,9]},"36":{"ft":[["vermut","추측의 화법조동사"]],"fk":6},"37":{"ft":[["gpr","2격 전치사"]],"fk":15,"sw":[2,37]},"38":{"ft":[["nom","명사체"]],"fk":6,"sw":[2,19]},"39":{"ft":[["nom","명사체"]],"fk":4},"40":{"fk":15,"sw":[1,12]},"41":{"ft":[["pattr","확장된 분사 수식어"]],"fk":5,"sw":[1,8]},"42":{"ft":[["passx","수동의 확장과 대체"]],"fk":5,"sw":[1,7]},"43":{"fk":5},"44":{"fk":8,"sw":[2,18]},"45":{"fk":6,"sw":[1,10]},"46":{"ft":[["appos","동격"]],"fk":11,"sw":[1,9]}}</script>
 <script type="application/json" id="sx-c1">{"ko":"C1 문법","de":"Grammatik C1","lessons":[{"n":"38","ko":"명사체 1 — 부사절을 전치사구로","de":"Nominalisierung I: Vom Nebensatz zur Präpositionalgruppe","title":"Lektion 38 · 명사체 1 — 부사절을 전치사구로","src":"lessons/L38.json?v=578118faac"},{"n":"39","ko":"명사체 2 — dass 문장을 명사구로","de":"Nominalisierung II: Vom dass-Satz zur Nominalgruppe","title":"Lektion 39 · 명사체 2 — dass 문장을 명사구로","src":"lessons/L39.json?v=70a43228b0"},{"n":"40","ko":"기능동사 구문","de":"Funktionsverbgefüge: Nomen-Verb-Verbindungen","title":"Lektion 40 · 기능동사 구문","src":"lessons/L40.json?v=d402ccb7fa"},{"n":"41","ko":"분사 구문 심화 — zu + 현재분사와 분사구문","de":"Erweiterte Partizipialattribute, Gerundiv und Partizipialsätze","title":"Lektion 41 · 분사 구문 심화 — zu + 현재분사와 분사구문","src":"lessons/L41.json?v=b559c9aaf1"},{"n":"42","ko":"수동의 확장과 대체 표현","de":"Passiv im Konjunktiv II, bekommen-Passiv und Passiversatz","title":"Lektion 42 · 수동의 확장과 대체 표현","src":"lessons/L42.json?v=ed1039524e"},{"n":"43","ko":"화법조동사 바꿔 쓰기","de":"Modalverben und ihre Umschreibungen","title":"Lektion 43 · 화법조동사 바꿔 쓰기","src":"lessons/L43.json?v=51268c0b2d"},{"n":"44","ko":"양보와 조건의 고급 구문","de":"Konzessive und konditionale Strukturen","title":"Lektion 44 · 양보와 조건의 고급 구문","src":"lessons/L44.json?v=d648032d63"},{"n":"45","ko":"어순 심화 — 가운데 자리와 뒷자리","de":"Wortstellung im Mittelfeld und im Nachfeld","title":"Lektion 45 · 어순 심화 — 가운데 자리와 뒷자리","src":"lessons/L45.json?v=faacff3780"},{"n":"46","ko":"2격의 격식 표현과 동격","de":"Genitiv in der Schriftsprache und Apposition","title":"Lektion 46 · 2격의 격식 표현과 동격","src":"lessons/L46.json?v=562e814c0a"}],"ux":[{"n":"38","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U38.json?v=93445177ce","p":6},{"n":"39","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U39.json?v=90f232a73e","p":6},{"n":"40","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U40.json?v=0967d59bd7","p":6},{"n":"41","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U41.json?v=7ca3980615","p":6},{"n":"42","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U42.json?v=4c4316d2c8","p":6},{"n":"43","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U43.json?v=9bbd237ead","p":6},{"n":"44","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U44.json?v=ec0c412b29","p":6},{"n":"45","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U45.json?v=a356185fcb","p":6},{"n":"46","q":36,"lv":[16,8,6],"level":"C1","src":"uebungen/U46.json?v=7a9dcbf54a","p":6}],"wx":[{"n":"W5","q":27,"lv":[9,9,9],"level":"C1","range":[38,46],"ko":"통합 복습 5","de":"Wiederholung 5 · Lektion 38–46","w":1,"src":"uebungen/W5.json?v=1934af9e62"}]}</script>
 
-<script src="pager.js?v=a8e81b264b"></script>
+<script src="pager.js?v=c8fd5a3e64"></script>
 <script>(function () {
   'use strict';
 
@@ -1279,6 +1341,7 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
       Object.keys(ASSETS).forEach(function (k) { html = html.split(k).join(ASSETS[k]); });
       main.innerHTML = html;
       mounted = true;
+      markFigs(main);
       injectEnd();
       lessonRestore(n);
       jump(0);
@@ -1866,6 +1929,120 @@ html[data-theme="dark"] .sx-c1mark{color:#14181E}
   $('fa').addEventListener('click', function () { setFs(currentFs() + 1); });
   $('fb').addEventListener('click', function () { setFs(currentFs() - 1); });
   $('fp').addEventListener('click', function () { window.print(); });
+
+  /* 핸드폰(640px 이하)의 연습·부록·스크롤 보기에서는 오른쪽 아래에 떠 있던 A−·A+·인쇄가 문제를 가려서 숨기고(sx-phone-css),
+     위쪽 「가」 단추를 누르면 작은 창에서 글자 크기를 바꿉니다. 바꾸는 방법은 A−·A+와 같습니다(setFs, 13~24px). */
+  (function () {
+    var b = $('sx-fzb'), p = $('sx-fzp'), v = $('sx-fzv');
+    if (!b || !p) return;
+    function paint() {
+      var f = currentFs();
+      v.textContent = f;
+      p.querySelector('[data-fz="-1"]').disabled = f <= 13;
+      p.querySelector('[data-fz="1"]').disabled = f >= 24;
+    }
+    function open(on) {
+      p.hidden = !on;
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) paint();
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); open(p.hidden); });
+    p.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var t = e.target.closest ? e.target.closest('[data-fz]') : null;
+      if (!t || t.disabled) return;
+      setFs(currentFs() + Number(t.getAttribute('data-fz')));
+      paint();
+    });
+    document.addEventListener('click', function (e) { if (!p.hidden && !p.contains(e.target) && e.target !== b) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !p.hidden) { open(false); b.focus(); } });
+    window.addEventListener('hashchange', function () { open(false); });
+  })();
+
+  /* ── 그림 크게 보기(핸드폰, 2026.12.20) ──
+     과의 그림은 폭 600의 SVG라 핸드폰에서는 화면 폭에 맞춰 6할쯤으로 줄고, 그림 속 글자는 7~11px이 됩니다(글자 크기 단추로도 안 커짐).
+     과를 열 때 글자가 든 그림(.fig 안의 svg text)에 fig-zoom을 달고(그림 설명 끝에 「크게 보기」 표시, sx-phone-css),
+     폭 640px 이하에서 그림을 누르면 화면 전체에 크게 보여 줍니다. 가장 작은 글자가 14px이 되게 키우되(1.8배까지) 화면 폭보다 작게는 줄이지 않고,
+     화면보다 넓으면 옆으로 밀어서 봅니다. 닫기 단추, Esc, 휴대폰의 뒤로 가기로 닫힙니다. 페이지 보기(pager.js)는 fig-zoom을 누른 것을 페이지 넘김으로 쓰지 않습니다. */
+  var FV = null;
+  var IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function markFigs(box) {
+    var list = box.querySelectorAll('.fig'), i;
+    for (i = 0; i < list.length; i++) {
+      if (!list[i].querySelector('svg text')) continue;
+      list[i].classList.add('fig-zoom');
+      if (!list[i].querySelector('figcaption')) list[i].classList.add('fz-nocap');
+    }
+  }
+  function figMin(svg) {
+    var ts = svg.querySelectorAll('text,tspan'), m = 1e9, i, f;
+    for (i = 0; i < ts.length; i++) { f = parseFloat(getComputedStyle(ts[i]).fontSize); if (f > 0 && f < m) m = f; }
+    return m < 1e9 ? m : 16;
+  }
+  function figLayout() {
+    if (!FV) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth, W = FV.w, H = FV.h;
+    var room = Math.max(120, vw - 32), k = Math.max(room / W, Math.min(14 / FV.min, 1.8));
+    var w = Math.round(W * k), h = Math.round(H * k);
+    FV.svg.setAttribute('width', w); FV.svg.setAttribute('height', h);
+    FV.inner.style.width = w + 'px';
+    FV.hint.textContent = w > room + 1 ? '옆으로 밀어서 보세요. 휴대폰을 가로로 돌리면 더 크게 보입니다.' : '';
+  }
+  function figOpen(fig) {
+    var svg = fig.querySelector('svg'), vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!svg || !vb || !vb.width || !vb.height) return;
+    var cap = fig.querySelector('figcaption'), c = svg.cloneNode(true), ov = document.createElement('div');
+    /* 같은 id가 문서에 두 번 나오지 않게, 복사한 그림 안의 id와 그 id를 가리키는 곳(url(#…), href="#…")을 바꿉니다. */
+    var ids = c.querySelectorAll('[id]'), map = {}, i, j, all, a, val, nv;
+    for (i = 0; i < ids.length; i++) { map[ids[i].id] = 'fv-' + ids[i].id; ids[i].id = map[ids[i].id]; }
+    if (ids.length) {
+      all = c.querySelectorAll('*');
+      for (i = 0; i < all.length; i++) for (j = 0; j < all[i].attributes.length; j++) {
+        a = all[i].attributes[j]; val = a.value;
+        if (val.indexOf('#') < 0) continue;
+        nv = val.replace(/url\(#([^)]+)\)/g, function (s, id) { return map[id] ? 'url(#' + map[id] + ')' : s; });
+        if ((a.name === 'href' || a.name === 'xlink:href') && nv.charAt(0) === '#' && map[nv.slice(1)]) nv = '#' + map[nv.slice(1)];
+        if (nv !== val) all[i].setAttribute(a.name, nv);
+      }
+    }
+    c.removeAttribute('style');
+    c.setAttribute('focusable', 'false');
+    ov.className = 'sx-fv';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', '그림 크게 보기');
+    ov.innerHTML = '<div class="sx-fv-bar"><span class="sx-fv-t"></span><button type="button" class="sx-fv-x" aria-label="닫기">' + IC_X + '</button></div>' +
+      '<div class="sx-fv-sc"><div class="sx-fv-in"></div><p class="sx-fv-cap"></p></div><p class="sx-fv-hint"></p>';
+    ov.querySelector('.sx-fv-t').textContent = svg.getAttribute('aria-label') || (cap ? cap.textContent : '') || '그림';
+    if (cap) ov.querySelector('.sx-fv-cap').textContent = cap.textContent;
+    else ov.querySelector('.sx-fv-sc').removeChild(ov.querySelector('.sx-fv-cap'));
+    ov.querySelector('.sx-fv-in').appendChild(c);
+    document.body.appendChild(ov);
+    FV = { ov: ov, svg: c, inner: ov.querySelector('.sx-fv-in'), hint: ov.querySelector('.sx-fv-hint'), w: vb.width, h: vb.height, min: figMin(svg), back: false };
+    figLayout();
+    ov.querySelector('.sx-fv-x').addEventListener('click', function () { figClose(true); });
+    try { history.pushState({ sxFig: 1 }, ''); FV.back = true; } catch (e) {}
+    ov.tabIndex = -1;
+    try { ov.focus({ preventScroll: true }); } catch (e) { ov.focus(); }
+  }
+  function figClose(byUser) {
+    if (!FV) return;
+    var f = FV;
+    FV = null;
+    if (f.ov.parentNode) f.ov.parentNode.removeChild(f.ov);
+    if (byUser && f.back) { try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener('popstate', function () { if (FV) { FV.back = false; figClose(false); } });
+  window.addEventListener('hashchange', function () { if (FV) { FV.back = false; figClose(false); } });
+  window.addEventListener('resize', function () { if (FV) figLayout(); });
+  document.addEventListener('keydown', function (e) { if (FV && e.key === 'Escape') figClose(true); });
+  document.addEventListener('click', function (e) {
+    if (FV || !window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+    var f = e.target && e.target.closest ? e.target.closest('.fig.fig-zoom') : null;
+    if (!f || !main.contains(f)) return;
+    figOpen(f);
+  });
+
   /* print in the light theme: the dark colours turn into light text on white paper */
   var printTheme = null;
   window.addEventListener('beforeprint', function () {
