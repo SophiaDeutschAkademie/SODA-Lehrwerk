@@ -3,6 +3,7 @@
      검색 칸        suche/#q=낱말 로 보냄
      이어서 하기    마지막으로 공부한 자리(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각)
      오늘 할 것     단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
+                    · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
      내 단어 · 나의 학습으로 가는 링크
      처음 온 사람   이 기기에 공부한 기록이 없으면 「이어서 하기」 · 「오늘 할 것」 대신 「어디서 시작할까요?」 네 칸(교재 · 단어 · 문법 · 시험)
    이 칸은 읽기만 합니다(아무 값도 쓰지 않음). 모양은 assets/lern/toc.css. 셈은 assets/lern/core.js. */
@@ -46,7 +47,18 @@
     /* 추천 훈련 */
     var p = L.pickTraining(), ap = L.APP[p.id], ar = L.AREA[p.area];
     out += row(p.url, p.done, esc(ar.ko), '<span lang="de">' + esc(ap.de) + '</span>' + (p.id === 'lese' && p.lv ? ' ' + p.lv : ''), p.done ? '오늘 했어요' : p.known ? '요즘 가장 적게 한 영역' : '오늘의 추천');
+    out += mineRow();
     return '<ol class="ml-list">' + out + '</ol>';
+  }
+  /* SODA 캐기: 학습 앱에서 공부한 5분마다 쌓인 광석. Vokalab 농장을 켜 둔 사람에게만 보입니다 */
+  function mineRow() {
+    var M = window.SodaMine, st;
+    if (!M) return '';
+    try { st = M.state(); } catch (e) { return ''; }
+    if (!st.farm) return '';
+    if (st.left) return row('vokalab/#mine', false, 'SODA', '광석 캐기 · Vokalab 농장', '광석 ' + st.left + '개');
+    if (st.today.ore) return row('vokalab/#mine', true, 'SODA', '오늘 쌓인 광석을 모두 캤어요', '');
+    return row('vokalab/#mine', false, 'SODA', '학습 5분마다 광석이 하나 쌓여요', 'Vokalab 농장');
   }
   /* 처음 온 사람: 어디서 시작할지 네 칸. 교재와 시험은 목차의 그 묶음으로 내려가고(주소는 그대로), 단어와 문법은 그 자료로 갑니다 */
   function startHTML() {

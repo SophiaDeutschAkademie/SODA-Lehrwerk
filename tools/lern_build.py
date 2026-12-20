@@ -21,6 +21,7 @@
   - 단어 · 카드 · 텍스트를 고치거나 더했을 때: suche (색인이 예전 것이어도 검색 결과만 예전 것이고 다른 기능은 그대로 돌아갑니다)
   - 학습 앱을 새로 만들었을 때: TRACK_PAGES 에 더하고 track
   - assets/lern/ · wiederholung/ · meine-woerter/ · mein-lernen/ · suche/ 의 js · css 를 고쳤을 때: stamp
+    (assets/lern/mine.js 는 목차와 vokalab/index.html 이 부릅니다. SODA 캐기, README 「SODA 캐기」)
 
 node 가 필요합니다(다른 앱의 js 자료를 읽을 때 씁니다).
 """
@@ -706,7 +707,7 @@ def build_track():
 # ───────────────────────── stamp ─────────────────────────
 # 이 도구가 만든 파일 · 공통 모듈을 부르는 페이지. 그 안의 ?v= 값을 파일 내용의 지문으로 바꿉니다(고친 파일만 브라우저가 새로 받음).
 STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html',
-               'index.html', 'lesetraining/index.html']
+               'index.html', 'lesetraining/index.html', 'vokalab/index.html']   # vokalab: SODA 캐기 공통 모듈(assets/lern/mine.js)
 STAMP_OWN = ('wiederholung/', 'meine-woerter/', 'mein-lernen/', 'suche/', 'assets/lern/', 'lesetraining/data/syntalab.js')
 
 
