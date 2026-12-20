@@ -6880,6 +6880,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
    - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
    - 농장 끄기: 농장마다 off = [1 꺼짐 / 0 켜짐, 바꾼 시각](합칠 때 나중 쪽). 꺼 둔 동안 sim은 아무것도 하지 않고(시간 멈춤),
      목표 SODA·퀴즈도 멈춤. 다시 켜면 동물마다 st 를 켠 시각으로 옮김. 허브 카드·레벨 칸은 한 줄로 접히고 「농장 켜기」.
+   - 꾸미기(DECO: 꽃밭·등불·나무 전구·풍차·눈사람, own에 산 시각)와 특별한 동물(RARE, 외운 단어 RARE_W개부터 농장마다 한 마리, an.vr, 수확물 RARE_X배)(2026.12.20).
    - 연속 목표·학습 이정표·처음 할 일·다시 온 날(2026.12.20): 목표를 채우면 동물이 배불리 먹음(건강 +GOAL_HP), 연속 3·7·14·30일 보너스(cl k+날짜),
      외운 단어 수 이정표(cl l+단어 수), 처음 할 일 다섯 가지(cl n+이름표, ms에 먹이·퀴즈 처음 한 시각), 3일 넘게 비웠다 오면 7일에 한 번 돌봄(vt·cb).
    - 단어 퀴즈: 횟수 제한 없음. 학습됨·테스트 통과 단어에서 한 번에 10개(오늘 아직 안 나온 단어부터)를 객관식으로 내고, 그날 처음 나온 단어를 맞히면 1개마다 SODA +1.
@@ -6925,6 +6926,24 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     { k: 'roof', n: '비가림막', p: 35, d: '소나기가 와도 동물이 젖지 않아 건강이 줄지 않습니다.' },
     { k: 'basket', n: '수확 바구니', p: 30, d: '수확물이 5개까지 쌓입니다(원래 3개).' }
   ];
+  /* 꾸미기(2026.12.20): 한 번 사면 농장 그림에 나타나는 장식. 값은 농장마다 mul 배. 몇 가지는 움직입니다(풍차·나무 전구) */
+  var DECO = [
+    { k: 'flower', n: '꽃밭', p: 20, d: '울타리 아래에 계절 꽃이 핍니다. 겨울에는 눈 덮인 덤불이 됩니다.' },
+    { k: 'lantern', n: '등불', p: 25, d: '울타리 기둥에 등불을 답니다. 해가 지면 불이 켜집니다.' },
+    { k: 'lights', n: '나무 전구', p: 30, d: '나무에 작은 전구를 감습니다. 낮에도 밤에도 반짝입니다.' },
+    { k: 'mill', n: '풍차', p: 60, d: '언덕 위에 풍차가 서서 바람에 돌아갑니다.' },
+    { k: 'snowman', n: '눈사람', p: 15, d: '겨울 동안 농장에 눈사람이 섭니다. 봄이 오면 녹아서 보이지 않다가 다음 겨울에 다시 섭니다.' }
+  ];
+  /* 특별한 동물(2026.12.20): 농장마다 한 마리. 그 레벨에서 외운 단어가 RARE_W개를 넘으면 살 수 있습니다.
+     기록은 같은 종(sp)에 vr: 1. 그림은 색만 다르고(30-pix VPAL), 수확물 값이 RARE_X배입니다 */
+  var RARE_W = 200, RARE_X = 3, WORDS = {};
+  var RARE = {
+    chicken: { pre: '황금', pr: '황금 달걀', nm: ['금빛', '반짝이'], p: 100 },
+    sheep: { pre: '검은', pr: '검은 양털', nm: ['까망이', '먹구름'], p: 300 },
+    horse: { pre: '밤하늘', pr: '밤하늘 별가루', nm: ['은하', '오로라'], p: 600 },
+    llama: { pre: '솜사탕', pr: '솜사탕 라마 털', nm: ['솜사탕', '분홍이'], p: 500 }
+  };
+  function hasRare(F) { return Object.keys(F.an).some(function (k) { return F.an[k].vr; }); }
   /* 돌발 상황: 농장마다 날짜로 정해지는 사건(어느 기기에서 봐도 같음). 하루에 한 번까지, 30% 확률.
      w: 계절별 무게, h: 시작 시각 범위, len: 이어지는 시간, block: 막아 주는 시설, good: 좋은 일 */
   var EV_P = 0.3, EVT_FROM = new Date(2026, 11, 8).getTime();
@@ -7014,13 +7033,17 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     for (var i = 0; i < list.length; i++) if (!used[list[i]]) return list[i];
     return SP[sp].n + ' ' + (Object.keys(F.an).length + 1);
   }
-  function addAnimal(F, sp, t, fixed) {
-    var id = fixed || rid();
-    F.an[id] = { id: id, sp: sp, nm: pickName(F, sp), b: t, g: 0, f: 80, h: 100, sk: 0, wh: 0, pr: 0, st: t, m: t };
+  function addAnimal(F, sp, t, fixed, vr) {
+    var id = fixed || rid(), nm = pickName(F, sp);
+    if (vr && RARE[sp]) { var used = {}; Object.keys(F.an).forEach(function (k) { used[F.an[k].nm] = 1; }); RARE[sp].nm.some(function (n) { if (!used[n]) { nm = n; return true; } return false; }); }
+    F.an[id] = { id: id, sp: sp, nm: nm, b: t, g: 0, f: 80, h: 100, sk: 0, wh: 0, pr: 0, st: t, m: t };
+    if (vr) F.an[id].vr = 1;
     return F.an[id];
   }
   function stage(a) { var s = SP[a.sp].age; return a.g >= s[1] ? 2 : a.g >= s[0] ? 1 : 0; }
-  function stName(a) { return SP[a.sp].st[stage(a)]; }
+  function stName(a) { return (a.vr && RARE[a.sp] ? RARE[a.sp].pre + ' ' : '') + SP[a.sp].st[stage(a)]; }
+  /* 수확물 [이름, SODA]: 특별한 동물은 이름이 다르고 값이 RARE_X배 */
+  function prOf(a) { var p = SP[a.sp].pr; return a.vr && RARE[a.sp] ? [RARE[a.sp].pr, p[1] * RARE_X] : p; }
   function cap(F) { return FM[F.lv].cap[F.own.fence ? 1 : 0]; }
   function count(F) { return Object.keys(F.an).length; }
   function list(F) { return Object.keys(F.an).map(function (k) { return F.an[k]; }).sort(function (a, b) { return (a.b || 0) - (b.b || 0) || (a.id < b.id ? -1 : 1); }); }
@@ -7206,7 +7229,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     list(F).forEach(function (a) {
       if (a.sk) o.sick++;
       if (a.f <= 20) o.hungry++;
-      if (a.pr > 0) { o.prod++; o.prodN += a.pr; o.soda += a.pr * SP[a.sp].pr[1]; }
+      if (a.pr > 0) { o.prod++; o.prodN += a.pr; o.soda += a.pr * prOf(a)[1]; }
     });
     o.cold = cold(F, t) && count(F) ? 1 : 0;
     return o;
@@ -7222,7 +7245,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     var n = 0, s = 0, kinds = {}, order = [];
     list(F).forEach(function (a) {
       if (!(a.pr > 0)) return;
-      var p = SP[a.sp].pr; n += a.pr; s += a.pr * p[1];
+      var p = prOf(a); n += a.pr; s += a.pr * p[1];
       if (!kinds[p[0]]) { kinds[p[0]] = 0; order.push(p[0]); }
       kinds[p[0]] += a.pr; a.pr = 0; a.m = t;
     });
@@ -7234,17 +7257,25 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     C.sp.forEach(function (sp) {
       out.push({ k: 'an:' + sp, g: 'base', t: SP[sp].buy, p: SP[sp].price, d: SP[sp].st[0] + '부터 키웁니다. ' + SP[sp].age[1] + '일 동안 잘 돌보면 다 자라 ' + jo(SP[sp].pr[0], '을', '를') + ' 남깁니다(SODA +' + SP[sp].pr[1] + ').', ic: 'an:' + sp });
     });
+    var rs = C.sp[0], R0 = RARE[rs];
+    if (R0) out.push({ k: 'rare', g: 'base', t: R0.pre + ' ' + SP[rs].buy, p: R0.p, ic: 'rare', d: '농장마다 한 마리만 키울 수 있는 특별한 동물입니다. 다 자라면 ' + jo(R0.pr, '을', '를') + ' 남깁니다(SODA +' + SP[rs].pr[1] * RARE_X + ', 보통의 ' + RARE_X + '배). 이 레벨에서 외운 단어가 ' + RARE_W + '개를 넘으면 살 수 있습니다.' });
     out.push({ k: 'vit', g: 'base', t: VIT[0], p: VIT[1], d: '한 마리에게 하루 한 번 먹일 수 있습니다. 하루만큼 더 자라고 건강이 20 오릅니다.', ic: 'vit' });
     out.push({ k: 'med', g: 'base', t: MED[0], p: MED[1], d: '아픈 동물을 낫게 합니다. 낫고 나면 건강이 60이 됩니다.', ic: 'med' });
     out.push({ k: 'heat', g: 'fac', t: C.heat[0], p: C.heat[1], once: 1, d: '겨울에 동물이 춥지 않게 합니다. 난방 장치가 없으면 겨울에 자라지 않고 건강이 줄며, 함박눈이 오면 배고파집니다.', ic: 'heat' });
     out.push({ k: 'fence', g: 'fac', t: C.fence[0], p: C.fence[1], once: 1, d: '키울 수 있는 동물이 ' + C.cap[0] + '마리에서 ' + C.cap[1] + '마리로 늘어납니다.', ic: 'fence' });
     FAC.forEach(function (f) { out.push({ k: f.k, g: 'fac', t: f.n, p: Math.round(f.p * (C.mul || 1) / 5) * 5, once: 1, d: f.d, ic: f.k }); });
+    DECO.forEach(function (f) { out.push({ k: f.k, g: 'deco', t: f.n, p: Math.round(f.p * (C.mul || 1) / 5) * 5, once: 1, d: f.d, ic: f.k }); });
     return out;
   }
   function itemOf(id, k) { var it = null; shopItems(id).forEach(function (x) { if (x.k === k) it = x; }); return it; }
   /* 살 수 있는지: '' 이면 가능, 아니면 까닭 */
   function canBuy(F, it, bal) {
     if (it.once && F.own[it.k]) return '있음';
+    if (it.k === 'rare') {
+      if (hasRare(F)) return '농장마다 한 마리';
+      if ((WORDS[F.lv] || 0) < RARE_W) return '외운 단어 ' + RARE_W + '개부터';
+      if (count(F) >= cap(F)) return '자리 없음';
+    }
     if (it.k.indexOf('an:') === 0 && count(F) >= cap(F)) return '자리 없음';
     if (bal < it.p) return 'SODA 부족';
     return '';
@@ -7256,6 +7287,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       var why = canBuy(F, it, wallet());
       if (why) { res.why = why; return false; }
       if (k.indexOf('an:') === 0) { var a = addAnimal(F, k.slice(3), t); res.an = a; ev(F, t, it.t + ' ' + jo(a.nm, '이', '가') + ' 왔어요. SODA -' + it.p); }
+      else if (k === 'rare') { var ra = addAnimal(F, FM[id].sp[0], t, null, 1); res.an = ra; ev(F, t, it.t + ' ' + jo(ra.nm, '이', '가') + ' 왔어요. SODA -' + it.p); }
       else {
         if (k === 'food') inv(F, 'food', 'b', PACK);
         else if (k === 'vit' || k === 'med') inv(F, k, 'b', 1);
@@ -7381,7 +7413,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (!info || !FM[info.id]) return out;
     out.goal = goal(info);
     var F0 = load(info.id); if (!F0 || offOf(F0)) return out;
-    var n = wordsOf(info);
+    var n = wordsOf(info); WORDS[info.id] = n;
     var due = MILES.some(function (m) { return m <= n && !F0.cl['l' + m]; }) || MISS.some(function (m) { return !F0.cl['n' + m.k] && missDone(F0, m.k); });
     if (due) act(info.id, function (F, t) {
       var any = false;
@@ -7700,13 +7732,20 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (eye) { var n = 0; for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (g2[y][x] === 'K') n++; if (n >= 3) out[eye[1]][eye[0]] = '#F4F6FB'; }
     return out;
   }
-  function sprHex(sp, st, frame, closed) { var d = sprPixels(SPR[sp][st], frame, closed); return { w: d.w, h: d.h, c: shade2(scale2x(keyGrid(d.w, d.h, d.px)), {}) }; }
+  /* 특별한 동물(vr): 같은 그림에 색만 바꿉니다 */
+  var VPAL = {
+    chicken: { Y: '#F4AE33', y: '#CB821C', W: '#F5CD58', w: '#D9A536' },
+    sheep: { F: '#5D5866', f: '#46414F', B: '#5D5866' },
+    horse: { U: '#4B5B90', u: '#3A4874', t: '#2B365C', p: '#F6D365', v: '#F2B84B', b: '#FFEAA8', c: '#FFF5D0', I: '#FFE08A', i: '#E8B04A' },
+    llama: { L: '#F6CDE0', l: '#E1A6C2', E: '#D18AAE' }
+  };
+  function sprHex(sp, st, frame, closed, vr) { var d = sprPixels(SPR[sp][st], frame, closed); return { w: d.w, h: d.h, c: shade2(scale2x(keyGrid(d.w, d.h, d.px)), vr ? VPAL[sp] || {} : {}) }; }
   /* 칸 목록 → 작은 캔버스(두 배 칸, 밤·해 질 녘 색으로 바꿔서). 같은 그림은 다시 만들지 않습니다. w·h 는 설계 칸 크기 */
   var SPC = {};
-  function sprCanvas(sp, st, frame, closed, C, ck) {
-    var k = sp + st + frame + (closed ? 1 : 0) + ck;
+  function sprCanvas(sp, st, frame, closed, C, ck, vr) {
+    var k = sp + st + frame + (closed ? 1 : 0) + ck + (vr ? 'v' : '');
     if (SPC[k]) return SPC[k];
-    var d = sprHex(sp, st, frame, closed), cv = document.createElement('canvas'), W2 = d.w * 2, H2 = d.h * 2;
+    var d = sprHex(sp, st, frame, closed, vr), cv = document.createElement('canvas'), W2 = d.w * 2, H2 = d.h * 2;
     cv.width = W2; cv.height = H2;
     var x = cv.getContext('2d');
     for (var j = 0; j < H2; j++) for (var i = 0; i < W2; i++) { var c = d.c[j][i]; if (c) { x.fillStyle = C(c); x.fillRect(i, j, 1, 1); } }
@@ -7736,8 +7775,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     return out;
   }
   function hexPx(cells, ox, oy) { var out = []; cells.forEach(function (r, y) { r.forEach(function (c, x) { if (c) out.push([x + ox, y + oy, c]); }); }); return out; }
-  function animalIcon(sp, st) {
-    var d = sprHex(sp, st, 'stand', false), pad = 1, W = Math.max(d.w, d.h) + pad * 2;
+  function animalIcon(sp, st, vr) {
+    var d = sprHex(sp, st, 'stand', false, vr), pad = 1, W = Math.max(d.w, d.h) + pad * 2;
     return pxSvg(hexPx(d.c, Math.floor((W - d.w) / 2) * 2, (W - d.h - pad) * 2), W * 2, W * 2, 'fm-ico fm-pix');
   }
   var ICONS = {
@@ -7756,6 +7795,11 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   ICONS.scare = ['.....oooo.....', '....oJJJJo....', '..ooJJJJJJoo..', '.....oLLo.....', '.....oLLo.....', '.JJooTTTTooJJ.', '....oTTTTo....', '....oTttTo....', '.....oHHo.....', '......Ho......', '......Ho......', '.....oHHo.....'];
   ICONS.roof = ['..X......X....', '......X.....X.', '..oooooooooo..', '.oSSSSSSSSSSo.', 'oSssSssSssSsSo', 'oooooooooooooo', '.oH........Ho.', '.oH........Ho.', '.oH........Ho.', '.oH........Ho.', '.oo........oo.', '..............'];
   ICONS.basket = ['..............', '....oooooo....', '...o......o...', '..o.WWqWW..o..', '.oooooooooooo.', '.onJnJnJnJnJo.', '.oJnJnJnJnJno.', '.onJnJnJnJnJo.', '..oJnJnJnJno..', '...oooooooo...', '..............', '..............'];
+  ICONS.flower = ['..............', '..Q.....V...Q.', '.QeQ...VbV.QeQ', '..Q.....V...Q.', '..j..G..j...j.', '..jjG..Gj..jj.', '.G.j...jjG.j..', '..oooooooooooo', '..onnnnnnnnnno', '..oNnnNnnNnnno', '..onnnnnnnnnno', '..oooooooooooo'];
+  ICONS.lantern = ['......oo......', '.....oHHo.....', '....oooooo....', '....oZZZZo....', '...oZzqqzZo...', '...oZqqqqZo...', '...oZzqqzZo...', '....oZZZZo....', '....oooooo....', '......Ho......', '......Ho......', '.....oHHo.....'];
+  ICONS.lights = ['..............', 'ooo.........oo', '...oo.....oo..', '..Z..ooooo..Q.', '.ZZZ...e...QQQ', '..Z...eee...Q.', '.......e......', '..............', '.X....V....Z..', 'XXX..VVV..ZZZ.', '.X....V....Z..', '..............'];
+  ICONS.mill = ['..o.......o...', '...o.....o....', '....o...o.....', '.....oHo......', '....o.H.o.....', '...o.oHo.o....', '..o.oWWWo.o...', '....oWWWo.....', '...oWWWWWo....', '...oWWnWWo....', '..oWWWnWWWo...', '..ooooooooo...'];
+  ICONS.snowman = ['.....oooo.....', '....oSSSSo....', '...oooooooo...', '....oWWWWo....', '....oWKWKo....', '....oWWAWo....', '...eeoWWoee...', '...oWWWWWWo...', '..oWWWKWWWWo..', '..oWWWWWWWWo..', '...oWWWKWWo...', '....oooooo....'];
   var IPAL = { Z: '#FFC77D', z: '#F09A4C', q: '#FBE6BF', T: '#2E8A78', t: '#5FB8A3', g: '#A4ADBD',
     X: '#6FA8DC', x: '#CDE6F7', G: '#7FB360', j: '#5A8C45', V: '#B7A2E6', J: '#D9BF7C', n: '#A9794E', Q: '#EFA3BF', e: '#8FC1EA', r: '#B3BAC5', k: '#7D8696' };
   /* 글자 아이콘 → 두 배 칸(Scale2x)으로 다듬은 SVG */
@@ -7768,6 +7812,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   }
   function itemIcon(k, id) {
     if (k.indexOf('an:') === 0) return animalIcon(k.slice(3), 0);
+    if (k === 'rare') return animalIcon(FM[id].sp[0], 0, 1);
     var rows = k === 'heat' ? (id === 'a12' ? ICONS.heatL : ICONS.heatS) : ICONS[k];
     if (!rows) return '';
     return icon2(rows, 'fm-ico fm-pix');
@@ -8257,9 +8302,61 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       if (win) { dp(g, '#FFE0A8', 40, 63.5, 1, 1); g.globalAlpha = 0.25; px(g, '#FFD9A0', 35, 58, 12, 12); g.globalAlpha = 1; }
     }
   }
+  /* ---------- 꾸미기(2026.12.20) ---------- */
+  function itemFlowers(g, C, sea, W) {                             // 꽃밭: 울타리 아래, 계절마다(겨울에는 눈 덮인 덤불)
+    var x1 = W - 32, R = rng('flw'), y0 = 63.5;
+    var cols = sea === 'autumn' ? ['#E39A4A', '#F0C35A', '#D7774A', '#FFFFFF'] : sea === 'summer' ? ['#8FB7EA', '#B7A2E6', '#FFFFFF', '#F3A6C0'] : ['#F3A6C0', '#FFFFFF', '#F4D06F', '#B7A2E6'];
+    var lf = C(sea === 'autumn' ? '#8C9A4E' : '#5E9E52'), lfD = C(sea === 'autumn' ? '#6E7A3C' : '#467F3E');
+    for (var x = 88; x < x1; x += 2.5) {
+      var r = R(), h = 1.5 + Math.floor(r * 3) * 0.5, ci = Math.floor(R() * cols.length);
+      if (sea === 'winter') {
+        if (Math.floor(x) % 5 === 0) { ellD(g, lfD, x + 1, y0 - 0.2, 2.2, 1.1); ellD(g, C('#EEF3F8'), x + 1, y0 - 0.7, 2.1, 0.8); ellD(g, C('#FFFFFF'), x + 0.7, y0 - 1.1, 1.3, 0.5); }
+        continue;
+      }
+      dp(g, lfD, x, y0 - h + 0.5, 0.5, h); dp(g, lf, x + 0.5, y0 - 1, 0.5, 0.5); dp(g, lf, x - 0.5, y0 - 0.5, 0.5, 0.5);
+      var c = C(cols[ci]);
+      dp(g, c, x - 0.5, y0 - h - 0.5, 1.5, 1); dp(g, c, x, y0 - h - 1, 0.5, 2); dp(g, C('#FFF3B0'), x, y0 - h - 0.5, 0.5, 0.5);
+    }
+  }
+  function itemLanterns(g, C, sk, W) {                             // 등불: 울타리 기둥 위, 해가 지면 켜짐
+    var on = sk.dark > 0.35;
+    for (var x = 90; x < W - 28; x += 16) {
+      var y = 50.5;
+      dp(g, C('#5A4636'), x + 0.25, y - 1, 0.5, 1);
+      px(g, C('#4E4A55'), x - 0.75, y, 2.5, 0.5);
+      px(g, on ? '#FFD48E' : C('#E9DFC9'), x - 0.25, y + 0.5, 1.5, 2); if (on) dp(g, '#FFF1CC', x + 0.25, y + 1, 0.5, 1);
+      px(g, C('#4E4A55'), x - 0.75, y + 2.5, 2.5, 0.5);
+      if (on) { g.globalAlpha = 0.22; discD(g, '#FFD9A0', x + 0.5, y + 1.5, 3); g.globalAlpha = 0.1; discD(g, '#FFD9A0', x + 0.5, y + 1.5, 5.5); g.globalAlpha = 1; }
+    }
+  }
+  function millX(W) { return W - 46; }
+  function itemMill(g, C, W) {                                     // 풍차 탑(날개는 render 에서 돕니다)
+    var x = millX(W), wl = C('#EFE6D6'), wD = C('#CFC2AA'), wL = C('#FBF6EC'), rf = C('#8F5E4A'), rfD = C('#6F4636'), y;
+    for (y = 42; y < 58.5; y += 0.5) { var hw = r2(2 + (y - 42) * 0.12); dp(g, wl, x - hw, y, hw * 2, 0.5); dp(g, wL, x - hw, y, 0.5, 0.5); dp(g, wD, x + hw - 0.5, y, 0.5, 0.5); }
+    for (y = 38.5; y < 42; y += 0.5) { var rw = r2((y - 38) * 0.75 + 0.5); dp(g, y > 41 ? rfD : rf, x - rw, y, rw * 2, 0.5); }
+    px(g, C('#6B4A38'), x - 1, 54.5, 2, 4); dp(g, C('#8A6450'), x - 1, 54.5, 2, 0.5);
+    px(g, C('#5E6B82'), x - 0.75, 46, 1.5, 1.5); dp(g, C('#8FA3C0'), x - 0.75, 46, 0.5, 0.5);
+  }
+  function itemSnowman(g, C, W) {                                  // 눈사람(겨울에만)
+    var x = Math.max(100, W - 60), w = C('#FBFDFF'), wD = C('#D8E2EC'), k = C('#3A3540'), br = C('#7E5F48');
+    g.globalAlpha = 0.2; ellD(g, '#1A2230', x, 70.3, 4.2, 0.8); g.globalAlpha = 1;
+    lineD(g, br, x - 3, 64.5, x - 6, 62.5); lineD(g, br, x + 3, 64.5, x + 6, 63);
+    discD(g, wD, x, 67.2, 3.4); discD(g, w, x - 0.3, 66.9, 3);
+    discD(g, wD, x, 62.6, 2.5); discD(g, w, x - 0.25, 62.35, 2.15);
+    dp(g, k, x - 1, 62, 0.5, 0.5); dp(g, k, x + 0.5, 62, 0.5, 0.5); dp(g, C('#F08A3C'), x, 62.8, 1.5, 0.5);
+    px(g, C('#6C9DB8'), x - 2, 64.5, 4, 1); dp(g, C('#52819C'), x + 1, 65, 1, 1.5);
+    dp(g, k, x - 0.25, 66.5, 0.5, 0.5); dp(g, k, x - 0.25, 68, 0.5, 0.5);
+    px(g, k, x - 2, 59.5, 4, 0.5); px(g, k, x - 1.25, 57.5, 2.5, 2); dp(g, C('#6C9DB8'), x - 1.25, 59, 2.5, 0.5);
+  }
+  /* 나무 전구 자리(나무 x0 기준 x, 그대로 y): 겨울에는 가지, 다른 계절에는 잎 */
+  var LIGHTS_W = [[-5, 36.5], [-3.5, 39], [-1.5, 39.5], [0.5, 34.5], [3, 38], [5, 38.5], [6, 35.5], [-1.5, 44], [2.5, 46.5], [-1.5, 49], [2.5, 51.5], [-1.5, 54]];
+  var LIGHTS_L = [[-9, 37], [-7, 33.5], [-4, 29], [0, 26.5], [4, 29], [7, 33], [9, 37.5], [-5, 40.5], [0, 38], [5, 41], [-2, 33], [3, 35], [-1.5, 46.5], [2.5, 49.5], [-1.5, 52.5]];
+  var LIGHT_C = ['#FFD48E', '#F3A6C0', '#9CCAF2', '#B9E6C9', '#FFF3C4'];
   function itemsSig(F) { var s = stock(F, 'food'); return (s >= 11 ? 3 : s >= 6 ? 2 : s > 0 ? 1 : 0) + (stock(F, 'med') + stock(F, 'vit') > 0 ? 'm' : ''); }
   function paintItems(g, sc, C) {
     var F = sc.F, sea = sc.sk.season, W = sc.W, id = F.lv, own = F.own, s = stock(F, 'food');
+    if (own.flower) itemFlowers(g, C, sea, W);
+    if (own.lantern) itemLanterns(g, C, sc.sk, W);
     if (own.roof) itemRoof(g, C, sea);
     if (own.scare) itemScare(g, C, W - 26);
     if (own.heat) itemHeat(g, F, sc.sk, C);
@@ -8269,6 +8366,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     if (stock(F, 'med') + stock(F, 'vit') > 0) { var m = { a12: [27, 71], b1: [15, 58], b2: [54, 58], c1: [49.5, 56] }[id]; itemMed(g, C, m[0], m[1]); }
     if (own.water) itemWater(g, C, sea);
     if (own.play) { if (id === 'a12') itemPlay(g, C, 82, 84); else itemPlay(g, C, W - 46, 82); }
+    if (own.snowman && sea === 'winter') itemSnowman(g, C, W);
   }
   function paintBg(sc) {
     var cv = sc.bg || (sc.bg = document.createElement('canvas')), W = sc.W, e = sc.evt, ov = sc.ov || 0;
@@ -8279,6 +8377,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     paintSunMoon(g, sk, sc.F.lv, W, ov);
     if (e && e.k === 'bow' && !sk.night) paintRainbow(g, W);
     paintLand(g, sc.F, sk, C, W);
+    if (sc.F.own.mill) itemMill(g, C, W);
     paintTree(g, sk, C, W - 11);
     paintFence(g, sk, C, W, sc.F);
     paintBuilding(g, sc.F, sk, C, sc.pond);
@@ -8385,6 +8484,23 @@ window.__okKO=__okKO;window.__okDE=__okDE;
         g.globalAlpha = (1 - p) * 0.55; discD(g, mix('#E9ECF1', '#3B4566', sk.dark * 0.8), r2(cx), r2(cy), 0.9 + p * 1.6); g.globalAlpha = 1;
       }
     }
+    if (sc.F.own.mill) {                                            // 풍차 날개(네 장)
+      var mx = millX(PW), my = 41, ang = MOTION ? t / 2400 : 0.4, sp = sc.CA('#8C6B52'), sl = sc.CA('#F4EEE2'), slD = sc.CA('#D8CCB5');
+      for (var bl = 0; bl < 4; bl++) {
+        var a0 = ang + bl * Math.PI / 2, ca = Math.cos(a0), sa = Math.sin(a0);
+        lineD(g, sp, r2(mx), r2(my), r2(mx + ca * 9), r2(my + sa * 9));
+        for (var rr2 = 2.5; rr2 <= 8.5; rr2 += 0.5) for (var ww = 0.5; ww <= 2; ww += 0.5) dp(g, ww === 2 ? slD : sl, r2(mx + ca * rr2 - sa * ww), r2(my + sa * rr2 + ca * ww));
+      }
+      discD(g, sc.CA('#6F4636'), mx, my, 0.9);
+    }
+    if (sc.F.own.lights) {                                          // 나무 전구
+      var LP = sea === 'winter' ? LIGHTS_W : LIGHTS_L, tx = PW - 11, glow = sk.dark > 0.35;
+      for (var li = 0; li < LP.length; li++) {
+        var bb = MOTION ? (Math.sin(t / 380 + li * 1.7) + 1) / 2 : 1, lc = LIGHT_C[li % LIGHT_C.length], lx = r2(tx + LP[li][0]), ly = r2(LP[li][1]);
+        if (glow) { g.globalAlpha = 0.16 + 0.14 * bb; discD(g, lc, lx + 0.25, ly + 0.25, 2.2); }
+        g.globalAlpha = 0.45 + 0.55 * bb; dp(g, lc, lx, ly, 1, 1); g.globalAlpha = 1;
+      }
+    }
     if (E && E.k === 'crow' && MOTION) {                            // 까마귀 떼
       for (var c3 = 0; c3 < 3; c3++) {
         var an = t / 2600 + c3 * 2.1, rr = 20 + c3 * 6, bx = PW * 0.62 + Math.cos(an) * rr, by = (E.blk ? 16 : 30) + Math.sin(an) * 7 + c3 * 2;
@@ -8393,12 +8509,16 @@ window.__okKO=__okKO;window.__okDE=__okDE;
     }
     var arr = sc.ans.slice().sort(function (p1, p2) { return p1.y - p2.y; }), lk = Math.round(sk.dark * 20) + '.' + Math.round(sk.warm * 20), CA = sc.CA;
     arr.forEach(function (a) {
-      var fr = frameOf(a, t + a.ph), spr = sprCanvas(a.sp, a.st, fr, a.zz, CA, lk);
+      var fr = frameOf(a, t + a.ph), spr = sprCanvas(a.sp, a.st, fr, a.zz, CA, lk, a.vr);
       var jit = a.cold && a.mode !== 'rest' && Math.floor(t / 90) % 40 < 3 ? (Math.floor(t / 90) % 2 ? 0.5 : -0.5) : 0;
       var dx = r2(a.x - spr.w / 2) + jit, gy = r2(a.y), dy = gy - spr.h;
       if (a.swim) dy += 2;
       if (!a.swim && fr !== 'rest') { g.globalAlpha = 0.2; ellD(g, '#1A2230', dx + spr.w / 2, gy + 0.25, spr.w / 2 - 0.5, 0.75); g.globalAlpha = 1; }
       g.drawImage(a.dir < 0 ? spr.l : spr.r, dx, dy, spr.w, spr.h);
+      if (a.vr) {                                                   // 특별한 동물: 머리 위에서 반짝임
+        var tw = MOTION ? (Math.sin((t + a.ph) / 420) + 1) / 2 : 1;
+        if (tw > 0.3) { var gx2 = r2(a.dir < 0 ? dx + 1 : dx + spr.w - 1.5), gy2 = r2(dy - 1.5); g.globalAlpha = Math.min(1, (tw - 0.3) / 0.5); dp(g, '#FFF6CF', gx2, gy2, 0.5, 0.5); dp(g, '#FFD86B', gx2 - 0.5, gy2); dp(g, '#FFD86B', gx2 + 0.5, gy2); dp(g, '#FFD86B', gx2, gy2 - 0.5); dp(g, '#FFD86B', gx2, gy2 + 0.5); g.globalAlpha = 1; }
+      }
       if (a.swim) { g.globalAlpha = 0.85; dp(g, CA('#D6E8F4'), dx - 1, gy, spr.w + 2, 0.5); dp(g, CA('#A9CDE6'), dx - 0.5, gy + 0.5, spr.w + 1, 0.5); g.globalAlpha = 1; }
       a.box = [dx, dy, spr.w, spr.h];
       if (a.bub) {
@@ -8441,7 +8561,7 @@ window.__okKO=__okKO;window.__okDE=__okDE;
         if ((an.sp !== 'duck' || !swimOk(sc)) && sc.F.lv === 'a12' && inPondP(sc.pond, a.x, a.y)) a.y = P0[2] + 1;
       }
       POS[pk] = a;
-      a.sp = an.sp; a.st = stage(an); a.nm = an.nm;
+      a.sp = an.sp; a.st = stage(an); a.nm = an.nm; a.vr = an.vr ? 1 : 0;
       a.sick = !!an.sk; a.cold = !a.sick && cold(sc.F, t); a.hungry = an.f <= 20;
       a.sleep = !a.sick && sc.sk.night;
       a.bub = a.sick ? 'sick' : a.hungry ? 'hungry' : an.pr > 0 ? 'prod' : a.sleep ? 'zz' : '';
@@ -8953,7 +9073,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       if (F.own.heat) facs.push(C.heat[0]);
       if (F.own.fence) facs.push(C.fence[0].replace(/ 넓히기$/, '') + ' 넓힘');
       FAC.forEach(function (f) { if (F.own[f.k]) facs.push(f.n); });
+      var decos = DECO.filter(function (f) { return F.own[f.k]; }).map(function (f) { return f.n + (f.k === 'snowman' && sea !== 'winter' ? '(겨울에만)' : ''); });
       var facLine = '<div class="fm-facs"><span>시설</span>' + (facs.length ? facs.map(function (n) { return '<em>' + esc(n) + '</em>'; }).join('') : '<i>아직 없습니다. 상점의 시설은 한 번 사면 계속 쓰고 농장 그림에 나타납니다.</i>') + '</div>';
+      if (decos.length) facLine += '<div class="fm-facs"><span>꾸미기</span>' + decos.map(function (n) { return '<em>' + esc(n) + '</em>'; }).join('') + '</div>';
       var evLine = '';
       if (E && !(E.k === 'star' && !skyAt(t).night)) {
         var EK = EVK[E.k], blkN = EK.block ? (EK.block === 'heat' ? C.heat[0] : (FAC.filter(function (f) { return f.k === EK.block; })[0] || {}).n) : '';
@@ -8963,8 +9085,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       else if (count(F) && stock(F, 'food') < count(F)) warn = '<p class="fm-warn soft">' + esc(jo(C.food[0], '이', '가')) + ' ' + stock(F, 'food') + '개 남았습니다. 한 마리가 하루에 1개를 먹습니다. <button type="button" class="fm-link" data-go-shop="' + id + '">사러 가기</button></p>';
       var rows = arr.map(function (an) {
         var stg = stage(an), age = SP[an.sp].age, grow = stg === 2 ? '다 자람' : (an.g || 0) + ' / ' + age[stg === 0 ? 0 : 1] + '일';
-        var st = an.sk ? '<em class="bad">아파요</em>' : cold(F, t) ? '<em class="cold">추워요</em>' : an.f <= 20 ? '<em class="hun">배고파요</em>' : an.pr > 0 ? '<em class="pr">' + esc(SP[an.sp].pr[0]) + ' ' + an.pr + '개</em>' : '<em>잘 지내요</em>';
-        return '<button type="button" class="fm-an" data-an="' + id + ':' + an.id + '"><span class="fm-an-ic">' + animalIcon(an.sp, stg) + '</span>' +
+        var st = an.sk ? '<em class="bad">아파요</em>' : cold(F, t) ? '<em class="cold">추워요</em>' : an.f <= 20 ? '<em class="hun">배고파요</em>' : an.pr > 0 ? '<em class="pr">' + esc(prOf(an)[0]) + ' ' + an.pr + '개</em>' : '<em>잘 지내요</em>';
+        return '<button type="button" class="fm-an" data-an="' + id + ':' + an.id + '"><span class="fm-an-ic">' + animalIcon(an.sp, stg, an.vr) + '</span>' +
           '<span class="fm-an-t"><b>' + esc(an.nm) + '</b><span>' + esc(stName(an)) + ' · ' + grow + '</span></span>' +
           '<span class="fm-an-m"><span class="fm-mt"><span>배부름</span>' + bar(an.f, 'fl') + '</span><span class="fm-mt"><span>건강</span>' + bar(an.h, 'hp') + '</span></span>' +
           '<span class="fm-an-s">' + st + '</span></button>';
@@ -8980,16 +9102,18 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function shopHtml(ids, farms) {
     var id = V.shop, F = farms[id], bal = wallet(), sea = season(now());
     var chips = ids.length > 1 ? '<div class="fm-shop-f">' + ids.map(function (x) { return '<button type="button" class="chip' + (x === id ? ' on' : '') + '" data-shop="' + x + '">' + esc(farmTitle(x)) + '</button>'; }).join('') + '</div>' : '';
-    var groups = { base: [], fac: [] };
+    var groups = { base: [], fac: [], deco: [] };
     shopItems(id).forEach(function (it) {
-      var why = canBuy(F, it, bal), owned = it.once && F.own[it.k];
+      var why = canBuy(F, it, bal), owned = (it.once && F.own[it.k]) || (it.k === 'rare' && hasRare(F));
       var need = it.k === 'heat' && sea === 'winter' && !owned;
-      var extra = it.k === 'food' ? '<span class="fm-it-n">남은 먹이 ' + stock(F, 'food') + '개</span>' : it.k === 'vit' || it.k === 'med' ? '<span class="fm-it-n">가진 것 ' + stock(F, it.k) + '개</span>' : it.k.indexOf('an:') === 0 ? '<span class="fm-it-n">동물 ' + count(F) + ' / ' + cap(F) + '</span>' : '';
+      var extra = it.k === 'food' ? '<span class="fm-it-n">남은 먹이 ' + stock(F, 'food') + '개</span>' : it.k === 'vit' || it.k === 'med' ? '<span class="fm-it-n">가진 것 ' + stock(F, it.k) + '개</span>' : it.k.indexOf('an:') === 0 ? '<span class="fm-it-n">동물 ' + count(F) + ' / ' + cap(F) + '</span>' :
+        it.k === 'rare' && !owned ? '<span class="fm-it-n">외운 단어 ' + fmtN(Math.min(WORDS[id] || 0, RARE_W)) + ' / ' + RARE_W + '개 · 동물 ' + count(F) + ' / ' + cap(F) + '</span>' : '';
       groups[it.g || 'base'].push('<div class="fm-item' + (owned ? ' own' : '') + (need ? ' need' : '') + '"><span class="fm-it-ic">' + itemIcon(it.k, id) + '</span><div class="fm-it-t"><b>' + esc(it.t) + (need ? ' <em>겨울 필수</em>' : '') + '</b><p>' + esc(it.d) + '</p>' + extra + '</div>' +
         (owned ? '<span class="fm-it-own">가지고 있음</span>' : '<button type="button" class="btn' + (why ? '' : ' primary') + '" data-buy="' + it.k + '"' + (why ? ' disabled' : '') + '>' + COIN + it.p + (why && why !== 'SODA 부족' ? ' · ' + why : '') + '</button>') + '</div>');
     });
     var items = '<h3 class="fm-shop-g">먹이 · 동물 · 약</h3><div class="fm-items">' + groups.base.join('') + '</div>' +
-      '<h3 class="fm-shop-g">시설 <span>한 번 사면 계속 쓰고 농장 그림에 나타납니다</span></h3><div class="fm-items">' + groups.fac.join('') + '</div>';
+      '<h3 class="fm-shop-g">시설 <span>한 번 사면 계속 쓰고 농장 그림에 나타납니다</span></h3><div class="fm-items">' + groups.fac.join('') + '</div>' +
+      '<h3 class="fm-shop-g">꾸미기 <span>농장 그림에 나타나고, 풍차와 나무 전구는 움직입니다</span></h3><div class="fm-items">' + groups.deco.join('') + '</div>';
     return '<section class="card fm-shop"><div class="fm-farm-h"><h2>상점</h2>' + sodaTag(bal) + '</div>' + chips +
       '<p class="muted">SODA는 모든 농장이 함께 씁니다. 산 물건은 고른 농장(' + esc(farmTitle(id)) + ')에서 씁니다.</p>' + items + '</section>';
   }
@@ -9027,6 +9151,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       '<h3>시설</h3><ul><li>상점의 시설은 농장마다 한 번 사면 계속 쓰고, 산 자리에 그림으로 나타납니다.</li>' +
       '<li><b>물통</b>: 배부름이 천천히 줄어듭니다(36시간 → 45시간). <b>놀이터</b>: 하루 9시간만 잘 지내도 자랍니다(원래 12시간). <b>약초밭</b>: 건강이 1.5배 빨리 오르고 감기를 막습니다.</li>' +
       '<li><b>허수아비</b>: 까마귀 떼를 막습니다. <b>비가림막</b>: 소나기를 막습니다. <b>수확 바구니</b>: 수확물이 5개까지 쌓입니다. 난방 장치는 겨울 추위와 함박눈을 막습니다.</li></ul>' +
+      '<h3>꾸미기와 특별한 동물</h3><ul><li>상점의 꾸미기(꽃밭·등불·나무 전구·풍차·눈사람)는 한 번 사면 농장 그림에 나타납니다. 등불은 해가 지면 켜지고, 풍차와 나무 전구는 움직이며, 눈사람은 겨울에만 섭니다.</li>' +
+      '<li>그 레벨에서 외운 단어가 ' + RARE_W + '개를 넘으면 특별한 동물(황금 병아리·검은 아기 양·밤하늘 아기 유니콘·솜사탕 아기 라마)을 한 마리 들일 수 있습니다. 다 자라면 수확물 값이 ' + RARE_X + '배입니다.</li></ul>' +
       '<h3>돌발 상황</h3><ul><li>며칠에 한 번 농장에 일이 생깁니다. 그날의 일은 날짜마다 정해져 있어 어느 기기에서 보아도 같습니다. 일어나는 동안 농장 그림에 보이고, 지나간 일은 SODA 기록의 최근 소식에 남습니다.</li>' +
       '<li>나쁜 일: 소나기(건강 −15, 비가림막), 까마귀 떼(수확물 하나씩, 허수아비), 감기(한 마리 건강 −35, 약초밭), 함박눈(겨울, 배부름 −25, 난방 장치). 괄호 안의 시설이 있으면 막습니다.</li>' +
       '<li>좋은 일: 무지개(다 자란 동물이 수확물 하나 더), 포근한 햇살(건강 +20), 별똥별(밤, SODA +5).</li></ul>' +
@@ -9065,9 +9191,9 @@ window.__okKO=__okKO;window.__okDE=__okDE;
   function animalDialog(id, aid) {
     var F = view(id, true); if (!F || !F.an[aid]) return;
     var a = F.an[aid], stg = stage(a), age = SP[a.sp].age, t = now(), T = dnum(t);
-    var next = stg === 2 ? '다 자랐습니다. 잘 지낸 날마다 ' + jo(SP[a.sp].pr[0], '을', '를') + ' 남깁니다.' : SP[a.sp].st[stg + 1] + '까지 ' + Math.max(0, age[stg] - (a.g || 0)) + '일 남았습니다.';
+    var next = stg === 2 ? '다 자랐습니다. 잘 지낸 날마다 ' + jo(prOf(a)[0], '을', '를') + ' 남깁니다(SODA +' + prOf(a)[1] + ').' : SP[a.sp].st[stg + 1] + '까지 ' + Math.max(0, age[stg] - (a.g || 0)) + '일 남았습니다.';
     var stt = a.sk ? '아파요. 약을 먹이면 낫습니다.' : cold(F, t) ? '추워요. 난방 장치가 필요합니다.' : a.f <= 20 ? '배고파요.' : '잘 지내요.';
-    dialog('<div class="fm-ad"><span class="fm-ad-ic">' + animalIcon(a.sp, stg) + '</span><div><h2>' + esc(a.nm) + '</h2><p class="muted">' + esc(farmTitle(id)) + ' · ' + esc(stName(a)) + ' · 자란 날 ' + (a.g || 0) + '일</p></div></div>' +
+    dialog('<div class="fm-ad"><span class="fm-ad-ic">' + animalIcon(a.sp, stg, a.vr) + '</span><div><h2>' + esc(a.nm) + '</h2><p class="muted">' + esc(farmTitle(id)) + ' · ' + esc(stName(a)) + ' · 자란 날 ' + (a.g || 0) + '일</p></div></div>' +
       '<div class="fm-ad-m"><span class="fm-mt"><span>배부름 ' + Math.round(a.f) + '</span>' + bar(a.f, 'fl') + '</span><span class="fm-mt"><span>건강 ' + Math.round(a.h) + '</span>' + bar(a.h, 'hp') + '</span></div>' +
       '<p>' + esc(stt) + ' ' + esc(next) + '</p>' +
       '<div class="fm-ad-a"><button class="btn primary" type="button" data-x="feed"' + (a.f >= 90 || !stock(F, 'food') ? ' disabled' : '') + '>먹이 주기 <small>남은 ' + stock(F, 'food') + '</small></button>' +
@@ -9241,7 +9367,8 @@ window.__okKO=__okKO;window.__okDE=__okDE;
       worldIds: worldIds, useVit: useVit, useMed: useMed, rename: rename, doFeed: doFeed, stock: stock, cold: cold, key: key, envText: envText, genOpts: genOpts, jo: jo, ro: ro, sprPixels: sprPixels, SPR: SPR, setAuto: setAuto, autoOn: autoOn, autoOf: autoOf,
       eventOn: eventOn, eventsIn: eventsIn, eventNow: eventNow, has: has, prMax: prMax, FAC: FAC, EVK: EVK, scale2x: scale2x, sprHex: sprHex,
       setOff: setOff, farmOff: farmOff, offOf: offOf, perks: perks, visit: visit, streakOf: streakOf, bestStreak: bestStreak, streakBonus: streakBonus,
-      wordsOf: wordsOf, mileSoda: mileSoda, MILES: MILES, MISS: MISS, missDone: missDone, markDone: markDone }
+      wordsOf: wordsOf, mileSoda: mileSoda, MILES: MILES, MISS: MISS, missDone: missDone, markDone: markDone,
+      DECO: DECO, RARE: RARE, RARE_W: RARE_W, hasRare: hasRare, prOf: prOf, WORDS: WORDS, shopItems: shopItems, canBuy: canBuy, stName: stName }
   };
 })();
 </script>
