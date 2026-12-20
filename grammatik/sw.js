@@ -1,11 +1,11 @@
 /* Lehrwerk Grammatik — offline cache.
    Every file name below carries ?v=<content hash>, so a new upload only
    re-downloads the files that actually changed. */
-const VERSION = '048fd304dc';
+const VERSION = '78854e0f32';
 const PREFIX = 'lehrwerk-grammatik-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
-  "pager.js?v=a8e81b264b",
+  "pager.js?v=c8fd5a3e64",
   "pretendard.css?v=a50de844bc",
   "manifest.webmanifest?v=37cde27c99",
   "icons/icon-192.png?v=6019ff15b8",

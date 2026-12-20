@@ -17,7 +17,8 @@
    - 이 파일을 고친 뒤에는 python3 grammatik/tools/pager-build.py 를 실행합니다(index.html과 sw.js의 파일 주소·버전 갱신).
    - 과를 쓸 때 줄 수 있는 표시: data-pg-keep(절대 나누지 않음), data-pg-avoid(되도록 나누지 않음),
      data-pg-head(다음 덩어리와 같은 페이지에), data-pg-break(이 앞에서 새 페이지),
-     data-pg-fit(자리가 조금 모자라면 살짝 줄여서 넣음), data-pg-tap(누르는 것을 페이지 넘김으로 쓰지 않음). */
+     data-pg-fit(자리가 조금 모자라면 살짝 줄여서 넣음), data-pg-tap(누르는 것을 페이지 넘김으로 쓰지 않음).
+   - 그림(.fig-zoom, 앱이 핸드폰에서 누르면 크게 보이게 한 SVG 그림)을 누른 것도 페이지 넘김으로 쓰지 않습니다. */
 (function () {
   'use strict';
   if (window.__sodaPager) return;
@@ -49,7 +50,7 @@
   if (TRIAL && !INFO && getView() === null) return;
 
   /* 확인 화면에 보여 줄 스크립트 번호(올릴 때마다 바꿉니다)와 실패 기록 */
-  var BUILD = '2026-12-06.T1', KEY_ERR = 'sda-lehrwerk-grammatik-pg-err', lastErr = null;
+  var BUILD = '2026-12-20.T1', KEY_ERR = 'sda-lehrwerk-grammatik-pg-err', lastErr = null;
   function note(where, err) {
     try {
       var m = err && (err.message || err.name) ? (err.name || 'Error') + ': ' + (err.message || '') : String(err);
@@ -269,6 +270,12 @@
   /* 한 페이지보다 조금 클 때 살짝 줄여서 통째로 넣는 덩어리(그림·표) */
   var SEL_FIT = '.dgm,.tbl-wrap,.photo,.fig,.flow,[data-pg-fit]';
   var MIN_SCALE = 0.8;
+  /* 표는 글자가 함께 작아지므로 9할까지만 줄이고, 그보다 많이 모자라면 줄이지 않고 행 사이에서 나눕니다(머리줄은 다음 페이지에 다시 나옴). */
+  var TBL_SCALE = 0.9;
+  function minScaleOf(el) { return is(el, '.tbl-wrap,table') ? TBL_SCALE : MIN_SCALE; }
+  /* 바로 뒤 내용이 새 페이지에서 시작하는데(정리·정답·학습 완료, 복습 뒤의 본문) 앞 덩어리의 끝 조각만 다음 페이지로 넘어가면
+     그 페이지에 조각 하나만 남습니다. 그런 끝 조각은 페이지 높이의 이만큼은 되게 앞에서 나눕니다. */
+  var TAIL_MIN = 0.3;
   var RE_ATOM = /^(IMG|PICTURE|VIDEO|AUDIO|CANVAS|IFRAME|OBJECT|EMBED|HR|BR|BUTTON|INPUT|SELECT|TEXTAREA|A|NAV)$/;
 
   function isAtomic(el) {
@@ -379,7 +386,42 @@
     if (old === null) el.removeAttribute('style');
     el.removeAttribute('data-pg-s');
   }
-  function canFit(el, h) { return is(el, SEL_FIT) && h * MIN_SCALE <= P.PH; }
+  function canFit(el, h) { return is(el, SEL_FIT) && h * minScaleOf(el) <= P.PH; }
+  /* 지금 놓는 덩어리 바로 뒤의 내용이 새 페이지에서 시작하는가(runTask가 nextPage를 부르는 경우와 같은 기준). 뒤에 아무것도 없어도 참. */
+  function forcedNext() {
+    var t = P.tasks, i, tk, n, after = P.afterSec;
+    for (i = P.ti; i < t.length; i++) {
+      tk = t[i]; n = tk.n;
+      if (tk.k === 0) continue;
+      if (tk.k === 4) { after = true; continue; }
+      if (tk.k === 3) { if (n.nodeType !== 1) continue; return n.hasAttribute('data-pg-break'); }
+      if (tk.k === 2) return (!!n.id && /^(summary|appendix|solutions)$/.test(n.id)) || n.hasAttribute('data-pg-break') || P.kind !== 'sec';
+      return after || n.hasAttribute('data-pg-break') || (!P.seenSec && is(n, '.sub-head'));
+    }
+    return true;
+  }
+  /* 잘라 낸 끝 조각(아직 페이지에 놓이지 않은 껍데기)의 높이: 이 페이지 맨 끝에 잠깐 붙여서 잽니다. */
+  function tailH(rem) {
+    P.top.appendChild(rem);
+    var r = rem.getBoundingClientRect();
+    P.top.removeChild(rem);
+    return r.bottom - r.top;
+  }
+  /* cut으로 나눈 뒤(mark: 나누기 전의 S.undo 길이), 다음 페이지에 혼자 남을 끝 조각이 want보다 낮으면 나누는 자리를 올려 다시 나눕니다.
+     줄(문제 하나, 대화 한 줄 같은 덩어리) 단위로 나뉘므로, 모자란 만큼 올려도 같은 자리에서 나뉘면 이 페이지의 마지막 줄 하나를 더 넘깁니다.
+     이 덩어리를 이 페이지에 적어도 minTop만큼 남기지 못하면 되돌리고 null(통째로 넘기거나 처음처럼 나누는 것은 부른 쪽이 정함). */
+  function growTail(el, rem, mark, lim, top, want) {
+    var th = tailH(rem), tries = 0, kb, lim2;
+    while (rem && th < want && tries++ < 6) {
+      kb = el.getBoundingClientRect().bottom;
+      undoTo(mark);
+      lim2 = Math.min(lim - (want - th), kb - 1);
+      if (lim2 - top < P.minTop) return null;
+      rem = cut(el, lim2, P.minTop);
+      if (rem) th = tailH(rem);
+    }
+    return rem;
+  }
   function inFigure(el) { return !!(el.closest && el.closest('.dgm')); }
   /* 그림 안에서, 아래 내용의 이름표 구실을 하는 짧은 한 줄 */
   function isLabelRow(row, next) {
@@ -807,34 +849,59 @@
         if (!hd) P.solid++;
         return;
       }
-      var h = r.bottom - r.top, room = lim - r.top, fit = canFit(el, h);
-      if (fit && room >= h * (P.solid > 0 ? 0.93 : MIN_SCALE) && shrink(el, room)) {
+      var h = r.bottom - r.top, room = lim - r.top, fit = canFit(el, h), ms = minScaleOf(el);
+      if (fit && room >= h * (P.solid > 0 ? 0.93 : ms) && shrink(el, room, ms)) {
         P.placed.push({ el: el, head: false }); P.solid++;
         return;
       }
       if (P.solid > 0) {
         var whole = needX || isAtomic(el) || preferWhole(el, h, room) || (fit && room <= P.PH * 0.62);
-        if (!whole) rem = cut(el, lim, P.minTop);
+        /* 바로 뒤가 새 페이지에서 시작하면, 다음 페이지에는 이 덩어리(의 끝 조각)만 놓입니다. 그 높이가 적어도 want는 되게 합니다. */
+        var want = forcedNext() ? P.PH * TAIL_MIN : 0;
+        if (!whole) {
+          var mk0 = S.undo.length;
+          rem = cut(el, lim, P.minTop);
+          if (rem && want) rem = growTail(el, rem, mk0, lim, r.top, want);   /* 끝 조각이 작으면 더 앞에서 나눔(못 하면 통째로 넘김) */
+        }
         if (rem) { P.placed.push({ el: el, head: false }); P.solid++; breakPage(); el = rem; continue; }
-        /* 통째로 다음 페이지로. 바로 위의 제목도 함께 데려갑니다. */
+        /* 통째로 다음 페이지로. 바로 위의 제목도 함께 데려갑니다.
+           덩어리가 작아 다음 페이지에 혼자 남게 되면(want) 바로 앞 덩어리도 함께 넘깁니다(이 페이지에는 적어도 minTop을 남김). */
         P.top.removeChild(el);
-        var carry = [], q;
+        var carry = [], q, need = want - h, top0 = P.placed.length ? P.placed[0].el.getBoundingClientRect().top : 0, qr;
         while (P.placed.length) {
           q = P.placed[P.placed.length - 1];
-          if (!q.head || q.el.parentNode !== P.top) break;
-          carry.unshift(P.placed.pop().el);
+          if (q.el.parentNode !== P.top) break;
+          if (!q.head) {
+            if (need <= 0 || P.placed.length < 2 || q.el.hasAttribute('data-pg-cont') || q.el.hasAttribute('data-pg-s')) break;
+            qr = q.el.getBoundingClientRect();
+            if (qr.top - top0 < P.minTop) break;
+            need -= qr.bottom - qr.top;
+            P.solid--;
+          }
+          carry.unshift(P.placed.pop());
         }
-        for (var i = 0; i < carry.length; i++) P.top.removeChild(carry[i]);
+        /* 바로 앞 덩어리를 통째로 넘길 수 없으면(이 페이지의 유일한 덩어리이거나 너무 큼) 그 덩어리의 끝부분을 잘라 함께 넘깁니다
+           (예: 「오늘 정리」 카드 다음의 짧은 참고 상자가 「정답」 앞에서 혼자 한 페이지가 되는 것). */
+        var part = null;
+        q = P.placed[P.placed.length - 1];
+        if (need > 0 && q && !q.head && q.el.parentNode === P.top && !isAtomic(q.el) && !q.el.hasAttribute('data-pg-s')) {
+          qr = q.el.getBoundingClientRect();
+          part = cut(q.el, qr.bottom - need, P.minTop);
+        }
+        for (var i = 0; i < carry.length; i++) P.top.removeChild(carry[i].el);
         breakPage();
-        for (i = 0; i < carry.length; i++) { P.top.appendChild(carry[i]); P.placed.push({ el: carry[i], head: true }); }
+        if (part) { P.top.appendChild(part); P.placed.push({ el: part, head: false }); P.solid++; }
+        for (i = 0; i < carry.length; i++) { P.top.appendChild(carry[i].el); P.placed.push(carry[i]); if (!carry[i].head) P.solid++; }
         continue;
       }
       /* 빈 페이지(또는 제목만 있는 페이지)인데도 넘칩니다: 여기서 나누거나, 못 나누면 그대로 둡니다(그 페이지만 위아래로 밀어 봄). */
+      var mk1 = S.undo.length;
       rem = cut(el, lim, 0);
-      /* 나누고도 남은 조각이 넘치면 살짝 줄여서 맞춥니다(그림·표는 8할까지). */
+      if (rem && forcedNext()) rem = growTail(el, rem, mk1, lim, r.top, P.PH * TAIL_MIN) || cut(el, lim, 0);   /* 위와 같음. 못 키우면 처음처럼 나눔 */
+      /* 나누고도 남은 조각이 넘치면 살짝 줄여서 맞춥니다(그림은 8할, 표는 9할까지. 표가 9할로도 안 들어가면 그때만 8할까지). */
       var r2 = el.getBoundingClientRect();
       if (r2.bottom > lim + EPS) {
-        if (is(el, SEL_FIT)) shrink(el, lim - r2.top);
+        if (is(el, SEL_FIT)) { if (!shrink(el, lim - r2.top, ms)) shrink(el, lim - r2.top); }
         else {
           /* 그 밖의 나눌 수 없는 덩어리(작은 화면의 퀴즈 한 문제 등)는 9할까지 줄여서 넣습니다.
              풀이 자리를 잡는 페이지(pg-m)에서 풀이까지는 못 넣으면, 접은 모습에라도 맞춥니다(풀이는 답을 누른 뒤 그 페이지를 밀어서 봄). */
@@ -1466,7 +1533,7 @@
 
   function interactive(t) {
     for (; t && t !== S.stage && t.nodeType === 1; t = t.parentNode) {
-      if (is(t, 'a,button,input,select,textarea,label,summary,audio,video,[role="button"],[tabindex],[onclick],.qo,.gt,.term,[data-pg-tap]')) return true;
+      if (is(t, 'a,button,input,select,textarea,label,summary,audio,video,[role="button"],[tabindex],[onclick],.qo,.gt,.term,.fig-zoom,[data-pg-tap]')) return true;
       var c = cs(t).cursor;
       if (c === 'pointer' || c === 'help') return true;
     }
@@ -2226,7 +2293,7 @@
 
   /* ───────────── 핸드폰에서 도식 맞추기(폭 640px 이하에서만, 컴퓨터 화면은 그대로) ─────────────
      wordFit: 좁은 칸에서 낱말이 중간에 잘려 두 줄이 되면, 같은 줄에 있는 같은 종류의 칸 글자를 함께 조금씩 줄입니다.
-     svgFit : 그림(SVG)이 화면 폭에 맞춰 줄면서 그림 속 글자가 11px보다 작아지면 글자만 키웁니다.
+     svgFit : 그림(SVG)이 화면 폭에 맞춰 줄면서 그림 속 글자가 12px보다 작아지면 글자만 키웁니다(겹치지 않는 만큼, 1.5배까지).
               키운 글자가 다른 글자와 겹치거나, 원래 들어 있던 상자·그림 밖으로 나가면 덜 키우고, 그래도 안 되면 그대로 둡니다.
      바꾼 것은 rec에 적어 두었다가 undoPF로 글자 하나 다르지 않게 되돌립니다. */
   function narrowNow() { return (window.innerWidth || root.clientWidth) <= 640; }
@@ -2313,7 +2380,7 @@
       var base = [], tb = [], st = [], need = false;
       for (i = 0; i < ts.length; i++) {
         base.push(px(cs(ts[i]).fontSize)); tb.push(box(ts[i])); st.push(ts[i].getAttribute('style'));
-        if (base[i] * k < 10.5) need = true;
+        if (base[i] * k < 11.5) need = true;
       }
       if (!need) continue;
       /* 글자마다 원래 들어 있던 가장 작은 상자(rect) */
@@ -2329,12 +2396,12 @@
       }
       /* 작은 글자부터 하나씩: 1.5배 → 1.35배 → 1.2배 → 1.1배 가운데 겹치지 않는 가장 큰 배율을 고릅니다. */
       var caps = [1.5, 1.35, 1.2, 1.1], cur = tb.slice(0), ord = [];
-      for (i = 0; i < ts.length; i++) if (base[i] * k < 10.5) ord.push(i);
+      for (i = 0; i < ts.length; i++) if (base[i] * k < 11.5) ord.push(i);
       ord.sort(function (a, b) { return base[a] - base[b]; });
       for (var o = 0; o < ord.length; o++) {
         i = ord[o];
         for (x = 0; x < caps.length; x++) {
-          var f = Math.min(caps[x], 11 / (base[i] * k));
+          var f = Math.min(caps[x], 12 / (base[i] * k));
           if (f <= 1.01) break;
           ts[i].style.fontSize = (base[i] * f).toFixed(2) + 'px';
           var nb = box(ts[i]), ok = inside(nb, sb, 1) && (cont[i] < 0 || inside(nb, rb[cont[i]], 0.5 - gap[i]));
