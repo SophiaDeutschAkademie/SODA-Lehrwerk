@@ -524,6 +524,8 @@ async function report(env, q) {
   if (Math.max(from, firstDay) < trackDay && to >= firstDay) tableNotes.push(`「다시 온 사람」과 「방문한 사람」은 ${trackLabel}부터 날마다 셉니다. 그 전 날짜는 「—」로 나옵니다.`);
   if (from < firstDay) tableNotes.push(`기록은 ${dateLabel(dayStart(firstDay))}부터 있습니다.`);
 
+  const trend = trendChart(Math.max(from, firstDay), to, today, trackDay, newBy, visBy, trackLabel);
+
   const dist = [{ k: '1일', v: num(one(6).d1) }, { k: '2일', v: num(one(6).d2) }, { k: '3–6일', v: num(one(6).d3) }, { k: '7일 이상', v: num(one(6).d7) }];
   const distTotal = dist.reduce((a, x) => a + x.v, 0);
   const bars = dist.map(x => {
@@ -554,8 +556,8 @@ async function report(env, q) {
 <meta name="robots" content="noindex, nofollow">
 <title>SODA Lehrwerk 접속 통계</title>
 <style>
-:root{color-scheme:light dark;--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--onAccent:#fff;--track:#ECEDF3}
-@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--onAccent:#14181E;--track:#232A3D}}
+:root{color-scheme:light dark;--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--accent2:#7E8DBE;--onAccent:#fff;--track:#ECEDF3}
+@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--accent2:#5F6FA0;--onAccent:#14181E;--track:#232A3D}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
 main{max-width:760px;margin:0 auto;padding:44px 20px 60px}
@@ -606,6 +608,19 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 .bt i{display:block;height:100%;border-radius:999px;background:var(--accent)}
 .bv{text-align:right;font-variant-numeric:tabular-nums}
 .bv em{font-style:normal;color:var(--sub);font-size:12.5px;margin-left:2px}
+.trend{padding:14px 12px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 4px 6px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.legend .ln{background:var(--accent2)}
+.legend .lb{background:var(--accent)}
+.trend svg{display:block;width:100%;height:auto;font-family:inherit;font-variant-numeric:tabular-nums}
+.trend .gl{stroke:var(--line);stroke-width:1}
+.trend .gt{font-size:12px;fill:var(--sub)}
+.trend .cn{fill:var(--accent2)}
+.trend .cb{fill:var(--accent)}
+.trend .hit{fill:transparent}
+.trend g:hover .hit{fill:var(--track);opacity:.55}
+.trend .tdy{opacity:.6}
 em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
 table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
 tr.none td{color:var(--faint)}
@@ -644,6 +659,10 @@ tr.none td{color:var(--faint)}
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
+
+<h2>접속자 추이</h2>
+${trend.svg ? `<div class="box trend"><div class="legend"><span><i class="ln"></i>처음 온 사람</span><span><i class="lb"></i>다시 온 사람</span><span>막대 전체 높이 = 방문한 사람</span></div>${trend.svg}</div>
+<p class="note">${trend.note}</p>` : '<p class="note">추이는 이틀 이상을 고르면 보입니다.</p>'}
 
 <h2>날짜별</h2>
 <div class="box"><table>
@@ -697,6 +716,48 @@ ${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장�
 </main>
 </body>
 </html>`;
+}
+
+/* 날짜별 접속자 추이 막대그래프(SVG). 막대 전체 높이 = 방문한 사람, 아래 칸 = 처음 온 사람, 위 칸 = 다시 온 사람.
+   다시 온 사람은 trackDay부터 날마다 적혀 있어, 그 전 날짜는 처음 온 사람만 그립니다. 날짜는 왼쪽이 오래된 날 */
+function niceStep(v) {
+  const m = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const k of [1, 2, 5, 10]) if (k * m >= v) return k * m;
+  return 10 * m;
+}
+function trendChart(a, to, today, trackDay, newBy, visBy, trackLabel) {
+  const n = to - a + 1;
+  if (n < 2) return { svg: '', note: '' };
+  const W = 480, H = 220, L = 34, R = 6, T = 10, B = 26, pw = W - L - R, ph = H - T - B;
+  const days = [];
+  let hi = 1;
+  for (let d = a; d <= to; d++) {
+    const nNew = newBy[d] || 0, nVis = Math.max(visBy[d] || 0, nNew), known = d >= trackDay;
+    days.push({ d, nNew, nBack: known ? nVis - nNew : 0, known });
+    hi = Math.max(hi, known ? nVis : nNew);
+  }
+  const step = niceStep(hi / 4), top = step * Math.ceil(hi / step);
+  const y = v => (T + ph - ph * v / top).toFixed(1);
+  let grid = '';
+  for (let v = 0; v <= top + 1e-9; v += step) grid += `<line class="gl" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="gt" x="${L - 6}" y="${(Number(y(v)) + 3.5).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`;
+  const slot = pw / n, bw = Math.min(Math.max(1, slot * 0.72), 30);
+  const every = n <= 10 ? 1 : Math.ceil(n / 6);
+  let bars = '', xs = '';
+  days.forEach((o, i) => {
+    const x = L + i * slot, bx = (x + (slot - bw) / 2).toFixed(1), bws = bw.toFixed(1);
+    const hN = ph * o.nNew / top, hB = ph * o.nBack / top;
+    const isToday = o.d === today;
+    const tip = `${dayLabel(o.d)}${isToday ? ' 오늘(집계 중)' : ''} · ` + (o.known ? `방문 ${fmt(o.nNew + o.nBack)}명 (처음 ${fmt(o.nNew)} · 다시 ${fmt(o.nBack)})` : `처음 온 ${fmt(o.nNew)}명 (다시 온 사람은 기록 전)`);
+    bars += `<g${isToday ? ' class="tdy"' : ''}><title>${tip}</title><rect class="hit" x="${x.toFixed(1)}" y="${T}" width="${slot.toFixed(1)}" height="${ph}"/>` +
+      (o.nNew ? `<rect class="cn" x="${bx}" y="${(T + ph - hN).toFixed(1)}" width="${bws}" height="${hN.toFixed(1)}"/>` : '') +
+      (o.nBack ? `<rect class="cb" x="${bx}" y="${(T + ph - hN - hB).toFixed(1)}" width="${bws}" height="${hB.toFixed(1)}"/>` : '') + '</g>';
+    if (i % every === 0) { const q = ymd(o.d); xs += `<text class="gt" x="${(x + slot / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${two(q.m)}.${two(q.d)}</text>`; }
+  });
+  const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 접속자 추이 막대그래프. 처음 온 사람과 다시 온 사람을 쌓은 높이가 방문한 사람입니다.">${grid}${bars}${xs}</svg>`;
+  const parts = ['날짜별 방문한 사람을 처음 온 사람과 다시 온 사람으로 나눠 쌓았습니다. 막대에 마우스를 올리거나 길게 누르면 그날의 수가 나옵니다.'];
+  if (a < trackDay) parts.push(`다시 온 사람은 ${trackLabel}부터 날마다 세어서, 그 전 날짜는 처음 온 사람만 그렸습니다.`);
+  if (to >= today) parts.push('오늘은 하루가 끝나지 않아 연하게 그렸습니다.');
+  return { svg, note: parts.join(' ') };
 }
 
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
