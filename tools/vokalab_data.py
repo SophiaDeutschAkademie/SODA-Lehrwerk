@@ -18,6 +18,8 @@ v= 값이 그대로면 학생 브라우저가 예전 단어 파일을 계속 쓸
   - 다른 레벨로 옮기기: 예전 레벨에서는 단어 삭제와 같고(gone 에 -1), 새 레벨에서는 새 단어와 같습니다. 새 줄에 "mv":["예전 레벨",예전 번호]를
     적으면 예전 레벨에서 공부한 기록이 이어집니다. 그림은 새 레벨의 새 번호로 파일을 옮깁니다.
   - 힌트 그림: vokalab/img/<레벨>/<번호>.webp 를 넣고 그 단어에 "h":1 을 적습니다. 그림을 바꿨으면 imgv 를 1 늘립니다.
+    뜻이 같은 다른 단어의 그림을 함께 쓰려면 파일을 베끼지 않고 "h":"레벨/번호" 로 그 그림을 가리킵니다("h":"a12/390").
+    그림이 있는 단어를 지우거나 옮기기 전에, 그 그림을 가리키는 단어가 있는지 이 도구로 봅니다(파일이 없어지면 오류로 나옵니다).
 """
 import hashlib, json, os, re, subprocess, sys
 
@@ -39,6 +41,7 @@ def main():
     raw, D = load()
     errs, warns = [], []
     from_ = {}
+    used_img = set()
     total = 0
     for L in D['levels']:
         lid = L['id']
@@ -58,9 +61,17 @@ def main():
                 if not str(w.get(f, '')).strip(): errs.append('%s 가 비어 있음: %s' % (f, where))
             if not re.search(r' · \[[^\]]+\]\s*$', str(w.get('ko', ''))): errs.append('뜻 끝에 「 · [품사]」가 없음: ' + where)
             if re.search(r'\(Pl\.\)|-̈', str(w.get('de', ''))): warns.append('표기 통일: (Pl.) → (Pl), -̈ → ⸚ : ' + where)
-            img = os.path.join(VOKA, 'img', lid, '%d.webp' % i)
-            if w.get('h') and not os.path.exists(img): errs.append('h 표시가 있는데 그림 파일이 없음: ' + where)
-            if not w.get('h') and os.path.exists(img): warns.append('그림 파일은 있는데 h 표시가 없음: ' + where)
+            h = w.get('h')
+            own = os.path.join(VOKA, 'img', lid, '%d.webp' % i)
+            if h not in (None, 0, 1) and not (isinstance(h, str) and re.fullmatch(r'\w+/\d+', h)): errs.append('h 는 1 또는 "레벨/번호"로 적습니다: ' + where)
+            elif isinstance(h, str):                                        # 다른 단어의 그림을 함께 씀
+                if h == '%s/%d' % (lid, i): errs.append('자기 그림이면 h 를 1 로 적습니다: ' + where)
+                elif not os.path.exists(os.path.join(VOKA, 'img', *h.split('/')) + '.webp'): errs.append('h 가 가리키는 그림 %s 가 없음: %s' % (h, where))
+                used_img.add(h)
+            elif h:
+                if not os.path.exists(own): errs.append('h 표시가 있는데 그림 파일이 없음: ' + where)
+                used_img.add('%s/%d' % (lid, i))
+            if h != 1 and os.path.exists(own): warns.append('그림 파일은 있는데 h 가 1 이 아님: ' + where)
         for g, to in gone.items():
             if g >= n: errs.append('%s gone 번호 %d 가 n 이상' % (lid, g))
             if to != -1 and to not in seen: errs.append('%s gone %d 가 가리키는 단어 %s 가 없음' % (lid, g, to))
@@ -90,6 +101,9 @@ def main():
                 from_[(mv[0], i)] = where
         total += len(L['words'])
         print('%-4s 단어 %5d (번호 %d까지, 뺀 번호 %d) · 시험용 %4d · 그림 %4d' % (lid, len(L['words']), n, len(gone), len(xs), sum(1 for w in L['words'] if w.get('h'))))
+    files = {'%s/%s' % (d, f[:-5]) for d in os.listdir(os.path.join(VOKA, 'img')) if os.path.isdir(os.path.join(VOKA, 'img', d)) for f in os.listdir(os.path.join(VOKA, 'img', d)) if f.endswith('.webp')}
+    for f in sorted(files - used_img): warns.append('아무 단어도 쓰지 않는 그림: vokalab/img/%s.webp' % f)
+    print('그림 파일 %d장 · 그림이 있는 단어 %d개(다른 단어의 그림을 함께 쓰는 단어 %d개)' % (len(files), sum(1 for L in D['levels'] for w in L['words'] if w.get('h')), sum(1 for L in D['levels'] for w in L['words'] if isinstance(w.get('h'), str))))
     ver = hashlib.sha1(raw.encode('utf-8')).hexdigest()[:10]
     html = open(INDEX, encoding='utf-8', newline='').read()
     used = re.findall(r'data/words\.js\?v=([0-9a-zA-Z]+)', html)

@@ -31,7 +31,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vokalab">
-<link rel="preload" as="script" href="data/words.js?v=c70b1e2aec">
+<link rel="preload" as="script" href="data/words.js?v=de79f6f5a0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -2268,7 +2268,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 })();
 </script>
 <script id="soda-portal-login" src="../assets/portal-login.js?v=20261130a"></script>
-<script src="data/words.js?v=c70b1e2aec"></script>
+<script src="data/words.js?v=de79f6f5a0"></script>
 <script id="voka-data-js">
 /* 단어 데이터(data/words.js 의 window.VOKA_DATA) → 다른 코드가 쓰는 window.LEVELS · window.EXAM_SETS
    L.words  : 실제 단어 목록(번호 순)
@@ -3150,11 +3150,12 @@ function dwPrep(t, max = DW_MAX) {
 const DW_ROW = 298, DW_MIN_FS = 15;
 function dwEl(cls, t, room) {const d = dwPrep(t, room ? Math.min(DW_MAX, (DW_ROW - room) / DW_MIN_FS) : DW_MAX);const st = d.style && room ? Object.assign({ '--dwr': room + 'px' }, d.style) : d.style;return React.createElement("span", { className: cls, style: st }, d.text);}
 
-// 그림 주소: 단어 번호(i)로 찾는다. 이월 단어처럼 번호가 없는 사본은 표제어로 그 레벨의 단어를 찾아 쓴다.
+// 그림 주소: 단어 번호(i)로 찾는다(h:1). h 가 "a12/390" 같은 글이면 그 단어의 그림을 함께 쓴다.
+// 이월 단어처럼 번호가 없는 사본은 표제어로 그 레벨의 단어를 찾아 쓴다.
 function hintSrc(word) {
   let w = word;
   if (w && w.i === undefined && window.__WORD_BY_DE) w = window.__WORD_BY_DE(String(word.de || '')) || word;
-  return { img: w && w.h && window.__IMG_BASE ? window.__IMG_BASE + w.i + '.webp?v=' + (window.__IMG_V || 1) : '', emoji: w && w.em || '' };
+  return { img: w && w.h && window.__IMG_BASE ? (typeof w.h === 'string' ? 'img/' + w.h : window.__IMG_BASE + w.i) + '.webp?v=' + (window.__IMG_V || 1) : '', emoji: w && w.em || '' };
 }
 function hintData(word) {
   const raw = String(word && word.ko || ''), de = String(word && word.de || '');
@@ -11705,7 +11706,7 @@ function makeLevel(L, shell) {
     var T = window.VokaTTS, tts = !!(T && T.ok);
     function draw() {
       if (idx >= queue.length) return done();
-      var it = queue[idx], w = it.w, img = w.h ? 'img/' + BASE.id + '/' + w.i + '.webp?v=' + (window.VOKA_IMG_V || 1) : '';
+      var it = queue[idx], w = it.w, img = w.h ? 'img/' + (typeof w.h === 'string' ? w.h : BASE.id + '/' + w.i) + '.webp?v=' + (window.VOKA_IMG_V || 1) : '';
       hub.innerHTML = '<div class="wrap narrow srs-run"><header class="hd"><div><h1>오늘 복습</h1><p class="sub">' + esc(L.label) + ' · ' + (kd ? '한→독 · ' : '') + (idx + 1) + ' / ' + queue.length + '</p></div><div class="hd-a"><button class="btn" id="srs-quit" type="button">← 그만하기</button></div></header>' +
         '<div class="bar srs-bar"><i style="width:' + Math.round(idx / queue.length * 100) + '%"></i></div>' +
         (kd
