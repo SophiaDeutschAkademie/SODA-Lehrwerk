@@ -1,0 +1,384 @@
+@id b-b2-2/3
+
+== ziel
+bild: A bright meeting room with a view of a harbor with cranes through a large window. At a wooden table with a teapot and three cups sit exactly three people. DOHYUN sits upright with calmly folded hands and a patient friendly smile. Opposite him sits a thin man in his sixties with a long face, thin gray hair and a slate gray suit, who looks silently at a blank sheet of paper with narrowed eyes. CLAASEN sits between them at the end of the table and looks from one to the other with an amused smile. All three faces are clearly visible.
+alt: 항구가 내다보이는 회의실에서 두 손을 모으고 느긋하게 웃는 Dohyun, 맞은편에서 말없이 서류를 들여다보는 구매 책임자, 두 사람을 번갈아 보며 웃음을 참는 Frau Claasen
+lead: 고객이 기계를 두 대 더 사려고 해요. 대신 10퍼센트를 깎아 달래요. Dohyun은 준비한 조건을 가지고 협상하러 가요. 제안하고, 조건을 걸고, 합의 내용을 확인하는 법을 익혀요.
+mission: 조건을 걸어 제안하고, 양보하고 합의하고, 합의 내용을 글로 확인할 수 있어요.
+wort: Unter welcher Bedingung wären Sie einverstanden? | 어떤 조건이면 동의하시겠어요?
+wort: Je länger die Laufzeit, desto günstiger der Preis. | 계약 기간이 길수록 값이 싸져요.
+wort: Wir könnten uns in der Mitte treffen. | 서로 조금씩 양보하면 어떨까요?
+wort: Das ist mein letztes Wort. | 이게 마지막 제안이에요.
+mc: 협상에서 die Schmerzgrenze는 무엇일까요? | 더는 양보할 수 없는 선* | 아픈 곳 | 회의실의 자리
+mc: „Einverstanden, es sei denn, Sie brauchen mehr Zeit.“은 무슨 뜻일까요? | 시간이 더 필요한 것만 아니라면 동의해요* | 시간이 더 필요하면 동의해요 | 시간이 없어서 반대해요
+
+== hoeren
+-- dialog A | Zählen Sie bis zwanzig | 11월 5일 월요일이에요. 내일 함부르크에서 협상이 있어요. Frau Hoffmann과 Dohyun이 목표와 한계를 정해요.
+vor: 들으면서 찾아보세요. 구매 책임자 Herr Voss는 협상에서 무엇을 자주 하나요?
+Hoffmann: Morgen fahren Sie zu Elbtee. Was wünscht sich der Kunde? | 내일 Elbtee에 가시죠. 고객이 바라는 게 뭐예요?
+Dohyun: Frau Claasen möchte nächstes Jahr noch zwei Maschinen kaufen und dafür zehn Prozent Rabatt. Herr Voss vom Einkauf ist auch dabei. | Frau Claasen은 내년에 기계를 두 대 더 사고, 그 대신 10퍼센트 할인을 바라세요. 구매부의 Herr Voss도 함께 나와요.
+Hoffmann: Den kenne ich. Er schweigt gern. | 그 사람 알아요. 침묵하기를 좋아하죠.
+Dohyun: Er schweigt? | 침묵이요?
+Hoffmann: Er sagt nichts, bis der andere nervös wird und von allein mit dem Preis heruntergeht. Lassen Sie ihn schweigen. Zählen Sie im Kopf bis zwanzig. | 상대가 불안해져서 스스로 값을 내릴 때까지 아무 말도 안 해요. 그냥 침묵하게 두세요. 속으로 스물까지 세요.
+Dohyun: Auf Deutsch oder auf Koreanisch? | 독일어로요, 한국어로요?
+Hoffmann: Auf Koreanisch, da verzählen Sie sich nicht. Also, was ist unser Ziel? | 한국어로요. 그래야 안 헷갈리죠. 자, 우리 목표는요?
+Dohyun: Drei Prozent. Die Schmerzgrenze liegt bei sechs, sonst lohnt es sich nicht. | 3퍼센트요. 한계는 6퍼센트예요. 그보다 더 깎으면 남는 게 없어요.
+Hoffmann: Gut. Und was können wir anbieten, was uns wenig kostet, dem Kunden aber viel bringt? | 좋아요. 우리에게는 비용이 적게 들지만 고객에게는 큰 도움이 되는 건 뭐가 있을까요?
+Dohyun: Schulungen. Frau Petersen ist ja vor Ort, und Herr Behnke wünscht sich schon lange einen Kurs für die Nachtschicht. | 교육이요. Frau Petersen이 함부르크에 있고, Herr Behnke가 오래전부터 야간 근무자 교육을 바라고 있어요.
+Hoffmann: Ausgezeichnet. Und was verlangen wir dafür? Ein Zugeständnis ohne Gegenleistung ist ein Geschenk. | 훌륭해요. 그 대신 우리는 뭘 요구하죠? 대가 없는 양보는 선물이에요.
+Dohyun: Einen Rahmenvertrag über drei Jahre. Je länger die Laufzeit ist, desto besser können wir planen. | 3년짜리 기본 계약이요. 기간이 길수록 우리도 계획을 세우기 좋아요.
+Hoffmann: Sehr gut. Falls er auf zehn Prozent besteht, sagen Sie nicht sofort Nein. Fragen Sie, unter welcher Bedingung er mit weniger zufrieden wäre. | 아주 좋아요. 10퍼센트를 고집하더라도 바로 안 된다고 하지 마세요. 어떤 조건이면 그보다 적어도 괜찮은지 물어보세요.
+Dohyun: Und wenn gar nichts geht? | 그래도 안 되면요?
+Hoffmann: Dann trinken Sie Ihren Tee aus und fahren nach Hause. Wer nicht aufstehen kann, kann auch nicht verhandeln. | 그럼 차나 마저 마시고 돌아오세요. 자리에서 일어날 수 없는 사람은 협상도 할 수 없어요.
+
+-- dialog B | Herr Voss schweigt | 다음 날, 함부르크예요. Dohyun이 Frau Claasen과 구매 책임자 Herr Voss를 마주하고 앉아요. | Frau=Frau Claasen | Mann=Herr Voss
+vor: 들으면서 찾아보세요. 세 사람은 몇 퍼센트 할인에 합의하나요?
+Frau: Herr Park, das ist Herr Voss, unser Einkaufsleiter. Er hat Ihr Angebot schon gelesen. | Herr Park, 이쪽은 구매 책임자 Herr Voss예요. 제안서는 벌써 읽으셨어요.
+Mann: Sechsundneunzigtausend Euro pro Maschine … Hm. | 한 대에 9만 6천 유로라… 흠.
+Dohyun: Lassen Sie sich ruhig Zeit. | 천천히 보세요.
+Mann: … Wir hatten an zehn Prozent Rabatt gedacht. | …저희는 10퍼센트 할인을 생각했습니다.
+Dohyun: Unter welcher Bedingung wären Sie auch mit weniger einverstanden? | 어떤 조건이면 그보다 적어도 괜찮으시겠어요?
+Mann: Das fragt mich sonst niemand. Sofern Sie schon im März liefern, könnten wir über acht Prozent sprechen. | 그렇게 묻는 사람은 없었는데요. 3월에 납품해 주신다면 8퍼센트로 이야기해 볼 수 있어요.
+Dohyun: März ist sehr knapp, dann müssten wir viele Überstunden bezahlen. Ich könnte Ihnen drei Prozent und eine Lieferung Ende April anbieten. | 3월은 너무 빠듯해요. 초과 근무 수당이 많이 나가요. 3퍼센트에 4월 말 납품은 해 드릴 수 있습니다.
+Frau: Drei Prozent sind wirklich wenig. Wir kennen uns doch, Herr Park. | 3퍼센트는 정말 적어요. 우리 아는 사이잖아요, Herr Park.
+Dohyun: Eben. Deshalb habe ich etwas mitgebracht, was mehr wert ist: kostenlose Schulungen für alle drei Schichten, auch nachts. | 그러니까요. 그래서 더 값진 걸 가져왔어요. 야간까지 세 근무조 모두에게 무료 교육을 해 드릴게요.
+Frau: Für die Nachtschicht? Das wünscht sich Herr Behnke seit Monaten! | 야간 근무조까지요? Herr Behnke가 몇 달째 바라던 거예요!
+Dohyun: Vorausgesetzt, wir schließen einen Rahmenvertrag über drei Jahre ab. Je länger er läuft, desto günstiger wird auch der Service. | 3년짜리 기본 계약을 맺는다는 조건으로요. 기간이 길수록 서비스 값도 싸져요.
+Mann: Hm … | 흠…
+Dohyun: Der Tee ist übrigens ausgezeichnet. | 그런데 차가 아주 맛있네요.
+Mann: … Fünf Prozent, die Schulungen und Lieferung bis Ende April. Das ist mein letztes Wort. | …5퍼센트, 교육, 4월 말까지 납품. 이게 마지막 제안입니다.
+Dohyun: Einverstanden, es sei denn, Sie möchten auch die Zahlungsfrist ändern. | 동의합니다. 지급 기한까지 바꾸려는 게 아니시라면요.
+Mann: Dreißig Tage, wie immer. | 늘 하던 대로 30일이요.
+Dohyun: Dann fasse ich zusammen: zwei Maschinen, fünf Prozent Rabatt, Lieferung bis Ende April, Schulungen für alle Schichten, Laufzeit drei Jahre. Sie bekommen das morgen schriftlich. | 그럼 정리할게요. 기계 두 대, 5퍼센트 할인, 4월 말까지 납품, 모든 근무조 교육, 계약 기간 3년. 내일 글로 보내 드리겠습니다.
+Mann: Eine Frage noch. Was haben Sie eigentlich gemacht, als ich nichts gesagt habe? | 하나만 더 묻죠. 제가 아무 말도 안 할 때 뭘 하셨어요?
+Dohyun: Auf Koreanisch gezählt. Bis siebzehn. | 한국어로 숫자를 셌어요. 열일곱까지요.
+Mann: Schade. Bei achtzehn sage ich normalerweise etwas. | 아쉽네요. 보통은 열여덟에 입을 여는데.
+
+-- dialog C | Fünfzehn auf Lager | 이틀 뒤, 이번에는 Dohyun이 사는 쪽이에요. 부품 회사의 Herr Schneider가 감지기 값을 올리려고 해요. | Mann=Herr Schneider
+vor: 들으면서 찾아보세요. Dohyun은 값 말고 또 무엇을 요구하나요?
+Mann: Guten Morgen, Herr Park. Haben Sie meine Mail bekommen? | 안녕하세요, Park 씨. 제 메일 받으셨어요?
+Dohyun: Ja. Acht Prozent mehr für die Sensoren, ab Januar. Das hat mich überrascht. | 네. 1월부터 감지기 값을 8퍼센트 올리신다고요. 놀랐어요.
+Mann: Das Material ist teurer geworden, und wir haben schon immer knapp kalkuliert. | 재료값이 올랐고, 저희는 원래도 빠듯하게 계산했거든요.
+Dohyun: Das kann ich nachvollziehen. Trotzdem kann ich acht Prozent nicht akzeptieren. Wir haben unseren Kunden feste Preise zugesichert. | 이해는 해요. 그래도 8퍼센트는 받아들일 수 없어요. 저희도 고객에게 정해진 가격을 약속했거든요.
+Mann: Was schlagen Sie vor? | 그럼 어떻게 하면 좋을까요?
+Dohyun: Nächstes Jahr brauchen wir mehr Sensoren, ungefähr sechzig pro Quartal. Je größer die Menge ist, desto günstiger wird es doch auch für Sie. | 내년에는 감지기가 더 필요해요. 분기마다 예순 개쯤이요. 양이 많을수록 Schneider 씨에게도 이익이잖아요.
+Mann: Sechzig? Das wäre doppelt so viel wie jetzt! Sofern Sie mir das garantieren, sind es nur drei Prozent. | 예순 개요? 지금의 두 배네요! 그걸 보장해 주시면 3퍼센트만 올릴게요.
+Dohyun: Garantieren kann ich fünfzig. Und noch etwas: Erinnern Sie sich an den März? | 쉰 개는 보장할 수 있어요. 그리고 하나 더요. 3월 일 기억하세요?
+Mann: Leider ja. Vier Sensoren statt zwölf. | 아쉽게도 네. 열두 개가 아니라 네 개였죠.
+Dohyun: Ich stimme den drei Prozent zu, vorausgesetzt, es liegen immer zwanzig Stück für uns auf Lager. | 3퍼센트에 동의할게요. 저희 몫으로 늘 스무 개가 창고에 있다는 조건으로요.
+Mann: Zwanzig! Das kostet mich Platz. | 스무 개나요! 자리를 많이 차지하는데요.
+Dohyun: Und mich kostet es Nerven, wenn sie fehlen. | 모자라면 저는 속이 타고요.
+Mann: Na gut. Treffen wir uns in der Mitte: fünfzehn. | 좋아요. 가운데서 만나죠. 열다섯 개.
+Dohyun: Die Mitte zwischen null und zwanzig wäre zehn. Aber fünfzehn nehme ich gern. | 0과 20의 가운데는 10인데요. 하지만 열다섯 개라면 기꺼이 받을게요.
+Mann: Oh. Da habe ich mich wohl verrechnet. | 이런. 계산을 잘못했네요.
+Dohyun: Ich schicke Ihnen gleich eine Bestätigung. Dann haben wir es beide schwarz auf weiß. | 바로 확인 메일을 보내 드릴게요. 그러면 둘 다 분명한 기록을 갖게 되죠.
+Mann: Vor drei Jahren haben Sie am Telefon immer nur Ja gesagt. Das waren noch Zeiten! | 3년 전에는 전화로 늘 네, 네만 하셨는데. 그때가 좋았어요!
+
+-- fragen
+mc: Was rät Frau Hoffmann, wenn Herr Voss schweigt? | ruhig zu bleiben und zu warten* | sofort den Preis zu senken | den Raum zu verlassen
+mc: Wie viel Rabatt kann Kessler Technik höchstens geben? | sechs Prozent* | drei Prozent | zehn Prozent
+mc: Was bietet Dohyun statt eines hohen Rabatts an? | kostenlose Schulungen* | eine dritte Maschine | mehr Tee
+mc: Worauf einigen sich die drei? | fünf Prozent Rabatt und Lieferung bis Ende April* | acht Prozent Rabatt und Lieferung im März | zehn Prozent Rabatt ohne Schulung
+rf: Dohyun hat bis achtzehn gezählt. | f => 열일곱까지 셌어요. Herr Voss는 보통 열여덟에 입을 연대요.
+mc: Warum möchte Herr Schneider mehr Geld? | Das Material ist teurer geworden.* | Er hat zu viele Sensoren. | Er möchte ein Geschenk.
+mc: Was verlangt Dohyun außer einem guten Preis? | dass immer Sensoren auf Lager liegen* | dass Herr Schneider nach Frankfurt kommt | dass die Sensoren rot sind
+rf: Am Ende liegen zehn Sensoren für Kessler Technik auf Lager. | f => 열다섯 개로 합의했어요.
+
+-- kultur 협상과 합의의 문화
+p: 독일의 업무 협상은 바로 본론으로 들어가는 편이에요. 짧게 인사하고 나면 숫자와 조건을 이야기해요. 값을 크게 부르고 오래 깎는 일은 드물고, 까닭과 자료가 있는 제안을 믿어요. 안 되는 것은 Das ist leider nicht möglich라고 분명하게 말해요.
+p: 침묵을 불편하게 여길 필요는 없어요. 상대가 생각하는 중일 때가 많아요. 말없이 기다리는 것도 협상의 한 방법이에요.
+p: 말로 합의한 것은 그날이나 다음 날 메일로 확인해요. 회사끼리의 거래에서는 확인 메일을 받고도 다른 내용에 바로 이의를 말하지 않으면 동의한 것으로 보기도 해요. 그래서 확인 메일은 꼼꼼히 읽고, 틀린 것이 있으면 곧바로 답해야 해요.
+mc: 협상 뒤에 받은 확인 메일의 내용이 합의와 다르면 어떻게 해야 하나요? | 곧바로 다르다고 답해요* | 다음 만남까지 기다려요 | 답하지 않아요
+
+== wortschatz
+-- gruppe Angebot und Preis | 제안과 가격
+der Listenpreis, die Listenpreise | 정가 | Der Listenpreis ist nur der Anfang. | 정가는 시작일 뿐이에요.
+der Preisnachlass, die Preisnachlässe | 값을 깎아 줌 | Sie gewähren uns einen Preisnachlass. | 값을 깎아 준대요.
+der Mengenrabatt, die Mengenrabatte | 많이 사면 받는 할인 | Ab fünfzig Stück gibt es Mengenrabatt. | 50개부터 할인이 있어요.
+die Menge, die Mengen | 양 | Diese Menge können wir garantieren. | 이만큼은 보장할 수 있어요.
+der Rahmenvertrag, die Rahmenverträge | (오래가는) 기본 계약 | Der Rahmenvertrag läuft drei Jahre. | 기본 계약은 3년이에요.
+die Zahlungsfrist, die Zahlungsfristen | 돈을 내는 기한 | Die Zahlungsfrist beträgt dreißig Tage. | 지급 기한은 30일이에요.
+die Anzahlung, die Anzahlungen | 계약금 | Wir bitten um eine Anzahlung. | 계약금을 부탁드려요.
+in Rechnung stellen (hat gestellt) | 비용을 청구하다 | Die Schulung stellen wir nicht in Rechnung. | 교육비는 받지 않아요.
+die Auftragsbestätigung, die Auftragsbestätigungen | 주문 확인서 | Die Auftragsbestätigung kommt per Mail. | 주문 확인서는 메일로 가요.
+das Gegenangebot, die Gegenangebote | 맞받는 제안 | Hier ist unser Gegenangebot. | 이게 저희 쪽 제안이에요.
+netto | 세금을 뺀, 순 | Der Preis ist netto. | 세금을 뺀 값이에요.
+die Mehrwertsteuer | 부가 가치세 | Dazu kommt noch die Mehrwertsteuer. | 여기에 부가세가 붙어요.
+inbegriffen | 포함된 | Der Versand ist inbegriffen. | 배송비가 들어 있어요.
+kalkulieren (hat kalkuliert) | (비용을) 계산하다 | Wir haben knapp kalkuliert. | 빠듯하게 계산했어요.
+die Preiserhöhung, die Preiserhöhungen | 가격 인상 | Die Preiserhöhung kommt im Januar. | 1월에 값이 올라요.
+
+-- gruppe Verhandeln | 협상하기
+die Verhandlung, die Verhandlungen | 협상 | Die Verhandlung dauerte zwei Stunden. | 협상은 두 시간 걸렸어요.
+der Spielraum, die Spielräume | 조정할 여지 | Beim Preis haben wir kaum Spielraum. | 값은 조정할 여지가 거의 없어요.
+die Schmerzgrenze, die Schmerzgrenzen | 양보할 수 있는 한계 | Sechs Prozent sind unsere Schmerzgrenze. | 6퍼센트가 한계예요.
+bestehen auf (hat bestanden) | ~을 고집하다 | Er besteht auf zehn Prozent. | 10퍼센트를 고집해요.
+das Zugeständnis, die Zugeständnisse | 양보 | Beide Seiten machen Zugeständnisse. | 양쪽이 양보해요.
+die Gegenleistung, die Gegenleistungen | 대가 | Was bekommen wir als Gegenleistung? | 그 대신 우리는 뭘 받죠?
+feilschen um (hat gefeilscht) | 값을 두고 흥정하다 | Sie feilschten um jeden Euro. | 1유로까지 흥정했어요.
+ausloten (hat ausgelotet) | (가능성을) 살펴보다 | Zuerst loten wir die Möglichkeiten aus. | 먼저 무엇이 가능한지 살펴요.
+unter Druck setzen (hat gesetzt) | 압박하다 | Lassen Sie sich nicht unter Druck setzen. | 압박에 밀리지 마세요.
+schweigen (hat geschwiegen) | 침묵하다 | Herr Voss schweigt. | Herr Voss는 말이 없어요.
+hartnäckig | 끈질긴 | Sie hat hartnäckig verhandelt. | 끈질기게 협상했어요.
+die Taktik, die Taktiken | 전술, 수 | Schweigen ist seine Taktik. | 침묵이 그 사람의 수예요.
+das letzte Wort | 마지막 말, 마지막 제안 | Ist das Ihr letztes Wort? | 그게 마지막 제안이세요?
+sich in der Mitte treffen | 서로 조금씩 양보하다 | Treffen wir uns in der Mitte. | 서로 조금씩 양보해요.
+der Haken, die Haken | 걸리는 점, 함정 | Die Sache hat einen Haken. | 이 일에는 걸리는 점이 있어요.
+
+-- gruppe Bedingungen und Einigung | 조건과 합의
+sofern | ~하는 한, ~한다면 | Sofern alles klappt, liefern wir im April. | 다 잘되면 4월에 납품해요.
+vorausgesetzt | ~한다는 조건으로 | Gern, vorausgesetzt, der Preis stimmt. | 좋아요, 값이 맞는다면요.
+es sei denn | ~하는 것이 아니라면 | Ich komme, es sei denn, der Zug fällt aus. | 기차가 취소되지 않으면 가요.
+unter der Bedingung, dass | ~한다는 조건으로 | Ja, unter der Bedingung, dass Sie pünktlich zahlen. | 네, 제때 내신다는 조건으로요.
+die Konditionen (Pl.) | 거래 조건 | Die Konditionen sind fair. | 거래 조건이 공정해요.
+unverbindlich | 구속력이 없는 | Das Angebot ist unverbindlich. | 이 제안은 참고용이에요.
+garantieren (hat garantiert) | 보장하다 | Den Termin kann ich garantieren. | 그 날짜는 보장할 수 있어요.
+fristgerecht | 기한에 맞춘 | Wir liefern fristgerecht. | 기한에 맞춰 납품해요.
+die Vertragsstrafe, die Vertragsstrafen | 위약금 | Bei Verspätung droht eine Vertragsstrafe. | 늦으면 위약금을 물 수 있어요.
+auf Lager haben | 재고로 갖고 있다 | Fünfzehn Stück haben wir immer auf Lager. | 열다섯 개는 늘 재고로 있어요.
+zustande kommen (ist gekommen) | 이루어지다 | Der Vertrag ist zustande gekommen. | 계약이 이루어졌어요.
+platzen (ist geplatzt) | (일이) 깨지다 | Fast wäre die Verhandlung geplatzt. | 하마터면 협상이 깨질 뻔했어요.
+unter Dach und Fach | 다 마무리된 | Der Vertrag ist unter Dach und Fach. | 계약이 다 마무리됐어요.
+schwarz auf weiß | 글로 분명하게 | Das möchte ich schwarz auf weiß haben. | 그걸 글로 받고 싶어요.
+
+-- tafel Höflich, aber fest | 정중하지만 분명하게
+p: 줄을 누르면 소리가 나요. 거절할 때도 다음 제안으로 이어지는 말을 붙이면 협상이 끊기지 않아요.
+r: Das ist leider nicht möglich, aber … = 거절하고 이어 가기 | say=Das ist leider nicht möglich, aber wir könnten etwas anderes anbieten.
+r: Unter welcher Bedingung …? = 조건 묻기 | say=Unter welcher Bedingung wären Sie einverstanden?
+r: Wenn Sie …, könnten wir … = 주고받기 | say=Wenn Sie mehr abnehmen, könnten wir im Preis nachgeben.
+r: Halten wir also fest: … = 합의 정리 | say=Halten wir also fest: fünf Prozent und Lieferung im April.
+
+-- aussprache Ruhig und bestimmt | 차분하고 단단하게
+p: 제안을 말할 때는 숫자를 또렷하게 말하고 그 뒤에 말을 덧붙이지 않아요. 숫자를 말한 다음 변명처럼 말을 이어 가면 자신 없게 들려요. 말하고, 멈추고, 기다려 보세요.
+p: 조건을 말하는 문장은 앞부분을 살짝 올리고 뒷부분에서 내려요.
+hör: Ich könnte Ihnen *drei Prozent* anbieten. | 말하고 멈춰요 | say=Ich könnte Ihnen drei Prozent anbieten.
+hör: *Sofern* Sie im April liefern, ja. | Sofern에서 올려요 | say=Sofern Sie im April liefern, ja.
+hör: Je *länger*, desto *günstiger*. | 두 비교급에 힘 | say=Je länger, desto günstiger.
+hör: Das ist mein *letztes* Wort. | 끝을 내려요 | say=Das ist mein letztes Wort.
+
+== grammatik
+-- punkt falls, sofern, vorausgesetzt | 조건을 거는 말
+bsp: *Falls* er auf zehn Prozent besteht, fragen Sie nach seinen Bedingungen. | 10퍼센트를 고집하면 조건을 물어보세요.
+bsp: *Sofern* Sie im März liefern, sprechen wir über acht Prozent. | 3월에 납품해 주신다면 8퍼센트로 이야기해요.
+bsp: Die Schulung ist kostenlos, *vorausgesetzt*, wir schließen einen Vertrag ab. | 계약을 맺는다는 조건으로 교육은 무료예요.
+finde: 꼭 지켜야 하는 조건을 분명히 걸 때 가장 알맞은 말은 무엇인가요? | vorausgesetzt* | während | obwohl
+regel: 모두 wenn과 비슷하지만 느낌이 달라요. falls는 일어날지 모르는 일에, sofern은 '~하는 한'이라는 뜻으로 격식 있는 조건에 써요. 두 말은 동사를 끝으로 보내요. vorausgesetzt 뒤에는 쉼표를 찍고 주문장이나 dass 문장이 와요.
+| 말 | 느낌 | 동사
+| wenn | 가장 넓게 | 끝
+| falls | 혹시 ~하면 | 끝
+| sofern | ~하는 한 | 끝
+| vorausgesetzt, | 꼭 ~한다는 조건 | 둘째 자리
+| vorausgesetzt, dass | 꼭 ~한다는 조건 | 끝
+merke: unter der Bedingung, dass도 같은 뜻이에요. 계약이나 합의 메일에서는 sofern과 unter der Bedingung, dass를 많이 봐요.
+
+-- punkt es sei denn | ~가 아니라면
+bsp: Einverstanden, *es sei denn*, Sie möchten die Frist ändern. | 기한을 바꾸려는 게 아니시라면 동의해요.
+bsp: Wir liefern im April, *es sei denn*, es gibt einen Engpass. | 물건이 모자라지 않는 한 4월에 납품해요.
+bsp: Der Preis bleibt gleich, *es sei denn, dass* das Material teurer *wird*. | 재료값이 오르지 않는 한 값은 그대로예요.
+finde: Ich komme, es sei denn, ich bin krank.와 뜻이 같은 문장은 무엇인가요? | Ich komme, wenn ich nicht krank bin.* | Ich komme, weil ich krank bin. | Ich komme, obwohl ich krank bin.
+regel: 하나의 예외를 말해요. '예외가 생기지 않는 한 그렇게 한다'는 뜻이에요. 늘 앞 문장 뒤에 오고, 뒤에는 주문장이나 dass 문장이 와요. 뜻에 이미 '아니라면'이 있으니 nicht를 넣지 않아요.
+| wenn … nicht | es sei denn
+| wenn es nicht regnet | es sei denn, es regnet
+| wenn du nicht willst | es sei denn, du willst
+merke: 앞 문장은 보통 '한다'는 내용이에요. 예외를 뒤에 붙여서 약속에 작은 문을 하나 열어 두는 표현이에요.
+
+-- punkt je … desto | ~할수록 더
+bsp: *Je länger* die Laufzeit ist, *desto günstiger* wird der Service. | 기간이 길수록 서비스 값이 싸져요.
+bsp: *Je mehr* wir kaufen, *desto weniger* kostet ein Stück. | 많이 살수록 한 개 값이 싸져요.
+bsp: *Je ruhiger* er blieb, *desto nervöser* wurde der andere. | 그 사람이 침착할수록 상대는 불안해졌어요.
+finde: Je größer die Menge ist, … 뒤에 알맞은 것은 무엇인가요? | desto günstiger ist der Preis* | desto der Preis ist günstiger | desto günstiger der Preis ist
+regel: je와 desto 뒤에는 모두 비교급이 와요. je 문장은 부문장이어서 동사가 끝에 오고, desto 문장은 비교급 바로 뒤에 동사, 그다음에 주어가 와요. desto 대신 umso도 써요.
+| 부분 | 짜임
+| je | 비교급 + 주어 … 동사
+| desto, umso | 비교급 + 동사 + 주어
+| 짧게 | Je früher, desto besser.
+merke: 비교급에 명사를 붙일 수도 있어요. Je mehr Sensoren wir abnehmen, desto mehr Rabatt bekommen wir. 이때는 명사까지 한 덩어리예요.
+
+-- punkt Wenn Sie …, könnten wir … | 주고받는 제안
+bsp: *Wenn* Sie uns fünfzig Stück *garantieren*, *könnten* wir im Preis nachgeben. | 쉰 개를 보장해 주시면 값을 조금 내릴 수 있어요.
+bsp: *Wären* Sie *bereit*, die Frist auf dreißig Tage zu verkürzen? | 기한을 30일로 줄여 주실 수 있을까요?
+bsp: Ich *würde* Ihnen gern etwas anderes *vorschlagen*. | 다른 제안을 드리고 싶어요.
+finde: 상대에게 먼저 조건을 말하고 내 양보를 뒤에 말하는 문장은 무엇인가요? | Wenn Sie früher zahlen, könnten wir drei Prozent geben.* | Wir geben drei Prozent. | Zahlen Sie früher!
+regel: 양보는 혼자 주지 말고 늘 대가와 묶어서 말해요. wenn 문장에 상대가 해 줄 일을, 뒤 문장에 내가 해 줄 일을 넣어요. Konjunktiv II를 쓰면 아직 정해진 것이 아니라 함께 생각해 보자는 느낌이 돼요.
+| 하는 일 | 표현
+| 살펴보기 | Wären Sie bereit, …?
+| 주고받기 | Wenn Sie …, könnten wir …
+| 다른 길 열기 | Wie wäre es, wenn …?
+| 정하기 | Dann machen wir es so.
+merke: 합의가 되면 Konjunktiv II를 버리고 분명한 현재형이나 Futur로 말해요. Wir liefern bis Ende April. 그래야 약속으로 들려요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Mann: Bei diesem Preis haben wir leider keinen Spielraum mehr.
+mc: 무슨 뜻인가요? | 값을 더 내릴 수 없어요* | 값을 더 내릴 수 있어요 | 놀이방이 없어요
+hör: Dohyun: Ich stimme zu, es sei denn, die Lieferung dauert länger als sechs Wochen.
+mc: Dohyun은 언제 동의하지 않나요? | 납품이 6주보다 오래 걸리면* | 납품이 6주보다 빠르면 | 언제나 동의해요
+hör: Frau: Der Versand ist im Preis inbegriffen.
+mc: 배송비는 어떤가요? | 값에 들어 있어요* | 따로 내야 해요 | 절반만 내요
+hör: Hoffmann: Ohne Gegenleistung gibt es keinen Rabatt.
+mc: Frau Hoffmann의 생각은 무엇인가요? | 할인해 주면 우리도 받는 것이 있어야 해요* | 할인은 누구에게나 해 줘요 | 할인은 절대 안 돼요
+
+-- ex Hören | 협상을 마친 Dohyun이 기차에서 Frau Hoffmann에게 음성 메시지를 남겨요. 듣고 답하세요. (unterschreiben: 서명하다)
+audio | Nachricht aus dem Zug
+> Dohyun: Guten Abend, Frau Hoffmann, hier ist Dohyun Park. Ich sitze im Zug und habe gute Nachrichten.
+> Dohyun: Elbtee nimmt zwei weitere Maschinen. Wir geben fünf Prozent Rabatt, das liegt unter unserer Schmerzgrenze. Dafür läuft der Rahmenvertrag drei Jahre.
+> Dohyun: Die Schulungen für alle drei Schichten sind kostenlos. Frau Petersen hat schon zugesagt, sofern sie die Nachtschicht nicht allein machen muss. Ich habe ihr Tarek versprochen. Das muss ich ihm morgen noch erklären.
+> Dohyun: Herr Voss möchte, dass wir eine Vertragsstrafe aufnehmen, falls wir später als im April liefern. Dem habe ich noch nicht zugestimmt. Darüber sollten wir morgen sprechen.
+> Dohyun: Und Sie hatten recht: Er hat wirklich geschwiegen. Ich bin bis siebzehn gekommen. Gute Nacht!
+mc: Was sagt Dohyun über den Rabatt? | Er ist niedriger als das Maximum.* | Er ist höher als geplant. | Es gibt keinen Rabatt.
+mc: Unter welcher Bedingung macht Frau Petersen mit? | Sie muss die Nachtschicht nicht allein schulen.* | Sie bekommt mehr Geld. | Sie darf nach Frankfurt ziehen.
+mc: Was ist noch offen? | die Vertragsstrafe* | die Laufzeit | die Zahl der Maschinen
+rf: Tarek weiß schon, dass er nachts arbeiten soll. | f => 내일 설명해야 한다고 해요.
+
+-- ex Lesen | Kessler Technik의 제안서예요. 읽고 답하세요. (gültig: 유효한, zuzüglich: ~을 더해)
+text formular | Angebot Nr. 2029-118
+> An: Elbtee GmbH, Hamburg, Herr Voss
+> Produkt: 2 Verpackungsmaschinen KT 400 mit je 12 Sensoren
+> Listenpreis: 96.000 Euro pro Maschine, netto, zuzüglich Mehrwertsteuer
+> Rabatt: 3 Prozent ab zwei Maschinen
+> Lieferung: bis Ende April 2030, Versand und Einbau inbegriffen
+> Service: 180 Euro pro Monat und Maschine; bei einer Laufzeit von drei Jahren 150 Euro
+> Zahlung: 30 Tage nach Lieferung, ohne Anzahlung
+> Gültig bis: 30. November 2029. Das Angebot ist unverbindlich.
+mc: Was ist im Preis schon enthalten? | Versand und Einbau* | die Mehrwertsteuer | der Service
+mc: Wie wird der Service günstiger? | bei einer Laufzeit von drei Jahren* | bei einer Anzahlung | ab drei Maschinen
+rf: Elbtee muss vor der Lieferung etwas bezahlen. | f => 계약금 없이 납품 뒤 30일 안에 내면 돼요.
+mc: Wie lange gilt das Angebot? | bis Ende November* | bis Ende April | drei Jahre
+
+-- ex Lesen | 다음 날 Dohyun이 보낸 확인 메일이에요. 읽고 답하세요. (vereinbart: 합의된, abweichend: 다르게)
+text mail | Bestätigung unserer Vereinbarung vom 6. November
+> Von: dohyun.park@kessler.example.com
+> An: voss@elbtee.example.com; b.claasen@elbtee.example.com
+> Betreff: Bestätigung unserer Vereinbarung vom 6. November
+> Guten Tag, Frau Claasen, guten Tag, Herr Voss,
+> vielen Dank für das gute Gespräch und den ausgezeichneten Tee. Hiermit bestätige ich, was wir gestern vereinbart haben:
+> 1. Elbtee bestellt zwei Maschinen KT 400 mit fünf Prozent Rabatt auf den Listenpreis.
+> 2. Wir liefern bis zum 30. April 2030, vorausgesetzt, die Auftragsbestätigung liegt uns bis zum 16. November vor.
+> 3. Wir schulen alle drei Schichten kostenlos, auch nachts.
+> 4. Der Rahmenvertrag läuft drei Jahre. Er verlängert sich danach um jeweils ein Jahr, es sei denn, eine Seite kündigt drei Monate vorher.
+> 5. Die Zahlungsfrist beträgt dreißig Tage.
+> Über die Vertragsstrafe sprechen wir noch intern, Sie hören bis Freitag von mir. Sollten Sie etwas anders in Erinnerung haben, geben Sie mir bitte bis morgen Bescheid.
+> Mit freundlichen Grüßen
+> Dohyun Park
+mc: Unter welcher Bedingung ist die Lieferung bis Ende April sicher? | Die Auftragsbestätigung kommt bis zum 16. November.* | Elbtee zahlt sofort. | Der Tee wird mitgeliefert.
+mc: Was passiert nach drei Jahren, wenn niemand kündigt? | Der Vertrag läuft ein Jahr weiter.* | Der Vertrag endet. | Der Preis steigt.
+rf: Die Vertragsstrafe ist schon vereinbart. | f => 회사 안에서 더 이야기하고 금요일까지 답하기로 했어요.
+mc: Warum bittet Dohyun um eine schnelle Antwort? | Fehler sollen gleich korrigiert werden.* | Er fährt in den Urlaub. | Der Zug fährt ab.
+
+-- ex Lesen | 협상 교육 자료에 실린 이야기예요. 읽고 답하세요. (die Schale: 껍질, der Saft: 즙)
+text notiz | Die letzte Zitrone
+> In einer Küche liegt nur noch eine Zitrone. Zwei Köche brauchen sie, beide bestehen darauf. „Ich brauche die ganze!“, sagt der eine. „Ich auch!“, sagt die andere. Nach langem Streit schneiden sie die Zitrone in der Mitte durch.
+> Das klingt fair. Doch hätte einer gefragt, wofür der andere die Zitrone braucht, wäre das Ergebnis besser gewesen: Der eine wollte nur den Saft für eine Soße, die andere nur die Schale für einen Kuchen. Jeder hätte alles bekommen können, was er brauchte.
+> In Verhandlungen ist es oft genauso. Wer nur über Zahlen spricht, trifft sich in der Mitte und ist halb zufrieden. Je mehr man über die Gründe des anderen weiß, desto mehr Möglichkeiten gibt es. Die wichtigste Frage lautet deshalb nicht „Wie viel?“, sondern „Wofür?“.
+mc: Was ist an der Lösung der Köche schlecht? | Beide hätten mehr bekommen können.* | Die Zitrone war zu klein. | Einer hat gar nichts bekommen.
+mc: Was hätten sie tun sollen? | nach den Gründen fragen* | eine zweite Zitrone kaufen | länger streiten
+mc: Welche Frage ist nach dem Text am wichtigsten? | Wofür?* | Wie viel? | Wer?
+rf: Im Text steht, dass man sich immer in der Mitte treffen sollte. | f => 까닭을 알면 더 좋은 방법이 있다고 해요.
+
+-- ex Grammatik | 조건을 거는 말이에요. 알맞은 것을 고르세요.
+gap: [Sofern|Obwohl|Damit] Sie uns die Menge garantieren, senken wir den Preis. | 양을 보장해 주시면 값을 내릴게요.
+gap: [Falls|Bevor|Seit] es Probleme gibt, rufen Sie mich an. | 혹시 문제가 생기면 전화하세요.
+gap: Wir liefern im April, [vorausgesetzt|obwohl|trotzdem], Sie bestellen bis Freitag. | 금요일까지 주문하신다는 조건으로 4월에 납품해요.
+gap: Wir stimmen zu, unter der Bedingung, [dass|ob|wenn] der Service kostenlos ist. | 서비스가 무료라는 조건으로 동의해요.
+gap: Wir bleiben bei diesem Preis, [es sei denn|vorausgesetzt|sofern], Sie nehmen mehr als hundert Stück. | 백 개 넘게 사시는 게 아니라면 값은 그대로예요.
+
+-- ex Grammatik | 뜻이 같은 문장을 고르세요.
+mc: Ich komme mit, es sei denn, ich muss arbeiten. | Wenn ich nicht arbeiten muss, komme ich mit.* | Wenn ich arbeiten muss, komme ich mit. | Ich komme mit, weil ich arbeiten muss.
+mc: Vorausgesetzt, das Wetter ist gut, feiern wir im Hof. | Nur bei gutem Wetter feiern wir im Hof.* | Wir feiern bei jedem Wetter im Hof. | Das Wetter ist gut, deshalb feiern wir.
+mc: Der Vertrag verlängert sich, es sei denn, jemand kündigt. | Ohne Kündigung läuft der Vertrag weiter.* | Der Vertrag endet automatisch. | Jemand muss kündigen, damit er weiterläuft.
+
+-- ex Grammatik | je … desto: 빈칸에 비교급을 쓰세요.
+gap: Je [=länger] der Vertrag läuft, desto günstiger wird er. (lang) | 계약 기간이 길수록 싸져요.
+gap: Je mehr wir kaufen, desto [=höher] ist der Rabatt. (hoch) | 많이 살수록 할인이 커져요.
+gap: Je [=früher] Sie bestellen, desto schneller liefern wir. (früh) | 일찍 주문하실수록 빨리 보내 드려요.
+gap: Je besser man sich vorbereitet, desto [=ruhiger] ist man. (ruhig) | 준비를 잘할수록 침착해져요.
+
+-- ex Grammatik | 주고받는 제안이에요. 알맞은 것을 고르세요.
+gap: Wenn Sie früher zahlen, [könnten|konnten|kannten] wir zwei Prozent nachlassen. | 더 일찍 내시면 2퍼센트를 깎아 드릴 수 있어요.
+gap: [Wären|Würden|Hätten] Sie bereit, die Teile selbst abzuholen? | 부품을 직접 가져가실 수 있을까요?
+gap: Wie [wäre|würde|hätte] es, wenn wir uns in der Mitte treffen? | 서로 조금씩 양보하면 어떨까요?
+gap: Je größer die Menge ist, desto [günstiger wird|wird günstiger|günstiger] der Preis. | 양이 많을수록 값이 싸져요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: je / mehr / Sie / bestellen, / desto / weniger / kostet / ein Stück. | 많이 주문하실수록 한 개 값이 싸져요.
+ord: unter / welcher Bedingung / wären / Sie / einverstanden? | 어떤 조건이면 동의하시겠어요?
+ord: wir / liefern / im April, / es sei denn, / es / gibt / einen Engpass. | 물건이 모자라지 않는 한 4월에 납품해요.
+
+-- ex Wortschatz | 협상에서 가장 알맞은 답을 고르세요.
+mc: „Zehn Prozent Rabatt, oder wir kaufen nicht.“ | Unter welcher Bedingung wären Sie mit fünf Prozent einverstanden?* | Dann eben nicht. | Gut, dann zwölf Prozent.
+mc: „Können Sie schon im März liefern?“ | Das ist knapp. Wenn Sie heute bestellen, könnten wir es schaffen.* | März ist ein schöner Monat. | Fragen Sie jemand anderen.
+mc: Der andere schweigt. | ruhig warten* | sofort den Preis senken | den Raum verlassen
+mc: Ihr habt euch geeinigt. | Halten wir fest: fünf Prozent und Lieferung bis Ende April.* | Dann sprechen wir noch einmal von vorn. | Ich habe es schon vergessen.
+
+-- ex Wortschatz | 알맞은 것을 고르세요.
+gap: Er [besteht|bestellt|versteht] auf zehn Prozent. | 10퍼센트를 고집해요.
+gap: Der Vertrag ist unter Dach und [Fach|Tisch|Wand]. | 계약이 다 마무리됐어요.
+gap: Die Sache hat einen [Haken|Nagel|Knopf]. | 이 일에는 걸리는 점이 있어요.
+gap: Das stellen wir Ihnen nicht in [Rechnung|Bezahlung|Frage]. | 그 비용은 받지 않을게요.
+gap: Beim Preis gibt es noch etwas [Spielraum|Spielplatz|Spielzeug]. | 값은 아직 조금 조정할 수 있어요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: die Schmerzgrenze = Punkt, ab dem man nicht mehr nachgibt ; die Gegenleistung = das, was man für etwas zurückbekommt ; fristgerecht = genau zum vereinbarten Termin ; unverbindlich = ohne dass man schon verpflichtet ist ; hartnäckig = so, dass man nicht schnell aufgibt
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Beide Seiten machen [=Zugeständnisse]. | 양쪽이 양보해요.
+gap: Treffen wir uns in der [=Mitte]. | 서로 조금씩 양보해요.
+gap: Das möchte ich schwarz auf [=weiß] haben. | 그걸 글로 받고 싶어요.
+gap: Fünfzehn Stück haben wir immer auf [=Lager]. | 열다섯 개는 늘 재고로 있어요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Dohyun: Unter welcher Bedingung wären Sie einverstanden? | 어떤 조건이면 동의하시겠어요?
+dik: Mann: Sofern Sie mir das garantieren, sind es nur drei Prozent. | 그걸 보장해 주시면 3퍼센트만 올릴게요.
+dik: N: Je länger die Laufzeit ist, desto günstiger wird der Preis. | 기간이 길수록 값이 싸져요.
+
+== aufgabe
+-- redemittel
+제안하기: Wir brauchen im Frühjahr dreitausend Glasschirme. | 봄에 유리 갓 3천 개가 필요해요. ; Ich würde Ihnen gern Folgendes vorschlagen. | 이렇게 제안하고 싶어요. ; Bei dieser Menge stellen wir uns einen Preis von 3,80 Euro vor. | 이 양이면 3유로 80센트를 생각하고 있어요. | say=Bei dieser Menge stellen wir uns einen Preis von drei Euro achtzig vor.
+조건 걸기: Sofern Sie in sechs Wochen liefern, bestellen wir heute noch. | 6주 안에 납품해 주신다면 오늘 주문할게요. ; Einverstanden, vorausgesetzt, die Qualität bleibt gleich. | 품질이 그대로라는 조건으로 동의해요. ; Je größer die Menge, desto günstiger sollte der Preis sein. | 양이 많을수록 값이 싸야죠. ; Wenn Sie uns im Preis entgegenkommen, könnten wir früher zahlen. | 값을 봐주시면 돈을 더 일찍 드릴 수 있어요.
+거절하고 양보하기: Das liegt leider über unserer Schmerzgrenze. | 아쉽게도 저희 한계를 넘어요. ; So weit kann ich nicht gehen, aber ich hätte einen anderen Vorschlag. | 거기까지는 어렵지만 다른 제안이 있어요. ; Treffen wir uns in der Mitte? | 서로 조금씩 양보할까요?
+합의 확인하기: Dann sind wir uns einig. | 그럼 합의했네요. ; Halten wir fest: 3,95 Euro und Lieferung in sechs Wochen. | 정리하면 3유로 95센트에 6주 안 납품이에요. | say=Halten wir fest: drei Euro fünfundneunzig und Lieferung in sechs Wochen. ; Ich bestätige Ihnen das heute noch schriftlich. | 오늘 안에 글로 확인해 드릴게요.
+
+-- rolle B | Dohyun, Mann
+
+-- info 유리 갓 3천 개
+p: Sonnfeld Leuchten GmbH의 램프 'Nora'가 잘 팔려서 봄에 유리 갓 3,000개가 더 필요해요. Kowalski Glas의 지금 값은 한 개에 4유로 20센트이고 납품은 8주 걸려요. 나는 3유로 80센트, 6주를 바라요. 한계는 4유로, 7주예요.
+p: 내가 줄 수 있는 것도 있어요. 돈을 30일이 아니라 10일 안에 낼 수 있고, 내년에도 거래하겠다고 약속할 수 있어요. Herr Kowalski는 가마 하나를 새로 사느라 돈이 빨리 들어오기를 바란대요.
+
+-- projekt Mein Verhandlungsplan | 칸을 채우면 협상 계획과 첫 제안이 완성돼요. | Verhandlungsplan
+feld: ziel | 목표 | 3,80 Euro pro Stück, Lieferung in sechs Wochen
+feld: grenze | 한계 | 4,00 Euro und sieben Wochen
+feld: gegen | 내가 줄 수 있는 것 (Infinitiv로 끝나게) | innerhalb von zehn Tagen zahlen
+feld: beding | 내 조건 (Sofern 뒤, 동사가 끝에) | Sie in sechs Wochen liefern
+feld: grund | 상대에게 이로운 점 (denn 뒤 문장) | Ihr Geld kommt dann drei Wochen früher
+karte: Ziel = {ziel}
+karte: Schmerzgrenze = {grenze}
+karte: Gegenleistung = {gegen}
+karte: Bedingung = {beding}
+satz: Wir stellen uns Folgendes vor: {ziel}.
+satz: Sofern {beding}, könnten wir {gegen}.
+satz: Das ist auch für Sie interessant, denn {grund}.
+check: 목표와 한계를 모두 정했어요 ; 상대에게 이로운 것을 하나 준비했어요 ; 양보할 때마다 대가를 붙일 거예요 ; 바로 안 된다고 하지 않을 문장을 골라 뒀어요
+
+-- sprich Die Verhandlung mit Herrn Kowalski | 계획표를 보면서 협상하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Mann=Herr Kowalski
+f: Mann: Guten Tag! Sie brauchen wieder Schirme, habe ich gehört? | 안녕하세요! 유리 갓이 또 필요하시다면서요? => Guten Tag, Herr Kowalski. Ja, die Lampe verkauft sich sehr gut. Für das Frühjahr brauchen wir dreitausend Stück.
+f: Mann: Das freut mich. Zum gleichen Preis wie bisher, vier Euro zwanzig? | 반가운 소식이네요. 값은 지금처럼 4유로 20센트로요? => Bei dieser Menge stellen wir uns drei Euro achtzig vor. Je mehr wir abnehmen, desto günstiger sollte der Preis werden.
+f: Mann: Drei achtzig? Dann verdiene ich ja gar nichts mehr! | 3유로 80센트요? 그럼 저는 남는 게 없어요! => Das verstehe ich. Unter welcher Bedingung könnten Sie uns denn entgegenkommen?
+f: Mann: Nun ja, der neue Ofen war teuer. Es würde mir helfen, wenn das Geld schneller käme. | 글쎄요, 새 가마가 비쌌어요. 돈이 빨리 들어오면 도움이 되겠어요. => Das lässt sich machen. Wir könnten innerhalb von zehn Tagen zahlen, vorausgesetzt, Sie liefern in sechs Wochen statt in acht.
+f: Mann: Sechs Wochen … Das schaffe ich. Aber dann drei Euro fünfundneunzig. | 6주라… 할 수 있어요. 대신 3유로 95센트로요. => Einverstanden, es sei denn, es kommt noch etwas für den Versand dazu.
+f: Mann: Nein, nein, der Versand ist inbegriffen. | 아니에요, 배송비는 들어 있어요. => Dann sind wir uns einig: dreitausend Stück, drei Euro fünfundneunzig, Lieferung in sechs Wochen, Zahlung innerhalb von zehn Tagen. Ich bestätige Ihnen das heute noch schriftlich.
+
+-- schreiben Die Bestätigung | 합의한 내용을 확인하는 메일을 써 보세요. 열 문장쯤 써요. 번호를 붙여 정리해도 좋아요.
+punkt: 감사 인사 ; 합의한 내용 (개수, 값, 납품, 지급) ; 조건 하나 (sofern, vorausgesetzt) ; 예외 하나 (es sei denn) ; 다르게 알고 있으면 알려 달라는 부탁 ; 맺음 인사
+start: Guten Tag, Herr Kowalski, vielen Dank für das gute Gespräch …
+muster: Betreff: Bestätigung: 3.000 Glasschirme. Guten Tag, Herr Kowalski, vielen Dank für das gute Gespräch heute Vormittag. Gern bestätige ich Ihnen, was wir vereinbart haben. Erstens: Sie liefern uns 3.000 Glasschirme zum Preis von 3,95 Euro pro Stück, netto. Zweitens: Die Lieferung erfolgt innerhalb von sechs Wochen, der Versand ist inbegriffen. Drittens: Wir zahlen innerhalb von zehn Tagen nach der Lieferung, vorausgesetzt, die Ware ist vollständig und unbeschädigt. Dieser Preis gilt auch für weitere Bestellungen im nächsten Jahr, es sei denn, das Material wird deutlich teurer. Sollten Sie etwas anders in Erinnerung haben, geben Sie mir bitte bis morgen Bescheid. Sofern ich nichts von Ihnen höre, schicke ich Ihnen am Donnerstag die Bestellung. Ich freue mich auf die weitere Zusammenarbeit. Mit freundlichen Grüßen, Minji Choi
+check: 개수, 값, 납품, 지급이 모두 있나요? ; 조건과 예외가 분명한가요? ; 다르게 알고 있으면 언제까지 알려 달라고 썼나요? ; 숫자가 정확한가요? ; 짧고 한눈에 보이나요?
+
+-- kann
+Ich kann Vorschläge machen und daran Bedingungen knüpfen. | 제안하면서 조건을 걸 수 있어요.
+Ich kann höflich ablehnen und eine Alternative anbieten. | 정중하게 거절하고 다른 방법을 제안할 수 있어요.
+Ich kann in einer Verhandlung nachgeben, ohne mein Ziel zu verlieren. | 목표를 잃지 않으면서 양보할 수 있어요.
+Ich kann eine Vereinbarung schriftlich bestätigen. | 합의한 내용을 글로 확인할 수 있어요.
+
+-- tipp 숫자 셋을 적고 시작해요
+p: 협상 전에 종이에 숫자 셋을 적으세요. 가장 좋은 결과, 만족할 만한 결과, 더는 안 되는 선이에요. 협상하는 동안 마음이 흔들리면 그 종이를 보세요. 셋째 숫자를 넘어서면 웃으면서 일어나도 돼요.
+p: 그리고 상대에게 이로우면서 나에게는 비용이 적은 것을 미리 두 가지 찾아 두세요. 값만 두고 밀고 당기면 한쪽이 지지만, 다른 것을 함께 놓으면 둘 다 얻을 수 있어요.
