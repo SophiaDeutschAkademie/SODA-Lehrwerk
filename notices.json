@@ -2,6 +2,14 @@
  "v": 1,
  "notices": [
   {
+   "id": "2026-12-23-vokalab-grading",
+   "date": "2026-12-23",
+   "title": "Vokalab 주관식 채점 오류를 고쳤습니다",
+   "body": "화면의 정답과 똑같이 der/die Tote라고 썼는데 「관사가 빠졌습니다」로 오답이 되던 문제를 고쳤습니다. 이제 관사가 맞으면 der/die, der, die, (die)처럼 어떤 모양으로 적어도 정답입니다.\n이 문제로 오답이 된 지난 답은 Vokalab에서 그 레벨을 열면 정답으로 바뀌고, 그 답 때문에 들어간 복습 대상에서도 빠집니다.",
+   "href": "vokalab/",
+   "go": "Vokalab 열기"
+  },
+  {
    "id": "2026-12-20-soda-mine",
    "date": "2026-12-20",
    "title": "SODA 캐기: Lehrwerk에서 공부하면 SODA를 받습니다",
