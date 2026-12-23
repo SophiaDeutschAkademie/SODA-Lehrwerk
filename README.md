@@ -62,6 +62,8 @@ wiederholung/     오늘 복습 (화면은 app.js·wdh.css)
 meine-woerter/    내 단어 (화면은 app.js·mw.css, Hörtraining 지문별 낱말 뜻은 hoer/<지문 id>.json)
 mein-lernen/      나의 학습 (화면은 app.js·ml.css)
 suche/            검색 (화면은 app.js·suche.css, 색인은 data/)
+pdf/              PDF 교재: 인쇄용 PDF를 모아 보여 주는 화면 (index.html은 tools/pdf_page.py가 만듦, 모양은 pdf.css, 본문 보기 창은 pdf.js, 미리보기 그림은 img/, 아래 「PDF 교재」)
+tools/pdf_page.py PDF 교재 화면과 미리보기 그림을 만드는 스크립트
 assets/           표지와 목차에 쓰는 로고, 글꼴, 홈 화면 아이콘(assets/icons/), 제출 버튼의 학습 포탈 로그인 확인(portal-login.js, 아래 「선생님께 제출하기와 학습 포탈 로그인」)
 grammatik/        SODA-Lehrwerk-Grammatik 저장소의 내용
 grammatik-pdf/    Syntalab 문법 교재와 문법 연습의 인쇄용 PDF — 교재 39개, 문법 연습 42개, C1 문법 21개(교재 10개·연습 11개) (grammatik/tools/pdf-build.py가 만듦, 아래 「Syntalab 인쇄용 PDF」)
@@ -101,7 +103,7 @@ Goethe(A2·B1·B2)와 telc(B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-G
 
 | 탭 | 주소 | 든 것 |
 |---|---|---|
-| 홈 | `#inhalt` | 검색, 오늘 할 것, 이번 주에 공부한 날, 이어서 하기, 내 단어 · 나의 학습 · 공부법, 새 소식(최근 공지 세 개), 전체 자료(컴퓨터 화면에서만), 접속자 수. 처음 온 사람에게는 오늘 할 것 대신 목표 여섯 가지와 시작 순서 |
+| 홈 | `#inhalt` | 검색, PDF 교재(2026.12.24), 오늘 할 것, 이번 주에 공부한 날, 이어서 하기, 내 단어 · 나의 학습 · 공부법, 새 소식(최근 공지 세 개), 전체 자료(컴퓨터 화면에서만), 접속자 수. 처음 온 사람에게는 오늘 할 것 대신 목표 여섯 가지와 시작 순서 |
 | 교재·문법 | `#grammatik` | Lehrbuch(어린이 · 청소년 · 성인 · 대학생 · 직장인), Grammatik(문법 교재 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화), Lernmethoden(독일어 공부법) |
 | 훈련 | `#training` | 독해 · 듣기 · 말하기 · 쓰기 · 받아쓰기 · 뉘앙스 훈련 |
 | 단어 | `#wortschatz` | Vokalab, 그 밖의 일곱 자료 |
@@ -196,6 +198,17 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - 예문은 한 줄을 넘기지 않습니다. `pdf-fit.js`가 줄마다 폭을 재서, 들어가지 않는 줄은 글자를 조금 줄이고(약 8pt까지), 문장이 여러 개인 문항은 문장마다 한 줄로 나누고, 한 문장이 그래도 길면 쉼표 뒤(없으면 und·oder·aber 앞)에서 둘로 나눠 뒤 조각을 들여 씁니다. 원본에 줄바꿈이 있던 자리(대화문)에서는 언제나 줄을 나눕니다. 보기는 네 칸(칸 폭이 같아 문항끼리 줄이 맞습니다) → 한 줄에 제 폭대로 → 두 줄 → 보기마다 한 줄 순서로 놓습니다. 한국어 뜻은 줄여도 한 줄에 안 들어가면 여러 줄로 접습니다. 만들 때 나오는 「글자 줄인 줄 · 문장마다 나눈 문항 · 쉼표에서 나눈 문장 …」이 그 개수입니다.
   - 정답과 해설: 연습 하나짜리 파일은 문제 다음 쪽부터, 전체 PDF는 책 뒤에 두 단으로 모았습니다. 앱이 정답으로 받는 다른 답도 함께 적습니다(「또는 …」, 「…도 정답」). 전체 PDF에서는 연습 첫머리의 「정답과 해설」과 정답 쪽의 「문제 ○쪽」으로 오갈 수 있습니다.
   - 고칠 때: 종이용 문항의 요소 이름은 `u-`로 시작합니다(앱의 `.qb`·`.qr`·`.qx`와 겹치지 않게). 앱의 화면용 스타일 가운데 `transition`은 `pdf-ueb.css`에서 꺼 두었습니다(켜 두면 `pdf-fit.js`가 바꾼 값이 다 바뀌기 전에 재고 찍게 됩니다). `pdf-ueb.css`만 고치면 문법 연습 PDF만 다시 만들어지고, `pdf-build.py`·`pdf-print.css`·`pdf-fit.js`를 고치면 교재 PDF도 다시 만들어집니다. 「고칠 것」에는 줄보다 높은 것(줄 안에서 줄이 바뀌어 아래 줄과 겹친 것)도 나옵니다.
+
+## PDF 교재(`pdf/`)
+
+2026.12.24에 더했습니다. 이미 있던 인쇄용 PDF(문법 교재 · 문법 연습 · C1 · 암기 노트, Vokalab 단어장)를 한 화면에서 받게 한 것입니다. 전에는 Syntalab 목차와 Vokalab 레벨 화면 안에만 단추가 있어, 목차에서는 PDF가 있다는 것을 알 수 없었습니다. 가입하지 않아도 받을 수 있습니다.
+
+- **들어가는 길.** 홈 탭의 검색 칸 바로 아래 「PDF 교재」 줄(`assets/lern/toc.js`의 `pdfHTML`, 모양은 `toc.css`의 `.ml-pdf`). 처음 온 사람과 공부하던 사람 모두에게 보입니다. 컴퓨터 화면에서는 오른쪽 칸의 검색 아래입니다.
+- **든 것.** 문법책 다섯 권(맨 앞의 문법 교재는 본문 세 쪽도 목록에서 바로 보임), 「필요한 과만 받기」(46과의 교재와 연습, 레벨별), 레벨별 단어장(전체 · 시험용), 분야별 단어장 일곱, 모의고사 페이퍼 시험으로 가는 링크(문제지와 음원은 그 화면에서 받음). 통합 복습(`uebungen-W1` … `W5`)은 문법 연습 전체 PDF에 들어 있어 따로 내지 않습니다.
+- **다시 만들기.** `python3 tools/pdf_page.py`. 쪽수 · 크기 · `?v=` 값은 `grammatik-pdf/manifest.json`과 PDF 파일에서, 과 이름과 레벨은 `grammatik/index.html`의 `sx-meta` · `sx-ux` · `sx-c1`에서 읽습니다. `grammatik/tools/pdf-build.py`나 `tools/vokalab_pdf.py`를 실행한 뒤에 한 번 실행합니다. PDF의 모양이 바뀌었으면 `python3 tools/pdf_page.py bilder`로 미리보기 그림도 다시 만듭니다. 책 · 순서 · 미리 볼 쪽은 그 파일의 `BOOKS` · `WORDS` · `FIELDS` · `EXAMS`에서 고칩니다. `pdf/index.html`은 손으로 고치지 않습니다.
+- **본문 보기.** 표지나 「본문 보기」를 누르면 그 책의 몇 쪽을 화면 전체 창(`<dialog>`)에서 옆으로 넘겨 봅니다. 닫기 단추, Esc, 그림 바깥, 휴대폰의 뒤로 가기로 닫힙니다.
+- **받은 수.** 내려받기 링크마다 `data-goatcounter-click`이 있어 GoatCounter에 `pdf/syntalab`, `pdf/voka-b2-exam`, `pdf/L23` 같은 이름으로 남습니다(어떤 PDF를 받았는지만 셈). 대시보드의 필터 칸에 `is:event pdf/`를 넣으면 이것만 볼 수 있습니다. 이 화면에서 받은 것만 세고, Syntalab · Vokalab 안의 PDF 단추는 세지 않습니다.
+- **확인(2026.12.24).** Chromium에서 폭 320~1920px 열여섯 가지 크기로 홈과 이 화면을 열어 가로 넘침과 44px보다 작은 받기 단추가 없는지, 다크 · 라이트 모드, 본문 보기 창의 여닫기와 뒤로 가기, 화면의 PDF 링크 112개가 모두 있는 파일인지 봤습니다. 아이폰 Safari와 카카오톡 · 스레드 같은 앱 안에서 연 화면에서는 확인하지 못했습니다.
 
 ## 쓰기 훈련(`schreibtraining/`) 고치기
 
@@ -737,7 +750,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`, 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 이거나 목록에 없는 동안 noindex 가 들어가고 사이트맵에서 빠집니다(지금 비공개인 교재는 `beruf/` 하나). 공개한 교재 안에서 아직 비공개인 단계(`erwachsene/tools/status.json` 의 `zu`. 지금은 `studium/c1-1/`, `studium/c1-2/`)도 같습니다.
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 25개, 청소년·성인·대학생 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 26개, 청소년·성인·대학생 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인 코드는 `tools/seo.py`의 `VERIFY`에 적고 스크립트를 실행하면 목차(`index.html`) 머리에 들어갑니다.
 

@@ -725,7 +725,7 @@ def build_track():
 # 모의고사(testdaf, dtz)와 말하기 실전 연습(sprechen)에는 넣지 않습니다(Goethe · telc 모의고사는 다른 저장소).
 TABS_TAG = '<script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>'
 TABS_PAGES = [p for p in TRACK_PAGES if p != 'sprechen/index.html'] + [
-    'mein-lernen/index.html', 'suche/index.html',
+    'mein-lernen/index.html', 'suche/index.html', 'pdf/index.html',
     'kinder/tools/shell.html', 'kinder/index.html', 'jugend/tools/shell.html', 'jugend/index.html',
     'erwachsene/tools/shell.html', 'basis/index.html', 'studium/index.html', 'beruf/index.html',
     'lernmethoden/build.py', 'lernmethoden/index.html',
@@ -759,9 +759,9 @@ def build_tabs():
 
 # ───────────────────────── stamp ─────────────────────────
 # 이 도구가 만든 파일 · 공통 모듈을 부르는 페이지. 그 안의 ?v= 값을 파일 내용의 지문으로 바꿉니다(고친 파일만 브라우저가 새로 받음).
-STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html',
+STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html', 'pdf/index.html',
                'index.html', 'lesetraining/index.html', 'vokalab/index.html']   # vokalab: SODA 캐기 공통 모듈(assets/lern/mine.js)
-STAMP_OWN = ('wiederholung/', 'meine-woerter/', 'mein-lernen/', 'suche/', 'assets/lern/', 'lesetraining/data/syntalab.js')
+STAMP_OWN = ('wiederholung/', 'meine-woerter/', 'mein-lernen/', 'suche/', 'pdf/', 'assets/lern/', 'lesetraining/data/syntalab.js')
 
 
 def build_stamp():
