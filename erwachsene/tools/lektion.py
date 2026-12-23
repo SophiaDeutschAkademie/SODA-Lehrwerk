@@ -1261,6 +1261,10 @@ def diagramm(art, titel, rows):
         W, H, x0, x1, y0, y1 = 320, 180, 36, 298, 14, 158
         lo, hi, step = _achse(mn, mx)
         fx = lambda i: x0 + (x1 - x0) * (i / max(1, len(daten) - 1)); fy = lambda v: y1 - (y1 - y0) * ((v - lo) / (hi - lo))
+        # 점 아래에 적는 값이 가로축의 이름과 겹치면 세로축을 한 칸 아래에서 시작한다
+        unten = [werte[0][0]] if n == 1 and len(werte) > 1 and werte[1][0] > werte[0][0] else [min(ws) for ws in werte] if n == 2 else []
+        if any(fy(v) + 14 > y1 + 2 for v in unten) and lo - step >= 0:
+            lo -= step
         g = ''; v = lo
         while v <= hi + 1e-9:
             g += '<line class="gl" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="ax" x="%d" y="%.1f" text-anchor="end">%s</text>' % (x0, x1, fy(v), fy(v), x0 - 5, fy(v) + 3.5, _fz(v)); v += step

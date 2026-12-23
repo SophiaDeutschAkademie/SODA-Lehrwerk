@@ -574,3 +574,7 @@ body[data-level^="c1"] .projekt .fls,body[data-buch="beruf"] .projekt .fls{grid-
 @media (min-width:700px){body[data-level^="c1"] .projekt .fls,body[data-buch="beruf"] .projekt .fls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .karte dd,.karte dt,.ichtext{-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:480px){body[data-level^="c1"] .karte dl,body[data-buch="beruf"] .karte dl{grid-template-columns:minmax(0,1fr)}body[data-level^="c1"] .karte dt,body[data-buch="beruf"] .karte dt{padding-bottom:0}body[data-level^="c1"] .karte dd,body[data-buch="beruf"] .karte dd{padding-top:0;border-top:0}}
+/* 직장인 독일어: 계약서처럼 조항이 긴 서식은 좁은 화면에서 이름 아래에 내용을 놓는다 */
+body[data-buch="beruf"] .lese.formular dl>div{grid-template-columns:10.5em minmax(0,1fr)}
+body[data-buch="beruf"] .lese.formular dd{font-weight:500}
+@media (max-width:480px){body[data-buch="beruf"] .lese.formular dl>div{grid-template-columns:minmax(0,1fr);gap:0}}
