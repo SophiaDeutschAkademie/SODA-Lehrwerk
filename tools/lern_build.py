@@ -12,6 +12,7 @@
   python3 tools/lern_build.py hoer       meine-woerter/hoer/<지문 id>.json ← Hörtraining 지문의 낱말 뜻(체크한 단어를 내 단어로 옮길 때 씀)
   python3 tools/lern_build.py suche      suche/data/*                  ← 검색 색인(Vokalab · Syntalab · 전치사 · 전철 · 연어 · 표현 · 독해 · 듣기 문장)
   python3 tools/lern_build.py track      학습 앱 페이지에 학습 시각 칸(assets/lern/track.js) 태그를 넣음(없는 페이지에만)
+  python3 tools/lern_build.py tabs       학습 앱의 표지 · 목록 화면 아래에 나오는 하단 탭(assets/lern/tabs.js) 태그를 넣음
   python3 tools/lern_build.py stamp      네 화면 · 목차 · Lesetraining 이 부르는 js · css 의 ?v= 값을 파일 내용에 맞춤
 
 언제 다시 실행하나
@@ -19,7 +20,7 @@
   - Formentrainer 연습 목록, Fehlerklinik 문장, Satzwerkstatt 문형 · 문장, Syntalab 과, Lesetraining 텍스트를 고치거나 더했을 때: links
   - Hörtraining 세트를 더하거나 낱말 뜻을 고쳤을 때: hoer
   - 단어 · 카드 · 텍스트를 고치거나 더했을 때: suche (색인이 예전 것이어도 검색 결과만 예전 것이고 다른 기능은 그대로 돌아갑니다)
-  - 학습 앱을 새로 만들었을 때: TRACK_PAGES 에 더하고 track
+  - 학습 앱을 새로 만들었을 때: TRACK_PAGES 에 더하고 track, TABS_PAGES 와 assets/lern/tabs.js 의 SHOW 에 더하고 tabs
   - assets/lern/ · wiederholung/ · meine-woerter/ · mein-lernen/ · suche/ 의 js · css 를 고쳤을 때: stamp
     (assets/lern/mine.js 는 목차와 vokalab/index.html 이 부릅니다. SODA 캐기, README 「SODA 캐기」)
 
@@ -718,6 +719,44 @@ def build_track():
     print('track: 태그를 넣은 페이지 %d개%s%s' % (len(done), ' (' + ', '.join(done) + ')' if done else '', ' · hoertraining/sw.js VERSION 고침' if hs else ''))
 
 
+# ───────────────────────── tabs ─────────────────────────
+# 하단 탭(assets/lern/tabs.js)을 부르는 페이지. ?v= 를 붙이지 않는 까닭은 track 과 같습니다(서비스워커가 저장하지 않아 늘 새 파일이 옴).
+# 교재 · 공부법처럼 index.html 을 틀로 만드는 앱은 틀(tools/shell.html, lernmethoden/build.py)과 지금 페이지에 함께 넣어, 다시 빌드해도 남게 합니다.
+# 모의고사(testdaf, dtz)와 말하기 실전 연습(sprechen)에는 넣지 않습니다(Goethe · telc 모의고사는 다른 저장소).
+TABS_TAG = '<script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>'
+TABS_PAGES = [p for p in TRACK_PAGES if p != 'sprechen/index.html'] + [
+    'mein-lernen/index.html', 'suche/index.html',
+    'kinder/tools/shell.html', 'kinder/index.html', 'jugend/tools/shell.html', 'jugend/index.html',
+    'erwachsene/tools/shell.html', 'basis/index.html', 'studium/index.html', 'beruf/index.html',
+    'lernmethoden/build.py', 'lernmethoden/index.html',
+]
+
+
+def build_tabs():
+    done = []
+    for page in TABS_PAGES:
+        src = rd(page)
+        if 'id="soda-tabs-js"' in src:
+            continue
+        # 학습 시각 칸 태그 → soda-sync 태그 → meta charset 순서로 찾아 그 바로 뒤에. lernmethoden/build.py 는 마지막 것이 목차 페이지의 틀
+        at = None
+        for rx in (r'<script id="soda-track"[^>]*></script>', r'<script id="soda-sync"[^>]*></script>', r'<meta charset="?[Uu][Tt][Ff]-8"?\s*/?>'):
+            hit = list(re.finditer(rx, src))
+            if hit:
+                at = hit[-1].end()
+                break
+        if at is None:
+            sys.exit('tabs: %s 에서 넣을 자리(soda-track · soda-sync 태그나 meta charset)를 찾지 못했습니다' % page)
+        wr(page, src[:at] + TABS_TAG + src[at:])
+        done.append(page)
+    if 'grammatik/index.html' in done:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'grammatik', 'tools', 'pager-build.py')], check=True, stdout=subprocess.DEVNULL)
+    if 'praefixe/src/shell.html' in done:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'praefixe', 'build.py')], check=True, stdout=subprocess.DEVNULL)
+    hs = _hoer_sw()
+    print('tabs: 태그를 넣은 파일 %d개%s%s' % (len(done), ' (' + ', '.join(done) + ')' if done else '', ' · hoertraining/sw.js VERSION 고침' if hs else ''))
+
+
 # ───────────────────────── stamp ─────────────────────────
 # 이 도구가 만든 파일 · 공통 모듈을 부르는 페이지. 그 안의 ?v= 값을 파일 내용의 지문으로 바꿉니다(고친 파일만 브라우저가 새로 받음).
 STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html',
@@ -745,7 +784,7 @@ def build_stamp():
     print('stamp: %d개 페이지의 ?v= 를 고쳤습니다' % n)
 
 
-STEPS = {'rec': build_rec, 'links': build_links, 'hoer': build_hoer, 'suche': build_suche, 'track': build_track, 'stamp': build_stamp}
+STEPS = {'rec': build_rec, 'links': build_links, 'hoer': build_hoer, 'suche': build_suche, 'track': build_track, 'tabs': build_tabs, 'stamp': build_stamp}
 
 
 def main():
