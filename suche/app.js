@@ -130,7 +130,7 @@
     (raw.nu || []).forEach(function (r) { add({ g: 'ex', src: '뉘앙스 훈련', de: r[0], ko: r[1], lv: '', url: 'nuancentraining/#/' + r[2], more: r[4], tag: r[3] + ' 세트', save: 1, rank: 1 }); });
     (raw.lm || []).forEach(function (r) { add({ g: 'lm', src: 'Lernmethoden', de: '', ko: r[1], lv: '', url: 'lernmethoden/#a/' + r[0], more: r[2], kx: r[2] + ';' + r[3].replace(/ \| /g, ';'), keys: [], rank: 0 }); });
     L.APPS.forEach(function (a) {
-      if (a[0] === 'suche') return;
+      if (a[0] === 'suche' || a[0] === 'beruf') return;   /* 직장인 교재(beruf/)는 아직 비공개: 공개할 때 뺍니다 (erwachsene/README.md 「공개할 때」) */
       add({ g: 'app', src: '', de: a[2], ko: a[3], lv: '', url: a[1], keys: lemmaKeys(a[2]).concat(fold(a[2]).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; })), rank: 0 });
     });
     return out;

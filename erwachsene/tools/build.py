@@ -49,6 +49,21 @@ def ohne_seiten():
     return set(json.load(open(p)).get('na') or []) if os.path.exists(p) else set()
 
 
+def zu_buecher():
+    """아직 비공개인 교재 폴더 (tools/status.json 의 public)"""
+    try:
+        v = json.load(open(os.path.join(T, 'status.json'), encoding='utf-8')).get('public', True)
+    except (OSError, ValueError):
+        v = True
+    return set() if v is True else {b for b in ('basis', 'studium', 'beruf') if not v or b not in v}
+
+
+def sichtbar(pairs, book):
+    """공개한 교재의 목차에는 비공개 교재로 가는 링크를 넣지 않는다. 비공개 교재끼리는 그대로 둔다."""
+    return [(t, h) for t, h in pairs if book['id'] in ZU_B or h.strip('./') not in ZU_B]
+
+
+ZU_B = zu_buecher()
 OPEN = open_ids()
 NA = ohne_audio()
 NB = ohne_bild()
@@ -183,8 +198,8 @@ def panels(levels, book):
                     nam.append('평가')
                 go += '      <p class="p-na">음성이 준비 중인 화면이 있어요: %s. 이 화면은 %s 공부할 수 있어요.</p>\n' % (', '.join(nam), '글로' if lv['id'] in NB else '글과 그림으로')
         extra = '<div><dt>함께 쓰는 앱</dt><dd class="lnk">%s</dd></div>' % links(lv['apps']) if lv.get('apps') else ''
-        if lv.get('nach'):
-            extra += '<div><dt>단계를 마친 뒤</dt><dd class="lnk">%s</dd></div>' % links(lv['nach'])
+        if sichtbar(lv.get('nach') or [], book):
+            extra += '<div><dt>단계를 마친 뒤</dt><dd class="lnk">%s</dd></div>' % links(sichtbar(lv['nach'], book))
         out.append(
             '    <article class="panel" id="p-{id}" role="tabpanel" aria-labelledby="tab-{id}">\n'
             '     <div class="p-info">\n'
@@ -235,7 +250,10 @@ def manifest(book):
 def page(book, data, shell, date):
     by = {x['id']: x for x in data['levels']}
     levels = [by[i] for i in book['levels']]
-    codes = groups(levels); n = len(levels); w = book['weiter']
+    codes = groups(levels); n = len(levels); w = book['weiter']; wl = sichtbar(w['links'], book); wt = w['text']
+    for b in data['books']:                                     # 글에 나오는 교재가 아직 비공개이면 준비 중이라고 알린다
+        if b['id'] in ZU_B and book['id'] not in ZU_B and '「%s」' % b['titel'] in wt:
+            wt += ' 「%s」는 아직 준비 중이에요.' % b['titel']
     f = book['farbe']
     rep = (
         ('<!--SODA_THEME_JS-->', rd('soda-theme-js.html')),
@@ -251,7 +269,7 @@ def page(book, data, shell, date):
         ('<!--EXTRAS-->', '\n'.join('        <li><b lang="de">%s</b><span>%s</span></li>' % (esc(a['de']), esc(a['ko'])) for a in data['extras'])),
         ('__SEITE__', esc(book['seite'])), ('__MARK__', esc(book['mark'])), ('__TITEL__', esc(book['titel'])), ('__SUB__', esc(book['sub'])),
         ('__LEAD__', esc(book['lead'])), ('__STUFEN__', esc(book['stufen'])), ('__STUFE__', esc(book['stufe'])),
-        ('__WEITER_T__', esc(w['titel'])), ('__WEITER__', esc(w['text'])), ('<!--WEITER_LINKS-->', ' '.join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in w['links'])),
+        ('__WEITER_T__', esc(w['titel'])), ('__WEITER__', esc(wt)), ('<!--WEITER_LINKS-->', ' '.join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in wl)),
         ('__ALT__', json.dumps(ALT_STORES if levels[0]['art'] == 'g' else [])),
         ('__ACC__', f['accent']), ('__INK__', f['ink']), ('__FILL__', f['fill']), ('__DACC__', f['daccent']), ('__DINK__', f['dink']), ('__DFILL__', f['dfill']),
         ('__NG__', str(len(codes))), ('__N__', str(n)),

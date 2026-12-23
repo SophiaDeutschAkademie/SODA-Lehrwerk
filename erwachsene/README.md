@@ -224,6 +224,9 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
 3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="beruf/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
 4. `notices.json` 에 공지를 올립니다.
+5. 「직장인 독일어」를 공개할 때는 `suche/app.js` 에서 `beruf` 를 건너뛰는 조건을 빼고 `python3 tools/lern_build.py stamp` 를 실행합니다(검색에서 「직장인」을 찾으면 교재가 나오게).
+
+공개한 교재의 목차에는 비공개 교재로 가는 링크가 나오지 않습니다(2026.12.24. 그전에는 「성인 독일어」와 「대학생 독일어」의 목차에 「직장인 독일어 목차 보기」 링크가 있어서, 본문을 올린 뒤에는 비공개 교재로 들어갈 수 있었습니다). `build.py` 가 `public` 을 보고 링크를 빼고, 글에 그 교재 이름이 나오면 「아직 준비 중이에요」를 붙입니다. B1.2 단계 평가의 안내 문장도 원고의 `zu beruf:` 줄로 같이 바뀝니다. 공개하면 모두 저절로 돌아옵니다.
 
 비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon buch" aria-disabled="true">` 와 `<span class="meta st">작업 중</span>` 으로 되돌립니다.
 

@@ -508,7 +508,10 @@ def is_public(bid=None):
 
 
 def zu(lv_id):
-    """공개한 교재 안에서 아직 비공개인 단계인가(status.json 의 zu). 화면은 만들지만 noindex 를 넣고, 목차·앞 단계·사이트맵에서 잇지 않는다."""
+    """공개한 교재 안에서 아직 비공개인 단계인가(status.json 의 zu). 화면은 만들지만 noindex 를 넣고, 목차·앞 단계·사이트맵에서 잇지 않는다.
+    교재 폴더 이름(beruf)을 주면 그 교재가 비공개인지 알려 준다(원고의 「zu beruf: 줄」)."""
+    if lv_id in ('basis', 'studium', 'beruf'):
+        return not is_public(lv_id)
     return lv_id in (status().get('zu') or [])
 
 
