@@ -174,6 +174,20 @@ def syntalab_lessons():
 LOW = ('A1', 'A2', 'B1')
 GRAMMAR_RULES = [
     # ── 아래 넓은 규칙보다 먼저 봐야 하는 이름 ──
+    (r'^Fragewort welch-|^so ein-, solch-|^Mengenangaben: viele, manche', '22'),
+    (r'^Konzessivsatz: so \+ Adjektiv', '44'),
+    (r'^Präpositionen der Schriftsprache', '37'),
+    (r'^Bedingungssatz mit sollte', '30'),
+    (r'^Subjektives sollen', '36'),
+    (r'^Modalsatz mit indem', '20'),
+    (r'^Nominalisierte Adjektive nach|^Adjektive auf -los|^Adjektive aus Städtenamen', '35'),
+    (r'^Richtungsadverbien', '11'),
+    (r'^Zweiteiliger Konnektor', '19'),
+    (r'^sich freuen auf/über', '34'),
+    (r'^Ländernamen mit Artikel', '01'),
+    (r'^Das Verb wissen|^viel, viele, ein paar|^zum \+ Mahlzeit|^Adjektive als Adverb|^Farben und Material|^zu zweit, zu dritt|^Ob … oder …|^je nach \+|'
+     r'^Gradangaben|^Weiterführender Nebensatz mit wobei|^Abschwächende Ausdrücke|^Verben für Ursache|^Vergleiche mit gegenüber|^Konnektoren der Schriftsprache|'
+     r'^Korrigierender Vergleich|^unabhängig davon|^Maßangaben mit um|^abgesehen von|^Verweiswörter', None),
     (r'Berichtete Rede|Heischesatz', '33'),
     (r'^Vorfeld: Objekt', {'B2': '45', 'C1': '45', '*': '06'}),
     (r'Relativsatz im Nachfeld', '29'),

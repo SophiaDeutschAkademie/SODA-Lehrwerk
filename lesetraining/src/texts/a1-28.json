@@ -1,0 +1,435 @@
+{
+  "id": "a1-28",
+  "level": "A1",
+  "no": 28,
+  "title": "Gute Besserung, Elif!",
+  "titleKo": "엘리프, 얼른 나아요!",
+  "type": "Nachricht an eine Mitschülerin",
+  "typeKo": "같은 반 친구에게 보내는 메시지",
+  "intro": "아파서 독일어 수업에 못 온 엘리프에게 같은 반 친구 마리아나가 보낸 메시지예요.",
+  "focus": [
+    "sollen으로 말 전하기",
+    "wissen",
+    "viel · viele · ein paar"
+  ],
+  "paragraphs": [
+    {
+      "style": "meta",
+      "de": "Liebe Elif,",
+      "ko": "엘리프에게"
+    },
+    {
+      "de": "du bist heute nicht im Deutschkurs, und Frau Sommer sagt, du hast Fieber. Wie geht es dir? Hast du Tee und Medikamente zu Hause?",
+      "ko": "엘리프는 오늘 독일어 수업에 안 왔고, 좀머 선생님이 엘리프가 열이 난다고 하셨어요. 몸은 좀 어때요? 집에 차랑 약은 있어요?"
+    },
+    {
+      "de": "Heute haben wir viele neue Wörter gelernt. Das Thema war „Wohnen“. Ich habe ein paar Fotos von der Tafel für dich.",
+      "ko": "오늘 우리는 새 단어를 많이 배웠어요. 주제는 ‘집과 생활’이었어요. 엘리프에게 줄 칠판 사진이 몇 장 있어요."
+    },
+    {
+      "de": "Frau Sommer sagt, du sollst im Bett bleiben und viel trinken. Und du sollst keine Hausaufgaben machen! Wir anderen sollen bis Montag einen Text über unsere Wohnung schreiben.",
+      "ko": "좀머 선생님이 엘리프는 침대에 누워서 쉬고 물을 많이 마시라고 하셨어요. 그리고 숙제는 하지 말라고 하셨어요! 나머지 우리는 월요일까지 자기 집에 대한 글을 써야 해요."
+    },
+    {
+      "de": "Weißt du das schon? Der Test ist nicht am Donnerstag, sondern erst nächste Woche. Du hast also noch viel Zeit.",
+      "ko": "이거 벌써 알고 있어요? 시험은 목요일이 아니라 다음 주예요. 그러니까 아직 시간이 많아요."
+    },
+    {
+      "de": "Brauchst du etwas? Ich weiß, der Aufzug in deinem Haus ist kaputt. Ich kann nach der Arbeit für dich einkaufen. Dann komme ich gegen sechs Uhr und stelle die Tasche vor deine Tür.",
+      "ko": "뭐 필요한 거 있어요? 엘리프 집 엘리베이터가 고장 난 거 알아요. 제가 일 끝나고 대신 장을 봐 줄 수 있어요. 그러면 여섯 시쯤 가서 장바구니를 엘리프 집 문 앞에 둘게요."
+    },
+    {
+      "style": "meta",
+      "de": "Gute Besserung! Deine Mariana",
+      "ko": "얼른 나아요! 친구 마리아나가"
+    }
+  ],
+  "questions": [
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Elif ist krank.",
+      "answer": 0,
+      "evidence": "du hast Fieber",
+      "pairs": [
+        [
+          "du hast Fieber",
+          "ist krank"
+        ]
+      ],
+      "explain": "엘리프는 열이 나서(du hast Fieber) 오늘 수업에 못 왔어요. 열이 난다는 것은 아프다(krank)는 뜻이에요. 마지막에 Gute Besserung!(얼른 나아요!)이라고 인사한 것도 힌트예요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was hat Mariana für Elif?",
+      "options": [
+        "Tee und Medikamente",
+        "Bilder von der Tafel",
+        "einen Text zum Lesen"
+      ],
+      "answer": 1,
+      "evidence": "Ich habe ein paar Fotos von der Tafel für dich.",
+      "pairs": [
+        [
+          "ein paar Fotos von der Tafel",
+          "Bilder von der Tafel"
+        ]
+      ],
+      "explain": "마리아나는 엘리프에게 줄 칠판 사진이 몇 장 있어요(ein paar Fotos von der Tafel). Foto(사진)를 Bild(그림, 사진)로 바꿔 말했어요. 차와 약은 마리아나가 집에 있는지 물어본 것이에요."
+    },
+    {
+      "type": "rf",
+      "kind": "inference",
+      "q": "Elif muss bis Montag einen Text schreiben.",
+      "answer": 1,
+      "evidence": "Und du sollst keine Hausaufgaben machen!",
+      "pairs": [
+        [
+          "du sollst keine Hausaufgaben machen",
+          "muss bis Montag einen Text schreiben"
+        ]
+      ],
+      "explain": "글쓰기 숙제는 다른 학생들(Wir anderen)이 해요. 엘리프는 숙제를 하지 말고 쉬어야 해요(du sollst keine Hausaufgaben machen). 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Wann ist der Test?",
+      "options": [
+        "am Montag",
+        "am Donnerstag",
+        "nächste Woche"
+      ],
+      "answer": 2,
+      "evidence": "Der Test ist nicht am Donnerstag, sondern erst nächste Woche.",
+      "pairs": [
+        [
+          "erst nächste Woche",
+          "nächste Woche"
+        ]
+      ],
+      "explain": "nicht A, sondern B는 'A가 아니라 B'라는 뜻이에요. 시험은 목요일이 아니라 다음 주예요(erst nächste Woche). 월요일은 다른 학생들이 숙제를 내는 날이에요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Mariana möchte für Elif in den Supermarkt gehen.",
+      "answer": 0,
+      "evidence": "Ich kann nach der Arbeit für dich einkaufen.",
+      "pairs": [
+        [
+          "für dich einkaufen",
+          "für Elif in den Supermarkt gehen"
+        ]
+      ],
+      "explain": "마리아나는 일이 끝나고 엘리프 대신 장을 봐 줄 수 있다고 해요(für dich einkaufen). 장을 보는 것을 in den Supermarkt gehen(슈퍼마켓에 가다)으로 바꿔 말했어요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "gist",
+      "q": "Warum schreibt Mariana diese Nachricht?",
+      "options": [
+        "Sie will Elif helfen.",
+        "Sie braucht selbst Hilfe.",
+        "Sie kommt nicht zum Kurs."
+      ],
+      "answer": 0,
+      "evidence": "Brauchst du etwas?",
+      "pairs": [
+        [
+          "Brauchst du etwas?",
+          "Sie will Elif helfen"
+        ]
+      ],
+      "explain": "마리아나는 수업 내용을 알려 주고, 필요한 것이 있는지 묻고(Brauchst du etwas?), 장도 봐 주겠다고 해요. 모두 아픈 엘리프를 도와주려는(helfen) 말이에요. 수업에 못 온 사람은 마리아나가 아니라 엘리프예요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "sollen – 다른 사람의 말 전하기",
+      "term": "Modalverb sollen",
+      "explain": "sollen은 다른 사람이 시킨 일을 전할 때 써요. Frau Sommer sagt, du sollst im Bett bleiben은 '선생님이 너는 침대에서 쉬라고 하셔'라는 뜻이에요. ich와 er/sie는 soll, du는 sollst, wir와 sie는 sollen이에요. 다른 동사는 원래 모양 그대로 문장 끝에 와요.",
+      "pattern": "ich soll · du sollst · er/sie soll · wir sollen · ihr sollt · sie sollen + … + 동사원형(끝)",
+      "examples": [
+        {
+          "de": "Und du sollst keine Hausaufgaben machen!",
+          "ko": "그리고 숙제는 하지 말라고 하셨어요!",
+          "mark": [
+            "sollst",
+            "machen"
+          ],
+          "parts": [
+            [
+              "Und",
+              "접속사"
+            ],
+            [
+              "du",
+              "주어"
+            ],
+            [
+              "sollst",
+              "동사"
+            ],
+            [
+              "keine Hausaufgaben",
+              "4격 목적어"
+            ],
+            [
+              "machen!",
+              "동사(끝)"
+            ]
+          ]
+        },
+        {
+          "de": "Wir anderen sollen bis Montag einen Text über unsere Wohnung schreiben.",
+          "ko": "나머지 우리는 월요일까지 자기 집에 대한 글을 써야 해요.",
+          "mark": [
+            "sollen",
+            "schreiben"
+          ],
+          "parts": [
+            [
+              "Wir anderen",
+              "주어"
+            ],
+            [
+              "sollen",
+              "동사"
+            ],
+            [
+              "bis Montag",
+              "부사어(시간)"
+            ],
+            [
+              "einen Text über unsere Wohnung",
+              "4격 목적어"
+            ],
+            [
+              "schreiben.",
+              "동사(끝)"
+            ]
+          ]
+        },
+        {
+          "de": "Frau Sommer sagt, du sollst im Bett bleiben und viel trinken.",
+          "ko": "좀머 선생님이 엘리프는 침대에 누워서 쉬고 물을 많이 마시라고 하셨어요.",
+          "mark": [
+            "sollst",
+            "bleiben",
+            "trinken"
+          ]
+        }
+      ],
+      "tip": "müssen은 '꼭 해야 한다'이고, sollen은 '누가 그렇게 하라고 한다'예요. 의사 선생님의 말을 전할 때도 sollen을 써요(Der Arzt sagt, ich soll viel schlafen)."
+    },
+    {
+      "title": "wissen – ich weiß, du weißt",
+      "term": "Das Verb wissen",
+      "explain": "wissen은 어떤 사실을 '알다'라는 뜻이에요. 모양이 특별해서 외워야 해요. ich weiß, du weißt, er/sie weiß예요. ich와 er/sie의 모양이 같고, 끝에 -e나 -t가 붙지 않아요. 복수는 wir wissen처럼 규칙대로예요.",
+      "pattern": "ich weiß · du weißt · er/sie weiß · wir wissen · ihr wisst · sie wissen",
+      "examples": [
+        {
+          "de": "Weißt du das schon?",
+          "ko": "이거 벌써 알고 있어요?",
+          "mark": [
+            "Weißt"
+          ],
+          "parts": [
+            [
+              "Weißt",
+              "동사"
+            ],
+            [
+              "du",
+              "주어"
+            ],
+            [
+              "das",
+              "4격 목적어"
+            ],
+            [
+              "schon?",
+              "부사어(시간)"
+            ]
+          ]
+        },
+        {
+          "de": "Ich weiß, der Aufzug in deinem Haus ist kaputt.",
+          "ko": "엘리프 집 엘리베이터가 고장 난 거 알아요.",
+          "mark": [
+            "weiß"
+          ],
+          "parts": [
+            [
+              "Ich",
+              "주어"
+            ],
+            [
+              "weiß,",
+              "동사"
+            ],
+            [
+              "der Aufzug in deinem Haus",
+              "주어"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "kaputt.",
+              "보어"
+            ]
+          ]
+        }
+      ],
+      "tip": "사람이나 장소를 알 때는 wissen이 아니라 kennen을 써요(Ich kenne Elif). '몰라요'는 Ich weiß es nicht 또는 Das weiß ich nicht예요."
+    },
+    {
+      "title": "viel · viele · ein paar – 많은, 몇몇",
+      "term": "viel, viele, ein paar",
+      "explain": "셀 수 있는 것이 많으면 viele를 쓰고 명사는 복수예요(viele Wörter). 셀 수 없는 것이 많으면 viel을 써요(viel Zeit). viel은 동사와 함께 '많이'라는 뜻도 돼요(viel trinken). ein paar는 '몇 개, 몇몇'이고 뒤에 복수 명사가 와요(ein paar Fotos).",
+      "pattern": "viele + 복수 명사 · viel + 셀 수 없는 명사 · ein paar + 복수 명사",
+      "examples": [
+        {
+          "de": "Heute haben wir viele neue Wörter gelernt.",
+          "ko": "오늘 우리는 새 단어를 많이 배웠어요.",
+          "mark": [
+            "viele"
+          ],
+          "parts": [
+            [
+              "Heute",
+              "부사어(시간)"
+            ],
+            [
+              "haben",
+              "동사"
+            ],
+            [
+              "wir",
+              "주어"
+            ],
+            [
+              "viele neue Wörter",
+              "4격 목적어"
+            ],
+            [
+              "gelernt.",
+              "동사(끝)"
+            ]
+          ]
+        },
+        {
+          "de": "Du hast also noch viel Zeit.",
+          "ko": "그러니까 아직 시간이 많아요.",
+          "mark": [
+            "viel"
+          ],
+          "parts": [
+            [
+              "Du",
+              "주어"
+            ],
+            [
+              "hast",
+              "동사"
+            ],
+            [
+              "also",
+              "접속부사"
+            ],
+            [
+              "noch",
+              "부사어(시간)"
+            ],
+            [
+              "viel Zeit.",
+              "4격 목적어"
+            ]
+          ]
+        },
+        {
+          "de": "Ich habe ein paar Fotos von der Tafel für dich.",
+          "ko": "엘리프에게 줄 칠판 사진이 몇 장 있어요.",
+          "mark": [
+            "ein paar"
+          ]
+        }
+      ],
+      "tip": "ein paar의 paar는 작은 글자로 써요. 큰 글자로 쓴 ein Paar는 '한 쌍, 한 켤레'예요(ein Paar Schuhe = 신발 한 켤레)."
+    }
+  ],
+  "vocab": [
+    {
+      "de": "das Fieber (Sg.)",
+      "ko": "열"
+    },
+    {
+      "de": "das Medikament, -e",
+      "ko": "약"
+    },
+    {
+      "de": "das Thema, Themen",
+      "ko": "주제"
+    },
+    {
+      "de": "die Tafel, -n",
+      "ko": "칠판"
+    },
+    {
+      "de": "bleiben (bleibt, ist geblieben)",
+      "ko": "머무르다, 그대로 있다"
+    },
+    {
+      "de": "das Bett, -en",
+      "ko": "침대"
+    },
+    {
+      "de": "die Hausaufgabe, -n",
+      "ko": "숙제"
+    },
+    {
+      "de": "der Test, -s",
+      "ko": "시험"
+    },
+    {
+      "de": "der Aufzug, -¨e",
+      "ko": "엘리베이터"
+    },
+    {
+      "de": "kaputt",
+      "ko": "고장 난, 망가진"
+    },
+    {
+      "de": "ein|kaufen (kauft ein, hat eingekauft)",
+      "ko": "장을 보다"
+    },
+    {
+      "de": "stellen (stellt, hat gestellt)",
+      "ko": "(세워) 놓다"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "im Bett bleiben",
+      "ko": "침대에 누워 있다, 누워서 쉬다",
+      "ex": "Frau Sommer sagt, du sollst im Bett bleiben und viel trinken.",
+      "exko": "좀머 선생님이 엘리프는 침대에 누워서 쉬고 물을 많이 마시라고 하셨어요."
+    },
+    {
+      "de": "Wie geht es dir?",
+      "ko": "어떻게 지내요? 몸은 어때요?",
+      "ex": "Wie geht es dir?",
+      "exko": "몸은 좀 어때요?"
+    },
+    {
+      "de": "Gute Besserung!",
+      "ko": "얼른 나으세요!",
+      "ex": "Gute Besserung! Deine Mariana",
+      "exko": "얼른 나아요! 친구 마리아나가"
+    }
+  ]
+}
