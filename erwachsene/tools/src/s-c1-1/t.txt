@@ -1,0 +1,170 @@
+@id s-c1-1/stufentest
+@typ test
+
+== hoeren
+-- info C1.1을 돌아보는 평가예요
+p: 듣기, 읽기, 쓰기, 말하기 네 부분으로 되어 있어요. 시간 제한은 없어요. 문제를 풀면 바로 맞았는지 알려 주고, 마지막 Ergebnis에서 부분마다 몇 문제를 맞혔는지 보여 줘요.
+p: 음성은 여러 번 들을 수 있어요. 먼저 한 번만 듣고 풀어 보면 내 듣기 실력을 더 정확히 알 수 있어요. 들으면서 필기해도 돼요.
+
+-- ex Hören 1 | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Winkler: Halten wir fest: Eine Zahl allein sagt nichts.
+mc: Winkler 교수는 지금 무엇을 하나요? | 중간에 정리해요* | 새 주제를 시작해요 | 남의 말을 전해요 => Halten wir fest는 정리하겠다는 신호예요.
+hör: Felix: Diese Erklärung greift zu kurz.
+mc: Felix는 그 설명을 어떻게 보나요? | 충분하지 않아요* | 너무 길어요 | 아주 정확해요
+hör: Frau: Trotz hoher Zuschüsse sank die Zahl weiter.
+mc: 무슨 일이 있었나요? | 지원금이 많았는데도 줄었어요* | 지원금 덕분에 늘었어요 | 지원금이 없어서 줄었어요 => trotz는 기대와 다른 일을 이어 줘요.
+hör: Jiu: Das Programm macht angeblich keine Fehler.
+mc: Jiu는 그 말을 믿나요? | 별로 믿지 않아요* | 직접 확인해서 믿어요 | 처음 듣는 말이에요 => angeblich를 쓰면 거리를 두는 느낌이 나요.
+hör: Mann: Es gibt Distress und Eustress. Letzterer hilft uns sogar.
+mc: 도움이 되는 것은 어느 쪽인가요? | Eustress* | Distress | 둘 다 => letzterer는 뒤에 말한 것이에요.
+
+-- ex Hören 2 | 2030년 2월 22일 금요일, Junho의 졸업식 날이에요. 다음 주에 독일로 돌아가는 Clara가 부산까지 왔어요. 듣고 답하세요.
+audio | Der Tag des Abschlusses
+> Clara: Herzlichen Glückwunsch! Der Hut steht dir. Halt mal kurz still, ich mache ein Foto.
+> Junho: Bitte nur eins. Meine Mutter hat seit heute Morgen ungefähr zweihundert gemacht.
+> Clara: Und, wie fühlt es sich an, fertig zu sein?
+> Junho: Ehrlich gesagt eher wie eine Pause als wie ein Ende. Am neunten März schreibe ich die C-eins-Prüfung, und bis Ende Mai muss die Bewerbung in Frankfurt sein.
+> Clara: Hat Frau Hartmann dir die Empfehlung geschickt?
+> Junho: Vorgestern. Sie schreibt, ich könne Quellen kritisch lesen und auch dann ruhig bleiben, wenn man mir widerspreche.
+> Clara: Letzteres hast du in unserem Lesekreis geübt. Felix widerspricht ja grundsätzlich allem.
+> Junho: Wie geht es bei dir weiter?
+> Clara: Am Donnerstag fliege ich zurück. Trotz der drei Koffer habe ich das Gefühl, das Wichtigste nicht mitnehmen zu können.
+> Junho: Was denn?
+> Clara: Dass mich hier jeder fragt, ob ich schon gegessen habe. In Frankfurt fragt mich das keiner.
+> Junho: Ab Oktober schon. Vorausgesetzt, ich bekomme den Platz.
+mc: Was muss Junho bis Ende Mai erledigen? | die Bewerbung in Frankfurt* | die Rückgabe des Hutes | seinen Umzug nach Seoul
+mc: Was lobt Frau Hartmann in ihrer Empfehlung? | Er liest Quellen kritisch und bleibt bei Widerspruch ruhig.* | Er schreibt besonders lange Texte. | Er widerspricht gern.
+mc: Was wird Clara vermissen? | dass man sie fragt, ob sie schon gegessen hat* | die Arbeit im Lesekreis | ihre drei Koffer
+rf: Junhos Studienplatz in Frankfurt ist bereits sicher. | f => vorausgesetzt: 자리를 받는다면이라는 조건을 달았어요.
+
+-- ex Hören 3 | Falk 교수의 강의 한 부분이에요. 듣고 답하세요. (eingreifen: 나서서 돕거나 말리다, der Anfall: 발작)
+audio | Vorlesung: Warum hilft niemand? | Frau=Prof. Falk
+> Frau: 1964 berichtete eine New Yorker Zeitung, bei einem nächtlichen Überfall hätten achtunddreißig Nachbarn zugesehen, ohne die Polizei zu rufen. Das Land war entsetzt. | say=Neunzehnhundertvierundsechzig berichtete eine New Yorker Zeitung, bei einem nächtlichen Überfall hätten achtunddreißig Nachbarn zugesehen, ohne die Polizei zu rufen. Das Land war entsetzt.
+> Frau: Zwei Psychologen, Darley und Latané, wollten wissen, wie so etwas möglich ist. In ihrem Versuch hörten Studierende über einen Lautsprecher, wie jemand im Nebenraum einen Anfall bekam. In Wirklichkeit lief ein Tonband.
+> Frau: Von denjenigen, die glaubten, die Einzigen zu sein, holten fünfundachtzig Prozent Hilfe. Von denen, die annahmen, vier weitere Personen hörten mit, taten es nur einunddreißig Prozent.
+> Frau: Dieser Befund ging als Zuschauereffekt in die Lehrbücher ein: Je mehr Menschen da sind, desto weniger fühlt sich der Einzelne verantwortlich.
+> Frau: Nun folgt die Einschränkung, die in vielen Lehrbüchern fehlt. Erstens war der Zeitungsbericht falsch. Es gab weit weniger Zeugen, und mindestens einer rief wohl doch die Polizei.
+> Frau: Zweitens hat ein Forschungsteam vor einigen Jahren über zweihundert Aufnahmen von Überwachungskameras aus drei Ländern ausgewertet. In neun von zehn Streitfällen griff mindestens eine Person ein. Und je mehr Menschen da waren, desto wahrscheinlicher war es, dass jemand half.
+> Frau: Widerspricht das dem Versuch? Nicht unbedingt. Der Einzelne zögert in der Menge vielleicht länger. Für das Opfer zählt jedoch, ob überhaupt jemand kommt.
+> Frau: Halten wir fest: Eine gute Geschichte überlebt lange, auch wenn sie nicht stimmt. Und die Menschen sind besser als ihr Ruf.
+mc: Was hatten Darley und Latané den Studierenden vorgespielt? | die Stimme eines Menschen, der einen Anfall hat* | einen Bericht aus der Zeitung | ein Gespräch zwischen Nachbarn
+mc: Wovon hing es in dem Versuch ab, ob jemand Hilfe holte? | davon, ob er glaubte, allein zuzuhören* | davon, wie laut das Tonband war | davon, ob er Psychologie studierte
+mc: Was stimmte an dem Zeitungsbericht nicht? | die Zahl der Zeugen und dass niemand die Polizei rief* | der Ort des Überfalls | die Uhrzeit
+mc: Was ergab die Auswertung der Aufnahmen? | In den meisten Fällen half jemand.* | In neun von zehn Fällen half niemand. | Je mehr Menschen da waren, desto seltener wurde geholfen.
+rf: Laut Frau Falk beweist die neue Untersuchung, dass der alte Versuch falsch war. | f => 꼭 어긋나는 것은 아니라고 해요. 한 사람은 망설일 수 있지만 누군가는 돕는다는 거예요.
+mc: 강의의 맺음말은 무엇인가요? | 좋은 이야기는 틀려도 오래가고, 사람은 소문보다 나아요* | 사람이 많을수록 위험해요 | 신문은 늘 옳아요
+
+== lesen
+-- ex Lesen 1 | 석사 과정 지원자에게 주는 안내문이에요. 읽고 답하세요. (beglaubigt: 공증된, das Auswahlgespräch: 선발 면담)
+text notiz | Hinweise zur Bewerbung für den Masterstudiengang Soziologie
+> Bewerbungen für das Wintersemester 2030/31 sind bis zum 31. Mai 2030 online einzureichen. Bei fehlenden Unterlagen wird einmalig eine Nachfrist von zwei Wochen gewährt.
+> Beizufügen sind das Abschlusszeugnis mit beglaubigter Übersetzung, ein Motivationsschreiben von höchstens zwei Seiten sowie ein Nachweis über Deutschkenntnisse auf dem Niveau C1. Liegt der Sprachnachweis bei Ablauf der Frist noch nicht vor, kann er bis zum 15. Juli nachgereicht werden.
+> Zwecks besserer Einschätzung Ihrer Interessen bitten wir außerdem um eine Zusammenfassung Ihrer Abschlussarbeit auf Deutsch im Umfang von 300 Wörtern.
+> Bei gleicher Eignung mehrerer Bewerber entscheidet ein Auswahlgespräch, das auch per Video geführt werden kann.
+mc: Was passiert, wenn ein Dokument fehlt? | Man bekommt zwei Wochen mehr Zeit.* | Die Bewerbung wird sofort abgelehnt. | Man muss persönlich vorbeikommen.
+mc: Bis wann kann der Sprachnachweis spätestens eintreffen? | bis zum 15. Juli* | bis zum 31. Mai | bis zum 14. Juni
+rf: Jeder Bewerber muss an einem Auswahlgespräch teilnehmen. | f => 자격이 같은 지원자가 여럿일 때만 면담으로 정해요.
+mc: 졸업 논문에 대해 무엇을 내야 하나요? | 300낱말의 독일어 요약* | 논문 전체의 독일어 번역 | 지도 교수의 평가
+
+-- ex Lesen 2 | 대학 잡지의 글이에요. 읽고 답하세요.
+text artikel | Lob der Langeweile
+> Von: Von Lukas Adler, Hochschulmagazin „Horizont“
+> An der Bushaltestelle standen früher Menschen, die nichts taten. Sie schauten in die Luft, zählten Autos, warteten. Heute schauen sie auf ein Display. Langeweile ist zu etwas geworden, was man in Sekunden beseitigen kann. Das gilt als Fortschritt. Ist es einer?
+> Wie schwer wir es mit uns selbst aushalten, zeigte 2014 ein Experiment der Universität von Virginia. Die Versuchspersonen sollten eine Viertelstunde lang allein in einem leeren Raum sitzen und nachdenken. Mehr gab es nicht zu tun, abgesehen von einem Knopf, mit dem sie sich selbst einen leichten Stromschlag geben konnten. Zwei Drittel der Männer und ein Viertel der Frauen drückten ihn, obwohl sie vorher angegeben hatten, sie würden Geld bezahlen, um einen solchen Schlag zu vermeiden.
+> Dabei hat das Nichtstun durchaus seinen Nutzen. In einer britischen Studie schrieb eine Gruppe zunächst fünfzehn Minuten lang Telefonnummern ab, eine zweite blieb davon verschont. Anschließend sollten beide möglichst viele Verwendungen für Plastikbecher finden. Erstere kam auf deutlich mehr Ideen. Die Forscherinnen vermuten, dass das Gehirn bei eintönigen Tätigkeiten auf Wanderschaft geht und dabei Dinge verbindet, die sonst getrennt bleiben.
+> Man sollte daraus kein neues Leistungsprogramm machen. Wer sich zehn Minuten Langeweile in den Kalender einträgt, um danach kreativer zu sein, hat das Prinzip nicht verstanden. Zudem ist Langeweile nicht für alle ein Luxus: Wer jahrelang eine Arbeit verrichtet, die ihn unterfordert, wird davon nicht kreativ, sondern krank.
+> Es genügt, dem ersten Reflex zu misstrauen. Beim nächsten Warten könnte das Telefon in der Tasche bleiben. Möglicherweise passiert nichts. Genau darum geht es.
+> Glossar: beseitigen = 없애다 ; aushalten = 견디다 ; verschont bleiben = 겪지 않고 넘어가다 ; eintönig = 단조로운 ; auf Wanderschaft gehen = 떠돌아다니다 ; unterfordern = 능력보다 낮은 일을 시키다
+mc: Welche These vertritt der Autor? | Langeweile hat einen Wert, den wir verlernen.* | Langeweile sollte man möglichst schnell beseitigen. | Langeweile macht grundsätzlich krank.
+mc: Was überrascht an dem Experiment von 2014? | Viele taten sich lieber weh, als nur nachzudenken.* | Niemand blieb eine Viertelstunde sitzen. | Die Versuchspersonen wollten Geld für den Stromschlag.
+mc: Worauf bezieht sich „Erstere“ im dritten Absatz? | auf die Gruppe, die Telefonnummern abgeschrieben hatte* | auf die Gruppe ohne Vorbereitung | auf die Forscherinnen
+mc: Welche Funktion hat der vierte Absatz? | Er schränkt die These ein.* | Er nennt ein weiteres Experiment. | Er fasst den Anfang zusammen.
+rf: Der Autor empfiehlt, feste Zeiten für Langeweile zu planen. | f => 달력에 적어 두는 사람은 원리를 이해하지 못한 거라고 해요.
+mc: Was meint er mit dem letzten Satz? | Es soll gerade nichts passieren.* | Man soll auf eine Nachricht warten. | Man soll öfter Bus fahren.
+
+-- ex Lesen 3 | 2월 20일에 Frau Hartmann이 Junho에게 보낸 메일이에요. 읽고 답하세요.
+text mail | Ihre Empfehlung
+> Von: hartmann@soziologie.example.org
+> An: junho.kim@example.com
+> Betreff: Ihre Empfehlung
+> Lieber Herr Kim,
+> anbei erhalten Sie die gewünschte Empfehlung. Bitte prüfen Sie, ob alle Daten stimmen. Insbesondere bei Ihrem Geburtsdatum bin ich mir nicht sicher.
+> Ich habe darin auch Ihre beiden Zusammenfassungen für die Ringvorlesung erwähnt, die mir Frau Hansen gezeigt hat. Sie sind Ihnen gelungen. Erlauben Sie mir dennoch einen Rat für Ihr Motivationsschreiben: In Ihrer ersten Fassung reihen Sie Interessen aneinander, ohne zu sagen, worin deren Zusammenhang besteht. Eine Leserin, die Sie nicht kennt, wird sich fragen, was Behördensprache mit Einsamkeit zu tun hat. Die Antwort liegt auf der Hand, aber sie steht nicht im Text.
+> Angesichts der vielen Bewerbungen lohnt es sich, daran noch einmal zu arbeiten. Sie haben ja bis Ende Mai Zeit.
+> Dass Sie im Herbst vielleicht wieder in meinem Seminar sitzen, würde mich freuen.
+> Mit herzlichen Grüßen
+> Katrin Hartmann
+mc: Worum bittet Frau Hartmann? | die Daten in der Empfehlung zu überprüfen* | die Empfehlung zu übersetzen | die Bewerbung sofort abzuschicken
+mc: Was kritisiert sie an Junhos Motivationsschreiben? | Der Zusammenhang zwischen den Interessen wird nicht deutlich.* | Es ist zu kurz. | Es enthält zu viele Zitate.
+mc: Was bedeutet „Die Antwort liegt auf der Hand, aber sie steht nicht im Text“? | Junho setzt etwas voraus, was er aussprechen sollte.* | Junho hat die Antwort falsch geschrieben. | Junho soll mit der Hand schreiben.
+rf: Frau Hartmann verspricht Junho einen Platz in ihrem Seminar. | f => 다시 만나면 기쁘겠다고만 했어요.
+
+== schreiben
+-- ex Schreiben 1 | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: trotz / ihrer achtzig Jahre / arbeitet / sie / noch / im Garten. | 여든의 나이에도 아직 텃밭에서 일하세요.
+ord: die / im Text / genannten / Zahlen / sind / gerundet. | 글에 나온 숫자는 반올림한 거예요.
+ord: zur / Lösung / des Problems / braucht / man / Zeit. | 문제를 풀려면 시간이 필요해요.
+ord: der Autor / fragt, / ob / das / ein Fortschritt / sei. | 글쓴이는 그것이 발전이냐고 물어요.
+ord: niemand / rief / an, / was / sie / sehr / enttäuschte. | 아무도 전화하지 않아서 크게 실망했어요.
+ord: im Gegensatz / zu seiner Schwester / lebt / er / in Busan. | 누나와 달리 부산에 살아요.
+
+-- ex Schreiben 2 | 두 문장의 뜻이 같아지도록 빈칸을 채우세요.
+gap: Weil die Mieten steigen, ziehen viele weg. [=Wegen/Aufgrund] steigender Mieten ziehen viele weg. | 집세가 올라서 많은 사람이 떠나요. => weil 문장을 명사로 묶어요.
+gap: Obwohl er krank war, kam er. Trotz seiner [=Krankheit] kam er. | 아픈데도 왔어요.
+gap: Wenn die Kosten sinken, lohnt sich das. [=Bei] sinkenden Kosten lohnt sich das. | 비용이 내려가면 할 만해요.
+gap: Die Frage, die gestellt wurde, ist schwer. Die [=gestellte] Frage ist schwer. | 던진 물음이 어려워요. => 관계 문장을 Partizip으로 묶어요.
+gap: „Ich weiß es nicht.“ Sie sagt, sie [=wisse] es nicht. | 모른다고 해요. => 남의 말을 전할 때는 Konjunktiv I을 써요.
+gap: „Ich habe gewartet.“ Er sagt, er [=habe] gewartet. | 기다렸다고 해요.
+gap: Um das Klima zu schützen, fahren viele Rad. Zum [=Schutz] des Klimas fahren viele Rad. | 기후를 지키려고 많은 사람이 자전거를 타요.
+gap: Während Jiu in Frankfurt lebt, lebt Junho in Busan. Im [=Gegensatz/Unterschied] zu Jiu lebt Junho in Busan. | Jiu와 달리 Junho는 부산에 살아요.
+
+-- ex Schreiben 3 | 문장을 듣고 그대로 받아쓰세요.
+dik: N: Das Ergebnis erwies sich als falsch. | 그 결과는 틀린 것으로 드러났어요.
+dik: N: Mehrere Faktoren spielen eine Rolle. | 여러 가지가 영향을 줘요.
+dik: N: In diesem Punkt decken sich die Meinungen. | 이 점에서는 의견이 서로 맞아요.
+dik: N: Ein ursächlicher Zusammenhang ist nicht bewiesen. | 원인이라는 것은 증명되지 않았어요.
+
+-- schreiben Mein Text | 읽기 부분의 글 「Lob der Langeweile」를 요약하세요. 150낱말쯤 써요. 내 의견은 쓰지 않아요. 제목과 글쓴이와 주제, 핵심 주장, 두 연구, 글쓴이가 다는 단서, 결론을 넣어요.
+punkt: 제목과 글쓴이와 주제 ; 여는 장면과 물음 ; 2014년 실험과 그 뜻 ; 둘째 연구 ; 단서 두 가지 ; 결론
+start: Der Artikel „Lob der Langeweile“ von Lukas Adler befasst sich mit …
+muster: Der Artikel „Lob der Langeweile“ von Lukas Adler befasst sich mit der Frage, ob das Verschwinden der Langeweile ein Fortschritt ist. Der Autor vertritt die These, dass uns damit etwas Wertvolles verloren geht. Zunächst verweist er auf ein Experiment aus dem Jahr 2014. Darin gaben sich viele Versuchspersonen lieber selbst einen Stromschlag, als eine Viertelstunde lang nur nachzudenken. Dass Langeweile nützlich sein kann, belegt Adler mit einer britischen Studie: Diejenigen, die zuvor Telefonnummern abgeschrieben hatten, entwickelten mehr Ideen als die Vergleichsgruppe. Offenbar verbinde das Gehirn bei eintönigen Tätigkeiten Dinge, die sonst getrennt blieben. Der Autor schränkt seine These jedoch ein. Zum einen lasse sich Langeweile nicht planen, um kreativer zu werden. Zum anderen mache eine Arbeit, die jemanden dauerhaft unterfordere, krank. Adler kommt zu dem Schluss, dass es genüge, beim Warten nicht sofort zum Telefon zu greifen.
+check: 첫 문장에 제목과 글쓴이와 주제가 있어요 ; 핵심 주장과 근거를 구별했어요 ; 글쓴이의 단서를 적었어요 ; 전하는 말이라는 것을 드러냈어요 ; 내 의견을 넣지 않았어요
+
+== sprechen
+-- info 소리 내어 말해요
+p: 말하기는 자동으로 채점하지 않아요. 질문을 듣고 바로 소리 내어 답한 다음, 예시 답과 비교해 보세요.
+p: 녹음 단추를 누르면 내 목소리를 다시 들을 수 있어요. 녹음은 저장되지 않아요.
+
+-- sprich Fragen und Antworten | 질문을 듣고 소리 내어 답하세요. 두세 문장으로 답하면 돼요.
+f: Hartmann: Worum geht es in dem Artikel über die Langeweile? | 지루함에 관한 그 기사는 무엇을 다루나요? => Der Autor geht der Frage nach, ob es ein Fortschritt ist, dass wir uns kaum noch langweilen. Er meint, dass Langeweile einen Wert hat.
+f: Hartmann: Womit belegt er das? | 그것을 무엇으로 뒷받침하나요? => Er führt zwei Untersuchungen an. In der einen kamen diejenigen auf mehr Ideen, die vorher etwas Eintöniges getan hatten.
+f: Winkler: Wie hat sich die Bevölkerung in Deutschland und Südkorea verändert? | 독일과 한국의 인구는 어떻게 달라졌나요? => In beiden Ländern werden die Menschen älter, und es werden weniger Kinder geboren. Im Gegensatz zu Deutschland verlief der Wandel in Südkorea sehr schnell.
+f: Felix: Sollte Kleidung wieder in Europa hergestellt werden? Was sagen die einen, was die anderen? | 옷을 다시 유럽에서 만들어야 할까요? 한쪽은 뭐라고 하고 다른 쪽은 뭐라고 해요? => Die einen betonen, dass man so die Arbeitsbedingungen besser kontrollieren kann. Die anderen halten dem entgegen, dass die Preise steigen und in Asien Arbeitsplätze verloren gehen.
+f: Clara: Was hat Frau Rahimi auf dem Podium über Verbote gesagt? | Rahimi 교수가 토론회에서 금지에 대해 뭐라고 했어요? => Sie sagte, Verbote brächten nichts, weil man sie nicht kontrollieren könne. Studierende müssten lernen, dem Werkzeug zu misstrauen.
+f: Felix: Was ist ein Placebo? | 플라세보가 뭐예요? => Darunter versteht man ein Scheinmedikament, also ein Mittel ohne Wirkstoff. Trotzdem geht es manchen Patienten danach besser.
+f: Clara: Denkst du auf Deutsch anders als in deiner Muttersprache? | 독일어로는 모국어로 생각할 때와 다르게 생각해요? => Ein bisschen schon. Auf Deutsch sage ich schneller, was ich denke. Ob das an der Sprache liegt oder an der Situation, weiß ich nicht.
+
+-- sprich Kurzvortrag | 듣기 부분에서 들은 연구(Zuschauereffekt)를 2분쯤 소개하세요. 필기를 보면서 말해도 돼요. 먼저 혼자 말해 보고, 그다음에 예시를 확인해요.
+thema: Anlass und Frage ; Methode ; Ergebnis ; Neue Untersuchung ; Fazit
+muster: Ich möchte Ihnen eine berühmte Untersuchung vorstellen und zeigen, was daran zu ergänzen ist. Der Anlass war ein Zeitungsbericht aus dem Jahr neunzehnhundertvierundsechzig. Demnach hatten bei einem Überfall achtunddreißig Menschen zugesehen, ohne Hilfe zu holen. Die Psychologen Darley und Latané fragten sich, wie das möglich ist. Dazu ließen sie Studierende über einen Lautsprecher hören, wie jemand scheinbar einen Anfall bekam. Dabei zeigte sich ein deutlicher Unterschied: Wer glaubte, allein zuzuhören, holte meistens Hilfe. Wer annahm, dass andere mithörten, tat es viel seltener. Allerdings muss man zwei Dinge ergänzen. Zum einen war der Zeitungsbericht falsch. Zum anderen hat ein Forschungsteam Aufnahmen von Überwachungskameras ausgewertet. In neun von zehn Fällen griff jemand ein. Beide Ergebnisse schließen sich nicht aus. Der Einzelne zögert in der Menge vielleicht länger, aber meistens hilft am Ende doch jemand. Daraus lässt sich folgern, dass man auch bekannte Studien immer wieder überprüfen sollte. Vielen Dank.
+
+== ergebnis
+-- bilanz
+hoch: C1.1에서 배운 내용을 잘 익혔어요. 긴 글과 강의의 짜임을 잡고, 주장과 전제를 가려내고, 남의 말을 정확하게 전하고, 연구를 소개하는 일을 독일어로 해낼 수 있어요.
+mittel: 대부분 익혔어요. 틀린 문제의 설명을 다시 읽고, 점수가 낮은 부분은 Wiederholung 1과 Wiederholung 2의 복습 문제로 한 번 더 연습해 보세요.
+tief: 아직 헷갈리는 내용이 많아요. Wiederholung 1과 Wiederholung 2의 복습 문제를 다시 풀고, 어려웠던 과의 Lesen과 Grammatik을 본 다음 평가를 한 번 더 해 보세요.
+
+-- info 쓰기와 말하기는 스스로 확인해요
+p: 글쓰기 과제와 말하기는 점수에 들어가지 않아요. 아래 세 가지를 얼마나 할 수 있는지 스스로 표시해 보세요.
+
+-- kann
+Ich kann einen langen Fachtext in eigenen Worten knapp und genau zusammenfassen. | 긴 전공 글을 내 말로 짧고 정확하게 요약할 수 있어요.
+Ich kann einer Vorlesung oder Diskussion folgen und die Positionen wiedergeben. | 강의나 토론을 따라가고 거기서 나온 입장을 전할 수 있어요.
+Ich kann eine Studie mit Frage, Methode, Ergebnis und Grenzen vorstellen. | 연구를 물음, 방법, 결과, 한계로 나눠 소개할 수 있어요.
+
+-- info 대학 입학에 쓰는 어학 증명
+p: 독일 대학에 지원하려면 대개 C1 수준의 독일어 증명이 필요해요. 많은 대학이 받는 것으로는 TestDaF, 대학이 직접 치르는 DSH, telc Deutsch C1 Hochschule, Goethe-Zertifikat C2가 있어요. 받는 증명의 종류와 점수는 대학과 전공마다 달라요.
+p: 그래서 시험을 고르기 전에 지원할 대학의 누리집에서 어떤 증명을 받는지, 언제까지 내야 하는지부터 확인하세요. 시험 날짜와 결과가 나오는 날도 함께 적어 두면 지원 일정을 짜기 쉬워요.
+
+-- info 다음 단계는 C1.2
+p: Junho는 봄에 프랑크푸르트의 석사 과정에 지원하고, 자리를 받으면 가을에 돌아가요. C1.2 「Mitgestalten」에서는 읽고 들은 것을 바탕으로 내 생각을 쓰고 말해요. 논증문과 입장문을 쓰고, 발표하고, 토론을 이끌어요.

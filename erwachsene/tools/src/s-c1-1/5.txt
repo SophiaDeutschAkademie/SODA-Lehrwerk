@@ -1,0 +1,373 @@
+@id s-c1-1/5
+
+== ziel
+bild: A small stage in a university lecture hall with exactly four people sitting in a slight semicircle on chairs, all facing the viewer: from left to right HARTMANN holding note cards and leading the discussion, a woman with short curly black hair, brown skin and round glasses in an ivory blouse and navy trousers speaking with one open hand, WINKLER listening skeptically with folded arms, and a young male student with light skin, tousled light brown hair and a slate gray hoodie raising one finger to speak, small side tables with water glasses between them, a plain backdrop behind them
+alt: 강당 무대에 반원으로 앉은 네 사람. 카드를 든 진행자, 손을 펴고 말하는 교수, 팔짱을 끼고 듣는 교수, 손가락을 들어 말하려는 학생
+lead: Junho가 읽을거리를 추천해 달라고 했더니 인공 지능이 세상에 없는 책을 알려 줬어요. 기계는 자기가 하는 말을 이해할까요? 그리고 대학에서는 인공 지능을 어디까지 써도 될까요? 글을 읽고, 네 사람의 토론을 들어요.
+mission: 토론에서 누가 어떤 입장인지 구별하고, 그 말을 정확하게, 그리고 알맞은 거리를 두고 전할 수 있어요.
+wort: Darf ich da kurz einhaken? | 잠깐 끼어들어도 될까요?
+wort: Sie warnt davor, sich darauf zu verlassen. | 거기에 기대지 말라고 경고해요.
+wort: Das sogenannte Verstehen ist keines. | 이른바 이해라는 것은 이해가 아니에요.
+wort: Angeblich erkennt das Programm jeden Fehler. | 그 프로그램은 모든 오류를 찾아낸다고들 해요.
+mc: „Der Professor sagt, Verbote seien sinnlos.“에서 seien은 무엇을 드러내나요? | 말하는 사람이 교수의 말을 옮기고 있다는 것* | 말하는 사람이 교수와 같은 생각이라는 것 | 교수가 농담을 한다는 것
+mc: angeblich를 쓰면 어떤 느낌이 날까요? | 나는 꼭 믿지는 않아요* | 내가 직접 확인했어요 | 아주 기뻐요
+
+== lesen
+-- info 누구의 목소리인지 가려 들어요
+p: 이 글에는 여러 사람의 목소리가 나와요. 글쓴이는 어떤 말은 자기 말로 하고, 어떤 말은 남의 말로 전해요. 전할 때도 얼마나 믿는지에 따라 다른 말을 골라요.
+p: 읽으면서 세 가지 표시를 찾아보세요. 동사의 꼴(sei, habe, könne), 출처를 알리는 말(laut, zufolge, nach Ansicht von), 거리를 두는 말(angeblich, sogenannt, 따옴표)이에요.
+
+-- ex Erster Durchgang | 제목과 단락의 첫 문장만 읽고 답하세요.
+text artikel | Der Papagei im Rechner
+> Von: Von Lukas Adler, Wissenschaftsjournalist
+> 1966 entwickelte der in Berlin geborene Informatiker Joseph Weizenbaum am amerikanischen MIT ein kleines Programm namens Eliza. Es ahmte eine Therapeutin nach, indem es die Sätze der Nutzer in Fragen verwandelte. Wer schrieb, er sei traurig, bekam zurück: „Warum sind Sie traurig?“ Mehr konnte Eliza nicht. Trotzdem soll Weizenbaums Sekretärin ihn nach wenigen Sätzen gebeten haben, den Raum zu verlassen. Sie wollte mit dem Programm allein sein.
+> Weizenbaum war erschrocken. Er habe nicht geahnt, schrieb er später, dass ein so einfaches Programm bei ganz normalen Menschen solche Täuschungen auslösen könne. Aus dem Erfinder wurde einer der schärfsten Kritiker seines Fachs. Manche Aufgaben, forderte er, dürfe man Maschinen auch dann nicht überlassen, wenn sie dazu fähig seien.
+> Heutige Sprachmodelle sind Eliza haushoch überlegen. Sie schreiben Gedichte, fassen Aufsätze zusammen und bestehen Prüfungen. Verstehen sie deshalb, was sie sagen? Der Philosoph John Searle hat die Frage schon 1980 mit einem Gedankenexperiment verneint. Ein Mensch sitzt in einem Zimmer und bekommt chinesische Zeichen hereingereicht. Er kann kein Chinesisch, hat aber ein Regelbuch, das ihm sagt, welche Zeichen er zurückgeben muss. Draußen glaubt man, im Zimmer sitze jemand, der Chinesisch versteht.
+> In dieselbe Richtung zielt ein viel zitierter Aufsatz aus dem Jahr 2021. Die Autorinnen und Autoren nennen Sprachmodelle „stochastische Papageien“: Sie setzten Wörter nach Wahrscheinlichkeiten zusammen, ohne sich auf eine Bedeutung zu beziehen. Dem halten andere Fachleute entgegen, niemand könne genau sagen, worin menschliches Verstehen bestehe. Wer den Unterschied behaupte, müsse ihn auch zeigen können.
+> Vielleicht führt die Frage nach dem Verstehen ohnehin in die Irre. Entscheidend ist im Alltag etwas anderes: Ein Sprachmodell sagt nicht, was wahr ist, sondern was wahrscheinlich klingt. Oft ist das dasselbe. Wenn nicht, merkt man es dem Satz nicht an. Der angeblich allwissende Assistent erfindet mit derselben Höflichkeit, mit der er die Wahrheit sagt.
+> Weizenbaums Sekretärin wusste übrigens genau, wie Eliza funktionierte. Sie hatte die Entstehung des Programms monatelang miterlebt. Geholfen hat ihr das nicht.
+> Glossar: nachahmen = 흉내 내다 ; ahnen = 짐작하다 ; die Täuschung = 착각, 속임 ; haushoch überlegen = 훨씬 뛰어난 ; das Gedankenexperiment = 머릿속으로 해 보는 실험 ; stochastisch = 확률에 따르는 ; in die Irre führen = 헷갈리게 하다 ; allwissend = 모르는 것이 없는
+> Kurz: 1966년에 Weizenbaum이 만든 Eliza는 이용자의 문장을 물음으로 바꿔 돌려주는 프로그램이었어요. 비서는 프로그램과 둘이 있고 싶어 했다고 해요. ; Weizenbaum은 놀라서 자기 분야를 날카롭게 비판하는 사람이 됐어요. 기계에 맡기면 안 되는 일이 있다고 했어요. ; 요즘 언어 모델은 훨씬 뛰어나지만 이해하는 걸까요? Searle은 1980년에 중국어 방이라는 생각 실험으로 아니라고 답했어요. ; 2021년 논문은 언어 모델을 확률로 낱말을 잇는 앵무새라고 불렀어요. 반대쪽은 사람의 이해가 무엇인지도 정확히 말할 수 없다고 맞서요. ; 언어 모델은 참인 것이 아니라 그럴듯한 것을 말해요. 틀려도 문장만 보아서는 알 수 없어요. ; 비서는 Eliza가 어떻게 돌아가는지 잘 알고 있었어요. 그래도 소용없었어요.
+mc: Worum geht es in dem Artikel? | um die Frage, ob Sprachprogramme verstehen, was sie sagen* | um die Ausbildung von Papageien | um die Arbeit einer Therapeutin
+mc: Warum erzählt der Autor am Anfang und am Ende von der Sekretärin? | Die Geschichte zeigt, wie leicht sich Menschen täuschen lassen.* | Sie hat das Programm geschrieben. | Sie war die erste Kritikerin der Technik.
+
+-- ex Zweiter Durchgang | 누구의 생각인가요? 알맞은 것끼리 짝지으세요.
+paar: Weizenbaum = Manche Aufgaben darf man Maschinen nicht überlassen. ; Searle = Zeichen nach Regeln zu ordnen, heißt nicht, sie zu verstehen. ; Aufsatz von 2021 = Sprachmodelle setzen Wörter nach Wahrscheinlichkeiten zusammen. ; andere Fachleute = Niemand weiß genau, worin menschliches Verstehen besteht. ; der Autor selbst = Im Alltag zählt, dass wahr und wahrscheinlich nicht dasselbe sind.
+
+-- ex Dritter Durchgang | 이제 꼼꼼히 읽고 답하세요.
+mc: Wie funktionierte Eliza? | Das Programm machte aus den Sätzen der Nutzer Fragen.* | Eine Therapeutin antwortete über den Computer. | Das Programm suchte Antworten in einem Lexikon.
+mc: Im Text steht: Die Sekretärin „soll“ ihn gebeten haben, den Raum zu verlassen. Was bedeutet das? | Es wird so erzählt, der Autor war nicht dabei.* | Sie hatte die Pflicht, das zu tun. | Der Autor hält es für eine Lüge.
+mc: Wofür steht das Regelbuch in Searles Zimmer? | für das Programm* | für die Grammatik des Chinesischen | für das Gesetz
+rf: Alle Fachleute sind sich einig, dass Sprachmodelle nichts verstehen. | f => 사람의 이해가 무엇인지도 정확히 말할 수 없다고 맞서는 전문가들이 있어요.
+mc: Worin sieht der Autor im Alltag die eigentliche Gefahr? | Falsche Aussagen klingen genauso überzeugend wie richtige.* | Die Programme sind unhöflich. | Die Programme arbeiten zu langsam.
+mc: Welche Haltung drückt das Wort „angeblich“ im fünften Absatz aus? | Zweifel* | Zustimmung | Bewunderung
+rf: Die Sekretärin ließ sich täuschen, weil sie das Programm nicht kannte. | f => 만드는 과정을 여러 달 지켜봐서 잘 알고 있었어요.
+mc: Was will der Autor mit dem letzten Absatz sagen? | Wissen schützt nicht unbedingt vor Täuschung.* | Weizenbaum hätte besser erklären müssen. | Sekretärinnen sollten programmieren lernen.
+
+== hoeren
+-- dialog A | Ein Buch, das es nicht gibt | 2030년 1월 12일 토요일이에요. Junho가 석사 과정에 낼 글을 준비하다가 Jiu에게 전화했어요. Jiu는 Datenwerk에서 인공 지능의 결과를 검사하는 일을 해요.
+vor: 들으면서 찾아보세요. Junho는 어떻게 그 책이 없다는 것을 알게 됐나요?
+Junho: Kennst du „Die Einsamkeit der Untermieter“ von Georg Simmel, 1911? | Georg Simmel이 1911년에 쓴 「세입자의 외로움」 알아요? | say=Kennst du Die Einsamkeit der Untermieter von Georg Simmel, neunzehnhundertelf?
+Jiu: Nein. Klingt interessant. | 아니요. 재미있을 것 같네요.
+Junho: Finde ich auch. Es existiert nur leider nicht. Der Assistent hat es mir empfohlen, mit Verlag und Seitenzahl. | 저도 그렇게 생각해요. 아쉽게도 없는 책이지만요. 인공 지능 비서가 출판사와 쪽수까지 붙여서 추천해 줬어요.
+Jiu: Willkommen in meinem Alltag. Und woran hast du es gemerkt? | 제 일상에 온 걸 환영해요. 어떻게 알았어요?
+Junho: Ich habe Herrn Seidel in der Bibliothek geschrieben. Er meinte, er habe in drei Katalogen gesucht und nichts gefunden. Ob ich das geträumt hätte. | 도서관의 Herr Seidel께 메일을 보냈어요. 목록을 세 군데나 찾아봤는데 아무것도 없다고 하셨어요. 꿈꾼 거 아니냐고요.
+Jiu: Hast du nicht. Das Programm hat gelernt, wie eine Quellenangabe aussieht. Ob es das Buch gibt, danach hat es niemand gefragt. | 꿈꾼 건 아니에요. 그 프로그램은 출처 표시가 어떻게 생겼는지를 배운 거예요. 책이 진짜 있는지는 아무도 묻지 않은 거죠.
+Junho: Aber es hat sich nicht einmal entschuldigt! Es hat geschrieben, das sei ein hervorragender Hinweis. | 그런데 사과도 안 했어요! 아주 훌륭한 지적이라고 썼더라고요.
+Jiu: Unser Vertrieb behauptet übrigens, unser neues Produkt mache so gut wie keine Fehler mehr. | 우리 영업부는 새 제품이 이제 거의 틀리지 않는다고 주장해요.
+Junho: Und? Stimmt das? | 그래서요? 맞아요?
+Jiu: Angeblich liegt die Quote bei einem Prozent. Ich habe letzte Woche zweihundert Antworten geprüft. Vierzehn waren falsch. | 오류 비율이 1퍼센트라고들 해요. 지난주에 제가 답 200개를 검사했어요. 열네 개가 틀렸어요.
+Junho: Das sind sieben Prozent. Was hat dein Chef dazu gesagt? | 7퍼센트네요. 상사는 뭐라고 했어요?
+Jiu: Ich solle das bitte nicht so laut sagen. Und ob man die vierzehn nicht als kreative Antworten bezeichnen könne. | 그렇게 큰 소리로 말하지 말아 달래요. 그리고 그 열네 개를 창의적인 답이라고 부를 수 없느냐고요.
+Junho: Nein! Das hat er nicht gesagt. | 설마! 그렇게 말했을 리가요.
+Jiu: Halb im Scherz. Am Ende hat er zugesagt, dass die Zahl in den Bericht kommt. | 반은 농담이었어요. 결국 그 숫자를 보고서에 넣겠다고 약속했어요.
+Junho: Am Montag gibt es übrigens die Podiumsdiskussion zu dem Thema. Frau Hartmann moderiert, Herr Winkler sitzt auch auf dem Podium. | 그런데 월요일에 그 주제로 토론회가 있어요. Frau Hartmann이 진행하고, Herr Winkler도 나와요.
+Jiu: Dann hör genau hin, wer was sagt. In meiner Firma weiß das nach einer Stunde keiner mehr. | 그럼 누가 무슨 말을 하는지 잘 들어 봐요. 우리 회사에서는 한 시간만 지나면 아무도 몰라요.
+
+-- dialog B | Podiumsdiskussion: KI im Studium | 1월 14일 월요일 저녁, 공개 강의의 다섯째 시간은 토론회예요. 정보학과의 Prof. Dr. Nadia Rahimi, 사회학과의 Prof. Winkler, 학생 대표 Levin Krause가 나왔어요. | Frau=Prof. Rahimi | Mann=Levin Krause
+vor: 들으면서 적어 보세요. 세 사람은 저마다 무엇을 요구하나요? 모두 동의하는 점은 무엇인가요?
+Hartmann: Herzlich willkommen. Darf man eine Hausarbeit von einem Programm schreiben lassen, wenn es am Ende niemand merkt? Frau Rahimi, Sie erforschen solche Systeme. Was raten Sie uns? | 어서 오세요. 끝까지 아무도 눈치채지 못한다면 과제물을 프로그램에 맡겨도 될까요? Rahimi 교수님은 그런 체계를 연구하시죠. 저희에게 무엇을 권하시겠어요?
+Frau: Vor allem Gelassenheit. Verbote bringen nichts, weil man sie nicht kontrollieren kann. Studierende müssen lernen, mit dem Werkzeug umzugehen, und dazu gehört, ihm zu misstrauen. | 무엇보다 차분함입니다. 금지는 소용없습니다. 확인할 수 없으니까요. 학생들은 이 도구를 다루는 법을 배워야 하고, 거기에는 의심하는 일도 들어갑니다.
+Winkler: Da muss ich widersprechen. Ein Hammer ist ein Werkzeug. Schreiben ist etwas anderes, nämlich Denken in Zeitlupe. Wer das Schreiben abgibt, gibt das Denken ab. | 그 말에는 반대해야겠습니다. 망치는 도구입니다. 글쓰기는 다릅니다. 느린 화면으로 생각하는 일입니다. 글쓰기를 넘기는 사람은 생각을 넘기는 것입니다.
+Frau: Niemand will das Denken abgeben, Herr Kollege. Auch Taschenrechner haben die Mathematik nicht abgeschafft. | 아무도 생각을 넘기려고 하지 않습니다, 교수님. 계산기가 나왔다고 수학이 없어지지도 않았고요.
+Winkler: Ein Taschenrechner erfindet aber keine Zahlen. | 하지만 계산기는 숫자를 지어내지 않습니다.
+Mann: Darf ich da kurz einhaken? Hier wird über Studierende geredet, als wollten alle betrügen. Die meisten von uns haben eine ganz einfache Frage: Was ist erlaubt? | 잠깐 끼어들어도 될까요? 지금 마치 모든 학생이 속이려고 하는 것처럼 이야기하고 있어요. 저희 대부분이 궁금한 건 아주 간단해요. 무엇이 허락되나요?
+Hartmann: Gibt es dazu keine Regeln? | 거기에 대한 규칙이 없나요?
+Mann: Doch, zu viele. In einem Institut muss ich jede Übersetzung angeben, im nächsten ist alles verboten, im dritten zuckt man mit den Schultern. Wir fordern eine Regel für die ganze Universität. | 있어요. 너무 많아서 문제예요. 어느 연구소에서는 번역을 쓸 때마다 밝혀야 하고, 옆 연구소에서는 모두 금지이고, 또 다른 곳에서는 어깨만 으쓱해요. 저희는 대학 전체에 하나의 규칙을 요구합니다.
+Winkler: Einverstanden. Nur wird eine Regel allein nicht reichen. Ich plädiere dafür, wieder mehr mündlich zu prüfen. Zehn Minuten Gespräch, und ich weiß, ob jemand seinen Text verstanden hat. | 동의합니다. 다만 규칙만으로는 충분하지 않을 겁니다. 저는 구술시험을 다시 늘리자고 주장합니다. 10분만 이야기해 보면 자기 글을 이해했는지 알 수 있습니다.
+Hartmann: Bei dreihundert Studierenden in Ihrer Einführungsvorlesung? | 교수님의 입문 강의에는 학생이 300명인데요?
+Winkler: Gut, das ist der wunde Punkt. Dafür bräuchten wir mehr Personal. | 네, 그게 아픈 곳입니다. 그러려면 사람이 더 필요합니다.
+Frau: Und bis dahin verlassen sich manche auf Programme, die angeblich erkennen, ob ein Text von einer Maschine stammt. Davor kann ich nur warnen. Solche Programme irren sich häufig. | 그때까지 어떤 분들은 기계가 쓴 글인지 알아낸다고들 하는 프로그램에 기댑니다. 그건 말리고 싶습니다. 그런 프로그램은 자주 틀립니다.
+Mann: Und zwar besonders bei Texten von Menschen, die Deutsch nicht als Muttersprache haben. Einer Kommilitonin wurde vorgeworfen, ihr Text klinge zu glatt. Sie hatte einfach gut geübt. | 특히 독일어가 모국어가 아닌 사람의 글에서 그래요. 한 학생은 글이 너무 매끄럽다는 말을 들었어요. 그냥 연습을 많이 했을 뿐인데요.
+Winkler: Das darf nicht passieren. Da sind wir uns völlig einig. | 그런 일은 있어서는 안 됩니다. 그 점은 우리 생각이 똑같습니다.
+Hartmann: Ich versuche eine Zwischenbilanz. Frau Rahimi setzt auf Übung statt Verbot, Herr Winkler auf das Gespräch, Herr Krause auf einheitliche Regeln. Schließt sich das aus? | 중간 정리를 해 볼게요. Rahimi 교수님은 금지 대신 연습을, Winkler 교수님은 대화를, Krause 씨는 통일된 규칙을 중요하게 보시네요. 이것들은 함께할 수 없는 걸까요?
+Frau: Keineswegs. Wer angibt, wofür er das Programm benutzt hat, und seinen Text im Gespräch erklären kann, hat nichts zu befürchten. | 전혀 아닙니다. 프로그램을 무엇에 썼는지 밝히고, 자기 글을 대화로 설명할 수 있는 사람은 걱정할 것이 없습니다.
+Mann: Damit könnten wir leben. Aber bitte schriftlich. | 그 정도면 받아들일 수 있어요. 하지만 문서로 해 주세요.
+Winkler: Von einem Menschen geschrieben, wenn es geht. | 되도록 사람이 쓴 걸로요.
+
+-- fragen
+mc: Was hat der Assistent Junho empfohlen? | ein Buch, das es nicht gibt* | einen Artikel, den er schon kannte | einen Kurs in der Bibliothek
+mc: Was hat Herr Seidel geschrieben? | Er habe in drei Katalogen nichts gefunden.* | Das Buch sei gerade ausgeliehen. | Junho solle das Buch kaufen.
+mc: Wie hoch war der Anteil falscher Antworten bei Jius Prüfung? | sieben Prozent* | ein Prozent | vierzehn Prozent => 200개 가운데 14개라서 7퍼센트예요.
+mc: Wie steht Frau Rahimi zu Verboten? | Sie hält sie für wirkungslos.* | Sie fordert strengere Verbote. | Sie äußert sich nicht dazu.
+mc: Warum lehnt Herr Winkler den Vergleich mit dem Hammer ab? | Schreiben ist für ihn eine Form des Denkens.* | Er arbeitet nicht gern mit den Händen. | Programme sind teurer als Werkzeuge.
+mc: Was fordert Levin Krause? | eine einheitliche Regel für die ganze Universität* | die Abschaffung aller Hausarbeiten | kostenlose Programme für alle
+mc: Welches Problem hat der Vorschlag von Herrn Winkler? | Für mündliche Prüfungen fehlt das Personal.* | Die Studierenden sprechen zu leise. | Mündliche Prüfungen sind verboten.
+rf: Alle drei halten es für falsch, sich auf Erkennungsprogramme zu verlassen. | r => Rahimi가 말리고, Krause가 보기를 들고, Winkler도 똑같은 생각이라고 해요.
+mc: Welcher Kompromiss zeichnet sich am Ende ab? | Man gibt die Nutzung an und kann den Text im Gespräch erklären.* | Man schreibt alles wieder mit der Hand. | Man lässt die Programme die Prüfungen bewerten.
+
+-- kultur 독일의 토론회 Podiumsdiskussion
+p: Podiumsdiskussion은 무대(Podium)에 앉은 서너 사람이 한 주제로 이야기하고, 진행자가 말의 차례를 이끄는 행사예요. 대학, 시청, 서점, 교회에서 자주 열리고 대개 누구나 들을 수 있어요. 토론이 끝나면 청중에게 마이크가 가요.
+p: 독일의 토론회에서는 서로 반대하는 것을 무례하다고 여기지 않아요. 'Da muss ich widersprechen'이라고 분명히 말하고, 행사가 끝나면 함께 웃으며 이야기해요. 다만 사람이 아니라 주장에 반대하는 것이 규칙이에요. 남의 말을 끊을 때는 'Darf ich da kurz einhaken?'이라고 먼저 물어요.
+p: 청중이 말할 때는 짧은 질문이 환영받아요. 긴 연설을 하면 진행자가 'Und Ihre Frage?'라고 물을 거예요. 이름과 소속을 먼저 말하고, 누구에게 묻는지 밝힌 뒤 한 문장으로 물어요.
+mc: 청중석에서 질문할 때 가장 좋은 방법은 무엇일까요? | 누구에게 묻는지 밝히고 짧게 묻기* | 내 의견을 길게 발표하기 | 진행자의 말을 끊고 말하기
+
+== wortschatz
+-- gruppe Sprache aus der Maschine | 기계가 만든 말
+das Sprachmodell, die Sprachmodelle | 언어 모델 | Ein Sprachmodell berechnet das nächste Wort. | 언어 모델은 다음 낱말을 계산해요.
+die Wahrscheinlichkeit, die Wahrscheinlichkeiten | 확률 | Die Wahrscheinlichkeit ist gering. | 확률이 낮아요.
+nachahmen (hat nachgeahmt) | 흉내 내다 | Das Programm ahmt menschliche Sprache nach. | 그 프로그램은 사람의 말을 흉내 내요.
+täuschend echt | 진짜 같은 | Die Stimme klingt täuschend echt. | 그 목소리는 진짜 같아요.
+überlegen sein | 더 뛰어나다 (Dativ와 함께) | In diesem Spiel ist uns der Computer überlegen. | 이 놀이에서는 컴퓨터가 우리보다 뛰어나요.
+überlassen (hat überlassen) | 맡기다, 넘기다 | Diese Entscheidung überlasse ich dir. | 이 결정은 맡길게요.
+blind vertrauen (hat vertraut) | 무턱대고 믿다 (Dativ와 함께) | Man sollte dem Programm nicht blind vertrauen. | 그 프로그램을 무턱대고 믿어서는 안 돼요.
+misstrauen (hat misstraut) | 의심하다 (Dativ와 함께) | Ich misstraue dieser Zahl. | 저는 이 숫자를 의심해요.
+die Fehlerquote, die Fehlerquoten | 오류 비율 | Die Fehlerquote liegt bei sieben Prozent. | 오류 비율이 7퍼센트예요.
+erkennen (hat erkannt) | 알아보다, 알아내다 | Woran erkennt man einen erfundenen Titel? | 지어낸 제목은 무엇을 보고 알아낼까요?
+durchschauen (hat durchschaut) | 꿰뚫어 보다 | Sie hat den Trick sofort durchschaut. | 그 사람은 속임수를 바로 꿰뚫어 봤어요.
+in die Irre führen (hat geführt) | 헷갈리게 하다 | Der Titel führt in die Irre. | 그 제목은 헷갈리게 해요.
+das Bewusstsein | 의식 | Eine Maschine hat kein Bewusstsein. | 기계에는 의식이 없어요.
+sinnentstellend | 뜻을 망가뜨리는 | Der Übersetzungsfehler ist sinnentstellend. | 그 번역 오류는 뜻을 망가뜨려요.
+glatt | 매끄러운 | Der Text klingt fast zu glatt. | 그 글은 지나치게 매끄럽게 들려요.
+wirkungslos | 효과가 없는 | Das Verbot blieb wirkungslos. | 그 금지는 효과가 없었어요.
+
+-- gruppe Auf dem Podium | 토론 무대에서
+die Podiumsdiskussion, die Podiumsdiskussionen | 토론회 | Die Podiumsdiskussion beginnt um 18 Uhr. | 토론회는 18시에 시작해요. | say=Die Podiumsdiskussion beginnt um achtzehn Uhr.
+moderieren (hat moderiert) | 진행하다 | Wer moderiert den Abend? | 그날 저녁은 누가 진행해요?
+die Wortmeldung, die Wortmeldungen | 발언 신청 | Es gibt zwei Wortmeldungen. | 발언하겠다는 사람이 둘 있어요.
+das Wort ergreifen (hat ergriffen) | 말을 시작하다 | Endlich ergriff sie das Wort. | 드디어 그 사람이 입을 열었어요.
+einhaken (hat eingehakt) | (말에) 끼어들다 | Darf ich da kurz einhaken? | 잠깐 끼어들어도 될까요?
+ausreden lassen (hat ausreden lassen) | 끝까지 말하게 두다 | Lassen Sie mich bitte ausreden. | 끝까지 말하게 해 주세요.
+nachhaken (hat nachgehakt) | 더 캐묻다 | Die Moderatorin hakte nach. | 진행자가 더 캐물었어요.
+hinauswollen auf (hat hinausgewollt) | (말하려는 뜻이) ~이다 | Worauf wollen Sie hinaus? | 무슨 말씀을 하시려는 건가요?
+der wunde Punkt | 아픈 곳, 약점 | Das Geld ist der wunde Punkt. | 돈이 아픈 곳이에요.
+sich ausschließen (hat sich ausgeschlossen) | 함께할 수 없다 | Die beiden Ziele schließen sich nicht aus. | 두 목표는 함께 갈 수 있어요.
+setzen auf (hat gesetzt) | ~에 기대를 걸다 | Sie setzt auf Übung statt Verbot. | 금지 대신 연습에 기대를 걸어요.
+sich abzeichnen (hat sich abgezeichnet) | 드러나기 시작하다 | Ein Kompromiss zeichnet sich ab. | 타협이 보이기 시작해요.
+sich einigen auf (hat sich geeinigt) | ~에 합의하다 | Sie einigten sich auf eine Regel. | 그 사람들은 규칙 하나에 합의했어요.
+die Zwischenbilanz, die Zwischenbilanzen | 중간 정리 | Ziehen wir eine Zwischenbilanz. | 중간 정리를 해 봅시다.
+einheitlich regeln (hat geregelt) | 통일해서 정하다 | Das sollte man einheitlich regeln. | 그건 통일해서 정해야 해요.
+
+-- gruppe Aussagen weitergeben | 남의 말 전하기
+sogenannt | 이른바 | Die sogenannte Lösung schafft neue Probleme. | 이른바 해결책이라는 것이 새 문제를 만들어요.
+versichern (hat versichert) | 틀림없다고 말하다 | Er versicherte, alles sei geprüft worden. | 그 사람은 모두 확인했다고 장담했어요.
+beteuern (hat beteuert) | 진심이라고 거듭 말하다 | Sie beteuerte, nichts gewusst zu haben. | 그 사람은 아무것도 몰랐다고 거듭 말했어요.
+eingestehen (hat eingestanden) | (마지못해) 인정하다 | Er gestand ein, dass das Personal fehlt. | 그 사람은 일할 사람이 모자란다고 인정했어요.
+beklagen (hat beklagt) | 안타까워하며 불평하다 | Krause beklagt die vielen Regeln. | Krause는 규칙이 많다고 불평해요.
+vorwerfen (hat vorgeworfen) | 탓하다, 비난하다 | Man warf ihr vor, der Text sei nicht von ihr. | 그 글이 그 사람 것이 아니라고 비난했어요.
+andeuten (hat angedeutet) | 넌지시 말하다 | Sie deutete an, dass sich bald etwas ändert. | 곧 달라질 거라고 넌지시 말했어요.
+der Unterton, die Untertöne | (말에 깔린) 느낌 | Der Satz hatte einen ironischen Unterton. | 그 말에는 비꼬는 느낌이 깔려 있었어요.
+ironisch | 비꼬는, 반어적인 | War das ironisch gemeint? | 비꼬는 말이었어요?
+sich distanzieren von (hat sich distanziert) | ~와 거리를 두다 | Die Autorin distanziert sich von dieser Aussage. | 글쓴이는 그 말과 거리를 둬요.
+überzogen | 지나친 | Diese Kritik halte ich für überzogen. | 저는 이 비판이 지나치다고 봐요.
+verharmlosen (hat verharmlost) | 대수롭지 않게 말하다 | Man sollte die Risiken nicht verharmlosen. | 위험을 대수롭지 않게 말해서는 안 돼요.
+aus dem Zusammenhang reißen (hat gerissen) | 앞뒤를 잘라 옮기다 | Das Zitat wurde aus dem Zusammenhang gerissen. | 그 인용은 앞뒤가 잘렸어요.
+sinngemäß wiedergeben (hat wiedergegeben) | 뜻만 살려 전하다 | Ich gebe das nur sinngemäß wieder. | 저는 뜻만 살려 전할게요.
+im Wortlaut | 말한 그대로 | Hier ist die Regel im Wortlaut. | 규칙의 원문은 이래요.
+
+-- tafel Wie nah stehe ich dem Gesagten? | 전하는 말과 나 사이의 거리
+p: 줄을 누르면 소리가 나요. 같은 말도 앞에 무엇을 붙이느냐에 따라 내가 얼마나 믿는지가 달라져요.
+r: Wie Rahimi zeigt, irren sich die Programme. = 나도 그렇게 봐요 | say=Wie Rahimi zeigt, irren sich die Programme.
+r: Rahimi zufolge irren sich die Programme. = 전하기만 해요 ; Rahimi sagt, sie irrten sich. = 전하기만 해요 | say=Rahimi zufolge irren sich die Programme. Rahimi sagt, sie irrten sich.
+r: Angeblich irren sich die Programme nie. = 믿지 않아요 ; Das sogenannte Prüfprogramm irrt sich. = 이름부터 의심해요 | say=Angeblich irren sich die Programme nie. Das sogenannte Prüfprogramm irrt sich.
+
+-- aussprache Abstand hörbar machen | 목소리로 거리 두기
+p: 남의 말을 전할 때 독일어에서는 낱말뿐 아니라 목소리로도 거리를 둬요. sogenannt 뒤의 명사 앞에서 살짝 멈추고, 그 명사에 힘을 줘요. 글의 따옴표를 소리로 옮기는 거예요.
+p: angeblich와 sogenannt는 첫 음절에 힘을 줘요. ANgeblich, SOgenannt예요. vermeintlich는 가운데의 meint에 힘이 있어요. 첫 음절을 조금 길게 끌면 의심하는 느낌이 나요.
+hör: Das Programm ist *an*geblich fehlerfrei. | an을 조금 길게 | say=Das Programm ist angeblich fehlerfrei.
+hör: Die sogenannte *Lösung* hilft niemandem. | Lösung 앞에서 살짝 멈춰요 | say=Die sogenannte Lösung hilft niemandem.
+hör: Er *will* nichts davon gewusst haben. | will에 힘을 주면 믿지 않는다는 뜻이 살아요 | say=Er will nichts davon gewusst haben.
+hör: Darf ich da *kurz* einhaken? | kurz에 힘 | say=Darf ich da kurz einhaken?
+
+== grammatik
+-- punkt Konjunktiv I in allen Zeiten | 전하는 말의 때
+bsp: Rahimi sagt, Verbote *seien* wirkungslos. | Rahimi는 금지가 효과가 없다고 해요.
+bsp: Herr Seidel schreibt, er *habe* in drei Katalogen *gesucht*. | Herr Seidel은 목록 세 군데를 찾아봤다고 써요.
+bsp: Der Chef verspricht, die Zahl *werde* in den Bericht *kommen*. | 상사는 그 숫자가 보고서에 들어갈 거라고 약속해요.
+finde: „Ich fand nichts“을 전하면 어떻게 되나요? | Er habe nichts gefunden.* | Er fände nichts. | Er finde nichts.
+regel: 전하는 말의 시제는 셋뿐이에요. 말하던 때와 같은 때의 일은 Konjunktiv I, 그보다 앞의 일은 habe나 sei에 Partizip II, 앞으로의 일은 werde에 Infinitiv예요. Präteritum, Perfekt, Plusquamperfekt는 모두 한 가지 꼴로 모여요.
+| 직접 한 말 | 전하는 말
+| „Ich weiß es.“ | Sie sagt, sie wisse es.
+| „Ich wusste es.“ | Sie sagt, sie habe es gewusst.
+| „Ich bin gegangen.“ | Er sagt, er sei gegangen.
+| „Ich komme später.“ | Er sagt, er werde später kommen.
+merke: 전하는 동사의 시제는 상관없어요. Sie sagt든 Sie sagte든 뒤에 오는 Konjunktiv I은 같아요. Konjunktiv I이 현재형과 똑같으면 Konjunktiv II로 바꿔요. „Sie irren sich.“는 Rahimi sagt, sie irrten sich나 sie würden sich irren이 돼요.
+
+-- punkt Fragen, Bitten und Aufforderungen | 질문과 부탁 전하기
+bsp: Er wollte wissen, *ob* ich das geträumt *hätte*. | 제가 꿈을 꾼 거냐고 물으셨어요.
+bsp: Hartmann fragt, *was* sie den Studierenden *rate*. | Hartmann은 학생들에게 무엇을 권하느냐고 물어요.
+bsp: Der Chef meinte, ich *solle* das nicht so laut sagen. | 상사는 저더러 그렇게 큰 소리로 말하지 말라고 했어요.
+finde: „Lassen Sie mich bitte ausreden!“을 전하면 어떻게 되나요? | Man möge ihn bitte ausreden lassen.* | Er lasse sich bitte ausreden. | Man wolle ihn ausreden lassen.
+regel: 네, 아니요로 답하는 질문은 ob으로, W로 시작하는 질문은 그 W 낱말로 이어요. 동사는 끝으로 가요. 시키는 말은 sollen으로, 공손한 부탁은 mögen으로 전해요. solle와 möge가 Konjunktiv I이에요.
+| 직접 한 말 | 전하는 말
+| „Stimmt das?“ | Er fragt, ob das stimme.
+| „Wer moderiert?“ | Sie fragt, wer moderiere.
+| „Kommen Sie pünktlich!“ | Ich solle pünktlich kommen.
+| „Bitte warten Sie.“ | Ich möge bitte warten.
+merke: 사람도 바뀌어요. 상대가 '당신'이라고 한 말은 전하는 사람에게 '나'가 돼요. hier, heute, morgen도 dort, an diesem Tag, am nächsten Tag로 바뀔 수 있어요. 여러 문장을 전할 때는 처음에 한 번만 sagt를 쓰고, 그다음은 Konjunktiv I만으로 이어 가요.
+
+-- punkt Die Quelle nennen, ohne Konjunktiv | 출처를 밝히고 직설법으로
+bsp: *Laut* Rahimi *irren* sich solche Programme häufig. | Rahimi에 따르면 그런 프로그램은 자주 틀려요.
+bsp: *Nach Ansicht* von Winkler *ist* Schreiben eine Form des Denkens. | Winkler가 보기에 글쓰기는 생각의 한 방식이에요.
+bsp: *Wie* Krause *betont*, *fehlen* klare Regeln. | Krause가 강조하듯 분명한 규칙이 없어요.
+finde: Laut Winkler … 뒤에는 어떤 꼴이 오나요? | 직설법 (ist, irren)* | 반드시 Konjunktiv I | Infinitiv
+regel: laut, zufolge, nach Ansicht, nach Angaben, wie … sagt처럼 출처가 이미 드러나 있으면 동사는 직설법으로 써요. 출처와 Konjunktiv I을 함께 쓰면 같은 표시를 두 번 하는 셈이에요. zufolge는 명사 뒤에 와서 Dativ를 써요(der Studie zufolge). nach Ansicht 뒤에는 Genitiv나 von이 와요.
+| 말 | 보기
+| laut | laut dem Bericht, laut Rahimi
+| zufolge | dem Bericht zufolge
+| nach Ansicht | nach Ansicht der Autorin
+| wie … schreibt | wie Adler schreibt, …
+merke: wie … zeigt, wie … nachweist는 그 말이 맞다고 나도 인정한다는 뜻이에요. 아직 다투는 주장이라면 wie … behauptet나 laut를 쓰세요.
+
+-- punkt Abstand zeigen | 그대로 믿지 않는다는 표시
+bsp: Das Programm ist *angeblich* fehlerfrei. | 그 프로그램은 틀리는 일이 없다고들 해요.
+bsp: Der Hersteller *will* alles geprüft *haben*. | 만든 회사는 모두 검사했다고 주장해요.
+bsp: Die Sekretärin *soll* ihn hinausgeschickt *haben*. | 비서가 그 사람을 내보냈다고 전해져요.
+finde: Er will das Buch gelesen haben은 무슨 뜻인가요? | 읽었다고 주장하지만 나는 의심스러워요* | 그 책을 읽고 싶어 해요 | 그 책을 읽었다고 다들 전해요
+regel: 전하는 사람이 거리를 두는 방법은 여럿이에요. angeblich와 vermeintlich는 부사나 형용사로, sogenannt는 형용사로 써요. wollen은 본인이 자기에 대해 주장하는 말에, sollen은 남들이 전하는 말에 써요. 지난 일이면 Partizip II에 haben이나 sein을 붙여요.
+| 꼴 | 누가 말했나 | 느낌
+| Er soll krank sein. | 다른 사람들 | 전해 들음
+| Er will krank sein. | 본인 | 의심
+| Er ist angeblich krank. | 본인이나 남 | 의심
+| der sogenannte Kranke | 남 | 강한 의심
+merke: sogenannt는 두 가지로 쓰여요. 새 용어를 소개할 때는 '이른바 ~라고 부르는'이라는 뜻일 뿐이고(das sogenannte Chinesische Zimmer), 평가하는 글에서는 '그렇게 부르지만 실은 아닌'이라는 뜻이 돼요. 앞뒤를 보고 가려요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Winkler: Gut, das ist der wunde Punkt.
+mc: Winkler 교수는 무엇을 하나요? | 자기 제안의 약점을 인정해요* | 상대의 말을 비웃어요 | 다쳤다고 말해요
+hör: Mann: Damit könnten wir leben.
+mc: Levin Krause의 태도는 어떤가요? | 완전히 만족하지는 않지만 받아들여요* | 크게 반대해요 | 무슨 말인지 몰라요
+hör: Hartmann: Worauf wollen Sie hinaus?
+mc: Hartmann은 무엇을 바라나요? | 말하려는 뜻을 분명히 해 주기를* | 상대가 밖으로 나가기를 | 토론을 끝내기를
+hör: Jiu: Angeblich liegt die Quote bei einem Prozent.
+mc: Jiu는 그 숫자를 어떻게 보나요? | 믿지 않아요* | 자랑스러워해요 | 너무 높다고 봐요
+
+-- ex Lesen | 사회학 연구소가 학생들에게 보낸 안내문이에요. 읽고 답하세요. (offenlegen: 밝히다, die Eigenleistung: 스스로 한 몫)
+text notiz | KI-Programme in schriftlichen Arbeiten
+> Hinweise des Instituts für Soziologie, gültig ab April 2030
+> Nach der Podiumsdiskussion im Januar haben Lehrende und Studierende gemeinsam folgende Regeln erarbeitet.
+> Erlaubt ist die Nutzung zur Rechtschreibprüfung, zur Übersetzung einzelner Begriffe und zur Ideensammlung. Bei jeder darüber hinausgehenden Nutzung ist im Anhang offenzulegen, welches Programm wofür verwendet wurde. Von einem Programm erzeugte Absätze gelten nicht als Eigenleistung.
+> Quellen, die ein Programm vorschlägt, müssen vor der Verwendung im Original geprüft werden. Wer nicht existierende Titel angibt, muss die Arbeit neu schreiben.
+> Sogenannte Erkennungsprogramme werden am Institut nicht eingesetzt, da ihre Ergebnisse nicht verlässlich sind. Bestehen Zweifel, laden die Lehrenden zu einem Gespräch ein. Dieses Gespräch ist keine Prüfung und kein Vorwurf.
+mc: Wofür darf man ein Programm ohne weitere Angaben benutzen? | zur Rechtschreibprüfung* | zum Schreiben ganzer Absätze | zum Erfinden von Quellen
+mc: Was muss man bei weitergehender Nutzung tun? | im Anhang angeben, welches Programm man wofür verwendet hat* | die Lehrenden vorher um Geld bitten | die Arbeit mit der Hand schreiben
+mc: Warum setzt das Institut keine Erkennungsprogramme ein? | Man kann sich auf ihre Ergebnisse nicht verlassen.* | Sie sind zu teuer. | Sie sind nur auf Englisch verfügbar.
+rf: Das Gespräch bei Zweifeln ist eine mündliche Prüfung. | f => 시험도 아니고 비난도 아니라고 적혀 있어요.
+
+-- ex Grammatik | 토론에서 한 말을 전해요. 알맞은 것을 고르세요.
+gap: Rahimi: „Verbote bringen nichts.“ Rahimi meint, Verbote [brächten|bringen lassen|gebracht] nichts. | 금지는 소용없다고 해요. => Konjunktiv I(bringen)이 현재형과 같아서 Konjunktiv II를 써요.
+gap: Winkler: „Schreiben ist Denken.“ Winkler sagt, Schreiben [sei|ist gewesen|würde] Denken. | 글쓰기는 생각하는 일이라고 해요.
+gap: Krause: „Ich habe gut geübt.“ Krause erzählt, er [habe|hat haben|hätten] gut geübt. | 연습을 많이 했다고 해요.
+gap: Hartmann: „Wir werden das klären.“ Hartmann verspricht, man [werde|wird worden|wolle worden] das klären. | 분명히 하겠다고 약속해요.
+gap: Seidel: „Das Buch existierte nie.“ Seidel schreibt, das Buch [habe nie existiert|existiere nie gewesen|existierte habe nie]. | 그 책은 있었던 적이 없다고 써요.
+
+-- ex Grammatik | 질문과 부탁을 전해요. 알맞은 것을 고르세요.
+gap: „Ist das erlaubt?“ Er fragt, [ob|dass|wenn] das erlaubt sei. | 그게 허락되느냐고 물어요.
+gap: „Was raten Sie uns?“ Sie fragt, was man ihnen [rate|rät|raten]. | 무엇을 권하느냐고 물어요.
+gap: „Prüfen Sie die Quellen!“ Er sagt, wir [sollten|mögen haben|würden] die Quellen prüfen. | 출처를 확인하라고 해요.
+gap: „Bitte lassen Sie mich ausreden.“ Er bittet, man [möge|mag haben|müsste] ihn ausreden lassen. | 끝까지 말하게 해 달라고 부탁해요.
+gap: „Stammt der Text von Ihnen?“ Sie wollte wissen, ob der Text von mir [stamme|stammst|gestammt]. | 그 글이 제 것이냐고 물었어요.
+
+-- ex Grammatik | 출처를 밝히는 말이에요. 알맞은 것을 고르세요.
+gap: [Laut|Zufolge|Wie] Rahimi irren sich solche Programme häufig. | Rahimi에 따르면 그런 프로그램은 자주 틀려요.
+gap: Einer Studie [zufolge|laut|nach Ansicht] irren sich die Programme bei jedem zehnten Text. | 한 연구에 따르면 그 프로그램은 열 편에 한 편꼴로 틀려요.
+gap: Nach [Ansicht|Aussehen|Absicht] der Studierenden fehlen klare Regeln. | 학생들이 보기에는 분명한 규칙이 없어요.
+gap: [Wie|Laut|Als] Adler schreibt, war Weizenbaum erschrocken. | Adler가 쓰듯 Weizenbaum은 놀랐어요.
+gap: Laut Winkler [ist|sei gewesen|wäre] mehr Personal nötig. | Winkler에 따르면 사람이 더 필요해요. => laut 뒤에는 직설법이에요.
+
+-- ex Grammatik | 말하는 사람은 얼마나 믿고 있나요?
+mc: Der Hersteller will das Programm monatelang getestet haben. | 의심해요* | 그대로 믿어요 | 직접 확인했어요
+mc: Wie eine Untersuchung zeigt, hilft Übung. | 맞다고 인정해요* | 의심해요 | 비꼬아요
+mc: Die angeblich perfekte Übersetzung enthielt neun Fehler. | 의심해요* | 감탄해요 | 전하기만 해요
+mc: Krause zufolge gibt es zu viele Regeln. | 전하기만 해요* | 비꼬아요 | 크게 반대해요
+mc: Diese sogenannte Hilfe hat mich drei Stunden gekostet. | 비꼬아요* | 고마워해요 | 전하기만 해요
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: Rahimi / warnt / davor, / sich / auf solche Programme / zu verlassen. | Rahimi는 그런 프로그램에 기대지 말라고 경고해요.
+ord: sie / fragt, / ob / das / erlaubt / sei. | 그게 허락되느냐고 물어요.
+ord: der Autor / soll / das Buch / nie / gelesen / haben. | 글쓴이는 그 책을 읽은 적이 없다고 전해져요.
+ord: nach Ansicht / der Studierenden / fehlen / klare Regeln. | 학생들이 보기에는 분명한 규칙이 없어요.
+
+-- ex Wortschatz | 토론에서 쓰는 말이에요. 알맞은 것을 고르세요.
+gap: Darf ich da kurz [einhaken|einkaufen|einpacken]? | 잠깐 끼어들어도 될까요?
+gap: Lassen Sie mich bitte [ausreden|ausziehen|ausruhen]. | 끝까지 말하게 해 주세요.
+gap: Ein Kompromiss [zeichnet|malt|schreibt] sich ab. | 타협이 보이기 시작해요.
+gap: Die beiden Ziele [schließen|sperren|stellen] sich nicht aus. | 두 목표는 함께 갈 수 있어요.
+gap: Sie [setzt|legt|stellt] auf Übung statt Verbot. | 금지 대신 연습에 기대를 걸어요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: misstrauen = nicht glauben, dass jemand oder etwas zuverlässig ist ; nachhaken = noch einmal genauer fragen ; andeuten = etwas nicht direkt sagen ; verharmlosen = eine Gefahr kleiner darstellen, als sie ist ; täuschend echt = kaum vom Original zu unterscheiden
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Worauf wollen Sie [=hinaus]? | 무슨 말씀을 하시려는 건가요?
+gap: Das Zitat wurde aus dem [=Zusammenhang] gerissen. | 그 인용은 앞뒤가 잘렸어요.
+gap: Die [=sogenannte] Lösung schafft neue Probleme. | 이른바 해결책이라는 것이 새 문제를 만들어요.
+gap: Er [=versicherte] mir, alles sei geprüft worden. | 그 사람은 모두 확인했다고 저에게 장담했어요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Winkler: Ein Taschenrechner erfindet aber keine Zahlen. | 하지만 계산기는 숫자를 지어내지 않아요.
+dik: Frau: Solche Programme irren sich häufig. | 그런 프로그램은 자주 틀려요.
+dik: N: Man warf ihr vor, der Text sei nicht von ihr. | 그 글이 그 사람 것이 아니라고 비난했어요.
+
+== aufgabe
+-- redemittel
+토론 소개하기: Auf dem Podium diskutierten eine Übersetzerin und ein Unternehmer. | 토론회에서 번역가 한 사람과 사업가 한 사람이 토론했어요. ; Im Mittelpunkt stand die Frage, ob sich Sprachenlernen noch lohnt. | 언어를 배우는 일이 아직 값어치가 있느냐는 물음이 중심이었어요. ; Moderiert wurde das Gespräch von einer Studentin. | 대화는 한 학생이 진행했어요.
+입장 전하기: Lenz vertrat die Auffassung, dass Programme das Übersetzen übernehmen. | Lenz는 번역은 프로그램이 맡게 된다는 입장이었어요. ; Sommer wies darauf hin, dass Sprache mehr sei als Information. | Sommer는 언어가 정보보다 더 큰 것이라는 점을 짚었어요. ; Lenz zufolge spart das Zeit und Geld. | Lenz에 따르면 그러면 시간과 돈이 절약돼요.
+반응 전하기: Sommer hielt dem entgegen, ein Programm trage keine Verantwortung. | Sommer는 프로그램은 책임을 지지 않는다고 맞섰어요. ; Er räumte ein, dass es bei Verträgen Grenzen gebe. | 그 사람은 계약서에는 한계가 있다고 인정했어요. ; Auf Nachfrage gab er zu, selbst Spanisch zu lernen. | 묻자 자기도 스페인어를 배운다고 털어놓았어요.
+결과 정리하기: Einig waren sich beide darin, dass die Programme nützlich sind. | 두 사람은 그 프로그램이 쓸모 있다는 점에서는 생각이 같았어요. ; Offen blieb, wer für Fehler haftet. | 누가 오류에 책임을 지는지는 풀리지 않았어요. ; Am Ende zeichnete sich ein Kompromiss ab. | 끝에 가서 타협이 보였어요.
+
+-- rolle A | Jiu, Junho
+
+-- info 토론을 정리해 전하는 글
+p: 토론을 전하는 글(Bericht über eine Diskussion)에서는 말한 차례대로 적지 않아요. 주제, 참가자, 저마다의 입장, 서로의 반응, 결과의 차례로 묶어요. 지난 일이니 전하는 동사는 Präteritum으로 쓰고, 전하는 말은 Konjunktiv I으로 써요.
+p: 내가 듣고 어떻게 생각했는지는 적지 않아요. angeblich나 sogenannt를 쓰면 내 평가가 섞이니 조심하세요. 듣는 사람이 스스로 판단할 수 있게 고르게 전해요.
+p: 이번에는 대학 라디오에서 한 대화를 들어요. 주제는 번역 프로그램이 이렇게 좋은데 언어를 아직 배워야 하느냐예요.
+
+-- ex Hören | 대학 라디오의 대화예요. 번역가 Ilka Sommer와 사업가 Patrick Lenz가 이야기해요. 누가 무엇을 주장하는지 적으면서 듣고 답하세요.
+audio | Campusradio: Lohnt sich Sprachenlernen noch? | Frau=Ilka Sommer | Mann=Patrick Lenz
+> Mann: Seien wir ehrlich: In fünf Jahren trägt jeder einen kleinen Übersetzer im Ohr. Warum soll man noch jahrelang Vokabeln pauken? Diese Zeit können junge Leute besser nutzen.
+> Frau: Weil Sprache mehr ist als Information, Herr Lenz. Wenn ich mit jemandem in seiner Sprache rede, zeige ich ihm: Du bist mir die Mühe wert. Das kann kein Knopf im Ohr.
+> Mann: Schön gesagt. Aber meine Firma verhandelt mit Kunden in zwölf Ländern. Früher habe ich für jede Besprechung Dolmetscher bezahlt. Heute läuft das Programm mit, und wir sparen Zeit und Geld.
+> Frau: Und wer haftet, wenn es sich irrt? Ein Programm trägt keine Verantwortung. Ich habe neulich einen Vertrag gesehen, in dem aus einer Frist von acht Tagen achtzig geworden sind.
+> Mann: Bei Verträgen gebe ich Ihnen recht. Die lassen wir weiterhin von Menschen prüfen. Für den Alltag reicht das Programm aber völlig.
+> Frau: Für den Alltag vielleicht. Nur besteht das Leben nicht aus Bestellungen. Versuchen Sie einmal, mit einem Programm im Ohr zu trösten oder zu flirten.
+> Mann: Da haben Sie mich erwischt. Ich lerne seit einem Jahr Spanisch. Wegen meiner Schwiegermutter.
+> Frau: Sehen Sie. Und warum nehmen Sie bei ihr nicht das Programm?
+> Mann: Weil sie dann immer so guckt, als wäre ich nicht da.
+mc: Welche Position vertritt Patrick Lenz am Anfang? | Jahrelanges Sprachenlernen lohnt sich nicht mehr.* | Alle sollten Spanisch lernen. | Programme übersetzen zu schlecht für Firmen.
+mc: Welches Gegenargument bringt Ilka Sommer zuerst? | Eine Sprache zu lernen, zeigt dem anderen, dass er einem wichtig ist.* | Programme sind zu teuer. | Vokabeln zu pauken, macht Spaß.
+mc: Was räumt Lenz ein? | Verträge sollten weiterhin von Menschen geprüft werden.* | Seine Firma hat zu viele Kunden. | Die Programme sind nutzlos.
+mc: Wodurch widerspricht Lenz am Ende seiner eigenen These? | Er lernt selbst Spanisch.* | Er bezahlt wieder Dolmetscher. | Er verkauft seine Firma.
+
+-- projekt Meine Positionskarte | 칸을 채우면 두 사람의 입장이 카드로 정리돼요. | Diskussion
+p: 들은 말을 그대로 적지 말고 짧게 바꿔 적어요.
+feld: frage | 물음 (ob 뒤에 올 말) | sich Sprachenlernen noch lohnt
+feld: p1 | Lenz의 입장 (dass 뒤에 올 말) | Programme das Übersetzen übernehmen könnten
+feld: g1 | Lenz의 근거 | man spare Zeit und Geld
+feld: p2 | Sommer의 입장 (dass 뒤에 올 말) | Sprache mehr sei als Information
+feld: g2 | Sommer의 근거 | ein Programm trage keine Verantwortung
+feld: konz | Lenz가 인정한 것 (dass 뒤에 올 말) | Verträge von Menschen geprüft werden müssten
+karte: Frage = ob {frage}
+karte: Lenz meint = {p1}
+karte: Begründung = {g1}
+karte: Sommer meint = {p2}
+karte: Begründung = {g2}
+karte: Zugeständnis = {konz}
+satz: Im Mittelpunkt stand die Frage, ob {frage}.
+satz: Lenz vertrat die Auffassung, dass {p1}, denn {g1}.
+satz: Sommer wies darauf hin, dass {p2}. Außerdem betonte sie, {g2}.
+satz: Lenz räumte ein, dass {konz}.
+check: 물음을 적었어요 ; 두 사람의 입장을 적었어요 ; 근거를 하나씩 적었어요 ; 인정한 것을 적었어요
+
+-- sprich Clara hat die Sendung verpasst | 방송을 못 들은 Clara가 누가 무슨 말을 했는지 물어요. Konjunktiv I이나 laut를 써서 답하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요.
+f: Clara: Worüber wurde denn diskutiert? | 무엇을 두고 토론했어요? => Im Mittelpunkt stand die Frage, ob es sich noch lohne, Sprachen zu lernen, obwohl es gute Übersetzungsprogramme gibt.
+f: Clara: Und was hat der Unternehmer gesagt? | 사업가는 뭐라고 했어요? => Lenz meinte, in fünf Jahren trage jeder einen Übersetzer im Ohr. Laut Lenz spart seine Firma damit Zeit und Geld.
+f: Clara: Hat die Übersetzerin das so stehen lassen? | 번역가가 그 말을 그냥 넘겼어요? => Nein. Sie hielt dem entgegen, Sprache sei mehr als Information, und ein Programm trage keine Verantwortung.
+f: Clara: Haben sie sich am Ende geeinigt? | 끝에 가서 합의했어요? => Teilweise. Lenz räumte ein, dass Verträge weiterhin von Menschen geprüft werden müssten. Und er gab zu, dass er selbst Spanisch lernt.
+
+-- schreiben Bericht über die Diskussion | 대학 신문의 누리집에 올릴 짧은 보고를 써 보세요. 150낱말쯤 써요. 내 의견은 쓰지 않아요.
+punkt: 주제와 참가자 ; Lenz의 입장과 근거 ; Sommer의 반론 ; 인정한 것과 공통점 ; 풀리지 않은 물음
+start: Lohnt es sich noch, eine Sprache zu lernen? Darüber diskutierten im Campusradio …
+muster: Lohnt es sich noch, eine Sprache zu lernen? Darüber diskutierten im Campusradio die Übersetzerin Ilka Sommer und der Unternehmer Patrick Lenz. Lenz vertrat die Auffassung, jahrelanges Lernen sei bald überflüssig. In fünf Jahren trage jeder einen Übersetzer im Ohr. Seine Firma verhandle mit Kunden in zwölf Ländern und spare durch das Programm bereits heute Zeit und Geld. Sommer hielt dem entgegen, Sprache sei mehr als Information. Wer die Sprache des anderen lerne, zeige ihm, dass er ihm wichtig sei. Zudem trage ein Programm keine Verantwortung. Als Beispiel nannte sie einen Vertrag, in dem aus acht Tagen achtzig geworden seien. Lenz räumte daraufhin ein, dass Verträge weiterhin von Menschen geprüft werden müssten. Auf Nachfrage gab er außerdem zu, selbst Spanisch zu lernen. Einig waren sich beide darin, dass die Programme im Alltag nützlich sind. Offen blieb, wer für ihre Fehler haftet.
+check: 참가자마다 입장과 근거가 드러나나요? ; 전하는 말에 Konjunktiv I이나 laut를 썼나요? ; laut 뒤에는 직설법을 썼나요? ; 내 평가가 섞인 낱말을 뺐나요? ; 풀리지 않은 물음으로 맺었나요?
+
+-- kann
+Ich kann in einer Diskussion verfolgen, wer welche Position vertritt. | 토론에서 누가 어떤 입장인지 따라갈 수 있어요.
+Ich kann erkennen, wie ein Sprecher zu einer Aussage steht. | 말하는 사람이 어떤 말을 어떻게 여기는지 알아챌 수 있어요.
+Ich kann Aussagen, Fragen und Aufforderungen anderer korrekt wiedergeben. | 남의 말과 질문과 부탁을 정확하게 전할 수 있어요.
+Ich kann beim Wiedergeben neutral bleiben oder bewusst Abstand zeigen. | 전할 때 가운데에 서거나 일부러 거리를 둘 수 있어요.
+
+-- tipp 전하는 동사를 바꿔 써요
+p: 남의 말을 전할 때 sagen만 되풀이하면 글이 밋밋해져요. 무엇을 하는 말인지에 따라 동사를 골라 보세요. 주장이면 behaupten, 강조면 betonen, 인정이면 einräumen, 경고면 warnen, 맞서면 entgegenhalten이에요. 동사 하나가 말한 사람의 태도까지 전해 줘요.
+p: 뉴스나 팟캐스트를 하나 듣고, 한 사람의 말을 세 문장으로 전해 보세요. 첫 문장은 Konjunktiv I으로, 둘째 문장은 laut로, 셋째 문장은 전하는 동사로 써요. 날마다 다른 사람을 고르면 표현이 빨리 늘어요.
