@@ -43,6 +43,10 @@ PAGES = [
      '독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk',
      '독일어 문법을 Lektion 37개로 정리한 무료 교재. 과마다 연습문제가 있고 통합 복습 4세트와 부록 암기 노트가 있습니다. C1 문법 9개 과와 연습도 함께 있습니다. 소피아 독일어학원.',
      'grammatik/icons/icon-512.png'),
+    ('pdf/index.html',
+     '독일어 문법 · 단어장 PDF 무료 내려받기 A1–C1 | SODA Lehrwerk',
+     '독일어 문법 교재와 문법 연습, A1부터 C1까지의 단어장(전체 · 시험용), 간호 · 의학 · 비즈니스 등 분야별 단어장을 인쇄용 PDF로 무료로 내려받습니다. 필요한 과만 골라 받을 수도 있습니다. 소피아 독일어학원.',
+     'assets/icons/icon-512.png'),
     ('formentrainer/index.html',
      '독일어 변화 훈련 A1–C1 · 관사 · 형용사 어미 · 동사 변화 · 명사체 | SODA Formentrainer',
      '독일어 관사 · 대명사 · 형용사 어미, 현재형부터 접속법 I · II와 수동태, 분사 · 2격 전치사 · 동격 · 명사체까지 '

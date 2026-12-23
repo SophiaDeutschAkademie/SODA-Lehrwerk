@@ -15,6 +15,16 @@
 .ml-s button::after{content:'';position:absolute;inset:-4px}
 .ml-s button svg{width:17px;height:17px}
 .ml-s input:placeholder-shown~button{visibility:hidden}
+/* PDF 교재 */
+.ml-pdf{display:flex;align-items:center;gap:16px;min-height:84px;padding:12px 16px 12px 14px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);color:var(--accent);transition:border-color .15s}
+.ml-pdf-c{flex:none;display:flex}
+.ml-pdf-c img{display:block;width:42px;height:auto;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(30,30,30,.1),0 3px 8px rgba(30,34,48,.14)}
+.ml-pdf-c img+img{margin-left:-14px}
+html[data-theme="dark"] .ml-pdf-c img{filter:brightness(.9);box-shadow:0 0 0 1px rgba(20,24,30,.5),0 3px 8px rgba(0,0,0,.4)}
+.ml-pdf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ml-pdf-t b{font-size:17px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.ml-pdf-t small{font-size:13px;line-height:1.4;color:var(--text-m);word-break:keep-all}
+.ml-pdf>svg{flex:none;width:18px;height:18px}
 /* 날짜 · 제목 */
 .ml-h p{font-size:13.5px;font-weight:600;line-height:1.5;color:var(--text-m)}
 .home .ml-t{font-size:26px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--text);word-break:keep-all}
@@ -106,6 +116,8 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 .home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
 @media (max-width:374px){
+.ml-pdf{gap:12px;padding:10px 12px}
+.ml-pdf-c img{width:36px}
 .home .ml-t{font-size:23px}
 .home .ml-now h2{font-size:26px}
 .ml-ziele button{padding:10px 12px}
@@ -115,13 +127,15 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 
 /* 컴퓨터: 두 칸. 왼쪽 제목 · 지금 할 것 · 이어서 하기, 오른쪽 검색 · 이번 주 · 나머지 할 것 · 새 소식 */
 @media (min-width:901px){
-.home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:24px 28px;align-items:stretch}
+.home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:24px 28px;align-items:stretch}
 .home .ml-t{font-size:34px}
 .home h2{font-size:14.5px}
 .ml-h{grid-column:1;grid-row:1;align-self:end}
 .ml-h p{font-size:15px}
 .ml-s{grid-column:2;grid-row:1;align-self:end;height:52px;margin-bottom:3px}
-.ml-now{grid-column:1;grid-row:2/span 2;min-height:250px;padding:28px 32px 30px;border-radius:28px}
+.ml-pdf{grid-column:2;grid-row:2;min-height:88px}
+.ml-pdf:hover{border-color:#B4BBD2}
+.ml-now{grid-column:1;grid-row:2/span 3;min-height:250px;padding:28px 32px 30px;border-radius:28px}
 .ml-now-l{font-size:14.5px}
 .home .ml-now h2{margin-top:10px;font-size:42px}
 .ml-now-i{margin-top:4px;font-size:17px}
@@ -129,10 +143,10 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .ml-now-b{align-self:flex-start;min-height:52px;padding:0 34px;font-size:17px}
 .ml-now-b:hover{background:#ECEDF3}
 .ml-bar+.ml-now-b{margin-top:22px}
-.ml-w{grid-column:2;grid-row:2;align-self:start;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
+.ml-w{grid-column:2;grid-row:3;align-self:start;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
 .ml-w:hover,.ml-re a:hover{border-color:#B4BBD2}
 .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg-c),0 0 0 4px var(--accent)}
-.home .ml-rest{grid-column:2;grid-row:3;align-self:stretch;padding:14px 20px 8px 18px}
+.home .ml-rest{grid-column:2;grid-row:4;align-self:stretch;padding:14px 20px 8px 18px}
 .ml-rest h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:2px}
 .ml-rest a{min-height:54px}
 .ml-rest a:hover b{color:var(--accent)}
@@ -140,25 +154,26 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .ml-re a{min-height:104px;padding:16px 20px 14px}
 .ml-re b{font-size:19px}
 .ml-re span{font-size:14px}
-.neu{grid-column:2;grid-row:4/span 2}
+.neu{grid-column:2;grid-row:5/span 2}
 .neu li>a:hover span,.neu li>button:hover span{color:var(--accent)}
 .ml-links{grid-column:1;align-self:end}
 .ml-links a{min-height:52px;transition:background .15s}
 .ml-links a:hover{background:#DFE2EC}
 html[data-theme="dark"] .ml-links a:hover{background:#2B3550}
-html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
+html[data-theme="dark"] .ml-pdf:hover,html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
 /* 처음 온 사람 */
-.first .ml-ziel{grid-column:1;grid-row:1/span 2}
-.first .ml-ziele{gap:12px;margin-top:20px}
+.first .ml-ziel{grid-column:1;grid-row:1/span 3}
+.first .ml-ziel{display:flex;flex-direction:column}
+.first .ml-ziele{flex:1;grid-auto-rows:minmax(92px,1fr);gap:12px;margin-top:20px}
 .first .ml-ziele button{min-height:92px;padding:14px 20px}
 .first .ml-ziele b{font-size:19px}
 .first .ml-ziele span{font-size:14px}
 .ml-ziele button:hover{border-color:#B4BBD2}
-.ml-st{grid-column:2;grid-row:2}
+.ml-st{grid-column:2;grid-row:3}
 .ml-st a{min-height:68px}
 .ml-st a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
-.first .neu{grid-column:1;grid-row:3/span 2}
-.first .ml-links{grid-column:2;grid-row:3;align-self:start}
+.first .neu{grid-column:1;grid-row:4/span 2}
+.first .ml-links{grid-column:2;grid-row:4;align-self:start}
 /* 전체 자료 */
 .dir:not([hidden]){display:block;grid-column:1/-1;margin-top:14px;padding-top:28px;border-top:1px solid var(--bd)}
 .home .dir>h2{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}

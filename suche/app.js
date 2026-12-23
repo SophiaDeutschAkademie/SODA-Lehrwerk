@@ -133,6 +133,7 @@
       if (a[0] === 'suche' || a[0] === 'beruf') return;   /* 직장인 교재(beruf/)는 아직 비공개: 공개할 때 뺍니다 (erwachsene/README.md 「공개할 때」) */
       add({ g: 'app', src: '', de: a[2], ko: a[3], lv: '', url: a[1], keys: lemmaKeys(a[2]).concat(fold(a[2]).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; })), rank: 0 });
     });
+    add({ g: 'app', src: '', de: 'PDF', ko: 'PDF 교재', lv: '', url: 'pdf/', more: '', kx: '인쇄;프린트;내려받기;다운로드;문법책;단어장 PDF', keys: ['pdf', 'drucken'], rank: 0 });
     return out;
   }
   function loadMain() {

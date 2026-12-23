@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""SODA Lehrwerk · 「PDF 교재」 화면(pdf/index.html)을 만드는 도구.
+
+이미 있는 인쇄용 PDF(grammatik-pdf/, vokalab/pdf/)를 한곳에 모아 보여 주는 화면입니다. PDF 자체는 만들지 않습니다.
+쪽수 · 크기 · ?v= 값은 파일에서 읽으므로, PDF를 다시 만든 뒤 이 도구를 실행하면 화면이 따라옵니다.
+
+  python3 tools/pdf_page.py            pdf/index.html 을 새로 씁니다
+  python3 tools/pdf_page.py bilder     본문 미리보기 그림(pdf/img/)도 다시 만듭니다(PDF의 모양이 바뀌었을 때). pdftoppm 과 Pillow 가 필요합니다
+
+  grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
+  화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js 입니다. 둘을 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
+  글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 은 손으로 고치지 않습니다.
+"""
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GP, VP = 'grammatik-pdf/', 'vokalab/pdf/'
+
+# 문법: (id, manifest 이름, 제목, 독일어 이름과 범위, 내려받을 때의 파일 이름, 미리 볼 쪽)
+BOOKS = [
+    ('syntalab', 'book', '문법 교재', 'Syntalab · A1–B2', 'SODA Syntalab 문법 교재', [1, 9, 10, 150]),
+    ('uebungen', 'ubook', '문법 연습', 'Grammatikübungen · A1–B2', 'SODA Grammatikübungen 문법 연습', [1, 7, 120]),
+    ('c1', 'c1book', 'C1 문법 교재', 'Syntalab · C1', 'SODA Syntalab C1 문법 교재', [1, 4, 5]),
+    ('c1u', 'c1ubook', 'C1 문법 연습', 'Grammatikübungen · C1', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 4]),
+    ('anhang', 'anhang', '암기 노트', '변화표와 목록 · A1–B2', 'SODA Syntalab 부록 암기 노트', [1, 2, 5]),
+]
+# 단어장: (Vokalab 레벨 id, 이름)
+WORDS = [('a12', 'A1·A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1', 'C1')]
+# 분야별 단어장: (Vokalab 분야 id, 독일어 이름, 한국어 이름)
+FIELDS = [('biz', 'Business', '비즈니스'), ('pfl', 'Pflege', '간호 · 돌봄'), ('med', 'Medizin', '의학'), ('tec', 'Technik', '공학'),
+          ('mus', 'Musik', '음악'), ('kun', 'Kunst', '미술 · 디자인'), ('phi', 'Philosophie', '철학')]
+# 모의고사 페이퍼 시험: (이름, [(레벨, 주소)]). 문제지와 음원은 그 화면에서 받습니다
+PAGES = 'https://sophiadeutschakademie.github.io/'
+EXAMS = [
+    ('Goethe-Zertifikat', [('A2', PAGES + 'SODA-Goethe/goethe-a2/#list'), ('B1', PAGES + 'SODA-Goethe/goethe-b1/#list'), ('B2', PAGES + 'SODA-Goethe/goethe-b2/#list')]),
+    ('telc Deutsch', [('B1', PAGES + 'SODA-TELC/telc-b1/#list'), ('B2', PAGES + 'SODA-TELC/telc-b2/#list'), ('C1 Hochschule', PAGES + 'SODA-TELC/telc-c1-hs/#list')]),
+    ('DTZ', [('A2–B1', '../dtz/')]),
+]
+LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+
+DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>'
+EYE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h4.5a2 2 0 0 1 2 2v9a1.5 1.5 0 0 0-1.5-1.5h-5zM16.5 4.5H12a2 2 0 0 0-2 2v9a1.5 1.5 0 0 1 1.5-1.5h5z"/></svg>'
+GO = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>'
+X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg>'
+
+
+def rd(p):
+    with open(os.path.join(ROOT, p), encoding='utf-8') as f:
+        return f.read()
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def md5(p):
+    with open(os.path.join(ROOT, p), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:10]
+
+
+def block(src, id_):
+    m = re.search(r'<script[^>]*id="%s"[^>]*>(.*?)</script>' % id_, src, re.S)
+    if not m:
+        sys.exit('grammatik/index.html 에 %s 블록이 없습니다' % id_)
+    return json.loads(m.group(1))
+
+
+def pages_of(p):
+    out = subprocess.run(['pdfinfo', os.path.join(ROOT, p)], capture_output=True, text=True).stdout
+    m = re.search(r'^Pages:\s+(\d+)', out, re.M)
+    if not m:
+        sys.exit('쪽수를 읽지 못했습니다(pdfinfo 가 필요합니다): ' + p)
+    return int(m.group(1))
+
+
+def mb(n):
+    return '%.1fMB' % (n / 1e6)
+
+
+# ───────────────────────── 미리보기 그림 ─────────────────────────
+def shots():
+    """(그림 이름, PDF, 쪽, 목록에 쓰는 작은 그림도 만들지) — 단어장은 첫 쪽이 곧 본문이라 표지가 없습니다."""
+    out = []
+    for bid, key, _, _, _, ps in BOOKS:
+        f = MAN[key]['file']
+        out += [('%s-%d' % (bid, p), GP + f, p, p == ps[0] or bid == BOOKS[0][0]) for p in ps]
+    out += [('voka-%s' % lv, VP + 'vokalab-%s-exam.pdf' % lv, 1, True) for lv, _ in WORDS]
+    out += [('voka-%s' % fid, VP + 'vokalab-%s-all.pdf' % fid, 1, False) for fid, _, _ in FIELDS[:1]]
+    return out
+
+
+def bilder():
+    import io
+    from PIL import Image
+    d = os.path.join(ROOT, 'pdf', 'img')
+    os.makedirs(d, exist_ok=True)
+    want = set()
+    for name, pdf, p, small in shots():
+        raw = subprocess.run(['pdftoppm', '-r', '190', '-f', str(p), '-l', str(p), '-png', os.path.join(ROOT, pdf)], capture_output=True, check=True).stdout
+        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        for suffix, w, q in (('', 1000, 74), ('-s', 264, 80))[:2 if small else 1]:
+            fn = name + suffix + '.webp'
+            im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(d, fn), 'WEBP', quality=q, method=6)
+            want.add(fn)
+    for fn in os.listdir(d):
+        if fn.endswith('.webp') and fn not in want:
+            os.remove(os.path.join(d, fn))
+    print('pdf_page: 미리보기 그림 %d장, %s' % (len(want), mb(sum(os.path.getsize(os.path.join(d, f)) for f in want))))
+
+
+# ───────────────────────── 화면 ─────────────────────────
+def a_pdf(url, name, inner, cls, label, ev):
+    """PDF 내려받기 링크. ev 는 GoatCounter 이벤트 이름(어떤 PDF를 받았는지만 셈)."""
+    return '<a class="%s" href="%s" download="%s.pdf" aria-label="%s" data-goatcounter-click="pdf/%s" data-goatcounter-title="PDF · %s">%s</a>' % (
+        cls, esc(url), esc(name), esc(label), ev, esc(name), inner)
+
+
+def gpdf(key):
+    f = MAN[key]
+    return '../' + GP + f['file'] + '?v=' + f['v']
+
+
+def cover(name, view, label, k=0):
+    """작은 그림. 누르면 본문 보기 창이 그 책의 k번째 그림부터 열립니다."""
+    return ('<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s"><img src="img/%s-s.webp?v=%s" width="264" height="373" alt="" loading="lazy" decoding="async"></button>'
+            % (view, k, esc(label), name, md5('pdf/img/%s-s.webp' % name)))
+
+
+def view_btn(view, label):
+    return '<button type="button" class="pd-v" data-view="%s" aria-label="%s 본문 보기">%s본문 보기</button>' % (view, esc(label), EYE)
+
+
+def books():
+    """맨 앞의 책은 본문 세 쪽도 목록에서 바로 보이게 합니다."""
+    out = []
+    for i, (bid, key, ko, de, fn, ps) in enumerate(BOOKS):
+        f = MAN[key]
+        inside = '' if i else '<div class="pd-in">' + ''.join(cover('%s-%d' % (bid, p), bid, '%s %d쪽 크게 보기' % (ko, p), k) for k, p in enumerate(ps) if k) + '</div>'
+        out.append(
+            '<li class="pd-b%s">' % ('' if i else ' pd-b1') + cover('%s-%d' % (bid, ps[0]), bid, ko + ' 본문 보기') +
+            '<div class="pd-t"><h3>%s</h3><p lang="de">%s</p><p class="pd-n">%d쪽 · %s</p></div>' % (esc(ko), esc(de), f['pages'], mb(f['bytes'])) +
+            '<div class="pd-a">' + a_pdf(gpdf(key), fn, DOWN + 'PDF 받기', 'pd-dl', '%s PDF 받기, %d쪽, %s' % (ko, f['pages'], mb(f['bytes'])), bid) + view_btn(bid, ko) + '</div>' + inside + '</li>')
+    return '<ul class="pd-books">' + ''.join(out) + '</ul>'
+
+
+def lessons():
+    """과마다 교재와 연습 PDF. 레벨은 문법 연습(sx-ux)의 레벨, 38과부터는 C1."""
+    g = rd('grammatik/index.html')
+    meta, ux, c1 = block(g, 'sx-meta'), block(g, 'sx-ux'), block(g, 'sx-c1')
+    lv = {u['n']: u['level'] for u in ux}
+    rows = {k: [] for k in LEVELS}
+    for m in meta + c1['lessons']:
+        n, ko = m['n'], m['ko']
+        level = lv.get(n, 'C1')
+        rows[level].append(
+            '<li><b>%s</b><span>%s</span>' % (n, esc(ko)) +
+            a_pdf(gpdf('L' + n), re.sub(r'[\\/:*?"<>|_]+', ' ', 'SODA Syntalab Lektion %s %s' % (n, ko)), '교재', 'pd-s', '%s과 %s 교재 PDF 받기, %d쪽' % (n, ko, MAN['L' + n]['pages']), 'L' + n) +
+            a_pdf(gpdf('U' + n), re.sub(r'[\\/:*?"<>|_]+', ' ', 'SODA Grammatikübungen %s %s' % (n, ko)), '연습', 'pd-s', '%s과 %s 연습 PDF 받기, %d쪽' % (n, ko, MAN['U' + n]['pages']), 'U' + n) + '</li>')
+    out = ''.join('<section aria-label="%s"><h4>%s</h4><ul>%s</ul></section>' % (k, k, ''.join(rows[k])) for k in LEVELS)
+    return '<details class="pd-l" id="lektion"><summary><span>필요한 과만 받기</span>' + GO + '</summary><div class="pd-ls">' + out + '</div></details>'
+
+
+def words():
+    out = []
+    for k, (lv, name) in enumerate(WORDS):
+        a, x = VP + 'vokalab-%s-all.pdf' % lv, VP + 'vokalab-%s-exam.pdf' % lv
+        pa, px = pages_of(a), pages_of(x)
+        out.append(
+            '<li class="pd-w">' + cover('voka-' + lv, 'voka', name + ' 단어장 본문 보기', k) + '<h3 lang="de">%s</h3>' % esc(name) +
+            '<div class="pd-wa">' +
+            a_pdf('../' + a, 'Vokalab 단어장 %s 일반' % name, '<b>전체</b><small>%d쪽</small>' % pa, 'pd-w2', '%s 전체 단어장 PDF 받기, %d쪽' % (name, pa), 'voka-%s-all' % lv) +
+            a_pdf('../' + x, 'Vokalab 단어장 %s 시험용' % name, '<b>시험용</b><small>%d쪽</small>' % px, 'pd-w2', '%s 시험 필수 단어장 PDF 받기, %d쪽' % (name, px), 'voka-%s-exam' % lv) + '</div></li>')
+    return '<ul class="pd-ws">' + ''.join(out) + '</ul>'
+
+
+def fields():
+    out = []
+    for fid, de, ko in FIELDS:
+        p = VP + 'vokalab-%s-all.pdf' % fid
+        n = pages_of(p)
+        out.append('<li>' + a_pdf('../' + p, 'Vokalab 단어장 %s 일반' % de, '<span><b lang="de">%s</b><small>%s</small></span><em>%d쪽</em>' % (esc(de), esc(ko), n) + DOWN, 'pd-f',
+                                  '%s(%s) 단어장 PDF 받기, %d쪽' % (de, ko, n), 'voka-' + fid) + '</li>')
+    return '<ul class="pd-fs">' + ''.join(out) + '</ul>'
+
+
+def exams():
+    return '<ul class="pd-es">' + ''.join(
+        '<li><b lang="de">%s</b><span>%s</span></li>' % (esc(name), ''.join('<a href="%s">%s%s</a>' % (esc(u), esc(lv), GO) for lv, u in links))
+        for name, links in EXAMS) + '</ul>'
+
+
+def views():
+    """본문 보기 창이 읽는 목록: 이름 → [제목, [그림, 쪽]…]"""
+    v = {bid: [ko, [['%s-%d' % (bid, p), '%d쪽' % p if p > 1 else '표지'] for p in ps]] for bid, _, ko, _, _, ps in BOOKS}
+    v['voka'] = ['단어장', [['voka-' + lv, name] for lv, name in WORDS] + [['voka-biz', 'Business']]]
+    return {k: [t, [[n, cap, md5('pdf/img/%s.webp' % n)] for n, cap in L]] for k, (t, L) in v.items()}
+
+
+def head_bits():
+    """다른 화면과 같아야 하는 머리 부분은 suche/index.html 에서 그대로 옮깁니다(다크 모드 · 방문 통계 · 접속자 신호)."""
+    s = rd('suche/index.html')
+    out = {}
+    for id_ in ('soda-theme-js', 'soda-analytics', 'soda-presence'):
+        m = re.search(r'<script id="%s"[^>]*>.*?</script>' % id_, s, re.S)
+        if not m:
+            sys.exit('suche/index.html 에서 %s 를 찾지 못했습니다' % id_)
+        out[id_] = m.group(0)
+    return out
+
+
+def page():
+    h = head_bits()
+    body = '''<div class="page pd">
+<div class="top"><a class="top-brand" href="../#inhalt"><img src="../assets/logo.png" alt=""><div><b>SODA LEHRWERK</b><span>Sophia Deutsch Akademie</span></div></a></div>
+<main id="main">
+<header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 문법책과 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
+<section aria-labelledby="g"><h2 class="pd-h" id="g">문법</h2>
+%s
+%s
+</section>
+<section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">종이를 반으로 접어 한쪽만 보고 떠올리는 형식입니다. 단어마다 예문과 복습 칸이 있습니다.</p>
+%s
+</section>
+<section aria-labelledby="f"><h2 class="pd-h" id="f">분야별 단어장</h2>
+%s
+</section>
+<section aria-labelledby="e"><h2 class="pd-h" id="e">모의고사 문제지</h2><p class="pd-p">시험마다 문제지 PDF와 듣기 음원을 함께 받습니다.</p>
+%s
+</section>
+</main>
+</div>
+<dialog class="pv" id="pv" aria-labelledby="pv-t"><div class="pv-h"><b id="pv-t"></b><span id="pv-n" aria-live="polite"></span><button type="button" class="pv-x" id="pv-x" aria-label="닫기">%s</button></div><div class="pv-s" id="pv-s" tabindex="0"></div></dialog>
+<script type="application/json" id="pd-views">%s</script>''' % (books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    return '''<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script><script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>
+<!-- tools/pdf_page.py 가 만듭니다. 손으로 고치지 않습니다 -->
+%s
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PDF 교재 | SODA Lehrwerk</title>
+<meta name="theme-color" content="#FAFAF8">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/pretendard.css">
+<link rel="stylesheet" href="../assets/lern/base.css?v=%s">
+<link rel="stylesheet" href="pdf.css?v=%s">
+%s
+%s
+</head>
+<body>
+%s
+<script src="pdf.js?v=%s"></script>
+</body>
+</html>
+''' % (h['soda-theme-js'], md5('assets/lern/base.css'), md5('pdf/pdf.css'), h['soda-analytics'], h['soda-presence'], body, md5('pdf/pdf.js'))
+
+
+def main():
+    global MAN
+    MAN = json.loads(rd(GP + 'manifest.json'))['files']
+    if 'bilder' in sys.argv[1:] or not os.path.isdir(os.path.join(ROOT, 'pdf', 'img')):
+        bilder()
+    with open(os.path.join(ROOT, 'pdf', 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(page())
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'seo.py')], check=True)
+    print('pdf_page: pdf/index.html 을 썼습니다')
+
+
+if __name__ == '__main__':
+    main()
