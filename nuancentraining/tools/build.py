@@ -31,18 +31,33 @@ ORDER = [
     'helfen', 'zeigen', 'aendern', 'benutzen',
     'verstehen', 'moegen', 'lernen', 'sprechen',
     'anfangen', 'aufhoeren', 'versuchen', 'entscheiden',
+    'kaufen', 'essen', 'arbeiten', 'wohnen',
+    'warten', 'brauchen', 'suchen', 'nehmen',
+    'bringen', 'hoeren', 'schreiben', 'schlafen',
+    'erlauben', 'verbieten', 'streiten', 'lachen',
+    'passieren', 'steigen', 'kontrollieren', 'treffen',
     # 명사
     'problem', 'meinung', 'arbeit', 'zeit',
     'grund', 'ergebnis', 'ziel', 'moeglichkeit',
     'fehler', 'gefuehl', 'regel', 'gespraech',
     'angst', 'freude', 'preis', 'ort',
     'unterschied', 'teil', 'kenntnisse', 'idee',
+    'hilfe', 'freund', 'geld', 'haus',
+    'weg', 'reise', 'krankheit', 'schmerz',
+    'kleidung', 'gruppe', 'mensch', 'anfang',
+    'ende', 'information', 'fest', 'bild',
+    'menge', 'geschichte', 'geraet', 'vorteil',
     # 형용사
     'gut', 'wichtig', 'gross', 'schwierig',
     'schlecht', 'klein', 'schnell', 'neu',
     'alt', 'klar', 'sicher', 'schoen',
     'gluecklich', 'traurig', 'nett', 'interessant',
     'wuetend', 'billig', 'ruhig', 'komisch',
+    'kalt', 'warm', 'muede', 'krank',
+    'gesund', 'stark', 'reich', 'arm',
+    'klug', 'dumm', 'einfach', 'langweilig',
+    'langsam', 'falsch', 'richtig', 'gefaehrlich',
+    'bekannt', 'normal', 'ehrlich', 'streng',
 ]
 
 BEGIN = '<!-- nu:data:begin (세트 목록과 ?v= 값은 tools/build.py 가 다시 적습니다. 직접 고치지 마세요) -->'
