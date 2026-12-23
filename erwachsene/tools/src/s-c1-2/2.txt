@@ -1,0 +1,362 @@
+@id s-c1-2/2
+
+== ziel
+bild: A small cluttered student newspaper office in the evening with exactly two people in the scene: CLARA sitting at a desk with tired eyes and a hand on her forehead, turning a laptop toward JUNHO, who sits on the edge of the desk with crossed arms and raises one finger as if counting, stacks of newspapers with blank gray columns, two paper cups and a pinboard with empty notes behind them, a dark window
+alt: 저녁의 학생 신문 편집실. 지친 얼굴로 노트북을 돌려 보여 주는 Clara와 책상에 걸터앉아 손가락을 세운 Junho
+lead: Clara가 기숙사에 관해 쓴 기사에 댓글이 214개나 달렸어요. 거의 다 화난 글이고 모두 익명이에요. 정말 모두가 화난 걸까요? 신문은 익명 댓글을 없애야 할까요? 내 입장을 정하고 입장문을 써 봐요.
+mission: 다투는 물음에 입장을 정하고, 반대 입장에 답하면서, 확실한 정도를 조절해 입장문을 쓸 수 있어요.
+wort: Es muss jemand aus dem Wohnheim sein. | 기숙사 사람인 게 틀림없어요.
+wort: Ich soll dafür bezahlt worden sein. | 제가 그 대가로 돈을 받았대요.
+wort: Dazu möchte ich Stellung beziehen. | 거기에 대해 입장을 밝히고 싶어요.
+wort: Das fällt kaum ins Gewicht. | 그건 별로 중요하지 않아요.
+mc: „Er dürfte recht haben.“은 무슨 뜻일까요? | 아마 그 사람 말이 맞을 거예요* | 그 사람은 맞아도 된다고 허락받았어요 | 그 사람은 맞으면 안 돼요
+mc: 입장문(Stellungnahme)과 논증문(Erörterung)은 무엇이 다를까요? | 입장문은 처음부터 내 입장을 밝혀요* | 입장문에는 근거가 필요 없어요 | 논증문은 편지로 써요
+
+== lesen
+-- info 확실한 정도를 재면서 읽어요
+p: 글쓴이는 모든 말을 똑같이 확신하지 않아요. müssen, dürfte, vermutlich, scheinen 같은 말이 얼마나 확실한지를 알려 줘요. 이 글에서 글쓴이가 가장 확신하는 말과 가장 조심스러운 말을 하나씩 찾아보세요.
+p: 글쓴이는 유명한 이론 두 가지를 다뤄요. 하나는 받아들이고 하나는 의심해요. 무엇을 근거로 그렇게 나누는지도 살펴보세요.
+
+-- ex Erster Durchgang | 제목과 단락의 첫 문장만 읽고 답하세요.
+text artikel | Die lauten Wenigen
+> Von: Von Henning Baumann, Medienwissenschaftler
+> Unter einem Artikel stehen zweihundert Kommentare, und fast alle sind wütend. Die Leser müssen außer sich sein, denkt man. Dieser Schluss ist voreilig.
+> Für Internetforen gilt seit Langem eine Faustregel: Von hundert Nutzern lesen neunzig nur mit, neun schreiben gelegentlich etwas, und einer verfasst den größten Teil aller Beiträge. Zweihundert Kommentare können also von dreißig Personen stammen. Wer von der Kommentarspalte auf die Stimmung im Land schließt, befragt gewissermaßen nur diejenigen Gäste, die im Restaurant laut geworden sind.
+> Harmlos ist das trotzdem nicht. Die Kommunikationsforscherin Elisabeth Noelle-Neumann beschrieb in den siebziger Jahren die sogenannte Schweigespirale: Menschen beobachten ständig, welche Meinung gerade stark zu sein scheint. Wer glaubt, in der Minderheit zu sein, sagt lieber nichts, um sich nicht zu isolieren. Dadurch wirkt die andere Seite noch stärker, und noch mehr Menschen schweigen. Die Theorie ist umstritten, auf Kommentarspalten dürfte sie jedoch recht gut passen.
+> Eine andere berühmte Idee wird dagegen vermutlich überschätzt. 2011 warnte der Autor Eli Pariser vor der Filterblase: Suchmaschinen und Netzwerke zeigten jedem nur noch, was ihm gefalle. Untersuchungen konnten das bisher nur teilweise bestätigen. Wer Nachrichten im Netz liest, begegnet oft sogar mehr verschiedenen Quellen als jemand, der eine einzige Zeitung abonniert hat. Das Problem scheint weniger darin zu bestehen, dass wir andere Meinungen nicht sehen, als darin, wie wir sie zu sehen bekommen: in ihrer schrillsten Form.
+> Was folgt daraus für Redaktionen? Medien bestimmen, so eine alte Erkenntnis der Forschung, weniger, was wir denken, als worüber wir nachdenken. Das gilt auch für den Platz unter dem Artikel. Wer dort alles stehen lässt, trifft ebenfalls eine Entscheidung. Eine Zeitung, die ihre Kommentarspalte pflegt, schränkt die Meinungsfreiheit nicht ein. Sie sorgt dafür, dass auch diejenigen zu Wort kommen, die nicht brüllen.
+> Glossar: außer sich sein = 몹시 화가 나 있다 ; voreilig = 성급한 ; gewissermaßen = 말하자면 ; die Spirale = 소용돌이 ; schrill = 날카롭게 튀는 ; stehen lassen = 그대로 두다 ; zu Wort kommen = 말할 기회를 얻다 ; brüllen = 고함치다
+> Kurz: 댓글 200개가 거의 다 화난 글이면 독자가 모두 화났다고 생각하기 쉽지만, 그건 성급한 결론이에요. ; 인터넷에서는 100명 가운데 90명은 읽기만 하고, 9명은 가끔 쓰고, 한 사람이 대부분을 써요. 댓글 200개가 서른 명에게서 나올 수도 있어요. ; 침묵의 나선 이론에 따르면 사람들은 자기가 소수라고 느끼면 입을 다물어요. 그러면 다른 쪽이 더 세 보여요. ; 필터 버블이라는 생각은 지나치게 부풀려진 듯해요. 문제는 다른 의견이 안 보이는 것이 아니라 가장 날카로운 꼴로 보이는 거예요. ; 댓글을 그대로 두는 것도 하나의 결정이에요. 댓글을 가꾸는 신문은 고함치지 않는 사람도 말할 수 있게 해 줘요.
+mc: Welche Hauptaussage hat der Text? | Kommentarspalten zeigen nicht, was die meisten denken.* | Kommentare sollten überall verboten werden. | Niemand liest mehr Zeitung.
+mc: Wie steht der Autor zu Redaktionen, die ihre Kommentare betreuen? | Er befürwortet das.* | Er hält das für Zensur. | Er äußert sich nicht dazu.
+
+-- ex Zweiter Durchgang | 이제 꼼꼼히 읽고 답하세요.
+mc: Wozu dient der Vergleich mit dem Restaurant? | Er zeigt, dass man nur die Lauten hört.* | Er zeigt, dass Essen Streit verursacht. | Er zeigt, dass Kommentare Geld kosten.
+mc: Was geschieht in der Schweigespirale? | Wer sich in der Minderheit glaubt, schweigt, und die andere Seite wirkt stärker.* | Alle reden gleichzeitig, bis niemand mehr zuhört. | Die Mehrheit wird jeden Tag kleiner.
+mc: Worin besteht laut Text das eigentliche Problem mit anderen Meinungen im Netz? | Man sieht sie vor allem in ihrer lautesten Form.* | Man sieht sie überhaupt nicht. | Man sieht sie nur gegen Geld.
+rf: Der Autor hält die Theorie der Filterblase für bewiesen. | f => 연구로 일부만 확인됐고, 지나치게 부풀려진 듯하다고 봐요.
+mc: „Wer dort alles stehen lässt, trifft ebenfalls eine Entscheidung.“ Was ist gemeint? | Auch Nichtstun hat Folgen für die Diskussion.* | Man darf nie etwas löschen. | Entscheidungen brauchen Zeit.
+
+-- ex Wie sicher ist der Autor? | 글쓴이는 그 말을 얼마나 확신하나요?
+mc: „Auf Kommentarspalten dürfte sie recht gut passen.“ | 꽤 그럴듯하다고 봐요* | 의심할 여지가 없다고 봐요 | 틀렸다고 봐요
+mc: „Eine andere berühmte Idee wird vermutlich überschätzt.“ | 그렇게 짐작해요* | 증명됐다고 해요 | 남의 말을 전해요
+mc: „Dieser Schluss ist voreilig.“ | 확신해요* | 짐작해요 | 모르겠다고 해요
+mc: „Zweihundert Kommentare können also von dreißig Personen stammen.“ | 있을 수 있는 일이라고 해요* | 언제나 그렇다고 해요 | 불가능하다고 해요
+
+== hoeren
+-- dialog A | Klausurfuchs | 11월 13일 수요일 저녁, 학생 신문 「Campusblick」의 편집실이에요. Clara가 Junho에게 댓글을 보여 줘요.
+vor: 들으면서 찾아보세요. 댓글 214개는 실제로 몇 사람이 거의 다 썼나요?
+Junho: Du siehst aus, als hättest du nicht geschlafen. | 한숨도 못 잔 얼굴이네요.
+Clara: Habe ich auch nicht. Mein Artikel über die Wohnheimplätze hat zweihundertvierzehn Kommentare. Um drei Uhr nachts war ich durch. | 정말 못 잤어요. 기숙사 자리에 관한 제 기사에 댓글이 214개 달렸어요. 새벽 세 시에야 다 읽었어요.
+Junho: Zweihundertvierzehn! Das ist doch ein Erfolg. | 214개요! 그럼 성공한 거잖아요.
+Clara: Lies mal den dritten. Oder lieber nicht. Ich soll dafür bezahlt worden sein, das zu schreiben. | 세 번째 걸 읽어 봐요. 아니, 읽지 마요. 제가 돈을 받고 그 글을 썼대요.
+Junho: Wer behauptet so etwas? | 누가 그런 말을 해요?
+Clara: Jemand, der sich Klausurfuchs nennt. Er will mich sogar persönlich kennen. | Klausurfuchs라는 사람이요. 저를 직접 안다고까지 해요.
+Junho: Und? Kennst du ihn? | 그래서요? 아는 사람이에요?
+Clara: Es muss jemand aus meinem Wohnheim sein. Er weiß, dass bei uns im Oktober die Heizung ausgefallen ist. | 우리 기숙사 사람인 게 틀림없어요. 10월에 난방이 고장 난 걸 알고 있거든요.
+Junho: Das könnte er auch in deinem Artikel gelesen haben. | 그건 기사에서 읽었을 수도 있잖아요.
+Clara: Davon stand kein Wort darin. | 기사에는 그런 말이 한마디도 없었어요.
+Junho: Dann dürftest du recht haben. Wie viele Kommentare stammen denn von ihm? | 그럼 Clara 씨 말이 맞겠네요. 그 사람이 쓴 댓글은 몇 개예요?
+Clara: Moment. Einundsechzig. | 잠깐만요. 예순한 개요.
+Junho: Einundsechzig! Und die übrigen? | 예순한 개! 나머지는요?
+Clara: Fünf Leute haben zusammen hundertsechzig geschrieben, Klausurfuchs eingerechnet. | Klausurfuchs까지 쳐서 다섯 사람이 160개를 썼어요.
+Junho: Dann ist das kein Sturm. Das sind fünf Leute mit sehr viel Zeit. | 그럼 폭풍이 아니네요. 시간이 아주 많은 다섯 사람이에요.
+Clara: Um drei Uhr nachts fühlt es sich trotzdem wie ein Sturm an. Und weißt du, was mich am meisten ärgert? Drei Kommilitoninnen haben mir geschrieben, der Artikel sei gut. Aber nur privat. | 그래도 새벽 세 시에는 폭풍처럼 느껴져요. 제일 속상한 게 뭔지 알아요? 과 친구 셋이 기사가 좋다고 했어요. 그런데 저한테만 몰래요.
+Junho: Die Schweigespirale. Frau Hartmann wäre begeistert. | 침묵의 나선이네요. Frau Hartmann이 좋아하시겠어요.
+Clara: Ich nicht. Morgen tagt die Redaktion. Moritz will anonyme Kommentare ganz abschaffen. | 저는 안 좋아요. 내일 편집 회의가 있어요. Moritz는 익명 댓글을 아예 없애자고 해요.
+Junho: Und du? | Clara 씨는요?
+Clara: Heute Nacht wollte ich das auch. Bei Tageslicht bin ich mir nicht mehr so sicher. | 간밤에는 저도 그랬어요. 날이 밝고 나니 잘 모르겠어요.
+
+-- dialog B | Redaktionssitzung | 11월 14일 목요일 저녁이에요. 편집실에서 Clara, 같은 편집부의 Moritz와 Pia가 익명 댓글을 두고 회의해요. | Frau=Pia | Mann=Moritz
+vor: 들으면서 적어 보세요. 방안은 몇 가지가 나오나요? 저마다 어떤 좋은 점과 나쁜 점이 있나요?
+Clara: Auf der Tagesordnung steht nur ein Punkt: die Kommentare. Moritz, dein Vorschlag. | 오늘 안건은 하나예요. 댓글이요. Moritz, 제안을 말해 줘요.
+Mann: Kurz und schmerzlos: Wer etwas zu sagen hat, soll es mit seinem Namen tun. Wer seinen Namen angeben muss, überlegt zweimal, bevor er jemanden beleidigt. | 짧게 말할게요. 할 말이 있으면 자기 이름으로 해야 해요. 이름을 밝혀야 하면 남을 모욕하기 전에 두 번 생각하게 돼요.
+Clara: Das klingt einleuchtend. In Südkorea hat man es allerdings schon ausprobiert. Dort galt ab 2007 auf großen Seiten eine Pflicht, sich mit dem echten Namen anzumelden. | 그럴듯해요. 그런데 한국에서는 벌써 해 봤어요. 2007년부터 큰 사이트에서는 실명을 확인해야 했어요. | say=Das klingt einleuchtend. In Südkorea hat man es allerdings schon ausprobiert. Dort galt ab zweitausendsieben auf großen Seiten eine Pflicht, sich mit dem echten Namen anzumelden.
+Mann: Und? Hat es geholfen? | 그래서요? 도움이 됐나요?
+Clara: Kaum. Die Zahl der Beleidigungen soll nur geringfügig gesunken sein. 2012 hat das Verfassungsgericht die Regel gekippt, weil sie die Meinungsfreiheit zu stark einschränke. | 별로요. 모욕하는 글은 아주 조금만 줄었다고 해요. 2012년에 헌법재판소가 표현의 자유를 지나치게 제한한다며 그 규정을 없앴어요. | say=Kaum. Die Zahl der Beleidigungen soll nur geringfügig gesunken sein. Zweitausendzwölf hat das Verfassungsgericht die Regel gekippt, weil sie die Meinungsfreiheit zu stark einschränke.
+Frau: Mir geht es um etwas anderes. Letztes Jahr hat bei uns jemand anonym über seine Prüfungsangst geschrieben. Mit Namen hätte er das nie getan. | 저는 다른 게 걸려요. 작년에 누군가 우리 신문에 시험 공포에 대해 익명으로 썼어요. 이름을 밝혀야 했다면 절대 쓰지 않았을 거예요.
+Mann: Das war ein Kommentar von tausend. | 그건 천 개 가운데 하나예요.
+Frau: Aber der wichtigste. Seinetwegen gibt es jetzt eine Sprechstunde. | 하지만 가장 중요한 댓글이었어요. 그 글 덕분에 이제 상담 시간이 생겼잖아요.
+Clara: Was wäre denn die Alternative? Alles so lassen? | 그럼 다른 방법은요? 그대로 둘까요?
+Frau: Nein. Wir lesen die Kommentare, bevor sie erscheinen. Pseudonyme bleiben erlaubt, aber wer sich anmeldet, braucht eine gültige E-Mail-Adresse. | 아니요. 댓글이 올라가기 전에 우리가 읽는 거예요. 가명은 계속 쓸 수 있지만, 등록하려면 진짜 메일 주소가 있어야 해요.
+Mann: Und wer soll das machen? Zweihundert Kommentare sind zwei Stunden Arbeit. Wir sind zu dritt. | 그걸 누가 해요? 댓글 200개면 두 시간 걸려요. 우리는 셋이에요.
+Clara: Da hat er einen Punkt. Man könnte die Kommentare nach drei Tagen schließen. Danach kommt ohnehin kaum noch etwas Neues. | 그건 Moritz 말이 맞아요. 사흘 뒤에 댓글을 닫을 수도 있어요. 그 뒤에는 어차피 새로운 말이 거의 안 나와요.
+Mann: Meinetwegen. Aber wer entscheidet, was eine Beleidigung ist und was nur eine harte Meinung? | 저는 괜찮아요. 하지만 무엇이 모욕이고 무엇이 그냥 센 의견인지는 누가 정해요?
+Frau: Dafür brauchen wir klare Regeln, und die müssen für alle sichtbar sein. | 그래서 분명한 규칙이 필요하고, 누구나 볼 수 있어야 해요.
+Clara: Ich schlage vor, wir fragen die Betroffenen. Bis zum achtundzwanzigsten November sammeln wir Stellungnahmen von Leserinnen und Lesern. Die zwei besten drucken wir ab, eine dafür und eine dagegen. | 당사자들에게 물어보는 게 어때요? 11월 28일까지 독자들의 입장문을 모아요. 가장 좋은 글 둘을 실어요. 하나는 찬성, 하나는 반대로요.
+Mann: Und wenn Klausurfuchs mitmacht? | Klausurfuchs가 참여하면요?
+Clara: Dann soll er gern. Mit mehr als einem Satz und mindestens zwei Argumenten. | 얼마든지 하라고 해요. 한 문장보다 길게, 근거를 적어도 두 개 대서요.
+
+-- fragen
+mc: Was wirft Klausurfuchs Clara vor? | Sie habe für den Artikel Geld bekommen.* | Sie habe den Artikel abgeschrieben. | Sie wohne nicht im Wohnheim.
+mc: Woraus schließt Clara, dass er im Wohnheim wohnt? | Er weiß von der ausgefallenen Heizung.* | Er hat ihr seinen Namen genannt. | Er schreibt immer nachts.
+mc: Was ergibt Junhos Nachfrage? | Fünf Leute haben den größten Teil geschrieben.* | Alle Kommentare stammen von einer Person. | Die Kommentare sind sehr alt.
+mc: Was ärgert Clara am meisten? | Zustimmung bekam sie nur privat.* | Niemand hat den Artikel gelesen. | Moritz hat die Kommentare gelöscht.
+mc: Was berichtet Clara über Südkorea? | Die Pflicht zum echten Namen brachte wenig und wurde aufgehoben.* | Dort sind Kommentare verboten. | Dort schreibt niemand anonym.
+mc: Welches Argument bringt Pia für anonyme Beiträge? | Manches Wichtige würde sonst niemand schreiben.* | Anonyme Beiträge sind lustiger. | Namen sind schwer zu prüfen.
+mc: Welchen Nachteil hat Pias Vorschlag? | Er kostet die Redaktion viel Zeit.* | Er verbietet Pseudonyme. | Er ist gesetzlich nicht erlaubt.
+rf: Am Ende beschließt die Redaktion, anonyme Kommentare abzuschaffen. | f => 먼저 독자들의 입장문을 모으기로 해요.
+mc: Was sollen die Leser bis zum 28. November einreichen? | eine begründete Stellungnahme* | ihren echten Namen | einen neuen Artikel
+
+-- kultur 독일의 의견 자유와 그 한계
+p: 독일 기본법(Grundgesetz) 제5조는 누구나 의견을 자유롭게 말하고 퍼뜨릴 권리를 보장해요. 검열도 금지해요. 정치인을 날카롭게 비판하거나 풍자하는 것도 이 권리에 들어가요.
+p: 하지만 한계도 있어요. 남을 모욕하는 말(Beleidigung), 거짓으로 남의 평판을 해치는 말, 특정한 집단에 대한 증오를 부추기는 말(Volksverhetzung)은 처벌을 받을 수 있어요. 인터넷에 쓴 글도 마찬가지예요. 역사 때문에 나치를 찬양하거나 홀로코스트를 부인하는 것도 금지돼 있어요.
+p: 많은 대학에 학생들이 만드는 신문이나 라디오가 있어요. 글을 써 보고 싶은 사람을 늘 찾고 있어서, 외국인 학생도 편집 회의에 찾아가면 반겨요. 독일어로 쓴 첫 기사를 동료가 고쳐 주는 것만큼 좋은 글쓰기 연습도 드물어요.
+mc: 독일에서 처벌을 받을 수 있는 것은 무엇인가요? | 특정한 집단에 대한 증오를 부추기는 글* | 정치인을 비판하는 기사 | 정부를 풍자하는 그림
+
+== wortschatz
+-- gruppe Medien und Öffentlichkeit | 미디어와 여론
+die Öffentlichkeit | 여론, 대중 | Die Öffentlichkeit erfuhr erst spät davon. | 사람들은 뒤늦게야 그 일을 알았어요.
+die Redaktion, die Redaktionen | 편집부 | Die Redaktion tagt am Donnerstag. | 편집부는 목요일에 회의해요.
+die Berichterstattung | 보도 | Die Berichterstattung war einseitig. | 보도가 한쪽으로 치우쳤어요.
+einseitig | 한쪽으로 치우친 | Das ist eine einseitige Darstellung. | 그건 한쪽으로 치우친 설명이에요.
+die Kommentarspalte, die Kommentarspalten | 댓글난 | Die Kommentarspalte wurde geschlossen. | 댓글난이 닫혔어요.
+der Nutzer, die Nutzer | 이용자 (여자는 die Nutzerin) | Die meisten Nutzer lesen nur mit. | 대부분의 이용자는 읽기만 해요.
+reißerisch | 자극적인 | Die Überschrift ist reißerisch. | 제목이 자극적이에요.
+die Reichweite, die Reichweiten | 퍼지는 범위 | Der Beitrag hatte eine große Reichweite. | 그 글은 널리 퍼졌어요.
+abonnieren (hat abonniert) | 구독하다 | Sie abonniert zwei Zeitungen. | 그 사람은 신문을 두 가지 구독해요.
+die Meinungsfreiheit | 의견의 자유 | Die Meinungsfreiheit hat Grenzen. | 의견의 자유에도 한계가 있어요.
+das Pseudonym, die Pseudonyme | 가명 | Er schreibt unter einem Pseudonym. | 그 사람은 가명으로 글을 써요.
+die Beleidigung, die Beleidigungen | 모욕 | Beleidigungen werden gelöscht. | 모욕하는 글은 지워요.
+die Richtigstellung, die Richtigstellungen | 바로잡는 글 | Die Zeitung druckte eine Richtigstellung. | 신문이 바로잡는 글을 실었어요.
+zu Wort kommen (ist gekommen) | 말할 기회를 얻다 | Hier kommen alle zu Wort. | 여기서는 모두에게 말할 기회가 있어요.
+sich isolieren (hat sich isoliert) | 외톨이가 되다 | Niemand möchte sich isolieren. | 아무도 외톨이가 되고 싶지 않아요.
+schrill | 날카롭게 튀는 | Der Ton wird immer schriller. | 말투가 점점 날카로워져요.
+
+-- gruppe Stellung beziehen | 입장 밝히기
+Stellung beziehen (hat bezogen) | 입장을 밝히다 | Die Universität bezog dazu keine Stellung. | 대학은 거기에 대해 입장을 밝히지 않았어요.
+eintreten für (ist eingetreten) | ~을 위해 나서다 | Sie tritt für offene Debatten ein. | 그 사람은 열린 토론을 위해 나서요.
+hinnehmen (hat hingenommen) | 그냥 받아들이다 | Das dürfen wir nicht hinnehmen. | 그걸 그냥 받아들여서는 안 돼요.
+zumuten (hat zugemutet) | (힘든 일을) 견디게 하다 (Dativ와 함께) | Das kann man niemandem zumuten. | 그건 아무에게도 견디라고 할 수 없어요.
+unzumutbar | 견디라고 할 수 없는 | Der Ton ist unzumutbar. | 그 말투는 참아 줄 수 없어요.
+angemessen | 알맞은 | Ist diese Strafe angemessen? | 이 벌은 알맞은가요?
+verhältnismäßig | 지나치지 않은, 균형 있는 | Ein Verbot wäre nicht verhältnismäßig. | 금지는 지나쳐요.
+die Abwägung, die Abwägungen | 저울질 | Nach Abwägung aller Argumente bin ich dafür. | 모든 근거를 저울질해 보니 찬성이에요.
+ins Gewicht fallen (ist gefallen) | 무게가 있다, 중요하다 | Die Kosten fallen kaum ins Gewicht. | 비용은 별로 중요하지 않아요.
+schwer wiegen (hat gewogen) | 무겁게 여겨지다 | Dieser Einwand wiegt schwer. | 이 반론은 무거워요.
+der Mittelweg, die Mittelwege | 가운뎃길 | Es gibt einen vernünftigen Mittelweg. | 슬기로운 가운뎃길이 있어요.
+eine Grenze ziehen (hat gezogen) | 선을 긋다 | Wo ziehen wir die Grenze? | 선을 어디에 그을까요?
+appellieren an (hat appelliert) | ~에게 호소하다 | Ich appelliere an die Redaktion. | 편집부에 호소합니다.
+gerecht werden (ist geworden) | ~에 걸맞다 (Dativ와 함께) | Das wird dem Problem nicht gerecht. | 그건 문제에 걸맞은 답이 아니에요.
+kippen (hat gekippt) | (규칙을) 뒤엎다 | Das Gericht hat die Regel gekippt. | 법원이 그 규칙을 뒤엎었어요.
+
+-- gruppe Wie sicher bin ich? | 확실한 정도 말하기
+aller Wahrscheinlichkeit nach | 십중팔구 | Aller Wahrscheinlichkeit nach ist es ein Student. | 십중팔구 대학생이에요.
+allem Anschein nach | 보아하니 | Allem Anschein nach kennt er sie. | 보아하니 그 사람을 아는 것 같아요.
+womöglich | 어쩌면 | Womöglich steckt nur eine Person dahinter. | 어쩌면 한 사람이 꾸민 일이에요.
+keinesfalls | 결코 ~않다 | Das ist keinesfalls bewiesen. | 그건 결코 증명된 게 아니에요.
+offenkundig | 분명히 드러난 | Der Fehler ist offenkundig. | 틀린 곳이 분명히 드러나요.
+mutmaßlich | 그렇다고 짐작되는 | Der mutmaßliche Autor schweigt. | 글쓴이로 짐작되는 사람은 말이 없어요.
+meines Erachtens | 제가 보기에는 | Meines Erachtens geht das zu weit. | 제가 보기에 그건 지나쳐요.
+gewissermaßen | 말하자면 | Er ist gewissermaßen der Lauteste. | 말하자면 그 사람이 제일 시끄러워요.
+weitgehend | 거의 다 | Die Kritik ist weitgehend berechtigt. | 비판은 거의 다 맞아요.
+tendenziell | 대체로 ~하는 편인 | Junge Leute kommentieren tendenziell mehr. | 젊은 사람이 댓글을 더 많이 다는 편이에요.
+der Verdacht | 의심 | Ich habe einen Verdacht. | 짚이는 데가 있어요.
+voreilig | 성급한 | Das war ein voreiliger Schluss. | 그건 성급한 결론이었어요.
+spekulieren über (hat spekuliert) | ~을 어림짐작하다 | Alle spekulieren über seinen Namen. | 모두가 그 사람의 이름을 어림짐작해요.
+den Anschein erwecken (hat erweckt) | ~처럼 보이게 하다 | Das erweckt den Anschein, alle seien dagegen. | 그러면 모두가 반대하는 것처럼 보여요.
+nach eigenen Angaben | 본인 말에 따르면 | Nach eigenen Angaben wohnt er im Wohnheim. | 본인 말로는 기숙사에 산대요.
+
+-- tafel Von sicher bis unsicher | 확실한 정도의 사다리
+p: 줄을 누르면 소리가 나요. 위로 갈수록 확실하고 아래로 갈수록 덜 확실해요. 같은 뜻을 조동사로도, 부사로도 말할 수 있어요.
+r: Er muss es sein. = 틀림없이 그 사람이에요 ; zweifellos = 의심할 것 없이 | say=Er muss es sein. Zweifellos.
+r: Er dürfte es sein. = 아마 그 사람일 거예요 ; vermutlich = 아마도 | say=Er dürfte es sein. Vermutlich.
+r: Er könnte es sein. = 그 사람일 수도 있어요 ; womöglich = 어쩌면 | say=Er könnte es sein. Womöglich.
+r: Er kann es nicht sein. = 그 사람일 리 없어요 ; keinesfalls = 결코 | say=Er kann es nicht sein. Keinesfalls.
+
+-- aussprache Vermutung oder Pflicht? | 짐작인가요, 의무인가요
+p: Er muss arbeiten은 의무일 수도 있고 짐작일 수도 있어요. 짐작일 때는 muss에 힘을 주고 뒤를 가볍게 말해요. 의무일 때는 arbeiten에 힘이 있어요.
+p: dürfte와 könnte로 짐작할 때는 목소리를 끝까지 내리지 않아요. 살짝 열어 두면 조심스러운 느낌이 살아요.
+hör: Er *muss* das geschrieben haben. | 틀림없다는 짐작, muss에 힘 | say=Er muss das geschrieben haben.
+hör: Er muss das bis morgen *schreiben*. | 의무, schreiben에 힘 | say=Er muss das bis morgen schreiben.
+hör: Das *dürfte* stimmen. | 조심스럽게, 끝을 열어 둬요 | say=Das dürfte stimmen.
+hör: Das *kann* doch nicht wahr sein! | 믿을 수 없다는 느낌 | say=Das kann doch nicht wahr sein!
+
+== grammatik
+-- punkt Wie sicher? müssen, dürfte, könnte, kann nicht | 짐작의 네 단계
+bsp: Es *muss* jemand aus dem Wohnheim sein. | 기숙사 사람인 게 틀림없어요.
+bsp: Die Theorie *dürfte* hier recht gut passen. | 그 이론은 여기에 꽤 잘 맞을 거예요.
+bsp: Er *könnte* das auch gelesen haben. | 그건 읽었을 수도 있어요.
+finde: 가장 확신하는 문장은 무엇인가요? | Das muss ein Fehler sein.* | Das dürfte ein Fehler sein. | Das könnte ein Fehler sein.
+regel: 조동사로 짐작을 말하면, 말하는 사람이 얼마나 확신하는지가 드러나요. müssen은 다른 설명이 떠오르지 않을 때, müsste는 그럴 이유가 있을 때, dürfte는 그럴 법할 때, könnte는 여러 가능성 가운데 하나일 때 써요. 반대로 그럴 리 없다고 여기면 kann nicht를 써요.
+| 확실한 정도 | 조동사 | 바꿔 말하기
+| 거의 확실 | muss | zweifellos, sicher
+| 그럴 법함 | dürfte | vermutlich
+| 가능함 | könnte | womöglich, vielleicht
+| 그럴 리 없음 | kann nicht | keinesfalls
+merke: 부사로 말하면 동사는 그냥 직설법이에요. Er dürfte recht haben은 Vermutlich hat er recht와 같아요. 둘을 겹쳐 쓰지 마세요. Vermutlich dürfte er는 같은 말을 두 번 하는 거예요.
+
+-- punkt Vermutungen über Vergangenes | 지난 일 짐작하기
+bsp: Er *muss* den Artikel genau *gelesen haben*. | 그 사람은 기사를 꼼꼼히 읽은 게 틀림없어요.
+bsp: Die Nachricht *dürfte* sich schnell *verbreitet haben*. | 그 소식은 아마 빨리 퍼졌을 거예요.
+bsp: Sie *kann* das nicht *geschrieben haben*. | 그 사람이 그걸 썼을 리 없어요.
+finde: Er musste das schreiben은 무슨 뜻인가요? | 써야만 했어요 (의무)* | 쓴 게 틀림없어요 (짐작) | 쓰고 싶었어요
+regel: 짐작은 지금 하고, 짐작하는 일은 지나갔어요. 그래서 조동사는 현재형이나 Konjunktiv II로 두고, 뒤에 Partizip II와 haben 또는 sein을 붙여요. 조동사를 과거형으로 쓰면 짐작이 아니라 그때의 의무나 능력을 말하는 거예요.
+| 짐작 (지금 생각함) | 사실 (그때 그랬음)
+| Er muss es gewusst haben. | Er musste es wissen.
+| Sie könnte gegangen sein. | Sie konnte gehen.
+| Er kann es nicht gesagt haben. | Er konnte es nicht sagen.
+merke: sein과 Perfekt를 만드는 동사는 여기서도 sein을 써요. Sie muss schon gegangen sein. Passiv의 짐작은 worden sein으로 끝나요. Der Kommentar dürfte gelöscht worden sein.
+
+-- punkt Vom Hörensagen: sollen, wollen, es heißt | 들은 말과 그 바꿔 말하기
+bsp: Clara *soll* Geld bekommen haben. *Es heißt*, Clara habe Geld bekommen. | Clara가 돈을 받았다는 말이 있어요.
+bsp: Er *will* sie persönlich kennen. *Nach eigenen Angaben* kennt er sie persönlich. | 본인 말로는 그 사람을 직접 안대요.
+bsp: *Berichten zufolge* wurde die Regel aufgehoben. | 보도에 따르면 그 규정은 없어졌어요.
+finde: Die Firma will nichts gewusst haben은 누구의 말을 전하나요? | 그 회사 스스로의 말* | 경찰의 말 | 누구인지 모르는 사람의 말
+regel: sollen은 남들이 하는 말, wollen은 본인이 자기에 대해 하는 말을 전해요. 둘 다 말하는 사람은 책임지지 않아요. 글에서는 es heißt, angeblich, Berichten zufolge, nach eigenen Angaben으로 바꿔 쓸 수 있어요. 출처를 아는 경우에는 출처를 밝히는 쪽이 훨씬 믿음직해요.
+| 조동사 | 바꿔 말하기
+| Er soll reich sein. | Es heißt, er sei reich.
+| Sie soll gekündigt haben. | Berichten zufolge hat sie gekündigt.
+| Er will alles gelesen haben. | Nach eigenen Angaben hat er alles gelesen.
+merke: 입장문에서 상대의 주장을 전할 때 wollen을 쓰면 믿지 않는다는 뜻이 들어가요. 공평하게 전하고 싶으면 laut나 Konjunktiv I을 쓰세요.
+
+-- punkt Aussagen dosieren | 말의 세기 조절하기
+bsp: Die Kritik ist *weitgehend* berechtigt. | 비판은 거의 다 맞아요.
+bsp: Junge Leute *neigen dazu*, schneller zu kommentieren. | 젊은 사람은 댓글을 더 빨리 다는 편이에요.
+bsp: Das Problem *scheint* nicht die Anonymität *zu sein*. | 문제는 익명이 아닌 것 같아요.
+finde: 가장 조심스러운 문장은 무엇인가요? | Das könnte in manchen Fällen helfen.* | Das hilft immer. | Das hilft in der Regel.
+regel: 학문의 글과 입장문에서는 immer, alle, nie, beweist 같은 말을 조심해서 써요. 대신 in der Regel(대개), weitgehend(거의), tendenziell(~하는 편), scheinen과 zu, neigen dazu와 zu를 써서 말의 세기를 낮춰요. 핵심 주장만은 낮추지 말고 분명하게 써요.
+| 너무 센 말 | 알맞은 말
+| Alle sind wütend. | Viele scheinen wütend zu sein.
+| Das hilft immer. | Das hilft in der Regel.
+| Das beweist, dass … | Das deutet darauf hin, dass …
+| völlig falsch | in dieser Form nicht haltbar
+merke: 낮추는 말을 문장마다 넣으면 아무 말도 하지 않는 글이 돼요. 한 문장에 하나면 충분해요. Vielleicht könnte es womöglich sein은 피하세요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Clara: Ich soll dafür bezahlt worden sein, das zu schreiben.
+mc: 이 말은 무슨 뜻인가요? | 누군가 Clara가 돈을 받고 썼다고 말해요* | Clara는 돈을 받아야 해요 | Clara는 돈을 받고 싶어 해요
+hör: Junho: Dann dürftest du recht haben.
+mc: Junho는 Clara의 짐작을 어떻게 보나요? | 아마 맞을 거라고 봐요* | 절대 틀렸다고 봐요 | 허락해 줘요
+hör: Clara: Da hat er einen Punkt.
+mc: Clara는 무엇을 하나요? | 상대의 말에 일리가 있다고 인정해요* | 점수를 매겨요 | 문장을 끝내라고 해요
+hör: Mann: Kurz und schmerzlos: Wer etwas zu sagen hat, soll es mit seinem Namen tun.
+mc: Moritz의 입장은 무엇인가요? | 실명으로 써야 한다* | 짧게만 써야 한다 | 아무 말도 하지 말아야 한다
+
+-- ex Lesen | 편집부에 도착한 독자의 입장문이에요. 읽고 답하세요. (heikel: 다루기 까다로운, verstummen: 입을 다물다)
+text notiz | Lasst uns unsere Namen selbst wählen
+> Stellungnahme von Nina Hoffer, Lehramtsstudentin im 5. Semester
+> „Campusblick“ überlegt, anonyme Kommentare abzuschaffen. Ich halte das für einen Fehler.
+> Die Sorge der Redaktion ist verständlich. Was unter dem Artikel über die Wohnheimplätze stand, war zum Teil unzumutbar. Doch die Anonymität ist nicht die Ursache. Wer beleidigen will, tut das auch unter seinem Namen, wie jeder Blick in die sozialen Netzwerke zeigt.
+> Schwerer wiegt, was verloren ginge. Über Geldsorgen, Prüfungsangst oder Ärger mit Lehrenden schreibt niemand gern mit vollem Namen, schon gar nicht, wenn künftige Arbeitgeber mitlesen. Gerade die heiklen Themen würden verstummen, und gerade sie braucht eine Studierendenzeitung.
+> Zwar trifft es zu, dass die Betreuung der Kommentare Zeit kostet. Diese Arbeit ließe sich jedoch verteilen. Ich appelliere deshalb an die Redaktion: Schafft nicht die Pseudonyme ab, sondern die Beleidigungen. Beim Lesen helfe ich gern, zwei Stunden pro Woche. Mein Name steht oben.
+mc: Wo steht Nina Hoffers Position? | gleich am Anfang* | erst am Ende | nirgends
+mc: Welchen Einwand der Gegenseite räumt sie ein? | Die Betreuung kostet Zeit.* | Anonyme Beiträge sind langweilig. | Namen sind Privatsache.
+mc: Welches Argument gewichtet sie am stärksten? | Über heikle Themen würde niemand mehr schreiben.* | Pseudonyme sind lustiger. | Andere Zeitungen machen es genauso.
+mc: Wie macht sie ihre Position am Ende glaubwürdig? | Sie bietet selbst Hilfe an und nennt ihren Namen.* | Sie droht mit einer Klage. | Sie nennt eine Studie.
+
+-- ex Grammatik | 얼마나 확실한가요? 알맞은 것을 고르세요.
+gap: Das Licht brennt, die Tür ist offen. Sie [muss|dürfte nicht|kann nicht] im Büro sein. | 불이 켜져 있고 문이 열려 있어요. 사무실에 있는 게 틀림없어요.
+gap: Er war gestern in Busan. Er [kann|muss|dürfte] das nicht in Frankfurt getan haben. | 어제 부산에 있었어요. 프랑크푸르트에서 그랬을 리 없어요.
+gap: Ich weiß es nicht genau, aber sie [dürfte|muss|kann nicht] um die zwanzig sein. | 정확히는 모르지만 아마 스무 살쯤일 거예요.
+gap: Vielleicht ist es Moritz. Es [könnte|muss|kann nicht] Moritz sein. | 어쩌면 Moritz일 수도 있어요.
+gap: Vermutlich hat er recht. Er [dürfte|soll|will] recht haben. | 아마 그 사람 말이 맞을 거예요.
+
+-- ex Grammatik | 짐작인가요, 그때의 의무나 능력인가요?
+mc: Sie musste bis drei Uhr arbeiten. | 의무* | 짐작
+mc: Sie muss bis drei Uhr gearbeitet haben. | 짐작* | 의무
+mc: Er konnte den Text nicht lesen, die Schrift war zu klein. | 능력* | 짐작
+mc: Er kann den Text nicht gelesen haben, sonst wüsste er es. | 짐작* | 능력
+mc: Der Kommentar dürfte gelöscht worden sein. | 짐작* | 허락
+
+-- ex Grammatik | 뜻이 같게 바꿨어요. 빈칸에 알맞은 말을 쓰세요.
+gap: Es heißt, er sei sehr reich. Er [=soll] sehr reich sein. | 그 사람은 아주 부자래요.
+gap: Nach eigenen Angaben hat er alles gelesen. Er [=will] alles gelesen haben. | 본인 말로는 모두 읽었대요.
+gap: Zweifellos war es ein Student. Es [=muss] ein Student gewesen sein. | 틀림없이 대학생이었어요.
+gap: Vermutlich ist sie schon gegangen. Sie dürfte schon gegangen [=sein]. | 아마 벌써 갔을 거예요.
+gap: Womöglich hat er das vergessen. Er [=könnte/kann] das vergessen haben. | 어쩌면 그걸 잊었을 수도 있어요.
+
+-- ex Grammatik | 너무 센 말을 알맞게 낮췄어요. 알맞은 것을 고르세요.
+gap: Alle Leser sind wütend. Viele Leser [scheinen|müssen|wollen] wütend zu sein. | 많은 독자가 화난 것 같아요.
+gap: Das beweist, dass Regeln helfen. Das [deutet darauf hin|liegt darauf|zielt dahin], dass Regeln helfen. | 그것을 보면 규칙이 도움이 되는 듯해요.
+gap: Menschen lügen im Netz. Menschen [neigen dazu|zwingen dazu|nehmen dazu], sich im Netz besser darzustellen. | 사람들은 인터넷에서 자기를 더 좋게 보이려는 편이에요.
+gap: Die Kritik ist völlig berechtigt. Die Kritik ist [weitgehend|keinesfalls|voreilig] berechtigt. | 비판은 거의 다 맞아요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: er / muss / den Artikel / genau / gelesen / haben. | 그 사람은 기사를 꼼꼼히 읽은 게 틀림없어요.
+ord: es / heißt, / die Redaktion / habe / Geld / bekommen. | 편집부가 돈을 받았다는 말이 있어요.
+ord: das Problem / scheint / nicht / die Anonymität / zu sein. | 문제는 익명이 아닌 것 같아요.
+ord: der Kommentar / dürfte / gelöscht / worden / sein. | 그 댓글은 아마 지워졌을 거예요.
+
+-- ex Wortschatz | 입장을 밝히는 말이에요. 알맞은 것을 고르세요.
+gap: Dazu möchte ich Stellung [beziehen|ziehen|legen]. | 거기에 대해 입장을 밝히고 싶어요.
+gap: Das dürfen wir nicht [hinnehmen|hinlegen|hinfallen]. | 그걸 그냥 받아들여서는 안 돼요.
+gap: Die Kosten fallen kaum ins [Gewicht|Gesicht|Gespräch]. | 비용은 별로 중요하지 않아요.
+gap: Dieser Einwand [wiegt|liegt|trägt] schwer. | 이 반론은 무거워요.
+gap: Das wird dem Problem nicht [gerecht|richtig|gleich]. | 그건 문제에 걸맞은 답이 아니에요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: einseitig = so, dass nur eine Position dargestellt wird ; voreilig = zu schnell, ohne genug nachzudenken ; unzumutbar = so schlimm, dass man es niemandem abverlangen darf ; das Pseudonym = ein ausgedachter Name, unter dem man schreibt ; der Mittelweg = eine Lösung zwischen zwei Extremen
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Allem [=Anschein] nach kennt er sie. | 보아하니 그 사람을 아는 것 같아요.
+gap: Die [=Meinungsfreiheit] hat Grenzen. | 의견의 자유에도 한계가 있어요.
+gap: Hier kommen alle zu [=Wort]. | 여기서는 모두에게 말할 기회가 있어요.
+gap: Meines [=Erachtens] geht das zu weit. | 제가 보기에 그건 지나쳐요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Clara: Es muss jemand aus meinem Wohnheim sein. | 우리 기숙사 사람인 게 틀림없어요.
+dik: N: Die Kosten fallen kaum ins Gewicht. | 비용은 별로 중요하지 않아요.
+dik: Junho: Das sind fünf Leute mit sehr viel Zeit. | 시간이 아주 많은 다섯 사람이에요.
+
+== aufgabe
+-- redemittel
+입장 밝히기: Ich halte den Vorschlag für falsch. | 저는 그 제안이 잘못됐다고 봐요. ; Ich spreche mich dafür aus, Pseudonyme weiterhin zu erlauben. | 가명을 계속 허락하자는 데 찬성합니다. ; Meines Erachtens geht ein Verbot zu weit. | 제가 보기에 금지는 지나쳐요.
+상대를 인정하기: Die Sorge der Redaktion ist verständlich. | 편집부의 걱정은 이해할 만해요. ; Zwar trifft es zu, dass die Betreuung Zeit kostet. | 댓글을 살피는 데 시간이 드는 것은 맞아요. ; Dieser Einwand ist nicht von der Hand zu weisen. | 이 반론은 무시할 수 없어요.
+반박하기: Daraus folgt jedoch nicht, dass man alle Kommentare schließen muss. | 그렇다고 해서 댓글을 모두 닫아야 하는 것은 아니에요. ; Die Anonymität dürfte nicht die eigentliche Ursache sein. | 익명이 진짜 원인은 아닐 거예요. ; Schwerer wiegt, was dabei verloren ginge. | 그때 잃게 될 것이 더 무거워요.
+제안하고 호소하기: Sinnvoller wäre es, klare Regeln zu veröffentlichen. | 분명한 규칙을 알리는 쪽이 더 나을 거예요. ; Denkbar wäre auch, die Kommentare nach drei Tagen zu schließen. | 사흘 뒤에 댓글을 닫는 것도 생각해 볼 만해요. ; Ich appelliere deshalb an die Redaktion, den Mittelweg zu wählen. | 그래서 편집부에 가운뎃길을 골라 달라고 호소합니다.
+
+-- rolle A | Clara, Junho
+
+-- info 입장문 Stellungnahme
+p: 입장문은 다투는 물음에 대해 내 입장을 공개적으로 밝히는 글이에요. 논증문과 달리 첫 단락에서 바로 입장을 말해요. 받는 사람이 정해져 있고(편집부, 대학, 시청), 끝에는 무엇을 해 달라는지가 와요.
+p: 짜임은 네 걸음이에요. 무엇에 대한 글인지와 내 입장, 상대의 걱정 인정하기, 내 근거(가장 무거운 것을 마지막에), 제안이나 호소예요. 상대를 깎아내리지 않고 주장에만 답하면 설득력이 커져요.
+p: 여러분은 「Campusblick」의 독자예요. 물음은 이거예요. Soll „Campusblick“ anonyme Kommentare abschaffen? 찬성해도 되고 반대해도 돼요.
+
+-- ex Argumente zuordnen | 익명 댓글을 없애자는 쪽인가요, 그대로 두자는 쪽인가요?
+mc: Wer seinen Namen nennt, übernimmt Verantwortung für seine Worte. | abschaffen* | behalten
+mc: Über Prüfungsangst schreibt niemand mit vollem Namen. | behalten* | abschaffen
+mc: Künftige Arbeitgeber könnten mitlesen. | behalten* | abschaffen
+mc: Fünf Personen haben den größten Teil der Kommentare geschrieben. | abschaffen* | behalten => 몇 사람이 댓글난을 차지한다는 점은 없애자는 쪽의 근거로 쓸 수 있어요. 다만 다섯 명만 막으면 된다고 답할 수도 있어요.
+mc: In Südkorea brachte die Pflicht zum echten Namen wenig. | behalten* | abschaffen
+
+-- projekt Mein Positionspapier | 칸을 채우면 입장문의 뼈대가 완성돼요. | Stellungnahme
+feld: pos | 내 입장 (dass 뒤에 올 말) | anonyme Kommentare erlaubt bleiben sollten
+feld: verst | 상대에게서 인정하는 것 (dass 뒤에 올 말) | manche Kommentare unzumutbar waren
+feld: a1 | 내 근거 1 (dass 뒤에 올 말) | Beleidigungen auch unter echtem Namen vorkommen
+feld: a2 | 내 근거 2, 더 무거운 것 (dass 뒤에 올 말) | über heikle Themen niemand mehr schreiben würde
+feld: vors | 제안 (zu가 들어간 말) | die Kommentare vor dem Erscheinen zu lesen
+karte: Position = {pos}
+karte: Zugeständnis = {verst}
+karte: Argument 1 = {a1}
+karte: Argument 2 = {a2}
+karte: Vorschlag = {vors}
+satz: Ich bin der Auffassung, dass {pos}.
+satz: Zwar trifft es zu, dass {verst}.
+satz: Dagegen spricht jedoch, dass {a1}.
+satz: Schwerer wiegt, dass {a2}.
+satz: Ich schlage daher vor, {vors}.
+check: 입장을 첫 문장에 밝혔어요 ; 상대의 걱정을 하나 인정했어요 ; 근거를 두 개 넘게 적었어요 ; 실제로 할 수 있는 제안을 적었어요
+
+-- sprich Clara hakt nach | 편집 회의에 초대받았어요. Clara가 내 입장에 대해 캐물어요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요.
+f: Clara: Wie stehen Sie zu dem Vorschlag, anonyme Kommentare abzuschaffen? | 익명 댓글을 없애자는 제안을 어떻게 생각하세요? => Ich halte ihn für falsch. Meines Erachtens würde damit mehr verloren gehen als gewonnen.
+f: Clara: Aber einige Beiträge waren doch wirklich verletzend. | 하지만 어떤 글은 정말 상처를 줬어요. => Das ist nicht von der Hand zu weisen. Solche Beiträge sollten gelöscht werden. Dafür muss man aber nicht die Pseudonyme verbieten.
+f: Clara: Woher wissen Sie, dass echte Namen nicht helfen? | 실명이 도움이 안 된다는 걸 어떻게 아세요? => Sicher weiß ich es nicht. Die Erfahrungen aus Südkorea deuten aber darauf hin. Dort soll die Zahl der Beleidigungen kaum gesunken sein.
+f: Clara: Und wer soll die ganze Arbeit machen? | 그럼 그 많은 일을 누가 해요? => Man könnte Freiwillige suchen und die Kommentare nach drei Tagen schließen. Dann dürfte der Aufwand überschaubar bleiben.
+
+-- schreiben Meine Stellungnahme | 편집부에 보낼 입장문을 써 보세요. 180낱말쯤 써요.
+punkt: 무엇에 대한 글인지와 내 입장 ; 상대의 걱정 인정하기 ; 첫째 근거 ; 더 무거운 둘째 근거와 예 ; 반론에 대한 답 ; 제안과 호소
+start: Die Redaktion von „Campusblick“ überlegt, anonyme Kommentare abzuschaffen. Ich …
+muster: Die Redaktion von „Campusblick“ überlegt, anonyme Kommentare abzuschaffen. Ich spreche mich dagegen aus. Die Sorge, die hinter dem Vorschlag steht, ist verständlich. Einige Beiträge der letzten Woche waren in der Tat unzumutbar, und niemand muss sich beleidigen lassen. Die Anonymität dürfte jedoch nicht die eigentliche Ursache sein. In Südkorea galt einige Jahre lang eine Pflicht, sich mit dem echten Namen anzumelden. Die Zahl der Beleidigungen soll dadurch kaum gesunken sein. Schwerer wiegt meines Erachtens, was verloren ginge. Als ich neu an dieser Universität war, habe ich in den Kommentaren gelesen, dass auch andere sich mit der Sprache schwertun. Das hat mir geholfen. Unter vollem Namen hätte das vermutlich niemand geschrieben. Nun lässt sich einwenden, dass die Betreuung der Kommentare Zeit kostet. Das trifft zu. Dieser Aufwand ließe sich allerdings verringern, wenn man die Kommentare nach drei Tagen schließt und Freiwillige beteiligt. Ich appelliere daher an die Redaktion, einen Mittelweg zu wählen: klare Regeln, Prüfung vor dem Erscheinen und weiterhin das Recht auf ein Pseudonym.
+check: 첫 단락에 입장이 있나요? ; 상대의 걱정을 인정하고 답했나요? ; 확실한 정도를 dürfte나 vermutlich로 조절했나요? ; 들은 말은 soll이나 출처로 전했나요? ; 끝에 실제로 할 수 있는 제안이 있나요?
+
+-- kann
+Ich kann in einer strittigen Frage klar Position beziehen. | 다투는 물음에 분명하게 입장을 밝힐 수 있어요.
+Ich kann auf Einwände eingehen und sie sachlich zurückweisen. | 반론을 받아들일 것은 받아들이고 차분하게 반박할 수 있어요.
+Ich kann ausdrücken, wie sicher ich mir einer Sache bin. | 어떤 일을 얼마나 확신하는지 나타낼 수 있어요.
+Ich kann eine Stellungnahme mit Vorschlag und Appell schreiben. | 제안과 호소가 담긴 입장문을 쓸 수 있어요.
+
+-- tipp 상대편이 되어 읽어 보세요
+p: 입장문을 다 쓰면 하루 묵혔다가, 내 입장에 반대하는 사람이 되어 읽어 보세요. 어디에서 '그건 아니지'라는 말이 나오나요? 그 자리에 반론과 답을 한 문장씩 넣으면 글이 훨씬 단단해져요.
+p: 확실한 정도도 그때 고쳐요. 반대편이 곧바로 예외를 댈 수 있는 문장은 너무 세게 말한 문장이에요. immer를 in der Regel로, alle를 viele로 바꾸면 대개 풀려요.

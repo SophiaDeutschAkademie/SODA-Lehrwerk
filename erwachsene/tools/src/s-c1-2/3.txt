@@ -1,0 +1,368 @@
+@id s-c1-2/3
+
+== ziel
+bild: A bright seminar room with exactly two people in the scene, both facing the viewer: LENA standing at the front and explaining enthusiastically, holding up a large paper model of a twisted ladder-shaped strand in one hand and a pair of paper scissors in the other, JUNHO sitting at a table in the first row, leaning forward with a pen and an amused, interested smile, an empty white projection screen behind LENA
+alt: 세미나실 앞에서 꼬인 사다리 모양의 종이 모형과 가위를 들고 설명하는 Lena, 맨 앞줄에서 웃으며 듣는 Junho
+lead: Lena가 박사 과정을 하러 프랑크푸르트로 돌아왔어요. 세미나에서 유전자 가위에 대해 10분 동안 발표하기로 했어요. 그런데 생물학을 모르는 사람에게 어떻게 설명할까요? 그리고 과학은 어디까지 해도 될까요? 발표를 짜고, 까다로운 질문에 답해 봐요.
+mission: 전문 내용을 쉽게 풀어 10분 발표를 짜고, 질문에 침착하게 답할 수 있어요.
+wort: Hier ist Vorsicht geboten. | 여기서는 조심해야 해요.
+wort: Das bedarf einer Erklärung. | 그건 설명이 필요해요.
+wort: Da muss ich leider passen. | 그건 아쉽지만 답을 드리기 어려워요.
+wort: Genaueres reiche ich Ihnen gern nach. | 자세한 것은 나중에 알려 드릴게요.
+mc: „Die Frage ist noch zu klären.“은 무슨 뜻일까요? | 그 물음은 아직 밝혀야 해요* | 그 물음은 벌써 밝혀졌어요 | 그 물음은 금지됐어요
+mc: 답을 모르는 질문을 받으면 어떻게 하는 것이 좋을까요? | 모른다고 말하고 나중에 알려 주겠다고 하기* | 아는 척하고 길게 말하기 | 질문한 사람을 나무라기
+
+== lesen
+-- info 무엇을 했는지와 해도 되는지를 나눠 읽어요
+p: 과학 윤리를 다루는 글에는 두 가지 물음이 섞여 있어요. 하나는 무슨 일이 있었고 무엇이 밝혀졌는가, 다른 하나는 그렇게 해도 되었는가예요. 읽으면서 단락마다 어느 물음을 다루는지 표시해 보세요.
+p: 이 글에는 Passiv가 많이 나와요. 누가 했는지를 드러내지 않을 때 쓰는데, 때로는 책임을 흐리기도 해요. 누가 했는지 빠진 자리를 찾아보세요.
+
+-- ex Erster Durchgang | 제목과 단락의 첫 문장만 읽고 답하세요.
+text artikel | Ein Experiment mit 689.003 Menschen
+> Von: Von Klara Brenner, Wissenschaftsjournalistin
+> Im Januar 2012 nahmen 689.003 Menschen an einem psychologischen Experiment teil, ohne es zu ahnen. Eine Woche lang wurde verändert, was sie auf der Startseite von Facebook zu sehen bekamen. Den einen wurden weniger fröhliche Beiträge ihrer Freunde angezeigt, den anderen weniger traurige. Untersucht werden sollte, ob Stimmungen ansteckend sind.
+> Das Ergebnis, 2014 in einer angesehenen Fachzeitschrift veröffentlicht, lässt sich in einem Satz zusammenfassen: Sie sind es, aber kaum. Wer weniger Fröhliches gezeigt bekam, schrieb selbst ein wenig trauriger, und umgekehrt. Der Unterschied betrug ungefähr ein Wort auf tausend.
+> Für Empörung sorgte weniger das Ergebnis als der Weg dorthin. Niemand war gefragt worden. Das Unternehmen verwies auf seine Nutzungsbedingungen, denen jeder bei der Anmeldung zugestimmt habe. Eine Einwilligung, die zwischen Hunderten anderer Sätze versteckt ist, ist jedoch kaum eine. In der Medizin und der Psychologie gilt seit Jahrzehnten: Wer an einem Versuch teilnimmt, ist vorher über Zweck und Risiken aufzuklären und muss jederzeit aussteigen können. Auch die Zeitschrift äußerte nachträglich Bedenken.
+> Verteidigt wurde die Studie mit einem bemerkenswerten Argument. Im Internet werde ständig experimentiert. Jede Farbe eines Knopfes, jede Reihenfolge von Nachrichten werde an Millionen Menschen getestet, nur erfahre davon niemand. Bestraft werde hier also ausgerechnet derjenige, der seine Ergebnisse veröffentlicht habe.
+> Dieser Einwand ist nicht von der Hand zu weisen. Er spricht allerdings nicht für das Experiment, sondern für strengere Regeln an anderer Stelle. Wissenschaft lebt vom Vertrauen derer, die sie untersucht. Es ist schnell verspielt und nur mühsam zurückzugewinnen. Deshalb gilt es, sich vor jedem Versuch eine einfache Frage zu stellen: Könnte man den Betroffenen hinterher offen sagen, was mit ihnen gemacht wurde? Wenn nicht, sollte man es lassen.
+> Glossar: ahnen = 짐작하다 ; angesehen = 이름 있는 ; die Empörung = 분노 ; aussteigen = 그만두고 빠지다 ; nachträglich = 나중에야 ; bemerkenswert = 눈여겨볼 만한 ; verspielen = (잘못해서) 잃다 ; mühsam = 힘들게
+> Kurz: 2012년 1월에 페이스북 이용자 68만여 명이 저도 모르게 심리 실험의 대상이 됐어요. 한 주 동안 기쁜 글이나 슬픈 글이 덜 보였어요. ; 기분은 옮아가기는 하지만 아주 조금이었어요. 천 낱말에 한 낱말쯤의 차이였어요. ; 사람들이 화난 까닭은 결과가 아니라 방법이었어요. 아무도 물어보지 않았거든요. 실험에 참여하는 사람에게는 미리 목적과 위험을 알려야 해요. ; 인터넷에서는 늘 실험이 벌어지는데, 결과를 발표한 사람만 벌을 받는다는 변호도 있었어요. ; 그 말은 맞지만, 다른 곳의 규칙을 더 엄하게 해야 한다는 근거일 뿐이에요. 나중에 당사자에게 떳떳하게 말할 수 없는 실험은 하지 말아야 해요.
+mc: Welche beiden Fragen behandelt der Text? | was herausgefunden wurde und ob man es so herausfinden durfte* | wie man Facebook benutzt und was es kostet | wer Psychologie studiert und warum
+mc: Welche Absätze behandeln vor allem die ethische Frage? | die Absätze 3, 4 und 5* | die Absätze 1 und 2 | nur Absatz 2
+
+-- ex Zweiter Durchgang | 이제 꼼꼼히 읽고 답하세요.
+mc: Was wurde im Experiment verändert? | welche Beiträge die Nutzer zu sehen bekamen* | die Beiträge, die die Nutzer schrieben | die Farbe der Startseite
+mc: Wie groß war der gemessene Effekt? | sehr klein* | überraschend groß | gar nicht messbar
+mc: Warum überzeugt der Hinweis auf die Nutzungsbedingungen die Autorin nicht? | Die Einwilligung war versteckt und deshalb keine echte.* | Die Nutzer hatten sich nicht angemeldet. | Die Bedingungen waren auf Englisch.
+mc: Worin besteht das „bemerkenswerte Argument“ der Verteidiger? | Getestet wird überall, bestraft wird nur, wer es offenlegt.* | Das Experiment hat niemandem gefallen. | Die Zeitschrift hat gut bezahlt.
+rf: Die Autorin meint, wegen dieses Einwands sei das Experiment in Ordnung gewesen. | f => 그 반론은 다른 곳에 더 엄한 규칙이 필요하다는 근거라고 해요.
+mc: Welchen Maßstab schlägt sie vor? | Man müsste den Betroffenen hinterher alles offen sagen können.* | Das Ergebnis muss besonders wichtig sein. | Es müssen mehr als tausend Menschen teilnehmen.
+
+-- ex Wer war es? | 글에서 누가 했는지 밝히지 않은 문장이에요. 실제로 누가 했을까요?
+mc: „Eine Woche lang wurde verändert, was sie … zu sehen bekamen.“ | die Forscher und das Unternehmen* | die Nutzer selbst | die Fachzeitschrift
+mc: „Niemand war gefragt worden.“ Wer hätte fragen müssen? | die Verantwortlichen der Studie* | die Freunde der Nutzer | die Leser der Zeitschrift
+mc: „Verteidigt wurde die Studie mit einem bemerkenswerten Argument.“ Was lässt die Autorin offen? | wer die Studie verteidigt hat* | wann die Studie erschienen ist | womit sie verteidigt wurde
+
+== hoeren
+-- dialog A | Die Großmutterprobe | 11월 30일 토요일, Bornheim의 카페예요. 라이프치히에서 석사를 마치고 10월에 프랑크푸르트로 돌아온 Lena가 Junho를 만나요.
+vor: 들으면서 찾아보세요. Junho는 누구에게 설명하듯이 말하라고 하나요?
+Lena: Endlich sehe ich dich wieder ohne Bildschirm dazwischen. Wie läuft das Studium? | 드디어 화면 없이 보네요. 공부는 어때요?
+Junho: Sehr viel Papier. Und du? Jiu sagt, du züchtest Zellen. | 종이가 산더미예요. Lena 씨는요? 누나가 그러는데 세포를 기른다면서요.
+Lena: Hautzellen von Patienten mit einer seltenen Krankheit. Daraus werden im Labor Nervenzellen gemacht. | 드문 병이 있는 환자들의 피부 세포예요. 그걸로 실험실에서 신경 세포를 만들어요.
+Junho: Aus Haut? So etwas geht? | 피부로요? 그게 돼요?
+Lena: Seit gut zwanzig Jahren. Und bevor du fragst: Die Patienten wurden ausführlich aufgeklärt und haben unterschrieben. | 20년 넘었어요. 물어보기 전에 말하자면, 환자들은 자세한 설명을 듣고 서명했어요.
+Junho: Danach hätte ich tatsächlich gefragt. Dieses Seminar verdirbt einen. | 정말 그걸 물어보려고 했어요. 이 세미나를 들으면 사람이 이렇게 돼요.
+Lena: Frau Hartmann hat mich für Donnerstag eingeladen. Zehn Minuten über die Genschere, vor Leuten, die mit Biologie nichts zu tun haben. Darf ich an dir üben? | Frau Hartmann이 목요일에 저를 초대하셨어요. 생물학과 상관없는 사람들 앞에서 유전자 가위에 대해 10분 말해요. 한번 연습해 봐도 돼요?
+Junho: Nur zu. Ich verstehe garantiert nichts. | 해 보세요. 저는 틀림없이 하나도 못 알아들을 거예요.
+Lena: Also: Die Endonuklease induziert einen Doppelstrangbruch an der Zielsequenz. | 자, 엔도뉴클레이스가 표적 서열에 이중 가닥 절단을 유도합니다.
+Junho: Stopp. Stell dir vor, ich bin meine Großmutter. Sie ist einundachtzig und baut Kohl an. | 잠깐요. 제가 우리 할머니라고 생각해 봐요. 여든한 살이시고 배추를 기르세요.
+Lena: Gut. Die Genschere ist ein Werkzeug, mit dem sich das Erbgut an einer ganz bestimmten Stelle durchschneiden lässt. | 알겠어요. 유전자 가위는 유전 정보를 딱 정해진 자리에서 자를 수 있는 도구예요.
+Junho: Schon besser. Und was ist das Erbgut? | 훨씬 나아요. 유전 정보는 뭔데요?
+Lena: Der Bauplan des Körpers. Ein Text aus drei Milliarden Buchstaben. Die Schere findet darin ein einziges falsches Wort. | 몸의 설계도예요. 글자 30억 개로 된 글이죠. 가위는 거기에서 틀린 낱말 하나를 찾아내요.
+Junho: Das versteht sie. Sie würde jetzt fragen, ob man damit auch Kohl verbessern kann. | 그건 알아들으실 거예요. 그러면 그걸로 배추도 더 좋게 만들 수 있느냐고 물으실걸요.
+Lena: Kann man. Und wenn sie nach Menschen fragt, wird es schwierig. Die Zellen eines Kranken zu reparieren, ist eine Sache. Bei einem Embryo aber wird jede Änderung an alle Nachkommen weitergegeben. | 만들 수 있죠. 사람에 대해 물으시면 어려워져요. 아픈 사람의 세포를 고치는 건 괜찮아요. 하지만 배아를 고치면 바뀐 것이 모든 후손에게 전해져요.
+Junho: Sag es am Donnerstag genau so. Und lass die Endonuklease zu Hause. | 목요일에 꼭 그렇게 말해요. 엔도뉴클레이스는 집에 두고 오고요.
+Lena: Sie wird mir fehlen. | 그리울 거예요.
+
+-- dialog B | Vortrag mit Fragen: Die Schere im Labor | 12월 5일 목요일, 세미나에 초대받은 Lena가 발표하고 질문을 받아요. | Frau=Aylin | Mann=Moritz
+vor: 들으면서 적어 보세요. 발표는 몇 부분인가요? Lena는 답을 모르는 질문에 어떻게 답하나요?
+Hartmann: Unser Gast ist heute Lena Schmidt. Sie forscht in der Zellbiologie und hat zehn Minuten Zeit. Danach dürfen Sie fragen. Frau Schmidt, bitte. | 오늘의 손님은 Lena Schmidt 씨예요. 세포생물학을 연구하고, 시간은 10분이에요. 그다음에 질문할 수 있어요. 시작해 주세요.
+Lena: Vielen Dank. Stellen Sie sich ein Buch mit drei Milliarden Buchstaben vor. Irgendwo darin steht ein falsches Wort, und deshalb ist ein Mensch krank. Lange Zeit konnte man dieses Wort finden, aber nicht korrigieren. | 고맙습니다. 글자가 30억 개인 책을 떠올려 보세요. 어딘가에 틀린 낱말이 하나 있고, 그 때문에 한 사람이 아픕니다. 오랫동안 그 낱말을 찾을 수는 있었지만 고칠 수는 없었습니다.
+Lena: Mein Vortrag hat drei Teile. Zuerst erkläre ich, was eine Genschere ist. Danach zeige ich, wofür sie eingesetzt wird. Zum Schluss geht es darum, wo sie nicht eingesetzt werden sollte. | 제 발표는 세 부분입니다. 먼저 유전자 가위가 무엇인지 설명하겠습니다. 그다음에 어디에 쓰는지 보여 드리겠습니다. 끝으로 어디에는 쓰지 말아야 하는지를 다루겠습니다.
+Lena: Die Idee stammt nicht von Menschen, sondern von Bakterien, die sich damit gegen Viren wehren. 2012 zeigten Emmanuelle Charpentier und Jennifer Doudna, dass sich das Prinzip im Labor nutzen lässt. Acht Jahre später bekamen sie dafür den Nobelpreis verliehen. | 이 생각은 사람이 아니라 박테리아에게서 나왔습니다. 박테리아는 그것으로 바이러스를 막아 냅니다. 2012년에 Emmanuelle Charpentier와 Jennifer Doudna가 그 원리를 실험실에서 쓸 수 있다는 것을 보여 주었습니다. 8년 뒤에 그 공로로 노벨상을 받았습니다. | say=Die Idee stammt nicht von Menschen, sondern von Bakterien, die sich damit gegen Viren wehren. Zweitausendzwölf zeigten Emmanuelle Charpentier und Jennifer Doudna, dass sich das Prinzip im Labor nutzen lässt. Acht Jahre später bekamen sie dafür den Nobelpreis verliehen.
+Lena: Das Werkzeug besteht aus zwei Teilen: einem Suchwort und einer Schere. Das Suchwort führt die Schere an die richtige Stelle, dort wird geschnitten, und die Zelle repariert den Schnitt. Dabei lässt sich der Text verändern. | 이 도구는 두 부분으로 되어 있습니다. 찾을 낱말과 가위입니다. 찾을 낱말이 가위를 맞는 자리로 데려가고, 거기서 자르면 세포가 잘린 곳을 고칩니다. 그때 글을 바꿀 수 있습니다.
+Lena: Wofür braucht man das? Seit Ende 2023 ist in einigen Ländern eine Behandlung gegen eine schwere Blutkrankheit zugelassen. Den Patienten werden Zellen entnommen, im Labor verändert und wieder zurückgegeben. Viele leben seitdem ohne ihre schlimmen Schmerzanfälle. | 어디에 쓸까요? 2023년 말부터 몇몇 나라에서 심한 혈액 병의 치료법으로 허가됐습니다. 환자에게서 세포를 꺼내 실험실에서 바꾼 다음 다시 넣어 줍니다. 그 뒤로 많은 사람이 끔찍한 통증 없이 살고 있습니다. | say=Wofür braucht man das? Seit Ende zweitausenddreiundzwanzig ist in einigen Ländern eine Behandlung gegen eine schwere Blutkrankheit zugelassen. Den Patienten werden Zellen entnommen, im Labor verändert und wieder zurückgegeben. Viele leben seitdem ohne ihre schlimmen Schmerzanfälle.
+Lena: Damit bin ich beim dritten Teil. Hier betrifft die Änderung nur den Kranken selbst. Verändert man dagegen einen Embryo, wird sie an alle Nachkommen weitergegeben, auch wenn sich später ein Fehler herausstellt. | 이제 셋째 부분입니다. 이 경우에는 바뀐 것이 환자 본인에게만 해당합니다. 하지만 배아를 바꾸면 모든 후손에게 전해집니다. 나중에 잘못이 드러나더라도 말입니다.
+Lena: 2018 gab ein chinesischer Forscher bekannt, er habe genau das getan. Zwei Mädchen waren bereits geboren. Die Empörung war weltweit groß, und er wurde zu einer Haftstrafe verurteilt. | 2018년에 한 중국 연구자가 바로 그 일을 했다고 알렸습니다. 여자아이 둘이 이미 태어난 뒤였습니다. 세계가 크게 분노했고, 그 사람은 징역형을 받았습니다. | say=Zweitausendachtzehn gab ein chinesischer Forscher bekannt, er habe genau das getan. Zwei Mädchen waren bereits geboren. Die Empörung war weltweit groß, und er wurde zu einer Haftstrafe verurteilt.
+Lena: Ich fasse zusammen: Reparieren lässt sich heute manches. Daraus folgt nicht, dass alles repariert werden darf. Was erlaubt sein soll, ist keine Frage an die Biologie allein, sondern an uns alle. Vielen Dank. | 정리하겠습니다. 오늘날에는 고칠 수 있는 것이 꽤 있습니다. 그렇다고 모두 고쳐도 되는 것은 아닙니다. 무엇을 허락할지는 생물학만이 아니라 우리 모두에게 묻는 물음입니다. 감사합니다.
+Hartmann: Herzlichen Dank. Wer möchte beginnen? | 정말 고마워요. 누가 먼저 질문할까요?
+Frau: Sie sagten, die Schere finde die richtige Stelle. Schneidet sie auch manchmal daneben? | 가위가 맞는 자리를 찾는다고 하셨는데요. 가끔 엉뚱한 곳을 자르기도 하나요?
+Lena: Eine wichtige Frage. Ja, das kommt vor. Solche Fehler sind seltener geworden, ganz auszuschließen sind sie aber nicht. Deshalb wird vor jeder Behandlung genau geprüft. | 중요한 질문입니다. 네, 그런 일이 있습니다. 예전보다 드물어졌지만 아주 없다고는 할 수 없습니다. 그래서 치료하기 전에 꼼꼼히 검사합니다.
+Mann: Und was kostet so etwas? | 그런 치료에는 돈이 얼마나 드나요?
+Lena: In den USA wurden rund zwei Millionen Dollar pro Person verlangt. Für viele Betroffene ist die Behandlung damit unerreichbar. Auch das ist eine ethische Frage. | 미국에서는 한 사람에 200만 달러쯤을 매겼습니다. 많은 환자가 받을 수 없는 치료인 셈입니다. 그것도 윤리의 문제입니다.
+Junho: Wie ist die Rechtslage in Deutschland? | 독일의 법은 어떤가요?
+Lena: Dass solche Eingriffe bei Embryonen verboten sind, weiß ich sicher. Bei den Einzelheiten muss ich leider passen, ich bin keine Juristin. Genaueres reiche ich Ihnen gern nach. | 배아에 그런 일을 하는 것이 금지돼 있다는 건 확실히 압니다. 세세한 내용은 아쉽지만 답을 드리기 어렵습니다. 저는 법률가가 아니어서요. 자세한 것은 나중에 알려 드리겠습니다.
+Hartmann: Merken Sie sich diese Antwort. So gibt man zu, etwas nicht zu wissen, ohne an Glaubwürdigkeit zu verlieren. | 이 답을 기억해 두세요. 모른다고 인정하면서도 믿음을 잃지 않는 방법이에요.
+
+-- fragen
+mc: Woran arbeitet Lena in Frankfurt? | an Zellen von Patienten mit einer seltenen Krankheit* | an einem Buch über Bakterien | an der Verbesserung von Kohl
+mc: Was rät Junho ihr? | so zu erklären, dass seine Großmutter es versteht* | mehr Fachwörter zu benutzen | den Vortrag abzusagen
+mc: Womit vergleicht Lena das Erbgut? | mit einem Text aus Buchstaben* | mit einem Haus aus Steinen | mit einem Garten
+mc: Wie ist Lenas Vortrag gegliedert? | was es ist, wofür es dient, wo es nicht eingesetzt werden sollte* | Geschichte, Preise, Personen | Problem, Lösung, Werbung
+mc: Worin unterscheiden sich die beiden Anwendungen? | Beim Embryo wird die Änderung an Nachkommen weitergegeben.* | Beim Kranken ist sie billiger. | Beim Embryo ist sie überall erlaubt.
+rf: Lena behauptet, die Schere mache keine Fehler. | f => 드물어졌지만 아주 없다고는 할 수 없다고 해요.
+mc: Wie reagiert Lena auf die Frage nach dem Recht? | Sie sagt, was sie sicher weiß, und bietet an, den Rest nachzureichen.* | Sie wechselt das Thema. | Sie gibt eine lange Erklärung ab, ohne zu antworten.
+mc: Was lobt Frau Hartmann? | den ehrlichen Umgang mit einer Wissenslücke* | die Länge des Vortrags | die vielen Fachbegriffe
+
+-- kultur 과학을 이야기하는 저녁
+p: Science Slam은 연구자가 자기 연구를 10분 안에 재미있게 소개하고, 관객이 투표로 승자를 뽑는 행사예요. 독일에서는 2006년에 다름슈타트에서 처음 열렸고, 이제는 많은 도시의 극장과 술집에서 열려요. 노래, 분장, 실험 모두 괜찮지만 10분을 넘기면 안 돼요.
+p: 여러 도시에서 해마다 '과학의 밤'(Lange Nacht der Wissenschaften)을 열어요. 저녁부터 밤늦게까지 실험실과 강당을 열어 두고, 누구나 들어가서 연구자에게 물어볼 수 있어요. 어린이를 위한 Kinder-Uni를 여는 대학도 많아요.
+p: 이런 자리에서는 어려운 말을 쓰면 관객이 바로 하품을 해요. 그래서 독일어로 쉽게 설명하는 법을 배우기에 아주 좋아요. 표값이 싸거나 무료인 곳이 많으니 가까운 도시의 일정을 찾아보세요.
+mc: Science Slam에서 꼭 지켜야 하는 규칙은 무엇인가요? | 정해진 시간을 지키기* | 전문 용어만 쓰기 | 혼자 노래하기
+
+== wortschatz
+-- gruppe Forschung und Ethik | 연구와 윤리
+das Erbgut | 유전 정보 | Das Erbgut ist der Bauplan des Körpers. | 유전 정보는 몸의 설계도예요.
+die Zelle, die Zellen | 세포 | Die Zellen werden im Labor gezüchtet. | 세포를 실험실에서 길러요.
+der Nachkomme, die Nachkommen | 후손 | Die Änderung betrifft alle Nachkommen. | 바뀐 것이 모든 후손에게 전해져요.
+der Eingriff, die Eingriffe | 손대는 일, 개입 | Solche Eingriffe sind verboten. | 그렇게 손대는 것은 금지돼 있어요.
+die Genehmigung, die Genehmigungen | 허가 | Die Genehmigung liegt noch nicht vor. | 허가가 아직 나지 않았어요.
+aufklären über (hat aufgeklärt) | ~을 자세히 알려 주다 | Man klärte sie über die Risiken auf. | 그 사람들에게 위험을 자세히 알려 줬어요.
+ahnen (hat geahnt) | 짐작하다 | Niemand ahnte etwas von dem Versuch. | 아무도 실험을 눈치채지 못했어요.
+die Bedenken (Pl.) | 걱정, 의구심 | Die Zeitschrift äußerte Bedenken. | 그 학술지는 의구심을 나타냈어요.
+die Empörung | 분노 | Die Empörung war groß. | 사람들이 크게 분노했어요.
+fahrlässig | 부주의한, 무책임한 | Das war fahrlässig. | 그건 무책임한 일이었어요.
+der Missbrauch | 나쁘게 쓰기 | Regeln sollen Missbrauch verhindern. | 규칙은 나쁘게 쓰는 것을 막아야 해요.
+die Würde | 존엄 | Die Würde des Menschen steht an erster Stelle. | 인간의 존엄이 첫째예요.
+der Maßstab, die Maßstäbe | 잣대 | Hier gelten strenge Maßstäbe. | 여기서는 엄한 잣대를 써요.
+Vertrauen verspielen (hat verspielt) | 믿음을 잃다 | Die Firma hat viel Vertrauen verspielt. | 그 회사는 많은 믿음을 잃었어요.
+nachträglich | 나중에야 | Er hat nachträglich um Erlaubnis gebeten. | 나중에야 허락을 구했어요.
+unerreichbar | 손이 닿지 않는 | Für viele ist die Behandlung unerreichbar. | 많은 사람이 그 치료를 받을 수 없어요.
+
+-- gruppe Verständlich vortragen | 알기 쉽게 발표하기
+anschaulich | 눈에 보이듯 알기 쉬운 | Sie erklärt das sehr anschaulich. | 그 사람은 아주 알기 쉽게 설명해요.
+der Laie, die Laien | 비전문가 | Auch Laien haben alles verstanden. | 비전문가도 모두 알아들었어요.
+der Fachjargon | 전문가끼리 쓰는 말 | Vermeiden Sie Fachjargon. | 전문가끼리 쓰는 말은 피하세요.
+herunterbrechen (hat heruntergebrochen) | (어려운 것을) 쉽게 쪼개다 | Können Sie das auf drei Sätze herunterbrechen? | 그걸 세 문장으로 줄여 줄 수 있어요?
+greifbar | 손에 잡힐 듯한 | Das Beispiel macht die Zahl greifbar. | 그 예를 들으니 숫자가 손에 잡혀요.
+der Merksatz, die Merksätze | 기억할 한 문장 | Am Ende steht ein Merksatz. | 끝에는 기억할 문장이 와요.
+überladen | 너무 꽉 찬 | Die Folie ist überladen. | 그 슬라이드는 너무 꽉 찼어요.
+der Blickkontakt | 눈 맞춤 | Halten Sie Blickkontakt zum Publikum. | 청중과 눈을 맞추세요.
+das Lampenfieber | 무대 앞의 떨림 | Lampenfieber gehört dazu. | 떨리는 것은 당연한 일이에요.
+die Zeit überziehen (hat überzogen) | 시간을 넘기다 | Er hat die Zeit um fünf Minuten überzogen. | 5분을 넘겼어요.
+einen Bogen schlagen zu (hat geschlagen) | ~으로 잇다 | Am Ende schlägt sie einen Bogen zum Anfang. | 끝에서 첫머리로 이어 줘요.
+sich herausstellen (hat sich herausgestellt) | 드러나다 | Später stellte sich ein Fehler heraus. | 나중에 틀린 곳이 드러났어요.
+bekannt geben (hat gegeben) | 널리 알리다 | Das Ergebnis wird morgen bekannt gegeben. | 결과는 내일 발표해요.
+verleihen (hat verliehen) | (상을) 주다 | Der Preis wurde ihr verliehen. | 그 사람에게 상이 주어졌어요.
+
+-- gruppe Fragen beantworten | 질문에 답하기
+passen müssen (hat passen müssen) | (몰라서) 답하지 못하다 | Da muss ich leider passen. | 그건 아쉽지만 답을 드리기 어려워요.
+offen gestanden | 솔직히 말하면 | Offen gestanden weiß ich das nicht. | 솔직히 말하면 모르겠어요.
+soweit ich weiß | 제가 아는 한 | Soweit ich weiß, ist das verboten. | 제가 아는 한 그건 금지예요.
+klarstellen (hat klargestellt) | 분명히 하다 | Lassen Sie mich etwas klarstellen. | 하나 분명히 하겠습니다.
+präzisieren (hat präzisiert) | 더 정확히 말하다 | Könnten Sie Ihre Frage präzisieren? | 질문을 더 정확히 해 주시겠어요?
+die Rückfrage, die Rückfragen | 되묻기 | Gibt es dazu Rückfragen? | 거기에 대해 더 물을 것이 있나요?
+ausweichen (ist ausgewichen) | (답을) 피하다 (Dativ와 함께) | Er ist der Frage ausgewichen. | 그 사람은 질문을 피했어요.
+den Kern treffen (hat getroffen) | 핵심을 찌르다 | Ihre Frage trifft den Kern. | 질문이 핵심을 찔러요.
+den Rahmen sprengen (hat gesprengt) | (주어진) 범위를 넘다 | Das würde den Rahmen sprengen. | 그건 오늘 범위를 넘어요.
+hinauslaufen auf (ist hinausgelaufen) | 결국 ~이 되다 | Das läuft auf ein Verbot hinaus. | 그건 결국 금지가 돼요.
+es bedarf | ~이 필요하다 (Genitiv와 함께) | Es bedarf klarer Regeln. | 분명한 규칙이 필요해요.
+es gilt | ~해야 한다 (zu와 함께) | Es gilt, die Risiken zu verringern. | 위험을 줄여야 해요.
+sich empfehlen (hat sich empfohlen) | ~하는 것이 좋다 | Es empfiehlt sich, vorher zu üben. | 미리 연습하는 것이 좋아요.
+sich erübrigen (hat sich erübrigt) | 필요 없게 되다 | Damit erübrigt sich die Frage. | 그걸로 그 질문은 필요 없게 됐어요.
+
+-- tafel Fachwörter übersetzen | 어려운 말을 쉬운 말로
+p: 줄을 누르면 소리가 나요. 전문어를 쓰려면 바로 뒤에 쉬운 말을 붙여요. 쉬운 말을 먼저 하고 전문어를 나중에 붙이면 더 좋아요.
+r: das Genom = das ganze Erbgut | say=das Genom, also das ganze Erbgut
+r: die Mutation = eine Änderung im Erbgut | say=die Mutation, das heißt eine Änderung im Erbgut
+r: die Probandin = eine Frau, die an einem Versuch teilnimmt | say=die Probandin, also eine Frau, die an einem Versuch teilnimmt
+
+-- aussprache Der Vortrag atmet | 발표에서 숨 쉬는 자리
+p: 어려운 내용 앞에서는 잠깐 멈추고, 내용 뒤에서는 조금 더 길게 멈춰요. 듣는 사람에게 생각할 시간을 주는 거예요. 말하는 사람에게 2초는 길게 느껴지지만 듣는 사람에게는 짧아요.
+p: 새 낱말은 천천히, 끝까지 또렷하게 말해요. 이미 나온 낱말은 가볍게 지나가요. 예를 들 때는 목소리를 살짝 높이면 분위기가 바뀌어요.
+hör: Stellen Sie sich ein *Buch* vor. Mit drei *Milliarden* Buchstaben. | 두 문장 사이에 쉬어요 | say=Stellen Sie sich ein Buch vor. Mit drei Milliarden Buchstaben.
+hör: Mein Vortrag hat *drei* Teile. | drei에 힘을 주고 멈춰요 | say=Mein Vortrag hat drei Teile.
+hör: Damit bin ich beim *letzten* Teil. | 마디가 바뀌는 곳 | say=Damit bin ich beim letzten Teil.
+hör: Da muss ich leider *passen*. | 차분하게, 작아지지 않게 | say=Da muss ich leider passen.
+
+== grammatik
+-- punkt Vorgang, Zustand, Person | Passiv의 세 가지 쓰임
+bsp: Die Zellen *werden* im Labor *verändert*. | 세포를 실험실에서 바꿔요. (하는 일)
+bsp: Die Behandlung *ist* seit 2023 *zugelassen*. | 그 치료는 2023년부터 허가돼 있어요. (된 상태) | say=Die Behandlung ist seit zweitausenddreiundzwanzig zugelassen.
+bsp: Im Internet *wird* ständig *experimentiert*. | 인터넷에서는 늘 실험이 벌어져요. (주어 없음)
+finde: Im Labor wird nicht gegessen은 무슨 뜻인가요? | 실험실에서는 음식을 먹지 않아요* | 실험실이 먹히지 않아요 | 실험실에서 음식을 만들어요
+regel: werden과 Partizip II는 일이 벌어지는 모습을, sein과 Partizip II는 그 일이 끝난 뒤의 상태를 보여 줘요. 목적어가 없는 동사(arbeiten, experimentieren, helfen)도 Passiv로 쓸 수 있어요. 그때는 주어가 없고 동사는 언제나 3인칭 단수예요. 자리를 채우려고 es를 맨 앞에 두기도 해요.
+| 쓰임 | 보기
+| 벌어지는 일 | Die Daten werden gelöscht.
+| 끝난 상태 | Die Daten sind gelöscht.
+| 주어 없는 Passiv | Es wurde lange diskutiert.
+merke: 한 사람을 밝히려면 von, 수단이나 원인을 밝히려면 durch를 써요. Das Tier wurde vom Forscher entdeckt. Die Zellen wurden durch Hitze zerstört. 책임을 물어야 하는 글에서는 von으로 한 사람을 꼭 밝히세요.
+
+-- punkt Können oder müssen? | Passiv를 대신하는 말의 세기
+bsp: Der Schnitt *lässt sich reparieren*. | 잘린 곳은 고칠 수 있어요.
+bsp: Die Teilnehmer *sind* vorher *aufzuklären*. | 참가자에게는 미리 알려야 해요.
+bsp: Solche Fehler *sind* nie ganz *auszuschließen*. | 그런 잘못은 아주 없다고 할 수 없어요.
+finde: Die Daten sind sofort zu löschen은 무슨 뜻인가요? | 바로 지워야 해요* | 바로 지웠어요 | 바로 지울 수도 있어요
+regel: sich lassen과 -bar는 언제나 '할 수 있다'예요. sein과 zu는 앞뒤에 따라 '할 수 있다'도 되고 '해야 한다'도 돼요. 규칙이나 안내문에서는 대개 '해야 한다'이고, kaum, nicht, leicht, schwer와 함께 오면 대개 '할 수 있다'예요. bleiben과 zu는 '아직 해야 할 일로 남아 있다'예요.
+| 꼴 | 뜻
+| lässt sich lösen | 풀 수 있다
+| ist lösbar | 풀 수 있다
+| ist kaum zu lösen | 거의 풀 수 없다
+| ist bis Montag zu lösen | 월요일까지 풀어야 한다
+| bleibt zu lösen | 아직 풀어야 한다
+merke: 명사 앞에 두면 das zu lösende Problem이 돼요. 뜻은 '풀어야 할 문제' 또는 '풀 수 있는 문제'예요.
+
+-- punkt etwas gezeigt bekommen | 받는 사람이 주어가 되는 Passiv
+bsp: Die Nutzer *bekamen* weniger fröhliche Beiträge *angezeigt*. | 이용자들에게는 기쁜 글이 덜 보였어요.
+bsp: Sie *bekamen* den Nobelpreis *verliehen*. | 그 사람들은 노벨상을 받았어요.
+bsp: Ich habe das nie *erklärt bekommen*. | 저는 그 설명을 들은 적이 없어요.
+finde: Man schickte ihr das Ergebnis를 bekommen으로 바꾸면 어떻게 되나요? | Sie bekam das Ergebnis geschickt.* | Sie wurde das Ergebnis geschickt. | Das Ergebnis bekam sie zu schicken.
+regel: 보통의 Passiv에서는 Akkusativ가 주어가 돼요. bekommen과 Partizip II를 쓰면 Dativ였던 사람, 곧 받는 사람이 주어가 돼요. 말할 때 아주 자주 쓰고, 글에서는 erhalten을 쓰면 조금 더 격식이 있어요.
+| 능동 | bekommen
+| Man zeigte ihnen Bilder. | Sie bekamen Bilder gezeigt.
+| Man erklärte mir alles. | Ich bekam alles erklärt.
+| Man lieh ihr ein Gerät. | Sie bekam ein Gerät geliehen.
+merke: 받는 것이 있는 동사에만 써요. Man half ihm에는 받는 것(Akkusativ)이 없어서 쓸 수 없어요. 그때는 Ihm wurde geholfen이라고 해요.
+
+-- punkt Es gilt, es bedarf, es empfiehlt sich | 사람을 내세우지 않는 틀
+bsp: *Es gilt*, die Risiken *zu verringern*. | 위험을 줄여야 해요.
+bsp: *Es bedarf* klarer Regeln. | 분명한 규칙이 필요해요.
+bsp: *Es empfiehlt sich*, den Vortrag laut *zu üben*. | 발표를 소리 내어 연습하는 것이 좋아요.
+finde: Es bedarf weiterer Untersuchungen은 무슨 뜻인가요? | 연구가 더 필요해요* | 연구가 더 금지돼요 | 연구를 더 끝냈어요
+regel: 학문의 글에서는 ich나 wir 대신 일을 앞에 세우는 틀을 써요. es gilt은 해야 할 일, es bedarf는 필요한 것(Genitiv), es empfiehlt sich는 권하는 일, es handelt sich um은 그것이 무엇인지를 말해요. es는 뜻이 없는 자리 채우개예요.
+| 틀 | 뜻
+| Es gilt, … zu … | ~해야 한다
+| Es bedarf + Genitiv | ~이 필요하다
+| Es empfiehlt sich, … zu … | ~하는 것이 좋다
+| Es handelt sich um … | 그것은 ~이다
+merke: 발표에서 이 틀을 잇달아 쓰면 청중이 멀어져요. 말할 때는 Wir müssen, Sie sehen hier, Stellen Sie sich vor처럼 사람을 앞에 세우세요. 같은 내용을 글과 말로 다르게 하는 것이 C1의 힘이에요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Lena: Bei den Einzelheiten muss ich leider passen.
+mc: Lena는 무엇을 말하나요? | 세세한 내용은 몰라서 답할 수 없어요* | 세세한 내용은 비밀이에요 | 세세한 내용이 제 마음에 들어요
+hör: Hartmann: Das würde heute den Rahmen sprengen.
+mc: 이 말은 무슨 뜻인가요? | 오늘 다루기에는 너무 커요* | 액자가 깨졌어요 | 오늘 꼭 끝내야 해요
+hör: Lena: Ganz auszuschließen sind solche Fehler nicht.
+mc: 그런 잘못은 어떤가요? | 일어날 수도 있어요* | 절대로 일어나지 않아요 | 늘 일어나요
+hör: Junho: Stell dir vor, ich bin meine Großmutter.
+mc: Junho는 무엇을 바라나요? | 쉽게 설명해 주기를* | 할머니께 전화하기를 | 더 크게 말하기를
+
+-- ex Lesen | 연구 참가자에게 주는 설명문이에요. 읽고 답하세요. (die Speichelprobe: 침 표본, der Nachteil: 불이익)
+text notiz | Informationen zur Teilnahme an der Studie „Schlaf und Gedächtnis“
+> Zweck: Untersucht werden soll, wie sich die Schlafdauer auf das Lernen von Wörtern auswirkt.
+> Ablauf: Sie lernen an zwei Abenden je dreißig Wörter und bekommen am nächsten Morgen einen kurzen Test zugeschickt. Außerdem ist an beiden Tagen eine Speichelprobe abzugeben.
+> Daten: Ihre Angaben werden anonymisiert ausgewertet. Die Proben sind spätestens sechs Monate nach Ende der Studie zu vernichten. Eine Untersuchung des Erbguts findet nicht statt.
+> Freiwilligkeit: Die Teilnahme lässt sich jederzeit ohne Angabe von Gründen beenden. Nachteile entstehen Ihnen dadurch nicht.
+> Bei Rückfragen wenden Sie sich bitte an das Studienbüro. Es empfiehlt sich, diese Seite aufzubewahren.
+mc: Was müssen die Teilnehmenden an beiden Tagen tun? | eine Speichelprobe abgeben* | das Studienbüro anrufen | die Proben vernichten
+mc: Was muss mit den Proben geschehen? | Sie müssen spätestens nach sechs Monaten vernichtet werden.* | Sie dürfen jahrelang aufbewahrt werden. | Sie werden den Teilnehmenden zurückgeschickt.
+rf: Wer die Teilnahme abbricht, muss einen Grund angeben. | f => 까닭을 밝히지 않고 언제든 그만둘 수 있어요.
+mc: „Die Teilnahme lässt sich jederzeit beenden.“ Was bedeutet das? | Man kann sie jederzeit beenden.* | Man muss sie jederzeit beenden. | Man darf sie nicht beenden.
+
+-- ex Grammatik | sein과 zu: '할 수 있다'인가요, '해야 한다'인가요?
+mc: Das Formular ist bis Freitag abzugeben. | 해야 한다* | 할 수 있다
+mc: Die Schrift ist kaum zu lesen. | 할 수 있다 (거의 못 함)* | 해야 한다
+mc: Im Labor ist eine Schutzbrille zu tragen. | 해야 한다* | 할 수 있다
+mc: Der Unterschied ist leicht zu erkennen. | 할 수 있다* | 해야 한다
+mc: Die Ergebnisse sind vor der Veröffentlichung zu prüfen. | 해야 한다* | 할 수 있다
+
+-- ex Grammatik | 뜻이 같게 바꿨어요. 알맞은 것을 고르세요.
+gap: Man kann den Fehler leicht beheben. Der Fehler lässt sich leicht [beheben|behoben|zu beheben]. | 그 잘못은 쉽게 고칠 수 있어요.
+gap: Man muss die Teilnehmer aufklären. Die Teilnehmer sind [aufzuklären|aufklären|aufgeklärt]. | 참가자에게 알려야 해요.
+gap: Man braucht klare Regeln. Es bedarf [klarer Regeln|klare Regeln|klaren Regeln]. | 분명한 규칙이 필요해요.
+gap: Man sollte vorher üben. Es [empfiehlt|bedarf|handelt] sich, vorher zu üben. | 미리 연습하는 것이 좋아요.
+gap: Wir müssen Missbrauch verhindern. Es [gilt|bedarf|handelt], Missbrauch zu verhindern. | 나쁘게 쓰는 것을 막아야 해요.
+gap: Man hat das noch nicht geklärt. Das [bleibt|wird|lässt] zu klären. | 그건 아직 밝혀야 해요.
+
+-- ex Grammatik | 받는 사람을 주어로 바꿨어요. 빈칸에 알맞은 말을 쓰세요.
+gap: Man schickte ihr das Ergebnis. Sie bekam das Ergebnis [=geschickt/zugeschickt]. | 그 사람은 결과를 받았어요.
+gap: Man erklärte uns den Ablauf. Wir bekamen den Ablauf [=erklärt]. | 우리는 차례에 대한 설명을 들었어요.
+gap: Man zeigte ihnen Bilder. Sie [=bekamen/erhielten] Bilder gezeigt. | 그 사람들에게 그림을 보여 줬어요.
+gap: Man half ihm sofort. Ihm [=wurde] sofort geholfen. | 바로 도움을 받았어요. => helfen에는 받는 것이 없어서 bekommen을 쓸 수 없어요.
+
+-- ex Grammatik | 알맞은 것을 고르세요.
+gap: Im Labor [wird|ist|werden] nicht gegessen. | 실험실에서는 음식을 먹지 않아요.
+gap: Es [wurde|wurden|war] bis spät in die Nacht diskutiert. | 밤늦게까지 토론이 이어졌어요.
+gap: Die Zellen wurden [durch|von|mit bei] Hitze zerstört. | 세포가 열 때문에 망가졌어요.
+gap: Die Behandlung ist seit Jahren [zugelassen|zulassen|zuzulassen worden]. | 그 치료는 여러 해 전부터 허가돼 있어요.
+gap: Das Prinzip wurde [von|durch|bei] zwei Forscherinnen entdeckt. | 그 원리는 두 연구자가 발견했어요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: untersucht / werden / sollte, / ob / Stimmungen / ansteckend / sind. | 기분이 옮아가는지를 조사하려고 했어요.
+ord: das Vertrauen / ist / nur / mühsam / zurückzugewinnen. | 믿음은 힘들게만 되찾을 수 있어요.
+ord: es / bedarf / einer / genauen / Prüfung. | 꼼꼼한 검토가 필요해요.
+ord: ich / habe / das / nie / erklärt / bekommen. | 저는 그 설명을 들은 적이 없어요.
+
+-- ex Wortschatz | 발표와 질문에서 쓰는 말이에요. 알맞은 것을 고르세요.
+gap: Könnten Sie Ihre Frage [präzisieren|probieren|platzieren]? | 질문을 더 정확히 해 주시겠어요?
+gap: Offen [gestanden|gesessen|gelegen] weiß ich das nicht. | 솔직히 말하면 모르겠어요.
+gap: Er hat die Zeit um fünf Minuten [überzogen|übersehen|überholt]. | 5분을 넘겼어요.
+gap: Können Sie das auf drei Sätze [herunterbrechen|herunterfallen|herunterladen]? | 그걸 세 문장으로 줄여 줄 수 있어요?
+gap: Ihre Frage [trifft|findet|sucht] den Kern. | 질문이 핵심을 찔러요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: der Laie = jemand, der in einem Gebiet kein Fachmann ist ; das Lampenfieber = Nervosität vor einem Auftritt ; die Bedenken = Zweifel, ob etwas richtig ist ; fahrlässig = so unvorsichtig, dass Schaden entstehen kann ; nachträglich = erst hinterher
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Man klärte sie über die Risiken [=auf]. | 그 사람들에게 위험을 자세히 알려 줬어요.
+gap: Da muss ich leider [=passen]. | 그건 아쉽지만 답을 드리기 어려워요.
+gap: Die Änderung betrifft alle [=Nachkommen]. | 바뀐 것이 모든 후손에게 전해져요.
+gap: Am Ende schlägt sie einen [=Bogen] zum Anfang. | 끝에서 첫머리로 이어 줘요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Lena: Dabei lässt sich der Text verändern. | 그때 글을 바꿀 수 있어요.
+dik: N: Es bedarf klarer Regeln. | 분명한 규칙이 필요해요.
+dik: Lena: Genaueres reiche ich Ihnen gern nach. | 자세한 것은 나중에 알려 드릴게요.
+
+== aufgabe
+-- redemittel
+시작하고 차례 알리기: Stellen Sie sich vor, Ihre Startseite wäre eine Woche lang ein Experiment. | 여러분의 첫 화면이 한 주 동안 실험 대상이었다고 생각해 보세요. ; Mein Vortrag hat drei Teile. | 제 발표는 세 부분입니다. ; Zuerst zeige ich, was passiert ist. | 먼저 무슨 일이 있었는지 보여 드리겠습니다. ; Zum Schluss geht es um die Frage, was wir daraus lernen. | 끝으로 거기서 무엇을 배울지 다루겠습니다.
+쉽게 풀기: Vereinfacht gesagt, handelt es sich um einen Test an Menschen. | 쉽게 말하면 사람을 대상으로 한 시험입니다. ; Das können Sie sich so vorstellen: | 이렇게 떠올려 보시면 됩니다. ; Ein Wort auf tausend, das ist ungefähr ein Wort auf drei Seiten. | 천 낱말에 하나면 세 쪽에 한 낱말쯤입니다.
+질문에 답하기: Vielen Dank für die Frage. Sie trifft den Kern. | 질문 고맙습니다. 핵심을 찌르셨습니다. ; Wenn ich Sie richtig verstehe, möchten Sie wissen, wie groß der Effekt war. | 제가 맞게 이해했다면 효과가 얼마나 컸는지 물으시는 거죠. ; Soweit ich weiß, wurde niemand vorher gefragt. | 제가 아는 한 미리 물어본 사람은 없었습니다. ; Da muss ich leider passen. Genaueres reiche ich Ihnen gern nach. | 그건 아쉽지만 답을 드리기 어렵습니다. 자세한 것은 나중에 알려 드리겠습니다.
+까다로운 질문 받기: Ich verstehe Ihre Bedenken. | 걱정하시는 바를 이해합니다. ; Lassen Sie mich etwas klarstellen. | 하나 분명히 하겠습니다. ; Darüber kann man unterschiedlicher Auffassung sein. | 거기에 대해서는 생각이 다를 수 있습니다. ; Das würde heute den Rahmen sprengen. Sprechen Sie mich gern nachher an. | 오늘 다루기에는 너무 큰 이야기입니다. 끝나고 편하게 말씀해 주세요.
+
+-- rolle A | Lena, Junho
+
+-- info 10분을 나누는 법
+p: 10분은 생각보다 짧아요. 말로 하면 천이백 낱말쯤이에요. 시작에 1분, 본론에 7분(세 부분이면 저마다 2분 남짓), 맺음에 1분을 쓰고 1분은 남겨 둬요. 남은 1분이 떨림과 돌발 상황을 막아 줘요.
+p: 카드에는 문장을 쓰지 말고 낱말만 적어요. 다만 첫 문장과 마지막 문장은 통째로 적어 외워 두세요. 그 두 문장이 단단하면 가운데에서 헤매도 돌아올 수 있어요.
+p: 주제는 앞에서 읽은 페이스북 실험이에요. 물음은 이거예요. Durften die Forscher das? 내 전공이나 관심 있는 연구로 바꿔도 좋아요.
+
+-- ex Der Aufbau | 발표의 짜임이에요. 보고 답하세요.
+text schema | Zehn Minuten: Durften die Forscher das?
+> 1 Minute: Einstieg mit einer Vorstellung: Ihre Startseite als Versuchslabor
+> 2 Minuten: Was geschah? Zahl, Zeitraum, Methode
+> 2 Minuten: Was kam heraus? Ein Wort auf tausend
+> 3 Minuten: Durfte man das? Einwilligung, Einwand, eigene Position
+> 1 Minute: Merksatz und Rückkehr zur Startseite
+> 1 Minute: Reserve
+mc: Wofür ist die meiste Zeit vorgesehen? | für die ethische Frage* | für das Ergebnis | für den Einstieg
+mc: Wozu dient die letzte Minute? | als Puffer, falls etwas länger dauert* | für ein neues Argument | für eine Pause des Publikums
+mc: Wie schlägt der Vortrag einen Bogen? | Er kehrt am Ende zur Startseite zurück.* | Er nennt am Ende eine neue Zahl. | Er beginnt mit dem Merksatz.
+
+-- ex Verständlich machen | 어려운 문장을 비전문가에게 맞게 바꾼 것을 고르세요.
+mc: „Die Einwilligung der Probanden lag nicht vor.“ | Niemand war gefragt worden.* | Die Probandeneinwilligung war inexistent. | Es bedurfte der Einwilligung.
+mc: „Der Effekt war statistisch signifikant, aber gering.“ | Den Unterschied gab es wirklich, er war aber winzig.* | Der Effekt war groß. | Die Statistik war falsch.
+mc: „Es erfolgte eine Manipulation des Newsfeeds.“ | Man veränderte, was die Leute auf ihrer Startseite sahen.* | Die Manipulation erfolgte im Newsfeed. | Die Nachrichten waren kaputt.
+
+-- projekt Mein Vortrag | 칸을 채우면 발표 카드가 완성돼요. 첫 문장과 마지막 문장만 통째로 적어요. | Vortragskarten
+feld: erster | 첫 문장 | Stellen Sie sich vor, jemand hätte eine Woche lang Ihre Stimmung gelenkt.
+feld: t1 | 1부 (낱말로) | 689.003 Nutzer, eine Woche im Januar 2012
+feld: t2 | 2부 (낱말로) | Stimmungen ansteckend, aber nur ein Wort auf tausend
+feld: t3 | 3부 (낱말로) | keine echte Einwilligung, Einwand: Tests überall
+feld: merk | 기억할 한 문장 | Was man hinterher nicht offen sagen kann, sollte man lassen.
+feld: letzter | 마지막 문장 | Denken Sie daran, wenn Sie heute Abend Ihre Startseite öffnen.
+karte: Erster Satz = {erster}
+karte: Teil 1 = {t1}
+karte: Teil 2 = {t2}
+karte: Teil 3 = {t3}
+karte: Merksatz = {merk}
+karte: Letzter Satz = {letzter}
+check: 첫 문장이 관심을 끌어요 ; 카드에 낱말만 적었어요 ; 어려운 말마다 쉬운 말을 준비했어요 ; 끝이 처음과 이어져요 ; 소리 내어 재 보니 9분 안에 끝나요
+
+-- sprich Der Vortrag | 카드만 보면서 발표하세요. 처음에는 3분으로 줄여서 해 보고, 익숙해지면 10분으로 늘려요. 예시는 3분짜리예요.
+thema: Einstieg ; Was geschah ; Was herauskam ; Durfte man das ; Merksatz und Schluss
+muster: Stellen Sie sich vor, jemand hätte eine Woche lang Ihre Stimmung gelenkt, und Sie hätten es nicht bemerkt. Genau das ist im Januar zweitausendzwölf fast siebenhunderttausend Menschen passiert. Mein Vortrag hat drei Teile. Zuerst zeige ich, was geschah, dann, was dabei herauskam, und zum Schluss frage ich, ob man das durfte. Zum ersten Teil: Eine Gruppe bekam eine Woche lang weniger fröhliche Beiträge angezeigt, eine andere weniger traurige. Untersucht werden sollte, ob Stimmungen ansteckend sind. Damit bin ich beim zweiten Teil. Das Ergebnis lautet: ja, aber kaum. Der Unterschied betrug ein Wort auf tausend. Das ist ungefähr ein Wort auf drei Seiten. Nun zur wichtigsten Frage. Niemand war vorher gefragt worden. Das Unternehmen verwies auf seine Nutzungsbedingungen. Eine Einwilligung, die niemand liest, ist aber keine. Dagegen lässt sich einwenden, dass im Internet ständig getestet wird. Das stimmt. Daraus folgt jedoch nicht, dass es richtig ist. Mein Merksatz lautet: Was man den Betroffenen hinterher nicht offen sagen kann, sollte man lassen. Denken Sie daran, wenn Sie heute Abend Ihre Startseite öffnen. Vielen Dank.
+
+-- sprich Fragen aus dem Publikum | 발표가 끝났어요. 쉬운 질문도 있고 까다로운 질문도 있어요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Frau=Aylin; Mann=Moritz
+f: Frau: Können Sie noch einmal sagen, was genau verändert wurde? | 정확히 무엇이 바뀌었는지 한 번 더 말씀해 주시겠어요? => Gern. Verändert wurde nur, welche Beiträge von Freunden auf der Startseite erschienen. Die Beiträge selbst blieben gleich.
+f: Mann: Wenn der Effekt so klein war, ist doch niemandem geschadet worden. | 효과가 그렇게 작았다면 아무도 해를 입지 않은 거잖아요. => Ich verstehe den Einwand. Das wusste man aber erst hinterher. Vor dem Versuch hätte man die Menschen fragen müssen.
+f: Hartmann: Wurde das Unternehmen dafür bestraft? | 그 회사는 그 일로 벌을 받았나요? => Da muss ich leider passen. Bekannt ist mir nur, dass die Zeitschrift Bedenken geäußert hat. Genaueres reiche ich Ihnen gern nach.
+f: Junho: Und wie hättest du es gemacht? | 그럼 어떻게 했어야 한다고 생각해요? => Ich hätte die Leute vorher gefragt, ob sie an einer Studie teilnehmen möchten. Dann wären es weniger gewesen, aber sie hätten es gewusst.
+
+-- schreiben Abstract für das Programm | 세미나 일정표에 실을 발표 초록(Abstract)을 써 보세요. 80낱말쯤 써요. 글의 말투로, 사람을 내세우지 않고 써요.
+punkt: 무엇을 다루는지 ; 연구 내용 한두 문장 ; 물음 ; 발표의 차례
+start: Im Januar 2012 wurde die Startseite von 689.003 Facebook-Nutzern …
+muster: Im Januar 2012 wurde die Startseite von 689.003 Facebook-Nutzern eine Woche lang ohne deren Wissen verändert. Untersucht werden sollte, ob sich Stimmungen im Netz übertragen. Der gemessene Effekt war gering, die Empörung groß. Der Vortrag stellt das Experiment vor und geht der Frage nach, ob es ethisch zu verantworten war. Nach einem Überblick über Methode und Ergebnis wird erörtert, wann von einer echten Einwilligung gesprochen werden kann. Abschließend wird ein einfacher Maßstab vorgeschlagen, an dem sich künftige Untersuchungen messen lassen.
+check: 80낱말 안팎인가요? ; Passiv나 sich lassen을 썼나요? ; 물음이 분명한가요? ; 발표의 차례가 보이나요? ; 결과를 다 말하지 않고 궁금하게 남겼나요?
+
+-- kann
+Ich kann einen Vortrag von zehn Minuten sinnvoll gliedern. | 10분 발표를 알맞게 나눌 수 있어요.
+Ich kann Fachwissen für Laien verständlich erklären. | 전문 지식을 비전문가에게 쉽게 설명할 수 있어요.
+Ich kann auf Fragen eingehen und zugeben, wenn ich etwas nicht weiß. | 질문에 답하고, 모르는 것은 모른다고 말할 수 있어요.
+Ich kann Passiv, Passiversatz und unpersönliche Formulierungen gezielt einsetzen. | Passiv와 그것을 대신하는 말, 사람을 내세우지 않는 틀을 골라 쓸 수 있어요.
+
+-- tipp 할머니께 먼저 설명해요
+p: 발표를 준비하면 전공을 모르는 사람 한 명에게 3분 동안 설명해 보세요. 그 사람이 되묻는 낱말이 바로 바꿔야 할 낱말이에요. 혼자라면 휴대폰에 녹음해서 다음 날 들어 봐요.
+p: 질문 시간도 연습할 수 있어요. 받고 싶지 않은 질문을 세 개 적고, 그 답을 두 문장씩 준비해 두세요. 가장 두려운 질문에 답이 있으면 떨림이 반으로 줄어요.
