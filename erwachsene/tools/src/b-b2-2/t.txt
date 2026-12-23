@@ -1,0 +1,161 @@
+@id b-b2-2/stufentest
+@typ test
+
+== hoeren
+-- info B2.2를 돌아보는 평가예요
+p: 듣기, 읽기, 쓰기, 말하기 네 부분으로 되어 있어요. 시간 제한은 없어요. 문제를 풀면 바로 맞았는지 알려 주고, 마지막 Ergebnis에서 부분마다 몇 문제를 맞혔는지 보여 줘요.
+p: 음성은 여러 번 들을 수 있어요. 먼저 한 번만 듣고 풀어 보면 내 듣기 실력을 더 정확히 알 수 있어요.
+
+-- ex Hören 1 | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Frau: Das müsste bis Freitag fertig sein.
+mc: 말하는 사람은 얼마나 확실하게 생각하나요? | 거의 그럴 거라고 봐요* | 전혀 모르겠다고 해요 | 그럴 리 없다고 해요 => müsste는 꽤 자신 있는 짐작이에요.
+hör: Mann: Einverstanden, vorausgesetzt, der Versand ist inbegriffen.
+mc: 말하는 사람은 언제 동의하나요? | 배송비가 값에 들어 있을 때* | 배송비를 따로 낼 때 | 언제든지 => vorausgesetzt는 조건을 붙이는 말이에요.
+hör: Markus: Er hat alles umgestellt, ohne dass wir etwas davon wussten.
+mc: 무엇이 문제인가요? | 아무도 모르는 사이에 바꿨어요* | 아무것도 바꾸지 않았어요 | 모두에게 먼저 물었어요 => ohne dass는 '~하지 않은 채로'예요.
+hör: Dohyun: Ich bedauere, nicht früher angerufen zu haben.
+mc: Dohyun은 무엇을 아쉬워하나요? | 더 일찍 전화하지 않은 것* | 너무 일찍 전화한 것 | 전화를 받지 못한 것 => zu haben은 앞서 일어난 일을 말해요.
+hör: Hoffmann: Die Angebote müssen bis morgen verglichen werden.
+mc: 무엇을 해야 하나요? | 내일까지 제안서를 견줘야 해요* | 내일부터 제안서를 써야 해요 | 제안서를 벌써 견줬어요 => 조동사와 수동을 함께 쓰면 '~되어야 한다'는 뜻이에요.
+
+-- ex Hören 2 | 2030년 4월 26일 금요일 아침 9시, Dohyun의 전화가 울려요. 듣고 답하세요. (die Rente: 정년퇴직, der Bass: 낮은 목소리)
+audio | Punkt neun Uhr | Mann=Herr Behnke
+> Mann: Moin, Herr Park, Behnke hier. Wissen Sie, was heute für ein Tag ist?
+> Dohyun: Freitag. Moment, der sechsundzwanzigste April … Steht die Maschine?
+> Mann: Nein! Vor genau einem Jahr stand sie. Heute laufen alle sechs. Das wollte ich Ihnen nur sagen.
+> Dohyun: Sie rufen an, weil nichts kaputt ist?
+> Mann: Das muss auch mal jemand machen. Und ich habe eine Bitte. Ende des Jahres gehe ich in Rente. Bis dahin soll ich drei junge Leute einarbeiten, und zwei davon haben noch nie an so einer Maschine gestanden.
+> Dohyun: Da könnte Tarek helfen. Er kennt ja sogar Ihre Nachtschicht.
+> Mann: An den habe ich auch gedacht, vorausgesetzt, er hat noch Zeit. Er soll jetzt im Betriebsrat sitzen, habe ich gehört.
+> Dohyun: Seit vorgestern. Er hat die meisten Stimmen bekommen.
+> Mann: Das wundert mich nicht. Der Junge kann zuhören.
+> Dohyun: Ich frage ihn gleich. Und was machen Sie, wenn Sie in Rente sind?
+> Mann: Ich singe. Im Chor meiner Frau fehlte ein Bass. Anstatt donnerstags bei Ihnen anzurufen, stehe ich jetzt neben ihr.
+> Dohyun: Das freut mich sehr. Obwohl ich die Anrufe ein bisschen vermissen werde.
+mc: Warum ruft Herr Behnke an? | Er möchte sagen, dass alle Maschinen laufen.* | Eine Maschine steht still. | Er möchte noch eine Maschine kaufen.
+mc: Wobei soll Tarek helfen? | drei neue Leute einzuarbeiten* | einen Chor zu gründen | die Maschine zu reparieren
+mc: Unter welcher Bedingung soll Tarek kommen? | Er muss genug Zeit haben.* | Er muss nachts arbeiten. | Er muss singen können.
+rf: Herr Behnke ruft weiterhin jeden Donnerstag an. | f => 목요일에는 이제 아내와 함께 합창단에서 노래해요.
+
+-- ex Hören 3 | Elif가 다른 회사 사람들 앞에서 짧은 발표를 해요. 듣고 답하세요. (bedenken: 미리 생각하다, ersparen: 겪지 않게 하다)
+audio | Eine Maschine, die mitschreibt | Frau=Elif
+> Frau: Guten Abend. Ich heiße Elif Demir und arbeite bei Kessler Technik. In vier Minuten möchte ich Ihnen erzählen, was wir mit einem Programm gelernt haben, das Protokolle schreibt.
+> Frau: Zunächst die Zahlen: Früher hat ein Protokoll fünfzig Minuten gedauert, heute sind es zwölf. Das klingt nach einem einfachen Erfolg.
+> Frau: So einfach war es aber nicht. Der Betriebsrat wollte wissen, wer die Aufzeichnungen hören kann. Ehrlich gesagt hatte ich mir diese Frage vorher nicht gestellt.
+> Frau: Folglich haben wir gemeinsam vier Regeln aufgeschrieben. Die wichtigste lautet: Aufgezeichnet wird nur, wenn alle zustimmen. Seitdem es diese Regel gibt, sagt fast immer jeder Ja.
+> Frau: Darüber hinaus gab es eine Überraschung. Dadurch, dass niemand mehr mitschrieb, hörten viele schlechter zu. Deshalb schreibt am Ende jeder drei Zeilen mit der Hand.
+> Frau: Mein Fazit: Ein neues Werkzeug spart nicht nur Zeit, es verändert auch, wie wir miteinander reden. Wer das vorher bedenkt, erspart sich viel Ärger. Vielen Dank.
+mc: Welche Frage hatte Elif vor dem Test übersehen? | Wer kann die Aufzeichnungen hören?* | Was kostet das Programm? | Welche Sprachen versteht es?
+mc: Was hat dazu geführt, dass fast alle zustimmen? | klare gemeinsame Regeln* | ein niedriger Preis | eine Prämie
+mc: Warum schreibt am Ende jeder drei Zeilen mit der Hand? | weil ohne Mitschreiben viele schlechter zuhörten* | weil das Programm zu langsam ist | weil der Kunde es verlangt
+rf: Laut Elif verändert ein neues Werkzeug nur die Arbeitszeit. | f => 서로 이야기하는 방식도 달라진다고 해요.
+
+== lesen
+-- ex Lesen 1 | 회사 게시판에 붙은 안내문이에요. 읽고 답하세요. (die Abrechnung: 정산서, der Beleg: 영수증, pauschal: 정해진 금액으로)
+text aushang | Nach der Dienstreise
+> Nach jeder Dienstreise müssen zwei Dinge erledigt werden: der Bericht und die Abrechnung.
+> Der Bericht ist innerhalb von fünf Arbeitstagen abzugeben. Eine Seite genügt, sofern Anlass, Ergebnisse und nächste Schritte daraus hervorgehen.
+> Für die Abrechnung werden alle Belege fotografiert und im Ordner „Reisen“ gespeichert. Belege unter zehn Euro können zusammengefasst werden.
+> Das Essen wird pauschal bezahlt, es sei denn, der Kunde hat Sie eingeladen.
+> Das Geld wird mit dem nächsten Gehalt überwiesen, vorausgesetzt, die Abrechnung liegt bis zum 15. des Monats vor.
+mc: Was ist nach einer Dienstreise abzugeben? | ein Bericht und eine Abrechnung* | nur ein Bericht | ein Bericht und ein Vortrag
+mc: Wann wird das Essen nicht pauschal bezahlt? | wenn der Kunde eingeladen hat* | wenn es weniger als zehn Euro kostet | wenn der Bericht zu kurz ist
+rf: Der Bericht muss mindestens fünf Seiten lang sein. | f => 한 쪽이면 돼요. 다섯은 일하는 날의 수예요.
+mc: 다음 급여와 함께 돈을 받으려면 어떻게 해야 하나요? | 15일까지 정산서를 내요* | 5일 안에 인사과에 전화해요 | 10유로 넘는 영수증만 내요
+
+-- ex Lesen 2 | 지역 신문에 실린 기사예요. 읽고 답하세요. (greifen: 손을 뻗어 잡다, sich rechnen: 이익이 남다)
+text notiz | Eine Tür mit zwei Klinken
+> Wer das Möbelwerk Ahrens in Offenbach betritt, bemerkt es vielleicht nicht sofort: An der Eingangstür gibt es zwei Klinken, eine in der üblichen Höhe und eine rund vierzig Zentimeter tiefer, dort, wo Kinder greifen. Die untere soll nach nur zwei Tagen angebracht worden sein, erzählt man in der Werkstatt, weil sich eine neue Kollegin gleich am ersten Morgen über die Tür gewundert habe.
+> Die Kollegin heißt Sora Lee. Nach dem Studium in Seoul entwarf sie zehn Jahre lang Möbel, später gestaltete sie in Frankfurt Webseiten. Sie sei froh, wieder mit Holz arbeiten zu können, sagt sie. Am Bildschirm habe ihr etwas gefehlt, was man anfassen könne.
+> Aus der Klinke ist inzwischen ein Projekt geworden. Bis zum Herbst möchte das Unternehmen Möbel entwickeln, die mit den Kindern mitwachsen. Einerseits sollen sie stabil sein, andererseits so einfach, dass man sie selbst reparieren kann. Anstatt ein kaputtes Regal wegzuwerfen, bestellt man dann nur das fehlende Teil nach.
+> Ob sich das rechnet, ist offen. Mit einem Gewinn rechnet Inhaber Ahrens im ersten Jahr nicht. Er sei einundsiebzig, sagt er, und habe gerade gelernt, dass man eine Tür nach zweiundsiebzig Jahren noch verbessern könne.
+mc: Wozu dient die zweite Klinke? | Kinder sollen die Tür selbst öffnen können.* | Die Tür soll leiser schließen. | Die alte Klinke war kaputt.
+mc: Was weiß der Autor nur vom Hörensagen? | dass die Klinke nach zwei Tagen angebracht wurde* | dass die Tür zwei Klinken hat | dass die Kollegin Sora Lee heißt => soll … angebracht worden sein은 들은 이야기를 전하는 말이에요.
+mc: Was gefällt Sora an ihrer neuen Arbeit? | Sie arbeitet wieder mit etwas, was man anfassen kann.* | Sie arbeitet nur am Bildschirm. | Sie muss nicht mehr entwerfen.
+rf: Herr Ahrens erwartet schon im ersten Jahr einen hohen Gewinn. | f => 첫해에는 이익을 기대하지 않는다고 해요.
+mc: Was ist das Besondere an den geplanten Möbeln? | Sie wachsen mit, und man kann sie selbst reparieren.* | Sie sind besonders billig. | Sie bestehen aus einem einzigen Teil.
+
+-- ex Lesen 3 | Elbtee의 구매 책임자 Herr Voss가 Dohyun에게 보낸 메일이에요. 읽고 답하세요. (der Gegenvorschlag: 다른 제안)
+text mail | Rahmenvertrag: noch zwei Punkte
+> Von: voss@elbtee.example.com
+> An: d.park@kessler.example.com
+> Betreff: Rahmenvertrag: noch zwei Punkte
+> Sehr geehrter Herr Park,
+> beide Maschinen sind am Dienstag angekommen, eine Woche vor dem vereinbarten Termin. Dafür möchte ich Ihnen und Herrn Weber danken.
+> Zum Rahmenvertrag habe ich noch zwei Anmerkungen. Erstens schlage ich für verspätete Lieferungen eine Vertragsstrafe von 0,3 Prozent pro Woche vor. Zweitens sollte Ihr Service auch samstags erreichbar sein, vorausgesetzt, die Kosten steigen dadurch nicht.
+> Sofern Sie mit beiden Punkten einverstanden sind, können wir am 7. Mai unterschreiben. Andernfalls bitte ich Sie bis zum 3. Mai um einen Gegenvorschlag.
+> Frau Claasen lässt Sie grüßen. Sie behauptet, Herrn Behnke im Pausenraum singen gehört zu haben. Ich kann das weder bestätigen noch ausschließen.
+> Mit freundlichen Grüßen
+> Rainer Voss
+mc: Wann sind die Maschinen angekommen? | früher als vereinbart* | später als vereinbart | am 7. Mai
+mc: Unter welcher Bedingung wünscht sich Herr Voss Service am Samstag? | Es darf nicht mehr kosten.* | Herr Weber muss selbst kommen. | Der Vertrag muss länger laufen.
+mc: Dohyun ist mit einem Punkt nicht einverstanden. Was soll er tun? | bis zum 3. Mai einen anderen Vorschlag schicken* | am 7. Mai unterschreiben | Frau Claasen anrufen
+rf: Herr Voss hat Herrn Behnke selbst singen gehört. | f => Frau Claasen의 말을 전할 뿐이에요.
+
+== schreiben
+-- ex Schreiben 1 | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: sofern / Sie / einverstanden / sind, / bestellen / wir / heute. | 동의하시면 오늘 주문할게요.
+ord: das / ist / etwas, / worüber / wir / sprechen / müssen. | 우리가 이야기해야 할 일이에요.
+ord: die Zeichnung / muss / noch / geprüft / werden. | 도면을 아직 확인해야 해요.
+ord: das / dürfte / ein Missverständnis / sein. | 그건 아마 오해일 거예요.
+ord: man / spart / Zeit, / indem / man / eine Vorlage / benutzt. | 양식을 쓰면 시간을 아껴요.
+ord: ich / bin / froh, / das / geschafft / zu haben. | 그걸 해내서 다행이에요.
+
+-- ex Schreiben 2 | 괄호 안의 낱말을 알맞은 형태로 바꿔 빈칸에 쓰세요.
+gap: Nach dem [=Abschluss] des Projekts haben wir gefeiert. (abschließen) | 프로젝트를 마치고 잔치를 했어요. => 전치사 뒤라서 동사를 명사로 바꿔요.
+gap: Je früher Sie bestellen, desto [=günstiger] wird es. (günstig) | 일찍 주문하실수록 값이 싸져요. => desto 뒤에는 비교급이 와요.
+gap: Die Unterlagen müssen heute verschickt [=werden]. (werden) | 서류는 오늘 보내야 해요.
+gap: Der Fehler ist schon [=behoben]. (beheben) | 문제는 벌써 해결됐어요. => 끝난 뒤의 상태를 말해요.
+gap: Alle sagen, sie [=soll] sehr nett sein. (sollen) | 아주 친절하대요. => 들은 말을 전할 때 soll을 써요.
+gap: Er ist nicht da. Er muss den Zug verpasst [=haben]. (haben) | 안 왔네요. 기차를 놓친 게 틀림없어요.
+gap: Die [=Zuverlässigkeit] der Maschine ist wichtig. (zuverlässig) | 기계가 믿을 만한지가 중요해요. => -ig 뒤에는 -keit를 붙여요.
+gap: Ich bin stolz [=darauf], das geschafft zu haben. (auf) | 그걸 해낸 것이 자랑스러워요. => 뒤에 zu 묶음이 오면 da(r)-를 붙여요.
+
+-- ex Schreiben 3 | 문장을 듣고 그대로 받아쓰세요.
+dik: N: Darüber hinaus sind die Kosten gesunken. | 게다가 비용도 줄었어요.
+dik: N: Wir liefern pünktlich, es sei denn, es gibt einen Streik. | 파업만 없으면 제때 납품해요.
+dik: N: Da muss ich etwas falsch verstanden haben. | 제가 뭔가 잘못 알아들은 게 틀림없어요.
+dik: N: Trotz der Rückschläge ziehe ich eine positive Bilanz. | 실패가 있었는데도 좋은 한 해였다고 봐요.
+
+-- schreiben Mein Text | 회사가 앞으로 고객과의 모든 만남을 화상 회의로 바꾸려고 해요. Frau Hoffmann이 직원들의 의견을 물었어요. 찬성이든 반대든 입장 글을 쓰세요. 열두 문장쯤 써요.
+punkt: 무엇에 대한 글인지 ; 내 입장 ; 근거 두 가지와 겪은 일 ; 반대쪽 생각과 그에 대한 답 ; 조건이나 다른 제안 ; 맺음말
+start: Stellungnahme: Kundentermine nur noch per Video? …
+muster: Stellungnahme: Kundentermine nur noch per Video? Sehr geehrte Frau Hoffmann, Sie haben uns nach unserer Meinung zu dem Plan gefragt, Kunden in Zukunft nur noch per Video zu treffen. Ich bin dagegen, alle Besuche abzuschaffen, aber dafür, ihre Zahl zu halbieren. Für den Plan spricht vor allem die Zeitersparnis: Eine Reise nach Hamburg kostet mich einen ganzen Tag, eine Videokonferenz nur eine Stunde. Darüber hinaus lassen sich Kosten sparen. Andererseits erfährt man manches nur vor Ort. Im letzten Jahr haben wir einen Fehler erst gefunden, nachdem ein Kollege selbst an der Maschine gestanden hatte. Per Video hätten wir den Staub nicht gesehen. Manche wenden ein, dass man auch eine Kamera an die Maschine halten könne. Das stimmt zwar, aber man müsste wissen, wohin man sie halten soll. Deshalb schlage ich vor, dass wir jeden Kunden mindestens einmal im Jahr besuchen und alles andere per Video besprechen. Je besser man sich persönlich kennt, desto einfacher werden auch die Videokonferenzen. Ich bin gern bereit, dafür einen Plan zu schreiben. Mit freundlichen Grüßen, Minji Choi.
+check: 열두 문장쯤 썼어요 ; 입장이 앞부분에 나와요 ; 근거마다 보기나 숫자가 있어요 ; 반대쪽 생각에 답했어요 ; 조건이나 제안으로 끝냈어요
+
+== sprechen
+-- info 소리 내어 말해요
+p: 말하기는 자동으로 채점하지 않아요. 질문을 듣고 바로 소리 내어 답한 다음, 예시 답과 비교해 보세요.
+p: 녹음 단추를 누르면 내 목소리를 다시 들을 수 있어요. 녹음은 저장되지 않아요.
+
+-- sprich Fragen und Antworten | 질문을 듣고 소리 내어 답하세요. 두세 문장으로 답하면 돼요. | Frau=Kundin; Mann=Kollege
+f: Hoffmann: Worauf sind Sie in diesem Jahr besonders stolz? | 올해 무엇이 가장 자랑스러우세요? => Darauf, ein eigenes Projekt geleitet zu haben. Am Anfang war ich unsicher, aber ich bin an der Aufgabe gewachsen.
+f: Frau: Ihr Preis liegt leider über unserem Ziel. Was können Sie noch für uns tun? | 값이 저희 목표보다 높네요. 더 해 주실 수 있는 게 있나요? => Beim Preis habe ich wenig Spielraum. Wenn Sie zwei Stück nehmen, könnte ich Ihnen aber fünf Prozent entgegenkommen.
+f: Mann: Und, was ist bei deiner Dienstreise herausgekommen? | 출장에서 어떤 결과가 나왔어요? => Wir haben die Ursache gefunden: Es wurde eine alte Zeichnung benutzt. Die Teile sind schon ersetzt, und in Zukunft prüfen zwei Personen jede Datei.
+f: Markus: Der Kunde antwortet seit einer Woche nicht. Was glaubst du, warum? | 고객이 한 주째 답이 없어요. 왜 그럴 것 같아요? => Er könnte im Urlaub sein. Vielleicht hat er auch Bedenken und möchte sie nicht direkt ansprechen. Ich würde ihn einfach anrufen.
+f: Frau: Können Sie mir kurz erklären, wie dieses Programm funktioniert? | 이 프로그램이 어떻게 작동하는지 짧게 설명해 주시겠어요? => Gern. Zunächst zeichnet es das Gespräch auf, natürlich nur, wenn alle einverstanden sind. Anschließend überträgt es die Sprache in Text, und am Ende wird er von einem Menschen geprüft.
+f: Hoffmann: Was brauchen Sie von mir, um Ihr Ziel zu erreichen? | 목표를 이루려면 저한테서 무엇이 필요하세요? => Ich würde gern an einem Lehrgang teilnehmen und möchte Sie bitten, mich dafür zwei Tage freizustellen. Das käme auch dem Team zugute.
+f: Mann: In deinem Vortrag hast du gesagt, dass wir damit Geld sparen. Stimmt das wirklich? | 발표에서 돈이 절약된다고 했잖아요. 정말이에요? => Das ist eine gute Frage. Im ersten Jahr wohl noch nicht, denn die Einführung kostet etwas. Ab dem zweiten Jahr sparen wir rund zehn Prozent.
+f: Dohyun: Ich habe gehört, dir wurde eine neue Stelle angeboten. Nimmst du sie an? | 새 자리를 제안받았다면서요. 받아들일 거예요? => Ich habe mir ein paar Tage Bedenkzeit genommen. Einerseits reizt mich die Verantwortung, andererseits fühle ich mich hier sehr wohl.
+
+-- sprich Kurzvortrag | 아래 낱말을 보면서 3분쯤 말하세요. 주제는 '지난 한 해, 내 일이나 공부에서 달라진 것 한 가지'예요. 먼저 혼자 말해 보고, 그다음에 예시를 확인해요.
+thema: Eine Zahl oder ein Gegenstand ; Wie war es vorher? ; Was hat sich geändert, und wodurch? ; Was habe ich gelernt? ; Was kommt als Nächstes?
+muster: Ich beginne mit einer Zahl: hundertfünfzig. So viele E-Mails habe ich vor einem Jahr jede Woche geschrieben. Die meisten davon waren Nachfragen: Wann kommt die Ware? Haben Sie meine Nachricht bekommen? Zunächst dachte ich, das gehöre eben zu meinem Beruf. Dann hat eine Kollegin gezählt, wie oft wir dasselbe fragen, und das Ergebnis war mir peinlich. Daraufhin haben wir etwas ganz Einfaches eingeführt: Jeden Montag um neun rufe ich unsere fünf wichtigsten Lieferanten an, jeweils zehn Minuten lang. Dadurch, dass wir regelmäßig miteinander sprechen, brauche ich heute nur noch halb so viele Mails. Darüber hinaus sind die Lieferungen pünktlicher geworden, was ich nicht erwartet hatte. Natürlich ist nicht alles glatt gelaufen. Am Anfang war ich am Telefon so nervös, dass ich jeden Satz vorher aufgeschrieben habe. Rückblickend bin ich froh, nicht aufgegeben zu haben. Gelernt habe ich, dass ein Gespräch oft kürzer ist als drei Mails. Im nächsten Jahr möchte ich daran anknüpfen und zwei Lieferanten endlich persönlich besuchen. Vielen Dank fürs Zuhören.
+
+== ergebnis
+-- bilanz
+hoch: B2.2에서 배운 내용을 잘 익혔어요. 발표와 협상, 보고서, 입장 글, 면담까지 책임 있는 자리에서 필요한 독일어를 해낼 수 있어요.
+mittel: 대부분 익혔어요. 틀린 문제의 설명을 다시 읽고, 점수가 낮은 부분은 Wiederholung 1과 Wiederholung 2의 복습 문제로 한 번 더 연습해 보세요.
+tief: 아직 헷갈리는 내용이 많아요. Wiederholung 1과 Wiederholung 2의 복습 문제를 다시 풀고, 어려웠던 과의 Grammatik과 Training을 본 다음 평가를 한 번 더 해 보세요.
+
+-- info 쓰기와 말하기는 스스로 확인해요
+p: 글쓰기 과제와 말하기는 점수에 들어가지 않아요. 아래 세 가지를 얼마나 할 수 있는지 스스로 표시해 보세요.
+
+-- kann
+Ich kann Inhalte in Vorträgen und Berichten klar gegliedert darstellen. | 발표와 보고서에서 내용을 짜임새 있게 전할 수 있어요.
+Ich kann verhandeln, Bedingungen stellen und Vereinbarungen festhalten. | 조건을 걸고 협상하고 합의를 정리할 수 있어요.
+Ich kann über meine Leistungen, Ziele und Wünsche überzeugend sprechen. | 내 성과와 목표, 바라는 것을 설득력 있게 말할 수 있어요.
+
+-- info 여기까지 왔어요
+p: 「직장인 독일어」의 두 단계를 모두 마쳤어요. 첫 출근 날의 자기소개에서 시작해서 이제는 부서를 이끄는 사람의 말까지 해 봤어요. B2 시험을 볼 생각이라면 이 과정의 첫 화면에 있는 Modelltest로 시험 형식을 익혀 보세요.
+p: 더 깊이 읽고 쓰고 싶다면 「대학생 독일어」의 C1 과정도 좋아요. 직장에서 쓰는 말을 넓히고 싶다면 Business-Deutsch와 Schreibtraining을 이어서 해 보세요.
