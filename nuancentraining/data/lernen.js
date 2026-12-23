@@ -243,7 +243,7 @@ window.NU_SETS.push({
         frame: ["eine Regel verinnerlichen", "Werte verinnerlichen", "etw. völlig verinnerlicht haben"],
         ex: "Kinder <b>verinnerlichen</b> die Regeln ihrer Muttersprache ganz von selbst.", exKo: "아이들은 모국어의 규칙을 저절로 몸에 익힙니다.",
         vsT: "sich einprägen과 비교", vs: "B2의 sich einprägen은 머리에 새기는 것이에요. verinnerlichen은 몸과 생각에 배어드는 것이에요." },
-      { w: "auffrischen", forms: "frischt auf · frischte auf · hat aufgefrischt", neu: true, tags: ["manner"], ko: "(녹슨 실력을) 되살리다",
+      { w: "auffrischen", forms: "frischt auf · frischte auf · hat aufgefrischt", tags: ["manner"], ko: "(녹슨 실력을) 되살리다",
         plus: "예전에 배운 것을 다시 살려",
         nu: "예전에 배웠지만 오래 쓰지 않아 흐려진 지식이나 실력을 다시 살린다는 말이에요.",
         frame: ["seine Kenntnisse auffrischen", "sein Englisch auffrischen", "Erinnerungen auffrischen"],

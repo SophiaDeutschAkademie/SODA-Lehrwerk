@@ -23,6 +23,9 @@ const path = require('path');
 const APP = path.dirname(__dirname);
 const DATA = path.join(APP, 'data');
 const WORDS = path.join(APP, '..', 'vokalab', 'data', 'words.js');
+/* Vokalab에서 더 높은 레벨로 옮긴 단어(2026.12.23)인데 이미 올린 단계에 있는 카드: 단어 → 단계.
+   카드를 다른 단계로 옮기면 학생 기록의 문제 번호가 어긋나므로 그 단계에 그대로 둡니다 */
+const MOVED_UP = { albern: 'a', 'Gemüt': 'b2' };
 const args = process.argv.slice(2);
 const deOnly = args[0] === '--de' ? args[1] : null;
 const fmt = args[0] === '--fmt';
@@ -218,7 +221,7 @@ for (const st of NU_SETS) {
       const v = VOKA[vk] || (/^\p{Lu}/u.test(vk) ? VOKA[vk.toLowerCase()] : undefined);
       if (!v) { if (!c.neu) E(C, 'Vokalab에 없는데 새 단어 표시(neu)가 없음'); }
       else {
-        if (RANK[v] > STAGE[lv.id]) E(C, 'Vokalab ' + v + ' 단어가 앞 단계에 있음');
+        if (RANK[v] > STAGE[lv.id] && MOVED_UP[c.w] !== lv.id) E(C, 'Vokalab ' + v + ' 단어가 앞 단계에 있음');
         if (c.neu) W(C, 'Vokalab ' + v + '에 있는데 새 단어 표시(neu)가 있음');
       }
     });

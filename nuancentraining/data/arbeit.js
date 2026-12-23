@@ -244,7 +244,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "Erwerbstätigkeit", art: "die", pl: "(kein Pl.)", tags: ["scope", "register"], neu: true, ko: "소득 활동, 취업",
+      { w: "Erwerbstätigkeit", art: "die", pl: "(kein Pl.)", tags: ["scope", "register"], ko: "소득 활동, 취업",
         plus: "돈을 버는 활동 (통계·학술)",
         nu: "돈을 벌려고 하는 일을 통계와 학술 글에서 이렇게 불러요. 집안일이나 봉사와 구별하는 말이에요.",
         frame: ["einer Erwerbstätigkeit nachgehen", "die Erwerbstätigkeit von Frauen"],

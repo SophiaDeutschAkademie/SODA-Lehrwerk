@@ -246,7 +246,7 @@ window.NU_SETS.push({
         frame: ["verfügen, dass …", "etw. testamentarisch verfügen", "die Schließung verfügen"],
         ex: "Die Behörde <b>verfügte</b>, dass das Restaurant sofort geschlossen wird.", exKo: "당국은 그 식당을 즉시 닫으라고 명했습니다.",
         vs: "‘über etw. verfügen’은 ‘~을 갖고 있다’는 전혀 다른 뜻이에요." },
-      { w: "sich durchringen", forms: "ringt sich durch · rang sich durch · hat sich durchgerungen", neu: true, tags: ["degree", "frame"], ko: "(오랜 망설임 끝에) 마음을 정하다",
+      { w: "sich durchringen", forms: "ringt sich durch · rang sich durch · hat sich durchgerungen", voka: "durchringen", tags: ["degree", "frame"], ko: "(오랜 망설임 끝에) 마음을 정하다",
         plus: "속으로 오래 싸운 끝에 힘겹게",
         nu: "하기 싫거나 어려운 결정을 속으로 오래 싸운 끝에 힘겹게 내린다는 말이에요.",
         frame: ["sich zu etw. (Dat.) durchringen", "sich zu einer Entscheidung durchringen", "sich dazu durchringen, etw. zu tun"],

@@ -278,7 +278,7 @@ window.NU_SETS.push({
         frame: ["etw. vollziehen", "sich vollziehen"],
         ex: "In der Arbeitswelt <b>vollzieht</b> sich ein tiefer Wandel.", exKo: "노동 세계에서 큰 변화가 일어나고 있어요.",
         vs: "행정·법률 글과 학술 글에서만 써요." },
-      { w: "bewerkstelligen", forms: "bewerkstelligt · bewerkstelligte · hat bewerkstelligt", neu: true, tags: ["degree", "register"], ko: "(어려운 일을) 해내다, 성사시키다",
+      { w: "bewerkstelligen", forms: "bewerkstelligt · bewerkstelligte · hat bewerkstelligt", tags: ["degree", "register"], ko: "(어려운 일을) 해내다, 성사시키다",
         plus: "어려운 일을 수완 있게",
         nu: "쉽지 않은 일을 수완을 써서 해낸다는 격식 있는 말이에요.",
         frame: ["etw. bewerkstelligen", "Wie hat er das bewerkstelligt?", "den Umzug bewerkstelligen"],

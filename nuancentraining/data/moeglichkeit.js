@@ -242,7 +242,7 @@ window.NU_SETS.push({
         frame: ["mit hoher Wahrscheinlichkeit", "aller Wahrscheinlichkeit nach", "die Wahrscheinlichkeit, dass …"],
         ex: "Die <b>Wahrscheinlichkeit</b> eines Unfalls ist sehr gering.", exKo: "사고가 날 확률은 아주 낮습니다.",
         vs: "Möglichkeit는 ‘있다, 없다’이고, Wahrscheinlichkeit는 ‘크다, 작다’예요." },
-      { w: "Eventualität", art: "die", pl: "-en", neu: true, tags: ["register"], ko: "만일의 경우",
+      { w: "Eventualität", art: "die", pl: "-en", tags: ["register"], ko: "만일의 경우",
         plus: "일어날지도 모르는",
         nu: "일어날지도 모르니 미리 대비해야 하는 경우예요. 보통 복수로 써요.",
         frame: ["für alle Eventualitäten gerüstet sein", "auf jede Eventualität vorbereitet sein"],

@@ -232,7 +232,7 @@ window.NU_SETS.push({
         frame: ["einen Fehler einsehen", "einsehen, dass …", "Das sehe ich nicht ein."],
         ex: "Er hat endlich <b>eingesehen</b>, dass er sich geirrt hat.", exKo: "그는 자신이 틀렸다는 것을 마침내 인정했습니다.",
         vs: "‘Das sehe ich nicht ein!’은 ‘그건 받아들일 수 없어요!’라는 뜻이에요." },
-      { w: "auffassen", forms: "fasst auf · fasste auf · hat aufgefasst", neu: true, tags: ["manner"], ko: "(어떤 뜻으로) 받아들이다",
+      { w: "auffassen", forms: "fasst auf · fasste auf · hat aufgefasst", tags: ["manner"], ko: "(어떤 뜻으로) 받아들이다",
         plus: "말이나 행동을 어떤 뜻으로",
         nu: "남의 말이나 행동을 어떤 뜻으로 받아들인다는 말이에요.",
         frame: ["etw. als Kritik auffassen", "etw. falsch auffassen", "etw. als Kompliment auffassen"],
