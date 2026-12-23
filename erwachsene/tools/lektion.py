@@ -1284,6 +1284,7 @@ class Page:
         self.wahl = p['lv']['art'] == 'g'         # 공통 과정: 과제가 두 가지(--S 대학, --B 직장)라서 화면에서 하나를 고른다
         self.wahl_da = False                       # 과제 고르기 단추를 이미 놓았는가
         self.miss = []; self.exn = 0; self.data = {'id': self.pid, 'w': [], 'dlg': {}}
+        self.lang = p['lv']['code'].startswith('C1') or p['lv']['art'] == 'b'   # 긴 문장을 쓰는 단계(C1, 직장인): 입력 칸과 글쓰기 칸을 넉넉하게
         self.na = ohne_audio(p['lv']['id']); self.nan = 0     # 음성을 나중에 만드는 단계, 빠진 음성 수
         self.nb = ohne_bild(p['lv']['id'])                    # 그림을 나중에 그리는 단계
         self.prev = None                                   # 같은 단계의 앞 과
@@ -1643,10 +1644,10 @@ class Page:
             elif t == 'schreiben':
                 pk = ''.join('<li>%s</li>' % ko(x) for x in b['punkt']); ck = ''.join('<li><label><input type="checkbox"><span>%s</span></label></li>' % ko(x) for x in b['check'])
                 h += ('<section class="teilb schreib" data-schreib="%s"><h3><span lang="de">Schreiben</span><small>짧은 글 쓰기</small></h3><p class="auf-t" lang="de">%s</p><p>%s</p>'
-                      '<ul class="punkte">%s</ul><textarea lang="de" rows="5" placeholder="%s" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="내가 쓴 글"></textarea>'
+                      '<ul class="punkte">%s</ul><textarea lang="de" rows="%d" placeholder="%s" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="내가 쓴 글"></textarea>'
                       '<div class="schreib-bar"><span class="gespeichert" aria-live="polite"></span><button type="button" class="chip" data-act="kopie">글 복사</button></div>'
                       '<details class="muster"><summary>예시 글 보기</summary><p lang="de">%s</p></details><div class="selbst"><p class="klein">다 쓴 뒤에 확인해 보세요.</p><ul class="checks">%s</ul></div></section>'
-                      % (hid('s', self.pid, b['titel']), E(b['titel']), ko(b['aufgabe']), pk, E(b.get('start') or 'Hallo! …'), hl(b['muster']), ck))
+                      % (hid('s', self.pid, b['titel']), E(b['titel']), ko(b['aufgabe']), pk, 12 if self.lang else 5, E(b.get('start') or 'Hallo! …'), hl(b['muster']), ck))
             elif t == 'kann':
                 rows = ''.join('<li><p><span lang="de">%s</span><span class="ko">%s</span></p><div class="stufe" role="group" aria-label="%s">'
                                '<button type="button" data-v="1" aria-pressed="false">아직 어려워요</button><button type="button" data-v="2" aria-pressed="false">조금 해요</button><button type="button" data-v="3" aria-pressed="false">잘해요</button></div></li>'
@@ -1698,8 +1699,8 @@ class Page:
             elif t == 'projekt':
                 ph = {f['k']: f['ph'] for f in b['felder']}
                 slot = lambda x: re.sub(r'\{(\w+)\}', lambda m: '<span class="slot" data-s="%s" data-ph="%s">%s</span>' % (m.group(1), E(ph.get(m.group(1), '…')), E(ph.get(m.group(1), '…'))), E(x))
-                fl = ''.join('<label class="fl"><span>%s</span><input type="text" lang="de" data-f="%s" placeholder="%s" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
-                             % (ko(f['label']), E(f['k']), E(f['ph'])) for f in b['felder'])
+                fl = ''.join('<label class="fl"><span>%s</span><input type="text" lang="de" data-f="%s" placeholder="%s" maxlength="%d" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
+                             % (ko(f['label']), E(f['k']), E(f['ph']), 140 if self.lang else 48) for f in b['felder'])
                 karte = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(lab), slot(val)) for lab, val in b['karte'])
                 st = ''.join('<p lang="de">%s</p>' % slot(x) for x in b['saetze'])
                 ck = ''.join('<li><label><input type="checkbox"><span>%s</span></label></li>' % ko(x) for x in b['check'])

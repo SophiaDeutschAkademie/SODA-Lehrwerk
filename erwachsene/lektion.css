@@ -569,3 +569,8 @@ body[data-level^="c1"][data-typ="lektion"] .st{height:calc(28px + var(--i)*5px)}
 /* 좁은 화면: 문장이 긴 단계(C1, 직장인 독일어)의 맞다·틀리다 문제는 단추를 문장 아래에 둔다 */
 @media (max-width:480px){body[data-level^="c1"] .it.reihe,body[data-buch="beruf"] .it.reihe{grid-template-columns:minmax(0,1fr)}}
 .pa[lang="de"],.pb[lang="de"]{-webkit-hyphens:auto;hyphens:auto}
+/* C1과 직장인 독일어: 과제 카드에 긴 말을 적으므로 입력 칸을 넓게, 카드의 긴 낱말은 음절에서 끊는다 */
+body[data-level^="c1"] .projekt .fls,body[data-buch="beruf"] .projekt .fls{grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){body[data-level^="c1"] .projekt .fls,body[data-buch="beruf"] .projekt .fls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.karte dd,.karte dt,.ichtext{-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:480px){body[data-level^="c1"] .karte dl,body[data-buch="beruf"] .karte dl{grid-template-columns:minmax(0,1fr)}body[data-level^="c1"] .karte dt,body[data-buch="beruf"] .karte dt{padding-bottom:0}body[data-level^="c1"] .karte dd,body[data-buch="beruf"] .karte dd{padding-top:0;border-top:0}}
