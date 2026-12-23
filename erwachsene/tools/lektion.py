@@ -1404,9 +1404,10 @@ class Page:
             rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(r.partition(': ')[0]), hl(r.partition(': ')[2]) or '&nbsp;') for r in it['rows'])
             return '<div class="lese formular" lang="de">%s<dl>%s</dl></div>' % (t, rows)
         if art == 'mail':
-            kopf = [r for r in it['rows'] if re.match(r'^(Von|An|Betreff|Datum): ', r)]; rest = [r for r in it['rows'] if r not in kopf]
-            kh = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(r.partition(': ')[0]), hl(r.partition(': ')[2])) for r in kopf)
-            return '<div class="lese mail" lang="de">%s<dl>%s</dl><div class="mail-t">%s</div></div>' % (t, kh, ''.join('<p>%s</p>' % hl(r) for r in rest))
+            kopf = [r for r in it['rows'] if re.match(r'^(Von|An|Kopie|Betreff|Datum): ', r)]; rest = [r for r in it['rows'] if r not in kopf]
+            wb = lambda h: re.sub(r'(?<=[\w.-])@(?=[\w-])', '@<wbr>', h)          # 긴 메일 주소는 @ 뒤에서 줄을 바꾼다
+            kh = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(r.partition(': ')[0]), wb(hl(r.partition(': ')[2]))) for r in kopf)
+            return '<div class="lese mail" lang="de">%s<dl>%s</dl><div class="mail-t">%s</div></div>' % (t, kh, ''.join('<p>%s</p>' % wb(hl(r)) for r in rest))
         if art == 'karte':
             rows = ''.join('<p%s>%s</p>' % (' class="k1"' if i == 0 else '', hl(r)) for i, r in enumerate(it['rows']))
             return '<div class="lese karte-v" lang="de">%s<div class="kv">%s</div></div>' % (t, rows)

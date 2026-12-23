@@ -1,6 +1,6 @@
 # 과 원고 쓰는 법 (성인 교재)
 
-과 하나가 글 파일 하나이고, 원고 하나가 화면 하나가 됩니다. 공통 과정(A1.1–B1.2)의 화면은 「성인 독일어」(`basis/`)에 만들어집니다. `a1-1/1.txt`부터 `a1-1/6.txt`가 과, `w1.txt`와 `w2.txt`가 Wiederholung, `t.txt`가 단계 평가입니다. 「대학생 독일어」의 원고는 `s-b2-1/` 처럼 단계 id 폴더에 있고(`@id s-b2-1/1`), 화면은 `studium/b2-1/1/` 에 만들어집니다. B2부터는 한 단계가 과 8개입니다.
+과 하나가 글 파일 하나이고, 원고 하나가 화면 하나가 됩니다. 공통 과정(A1.1–B1.2)의 화면은 「성인 독일어」(`basis/`)에 만들어집니다. `a1-1/1.txt`부터 `a1-1/6.txt`가 과, `w1.txt`와 `w2.txt`가 Wiederholung, `t.txt`가 단계 평가입니다. 「대학생 독일어」의 원고는 `s-b2-1/` 처럼 단계 id 폴더에 있고(`@id s-b2-1/1`), 화면은 `studium/b2-1/1/` 에 만들어집니다. 「직장인 독일어」의 원고는 `b-b2-1/`(`@id b-b2-1/1`), 화면은 `beruf/b2-1/1/` 입니다. B2는 한 단계가 과 8개, C1은 과 6개입니다.
 
 ```
 python3 erwachsene/tools/lektion.py check     원고 검사 (문제 0이어야 합니다)
@@ -12,7 +12,7 @@ ERWACHSENE_DATE=2026.11.24 python3 erwachsene/tools/build.py     목차 다시 �
 
 ```
 @id a1-1/1                 화면 이름. 단계 id와 과 번호
-== ziel                    구역. 과는 ziel, hoeren, wortschatz, grammatik, training, aufgabe 여섯 개
+== ziel                    구역. 과는 ziel, hoeren, wortschatz, grammatik, training, aufgabe 여섯 개. C1은 ziel 다음에 lesen 이 있어 일곱 개
 -- dialog A | 제목 | 상황   블록
 --S sprich …               대학 과제 블록 (학습자가 「대학 과제」를 골랐을 때 보입니다)
 --B sprich …               직장 과제 블록 (「직장 과제」를 골랐을 때 보입니다)
@@ -23,13 +23,13 @@ ERWACHSENE_DATE=2026.11.24 python3 erwachsene/tools/build.py     목차 다시 �
 - `--S`와 `--B`는 공통 과정의 aufgabe 구역에서만 씁니다. 과마다 둘 다 하나 넘게 있어야 합니다. 두 과제가 한 화면에 함께 들어가므로 쓰기(`schreiben`)와 내 이야기(`ich`, `projekt`) 블록의 제목은 한 과 안에서 서로 달라야 합니다. `check`가 확인합니다. B2부터의 단계에는 `--S`, `--B`를 쓰지 않습니다.
 - `*낱말*`처럼 별표로 감싸면 화면에서 강조됩니다. 칸은 ` | `(앞뒤 빈칸)로 나눕니다.
 - 음성으로 읽을 글을 화면 글과 다르게 적어야 하면 마지막 칸에 `say=…`를 씁니다. 숫자, 가격, 철자, 전화번호가 그렇습니다.
-- 말하는 사람은 `Jiu, Dohyun, Sora, Lena, Becker, Markus, Hoffmann`, 「대학생 독일어」의 `Junho, Clara, Felix, Hartmann, Winkler` 그리고 이름 없는 `Frau, Mann`, 해설 `N`입니다. `Frau`와 `Mann`은 블록 첫 줄 마지막 칸에 `Frau=Verkäuferin`처럼 화면에 보일 이름을 적습니다.
+- 말하는 사람은 `Jiu, Dohyun, Sora, Lena, Becker, Markus, Hoffmann`, 「대학생 독일어」의 `Junho, Clara, Felix, Hartmann, Winkler` 그리고 이름 없는 `Frau, Mann`, 해설 `N`입니다. `Frau`와 `Mann`은 블록 첫 줄 마지막 칸에 `Frau=Verkäuferin`처럼 화면에 보일 이름을 적습니다. 목소리를 따로 정하지 않은 등장인물도 이렇게 씁니다(`Frau=Elif | Mann=Tarek`). 한 대화에 `Frau`는 한 사람, `Mann`도 한 사람입니다.
 
 ## 과의 구역
 
 ```
 == ziel
-bild: 장면 그림 설명(영어). 인물은 JIU, DOHYUN, SORA, LENA, BECKER, MARKUS, HOFFMANN, JUNHO, CLARA, FELIX, HARTMANN, WINKLER 로 적습니다. 같은 이름을 두 번 적으면 두 번째부터 짧은 말로 바뀝니다(the woman with the ponytail). 사람이 어디에 어떻게 앉거나 서 있는지, 몇 명인지 적습니다
+bild: 장면 그림 설명(영어). 인물은 JIU, DOHYUN, SORA, LENA, BECKER, MARKUS, HOFFMANN, JUNHO, CLARA, FELIX, HARTMANN, WINKLER, ELIF, TAREK, CLAASEN, BEHNKE 로 적습니다. 같은 이름을 두 번 적으면 두 번째부터 짧은 말로 바뀝니다(the woman with the ponytail). 사람이 어디에 어떻게 앉거나 서 있는지, 몇 명인지 적습니다
 alt: 그림을 설명하는 한국어 한 줄
 lead: 주제를 여는 한두 문장
 mission: 이 과를 마치면 할 수 있는 일
@@ -37,6 +37,29 @@ wort: 독일어 | 한국어            이 과에서 쓸 말 (네 개)
 mc: 질문 | 보기* | 보기 | 보기 => 설명      배우기 전에 해 보는 물음. 정답 뒤에 *
 ```
 목표, 문법, 교재별 과제 글은 원고가 아니라 `tools/inhalt.json`에서 가져옵니다.
+
+C1의 과에는 `== ziel` 다음에 긴 글을 읽는 구역 `== lesen` 이 있습니다(2026.12.24). 다른 단계의 과에는 쓰지 않습니다(단계 평가의 `== lesen` 은 아래 「복습과 단계 평가」).
+
+```
+== lesen
+-- info 제목                    읽는 법을 알려 주는 쪽지 (p: 문단)
+-- ex Erster Durchgang | 지시문
+text artikel | 글 제목
+> Von: 글쓴이와 실린 곳
+> 단락                          한 줄이 한 단락. 화면에서 1, 2, 3 … 번호가 붙습니다
+> Quelle: 출처                  실제 글이나 자료를 바탕으로 쓴 글일 때 (아직 쓴 곳은 없습니다)
+> Glossar: trügen = 속이다 ; ausgerechnet = 하필
+> Kurz: 1단락 요약 ; 2단락 요약      단락마다 한국어 한 문장. 접어 두고 「단락별 한국어 요약 보기」로 엽니다
+mc: … / rf: … / paar: …
+-- ex Zweiter Durchgang | …     단락이 하는 일 짝짓기
+-- ex Dritter Durchgang | …     꼼꼼히 읽고 답하기
+-- ex Aufbau | …
+text schema | Aufbau des Textes
+> Einstieg: 내용                이름: 내용. 위에서 아래로 화살표로 이어진 상자가 됩니다
+> These: 내용
+mc: …
+```
+글은 270–380낱말, 단락 다섯이나 여섯입니다(C1.1의 4과만 맞서는 두 글을 180낱말씩 읽습니다). `Kurz` 의 요약 수는 단락 수와 같아야 하고 요약은 ` ; ` 로 나눕니다. 글쓴이는 지어낸 이름을 쓰고, 글 속의 연구와 수치는 실제 것을 씁니다. `artikel` 과 `schema` 는 training 과 aufgabe 구역, 복습과 단계 평가에서도 쓸 수 있습니다.
 
 ```
 == hoeren
@@ -91,7 +114,7 @@ dik: Jiu: 받아쓸 문장 | 뜻
 text plan | 제목                읽기 글. 다음 줄부터 "> …"
 audio | 제목 | Mann=Trainer     듣기 글. 다음 줄부터 "> Sora: …"
 ```
-읽기 글의 종류: `chat`, `profil`, `plan`(표, `> | 칸 | 칸 |`. 첫 줄은 머리글 줄이고 줄마다 첫 칸은 줄 이름입니다. 칸이 셋이고 긴 낱말이 있으면 낱말 안에 soft hyphen(U+00AD)을 넣어 좁은 화면에서 끊기게 합니다), `notiz`, `formular`(`> 항목: 값`), `mail`(`> Von: …` `> An: …` `> Betreff: …` 다음에 본문), `karte`(명함. 첫 줄이 이름). 성인 교재는 서식, 명함, 가격표, 계획표, 안내문처럼 실제로 마주치는 글을 씁니다. 구역 끝에는 Syntalab과 Vokalab으로 가는 「Mehr üben」 상자가 자동으로 붙습니다.
+읽기 글의 종류: `chat`, `profil`, `plan`(표, `> | 칸 | 칸 |`. 첫 줄은 머리글 줄이고 줄마다 첫 칸은 줄 이름입니다. 칸이 셋이고 긴 낱말이 있으면 낱말 안에 soft hyphen(U+00AD)을 넣어 좁은 화면에서 끊기게 합니다), `notiz`, `formular`(`> 항목: 값`), `mail`(`> Von: …` `> An: …` `> Betreff: …` 다음에 본문. `> Kopie: …` 와 `> Datum: …` 도 머리에 들어갑니다), `karte`(명함. 첫 줄이 이름), `aushang`(안내문. 제목은 가운데, 글은 왼쪽 맞춤), `artikel`(번호 붙은 긴 글)과 `schema`(짜임표)는 위 「== lesen」. 성인 교재는 서식, 명함, 가격표, 계획표, 안내문처럼 실제로 마주치는 글을 씁니다. 구역 끝에는 Syntalab과 Vokalab으로 가는 「Mehr üben」 상자가 자동으로 붙습니다.
 
 도표도 읽기 글로 씁니다(2026.12.03). `text balken | 제목`(가로 막대), `text saeulen | 제목`(세로 막대), `text kurve | 제목`(꺾은선)입니다.
 
