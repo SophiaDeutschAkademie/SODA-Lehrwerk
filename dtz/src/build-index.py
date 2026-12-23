@@ -19,7 +19,6 @@ from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 TOC = "../#inhalt"   # Lehrwerk 목차 (같은 저장소)
-ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 EXAM = "DTZ"         # 제출 메일 제목: [SODA Modelltest 답안 PDF] DTZ Modelltest N · 아이디
 SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxMAWjrhVgLqgKBYa3tZBIxbfnQ7Y1DYzmKO9fOonJbSdHE6_g1TDEXeykziZo1ujTt7g/exec'  # SODA-Goethe tools/제출 받기/Code.gs
 PORTAL_V = '20261130a'   # ../assets/portal-login.js?v= (Lehrwerk의 다른 제출 앱과 같은 값)
@@ -78,14 +77,13 @@ def psub(n):
 
 
 def paper_page(n, d):
-    r = ROM[n]
     hoer = next(t for t in d['teile'] if t['h'] == 'Hören')
     teile = ' · '.join(t['h'] for t in d['teile'] if t['h'] != 'Lösungen und Materialien')
     out = [f'<section class="page mdt" id="m{n}" aria-labelledby="m{n}-h">',
            '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>',
            '<div class="main">',
            '<p class="eyebrow">Deutsch-Test für Zuwanderer</p>',
-           f'<h2 id="m{n}-h" lang="de">Modelltest {r}</h2>',
+           f'<h2 id="m{n}-h" lang="de">Modelltest {n}</h2>',
            f'<p class="lead">{e(teile)} — {d["seiten"]} Seiten, Hörtexte {len(hoer["zeilen"])} Dateien</p>',
            f'<div class="actions"><a class="btn" href="{url(d["pdf"])}"{NEW}>PDF 열기</a>'
            f'<a class="btn ghost" href="{url(d["pdf"])}" download>PDF 다운로드</a>'
@@ -97,7 +95,7 @@ def paper_page(n, d):
         out += [row(n, d, z, t['h']) for z in t['zeilen']]
         out.append('</div>')
     out.append(psub(n) + '</div>')
-    out.append(f'<div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest {r}</span></div></section>')
+    out.append(f'<div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest {n}</span></div></section>')
     return '\n'.join(out)
 
 
@@ -212,7 +210,7 @@ def main():
     css = css.replace("/*HIDE*/", hide).replace("/*ANIM*/", anim).replace("/*REDUCED*/", reduced)
     css = css.replace('--sans:"Pretendard SODA"', '--sans:"Pretendard Variable","Pretendard SODA"')
     logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(HERE, "logo-index.png"), "rb").read()).decode()
-    rng = f"{ROM[nums[0]]}" if len(nums) == 1 else f"{ROM[nums[0]]}–{ROM[nums[-1]]}"
+    rng = f"{nums[0]}" if len(nums) == 1 else f"{nums[0]}–{nums[-1]}"
     numre = "|".join(str(n) for n in nums)
     pre = ('<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -228,7 +226,7 @@ def main():
     toc = []
     for n in nums:
         toc.append(f'<li><a class="tocl" href="#{n}"><span class="no">{n:02d}</span><span>'
-                   f'<span class="nm" lang="de">Modelltest {ROM[n]}</span><span class="ds" lang="de">{e(tests[n]["kurz"])}</span></span>'
+                   f'<span class="nm" lang="de">Modelltest {n}</span><span class="ds" lang="de">{e(tests[n]["kurz"])}</span></span>'
                    f'<span class="lk">{ARROW}</span></a></li>')
     body = f'''<header class="page" id="cover">
   <div class="brand"><img src="__LOGO__" alt="Sophia Deutsch Akademie 로고"><b>Sophia Deutsch Akademie</b></div>

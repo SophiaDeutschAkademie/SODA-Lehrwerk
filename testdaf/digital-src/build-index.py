@@ -17,7 +17,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 PREFIX = "sodaTestDaF.v1."
 TOC = "../#inhalt"   # Lehrwerk 목차 (같은 저장소)
-ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
 ARROW = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" '
          'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ARROW_R = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" '
@@ -78,12 +77,11 @@ def short(d):
 
 
 def digital_page(n, d):
-    r = ROM[n]
     out = [f'<section class="page mdt" id="d{n}" aria-labelledby="d{n}-h">',
            '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>',
            '<div class="main">',
            '<p class="eyebrow">Digitaler TestDaF</p>',
-           f'<h2 id="d{n}-h" lang="de">Modelltest {r}</h2>',
+           f'<h2 id="d{n}-h" lang="de">Modelltest {n}</h2>',
            '<p class="lead">영역을 고르면 디지털 시험 화면이 열립니다. 시작 전에 시험 모드와 연습 모드를 고를 수 있고, 제출하면 바로 채점됩니다.</p>',
            '<div class="mod"><h3 lang="de">Am Computer<small>Lesen · Hören · Schreiben · Sprechen</small></h3>']
     rows = [("Lesen", f"7 Aufgaben · {items_lesen(d)} Items", "", "lesen"),
@@ -103,18 +101,18 @@ def digital_page(n, d):
     out.append(f'<div class="psub" id="sub{n}" data-mt="{n}">'
                '<h3>결과 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>'
                '<p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>'
-               f'<p>이 브라우저에 저장된 Modelltest {r}의 결과를 한 통의 메일로 선생님께 보냅니다. 말하기 녹음 파일은 보내지 않습니다.</p>'
+               f'<p>이 브라우저에 저장된 Modelltest {n}의 결과를 한 통의 메일로 선생님께 보냅니다. 말하기 녹음 파일은 보내지 않습니다.</p>'
                '<p class="psp">제출할 결과: 확인 중</p>'
                '<p class="pl-line pl-need" data-portal-line="f">학습 포탈에 로그인해야 제출할 수 있습니다.</p>'
                '<div class="pacts"><button class="start pbtn" type="button" disabled>선생님께 제출하기</button><span class="pst" role="status"></span></div>'
                '</div>')
     out.append('</div>')
-    out.append(f'<div class="foot"><a href="#digital">← Modelltest digital</a><span>Digitaler TestDaF · Modelltest {r}</span></div></section>')
+    out.append(f'<div class="foot"><a href="#digital">← Modelltest digital</a><span>Digitaler TestDaF · Modelltest {n}</span></div></section>')
     return "\n".join(out)
 
 
 JS = r"""(function(){
-  var root=document.documentElement, P='__PREFIX__', URL_SUB='__URL__', META=__META__, ROM=__ROM__;
+  var root=document.documentElement, P='__PREFIX__', URL_SUB='__URL__', META=__META__;
   var PARTS=[['lesen','Lesen'],['hoeren','Hören'],['schreiben','Schreiben'],['sprechen','Sprechen']];
   function get(k){try{var v=localStorage.getItem(P+k);return v?JSON.parse(v):null;}catch(e){return null;}}
   function set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v));}catch(e){}}
@@ -146,7 +144,7 @@ JS = r"""(function(){
   }
   /* Ergebnis ohne gespeicherten Text (vor 2026-12-02 abgegeben): Kurzfassung aus den gespeicherten Daten */
   function shortText(n,x){
-    var r=x.res,L=['TestDaF digital · Modelltest '+ROM[n]+' · '+x.name+' ('+(r.mode==='uebung'?'Übungsmodus':'Prüfungsmodus')+')','Name: '+(r.name||'-'),'Datum: '+r.finished,'Bearbeitungszeit: '+fmt(r.used)];
+    var r=x.res,L=['TestDaF digital · Modelltest '+n+' · '+x.name+' ('+(r.mode==='uebung'?'Übungsmodus':'Prüfungsmodus')+')','Name: '+(r.name||'-'),'Datum: '+r.finished,'Bearbeitungszeit: '+fmt(r.used)];
     if(r.score){
       L.push('Ergebnis: '+r.score.pts+' von '+r.score.max+' Punkten ('+Math.round(r.score.pts/r.score.max*100)+' %)');
       if(r.score.per)L.push('Aufgaben: '+r.score.per.map(function(y,i){return (i+1)+' '+y.pts+'/'+y.max;}).join(' · '));
@@ -184,7 +182,7 @@ JS = r"""(function(){
     if(!have.length){show('no','제출할 결과가 없습니다.');return;}
     if(!URL_SUB){show('no','제출 주소가 아직 설정되지 않았습니다. 선생님께 문의하십시오.');return;}
     var nm=u.id,at=nowStr(),used=0;
-    var head=['TestDaF digital · Modelltest '+ROM[n]+' · Ergebnisse','Name: '+nm,'Gesendet: '+at,
+    var head=['TestDaF digital · Modelltest '+n+' · Ergebnisse','Name: '+nm,'Gesendet: '+at,
       'Enthalten: '+have.map(function(x){return x.name+(x.res.score?' ('+x.res.score.pts+'/'+x.res.score.max+' Punkte)':'')+' · abgegeben '+x.res.finished;}).join(' | ')];
     var miss=list.filter(function(x){return !x.res;});
     if(miss.length)head.push('Nicht enthalten: '+miss.map(function(x){return x.name+(x.st?' (in Bearbeitung)':' (nicht bearbeitet)');}).join(', '));
@@ -234,7 +232,7 @@ def main():
     css = css.replace("/*HIDE*/", hide).replace("/*ANIM*/", anim).replace("/*REDUCED*/", reduced)
     css = css.replace('--sans:"Pretendard SODA"', '--sans:"Pretendard Variable","Pretendard SODA"')
     logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(HERE, "logo-index.png"), "rb").read()).decode()
-    rng = f"{ROM[nums[0]]}" if len(nums) == 1 else f"{ROM[nums[0]]}–{ROM[nums[-1]]}"
+    rng = f"{nums[0]}" if len(nums) == 1 else f"{nums[0]}–{nums[-1]}"
     numre = "|".join(str(n) for n in nums)
     pre = ('<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8">\n'
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -250,7 +248,7 @@ def main():
     toc = []
     for n in nums:
         toc.append(f'<li><a class="tocl" href="#d{n}"><span class="no">{n:02d}</span><span>'
-                   f'<span class="nm" lang="de">Modelltest {ROM[n]}</span><span class="ds" lang="de">{e(short(tests[n]))}</span></span>'
+                   f'<span class="nm" lang="de">Modelltest {n}</span><span class="ds" lang="de">{e(short(tests[n]))}</span></span>'
                    f'<span class="lk">{ARROW}</span></a></li>')
     body = f'''<header class="page" id="cover">
   <div class="brand"><img src="__LOGO__" alt="Sophia Deutsch Akademie 로고"><b>Sophia Deutsch Akademie</b></div>
@@ -284,7 +282,7 @@ def main():
     meta = {str(n): {"schreiben": [[t["id"], "Forumsbeitrag" if t["typ"] == "forum" else "Text und Grafik"] for t in tests[n]["schreiben"]],
                      "sprechen": [[t["id"], t["typ"]] for t in tests[n]["sprechen"]]} for n in nums}
     script = ("<script>\n" + JS.replace("__PREFIX__", PREFIX).replace("__URL__", SUBMIT_URL)
-              .replace("__META__", json.dumps(meta, ensure_ascii=False)).replace("__ROM__", json.dumps(ROM))
+              .replace("__META__", json.dumps(meta, ensure_ascii=False))
               .replace("__NUMRE__", numre) + "</script>\n</body>\n</html>\n")
     doc = (pre + body + pages + script).replace("__LOGO__", logo)
     out = os.path.join(APP, "index.html")

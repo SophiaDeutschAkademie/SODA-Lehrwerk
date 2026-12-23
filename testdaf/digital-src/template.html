@@ -428,10 +428,9 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc-2)
 <script>
 (function () {
 'use strict';
-const ALL = /*__DATA__*/null;      // {"1": Modelltest I, "2": …}
+const ALL = /*__DATA__*/null;      // {"1": Modelltest 1, "2": …}
 const AUDIO = /*__AUDIO__*/null;   // {"1": {Datei-ID: "audio/1/….mp3" oder Base64}}
 const CONF = /*__CONF__*/null;
-const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 /* ---------- route ---------- */
 function parseRoute(){
   const m = /^#?(\d{1,2})-(lesen|hoeren|schreiben|sprechen|gesamt|loesungen)$/.exec(location.hash);
@@ -440,7 +439,6 @@ function parseRoute(){
 const R = parseRoute();
 const MT = R ? R.mt : Object.keys(ALL).sort((a, b) => a - b)[0];
 const DATA = ALL[MT];
-const ROMAN = ROM[+MT] || MT;
 
 const OFFLINE = !!(CONF && CONF.offline);
 /* SODA-SUBMIT: 제출 주소(Google Apps Script 웹 앱). SODA-Goethe·SODA-TELC Modelltest와 같은 주소를 씁니다. */
@@ -646,7 +644,7 @@ function topHTML(mod, running){
   const name = mod === 'gesamt' ? 'Gesamtprüfung' : mod === 'loesungen' ? 'Lösungen' : (MODS[mod] ? MODS[mod].name : '');
   const timed = MODS[mod];
   return '<header class="top">' + (LOGO ? '<img class="logo" src="' + LOGO + '" alt="Sophia Deutsch Akademie">' : '') +
-    '<div class="id"><b><span class="gz">Digitaler </span>TestDaF' + (name ? ' · ' + esc(name) : '') + '</b><span>Modelltest ' + esc(ROMAN) + ' · Übungsprüfung im digitalen Format · Sophia Deutsch Akademie' + (running && S && S.mode === 'uebung' ? ' · Übungsmodus' : '') + '</span></div>' +
+    '<div class="id"><b><span class="gz">Digitaler </span>TestDaF' + (name ? ' · ' + esc(name) : '') + '</b><span>Modelltest ' + esc(MT) + ' · Übungsprüfung im digitalen Format · Sophia Deutsch Akademie' + (running && S && S.mode === 'uebung' ? ' · Übungsmodus' : '') + '</span></div>' +
     '<div class="sp"></div><div class="tool">' +
     (running && (mod === 'hoeren' || mod === 'sprechen') ? '<div class="vol" title="Lautstärke">' + ICON.vol + '<input type="range" min="0" max="100" step="1" id="volr" aria-label="Lautstärke"></div>' : '') +
     (running ? '<button class="hlp" id="help" type="button" title="Hinweise" aria-label="Hinweise">?</button>' : '') +
@@ -674,7 +672,7 @@ function showHome(){
     return '<div class="mrow"><span class="t">' + MODS[m].name + '</span><span class="d"><b>' + MODS[m].full + '</b><span>' + info + '</span>' + (stt ? '<span class="stt">' + esc(stt) + '</span>' : '') + '</span><a class="btn sm pri" href="#' + MT + '-' + m + '">시작</a></div>';
   }).join('');
   app.innerHTML = '<div class="page">' + topHTML('', false) + '<main class="pgm"><section class="sheet">' +
-    '<p class="ey">Digitaler TestDaF</p><h1>Modelltest ' + esc(ROMAN) + '</h1><p class="sl">Prüfungsteil auswählen · 영역을 고르면 디지털 시험 화면이 열립니다.</p>' +
+    '<p class="ey">Digitaler TestDaF</p><h1>Modelltest ' + esc(MT) + '</h1><p class="sl">Prüfungsteil auswählen · 영역을 고르면 디지털 시험 화면이 열립니다.</p>' +
     '<h2 class="sh">Am Computer</h2>' + rows +
     '<div class="mrow"><span class="t">Gesamt</span><span class="d"><b>Gesamtprüfung</b><span>Lesen · Hören · Pause · Schreiben · Sprechen</span></span><a class="btn sm" href="#' + MT + '-gesamt">시작</a></div>' +
     '<div class="mrow"><span class="t">Lösungen</span><span class="d"><b>Lösungen und Transkripte</b><span>Lösungsschlüssel · Belege · Transkripte · Musterlösungen</span></span><a class="btn sm" href="#' + MT + '-loesungen">보기</a></div>' +
@@ -730,7 +728,7 @@ function showStart(mod){
   const saved = lsGet(stateKey(mod)), res = lsGet(resultKey(mod));
   const pn = portalName();
   let x = '<div class="page">' + topHTML(mod, false) + '<main class="pgm"><section class="sheet">' +
-    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Prüfungsteil ' + MODS[mod].name + '</p>' +
+    '<p class="ey">Modelltest ' + esc(MT) + ' · Prüfungsteil ' + MODS[mod].name + '</p>' +
     '<h1>Digitaler TestDaF · ' + MODS[mod].full + '</h1>' +
     '<p class="sl">Übungsprüfung im digitalen Format — so wie am Computer im Testzentrum.</p>' +
     '<div class="facts">' + factsOf(mod).map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML(mod) +
@@ -740,7 +738,7 @@ function showStart(mod){
   if (res) x += '<button class="btn" id="seeres" type="button">Letztes Ergebnis</button>';
   x += '</div><p class="note">Übungsmodus: 시간이 끝나도 자동으로 넘어가지 않고, 듣기 음성을 멈추거나 다시 들을 수 있습니다.</p>' +
     '<p class="note">Die Prüfungszeit beginnt erst, wenn Sie auf „Starten“ klicken. · 시작 버튼을 눌러야 시간이 흐릅니다. 시험 중 창을 닫으면 그 시점까지 저장되고, 다시 열면 이어서 풀 수 있습니다' + (mod === 'hoeren' || mod === 'sprechen' ? '(그때 하던 과제는 처음부터 다시 합니다)' : '') + '.</p>' +
-    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(MT) + ' · 영역 선택</a></section></main></div>';
   app.innerHTML = x;
   const nm = $('#nm'); nm.addEventListener('input', () => lsSet('name', nm.value.trim()));
   bindProbe(mod);
@@ -763,13 +761,13 @@ function showGesamtStart(){
   const saved = lsGet(GKEY);
   const pn = portalName();
   let x = '<div class="page">' + topHTML('gesamt', false) + '<main class="pgm"><section class="sheet">' +
-    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Gesamtprüfung</p><h1>Digitaler TestDaF · Gesamtprüfung</h1>' +
+    '<p class="ey">Modelltest ' + esc(MT) + ' · Gesamtprüfung</p><h1>Digitaler TestDaF · Gesamtprüfung</h1>' +
     '<p class="sl">Alle vier Prüfungsteile nacheinander, wie im Testzentrum.</p>' +
     '<div class="facts">' + factsOf('gesamt').map(f => '<span>' + esc(f) + '</span>').join('') + '</div>' + rulesHTML('gesamt') +
     '<div class="namef"><label for="nm">Name (für das Ergebnis) · 이름</label><input id="nm" autocomplete="name" maxlength="40" value="' + esc(pn || lsGet('name') || '') + '"' + (pn ? ' readonly title="학습 포탈 아이디"' : '') + '></div>' + loginHTML() + '<div class="acts">';
   if (saved && saved.fi < saved.flow.length) x += '<button class="btn pri" id="gres" type="button">Fortsetzen: ' + esc(stepName(saved.flow[saved.fi])) + '</button><button class="btn" id="gnew" type="button">Neu beginnen</button>';
   else x += '<button class="btn pri" id="ggo" type="button">Gesamtprüfung starten</button><button class="btn out" id="gpr" type="button">Übungsmodus</button>';
-  x += '</div><p class="note">Die einzelnen Prüfungsteile können Sie auch getrennt bearbeiten. · 영역별로 따로 풀 수도 있습니다.</p><a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+  x += '</div><p class="note">Die einzelnen Prüfungsteile können Sie auch getrennt bearbeiten. · 영역별로 따로 풀 수도 있습니다.</p><a class="back" href="' + BACK + '">← Modelltest ' + esc(MT) + ' · 영역 선택</a></section></main></div>';
   app.innerHTML = x;
   const nm = $('#nm'); nm.addEventListener('input', () => lsSet('name', nm.value.trim()));
   const start = mode => { GS = {flow:['lesen', 'hoeren', 'pause', 'schreiben', 'sprechen'], fi:0, mode}; lsSet(GKEY, GS); ORDER.forEach(m => lsDel(stateKey(m))); nextStep(); };
@@ -810,7 +808,7 @@ function showGesamtEnd(){
   stopAll();
   lsDel(GKEY);
   let x = '<div class="page">' + topHTML('gesamt', false) + '<main class="pgm"><section class="sheet" style="max-width:880px">' +
-    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Gesamtprüfung · Ergebnis</p><h1>Ergebnisse</h1><p class="sl">Alle Prüfungsteile sind abgeschlossen. · 네 영역이 모두 끝났습니다.</p>';
+    '<p class="ey">Modelltest ' + esc(MT) + ' · Gesamtprüfung · Ergebnis</p><h1>Ergebnisse</h1><p class="sl">Alle Prüfungsteile sind abgeschlossen. · 네 영역이 모두 끝났습니다.</p>';
   ORDER.forEach(m => {
     const res = lsGet(resultKey(m));
     let sum = '–';
@@ -1612,14 +1610,14 @@ function bindRecs(){
     for (const t of TASKS('sprechen')){
       const r = REC[t.id]; if (!r) continue;
       const ext = /mp4/.test(r.mime) ? 'm4a' : /ogg/.test(r.mime) ? 'ogg' : 'webm';
-      const a = h('a', {href:r.url, download:('TestDaF Modelltest ' + ROMAN + ' Sprechen Aufgabe ' + (TASKS('sprechen').indexOf(t) + 1) + (nm ? ' ' + nm : '') + '.' + ext).replace(/[\\/:*?"<>|_]+/g, ' ')});
+      const a = h('a', {href:r.url, download:('TestDaF Modelltest ' + MT + ' Sprechen Aufgabe ' + (TASKS('sprechen').indexOf(t) + 1) + (nm ? ' ' + nm : '') + '.' + ext).replace(/[\\/:*?"<>|_]+/g, ' ')});
       document.body.append(a); a.click(); a.remove(); await sleep(400);
     }
     RECSAVED = true; toast('내려받기를 시작했습니다.');
   });
 }
 function resultText(res){
-  const lines = ['TestDaF digital · Modelltest ' + ROMAN + ' · ' + MODS[res.mod].name + ' (' + (res.mode === 'uebung' ? 'Übungsmodus' : 'Prüfungsmodus') + ')', 'Name: ' + (res.name || '-'), 'Datum: ' + res.finished, 'Bearbeitungszeit: ' + fmt(res.used)];
+  const lines = ['TestDaF digital · Modelltest ' + MT + ' · ' + MODS[res.mod].name + ' (' + (res.mode === 'uebung' ? 'Übungsmodus' : 'Prüfungsmodus') + ')', 'Name: ' + (res.name || '-'), 'Datum: ' + res.finished, 'Bearbeitungszeit: ' + fmt(res.used)];
   if (res.mod === 'lesen' || res.mod === 'hoeren'){
     const r = res.mod === 'lesen' ? scoreLesen(res.ans) : scoreHoeren(res.ans, res.ovr), s = sumUp(r);
     lines.push('Ergebnis: ' + s.pts + ' von ' + s.max + ' Punkten (' + Math.round(s.pts / s.max * 100) + ' %)');
@@ -1710,7 +1708,7 @@ function showResult(res, keep, fromGesamt){
   const mod = res.mod;
   if (!res.text){ res.text = resultText(res); lsSet(resultKey(mod), res); }   // ältere Ergebnisse: Text für die Modelltest-Seite nachtragen
   let x = '<div class="page">' + topHTML(mod, false).replace(/<div class="timer"[\s\S]*?<\/div><\/div>/, '') + '<main class="pgm"><section class="sheet" style="max-width:900px">' +
-    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Prüfungsteil ' + MODS[mod].name + ' · Ergebnis</p>' +
+    '<p class="ey">Modelltest ' + esc(MT) + ' · Prüfungsteil ' + MODS[mod].name + ' · Ergebnis</p>' +
     '<h1>' + (mod === 'schreiben' ? 'Ihre Texte' : mod === 'sprechen' ? 'Ihre Aufnahmen' : 'Ergebnis') + (res.name ? ' · ' + esc(res.name) : '') + '</h1>' +
     '<p class="sl">' + esc(res.finished) + ' · Bearbeitungszeit ' + fmt(res.used) + ' · ' + (res.mode === 'uebung' ? 'Übungsmodus' : 'Prüfungsmodus') + '</p>';
   if (mod === 'lesen' || mod === 'hoeren'){
@@ -1749,7 +1747,7 @@ function showResult(res, keep, fromGesamt){
   app.innerHTML = x;
   const txt = () => resultText(res);
   $('#cp').addEventListener('click', () => copyText(txt()));
-  $('#dl').addEventListener('click', () => downloadText(txt(), ('TestDaF Modelltest ' + ROMAN + ' ' + MODS[mod].name + (res.name ? ' ' + res.name : '') + '.txt').replace(/[\\/:*?"<>|_]+/g, ' ')));
+  $('#dl').addEventListener('click', () => downloadText(txt(), ('TestDaF Modelltest ' + MT + ' ' + MODS[mod].name + (res.name ? ' ' + res.name : '') + '.txt').replace(/[\\/:*?"<>|_]+/g, ' ')));
   bindSubmit(res); bindTranscripts(); bindRecs();
   $$('.rate button').forEach(b => b.addEventListener('click', () => {
     const k = b.parentNode.getAttribute('data-k'), v = b.getAttribute('data-v') === '1';
@@ -1768,13 +1766,13 @@ function showSolutions(){
   stopAll();
   const rl = scoreLesen({}), rh = scoreHoeren({}, {});
   let x = '<div class="page">' + topHTML('loesungen', false) + '<main class="pgm"><section class="sheet" style="max-width:900px">' +
-    '<p class="ey">Modelltest ' + esc(ROMAN) + ' · Lösungen</p><h1>Lösungen und Transkripte</h1>' +
+    '<p class="ey">Modelltest ' + esc(MT) + ' · Lösungen</p><h1>Lösungen und Transkripte</h1>' +
     '<p class="sl">Lösungsschlüssel mit Belegen, Transkripte und Musterlösungen. · 시험을 본 뒤에 여십시오.</p>' +
     '<h2 class="sh">Lesen</h2>' + reviewTable(rl, null, true) +
     '<h2 class="sh">Hören</h2>' + reviewTable(rh, null, true) + TASKS('hoeren').map((t, i) => transcriptBlock(t, i)).join('') +
     '<h2 class="sh">Schreiben</h2>' + TASKS('schreiben').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + (t.typ === 'forum' ? 'Forumsbeitrag' : 'Text und Grafik') + '</h3><details><summary>Aufgabe</summary><div class="anw" style="margin-top:8px">' + t.anweisung + '</div></details><details open><summary>Musterlösung</summary><div class="mdl">' + esc(t.muster) + '</div></details></div>').join('') +
     '<h2 class="sh">Sprechen</h2>' + TASKS('sprechen').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '</h3><p style="margin-top:6px">' + esc(t.situation) + '</p>' + (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') + '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>').join('') +
-    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(ROMAN) + ' · 영역 선택</a></section></main></div>';
+    '<a class="back" href="' + BACK + '">← Modelltest ' + esc(MT) + ' · 영역 선택</a></section></main></div>';
   app.innerHTML = x;
   bindTranscripts();
   window.scrollTo(0, 0);
@@ -1782,7 +1780,7 @@ function showSolutions(){
 
 /* ---------- go ---------- */
 if (!R){ if (OFFLINE) showHome(); else location.replace('index.html#digital'); return; }
-document.title = 'Modelltest ' + ROMAN + ' · ' + (R.mod === 'gesamt' ? 'Gesamtprüfung' : R.mod === 'loesungen' ? 'Lösungen' : MODS[R.mod].name) + ' — Digitaler TestDaF';
+document.title = 'Modelltest ' + MT + ' · ' + (R.mod === 'gesamt' ? 'Gesamtprüfung' : R.mod === 'loesungen' ? 'Lösungen' : MODS[R.mod].name) + ' — Digitaler TestDaF';
 if (R.mod === 'loesungen') showSolutions();
 else if (R.mod === 'gesamt') showGesamtStart();
 else showStart(R.mod);

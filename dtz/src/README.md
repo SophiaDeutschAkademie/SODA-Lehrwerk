@@ -25,14 +25,14 @@ python3 src/build-index.py --no-seo   # 일부만 내려받은 복제(sparse che
 
 ## Modelltest 페이지
 
-- 주소: `index.html#1`(Modelltest I), 목록 `#list`, 표지 `#`.
+- 주소: `index.html#1`(Modelltest 1), 목록 `#list`, 표지 `#`.
 - 위쪽 단추: PDF 열기, PDF 다운로드, 풀이 PDF 제출(아래 상자로 이동), Lösungsschlüssel(PDF의 그 쪽).
 - 영역(Hören · Lesen · Schreiben · Sprechen · Lösungen und Materialien)마다 줄이 있고, 오른쪽 `S. N` 단추가 PDF의 그 쪽을 엽니다. Hören 줄에는 음원 재생 막대와 「MP3 다운로드」가 있습니다.
 - 「풀이 PDF 제출하기」: 학습 포탈에 로그인한 브라우저에서만 켜집니다(`../../assets/portal-login.js`). PDF(최대 5개, 합계 15MB)를 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)로 보내고, 형식은 `kind:'modelltest-paper'`, `exam:'DTZ'`입니다. 메일 제목은 「[SODA Modelltest 답안 PDF] DTZ Modelltest N · 아이디」입니다. DTZ에는 말하기 실전 연습이 없어서 `data-sp`가 비어 있고 말하기 기록은 보내지 않습니다.
 
 ## 새 Modelltest 추가
 
-1. 「DTZ Modelltest N.pdf」와 음원 네 개를 `../`에 넣습니다.
+1. 「DTZ Modelltest N.pdf」와 음원 네 개를 `../`에 넣습니다. PDF 표지와 Lösungsschlüssel 쪽의 번호는 아라비아 숫자로 적습니다(MODELLTEST 3).
 2. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만듭니다. 쪽 번호와 음원 길이(분:초)는 PDF와 음원에 맞춥니다.
 3. `build-index.py`를 실행합니다. 적힌 파일이 `../`에 없으면 멈춥니다.
 4. 목차(`../../index.html`) SODA Modelltest 묶음의 DTZ 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
