@@ -1,0 +1,440 @@
+{
+  "id": "a1-29",
+  "level": "A1",
+  "no": 29,
+  "title": "Was isst du zum Frühstück?",
+  "titleKo": "아침으로 뭘 먹어요?",
+  "type": "Kurze Umfrage im Sprachcafé",
+  "typeKo": "언어 카페의 짧은 설문",
+  "intro": "스위스, 튀르키예, 베트남에서 온 세 사람이 아침 식사 이야기를 해요.",
+  "focus": [
+    "관사가 있는 나라 이름",
+    "zum Frühstück · dazu",
+    "부사로 쓰는 형용사"
+  ],
+  "paragraphs": [
+    {
+      "label": "Nina, 24",
+      "de": "Ich komme aus der Schweiz, aus Bern. Von Montag bis Freitag frühstücke ich schnell: ein Joghurt und ein Kaffee, fertig! Am Sonntag backt mein Vater einen Zopf. Das ist ein Brot aus der Schweiz, und wir essen es mit Butter und Honig.",
+      "ko": "저는 스위스 베른에서 왔어요. 월요일부터 금요일까지는 아침을 빨리 먹어요. 요구르트 하나에 커피 한 잔, 끝이에요! 일요일에는 아버지가 초프를 구우세요. 초프는 스위스 빵이고, 우리는 버터와 꿀을 발라 먹어요."
+    },
+    {
+      "label": "Emre, 31",
+      "de": "In der Türkei ist das Frühstück sehr wichtig. Am Wochenende sitzt meine Familie lange am Tisch, manchmal zwei Stunden. Es gibt Käse, Oliven, Tomaten und Eier. Dazu trinken wir Tee, keinen Kaffee. Jetzt wohne ich in Berlin und frühstücke meistens allein. Das finde ich ein bisschen traurig.",
+      "ko": "튀르키예에서는 아침 식사가 아주 중요해요. 주말이면 우리 가족은 식탁에 오래 앉아 있어요. 가끔은 두 시간이나요. 치즈, 올리브, 토마토, 달걀이 있어요. 거기에 커피가 아니라 차를 마셔요. 지금은 베를린에 살고, 보통 혼자 아침을 먹어요. 그건 조금 슬퍼요."
+    },
+    {
+      "label": "Minh, 28",
+      "de": "Zum Frühstück esse ich am liebsten eine heiße Suppe mit Nudeln. In Vietnam kauft man die Suppe früh am Morgen auf der Straße. Hier in Deutschland koche ich sie selbst, aber das dauert lange. Also koche ich am Sonntag einen großen Topf, und wir essen drei Tage Suppe!",
+      "ko": "저는 아침으로 뜨거운 국수를 가장 좋아해요. 베트남에서는 아침 일찍 길거리에서 그 국수를 사 먹어요. 여기 독일에서는 직접 끓이는데, 시간이 오래 걸려요. 그래서 일요일에 큰 냄비로 끓이고, 우리는 사흘 동안 국수를 먹어요!"
+    }
+  ],
+  "questions": [
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Am Dienstag hat Nina nicht viel Zeit für das Frühstück.",
+      "answer": 0,
+      "evidence": "Von Montag bis Freitag frühstücke ich schnell",
+      "pairs": [
+        [
+          "Von Montag bis Freitag",
+          "Am Dienstag"
+        ],
+        [
+          "frühstücke ich schnell",
+          "nicht viel Zeit für das Frühstück"
+        ]
+      ],
+      "explain": "니나는 월요일부터 금요일까지 아침을 빨리 먹어요(frühstücke ich schnell). 화요일도 그 안에 들어가요. 빨리 먹는다는 것은 아침 먹을 시간이 많지 않다는 뜻이에요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was macht Ninas Vater am Sonntag?",
+      "options": [
+        "Er kauft Honig.",
+        "Er backt ein Brot.",
+        "Er kocht Kaffee."
+      ],
+      "answer": 1,
+      "evidence": "Am Sonntag backt mein Vater einen Zopf.",
+      "pairs": [
+        [
+          "backt mein Vater einen Zopf",
+          "Er backt ein Brot"
+        ]
+      ],
+      "explain": "일요일에 아버지는 초프를 구워요(backt … einen Zopf). 다음 문장에서 초프가 스위스 빵(ein Brot aus der Schweiz)이라고 설명해요. 그래서 '빵을 구워요'(Er backt ein Brot)가 맞아요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Emres Familie trinkt am Morgen gern Kaffee.",
+      "answer": 1,
+      "evidence": "Dazu trinken wir Tee, keinen Kaffee.",
+      "pairs": [
+        [
+          "trinken wir Tee, keinen Kaffee",
+          "trinkt am Morgen gern Kaffee"
+        ]
+      ],
+      "explain": "에므레의 가족은 아침에 차를 마시고 커피는 마시지 않아요(Tee, keinen Kaffee). kein은 '~이 아닌, 없는'이라는 뜻이에요. 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "inference",
+      "q": "Was findet Emre in Berlin nicht so schön?",
+      "options": [
+        "Der Tee in Berlin ist zu teuer.",
+        "Das Frühstück dauert zu lange.",
+        "Er isst am Morgen ohne Familie."
+      ],
+      "answer": 2,
+      "evidence": "Jetzt wohne ich in Berlin und frühstücke meistens allein.",
+      "pairs": [
+        [
+          "frühstücke meistens allein",
+          "isst am Morgen ohne Familie"
+        ],
+        [
+          "ein bisschen traurig",
+          "nicht so schön"
+        ]
+      ],
+      "explain": "에므레는 베를린에서 보통 혼자 아침을 먹고(allein), 그것이 조금 슬프다고(ein bisschen traurig) 해요. 혼자 먹는다는 말을 ohne Familie(가족 없이)로 바꿔 말했어요. 오래 먹는 것은 튀르키예의 주말 아침이고, 싫다는 말이 아니에요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "In Deutschland kauft Minh die Suppe auf der Straße.",
+      "answer": 1,
+      "evidence": "Hier in Deutschland koche ich sie selbst",
+      "pairs": [
+        [
+          "koche ich sie selbst",
+          "kauft Minh die Suppe"
+        ]
+      ],
+      "explain": "길거리에서 국수를 사는 곳은 베트남이에요(In Vietnam kauft man die Suppe). 독일에서 민은 직접 끓여요(koche ich sie selbst). 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Wie oft kocht Minh die Suppe?",
+      "options": [
+        "einmal in der Woche",
+        "dreimal in der Woche",
+        "jeden Tag am Morgen"
+      ],
+      "answer": 0,
+      "evidence": "Also koche ich am Sonntag einen großen Topf",
+      "pairs": [
+        [
+          "am Sonntag",
+          "einmal in der Woche"
+        ],
+        [
+          "drei Tage Suppe",
+          "dreimal in der Woche"
+        ]
+      ],
+      "explain": "민은 일요일에 큰 냄비로 한 번 끓여요(am Sonntag einen großen Topf). 일요일은 일주일에 하루니까 einmal in der Woche(일주일에 한 번)예요. drei Tage는 끓이는 횟수가 아니라 먹는 기간이에요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "aus der Schweiz · in der Türkei – 관사가 있는 나라",
+      "term": "Ländernamen mit Artikel",
+      "explain": "나라 이름에는 보통 관사가 없어요(aus Vietnam, in Deutschland). 하지만 몇 나라는 관사를 꼭 같이 써요. die Schweiz, die Türkei, die Ukraine는 여성이에요. aus와 in(어디에?) 뒤에서는 3격이라 die가 der로 바뀌어요(aus der Schweiz, in der Türkei).",
+      "pattern": "aus/in + Deutschland · Vietnam · Korea / aus der/in der + Schweiz · Türkei · Ukraine",
+      "examples": [
+        {
+          "de": "Ich komme aus der Schweiz, aus Bern.",
+          "ko": "저는 스위스 베른에서 왔어요.",
+          "mark": [
+            "aus der Schweiz"
+          ],
+          "parts": [
+            [
+              "Ich",
+              "주어"
+            ],
+            [
+              "komme",
+              "동사"
+            ],
+            [
+              "aus der Schweiz,",
+              "부사어(장소)"
+            ],
+            [
+              "aus Bern.",
+              "부사어(장소)"
+            ]
+          ]
+        },
+        {
+          "de": "In der Türkei ist das Frühstück sehr wichtig.",
+          "ko": "튀르키예에서는 아침 식사가 아주 중요해요.",
+          "mark": [
+            "In der Türkei"
+          ],
+          "parts": [
+            [
+              "In der Türkei",
+              "부사어(장소)"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "das Frühstück",
+              "주어"
+            ],
+            [
+              "sehr wichtig.",
+              "보어"
+            ]
+          ]
+        },
+        {
+          "de": "In Vietnam kauft man die Suppe früh am Morgen auf der Straße.",
+          "ko": "베트남에서는 아침 일찍 길거리에서 그 국수를 사 먹어요.",
+          "mark": [
+            "In Vietnam"
+          ]
+        }
+      ],
+      "tip": "'~로 간다'고 할 때도 달라요. 관사가 없으면 nach(nach Vietnam), 관사가 있으면 in + 4격(in die Schweiz)을 써요. die USA는 복수라서 aus den USA예요."
+    },
+    {
+      "title": "zum Frühstück · dazu – 아침으로, 거기에 곁들여",
+      "term": "zum + Mahlzeit, dazu",
+      "explain": "'아침 식사로'는 zum Frühstück이에요. zum은 zu dem을 줄인 말이에요. zum Mittagessen(점심으로), zum Abendessen(저녁으로)도 같아요. dazu는 '거기에 곁들여'라는 뜻이고, 음식과 함께 먹거나 마시는 것을 말할 때 써요. 이 말들이 앞에 오면 동사 다음에 주어가 와요.",
+      "pattern": "zum Frühstück/Mittagessen/Abendessen + 동사 + 주어 · Dazu + 동사 + 주어",
+      "examples": [
+        {
+          "de": "Zum Frühstück esse ich am liebsten eine heiße Suppe mit Nudeln.",
+          "ko": "저는 아침으로 뜨거운 국수를 가장 좋아해요.",
+          "mark": [
+            "Zum Frühstück"
+          ],
+          "parts": [
+            [
+              "Zum Frühstück",
+              "부사어"
+            ],
+            [
+              "esse",
+              "동사"
+            ],
+            [
+              "ich",
+              "주어"
+            ],
+            [
+              "am liebsten",
+              "부사어"
+            ],
+            [
+              "eine heiße Suppe mit Nudeln.",
+              "4격 목적어"
+            ]
+          ]
+        },
+        {
+          "de": "Dazu trinken wir Tee, keinen Kaffee.",
+          "ko": "거기에 커피가 아니라 차를 마셔요.",
+          "mark": [
+            "Dazu"
+          ],
+          "parts": [
+            [
+              "Dazu",
+              "부사어"
+            ],
+            [
+              "trinken",
+              "동사"
+            ],
+            [
+              "wir",
+              "주어"
+            ],
+            [
+              "Tee,",
+              "4격 목적어"
+            ],
+            [
+              "keinen Kaffee.",
+              "4격 목적어"
+            ]
+          ]
+        }
+      ],
+      "tip": "'아침을 먹다'는 frühstücken 한 단어로도 말해요(Ich frühstücke um acht). das Frühstück은 명사라서 큰 글자로, frühstücken은 동사라서 작은 글자로 써요."
+    },
+    {
+      "title": "schnell · lange · allein – 어떻게 하나요?",
+      "term": "Adjektive als Adverb",
+      "explain": "독일어에서는 형용사 모양 그대로 '~하게'라는 말을 만들 수 있어요. schnell은 '빠른'도 되고 '빨리'도 돼요. 동사를 설명할 때는 끝에 아무것도 붙지 않아요(Ich frühstücke schnell). lange는 '오래', früh는 '일찍', allein은 '혼자'예요.",
+      "pattern": "동사 + schnell(빨리) · lange(오래) · früh(일찍) · allein(혼자) · selbst(직접)",
+      "examples": [
+        {
+          "de": "Am Wochenende sitzt meine Familie lange am Tisch, manchmal zwei Stunden.",
+          "ko": "주말이면 우리 가족은 식탁에 오래 앉아 있어요. 가끔은 두 시간이나요.",
+          "mark": [
+            "lange"
+          ],
+          "parts": [
+            [
+              "Am Wochenende",
+              "부사어(시간)"
+            ],
+            [
+              "sitzt",
+              "동사"
+            ],
+            [
+              "meine Familie",
+              "주어"
+            ],
+            [
+              "lange",
+              "부사어(시간)"
+            ],
+            [
+              "am Tisch,",
+              "부사어(장소)"
+            ],
+            [
+              "manchmal zwei Stunden.",
+              "부사어(시간)"
+            ]
+          ]
+        },
+        {
+          "de": "Jetzt wohne ich in Berlin und frühstücke meistens allein.",
+          "ko": "지금은 베를린에 살고, 보통 혼자 아침을 먹어요.",
+          "mark": [
+            "allein"
+          ],
+          "parts": [
+            [
+              "Jetzt",
+              "부사어(시간)"
+            ],
+            [
+              "wohne",
+              "동사"
+            ],
+            [
+              "ich",
+              "주어"
+            ],
+            [
+              "in Berlin",
+              "부사어(장소)"
+            ],
+            [
+              "und",
+              "접속사"
+            ],
+            [
+              "frühstücke",
+              "동사"
+            ],
+            [
+              "meistens",
+              "부사어(빈도)"
+            ],
+            [
+              "allein.",
+              "부사어(방법)"
+            ]
+          ]
+        },
+        {
+          "de": "Von Montag bis Freitag frühstücke ich schnell: ein Joghurt und ein Kaffee, fertig!",
+          "ko": "월요일부터 금요일까지는 아침을 빨리 먹어요. 요구르트 하나에 커피 한 잔, 끝이에요!",
+          "mark": [
+            "schnell"
+          ]
+        }
+      ],
+      "tip": "시간이 길 때는 lange를 써요(Das dauert lange). lang은 길이나 모양을 말해요(Die Straße ist lang)."
+    }
+  ],
+  "vocab": [
+    {
+      "de": "frühstücken (frühstückt, hat gefrühstückt)",
+      "ko": "아침을 먹다"
+    },
+    {
+      "de": "das Frühstück, -e",
+      "ko": "아침 식사"
+    },
+    {
+      "de": "backen (backt, hat gebacken)",
+      "ko": "(빵을) 굽다"
+    },
+    {
+      "de": "der Honig (Sg.)",
+      "ko": "꿀"
+    },
+    {
+      "de": "wichtig",
+      "ko": "중요한"
+    },
+    {
+      "de": "das Ei, -er",
+      "ko": "달걀"
+    },
+    {
+      "de": "meistens",
+      "ko": "보통, 대개"
+    },
+    {
+      "de": "allein",
+      "ko": "혼자"
+    },
+    {
+      "de": "traurig",
+      "ko": "슬픈"
+    },
+    {
+      "de": "die Nudel, -n",
+      "ko": "국수, 면"
+    },
+    {
+      "de": "dauern (dauert, hat gedauert)",
+      "ko": "(시간이) 걸리다"
+    },
+    {
+      "de": "der Topf, -¨e",
+      "ko": "냄비"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "zum Frühstück",
+      "ko": "아침으로",
+      "ex": "Zum Frühstück esse ich am liebsten eine heiße Suppe mit Nudeln.",
+      "exko": "저는 아침으로 뜨거운 국수를 가장 좋아해요."
+    },
+    {
+      "de": "am Tisch sitzen",
+      "ko": "식탁에 앉아 있다",
+      "ex": "Am Wochenende sitzt meine Familie lange am Tisch, manchmal zwei Stunden.",
+      "exko": "주말이면 우리 가족은 식탁에 오래 앉아 있어요. 가끔은 두 시간이나요."
+    },
+    {
+      "de": "ein bisschen",
+      "ko": "조금",
+      "ex": "Das finde ich ein bisschen traurig.",
+      "exko": "그건 조금 슬퍼요."
+    }
+  ]
+}

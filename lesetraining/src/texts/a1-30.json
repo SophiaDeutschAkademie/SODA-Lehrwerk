@@ -1,0 +1,472 @@
+{
+  "id": "a1-30",
+  "level": "A1",
+  "no": 30,
+  "title": "Im Fundbüro",
+  "titleKo": "분실물 센터에서",
+  "type": "Dialog",
+  "typeKo": "대화",
+  "intro": "지하철에 배낭을 두고 내린 코스타 씨가 분실물 센터에 찾아왔어요.",
+  "focus": [
+    "welch-로 묻기",
+    "지시대명사 der · die · das",
+    "색과 재료 말하기"
+  ],
+  "paragraphs": [
+    {
+      "label": "Frau Keller",
+      "de": "Guten Tag! Was kann ich für Sie tun?",
+      "ko": "안녕하세요! 무엇을 도와드릴까요?"
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Guten Tag. Ich habe gestern meinen Rucksack verloren, in der U-Bahn.",
+      "ko": "안녕하세요. 어제 지하철에서 배낭을 잃어버렸어요."
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Mit welcher Linie sind Sie gefahren?",
+      "ko": "몇 호선을 타셨어요?"
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Mit der U3, gegen 18 Uhr. Ich war sehr müde und habe den Rucksack vergessen.",
+      "ko": "우반 3호선이요, 오후 6시쯤이에요. 너무 피곤해서 배낭을 두고 내렸어요."
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Welche Farbe hat er?",
+      "ko": "무슨 색이에요?"
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Er ist dunkelblau und nicht sehr groß.",
+      "ko": "남색이고 아주 크지는 않아요."
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Hier habe ich zwei Rucksäcke in Blau. Welcher Rucksack ist es?",
+      "ko": "여기 파란색 배낭이 두 개 있어요. 어느 배낭이에요?"
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Der links ist zu groß. Aber der rechts, das ist er!",
+      "ko": "왼쪽 것은 너무 커요. 그런데 오른쪽 것, 저거예요!"
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Moment, bitte. Was ist denn in dem Rucksack?",
+      "ko": "잠시만요. 배낭 안에 뭐가 들어 있어요?"
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Eine Brille, ein Buch und eine Flasche aus Glas. Und mein Schlüssel! Den brauche ich heute Abend.",
+      "ko": "안경, 책, 그리고 유리병이요. 그리고 제 열쇠요! 그건 오늘 저녁에 꼭 필요해요."
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Ja, der Schlüssel ist da, die Brille und das Buch auch. Nur die Flasche ist leider kaputt.",
+      "ko": "네, 열쇠가 있고 안경과 책도 있어요. 병만 아쉽게도 깨졌네요."
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Ach, die war nicht teuer. Was muss ich bezahlen?",
+      "ko": "아, 그건 비싼 게 아니었어요. 얼마를 내야 하나요?"
+    },
+    {
+      "label": "Frau Keller",
+      "de": "Fünf Euro, und ich brauche Ihren Ausweis.",
+      "ko": "5유로예요. 그리고 신분증이 필요해요."
+    },
+    {
+      "label": "Herr Costa",
+      "de": "Den habe ich hier. Vielen Dank!",
+      "ko": "그건 여기 있어요. 정말 고맙습니다!"
+    }
+  ],
+  "questions": [
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Herr Costa sucht seinen Rucksack.",
+      "answer": 0,
+      "evidence": "Ich habe gestern meinen Rucksack verloren, in der U-Bahn.",
+      "pairs": [
+        [
+          "meinen Rucksack verloren",
+          "sucht seinen Rucksack"
+        ]
+      ],
+      "explain": "코스타 씨는 어제 지하철에서 배낭을 잃어버렸어요(meinen Rucksack verloren). 그래서 배낭을 찾으러(sucht) 분실물 센터에 왔어요. 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Wann ist Herr Costa mit der U-Bahn gefahren?",
+      "options": [
+        "gestern am Morgen",
+        "heute um 18 Uhr",
+        "gestern am Abend"
+      ],
+      "answer": 2,
+      "evidence": "Mit der U3, gegen 18 Uhr.",
+      "pairs": [
+        [
+          "gestern",
+          "gestern am Abend"
+        ],
+        [
+          "gegen 18 Uhr",
+          "am Abend"
+        ]
+      ],
+      "explain": "코스타 씨는 어제(gestern) 배낭을 잃어버렸고, 오후 6시쯤(gegen 18 Uhr) 지하철을 탔어요. 저녁 6시니까 gestern am Abend(어제저녁)가 맞아요. 시각만 보고 heute(오늘)를 고르지 않게 조심하세요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Der Rucksack von Herrn Costa ist sehr groß.",
+      "answer": 1,
+      "evidence": "Er ist dunkelblau und nicht sehr groß.",
+      "pairs": [
+        [
+          "nicht sehr groß",
+          "sehr groß"
+        ]
+      ],
+      "explain": "코스타 씨의 배낭은 남색이고 아주 크지는 않아요(nicht sehr groß). 왼쪽에 있는 큰 배낭은 다른 사람 것이에요(Der links ist zu groß). 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was ist nicht mehr in Ordnung?",
+      "options": [
+        "die Flasche",
+        "der Schlüssel",
+        "die Brille"
+      ],
+      "answer": 0,
+      "evidence": "Nur die Flasche ist leider kaputt.",
+      "pairs": [
+        [
+          "kaputt",
+          "nicht mehr in Ordnung"
+        ]
+      ],
+      "explain": "병만 깨졌어요(Nur die Flasche ist … kaputt). kaputt(망가진)를 nicht mehr in Ordnung(더는 멀쩡하지 않은)으로 바꿔 말했어요. 열쇠와 안경은 그대로 있어요."
+    },
+    {
+      "type": "rf",
+      "kind": "inference",
+      "q": "Herr Costa ist jetzt sehr traurig über die Flasche.",
+      "answer": 1,
+      "evidence": "Ach, die war nicht teuer.",
+      "pairs": [
+        [
+          "die war nicht teuer",
+          "sehr traurig über die Flasche"
+        ]
+      ],
+      "explain": "코스타 씨는 병이 비싼 게 아니었다고 해요(die war nicht teuer). 별로 신경 쓰지 않는다는 말이에요. 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was braucht Frau Keller noch?",
+      "options": [
+        "den Schlüssel und die Brille",
+        "fünf Euro und einen Ausweis",
+        "ein Foto von dem Rucksack"
+      ],
+      "answer": 1,
+      "evidence": "Fünf Euro, und ich brauche Ihren Ausweis.",
+      "pairs": [
+        [
+          "Fünf Euro",
+          "fünf Euro"
+        ],
+        [
+          "ich brauche Ihren Ausweis",
+          "einen Ausweis"
+        ]
+      ],
+      "explain": "켈러 씨는 5유로와 신분증이 필요하다고 해요(ich brauche Ihren Ausweis). 열쇠와 안경은 배낭 안에 든 코스타 씨의 물건이에요. 사진 이야기는 나오지 않아요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "Welche Farbe? Welcher Rucksack? – 어느 것?",
+      "term": "Fragewort welch-",
+      "explain": "welch-는 '어느, 무슨'이라는 뜻이고 명사 앞에 와요. 여러 개 중에서 하나를 물을 때 써요. 끝은 정관사와 비슷하게 바뀌어요. der Rucksack → welcher Rucksack, die Farbe → welche Farbe, das Buch → welches Buch예요. mit 뒤에서는 3격이라 여성이 welcher가 돼요(mit welcher Linie).",
+      "pattern": "der → welcher · die → welche · das → welches · den → welchen · mit der → mit welcher",
+      "examples": [
+        {
+          "de": "Welcher Rucksack ist es?",
+          "ko": "어느 배낭이에요?",
+          "mark": [
+            "Welcher"
+          ],
+          "parts": [
+            [
+              "Welcher Rucksack",
+              "보어"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "es?",
+              "주어"
+            ]
+          ]
+        },
+        {
+          "de": "Welche Farbe hat er?",
+          "ko": "무슨 색이에요?",
+          "mark": [
+            "Welche"
+          ],
+          "parts": [
+            [
+              "Welche Farbe",
+              "4격 목적어"
+            ],
+            [
+              "hat",
+              "동사"
+            ],
+            [
+              "er?",
+              "주어"
+            ]
+          ]
+        },
+        {
+          "de": "Mit welcher Linie sind Sie gefahren?",
+          "ko": "몇 호선을 타셨어요?",
+          "mark": [
+            "welcher"
+          ],
+          "parts": [
+            [
+              "Mit welcher Linie",
+              "부사어(방법)"
+            ],
+            [
+              "sind",
+              "동사"
+            ],
+            [
+              "Sie",
+              "주어"
+            ],
+            [
+              "gefahren?",
+              "동사(끝)"
+            ]
+          ]
+        }
+      ],
+      "tip": "Welche Farbe hat …?의 대답은 Er/Sie/Es ist blau예요. hat이 아니라 ist를 써요."
+    },
+    {
+      "title": "Der ist zu groß. Den brauche ich. – 그것",
+      "term": "Demonstrativpronomen der, die, das",
+      "explain": "이미 말한 것을 다시 말할 때, 명사 없이 der, die, das만 쓸 수 있어요. 우리말 '그거, 그건'과 비슷해요. er, sie, es보다 힘이 있고 말할 때 많이 써요. 주로 문장 맨 앞에 와요. 남성 4격은 den이에요(mein Schlüssel → Den brauche ich).",
+      "pattern": "주어: der · die · das / 4격 목적어: den · die · das",
+      "examples": [
+        {
+          "de": "Der links ist zu groß.",
+          "ko": "왼쪽 것은 너무 커요.",
+          "mark": [
+            "Der"
+          ],
+          "parts": [
+            [
+              "Der links",
+              "주어"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "zu groß.",
+              "보어"
+            ]
+          ]
+        },
+        {
+          "de": "Ach, die war nicht teuer.",
+          "ko": "아, 그건 비싼 게 아니었어요.",
+          "mark": [
+            "die"
+          ],
+          "parts": [
+            [
+              "Ach,",
+              "기타"
+            ],
+            [
+              "die",
+              "주어"
+            ],
+            [
+              "war",
+              "동사"
+            ],
+            [
+              "nicht",
+              "부정어"
+            ],
+            [
+              "teuer.",
+              "보어"
+            ]
+          ]
+        },
+        {
+          "de": "Und mein Schlüssel! Den brauche ich heute Abend.",
+          "ko": "그리고 제 열쇠요! 그건 오늘 저녁에 꼭 필요해요.",
+          "mark": [
+            "Den"
+          ]
+        }
+      ],
+      "tip": "Den habe ich hier의 Den은 앞에 나온 Ihren Ausweis(신분증)예요. Ausweis는 남성 명사라서 4격이 den이에요."
+    },
+    {
+      "title": "dunkelblau · aus Glas – 색과 재료",
+      "term": "Farben und Material",
+      "explain": "색은 sein과 함께 말해요(Er ist blau). dunkel-(어두운), hell-(밝은)을 색 앞에 붙여 한 단어로 써요. dunkelblau는 '남색', hellblau는 '하늘색'이에요. '~색으로 된'은 in Blau예요. 재료는 aus로 말하고 관사는 쓰지 않아요. aus Glas는 '유리로 된'이에요.",
+      "pattern": "주어 + sein + (dunkel-/hell-)색 · 명사 + in + 색 · 명사 + aus + 재료",
+      "examples": [
+        {
+          "de": "Er ist dunkelblau und nicht sehr groß.",
+          "ko": "남색이고 아주 크지는 않아요.",
+          "mark": [
+            "dunkelblau"
+          ],
+          "parts": [
+            [
+              "Er",
+              "주어"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "dunkelblau und nicht sehr groß.",
+              "보어"
+            ]
+          ]
+        },
+        {
+          "de": "Hier habe ich zwei Rucksäcke in Blau.",
+          "ko": "여기 파란색 배낭이 두 개 있어요.",
+          "mark": [
+            "in Blau"
+          ],
+          "parts": [
+            [
+              "Hier",
+              "부사어(장소)"
+            ],
+            [
+              "habe",
+              "동사"
+            ],
+            [
+              "ich",
+              "주어"
+            ],
+            [
+              "zwei Rucksäcke in Blau.",
+              "4격 목적어"
+            ]
+          ]
+        },
+        {
+          "de": "Eine Brille, ein Buch und eine Flasche aus Glas.",
+          "ko": "안경, 책, 그리고 유리병이요.",
+          "mark": [
+            "aus Glas"
+          ]
+        }
+      ],
+      "tip": "색 이름은 형용사일 때 작은 글자로(Er ist blau), in 뒤에서 명사일 때 큰 글자로(in Blau) 써요. 다른 재료도 외워 두세요. aus Holz(나무), aus Papier(종이), aus Plastik(플라스틱)이에요."
+    }
+  ],
+  "vocab": [
+    {
+      "de": "das Fundbüro, -s",
+      "ko": "분실물 센터"
+    },
+    {
+      "de": "der Rucksack, -¨e",
+      "ko": "배낭"
+    },
+    {
+      "de": "verlieren (verliert, hat verloren)",
+      "ko": "잃어버리다"
+    },
+    {
+      "de": "vergessen (vergisst, hat vergessen)",
+      "ko": "잊다, 두고 오다"
+    },
+    {
+      "de": "die Linie, -n",
+      "ko": "(버스·지하철) 노선"
+    },
+    {
+      "de": "die Farbe, -n",
+      "ko": "색"
+    },
+    {
+      "de": "dunkelblau",
+      "ko": "남색의"
+    },
+    {
+      "de": "die Brille, -n",
+      "ko": "안경"
+    },
+    {
+      "de": "die Flasche, -n",
+      "ko": "병"
+    },
+    {
+      "de": "das Glas, -¨er",
+      "ko": "유리, 유리잔"
+    },
+    {
+      "de": "der Schlüssel, -",
+      "ko": "열쇠"
+    },
+    {
+      "de": "der Ausweis, -e",
+      "ko": "신분증"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "Was kann ich für Sie tun?",
+      "ko": "무엇을 도와드릴까요?",
+      "ex": "Guten Tag! Was kann ich für Sie tun?",
+      "exko": "안녕하세요! 무엇을 도와드릴까요?"
+    },
+    {
+      "de": "Moment, bitte.",
+      "ko": "잠시만요.",
+      "ex": "Moment, bitte. Was ist denn in dem Rucksack?",
+      "exko": "잠시만요. 배낭 안에 뭐가 들어 있어요?"
+    },
+    {
+      "de": "Vielen Dank!",
+      "ko": "정말 고맙습니다!",
+      "ex": "Den habe ich hier. Vielen Dank!",
+      "exko": "그건 여기 있어요. 정말 고맙습니다!"
+    }
+  ]
+}

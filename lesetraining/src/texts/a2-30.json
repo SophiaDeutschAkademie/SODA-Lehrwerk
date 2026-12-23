@@ -1,0 +1,499 @@
+{
+  "id": "a2-30",
+  "level": "A2",
+  "no": 30,
+  "title": "Kündigung im Fitnessstudio",
+  "titleKo": "헬스장 회원 해지",
+  "type": "Kündigungsschreiben und Antwort",
+  "typeKo": "해지 신청 이메일과 답장",
+  "intro": "이사 때문에 헬스장 회원권을 해지하는 이메일과 헬스장에서 보낸 답장이에요.",
+  "focus": [
+    "zum · bis zum · ab",
+    "wegen",
+    "-los 형용사"
+  ],
+  "paragraphs": [
+    {
+      "style": "meta",
+      "de": "Betreff: Kündigung meiner Mitgliedschaft, Nr. 40718",
+      "ko": "제목: 회원 해지 신청, 회원 번호 40718"
+    },
+    {
+      "style": "meta",
+      "de": "Sehr geehrte Damen und Herren,",
+      "ko": "담당자님께"
+    },
+    {
+      "de": "hiermit kündige ich meine Mitgliedschaft im Fitnessstudio „Vital“ zum 31. März. Ich trainiere seit zwei Jahren bei Ihnen und war immer zufrieden. Wegen meiner neuen Arbeit ziehe ich aber Anfang April nach Dresden um. Dort gibt es leider kein Studio von Ihnen.",
+      "ko": "이 이메일로 헬스장 ‘비탈’의 회원권을 3월 31일 자로 해지합니다. 저는 2년 전부터 거기서 운동했고 늘 만족했습니다. 그런데 새 직장 때문에 4월 초에 드레스덴으로 이사합니다. 아쉽게도 거기에는 비탈 지점이 없습니다."
+    },
+    {
+      "de": "Bitte schicken Sie mir bis zum 15. Februar eine Bestätigung per E-Mail. Meine Mitgliedskarte gebe ich an meinem letzten Tag an der Rezeption ab.",
+      "ko": "2월 15일까지 이메일로 확인서를 보내 주시기 바랍니다. 회원 카드는 마지막 날 접수처에 반납하겠습니다."
+    },
+    {
+      "style": "meta",
+      "de": "Mit freundlichen Grüßen, Jonas Reuter",
+      "ko": "안녕히 계십시오. 요나스 로이터 드림"
+    },
+    {
+      "style": "h",
+      "de": "Die Antwort",
+      "ko": "답장"
+    },
+    {
+      "style": "meta",
+      "de": "Sehr geehrter Herr Reuter,",
+      "ko": "로이터 님께"
+    },
+    {
+      "de": "vielen Dank für Ihre E-Mail. Wir finden es schade, dass Sie uns verlassen. Ihre Kündigung haben wir bekommen, und Ihr Vertrag endet am 31. März. Ab April müssen Sie also nichts mehr bezahlen.",
+      "ko": "이메일을 보내 주셔서 감사합니다. 저희를 떠나신다니 아쉽습니다. 해지 신청은 잘 받았고, 계약은 3월 31일에 끝납니다. 그러니까 4월부터는 요금을 내지 않으셔도 됩니다."
+    },
+    {
+      "de": "Vielleicht interessiert Sie aber unser Online-Studio. Damit können Sie auch in Dresden mit unseren Trainern Sport machen. Der erste Monat ist kostenlos, danach bezahlen Sie nur neun Euro im Monat. Sie können jederzeit problemlos wieder kündigen.",
+      "ko": "혹시 저희 온라인 스튜디오에는 관심이 있으실까요? 이것으로 드레스덴에서도 저희 트레이너와 운동하실 수 있습니다. 첫 달은 무료이고, 그다음에는 한 달에 9유로만 내시면 됩니다. 언제든지 문제없이 다시 해지하실 수 있습니다."
+    },
+    {
+      "de": "Noch ein Hinweis: Wegen einer Reparatur bleibt unsere Sauna bis zum 20. Februar geschlossen. Als kleine Entschuldigung bekommen Sie an der Rezeption zwei Getränke gratis.",
+      "ko": "한 가지 더 알려 드립니다. 수리 때문에 사우나는 2월 20일까지 문을 닫습니다. 죄송한 마음으로 접수처에서 음료 두 잔을 무료로 드립니다."
+    },
+    {
+      "de": "Wir wünschen Ihnen einen guten Start in der neuen Stadt!",
+      "ko": "새 도시에서 좋은 출발을 하시기 바랍니다!"
+    },
+    {
+      "style": "meta",
+      "de": "Ihre Sandra Pohl, Kundenservice",
+      "ko": "고객 서비스 담당 잔드라 폴 드림"
+    }
+  ],
+  "questions": [
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Warum möchte Herr Reuter kündigen?",
+      "options": [
+        "Das Training gefällt ihm nicht mehr.",
+        "Er wohnt bald in einer anderen Stadt.",
+        "Das Studio ist ihm zu teuer geworden."
+      ],
+      "answer": 1,
+      "evidence": "Wegen meiner neuen Arbeit ziehe ich aber Anfang April nach Dresden um.",
+      "pairs": [
+        [
+          "ziehe ich aber Anfang April nach Dresden um",
+          "wohnt bald in einer anderen Stadt"
+        ]
+      ],
+      "explain": "로이터 씨는 새 직장 때문에 4월 초에 드레스덴으로 이사해요(ziehe … nach Dresden um). 그러니까 곧 다른 도시에 살게 돼요. 운동에는 늘 만족했다고(war immer zufrieden) 하고, 요금이 비싸다는 말은 없어요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Im März ist Herr Reuter noch Mitglied.",
+      "answer": 0,
+      "evidence": "hiermit kündige ich meine Mitgliedschaft im Fitnessstudio „Vital“ zum 31. März",
+      "pairs": [
+        [
+          "zum 31. März",
+          "Im März ist Herr Reuter noch Mitglied"
+        ]
+      ],
+      "explain": "zum 31. März는 '3월 31일을 끝으로'라는 뜻이에요. 3월 마지막 날까지는 회원이에요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was soll das Studio bis Mitte Februar machen?",
+      "options": [
+        "das Geld an Herrn Reuter zurückgeben",
+        "eine neue Karte an Herrn Reuter schicken",
+        "die Kündigung schriftlich bestätigen"
+      ],
+      "answer": 2,
+      "evidence": "Bitte schicken Sie mir bis zum 15. Februar eine Bestätigung per E-Mail.",
+      "pairs": [
+        [
+          "bis zum 15. Februar",
+          "bis Mitte Februar"
+        ],
+        [
+          "eine Bestätigung per E-Mail",
+          "schriftlich bestätigen"
+        ]
+      ],
+      "explain": "로이터 씨는 2월 15일까지 이메일로 확인서를 보내 달라고 해요(eine Bestätigung per E-Mail). 이메일은 글로 쓰는 것이니까 schriftlich bestätigen(서면으로 확인하다)으로 바꿔 말했어요. 회원 카드는 받는 것이 아니라 로이터 씨가 반납해요."
+    },
+    {
+      "type": "rf",
+      "kind": "inference",
+      "q": "Herr Reuter kann in Dresden in ein Studio von „Vital“ gehen.",
+      "answer": 1,
+      "evidence": "Dort gibt es leider kein Studio von Ihnen.",
+      "pairs": [
+        [
+          "gibt es leider kein Studio von Ihnen",
+          "kann in Dresden in ein Studio von „Vital“ gehen"
+        ]
+      ],
+      "explain": "Dort(거기)는 드레스덴이에요. 드레스덴에는 비탈 지점이 없어요(kein Studio von Ihnen). 온라인으로 운동할 수는 있지만 지점에 갈 수는 없어요. 그래서 틀린 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was kostet das Online-Studio im ersten Monat?",
+      "options": [
+        "Man bezahlt nichts.",
+        "Man bezahlt neun Euro.",
+        "Man bezahlt die Hälfte."
+      ],
+      "answer": 0,
+      "evidence": "Der erste Monat ist kostenlos",
+      "pairs": [
+        [
+          "kostenlos",
+          "bezahlt nichts"
+        ]
+      ],
+      "explain": "첫 달은 무료예요(kostenlos). 그래서 아무것도 내지 않아요(bezahlt nichts). 9유로는 그다음 달부터(danach) 내는 요금이에요."
+    },
+    {
+      "type": "rf",
+      "kind": "detail",
+      "q": "Am 10. Februar kann man nicht in die Sauna gehen.",
+      "answer": 0,
+      "evidence": "Wegen einer Reparatur bleibt unsere Sauna bis zum 20. Februar geschlossen.",
+      "pairs": [
+        [
+          "bis zum 20. Februar geschlossen",
+          "Am 10. Februar kann man nicht in die Sauna gehen"
+        ]
+      ],
+      "explain": "사우나는 2월 20일까지 문을 닫아요(bis zum 20. Februar geschlossen). 2월 10일은 아직 그 기간 안이에요. 그래서 맞는 말이에요."
+    },
+    {
+      "type": "mc",
+      "kind": "detail",
+      "q": "Was bekommt Herr Reuter an der Rezeption?",
+      "options": [
+        "eine neue Karte",
+        "etwas zu trinken",
+        "ein Sporttraining"
+      ],
+      "answer": 1,
+      "evidence": "Als kleine Entschuldigung bekommen Sie an der Rezeption zwei Getränke gratis.",
+      "pairs": [
+        [
+          "zwei Getränke gratis",
+          "etwas zu trinken"
+        ]
+      ],
+      "explain": "사우나가 닫혀 있어서 미안하다는 뜻으로 음료 두 잔을 무료로 줘요(zwei Getränke gratis). Getränke(음료)를 etwas zu trinken(마실 것)으로 바꿔 말했어요. gratis는 '공짜로'라는 뜻이에요."
+    }
+  ],
+  "grammar": [
+    {
+      "title": "zum · bis zum · ab – 언제부터, 언제까지?",
+      "term": "Zeitangaben: zum, bis zum, ab",
+      "explain": "계약서와 공식 이메일에 꼭 나오는 말이에요. bis zum은 '~까지'(그 기간 동안 계속, 또는 늦어도 그날까지)예요. ab은 '~부터'예요. zum + 날짜는 kündigen과 함께 써서 '그 날짜로 끝내다'라는 뜻이에요. 날짜는 서수로 읽어요(zum einunddreißigsten März).",
+      "pattern": "kündigen + zum + 날짜 · bis zum + 날짜 · ab + 달/날짜",
+      "examples": [
+        {
+          "de": "hiermit kündige ich meine Mitgliedschaft im Fitnessstudio „Vital“ zum 31. März.",
+          "ko": "이 이메일로 헬스장 ‘비탈’의 회원권을 3월 31일 자로 해지합니다.",
+          "mark": [
+            "zum 31. März"
+          ],
+          "parts": [
+            [
+              "hiermit",
+              "부사어"
+            ],
+            [
+              "kündige",
+              "동사"
+            ],
+            [
+              "ich",
+              "주어"
+            ],
+            [
+              "meine Mitgliedschaft im Fitnessstudio „Vital“",
+              "4격 목적어"
+            ],
+            [
+              "zum 31. März.",
+              "부사어(시간)"
+            ]
+          ]
+        },
+        {
+          "de": "Bitte schicken Sie mir bis zum 15. Februar eine Bestätigung per E-Mail.",
+          "ko": "2월 15일까지 이메일로 확인서를 보내 주시기 바랍니다.",
+          "mark": [
+            "bis zum 15. Februar"
+          ],
+          "parts": [
+            [
+              "Bitte",
+              "부사어"
+            ],
+            [
+              "schicken",
+              "동사"
+            ],
+            [
+              "Sie",
+              "주어"
+            ],
+            [
+              "mir",
+              "3격 목적어"
+            ],
+            [
+              "bis zum 15. Februar",
+              "부사어(시간)"
+            ],
+            [
+              "eine Bestätigung",
+              "4격 목적어"
+            ],
+            [
+              "per E-Mail.",
+              "부사어(방법)"
+            ]
+          ]
+        },
+        {
+          "de": "Ab April müssen Sie also nichts mehr bezahlen.",
+          "ko": "그러니까 4월부터는 요금을 내지 않으셔도 됩니다.",
+          "mark": [
+            "Ab April"
+          ]
+        }
+      ],
+      "tip": "첫 예문은 편지 첫 문장이에요. 인사말 뒤에 쉼표가 있어서 작은 글자로 시작해요. Anfang(초), Mitte(중순), Ende(말)는 전치사 없이 써요(Anfang April = 4월 초에)."
+    },
+    {
+      "title": "wegen – ~ 때문에",
+      "term": "Präposition wegen",
+      "explain": "wegen은 이유를 명사로 짧게 말해요. 글에서는 뒤에 2격을 써요. 여성은 der로 바뀌어요(eine Reparatur → wegen einer Reparatur, meine Arbeit → wegen meiner Arbeit). 말할 때는 3격도 많이 써요(wegen dem Wetter). weil은 문장과 함께, wegen은 명사와 함께 써요.",
+      "pattern": "wegen + 명사(2격) · weil + 주어 + … + 동사(끝)",
+      "examples": [
+        {
+          "de": "Wegen meiner neuen Arbeit ziehe ich aber Anfang April nach Dresden um.",
+          "ko": "그런데 새 직장 때문에 4월 초에 드레스덴으로 이사합니다.",
+          "mark": [
+            "Wegen meiner neuen Arbeit"
+          ],
+          "parts": [
+            [
+              "Wegen meiner neuen Arbeit",
+              "부사어(이유)"
+            ],
+            [
+              "ziehe",
+              "동사"
+            ],
+            [
+              "ich",
+              "주어"
+            ],
+            [
+              "aber",
+              "접속사"
+            ],
+            [
+              "Anfang April",
+              "부사어(시간)"
+            ],
+            [
+              "nach Dresden",
+              "부사어(장소)"
+            ],
+            [
+              "um.",
+              "동사(끝)"
+            ]
+          ]
+        },
+        {
+          "de": "Noch ein Hinweis: Wegen einer Reparatur bleibt unsere Sauna bis zum 20. Februar geschlossen.",
+          "ko": "한 가지 더 알려 드립니다. 수리 때문에 사우나는 2월 20일까지 문을 닫습니다.",
+          "mark": [
+            "Wegen einer Reparatur"
+          ]
+        }
+      ],
+      "tip": "같은 뜻을 weil로도 말해 보세요. Weil ich eine neue Arbeit habe, ziehe ich um(새 직장이 생겨서 이사해요). '나 때문에'는 wegen mir 또는 meinetwegen이에요."
+    },
+    {
+      "title": "kostenlos · problemlos – ~ 없는",
+      "term": "Adjektive auf -los",
+      "explain": "명사 뒤에 -los를 붙이면 '~이 없는'이라는 형용사가 돼요. die Kosten(비용) → kostenlos(무료의), das Problem(문제) → problemlos(문제없이), die Arbeit(일) → arbeitslos(실업 상태인)예요. 가운데에 -s-나 -n-이 들어가는 단어도 있어요(pausenlos, hoffnungslos).",
+      "pattern": "명사 + (-s-/-n-) + -los = ~이 없는",
+      "examples": [
+        {
+          "de": "Der erste Monat ist kostenlos, danach bezahlen Sie nur neun Euro im Monat.",
+          "ko": "첫 달은 무료이고, 그다음에는 한 달에 9유로만 내시면 됩니다.",
+          "mark": [
+            "kostenlos"
+          ],
+          "parts": [
+            [
+              "Der erste Monat",
+              "주어"
+            ],
+            [
+              "ist",
+              "동사"
+            ],
+            [
+              "kostenlos,",
+              "보어"
+            ],
+            [
+              "danach",
+              "부사어(시간)"
+            ],
+            [
+              "bezahlen",
+              "동사"
+            ],
+            [
+              "Sie",
+              "주어"
+            ],
+            [
+              "nur neun Euro",
+              "4격 목적어"
+            ],
+            [
+              "im Monat.",
+              "부사어(시간)"
+            ]
+          ]
+        },
+        {
+          "de": "Sie können jederzeit problemlos wieder kündigen.",
+          "ko": "언제든지 문제없이 다시 해지하실 수 있습니다.",
+          "mark": [
+            "problemlos"
+          ],
+          "parts": [
+            [
+              "Sie",
+              "주어"
+            ],
+            [
+              "können",
+              "동사"
+            ],
+            [
+              "jederzeit",
+              "부사어(시간)"
+            ],
+            [
+              "problemlos",
+              "부사어(방법)"
+            ],
+            [
+              "wieder",
+              "부사어"
+            ],
+            [
+              "kündigen.",
+              "동사(끝)"
+            ]
+          ]
+        }
+      ],
+      "tip": "반대로 -voll은 '~이 가득한'이에요(sinnvoll = 의미 있는). kostenlos와 gratis, umsonst는 모두 '무료로'라는 뜻이에요."
+    }
+  ],
+  "vocab": [
+    {
+      "de": "die Kündigung, -en",
+      "ko": "해지, 해약"
+    },
+    {
+      "de": "kündigen (kündigt, hat gekündigt)",
+      "ko": "해지하다"
+    },
+    {
+      "de": "die Mitgliedschaft, -en",
+      "ko": "회원 자격"
+    },
+    {
+      "de": "zufrieden",
+      "ko": "만족한"
+    },
+    {
+      "de": "um|ziehen (zieht um, zog um, ist umgezogen)",
+      "ko": "이사하다"
+    },
+    {
+      "de": "die Bestätigung, -en",
+      "ko": "확인, 확인서"
+    },
+    {
+      "de": "die Rezeption, -en",
+      "ko": "접수처"
+    },
+    {
+      "de": "verlassen (verlässt, verließ, hat verlassen)",
+      "ko": "떠나다"
+    },
+    {
+      "de": "der Vertrag, -¨e",
+      "ko": "계약"
+    },
+    {
+      "de": "enden (endet, hat geendet)",
+      "ko": "끝나다"
+    },
+    {
+      "de": "jederzeit",
+      "ko": "언제든지"
+    },
+    {
+      "de": "die Reparatur, -en",
+      "ko": "수리"
+    },
+    {
+      "de": "die Entschuldigung, -en",
+      "ko": "사과"
+    },
+    {
+      "de": "gratis",
+      "ko": "무료로"
+    }
+  ],
+  "phrases": [
+    {
+      "de": "etwas schade finden",
+      "ko": "~을 아쉽게 생각하다",
+      "ex": "Wir finden es schade, dass Sie uns verlassen.",
+      "exko": "저희를 떠나신다니 아쉽습니다."
+    },
+    {
+      "de": "etwas ab|geben",
+      "ko": "~을 반납하다, 제출하다",
+      "ex": "Meine Mitgliedskarte gebe ich an meinem letzten Tag an der Rezeption ab.",
+      "exko": "회원 카드는 마지막 날 접수처에 반납하겠습니다."
+    },
+    {
+      "de": "im Monat",
+      "ko": "한 달에",
+      "ex": "Der erste Monat ist kostenlos, danach bezahlen Sie nur neun Euro im Monat.",
+      "exko": "첫 달은 무료이고, 그다음에는 한 달에 9유로만 내시면 됩니다."
+    },
+    {
+      "de": "jemandem einen guten Start wünschen",
+      "ko": "~에게 좋은 출발을 빌다",
+      "ex": "Wir wünschen Ihnen einen guten Start in der neuen Stadt!",
+      "exko": "새 도시에서 좋은 출발을 하시기 바랍니다!"
+    }
+  ]
+}
