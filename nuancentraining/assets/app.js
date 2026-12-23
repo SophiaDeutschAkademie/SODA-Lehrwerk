@@ -280,14 +280,35 @@
       '<button class="pill" data-go="' + goTo + '">' + ICON.left + esc(label) + '</button></div>';
   }
   function tagsHTML(tags) { return tags.map(function (t) { return '<span class="nu-tag">' + TAG[t].ko + '</span>'; }).join(''); }
-  /* 기본 뜻에 무엇이 더해지는지 한눈에: 레벨 · 단어 · 더해진 뜻 */
-  function mapHTML(levels) {
-    return '<ul class="nu-map">' + levels.map(function (l) {
-      return l.cards.map(function (c, k) {
-        return '<li' + (k === 0 ? ' class="first"' : '') + '><span class="c">' + (k === 0 ? esc(l.code) : '') + '</span><span class="b">' +
-          '<span class="w" lang="de">' + esc(c.w) + '</span><span class="p">' + (c.plus ? '＋ ' + esc(c.plus) : (isBase(c) ? '기본 단어' : '')) + '</span></span></li>';
-      }).join('');
+  /* 단어 표의 한 줄: 단어 · 뜻 · 더해지는 뜻 · 표시(레벨별로 볼 때는 차이의 종류, 차이별로 볼 때는 레벨).
+     줄마다 칸이 같은 자리에 오므로 세로로 훑으며 견줄 수 있음 */
+  function rowHTML(c, mark) {
+    return '<li><span class="l"><span class="w" lang="de">' + (c.art ? '<small>' + esc(c.art) + '</small> ' : '') + esc(c.w) + '</span>' +
+      '<span class="m">' + esc(c.ko) + '</span></span>' +
+      '<span class="r"><span class="p">' + (c.plus ? '<i>＋</i> ' + esc(c.plus) : (isBase(c) ? '기본 단어' : '')) + '</span>' +
+      '<span class="g">' + mark + '</span></span></li>';
+  }
+  function rowsHTML(l) {
+    return '<ul class="nu-map">' + l.cards.map(function (c) {
+      return rowHTML(c, tagsHTML(c.tags.filter(function (t) { return t !== 'base'; })));
     }).join('') + '</ul>';
+  }
+  /* 앞 단계 되짚기: 레벨마다 표 하나 */
+  function mapHTML(levels) {
+    return levels.map(function (l) { return '<div class="nu-grp"><h2 class="nu-gh"><b>' + esc(l.code) + '</b></h2>' + rowsHTML(l) + '</div>'; }).join('');
+  }
+  /* 차이별로 보기: 레벨과 상관없이 차이의 종류(첫 번째 표시)가 같은 단어끼리 모음 */
+  function kindHTML(set) {
+    return ['base'].concat(TAG_ORDER).map(function (t) {
+      var li = '', n = 0;
+      set.levels.forEach(function (l) {
+        l.cards.forEach(function (c) {
+          if (c.tags[0] !== t) return;
+          n++; li += rowHTML(c, '<span class="nu-lvc">' + esc(l.code) + '</span>');
+        });
+      });
+      return n ? '<section class="nu-stage"><h3 class="nu-gh"><b>' + TAG[t].ko + '</b><span>' + esc(TAG[t].q) + '</span><small>' + n + '개</small></h3><ul class="nu-map">' + li + '</ul></section>' : '';
+    }).join('');
   }
 
   /* ───────── 표지 ───────── */
@@ -320,8 +341,9 @@
       var words = s.levels.map(function (l) {
         var d = p.by[l.id];
         return '<li><b class="sw-c' + (d ? ' on' : '') + '">' + esc(l.code) + (d ? ICON.ok + '<span class="vh">끝냄</span>' : '') + '</b>' +
-          '<span class="nu-words sw-w" lang="de">' + l.cards.map(function (c, k) {
-            return '<span class="w">' + (c.art ? '<small>' + esc(c.art) + '</small> ' : '') + esc(c.w) + (k < l.cards.length - 1 ? '<i>·</i>' : '') + '</span>';
+          '<span class="sw-w" lang="de">' + l.cards.map(function (c) {
+            var long = withArt(c).length > 17;
+            return '<span class="w' + (long ? ' long' : '') + '">' + (c.art ? '<small>' + esc(c.art) + '</small> ' : '') + esc(c.w) + '</span>';
           }).join(' ') + '</span></li>';
       }).join('');
       return '<li class="sitem" style="--i:' + i + '"><button class="srow" data-go="set:' + s.id + '">' +
@@ -355,14 +377,13 @@
     var p = prog(set);
     var lvs = set.levels.map(function (l) {
       var d = p.by[l.id];
-      var words = l.cards.map(function (c, k) { return '<span class="w">' + esc(c.w) + (k < l.cards.length - 1 ? '<i>·</i>' : '') + '</span>'; }).join(' ');
-      return '<li><button class="nu-lv" data-go="run:' + set.id + ':' + l.id + '" aria-label="' + esc(l.code) + ' 단계 시작">' +
-        '<span class="nu-code">' + esc(l.code) + (d ? '<span class="nu-st">' + ICON.ok + d.s + ' / ' + d.t + '</span>' : '') + '</span>' +
-        '<span class="nu-body"><span class="nu-words" lang="de">' + words + '</span><span class="nu-add">' + esc(l.add) + '</span></span>' +
-        '<span class="arrow">' + ICON.arrowR + '</span></button></li>';
+      return '<li class="nu-stage"><button class="nu-lv" data-go="run:' + set.id + ':' + l.id + '" aria-label="' + esc(l.code) + ' 단계 시작">' +
+        '<span class="nu-code">' + esc(l.code) + '</span>' +
+        '<span class="nu-body"><span class="nu-add">' + esc(l.add) + '</span>' + (d ? '<span class="nu-st">' + ICON.ok + d.s + ' / ' + d.t + '</span>' : '') + '</span>' +
+        '<span class="nu-start">' + (d ? '다시 풀기' : '시작') + ICON.arrowR + '</span></button>' + rowsHTML(l) + '</li>';
     }).join('');
     var rev = p.by.rev;
-    lvs += '<li><button class="nu-lv rev" data-go="run:' + set.id + ':review"' + (p.done ? '' : ' disabled') + ' aria-label="세트 복습 시작">' +
+    lvs += '<li class="nu-stage rev"><button class="nu-lv rev" data-go="run:' + set.id + ':review"' + (p.done ? '' : ' disabled') + ' aria-label="세트 복습 시작">' +
       '<span class="nu-code">복습' + (rev ? '<span class="nu-st">' + ICON.ok + rev.s + ' / ' + rev.t + '</span>' : '') + '</span>' +
       '<span class="nu-body"><span class="nu-words">섞어 풀기</span><span class="nu-add">' +
       (p.done ? '끝낸 단계의 문제를 섞어 다시 풀어요. 틀렸던 문제가 먼저 나와요.' : '단계를 하나 끝내면 열려요.') + '</span></span>' +
@@ -376,14 +397,22 @@
       '<span class="tag">' + POS_BY[set.pos].ko + '</span></div>' +
       '<h1 class="rd-title" lang="de">' + (set.art ? '<small>' + esc(set.art) + '</small> ' : '') + esc(set.word) + '</h1><p class="rd-title-ko">' + esc(set.ko) + '</p></div>' +
       '<p class="intro">' + esc(set.intro) + '</p>' +
-      '<section class="st-box"><h2 class="st-h">레벨별 단어 <small>STUFEN</small></h2><ol class="nu-lvs">' + lvs + '</ol></section>' +
+      '<section class="nu-wl"><div class="nu-wl-h"><h2 class="st-h">단어 <small>WORTSCHATZ</small></h2>' +
+      '<div class="nu-by" role="group" aria-label="단어를 묶는 기준">' +
+      '<button data-act="by" data-by="lv" aria-pressed="true">레벨별</button><button data-act="by" data-by="kind" aria-pressed="false">차이별</button></div></div>' +
+      '<ol class="nu-lvs" id="nu-by-lv">' + lvs + '</ol><div class="nu-kinds" id="nu-by-kind" hidden>' + kindHTML(set) + '</div></section>' +
       (p.done ? submitHTML({ set: set, lvs: doneLvs(set) }, '선생님께 기록 보내기 <small>ABGABE</small>', '선생님께 기록 보내기', lastSent(set)) + '</section>' : '') +
-      '<section class="st-box"><h2 class="st-h">더해지는 뜻 <small>ÜBERBLICK</small></h2>' +
-      '<p class="nu-base-ko">‘' + esc(set.ko) + '’에 무엇이 더해져 어느 단어가 되는지 한눈에 봐요.</p>' + mapHTML(set.levels) + '</section>' +
       '<section class="st-box"><h2 class="st-h">한 문장으로 보기 <small>EIN SATZ</small></h2>' +
       '<p class="nu-base-ko">' + esc(set.lineKo) + '</p><ol class="nu-line">' + line + '</ol></section>' +
       '<section class="st-box"><h2 class="st-h">차이의 종류 <small>MERKMALE</small></h2><ul class="nu-tags">' + tags + '</ul></section>' +
       '</main>';
+  }
+
+  /* 레벨별 ↔ 차이별. 세트를 열 때마다 레벨별로 시작합니다(단계를 시작하는 단추가 레벨별에 있으므로) */
+  function groupBy(by) {
+    document.getElementById('nu-by-lv').hidden = by !== 'lv';
+    document.getElementById('nu-by-kind').hidden = by !== 'kind';
+    [].forEach.call(document.querySelectorAll('.nu-by button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-by') === by)); });
   }
 
   /* ───────── 회차 ───────── */
@@ -541,12 +570,12 @@
   /* 바꿔 쓰기 */
   function rwHTML(w, i) {
     var r = S.rw[i] || {}, n = S.rws.length;
-    var words = S.cards.filter(function (c) { return !isBase(c); }).map(function (c) { return esc(withArt(c)); }).join(' · ');
+    var words = S.cards.filter(function (c) { return !isBase(c); }).map(function (c) { return '<span lang="de">' + esc(withArt(c)) + '</span>'; }).join('');
     var h = '<article class="q"><div class="q-h"><span class="q-no">' + (i + 1) + '</span><span class="q-kind">바꿔 쓰기 ' + (i + 1) + ' / ' + n + '</span></div>' +
       '<p class="nu-ask">밑줄 친 부분을 조건에 맞는 단어로 바꿔, 문장 전체를 다시 쓰세요.</p>' +
       '<p class="nu-base" lang="de">' + w.base + '</p>' +
       '<p class="nu-sit">' + esc(w.cond) + '</p>' +
-      '<p class="nu-hint">이 단계의 단어<span lang="de">' + words + '</span></p>' +
+      '<p class="nu-hint"><b>이 단계의 단어</b>' + words + '</p>' +
       '<textarea class="nu-ta" id="rw-ta" lang="de" rows="3" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="바꿔 쓴 문장" placeholder="여기에 독일어 문장을 쓰세요"' +
       (r.done ? ' readonly' : '') + '>' + esc(r.done ? r.text || '' : S.draft[i] || '') + '</textarea>';
     if (r.done) {
@@ -865,6 +894,7 @@
     }
     var a = t.getAttribute('data-act');
     if (a === 'words') toggleWords();
+    else if (a === 'by') groupBy(t.getAttribute('data-by'));
     else if (a === 'submit') openSubmit();
     else if (a === 'send') sendMail();
     else if (a === 'copyrec') copyRec();

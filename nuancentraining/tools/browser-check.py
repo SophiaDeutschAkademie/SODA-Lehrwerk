@@ -368,6 +368,7 @@ def set_list(page, name, sets):
     assert page.evaluate("Object.keys(localStorage).filter(k => k.indexOf('words') >= 0).length") == 0, "펼침 여부를 localStorage 에 두면 안 됨"
     # 줄의 어디를 눌러도(단어가 있는 자리도) 그 세트로 간다
     last = [s for s in sets if s["pos"] == "adj"][0]
+    page.locator(".sitem").first.locator(".swords").evaluate("e => e.scrollIntoView({ block: 'center' })")   # 작은 화면에서는 단어 자리의 가운데가 화면 밖일 수 있음
     box = page.locator(".sitem").first.locator(".swords").bounding_box()
     page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
     page.wait_for_selector(".nu-lvs")
