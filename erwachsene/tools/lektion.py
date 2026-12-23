@@ -69,12 +69,17 @@ WHO = {
     'FELIX': 'a man in his late twenties with curly reddish brown hair, a short beard and fair skin, wearing a sand colored knit sweater and slate gray trousers',
     'HARTMANN': 'a woman in her late forties with shoulder-length dark brown hair, fair skin and thin-framed glasses, wearing a slate gray blazer over a navy top and navy trousers',
     'WINKLER': 'a man in his late fifties with gray hair, a short gray beard and fair skin, wearing a navy jacket over an ivory shirt and sand colored trousers',
+    'ELIF': 'a woman in her early thirties with long wavy dark brown hair and olive skin, wearing a muted ochre vest over an ivory blouse and slate gray trousers',
+    'TAREK': 'a man in his late twenties with short curly black hair, a trimmed black beard and light brown skin, wearing an ivory shirt and navy work trousers',
+    'CLAASEN': 'a woman of about fifty with short silver blond hair, round glasses and fair skin, wearing a navy blazer over a sand colored top and slate gray trousers',
+    'BEHNKE': 'a stocky man in his late fifties with a bald head, a gray moustache and fair skin, wearing slate gray work overalls over an ivory shirt',
 }
 WHO_KURZ = {          # 한 그림 설명에 같은 이름이 두 번째로 나올 때 쓰는 짧은 말 (긴 설명을 되풀이하면 같은 사람이 둘 그려진다)
     'JIU': 'the woman in the ochre cardigan', 'DOHYUN': 'the man in the navy blazer', 'SORA': 'the woman in the gray sweater', 'LENA': 'the woman with the wavy hair',
     'BECKER': 'the woman with the gray hair', 'MARKUS': 'the man in the gray shirt', 'HOFFMANN': 'the woman with the curly hair',
     'JUNHO': 'the man in the hooded jacket', 'CLARA': 'the woman with the ponytail', 'FELIX': 'the man with the curly hair',
     'HARTMANN': 'the woman with the glasses', 'WINKLER': 'the man with the gray beard',
+    'ELIF': 'the woman in the ochre vest', 'TAREK': 'the man with the curly black hair', 'CLAASEN': 'the woman with the silver blond hair', 'BEHNKE': 'the man in the overalls',
 }
 STEPS = [('einstieg', 'Ziel', '목표'), ('hoeren', 'Hören', '듣기'), ('wortschatz', 'Wortschatz', '낱말'),
          ('grammatik', 'Grammatik', '문법'), ('training', 'Lesen und Training', '읽기와 연습'), ('sprechen', 'Aufgabe', '과제')]
