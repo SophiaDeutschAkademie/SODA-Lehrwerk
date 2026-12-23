@@ -1,0 +1,384 @@
+@id b-b2-1/5
+
+== ziel
+bild: A bright packing hall with one large slate gray packaging machine, a fine layer of green powder on its conveyor belt and small plain paper tea bags. TAREK kneels in front of the machine and wipes a small round sensor with a white cloth. CLAASEN stands beside him and looks down with a relieved smile. BEHNKE stands behind them with crossed arms and raises one eyebrow, half convinced. All three faces are clearly visible.
+alt: 초록 가루가 앉은 포장 기계 앞에서 감지기를 닦는 Tarek, 마음이 놓여 웃는 Frau Claasen, 팔짱을 끼고 반쯤 믿는 얼굴로 서 있는 Herr Behnke
+lead: 함부르크에서 화가 난 전화가 와요. 기계가 하루에 열한 번이나 멈췄대요. 고객의 불만을 듣고, 원인을 찾고, 해결책과 보상을 제안하는 법을 익혀요.
+mission: 고객의 문의와 불만에 침착하게 답하고, 원인을 설명하고, 해결책을 제안할 수 있어요.
+wort: Was genau ist passiert? | 정확히 무슨 일이 있었나요?
+wort: Das ist wirklich ärgerlich. | 정말 화가 나실 만하네요.
+wort: Ich gehe der Sache sofort nach. | 바로 알아보겠습니다.
+wort: Die Reparatur ist für Sie kostenlos. | 수리비는 받지 않겠습니다.
+mc: 화가 난 고객에게 가장 먼저 할 말은 무엇일까요? | Das tut mir leid. Was genau ist passiert?* | Das kann nicht sein. | Daran sind Sie selbst schuld.
+mc: „Der Sensor ist täglich zu reinigen.“은 무슨 뜻일까요? | 감지기를 날마다 닦아야 해요* | 감지기는 날마다 깨끗해요 | 감지기를 닦으면 안 돼요
+
+== hoeren
+-- dialog A | Das Wunderding steht | 4월 26일 목요일 아침 9시예요. Tarek이 자리를 비워서 Dohyun이 상담 전화를 받아요. | Mann=Herr Behnke
+vor: 들으면서 찾아보세요. 기계는 언제부터 말썽인가요?
+Dohyun: Kessler Technik, Dohyun Park, guten Morgen. | Kessler Technik의 Dohyun Park입니다. 안녕하세요.
+Mann: Behnke, Elbtee. Ihr Wunderding steht schon wieder. | Elbtee의 Behnke요. 그 대단한 기계가 또 멈췄어요.
+Dohyun: Guten Morgen, Herr Behnke. Das tut mir leid. Was genau ist passiert? | 안녕하세요, Herr Behnke. 죄송합니다. 정확히 무슨 일이 있었나요?
+Mann: Das frage ich Sie! Seit gestern ist die Maschine elfmal gestoppt worden. Jedes Mal steht auf dem Bildschirm: Teil austauschen. | 그건 내가 묻고 싶어요! 어제부터 기계가 열한 번이나 멈췄어요. 그때마다 화면에 '부품을 바꾸시오'라고 떠요.
+Dohyun: Das ist wirklich ärgerlich. Wurde denn schon ein Teil ausgetauscht? | 정말 화가 나시겠네요. 부품을 바꿔 보셨나요?
+Mann: Zweimal. Danach lief sie genau zehn Minuten. | 두 번이요. 그 뒤에 딱 10분 돌아갔어요.
+Dohyun: Ich schreibe alles mit, damit wir den Fehler schnell finden. Wann ist er zum ersten Mal aufgetreten? | 오류를 빨리 찾을 수 있게 모두 적고 있어요. 언제 처음 나타났나요?
+Mann: Gestern um halb zwei, gleich nach dem Schichtwechsel. | 어제 1시 반이요. 교대가 끝나고 바로요.
+Dohyun: Und wurde vorher irgendetwas verändert? | 그 전에 뭔가 바뀐 게 있었나요?
+Mann: Moment … Ja. Seit gestern wird Matcha verpackt. So ein grünes Pulver. Fragen Sie mich nicht, wer das trinkt. | 잠깐만… 네. 어제부터 말차를 포장해요. 초록색 가루예요. 누가 그걸 마시는지는 묻지 말아요.
+Dohyun: Das ist ein sehr guter Hinweis. Ich spreche sofort mit unserem Team und rufe Sie bis elf Uhr zurück. | 아주 좋은 단서예요. 바로 팀과 이야기하고 11시까지 전화드리겠습니다.
+Mann: Das haben mir andere Firmen auch schon versprochen. | 다른 회사들도 다 그렇게 약속했어요.
+Dohyun: Notieren Sie sich bitte meinen Namen und meine Durchwahl. Um elf Uhr klingelt Ihr Telefon. | 제 이름과 직통 번호를 적어 두세요. 11시에 전화가 울릴 거예요.
+Mann: Und um fünf nach elf rufe ich Ihre Chefin an. | 11시 5분에는 내가 그쪽 상사에게 전화할 겁니다.
+Dohyun: Das ist Ihr gutes Recht. Können Sie die Maschine so lange ausschalten? | 그러셔도 됩니다. 그때까지 기계를 꺼 두실 수 있을까요?
+Mann: Muss ich ja wohl. Dann wird eben wieder mit der Hand verpackt. Wie früher. | 그럴 수밖에요. 그럼 또 손으로 포장해야죠. 옛날처럼.
+Dohyun: Vielen Dank für Ihre Geduld, Herr Behnke. | 기다려 주셔서 감사합니다, Herr Behnke.
+Mann: Geduld? Davon habe ich nichts gesagt. | 기다린다고요? 그런 말은 한 적 없어요.
+
+-- dialog B | Zwei vor elf | 10시 반, 사무실이에요. Dohyun이 Elif, Tarek과 함께 원인을 찾아요. | Frau=Elif | Mann=Tarek
+vor: 들으면서 찾아보세요. 감지기는 왜 문제가 있다고 알렸나요?
+Frau: Ich habe mir die Daten von gestern angesehen. Nur Sensor sieben meldet ständig ein Problem. Die anderen elf sind ruhig. | 어제 데이터를 살펴봤어요. 7번 감지기만 계속 문제를 알려요. 나머지 열한 개는 조용해요.
+Mann: Dann ist Sensor sieben defekt. | 그럼 7번 감지기가 고장 났네요.
+Frau: Das glaube ich nicht. Nach jedem Neustart funktioniert er kurz einwandfrei. | 아닌 것 같아요. 다시 켜면 잠깐은 멀쩡하게 돌아가거든요.
+Dohyun: Seit gestern wird dort Matcha verpackt. | 어제부터 거기서 말차를 포장한대요.
+Mann: Dieses feine Pulver? Dann ist der Fall klar. Er ist nicht defekt, er ist schmutzig. | 그 고운 가루요? 그럼 알겠네요. 고장이 아니라 더러워진 거예요.
+Frau: Stimmt! Er misst mit Licht. Durch den Staub kommt nichts mehr durch. | 맞아요! 빛으로 재는 감지기거든요. 가루 때문에 빛이 못 지나가는 거예요.
+Dohyun: Lässt sich das von hier aus beheben? | 여기서 고칠 수 있어요?
+Frau: Nur zum Teil. Das Programm lässt sich so einstellen, dass die Maschine nicht mehr bei jeder Meldung stoppt. Aber der Staub bleibt. | 일부만요. 알림이 뜰 때마다 기계가 멈추지는 않게 프로그램을 맞출 수 있어요. 하지만 가루는 그대로예요.
+Mann: Der Sensor ist gut erreichbar. Er muss nur alle zwei Stunden mit einem trockenen Tuch gereinigt werden. | 감지기는 손이 잘 닿는 데 있어요. 두 시간마다 마른 천으로 닦기만 하면 돼요.
+Dohyun: Und auf Dauer? | 길게 보면요?
+Mann: Auf Dauer braucht er eine Abdeckung. Die baue ich heute noch, und morgen fahre ich hin. | 길게 보면 덮개가 필요해요. 오늘 안에 만들어서 내일 가져갈게요.
+Frau: Warum ist das eigentlich nie getestet worden? | 그런데 왜 한 번도 시험해 보지 않은 거죠?
+Dohyun: Weil im Vertrag nur Teeblätter standen. Von Pulver war nie die Rede. | 계약서에는 찻잎만 있었거든요. 가루 이야기는 나온 적이 없어요.
+Mann: Das sage ich Herrn Behnke am besten gleich. | 그걸 Herr Behnke에게 바로 말하는 게 좋겠네요.
+Dohyun: Lieber nicht. Er will nicht wissen, wer schuld ist, sondern wann die Maschine wieder läuft. | 안 하는 게 좋아요. 그분은 누구 잘못인지가 아니라 기계가 언제 다시 돌아가는지 알고 싶은 거예요.
+Mann: Und wann ist das? | 그게 언제인데요?
+Dohyun: Sobald ich angerufen habe. Es ist zwei vor elf. | 제가 전화하고 나면요. 지금 11시 2분 전이에요.
+
+-- dialog C | Ein Angebot, über das man reden kann | 다음 날인 금요일, 함부르크의 작업장이에요. Tarek이 덮개를 달았어요. | Frau=Frau Claasen | Mann=Tarek
+vor: 들으면서 찾아보세요. Tarek의 회사는 무엇을 보상하나요?
+Mann: So, Frau Claasen, die Abdeckung ist montiert. Seit acht Uhr läuft die Maschine ohne eine einzige Fehlermeldung. | 자, Frau Claasen, 덮개를 달았어요. 8시부터 오류 알림이 한 번도 없었어요.
+Frau: Das freut mich. Trotzdem muss ich etwas Unangenehmes ansprechen, Herr Haddad. Am Mittwoch und am Donnerstag haben wir fast acht Stunden verloren. | 다행이네요. 그래도 불편한 이야기를 해야겠어요, Herr Haddad. 수요일과 목요일에 거의 여덟 시간을 잃었어요.
+Mann: Das verstehe ich, und es tut uns wirklich leid. So ein Ausfall ist für Sie nicht hinnehmbar. | 이해합니다. 정말 죄송해요. 이렇게 오래 멈추는 건 받아들이실 수 없는 일이죠.
+Frau: Herr Behnkes Leute mussten bis neun Uhr abends mit der Hand verpacken. Diese Überstunden müssen bezahlt werden. | Herr Behnke의 직원들이 밤 9시까지 손으로 포장해야 했어요. 그 초과 근무는 돈을 줘야 하고요.
+Mann: Darüber habe ich mit Frau Hoffmann gesprochen. Wir möchten Ihnen entgegenkommen: Die Reparatur und die Abdeckung sind für Sie kostenlos, und der Service wird um drei Monate verlängert. | 그 일로 Frau Hoffmann과 이야기했어요. 사정을 봐 드리려고 해요. 수리와 덮개는 돈을 받지 않고, 서비스 기간은 석 달 늘려 드릴게요.
+Frau: Das ist ein Angebot, über das man reden kann. Bekomme ich das schriftlich? | 이야기해 볼 만한 제안이네요. 글로 받을 수 있을까요?
+Mann: Selbstverständlich. Herr Park schickt Ihnen heute noch eine Mail. | 물론이죠. Herr Park이 오늘 안에 메일을 보낼 거예요.
+Frau: Und was ist zu tun, wenn es wieder passiert? | 또 그러면 어떻게 해야 하죠?
+Mann: Dafür habe ich eine kurze Anleitung geschrieben. Der Sensor ist einmal pro Schicht zu reinigen. Das Tuch hängt direkt an der Maschine. | 그래서 짧은 안내문을 썼어요. 감지기는 근무조마다 한 번씩 닦으셔야 해요. 천은 기계에 바로 걸어 뒀어요.
+Frau: Ist die Anleitung auch für Leute verständlich, die noch nie an der Maschine gearbeitet haben? | 기계에서 일해 본 적 없는 사람도 이해할 수 있는 안내문인가요?
+Mann: Herr Behnke hat sie heute Morgen gelesen. Er sagt, sie sei sogar für die Geschäftsführung verständlich. | Herr Behnke가 오늘 아침에 읽어 봤어요. 경영진도 이해할 수 있겠다고 하시던데요.
+Frau: Das klingt nach Herrn Behnke. Wissen Sie, was er mir gestern erzählt hat? Um Punkt elf habe das Telefon geklingelt. Er war fast enttäuscht. | Herr Behnke다운 말이네요. 어제 저한테 뭐라고 했는지 아세요? 11시 정각에 전화가 울렸대요. 거의 실망한 얼굴이었어요.
+Mann: Und wie schmeckt dieser Matcha eigentlich? | 그런데 그 말차는 맛이 어때요?
+Frau: Wie eine Wiese. Aber er verkauft sich großartig. | 풀밭 맛이요. 하지만 아주 잘 팔려요.
+
+-- fragen
+mc: Warum ist Herr Behnke verärgert? | Die Maschine ist seit gestern elfmal gestoppt worden.* | Er muss Matcha trinken. | Dohyun hat ihn nicht zurückgerufen.
+mc: Welche Information hilft Dohyun am meisten? | Seit gestern wird ein feines Pulver verpackt.* | Früher wurde mit der Hand verpackt. | Zwei Teile wurden ausgetauscht.
+mc: Was ist die Ursache des Problems? | Staub auf dem Sensor* | ein Fehler im Vertrag | ein kaputter Bildschirm
+rf: Elif kann das Problem von Frankfurt aus vollständig lösen. | f => 프로그램만 맞출 수 있고 가루는 남아요.
+mc: Warum soll Tarek nichts über den Vertrag sagen? | Der Kunde will eine Lösung und keinen Schuldigen.* | Der Vertrag ist vertraulich. | Tarek hat ihn nicht gelesen.
+mc: Was bietet Tarek Frau Claasen an? | kostenlose Reparatur und drei Monate mehr Service* | eine neue Maschine | Geld für den Tee
+mc: Wie oft muss der Sensor gereinigt werden? | einmal pro Schicht* | alle zehn Minuten | einmal im Monat
+rf: Dohyun hat Herrn Behnke pünktlich zurückgerufen. | r
+
+-- kultur 불만을 말하고 받는 법
+p: 독일 고객은 불만을 돌려 말하지 않고 바로 말할 때가 많아요. 목소리가 딱딱해도 사람을 미워하는 것은 아니에요. 무엇이 잘못됐는지, 언제까지 어떻게 해 줄 것인지를 분명하게 답하면 금세 누그러져요. 사과는 한 번이면 충분하고, 그다음에는 해결 이야기를 해요.
+p: 약속한 시간에 다시 전화하는 것이 무엇보다 중요해요. 아직 답이 없더라도 그 시간에 전화해서 '아직 알아보고 있다'고 말해요. 그래서 통화가 끝나기 전에 언제 연락할지를 꼭 말해 둬요.
+p: 물건에 문제가 있을 때 쓰는 말도 알아 두면 좋아요. Gewährleistung은 판 사람이 법으로 져야 하는 책임이고, 새 물건은 보통 2년이에요. Garantie는 만든 회사가 스스로 해 주는 약속이어서 내용이 회사마다 달라요. Kulanz는 의무가 없는데도 호의로 해 주는 것이에요.
+mc: 회사가 의무가 없는데도 호의로 고쳐 주는 것을 무엇이라고 하나요? | Kulanz* | Gewährleistung | Reklamation
+
+== wortschatz
+-- gruppe Eine Reklamation | 불만 접수
+die Reklamation, die Reklamationen | 물건이나 서비스에 대한 불만 신고 | Reklamationen bearbeiten wir sofort. | 불만 신고는 바로 처리해요.
+beanstanden (hat beanstandet) | 잘못을 짚어 따지다 | Der Kunde beanstandet die Qualität. | 고객이 품질을 문제 삼아요.
+der Mangel, die Mängel | 흠, 결함 | Das Gerät hat einen Mangel. | 그 기계에는 흠이 있어요.
+defekt | 고장 난 | Der Bildschirm ist defekt. | 화면이 고장 났어요.
+beschädigt | 망가진, 상한 | Drei Kartons waren beschädigt. | 상자 세 개가 망가져 있었어요.
+fehlerhaft | 잘못된 데가 있는 | Die Rechnung war fehlerhaft. | 청구서에 틀린 데가 있었어요.
+der Ausfall, die Ausfälle | 멈춤, 중단 | Der Ausfall dauerte acht Stunden. | 여덟 시간 동안 멈춰 있었어요.
+auftreten (ist aufgetreten) | (문제가) 나타나다 | Wann ist der Fehler aufgetreten? | 오류는 언제 나타났어요?
+die Fehlermeldung, die Fehlermeldungen | 오류 알림 | Auf dem Bildschirm steht eine Fehlermeldung. | 화면에 오류 알림이 떠 있어요.
+der Vorfall, die Vorfälle | (안 좋은) 일 | Wir bedauern den Vorfall. | 그 일을 유감스럽게 생각해요.
+der Hinweis, die Hinweise | 단서, 알려 주는 말 | Vielen Dank für den Hinweis. | 알려 주셔서 감사합니다.
+der Ärger | 화, 골치 아픈 일 | Ich verstehe Ihren Ärger. | 화나신 마음을 이해해요.
+verärgert | 화가 난 | Der Kunde war sehr verärgert. | 고객은 몹시 화가 나 있었어요.
+unverschämt | 뻔뻔한 | Er war laut, aber nicht unverschämt. | 목소리는 컸지만 무례하지는 않았어요.
+die Vorgangsnummer, die Vorgangsnummern | 접수 번호 | Haben Sie Ihre Vorgangsnummer da? | 접수 번호를 가지고 계세요?
+
+-- gruppe Am Telefon reagieren | 불만에 답하기
+eingehen auf (ist eingegangen) | ~에 관심을 두고 답하다 | Er geht auf jede Frage ein. | 그 사람은 질문마다 성의 있게 답해요.
+ernst nehmen (hat genommen) | 진지하게 받아들이다 | Wir nehmen Ihre Kritik ernst. | 지적하신 점을 진지하게 받아들여요.
+nachgehen (ist nachgegangen) | (일을) 알아보다 | Ich gehe der Sache sofort nach. | 그 일을 바로 알아볼게요.
+sachlich | 감정을 섞지 않은 | Bleiben Sie immer sachlich. | 늘 침착하게 사실만 말하세요.
+beschwichtigen (hat beschwichtigt) | 달래다 | Er versuchte, den Kunden zu beschwichtigen. | 고객을 달래려고 했어요.
+zusichern (hat zugesichert) | 틀림없이 하겠다고 약속하다 | Das kann ich Ihnen zusichern. | 그건 약속드릴 수 있어요.
+Wort halten (hat gehalten) | 약속을 지키다 | Dohyun hat Wort gehalten. | Dohyun은 약속을 지켰어요.
+sich herausstellen (hat sich herausgestellt) | 밝혀지다 | Es hat sich herausgestellt, dass es am Staub lag. | 가루 때문이었다는 것이 밝혀졌어요.
+hinnehmen (hat hingenommen) | (안 좋은 일을) 받아들이다 | So einen Ausfall können wir nicht hinnehmen. | 이런 중단은 받아들일 수 없어요.
+die Unannehmlichkeit, die Unannehmlichkeiten | 불편 | Entschuldigen Sie die Unannehmlichkeiten. | 불편을 드려 죄송합니다.
+kulant | 너그럽게 처리하는 | Die Firma war sehr kulant. | 그 회사는 아주 너그럽게 처리해 줬어요.
+die Gutschrift, die Gutschriften | 다음에 쓰도록 돌려주는 금액 | Sie bekommen eine Gutschrift über 50 Euro. | 다음에 쓰실 수 있게 50유로를 넣어 드려요. | say=Sie bekommen eine Gutschrift über fünfzig Euro.
+die Entschädigung, die Entschädigungen | 보상 | Als Entschädigung bieten wir drei Monate Service an. | 보상으로 석 달의 서비스를 드려요.
+aufkommen für (ist aufgekommen) | (비용을) 떠맡다 | Wir kommen für den Schaden auf. | 손해는 저희가 부담해요.
+
+-- gruppe Eine Lösung finden | 해결하기
+beheben (hat behoben) | 고치다, 없애다 | Der Fehler ist behoben. | 오류를 고쳤어요.
+der Neustart, die Neustarts | 다시 켜기 | Nach dem Neustart lief alles. | 다시 켜니 다 잘 돌아갔어요.
+der Staub | 먼지, 가루 | Auf dem Sensor liegt Staub. | 감지기에 먼지가 앉아 있어요.
+das Pulver, die Pulver | 가루 | Das Pulver ist sehr fein. | 가루가 아주 고와요.
+die Abdeckung, die Abdeckungen | 덮개 | Eine Abdeckung schützt den Sensor. | 덮개가 감지기를 보호해요.
+montieren (hat montiert) | 달다, 조립하다 | Tarek montiert die Abdeckung. | Tarek이 덮개를 달아요.
+die Anleitung, die Anleitungen | 사용 안내 | Die Anleitung liegt an der Maschine. | 안내문은 기계 옆에 있어요.
+aus der Ferne | 멀리서 | Das geht auch aus der Ferne. | 멀리서도 할 수 있어요.
+die Übergangslösung, die Übergangslösungen | 임시 해결책 | Das Tuch ist nur eine Übergangslösung. | 천은 임시 해결책일 뿐이에요.
+dauerhaft | 오래가는 | Wir suchen eine dauerhafte Lösung. | 오래갈 해결책을 찾고 있어요.
+nachbessern (hat nachgebessert) | 손봐서 고치다 | Wir haben das Programm nachgebessert. | 프로그램을 손봤어요.
+vorbeugen (hat vorgebeugt) | 미리 막다 | So beugen wir neuen Fehlern vor. | 이렇게 새 오류를 미리 막아요.
+der Ersatz | 대신할 것 | Sie bekommen sofort Ersatz. | 바로 새것으로 바꿔 드려요.
+einwandfrei | 흠잡을 데 없는 | Jetzt läuft sie einwandfrei. | 이제 아주 잘 돌아가요.
+die Kundschaft | 고객들 | Unsere Kundschaft erwartet Qualität. | 우리 고객들은 품질을 기대해요.
+der Stammkunde, die Stammkunden | 단골 (여자는 die Stammkundin) | Elbtee soll ein Stammkunde werden. | Elbtee가 단골이 되면 좋겠어요.
+
+-- tafel Vier Schritte am Telefon | 화난 전화를 받는 네 단계
+p: 줄을 누르면 소리가 나요. 차례를 외워 두면 당황하지 않아요.
+r: 1. zuhören = Was genau ist passiert? | say=Erstens zuhören: Was genau ist passiert?
+r: 2. Verständnis zeigen = Das ist wirklich ärgerlich. | say=Zweitens Verständnis zeigen: Das ist wirklich ärgerlich.
+r: 3. nachfragen = Seit wann tritt das auf? | say=Drittens nachfragen: Seit wann tritt das auf?
+r: 4. zusagen = Ich rufe Sie bis elf Uhr zurück. | say=Viertens zusagen: Ich rufe Sie bis elf Uhr zurück.
+
+-- aussprache Ruhig bleiben | 침착하게 들리는 목소리
+p: 상대의 목소리가 높아지면 나는 조금 낮고 느리게 말해요. 사과하는 말은 짧게, 약속하는 말은 또박또박 말해요. 숫자와 시간에 힘을 주면 믿음이 가요.
+p: 아래 문장은 문장 끝을 내려서 말해요. 끝이 올라가면 자신 없게 들려요.
+hör: Das tut mir *leid*. Was genau ist *passiert*? | 앞은 짧게, 뒤는 천천히 | say=Das tut mir leid. Was genau ist passiert?
+hör: Ich rufe Sie *bis elf Uhr* zurück. | bis elf Uhr에 힘 | say=Ich rufe Sie bis elf Uhr zurück.
+hör: Ich gehe der Sache *sofort* nach. | sofort에 힘 | say=Ich gehe der Sache sofort nach.
+hör: Die Reparatur ist für Sie *kostenlos*. | kostenlos에 힘 | say=Die Reparatur ist für Sie kostenlos.
+
+== grammatik
+-- punkt Passiv in allen Zeiten | 여러 때의 수동
+bsp: Seit gestern *wird* Matcha *verpackt*. | 어제부터 말차가 포장되고 있어요.
+bsp: *Wurde* schon ein Teil *ausgetauscht*? | 부품을 벌써 바꿨나요?
+bsp: Die Maschine *ist* elfmal *gestoppt worden*. | 기계가 열한 번 멈췄어요.
+finde: Warum ist das nie … 빈칸에 알맞은 말은 무엇인가요? | getestet worden* | getestet geworden | testen worden
+regel: 누가 하느냐보다 무슨 일이 일어나느냐가 중요할 때 써요. werden에 Partizip II를 붙이고, 때는 werden이 나타내요. Perfekt에서는 geworden이 아니라 worden이라고 해요. 화법 조동사가 있으면 끝에 Partizip II와 werden이 나란히 와요.
+| 때 | 모양
+| 지금 | wird gereinigt
+| 지난 일 | wurde gereinigt
+| 끝난 일 | ist gereinigt worden
+| 앞일 | wird gereinigt werden
+| 해야 할 일 | muss gereinigt werden
+merke: 한 사람을 밝히려면 von과 Dativ를, 원인이나 수단은 durch를 써요. Der Fehler wurde von Elif gefunden. Er wurde durch Staub ausgelöst.
+
+-- punkt sich lassen | ~할 수 있다는 뜻의 수동
+bsp: *Lässt sich* das von hier aus *beheben*? | 여기서 고칠 수 있어요?
+bsp: Das Programm *lässt sich* leicht *einstellen*. | 프로그램은 쉽게 맞출 수 있어요.
+bsp: Der Fehler *ließ sich* schnell *finden*. | 오류는 금방 찾을 수 있었어요.
+finde: Das kann man reparieren.과 뜻이 같은 말은 무엇인가요? | Das lässt sich reparieren.* | Das lässt reparieren. | Das lassen sich reparieren.
+regel: '~될 수 있다'를 짧게 말하는 방법이에요. lassen은 주어에 맞춰 바뀌고 Infinitiv가 끝에 와요. 주어는 보통 사물이에요.
+| kann … werden | sich lassen
+| Das kann gelöst werden. | Das lässt sich lösen.
+| Die Teile können getauscht werden. | Die Teile lassen sich tauschen.
+| Das konnte nicht geklärt werden. | Das ließ sich nicht klären.
+merke: sich가 없고 사람이 주어이면 '남에게 맡기다'라는 뜻이에요. Ich lasse die Maschine reparieren. 기계를 (다른 사람에게) 고치게 해요.
+
+-- punkt sein und zu | 해야 할 일과 할 수 있는 일
+bsp: Der Sensor *ist* einmal pro Schicht *zu reinigen*. | 감지기는 근무조마다 한 번씩 닦아야 해요.
+bsp: Was *ist zu tun*, wenn es wieder passiert? | 또 그러면 어떻게 해야 하죠?
+bsp: Der Fehler *war* leicht *zu finden*. | 오류는 찾기 쉬웠어요.
+finde: Die Maschine ist vorher … 빈칸에 알맞은 말은 무엇인가요? | auszuschalten* | zu ausschalten | ausschalten zu
+regel: 안내문이나 규칙에서는 '~해야 한다'는 뜻이에요. leicht, schwer, kaum, nicht 같은 말과 함께 쓰면 '~할 수 있다, 없다'는 뜻이 돼요. 나뉘는 동사는 zu가 가운데에 들어가요.
+| 뜻 | 보기
+| 해야 한다 | Die Frist ist einzuhalten.
+| 할 수 있다 | Das ist leicht zu lernen.
+| 할 수 없다 | Er ist kaum zu verstehen.
+merke: 말로 부탁할 때 쓰면 명령처럼 딱딱하게 들려요. 사람에게는 Könnten Sie …?라고 부탁하고, 이 모양은 안내문에 쓰세요.
+
+-- punkt -bar und -lich | 할 수 있다는 뜻의 형용사
+bsp: Der Sensor ist gut *erreichbar*. | 감지기는 손이 잘 닿는 데 있어요.
+bsp: So ein Ausfall ist nicht *hinnehmbar*. | 이런 중단은 받아들일 수 없어요.
+bsp: Ist die Anleitung für alle *verständlich*? | 안내문은 누구나 이해할 수 있나요?
+finde: lösbar는 무슨 뜻인가요? | Man kann es lösen.* | Man muss es lösen. | Es ist gelöst.
+regel: 동사의 줄기에 -bar를 붙이면 '~할 수 있는'이라는 형용사가 돼요. 앞에 un-이나 nicht를 붙이면 반대가 돼요. 몇몇 낱말은 -lich를 써요.
+| 동사 | 형용사
+| lösen | lösbar, unlösbar
+| liefern | lieferbar
+| austauschen | austauschbar
+| verstehen | verständlich
+merke: 형용사이니 명사 앞에서는 어미가 붙어요. eine unlösbare Aufgabe, ein leicht verständlicher Text.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Mann: Seit heute Morgen ist die Maschine viermal gestoppt worden.
+mc: 무슨 문제인가요? | 기계가 네 번 멈췄어요* | 기계가 네 시간 늦게 왔어요 | 기계 네 대가 고장 났어요
+hör: Frau: Ich gehe der Sache nach und melde mich bis drei Uhr.
+mc: 말하는 사람은 무엇을 약속하나요? | 알아보고 3시까지 연락하기* | 3시에 찾아가기 | 세 번 전화하기
+hör: Dohyun: Der Fehler lässt sich leider nicht aus der Ferne beheben.
+mc: 무슨 뜻인가요? | 멀리서는 고칠 수 없어요* | 고칠 필요가 없어요 | 벌써 고쳤어요
+hör: Mann: Das Tuch ist einmal pro Woche auszutauschen.
+mc: 천은 어떻게 해야 하나요? | 한 주에 한 번 바꿔야 해요* | 한 주에 한 번 써야 해요 | 바꾸면 안 돼요
+
+-- ex Hören | 금요일 오후, 다른 고객이 상담 전화의 응답기에 말을 남겼어요. 듣고 답하세요. (das Gewürz: 향신료)
+audio | Eine Reklamation auf der Mailbox | Frau=Frau Nowak
+> Frau: Guten Tag, mein Name ist Nowak, Gewürzhaus Nowak in Kassel. Meine Vorgangsnummer ist die acht drei vier.
+> Frau: Ich bin, ehrlich gesagt, ziemlich verärgert. Vor zwei Wochen habe ich zwei Abdeckungen bestellt. Geliefert wurde nur eine, und die ist beschädigt.
+> Frau: Am Montag habe ich schon einmal angerufen. Mir wurde zugesichert, dass ich innerhalb von drei Tagen Ersatz bekomme. Heute ist Freitag.
+> Frau: Unsere Maschine läuft zwar, aber der Staub ist ein echtes Problem. Bei uns wird Paprika verpackt, und inzwischen ist die ganze Halle rot.
+> Frau: Ich möchte bis vier Uhr wissen, wann die Teile kommen. Sonst lasse ich sie woanders bauen.
+> Frau: Ich bin seit zwölf Jahren Stammkundin bei Ihnen. Sorgen Sie bitte dafür, dass das so bleibt. Auf Wiederhören.
+mc: Worüber beschwert sich Frau Nowak? | Es kam nur eine Abdeckung, und die ist beschädigt.* | Die Maschine ist zu laut. | Die Rechnung ist zu hoch.
+mc: Was wurde ihr am Montag zugesichert? | Ersatz innerhalb von drei Tagen* | eine neue Maschine | ein Besuch am Freitag
+rf: Bei Frau Nowak steht die Maschine still. | f => 기계는 돌아가지만 가루가 문제예요.
+mc: Was möchte sie bis vier Uhr wissen? | wann die Teile kommen* | wer ihren Anruf angenommen hat | was die Teile kosten
+rf: Frau Nowak ist eine neue Kundin. | f => 12년째 단골이에요.
+
+-- ex Lesen | Tarek이 기계 옆에 붙인 안내문이에요. 읽고 답하세요.
+text aushang | Sensor 7 reinigen
+> Der Sensor ist einmal pro Schicht zu reinigen. Das dauert weniger als eine Minute.
+> 1. Die Maschine ist vorher auszuschalten. Warten Sie, bis sie ganz steht.
+> 2. Die Abdeckung lässt sich ohne Werkzeug öffnen.
+> 3. Der Staub wird mit dem trockenen Tuch entfernt. Wasser darf nicht benutzt werden.
+> 4. Danach ist die Abdeckung wieder zu schließen. Erst dann wird die Maschine eingeschaltet.
+> 5. Bitte tragen Sie die Uhrzeit in die Liste ein.
+> Bei Fragen: Hotline Kessler Technik, 069 90009-218
+mc: Was muss man zuerst machen? | die Maschine ausschalten* | die Abdeckung öffnen | die Uhrzeit eintragen
+rf: Für die Abdeckung braucht man Werkzeug. | f => 도구 없이 열 수 있어요.
+mc: Womit soll man den Staub entfernen? | mit einem trockenen Tuch* | mit Wasser | mit der Hand
+mc: Wie oft wird der Sensor gereinigt? | einmal in jeder Schicht* | jede Minute | nur bei einer Fehlermeldung
+
+-- ex Lesen | Dohyun이 Frau Claasen에게 보낸 답변 메일이에요. 읽고 답하세요.
+text mail | Ihre Reklamation vom 26. April: unsere Lösung
+> Von: dohyun.park@kessler.example.com
+> An: b.claasen@elbtee.example.com
+> Betreff: Ihre Reklamation vom 26. April: unsere Lösung
+> Guten Tag, Frau Claasen,
+> vielen Dank für das offene Gespräch mit Herrn Haddad. Für den Ausfall am 25. und 26. April möchten wir uns noch einmal entschuldigen.
+> Die Ursache konnte schnell gefunden werden: Auf Sensor 7 lag feiner Staub. Dadurch wurde ein Fehler gemeldet, obwohl alle Teile in Ordnung waren. Inzwischen ist eine Abdeckung montiert worden, und das Programm wurde angepasst. Seitdem läuft die Maschine einwandfrei.
+> Wie besprochen, kommen wir für die Reparatur auf. Außerdem verlängern wir den Service um drei Monate, also bis zum 30. September. Für die Überstunden Ihrer Schicht bieten wir Ihnen eine Gutschrift über 600 Euro an.
+> Sollte der Fehler noch einmal auftreten, erreichen Sie mich jederzeit unter der Durchwahl 215.
+> Mit freundlichen Grüßen
+> Dohyun Park
+mc: Wofür entschuldigt sich Dohyun? | für den Ausfall der Maschine* | für die späte Rechnung | für das Gespräch mit Tarek
+mc: Was war die Ursache? | Staub auf einem Sensor* | ein defektes Teil | ein falsches Programm
+mc: Wofür ist die Gutschrift über 600 Euro? | für die Überstunden* | für die Abdeckung | für den Tee
+rf: Der Service endet jetzt drei Monate später als geplant. | r
+
+-- ex Lesen | 고객들이 남긴 평가예요. 읽고 답하세요.
+text notiz | Was unsere Kundschaft sagt
+> A: Die erste Lieferung war fehlerhaft, das kann passieren. Der Ersatz kam aber schon am nächsten Tag, und die Rechnung wurde sofort korrigiert. So wünscht man sich das.
+> B: Das Gerät läuft einwandfrei. Nur die Anleitung ist kaum zu verstehen, wenn man kein Techniker ist.
+> C: Seit drei Wochen warte ich auf eine Antwort. Am Telefon wurde mir jedes Mal etwas anderes gesagt. Das ist nicht hinnehmbar.
+mc: Wer ist trotz eines Fehlers zufrieden? | A* | B | C
+mc: Was sollte die Firma für Kunde B verbessern? | die Anleitung* | das Gerät | die Lieferung
+mc: Worüber ärgert sich Kunde C am meisten? | dass er keine klare Antwort bekommt* | dass das Gerät zu teuer ist | dass die Rechnung falsch ist
+
+-- ex Grammatik | 때에 맞는 수동의 모양을 고르세요.
+gap: Im Moment [wird|wurde|worden] die Maschine gereinigt. | 지금 기계를 청소하고 있어요.
+gap: Gestern [wurde|wird|worden] der Sensor ausgetauscht. | 어제 감지기를 바꿨어요.
+gap: Die Teile sind schon geliefert [worden|geworden|wurden]. | 부품은 벌써 왔어요. => 수동의 Perfekt에서는 worden이에요.
+gap: Der Fehler muss bis morgen behoben [werden|worden|wurden]. | 오류를 내일까지 고쳐야 해요.
+gap: Die Abdeckung wurde [von|durch|mit] Tarek montiert. | 덮개는 Tarek이 달았어요. => 한 사람은 von으로 밝혀요.
+
+-- ex Grammatik | 괄호 안의 문장을 수동으로 바꿨어요. 빈칸을 채우세요.
+gap: (Man verpackt hier Tee.) Hier [=wird] Tee verpackt. | 여기서는 차를 포장해요.
+gap: (Man stoppte die Maschine.) Die Maschine [=wurde] gestoppt. | 기계를 멈췄어요.
+gap: (Man hat mich nicht informiert.) Ich bin nicht informiert [=worden]. | 저는 알림을 받지 못했어요.
+gap: (Man muss den Kunden zurückrufen.) Der Kunde muss zurückgerufen [=werden]. | 고객에게 다시 전화해야 해요.
+
+-- ex Grammatik | sich lassen, sein + zu, -bar: 알맞은 것을 고르세요.
+gap: Der Fehler [lässt sich|lässt|lassen sich] leicht beheben. | 오류는 쉽게 고칠 수 있어요.
+gap: Die beiden Teile [lassen sich|lässt sich|lassen] einzeln austauschen. | 두 부품은 따로따로 바꿀 수 있어요.
+gap: In der Halle ist immer eine Schutzbrille [zu tragen|tragen|getragen]. | 작업장에서는 늘 보호 안경을 써야 해요.
+gap: Das Gerät ist nach der Arbeit [auszuschalten|zu ausschalten|ausschalten]. | 일이 끝나면 기계를 꺼야 해요.
+gap: Das Ersatzteil ist sofort [lieferbar|lieferlich|liefernd]. | 그 부품은 바로 보내 드릴 수 있어요.
+gap: Zum Glück war das Problem nicht [unlösbar|unlösend|ungelöst worden]. | 다행히 풀 수 없는 문제는 아니었어요.
+
+-- ex Grammatik | 뜻이 같은 문장을 고르세요.
+mc: Das lässt sich nicht ändern. | Das kann man nicht ändern.* | Das darf man nicht ändern. | Das will niemand ändern.
+mc: Die Frist ist einzuhalten. | Die Frist muss eingehalten werden.* | Die Frist wurde eingehalten. | Die Frist lässt sich verlängern.
+mc: Das Gerät ist schwer zu bedienen. | Man kann das Gerät nur schwer bedienen.* | Das Gerät ist zu schwer. | Man darf das Gerät nicht bedienen.
+mc: Der Bericht ist für alle verständlich. | Alle können den Bericht verstehen.* | Alle müssen den Bericht verstehen. | Alle haben den Bericht verstanden.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: warum / ist / das / nie / getestet / worden? | 그건 왜 한 번도 시험하지 않았죠?
+ord: der Fehler / lässt / sich / nicht / aus der Ferne / beheben. | 오류를 멀리서 고칠 수는 없어요.
+ord: die Rechnung / wird / heute noch / korrigiert. ~ heute noch / wird / die Rechnung / korrigiert. | 청구서는 오늘 안에 고쳐 드려요.
+
+-- ex Wortschatz | 고객의 말에 가장 알맞은 답을 고르세요.
+mc: „Ich warte seit zwei Wochen!“ | Das tut mir leid. Ich gehe der Sache sofort nach.* | Andere warten noch länger. | Da kann ich leider nichts machen.
+mc: „Das Gerät ist schon wieder defekt!“ | Das ist ärgerlich. Wann ist der Fehler aufgetreten?* | Das kann überhaupt nicht sein. | Haben Sie die Anleitung nicht gelesen?
+mc: „Mir wurde etwas ganz anderes gesagt!“ | Entschuldigen Sie. Was wurde Ihnen denn zugesichert?* | Dann rufen Sie die andere Person an. | Sie haben sicher falsch zugehört.
+
+-- ex Wortschatz | 알맞은 것을 고르세요.
+gap: Der Kunde war sehr [verärgert|verlängert|verändert]. | 고객은 몹시 화가 나 있었어요.
+gap: Wir [kommen|gehen|stehen] für den Schaden auf. | 손해는 저희가 부담해요.
+gap: Der Fehler ist gestern zum ersten Mal [aufgetreten|aufgeschoben|aufgeholt]. | 오류는 어제 처음 나타났어요.
+gap: Wir nehmen Ihre Kritik [ernst|streng|echt]. | 지적하신 점을 진지하게 받아들여요.
+gap: Das Tuch ist nur eine [Übergangslösung|Überwachung|Unterbrechung]. | 천은 임시 해결책일 뿐이에요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: beanstanden = sagen, dass etwas nicht in Ordnung ist ; vorbeugen = etwas tun, damit ein Problem gar nicht erst entsteht ; kulant = großzügig, obwohl man es nicht sein muss ; der Stammkunde = jemand, der immer wieder kommt ; die Übergangslösung = etwas, was nur für kurze Zeit hilft
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Vielen Dank für den [=Hinweis]. | 알려 주셔서 감사합니다.
+gap: Der Fehler ist [=behoben]. | 오류를 고쳤어요.
+gap: Dohyun hat [=Wort] gehalten. | Dohyun은 약속을 지켰어요.
+gap: Seitdem läuft die Maschine [=einwandfrei]. | 그 뒤로 기계는 아주 잘 돌아가요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Dohyun: Ich rufe Sie bis elf Uhr zurück. | 11시까지 전화드릴게요.
+dik: Mann: Der Sensor ist einmal pro Schicht zu reinigen. | 감지기는 근무조마다 한 번씩 닦아야 해요.
+dik: N: Das Problem lässt sich leicht beheben. | 그 문제는 쉽게 고칠 수 있어요.
+
+== aufgabe
+-- redemittel
+듣고 공감하기: Das tut mir sehr leid. | 정말 죄송합니다. ; Das ist wirklich ärgerlich. | 정말 화가 나시겠어요. ; Ich kann Ihren Ärger gut verstehen. | 화나신 마음을 잘 알겠습니다. ; Vielen Dank für den Hinweis. | 알려 주셔서 감사합니다.
+자세히 묻기: Was genau ist passiert? | 정확히 무슨 일이 있었나요? ; Wann ist das Problem zum ersten Mal aufgetreten? | 문제가 언제 처음 나타났나요? ; Könnten Sie mir bitte die Vorgangsnummer nennen? | 접수 번호를 알려 주시겠어요? ; Wie viele Teile sind beschädigt? | 부품이 몇 개나 망가졌나요?
+원인과 해결책 말하기: Es hat sich herausgestellt, dass die Kartons zu dünn waren. | 상자가 너무 얇았던 것으로 밝혀졌습니다. ; Das lässt sich schnell beheben. | 금방 해결할 수 있습니다. ; Sie bekommen sofort Ersatz. | 바로 새것으로 보내 드리겠습니다. ; Die Rechnung wird heute noch korrigiert. | 청구서는 오늘 안에 고치겠습니다.
+보상하고 약속하기: Wir kommen für alle Kosten auf. | 비용은 모두 저희가 부담합니다. ; Als Entschädigung bieten wir Ihnen eine Gutschrift an. | 보상으로 다음에 쓰실 수 있는 금액을 드립니다. ; Ich rufe Sie morgen um zwölf Uhr an. | 내일 12시에 전화드리겠습니다. ; Sollte das noch einmal passieren, melden Sie sich bitte direkt bei mir. | 또 그런 일이 있으면 저에게 바로 연락해 주세요.
+
+-- rolle A | Dohyun, Mann
+
+-- info 호텔에서 항의 전화가 왔어요
+p: 나는 이번 주에 Sonnfeld Leuchten GmbH의 고객 지원을 대신 맡았어요. 호텔 Lindenhof의 Frau Reuter가 전화해요. 램프 24개를 주문했는데 세 개는 유리 갓이 깨져서 왔고, 청구서에는 26개라고 적혀 있대요. 토요일에 호텔이 다시 문을 여니까 그 전에 램프를 모두 달아야 해요.
+p: 내가 할 수 있는 일은 이래요. 유리 갓 세 개는 창고에 있어서 내일 보내면 금요일까지 도착해요. 유리 갓은 따로 바꿔 달 수 있어요. 청구서는 오늘 안에 고칠 수 있어요. 보상으로 다음 주문에 쓸 수 있는 50유로를 드려도 돼요.
+
+-- projekt Meine Gesprächsnotiz | 칸을 채우면 불만 접수 메모와 답변의 뼈대가 완성돼요. | Reklamation
+feld: kunde | 고객 | Hotel Lindenhof, Frau Reuter
+feld: problem | 문제 (Passiv 문장) | Drei Glasschirme wurden beschädigt geliefert.
+feld: loesung | 해결책 (문장) | Wir schicken Ihnen morgen drei neue Schirme.
+feld: frist | 언제까지 | spätestens am Freitag
+feld: entsch | 보상 (Akkusativ) | eine Gutschrift über 50 Euro
+karte: Kunde = {kunde}
+karte: Problem = {problem}
+karte: Lösung = {loesung}
+karte: Frist = {frist}
+karte: Entschädigung = {entsch}
+satz: {problem} Das tut uns sehr leid.
+satz: {loesung}
+satz: Sie sind {frist} bei Ihnen.
+satz: Als Entschädigung bekommen Sie {entsch}.
+check: 문제를 수동으로 썼어요 ; 해결책이 분명해요 ; 언제까지 해결되는지 적었어요 ; 보상을 적었어요
+
+-- sprich Frau Reuter ist verärgert | 전화가 울려요. 메모를 보면서 침착하게 답하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Frau=Frau Reuter
+f: Frau: Guten Tag, Reuter vom Hotel Lindenhof. Von Ihren Lampen sind drei kaputt! | 안녕하세요. 호텔 Lindenhof의 Reuter예요. 보내 준 램프 중에 세 개가 깨졌어요! => Guten Tag, Frau Reuter. Das tut mir sehr leid. Was genau ist beschädigt?
+f: Frau: Die Glasschirme. Und auf der Rechnung stehen sechsundzwanzig statt vierundzwanzig Lampen! | 유리 갓이요. 게다가 청구서에는 24개가 아니라 26개라고 적혀 있어요! => Das ist wirklich ärgerlich. Ich schreibe alles mit. Könnten Sie mir bitte die Vorgangsnummer nennen?
+f: Frau: Neun null zwei. Am Samstag eröffnen wir, bis dahin müssen alle Lampen hängen. | 902요. 토요일에 문을 여니까 그 전에 램프가 다 달려 있어야 해요. => Das schaffen wir. Die Schirme lassen sich einzeln austauschen. Wir schicken morgen drei neue, sie sind spätestens am Freitag bei Ihnen.
+f: Frau: Und wer bezahlt das alles? | 그 비용은 누가 내죠? => Wir kommen natürlich für alles auf. Die Rechnung wird heute noch korrigiert.
+f: Frau: Und wenn am Freitag nichts kommt? | 금요일에 아무것도 안 오면요? => Ich gehe der Sache persönlich nach. Sobald das Paket unterwegs ist, rufe ich Sie an, spätestens morgen um zwölf.
+f: Frau: Na gut. Das klingt schon besser. | 좋아요. 그럼 좀 낫네요. => Vielen Dank für Ihre Geduld. Als Entschädigung bekommen Sie von uns eine Gutschrift über fünfzig Euro.
+
+-- schreiben Die Antwort an das Hotel | Frau Reuter에게 답변 메일을 써 보세요. 열 문장쯤 써요.
+punkt: 전화에 대한 감사와 사과 ; 무엇이 잘못됐는지 (Passiv로) ; 원인 ; 해결책과 날짜 ; 청구서 ; 보상 ; 연락할 곳
+start: Guten Tag, Frau Reuter, vielen Dank für Ihren Anruf …
+muster: Betreff: Ihre Reklamation, Vorgangsnummer 902. Guten Tag, Frau Reuter, vielen Dank für Ihren Anruf von heute Morgen. Es tut uns sehr leid, dass drei Glasschirme beschädigt geliefert wurden. Es hat sich herausgestellt, dass die Kartons für diese Lampen zu dünn waren. Sie werden ab sofort nicht mehr benutzt. Drei neue Schirme werden morgen verschickt und sind spätestens am Freitag bei Ihnen. Sie lassen sich ohne Werkzeug austauschen. Auch die Rechnung war leider fehlerhaft. Sie ist schon korrigiert worden, Sie finden sie im Anhang. Selbstverständlich kommen wir für alle Kosten auf. Als Entschädigung bieten wir Ihnen eine Gutschrift über 50 Euro an. Bei Fragen erreichen Sie mich unter der Durchwahl 340. Wir wünschen Ihnen eine schöne Eröffnung! Mit freundlichen Grüßen, Minji Choi
+check: 제목에 접수 번호가 있나요? ; 사과는 한 번만, 짧게 했나요? ; 잘못된 일을 수동으로 썼나요? ; 날짜가 분명한가요? ; 고객이 다음에 누구에게 연락할지 알 수 있나요?
+
+-- kann
+Ich kann am Telefon ruhig auf eine Beschwerde reagieren. | 전화로 불만을 들었을 때 침착하게 답할 수 있어요.
+Ich kann nach Einzelheiten fragen und die Ursache erklären. | 자세한 내용을 묻고 원인을 설명할 수 있어요.
+Ich kann eine Lösung und eine Entschädigung anbieten. | 해결책과 보상을 제안할 수 있어요.
+Ich kann Anleitungen mit Passiv, sein + zu und -bar verstehen. | 수동과 sein + zu, -bar가 들어간 안내문을 이해할 수 있어요.
+
+-- tipp 사과는 한 번, 약속은 분명하게
+p: 불만 메일에 답할 때 사과를 여러 번 되풀이하면 읽는 사람은 오히려 답답해요. 첫머리에 한 번 사과하고, 나머지는 원인과 해결책, 날짜로 채우세요. 읽는 사람이 메일을 닫을 때 '그래서 언제 되지?'라는 물음이 남지 않으면 잘 쓴 답장이에요.
+p: 잘못을 말할 때는 수동을 쓰면 좋아요. Wir haben einen Fehler gemacht는 솔직한 말이고, Leider wurde die falsche Zahl eingetragen은 사람을 탓하지 않는 말이에요. 상황에 맞게 골라 쓰세요.
