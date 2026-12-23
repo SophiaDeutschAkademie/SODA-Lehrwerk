@@ -246,6 +246,11 @@ def parse(path):
         s = raw.strip()
         if not s or s.startswith('#'):
             continue
+        m = re.match(r'^zu (\S+): (.+)$', s)               # 「zu s-c1-1: p: …」: 그 단계가 아직 비공개일 때만 들어가는 줄
+        if m:
+            if not zu(m.group(1)):
+                continue
+            s = m.group(2).strip()
         try:
             if s.startswith('@'):
                 k, _, v = s[1:].partition(' ')
@@ -487,7 +492,7 @@ _PAGES = []
 
 
 def status():
-    """erwachsene/tools/status.json: {"public": 공개 여부(true/false 또는 공개한 교재 폴더 목록), "ohne_audio": [음성을 아직 만들지 않은 단계], "ohne_bild": [그림을 아직 그리지 않은 단계]}"""
+    """erwachsene/tools/status.json: {"public": 공개 여부(true/false 또는 공개한 교재 폴더 목록), "ohne_audio": [음성을 아직 만들지 않은 단계], "ohne_bild": [그림을 아직 그리지 않은 단계], "zu": [공개한 교재 안에서 아직 비공개인 단계]}"""
     try:
         return json.load(open(os.path.join(T, 'status.json'), encoding='utf-8'))
     except (OSError, ValueError):
@@ -500,6 +505,11 @@ def is_public(bid=None):
     if isinstance(v, list):
         return bid in v if bid else bool(v)
     return bool(v)
+
+
+def zu(lv_id):
+    """공개한 교재 안에서 아직 비공개인 단계인가(status.json 의 zu). 화면은 만들지만 noindex 를 넣고, 목차·앞 단계·사이트맵에서 잇지 않는다."""
+    return lv_id in (status().get('zu') or [])
 
 
 def ohne_audio(lv_id):
@@ -1824,7 +1834,7 @@ class Page:
                 body = body.replace(alt, neu)
             hinweis = '<p class="na-hinweis">음성은 준비 중이에요. 듣기 단추와 받아쓰기는 음성이 올라오면 쓸 수 있어요. 그동안은 글을 읽으면서 공부해요.</p>'
         rep = {
-            '__ROBOTS__': '' if is_public(book['id']) else '<meta name="robots" content="noindex">\n',
+            '__ROBOTS__': '' if is_public(book['id']) and not zu(lv['id']) else '<meta name="robots" content="noindex">\n',
             '__NA__': ' data-na="1"' if (self.na and self.nan) else '', '__HINWEIS__': hinweis,
             '__ALT__': ' data-alt="1"' if self.wahl else '',          # 공통 과정: 두 교재에 따로 있던 때의 기록을 옮겨 온다 (lektion.js)
             '__TITLE__': E(title), '__DESC__': E(desc), '__URL__': url, '__ID__': self.pid, '__LEVEL__': lv['hid'], '__TYP__': p['typ'],
@@ -1853,7 +1863,7 @@ def cmd_site(draft=False):
     rd = lambda f: open(os.path.join(T, 'blocks', f), encoding='utf-8').read()
     sys.path.insert(0, os.path.join(ROOT, 'tools')); import fz; fz.muss(['erwachsene/lektion.css'])          # 글자 크기 배율(오른쪽 위 「가」 버튼)을 따르는지
     tpl = tpl.replace('<!--SODA_THEME_JS-->', rd('soda-theme-js.html')).replace('<!--SODA_FZ-->', rd('soda-fz.html')).replace('/*SODA_DARK_SHARED*/', rd('soda-dark-shared.css')).replace('__VER__', asset_ver())
-    ps = have_src(); allsrc = [(q, parse(src_path(q['id']))) for q in ps]; ready = []; ohne = []
+    ps = have_src(); allsrc = [(q, parse(src_path(q['id']))) for q in ps]; ready = []; ohne = []; geschlossen = []
     for book in books():
         mine = [(p, L) for p, L in allsrc if p['lv']['id'] in book['levels']]; ok = []
         for p, L in mine:
@@ -1869,7 +1879,7 @@ def cmd_site(draft=False):
             prev = next((allp[k] for k in range(i - 1, -1, -1) if allp[k]['id'] in ok and allp[k]['lv']['id'] == p['lv']['id']), None)
             nxt = next((allp[k] for k in range(i + 1, len(allp)) if allp[k]['id'] in ok and allp[k]['lv']['id'] == p['lv']['id']), None)
             if nxt is None:      # 단계의 마지막 화면: 그 뒤에 열려 있는 첫 화면(다음 단계)으로 잇는다. 아직 만들지 않은 복습·평가는 건너뛴다
-                nxt = next((allp[k] for k in range(i + 1, len(allp)) if allp[k]['id'] in ok), None)
+                nxt = next((allp[k] for k in range(i + 1, len(allp)) if allp[k]['id'] in ok and (zu(p['lv']['id']) or not zu(allp[k]['lv']['id']))), None)      # 공개한 단계에서 비공개 단계로는 잇지 않는다
             pg = Page(p, L, book, draft)
             pg.prev = next(((q, M) for q, M in mine if q['lv']['id'] == p['lv']['id'] and q['typ'] == 'lektion' and q['nr'] == p['nr'] - 1), None)
             out = pg.render(tpl, (prev, nxt))
@@ -1880,10 +1890,13 @@ def cmd_site(draft=False):
             if pg.na and pg.nan and p['id'] not in ohne:
                 ohne.append(p['id'])                                      # 음성이 아직 없는 화면 (목차 안내에 쓴다)
         for x in ok:
-            if x not in ready:
-                ready.append(x)
-        print(book['id'], '열린 화면:', ok)
-    json.dump({'open': ready, 'na': ohne, 'date': datetime.date.today().isoformat()}, open(os.path.join(T, 'open.json'), 'w'), indent=0)
+            ziel = geschlossen if zu(x.split('/')[0]) else ready                 # 비공개 단계의 화면은 open 에 넣지 않는다 (목차와 사이트맵이 open 을 읽는다)
+            if x not in ziel:
+                ziel.append(x)
+        print(book['id'], '열린 화면:', [x for x in ok if x in ready])
+        if [x for x in ok if x in geschlossen]:
+            print(book['id'], '비공개 단계의 화면:', [x for x in ok if x in geschlossen])
+    json.dump({'open': ready, 'zu': geschlossen, 'na': ohne, 'date': datetime.date.today().isoformat()}, open(os.path.join(T, 'open.json'), 'w'), indent=0)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # 성인 교재 세 권: SODA Basis, SODA Studium, SODA Beruf
 
-성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 세 권의 목차와 본문 120화면(과 84개, 복습 24개, 단계 평가 12개)이 모두 있습니다. 「성인 독일어」는 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」는 40화면(과 28개, 복습 8개, 단계 평가 4개), 「직장인 독일어」는 22화면(과 16개, 복습 4개, 단계 평가 2개)입니다. 「성인 독일어」는 2026.11.29에, 「대학생 독일어」는 2026.12.07에 공개했습니다(그때는 B2.1과 B2.2, 2026.12.24에 C1.1과 C1.2를 더함). 「직장인 독일어」는 본문이 모두 있지만 비공개이고, 음성을 만든 뒤에 공개합니다(`tools/status.json` 의 `public` 이 `["basis", "studium"]`). 음성은 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄)과 「대학생 독일어」 B2.1과 B2.2의 22화면(2026.12.03에 만든 1,609줄과 1,692줄)에 있습니다. 2026.12.24에 올린 네 단계(「대학생 독일어」 C1.1과 C1.2, 「직장인 독일어」 B2.1과 B2.2, 모두 40화면)는 음성을 나중에 만들기로 하고 글과 그림만 먼저 올렸습니다(`status.json` 의 `ohne_audio` 에 네 단계). 그림은 모든 단계에 있습니다(`ohne_bild` 는 비어 있습니다).
+성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 세 권의 목차와 본문 120화면(과 84개, 복습 24개, 단계 평가 12개)이 모두 있습니다. 「성인 독일어」는 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」는 40화면(과 28개, 복습 8개, 단계 평가 4개), 「직장인 독일어」는 22화면(과 16개, 복습 4개, 단계 평가 2개)입니다. 「성인 독일어」는 2026.11.29에, 「대학생 독일어」는 2026.12.07에 B2.1과 B2.2를 공개했습니다. 「대학생 독일어」의 C1.1과 C1.2는 2026.12.24에 화면을 만들었고, 음성을 만든 뒤에 공개합니다(`tools/status.json` 의 `zu`. 아래 「공개할 때」). 「직장인 독일어」는 본문이 모두 있지만 비공개이고, 음성을 만든 뒤에 공개합니다(`tools/status.json` 의 `public` 이 `["basis", "studium"]`). 음성은 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄)과 「대학생 독일어」 B2.1과 B2.2의 22화면(2026.12.03에 만든 1,609줄과 1,692줄)에 있습니다. 2026.12.24에 올린 네 단계(「대학생 독일어」 C1.1과 C1.2, 「직장인 독일어」 B2.1과 B2.2, 모두 40화면)는 음성을 나중에 만들기로 하고 글과 그림만 먼저 올렸습니다(`status.json` 의 `ohne_audio` 에 네 단계). 그림은 모든 단계에 있습니다(`ohne_bild` 는 비어 있습니다).
 
 | 교재 | 이름 | 대상 | 범위 | 목차 주소 |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Lehrwerk 목차에서는 「성인 독일어」와 「대학생 독일어」 칸
 
 「대학생 독일어」 본문이 있는 화면 (2026.12.03): B2.1 Auf dem Campus: Lektion 1 Einschreibung und Orientierung, 2 Vorlesung und Mitschrift, 3 Fachtexte lesen, 4 Im Seminar, 5 Das Referat, 6 Grafiken beschreiben, 7 Wohnen und Finanzieren, 8 Lernen und Prüfungen, Wiederholung 1·2, Stufentest. B2.2 Argumentieren: Lektion 1 Pro und Contra, 2 Wissenschaftssprache, 3 Zitieren und Quellen, 4 Sprechstunde, 5 Die Hausarbeit, 6 Forschung und Ethik, 7 Praktikum und Berufseinstieg, 8 Bilanz, Wiederholung 1·2, Stufentest. 주소는 `studium/b2-1/1/`, `studium/b2-2/wiederholung-1/`, `studium/b2-2/stufentest/` 꼴입니다. B2부터는 과제가 한 가지입니다(대학 과제와 직장 과제로 나뉘지 않습니다). 음성과 그림은 2026.12.03에 넣었습니다.
 
-「대학생 독일어」에 더한 화면 (2026.12.24, 음성 없음): C1.1 Verstehen: Lektion 1 Wissen und Lernen, 2 Sprache und Denken, 3 Gesellschaft im Wandel, 4 Wirtschaft und Globalisierung, 5 Technik und künstliche Intelligenz, 6 Gesundheit und Psyche, Wiederholung 1·2, Stufentest. C1.2 Mitgestalten: Lektion 1 Umwelt und Verantwortung, 2 Medien und Öffentlichkeit, 3 Wissenschaft und Ethik, 4 Stadt und Mobilität, 5 Arbeit und Bildung der Zukunft, 6 Kultur und Identität, Wiederholung 1·2, Stufentest. C1의 과는 순서가 일곱입니다(아래 「한 과의 순서」).
+「대학생 독일어」에 더한 화면 (2026.12.24, 음성 없음, 비공개): C1.1 Verstehen: Lektion 1 Wissen und Lernen, 2 Sprache und Denken, 3 Gesellschaft im Wandel, 4 Wirtschaft und Globalisierung, 5 Technik und künstliche Intelligenz, 6 Gesundheit und Psyche, Wiederholung 1·2, Stufentest. C1.2 Mitgestalten: Lektion 1 Umwelt und Verantwortung, 2 Medien und Öffentlichkeit, 3 Wissenschaft und Ethik, 4 Stadt und Mobilität, 5 Arbeit und Bildung der Zukunft, 6 Kultur und Identität, Wiederholung 1·2, Stufentest. C1의 과는 순서가 일곱입니다(아래 「한 과의 순서」).
 
 「직장인 독일어」 본문이 있는 화면 (2026.12.24, 음성 없음, 비공개): B2.1 Im Team: Lektion 1 Der Einstieg, 2 E-Mails und Telefonate, 3 Besprechungen, 4 Termine und Projekte, 5 Kunden und Service, 6 Zahlen und Grafiken, 7 Vertrag und Rechte, 8 Feedback und Konflikte, Wiederholung 1·2, Stufentest. B2.2 Verantwortung: Lektion 1 Der nächste Schritt, 2 Präsentieren, 3 Verhandeln, 4 Berichte, 5 Interkulturell arbeiten, 6 Digital arbeiten, 7 Weiterbildung und Karriere, 8 Bilanz, Wiederholung 1·2, Stufentest. 주소는 `beruf/b2-1/1/`, `beruf/b2-2/stufentest/` 꼴입니다. 과마다 대화가 셋이고, 복습의 실전 과제는 회의록(B2.1), 고객 불만 처리(B2.1), 제안서와 협상(B2.2), 이력서와 지원서(B2.2)입니다.
 
@@ -189,7 +189,7 @@ erwachsene/tools/inhalt.json   교재 세 권(books), 단계(levels), 과의 순
 erwachsene/tools/build.py      목차 빌드: basis/index.html, studium/index.html, beruf/index.html, 세 폴더의 manifest.webmanifest
 erwachsene/tools/shell.html    목차 화면 틀 (청소년 교재 목차와 같은 모양, 교재마다 색만 다름)
 erwachsene/tools/icons.py      앱 아이콘 만들기: basis/icons/, studium/icons/, beruf/icons/
-erwachsene/tools/status.json   공개 여부(public), 음성을 아직 만들지 않은 단계(ohne_audio), 그림을 아직 만들지 않은 단계(ohne_bild)
+erwachsene/tools/status.json   공개 여부(public), 음성을 아직 만들지 않은 단계(ohne_audio), 그림을 아직 만들지 않은 단계(ohne_bild), 공개한 교재 안의 비공개 단계(zu)
 erwachsene/tools/blocks/       다크 모드 스위치, 홈 버튼, 글자 크기 버튼(soda-fz.html), 「홈 화면에 앱 추가」 공통 조각
 erwachsene/tools/lektion.py    과 화면 도구: check, prompts, img, site, tts, cut
 erwachsene/tools/page.html     과 화면 틀
@@ -218,14 +218,24 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 
 ## 공개할 때
 
-`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis", "studium"]` 입니다. 공개는 교재 단위입니다. 「대학생 독일어」는 2026.12.07에 B2.1과 B2.2만 화면이 있는 채로 공개했으므로, C1.1과 C1.2는 2026.12.24에 화면을 만들어 올리면서 함께 공개됐습니다(음성 없이). 「직장인 독일어」는 음성을 만든 뒤에 공개하기로 했습니다(2026.12.24). 본문은 모두 있으므로, 음성을 넣은 다음 아래 순서대로 하면 됩니다.
+`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis", "studium"]` 입니다. 공개는 교재 단위이고, 공개한 교재 안에서 아직 보이지 않게 할 단계는 `zu` 에 적습니다(아래 「공개한 교재의 단계 하나를 비공개로 둘 때」). 「직장인 독일어」는 음성을 만든 뒤에 공개하기로 했습니다(2026.12.24). 본문은 모두 있으므로, 음성을 넣은 다음 아래 순서대로 하면 됩니다.
 
 1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium", "beruf"]`).
-2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 40개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
+2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
 3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="beruf/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
 4. `notices.json` 에 공지를 올립니다.
 
 비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon buch" aria-disabled="true">` 와 `<span class="meta st">작업 중</span>` 으로 되돌립니다.
+
+### 공개한 교재의 단계 하나를 비공개로 둘 때 (2026.12.24)
+
+`tools/status.json` 의 `zu` 에 단계 id를 적습니다(지금은 `["s-c1-1", "s-c1-2"]`). 그 단계의 화면은 만들어지지만 noindex가 들어가고, 목차에는 「이 단계의 본문은 준비 중이에요」가 나오며 링크가 걸리지 않습니다. 앞 단계의 단계 평가에서도 그 단계로 넘어가지 않고, 사이트맵에도 들어가지 않습니다(`open.json` 의 `open` 이 아니라 `zu` 에 적힙니다). 주소를 직접 열면 볼 수 있으므로 원고를 검토할 때 씁니다(`studium/c1-1/1/`, `studium/c1-2/1/`. 화면끼리는 「다음」으로 이어집니다).
+
+C1.1과 C1.2는 2026.12.24 새벽에 음성 없이 잠깐 공개됐다가 같은 날 내렸습니다. 음성을 만든 뒤 공개하는 차례:
+
+1. `ohne_audio` 와 `zu` 에서 두 단계를 뺍니다.
+2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드를 실행합니다. 목차 링크, 「본문은 …까지 올라와 있어요」, 사이트맵, B2.2 단계 평가의 「C1.1의 과는 아직 준비 중이에요」(원고의 `zu s-c1-1:` 줄)가 저절로 바뀝니다.
+3. 루트 `index.html` 의 대학생 칸 날짜를 그날로 고치고 `notices.json` 에 공지를 올립니다(내린 공지는 커밋 76d0312c 의 `2026-12-24-studium-c1` 에 있습니다. 음성이 없다는 문장은 뺍니다).
 
 과 화면 틀(`tools/page.html`)과 목차 틀(`tools/shell.html`)에는 GoatCounter 줄(`#soda-analytics`) 바로 아래에 접속자 카운터(`#soda-presence`)가 들어 있습니다. 2026.12.06에 카운터를 화면에만 넣고 틀에는 넣지 않아서 다시 만들 때 빠졌던 것을 2026.12.07에 틀에도 넣었습니다(`jugend/tools/`, `kinder/tools/` 의 틀도 같이 고침).
 
@@ -305,9 +315,9 @@ B2.1의 음성은 들어 보지 않았습니다. 대신 열 묶음(Frau 2, Prof.
 
 B2.2의 음성도 들어 보지 않았습니다. 일곱 묶음(Felix 1, Prof. Winkler 2, 해설 2, Clara 1, Junho 1)을 음성 인식으로 받아써 대본과 견주었습니다. 598낱말이 모두 대본과 같았고(표기만 다른 곳이 둘: Dr., Onlinebefragung), 받아쓴 낱말 시각으로 본 조각 54개의 자른 자리도 모두 맞았습니다. 나머지 144묶음은 자르기 검사만 거쳤습니다. 받아쓰기에는 350초에 1,927크레딧이 들었습니다. 올린 자산 노드를 `creative_transcribe_audio` 에 이어서 받아썼고, 설정을 바꾸지 않아도 결과에 낱말 시각이 함께 왔습니다. 이 날 B2.2에 쓴 크레딧은 음성 100,418, 그림 432(계정에는 한 장에 48로 잡혔습니다), 받아쓰기 1,927을 더해 102,777이고, 작업 뒤 계정 사용량은 476,978(한도 610,000)입니다.
 
-2026.12.24에 「대학생 독일어」 C1.1(65,189자), C1.2(55,412자)와 「직장인 독일어」 B2.1(82,882자), B2.2(85,009자)의 40화면을 음성 없이 올렸습니다(`ohne_audio` 에 네 단계. 글자 수는 쉼 표시 포함, `check 단계` 의 마지막 줄). 모두 288,492자, 3,789줄입니다. 지난 단계들은 실제 청구가 글자 수의 1.033~1.035배였고, Lena의 대사(C1.2에 약 3,800자)는 2.5배일 수 있으므로 약 300,000크레딧으로 봅니다. 계정의 한 달 한도는 731,212이고(2026.12.24에 677,747을 씀) 다음 한도는 2027.01.01 09:33(한국 시각)에 시작합니다. 새로 말하는 사람(Elif, Tarek, Frau Claasen, Herr Behnke, Herr Jang, 교수들)은 이름 없는 여자와 남자의 목소리(Ela, Ben)를 씁니다. 한 대화에 이름 없는 여자와 남자가 한 명씩만 나오게 썼습니다.
+2026.12.24에 「대학생 독일어」 C1.1(65,189자), C1.2(55,412자)와 「직장인 독일어」 B2.1(82,882자), B2.2(85,009자)의 40화면을 음성 없이 올렸습니다(`ohne_audio` 에 네 단계. 글자 수는 쉼 표시 포함, `check 단계` 의 마지막 줄). 모두 288,492자, 3,789줄입니다. 지난 단계들은 실제 청구가 글자 수의 1.033~1.035배였고, Lena의 대사(C1.2에 약 3,800자)는 2.5배일 수 있으므로 약 300,000크레딧으로 봅니다. 계정의 한 달 한도는 731,212이고(2026.12.24에 677,747을 씀) 다음 한도는 2027.01.01 09:33(한국 시각)에 시작합니다. 음성을 만들면 C1.1과 C1.2, 「직장인 독일어」를 공개합니다(2026.12.24에 정함). 새로 말하는 사람(Elif, Tarek, Frau Claasen, Herr Behnke, Herr Jang, 교수들)은 이름 없는 여자와 남자의 목소리(Ela, Ben)를 씁니다. 한 대화에 이름 없는 여자와 남자가 한 명씩만 나오게 썼습니다.
 
-2026.12.24에 도구가 달라진 것: (1) C1의 순서 일곱(`STEPS_C`, `== lesen`), 긴 글 `text artikel`, 짜임표 `text schema`. (2) C1과 직장인 단계는 과제의 입력 칸을 140자까지, 글쓰기 칸을 열두 줄로 넓혔습니다. (3) 그림 설명의 인물 ELIF, TAREK, CLAASEN, BEHNKE(`WHO`, `WHO_KURZ`). (4) 꺾은선(`kurve`)의 첫 값이 가로축 이름과 겹치면 세로축을 한 칸 아래에서 시작합니다. (5) `lektion.css`: 직장인 교재의 서식(`formular`)은 이름 칸을 넓히고 폭 480px 이하에서는 위아래로 쌓습니다. 안내문(`aushang`)의 글은 왼쪽 맞춤, 보통 굵기입니다(제목만 가운데). 메일 머리의 이름 칸을 좁혔습니다. 받는 사람 아래의 `Kopie:` 줄도 머리에 들어가고, 메일 주소는 @ 뒤에서 줄을 바꿉니다. 문장 속 보기 단추는 좁은 화면에서 낱말이 끊기지 않고 줄을 바꿉니다.
+2026.12.24에 도구가 달라진 것: (1) C1의 순서 일곱(`STEPS_C`, `== lesen`), 긴 글 `text artikel`, 짜임표 `text schema`. (2) C1과 직장인 단계는 과제의 입력 칸을 140자까지, 글쓰기 칸을 열두 줄로 넓혔습니다. (3) 그림 설명의 인물 ELIF, TAREK, CLAASEN, BEHNKE(`WHO`, `WHO_KURZ`). (4) 꺾은선(`kurve`)의 첫 값이 가로축 이름과 겹치면 세로축을 한 칸 아래에서 시작합니다. (5) `lektion.css`: 직장인 교재의 서식(`formular`)은 이름 칸을 넓히고 폭 480px 이하에서는 위아래로 쌓습니다. 안내문(`aushang`)의 글은 왼쪽 맞춤, 보통 굵기입니다(제목만 가운데). 메일 머리의 이름 칸을 좁혔습니다. 받는 사람 아래의 `Kopie:` 줄도 머리에 들어가고, 메일 주소는 @ 뒤에서 줄을 바꿉니다. (6) 공개한 교재 안의 비공개 단계(`status.json` 의 `zu`, 원고의 `zu 단계: 줄`). 문장 속 보기 단추는 좁은 화면에서 낱말이 끊기지 않고 줄을 바꿉니다.
 
 2026.12.03에 도구가 달라진 것(`tools/lektion.py`): (1) `cut`(`split_words`): 낱말 줄(낱말꼴과 예문 두 조각)의 경계는 알려 준 낱말 시각에 가장 가까운 쉼으로 잡습니다. 그 시각이 어긋나면 경계가 낱말꼴 사이의 쉼표(「die Mensa, | die Mensen. Mittags …」)에 잡힙니다. 그렇게 잡힌 앞 조각이 글자 수에 견주어 너무 짧으면(두 조각 길이의 비를 글자 수의 비로 나눈 값의 로그가 −0.9보다 작으면) 뒤쪽 쉼 가운데 길이 비율이 가장 맞는 곳으로 옮기고, 그 묶음의 줄 끝에 `moved N` 을 적습니다. 예전 다섯 단계의 받은 음성(4,370줄)으로 견주었더니, 그때 손으로 다시 잘랐던 아홉 줄(`a22_n_02` 넷, `b11_n_02` 넷, `b12_n_18` 하나)만 바뀌고 나머지는 그대로였습니다. 그때 쓰던 `fixsplit.py` 는 이제 쓰지 않습니다. (2) `tts`: 문법 예문과 같은 문장을 등장인물이 그 과에서 말하면 화면은 그 사람의 음성을 쓰므로, 그 문장은 해설 목소리로 따로 만들지 않습니다. B2.1의 음성은 이것을 고치기 전에 만들어서 쓰이지 않는 파일이 17개 있습니다(예전 단계에도 단계마다 3개에서 12개 있습니다). `check` 의 음성 글자 수도 이 문장들을 빼고 셉니다(B2.1은 94,596자에서 93,589자가 됐습니다).
 
