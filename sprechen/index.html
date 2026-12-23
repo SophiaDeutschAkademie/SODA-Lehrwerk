@@ -4748,6 +4748,44 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       groupsKo: '산·산장·준비물과 길 안내',
       groups: [/(berg|gipfel|hütte|\btal\b|wiese|wald|wander|natur|aussicht|bergbahn)/, /(rucksack|karte|sonnencreme|pullover|wasser|brot|pause|fahrplan|reservier|übernacht|wirtin)/, /(norden|süden|westen|osten|nördlich|südlich|westlich|östlich|steil|\bweg\b|führt|umkehr|plötzlich|erreichen)/],
       gramKo: '방위·전치사 표현을 썼다(nördlich, an … vorbei, zum ersten Mal, zu dritt)', gramRe: /(norden|süden|westen|osten|nördlich|südlich|westlich|östlich|\ban [a-zäöüß ]{0,15}vorbei|\bum [a-zäöüß ]{0,15}herum|zum ersten mal|zu (zweit|dritt|viert)|\bbis zu(r|m)?\b)/, gramNote: '표현 {v}회'
+    },
+    {
+      no: '17', title: 'Mein erster Arbeitstag', topicDe: 'Arbeit, Kollegen und Telefon',
+      lead_ko: '일과 직장, 동료, 전화하기에 대해 파트너와 약 3분 동안 이야기합니다.',
+      summary_ko: '하는 일과 근무 시간, 직장 동료, 쉬는 시간, 전화할 때 쓰는 말을 파트너와 약 3분 동안 자유롭게 이야기합니다.',
+      titleKo: "첫 출근 날", topicKo: "일, 동료, 전화",
+      leitKo: ["일을 합니까? 어디에서 무슨 일을 합니까? (또는 어떤 일을 하고 싶습니까?)", "언제 일을 시작하고 언제 퇴근합니까?", "동료들은 어떻습니까? 쉬는 시간에 무엇을 합니까?", "출근 첫날에 무엇을 해야 하고, 무엇은 하지 않아도 됩니까?", "전화로 누구를 바꿔 달라고 할 때 뭐라고 말합니까?"],
+      cardsKo: ["동료", "회사", "시간제 근무", "퇴근", "쉬는 시간", "시간을 지키는", "메시지", "(전화를) 연결하다"],
+      sayKo: ["저는 카페에서 종업원으로 일합니다.", "아홉 시에 일을 시작합니다.", "금요일에 쉽니다.", "알버스 씨와 통화할 수 있을까요?", "저는 외국에서 일하고 싶습니다."],
+      leit: ['Arbeitest du? Wo und als was? (Oder: Was würdest du gern machen?)', 'Wann fängst du mit der Arbeit an? Wann hast du Feierabend?', 'Wie sind deine Kollegen? Was macht ihr in der Pause?', 'Was muss man am ersten Arbeitstag machen? Was muss man nicht machen?', 'Was sagst du am Telefon, wenn du mit jemandem sprechen möchtest?'],
+      cards: ['die Kollegin', 'die Firma', 'die Teilzeit', 'der Feierabend', 'die Pause', 'pünktlich', 'die Nachricht', 'verbinden'],
+      say: ['Ich arbeite als Kellner in einem Café.', 'Um neun fange ich mit der Arbeit an.', 'Am Freitag habe ich frei.', 'Kann ich bitte mit Frau Albers sprechen?', 'Ich würde gern im Ausland arbeiten.'],
+      facts: 'Du arbeitest seit zwei Monaten bei einer Fahrradfirma und berätst dort Kunden am Telefon, dreißig Stunden pro Woche, also in Teilzeit. Am ersten Tag bist du zu spät gekommen, weil dein Bus nicht gekommen ist, aber deine Chefin hat nur gelacht. Beim Telefonieren warst du am Anfang sehr nervös. Um halb eins macht ihr Pause und esst zusammen in der Küche. Um vier hast du Feierabend, und am Freitag hast du frei. Später würdest du gern im Ausland arbeiten.',
+      pwords: 'die Firma, die Kollegin, der Feierabend, die Pause',
+      pqs: ['Arbeitest du? Wo und als was?', 'Wann fängst du mit der Arbeit an?', 'Wie sind deine Kollegen?', 'Wann hast du Feierabend, und wann hast du frei?', 'Was würdest du später gern machen?'],
+      phrases: [['Ich arbeite als … / bei …', /(\barbeit[a-z]* [a-zäöüß ]{0,25}\b(als|bei|in)\b|\bals [a-zäöüß]+ (gearbeitet|arbeite)|\bich bin [a-zäöüß]+ (bei|in)\b)/], ['schon / erst / noch nicht', /(\bschon\b|\berst\b|noch nicht)/], ['mit … anfangen / fertig sein', /(\bfang[a-z]*\b|\bfäng[a-z]*\b|angefangen|anfang|fertig)/], ['Feierabend / frei / würde gern', /(feierabend|\bfrei\b|\bwürde[a-z]* [a-zäöüß ]{0,12}gern)/]],
+      groupsKo: '일·회사·동료와 근무 시간, 전화',
+      groups: [/(arbeit|firma|büro|beruf|chef|kolleg|kund|teilzeit|vollzeit|\bstelle\b|\bjob\b|café|restaurant)/, /(pause|feierabend|\bfrei\b|pünktlich|zu spät|stunden|\buhr\b|anfang|angefangen|fertig|schicht)/, /(telefon|anruf|angerufen|\brufe\b|nachricht|verbind|sprechen|bescheid|e-mail|email)/],
+      gramKo: '이 과 문형을 썼다(als …, schon·erst, beim …, mit … anfangen, würde gern)', gramRe: /(\bfang[a-z]*\b|\bfäng[a-z]*\b|angefangen|kann ich (bitte )?mit\b|\barbeit[a-z]* [a-zäöüß ]{0,20}\bals\b|\bschon\b|\berst\b|noch nicht|\bbeim [a-zäöüß]+en\b|\bmuss(t)? [a-zäöüß ]{0,20}\bnicht\b|\bmüssen [a-zäöüß ]{0,20}\bnicht\b|tut mir leid, dass|bescheid|fertig|\bwürde[a-z]* [a-zäöüß ]{0,12}gern)/, gramNote: '표현 {v}회'
+    },
+    {
+      no: '18', title: 'Drei Tage am Meer', topicDe: 'Reisen, Bahn und Hotel',
+      lead_ko: '여행과 기차, 호텔에 대해 파트너와 약 3분 동안 이야기합니다.',
+      summary_ko: '가고 싶은 여행지와 기차 여행, 호텔에서 묻고 부탁하는 말을 파트너와 약 3분 동안 자유롭게 이야기합니다.',
+      titleKo: "바다에서 보낸 사흘", topicKo: "여행, 기차, 호텔",
+      leitKo: ["휴가 때 어디로 가는 것을 좋아합니까? (바다, 산, 섬)", "기차로 갑니까, 비행기로 갑니까? 기차가 늦은 적이 있습니까?", "호텔에서 무엇을 묻습니까? (방, 아침 식사, 값)", "방이 마음에 들지 않으면 어떻게 합니까?", "사는 도시에서는 비가 올 때 무엇을 할 수 있습니까?"],
+      cardsKo: ["바다", "섬", "여행 가방", "지연", "놓치다", "이인실", "포함된", "예약하다"],
+      sayKo: ["저는 바다에 가는 것을 좋아합니다.", "기차가 사십 분 늦었습니다.", "빈방이 아직 있습니까?", "아침 식사가 포함입니까?", "정말 아름다운 해변이네요!"],
+      leit: ['Wohin fährst du gern im Urlaub? (Meer, Berge, Insel)', 'Fährst du mit dem Zug, oder fliegst du? Hatte dein Zug schon einmal Verspätung?', 'Was fragst du im Hotel? (Zimmer, Frühstück, Preis)', 'Was machst du, wenn dir das Zimmer nicht gefällt?', 'Was kann man in deiner Stadt bei Regen machen?'],
+      cards: ['das Meer', 'die Insel', 'der Koffer', 'die Verspätung', 'verpassen', 'das Doppelzimmer', 'inklusive', 'reservieren'],
+      say: ['Ich fahre gern ans Meer.', 'Der Zug hatte vierzig Minuten Verspätung.', 'Haben Sie noch ein Zimmer frei?', 'Ist das Frühstück inklusive?', 'Was für ein schöner Strand!'],
+      facts: 'Im September warst du drei Tage auf einer Insel am Meer. Du bist mit dem Zug gefahren. Der erste Zug hatte vierzig Minuten Verspätung, und du hast den Anschluss verpasst. Erst um halb acht warst du im Hotel. Deine Reservierung war für den falschen Monat, aber zum Glück war noch ein kleines Zimmer frei. Es hat fünfundneunzig Euro pro Nacht gekostet, und das Frühstück war inklusive. Am Strand hast du ein Fahrrad geliehen. Im Winter fährst du gern in die Berge.',
+      pwords: 'das Meer, die Insel, der Koffer, reservieren',
+      pqs: ['Wohin fährst du gern im Urlaub?', 'Fährst du lieber mit dem Zug, oder fliegst du lieber?', 'Hast du schon einmal einen Zug verpasst?', 'Was ist dir in einem Hotel wichtig?', 'Was kann man in deiner Stadt machen?'],
+      phrases: [['ans Meer / in die Berge / auf eine Insel', /(\bans meer\b|\bin die berge\b|\bauf (eine|die) insel\b|\bnach [a-zäöüß]+ (gefahren|geflogen|gereist|fahren|fliegen|reisen)|\b(fahre|fliege|reise) [a-zäöüß ]{0,15}nach\b)/], ['Verspätung / verpassen', /(verspätung|verpass)/], ['ein Zimmer frei / reservieren / ein anderes', /(zimmer [a-zäöüß ]{0,15}\bfrei\b|reservier|\bander(e|er|es|en) (zimmer|zug|hotel))/], ['man kann … / viel zu sehen', /(\bkann man\b|\bman kann\b|\bzu (sehen|essen|trinken|machen|tun)\b)/]],
+      groupsKo: '여행지·교통·호텔',
+      groups: [/(\bmeer|strand|\binsel|\bberg|urlaub|reise|\bsee\b|leuchtturm|fahrrad|spanien|italien)/, /(\bzug\b|züge|\bbahn|flug|flieg|gefahren|geflogen|fahrkarte|anschluss|verspätung|umsteigen|umgestiegen|koffer|schalter)/, /(hotel|zimmer|frühstück|inklusive|rezeption|reservier|schlüssel|übernacht|\bnacht\b|\bextra\b|aufzug)/],
+      gramKo: '이 과 문형을 썼다(ans Meer, am besten, viel zu sehen, was für ein, kann man)', gramRe: /(\bzimmer [a-zäöüß ]{0,15}\bfrei\b|\bans meer\b|\bin die berge\b|\bauf (eine|die) insel\b|am besten|\bzu (sehen|essen|trinken|machen|tun)\b|was für ein|\bso ein|\bkann man\b|\bman kann\b|\bander(e|er|es|en)\b|hin und zurück|inklusive|kostet extra)/, gramNote: '표현 {v}회'
     }
   ];
 
