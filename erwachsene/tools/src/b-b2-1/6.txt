@@ -1,0 +1,402 @@
+@id b-b2-1/6
+
+== ziel
+bild: A bright office with a large screen on the wall that shows exactly five plain vertical bars of different heights, the fourth bar is the tallest and ochre, the others are navy, no writing anywhere. ELIF stands beside the screen and points at the tallest bar while explaining. DOHYUN sits on the edge of a desk in front of the screen, holds a small plate with a slice of cake and smiles thoughtfully. Both faces are clearly visible.
+alt: 높이가 다른 막대 다섯 개가 뜬 화면에서 가장 높은 막대를 가리키는 Elif와, 케이크 접시를 들고 책상 끝에 앉아 생각하는 Dohyun
+lead: 새 기계가 다섯 달 동안 얼마나 나아졌을까요? Dohyun과 Elif가 도표를 만들고 고객에게 설명해요. 수치의 변화와 비교, 풀이를 말하는 법을 익혀요.
+mission: 수치의 변화를 설명하고, 도표를 비교하고, 결과를 풀이할 수 있어요.
+wort: Der Umsatz ist um acht Prozent gestiegen. | 매출이 8퍼센트 올랐어요.
+wort: Die Zahl ist von vierzehn auf drei gesunken. | 숫자가 14에서 3으로 줄었어요.
+wort: Das sind mehr, als wir erwartet hatten. | 기대했던 것보다 많아요.
+wort: Woran liegt das? | 왜 그렇죠?
+mc: „Die Preise sind um 10 Euro gestiegen.“은 무슨 뜻일까요? | 전보다 10유로 더 비싸요* | 지금 값이 10유로예요 | 값이 10유로에서 올랐어요
+mc: 도표에서 혼자만 유난히 높거나 낮은 값을 독일어로 뭐라고 할까요? | der Ausreißer* | der Durchschnitt | die Achse
+
+== hoeren
+-- dialog A | Der Ausreißer | 6월 1일 금요일, 사무실이에요. Dohyun과 Elif가 월요일에 고객에게 보여 줄 도표를 만들어요. | Frau=Elif
+vor: 들으면서 찾아보세요. 4월의 값은 왜 그렇게 높을까요?
+Frau: Die Zahlen für Mai sind da. Rate mal, wie lange die Maschine im ganzen Monat stillstand. | 5월 수치가 나왔어요. 한 달 동안 기계가 얼마나 멈춰 있었는지 맞혀 봐요.
+Dohyun: Fünf Stunden? | 다섯 시간요?
+Frau: Drei! Im Januar waren es noch vierzehn. | 세 시간요! 1월에는 열네 시간이었어요.
+Dohyun: Das ist ein Rückgang um elf Stunden. Damit hätte ich nicht gerechnet. | 열한 시간이나 줄었네요. 그럴 줄은 몰랐어요.
+Frau: Schau dir die Grafik an: Von Januar bis März ist der Stillstand von vierzehn auf neun Stunden gesunken. Aber im April ging er plötzlich auf sechzehn hoch. | 도표를 봐요. 1월에서 3월까지 멈춘 시간이 14시간에서 9시간으로 줄었어요. 그런데 4월에 갑자기 16시간으로 뛰었어요.
+Dohyun: Das war der Matcha. | 말차 때문이네요.
+Frau: Genau. Die zwei Tage Ende April machen allein die Hälfte aus. Ohne diesen Ausreißer lägen wir bei acht Stunden. | 맞아요. 4월 말의 이틀이 절반이나 차지해요. 이 튀는 값이 없었다면 여덟 시간이었을 거예요.
+Dohyun: Sollen wir den April dann lieber weglassen? | 그럼 4월을 빼는 게 나을까요?
+Frau: Auf keinen Fall. Frau Claasen war dabei. Wenn wir ihn weglassen, glaubt sie uns den Rest auch nicht mehr. | 절대 안 돼요. Frau Claasen도 겪은 일이잖아요. 빼면 나머지도 안 믿을 거예요.
+Dohyun: Du hast recht. Wir zeigen ihn und erklären, woran es lag. Und wie sieht es mit der Menge aus? | 맞아요. 보여 주고 왜 그랬는지 설명해요. 양은 어때요?
+Frau: Im Januar hat die Maschine vierzigtausend Beutel pro Tag verpackt, im Mai zweiundfünfzigtausend. | 1월에는 하루에 4만 봉지를 포장했고, 5월에는 5만 2천 봉지예요.
+Dohyun: Das sind … dreißig Prozent mehr. | 그러면… 30퍼센트 많네요.
+Frau: Dreißig Prozent, nicht dreißig Prozentpunkte. Das verwechseln viele. | 30퍼센트예요, 30퍼센트포인트가 아니고요. 헷갈리는 사람이 많아요.
+Dohyun: Und welches Diagramm nehmen wir? | 어떤 도표로 할까요?
+Frau: Für die Stunden ein Säulendiagramm, für die Menge eine Kurve. Und bitte keine bunten Torten. | 시간은 세로 막대, 양은 꺾은선이요. 알록달록한 케이크 모양 도표는 말고요.
+Dohyun: Ich mag Torten. | 저는 케이크 좋은데요.
+Frau: In der Küche, nicht auf der Folie. | 부엌에서요. 화면에서는 말고요.
+
+-- dialog B | Fünf Minuten für fünf Monate | 6월 4일 월요일, 화상 회의예요. Dohyun이 고객에게 결과를 보여 줘요. | Frau=Frau Claasen | Mann=Herr Behnke
+vor: 들으면서 찾아보세요. Herr Behnke는 결과가 좋아진 까닭이 무엇이라고 하나요?
+Dohyun: Guten Morgen, Frau Claasen, guten Morgen, Herr Behnke. Ich möchte Ihnen zeigen, wie sich die Maschine in den ersten fünf Monaten entwickelt hat. | 안녕하세요, Frau Claasen, Herr Behnke. 첫 다섯 달 동안 기계가 어떻게 달라졌는지 보여 드리려고 해요.
+Mann: Fünf Minuten habe ich. | 5분은 낼 수 있어요.
+Dohyun: Das reicht. Die Grafik zeigt, wie viele Stunden die Maschine pro Monat stillstand. Im Januar waren es vierzehn, im Mai nur noch drei. | 충분합니다. 이 도표는 기계가 한 달에 몇 시간 멈춰 있었는지 보여 줘요. 1월에는 열네 시간, 5월에는 세 시간밖에 안 돼요.
+Frau: Und die hohe Säule daneben? | 그 옆의 높은 막대는요?
+Dohyun: Das ist der April mit sechzehn Stunden. Die Hälfte davon ist auf die zwei Tage mit dem Matcha zurückzuführen. | 16시간이었던 4월이에요. 그 절반은 말차를 포장한 이틀 때문이에요.
+Mann: Daran erinnere ich mich gut. Meine Hände auch. | 잘 기억하죠. 내 손도 기억하고요.
+Dohyun: Seit die Abdeckung montiert ist, ist der Fehler nicht mehr aufgetreten. Gleichzeitig ist die Menge gestiegen, und zwar von vierzigtausend auf zweiundfünfzigtausend Beutel am Tag. | 덮개를 단 뒤로 그 오류는 다시 나타나지 않았어요. 동시에 양은 늘었어요. 하루 4만 봉지에서 5만 2천 봉지로요.
+Frau: Das ist mehr, als wir erwartet hatten. Geplant waren fünfundvierzigtausend. | 기대했던 것보다 많네요. 계획은 4만 5천이었는데요.
+Dohyun: Richtig. Und es ist fast doppelt so viel wie mit Ihrer alten Maschine. | 맞습니다. 그리고 예전 기계의 거의 두 배예요.
+Frau: Wie sicher sind diese Zahlen? Vielleicht war der Mai einfach ein guter Monat. | 이 수치는 얼마나 확실한가요? 5월이 그냥 운이 좋은 달이었을 수도 있잖아요.
+Dohyun: Das ist eine gute Frage. Ein einzelner Monat ist nicht sehr aussagekräftig. Bleibt der Wert im Juni ähnlich niedrig, können wir von einem Trend sprechen. | 좋은 질문이에요. 한 달만으로는 말할 수 있는 게 많지 않아요. 6월에도 비슷하게 낮으면 흐름이라고 말할 수 있어요.
+Mann: Ich sage Ihnen, woran es liegt. Meine Leute können jetzt mit dem Ding umgehen. Das steht in keiner Grafik. | 왜 그런지 내가 말해 줄게요. 이제 우리 직원들이 그걸 다룰 줄 알아요. 그건 어떤 도표에도 안 나와요.
+Dohyun: Da haben Sie völlig recht, Herr Behnke. Das schreibe ich auf die letzte Folie, wenn Sie erlauben. | 정말 맞는 말씀이에요, Herr Behnke. 괜찮으시면 마지막 화면에 적어 넣을게요.
+Mann: Schreiben Sie es groß. | 크게 써요.
+Frau: Und schicken Sie mir bitte die Folien. Die möchte ich der Geschäftsführung zeigen. | 그리고 화면 자료를 보내 주세요. 경영진에게 보여 주고 싶어요.
+
+-- dialog C | Die Kaffeekurve | 같은 날 점심시간, Kessler Technik의 부엌이에요. 커피 기계 위에 새 종이가 붙어 있어요. | Frau=Elif | Mann=Tarek
+vor: 들으면서 찾아보세요. 커피를 가장 많이 마신 날은 언제인가요?
+Mann: Ich habe auch eine Grafik gemacht. Sie hängt an der Kaffeemaschine. | 저도 도표를 만들었어요. 커피 기계에 붙여 놨어요.
+Markus: „Kaffee in Tassen pro Tag“? Hast du nichts zu tun? | '하루에 마신 커피 잔 수'요? 할 일이 없어요?
+Mann: Das war in der Mittagspause. Also: Im Januar haben wir durchschnittlich vierzig Tassen am Tag getrunken, im Mai waren es sechzig. | 점심시간에 한 거예요. 자, 1월에는 하루에 평균 40잔을 마셨는데 5월에는 60잔이었어요.
+Frau: Das ist ein Anstieg um fünfzig Prozent! Woran liegt das? | 50퍼센트나 늘었네요! 왜 그럴까요?
+Markus: Das kann ich dir sagen. Seit Januar arbeitet Tarek hier. | 그건 제가 말해 줄 수 있어요. 1월부터 Tarek이 여기서 일하잖아요.
+Mann: Ein Zusammenhang ist noch keine Ursache. Das sagt Elif immer. | 관련이 있다고 해서 원인은 아니에요. Elif가 늘 하는 말이에요.
+Frau: Das stimmt. Vielleicht ist der Anstieg auf eine neue Kaffeemaschine zurückzuführen. | 맞아요. 새 커피 기계 때문에 늘었을 수도 있죠.
+Markus: Wir haben keine neue Kaffeemaschine. | 새 커피 기계는 없는데요.
+Frau: Dann liegt es an Tarek. | 그럼 Tarek 때문이네요.
+Mann: Moment! Ich trinke vier Tassen am Tag. Es sind aber zwanzig mehr als im Januar. | 잠깐만요! 저는 하루에 네 잔 마셔요. 그런데 1월보다 스무 잔이 많잖아요.
+Markus: Und wer trinkt die anderen sechzehn? | 그럼 나머지 열여섯 잔은 누가 마셔요?
+Frau: Schaut mal hier: Montags ist die Kurve doppelt so hoch wie freitags. | 여기 봐요. 월요일은 금요일보다 두 배나 높아요.
+Mann: Montags um zehn haben wir unsere Besprechung. | 월요일 10시에는 우리 회의가 있죠.
+Markus: Dann ist die Lösung einfach: Wir streichen die Besprechung. | 그럼 해결책은 간단하네요. 회의를 없애요.
+Frau: Und wann war der Rekord? | 최고 기록은 언제였어요?
+Mann: Am sechsundzwanzigsten April, sechsundachtzig Tassen. | 4월 26일이요. 86잔.
+Markus: Der Matcha-Tag! Das erklärt alles. | 말차가 터진 날! 그걸로 다 설명되네요.
+
+-- fragen
+mc: Um wie viele Stunden ist der Stillstand von Januar bis Mai gesunken? | um elf* | um drei | um vierzehn
+mc: Warum wollen Dohyun und Elif den April trotzdem zeigen? | Der Kunde war dabei und würde ihnen sonst nicht mehr glauben.* | Der April war der beste Monat. | Der Vertrag verlangt es.
+mc: Wie hat sich die Menge entwickelt? | Sie ist von 40.000 auf 52.000 Beutel am Tag gestiegen.* | Sie ist um 52.000 Beutel gestiegen. | Sie ist gleich geblieben.
+rf: Geplant waren 52.000 Beutel am Tag. | f => 계획은 4만 5천 봉지였어요.
+mc: Was braucht Dohyun, um von einem Trend zu sprechen? | einen ähnlich niedrigen Wert im Juni* | eine neue Maschine | mehr Farben in der Grafik
+mc: Was ist laut Herrn Behnke der Grund für die guten Zahlen? | Seine Leute können jetzt mit der Maschine umgehen.* | Der Tee ist besser geworden. | Das Wetter war gut.
+rf: Im Mai wurde in der Firma um die Hälfte mehr Kaffee getrunken als im Januar. | r
+mc: Wer trinkt den meisten zusätzlichen Kaffee? | Das bleibt offen.* | nur Tarek | Frau Hoffmann
+
+-- kultur 독일어로 숫자 읽고 쓰기
+p: 독일에서는 소수점에 쉼표를, 천 단위에 점을 찍어요. 2,5는 zwei Komma fünf이고, 52.000은 zweiundfünfzigtausend예요. 한국과 반대라서 메일이나 계약서에서 숫자를 옮길 때 조심해야 해요. 1.200 Euro는 1유로 20센트가 아니라 천이백 유로예요.
+p: 만 단위로 끊는 한국어와 달리 독일어는 천 단위로 끊어요. 4만은 vierzigtausend, 10만은 hunderttausend, 120만은 eins Komma zwei Millionen이에요. 큰 숫자는 미리 독일어로 적어 두고 발표하면 안심이 돼요.
+p: 업무 발표에서는 좋은 수치만 보여 주는 것보다 나쁜 수치와 그 까닭을 함께 보여 주는 쪽이 믿음을 줘요. 질문도 많이 나오니 자료가 어디서 나왔고 어느 기간의 것인지 바로 말할 수 있게 준비해요.
+mc: 청구서에 1.200 Euro라고 적혀 있어요. 얼마인가요? | 천이백 유로* | 1유로 20센트 | 만 이천 유로
+
+== wortschatz
+-- gruppe Grafiken lesen | 도표 읽기
+die Grafik, die Grafiken | 도표, 그림 자료 | Die Grafik zeigt fünf Monate. | 도표는 다섯 달을 보여 줘요.
+das Säulendiagramm, die Säulendiagramme | 세로 막대 도표 | Für die Stunden nehmen wir ein Säulendiagramm. | 시간은 세로 막대 도표로 해요.
+das Kreisdiagramm, die Kreisdiagramme | 원 모양 도표 | Ein Kreisdiagramm zeigt Anteile. | 원 도표는 몫을 보여 줘요.
+die Kurve, die Kurven | 꺾은선, 곡선 | Die Kurve steigt langsam. | 곡선이 천천히 올라가요.
+die Achse, die Achsen | (도표의) 축 | Auf der Achse stehen die Monate. | 축에는 달이 적혀 있어요.
+die Tabelle, die Tabellen | 표 | Die genauen Werte stehen in der Tabelle. | 정확한 값은 표에 있어요.
+die Spalte, die Spalten | 세로줄 | Die dritte Spalte zeigt den Umsatz. | 셋째 세로줄은 매출이에요.
+die Zeile, die Zeilen | 가로줄 | In der letzten Zeile steht die Summe. | 마지막 가로줄에 합계가 있어요.
+der Zeitraum, die Zeiträume | 기간 | Welchen Zeitraum zeigt die Kurve? | 곡선은 어느 기간을 보여 줘요?
+das Quartal, die Quartale | 분기 (석 달) | Das zweite Quartal endet im Juni. | 2분기는 6월에 끝나요.
+das Vorjahr | 지난해, 그 앞 해 | Im Vorjahr war der Umsatz höher. | 지난해에는 매출이 더 많았어요.
+ablesen (hat abgelesen) | (값을) 읽어 내다 | Den Wert kann man leicht ablesen. | 값을 쉽게 읽을 수 있어요.
+entnehmen (hat entnommen) | (어디에서) 알아내다 | Das können Sie der Tabelle entnehmen. | 그건 표에서 알 수 있어요.
+veranschaulichen (hat veranschaulicht) | 한눈에 보이게 하다 | Die Kurve veranschaulicht den Trend. | 곡선은 흐름을 한눈에 보여 줘요.
+der Ausreißer, die Ausreißer | 혼자 튀는 값 | Der April ist ein Ausreißer. | 4월은 혼자 튀는 값이에요.
+
+-- gruppe Veränderungen | 변화 말하기
+der Anstieg, die Anstiege | 증가 | Der Anstieg ist deutlich. | 뚜렷하게 늘었어요.
+der Rückgang, die Rückgänge | 감소 | Es gab einen Rückgang um elf Stunden. | 열한 시간이 줄었어요.
+zurückgehen (ist zurückgegangen) | 줄어들다 | Die Zahl der Fehler geht zurück. | 오류가 줄고 있어요.
+schwanken (hat geschwankt) | 오르내리다 | Die Preise schwanken stark. | 값이 크게 오르내려요.
+stagnieren (hat stagniert) | 제자리에 머물다 | Der Verkauf stagniert. | 판매가 제자리예요.
+sich verdoppeln (hat sich verdoppelt) | 두 배가 되다 | Die Menge hat sich fast verdoppelt. | 양이 거의 두 배가 됐어요.
+sich halbieren (hat sich halbiert) | 절반이 되다 | Der Umsatz hat sich halbiert. | 매출이 절반으로 줄었어요.
+steigern (hat gesteigert) | 늘리다, 올리다 | Wir wollen den Umsatz steigern. | 매출을 늘리려고 해요.
+senken (hat gesenkt) | 줄이다, 내리다 | Wie können wir die Kosten senken? | 비용을 어떻게 줄일 수 있을까요?
+betragen (hat betragen) | (값이) ~이다 | Der Umsatz beträgt eine Million Euro. | 매출은 백만 유로예요.
+liegen bei (hat gelegen) | (값이) ~쯤이다 | Der Wert liegt bei neun Stunden. | 값은 아홉 시간이에요.
+ausmachen (hat ausgemacht) | (몫을) 차지하다 | Matcha macht zehn Prozent des Umsatzes aus. | 말차가 매출의 10퍼센트를 차지해요.
+der Höchststand, die Höchststände | 가장 높은 값 | Im Mai war der Höchststand erreicht. | 5월에 가장 높은 값이 나왔어요.
+deutlich | 뚜렷하게 | Die Kosten sind deutlich gesunken. | 비용이 뚜렷하게 줄었어요.
+geringfügig | 아주 조금 | Der Wert hat sich nur geringfügig verändert. | 값은 아주 조금만 달라졌어요.
+allmählich | 조금씩, 차츰 | Die Zahl steigt allmählich. | 숫자가 조금씩 늘어요.
+sprunghaft | 껑충 뛰듯이 | Im April stieg der Wert sprunghaft an. | 4월에 값이 껑충 뛰었어요.
+
+-- gruppe Zahlen deuten | 수치 풀이하기
+der Umsatz, die Umsätze | 매출 | Der Umsatz ist gestiegen. | 매출이 늘었어요.
+der Gewinn, die Gewinne | 이익 | Umsatz ist nicht dasselbe wie Gewinn. | 매출은 이익과 달라요.
+die Nachfrage | 찾는 사람의 수, 수요 | Die Nachfrage nach Matcha wächst. | 말차를 찾는 사람이 늘어요.
+die Stückzahl, die Stückzahlen | (만들거나 파는) 개수 | Die Stückzahl liegt über dem Plan. | 개수가 계획보다 많아요.
+der Stillstand | 멈춰 있는 상태 | Der Stillstand kostet viel Geld. | 멈춰 있으면 돈이 많이 들어요.
+übertreffen (hat übertroffen) | 넘어서다 | Das Ergebnis übertrifft den Plan. | 결과가 계획을 넘어섰어요.
+hinter den Erwartungen zurückbleiben | 기대에 못 미치다 | Der Verkauf bleibt hinter den Erwartungen zurück. | 판매가 기대에 못 미쳐요.
+zurückzuführen sein auf | ~ 때문이다 | Das ist auf den Staub zurückzuführen. | 그건 먼지 때문이에요.
+sich auswirken auf (hat sich ausgewirkt) | ~에 영향을 주다 | Das Wetter wirkt sich auf den Verkauf aus. | 날씨가 판매에 영향을 줘요.
+der Zusammenhang, die Zusammenhänge | 관련 | Gibt es einen Zusammenhang? | 관련이 있을까요?
+auffällig | 눈에 띄는 | Auffällig ist der Wert im April. | 4월의 값이 눈에 띄어요.
+aussagekräftig | 믿고 판단할 만한 | Ein Monat ist nicht aussagekräftig. | 한 달로는 판단할 수 없어요.
+der Trend, die Trends | 흐름 | Ist das schon ein Trend? | 이걸 벌써 흐름이라고 할 수 있어요?
+überschätzen (hat überschätzt) | 실제보다 높게 보다 | Man sollte die Zahl nicht überschätzen. | 그 숫자를 너무 크게 보면 안 돼요.
+
+-- tafel Anteile in Worten | 몫을 말로 하기
+p: 줄을 누르면 소리가 나요. 발표에서는 퍼센트를 모두 읽지 말고 말로 바꾸면 듣기 편해요.
+r: 50 % = die Hälfte | say=die Hälfte
+r: 48 % = knapp die Hälfte | say=knapp die Hälfte
+r: 26 % = gut ein Viertel | say=gut ein Viertel
+r: 33 % = ein Drittel, jeder Dritte | say=ein Drittel, jeder Dritte
+r: 1,2 Mio. = eins Komma zwei Millionen | say=eins Komma zwei Millionen
+
+-- aussprache Zahlen deutlich sprechen | 숫자를 또렷하게
+p: 독일어 숫자는 일의 자리를 먼저 말해요. zweiundfünfzig는 zwei에 힘을 주고 und는 가볍게 지나가요. 듣는 사람이 헷갈리지 않게 숫자 앞에서 잠깐 쉬어요.
+p: um과 auf는 짧지만 뜻이 전혀 달라요. 이 두 낱말은 평소보다 또렷하게 말하세요.
+hör: Der Wert ist *um* drei gestiegen. | um을 또렷하게 | say=Der Wert ist um drei gestiegen.
+hör: Der Wert ist *auf* drei gesunken. | auf를 또렷하게 | say=Der Wert ist auf drei gesunken.
+hör: von vierzigtausend auf zweiund*fünfzig*tausend | 천 단위로 끊어요 | say=von vierzigtausend auf zweiundfünfzigtausend.
+hör: Das sind *mehr*, als wir erwartet hatten. | mehr 뒤에서 살짝 쉬어요 | say=Das sind mehr, als wir erwartet hatten.
+
+== grammatik
+-- punkt um, auf, von … auf, bei | 수치의 변화를 말하는 전치사
+bsp: Der Stillstand ist *von* vierzehn *auf* neun Stunden gesunken. | 멈춘 시간이 14시간에서 9시간으로 줄었어요.
+bsp: Das ist ein Rückgang *um* elf Stunden. | 열한 시간이 줄었어요.
+bsp: Der Wert *liegt bei* drei Stunden. | 값은 세 시간이에요.
+finde: 40에서 52가 됐어요. Die Zahl ist … 52 gestiegen. 빈칸에 알맞은 말은 무엇인가요? | auf* | um | bei
+regel: um은 '얼마만큼' 달라졌는지, auf는 '얼마가' 되었는지를 말해요. 처음 값까지 말하려면 von … auf를 써요. 지금의 값은 liegen bei나 betragen으로 말해요.
+| 말 | 뜻 | 보기
+| um | 얼마만큼 | um 12 gestiegen
+| auf | 얼마로 | auf 52 gestiegen
+| von … auf | 어디서 어디로 | von 40 auf 52
+| bei | 지금의 값 | liegt bei 52
+merke: Prozent와 Prozentpunkt는 달라요. 10퍼센트가 15퍼센트가 되면 um fünf Prozentpunkte, 또는 um fünfzig Prozent 오른 거예요.
+
+-- punkt steigen und steigern, sinken und senken | 저절로 변하기와 바꾸기
+bsp: Die Menge *ist gestiegen*. | 양이 늘었어요.
+bsp: Wir *haben* die Menge *gesteigert*. | 우리가 양을 늘렸어요.
+bsp: Die Kosten *sind gesunken*. Die Firma *hat* die Kosten *gesenkt*. | 비용이 줄었어요. 회사가 비용을 줄였어요.
+finde: Die Firma möchte die Stromkosten … 빈칸에 알맞은 말은 무엇인가요? | senken* | sinken | gesunken
+regel: steigen, sinken, zurückgehen은 저절로 달라지는 것이어서 목적어가 없고 Perfekt에 sein을 써요. steigern과 senken은 누가 무엇을 바꾸는 것이어서 Akkusativ가 오고 haben을 써요.
+| 저절로 | 누가 바꿔요 | 명사
+| steigen | steigern | der Anstieg
+| sinken | senken | der Rück­gang
+merke: 얼마나 달라졌는지는 geringfügig, leicht, deutlich, stark, sprunghaft로 말해요. 명사 앞에서는 어미가 붙어요. ein deutlicher Anstieg, ein leichter Rückgang.
+
+-- punkt als oder wie? | 비교하는 말
+bsp: Das ist *mehr, als* wir erwartet hatten. | 기대했던 것보다 많아요.
+bsp: Es ist fast *doppelt so viel wie* früher. | 예전의 거의 두 배예요.
+bsp: Der Umbau lief *so, wie* wir ihn geplant hatten. | 개조는 계획한 대로 진행됐어요.
+finde: Im Mai war der Stillstand kürzer … im April. 빈칸에 알맞은 말은 무엇인가요? | als* | wie | von
+regel: 서로 다르면 비교급과 als, 같으면 so … wie를 써요. 두 배, 세 배는 doppelt so … wie, dreimal so … wie예요. 뒤에 문장이 오면 쉼표를 찍고 동사를 끝에 놓아요.
+| 쓰임 | 보기
+| 다르다 | höher als im April
+| 같다 | genauso hoch wie im April
+| 몇 배 | dreimal so hoch wie im April
+| 문장과 함께 | höher, als wir dachten
+merke: 짧게 줄여서도 자주 써요. mehr als erwartet, wie geplant, besser als gedacht. als와 wie를 함께 쓰지는 않아요.
+
+-- punkt gegenüber, im Vergleich zu, während | 두 값을 나란히 놓기
+bsp: *Gegenüber dem April* ist der Stillstand um dreizehn Stunden gesunken. | 4월과 비교하면 열세 시간이 줄었어요.
+bsp: *Im Vergleich zur alten Maschine* schaffen Sie fast doppelt so viel. | 예전 기계와 비교하면 거의 두 배예요.
+bsp: Matcha verkauft sich gut, *während* der Umsatz mit Schwarztee leicht sinkt. | 말차는 잘 팔리는 반면 홍차 매출은 조금 줄고 있어요.
+finde: … dem Vorjahr ist der Umsatz gestiegen. 빈칸에 알맞은 말은 무엇인가요? | Gegenüber* | Während | Als
+regel: gegenüber와 im Vergleich zu 뒤에는 Dativ가 와요. 이 말이 문장 맨 앞에 오면 바로 뒤에 동사가 와요. während는 '~인 반면'이라는 뜻으로 문장 둘을 견줄 때 쓰고 동사를 끝에 놓아요.
+| 말 | 보기
+| gegenüber + Dativ | gegenüber dem Vorjahr
+| im Vergleich zu + Dativ | im Vergleich zum April
+| verglichen mit + Dativ | verglichen mit Januar
+| während + 문장 | während der Wert im Mai sinkt
+merke: während는 '~하는 동안'이라는 뜻의 전치사이기도 해요. während der Testphase는 시험 기간 동안, während die Zahl steigt는 숫자가 느는 반면이에요.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Dohyun: Der Umsatz ist im Mai von achtzig auf hunderttausend Euro gestiegen. | say=Der Umsatz ist im Mai von achtzigtausend auf hunderttausend Euro gestiegen.
+mc: 5월 매출은 얼마인가요? | 10만 유로* | 8만 유로 | 18만 유로
+hör: Mann: Im Vergleich zum Vorjahr hat sich die Zahl der Reklamationen halbiert.
+mc: 불만 신고는 어떻게 됐나요? | 절반으로 줄었어요* | 두 배로 늘었어요 | 그대로예요
+hör: Frau: Wir verkaufen inzwischen dreimal so viel Matcha wie im April.
+mc: 말차는 얼마나 팔리나요? | 4월의 세 배* | 4월의 3분의 1 | 4월보다 세 봉지 더
+hör: Frau: Der Wert schwankt, aber im Durchschnitt liegt er bei neun Stunden.
+mc: 값은 어떤가요? | 오르내리지만 평균은 아홉 시간이에요* | 늘 아홉 시간이에요 | 아홉 시간 줄었어요
+
+-- ex Hören | Frau Claasen이 회사 직원들에게 보낸 짧은 음성 소식이에요. 듣고 답하세요. (der Schwarztee: 홍차, erfreulich: 반가운)
+audio | Die Zahlen für den Mai | Frau=Frau Claasen
+> Frau: Liebe Kolleginnen und Kollegen, ich möchte Ihnen kurz die Zahlen für den Mai vorstellen.
+> Frau: Unser Umsatz lag bei eins Komma zwei Millionen Euro. Das sind acht Prozent mehr als im April.
+> Frau: Besonders auffällig ist die Entwicklung beim Matcha. Seit dem Start Ende April hat sich die Nachfrage verdoppelt. Inzwischen macht er schon zehn Prozent des Umsatzes aus.
+> Frau: Der Verkauf von Schwarztee ist dagegen um zwei Prozent zurückgegangen. Das ist im Sommer normal.
+> Frau: Weniger erfreulich sind die Stromkosten. Sie sind gegenüber dem Vorjahr um fünfzehn Prozent gestiegen. Wie wir sie senken können, besprechen wir nächste Woche.
+> Frau: Und zum Schluss ein großer Dank an die Frühschicht. Sie hat im Mai an jedem einzelnen Tag mehr verpackt als geplant.
+mc: Wie hat sich der Umsatz im Vergleich zum April entwickelt? | Er ist um acht Prozent gestiegen.* | Er ist auf acht Prozent gesunken. | Er ist gleich geblieben.
+mc: Wie viel vom Umsatz macht der Matcha aus? | ein Zehntel* | die Hälfte | ein Viertel
+rf: Der Verkauf von Schwarztee ist sprunghaft gestiegen. | f => 2퍼센트 줄었어요.
+mc: Was ist ein Problem? | die höheren Stromkosten* | die Frühschicht | die Nachfrage nach Matcha
+
+-- ex Lesen | Dohyun이 회의에서 보여 준 도표예요. 보고 답하세요.
+text saeulen | Stillstand der Maschine pro Monat
+> Jan. | 14
+> Feb. | 11
+> März | 9
+> April | 16
+> Mai | 3
+> Angaben in Stunden. Quelle: Kessler Technik, Projekt Hamburg.
+mc: Um wie viele Stunden ist der Stillstand von Januar bis März gesunken? | um fünf* | um neun | um vierzehn
+mc: Wann war der Stillstand am größten? | im April* | im Januar | im Mai
+mc: Welche Aussage stimmt? | Im April war der Stillstand fast doppelt so lang wie im März.* | Im Februar war er länger als im Januar. | Im März und im Mai war der Wert gleich.
+rf: Im Mai stand die Maschine deutlich kürzer still als im Januar. | r
+
+-- ex Lesen | 둘째 도표와 Dohyun의 설명이에요. 읽고 답하세요. (bisherig: 지금까지의)
+text kurve | Verpackte Beutel pro Tag
+> Jan. | 40
+> Feb. | 41
+> März | 44
+> April | 42
+> Mai | 52
+> Angaben in Tausend, Durchschnitt pro Monat. Quelle: Kessler Technik, Projekt Hamburg.
+text notiz | Text zur Folie
+> Die Kurve zeigt, wie viele Beutel die Maschine pro Tag verpackt hat. Im Januar lag der Wert bei 40.000. Bis März stieg er allmählich auf 44.000.
+> Im April ging er geringfügig zurück, weil die Maschine an zwei Tagen stillstand. Im Mai erreichte er mit 52.000 den bisherigen Höchststand. Das sind 7.000 mehr als geplant und 30 Prozent mehr als im Januar.
+> Im Vergleich zur alten Maschine, die 27.000 Beutel geschafft hat, hat sich die Menge fast verdoppelt.
+mc: Wie viele Beutel pro Tag waren geplant? | 45.000* | 52.000 | 7.000
+mc: Warum ging der Wert im April zurück? | Die Maschine stand zwei Tage still.* | Es gab zu wenig Tee. | Die Schicht hatte Urlaub.
+rf: Von Januar bis März ist der Wert sprunghaft gestiegen. | f => allmählich, 조금씩 늘었어요.
+mc: Welcher Satz passt zur Kurve? | Im Mai war der Anstieg am stärksten.* | Der Wert hat sich seit Januar halbiert. | Die Menge stagniert seit März.
+
+-- ex Lesen | 직원 교육 자료의 한 쪽이에요. 읽고 답하세요. (die Befragten: 설문에 답한 사람들)
+text notiz | Drei Fragen an jede Grafik
+> 1. Beginnt die Achse bei null? Wenn nicht, sieht ein kleiner Anstieg schnell riesig aus.
+> 2. Welcher Zeitraum wird gezeigt? Wer nur seinen besten Monat zeigt, zeigt keinen Trend.
+> 3. Wie viele Fälle stecken dahinter? „Fünfzig Prozent der Befragten“ können auch zwei von vier Personen sein.
+> Und noch etwas: Ein Zusammenhang ist keine Ursache. Im Sommer steigen der Verkauf von Eis und die Zahl der Sonnenbrände. Trotzdem macht Eis keinen Sonnenbrand.
+mc: Was passiert, wenn die Achse nicht bei null beginnt? | Ein kleiner Anstieg wirkt größer, als er ist.* | Man kann die Monate nicht lesen. | Die Zahlen sind falsch.
+mc: Warum reicht ein einzelner Monat nicht? | Man sieht daran keinen Trend.* | Ein Monat ist zu lang. | Der Umsatz ändert sich nie.
+rf: Wenn zwei Zahlen gleichzeitig steigen, ist die eine immer die Ursache der anderen. | f => 관련이 있어도 원인은 아닐 수 있어요.
+
+-- ex Grammatik | um, auf, von, bei: 알맞은 것을 고르세요.
+gap: Der Umsatz ist [um|auf|bei] acht Prozent gestiegen, von 100 auf 108. | 매출이 100에서 108로, 8퍼센트 올랐어요.
+gap: Die Zahl der Fehler ist von zwölf [auf|um|bei] vier gesunken. | 오류가 열두 개에서 네 개로 줄었어요.
+gap: Der Wert liegt zurzeit [bei|auf|um] drei Stunden. | 값은 지금 세 시간이에요.
+gap: Das ist ein Anstieg [um|auf|zu] die Hälfte: Aus 40 Tassen sind 60 geworden. | 절반이 늘었어요. 40잔이 60잔이 됐어요.
+gap: Wir haben die Kosten [von|bei|um] 900 auf 700 Euro gesenkt. | 비용을 900유로에서 700유로로 줄였어요.
+
+-- ex Grammatik | 저절로 변한 걸까요, 누가 바꾼 걸까요? 알맞은 동사를 고르세요.
+gap: Die Firma will den Umsatz [steigern|steigen|gestiegen]. | 회사는 매출을 늘리려고 해요.
+gap: Im Sommer [sinkt|senkt|gesenkt] die Nachfrage nach Schwarztee. | 여름에는 홍차를 찾는 사람이 줄어요.
+gap: Wir [haben|sind|werden] die Stromkosten um zehn Prozent gesenkt. | 우리는 전기 요금을 10퍼센트 줄였어요.
+gap: Die Stückzahl [ist|hat|wird] im Mai deutlich gestiegen. | 5월에 개수가 뚜렷하게 늘었어요.
+gap: Das ist ein [deutlicher|deutlich|deutliches] Anstieg. | 뚜렷한 증가예요.
+
+-- ex Grammatik | als나 wie를 빈칸에 쓰세요.
+gap: Im Mai lief die Maschine länger [=als] im April. | 5월에는 4월보다 기계가 오래 돌아갔어요.
+gap: Die Kurve ist montags doppelt so hoch [=wie] freitags. | 월요일 곡선은 금요일의 두 배예요.
+gap: Das Ergebnis ist besser, [=als] wir erwartet hatten. | 결과가 기대했던 것보다 좋아요.
+gap: Alles lief so, [=wie] wir es geplant hatten. | 모두 계획한 대로 됐어요.
+gap: Der Wert ist genauso niedrig [=wie] im letzten Monat. | 값이 지난달과 똑같이 낮아요.
+
+-- ex Grammatik | 두 값을 견주는 말을 고르세요.
+gap: [Gegenüber|Während|Als] dem Vorjahr ist der Umsatz gestiegen. | 지난해와 비교하면 매출이 늘었어요.
+gap: Im Vergleich [zum|vom|beim] April ist der Stillstand kurz. | 4월과 비교하면 멈춘 시간이 짧아요.
+gap: Der Umsatz steigt, [während|gegenüber|verglichen] der Gewinn sinkt. | 매출은 느는 반면 이익은 줄어요.
+gap: Verglichen [mit|zu|als] der alten Maschine ist die neue sehr leise. | 예전 기계와 비교하면 새 기계는 아주 조용해요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: der Umsatz / ist / von achtzig / auf hunderttausend Euro / gestiegen. | 매출이 8만에서 10만 유로로 늘었어요.
+ord: das / sind / mehr Beutel, / als / wir / erwartet / hatten. | 기대했던 것보다 봉지 수가 많아요.
+ord: gegenüber dem Vorjahr / hat / sich / die Zahl / halbiert. ~ die Zahl / hat / sich / gegenüber dem Vorjahr / halbiert. | 지난해와 비교하면 수가 절반이 됐어요.
+
+-- ex Wortschatz | 숫자에 맞는 말을 고르세요.
+mc: 51 % der Beschäftigten | gut die Hälfte der Beschäftigten* | ein Viertel der Beschäftigten | fast alle Beschäftigten
+mc: 20 → 40 | Die Zahl hat sich verdoppelt.* | Die Zahl hat sich halbiert. | Die Zahl stagniert.
+mc: 9 → 9 → 9 | Der Wert stagniert.* | Der Wert schwankt stark. | Der Wert steigt sprunghaft an.
+mc: 100 → 101 | ein geringfügiger Anstieg* | ein sprunghafter Anstieg | ein deutlicher Rückgang
+
+-- ex Wortschatz | 알맞은 것을 고르세요.
+gap: Matcha [macht|liegt|nimmt] zehn Prozent des Umsatzes aus. | 말차가 매출의 10퍼센트를 차지해요.
+gap: Der Rückgang ist auf den Staub [zurückzuführen|zurückzugehen|zurückzubleiben]. | 줄어든 건 먼지 때문이에요.
+gap: Das Wetter wirkt sich auf den Verkauf [aus|ab|an]. | 날씨가 판매에 영향을 줘요.
+gap: Das Ergebnis hat unsere Erwartungen [übertroffen|überschätzt|übernommen]. | 결과가 기대를 넘어섰어요.
+gap: Ein einzelner Monat ist nicht [aussagekräftig|auffällig|allmählich]. | 한 달만으로는 판단할 수 없어요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: das Quartal = drei Monate eines Geschäftsjahres ; der Ausreißer = Wert, der nicht zu den anderen passt ; die Nachfrage = wie sehr etwas gekauft werden will ; stagnieren = weder steigen noch sinken ; der Umsatz = alles Geld, das eine Firma durch Verkäufe einnimmt
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: steigen: der [=Anstieg] | 늘다, 증가
+gap: zurückgehen: der [=Rückgang] | 줄다, 감소
+gap: Den genauen Wert können Sie der [=Tabelle] entnehmen. | 정확한 값은 표에서 볼 수 있어요.
+gap: Wir müssen die Kosten [=senken]. | 비용을 줄여야 해요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Dohyun: Der Stillstand ist um elf Stunden gesunken. | 멈춘 시간이 열한 시간 줄었어요.
+dik: Frau: Das ist mehr, als wir erwartet hatten. | 기대했던 것보다 많네요.
+dik: N: Im Vergleich zum Vorjahr ist der Umsatz gestiegen. | 지난해와 비교하면 매출이 늘었어요.
+
+== aufgabe
+-- redemittel
+도표 소개하기: Die Grafik zeigt den Umsatz mit Tischlampen von Dezember bis Mai. | 이 도표는 12월부터 5월까지의 탁상 램프 매출이에요. ; Auf der Achse unten sehen Sie die Monate. | 아래 축에는 달이 있어요. ; Alle Angaben sind in Tausend Euro. | 단위는 천 유로예요.
+변화 말하기: Von Dezember auf Januar hat sich der Umsatz halbiert. | 12월에서 1월 사이에 매출이 절반으로 줄었어요. ; Danach ist er bis April fast gleich geblieben. | 그 뒤로 4월까지는 거의 그대로였어요. ; Im Mai ist er deutlich gestiegen. | 5월에는 뚜렷하게 늘었어요. ; Das ist ein Anstieg um fast die Hälfte. | 거의 절반이 늘었어요.
+비교하기: Der Umsatz ist höher als im April. | 매출이 4월보다 많아요. ; Im Dezember war er doppelt so hoch wie im Januar. | 12월에는 1월의 두 배였어요. ; Das ist mehr, als wir erwartet hatten. | 기대했던 것보다 많아요.
+풀이하기: Das ist auf das Weihnachtsgeschäft zurückzuführen. | 성탄절 대목 때문이에요. ; Auffällig ist der Wert im Mai. | 5월의 값이 눈에 띄어요. ; Ein Monat ist noch kein Trend. | 한 달만으로는 흐름이라고 할 수 없어요. ; Vermutlich wird der Umsatz weiter steigen. | 매출은 아마 더 늘 거예요.
+
+-- rolle C | Markus, Mann
+
+-- info 매출 도표를 발표해요
+p: Sonnfeld Leuchten GmbH의 경영진 회의에서 탁상 램프의 매출을 짧게 발표해야 해요. 시간은 3분이에요. 12월에는 성탄절 대목(Weihnachtsgeschäft)이 있었고, 5월 14일부터는 새 램프 'Nora'를 배송하고 있어요.
+p: 모든 숫자를 읽지 말고 가장 중요한 두세 가지만 골라요. 도표가 무엇을 보여 주는지, 가장 큰 변화는 무엇인지, 왜 그런지, 앞으로 어떻게 될지의 차례로 말해요.
+
+-- ex Lesen | 발표할 도표예요. 보고 답하세요.
+text saeulen | Umsatz mit Tischlampen
+> Dez. | 124
+> Jan. | 62
+> Feb. | 58
+> März | 61
+> April | 64
+> Mai | 93
+> Angaben in Tausend Euro. Quelle: Vertrieb, Sonnfeld Leuchten GmbH.
+mc: Was ist von Dezember auf Januar passiert? | Der Umsatz hat sich halbiert.* | Der Umsatz hat sich verdoppelt. | Der Umsatz ist gleich geblieben.
+mc: Wie hoch war der Umsatz im Mai? | 93.000 Euro* | 930 Euro | 9,3 Millionen Euro
+mc: Um wie viel ist der Umsatz von April auf Mai gestiegen? | um 29.000 Euro* | um 93.000 Euro | um 64.000 Euro
+rf: Zwischen Januar und April hat der Umsatz stark geschwankt. | f => 58에서 64 사이로 거의 그대로였어요.
+
+-- projekt Meine Folie | 칸을 채우면 발표의 뼈대가 완성돼요. | Umsatz mit Tischlampen
+feld: thema | 무엇에 대한 도표인지 (Akkusativ) | den Umsatz mit Tischlampen
+feld: zeit | 기간 | von Dezember bis Mai
+feld: haupt | 가장 큰 변화 (문장) | Von Dezember auf Januar hat sich der Umsatz halbiert.
+feld: neu | 요즘의 변화 (문장) | Im Mai ist er auf 93.000 Euro gestiegen.
+feld: grund | 까닭 (auf 뒤, Akkusativ) | unsere neue Lampe „Nora“
+karte: Thema = {thema}
+karte: Zeitraum = {zeit}
+karte: Größte Veränderung = {haupt}
+karte: Zuletzt = {neu}
+karte: Grund = {grund}
+satz: Die Grafik zeigt {thema} {zeit}.
+satz: {haupt}
+satz: {neu}
+satz: Das ist vor allem auf {grund} zurückzuführen.
+check: 기간과 단위를 말했어요 ; 중요한 변화 두 가지만 골랐어요 ; um과 auf를 맞게 썼어요 ; 까닭을 말했어요
+
+-- sprich Drei Minuten vor der Geschäftsführung | 도표만 보면서 발표하세요. 먼저 혼자 말해 보고, 그다음에 예시를 확인해요.
+thema: Thema und Zeitraum ; Dezember und Januar ; Januar bis April ; der Mai ; Ausblick
+muster: Guten Morgen. Ich möchte Ihnen kurz zeigen, wie sich der Umsatz mit unseren Tischlampen entwickelt hat. Die Grafik zeigt die Zeit von Dezember bis Mai, alle Angaben sind in Tausend Euro. Im Dezember lag der Umsatz bei hundertvierundzwanzigtausend Euro. Im Januar hat er sich halbiert. Das ist normal, denn das Weihnachtsgeschäft war vorbei. Von Januar bis April hat er sich kaum verändert. Auffällig ist dann der Mai: Der Umsatz ist auf dreiundneunzigtausend Euro gestiegen, also um fast die Hälfte. Das ist vor allem auf unsere neue Lampe zurückzuführen, die wir seit dem vierzehnten Mai ausliefern. Ein einzelner Monat ist natürlich noch kein Trend. Wenn die Nachfrage aber so bleibt, wird der Juni noch besser als der Mai. Vielen Dank. Haben Sie dazu Fragen?
+
+-- sprich Fragen nach dem Vortrag | 발표가 끝나고 질문이 나와요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Frau=Frau Wolters; Mann=Vertrieb
+f: Frau: Warum war der Umsatz im Dezember so hoch? | 12월 매출은 왜 그렇게 높았어요? => Das ist auf das Weihnachtsgeschäft zurückzuführen. Viele Kunden verschenken Lampen.
+f: Mann: Um wie viel ist der Umsatz im Mai genau gestiegen? | 5월 매출은 정확히 얼마나 늘었어요? => Er ist von vierundsechzig auf dreiundneunzigtausend Euro gestiegen, also um neunundzwanzigtausend Euro.
+f: Frau: Ist das schon ein Trend? | 이걸 벌써 흐름이라고 할 수 있나요? => Das kann man noch nicht sagen. Ein einzelner Monat ist nicht aussagekräftig. Wir sollten die Zahlen für Juni abwarten.
+f: Mann: Und wie sieht es im Vergleich zum Dezember aus? | 12월과 비교하면 어때요? => Im Mai waren es dreiundneunzigtausend, im Dezember hundertvierundzwanzigtausend. Der Umsatz ist also noch niedriger, aber es fehlt nur noch ein Viertel.
+f: Frau: Was schlagen Sie vor, damit der Umsatz weiter steigt? | 매출이 더 늘려면 어떻게 하면 좋을까요? => Ich schlage vor, dass wir die Stückzahl der neuen Lampe erhöhen und schon im September Werbung für Weihnachten machen.
+
+-- schreiben Ein Text zur Folie | 발표 자료를 보지 못한 동료들을 위해 도표를 설명하는 글을 써 보세요. 여덟 문장쯤 써요.
+punkt: 도표가 보여 주는 것과 기간, 단위 ; 가장 큰 변화 ; 그대로였던 때 ; 요즘의 변화 ; 까닭 ; 조심스러운 전망
+start: Die Grafik zeigt, wie sich …
+muster: Die Grafik zeigt, wie sich der Umsatz mit Tischlampen von Dezember bis Mai entwickelt hat. Alle Angaben sind in Tausend Euro. Im Dezember lag der Umsatz bei 124.000 Euro und war damit doppelt so hoch wie im Januar. Dieser Rückgang ist auf das Ende des Weihnachtsgeschäfts zurückzuführen. Bis April hat sich der Wert nur geringfügig verändert. Im Mai ist er dagegen von 64.000 auf 93.000 Euro gestiegen. Der Grund dafür ist unsere neue Lampe „Nora“, die wir seit Mitte Mai ausliefern. Ein Monat ist noch kein Trend, aber das Ergebnis ist besser, als wir erwartet hatten.
+check: 첫 문장에서 주제와 기간을 말했나요? ; 숫자를 세 개나 네 개만 골랐나요? ; um과 auf를 구별했나요? ; als나 wie로 비교했나요? ; 까닭을 밝히고 조심스럽게 내다봤나요?
+
+-- kann
+Ich kann beschreiben, wie sich Zahlen verändern. | 수치가 어떻게 달라졌는지 말할 수 있어요.
+Ich kann Werte vergleichen und Anteile in Worten sagen. | 값을 견주고 몫을 말로 할 수 있어요.
+Ich kann erklären, worauf eine Entwicklung zurückzuführen ist. | 무엇 때문에 달라졌는지 설명할 수 있어요.
+Ich kann eine Grafik in wenigen Minuten vorstellen und Fragen beantworten. | 도표를 몇 분 안에 발표하고 물음에 답할 수 있어요.
+
+-- tipp 숫자는 세 개만
+p: 도표를 설명할 때 모든 숫자를 읽으면 듣는 사람은 하나도 기억하지 못해요. 처음 값, 가장 눈에 띄는 값, 마지막 값, 이렇게 세 개만 고르세요. 나머지는 '거의 그대로였다', '조금씩 늘었다' 같은 말로 넘어가면 돼요.
+p: 발표 전에 그 세 숫자를 독일어로 적어서 소리 내어 읽어 보세요. 93.000 옆에 dreiundneunzigtausend라고 적어 두면 떨려도 막히지 않아요.

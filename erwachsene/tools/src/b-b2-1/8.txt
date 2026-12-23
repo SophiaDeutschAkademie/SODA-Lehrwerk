@@ -1,0 +1,371 @@
+@id b-b2-1/8
+
+== ziel
+bild: A small bright office with a round table and exactly three people. DOHYUN sits in the middle and holds both hands open in a calm inviting gesture. MARKUS sits on the left with his arms folded, but one corner of his mouth already smiles. TAREK sits on the right, leans forward and stretches out his hand across the table for a handshake. Three cups on the table. All three faces are clearly visible.
+alt: 둥근 탁자에서 두 손을 펴고 차분하게 말하는 Dohyun, 팔짱을 꼈지만 입꼬리가 올라간 Markus, 악수하려고 손을 내미는 Tarek
+lead: 여름, 작업장에서 큰 소리가 나요. Tarek이 고객에게 납품 날짜를 마음대로 약속했대요. 피드백을 주고받고, 문제를 꺼내고, 함께 해결책을 찾는 법을 익혀요.
+mission: 동료에게 피드백을 주고받고, 문제를 차분하게 제기하고, 타협안을 찾을 수 있어요.
+wort: Du hättest mich fragen müssen. | 저한테 물어봤어야죠.
+wort: Ich hätte leiser sprechen sollen. | 더 작은 소리로 말했어야 했어요.
+wort: Können wir das unter vier Augen besprechen? | 둘이서만 이야기할 수 있을까요?
+wort: Ich habe einen Verbesserungsvorschlag. | 더 나아질 방법을 하나 제안할게요.
+mc: „Du hättest mich fragen müssen.“은 어떤 상황에서 할까요? | 묻지 않은 일을 나중에 짚을 때* | 지금 물어봐 달라고 부탁할 때 | 물어봐 줘서 고마울 때
+mc: „unter vier Augen“은 무슨 뜻일까요? | 둘이서만* | 네 명이 함께 | 눈을 감고
+
+== hoeren
+-- dialog A | Im Oktober? | 7월 5일 목요일 오전, 작업장이에요. 월요일에 Elbtee가 새 기계 세 대를 더 사기로 했어요. Markus가 화난 얼굴로 Tarek에게 와요. | Mann=Tarek
+vor: 들으면서 찾아보세요. Markus는 왜 화가 났나요?
+Markus: Tarek, Frau Claasen hat mir gerade geschrieben. Sie freut sich auf die drei neuen Maschinen. Im Oktober! | Tarek, Frau Claasen이 방금 메일을 보냈어요. 새 기계 세 대를 기다리고 있대요. 10월에!
+Mann: Ja, sie hat mich am Montag gefragt, wann wir liefern können. | 네, 월요일에 언제 납품할 수 있느냐고 물으셨어요.
+Markus: Und da sagst du einfach Oktober? Weißt du, wie lange wir für eine Maschine brauchen? | 그래서 그냥 10월이라고 했어요? 한 대 만드는 데 얼마나 걸리는지 알아요?
+Mann: Ungefähr vier Wochen. | 4주쯤이요.
+Markus: Sechs! Und es sind drei Maschinen. Du hättest mich fragen müssen! | 6주예요! 그것도 세 대나요. 저한테 물어봤어야죠!
+Mann: Ich hätte dich ja gefragt, wenn du da gewesen wärst. Aber du warst beim Zahnarzt. | 자리에 있었으면 물어봤죠. 그런데 치과에 갔었잖아요.
+Markus: Dann hättest du eben bis Dienstag gewartet. Du tust so, als ob du hier der Chef wärst. | 그럼 화요일까지 기다렸어야죠. 꼭 여기 사장인 것처럼 굴잖아요.
+Mann: Und du redest mit mir, als ob ich ein Kind wäre. Vor der ganzen Halle! | 저한테는 꼭 어린애인 것처럼 말하고요. 작업장 사람들이 다 보는 앞에서요!
+Markus: Weil ich das jetzt ausbaden muss und nicht du! | 이제 그 뒷감당을 제가 해야 하니까 그렇죠, Tarek이 아니라!
+Mann: Ich habe es doch nur gut gemeint. | 저는 잘해 보려고 한 거예요.
+Markus: Gut gemeint ist noch lange nicht gut gemacht. | 잘해 보려고 했다고 해서 잘한 건 아니에요.
+Dohyun: Was ist denn hier los? Man hört euch bis in den zweiten Stock. | 무슨 일이에요? 3층까지 다 들려요.
+Markus: Frag ihn. | 저 사람한테 물어봐요.
+Mann: Frag ihn. | 저 사람한테 물어보세요.
+Dohyun: Ich frage euch beide, aber nicht hier und nicht jetzt. Um zwei in meinem Büro, bitte. | 둘 다한테 물을게요. 하지만 여기서, 지금은 아니에요. 2시에 제 사무실에서요.
+Markus: Um zwei habe ich … | 2시에는 제가…
+Dohyun: Um zwei hast du Zeit, Markus. Ich habe in deinen Kalender geschaut. | 2시에 시간 있어요, Markus. 일정표를 봤거든요.
+
+-- dialog B | Um zwei bei Dohyun | 같은 날 오후 2시예요. 세 사람이 둥근 탁자에 앉아요. | Mann=Tarek
+vor: 들으면서 찾아보세요. 세 사람은 어떤 규칙을 정하나요?
+Dohyun: Danke, dass ihr gekommen seid. Es geht nicht darum, wer recht hat, sondern darum, wie es weitergeht. Jeder sagt, was ihn gestört hat, und der andere hört zu. Tarek, fängst du an? | 와 줘서 고마워요. 누가 옳은지가 아니라 앞으로 어떻게 할지가 중요해요. 한 사람씩 무엇이 불편했는지 말하고, 다른 사람은 들어 줘요. Tarek이 먼저 할래요?
+Mann: Du hast mich vor den anderen kritisiert. Das war mir sehr unangenehm. Ich bin zwar neu, aber kein Lehrling. | 다른 사람들 앞에서 저를 나무라셨어요. 아주 난처했어요. 제가 신입이기는 해도 견습생은 아니잖아요.
+Dohyun: Markus, was hast du gehört? | Markus, 무슨 말로 들었어요?
+Markus: Dass ich zu laut war. Und dass es der falsche Ort war. | 제가 너무 시끄러웠다는 거요. 그리고 그럴 자리가 아니었다는 거요.
+Dohyun: Gut. Und was hat dich gestört? | 좋아요. Markus는 뭐가 불편했어요?
+Markus: Ich musste von einer Kundin erfahren, was ich im Oktober liefern soll. Da habe ich mich übergangen gefühlt. | 10월에 뭘 납품해야 하는지 고객에게서 들어야 했어요. 저를 빼놓고 정했다는 기분이 들었어요.
+Mann: Das sehe ich ein. Ich hätte dich anrufen sollen. Es tut mir leid. | 그건 저도 인정해요. 전화했어야 했어요. 미안해요.
+Markus: Und ich hätte leiser sprechen sollen, und zwar unter vier Augen. Mir tut es auch leid. | 저도 더 작은 소리로, 둘이서만 이야기했어야 했어요. 저도 미안해요.
+Dohyun: Schön. Und was machen wir, damit das nicht noch einmal passiert? | 좋아요. 이런 일이 또 생기지 않으려면 어떻게 할까요?
+Mann: Ich sage beim nächsten Mal: Das kläre ich, Sie hören morgen von mir. Damit wäre Frau Claasen auch zufrieden gewesen. | 다음에는 '알아보고 내일 연락드리겠습니다'라고 할게요. Frau Claasen도 그걸로 만족하셨을 거예요.
+Markus: Und ich stelle meinen Arbeitsplan online. Dann sieht jeder, wann ich was schaffe. | 저는 제 작업 계획을 온라인에 올릴게요. 그러면 언제 뭘 할 수 있는지 누구나 볼 수 있어요.
+Dohyun: Abgemacht: kein Liefertermin ohne Blick in den Plan. Bleibt noch der Oktober. | 그럼 정했어요. 계획표를 보지 않고는 납품 날짜를 말하지 않기. 이제 10월이 남았네요.
+Markus: Eine Maschine schaffe ich bis Ende Oktober, die beiden anderen bis Januar. | 한 대는 10월 말까지 할 수 있어요. 나머지 두 대는 1월까지요.
+Dohyun: Gut, dann rufe ich Frau Claasen an. | 좋아요, 그럼 제가 Frau Claasen에게 전화할게요.
+Mann: Nein, das mache ich. Ich habe es ihr schließlich versprochen. | 아니요, 제가 할게요. 약속한 사람은 저니까요.
+Markus: Vier Wochen pro Maschine … Eigentlich war das ja ein Kompliment. | 한 대에 4주라… 생각해 보니 칭찬이었네요.
+
+-- dialog C | Lob, Kritik und Kaffee | 한 주 뒤인 7월 13일 금요일, Frau Hoffmann이 Dohyun과 마주 앉아요. 프로젝트를 맡은 지 반년이 됐어요.
+vor: 들으면서 찾아보세요. Frau Hoffmann은 무엇을 아쉬워하나요?
+Hoffmann: Herr Park, setzen Sie sich. Ein halbes Jahr Projektleitung, Zeit für ein Feedback. Womit fangen wir an? | Park 씨, 앉으세요. 프로젝트를 이끈 지 반년이니 피드백을 나눌 때예요. 뭐부터 할까요?
+Dohyun: Mit dem Lob, bitte. Dann ist der Kaffee noch warm, wenn die Kritik kommt. | 칭찬부터요. 그래야 비판이 나올 때 커피가 아직 따뜻하죠.
+Hoffmann: Das Projekt ist hervorragend gelaufen. Elbtee hätte die drei Maschinen nicht bestellt, wenn Sie im April nicht um Punkt elf zurückgerufen hätten. Das hat mir Frau Claasen selbst gesagt. | 프로젝트는 아주 잘됐어요. 4월에 11시 정각에 전화하지 않았으면 Elbtee는 기계 세 대를 주문하지 않았을 거예요. Frau Claasen이 직접 한 말이에요.
+Dohyun: Das freut mich. Ohne das Team hätte ich das nicht geschafft. | 기쁘네요. 팀이 없었으면 못 했을 거예요.
+Hoffmann: Auch den Streit in der Halle haben Sie gut gelöst. Dennoch habe ich einen Verbesserungsvorschlag. | 작업장에서 있었던 다툼도 잘 풀었어요. 그래도 더 나아질 방법을 하나 말할게요.
+Dohyun: Bitte. | 네, 말씀하세요.
+Hoffmann: Ich habe davon in der Kantine erfahren. Es wäre besser gewesen, wenn Sie mir kurz Bescheid gegeben hätten. | 그 일을 구내식당에서 들었어요. 저한테 짧게라도 알려 줬으면 더 좋았을 거예요.
+Dohyun: Sie haben recht. Ich hätte Sie noch am selben Tag informieren sollen. Ich wollte die beiden nur nicht bloßstellen. | 맞습니다. 그날 바로 말씀드렸어야 했어요. 다만 두 사람을 난처하게 만들고 싶지 않았어요.
+Hoffmann: Das spricht für Sie. Ein Satz hätte genügt: Es gab Streit, ich kümmere mich darum. Und jetzt umgekehrt: Was hätte ich besser machen können? | 그건 좋은 마음이에요. 한 문장이면 됐어요. '다툼이 있었고 제가 해결하겠습니다'라고요. 이제 거꾸로요. 저는 뭘 더 잘할 수 있었을까요?
+Dohyun: Darf ich ehrlich sein? | 솔직히 말해도 될까요?
+Hoffmann: Vor zwei Jahren hätten Sie jetzt nur genickt. | 2년 전이었다면 지금 고개만 끄덕였을 거예요.
+Dohyun: Stimmt. Im März hätte ich die Kosten gern früher vorbereitet. Es wäre gut gewesen, wenn Sie mir nicht erst am Tag vor der Sitzung Bescheid gesagt hätten. | 맞아요. 3월에 비용을 더 일찍 준비했으면 좋았을 거예요. 회의 전날에야 말씀하지 않으셨으면 더 나았을 거고요.
+Hoffmann: Das höre ich zwar nicht gern, aber es stimmt. Notiert. | 듣기 좋은 말은 아니지만 맞는 말이에요. 적어 둘게요.
+Dohyun: Und noch etwas: Eigentlich wollte ich im Sommer die B2-Prüfung machen. Ohne das Projekt hätte ich sie schon hinter mir. | 하나 더요. 원래는 여름에 B2 시험을 보려고 했어요. 프로젝트가 아니었으면 벌써 끝냈을 거예요. | say=Und noch etwas: Eigentlich wollte ich im Sommer die Be-zwei-Prüfung machen. Ohne das Projekt hätte ich sie schon hinter mir.
+Hoffmann: Ihr Deutsch klingt, als ob Sie sie längst bestanden hätten. | 독일어는 벌써 오래전에 합격한 사람처럼 들리는데요.
+Dohyun: Sagen Sie das bitte meinem Sohn. Er korrigiert mich jeden Abend. | 그 말씀을 제 아들에게 좀 해 주세요. 저녁마다 제 말을 고쳐 주거든요.
+
+-- fragen
+mc: Warum ist Markus wütend? | Tarek hat ohne ihn einen Liefertermin zugesagt.* | Tarek war beim Zahnarzt. | Tarek hat die Kundin vergessen.
+mc: Was stört Tarek am meisten? | dass er vor allen kritisiert wurde* | dass er sechs Wochen warten muss | dass er kein Büro hat
+rf: Dohyun löst den Streit sofort in der Halle. | f => 2시에 사무실에서 따로 이야기했어요.
+mc: Welche Regel vereinbaren die drei? | kein Liefertermin ohne Blick in den Plan* | kein Kaffee vor zwei Uhr | keine Anrufe von Kunden
+mc: Wer ruft Frau Claasen an? | Tarek* | Markus | Dohyun
+mc: Was lobt Frau Hoffmann? | wie Dohyun das Projekt geführt hat* | Dohyuns neue Maschine | den Kaffee
+mc: Was hätte Dohyun nach ihrer Meinung besser machen können? | sie sofort über den Streit informieren* | den Streit lauter lösen | mehr Maschinen verkaufen
+rf: Dohyun traut sich, auch seiner Chefin Feedback zu geben. | r
+
+-- kultur 칭찬과 비판을 주고받는 법
+p: 독일 남부에는 'Nicht geschimpft ist genug gelobt'라는 말이 있어요. 꾸중하지 않았으면 칭찬은 충분하다는 뜻이에요. 물론 농담이고 요즘 회사에서는 칭찬도 자주 하지만, 말이 없다고 해서 못마땅하다는 뜻은 아니라는 것을 알아 두면 마음이 편해요.
+p: 비판은 일에 대한 것이고 되도록 단둘이서 해요. 상사에게도 의견을 말할 수 있고, 많은 회사가 한 해에 한두 번 면담(Mitarbeitergespräch)을 해서 서로 피드백을 나눠요. 이때 준비한 예가 있으면 이야기가 훨씬 쉬워요.
+p: Du bist immer unpünktlich처럼 사람을 단정하는 말보다 Mir ist aufgefallen, dass …나 Ich habe mich geärgert, weil …처럼 내가 본 것과 느낀 것을 말하는 것이 좋아요. 이런 말을 Ich-Botschaft라고 해요.
+mc: 다음 가운데 Ich-Botschaft는 무엇인가요? | Ich habe mich geärgert, weil ich so lange warten musste.* | Du kommst immer zu spät. | So etwas macht man einfach nicht.
+
+== wortschatz
+-- gruppe Ein Streit im Team | 팀에서 생긴 다툼
+die Auseinandersetzung, die Auseinandersetzungen | 다툼, 논쟁 | Es gab eine laute Auseinandersetzung. | 시끄러운 다툼이 있었어요.
+vorwerfen (hat vorgeworfen) | 탓하다 | Was wirfst du mir vor? | 저한테 뭘 탓하는 거예요?
+sich aufregen (hat sich aufgeregt) | 화내다, 흥분하다 | Reg dich nicht so auf! | 그렇게 흥분하지 마요!
+gereizt | 예민해진 | Heute sind alle etwas gereizt. | 오늘은 다들 조금 예민해요.
+gekränkt | 마음이 상한 | Tarek war gekränkt. | Tarek은 마음이 상했어요.
+bloßstellen (hat bloßgestellt) | 남 앞에서 창피를 주다 | Er hat ihn vor allen bloßgestellt. | 모두 앞에서 창피를 줬어요.
+übergehen (hat übergangen) | 빼놓고 정하다, 무시하다 | Ich fühle mich übergangen. | 저를 빼놓은 기분이에요.
+eigenmächtig | 자기 마음대로 | Das hast du eigenmächtig entschieden. | 그건 마음대로 정한 거잖아요.
+auf eigene Faust | 혼자 알아서 | Er hat auf eigene Faust gehandelt. | 그 사람은 혼자 알아서 했어요.
+vorschnell | 너무 성급한 | Das war ein vorschnelles Versprechen. | 성급한 약속이었어요.
+ausbaden (hat ausgebadet) | 남의 잘못을 뒷감당하다 | Am Ende muss ich das ausbaden. | 결국 제가 뒷감당을 해야 해요.
+eskalieren (ist eskaliert) | (다툼이) 커지다 | Der Streit ist eskaliert. | 다툼이 커졌어요.
+unter vier Augen | 단둘이서 | Können wir unter vier Augen sprechen? | 단둘이 이야기할 수 있을까요?
+nachtragend | 뒤끝이 있는 | Markus ist zum Glück nicht nachtragend. | Markus는 다행히 뒤끝이 없어요.
+
+-- gruppe Feedback geben und annehmen | 피드백 주고받기
+das Feedback, die Feedbacks | 의견, 피드백 | Ich hätte gern ein ehrliches Feedback. | 솔직한 의견을 듣고 싶어요.
+konstruktiv | 도움이 되는 | Das war konstruktive Kritik. | 도움이 되는 비판이었어요.
+verletzend | 상처를 주는 | Dieser Satz war verletzend. | 그 말은 상처가 됐어요.
+pauschal | 뭉뚱그린 | Vermeiden Sie pauschale Aussagen. | 뭉뚱그린 말은 피하세요.
+der Verbesserungsvorschlag, die Verbesserungsvorschläge | 개선 제안 | Haben Sie einen Verbesserungsvorschlag? | 더 나아질 방법이 있을까요?
+die Wertschätzung | 존중, 소중히 여김 | Ein Lob zeigt Wertschätzung. | 칭찬은 소중히 여긴다는 표시예요.
+sich rechtfertigen (hat sich gerechtfertigt) | 변명하다 | Du musst dich nicht rechtfertigen. | 변명하지 않아도 돼요.
+einsehen (hat eingesehen) | 깨닫고 인정하다 | Er sieht seinen Fehler ein. | 자기 잘못을 인정해요.
+sich zu Herzen nehmen (hat genommen) | 마음에 새기다 | Nimm dir die Kritik zu Herzen. | 그 비판을 마음에 새겨요.
+sich hineinversetzen in (hat sich hineinversetzt) | ~의 처지가 되어 보다 | Versetz dich mal in seine Lage hinein. | 그 사람 처지가 되어 봐요.
+im Nachhinein | 나중에 생각해 보니 | Im Nachhinein tut es mir leid. | 나중에 생각하니 미안해요.
+bedauern (hat bedauert) | 유감스럽게 여기다 | Ich bedauere den Vorfall. | 그 일을 유감스럽게 생각해요.
+genügen (hat genügt) | 충분하다 | Ein Satz hätte genügt. | 한 문장이면 됐어요.
+diplomatisch | 부드럽게 돌려 말하는 | Das hast du diplomatisch gesagt. | 부드럽게 잘 말했네요.
+
+-- gruppe Eine Lösung vereinbaren | 해결책에 합의하기
+vermitteln zwischen (hat vermittelt) | ~ 사이에서 중재하다 | Dohyun vermittelt zwischen den beiden. | Dohyun이 두 사람 사이에서 중재해요.
+schlichten (hat geschlichtet) | (다툼을) 말리다, 풀다 | Er hat den Streit geschlichtet. | 그 사람이 다툼을 풀었어요.
+zugehen auf (ist zugegangen) | (먼저) 다가가다 | Geh doch auf ihn zu. | 먼저 다가가 봐요.
+nachgeben (hat nachgegeben) | 양보하다 | Der Klügere gibt nach. | 지혜로운 사람이 양보해요.
+die Einigung, die Einigungen | 합의 | Nach einer Stunde gab es eine Einigung. | 한 시간 뒤에 합의했어요.
+die Absprache, die Absprachen | 서로 정한 것 | Wir brauchen klare Absprachen. | 분명하게 정해 둬야 해요.
+sich absprechen (hat sich abgesprochen) | 서로 의논해 맞추다 | Sprecht euch bitte vorher ab. | 미리 서로 의논하세요.
+die Spielregel, die Spielregeln | (함께 지킬) 규칙 | Jedes Team hat seine Spielregeln. | 팀마다 규칙이 있어요.
+einbeziehen (hat einbezogen) | 함께하게 하다, 끼워 주다 | Bezieht mich bitte früher ein. | 저도 더 일찍 끼워 주세요.
+aus der Welt schaffen (hat geschafft) | (문제를) 없애 버리다 | Das Problem ist aus der Welt geschafft. | 문제가 깨끗이 해결됐어요.
+einen Schlussstrich ziehen (hat gezogen) | 지난 일을 끝내다 | Ziehen wir einen Schlussstrich. | 지난 일은 여기서 끝내요.
+sich vertragen (hat sich vertragen) | 사이좋게 지내다 | Vertragt euch wieder! | 다시 사이좋게 지내요!
+dennoch | 그럼에도 | Er war müde. Dennoch hörte er zu. | 피곤했지만 그래도 귀를 기울였어요.
+
+-- tafel Drei Sätze für gutes Feedback | 좋은 피드백의 세 문장
+p: 줄을 누르면 소리가 나요. 본 것, 느낀 것, 바라는 것의 차례로 말해요.
+r: Mir ist aufgefallen, dass … = 본 것 | say=Mir ist aufgefallen, dass die Mails erst am Freitag kommen.
+r: Für mich ist das schwierig, weil … = 나에게 미치는 영향 | say=Für mich ist das schwierig, weil ich dann länger bleiben muss.
+r: Ich würde mir wünschen, dass … = 바라는 것 | say=Ich würde mir wünschen, dass wir früher darüber sprechen.
+
+-- aussprache hätte sollen, hätte können | 나란히 오는 동사들
+p: hätte fragen sollen처럼 끝에 동사 둘이 나란히 오면 앞의 동사에 힘을 주고 sollen은 가볍게 붙여요. hätte의 ä는 입을 조금 크게 벌리고 짧게 말해요.
+p: 자기 잘못을 말할 때는 차분하게, 상대의 잘못을 짚을 때는 더 부드럽게 말해 보세요. 같은 문장도 목소리에 따라 비난이 되거나 조언이 돼요.
+hör: Ich hätte dich *anrufen* sollen. | anrufen에 힘 | say=Ich hätte dich anrufen sollen.
+hör: Du hättest mich *fragen* müssen. | fragen에 힘 | say=Du hättest mich fragen müssen.
+hör: Was hätte ich *besser* machen können? | besser에 힘 | say=Was hätte ich besser machen können?
+hör: Es klingt, als ob nichts *passiert* wäre. | passiert에 힘 | say=Es klingt, als ob nichts passiert wäre.
+
+== grammatik
+-- punkt Ich hätte dich gefragt | 지나간 일을 다르게 상상하기
+bsp: Ich *hätte* dich *gefragt*, wenn du da *gewesen wärst*. | 자리에 있었으면 물어봤을 거예요.
+bsp: Ohne das Team *hätte* ich das nicht *geschafft*. | 팀이 없었으면 못 했을 거예요.
+bsp: Es *wäre* besser *gewesen*, wenn Sie mir Bescheid *gegeben hätten*. | 저한테 알려 줬으면 더 좋았을 거예요.
+finde: Wenn ich das gewusst …, wäre ich früher gekommen. 빈칸에 알맞은 말은 무엇인가요? | hätte* | habe | wäre
+regel: 실제로는 일어나지 않은 지난 일을 상상할 때 써요. haben을 쓰는 동사는 hätte, sein을 쓰는 동사는 wäre에 Partizip II를 붙여요. 두 문장 모두 이 모양을 써요.
+| 실제로 있었던 일 | 상상
+| Ich habe nicht gefragt. | Ich hätte gefragt.
+| Du warst nicht da. | … wenn du da gewesen wärst.
+| Er ist zu spät gekommen. | Er wäre pünktlich gekommen.
+merke: wenn을 빼고 동사를 맨 앞에 놓을 수도 있어요. Hätte ich das gewusst, wäre ich früher gekommen. 글에서 자주 봐요.
+
+-- punkt Du hättest fragen müssen | ~했어야 했다
+bsp: Du *hättest* mich *fragen müssen*. | 저한테 물어봤어야죠.
+bsp: Ich *hätte* leiser *sprechen sollen*. | 더 작은 소리로 말했어야 했어요.
+bsp: Was *hätte* ich besser *machen können*? | 제가 뭘 더 잘할 수 있었을까요?
+finde: '전화했어야 했는데'를 독일어로 말하면? Ich hätte … | anrufen sollen* | angerufen gesollt | anrufen gesollt
+regel: 하지 않은 일을 뒤늦게 아쉬워하거나 짚을 때 써요. hätte 뒤에 Infinitiv 둘이 나란히 오고 화법 조동사가 맨 끝에 와요. Partizip은 쓰지 않아요.
+| 뜻 | 보기
+| 하는 게 좋았다 | Ich hätte warten sollen.
+| 꼭 해야 했다 | Du hättest fragen müssen.
+| 할 수 있었다 | Wir hätten helfen können.
+| 해도 됐다 | Du hättest gehen dürfen.
+merke: 부문장에서는 hätte가 두 Infinitiv 앞에 와요. Ich weiß, dass ich hätte fragen sollen. 어렵게 느껴지면 주문장으로 말하세요. Ich weiß, ich hätte fragen sollen.
+
+-- punkt als ob | 마치 ~인 것처럼
+bsp: Du tust so, *als ob* du der Chef *wärst*. | 꼭 사장인 것처럼 굴어요.
+bsp: Du redest mit mir, *als ob* ich ein Kind *wäre*. | 제가 어린애인 것처럼 말해요.
+bsp: Es klingt, *als ob* Sie die Prüfung schon *bestanden hätten*. | 벌써 시험에 합격한 사람처럼 들려요.
+finde: Er tut so, als ob er nichts … 빈칸에 알맞은 말은 무엇인가요? (지금 모르는 척해요) | wüsste* | gewusst | weiß haben
+regel: 사실이 아니거나 확실하지 않은 비교예요. als ob 뒤에는 Konjunktiv II를 쓰고 동사를 끝에 놓아요. 지금의 일이면 wäre, hätte, wüsste로, 지난 일이면 hätte나 wäre에 Partizip II를 붙여요.
+| 때 | 보기
+| 지금 | als ob er krank wäre
+| 지난 일 | als ob nichts passiert wäre
+| ob 없이 | als wäre nichts passiert
+merke: so tun, aussehen, klingen, sich anfühlen과 함께 자주 써요. ob을 빼면 동사가 als 바로 뒤에 와요. Er tut so, als wäre er der Chef.
+
+-- punkt zwar … aber, dennoch, trotzdem | 인정하면서 맞서기
+bsp: Ich bin *zwar* neu, *aber* kein Lehrling. | 신입이기는 해도 견습생은 아니에요.
+bsp: Der Streit ist gelöst. *Dennoch* habe ich einen Vorschlag. | 다툼은 풀렸어요. 그래도 제안할 게 있어요.
+bsp: *Obwohl* er sich ärgerte, hörte er zu. | 화가 났는데도 귀를 기울였어요.
+finde: Es war … gut gemeint, aber zu schnell. 빈칸에 알맞은 말은 무엇인가요? | zwar* | dennoch | obwohl
+regel: 상대의 말을 인정하고 나서 내 생각을 말하는 방법이에요. zwar는 앞 문장에, aber는 뒤 문장에 와요. dennoch와 trotzdem은 새 문장을 시작하고 바로 뒤에 동사가 와요. obwohl은 동사를 끝으로 보내요.
+| 말 | 동사의 자리 | 보기
+| zwar …, aber | 그대로 | Es ist zwar spät, aber wir reden.
+| dennoch | 바로 뒤 | Dennoch reden wir.
+| obwohl | 맨 끝 | obwohl es spät ist
+merke: 피드백에서는 zwar에 칭찬이나 이해를, aber에 바라는 점을 넣으면 부드러워요. Die Idee ist zwar gut, aber der Zeitpunkt passt nicht.
+
+== training
+-- ex Hören | 짧은 말을 듣고 알맞은 것을 고르세요.
+hör: Markus: Du hättest mir ruhig Bescheid sagen können.
+mc: Markus는 무엇을 아쉬워하나요? | 상대가 알려 주지 않은 것* | 상대가 너무 자주 전화한 것 | 자기가 늦게 온 것
+hör: Frau: Das war zwar gut gemeint, aber leider zu spät.
+mc: 무슨 뜻인가요? | 마음은 고맙지만 늦었어요* | 늦지 않아서 다행이에요 | 일부러 늦었어요
+hör: Mann: Wenn ich das gewusst hätte, wäre ich früher gekommen.
+mc: 실제로는 어떻게 됐나요? | 몰라서 일찍 오지 않았어요* | 알고 일찍 왔어요 | 알았지만 오지 않았어요
+hör: Dohyun: Er tut so, als ob nichts passiert wäre.
+mc: 실제로는 어떤가요? | 무슨 일이 있었어요* | 아무 일도 없었어요 | 곧 일이 생길 거예요
+
+-- ex Hören | 직장인을 위한 팟캐스트의 한 대목이에요. 듣고 답하세요. (beobachten: 살펴보다, schimpfen: 꾸짖다)
+audio | Fünf nach neun: Kritik im Büro | Mann=Moderator
+> Mann: Willkommen bei „Fünf nach neun“, dem Podcast für alle, die im Büro gute Laune behalten möchten. Heute geht es um Kritik.
+> Mann: Erstens: Kritisieren Sie unter vier Augen. Vor Publikum geht es sofort nicht mehr um die Sache, sondern um den Stolz.
+> Mann: Zweitens: Sagen Sie, was Sie beobachtet haben, und nicht, wie der andere ist. Also nicht: Du bist unzuverlässig. Sondern: Der Bericht kam am Donnerstag statt am Montag.
+> Mann: Drittens: Sagen Sie, was Sie sich wünschen. Wer nur schimpft, lässt den anderen mit dem Problem allein.
+> Mann: Und wenn Sie selbst kritisiert werden? Atmen Sie erst einmal. Fragen Sie nach einem Beispiel. Sie müssen sich nicht sofort rechtfertigen.
+> Mann: Ein einfaches „Danke, darüber denke ich nach“ hat schon viele Nachmittage gerettet.
+mc: Warum soll man unter vier Augen kritisieren? | Vor anderen geht es schnell nur noch um den Stolz.* | Man spart dadurch Zeit. | Die anderen haben keine Meinung.
+mc: Welcher Satz ist nach diesen Regeln gut? | Der Bericht kam am Donnerstag statt am Montag.* | Du bist unzuverlässig. | Du machst immer alles zu spät.
+mc: Was soll man außer der Kritik noch sagen? | was man sich wünscht* | wer sonst noch Fehler macht | wie lange man schon wütend ist
+rf: Wenn man kritisiert wird, soll man sich sofort rechtfertigen. | f => 먼저 숨을 고르고 예를 물어보라고 해요.
+
+-- ex Lesen | 세 사람이 이야기를 나눈 뒤 Dohyun이 정리한 메모예요. 읽고 답하세요.
+text formular | Unsere Spielregeln für Liefertermine
+> Anlass: Auseinandersetzung am 5. Juli
+> Beteiligte: Markus Weber, Tarek Haddad, Dohyun Park
+> 1. Niemand nennt einem Kunden einen Liefertermin, ohne vorher in den Arbeitsplan zu schauen.
+> 2. Markus hält den Plan aktuell. Ist er nicht da, gilt der Plan.
+> 3. Im Zweifel sagen wir: „Das kläre ich, Sie hören morgen von mir.“
+> 4. Kritik besprechen wir unter vier Augen und am selben Tag.
+> Elbtee: eine Maschine bis Ende Oktober, zwei bis Ende Januar. Tarek informiert Frau Claasen.
+> Wir sprechen im September noch einmal darüber, ob die Regeln funktionieren.
+mc: Was muss man tun, bevor man einen Termin nennt? | in den Arbeitsplan schauen* | Frau Hoffmann fragen | Markus zu Hause anrufen
+mc: Was gilt, wenn Markus nicht da ist? | der Plan* | die Meinung des Kunden | gar nichts
+rf: Kritik soll man erst nach einer Woche besprechen. | f => 그날 바로, 단둘이서 이야기하기로 했어요.
+mc: Wann prüft das Team die Regeln noch einmal? | im September* | im Januar | nie
+
+-- ex Lesen | 회사 게시판의 고민 상담이에요. 읽고 답하세요. (der Kummerkasten: 고민 상담함, spülen: 설거지하다)
+text notiz | Der Kummerkasten
+> „Seit Wochen benutzt jemand meine Tasse, die mit dem Feuerwehrauto. Danach steht sie ungespült in der Küche. Ich weiß, dass es zwar nur eine Tasse ist, aber sie ist ein Geschenk von meiner Tochter. Ich tue so, als ob es mich nicht stören würde. In Wahrheit rege ich mich jeden Morgen auf. M. aus dem ersten Stock“
+> Lieber M.,
+> Sie hätten uns ruhig früher schreiben können! Eine Tasse ist nie nur eine Tasse. Vermutlich weiß die Person gar nicht, dass sie Ihnen gehört. Hängen Sie keinen wütenden Zettel auf, das klingt schnell, als ob Sie die ganze Abteilung meinen würden.
+> Fragen Sie lieber beim nächsten Kaffee freundlich in die Runde. Und falls es der neue Kollege aus dem Service war: Er hätte es sicher nicht getan, wenn er die Regel mit der Tasse gleich am ersten Tag verstanden hätte.
+> Ihre Anke Schulz
+mc: Warum ärgert sich M.? | Jemand benutzt seine Tasse und spült sie nicht.* | Die Tasse ist kaputt. | Es gibt keinen Kaffee mehr.
+mc: Wie verhält sich M. bisher? | Er tut so, als ob es ihn nicht stören würde.* | Er schreibt wütende Zettel. | Er kauft eine neue Tasse.
+mc: Was rät Frau Schulz? | freundlich in die Runde zu fragen* | die Tasse zu Hause zu lassen | den Chef zu informieren
+rf: Frau Schulz glaubt, dass die Person es mit Absicht macht. | f => 그 컵이 누구 것인지 모를 거라고 생각해요.
+
+-- ex Lesen | 같은 일에 대한 두 가지 피드백이에요. 읽고 답하세요.
+text notiz | Zweimal dasselbe Thema
+> A: Deine Präsentation war viel zu lang, wie immer. Ich weiß wirklich nicht, warum du dich nicht vorbereitest. Die Kunden sind fast eingeschlafen.
+> B: Die Einleitung hat mir gut gefallen. Mir ist aufgefallen, dass du für die Zahlen zwanzig Minuten gebraucht hast und am Ende keine Zeit für Fragen war. Ich würde mir wünschen, dass du nächstes Mal nur drei Zahlen zeigst. Soll ich vorher mal zuhören?
+mc: Was ist an Text A verletzend? | Die Kritik ist pauschal und richtet sich gegen die Person.* | Der Text ist zu kurz. | Es fehlt die Anrede.
+mc: Was enthält Text B, was in A fehlt? | ein Lob, ein Beispiel und einen Vorschlag* | eine Entschuldigung | einen Witz
+rf: In beiden Texten geht es um dieselbe Präsentation. | r
+
+-- ex Grammatik | 지난 일을 다르게 상상해요. 알맞은 것을 고르세요.
+gap: Wenn du mich angerufen [hättest|wärst|hast], wäre alles anders gelaufen. | 저한테 전화했으면 모든 게 달랐을 거예요.
+gap: Ich [wäre|hätte|bin] früher gekommen, wenn ich das gewusst hätte. | 알았으면 더 일찍 왔을 거예요.
+gap: Ohne deine Hilfe [hätten|wären|haben] wir das nicht geschafft. | 도와주지 않았으면 못 했을 거예요.
+gap: Es wäre besser [gewesen|geworden sein|sein], wenn wir gewartet hätten. | 기다렸으면 더 좋았을 거예요.
+gap: [Hätte|Wäre|Habe] ich gefragt, gäbe es jetzt keinen Streit. | 물어봤으면 지금 다툼이 없을 텐데요. => wenn을 빼면 동사가 맨 앞에 와요.
+
+-- ex Grammatik | 했어야 하는 일, 할 수 있었던 일이에요. 알맞은 것을 고르세요.
+gap: Du hättest mich [fragen müssen|gefragt müssen|fragen gemusst]. | 저한테 물어봤어야죠.
+gap: Ich hätte leiser [sprechen sollen|gesprochen sollen|sprechen gesollt]. | 더 작은 소리로 말했어야 했어요.
+gap: Wir hätten das Problem früher [lösen können|gelöst können|lösen gekonnt]. | 문제를 더 일찍 풀 수 있었어요.
+gap: Ihr [hättet|wärt|habt] nicht vor allen streiten sollen. | 모두가 보는 앞에서 다투지 말았어야 했어요.
+
+-- ex Grammatik | als ob: 빈칸에 괄호 안의 동사를 Konjunktiv II로 쓰세요.
+gap: Er redet, als ob er alles besser [=wüsste]. (wissen) | 뭐든 더 잘 아는 것처럼 말해요.
+gap: Du siehst aus, als ob du krank [=wärst/wärest]. (sein) | 아픈 사람 같아요.
+gap: Sie tut so, als ob sie keine Zeit [=hätte]. (haben) | 시간이 없는 척해요.
+gap: Es klingt, als ob nichts passiert [=wäre]. (sein) | 아무 일도 없었던 것처럼 들려요.
+
+-- ex Grammatik | 인정하면서 맞서는 말이에요. 알맞은 것을 고르세요.
+gap: Die Idee ist [zwar|dennoch|obwohl] gut, aber sie kostet zu viel. | 생각은 좋은데 돈이 너무 많이 들어요.
+gap: Markus war wütend. [Dennoch|Obwohl|Zwar] hat er zugehört. | Markus는 화가 났어요. 그래도 귀를 기울였어요.
+gap: [Obwohl|Trotzdem|Zwar] Tarek neu ist, traut er sich viel zu. | Tarek은 신입인데도 많은 일을 해내려고 해요.
+gap: Es gab Streit, trotzdem [haben sie|sie haben|sie] zusammen gegessen. | 다툼이 있었지만 그래도 함께 밥을 먹었어요.
+
+-- ex Grammatik | 낱말을 순서대로 눌러 문장을 만드세요.
+ord: ich / hätte / dich / vorher / anrufen / sollen. ~ ich / hätte / vorher / dich / anrufen / sollen. | 미리 전화했어야 했어요.
+ord: du / tust / so, / als ob / du / der Chef / wärst. | 꼭 사장인 것처럼 굴어요.
+ord: wenn / du / da / gewesen / wärst, / hätte / ich / dich / gefragt. | 자리에 있었으면 물어봤을 거예요.
+
+-- ex Wortschatz | 상황에 가장 알맞은 말을 고르세요.
+mc: 동료가 발표 뒤에 의견을 물어요. | Die Einleitung war sehr klar. Für die Zahlen hätte ich mir mehr Zeit gewünscht.* | Es war schrecklich. | Frag jemand anderen.
+mc: 비판을 들었는데 잘 이해가 안 돼요. | Könntest du mir ein Beispiel nennen?* | Das stimmt überhaupt nicht! | Du machst doch selbst Fehler.
+mc: 내 잘못을 알았어요. | Das sehe ich ein. Ich hätte dich fragen sollen.* | Das ist nicht meine Schuld. | Das hättest du sagen müssen.
+mc: 다툼을 끝내고 싶어요. | Ziehen wir einen Schlussstrich und machen es nächstes Mal besser.* | Ich rede nie wieder mit dir. | Du hast angefangen.
+
+-- ex Wortschatz | 알맞은 것을 고르세요.
+gap: Können wir das unter vier [Augen|Ohren|Händen] besprechen? | 단둘이서 이야기할 수 있을까요?
+gap: Ich fühle mich [übergangen|überflogen|überfordert]. Niemand hat mich gefragt. | 저를 빼놓은 기분이에요. 아무도 저한테 묻지 않았어요.
+gap: Dohyun [vermittelt|vermeidet|vertritt] zwischen den beiden. | Dohyun이 두 사람 사이에서 중재해요.
+gap: Du musst dich nicht [rechtfertigen|absprechen|vertragen], ich verstehe dich. | 변명하지 않아도 돼요. 이해해요.
+gap: Nach einer Stunde gab es eine [Einigung|Einleitung|Einarbeitung]. | 한 시간 뒤에 합의했어요.
+
+-- ex Wortschatz | 낱말과 설명을 짝지으세요.
+paar: konstruktiv = so, dass es weiterhilft ; nachtragend = jemand, der einen Fehler lange nicht vergisst ; auf eigene Faust = ohne andere zu fragen ; die Absprache = etwas, was man gemeinsam festgelegt hat ; bloßstellen = jemanden vor anderen lächerlich machen
+
+-- ex Wortschatz | 빈칸에 알맞은 낱말을 쓰세요.
+gap: Bezieht mich bitte früher [=ein]. | 저도 더 일찍 끼워 주세요.
+gap: Nimm dir die Kritik zu [=Herzen]. | 그 비판을 마음에 새겨요.
+gap: Wir müssen den Streit aus der [=Welt] schaffen. | 다툼을 깨끗이 풀어야 해요.
+gap: Er war müde. [=Dennoch/Trotzdem] hörte er zu. | 피곤했지만 그래도 귀를 기울였어요.
+
+-- ex Schreiben | 듣고 그대로 써 보세요.
+dik: Markus: Ich hätte leiser sprechen sollen. | 더 작은 소리로 말했어야 했어요.
+dik: Hoffmann: Was hätte ich besser machen können? | 제가 뭘 더 잘할 수 있었을까요?
+dik: N: Es ist zwar spät, aber wir finden eine Lösung. | 늦었지만 해결책을 찾을 거예요.
+
+== aufgabe
+-- redemittel
+이야기 꺼내기: Hast du kurz Zeit? Ich möchte etwas ansprechen. | 잠깐 시간 있어요? 이야기하고 싶은 게 있어요. ; Können wir das unter vier Augen besprechen? | 단둘이 이야기할 수 있을까요? ; Mir liegt viel an unserer Zusammenarbeit. | 저는 우리가 함께 일하는 것을 소중하게 생각해요.
+본 것과 느낀 것 말하기: Mir ist aufgefallen, dass viele Anfragen erst am Freitag kommen. | 문의가 금요일에야 오는 때가 많더라고요. ; Für mich ist das schwierig, weil ich dann länger bleiben muss. | 그러면 제가 늦게까지 남아야 해서 힘들어요. ; Ich habe mich darüber geärgert. | 그 일로 화가 났어요. ; Ich hätte es schon früher sagen sollen. | 더 일찍 말했어야 했는데요.
+듣고 답하기: Das war mir nicht bewusst. | 그건 몰랐어요. ; Das kann ich nachvollziehen. | 그 마음은 이해해요. ; Das sehe ich ein. Es tut mir leid. | 인정해요. 미안해요. ; Könntest du mir ein Beispiel nennen? | 예를 하나 들어 줄 수 있어요?
+합의하기: Ich würde mir wünschen, dass du mir bis Donnerstag Bescheid gibst. | 목요일까지 알려 주면 좋겠어요. ; Wie wäre es, wenn wir eine feste Zeit vereinbaren? | 시간을 정해 두면 어떨까요? ; Damit kann ich gut leben. | 그 정도면 저도 좋아요. ; Dann machen wir es so. | 그럼 그렇게 해요.
+
+-- rolle B | Markus, Mann
+
+-- info 금요일 오후 다섯 시의 부탁
+p: Sonnfeld Leuchten GmbH의 구매부에서 함께 일하는 Jonas는 금요일 오후 늦게야 급한 주문을 넘겨요. 지난 3주 동안 세 번 모두 금요일 16시 50분에 메일이 왔고, 그때마다 나는 18시 반까지 남아야 했어요. 한 번은 기차도 놓쳤어요.
+p: Jonas는 친절하고 일을 잘해요. 아마 내가 늦게까지 남는 줄 모를 거예요. 월요일에 단둘이 이야기해서 앞으로의 규칙을 정하고 싶어요. 나는 목요일까지 받았으면 좋겠지만, 금요일 정오까지라면 괜찮아요.
+
+-- projekt Mein Feedback | 칸을 채우면 피드백의 뼈대가 완성돼요. | Feedback an einen Kollegen
+feld: gut | 고맙게 생각하는 점 (dass 뒤, 동사가 끝에) | du immer so freundlich hilfst
+feld: beob | 본 것 (dass 뒤, 동사가 끝에) | die Bestellungen dreimal erst am Freitag um 16.50 Uhr kamen
+feld: folge | 나에게 생긴 일 (weil 뒤, 동사가 끝에) | ich dann bis halb sieben bleiben musste
+feld: wunsch | 바라는 것 (dass 뒤, 동사가 끝에) | du mir eilige Bestellungen bis Donnerstag schickst
+feld: komp | 양보할 수 있는 선 (문장) | Freitag um 12 Uhr wäre für mich auch in Ordnung.
+karte: Positiv = {gut}
+karte: Beobachtung = {beob}
+karte: Folge = {folge}
+karte: Wunsch = {wunsch}
+karte: Kompromiss = {komp}
+satz: Ich schätze es sehr, dass {gut}.
+satz: Mir ist aber aufgefallen, dass {beob}.
+satz: Das war schwierig für mich, weil {folge}.
+satz: Ich würde mir wünschen, dass {wunsch}.
+satz: {komp}
+check: 좋은 점부터 말했어요 ; 사람이 아니라 일에 대해 말했어요 ; 나에게 어떤 일이 생겼는지 말했어요 ; 바라는 것과 양보할 수 있는 선을 정했어요
+
+-- sprich Das Gespräch mit Jonas | 월요일 점심 뒤, 작은 회의실이에요. 피드백 카드를 보면서 이야기하세요. 질문을 듣고 소리 내어 답한 뒤 예시 답과 비교해 보세요. | Mann=Jonas
+f: Mann: Du wolltest mit mir sprechen? Ist etwas passiert? | 저랑 이야기하고 싶다고 했죠? 무슨 일 있어요? => Nichts Schlimmes. Ich möchte nur etwas ansprechen, weil mir viel an unserer Zusammenarbeit liegt.
+f: Mann: Okay, ich höre. | 네, 들을게요. => Mir ist aufgefallen, dass die eiligen Bestellungen in letzter Zeit dreimal erst am Freitag um zehn vor fünf kamen.
+f: Mann: Ist das denn ein Problem? Du bist doch immer so schnell. | 그게 문제예요? 늘 그렇게 빨리 해 주잖아요. => Danke, aber dafür musste ich jedes Mal bis halb sieben bleiben. Einmal habe ich sogar meinen Zug verpasst.
+f: Mann: Oh. Das war mir nicht bewusst. Du hättest früher etwas sagen können! | 이런. 몰랐어요. 더 일찍 말하지 그랬어요! => Da hast du recht, ich hätte es früher sagen sollen. Ich würde mir wünschen, dass du mir eilige Bestellungen bis Donnerstag schickst.
+f: Mann: Donnerstag schaffe ich nicht immer. Viele Kunden melden sich erst am Freitagmorgen. | 목요일은 늘 되지는 않아요. 금요일 아침에야 연락하는 고객이 많거든요. => Das kann ich nachvollziehen. Wie wäre es mit Freitag um zwölf? Damit könnte ich gut leben.
+f: Mann: Das bekomme ich hin. Und wenn wirklich mal etwas später kommt? | 그건 할 수 있어요. 정말 더 늦게 오는 일이 있으면요? => Dann ruf mich bitte an, und wir entscheiden zusammen, ob es bis Montag warten kann. Danke, dass du so offen bist!
+
+-- schreiben Unsere Absprache | 이야기가 끝난 뒤 Jonas에게 짧은 메일을 보내 정한 것을 남겨 두세요. 여덟 문장쯤 써요. 동료 사이이니 du로 써요.
+punkt: 이야기해 줘서 고맙다는 말 ; 무엇이 문제였는지 짧게 ; 정한 규칙 ; 예외가 있을 때 ; 앞으로의 바람
+start: Hallo Jonas, danke für das offene Gespräch …
+muster: Hallo Jonas, danke für das offene Gespräch heute Mittag. Ich hätte das Thema schon viel früher ansprechen sollen, dann wäre es gar nicht so weit gekommen. Hier noch einmal kurz, was wir vereinbart haben: Eilige Bestellungen schickst du mir bis Freitag um 12 Uhr. Kommt danach noch etwas, rufst du mich an, und wir entscheiden zusammen, ob es bis Montag warten kann. Freitags wird es zwar manchmal trotzdem stressig werden, aber so können wir beide besser planen. Sag mir bitte auch Bescheid, wenn ich etwas anders machen könnte. Ich freue mich auf das erste pünktliche Wochenende! Viele Grüße, Minji
+check: 고마움으로 시작했나요? ; 정한 규칙이 분명한가요? ; Konjunktiv II의 과거를 한 번 넘게 썼나요? ; zwar … aber를 썼나요? ; 탓하는 말이 없나요?
+
+-- kann
+Ich kann sagen, was mich stört, ohne jemanden zu verletzen. | 상처를 주지 않고 무엇이 불편한지 말할 수 있어요.
+Ich kann Kritik annehmen und nach Beispielen fragen. | 비판을 받아들이고 예를 물을 수 있어요.
+Ich kann sagen, was in der Vergangenheit besser gewesen wäre. | 지난 일에서 무엇이 더 나았을지 말할 수 있어요.
+Ich kann mit anderen eine Lösung finden und festhalten. | 다른 사람과 해결책을 찾아 정리할 수 있어요.
+
+-- tipp hätte sollen은 나에게 먼저
+p: Du hättest … müssen은 상대를 몰아세우기 쉬운 문장이에요. 다툼을 풀고 싶다면 먼저 나에 대해 말해 보세요. Ich hätte früher etwas sagen sollen. 이 한마디가 나오면 상대도 자기 몫을 말하기 쉬워져요.
+p: 피드백은 되도록 그날이나 다음 날에 하세요. 몇 주 뒤에 꺼내면 상대는 기억하지 못하고 나는 더 화가 나 있어요. 말하기 전에 '본 것, 느낀 것, 바라는 것'을 한 줄씩 적어 보면 말이 길어지지 않아요.
