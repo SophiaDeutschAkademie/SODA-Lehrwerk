@@ -149,7 +149,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "Abbruch", art: "der", pl: "¨-e", tags: ["scope"], neu: true, ko: "중단, 중도 포기; 철거",
+      { w: "Abbruch", art: "der", pl: "¨-e", tags: ["scope"], ko: "중단, 중도 포기; 철거",
         plus: "다 하지 않고 중간에",
         nu: "끝까지 하지 않고 중간에 그만두는 것이에요. 건물을 허무는 것도 말해요.",
         frame: ["der Abbruch des Studiums", "der Abbruch des Spiels", "der Abbruch der Beziehungen"],

@@ -161,7 +161,7 @@ window.NU_SETS.push({
         frame: ["einen Schleichweg kennen", "auf Schleichwegen", "ein Schleichweg an der Ampel vorbei"],
         ex: "Als Taxifahrer kennt er alle <b>Schleichwege</b>.", exKo: "택시 기사라서 그는 샛길을 모두 알아요.",
         vs: "Abkürzung은 짧은 길이고, Schleichweg는 남들이 모르는 길이에요. schleichen은 ‘살금살금 가다’예요." },
-      { w: "Route", art: "die", pl: "-n", tags: ["register"], neu: true, ko: "경로, 노선",
+      { w: "Route", art: "die", pl: "-n", tags: ["register"], ko: "경로, 노선",
         plus: "미리 짜 놓은",
         nu: "여행이나 운전을 위해 미리 정해 둔 길이에요.",
         frame: ["die schnellste Route", "die Route planen", "eine andere Route wählen"],

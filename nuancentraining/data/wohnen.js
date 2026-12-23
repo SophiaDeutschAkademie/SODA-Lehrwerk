@@ -234,7 +234,7 @@ window.NU_SETS.push({
         frame: ["Gäste beherbergen", "Flüchtlinge beherbergen", "Das Gebäude beherbergt ein Museum."],
         ex: "Das ehemalige Kloster <b>beherbergt</b> heute ein Museum.", exKo: "옛 수도원 건물에는 오늘날 박물관이 들어서 있습니다.",
         vs: "wohnen은 묵는 사람이, beherbergen은 묵게 해 주는 사람이나 건물이 주어예요." },
-      { w: "verweilen", forms: "verweilt · verweilte · hat verweilt", tags: ["register"], neu: true, ko: "머무르다, 머물며 쉬다",
+      { w: "verweilen", forms: "verweilt · verweilte · hat verweilt", tags: ["register"], ko: "머무르다, 머물며 쉬다",
         plus: "잠시 기분 좋게 (글말)",
         nu: "마음에 드는 곳에 잠시 머문다는 우아한 글말이에요.",
         frame: ["an einem Ort verweilen", "zum Verweilen einladen", "einen Augenblick verweilen"],

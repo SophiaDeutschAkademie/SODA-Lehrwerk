@@ -161,7 +161,7 @@ window.NU_SETS.push({
         frame: ["eine gerechte Strafe", "gerecht verteilen", "Das ist nicht gerecht!"],
         ex: "Die Mutter hat den Kuchen <b>gerecht</b> geteilt.", exKo: "엄마는 케이크를 공평하게 나누셨어요.",
         vs: "답이 맞는 것이 아니라 도덕적으로 옳은 것이에요. 운동 경기에서는 fair를 많이 써요." },
-      { w: "angebracht", tags: ["register"], neu: true, ko: "적절한, 알맞은",
+      { w: "angebracht", tags: ["register"], ko: "적절한, 알맞은",
         plus: "그 자리에 어울리는",
         nu: "그 상황에서 하기에 알맞은 것이에요. 조금 점잖은 말이에요.",
         frame: ["Vorsicht ist angebracht.", "etw. für angebracht halten", "nicht angebracht"],
@@ -217,7 +217,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "zutreffend", tags: ["register"], neu: true, ko: "사실에 맞는, 해당하는",
+      { w: "zutreffend", tags: ["register"], ko: "사실에 맞는, 해당하는",
         plus: "확인해 보니 맞는",
         nu: "말이나 설명이 사실과 맞는 것이에요. 보고서와 서식의 말이에요.",
         frame: ["eine zutreffende Beschreibung", "Zutreffendes bitte ankreuzen", "Das ist zutreffend."],

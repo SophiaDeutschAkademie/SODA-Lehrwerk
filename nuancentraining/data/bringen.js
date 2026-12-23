@@ -229,7 +229,7 @@ window.NU_SETS.push({
         frame: ["Grüße übermitteln", "Daten übermitteln", "jdm. eine Nachricht übermitteln"],
         ex: "Bitte <b>übermitteln</b> Sie Ihrer Frau meine besten Grüße.", exKo: "부인께 제 안부를 전해 주십시오.",
         vs: "손에 잡히는 물건이 아니라 말과 정보에 써요." },
-      { w: "überbringen", forms: "überbringt · überbrachte · hat überbracht", tags: ["register"], neu: true, ko: "(직접) 전달하다",
+      { w: "überbringen", forms: "überbringt · überbrachte · hat überbracht", tags: ["register"], ko: "(직접) 전달하다",
         plus: "심부름을 맡아 몸소",
         nu: "다른 사람을 대신해 소식이나 물건을 직접 가서 전한다는 글말이에요.",
         frame: ["eine Nachricht überbringen", "die traurige Nachricht überbringen", "Glückwünsche überbringen"],

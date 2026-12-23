@@ -162,7 +162,7 @@ window.NU_SETS.push({
         frame: ["jdm. den Führerschein entziehen", "jdm. das Vertrauen entziehen", "sich der Verantwortung entziehen"],
         ex: "Nach dem Unfall wurde ihm der Führerschein <b>entzogen</b>.", exKo: "사고 뒤에 그는 운전면허를 빼앗겼어요.",
         vs: "손에 잡히는 물건보다 권리나 믿음에 써요. 빼앗기는 사람은 3격이에요." },
-      { w: "sich schnappen", forms: "schnappt sich · schnappte sich · hat sich geschnappt", voka: "schnappen", tags: ["manner", "register"], neu: true, ko: "잽싸게 집다, 낚아채다",
+      { w: "sich schnappen", forms: "schnappt sich · schnappte sich · hat sich geschnappt", voka: "schnappen", tags: ["manner", "register"], ko: "잽싸게 집다, 낚아채다",
         plus: "얼른, 가볍게 (입말)",
         nu: "얼른 집어 자기 것으로 한다는 가벼운 입말이에요.",
         frame: ["sich (Dat.) einen Stuhl schnappen", "sich das letzte Stück schnappen", "Schnapp dir …!"],
@@ -217,7 +217,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "entwenden", forms: "entwendet · entwendete · hat entwendet", tags: ["register"], neu: true, ko: "절취하다, 훔치다",
+      { w: "entwenden", forms: "entwendet · entwendete · hat entwendet", tags: ["register"], ko: "절취하다, 훔치다",
         plus: "경찰 기록의 말투로",
         nu: "남의 것을 훔친다는 공식적인 글말이에요. 경찰 보도 자료와 보험 서류에 나와요.",
         frame: ["Bargeld entwenden", "etw. aus einem Auto entwenden", "entwendete Gegenstände"],

@@ -81,7 +81,7 @@ window.NU_SETS.push({
   },
   { id: "b1", code: "B1", add: "방식·상황이 더해진 단어",
     cards: [
-      { w: "ungesund", tags: ["stance"], neu: true, ko: "건강에 해로운",
+      { w: "ungesund", tags: ["stance"], ko: "건강에 해로운",
         plus: "몸에 나쁜",
         nu: "몸에 좋지 않은 것이에요. 음식, 습관, 생활에 써요.",
         frame: ["ungesundes Essen", "ungesund leben", "ein ungesunder Lebensstil"],

@@ -155,7 +155,7 @@ window.NU_SETS.push({
         frame: ["eine lustige Anekdote", "Anekdoten aus dem Leben", "eine Anekdote zum Besten geben"],
         ex: "Der Professor lockert seine Vorträge mit <b>Anekdoten</b> auf.", exKo: "그 교수님은 일화를 곁들여 강연을 재미있게 풀어 가세요.",
         vs: "Witz는 지어낸 농담, Anekdote는 진짜 있었다고 하는 이야기예요." },
-      { w: "Legende", art: "die", pl: "-n", tags: ["stance"], neu: true, ko: "전설; 전설적인 인물",
+      { w: "Legende", art: "die", pl: "-n", tags: ["stance"], ko: "전설; 전설적인 인물",
         plus: "사실에 이야기가 덧붙은",
         nu: "역사 속 인물이나 사건에 이야기가 덧붙어 전해지는 것이에요. 아주 유명한 사람도 Legende라고 해요.",
         frame: ["eine alte Legende", "eine lebende Legende", "der Legende nach"],

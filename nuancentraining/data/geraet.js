@@ -155,7 +155,7 @@ window.NU_SETS.push({
         frame: ["mit Zubehör", "Zubehör fürs Handy", "das passende Zubehör"],
         ex: "Die Kamera kostet mit <b>Zubehör</b> 600 Euro.", exKo: "그 카메라는 부속품까지 해서 600유로예요.",
         vs: "목걸이 같은 장신구는 Schmuck이나 Accessoire예요. Zubehör는 기계에 딸린 것이에요." },
-      { w: "Hilfsmittel", art: "das", pl: "-", tags: ["scope"], neu: true, ko: "보조 도구, 보조 기구",
+      { w: "Hilfsmittel", art: "das", pl: "-", tags: ["scope"], ko: "보조 도구, 보조 기구",
         plus: "혼자 하기 어려운 일을 돕는",
         nu: "어려운 일을 할 수 있게 도와주는 물건이에요. 사전이나 휠체어도 돼요.",
         frame: ["ein erlaubtes Hilfsmittel", "ohne Hilfsmittel", "technische Hilfsmittel"],

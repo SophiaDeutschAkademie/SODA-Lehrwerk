@@ -161,7 +161,7 @@ window.NU_SETS.push({
         frame: ["eine Sitzung protokollieren", "die Aussage protokollieren", "genau protokollieren"],
         ex: "Wer <b>protokolliert</b> heute die Sitzung?", exKo: "오늘 회의록은 누가 쓰죠?",
         vs: "자기 느낌을 섞지 않고 있었던 일만 적어요. 명사는 das Protokoll(회의록)이에요." },
-      { w: "kritzeln", forms: "kritzelt · kritzelte · hat gekritzelt", tags: ["manner"], neu: true, ko: "갈겨쓰다, 끄적이다",
+      { w: "kritzeln", forms: "kritzelt · kritzelte · hat gekritzelt", tags: ["manner"], ko: "갈겨쓰다, 끄적이다",
         plus: "작고 알아보기 힘들게",
         nu: "작은 글씨로 알아보기 힘들게 쓰거나 낙서한다는 말이에요.",
         frame: ["etw. auf einen Zettel kritzeln", "in sein Heft kritzeln", "etw. an den Rand kritzeln"],

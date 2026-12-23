@@ -149,7 +149,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "Trip", art: "der", pl: "-s", tags: ["register"], neu: true, ko: "짧은 여행",
+      { w: "Trip", art: "der", pl: "-s", tags: ["register"], ko: "짧은 여행",
         plus: "가볍게 훌쩍 다녀오는 (입말)",
         nu: "가볍게 짧게 다녀오는 여행을 편하게 말하는 말이에요.",
         frame: ["ein kurzer Trip", "ein Trip nach Prag", "einen Trip machen"],
@@ -161,7 +161,7 @@ window.NU_SETS.push({
         frame: ["einen Abstecher machen", "ein kurzer Abstecher nach …", "auf einen Abstecher vorbeikommen"],
         ex: "Auf dem Weg nach Italien machten wir einen <b>Abstecher</b> nach Innsbruck.", exKo: "이탈리아로 가는 길에 우리는 인스브루크에 잠깐 들렀어요.",
         vs: "여행의 목적지가 아니라 중간에 덧붙인 곳이에요." },
-      { w: "Rundreise", art: "die", pl: "-n", tags: ["manner"], neu: true, ko: "일주 여행",
+      { w: "Rundreise", art: "die", pl: "-n", tags: ["manner"], ko: "일주 여행",
         plus: "여러 곳을 차례로 돌아",
         nu: "한 나라나 지역의 여러 곳을 차례로 돌고 돌아오는 여행이에요.",
         frame: ["eine Rundreise durch Portugal", "eine zweiwöchige Rundreise", "eine Rundreise buchen"],
@@ -217,7 +217,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "Expedition", art: "die", pl: "-en", tags: ["scope"], neu: true, ko: "탐험, 원정",
+      { w: "Expedition", art: "die", pl: "-en", tags: ["scope"], ko: "탐험, 원정",
         plus: "연구나 탐험을 위해 떠나는",
         nu: "잘 알려지지 않은 곳을 연구하거나 탐험하러 떠나는 여행이에요.",
         frame: ["eine Expedition in die Arktis", "an einer Expedition teilnehmen", "eine Expedition leiten"],

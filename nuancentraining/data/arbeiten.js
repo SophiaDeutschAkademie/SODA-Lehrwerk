@@ -215,7 +215,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "fungieren", forms: "fungiert · fungierte · hat fungiert", tags: ["register"], neu: true, ko: "(~의) 역할을 하다, 구실을 하다",
+      { w: "fungieren", forms: "fungiert · fungierte · hat fungiert", tags: ["register"], ko: "(~의) 역할을 하다, 구실을 하다",
         plus: "어떤 역할을 맡아 (글말)",
         nu: "어떤 자리나 역할을 맡아 그 구실을 한다는 글말이에요. 사물이 주어가 되기도 해요.",
         frame: ["als Vermittler fungieren", "als Zeuge fungieren", "als Bindeglied fungieren"],
@@ -227,7 +227,7 @@ window.NU_SETS.push({
         frame: ["als Bürgermeister amtieren", "der amtierende Präsident", "der amtierende Weltmeister"],
         ex: "Der <b>amtierende</b> Präsident kandidiert erneut.", exKo: "현직 대통령이 다시 출마합니다.",
         vs: "‘현직의’라는 뜻의 amtierend로 가장 많이 써요. 보통 회사원에게는 쓰지 않아요." },
-      { w: "verrichten", forms: "verrichtet · verrichtete · hat verrichtet", tags: ["register"], neu: true, ko: "(맡은 일을) 하다, 처리하다",
+      { w: "verrichten", forms: "verrichtet · verrichtete · hat verrichtet", tags: ["register"], ko: "(맡은 일을) 하다, 처리하다",
         plus: "정해진 일을 묵묵히",
         nu: "맡은 일이나 정해진 일을 해 나간다는 글말이에요.",
         frame: ["seine Arbeit verrichten", "schwere körperliche Arbeit verrichten", "seinen Dienst verrichten"],

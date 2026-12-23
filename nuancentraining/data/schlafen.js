@@ -228,7 +228,7 @@ window.NU_SETS.push({
         frame: ["friedlich schlummern", "in jdm. schlummern", "ungenutzt schlummern"],
         ex: "In vielen Kindern <b>schlummern</b> unentdeckte Talente.", exKo: "많은 아이 안에 발견되지 않은 재능이 잠들어 있습니다.",
         vs: "요즘에는 ‘재능이 잠들어 있다’처럼 비유로 많이 써요." },
-      { w: "ruhen", forms: "ruht · ruhte · hat geruht", tags: ["register"], neu: true, ko: "쉬다, 멈추어 있다, 잠들다",
+      { w: "ruhen", forms: "ruht · ruhte · hat geruht", tags: ["register"], ko: "쉬다, 멈추어 있다, 잠들다",
         plus: "일이나 움직임이 완전히 멎어",
         nu: "움직임 없이 쉬고 있거나 일이 멈추어 있다는 글말이에요. 묘비에서는 ‘고이 잠들다’예요.",
         frame: ["Die Arbeit ruht.", "den Teig ruhen lassen", "Hier ruht …"],

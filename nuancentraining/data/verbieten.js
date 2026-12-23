@@ -223,7 +223,7 @@ window.NU_SETS.push({
         frame: ["illegale Geschäfte unterbinden", "Störungen unterbinden", "etw. wirksam unterbinden"],
         ex: "Die Schule will Mobbing von Anfang an <b>unterbinden</b>.", exKo: "학교는 따돌림을 처음부터 철저히 막고자 합니다.",
         vs: "verhindern은 결과가 일어나지 않는 것이고, unterbinden은 권한이 있는 쪽이 손을 써서 끊는 것이에요." },
-      { w: "verwehren", forms: "verwehrt · verwehrte · hat verwehrt", tags: ["register"], neu: true, ko: "(누리지 못하게) 막다, 허락하지 않다",
+      { w: "verwehren", forms: "verwehrt · verwehrte · hat verwehrt", tags: ["register"], ko: "(누리지 못하게) 막다, 허락하지 않다",
         plus: "권리나 입장을 (글말)",
         nu: "어떤 사람이 권리, 기회, 입장을 얻지 못하게 한다는 글말이에요.",
         frame: ["jdm. den Zugang verwehren", "jdm. ein Recht verwehren", "jdm. verwehrt bleiben"],

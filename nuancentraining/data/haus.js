@@ -167,7 +167,7 @@ window.NU_SETS.push({
         frame: ["eine Bleibe suchen", "eine vorübergehende Bleibe", "keine feste Bleibe haben"],
         ex: "Bis er eine eigene <b>Bleibe</b> findet, schläft er bei Freunden.", exKo: "자기 거처를 찾을 때까지 그는 친구 집에서 자요.",
         vs: "Unterkunft는 안내문의 말이고, Bleibe는 어디든 머물 곳이 필요하다는 느낌이에요." },
-      { w: "Neubau", art: "der", pl: "-ten", tags: ["scope"], neu: true, ko: "새 건물, 신축",
+      { w: "Neubau", art: "der", pl: "-ten", tags: ["scope"], ko: "새 건물, 신축",
         plus: "새로 지은",
         nu: "새로 지은 건물이에요. 오래된 건물은 Altbau예요.",
         frame: ["in einem Neubau wohnen", "eine Wohnung im Neubau", "Neubau oder Altbau?"],

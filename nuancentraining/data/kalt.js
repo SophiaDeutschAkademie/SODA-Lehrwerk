@@ -235,7 +235,7 @@ window.NU_SETS.push({
         frame: ["stark unterkühlt", "eine unterkühlte Atmosphäre", "unterkühlt wirken"],
         ex: "Die Verhandlungen fanden in <b>unterkühlter</b> Atmosphäre statt.", exKo: "협상은 냉랭한 분위기에서 이루어졌습니다.",
         vs: "abweisend는 밀어내는 것이고, unterkühlt는 예의는 있지만 따뜻함이 없어요." },
-      { w: "kaltblütig", tags: ["stance"], neu: true, ko: "냉혹한, 피도 눈물도 없는; 침착한",
+      { w: "kaltblütig", tags: ["stance"], ko: "냉혹한, 피도 눈물도 없는; 침착한",
         plus: "아무 감정 없이 저지르는",
         nu: "나쁜 짓을 하면서 아무 감정도 없는 것이에요. 위험한 때에 침착하다는 뜻도 있어요.",
         frame: ["ein kaltblütiger Mord", "kaltblütig handeln", "ein kaltblütiger Täter"],

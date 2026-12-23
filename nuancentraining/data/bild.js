@@ -149,7 +149,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "Anblick", art: "der", pl: "-e", tags: ["stance"], neu: true, ko: "(눈에 보이는) 광경, 모습",
+      { w: "Anblick", art: "der", pl: "-e", tags: ["stance"], ko: "(눈에 보이는) 광경, 모습",
         plus: "보는 사람의 마음을 움직이는",
         nu: "눈앞에 보여서 어떤 느낌을 주는 모습이에요.",
         frame: ["ein schöner Anblick", "beim Anblick von …", "ein trauriger Anblick"],

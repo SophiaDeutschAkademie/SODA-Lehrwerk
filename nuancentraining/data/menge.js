@@ -149,7 +149,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "Haufen", art: "der", pl: "-", tags: ["register"], neu: true, ko: "더미; 많이, 잔뜩",
+      { w: "Haufen", art: "der", pl: "-", tags: ["register"], ko: "더미; 많이, 잔뜩",
         plus: "쌓여 있는, 많다고 과장하는 (입말)",
         nu: "쌓아 놓은 더미예요. ‘ein Haufen Geld’처럼 ‘잔뜩’이라는 입말로도 써요.",
         frame: ["ein Haufen Wäsche", "einen Haufen Geld kosten", "ein Haufen Arbeit"],
@@ -167,7 +167,7 @@ window.NU_SETS.push({
         frame: ["der Umfang der Arbeit", "in vollem Umfang", "ein Text im Umfang von zehn Seiten"],
         ex: "Ich habe den <b>Umfang</b> der Arbeit unterschätzt.", exKo: "일의 양이 얼마나 될지 너무 만만하게 봤어요.",
         vs: "‘in vollem Umfang’은 ‘전부 다, 전적으로’라는 말이에요." },
-      { w: "Vorrat", art: "der", pl: "¨-e", tags: ["scope"], neu: true, ko: "비축분, 저장해 둔 것",
+      { w: "Vorrat", art: "der", pl: "¨-e", tags: ["scope"], ko: "비축분, 저장해 둔 것",
         plus: "나중에 쓰려고 모아 둔",
         nu: "나중에 쓰려고 미리 모아 둔 것이에요.",
         frame: ["ein Vorrat an Wasser", "Vorräte anlegen", "solange der Vorrat reicht"],

@@ -166,12 +166,12 @@ window.NU_SETS.push({
         frame: ["ein gewagtes Kleid", "eine gewagte These", "ziemlich gewagt"],
         ex: "Das rote Kleid ist ziemlich <b>gewagt</b>.", exKo: "그 빨간 원피스는 꽤 대담해요.",
         vs: "wagen(감히 하다)의 과거분사예요. 몸이 위험한 것이 아니라 반응이 갈릴 수 있는 것이에요." },
-      { w: "unberechenbar", tags: ["scope"], neu: true, ko: "예측할 수 없는",
-        plus: "무슨 짓을 할지 모르는",
-        nu: "다음에 어떻게 될지 알 수 없는 것이에요.",
-        frame: ["ein unberechenbarer Mensch", "unberechenbares Wetter", "unberechenbar sein"],
-        ex: "Das Wetter in den Bergen ist <b>unberechenbar</b>.", exKo: "산 날씨는 예측할 수가 없어요.",
-        vs: "berechnen(계산하다)에 un-과 -bar가 붙어 ‘계산할 수 없는’이에요." }
+      { w: "heikel", tags: ["stance"], ko: "민감한, 다루기 까다로운",
+        plus: "잘못 건드리면 탈이 나는",
+        nu: "조심하지 않으면 다툼이나 문제가 생길 수 있는 것이에요. 주제나 상황에 써요.",
+        frame: ["ein heikles Thema", "eine heikle Frage", "eine heikle Situation"],
+        ex: "Geld ist in vielen Familien ein <b>heikles</b> Thema.", exKo: "돈은 많은 가정에서 민감한 이야기예요.",
+        vs: "몸이 다치는 위험이 아니라 관계나 분위기가 상하는 위험이에요. 어미가 붙으면 e가 빠져 ‘heikl-’이 돼요." }
     ],
     qs: [
       { type: "pick", sit: "투자 상담이에요.",
@@ -184,11 +184,11 @@ window.NU_SETS.push({
         exp: "나쁜 일이 곧 닥칠 듯한 상황은 bedrohlich예요.",
         why: { 1: "gewagt는 대담하다는 말이에요. 자연재해에는 쓰지 않아요.", 2: "ansteckend는 병이 옮는다는 말이에요." },
         ko: "물이 계속 불어나고 있습니다. 강가 마을의 상황이 심상치 않습니다." },
-      { type: "pick", sit: "상사 이야기를 해요.",
-        de: "Mal lobt er dich, mal schreit er ohne Grund. Er ist völlig ___.", opts: ["unberechenbar", "zuverlässig", "riskant"], ans: 0, tag: "scope",
-        exp: "어떻게 나올지 알 수 없는 사람은 unberechenbar예요.",
-        why: { 1: "zuverlässig는 믿고 맡길 수 있다는 반대쪽 말이에요.", 2: "riskant는 결정이나 계획에 써요." },
-        ko: "어떤 때는 칭찬하고 어떤 때는 까닭 없이 소리를 질러요. 도무지 종잡을 수가 없어요." },
+      { type: "pick", sit: "가족 모임을 준비해요.",
+        de: "Sprich beim Essen bitte nicht über das Erbe! Das ist in unserer Familie ein ___ Thema.", opts: ["heikles", "riskantes", "giftiges"], ans: 0, tag: "stance",
+        exp: "잘못 꺼내면 다툼이 나는 주제는 ‘ein heikles Thema’예요.",
+        why: { 1: "riskant는 결정이나 계획에 써요.", 2: "giftig는 독이 있다는 말이에요." },
+        ko: "식사할 때 유산 얘기는 하지 마! 우리 집에서는 민감한 주제야." },
       { type: "pick", sit: "패션 잡지예요.",
         de: "Grüne Haare, gelber Anzug, rosa Schuhe: Dieser Look ist ___, aber er funktioniert!", opts: ["gewagt", "bedrohlich", "giftig"], ans: 0, tag: "stance",
         exp: "남들이 안 하는 대담한 차림은 gewagt예요.",
@@ -206,9 +206,9 @@ window.NU_SETS.push({
         ko: "그 구매는 위험 부담이 커요 / 하늘이 심상치 않아요." }
     ],
     rws: [
-      { base: "Bei diesem Spieler <u>weiß man nie, was er als Nächstes macht</u>.", cond: "형용사로 바꿔요. ‘Dieser Spieler …’로 시작해요.",
-        model: "<b>Dieser Spieler ist unberechenbar</b>.", key: ["unberechenbar"],
-        exp: "예측할 수 없는 것은 unberechenbar예요.", ko: "그 선수는 예측할 수가 없어요." },
+      { base: "Über diese Frage <u>muss man sehr vorsichtig sprechen, sonst gibt es Streit</u>.", cond: "형용사로 바꿔요. ‘Diese Frage …’로 시작해요.",
+        model: "<b>Diese Frage ist heikel</b>.", key: ["heikel"],
+        exp: "조심히 다뤄야 하는 것은 heikel이에요.", ko: "이 질문은 민감해요." },
       { base: "Ohne Vertrag zu arbeiten, <u>kann leicht schiefgehen</u>.", cond: "형용사로 바꿔요. 동사는 sein이에요.",
         model: "Ohne Vertrag zu arbeiten, <b>ist riskant</b>.", key: ["riskant"],
         exp: "잘못될 가능성이 큰 것은 riskant예요.", ko: "계약서 없이 일하는 것은 위험 부담이 커요." }

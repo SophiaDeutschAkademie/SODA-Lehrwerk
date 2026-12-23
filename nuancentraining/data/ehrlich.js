@@ -149,7 +149,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "loyal", tags: ["stance"], neu: true, ko: "의리 있는, 충성스러운",
+      { w: "loyal", tags: ["stance"], ko: "의리 있는, 충성스러운",
         plus: "힘들 때도 편이 되어 주는",
         nu: "힘든 때에도 회사, 친구, 팀의 편에 서는 것이에요.",
         frame: ["loyal gegenüber der Firma", "ein loyaler Mitarbeiter", "jdm. loyal bleiben"],
@@ -161,7 +161,7 @@ window.NU_SETS.push({
         frame: ["schonungslos offen", "schonungslose Kritik", "etw. schonungslos zeigen"],
         ex: "Der Film zeigt <b>schonungslos</b>, wie der Krieg wirklich ist.", exKo: "그 영화는 전쟁이 실제로 어떤지 적나라하게 보여 줘요.",
         vs: "schonen(아끼다, 봐주다)이 없다는 말이에요. direkt보다 훨씬 세요." },
-      { w: "diskret", tags: ["stance"], neu: true, ko: "입이 무거운, 조심스러운",
+      { w: "diskret", tags: ["stance"], ko: "입이 무거운, 조심스러운",
         plus: "비밀을 지켜 주는",
         nu: "남의 비밀을 떠들지 않고 조심스럽게 다루는 것이에요.",
         frame: ["diskret sein", "etw. diskret behandeln", "ein diskreter Hinweis"],
@@ -217,7 +217,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "integer", tags: ["register"], neu: true, ko: "청렴한, 도덕적으로 흠 없는",
+      { w: "integer", tags: ["register"], ko: "청렴한, 도덕적으로 흠 없는",
         plus: "돈이나 권력에 흔들리지 않는",
         nu: "돈이나 권력에 흔들리지 않고 도덕을 지키는 것이에요.",
         frame: ["ein integrer Politiker", "als integer gelten", "persönlich integer"],

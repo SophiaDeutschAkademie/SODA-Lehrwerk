@@ -223,7 +223,7 @@ window.NU_SETS.push({
         frame: ["jdm. den Vorzug geben", "die Vorzüge des Landlebens", "den Vorzug haben, dass …"],
         ex: "Die Jury gab dem jüngeren Bewerber den <b>Vorzug</b>.", exKo: "심사 위원단은 더 젊은 지원자를 택했습니다.",
         vs: "관용구 ‘jdm./etw. den Vorzug geben’은 ‘더 좋다고 여겨 고르다’예요." },
-      { w: "Privileg", art: "das", pl: "-ien", tags: ["stance"], neu: true, ko: "특권",
+      { w: "Privileg", art: "das", pl: "-ien", tags: ["stance"], ko: "특권",
         plus: "일부 사람만 누리는",
         nu: "모두가 아니라 일부 사람만 누리는 권리나 혜택이에요.",
         frame: ["ein Privileg genießen", "die Privilegien des Adels", "Es ist ein Privileg, … zu …"],

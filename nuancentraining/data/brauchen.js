@@ -229,7 +229,7 @@ window.NU_SETS.push({
         frame: ["Kenntnisse voraussetzen", "etw. als bekannt voraussetzen", "vorausgesetzt, dass …"],
         ex: "Der Kurs <b>setzt</b> Deutschkenntnisse auf dem Niveau B2 <b>voraus</b>.", exKo: "이 강좌는 B2 수준의 독일어 실력을 전제로 합니다.",
         vsT: "erfordern과 비교", vs: "erfordern은 하는 동안 필요한 것이고, voraussetzen은 시작하기 전에 있어야 하는 것이에요." },
-      { w: "entbehren", forms: "entbehrt · entbehrte · hat entbehrt", tags: ["register", "stance"], neu: true, ko: "없이 지내다, 결여하다",
+      { w: "entbehren", forms: "entbehrt · entbehrte · hat entbehrt", tags: ["register", "stance"], ko: "없이 지내다, 결여하다",
         plus: "있어야 할 것이 없이 (글말)",
         nu: "필요한 것 없이 견디거나, 근거 같은 것이 전혀 없다는 글말이에요.",
         frame: ["jdn. nicht entbehren können", "vieles entbehren müssen", "jeder Grundlage entbehren"],

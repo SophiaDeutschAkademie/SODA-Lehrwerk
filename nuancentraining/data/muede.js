@@ -229,7 +229,7 @@ window.NU_SETS.push({
         frame: ["sich ausgebrannt fühlen", "beruflich ausgebrannt", "ein ausgebranntes Haus"],
         ex: "Viele Lehrkräfte fühlen sich <b>ausgebrannt</b>.", exKo: "많은 교사가 번아웃을 느낍니다.",
         vs: "ausgelaugt는 힘이 빠진 것, ausgebrannt는 의욕까지 타 버린 것이에요. Burn-out과 이어진 말이에요." },
-      { w: "matt", tags: ["register"], neu: true, ko: "힘없는, 맥없는; 윤기 없는",
+      { w: "matt", tags: ["register"], ko: "힘없는, 맥없는; 윤기 없는",
         plus: "빛이 꺼진 듯한",
         nu: "힘이나 빛이 없는 것이에요. 목소리, 미소, 색깔에 써요.",
         frame: ["matt lächeln", "sich matt fühlen", "eine matte Oberfläche"],

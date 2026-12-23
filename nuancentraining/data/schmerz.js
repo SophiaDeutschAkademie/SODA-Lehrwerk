@@ -148,7 +148,7 @@ window.NU_SETS.push({
   },
   { id: "b2", code: "B2", add: "태도·평가·강도가 더해진 단어",
     cards: [
-      { w: "Kummer", art: "der", pl: "(kein Pl.)", tags: ["degree"], neu: true, ko: "근심, 슬픔",
+      { w: "Kummer", art: "der", pl: "(kein Pl.)", tags: ["degree"], ko: "근심, 슬픔",
         plus: "오래 마음에 담아 둔",
         nu: "오랫동안 마음을 누르는 걱정과 슬픔이에요.",
         frame: ["großen Kummer haben", "jdm. Kummer machen", "vor Kummer nicht schlafen"],

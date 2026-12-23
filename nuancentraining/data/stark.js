@@ -155,7 +155,7 @@ window.NU_SETS.push({
         frame: ["ein heftiger Streit", "heftige Schmerzen", "heftig reagieren"],
         ex: "Zwischen den beiden gab es einen <b>heftigen</b> Streit.", exKo: "두 사람은 격렬하게 다투었어요.",
         vs: "좋은 것에는 잘 쓰지 않아요. 젊은 사람들은 입말로 ‘Heftig!(와, 심하다!)’라고도 해요." },
-      { w: "mächtig", tags: ["stance"], neu: true, ko: "권력이 있는; 엄청난",
+      { w: "mächtig", tags: ["stance"], ko: "권력이 있는; 엄청난",
         plus: "결정할 힘을 가진",
         nu: "나라나 회사에서 결정할 수 있는 큰 힘이 있는 것이에요. 크기가 엄청난 것도 말해요.",
         frame: ["ein mächtiger Mann", "die mächtigsten Länder", "mächtig stolz"],
@@ -217,7 +217,7 @@ window.NU_SETS.push({
   },
   { id: "c1", code: "C1", add: "격식과 글말",
     cards: [
-      { w: "standhaft", tags: ["stance"], neu: true, ko: "굳건한, 꿋꿋한",
+      { w: "standhaft", tags: ["stance"], ko: "굳건한, 꿋꿋한",
         plus: "압력에도 뜻을 굽히지 않는",
         nu: "유혹이나 압력이 있어도 뜻을 바꾸지 않는 것이에요.",
         frame: ["standhaft bleiben", "sich standhaft weigern", "standhaft an etw. festhalten"],

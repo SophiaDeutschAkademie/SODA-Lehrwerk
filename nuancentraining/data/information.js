@@ -229,7 +229,7 @@ window.NU_SETS.push({
         frame: ["brisante Enthüllungen", "die Enthüllung des Skandals", "die Enthüllung des Denkmals"],
         ex: "Nach den <b>Enthüllungen</b> der Zeitung musste der Politiker gehen.", exKo: "신문의 폭로가 있고 나서 그 정치인은 물러나야 했습니다.",
         vs: "원래 덮개(Hülle)를 벗긴다는 말이라 동상 제막에도 써요." },
-      { w: "Indiz", art: "das", pl: "-ien", tags: ["scope"], neu: true, ko: "간접 증거, 정황, 징후",
+      { w: "Indiz", art: "das", pl: "-ien", tags: ["scope"], ko: "간접 증거, 정황, 징후",
         plus: "그렇다고 짐작하게 하는",
         nu: "직접 증명하지는 못하지만 그렇다고 짐작하게 하는 사실이에요.",
         frame: ["ein Indiz für etw. sein", "deutliche Indizien", "aufgrund von Indizien verurteilt"],

@@ -512,7 +512,8 @@
         else de = q.de.replace('___', a ? '<span class="nu-blank f">' + esc(plain(q.opts[q.ans])) + '</span>' : '<span class="nu-blank">&nbsp;</span>');
         h += '<p class="q-t" lang="de">' + de + '</p>';
       }
-      var isList = maxLen(q.opts) > 11;
+      /* 짧은 선지는 한 줄에 셋. 긴 단어가 겹치면(합쳐 29자 이상) 390px 화면 밖으로 나가므로 세로로 놓는다 */
+      var isList = maxLen(q.opts) > 11 || q.opts.map(plain).join('').length > 28;
       h += '<div class="opts' + (isList ? '' : ' row') + '">' + S.perm[i].map(function (oi, di) {
         var cls = 'opt';
         if (a) { if (oi === q.ans) cls += ' is-ok'; else if (oi === a.pick) cls += ' is-no'; }

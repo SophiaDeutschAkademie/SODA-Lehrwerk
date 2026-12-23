@@ -229,7 +229,7 @@ window.NU_SETS.push({
         frame: ["einen Ausschuss bilden", "der Ausschuss für Bildung", "im Ausschuss beraten"],
         ex: "Der <b>Ausschuss</b> für Bildung berät heute über das Gesetz.", exKo: "교육 위원회는 오늘 그 법을 논의합니다.",
         vs: "Gremium은 넓은 말이고, Ausschuss는 큰 조직에서 갈라져 나온 모임이에요. 공장에서는 ‘불량품’이라는 뜻도 있어요." },
-      { w: "Bündnis", art: "das", pl: "-se", tags: ["scope"], neu: true, ko: "동맹, 연합",
+      { w: "Bündnis", art: "das", pl: "-se", tags: ["scope"], ko: "동맹, 연합",
         plus: "같은 목적으로 손잡은",
         nu: "나라, 정당, 단체가 같은 목적을 위해 손잡은 것이에요.",
         frame: ["ein Bündnis schließen", "ein militärisches Bündnis", "ein breites Bündnis"],
