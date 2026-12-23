@@ -76,7 +76,7 @@ mc: Welche Aussage passt zum Schluss des Textes? | Wer neue Technik einführt, s
 
 -- ex Lesen 3 | 인사과의 Frau Schulz가 Tarek에게 보낸 메일이에요. 읽고 답하세요. (die Angabe: 적어 넣는 정보)
 text mail | Ende Ihrer Probezeit
-> Von: a.schulz@kessler.example.com
+> Von: s.schulz@kessler.example.com
 > An: tarek.haddad@kessler.example.com
 > Betreff: Ende Ihrer Probezeit
 > Guten Tag, Herr Haddad,
@@ -85,7 +85,7 @@ text mail | Ende Ihrer Probezeit
 > Auf Ihrem Arbeitszeitkonto stehen noch 34 Stunden. Bitte bauen Sie sie bis Ende September ab. In Ihrem Urlaubsantrag für September fehlt leider der Name Ihrer Vertretung. Ohne diese Angabe kann ich ihn nicht genehmigen.
 > Könnten Sie mir bis zum 31. Juli Bescheid geben, wer Sie vertritt?
 > Freundliche Grüße
-> Anke Schulz
+> Sabine Schulz
 mc: Was hat sich für Tarek geändert? | die Kündigungsfrist* | das Gehalt | die Zahl der Urlaubstage
 mc: Was lobt Frau Hoffmann? | seinen ruhigen Umgang mit verärgerten Kunden* | seine schnellen Liefertermine | seine vielen Überstunden
 rf: Der Urlaub im September ist schon genehmigt. | f => 대신 일할 사람의 이름이 없어서 아직 승인할 수 없어요.

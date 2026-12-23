@@ -252,7 +252,7 @@ rf: Neue Helfer dürfen mitkommen. | r
 
 -- ex Lesen | 인사과의 Frau Schulz가 직원들에게 보낸 메일이에요. 읽고 답하세요.
 text mail | Unser sozialer Tag am 7. Juli
-> Von: a.schulz@example.com
+> Von: s.schulz@example.com
 > An: alle Mitarbeiterinnen und Mitarbeiter
 > Betreff: Unser sozialer Tag am 7. Juli
 > Liebe Kolleginnen und Kollegen,
@@ -262,7 +262,7 @@ text mail | Unser sozialer Tag am 7. Juli
 > Wir beginnen um 9 Uhr und sind gegen 16 Uhr fertig. Für das Mittagessen ist gesorgt.
 > Bitte melden Sie sich bis zum 23. Juni bei mir an. Kinder ab zehn Jahren dürfen mitkommen.
 > Viele Grüße
-> Anke Schulz
+> Sabine Schulz
 mc: Was wird am sozialen Tag gemacht? | Der Jugendtreff wird renoviert.* | Die Firma feiert ein Fest. | Die Mitarbeiter machen einen Ausflug.
 mc: Wie viele Jugendliche kommen jeden Nachmittag in den Jugendtreff? | ungefähr vierzig* | ungefähr zehn | ungefähr sechzehn
 rf: Die Mitarbeiter müssen die Farbe selbst bezahlen. | f => 필요한 것은 다 회사가 내요.
