@@ -100,6 +100,26 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   ok(!o3.q['mw:1'], '지운 단어는 복습 일정에서 빠짐');
 }
 
+/* ── 과정 과제(수강생 챕터의 문법 · 어휘에서 처음에 틀린 문항) ── */
+{
+  const mc = w => ({ k: 'mc', s: '문법', q: 'Ich ___ hier.', o: ['bin', 'ist', 'sind', 'seid'], a: 0, w });
+  const E = makeEnv({
+    'soda-kurs-w:a2-05': { v: 1, it: { g3: mc(T0 - DAY), g9: { k: 'gap', s: '문법', q: '___ du?', a: ['Kommst'], w: T0 }, 'x-1': mc(T0 - DAY) } },
+    'soda-kurs-w:b1-17': { v: 1, it: { w2: mc(T0 - 20 * DAY) } },
+    'soda-kurs-w:quatsch': { v: 1, it: { g1: mc(T0) } }, 'soda-kurs-w:c1-01': 'kaputt'
+  }, T0), L = E.L, T = L.today(), before = JSON.stringify(Array.from(E.store.entries())), o = L.q.load();
+  eq(L.q.scan(o), 3, '과정 과제: 틀린 문항 3개(이름이 맞지 않는 값은 넘어감)');
+  eq(Object.keys(o.q).sort(), ['ku:a2-05:g3', 'ku:a2-05:g9', 'ku:b1-17:w2'], '과정 과제의 열쇠');
+  eq([o.q['ku:a2-05:g3'][1], o.q['ku:a2-05:g9'][1]], [T, T + 1], '어제 틀린 것은 오늘, 오늘 틀린 것은 내일');
+  eq(L.q.scan(o), 0, '과정 과제: 다시 살펴도 그대로');
+  eq(JSON.stringify(Array.from(E.store.entries())), before, '과정 과제: 챕터가 적은 값은 고치지 않음');
+  L.q.save(o); L.q.answer('ku:a2-05:g3', true);
+  const k = E.get('soda-kurs-w:a2-05'); k.it.g3.w = T0 + 1000; E.store.set('soda-kurs-w:a2-05', JSON.stringify(k));
+  const o2 = L.q.load(); L.q.scan(o2);
+  eq([o2.q['ku:a2-05:g3'][0], o2.q['ku:a2-05:g3'][1]], [0, T + 1], '지난 과 복습에서 다시 틀리면 처음 단계');
+  ok(E.R.appOf('soda-kurs-w:a2-05') === '', '틀린 문항 값은 학습 기록으로 세지 않음');
+}
+
 /* ── 내 단어 ── */
 {
   const E = makeEnv({}, T0), L = E.L;

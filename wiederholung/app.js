@@ -1,5 +1,5 @@
 /* SODA WIEDERHOLUNG · 오늘 복습 — Sophia Deutsch Akademie
-   문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어를 1일 · 3일 · 7일 뒤에 한 화면에서 섞어 다시 냅니다.
+   과정 과제 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어를 1일 · 3일 · 7일 뒤에 한 화면에서 섞어 다시 냅니다.
    화면: 오늘 복습(#/) → 풀기(#/run) → 결과. 일정과 기록 읽기는 ../assets/lern/core.js(SodaLern.q)에 있습니다.
 
    다른 앱의 기록은 읽기만 하고 고치지 않습니다. 문항은 각 앱의 자료 파일을 그대로 받아 씁니다.
@@ -9,8 +9,9 @@
      문장 강화    satzwerkstatt/assets/data.js · engine.js(SWD · SWE)   — 문형에 맞게 문장 만들기: 조각 배열이나 직접 쓰기(그 앱과 같은 채점)
      받아쓰기     diktattraining/data/saetze.js · assets/grade.js      — 문장 음성을 듣고 받아쓰기(그 앱과 같은 채점)
      뉘앙스 훈련  nuancentraining/data/<세트>.js(window.NU_SETS)        — 고르기 문제(순서 놓기 문제는 복습에 내지 않음)
+     과정 과제    localStorage soda-kurs-w:<과정-챕터>                  — 수강생 챕터의 문법 · 어휘 문항(고르기 · 빈칸). 챕터는 잠겨 있어 문항 내용도 그 값에서 읽음
      내 단어      localStorage soda-woerter:v1                          — 뜻을 떠올린 뒤 알아요 · 몰라요
-   각 앱의 자료 형식이나 채점 규칙을 바꾸면 이 파일의 해당 부분(A.fk · A.ft · A.sx · A.sw · A.dk · A.nu)도 함께 봅니다.
+   각 앱의 자료 형식이나 채점 규칙을 바꾸면 이 파일의 해당 부분(A.fk · A.ft · A.sx · A.sw · A.dk · A.nu · A.ku)도 함께 봅니다.
 
    한 회차: 오늘까지 복습할 문항에서 20개까지, 종류를 번갈아 냅니다. 그날 처음 낸 답만 일정에 적고(맞으면 다음 단계, 틀리면 내일부터 다시),
    틀린 문항은 세 문제 뒤에 한 번 더 냅니다(이 답은 일정에 적지 않음). */
@@ -22,6 +23,7 @@
   var app = document.getElementById('app');
   var N_SESSION = 20, AGAIN_GAP = 3;
   var SRC = {
+    ku: { ko: '과정 과제', url: 'https://sophiadeutschakademie.github.io/SODA-LERNPORTAL/' },
     fk: { ko: '오류 클리닉', url: 'fehlerklinik/' },
     ft: { ko: '변화 훈련', url: 'formentrainer/' },
     sx: { ko: '문법 연습', url: 'grammatik/#/uebungen' },
@@ -30,7 +32,7 @@
     nu: { ko: '뉘앙스 훈련', url: 'nuancentraining/' },
     mw: { ko: '내 단어', url: 'meine-woerter/' }
   };
-  var ORDER = ['sx', 'ft', 'fk', 'sw', 'dk', 'nu', 'mw'];
+  var ORDER = ['ku', 'sx', 'ft', 'fk', 'sw', 'dk', 'nu', 'mw'];
   var STAGE = ['1차 복습', '2차 복습', '3차 복습'];
   var TEST = /[?&]wdtest=1(&|$)/.test(location.search);   /* 검사용: window.__wd 로 지금 문항의 정답을 읽음 */
   var P = null;          /* 풀고 있는 회차 */
@@ -801,6 +803,82 @@
     }
   };
 
+  /* ───── 과정 과제(SODA A2–C1 과정의 수강생 챕터) ─────
+     챕터 화면(SODA-LERNPORTAL kurs/uebungen.js 의 keepWrong)이 처음에 틀린 문법 · 어휘 문항을 soda-kurs-w:<과정-챕터> 에 적어 둡니다.
+       { v:1, it: { g3: { k: 'mc' 고르기 · 'gap' 빈칸, s: 파트, q: 문제, o: 보기, a: 정답(보기 차례 · 맞는 답 목록), m: 뜻, r: 설명, x: 다른 보기의 이유 { a–d }, c: 주어진 말, e: 틀린 답의 설명, w: 처음 푼 때 } } }
+     풀이 글은 챕터의 해설 그대로라 합니다체입니다. */
+  var KU = {};
+  function kuParse(key) { var m = /^ku:([abc][12])-(\d\d):([a-z]\d+)$/.exec(key); return m ? { ch: m[1] + '-' + m[2], lv: m[1].toUpperCase(), no: m[2], id: m[3] } : null; }
+  function kuQ(key) {
+    var p = kuParse(key), q;
+    if (!p) return null;
+    if (!KU[p.ch]) KU[p.ch] = obj(obj(L.get('soda-kurs-w:' + p.ch)).it);
+    q = KU[p.ch][p.id];
+    if (!q || typeof q !== 'object' || typeof q.q !== 'string') return null;
+    if (q.k === 'mc' ? !(Array.isArray(q.o) && q.o[q.a] !== undefined) : !(Array.isArray(q.a) && q.a.length)) return null;
+    return { p: p, q: q };
+  }
+  function kuRich(s) { return esc(s || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  /* 빈칸 표기는 A.nu 와 같은 모양. a: 빈칸에 넣을 말(답한 뒤) */
+  function kuSent(q, a) {
+    var parts = q.split(/_{2,}/);
+    if (parts.length < 2) return esc(q);
+    return parts.map(esc).join(a && parts.length === 2 ? '<span class="ft-bl f ok">' + esc(a) + '</span>' : '<span class="ft-bl"><span class="vh">빈칸</span></span>');
+  }
+  function kuFold(s) {
+    return String(s || '').replace(/[„“”"»«]/g, '').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.,;:!?]+$/, '')
+      .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss');
+  }
+  A.ku = {
+    load: function () { KU = {}; return Promise.resolve(); },
+    has: function (key) { return !!kuQ(key); },
+    answerOf: function (key) { var q = kuQ(key).q; return q.k === 'mc' ? { kind: 'nu', ans: q.a } : { kind: 'gap', v: q.a[0] }; },
+    render: function (key, host, done) {
+      var x = kuQ(key), q = x.q, answered = false, mc = q.k === 'mc';
+      host.innerHTML = '<div class="fk-meta"><span class="chip g">' + esc(x.p.lv) + '</span><span class="fk-ty">Kapitel ' + esc(x.p.no) + ' · ' + esc(q.s) + '</span></div>' +
+        '<p class="ft-ask">' + (mc ? '알맞은 답을 고르세요.' : '빈칸에 알맞은 말을 쓰세요.' + (q.c ? '<small lang="de">(' + esc(q.c) + ')</small>' : '')) + '</p>' +
+        '<div class="wd-nu-q"><p class="ft-sent wd-nu-de" lang="de">' + kuSent(q.q) + '</p></div>' + (mc ? '<div class="wd-opts" role="group" aria-label="보기"></div>' : '<div class="ft-ans"></div>') + '<div class="ft-fb"></div>';
+      function full(a) { $('.wd-nu-q', host).innerHTML = '<p class="ft-sent wd-nu-de" lang="de">' + kuSent(q.q, a) + '</p>'; }
+      function fb(ok, extra, why) {
+        $('.ft-fb', host).innerHTML = resHead(ok, ok ? '맞았어요' : '틀렸어요') + (extra || '') + (q.r ? '<p>' + kuRich(q.r) + '</p>' : '') + (why || '') + (q.m ? '<p class="fk-ko"><span class="fk-lab">뜻</span>' + kuRich(q.m) + '</p>' : '');
+        done(ok);
+      }
+      if (mc) {
+        var perm = shuffle(q.o.map(function (_, i) { return i; })), box = $('.wd-opts', host), isList = Math.max.apply(null, q.o.map(function (o) { return String(o).length; })) > 11;
+        if (!isList) box.classList.add('row');
+        box.innerHTML = perm.map(function (oi, di) { return '<button type="button" class="wd-opt" data-i="' + di + '">' + (isList ? '<span class="k">' + 'ABCD'.charAt(di) + '</span>' : '') + '<span lang="de">' + esc(q.o[oi]) + '</span></button>'; }).join('');
+        P.perm = perm;
+        P.keys = function (e) { var n = +e.key; if (!answered && n >= 1 && n <= perm.length) { pick(n - 1); return true; } return false; };
+        box.addEventListener('click', function (e) { var b = e.target.closest('.wd-opt'); if (b) pick(+b.getAttribute('data-i')); });
+        return;
+      }
+      var inp = inputBox($('.ft-ans', host), { label: '빈칸에 들어갈 말', placeholder: '빈칸에 들어갈 말', onSubmit: check });
+      if (byKey) inp.input.focus({ preventScroll: true });
+      function pick(di) {
+        if (answered) return;
+        answered = true;
+        var oi = perm[di], ok = oi === q.a, why = [];
+        box.querySelectorAll('.wd-opt').forEach(function (b, k) { b.disabled = true; if (perm[k] === q.a) b.classList.add('is-ok'); else if (k === di) b.classList.add('is-no'); });
+        full(q.o[q.a]);
+        perm.forEach(function (k) { var t = obj(q.x)['abcd'.charAt(k)]; if (t && k !== q.a) why.push('<li><span lang="de">' + esc(q.o[k]) + '</span><span>' + kuRich(t) + '</span></li>'); });
+        fb(ok, '', why.length ? '<span class="wd-fbl">다른 보기</span><ul class="wd-why' + (isList ? ' st' : '') + '">' + why.join('') + '</ul>' : '');
+      }
+      function check(given) {
+        if (answered) return;
+        var g = kuFold(given), init = /^\s*_{2,}/.test(q.q), hit = null, note = '';
+        if (!g) { inp.input.focus(); return; }
+        answered = true;
+        function same(a) { var f = kuFold(a); return f === g || (init && f.charAt(0).toLowerCase() + f.slice(1) === g.charAt(0).toLowerCase() + g.slice(1)); }
+        q.a.forEach(function (a) { if (hit === null && same(a)) hit = a; });
+        if (hit === null) Object.keys(obj(q.e)).forEach(function (k) { if (!note && kuFold(k).toLowerCase() === g.toLowerCase()) note = q.e[k]; });
+        inp.lock(hit !== null);
+        full(hit === null ? q.a[0] : hit);
+        fb(hit !== null, (hit === null ? '<p class="ft-mine">쓴 답 <span lang="de">' + esc(given) + '</span></p>' + (note ? '<p>' + kuRich(note) + '</p>' : '') : '') +
+          (q.a.length > 1 ? '<p class="ft-alt">이것도 맞아요: ' + q.a.filter(function (a) { return a !== (hit === null ? q.a[0] : hit); }).map(function (a) { return '<span lang="de">' + esc(a) + '</span>'; }).join(' · ') + '</p>' : ''));
+      }
+    }
+  };
+
   /* ───── 내 단어 ───── */
   A.mw = {
     load: function () { A.mw.w = L.mw.load().w; return Promise.resolve(); },
@@ -855,7 +933,7 @@
       main = '<section class="card wd-today is-none"><div class="wd-big"><b>' + ICON.ok + '</b><span>오늘 복습할 문항이 없어요</span></div>' +
         '<p class="note">' + (up.length ? '다음 복습은 ' + L.inDays(up[0].day) + '(' + L.mmdd(up[0].day) + ') ' + up[0].n + '문항이에요.' : '') + '</p></section>';
     } else {
-      main = '<div class="empty"><b>아직 복습할 문항이 없어요</b>문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련을 풀다가 틀린 문항이 생기면 다음 날부터 여기에 나와요.' +
+      main = '<div class="empty"><b>아직 복습할 문항이 없어요</b>과정 과제 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련을 풀다가 틀린 문항이 생기면 다음 날부터 여기에 나와요.' +
         '<div class="actions"><a class="btn sec sm" href="' + L.base + 'grammatik/#/uebungen">문법 연습</a><a class="btn sec sm" href="' + L.base + 'formentrainer/">변화 훈련</a><a class="btn sec sm" href="' + L.base + 'fehlerklinik/">오류 클리닉</a><a class="btn sec sm" href="' + L.base + 'satzwerkstatt/">문장 강화</a></div></div>';
     }
     var voka = '';
@@ -878,7 +956,7 @@
       '<header class="sec-h"><span class="kicker">WIEDERHOLUNG</span><h1>오늘 복습</h1>' +
       '<p>틀린 문항을 1일 · 3일 · 7일 뒤에 다시 풀어요. 세 번 모두 맞히면 익힌 문항으로 옮겨요.</p></header>' +
       main + '<p class="note wd-sx" role="status">' + (scanning ? '문법 연습의 틀린 문항을 확인하고 있어요…' : esc(sxNote)) + '</p>' + voka + upHTML + stats +
-      '<p class="foot-note">문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어가 모여요. 틀린 다음 날 처음 나오고, 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나와요. 틀리면 다음 날부터 다시 시작해요. ' +
+      '<p class="foot-note">과정 과제(수강생 챕터의 문법 · 어휘) · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어가 모여요. 틀린 다음 날 처음 나오고, 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나와요. 틀리면 다음 날부터 다시 시작해요. ' +
       '변화 훈련은 틀린 칸의 문항을 새로 만들어 내요. 기록은 이 브라우저에 저장되고, 학습 포탈이나 회원으로 로그인하면 다른 기기에서도 이어져요.</p></main>';
     hubSig = sigNow();
   }

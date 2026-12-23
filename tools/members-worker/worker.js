@@ -118,7 +118,7 @@ const APP_LIST = [
   ['zdz', 'Zwischen den Zeilen', '독해 텍스트', /^zdz-ans:/],
   ['einstufung', 'Einstufungstest', '레벨 테스트', /^soda-einstufungstest/]
 ];
-const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set|soda-fehler:set|soda-satz:set|soda-ans:sent|soda-lern:set|voka-heute)$|^soda-act:/; // 이름 칸과 화면 설정, 이름 없이 보낸 답의 목록, 「나의 학습」의 설정과 학습 시각 칸(학습 기록이 아님)
+const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set|soda-fehler:set|soda-satz:set|soda-ans:sent|soda-lern:set|voka-heute)$|^soda-act:|^soda-kurs-w:/; // 이름 칸과 화면 설정, 이름 없이 보낸 답의 목록, 「나의 학습」의 설정과 학습 시각 칸(학습 기록이 아님)
 const APP_NAMES = {};
 APP_LIST.forEach(x => { APP_NAMES[x[0]] = [x[1], x[2]]; });
 APP_NAMES.other = ['그 밖의 기록', ''];
@@ -1176,7 +1176,7 @@ function recLib() {
   /* 오늘 복습(wiederholung/): soda-wdh:v1 { q: { 항목: [단계 0–3(3 = 익힘), 다음 복습 날, 틀린 시각] }, log: [{ t, n, s, sec }] }
      항목 이름의 앞머리가 어느 학습에서 왔는지입니다(assets/lern/core.js). */
   P.wdh = function (R) {
-    var SRC = { fk: '오류 클리닉', ft: '변화 훈련', sx: '문법 연습', sw: '문장 강화', dk: '받아쓰기', nu: '뉘앙스 훈련', mw: '내 단어' };
+    var SRC = { fk: '오류 클리닉', ft: '변화 훈련', sx: '문법 연습', sw: '문장 강화', dk: '받아쓰기', nu: '뉘앙스 훈련', ku: '과정 과제', mw: '내 단어' };
     var S = obj(first(R, 'soda-wdh:v1')), Q = obj(S.q), n = 0, done = 0, by = {}, items = [], events = [];
     Object.keys(Q).forEach(function (k) {
       var x = arr(Q[k]), s = SRC[k.slice(0, k.indexOf(':'))] || '그 밖', b = by[s] || (by[s] = { n: 0, d: 0 });

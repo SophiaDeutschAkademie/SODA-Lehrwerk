@@ -13,7 +13,7 @@
    ■ 복습 일정(Vokalab 관사 · 복수 훈련과 같음): 틀린 날 → 1일 뒤 → 3일 뒤 → 7일 뒤. 그날 처음 낸 답이 맞으면 다음 단계, 틀리면 다음 날부터 다시.
      세 번(1 · 3 · 7일 뒤) 모두 맞히면 익힘(단계 3). 단계 0–2 = 다음에 볼 복습 차례.
      열쇠: fk:<문장 번호> 오류 클리닉 · ft:<연습 id>|<칸> 변화 훈련 · sx:<연습 번호>:<문항 id> 문법 연습 · sw:<문항 id> 문장 강화 ·
-           dk:<문장 id> 받아쓰기 · nu:<세트>:<단계>:<문제 번호> 뉘앙스 훈련 · mw:<번호> 내 단어 */
+           dk:<문장 id> 받아쓰기 · nu:<세트>:<단계>:<문제 번호> 뉘앙스 훈련 · ku:<과정-챕터>:<문항> 과정 과제 · mw:<번호> 내 단어 */
 (function (W) {
   'use strict';
   if (W.SodaLern) return;
@@ -244,7 +244,7 @@
     o.q[key] = x === undefined ? [0, due, t] : [0, due, t, x];
     return true;
   }
-  /* 다른 앱의 기록에서 새로 틀린 항목 찾기(인터넷 없이 되는 것만: 오류 클리닉 · 변화 훈련 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련 · 내 단어).
+  /* 다른 앱의 기록에서 새로 틀린 항목 찾기(인터넷 없이 되는 것만: 과정 과제 · 오류 클리닉 · 변화 훈련 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련 · 내 단어).
      문법 연습은 문항 파일을 받아야 채점할 수 있어 오늘 복습 화면(wiederholung/app.js)이 따로 봅니다. 바뀐 항목 수를 돌려줍니다. */
   function scan(o) {
     var n = 0, S;
@@ -292,6 +292,13 @@
         if (lv === 'rev' || lv === 'sent' || !x || typeof x !== 'object' || !Array.isArray(x.w)) return;
         x.w.forEach(function (qi) { if (isFinite(qi) && qPut(o, 'nu:' + set + ':' + lv + ':' + (+qi), num(x.d) || 1)) n++; });
       });
+    });
+    /* 과정 과제(수강생 챕터의 Übungen): soda-kurs-w:<과정-챕터> { it: { <문항>: { …, w: 처음 푼 때 } } } — 처음에 틀린 문법 · 어휘 문항만 적혀 있음 */
+    allKeys().forEach(function (k) {
+      var m = /^soda-kurs-w:([abc][12]-\d\d)$/.exec(k);
+      if (!m) return;
+      var it = obj(obj(jget(k)).it);
+      Object.keys(it).forEach(function (id) { if (/^[a-z]\d+$/.test(id) && qPut(o, 'ku:' + m[1] + ':' + id, num(obj(it[id]).w) || 1)) n++; });
     });
     /* 내 단어: 담은 날의 다음 날부터 */
     S = obj(obj(jget(K.mw)).w);
