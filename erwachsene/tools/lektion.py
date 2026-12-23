@@ -78,13 +78,17 @@ WHO_KURZ = {          # 한 그림 설명에 같은 이름이 두 번째로 나�
 }
 STEPS = [('einstieg', 'Ziel', '목표'), ('hoeren', 'Hören', '듣기'), ('wortschatz', 'Wortschatz', '낱말'),
          ('grammatik', 'Grammatik', '문법'), ('training', 'Lesen und Training', '읽기와 연습'), ('sprechen', 'Aufgabe', '과제')]
+STEPS_C = [('einstieg', 'Ziel', '목표'), ('lesen', 'Lesen', '긴 글 읽기'), ('hoeren', 'Hören', '듣기'), ('wortschatz', 'Wortschatz', '낱말'),
+           ('grammatik', 'Grammatik', '문법'), ('training', 'Training', '연습'), ('sprechen', 'Aufgabe', '과제')]          # C1: 긴 글을 읽는 순서가 하나 더 있다
 STEPS_S = [('rueckblick', 'Rückblick', '돌아보기'), ('training', 'Wiederholung', '복습'), ('projekt', 'Aufgabe', '실전 과제')]
 SID = {'einstieg': 'ziel', 'sprechen': 'aufgabe'}          # 화면 주소에 쓰는 구역 이름 (#ziel, #aufgabe)
 ALIAS = {'ziel': 'einstieg', 'aufgabe': 'sprechen'}        # 원고에 쓰는 구역 이름
 STEPS_T = [('hoeren', 'Hören', '듣기'), ('lesen', 'Lesen', '읽기'), ('schreiben', 'Schreiben', '쓰기'), ('sprechen', 'Sprechen', '말하기'), ('ergebnis', 'Ergebnis', '결과')]
 
 
-def steps_of(typ):
+def steps_of(typ, lv=None):
+    if typ == 'lektion' and lv and lv['code'].startswith('C1'):
+        return STEPS_C
     return {'station': STEPS_S, 'test': STEPS_T}.get(typ, STEPS)
 
 
@@ -672,7 +676,7 @@ def check_one(L, p):
             errs.append('쓰지 않는 표현: ' + pat)
     secs = L['secs']
     if L['typ'] == 'lektion':
-        for s, _, _ in STEPS:
+        for s, _, _ in steps_of('lektion', p['lv']):
             if s not in secs:
                 errs.append('구역 없음: ' + s)
         dl = {b['key']: b for b in secs.get('hoeren', []) if b['t'] == 'dialog'}
@@ -1355,7 +1359,8 @@ class Page:
             n = len(it['pairs']); right = list(range(n)); seed(ctx, *[p[1] for p in it['pairs']]).shuffle(right)
             la = ''.join('<button type="button" class="pa" data-p="%d" lang="%s">%s</button>' % (i, mix(p[0])[1], mix(p[0])[0]) for i, p in enumerate(it['pairs']))
             rb = ''.join('<button type="button" class="pb" data-p="%d" lang="%s">%s</button>' % (i, mix(it['pairs'][i][1])[1], mix(it['pairs'][i][1])[0]) for i in right)
-            return '<li class="it paar" data-k="paar" data-n="%d"><div class="paare"><div class="sp">%s</div><div class="sp">%s</div></div></li>' % (n, la, rb), True
+            schmal = ' schmal' if max(len(p[0]) for p in it['pairs']) <= 9 and max(len(p[1]) for p in it['pairs']) >= 30 else ''      # Absatz 1 = 긴 설명
+            return '<li class="it paar" data-k="paar" data-n="%d"><div class="paare%s"><div class="sp">%s</div><div class="sp">%s</div></div></li>' % (n, schmal, la, rb), True
         if k == 'dik':
             ident = self.a(it['who'], it['say'])
             if self.na and not ident:
@@ -1397,6 +1402,25 @@ class Page:
             return '<div class="lese karte-v" lang="de">%s<div class="kv">%s</div></div>' % (t, rows)
         if art in ('balken', 'saeulen', 'kurve'):
             return diagramm(art, it['titel'], it['rows'])
+        if art == 'artikel':
+            # 긴 글: 단락마다 번호를 붙인다. Von: 글쓴이, Glossar: 낱말 = 뜻 ; …, Quelle: 출처, Kurz: 단락별 한국어 요약(접어 둔다)
+            von = glo = quelle = kurz = ''; abs_ = []
+            for r in it['rows']:
+                key, sep, rest = r.partition(': ')
+                if key == 'Von' and sep:
+                    von = '<p class="art-von">%s</p>' % hl(rest)
+                elif key == 'Glossar' and sep:
+                    glo = '<dl class="glossar">%s</dl>' % ''.join('<div><dt>%s</dt><dd lang="ko">%s</dd></div>' % (E(a.strip()), ko(b.strip())) for a, _, b in (x.partition(' = ') for x in rest.split(' ; ')))
+                elif key == 'Quelle' and sep:
+                    quelle = '<p class="art-q">%s</p>' % hl(rest)
+                elif key == 'Kurz' and sep:
+                    kurz = '<details class="skript kurz" lang="ko"><summary>단락별 한국어 요약 보기</summary><ol>%s</ol></details>' % ''.join('<li>%s</li>' % ko(x.strip()) for x in rest.split(' ; '))
+                else:
+                    abs_.append(r)
+            return '<div class="lese artikel" lang="de">%s%s<ol class="absatz">%s</ol>%s%s%s</div>' % (t, von, ''.join('<li><p>%s</p></li>' % hl(r) for r in abs_), quelle, glo, kurz)
+        if art == 'schema':
+            # 글의 짜임: 위에서 아래로 이어지는 상자
+            return '<div class="lese schema" lang="de">%s<ol>%s</ol></div>' % (t, ''.join('<li><b>%s</b><span>%s</span></li>' % (E(r.partition(': ')[0]), hl(r.partition(': ')[2])) for r in it['rows']))
         return '<div class="lese %s" lang="de">%s%s</div>' % (E(art), t, ''.join('<p>%s</p>' % hl(r) for r in it['rows']))
 
     def ex(self, rubrik, inst, parts, ctx, cls='ex'):
@@ -1662,8 +1686,9 @@ class Page:
                 ns = [int(n) for n in self.L.get('lektionen', '').split()]; rows = ''
                 for n in ns:
                     q = self.lek(n)
-                    rows += ('<li data-id="%s"><a href="../%s/"><span class="fo-n" lang="de">Lektion %d</span><b lang="de">%s</b><small>%s</small><span class="fo-s"></span></a></li>'
-                             % (q['id'], q['slug'], q['nr'], E(q['de']), ko(q['ko'])))
+                    m_ = len(steps_of('lektion', q['lv']))
+                    rows += ('<li data-id="%s"%s><a href="../%s/"><span class="fo-n" lang="de">Lektion %d</span><b lang="de">%s</b><small>%s</small><span class="fo-s"></span></a></li>'
+                             % (q['id'], '' if m_ == 6 else ' data-n="%d"' % m_, q['slug'], q['nr'], E(q['de']), ko(q['ko'])))
                 h += ('<section class="teilb fort"><h3><span lang="de">Lektion %d–%d</span><small>공부한 과</small></h3><p>과 이름을 누르면 그 과로 가요.</p><ul class="fortliste">%s</ul></section>'
                       % (ns[0], ns[-1], rows))
             elif t == 'quiz':
@@ -1736,10 +1761,10 @@ class Page:
         return h
 
     def render(self, tpl, nav):
-        p = self.p; L = self.L; lv = p['lv']; body = ''; steps = ''; typ = p['typ']; STEPS = steps_of(typ); book = self.book
+        p = self.p; L = self.L; lv = p['lv']; body = ''; steps = ''; typ = p['typ']; STEPS = steps_of(typ, lv); book = self.book
         secs = L['secs']; self.wahl_da = False          # 두 가지 과제(--S, --B)는 모두 넣는다. 화면에서 고른 쪽만 보인다
         if typ == 'lektion':
-            fn = {'einstieg': lambda: self.s_einstieg(secs['einstieg'][0]), 'hoeren': lambda: self.s_hoeren(secs['hoeren']), 'wortschatz': lambda: self.s_wortschatz(secs['wortschatz']),
+            fn = {'einstieg': lambda: self.s_einstieg(secs['einstieg'][0]), 'lesen': lambda: self.s_mix(secs['lesen'], 'lesen'), 'hoeren': lambda: self.s_hoeren(secs['hoeren']), 'wortschatz': lambda: self.s_wortschatz(secs['wortschatz']),
                   'grammatik': lambda: self.s_grammatik(secs['grammatik']), 'training': lambda: self.s_training(secs['training']), 'sprechen': lambda: self.s_mix(secs['sprechen'], 'sprechen')}
         else:
             fn = {k_: (lambda k_=k_: self.s_mix(secs.get(k_, []), k_)) for k_, _, _ in STEPS}

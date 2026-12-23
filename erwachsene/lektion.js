@@ -371,7 +371,7 @@
   $$('.fortliste li[data-id]').forEach(function (li) {
     var r = S.l[li.getAttribute('data-id')], sp = $('.fo-s', li), t = '아직 시작하지 않았어요';
     if (r && r.fin) { t = '마쳤어요'; li.classList.add('ok'); }
-    else if (r && r.d) { t = '6단계 가운데 ' + r.d.filter(function (v) { return v; }).length + '단계까지 봤어요'; li.classList.add('teilw'); }
+    else if (r && r.d) { t = (li.getAttribute('data-n') || 6) + '단계 가운데 ' + r.d.filter(function (v) { return v; }).length + '단계까지 봤어요'; li.classList.add('teilw'); }
     if (sp) sp.textContent = t;
   });
   /* ---------- 과제 고르기 (공통 과정) ---------- */

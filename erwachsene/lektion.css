@@ -535,3 +535,37 @@ html:not(.js) .nur::before{content:attr(data-nur-l);display:block;margin-top:24p
 .dg-svg circle.s2{fill:var(--ink2)}
 .dg-svg text{font-family:var(--de);fill:var(--ink2);font-size:calc(9.5px*var(--fz))}
 .dg-svg text.wt{fill:var(--ink);font-weight:700;font-size:calc(10px*var(--fz))}
+
+/* C1: 순서가 일곱이고(긴 글 읽기 Lesen 이 더 있음), 긴 글(text artikel)과 글의 짜임(text schema)이 있다 */
+body[data-level^="c1"][data-typ="lektion"] .schritte{grid-template-columns:repeat(7,minmax(0,1fr))}
+body[data-level^="c1"][data-typ="lektion"] .st{height:calc(28px + var(--i)*5px)}
+.lese.artikel{padding:16px 14px 14px}
+.lese.artikel .lese-t{margin-bottom:2px;font-size:calc(19px*var(--fz));line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
+.lese .art-von{font-size:calc(13.5px*var(--fz));font-weight:600;color:var(--ink2)}
+.absatz{list-style:none;margin:12px 0 0;padding:0;counter-reset:abs}
+.absatz>li{position:relative;counter-increment:abs;padding-left:26px}
+.absatz>li+li{margin-top:12px}
+.absatz>li::before{content:counter(abs);position:absolute;left:0;top:.28em;font-family:var(--de);font-size:calc(12.5px*var(--fz));font-weight:800;color:var(--accent-ink)}
+.lese .absatz p{line-height:1.7;-webkit-hyphens:auto;hyphens:auto}
+.lese .art-q{margin-top:12px;font-size:calc(13px*var(--fz));color:var(--ink2);line-height:1.5}
+.glossar{display:grid;gap:4px 18px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.glossar>div{display:flex;flex-wrap:wrap;gap:0 8px;font-size:calc(14.5px*var(--fz));line-height:1.5}
+.glossar dt{font-weight:700}
+.glossar dd{color:var(--ink2)}
+.kurz ol{margin:8px 0 0;padding-left:1.4em;font-size:calc(15px*var(--fz));line-height:1.6}
+.kurz li+li{margin-top:4px}
+.lese.schema ol{list-style:none;margin:8px 0 0;padding:0}
+.lese.schema li{position:relative;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:calc(15.5px*var(--fz));line-height:1.5}
+.lese.schema li+li{margin-top:20px}
+.lese.schema li+li::before{content:"";position:absolute;left:50%;top:-17px;width:9px;height:9px;margin-left:-5px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg)}
+.lese.schema b{display:block;font-size:calc(13px*var(--fz));font-weight:800;color:var(--accent-ink)}
+/* 좁은 화면: 긴 글을 카드 폭에 꽉 채우고 단락 번호를 첫 낱말 앞에 둔다. 넓은 화면: 양쪽 맞춤 */
+@media (max-width:699px){.ex>.lese.artikel,.ex>.lese.schema{margin-left:-14px;margin-right:-14px;border-radius:0}.absatz>li{padding-left:0}.absatz>li::before{position:static;float:left;margin:.36em 7px 0 0;line-height:1.3}}
+@media (min-width:700px){.glossar{grid-template-columns:1fr 1fr}.lese.artikel{padding:22px 24px 20px}.lese .absatz p{text-align:justify}}
+/* 짝짓기: 왼쪽이 모두 짧으면 오른쪽 칸을 넓게 */
+.paare.schmal{grid-template-columns:max-content minmax(0,1fr)}
+.paare.schmal .sp{padding:10px 8px}
+.paare.schmal .pa{white-space:nowrap}
+/* 좁은 화면: 문장이 긴 단계(C1, 직장인 독일어)의 맞다·틀리다 문제는 단추를 문장 아래에 둔다 */
+@media (max-width:480px){body[data-level^="c1"] .it.reihe,body[data-buch="beruf"] .it.reihe{grid-template-columns:minmax(0,1fr)}}
+.pa[lang="de"],.pb[lang="de"]{-webkit-hyphens:auto;hyphens:auto}
