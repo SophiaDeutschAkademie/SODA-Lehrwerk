@@ -1,92 +1,173 @@
-/* SODA Lehrwerk · 목차의 Mein Lernen 칸(index.html 의 <section id="ml">) — 내용은 assets/lern/toc.js 가 채웁니다.
-   색은 목차의 색 이름(--accent · --bg-c · --bd …)을 그대로 씁니다. 접속자 카운터(.vc)와 같은 상자 모양이고 묶음 세 칸에 맞춰 섭니다. */
-#inhalt .ml{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 20px;padding:18px 22px 18px;background:var(--bg-c);border:1px solid var(--bd);border-radius:22px}
-#inhalt .ml[hidden]{display:none}
-#inhalt .ml h2{font-size:clamp(20px,2vw,24px);font-weight:800;letter-spacing:-.025em;color:var(--accent);line-height:1.2}
-#inhalt .ml h3{margin:2px 0 8px;font-size:12.5px;font-weight:700;color:var(--text-m);letter-spacing:.01em}
-#inhalt .ml-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#inhalt .ml-a{display:flex;flex-direction:column;min-width:0}
-#inhalt .ml-b,#inhalt .ml-c{min-width:0;padding-left:20px;border-left:1px solid var(--bd)}
+/* SODA Lehrwerk · 목차의 홈 탭(index.html 의 .tp.home) — 내용은 assets/lern/toc.js(#ml)와 index.html 의 공지사항(#neu) · 전체 자료(#dir) · 접속자(#vc) 스크립트가 채웁니다.
+   색은 목차의 색 이름(--accent · --bg-c · --bd …)을 그대로 씁니다. 핸드폰은 위에서 아래로 한 줄, 컴퓨터(901px 이상)는 두 칸입니다. */
+.home:not([hidden]){display:flex;flex-direction:column;gap:20px}
+.ml:not([hidden]){display:contents}
+.home h2{font-size:13px;font-weight:700;line-height:1.4;color:var(--text-m)}
+.home ul,.home ol{list-style:none;margin:0;padding:0}
 /* 검색 칸 */
-#inhalt .ml-s{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:46px;margin-top:12px;padding:0 6px 0 12px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);transition:border-color .15s}
-#inhalt .ml-s:focus-within{border-color:var(--accent)}
-#inhalt .ml-s > svg{width:18px;height:18px;flex:none;color:var(--text-m)}
-#inhalt .ml-s input{flex:1;width:0;min-width:0;height:100%;border:0;background:none;font:inherit;font-size:16px;font-weight:600;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
-#inhalt .ml-s input::placeholder{color:var(--text-l);font-weight:500}
-#inhalt .ml-s input::-webkit-search-cancel-button{display:none}
-#inhalt .ml-s button{position:relative;flex:none;width:34px;height:34px;padding:0;display:grid;place-items:center;border:0;border-radius:10px;background:var(--accent);color:var(--bg-c);cursor:pointer}
-html[data-theme="dark"] #inhalt .ml-s button{background:#33416A;color:#fff}
-#inhalt .ml-s button svg{width:16px;height:16px}
-#inhalt .ml-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
-#inhalt .ml-links a{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--bd);border-radius:999px;font-size:13px;font-weight:700;color:var(--text-s);text-decoration:none;transition:border-color .15s,color .15s}
-#inhalt .ml-links a:hover{border-color:var(--accent);color:var(--accent)}
-#inhalt .ml-links b{font-variant-numeric:tabular-nums;color:var(--accent)}
+.ml-s{display:flex;align-items:center;gap:10px;height:48px;padding:0 6px 0 14px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg-c);transition:border-color .15s}
+.ml-s:focus-within{border-color:var(--accent)}
+.ml-s>svg{flex:none;width:19px;height:19px;color:var(--text-m)}
+.ml-s input{flex:1;width:0;min-width:0;height:100%;padding:0;border:0;background:none;font:inherit;font-size:16px;font-weight:500;color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
+.ml-s input::placeholder{color:var(--text-m);opacity:1}
+.ml-s input::-webkit-search-cancel-button{display:none}
+.ml-s button{position:relative;flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:var(--accent);color:var(--bg-c);cursor:pointer}
+.ml-s button::after{content:'';position:absolute;inset:-4px}
+.ml-s button svg{width:17px;height:17px}
+.ml-s input:placeholder-shown~button{visibility:hidden}
+/* 날짜 · 제목 */
+.ml-h p{font-size:13.5px;font-weight:600;line-height:1.5;color:var(--text-m)}
+.home .ml-t{font-size:26px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--text);word-break:keep-all}
+/* 이번 주: 공부한 날은 채운 동그라미, 오늘은 테두리 */
+.ml-w{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:-6px;border-radius:14px}
+.ml-w span{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ml-w small{font-size:12px;font-weight:600;line-height:1.4;color:var(--text-m)}
+.ml-w b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:14px;font-weight:700;line-height:1;color:var(--text-m);font-variant-numeric:tabular-nums}
+.ml-w .now small{color:var(--accent);font-weight:800}
+.ml-w .now b{border:2px solid var(--accent);background:var(--bg-c);color:var(--accent)}
+.ml-w .on b{border:0;background:var(--accent);color:var(--bg-c)}
+.ml-w .on.now b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+/* 지금 할 것 */
+.ml-now{display:flex;flex-direction:column;min-height:206px;padding:18px 20px 20px;border-radius:24px;background:var(--accent);color:#fff}
+.ml-now-l{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;line-height:1.45;color:#D5DAEA;font-variant-numeric:tabular-nums}
+.home .ml-now h2{margin-top:7px;font-size:30px;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:#fff;word-break:keep-all;overflow-wrap:anywhere}
+.ml-now-i{margin-top:2px;font-size:15px;line-height:1.45;color:#D5DAEA;word-break:keep-all}
+.ml-bar{display:block;height:8px;margin-top:14px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.ml-bar i{display:block;height:8px;border-radius:4px;background:#fff}
+.ml-now-b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:auto;border-radius:14px;background:#fff;color:#384568;font-size:16px;font-weight:800;transition:background .15s}
+.ml-now-i+.ml-now-b{margin-top:auto}
+.ml-bar+.ml-now-b{margin-top:16px}
+.ml-now-b svg{width:18px;height:18px}
+html[data-theme="dark"] .ml-now{background:#33416A}
+/* 오늘 할 것(나머지). 제목은 컴퓨터 화면에서만 보임 */
+.ml-rest h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home .ml-rest{padding:2px 16px 2px 14px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c)}
+.ml-rest a{display:flex;align-items:center;gap:10px;min-height:52px}
+.ml-rest i{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1.5px solid var(--text-l);border-radius:50%;color:var(--bg-c)}
+.ml-rest i svg{width:14px;height:14px;stroke-width:3.2}
+.ml-rest .done i{border-color:var(--accent);background:var(--accent)}
+.ml-rest .soft i{border:0;color:var(--accent)}
+.ml-rest .soft i svg{width:18px;height:18px;stroke-width:2.4}
+.ml-rest b{flex:none;font-size:15px;font-weight:800}
+.ml-rest li>a>span:not(.vh){flex:1;min-width:0;font-size:13.5px;color:var(--text-m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml-rest em{flex:none;font-style:normal;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ml-rest li+li{position:relative}
+.ml-rest li+li::before{content:'';position:absolute;top:0;left:32px;right:0;height:1px;background:var(--bd-l)}
+.ml-rest .done b,.ml-rest .done em{color:var(--text-m)}
+.ml-rest .done em{font-weight:600}
 /* 이어서 하기 */
-#inhalt .ml-hint{font-size:13.5px;line-height:1.6;color:var(--text-m);word-break:keep-all}
-#inhalt .ml-res{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 12px 9px 14px;border-radius:14px;background:var(--accent);color:var(--bg-c);text-decoration:none;transition:background .15s}
-#inhalt .ml-res:hover{background:var(--accent-d)}
-html[data-theme="dark"] #inhalt .ml-res{background:#33416A;color:#fff}
-html[data-theme="dark"] #inhalt .ml-res:hover{background:#3D4D7C}
-#inhalt .ml-res-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-#inhalt .ml-res-b b{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#inhalt .ml-res-b span{font-size:12.5px;line-height:1.35;opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#inhalt .ml-res em{flex:none;font-style:normal;font-size:12px;font-weight:600;opacity:.82;white-space:nowrap}
-#inhalt .ml-res > svg{flex:none;width:16px;height:16px}
-#inhalt .ml-res.sub{min-height:0;margin-top:6px;padding:8px 12px 8px 14px;background:none;border:1px solid var(--bd);color:var(--text-s)}
-#inhalt .ml-res.sub:hover{border-color:var(--accent);color:var(--accent);background:none}
-html[data-theme="dark"] #inhalt .ml-res.sub{background:none;color:var(--text-s)}
-html[data-theme="dark"] #inhalt .ml-res.sub:hover{background:none;color:var(--accent)}
-#inhalt .ml-res.sub .ml-res-b{flex-direction:row;align-items:baseline;gap:8px}
-#inhalt .ml-res.sub .ml-res-b b{font-size:14px;flex:none}
-#inhalt .ml-res.sub .ml-res-b span{min-width:0}
-/* 오늘 할 것 */
-#inhalt .ml-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-#inhalt .ml-do{display:flex;align-items:center;gap:9px;min-height:44px;padding:5px 8px 5px 6px;margin:0 -8px 0 -6px;border-radius:10px;color:var(--text);text-decoration:none;transition:background .15s}
-#inhalt .ml-do:hover{background:var(--bg-s)}
-#inhalt .ml-do i{flex:none;width:20px;height:20px;display:grid;place-items:center;border:1.5px solid var(--text-l);border-radius:50%;color:var(--bg-c)}
-#inhalt .ml-do i svg{width:12px;height:12px;stroke-width:3.2}
-#inhalt .ml-do.done i{border-color:var(--accent);background:var(--accent)}
-html[data-theme="dark"] #inhalt .ml-do.done i{color:#14181E}
-#inhalt .ml-do b{flex:none;font-size:14.5px;font-weight:800}
-#inhalt .ml-do > span{flex:1;min-width:0;font-size:13.5px;color:var(--text-m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#inhalt .ml-do em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-#inhalt .ml-do.done b,#inhalt .ml-do.done > span{color:var(--text-l)}
-#inhalt .ml-do.done em{color:var(--text-m);font-weight:600}
-#inhalt .ml a:focus-visible,#inhalt .ml button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
-/* 손가락으로 누르는 자리: 보이는 크기는 그대로 두고 누르는 범위만 44px 안팎으로 넓힘 */
-#inhalt .ml-links a::after{content:'';position:absolute;inset:-7px -3px}
-#inhalt .ml-s button::after{content:'';position:absolute;inset:-5px}
-/* 처음 온 사람: 어디서 시작할까요?(toc.js startHTML) */
-#inhalt .ml-new{grid-column:span 2}
-#inhalt .ml-start{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#inhalt .ml-go{display:flex;flex-direction:column;justify-content:center;gap:2px;width:100%;height:100%;min-height:58px;padding:9px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--text);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .15s}
-#inhalt .ml-go:hover{border-color:var(--accent)}
-#inhalt .ml-go b{font-size:15px;font-weight:800;line-height:1.3;color:var(--accent)}
-#inhalt .ml-go span{font-size:12.5px;line-height:1.4;color:var(--text-m);word-break:keep-all}
-#inhalt .ml-new .ml-hint{margin-top:10px}
-#inhalt .cat{scroll-margin-top:12px}
-/* 묶음이 두 칸으로 서는 화면: 첫 줄에 제목 · 검색, 아래에 두 칸 */
-@media (max-width:1000px){
-  #inhalt .ml{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
-  #inhalt .ml-a{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 14px}
-  #inhalt .ml-s{flex:1 1 220px;margin-top:0}
-  #inhalt .ml-links{margin-top:0;padding-top:0}
-  #inhalt .ml-b{padding-left:0;border-left:0}
-  #inhalt .ml-new{grid-column:1/-1}
+.ml-re h2{margin-bottom:8px}
+.home .ml-re ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.ml-re li{display:flex;min-width:0}
+.ml-re a{flex:1;min-width:0;display:flex;flex-direction:column;min-height:96px;padding:13px 16px 12px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
+.ml-re b{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--accent);overflow:hidden;text-overflow:ellipsis}
+.ml-re span{margin-top:1px;font-size:13px;line-height:1.4;color:var(--text-s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all}
+.ml-re em{margin-top:auto;padding-top:6px;font-style:normal;font-size:12px;font-weight:600;color:var(--text-m)}
+/* 새 소식 */
+.neu-h{display:flex;align-items:center;justify-content:space-between}
+.neu-h button{position:relative;padding:4px 0 4px 10px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer}
+.neu-h button::after{content:'';position:absolute;inset:-9px -8px}
+.neu li+li{border-top:1px solid var(--bd)}
+.neu li>a,.neu li>button{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:8px 0;border:0;background:none;font:inherit;text-align:left;color:var(--text);cursor:pointer}
+.neu li span{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+.neu li em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--text-m);font-variant-numeric:tabular-nums}
+/* 내 단어 · 나의 학습 · 공부법 */
+.ml-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ml-links a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;border-radius:14px;background:var(--accent-bg);font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.ml-links b{font-weight:800;font-variant-numeric:tabular-nums}
+/* 처음 온 사람: 목표와 시작 순서 */
+.ml-ziele{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.ml-ziele button{display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:74px;padding:10px 15px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);font:inherit;text-align:left;color:var(--accent);cursor:pointer;transition:background .15s,border-color .15s}
+.ml-ziele b{font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.ml-ziele span{font-size:12.5px;line-height:1.4;color:var(--text-m);word-break:keep-all}
+.ml-ziele [aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--bg-c)}
+.ml-ziele [aria-pressed="true"] span{color:inherit;opacity:.84}
+html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;background:#33416A;color:#fff}
+.ml-st a{display:flex;align-items:center;gap:14px;min-height:62px}
+.ml-st li+li{border-top:1px solid var(--bd)}
+.ml-st i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-bg);font-style:normal;font-size:15px;font-weight:800;line-height:1;color:var(--accent)}
+.ml-st li:first-child i{background:var(--accent);color:var(--bg-c)}
+.ml-st span{flex:1;min-width:0;display:flex;flex-direction:column}
+.ml-st b{font-size:16px;font-weight:800;line-height:1.35;color:var(--accent);word-break:keep-all}
+.ml-st small{font-size:13px;line-height:1.4;color:var(--text-m)}
+.ml-st svg{flex:none;width:18px;height:18px;color:var(--accent)}
+.home h2+ol{margin-top:4px}
+/* 전체 자료(컴퓨터 화면에서만) */
+.dir{display:none}
+/* 접속자 수 한 줄 */
+.vc{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;font-size:12px;font-weight:600;line-height:1.6;color:var(--text-m);opacity:0;transition:opacity .4s var(--ease);font-variant-numeric:tabular-nums}
+.vc.on{opacity:1}
+.vc[hidden],.vc-i[hidden]{display:none}
+.vc-i{white-space:nowrap}
+.vc-i b{font-weight:700}
+.vc-i:has(~.vc-i:not([hidden]))::after{content:'·';margin:0 5px}
+.vc-w{display:none}
+.vc-dot{flex:none;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#2FA36B;animation:vcp 2.4s ease-out infinite}
+@keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
+.home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
+@media (max-width:374px){
+.home .ml-t{font-size:23px}
+.home .ml-now h2{font-size:26px}
+.ml-ziele button{padding:10px 12px}
+.ml-ziele b{font-size:15.5px}
 }
-/* 핸드폰: 한 칸씩 아래로 */
-@media (max-width:620px){
-  #inhalt .ml{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 14px 12px;border-radius:16px}
-  #inhalt .ml h2{font-size:20px}
-  #inhalt .ml h3{margin-bottom:6px}
-  #inhalt .ml-a{gap:8px 10px}
-  #inhalt .ml-a h2{flex:1 1 auto}
-  #inhalt .ml-links{order:2;flex:none}
-  #inhalt .ml-links a{height:30px;padding:0 10px;font-size:12.5px}
-  #inhalt .ml-s{order:3;flex:1 1 100%;height:44px}
-  #inhalt .ml-c{padding-left:0;border-left:0;padding-top:10px;border-top:1px solid var(--bd)}
-  #inhalt .ml-res{min-height:52px}
-  #inhalt .ml-start{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #inhalt .ml-go{min-height:62px}
+@media (prefers-reduced-motion:reduce){.vc-dot{animation:none}.vc{transition:none}}
+
+/* 컴퓨터: 두 칸. 왼쪽 제목 · 지금 할 것 · 이어서 하기, 오른쪽 검색 · 이번 주 · 나머지 할 것 · 새 소식 */
+@media (min-width:901px){
+.home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:24px 28px;align-items:stretch}
+.home .ml-t{font-size:34px}
+.home h2{font-size:14.5px}
+.ml-h{grid-column:1;grid-row:1;align-self:end}
+.ml-h p{font-size:15px}
+.ml-s{grid-column:2;grid-row:1;align-self:end;height:52px;margin-bottom:3px}
+.ml-now{grid-column:1;grid-row:2/span 2;min-height:250px;padding:28px 32px 30px;border-radius:28px}
+.ml-now-l{font-size:14.5px}
+.home .ml-now h2{margin-top:10px;font-size:42px}
+.ml-now-i{margin-top:4px;font-size:17px}
+.ml-bar{height:9px;margin-top:20px}
+.ml-now-b{align-self:flex-start;min-height:52px;padding:0 34px;font-size:17px}
+.ml-now-b:hover{background:#ECEDF3}
+.ml-bar+.ml-now-b{margin-top:22px}
+.ml-w{grid-column:2;grid-row:2;align-self:start;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
+.ml-w:hover,.ml-re a:hover{border-color:#B4BBD2}
+.ml-w .on.now b{box-shadow:0 0 0 2px var(--bg-c),0 0 0 4px var(--accent)}
+.home .ml-rest{grid-column:2;grid-row:3;align-self:stretch;padding:14px 20px 8px 18px}
+.ml-rest h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:2px}
+.ml-rest a{min-height:54px}
+.ml-rest a:hover b{color:var(--accent)}
+.ml-re{grid-column:1}
+.ml-re a{min-height:104px;padding:16px 20px 14px}
+.ml-re b{font-size:19px}
+.ml-re span{font-size:14px}
+.neu{grid-column:2;grid-row:4/span 2}
+.neu li>a:hover span,.neu li>button:hover span{color:var(--accent)}
+.ml-links{grid-column:1;align-self:end}
+.ml-links a{min-height:52px;transition:background .15s}
+.ml-links a:hover{background:#DFE2EC}
+html[data-theme="dark"] .ml-links a:hover{background:#2B3550}
+html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
+/* 처음 온 사람 */
+.first .ml-ziel{grid-column:1;grid-row:1/span 2}
+.first .ml-ziele{gap:12px;margin-top:20px}
+.first .ml-ziele button{min-height:92px;padding:14px 20px}
+.first .ml-ziele b{font-size:19px}
+.first .ml-ziele span{font-size:14px}
+.ml-ziele button:hover{border-color:#B4BBD2}
+.ml-st{grid-column:2;grid-row:2}
+.ml-st a{min-height:68px}
+.ml-st a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
+.first .neu{grid-column:1;grid-row:3/span 2}
+.first .ml-links{grid-column:2;grid-row:3;align-self:start}
+/* 전체 자료 */
+.dir:not([hidden]){display:block;grid-column:1/-1;margin-top:14px;padding-top:28px;border-top:1px solid var(--bd)}
+.home .dir>h2{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+.dir-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 14px;margin-top:16px}
+.dir h3{font-size:14px;font-weight:700;color:var(--text-m)}
+.dir ul{margin-top:6px}
+.dir li a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;font-weight:600;color:var(--text)}
+.dir a:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
+.vc{grid-column:1/-1;font-size:13px}
+.vc-w{display:inline}
 }
-@media print{#inhalt .ml{display:none}}
+@media print{.ml-s,.neu,.vc{display:none!important}}
