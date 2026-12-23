@@ -11973,7 +11973,7 @@ window.VOKA_DATA={"imgv":3,"levels":[
 {"i":1797,"de":"konventionell","ko":"관습적인; 재래식의 · [형용사]","ex":"Konventionell erzeugte Lebensmittel sind meist günstiger als Produkte aus ökologischem Anbau.","exKo":"재래식으로 생산된 식품은 대개 유기농 제품보다 저렴합니다.","koAlt":["전통적인","재래의"],"deAlt":["herkömmlich","traditionell"],"x":1,"h":1},
 {"i":1798,"de":"die Gratwanderung, -en","ko":"아슬아슬한 줄타기 · [명사]","ex":"Zwischen Ehrlichkeit und Höflichkeit zu balancieren ist oft eine echte Gratwanderung.","exKo":"솔직함과 예의 사이에서 균형을 잡는 것은 종종 정말 아슬아슬한 줄타기입니다.","h":1},
 {"i":1799,"de":"düngen","ko":"비료를 주다 · [동사+4격]","ex":"Im Frühjahr düngt der Landwirt die Felder, damit die Ernte reichlich ausfällt.","exKo":"봄이 되면 농부는 수확이 풍성하도록 밭에 비료를 줍니다.","h":1},
-{"i":1800,"de":"der Krebs, /","ko":"암 · [명사]","ex":"Wird der Krebs früh erkannt, sind die Heilungschancen deutlich besser.","exKo":"암은 일찍 발견될수록 완치 가능성이 훨씬 높아집니다.","x":1,"h":1},
+{"i":1800,"de":"der Krebs, /","ko":"암 · [명사]","ex":"Wird der Krebs früh erkannt, sind die Heilungschancen deutlich besser.","exKo":"암은 일찍 발견될수록 완치 가능성이 훨씬 높아집니다.","x":1,"h":"pfl/134"},
 {"i":1801,"de":"die Lebensmittelsicherheit, /","ko":"식품 안전 · [명사]","ex":"Strenge Kontrollen sollen die Lebensmittelsicherheit für alle Verbraucher gewährleisten.","exKo":"엄격한 검사는 모든 소비자를 위한 식품 안전을 보장하기 위한 것입니다.","h":1},
 {"i":1803,"de":"der Charakterzug, ⸚e","ko":"성격적 특징 · [명사]","ex":"Ihre Großzügigkeit ist ein Charakterzug, den alle an ihr schätzen.","exKo":"그녀의 너그러움은 모두가 높이 평가하는 성격적 특징입니다.","koAlt":["성격 특성"],"deAlt":["die Charaktereigenschaft"],"h":1},
 {"i":1806,"de":"die Produktsicherheit, /","ko":"제품 안전 · [명사]","ex":"Hersteller müssen die Produktsicherheit durch umfangreiche Tests nachweisen.","exKo":"제조사는 폭넓은 시험을 통해 제품 안전을 입증해야 합니다.","h":1},
