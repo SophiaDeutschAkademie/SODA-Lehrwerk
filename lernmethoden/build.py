@@ -633,7 +633,7 @@ def build():
     doc = """<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>
 %(theme)s<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14181E">
 <meta name="color-scheme" content="dark">

@@ -1,107 +1,177 @@
-/* SODA Lehrwerk · 목차의 Mein Lernen 칸 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
-   목차 맨 위(접속자 카운터 아래)의 <section id="ml"> 를 채웁니다.
-     검색 칸        suche/#q=낱말 로 보냄
-     이어서 하기    마지막으로 공부한 자리(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각)
-     오늘 할 것     단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
-                    · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
-     내 단어 · 나의 학습으로 가는 링크
-     처음 온 사람   이 기기에 공부한 기록이 없으면 「이어서 하기」 · 「오늘 할 것」 대신 「어디서 시작할까요?」 네 칸(교재 · 단어 · 문법 · 시험)
-   이 칸은 읽기만 합니다(아무 값도 쓰지 않음). 모양은 assets/lern/toc.css. 셈은 assets/lern/core.js. */
+/* SODA Lehrwerk · 목차의 홈 탭 「오늘 먼저」 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
+   홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
+     검색 칸          suche/#q=낱말 로 보냄
+     날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
+     지금 할 것       큰 칸 하나. 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
+     오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
+                      · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
+     이어서 하기      마지막으로 공부한 자리 두 곳(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
+     내 단어 · 나의 학습 · 공부법 으로 가는 버튼
+     처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계
+   이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표만 그 창(sessionStorage 'soda-ziel')에 둡니다. */
 (function () {
   'use strict';
   var L = window.SodaLern, box = document.getElementById('ml');
   if (!L || !box) return;
-  var esc = L.esc;
+  var esc = L.esc, home = box.parentNode;
   var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var IC = {
     find: '<svg ' + S + '><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
     go: '<svg ' + S + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-    ok: '<svg ' + S + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    ok: '<svg ' + S + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    plus: '<svg ' + S + '><path d="M12 6v12M6 12h12"/></svg>'
   };
   var MAX_AGE = 45 * 86400000;      /* 이보다 오래된 자리는 「이어서 하기」에 내지 않음 */
+  var REST = 14 * 86400000;         /* Vokalab 을 이보다 오래 열지 않았으면 단어를 큰 칸에 먼저 내지 않음 */
 
-  function resumeHTML() {
-    var list = L.resume().filter(function (p) { return L.now() - p.t < MAX_AGE; }).slice(0, 2);
-    if (!list.length) return '<p class="ml-hint">학습을 시작하면 마지막으로 하던 자리가 여기에 나와요.</p>';
-    return list.map(function (p, i) {
-      var a = L.APP[p.id], t = p.title && p.title !== a.de && p.title !== a.ko ? p.title : a.ko;
-      return '<a class="ml-res' + (i ? ' sub' : '') + '" href="' + esc(p.url) + '"><span class="ml-res-b"><b lang="de">' + esc(a.de) + '</b><span>' + esc(t) + '</span></span>' +
-        '<em>' + esc(L.ago(p.t)) + '</em>' + IC.go + '</a>';
-    }).join('');
-  }
-  function row(href, done, label, text, right) {
-    return '<li><a class="ml-do' + (done ? ' done' : '') + '" href="' + esc(href) + '"><i aria-hidden="true">' + (done ? IC.ok : '') + '</i><b>' + label + '</b><span>' + text + '</span>' +
-      (right ? '<em>' + right + '</em>' : '') + (done ? '<span class="ml-vh">마침</span>' : '') + '</a></li>';
-  }
-  function todoHTML() {
-    var out = '', v = L.vokaToday(), o, d, n = 0, up = [];
+  /* 처음 온 사람의 목표 여섯 가지와 시작 순서. [주소(목차 기준, # 은 목차의 다른 탭), 할 일, 자료 이름] */
+  var GOALS = [
+    ['처음 배워요', 'A1부터 차례대로', [['#grammatik', '나이에 맞는 교재', '어린이 · 청소년 · 성인 독일어'], ['vokalab/', '기초 단어', 'Vokalab A1–A2'],
+      ['grammatik/#/L01', '문법 1과부터', 'Syntalab Lektion 1 명사의 성과 관사'], ['sprechtraining/#/a1', '첫 대화 말하기', 'Sprechtraining A1']]],
+    ['시험을 준비해요', 'Goethe · telc · TestDaF', [['vokalab/', '시험에 꼭 필요한 단어', 'Vokalab 시험용'], ['lesetraining/', '독해 훈련', 'Lesetraining'],
+      ['hoertraining/', '듣기 훈련', 'Hörtraining'], ['#modelltest', '모의고사 풀기', 'SODA Modelltest']]],
+    ['단어를 외워요', '하루 목표를 정해서', [['vokalab/', '레벨별 단어장', 'Vokalab A1–C1'], ['praepositionen/', '전치사의 모든 것', 'Präpositionen'],
+      ['praefixe/', '전철의 모든 것', 'Präfixe'], ['nomen-verb-verbindungen/', '명사와 동사 연어', 'Nomen-Verb-Verbindungen']]],
+    ['문법을 정리해요', '읽고, 풀고, 고치기', [['grammatik/', '문법 교재', 'Syntalab'], ['grammatik/#/uebungen', '문법 연습', 'Grammatikübungen'],
+      ['formentrainer/', '변화 훈련', 'Formentrainer'], ['fehlerklinik/', '오류 클리닉', 'Fehlerklinik']]],
+    ['듣고 말하고 싶어요', '소리와 대화 중심', [['hoertraining/', '듣기 훈련', 'Hörtraining'], ['diktattraining/', '받아쓰기 훈련', 'Diktattraining'],
+      ['sprechtraining/', '말하기 훈련', 'Sprechtraining'], ['redemittel/', '회화 패턴과 반응 표현', 'Alltagsredemittel']]],
+    ['독일에서 살아요', '생활과 일에 쓰는 표현', [['redemittel/', '회화 패턴과 반응 표현', 'Alltagsredemittel'], ['kuerze-wuerze/', '일상을 위한 MSG', 'In der Kürze liegt die Würze'],
+      ['business-deutsch/', '비즈니스 독일어 표현', 'Business-Deutsch'], ['dtz/', 'DTZ 모의고사', 'Deutsch-Test für Zuwanderer']]]
+  ];
+  var goal = 0;
+  try { goal = Math.min(GOALS.length - 1, Math.max(0, parseInt(sessionStorage.getItem('soda-ziel'), 10) || 0)); } catch (e) {}
+
+  /* ── 오늘 할 것 ──
+     { ko 짧은 이름, de 자료, right 오른쪽 글, url, done, soft(세지 않는 줄), first(큰 칸에 먼저 낼 일), title · info · cta · pct 큰 칸에 쓸 글 } */
+  function tasks(v) {
+    var out = [], o, d, n = 0, up = [];
     /* 단어 */
     if (v) {
-      var name = 'Vokalab ' + esc(v.label) + (v.exam ? ' 시험용' : ''), done = v.fresh && v.n >= v.quota;
-      out += row('vokalab/', done, '단어', name + (v.fresh && v.due ? ' · 복습 ' + v.due + '개' : ''), v.fresh ? (done ? v.quota + '단어 마침' : v.n + ' / ' + v.quota + '단어') : '하루 ' + v.quota + '단어');
-    } else out += row('vokalab/', false, '단어', 'Vokalab', '하루 목표 정하기');
-    /* 복습: 다른 앱의 기록에서 새로 틀린 것까지 세되 저장하지는 않음 */
+      var name = 'Vokalab ' + v.label + (v.exam ? ' 시험용' : ''), done = v.fresh && v.n >= v.quota, rest = Math.max(0, v.quota - v.n), due = v.fresh && v.due ? '복습 ' + v.due + '개' : '';
+      out.push({ id: 'vokalab', ko: '단어', de: name + (due ? ' · ' + due : ''), url: 'vokalab/', done: done, first: L.now() - v.t < REST,
+        right: done ? v.quota + '단어 마침' : v.n ? rest + '단어 남음' : '하루 ' + v.quota + '단어',
+        title: name, info: '오늘 ' + v.n + ' / ' + v.quota + '단어 · ' + (due || rest + '단어 남음'), pct: Math.min(1, v.n / v.quota), cta: v.n ? '이어서 하기' : '시작하기' });
+    }
+    /* 복습: 다른 앱의 기록에서 새로 틀린 것까지 세되 저장하지는 않음. 복습할 것도 다음 복습도 없으면 줄을 내지 않음 */
     try { o = L.q.load(); L.q.scan(o); d = L.q.due(o); n = d.n; up = L.q.upcoming(o, 7); } catch (e) { n = 0; }
-    if (n) out += row('wiederholung/', false, '복습', '틀린 문항 · 내 단어', n + '개');
-    else out += row('wiederholung/', !!up.length, '복습', up.length ? '오늘 복습할 것은 없어요' : '틀린 문항과 담은 단어가 여기에 모여요', up.length ? '다음 ' + L.inDays(up[0].day) + ' ' + up[0].n + '개' : '');
+    if (n) out.push({ id: 'wdh', ko: '복습', de: '틀린 문항 · 내 단어', url: 'wiederholung/', first: true, right: n + '개', title: '오늘 복습', info: '틀린 문항과 내 단어 ' + n + '개', cta: '복습 시작하기' });
+    else if (up.length) out.push({ id: 'wdh', ko: '복습', de: '오늘 복습할 것은 없어요', url: 'wiederholung/', done: true, right: '다음 ' + L.inDays(up[0].day) + ' ' + up[0].n + '개' });
     /* 추천 훈련 */
-    var p = L.pickTraining(), ap = L.APP[p.id], ar = L.AREA[p.area];
-    out += row(p.url, p.done, esc(ar.ko), '<span lang="de">' + esc(ap.de) + '</span>' + (p.id === 'lese' && p.lv ? ' ' + p.lv : ''), p.done ? '오늘 했어요' : p.known ? '요즘 가장 적게 한 영역' : '오늘의 추천');
-    out += mineRow();
-    return '<ol class="ml-list">' + out + '</ol>';
+    var p = L.pickTraining(), ap = L.APP[p.id], nm = ap.de + (p.id === 'lese' && p.lv ? ' ' + p.lv : '');
+    out.push({ id: p.id, ko: L.AREA[p.area].ko, de: nm, url: p.url, done: p.done, right: p.done ? '오늘 했어요' : p.known ? '요즘 적게 한 영역' : '오늘의 추천',
+      title: nm, info: ap.ko + ' · ' + (p.known ? '요즘 가장 적게 한 영역이에요' : '오늘의 추천이에요'), cta: '시작하기' });
+    var m = mine();
+    if (m) out.push(m);
+    /* 하루 목표를 정하지 않은 사람: 맨 아래에 권하는 줄. 할 일로 세지 않음 */
+    if (!v) out.push({ id: 'vokalab', ko: '단어', de: 'Vokalab', url: 'vokalab/', soft: true, right: '하루 목표 정하기' });
+    return out;
   }
   /* SODA 캐기: 학습 앱에서 공부한 5분마다 쌓인 광석. Vokalab 농장을 켜 둔 사람에게만 보입니다 */
-  function mineRow() {
+  function mine() {
     var M = window.SodaMine, st;
-    if (!M) return '';
-    try { st = M.state(); } catch (e) { return ''; }
-    if (!st.farm) return '';
-    if (st.left) return row('vokalab/#mine', false, 'SODA', '광석 캐기 · Vokalab 농장', '광석 ' + st.left + '개');
-    if (st.today.ore) return row('vokalab/#mine', true, 'SODA', '오늘 쌓인 광석을 모두 캤어요', '');
-    return row('vokalab/#mine', false, 'SODA', '학습 5분마다 광석이 하나 쌓여요', 'Vokalab 농장');
+    if (!M) return null;
+    try { st = M.state(); } catch (e) { return null; }
+    if (!st.farm) return null;
+    if (st.left) return { id: 'mine', ko: 'SODA', de: '광석 캐기 · Vokalab 농장', url: 'vokalab/#mine', right: '광석 ' + st.left + '개' };
+    if (st.today.ore) return { id: 'mine', ko: 'SODA', de: '오늘 쌓인 광석을 모두 캤어요', url: 'vokalab/#mine', done: true, right: '' };
+    return { id: 'mine', ko: 'SODA', de: '학습 5분마다 광석이 하나 쌓여요', url: 'vokalab/#mine', soft: true, right: '' };
   }
-  /* 처음 온 사람: 어디서 시작할지 네 칸. 교재와 시험은 목차의 그 묶음으로 내려가고(주소는 그대로), 단어와 문법은 그 자료로 갑니다 */
-  function startHTML() {
-    var it = [
-      ['cat-lehrbuch', '', '처음 배워요', '나이에 맞는 교재로 A1부터'],
-      ['', 'vokalab/', '단어', 'Vokalab 단어장'],
-      ['', 'grammatik/', '문법', 'Syntalab 문법 교재'],
-      ['cat-modelltest', '', '시험 준비', 'Goethe · telc · TestDaF 모의고사']
-    ];
-    return '<div class="ml-b ml-new"><h3>어디서 시작할까요?</h3><ul class="ml-start">' + it.map(function (x) {
-      var inner = '<b>' + x[2] + '</b><span>' + x[3] + '</span>';
-      return '<li>' + (x[0] ? '<button type="button" class="ml-go" data-jump="' + x[0] + '">' + inner + '</button>' : '<a class="ml-go" href="' + x[1] + '">' + inner + '</a>') + '</li>';
-    }).join('') + '</ul><p class="ml-hint">공부를 시작하면 이 자리에 마지막으로 하던 곳과 오늘 할 것이 나와요.</p></div>';
+  function places() { return L.resume().filter(function (p) { return L.now() - p.t < MAX_AGE; }); }
+  /* 자리의 이름: 앱 이름과 다른 제목이 있으면 그 제목, 없으면 한국어 이름 */
+  function where(p) { var a = L.APP[p.id]; return p.title && p.title !== a.de && p.title !== a.ko ? p.title : a.ko; }
+  /* 큰 칸에 낼 것 */
+  function pick(T, P, v) {
+    var i, a, own = v && v.fresh && v.n >= v.quota ? 'vokalab' : '';   /* 오늘 목표를 채운 Vokalab 은 이어서 하기로 다시 권하지 않음 */
+    for (i = 0; i < T.length; i++) if (T[i].first && !T[i].done) return T[i];
+    for (i = 0; i < P.length; i++) if (P[i].id !== own) {
+      a = L.APP[P[i].id];
+      return { id: a.id, place: P[i], title: a.de, info: where(P[i]) + ' · ' + L.ago(P[i].t), url: P[i].url, cta: '이어서 하기' };
+    }
+    for (i = 0; i < T.length; i++) if (T[i].title && !T[i].done) return T[i];
+    return { id: 'lernen', title: '나의 학습', info: '이번 주에 무엇을 얼마나 공부했는지 볼 수 있어요', url: 'mein-lernen/', cta: '나의 학습 보기', end: true };
   }
-  function isNew(words) {
-    try { return !words && !L.resume().length && !L.vokaToday(); } catch (e) { return false; }
+
+  /* ── 화면 조각 ── */
+  function weekHTML(v) {
+    var T = L.today(), mon = T - (new Date(T * 86400000).getUTCDay() + 6) % 7, has = {}, n = 0, out = '', i, d;
+    L.actRows().forEach(function (r) { has[r[0]] = 1; });
+    L.resume().forEach(function (p) { if (p.id !== 'vokalab') has[L.dnum(p.t)] = 1; });
+    if (v && v.fresh && v.n) has[T] = 1;
+    for (i = 0; i < 7; i++) {
+      d = mon + i;
+      if (has[d] && d <= T) n++;
+      out += '<span class="' + (has[d] && d <= T ? 'on' : '') + (d === T ? ' now' : '') + '"><small>' + L.wday(d) + '</small><b>' + new Date(d * 86400000).getUTCDate() + '</b></span>';
+    }
+    return '<a class="ml-w" href="mein-lernen/" aria-label="이번 주에 공부한 날 ' + n + '일, 나의 학습 보기">' + out + '</a>';
+  }
+  function heroHTML(h, T) {
+    var all = T.filter(function (t) { return !t.soft; }), done = all.filter(function (t) { return t.done; }).length;
+    return '<section class="ml-now" aria-label="' + (h.place ? '이어서 하기' : '지금 할 것') + '">' +
+      '<p class="ml-now-l"><span>' + (h.end ? '모두 마친 날' : h.place ? '마지막으로 공부한 곳' : '지금 할 것 · ' + esc(h.ko)) + '</span>' + (h.place || h.end ? '' : '<span>' + (done + 1) + ' / ' + all.length + '</span>') + '</p>' +
+      '<h2' + (h.end || h.id === 'wdh' ? '' : ' lang="de"') + '>' + esc(h.title) + '</h2><p class="ml-now-i">' + esc(h.info) + '</p>' +
+      (typeof h.pct === 'number' ? '<span class="ml-bar" aria-hidden="true"><i style="width:' + Math.round(h.pct * 100) + '%"></i></span>' : '') +
+      '<a class="ml-now-b" href="' + esc(h.url) + '">' + h.cta + IC.go + '</a></section>';
+  }
+  function restHTML(T, h) {
+    var rest = T.filter(function (t) { return t !== h; });
+    if (!rest.length) return '';
+    return '<section class="ml-rest" aria-labelledby="ml-rest-h"><h2 id="ml-rest-h">오늘 할 것</h2><ul>' + rest.map(function (t) {
+      return '<li><a class="' + (t.done ? 'done' : t.soft ? 'soft' : '') + '" href="' + esc(t.url) + '"><i aria-hidden="true">' + (t.done ? IC.ok : t.soft ? IC.plus : '') + '</i><b>' + esc(t.ko) + '</b><span>' + esc(t.de) + '</span>' +
+        (t.right ? '<em>' + esc(t.right) + '</em>' : '') + (t.done ? '<span class="vh">마침</span>' : '') + '</a></li>';
+    }).join('') + '</ul></section>';
+  }
+  function resumeHTML(P, h, v) {   /* 큰 칸에 나온 자리와, 단어 줄이 이미 있는 Vokalab 은 뺌 */
+    var list = P.filter(function (p) { return p !== h.place && p.id !== h.id && !(v && p.id === 'vokalab'); }).slice(0, 2);
+    if (!list.length) return '';
+    return '<section class="ml-re" aria-labelledby="ml-re-h"><h2 id="ml-re-h">이어서 하기</h2><ul>' + list.map(function (p) {
+      return '<li><a href="' + esc(p.url) + '"><b lang="de">' + esc(L.APP[p.id].de) + '</b><span>' + esc(where(p)) + '</span><em>' + esc(L.ago(p.t)) + '</em></a></li>';
+    }).join('') + '</ul></section>';
+  }
+  function stepsHTML() {
+    return '<h2 id="ml-st-h">이 순서로 시작하세요</h2><ol>' + GOALS[goal][2].map(function (x, i) {
+      return '<li><a href="' + x[0] + '"><i aria-hidden="true">' + (i + 1) + '</i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span>' + IC.go + '</a></li>';
+    }).join('') + '</ol>';
+  }
+  function goalsHTML() {
+    return '<section class="ml-ziel"><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
+      return '<button type="button" data-ziel="' + i + '" aria-pressed="' + (i === goal) + '"><b>' + g[0] + '</b><span>' + g[1] + '</span></button>';
+    }).join('') + '</div></section><section class="ml-st" id="ml-st" aria-labelledby="ml-st-h">' + stepsHTML() + '</section>';
+  }
+  function isNew(words, v) {
+    try { return !words && !v && !L.resume().length; } catch (e) { return false; }
   }
   function render() {
-    var q = box.querySelector('#ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0;
+    var q = box.querySelector('#ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0, v = null, T, P, h, left, html;
     try { words = Object.keys(L.mw.load().w).length; } catch (e) { words = 0; }
-    var fresh = isNew(words);
-    box.innerHTML =
-      '<div class="ml-a"><h2 id="ml-h">Mein Lernen</h2>' +
-        '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="ml-vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
-        '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
-        '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>' +
-        '<p class="ml-links"><a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a></p></div>' +
-      (fresh ? startHTML() :
-      '<div class="ml-b"><h3>이어서 하기</h3>' + resumeHTML() + '</div>' +
-      '<div class="ml-c"><h3>오늘 할 것</h3>' + todoHTML() + '</div>');
+    try { v = L.vokaToday(); } catch (e) { v = null; }
+    var fresh = isNew(words, v);
+    html = '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
+      '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
+      '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>';
+    if (fresh) html += goalsHTML();
+    else {
+      T = tasks(v); P = places(); h = pick(T, P, v);
+      left = T.filter(function (t) { return !t.done && !t.soft; }).length;
+      html += '<div class="ml-h"><p>' + L.mmdd(L.today()) + ' ' + L.wday(L.today()) + '요일</p><h2 class="ml-t">' + (left ? '오늘 할 것이 ' + left + '가지 남았어요' : '오늘 할 것을 모두 마쳤어요') + '</h2></div>' +
+        weekHTML(v) + heroHTML(h, T) + restHTML(T, h) + resumeHTML(P, h, v);
+    }
+    html += '<p class="ml-links"><a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a><a href="lernmethoden/">공부법</a></p>';
+    box.innerHTML = html;
+    home.classList.toggle('first', fresh);
     q = box.querySelector('#ml-q');
     q.value = val;
     if (had) q.focus();
     box.hidden = false;
   }
+  /* 목표를 고르면 그 버튼과 시작 순서만 바꿉니다(초점과 화면 높이가 그대로) */
   box.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-jump]') : null, h, sec, calm;
-    if (!b || !(h = document.getElementById(b.getAttribute('data-jump')))) return;
-    sec = h.closest('section') || h;
-    calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try { sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); } catch (x) { sec.scrollIntoView(); }
-    h.setAttribute('tabindex', '-1');
-    try { h.focus({ preventScroll: true }); } catch (x) {}
+    var b = e.target.closest ? e.target.closest('[data-ziel]') : null;
+    if (!b) return;
+    goal = +b.getAttribute('data-ziel') || 0;
+    try { sessionStorage.setItem('soda-ziel', String(goal)); } catch (x) {}
+    Array.prototype.forEach.call(box.querySelectorAll('[data-ziel]'), function (z) { z.setAttribute('aria-pressed', z === b ? 'true' : 'false'); });
+    box.querySelector('#ml-st').innerHTML = stepsHTML();
   });
   box.addEventListener('submit', function (e) {
     e.preventDefault();

@@ -1,0 +1,71 @@
+/* 목차의 다섯 탭 시험: node tools/lern-test/tabs.test.js
+   - 루트 index.html 의 탭(#soda-tabs)과 학습 앱의 하단 탭(assets/lern/tabs.js 의 TABS)이 이름 · 순서 · 아이콘까지 같은지
+   - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
+   - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱) */
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+globalThis.location = { hash: '' };
+const { TABS, SHOW } = require(path.join(ROOT, 'assets/lern/tabs.js'));
+let n = 0, bad = 0;
+function ok(c, msg) { n++; if (!c) { bad++; console.log('✗ ' + msg); } }
+const html = rd('index.html');
+
+/* 1. 두 곳의 탭이 같은지 */
+const nav = (/<nav class="soda-tabs"[\s\S]*?<\/nav>/.exec(html) || [''])[0];
+const root = [...nav.matchAll(/<a href="#([a-z]+)" data-tab="([a-z]+)">[\s\S]*?<path d="([^"]+)"\/>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => [m[1], m[4], m[3], m[2]]);
+ok(root.length === 5, 'index.html 의 탭이 다섯 개가 아님: ' + root.length);
+TABS.forEach((t, i) => {
+  const r = root[i] || [];
+  ok(r[0] === t[0] && r[3] === t[0], (i + 1) + '번째 탭의 주소가 다름: ' + r[0] + ' / ' + t[0]);
+  ok(r[1] === t[1], t[0] + ' 탭의 이름이 다름: ' + r[1] + ' / ' + t[1]);
+  ok(r[2] === t[2], t[0] + ' 탭의 아이콘이 다름');
+  ok(html.split('<div class="tp').slice(1).filter(x => x.slice(0, 80).includes('data-tab="' + t[0] + '"')).length === 1, t[0] + ' 탭의 칸(.tp)이 하나가 아님');
+  ok(!new RegExp('\\bid="' + t[0] + '"').test(html) || t[0] === 'inhalt', '#' + t[0] + ' 이 요소 id 로도 쓰여 브라우저가 화면을 움직임');
+});
+
+/* 2. 목차의 자료 → 하단 탭에서 켜질 탭 */
+const LOCAL = /^([a-z-]+)\//, NO = ['testdaf', 'dtz', 'sprechen'];   /* 모의고사와 말하기 실전 연습에는 하단 탭을 넣지 않음 */
+html.slice(html.indexOf('<section id="inhalt"')).split('<div class="tp').slice(1).forEach(b => {
+  const tab = /data-tab="([a-z]+)"/.exec(b)[1];
+  if (tab === 'inhalt') return;
+  [...b.matchAll(/<a class="tile[^"]*" href="([^"]+)"/g)].forEach(m => {
+    const f = LOCAL.exec(m[1]);
+    if (!f || /^https?:/.test(m[1]) || NO.includes(f[1])) return;
+    ok(SHOW[f[1]], f[1] + ' 이 tabs.js 의 SHOW 에 없음');
+    ok(SHOW[f[1]] && SHOW[f[1]][0] === tab, f[1] + ': 목차에서는 ' + tab + ' 탭, 하단 탭에서는 ' + (SHOW[f[1]] || [])[0]);
+  });
+});
+
+/* 3. 태그 */
+const TAG = '<script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>';
+Object.keys(SHOW).forEach(f => {
+  ok(rd(f + '/index.html').split(TAG).length === 2, f + '/index.html 에 하단 탭 태그가 한 번 있어야 함(python3 tools/lern_build.py tabs)');
+  ok(TABS.some(t => t[0] === SHOW[f][0]), f + ' 의 탭 이름이 틀림: ' + SHOW[f][0]);
+});
+['kinder/tools/shell.html', 'jugend/tools/shell.html', 'erwachsene/tools/shell.html', 'praefixe/src/shell.html', 'lernmethoden/build.py'].forEach(p => ok(rd(p).split(TAG).length === 2, p + ' 에 하단 탭 태그가 없음(다시 빌드하면 빠짐)'));
+
+/* 4. 주소로 가리는 앱: 표지 · 목록에서는 보이고 학습 화면에서는 숨김 */
+const R = {
+  grammatik: [['', '#/', '#/inhalt', '#/uebungen', '#/uebungen/liste', '#/c1'], ['#/L05', '#/U05', '#/W1', '#/anhang']],
+  formentrainer: [['', '#/liste'], ['#/d/adj1']],
+  fehlerklinik: [['', '#/liste'], ['#/t/wo', '#/L/05']],
+  satzwerkstatt: [['', '#/liste', '#/liste/bau'], ['#/s/v2', '#/L/06']],
+  kinder: [['', '#toc'], ['#k1-1', '#sp1', '#urk']],
+  lesetraining: [['', '#/levels', '#/b1'], ['#/b1/07', '#/b1/07/quiz']],
+  schreibtraining: [['', '#/levels', '#/a2'], ['#/a2/01', '#/a2/01/schreiben']],
+  sprechtraining: [['', '#/levels', '#/guide', '#/mz'], ['#/mz/01']],
+  diktattraining: [['', '#/levels', '#/record', '#/guide', '#/c1'], ['#/c1/1', '#/c1/wieder', '#/c1/1/nochmal']],
+  nuancentraining: [['', '#/sets/verb', '#/sagen'], ['#/sagen/a1', '#/sagen/review']],
+  wiederholung: [['', '#/'], ['#/run']],
+  lernmethoden: [['', '#inhalt'], ['#a/allgemein-1']],
+  suche: [['', '#q=weil'], []]
+};
+Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {
+  globalThis.location.hash = h;
+  ok(SHOW[f][1]() === !k, f + '/' + h + ' 에서 하단 탭이 ' + (k ? '숨어야' : '보여야') + ' 함');
+})));
+
+console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
+process.exit(bad ? 1 : 0);
