@@ -8,8 +8,9 @@
   python3 tools/pdf_page.py bilder     본문 미리보기 그림(pdf/img/)도 다시 만듭니다(PDF의 모양이 바뀌었을 때). pdftoppm 과 Pillow 가 필요합니다
 
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
-  화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js 입니다. 둘을 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
-  글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 은 손으로 고치지 않습니다.
+  화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js, 과를 골라 한 권으로 받는 부분은 pdf/wahl.js(화면)와 pdf/buch.js(PDF 묶기)입니다. 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
+  글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
+  pdf/lektionen.json(과마다의 이름 · 레벨 · 파일 · 쪽수)은 레벨 테스트(저장소 test)도 읽습니다. 키 이름을 바꾸면 test/index.html 도 함께 고칩니다.
 """
 import hashlib
 import html
@@ -43,6 +44,7 @@ EXAMS = [
     ('DTZ', [('A2–B1', '../dtz/')]),
 ]
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
+TEST = PAGES + 'test/'      # 레벨 테스트(저장소 test)
 
 DOWN = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg>'
 EYE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h4.5a2 2 0 0 1 2 2v9a1.5 1.5 0 0 0-1.5-1.5h-5zM16.5 4.5H12a2 2 0 0 0-2 2v9a1.5 1.5 0 0 1 1.5-1.5h5z"/></svg>'
@@ -149,21 +151,55 @@ def books():
     return '<ul class="pd-books">' + ''.join(out) + '</ul>'
 
 
-def lessons():
-    """과마다 교재와 연습 PDF. 레벨은 문법 연습(sx-ux)의 레벨, 38과부터는 C1."""
+def lektion():
+    """[(과, 한국어 이름, 독일어 이름, 레벨)]. 레벨은 문법 연습(sx-ux)의 레벨, 38과부터는 C1."""
     g = rd('grammatik/index.html')
     meta, ux, c1 = block(g, 'sx-meta'), block(g, 'sx-ux'), block(g, 'sx-c1')
     lv = {u['n']: u['level'] for u in ux}
+    return [(m['n'], m['ko'], m['de'], lv.get(m['n'], 'C1')) for m in meta + c1['lessons']]
+
+
+def fit():
+    """맨 위의 칸: 무엇을 받을지 모르는 사람은 레벨 테스트로, 아는 사람은 아래의 과 목록으로."""
+    return ('<section class="pd-fit" aria-labelledby="fit"><div><h2 id="fit">틀린 문법만 모아 한 권으로</h2>'
+            '<p>레벨 테스트에서 틀린 문법의 교재와 연습을 PDF 한 권으로 묶어 드립니다.</p></div>'
+            '<div class="pd-a"><a class="pd-dl pd-go" href="%s">레벨 테스트 15분%s</a><button type="button" class="pd-v pd-go" data-pick>과 직접 고르기</button></div></section>' % (TEST, GO))
+
+
+def lessons():
+    """과마다 교재와 연습 PDF. 앞의 네모를 누르면 여러 과를 한 권으로 묶어 받습니다(wahl.js)."""
     rows = {k: [] for k in LEVELS}
-    for m in meta + c1['lessons']:
-        n, ko = m['n'], m['ko']
-        level = lv.get(n, 'C1')
+    for n, ko, de, level in lektion():
         rows[level].append(
-            '<li><b>%s</b><span>%s</span>' % (n, esc(ko)) +
+            '<li><label><input type="checkbox" value="%s"><b>%s</b><span>%s</span></label>' % (n, n, esc(ko)) +
             a_pdf(gpdf('L' + n), re.sub(r'[\\/:*?"<>|_]+', ' ', 'SODA Syntalab Lektion %s %s' % (n, ko)), '교재', 'pd-s', '%s과 %s 교재 PDF 받기, %d쪽' % (n, ko, MAN['L' + n]['pages']), 'L' + n) +
             a_pdf(gpdf('U' + n), re.sub(r'[\\/:*?"<>|_]+', ' ', 'SODA Grammatikübungen %s %s' % (n, ko)), '연습', 'pd-s', '%s과 %s 연습 PDF 받기, %d쪽' % (n, ko, MAN['U' + n]['pages']), 'U' + n) + '</li>')
-    out = ''.join('<section aria-label="%s"><h4>%s</h4><ul>%s</ul></section>' % (k, k, ''.join(rows[k])) for k in LEVELS)
-    return '<details class="pd-l" id="lektion"><summary><span>필요한 과만 받기</span>' + GO + '</summary><div class="pd-ls">' + out + '</div></details>'
+    out = ''.join('<section aria-label="%s"><div class="pd-lh"><h4>%s</h4><button type="button" class="pd-all">모두 고르기</button></div><ul>%s</ul></section>' % (k, k, ''.join(rows[k])) for k in LEVELS)
+    bar = ('<div class="pd-bar" id="bar" hidden><p id="bar-t" role="status"></p><button type="button" class="pd-0" id="bar-0">비우기</button>'
+           '<a class="pd-0" id="bar-o" target="_blank" rel="noopener" hidden>열어 보기</a>'
+           '<button type="button" class="pd-dl" id="bar-go">%s<span>PDF 한 권으로 받기</span></button></div>' % DOWN)
+    return ('<details class="pd-l" id="lektion"><summary><span>필요한 과만 받기</span>' + GO + '</summary>'
+            '<p class="pd-lp">여러 과를 고르면 교재와 연습을 PDF 한 권으로 묶어 드립니다.</p><div class="pd-ls">' + out + '</div>' + bar + '</details>')
+
+
+def lektionen():
+    """pdf/lektionen.json — 고른 과를 한 권으로 묶는 pdf/buch.js 와 레벨 테스트(저장소 test)가 읽습니다.
+      lek   과 → { ko, de, lv, L 교재, U 연습 }. L · U 는 [파일(grammatik-pdf/ 안), v, 쪽수, 바이트]
+      voka  레벨 → [시험용 단어장 파일, 쪽수, 이름]
+      prf   시험 이름 → { 레벨: 모의고사 주소 }"""
+    def f(k):
+        x = MAN[k]
+        return [x['file'], x['v'], x['pages'], x['bytes']]
+    voka = {}
+    for lv, name in WORDS:
+        p = VP + 'vokalab-%s-exam.pdf' % lv
+        for one in name.split('·'):
+            voka[one] = [p, pages_of(p), name]
+    prf = {name: {lv: u.replace('#list', '') for lv, u in links} for name, links in EXAMS if name != 'DTZ'}
+    prf['TestDaF'] = {'B2': PAGES + 'SODA-Lehrwerk/testdaf/', 'C1': PAGES + 'SODA-Lehrwerk/testdaf/'}
+    d = {'lek': {n: {'ko': ko, 'de': de, 'lv': lv, 'L': f('L' + n), 'U': f('U' + n)} for n, ko, de, lv in lektion()}, 'voka': voka, 'prf': prf}
+    with open(os.path.join(ROOT, 'pdf', 'lektionen.json'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')).replace('},"', '},\n"') + '\n')
 
 
 def words():
@@ -220,6 +256,7 @@ def page():
 <div class="top"><a class="top-brand" href="../#inhalt"><img src="../assets/logo.png" alt=""><div><b>SODA LEHRWERK</b><span>Sophia Deutsch Akademie</span></div></a></div>
 <main id="main">
 <header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 문법책과 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
+%s
 <section aria-labelledby="g"><h2 class="pd-h" id="g">문법</h2>
 %s
 %s
@@ -236,7 +273,8 @@ def page():
 </main>
 </div>
 <dialog class="pv" id="pv" aria-labelledby="pv-t"><div class="pv-h"><b id="pv-t"></b><span id="pv-n" aria-live="polite"></span><button type="button" class="pv-x" id="pv-x" aria-label="닫기">%s</button></div><div class="pv-s" id="pv-s" tabindex="0"></div></dialog>
-<script type="application/json" id="pd-views">%s</script>''' % (books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+<dialog class="pd-ask" id="ask" aria-labelledby="ask-t"><h2 id="ask-t">브라우저에서 열어 주세요</h2><p>카카오톡, 스레드, 인스타그램 안에서 연 화면에서는 PDF가 저장되지 않을 수 있습니다.</p><ol><li>화면 위나 아래의 <b>⋮</b> 또는 <b>⋯</b> 메뉴를 누르세요.</li><li><b>다른 브라우저로 열기</b>나 <b>외부 브라우저에서 열기</b>를 누르세요. 고른 과가 그대로 열립니다.</li></ol><div class="pd-ask-a"><a class="pd-dl" id="ask-k" hidden>다른 브라우저로 열기</a><button type="button" class="pd-dl" id="ask-c">주소 복사</button><button type="button" class="pd-v" id="ask-go">여기서 받기</button><button type="button" class="pd-0" id="ask-x">닫기</button></div></dialog>
+<script type="application/json" id="pd-views">%s</script>''' % (fit(), books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -258,9 +296,11 @@ def page():
 <body>
 %s
 <script src="pdf.js?v=%s"></script>
+<script src="buch.js?v=%s"></script>
+<script src="wahl.js?v=%s"></script>
 </body>
 </html>
-''' % (h['soda-theme-js'], md5('assets/lern/base.css'), md5('pdf/pdf.css'), h['soda-analytics'], h['soda-presence'], body, md5('pdf/pdf.js'))
+''' % (h['soda-theme-js'], md5('assets/lern/base.css'), md5('pdf/pdf.css'), h['soda-analytics'], h['soda-presence'], body, md5('pdf/pdf.js'), md5('pdf/buch.js'), md5('pdf/wahl.js'))
 
 
 def main():
@@ -268,10 +308,11 @@ def main():
     MAN = json.loads(rd(GP + 'manifest.json'))['files']
     if 'bilder' in sys.argv[1:] or not os.path.isdir(os.path.join(ROOT, 'pdf', 'img')):
         bilder()
+    lektionen()
     with open(os.path.join(ROOT, 'pdf', 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page())
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'seo.py')], check=True)
-    print('pdf_page: pdf/index.html 을 썼습니다')
+    print('pdf_page: pdf/index.html 과 pdf/lektionen.json 을 썼습니다')
 
 
 if __name__ == '__main__':
