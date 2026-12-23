@@ -5327,6 +5327,10 @@ function App() {
         if (learned) {   // 복습 일정: 학습됨이 된 날부터 3·7·14·30·60일 뒤(허브의 「오늘 복습」에서 확인할 때마다 다음 단계로)
           next.rv = cur.learned && cur.rv !== undefined ? cur.rv : 0;
           next.due = cur.learned && cur.due ? cur.due : window.VokaSrs ? window.VokaSrs.today() + window.VokaSrs.GAPS[0] : 0;
+        } else {   // 「몰라요」 뒤의 첫 「알아요」: 몰라요로 표시한 시각과 그 뒤에 한→독 주관식을 통과한 시각을 학습됨이 될 때까지 이어 적는다(VSRS.lapsed)
+          if (cur.no) next.no = cur.no;else
+          if (cur.no0 || cur.rated && !(cur.streak > 0)) next.no0 = cur.no0 || cur.ts;
+          if (cur.ok) next.ok = cur.ok;
         }
         if (w) {
           if (learned && !cur.learned) addLog('complete', `학습됨 — ${wl(w)} · 알아요 2회`);else
@@ -5335,6 +5339,7 @@ function App() {
         }
       } else {
         next = { streak: 0, learned: false, rated: true, ts: Date.now() };
+        next.no = next.ts;
         if (w) addLog('review', cur.learned ? `학습됨 → 학습 필요 — ${wl(w)} · 몰라요` : `학습 필요 — ${wl(w)} · 몰라요`);
       }
       return { ...prev, [gIdx]: next };
@@ -5435,8 +5440,30 @@ function App() {
     setAccepted((p) => dropReviewKeys(p, gs));
   }, []);
   const setAnswer = useCallback((key, val) => setAnswers((p) => ({ ...p, [key]: typeof val === 'function' ? val(p[key]) : val })), []);
+  // 한→독 주관식으로 맞힌 단어(Day 테스트·복습 테스트)가 아직 학습됨이 아니면 통과한 시각(ok)을 그 단어의 기록에 적는다.
+  // 농장 단어 퀴즈는 테스트를 통과한 단어라도 그 뒤에 「몰라요」로 표시했으면 다시 외울 때까지 내지 않으므로 앞뒤를 알아야 한다(VSRS.lapsed)
+  const passOk = useCallback((keys) => {
+    const gs = [];
+    keys.forEach((key) => {
+      const rv = key.match(/^rvfkd-g(\d+)$/), dt = key.match(/^fkd-(\d+)-(n|r|c)-(\d+)$/);
+      if (rv) gs.push(parseInt(rv[1]));else
+      if (dt) {const i = parseInt(dt[3]);gs.push(dt[2] === 'n' ? dayOffset(parseInt(dt[1])) + i : dt[2] === 'c' ? TOTAL + i : i);}
+    });
+    if (!gs.length) return;
+    setMastery((prev) => {
+      let n = null;
+      gs.forEach((g) => {
+        const m = prev[g];
+        if (!m || !m.rated || m.learned) return;
+        if (!n) n = { ...prev };
+        n[g] = { ...m, ok: Date.now() };
+      });
+      return n || prev;
+    });
+  }, []);
   const setResult = useCallback((key, val) => {
     setResults((p) => ({ ...p, [key]: val }));
+    if (val === true) passOk([key]);
     if (val === true || val === false) {const kind = tallyKind(key);if (kind) setTally((t) => tallyAdd(t, kind, 1, val ? 1 : 0));}
     const w = wordForKey(key);
     if (!w) return;
@@ -5458,7 +5485,7 @@ function App() {
       wrongRef.current.delete(key);
       addLog('fix', `수정 정답 — ${wl(w)} · ${isFree ? `재입력: "${typed || '—'}"` : '객관식 재선택'}`);
     }
-  }, [addLog, wordForKey, reviewAgain]);
+  }, [addLog, wordForKey, reviewAgain, passOk]);
   const retryOne = useCallback((key) => {
     setAnswers((p) => {const n = { ...p };delete n[key];return n;});
     setResults((p) => {const n = { ...p };delete n[key];return n;});
@@ -5471,6 +5498,7 @@ function App() {
     if (rm) {g = parseInt(rm[1]);w = WORDS[g] || null;} else {w = wordForKey(key);if (w) g = WORDS.indexOf(w);}
     setResults((p) => ({ ...p, [key]: true }));
     setAccepted((p) => ({ ...p, [key]: true }));
+    passOk([key]);
     {const kind = tallyKind(key);if (kind) setTally((t) => tallyAdd(t, kind, 0, 1));}   // 오답으로 센 답을 정답으로 고친다
     wrongRef.current.delete(key);
     const av = answersRef.current[key];
@@ -5481,7 +5509,7 @@ function App() {
     if (rm) {reviewPass(g, `학생 판정 정답 인정 · 입력: "${typed || '—'}"`);return;}
     if (g >= 0) setWrongMap((p) => {if (p[g] === undefined) return p;const n = { ...p };delete n[g];return n;});
     addLog('fix', `정답 인정 (학생 판정) — ${wl(w)} · 입력: "${typed || '—'}"`);
-  }, [addLog, wordForKey, reviewPass]);
+  }, [addLog, wordForKey, reviewPass, passOk]);
 
   const checkAllFree = useCallback(() => {
     const kp = `f${dir}-${day}`;
@@ -5514,6 +5542,7 @@ function App() {
     if (!checked) return;
     setResults((prev) => {const n = { ...prev };Object.keys(marks).forEach((k) => {if (n[k] === undefined) n[k] = marks[k];});return n;});
     setTally((t) => tallyAdd(t, `f${dir}`, checked, correct));
+    passOk(Object.keys(marks).filter((k) => marks[k]));
     const again = [];
     wrongs.forEach(({ w, typed, k }) => {
       wrongRef.current.add(k);
@@ -5529,7 +5558,7 @@ function App() {
       reviewAgain(again);
     }
     addLog('test', `Day ${day + 1} 전체 확인 (${dir === 'dk' ? '독→한' : '한→독'} 주관식) — ${correct}/${checked} 정답`);
-  }, [day, dir, dayWords, revWords, answers, results, addLog, reviewAgain]);
+  }, [day, dir, dayWords, revWords, answers, results, addLog, reviewAgain, passOk]);
 
   const resetDay = useCallback(() => {
     const kp = `${mode[0]}${dir}-${day}`;
@@ -6031,7 +6060,10 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     });
     var nm = nw.mastery || {}, om = od.mastery || {}, mm = {};
     for (g in om) mm[g] = om[g];
-    for (g in nm) if (!om[g] || ((nm[g] && nm[g].ts) || 0) >= ((om[g] && om[g].ts) || 0)) mm[g] = nm[g];
+    for (g in nm) {
+      var mn = nm[g] || {}, mo = om[g] || {}, dt = (mn.ts || 0) - (mo.ts || 0);
+      if (!om[g] || dt > 0 || dt === 0 && (mn.ok || 0) >= (mo.ok || 0)) mm[g] = nm[g];   // 같은 평가면 그 뒤에 테스트를 통과한 시각(ok)이 있는 쪽
+    }
     out.mastery = mm;
     /* 정답률 집계(tally): 유형마다 답한 수·맞힌 수가 늘기만 하므로 큰 값. 집계를 모르는 예전 앱이 저장한 쪽에는 없을 수 있다 */
     var tx = x.tally, ty = y.tally;
@@ -9808,10 +9840,12 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   /* ---------- 오늘의 목표 · 퀴즈 칸 ---------- */
   function hasKey(o, k) { return !!o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k); }
   /* 오늘의 단어 퀴즈: 받은 SODA(모든 기기), 아직 안 나온 외운 단어 수. qz.w = 오늘 나온 단어(1 맞힘, 0 틀림) */
+  /* 퀴즈에 낼 단어: 허브의 farmInfo().quiz(외운 단어에서, 테스트를 통과한 뒤 「몰라요」로 표시하고 아직 다시 외우지 않은 단어를 뺀 것) */
+  function quizPool(info) { return info && (info.quiz || info.pool) || []; }
   function quizToday(id, info) {
     var F = load(id), T = dnum(now()), q = F && F.qz && F.qz.d === T ? F.qz : null, w = q && q.w, soda = 0, seen = Object.create(null), pool = 0, avail = 0;
     if (F) for (var k in F.cl) if (k.indexOf('q' + T + '.') === 0 || k.indexOf('q' + T + '-') === 0) soda += +F.cl[k] || 0;
-    (info && info.pool || []).forEach(function (x) { if (!x || !x.de || seen[x.de]) return; seen[x.de] = 1; pool++; if (!hasKey(w, x.de)) avail++; });
+    quizPool(info).forEach(function (x) { if (!x || !x.de || seen[x.de]) return; seen[x.de] = 1; pool++; if (!hasKey(w, x.de)) avail++; });
     return { cur: q && q.cur && !q.cur.done ? q.cur : null, soda: soda, pool: pool, avail: avail };
   }
   function missBox(id) {
@@ -10157,7 +10191,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
       '<li><b>연속 목표</b>: 오늘의 목표를 이어서 채우면 3일째 SODA +10, 7일째 +30, 14일째 +50, 30일째 +100을 더 받습니다. 그 뒤로는 30일마다 +100입니다. 하루를 건너뛰면 다시 1일부터 셉니다.</li>' +
       '<li><b>학습 이정표</b>: 그 레벨에서 외운 단어(학습됨·테스트 통과)가 ' + MILES.slice(0, 4).join('·') + '개… 를 넘을 때마다 SODA를 받습니다. 단어 10개마다 1(10~200)입니다.</li>' +
       '<li><b>처음 할 일</b>: 오늘의 목표 채우기, 먹이 주기, 단어 퀴즈 풀기, 상점에서 물건 사기, SODA 광석 캐기는 처음 할 때 SODA +10, 3일 연속 목표 채우기는 +20을 받습니다. 다 하면 칸이 사라집니다.</li>' +
-      '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 학습됨·테스트 통과 단어에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
+      '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 외운 단어(학습됨이거나 한→독 주관식 테스트를 통과한 단어)에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 몇 주차에서 외웠든 모두 나오고, 단어를 외울 때마다 늘어납니다. 테스트를 통과했어도 나중에 「몰라요」로 표시한 단어는 다시 외울 때까지 나오지 않습니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
       (mineOn() ? '<li><b>SODA 캐기</b>: Lehrwerk 학습 앱(Vokalab 제외)에서 5분 공부할 때마다 광석이 하나 쌓입니다. 「SODA 캐기」에서 광석을 캐면 SODA 2, 가끔 나오는 큰 광석은 SODA 5를 받습니다. 광석은 하루 24개까지 생기고 7일 동안 캘 수 있습니다.</li>' : '') +
       '<li><b>수확</b>: 다 자란 동물이 잘 지낸 날마다 수확물을 하나 남깁니다(달걀·오리알 1, 양털 2, 별가루 3, 라마 털 3 SODA). 세 개까지 쌓입니다.</li>' +
       '<li><b>새 농장 선물</b>: 농장이 처음 열릴 때 SODA ' + WELCOME_SODA + '을 받습니다.</li></ul>' +
@@ -10260,7 +10294,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     var info = ctx.info, id = ctx.id, T = dnum(now()), F = ensure(id, true), q = F.qz && F.qz.d === T ? F.qz : { d: T, n: 0, cur: null };
     if (!(q.cur && !q.cur.done)) {
       var seen = Object.create(null), fresh = [], old = [];
-      shuffle(info.pool.slice()).forEach(function (w) { if (!w || !w.de || seen[w.de]) return; seen[w.de] = 1; (hasKey(q.w, w.de) ? old : fresh).push(w); });
+      shuffle(quizPool(info).slice()).forEach(function (w) { if (!w || !w.de || seen[w.de]) return; seen[w.de] = 1; (hasKey(q.w, w.de) ? old : fresh).push(w); });
       if (fresh.length + old.length < QUIZ_MIN) { toast('외운 단어가 ' + QUIZ_MIN + '개 이상이면 퀴즈를 풀 수 있습니다.'); return; }
       // 오늘 아직 안 나온 단어부터 냅니다. 몇 개만 남았으면 그만큼만(적어도 QUIZ_MIN문제), 다 나왔으면 연습 QUIZ_N문제
       var len = fresh.length >= QUIZ_N ? QUIZ_N : fresh.length ? Math.max(fresh.length, QUIZ_MIN) : QUIZ_N;
@@ -10815,10 +10849,13 @@ window.VokaFix = VFIX;
    · 허브의 학습됨·테스트 통과 숫자는 이 모은 기록으로 센다(전체에서 외운 단어는 시험용에서도 학습됨).
    · 주차를 열 때 더 최근 기록이 다른 곳에 있으면 그 주차 기록에 옮겨 적는다.
    · 복습 일정: 학습됨이 된 단어는 3·7·14·30·60일 뒤(due, 날짜 번호)에 「오늘 복습」에 나온다. 맞히면 다음 단계(rv), 틀리면 학습 필요로 돌아가 다음 날 다시 나온다(sr).
-     기록 칸: mastery[g] = { streak, learned, rated, ts, rv, due, sr }. rv·due·sr 이 없는 예전 기록도 그대로 읽는다. */
+     기록 칸: mastery[g] = { streak, learned, rated, ts, rv, due, sr, no, no0, ok }. rv·due·sr·no·ok 이 없는 예전 기록도 그대로 읽는다.
+     no(2026.12.23부터): 「몰라요」로 표시한 시각. 학습됨이 될 때까지 이어 적는다. ok(2026.12.23부터): 학습됨이 아닌 단어가 한→독 주관식 테스트를 통과한 시각. 「몰라요」를 누르면 지운다.
+     no0: no 가 없던 예전 「몰라요」 기록에서 이어 온 시각(그 뒤에 테스트를 통과했는지 ok 로는 알 수 없음). lapsed() 가 읽는다. */
 var VSRS = (function () {
   var DAYMS = 86400000, GAPS = [3, 7, 14, 30, 60];
   var START = Math.round(new Date(2026, 10, 27).getTime() / DAYMS);   // 복습 일정을 넣은 날. 그 전에 학습됨이 된 단어는 이날부터 14일에 걸쳐 나눠 나온다
+  var OK_FROM = new Date(2026, 11, 31).getTime();                      // 통과 시각(ok)이 없는 예전 기록은 이날 전의 테스트 로그로 앞뒤를 가늠한다(lapsed)
   function dnum(ts) { var d = new Date(ts); return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / DAYMS); }
   function today() { return dnum(Date.now()); }
   function spread(size) { var b = Math.floor(size / 7), r = size % 7, a = []; for (var i = 0; i < 7; i++) a.push(b + (i < r ? 1 : 0)); return a; }
@@ -10853,6 +10890,12 @@ var VSRS = (function () {
           var wd = at(+g); if (!wd) return;
           var c = out[wd.i] || (out[wd.i] = { m: null, t: false, loc: null });
           if (!c.m || (r.ts || 0) > (c.m.ts || 0)) { c.m = r; c.loc = { px: v.prefix, k: k, g: +g }; }
+          if (r.learned) c.ok = Math.max(c.ok || 0, +r.ts || 0);            // c.ok: 마지막으로 다시 외운 시각(학습됨, 몰라요 뒤 한→독 주관식 통과)
+          else {
+            c.ok = Math.max(c.ok || 0, +r.ok || 0);
+            if (r.no) c.no = Math.max(c.no || 0, +r.no || 0);               // c.no · c.n0: 마지막으로 「몰라요」로 표시한 시각(새 기록 · 예전 기록)
+            else c.n0 = Math.max(c.n0 || 0, +r.no0 || (r.rated && !(r.streak > 0) ? +r.ts || 0 : 0));
+          }
         });
         var res = st.results || {};
         Object.keys(res).forEach(function (key) {
@@ -10861,11 +10904,27 @@ var VSRS = (function () {
           var g = mm[2] === 'n' ? off(sizes, +mm[1]) + (+mm[3]) : +mm[3];
           if (g >= w.size) return;
           var wd = word(v, w.start + g); if (!wd) return;
-          (out[wd.i] || (out[wd.i] = { m: null, t: false, loc: null })).t = true;
+          var c = out[wd.i] || (out[wd.i] = { m: null, t: false, loc: null });
+          c.t = true; (c.td || (c.td = [])).push([v.prefix + 'w' + (k + 1) + '-log', +mm[1] + 1]);   // 통과한 테스트: 그 주차의 로그와 Day
         });
       });
     });
     return out;
+  }
+  /* 한→독 주관식 테스트를 통과했지만 그 뒤에 「몰라요」로 표시하고 아직 다시 외우지 않은 단어인가(농장 단어 퀴즈에서 뺀다).
+     다시 외운 것 = 학습됨이 되거나 한→독 주관식을 다시 통과(c.ok). c: scan() 의 단어 기록, logOf(키): 그 주차의 로그 배열.
+     예전 「몰라요」(c.n0)는 그 뒤에 테스트를 통과했는지 적혀 있지 않으므로, 같은 Day 의 한→독 주관식 테스트를 연 기록이 뒤에 있으면 나중에 통과한 것으로 본다 */
+  function lapsed(c, logOf) {
+    if (!c.t || (c.m && c.m.learned)) return false;
+    var back = c.ok || 0;
+    if (c.no > back) return true;
+    if (!(c.n0 > back)) return false;
+    return !(c.td || []).some(function (x) {
+      var day = 'Day ' + x[1] + ' ';
+      return logOf(x[0]).some(function (e) {
+        return e && e.type === 'test' && e.ts > c.n0 && e.ts < OK_FROM && typeof e.msg === 'string' && e.msg.indexOf(day) === 0 && e.msg.indexOf('한→독') > 0 && e.msg.indexOf('주관식') > 0;
+      });
+    });
   }
   /* 다음 복습 날짜(날짜 번호). 복습 대상이 아니면 null */
   function dueOf(m, id) {
@@ -10877,11 +10936,11 @@ var VSRS = (function () {
   /* 복습 결과를 적을 기록 */
   function after(m, ok) {
     var now = Date.now(), t = today();
-    if (!ok) return { streak: 0, learned: false, rated: true, ts: now, sr: 1, due: t + 1 };
+    if (!ok) return { streak: 0, learned: false, rated: true, ts: now, no: now, sr: 1, due: t + 1 };
     var rv = m && m.learned ? Math.min((m.rv === undefined ? -1 : +m.rv) + 1, GAPS.length - 1) : 0;
     return { streak: 2, learned: true, rated: true, ts: now, rv: rv, due: t + GAPS[rv] };
   }
-  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, dueOf: dueOf, after: after, get: get };
+  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, lapsed: lapsed, dueOf: dueOf, after: after, get: get };
 })();
 window.VokaSrs = { today: VSRS.today, GAPS: VSRS.GAPS };
 /* 표기가 특수해 그대로 읽으면 어색한 표제어의 읽을 말(단어 데이터의 say) */
@@ -11010,16 +11069,19 @@ function makeLevel(L, shell) {
 
   /* ---------- 농장(voka-farm-js)에 넘길 레벨 정보 ----------
      quota: 하루 목표 = 주차별 목표 ÷ 7(올림). today: 오늘 알아요·몰라요로 학습한 단어 수(전체·시험용 학습과 오늘 복습을 합쳐 단어마다 한 번).
-     pool: 단어 퀴즈에 낼 외운 단어(학습됨이거나 한→독 주관식 테스트 통과). words: 객관식 오답 보기를 뽑을 그 레벨의 모든 단어 */
+     pool: 외운 단어(학습됨이거나 한→독 주관식 테스트 통과. 학습 이정표가 세는 단어).
+     quiz: 단어 퀴즈에 낼 단어 = pool 에서, 테스트를 통과한 뒤 「몰라요」로 표시하고 아직 다시 외우지 않은 단어를 뺀 것(VSRS.lapsed, 2026.12.23).
+     words: 객관식 오답 보기를 뽑을 그 레벨의 모든 단어 */
   function farmInfo() {
     var VF = window.VokaFarm; if (!VF || !VF.has(BASE.id)) return null;
-    var p = ls.get(PK, null), C = canon(), T = VSRS.today(), today = 0, pool = [], seq = BASE.seq || BASE.words;
+    var p = ls.get(PK, null), C = canon(), T = VSRS.today(), today = 0, pool = [], quiz = [], seq = BASE.seq || BASE.words, logs = {};
+    var logOf = function (k) { var l = logs[k]; if (!l) { l = ls.get(k, null); logs[k] = l = Array.isArray(l) ? l : []; } return l; };
     Object.keys(C).forEach(function (id) {
       var c = C[id], w = seq[id]; if (!w) return;
       if (c.m && c.m.ts && VSRS.dnum(c.m.ts) === T) today++;
-      if ((c.m && c.m.learned) || c.t) pool.push(w);
+      if ((c.m && c.m.learned) || c.t) { pool.push(w); if (!VSRS.lapsed(c, logOf)) quiz.push(w); }
     });
-    return { id: BASE.id, label: BASE.label, quota: p && p.target ? Math.ceil(p.target / 7) : 0, target: p && p.target ? p.target : 0, today: today, pool: pool, words: BASE.words, exam: !!L.exam };
+    return { id: BASE.id, label: BASE.label, quota: p && p.target ? Math.ceil(p.target / 7) : 0, target: p && p.target ? p.target : 0, today: today, pool: pool, quiz: quiz, words: BASE.words, exam: !!L.exam };
   }
 
   /* ---------- 목차의 「오늘 할 것」에 넘길 값(voka-heute) ----------
