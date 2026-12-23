@@ -15,7 +15,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 20챕터(총 100개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `sprechtraining/` | SODA Sprechtraining | 말하기 훈련, A1–C1과 MZ 구어체, 대화 60개, 독일어 음성 721줄 |
 | `diktattraining/` | SODA Diktattraining | 받아쓰기 훈련, A1–C1, 문장 563개(56세트), 문장마다 음성, 틀린 곳을 종류별로 표시(어미·관사·철자·빠진 단어 등), 다시 쓸 문장, 나의 기록, 「선생님께 기록 보내기」(소피아 독일어학원 수강생 전용 안내 팝업) |
-| `nuancentraining/` | SODA Nuancentraining | 뉘앙스 훈련, A1–C1, 세트 60개(동사·명사·형용사 20개씩), 단어 1,151개, 문제 1,487개, 바꿔 쓰기 480문장. 기본 단어 하나에서 출발해 레벨마다 더해지는 비슷한 단어의 차이를 단어 카드·문제·바꿔 쓰기·세트 복습으로 익힘, 풀던 단계 이어 풀기, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
+| `nuancentraining/` | SODA Nuancentraining | 뉘앙스 훈련, A1–C1, 세트 120개(동사·명사·형용사 40개씩), 단어 2,114개, 문제 2,927개, 바꿔 쓰기 960문장. 기본 단어 하나에서 출발해 레벨마다 더해지는 비슷한 단어의 차이를 단어 카드·문제·바꿔 쓰기·세트 복습으로 익힘, 풀던 단계 이어 풀기, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `vokalab/` | SODA Vokalab | 독일어 단어장, A1–C1 13,672단어와 분야별 단어(레벨 구분 없음) Business 330단어·Pflege 363단어·Musik 236단어·Philosophie 607단어·Kunst 289단어·Technik 314단어·Medizin 287단어, 모두 16,098단어, 주차별 목표와 테스트, 간격을 둔 복습(오늘 복습), 학습·복습 단어를 목록이나 플래시카드로 보기(아래 「VOKALAB 플래시카드 보기」), 명사의 관사·복수 훈련(아래 「VOKALAB 관사·복수 훈련」), 레벨별 농장 키우기와 크레딧 SODA(아래 「VOKALAB 농장」). 파일 구성과 단어를 고치는 방법은 아래 「VOKALAB 파일 구성과 단어 번호」. 학습 포탈에 로그인한 브라우저에서는 기록이 서버에 자동 저장되어 다른 기기에서 이어서 학습(아래 「VOKALAB 학습 기록 자동 저장」) |
 | `praepositionen/` | SODA Präpositionen | 독일어 전치사의 모든 것, 전치사 80개, 비교, 퀴즈 |
 | `praefixe/` | SODA Präfixe | 독일어 전철의 모든 것, 분리·비분리·겸용 전철과 명사·형용사의 전철(접두사) 47항목(낱말 1,638개). 전철마다 핵심 그림과 뜻 갈래별 그림, 대표 동사와 예문, 비슷한 말과 구분, 자주 틀리는 문장. 대표 문장 48개에는 장면 그림과 방향 화살표. 기본 규칙, 동사 가족 40개(497개 동사), 전철 비교 51묶음, 퀴즈 205문제 |
@@ -339,7 +339,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - `soda-woerter:v1` 내 단어 `{ n: 다음 번호, w: { 번호: { de, ko, ex, exko, src, ref, url, t } }, imp: 가져온 표시 }`.
   - `soda-lern:set` 고른 레벨. `soda-act:<YYYY-MM>` · `soda-act:last` 학습 시각 칸. `voka-heute` Vokalab이 적는 오늘의 단어 수(레벨 접두어로 시작하지 않아 Vokalab 동기화에도 들어가지 않음).
   - 다른 기기에서 바뀐 값을 읽은 페이지는 `sync.js`가 새로 불러오므로, 이 화면들은 다른 앱의 기록을 `SodaSync._get`(지켜보지 않는 읽기)으로만 읽고 `SODA_SYNC_RELOAD`에서 화면만 다시 그립니다.
-  - 회원관리 화면: `tools/members-worker/worker.js`의 `APP_LIST`에 「Meine Wörter」 · 「Wiederholung」을 더하고 `soda-lern:set` · `soda-act:` · `voka-heute`는 세지 않게 했습니다(`APP_SKIP`). 이 코드는 2026.12.19에 Worker `soda-members`에 붙여 넣어 배포했습니다. 그 뒤(같은 날) 오늘 복습 요약(`recLib`의 `P.wdh`)에 문장 강화 항목의 이름(`sw`)을 더했는데, 다음에 회원 서버 코드를 다시 붙여 넣기 전까지는 회원관리 화면의 오늘 복습 요약에서 문장 강화 항목과 과정 과제 항목(2026.12.23)이 「그 밖」으로 묶여 보입니다(학습자 화면 · 나의 학습 · 저장에는 영향 없음).
+  - 회원관리 화면: `tools/members-worker/worker.js`의 `APP_LIST`에 「Meine Wörter」 · 「Wiederholung」을 더하고 `soda-lern:set` · `soda-act:` · `voka-heute`는 세지 않게 했습니다(`APP_SKIP`). 이 코드는 2026.12.19에 Worker `soda-members`에 붙여 넣어 배포했습니다. 그 뒤 오늘 복습 요약(`recLib`의 `P.wdh`)에 문장 강화 항목(`sw`)과 과정 과제 항목(`ku`)의 이름을 더하고 `soda-kurs-w:`도 세지 않게 했습니다(`APP_SKIP`). 이 코드는 2026.12.23에 Worker `soda-members`에 배포했습니다.
 - **빌드(`tools/lern_build.py`, node 필요).** 다른 자료에서 이 기능들이 쓰는 파일을 만듭니다. 이름을 주면 그 단계만, 안 주면 모두 실행합니다. 여러 번 실행해도 결과가 같습니다.
   - `rec`: `assets/lern/rec-lib.js` ← 회원 서버의 `APP_LIST` · `APP_SKIP` · `recLib()`(날짜를 한국 시각이 아니라 기기의 시각으로 나누는 한 줄만 다름). 회원 서버의 그 부분을 고친 뒤.
   - `links`: Syntalab의 `sx-links` 블록(바뀌면 `sw.js` VERSION도 맞춤)과 `lesetraining/data/syntalab.js`. Formentrainer 연습의 `link`, Fehlerklinik 문장, Satzwerkstatt 문형 · 문장, Syntalab 과, Lesetraining 텍스트를 고치거나 더한 뒤. 맞는 규칙이 없는 문법 이름이 있으면 알려 주므로 `GRAMMAR_RULES`에 규칙을 더합니다(`--table`을 붙이면 모든 항목이 어느 과에 이어졌는지 보여 줌).
