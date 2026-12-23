@@ -249,7 +249,7 @@ window.NU_SETS.push({
         frame: ["ein offenkundiger Widerspruch", "offenkundig falsch", "Es ist offenkundig, dass …"],
         ex: "Zwischen beiden Aussagen besteht ein <b>offenkundiger</b> Widerspruch.", exKo: "두 진술 사이에는 명백한 모순이 있습니다.",
         vsT: "offensichtlich와 비교", vs: "B2의 offensichtlich는 어디서나 써요. offenkundig는 글말이에요." },
-      { w: "unmissverständlich", neu: true, tags: ["degree"], ko: "오해의 여지 없는, 단호한",
+      { w: "unmissverständlich", tags: ["degree"], ko: "오해의 여지 없는, 단호한",
         plus: "달리 알아들을 수 없게 단호히",
         nu: "달리 알아들을 수 없을 만큼 분명하고 단호하게 말한다는 말이에요.",
         frame: ["jdm. etw. unmissverständlich klarmachen", "eine unmissverständliche Warnung", "unmissverständlich Nein sagen"],

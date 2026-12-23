@@ -243,7 +243,7 @@ window.NU_SETS.push({
         frame: ["eine kleine Ortschaft", "innerhalb geschlossener Ortschaften", "die nächste Ortschaft"],
         ex: "Innerhalb geschlossener <b>Ortschaften</b> gilt Tempo 50.", exKo: "시가지 구간 안에서는 제한 속도가 시속 50킬로미터입니다.",
         vsT: "Ort와 비교", vs: "A2의 Ort는 어떤 곳이든 말해요. Ortschaft는 사람이 모여 사는 작은 마을만 말해요." },
-      { w: "Stätte", art: "die", pl: "-n", neu: true, tags: ["register"], ko: "(뜻깊은) 터, 장소",
+      { w: "Stätte", art: "die", pl: "-n", tags: ["register"], ko: "(뜻깊은) 터, 장소",
         plus: "뜻깊은 일이 있었거나 있는",
         nu: "역사적이거나 뜻깊은 일이 있었던 곳, 또는 어떤 일을 위한 곳을 가리키는 격식 있는 말이에요.",
         frame: ["eine historische Stätte", "die Gedenkstätte", "eine Stätte der Begegnung"],

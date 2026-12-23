@@ -15,6 +15,8 @@ v= 값이 그대로면 학생 브라우저가 예전 단어 파일을 계속 쓸
   - 새 단어: 그 레벨의 n 을 번호로 쓰고 n 을 1 늘립니다. 줄은 어디에 넣어도 됩니다.
   - 단어 삭제: 줄을 지우고 그 레벨의 gone 에 "번호": -1 (같은 레벨의 다른 단어로 합쳤으면 그 단어 번호)을 더합니다.
   - 시험용 단어 추가: exam.<레벨>.seq 끝에 번호를 붙이고 그 단어에 "x":1 을 적습니다. seq 의 순서와 이미 있는 번호는 바꾸지 않습니다.
+  - 다른 레벨로 옮기기: 예전 레벨에서는 단어 삭제와 같고(gone 에 -1), 새 레벨에서는 새 단어와 같습니다. 새 줄에 "mv":["예전 레벨",예전 번호]를
+    적으면 예전 레벨에서 공부한 기록이 이어집니다. 그림은 새 레벨의 새 번호로 파일을 옮깁니다.
   - 힌트 그림: vokalab/img/<레벨>/<번호>.webp 를 넣고 그 단어에 "h":1 을 적습니다. 그림을 바꿨으면 imgv 를 1 늘립니다.
 """
 import hashlib, json, os, re, subprocess, sys
@@ -36,6 +38,7 @@ def main():
     stamp = '--stamp' in sys.argv
     raw, D = load()
     errs, warns = [], []
+    from_ = {}
     total = 0
     for L in D['levels']:
         lid = L['id']
@@ -75,6 +78,16 @@ def main():
             if bool(w.get('x')) != (w.get('i') in xs): errs.append('x 표시와 시험용 seq 가 다름: %s#%s %s' % (lid, w.get('i'), w.get('de', '')[:30]))
         m = re.search(r'([\d,]+)개', L.get('desc', ''))
         if m and int(m.group(1).replace(',', '')) != len(L['words']): warns.append('%s 설명(desc)의 단어 수 %s ≠ 실제 %d' % (lid, m.group(1), len(L['words'])))
+        for w in L['words']:                                                # 다른 레벨에서 옮겨 온 단어
+            mv = w.get('mv')
+            if mv is None: continue
+            where = '%s#%s %s' % (lid, w.get('i'), w.get('de', '')[:30])
+            src = next((x for x in D['levels'] if isinstance(mv, list) and mv and x['id'] == mv[0]), None)
+            if not src or src is L or len(mv) < 2: errs.append('mv 는 ["다른 레벨", 예전 번호 …]로 적습니다: ' + where); continue
+            for i in mv[1:]:
+                if (src.get('gone') or {}).get(str(i)) != -1: errs.append('mv 의 예전 번호 %s %s 가 그 레벨의 gone 에 -1 로 없음: %s' % (mv[0], i, where))
+                if (mv[0], i) in from_: errs.append('같은 예전 번호를 두 단어의 mv 가 가리킴: %s ↔ %s' % (where, from_[(mv[0], i)]))
+                from_[(mv[0], i)] = where
         total += len(L['words'])
         print('%-4s 단어 %5d (번호 %d까지, 뺀 번호 %d) · 시험용 %4d · 그림 %4d' % (lid, len(L['words']), n, len(gone), len(xs), sum(1 for w in L['words'] if w.get('h'))))
     ver = hashlib.sha1(raw.encode('utf-8')).hexdigest()[:10]

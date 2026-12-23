@@ -251,7 +251,7 @@ window.NU_SETS.push({
         frame: ["ein Grundsatz des Rechtsstaats", "nach dem Grundsatz …", "an seinen Grundsätzen festhalten"],
         ex: "Die Gleichheit vor dem Gesetz ist ein <b>Grundsatz</b> des Rechtsstaats.", exKo: "법 앞의 평등은 법치 국가의 근본 원칙입니다.",
         vsT: "Prinzip과 비교", vs: "B1의 Prinzip은 일상에서도 써요. Grundsatz는 법과 공식 문서에서 써요." },
-      { w: "Auflage", art: "die", pl: "-n", neu: true, tags: ["scope", "register"], ko: "(허가에 붙는) 조건, 의무 사항",
+      { w: "Auflage", art: "die", pl: "-n", tags: ["scope", "register"], ko: "(허가에 붙는) 조건, 의무 사항",
         plus: "허가해 주면서 붙인 조건으로",
         nu: "관청이나 법원이 무엇을 허가해 주면서 꼭 지키라고 붙인 조건이에요.",
         frame: ["unter der Auflage, dass …", "Auflagen erfüllen", "strenge Auflagen"],

@@ -266,7 +266,7 @@ window.NU_SETS.push({
         frame: ["im digitalen Zeitalter", "das Zeitalter der Industrialisierung", "im Zeitalter des Internets"],
         ex: "Im digitalen <b>Zeitalter</b> verändert sich die Arbeit schnell.", exKo: "디지털 시대에는 일이 빠르게 바뀌어요.",
         vsT: "Epoche와 비교", vs: "Epoche는 역사가가 나눈 시대이고, Zeitalter는 ‘무엇의 시대’라고 특징으로 부르는 말이에요. 지금 시대에도 써요." },
-      { w: "Ära", art: "die", pl: "Ären", tags: ["scope", "register"], neu: true, ko: "(한 인물·체제의) 시대",
+      { w: "Ära", art: "die", pl: "Ären", tags: ["scope", "register"], ko: "(한 인물·체제의) 시대",
         plus: "한 인물이나 체제가 이끈",
         nu: "한 인물이나 체제가 이끈 시기예요. 그 인물이 물러나면 끝나요.",
         frame: ["die Ära Merkel", "das Ende einer Ära", "eine neue Ära beginnt"],

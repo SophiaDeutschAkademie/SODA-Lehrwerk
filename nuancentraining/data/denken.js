@@ -250,7 +250,7 @@ window.NU_SETS.push({
         frame: ["davon ausgehen, dass …", "von etw. (Dat.) ausgehen"],
         ex: "Wir <b>gehen davon aus</b>, dass die Preise weiter steigen.", exKo: "우리는 물가가 계속 오를 것으로 봅니다.",
         vsT: "annehmen과 비교", vs: "B2의 annehmen보다 확신이 강해요. 그 생각 위에서 실제로 계획을 세운다는 뜻이에요." },
-      { w: "erwägen", forms: "erwägt · erwog · hat erwogen", tags: ["manner", "register"], neu: true, ko: "(신중히) 검토하다",
+      { w: "erwägen", forms: "erwägt · erwog · hat erwogen", tags: ["manner", "register"], ko: "(신중히) 검토하다",
         plus: "할지 말지 신중히",
         nu: "어떤 일을 할지 말지 여러 면에서 신중하게 따져 봐요. 공식적인 글에서 써요.",
         frame: ["etw. erwägen", "erwägen, etw. zu tun"],

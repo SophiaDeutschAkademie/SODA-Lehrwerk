@@ -264,7 +264,7 @@ window.NU_SETS.push({
         frame: ["vorbildliches Verhalten", "sich vorbildlich verhalten", "vorbildlich organisiert"],
         ex: "Die Stadt hat <b>vorbildlich</b> auf die Krise reagiert.", exKo: "그 도시는 위기에 모범적으로 대응했어요.",
         vs: "행동, 태도, 일 처리에 써요. 추천서에서 자주 봐요." },
-      { w: "gelungen", tags: ["scope"], neu: true, ko: "잘되다, 성공적이다",
+      { w: "gelungen", tags: ["scope"], ko: "잘되다, 성공적이다",
         plus: "결과가 잘 나와서",
         nu: "만들거나 해 본 결과가 잘 나왔다는 말이에요.",
         frame: ["ein gelungener Abend", "eine gelungene Überraschung", "Das ist dir gelungen."],
