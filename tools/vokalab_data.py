@@ -7,6 +7,9 @@
 단어 파일을 고쳤으면(뜻 수정, 단어 추가·삭제, 시험용 목록 변경) 반드시 --stamp 로 실행하고 index.html 도 함께 올립니다.
 v= 값이 그대로면 학생 브라우저가 예전 단어 파일을 계속 쓸 수 있습니다.
 
+주관식 채점도 함께 확인합니다(tools/vokalab_grade.js, node 필요). 표제어를 채점기가 읽지 못하거나, 화면의 정답을 그대로 쓴 답이
+오답이 되는 단어가 하나라도 있으면 오류로 끝납니다. 오류가 있으면 올리지 않습니다.
+
 규칙(README 「VOKALAB 파일 구성」과 같습니다)
   - 단어 번호 i 는 레벨 안에서 고유하고, 한번 쓴 번호는 바꾸거나 다시 쓰지 않습니다(학습 기록이 번호로 단어를 찾습니다).
   - 새 단어: 그 레벨의 n 을 번호로 쓰고 n 을 1 늘립니다. 줄은 어디에 넣어도 됩니다.
@@ -14,7 +17,7 @@ v= 값이 그대로면 학생 브라우저가 예전 단어 파일을 계속 쓸
   - 시험용 단어 추가: exam.<레벨>.seq 끝에 번호를 붙이고 그 단어에 "x":1 을 적습니다. seq 의 순서와 이미 있는 번호는 바꾸지 않습니다.
   - 힌트 그림: vokalab/img/<레벨>/<번호>.webp 를 넣고 그 단어에 "h":1 을 적습니다. 그림을 바꿨으면 imgv 를 1 늘립니다.
 """
-import hashlib, json, os, re, sys
+import hashlib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOKA = os.path.join(ROOT, 'vokalab')
@@ -86,6 +89,13 @@ def main():
             print('index.html 의 words.js?v= 를 %s 로 맞췄습니다(%d곳).' % (ver, len(used)))
         else:
             errs.append('index.html 의 words.js?v= 가 단어 파일과 다름 → python3 tools/vokalab_data.py --stamp')
+    # 주관식 채점: 모든 단어에 학생이 쓰는 여러 표기로 답을 넣어 본다
+    try:
+        g = subprocess.run(['node', os.path.join(ROOT, 'tools', 'vokalab_grade.js')], capture_output=True, encoding='utf-8')
+        print((g.stdout.strip() or g.stderr.strip()[-800:]))
+        if g.returncode: errs.append('주관식 채점이 어긋남(위 목록) → 표제어의 표기를 맞추거나 index.html 의 voka-grade-js 를 고치세요')
+    except FileNotFoundError:
+        errs.append('node 가 없어 주관식 채점을 확인하지 못함 → node 를 설치하고 다시 실행하세요')
     for w in warns: print('주의: ' + w)
     for e in errs: print('오류: ' + e)
     print('오류 %d개, 주의 %d개' % (len(errs), len(warns)))
