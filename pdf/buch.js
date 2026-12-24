@@ -1,12 +1,13 @@
 /* SODA Lehrwerk · 고른 과를 PDF 한 권으로 묶기 — PDF 교재(pdf/)와 레벨 테스트(저장소 test)가 함께 부릅니다.
    과별 PDF(grammatik-pdf/syntalab-L24.pdf · uebungen-U24.pdf)를 브라우저 안에서 이어 붙이고 앞에 표지 겸 차례를 넣습니다. 서버로 보내는 것은 없습니다.
      SodaBuch.data()                   과 목록(pdf/lektionen.json, tools/pdf_page.py 가 만듦) — Promise
-     SodaBuch.sum(d, ['24','30'])      { n 쪽수(차례 포함), bytes }
+     SodaBuch.sum(d, ['24','30'])      { n 쪽수(차례와 빈 쪽 포함), bytes }
      SodaBuch.make(['24','30'], o, f)  PDF 바이트 — Promise. o: { line 표지의 둘째 줄, name 이름 }, f(한 것, 모두) 진행
      SodaBuch.save(bytes, 이름)        내려받기를 시작하고 그 파일의 blob 주소를 돌려줌
      SodaBuch.url(['24','30'])         같은 과가 골라진 PDF 교재 화면의 주소(…/pdf/#buch=24.30)
      SodaBuch.inapp                    카카오톡 · 스레드 같은 앱 안에서 연 화면인지(내려받기가 막히는 앱이 있음)
-   차례의 줄, PDF 책갈피, 과별 파일 안의 「↑ 차례」 같은 링크는 묶은 책 안에서도 그 자리로 갑니다. 쪽마다 아래 가운데에 책 전체의 쪽 번호를 찍습니다. */
+   차례의 줄, PDF 책갈피, 과별 파일 안의 「↑ 차례」 같은 링크는 묶은 책 안에서도 그 자리로 갑니다. 쪽마다 아래 가운데에 책 전체의 쪽 번호를 찍습니다.
+   앞면이 문제이고 뒷면이 정답인 연습(C1, 파일 정보의 다섯째 값이 1)은 양면으로 인쇄할 때 앞뒤가 맞도록 홀수 쪽에서 시작합니다. 짝수 쪽 차례이면 그 앞에 빈 쪽을 하나 넣습니다. */
 (function (W, D) {
   'use strict';
   if (W.SodaBuch) return;
@@ -39,11 +40,13 @@
   }
   function clean(list) { return list.map(function (n) { return ('0' + String(n).replace(/\D/g, '')).slice(-2); }).filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(); }
   function tocPages(k) { return k <= FIRST ? 1 : 1 + Math.ceil((k - FIRST) / NEXT); }
+  function gap(n, u) { return u[4] && n % 2 ? 1 : 0; }      /* 앞에 n쪽이 있을 때 연습 u 앞에 넣을 빈 쪽의 수 */
   function sum(d, list) {
-    var n = 0, b = 0;
+    var n, b = 0;
     list = clean(list).filter(function (x) { return d.lek[x]; });
-    list.forEach(function (x) { var l = d.lek[x]; n += l.L[2] + l.U[2]; b += l.L[3] + l.U[3]; });
-    return { n: list.length ? n + tocPages(list.length) : 0, bytes: b };
+    n = tocPages(list.length);
+    list.forEach(function (x) { var l = d.lek[x]; n += l.L[2]; n += gap(n, l.U) + l.U[2]; b += l.L[3] + l.U[3]; });
+    return { n: list.length ? n : 0, bytes: b };
   }
 
   /* ── 표지 겸 차례(그림으로 그려 넣음: 한글 글꼴을 PDF에 따로 넣지 않으려고) ── */
@@ -169,7 +172,7 @@
         }
         var rows = [], seq = Promise.resolve();
         list.forEach(function (n, j) {
-          seq = seq.then(function () { return add(buf[2 * j]); }).then(function (f) { rows[j] = { n: n, ko: d.lek[n].ko, de: d.lek[n].de, iL: f, pL: f + 1 }; return add(buf[2 * j + 1]); }).then(function (f) { rows[j].iU = f; rows[j].pU = f + 1; });
+          seq = seq.then(function () { return add(buf[2 * j]); }).then(function (f) { rows[j] = { n: n, ko: d.lek[n].ko, de: d.lek[n].de, iL: f, pL: f + 1 }; if (gap(pages.length, d.lek[n].U)) pages.push(out.addPage(A4)); return add(buf[2 * j + 1]); }).then(function (f) { rows[j].iU = f; rows[j].pU = f + 1; });
         });
         return seq.then(function () {
           return fonts('SODA SYNTALAB 내 문법책 차례 Inhalt 교재 연습 쪽 번호는 각 아래 가운데에 있습니다. INNOVATIVE LEARNING BEYOND THE TRADITIONAL sophiadeutschakademie.github.io 소피아 독일어학원 Sophia Deutsch Akademie 0123456789 ·' + (o.name || '') + (o.line || '') + rows.map(function (r) { return r.ko + r.de; }).join(''));
