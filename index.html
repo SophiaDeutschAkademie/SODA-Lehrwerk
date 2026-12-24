@@ -152,13 +152,13 @@ html.toc .soda-theme-btn::after{content:none}
 }
 
 /* 글씨(2026.12.24, README 「목차의 글씨」). 목차의 글자 크기는 아래 여섯과 NEW 의 10px 뿐이고, 묶음마다 따로 정하지 않습니다.
-     --f-big 지금 할 것의 제목   --f-h2 탭 · 묶음의 제목   --f-ttl 자료 이름   --f-sub 버튼 · 홈의 이름   --f-lab 분류 · 단계 · 설명   --f-xs 칩 · 메모
+     --f-big 지금 할 것의 제목(1239px 까지)   --f-h2 탭 · 묶음의 제목   --f-ttl 자료 이름   --f-sub 버튼 · 홈의 이름   --f-lab 분류 · 단계 · 설명   --f-xs 칩 · 메모
    굵기는 700(이름) · 600(버튼 · 칩) · 500(분류 · 메모) · 400(설명). 화면 폭마다 값만 바꿉니다. */
 :root{--f-big:28px;--f-h2:22px;--f-ttl:16px;--f-sub:14.5px;--f-lab:13px;--f-xs:12px}
 @media (min-width:901px){:root{--f-big:32px;--f-h2:25px;--f-ttl:18px;--f-sub:15px;--f-lab:13.5px}}
-@media (min-width:1240px){:root{--f-big:26px;--f-h2:21px;--f-ttl:16px;--f-sub:14.5px;--f-lab:12.5px}}
+@media (min-width:1240px){:root{--f-h2:21px;--f-ttl:16px;--f-sub:14.5px;--f-lab:12.5px}}
 @media (min-width:1400px){:root{--f-ttl:16.5px;--f-lab:13px}}
-@media (min-width:1900px){:root{--f-big:28px;--f-h2:22px;--f-ttl:17px;--f-sub:15px}}
+@media (min-width:1900px){:root{--f-h2:22px;--f-ttl:17px;--f-sub:15px}}
 
 /* 탭 칸 */
 .tp{max-width:680px;margin:0 auto;padding:4px max(20px,env(safe-area-inset-right)) 28px max(20px,env(safe-area-inset-left));animation:tpIn .28s var(--ease) backwards}
@@ -736,10 +736,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 </script>
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=8b959f51ad">
+<link rel="stylesheet" href="assets/lern/toc.css?v=d8bd4fa363">
 <script src="assets/lern/core.js?v=d63699e717" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
-<script src="assets/lern/toc.js?v=3cd3b8f542"></script>
+<script src="assets/lern/toc.js?v=648459b86d"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
