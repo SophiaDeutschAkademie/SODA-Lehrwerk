@@ -50,7 +50,7 @@ Settings → Pages → Build and deployment에서 Source를 `Deploy from a branc
 ## 구조
 
 ```
-index.html        표지와 목차 (표지에 「홈 화면에 앱 추가」, 목차에 다섯 탭과 「공지사항」. 아래 「목차의 다섯 탭」)
+index.html        표지와 목차 (표지에 「홈 화면에 앱 추가」, 표지의 학원 이름은 학원 홈페이지 sophiadeutsch.com 링크, 목차에 다섯 탭과 「공지사항」. 아래 「목차의 다섯 탭」)
 notices.json      목차 「공지사항」에 나오는 공지 (아래 「공지사항」)
 manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
