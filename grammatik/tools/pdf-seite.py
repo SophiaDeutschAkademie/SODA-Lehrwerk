@@ -83,6 +83,41 @@ FORMS = {'표현', '구문', '동사', '명사', '형용사', '전치사', '접�
 SENT = re.compile(r'[.!?…][“”"’»)]*$')
 
 
+# 줄이 바뀌면 읽기 어려운 짧은 덩어리: 관사와 그 뒤의 명사, 「성·격을」 「da-·wo-」 처럼 빈칸 없이 이어진 말, 「du?를」 처럼 부호 뒤에 붙은 조사
+ARTIKEL = r'(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines)'
+ART = re.compile(r'\b(%s) (?=[A-ZÄÖÜ][A-Za-zÄÖÜäöüß])' % ARTIKEL)
+LUMP = re.compile(r'(?<![^\s(])(?=[^\s]*[·-])[^\s]{3,16}(?![^\s])'
+                  r'|[^\s·]{1,14}·(?=[^\s·])'                            # 긴 나열(「wer·wen·wem·…」): 가운뎃점이 줄 맨 앞에 오지 않게
+                  r'|[^\s]{1,14}[?!][가-힣]{1,4}')
+
+
+def hold(soup, root):
+    """root 안의 글에서 짧은 덩어리(ART · LUMP)가 두 줄로 갈라지지 않게 한다."""
+    before = ''                                      # 바로 앞 마디의 글(「<strong>den</strong> Mann」 처럼 마디가 갈린 관사)
+    for node in list(root.find_all(string=True)):
+        raw = str(node)
+        if node.find_parent(['svg', 'script', 'style', 'table']) is not None:
+            continue
+        t = ART.sub('\\1\u00a0', raw)
+        if re.match(r' [A-ZÄÖÜ][A-Za-zÄÖÜäöüß]', t) and re.search(r'(?:^|[\s(])%s$' % ARTIKEL, before):
+            t = '\u00a0' + t[1:]
+        before = raw
+        pos, out = 0, []
+        if node.find_parent(class_='nb') is None:
+            for m in LUMP.finditer(t):
+                out += [NavigableString(t[pos:m.start()]), soup.new_tag('span', attrs={'class': 'nb'})]
+                out[-1].string = m.group(0)
+                pos = m.end()
+        if out:
+            out.append(NavigableString(t[pos:]))
+            for x in out:
+                if isinstance(x, Tag) or str(x):
+                    node.insert_before(x)
+            node.extract()
+        elif t != raw:
+            node.replace_with(NavigableString(t))
+
+
 PAIR = re.compile(r'(?:(?<=^)|(?<=[,·—:(]\s)|(?<=[(]))([^,·—→↔.:()]{1,26}?) ([→↔]) ([^,·—→↔.:()]{1,26}?)(?=,| ·|\s*$|\.|\)|\()')
 
 
@@ -126,6 +161,8 @@ class Seite(P.Lesson):
         self.keys = []           # [(구역 id, 글자, 제목, [(번호, 선지 글자, 정답, 해설)])]
         super().__init__(meta, book)
         self._restyle()
+        self.intro = self._hold_html(self.intro)
+        self.goals = [self._hold_html(g) for g in self.goals]
 
     # 원본의 단추에는 정답 표시(data-c)와 해설(.qe)이 있다. 빼기 전에 모아 둔다(정답 쪽에 해설까지 싣는다).
     def _quiz(self):
@@ -143,6 +180,14 @@ class Seite(P.Lesson):
                 items.append((num, m.group(1), m.group(2), qe.decode_contents().strip() if qe else ''))
             self.keys.append([None, _text(sl) if sl else '', title, items])
         super()._quiz()
+
+    @staticmethod
+    def _hold_html(t):
+        """첫머리의 소개와 목표: 본문과 같이 짧은 덩어리를 묶고, 가운뎃점과 줄표가 줄 맨 앞에 오지 않게."""
+        soup = P.BeautifulSoup('<div id="x">' + t + '</div>', 'lxml')
+        x = soup.select_one('#x')
+        hold(soup, x)
+        return re.sub(r' ([·—]) ', '\u00a0\\1 ', x.decode_contents())
 
     # ── 새 이름의 요소를 만드는 도우미
     def _t(self, name, cls=None, text=None, **attrs):
@@ -219,6 +264,8 @@ class Seite(P.Lesson):
         for node in list(r.find_all(string=re.compile(' [·—] '))):       # 가운뎃점과 줄표가 줄 맨 앞에 오지 않게
             if node.find_parent(['svg', 'script', 'style']) is None:
                 node.replace_with(NavigableString(re.sub(r' ([·—]) ', '\u00a0\\1 ', str(node))))
+        for x in r.select('.kX-l,.kN-i,.kK p,.kG-n,.kP-c,.kP-t,.kR p,.kE-k,.kQ-k,.kD b,.kD span,.kB-t,.kZ-i'):
+            hold(self.soup, x)
         for x in r.select('.kN-i'):
             self._mark(x)
         for x in r.select('.kN-i strong,.kK p strong,.kG-n strong,.kR p strong'):
@@ -908,8 +955,10 @@ class Seite(P.Lesson):
 
 
 def ttl(t):
-    """차례 · 목차의 제목: 가운뎃점과 줄표가 줄 맨 앞에 오지 않게."""
-    return re.sub(r' ([·—]) ', '\u00a0\\1 ', esc(t))
+    """차례 · 목차의 제목: 가운뎃점과 줄표가 줄 맨 앞에 오지 않게. 「so … auch」 는 나누지 않는다."""
+    t = re.sub(r' ([·—]) ', '\u00a0\\1 ', esc(t)).replace(' …', '\u00a0…')
+    t = re.sub(r'(?<=\w\u00a0…) (?=\w{1,5}\b)', '\u00a0', t)
+    return re.sub(r'[^\s·]{1,14}·(?=[^\s·])', lambda m: '<span class="nb">%s</span>' % m.group(0), t)
 
 
 def opener(L):
