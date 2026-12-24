@@ -7,8 +7,9 @@
     python3 tools/vokalab_pdf.py --stats      # 예문 굵은 글씨 표시 비율만 출력
 
 vokalab/data/words.js 를 읽어 「접어서 가리기 + 예문」 모양의 A4 PDF를 만든다.
-가운데 접는 선을 기준으로 왼쪽은 독일어(단어·예문), 오른쪽은 뜻·해석이다.
-모든 줄의 높이가 같고, 내용이 길면 그 줄의 글자만 줄여서 맞춘다.
+첫 쪽(쓰는 법·기호·차례) → 단어 쪽(한 쪽에 14단어) → 찾아보기(ABC순) 순서다.
+단어 쪽은 가운데 접는 선을 기준으로 왼쪽이 독일어(단어·예문), 오른쪽이 뜻·해석이다.
+모든 줄의 높이가 같고, 내용이 길면 그 칸의 글자만 줄여서 맞춘다.
 
 필요한 것: Chrome 또는 Chromium(환경 변수 CHROME 으로 경로 지정 가능),
 글꼴 Inter·Lora(시스템에 설치), Pretendard(저장소 assets/).
@@ -25,21 +26,21 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'vokalab', 'data', 'words.js')
 OUT = os.path.join(ROOT, 'vokalab', 'pdf')
-ROWS = {'a12': 12, 'b1': 11, 'b2': 10, 'c1': 9, 'biz': 10, 'pfl': 10, 'mus': 10, 'phi': 10,
-        'kun': 10, 'tec': 10, 'med': 10}      # 한 쪽에 넣는 단어 수
-AREA = 705.0                                         # 단어 줄이 차지하는 높이(pt)
-
 esc = html.escape
 
 
 # ---------------------------------------------------------------- 자료 읽기
 def load():
     s = open(DATA, encoding='utf-8').read()
-    return json.loads(s[s.index('{'):s.rindex('}') + 1])
+    D = json.loads(s[s.index('{'):s.rindex('}') + 1])
+    for L in D['levels']:
+        learn(L['words'])
+    return D
 
 
 def split_ko(ko):
@@ -49,7 +50,7 @@ def split_ko(ko):
 
 # ---------------------------------------------------------------- 제시 단어
 ART = {'der': 'm', 'die': 'f', 'das': 'n'}
-ART_RE = re.compile(r'^(der/die|der|die|das) (.+)$')
+ART_RE = re.compile(r'^((?:der|die|das)(?:/(?:der|die|das))+(?= [A-ZÄÖÜ])|der|die|das) (.+)$')
 
 
 def variants(de):
@@ -76,6 +77,8 @@ def soften(s):
 
 
 def line_html(p):
+    if ' ↔ ' in p:                                        # die Vollzeit ↔ die Teilzeit
+        return ' <span class="s">↔</span> '.join(line_html(x) for x in p.split(' ↔ '))
     m = ART_RE.match(p)
     if not m:
         return soften(esc(p))
@@ -203,10 +206,12 @@ def irr_forms(base):
 
 
 def verb_match(tok, inf, prefix=''):
+    """0 아님, 1 자음 뼈대만 같음(강변화 동사의 짐작: fahren → fuhr), 2 어간이 같음"""
     t, base = tok.lower(), inf.lower()
     irr = irr_forms(base)
     if t in STOP and t != base and not (irr and t in irr):
-        return False
+        return 0
+    guess = 0
     cands = [t]
     if prefix:
         p = prefix.lower()
@@ -218,7 +223,7 @@ def verb_match(tok, inf, prefix=''):
     sk = skel(stem)
     for c in cands:
         if c == base:
-            return True
+            return 2
         vs = [c]
         if c.startswith('ge') and not base.startswith('ge') and len(c) > 4:
             vs.append(c[2:])
@@ -228,7 +233,7 @@ def verb_match(tok, inf, prefix=''):
                     continue
                 v2 = v[:len(v) - len(a)] if a else v
                 if irr and (v2 in irr or v in irr):
-                    return True
+                    return 2
                 v2 = norm(v2)
                 for e in END_V:
                     if e and not v2.endswith(e):
@@ -237,11 +242,11 @@ def verb_match(tok, inf, prefix=''):
                     if len(s) < 2:
                         continue
                     if s == stem:
-                        return True
+                        return 2
                     if not irr and t not in AUX and len(sk) >= 2 and s[0] == stem[0] and skel(s) == sk \
                             and abs(len(s) - len(stem)) <= 2:
-                        return True
-    return False
+                        guess = 1
+    return guess
 
 
 def adj_match(tok, lemma):
@@ -307,14 +312,17 @@ def spans(de, pos, ex):
 
     def verb(word):
         prefix, inf = word.split('|') if '|' in word else ('', word)
-        found = [i for i, t in enumerate(toks) if verb_match(t[2], inf, prefix)]
-        hit.update(found)
+        how = [verb_match(t[2], inf, prefix) for t in toks]
+        found = [i for i, h in enumerate(how) if h == 2] or [i for i, h in enumerate(how) if h]
         if found and prefix:
-            joined = any(toks[i][2].lower().startswith(prefix.lower()) for i in found)
-            if not joined:
-                later = [i for i, t in enumerate(toks) if i > found[0] and t[2].lower() == prefix.lower()]
-                if later:
-                    hit.add(later[-1])
+            joined = [i for i in found if toks[i][2].lower().startswith(prefix.lower())]
+            apart = [i for i in found if i not in joined]
+            later = [i for i, t in enumerate(toks) if apart and i > apart[0] and t[2].lower() == prefix.lower()]
+            if joined and not later:                      # Wir gehen ins Kino. Willst du mitgehen? → mitgehen 만
+                found = joined
+            elif later:                                   # prägte sich … aus
+                found = apart + [later[-1]]
+        hit.update(found)
         return found
 
     part = []                                             # 낱말 일부만 굵게 (합성어 안의 제시 단어)
@@ -441,145 +449,605 @@ def spans(de, pos, ex):
     return out
 
 
+KNOWN = set()                                             # 단어장에 있는 낱말(소문자, 명사는 복수형도). load() 가 채운다
+LINK = ('', 's', 'es', 'n', 'en', 'e', 'er', 'ens')       # 합성어를 잇는 글자
+TAIL = set('schaft schaften keit keiten heit heiten losigkeit würdigkeit würdigkeiten verzeichnis einsteiger'.split())
+PARTS = ('an', 'ab', 'auf', 'aus', 'bei', 'ein', 'mit', 'nach', 'um', 'vor', 'zu')
+# 우연히 낱말과 글자가 같은 어미(therapeu·tische, positio·nieren, Mitarbeit·enden)
+FALSE = set('tisch tische tischen tischer tisches nieren rasieren reibung enden ende endes teig ernte innen reise eren'.split())
+
+
+def learn(words):
+    for w in words:
+        for p in re.split(r' / | ↔ ', w['de']):
+            m = ART_RE.match(p)
+            if m:
+                rest = m.group(2)
+                k = rest.find(', ')
+                n, tail = (rest, '') if k < 0 else (rest[:k], rest[k:])
+                n = re.sub(r'\s*\([^)]*\)', '', n).strip()
+                if WORD.fullmatch(n):
+                    KNOWN.update(noun_forms(n, tail))
+            else:
+                p = clean(p).replace('|', '').replace('sich ', '').strip()
+                if WORD.fullmatch(p):
+                    KNOWN.add(p.lower())
+
+
+def seams(word, prefix=''):
+    """긴 낱말을 나눌 수 있는 자리. 합성어의 이음매(Gesundheits·versorgung)와 분리 동사의 앞부분 뒤(zusammen·gestoßen)만 찾는다."""
+    w = word.lower()
+    if prefix and w.startswith(prefix.lower()) and len(w) - len(prefix) >= 4:
+        return [len(prefix)]
+    if '-' in w:
+        return []
+
+    def is_right(t):
+        if t in FALSE:
+            return False
+        if t in KNOWN or t in TAIL or any(t.startswith(x) and len(t) > len(x) + 4 and t[len(x):] in KNOWN for x in PARTS):
+            return True
+        return any(t.endswith(e) and len(t) > len(e) + 5 and t[:-len(e)] in KNOWN for e in END_A if e)
+
+    def is_left(t):
+        return t + 'e' in KNOWN or any(t.endswith(x) and len(t) - len(x) >= 3 and t[:len(t) - len(x)] in KNOWN for x in LINK)
+    ps = [p for p in range(3, len(w) - 3) if is_right(w[p:]) and is_left(w[:p])]
+    if ps:                                                # 양쪽 길이가 비슷한 자리, 같으면 뒤쪽 자리
+        return [max(ps, key=lambda p: (min(p, len(w) - p), p))]
+    # 앞부분을 모르면 뒷부분만 보되, 모음으로 시작하는 것은 우연일 수 있어 뺀다(unentb·ehrlich)
+    ps = [p for p in range(4, len(w) - 5) if w[p:] in KNOWN and w[p:] not in FALSE and w[p] not in 'aeiouäöü']
+    return ps[:1]
+
+
+def bold(text, de):
+    """굵게 표시할 제시 단어. 열두 글자가 넘는 낱말에는 이음매에 보이지 않는 나눌 자리(U+00AD)를 넣어 둔다."""
+    m = re.search(r'(\w+)\|', de)
+
+    def one(t):
+        w = t.group(0)
+        for p in reversed(seams(w, m.group(1) if m else '') if len(w) >= 12 or (m and len(w) >= 10) else []):
+            w = w[:p] + '\u00ad' + w[p:]
+        return w
+    return '<b>' + esc(WORD.sub(one, text)) + '</b>'
+
+
 def ex_html(de, pos, ex):
     out, p = [], 0
     for a, b in spans(de, pos, ex):
-        out.append(esc(ex[p:a]) + '<b>' + esc(ex[a:b]) + '</b>')
+        out.append(esc(ex[p:a]) + bold(ex[a:b], de))
         p = b
     return ''.join(out) + esc(ex[p:])
 
 
 # ---------------------------------------------------------------- HTML
+# 치수: A4(595.28 × 841.89pt), 바깥 여백 12mm, 접는 선 105mm.
+# 접는 선을 가운데 두고 왼쪽과 오른쪽의 칸 폭이 같다: 번호·복습 칸 30.4pt, 글 칸 213pt.
 CSS = r'''
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
-:root{--kr:VPretendard,'Pretendard Variable',Pretendard,'Noto Sans CJK KR',sans-serif}
+/* Pretendard 조각에는 ä·ö·„ 가 없어 그 글자는 Inter 가 맡는다(두 글꼴의 로마자는 모양이 같다) */
+:root{--kr:VPretendard,VInter,'Pretendard Variable',Pretendard,'Noto Sans CJK KR',sans-serif;
+  --la:VInter,Inter,VPretendard,'Pretendard Variable',Pretendard,'Noto Sans CJK KR',sans-serif}
 html,body{margin:0;padding:0}
-body{font-family:VInter,Inter,VPretendard,'Pretendard Variable',Pretendard,'Noto Sans CJK KR',sans-serif;color:#1f2e4a;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9pt}
+body{font-family:var(--la);color:#1f2e4a;font-size:9pt;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
 .pg{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always}
 .pg:last-child{page-break-after:auto}
-.hd{position:absolute;left:14mm;right:14mm;top:0;height:63.3pt;padding-top:33.6pt;border-bottom:1pt solid #384568;
+/* 쪽 머리 */
+.hd{position:absolute;left:12mm;right:12mm;top:0;height:52pt;padding-top:25pt;border-bottom:1pt solid #384568;
   display:flex;align-items:center}
-.hd img{height:17pt;width:auto;margin-right:6.6pt}
-.hd .br{font-weight:700;font-size:10.7pt;color:#374567;letter-spacing:-.005em}
+.hd img{height:16.5pt;width:auto;margin-right:6.4pt}
+.br{font-weight:700;font-size:10.7pt;color:#374567;letter-spacing:-.005em}
 .pill{margin-left:8pt;border:.9pt solid #374567;border-radius:9pt;font-weight:600;font-size:7.9pt;color:#374567;
-  padding:0 6.6pt;height:13.1pt;line-height:11.3pt}
+  padding:0 6.6pt;height:13.1pt;line-height:11.3pt;white-space:nowrap}
 .pill.x{background:#374567;color:#fff;margin-left:4.5pt;font-family:var(--kr)}
-.hd .rg{margin-left:auto;font-weight:600;font-size:10.5pt;color:#1f2e4a}
-.hd .rg span{font-family:var(--kr);font-weight:600;margin-right:2.5pt}
-.sh{position:absolute;left:14mm;right:14mm;top:63.3pt;height:30.2pt;border-bottom:.65pt solid #b4becd;
+.hd .dt{position:absolute;left:275.4pt;bottom:8.6pt;font-family:var(--kr);font-size:8.2pt;color:#5e6e83;line-height:1}
+.hd .dt i{display:inline-block;width:21pt;height:8pt;margin:0 2pt 0 5pt;border-bottom:.6pt solid #8b97a8;vertical-align:-1.4pt}
+.hd .rg{margin-left:auto;font-weight:600;font-size:10.5pt;color:#1f2e4a;white-space:nowrap}
+.hd .rg span{font-family:var(--kr);font-weight:600;margin-right:3pt}
+.sh{position:absolute;left:12mm;right:12mm;top:52pt;height:22pt;border-bottom:.65pt solid #b4becd;
   font-family:var(--kr);font-size:7.2pt;color:#8b97a8}
 .sh b{font-weight:600;color:#5e6e83}
-.sh .c{position:absolute;bottom:4.6pt;text-align:center;line-height:1}
-.sh .c1{left:73.6pt;width:173pt}
-.sh .c2{left:269.5pt;width:207pt}
-.sh .d{position:absolute;bottom:4.9pt;font-family:VInter,Inter;font-size:7.2pt;color:#5e6e83;line-height:1;width:30.4pt;
-  display:flex;justify-content:space-around}
-.sh .d1{left:-1pt}.sh .d2{right:-1pt}
-.fold{position:absolute;left:105mm;top:66pt;height:732.5pt;width:.75pt;margin-left:-.375pt;
+.sh .c{position:absolute;bottom:5.4pt;line-height:1}
+.sh .c1{left:38.8pt}
+.sh .c2{left:275.4pt}
+.sh .d{position:absolute;bottom:5.7pt;width:30.4pt;font-size:6pt;color:#5e6e83;line-height:1;
+  display:flex;justify-content:space-between;letter-spacing:-.03em}
+.sh .d span{width:8.8pt;display:flex;justify-content:center;white-space:nowrap}
+.sh .d1{left:0}.sh .d2{right:0}
+.fold{position:absolute;left:105mm;top:52pt;height:748.6pt;width:.75pt;margin-left:-.375pt;
   background:repeating-linear-gradient(to bottom,#b4becd 0,#b4becd 2.2pt,transparent 2.2pt,transparent 4.4pt)}
-.fl{position:absolute;left:105mm;top:68.3pt;transform:translateX(-50%);background:#fff;padding:1.2pt 0 1.6pt;
+.fl{position:absolute;right:calc(105mm + 5pt);top:60.6pt;
   font-family:var(--kr);font-size:6.8pt;color:#5e6e83;line-height:1;white-space:nowrap}
-.rows{position:absolute;left:14mm;right:14mm;top:93.5pt}
-.r{position:relative;height:var(--h);border-bottom:.65pt solid #dde2ea;--k:1;--j:1}
-.ck{position:absolute;top:50%;transform:translateY(-50%);font-family:VInter,Inter;font-weight:400;font-size:10.6pt;
-  line-height:1;color:#b4becd;letter-spacing:.35pt;white-space:nowrap}
-.ck.a{left:-.5pt}.ck.b{right:-.9pt}
-.no{position:absolute;left:28pt;width:26.4pt;top:50%;transform:translateY(-50%);text-align:right;font-size:7.6pt;
-  color:#8b97a8;line-height:1}
-.st{position:absolute;left:58.2pt;top:50%;transform:translateY(-52%);font-size:7pt;color:#0e756e;line-height:1}
-.de,.ko{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
-.de{left:73.6pt;width:173pt}
-.ko{left:269.5pt;width:207pt;font-family:var(--kr)}
-.hw{font-weight:600;font-size:calc(11.7pt*var(--j));line-height:1.3;text-align:justify}
-.hw .s,.hw .s span{font-weight:400;color:#5e6e83}
-.hw .bar{font-weight:400;color:#8b97a8}
-.hw u{text-decoration:none;border-bottom:1.5pt solid;padding-bottom:0;line-height:1}
-.hw u.gm{border-color:#2868b0}.hw u.gf{border-color:#e0a018}.hw u.gn{border-color:#3c9a5f}
-.um{position:relative;display:inline-block}
-.um:after{content:"¨";position:absolute;left:50%;top:.2em;transform:translateX(-50%)}
-.alt{font-size:calc(8.25pt*var(--j));line-height:1.36;color:#5e6e83;margin-top:.6pt;text-align:justify}
-.ex{font-family:VLora,Lora,'Noto Serif',Georgia,serif;font-size:calc(9.2pt*var(--k));line-height:1.38;color:#293853;
-  margin-top:2.4pt;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.ex b{font-weight:700;color:#1f2e4a}
-.mn{font-size:calc(10.7pt*var(--j));line-height:1.36;color:#5e6e83;text-align:justify;word-break:keep-all}
+/* 단어 줄 */
+.rows{position:absolute;left:12mm;right:12mm;top:74pt}
+.r{position:relative;height:51.9pt;border-bottom:.65pt solid #dde2ea}
+.mk{position:absolute;top:0;bottom:0;width:30.4pt;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.mk.a{left:0}.mk.b{right:0}
+.no{font-size:7.4pt;color:#6d7b8f;line-height:1;white-space:nowrap}
+i{font-style:normal}
+.no i{font-size:6.6pt;color:#0e756e;margin-left:1.4pt}
+.ck{align-self:stretch;display:flex;justify-content:space-between;font-family:VInter,Inter;font-weight:400;
+  font-size:10.6pt;line-height:1;color:#b4becd;margin:3.2pt -.9pt 0}
+.de,.ko{position:absolute;top:0;bottom:0;width:213pt;display:flex;flex-direction:column;justify-content:center;
+  --v:1}
+.de{left:38.8pt}
+.ko{left:275.4pt;font-family:var(--kr)}
+.hw{font-weight:600;font-size:calc(11.6pt*var(--v));line-height:1.25;text-align:justify}
+.hw .l{--k:1;font-size:calc(1em*var(--k))}
+.s,.s span{font-weight:400;color:#5e6e83}
+.bar{font-weight:400;color:#8b97a8;margin:0 -.02em}
+/* 관사의 성 표시. 아래 줄의 글자와 겹치지 않게 글자 가까이 긋는다 */
+u{text-decoration:underline 1.5pt;text-underline-offset:2pt;text-decoration-skip-ink:none}
+u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-decoration-color:#3c9a5f}
+.um{position:relative;display:inline-block;transform:scaleX(1.28);margin:0 .07em 0 .05em}
+.um:after{content:"¨";position:absolute;left:50%;top:.13em;transform:translateX(-50%) scaleX(.86);font-weight:600}
+.vc{font-weight:400;font-size:.74em;color:#5e6e83;margin-left:.6em;white-space:nowrap}
+.al{font-weight:400;font-size:calc(8.3pt*var(--v));line-height:1.3;color:#5e6e83;text-align:justify}
+.al.in{margin-left:6.5pt;white-space:nowrap;font-size:calc(8.3pt*var(--v)*var(--k))}
+.ex{--k:1;font-family:VLora,Lora,'Noto Serif',Georgia,serif;font-size:calc(9.3pt*var(--k)*var(--v));line-height:1.33;
+  color:#293853;margin-top:calc(3.2pt*var(--v));text-align:justify;hyphens:manual;
+  hyphenate-limit-chars:7 3 3}
+.ex.hy{hyphens:auto;-webkit-hyphens:auto}
+.ex b{font-weight:700;color:#1f2e4a;hyphens:none;-webkit-hyphens:none}
+.ex.sm b{hyphens:manual;-webkit-hyphens:manual}
+.ex.au b{hyphens:auto;-webkit-hyphens:auto}
+.mn{--k:1;font-size:calc(10.7pt*var(--k)*var(--v));line-height:1.33;color:#5e6e83;text-align:justify;word-break:keep-all}
 .mn b{font-weight:600;color:#1f2e4a}
-.mn .pos{font-size:calc(7.2pt*var(--j));margin-left:4.5pt;white-space:nowrap}
-.tr{font-size:calc(8.6pt*var(--k));line-height:1.45;color:#5e6e83;margin-top:4pt;text-align:justify;word-break:keep-all}
-.ft{position:absolute;right:14mm;top:803pt;font-size:7.9pt;color:#5e6e83;line-height:12.6pt}
+.mn .pos{font-size:.68em;margin-left:4.5pt;white-space:nowrap}
+.tr{--k:1;font-size:calc(8.8pt*var(--k)*var(--v));line-height:1.4;color:#5e6e83;margin-top:calc(3pt*var(--v));
+  text-align:justify;word-break:keep-all}
+.tr.ba{word-break:normal}
+.ex.hy:after{content:"";display:inline-block;width:0}      /* 이것이 없으면 Chrome 이 문장의 마지막 낱말은 나누지 않는다 */
+.mn.ba{word-break:normal}
+.al{margin-top:calc(1.2pt*var(--v))}.al.in{margin-top:0}
+.hw:has(u)+.al{margin-top:calc(2.4pt*var(--v))}             /* 관사 밑줄과 비슷한 말 사이 */
+.tt .hw{line-height:1.21}.tt .al{line-height:1.2}
+.tt .ex{line-height:1.25;margin-top:calc(2pt*var(--v))}
+.tt .mn{line-height:1.24}.tt .tr{line-height:1.3;margin-top:calc(1.8pt*var(--v))}
+.ft{position:absolute;left:12mm;right:12mm;top:805.4pt;display:flex;justify-content:space-between;
+  font-size:7.9pt;color:#5e6e83;line-height:12pt}
+.ft a{font-family:var(--kr);font-size:7.4pt;color:#8b97a8}
 .ft b{font-weight:600;color:#1f2e4a;margin-left:9pt}
+/* 첫 쪽 */
+.fp{padding:42pt 19mm 0;font-family:var(--kr)}
+.fp .top{display:flex;align-items:center}
+.fp .top img{height:21pt;margin-right:8pt}
+.fp .top .br{font-family:var(--la);font-size:13pt}
+.fp .top .ac{margin-left:auto;font-family:var(--la);font-size:8.6pt;color:#5e6e83}
+.fp h1{margin:37pt 0 0;font-size:15pt;line-height:1;font-weight:600;color:#374567}
+.fp h1 .pill{display:inline-block;vertical-align:2.2pt}
+.fp .lv{margin:10pt 0 0 -.045em;font-family:var(--la);font-weight:700;font-size:62pt;line-height:1.08;letter-spacing:-.03em;
+  color:#1f2e4a;white-space:nowrap}
+.fp .ds{margin:9pt 0 0;font-size:10.6pt;line-height:1.5;color:#5e6e83}
+.fp .qr{position:absolute;right:19mm;top:101pt;width:64pt;text-align:center;font-size:7pt;line-height:1.45;color:#5e6e83}
+.fp .qr svg{display:block;width:64pt;height:64pt;margin-bottom:5pt}
+.fp section{display:grid;grid-template-columns:66pt 1fr;margin-top:22pt;padding-top:14pt;border-top:.65pt solid #b4becd}
+.fp h2{margin:0;font-size:10.4pt;line-height:1.5;font-weight:600;color:#374567}
+.fp ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.fp ol li{position:relative;padding-left:15pt;font-size:9.4pt;line-height:1.62;color:#293853;counter-increment:n;word-break:keep-all}
+.fp ol li:before{content:counter(n);position:absolute;left:0;font-family:var(--la);font-weight:600;color:#0e756e}
+.fp .lg{display:grid;grid-template-columns:73pt 1fr 73pt 1fr;column-gap:8pt;row-gap:5.4pt;font-size:8.7pt;line-height:1.4;
+  color:#5e6e83;word-break:keep-all}
+.fp .lg dt{font-family:var(--la);font-size:9.6pt;line-height:1.27;color:#1f2e4a;font-weight:600;white-space:nowrap}
+.fp .lg dd{margin:0}
+.fp .lg .st{color:#0e756e}
+.fp .toc{display:grid;grid-auto-flow:column;column-gap:15pt}
+.fp .toc a{display:flex;align-items:center;height:var(--th);font-family:var(--la);font-size:8.2pt;color:#5e6e83;white-space:nowrap}
+.fp .toc a:before{content:"";width:6.2pt;height:6.2pt;margin-right:5.4pt;border:.7pt solid #a3afbf;border-radius:1.2pt}
+.fp .toc a b{margin-left:auto;font-weight:600;color:#1f2e4a}
+.fp .toc a b i{font-family:var(--kr);font-style:normal;font-weight:400;font-size:.92em;color:#5e6e83;margin-left:.6pt}
+.fp .more{margin:9pt 0 0;font-size:8.7pt;line-height:1.5;color:#5e6e83}
+.fp .more b{font-weight:600;color:#1f2e4a}
+/* 찾아보기 */
+#ix{position:absolute;left:0;top:0;width:122pt;visibility:hidden}
+.ic{position:absolute;top:64pt;width:122pt}
+.ie{display:flex;align-items:baseline;font-size:7.3pt;line-height:1.24;padding:.62pt 0;color:#1f2e4a}
+.ie i{flex:none;width:20pt;font-size:6.6pt;color:#8b97a8;text-align:right;padding-right:3pt;white-space:nowrap;letter-spacing:-.01em}
+.ie i.m{font-size:5.4pt}
+.ie span{flex:1;min-width:0;overflow-wrap:break-word}
+.ie b{flex:none;font-weight:400;color:#5e6e83;margin-left:4pt}
+.il{font-weight:700;font-size:10.4pt;line-height:1;color:#374567;padding:7.4pt 0 3pt 20pt}
+.ic .il:first-child{padding-top:0}
 '''
 
-# 줄 높이에 맞지 않는 줄은 예문·해석 글자부터 줄이고, 그래도 넘치면 단어·뜻 글자를 줄인다.
+# 인쇄하기 전에 Chrome 안에서 도는 코드: 줄바꿈과 간격 고르기 → 줄 높이에 맞추기 → 찾아보기 쪽 나누기.
+# 양쪽 맞춤에서는 다음 낱말이 줄 끝에 들어가지 못하면 그 줄의 띄어쓰기가 벌어진다. 띄어쓰기가 글자 크기의 OK배보다 넓은 줄은
+# 그 글만 글자 크기(몇 %)와 글자 사이(2%까지)를 바꿔 보고, 그래도 넓으면 독일어는 음절에서 나누고 해석은 낱말 안에서 줄을 바꾼다.
+# 예문 속 제시 단어(b)는 외울 낱말이라 되도록 나누지 않는다. 긴 합성어만 이음매에서 나누고, 이음매도 없는데 아주 벌어질 때만 음절에서 나눈다.
 FIT = r'''
+(function(){
+var OK=.43,R=document.createRange(),RP={left:0,wide:0,widest:0,small:1,hyph:0,cut:0,dict:1,pages:0,letters:[]};
+function css(e){return getComputedStyle(e)}
+function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function lines(e){return Math.round(e.offsetHeight/parseFloat(css(e).lineHeight))}
+function width(e){R.selectNodeContents(e);var b=R.getClientRects(),x=0,y=1e9;
+  for(var i=0;i<b.length;i++){x=Math.max(x,b[i].right);y=Math.min(y,b[i].left)}return x-y}
+/* [마지막 줄을 뺀 줄 가운데 가장 넓은 띄어쓰기(글자 크기의 몇 배), 줄 수, 마지막 줄의 폭(칸 폭의 몇 배)] */
+function look(e){
+  var c=css(e),f=parseFloat(c.fontSize),h=parseFloat(c.lineHeight),n=Math.round(e.offsetHeight/h);
+  if(n<2)return [0,n,1];
+  var w=document.createTreeWalker(e,4),t,m=[],q=e.getBoundingClientRect(),i,b,g=0;
+  while(t=w.nextNode())for(i=t.data.indexOf(' ');i>=0;i=t.data.indexOf(' ',i+1)){
+    R.setStart(t,i);R.setEnd(t,i+1);b=R.getClientRects()[0];
+    if(!b||b.width<.3)continue;
+    var l=Math.floor(((b.top+b.bottom)/2-q.top)/h);
+    if(l>=0&&l<n-1)m[l]=Math.max(m[l]||0,b.width/f)}
+  for(i=0;i<n-1;i++)g=Math.max(g,m[i]===undefined?3:m[i]);
+  R.selectNodeContents(e);b=R.getClientRects();var x=0;
+  for(i=0;i<b.length;i++)if(b[i].bottom>q.bottom-h*.6)x=Math.max(x,b[i].right-q.left);
+  return [g,n,x/q.width]}
+var KIND={ex:['ex','ex hy','ex hy sm','ex hy au'],tr:['tr','tr ba'],mn:['mn','mn ba']},MIN={ex:.915,tr:.9,mn:.85},LOW=.865;   /* 한 줄로 만들려고 글자를 줄이는 한계 */
+function kind(e){return e.className.slice(0,2)}
+function put(e,c){var k=kind(e);e.style.setProperty('--k',c[0]);e.style.letterSpacing=c[1]?c[1]+'em':'';e.className=KIND[k][c[2]]}
+var TRY=[[.98,0],[1.02,0],[1,.01],[1,-.01],[.97,-.005],[1.03,.005],[.96,0],[1.03,.012],[.96,-.01],[1.04,.015],[1,.02],[.95,-.012]];
+function tune(list){
+  var a=list.map(function(e){put(e,[1,0,0]);return {e:e,c:[1,0,0],v:+css(e).getPropertyValue('--v')||1}}),t;
+  a.forEach(function(s){var g=look(s.e);s.g=g[0];s.n=g[1];s.w=g[2]});
+  /* 두 줄인데 첫 줄이 벌어지거나 마지막 줄에 짧은 낱말만 남으면, 글자를 조금 줄여 한 줄로 */
+  one(a.filter(function(s){return s.n===2&&(s.g>OK||s.w<.26)}));
+  /* 세 줄 이상인데 마지막 줄에 짧은 낱말만 남으면 한 줄 줄이기 */
+  t=a.filter(function(s){return s.n>2&&s.w<.3});
+  [[.98,-.005],[.96,-.01],[.94,-.012]].forEach(function(c){
+    t.forEach(function(s){put(s.e,[c[0],c[1],0])});
+    t=t.filter(function(s){var g=look(s.e);
+      if(g[1]<s.n){s.n=g[1];s.g=g[0];s.w=g[2];s.c=[c[0],c[1],0];return false}return true})});
+  t.forEach(function(s){put(s.e,s.c)});
+  /* 벌어진 줄: 크기와 글자 사이를 바꿔 보기 → 제시 단어가 아닌 낱말을 음절에서 나누기 → 한계를 낮춰 한 줄로 →
+     긴 제시 단어를 합성어의 이음매에서 나누기 → 그래도 아주 넓으면 제시 단어도 음절에서 나누기 */
+  function pass(h,lim){
+    var u=a.filter(function(s){return s.g>lim&&KIND[kind(s.e)][h]&&(h!==2||s.e.textContent.indexOf('\u00ad')>0)});
+    (h?[[1,0]].concat(TRY):TRY).forEach(function(c){
+      if(!u.length)return;
+      u.forEach(function(s){put(s.e,[c[0],c[1],h])});
+      u=u.filter(function(s){var g=look(s.e);
+        /* 음절에서 나눈 뒤 마지막 줄에 꼬리만 남는 것(Medika-ment.)은 아주 벌어진 줄에서만 받는다 */
+        if(c[0]*s.v>=LOW&&g[1]<=s.n&&g[0]<s.g-(h>s.c[2]?.08:.015)&&!(h&&g[1]===2&&g[2]<.17&&s.g<.75)){s.g=g[0];s.n=g[1];s.c=[c[0],c[1],h]}
+        return s.g>OK})});
+    a.forEach(function(s){put(s.e,s.c)})}
+  pass(0,OK);pass(1,OK);
+  one(a.filter(function(s){return s.n===2&&s.g>.55}),LOW);
+  pass(2,.5);
+  /* 낱말 안에 나눌 자리(U+00AD)가 있으면 Chrome 이 음절 사전을 쓰지 않으므로, 마지막 단계에서는 지우고 해 본다 */
+  t=a.filter(function(s){return s.g>.75&&KIND[kind(s.e)][3]});
+  t.forEach(function(s){s.b=all('b',s.e).map(function(b){var x=b.textContent;b.textContent=x.replace(/\u00ad/g,'');return [b,x]})});
+  pass(3,.75);
+  t.forEach(function(s){if(s.c[2]!==3)s.b.forEach(function(x){x[0].textContent=x[1]})});
+  /* 그래도 벌어지면 더 줄여서 다음 낱말을 끌어오거나 더 키워서 채우기 */
+  a.forEach(function(s){
+    var hs=s.c[2]||!KIND[kind(s.e)][3]?[s.c[2]]:[0,1],hit=s.g>.6;
+    if(hit)[[.93,-.01],[.91,-.012],[.89,-.012],[1.05,.02],[1.06,.03]].forEach(function(c){hs.forEach(function(h){
+      if(s.g<=.5||c[0]*s.v<LOW)return;
+      put(s.e,[c[0],c[1],h]);var g=look(s.e);if(g[1]<=s.n&&g[0]<s.g-.05){s.g=g[0];s.c=[c[0],c[1],h]}})});
+    if(hit)put(s.e,s.c)})}
+function one(t,min){
+  t.forEach(function(s){put(s.e,[1,0,0]);s.e.style.whiteSpace='nowrap'});
+  t.forEach(function(s){s.r=s.e.clientWidth/width(s.e)});
+  t.forEach(function(s){s.e.style.whiteSpace='';
+    if(s.r*css(s.e).getPropertyValue('--v')>=(min||MIN[kind(s.e)]))for(var k=s.r-.003,i=0;i<4;i++,k-=.005){put(s.e,[k.toFixed(3),0,0]);
+      if(lines(s.e)===1){s.c=[k.toFixed(3),0,0];s.g=0;s.n=1;s.w=1;return}}
+    put(s.e,s.c)})}
+/* 줄 높이를 넘는 칸의 예문·해석에서 한 줄 줄이기 */
+function fewer(list){
+  var a=list.map(function(e){return {e:e,c:[+css(e).getPropertyValue('--k'),parseFloat(e.style.letterSpacing)||0,KIND[kind(e)].indexOf(e.className)],n:lines(e)}});
+  one(a.filter(function(s){return s.n===2}),LOW);
+  a.filter(function(s){return s.n>2}).forEach(function(s){
+    for(var k=.98;k>.868;k-=.015)for(var h=0;h<2;h++){put(s.e,[k.toFixed(3),-.006,h]);var g=look(s.e);if(g[1]<s.n&&g[0]<.6)return}
+    put(s.e,s.c)})}
+function used(c){var t=0,k=c.children;for(var i=0;i<k.length;i++)t+=k[i].offsetHeight+parseFloat(css(k[i]).marginTop);return t}
 function fit(){
-  var rows=[].slice.call(document.querySelectorAll('.r')),todo=rows,n=0;
-  function over(r){var h=r.clientHeight-5;
-    return Math.max(inner(r.querySelector('.de')),inner(r.querySelector('.ko')))>h}
-  function inner(c){var t=0;for(var i=0;i<c.children.length;i++){var e=c.children[i],s=getComputedStyle(e);
-    t+=e.offsetHeight+parseFloat(s.marginTop)}return t}
-  while(todo.length&&n<24){
-    var bad=todo.filter(over);
-    bad.forEach(function(r){var k=+r.dataset.k||1,j=+r.dataset.j||1;
-      if(k>0.72)k-=0.04;else if(j>0.8)j-=0.04;else{k-=0.03;j-=0.02}
-      r.dataset.k=k;r.dataset.j=j;r.style.setProperty('--k',k.toFixed(2));r.style.setProperty('--j',j.toFixed(2))});
-    todo=bad;n++}
-  document.documentElement.dataset.left=todo.length;
-  if(todo.length)document.title='OVERFLOW '+todo.length;
-}
-(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fit);
+  var W=document.querySelector('.de').clientWidth,RH=document.querySelector('.r').clientHeight;
+  /* 제시 단어: 칸보다 조금 길면 글자를 줄여 한 줄로, 비슷한 말(=)은 자리가 있으면 같은 줄에 */
+  var L=all('.hw .l');L.forEach(function(l){l.style.whiteSpace='nowrap'});
+  var lw=L.map(width);
+  L.forEach(function(l,i){if(lw[i]>W){if(W/lw[i]>=.85){l.style.setProperty('--k',(W/lw[i]-.004).toFixed(3));lw[i]=W}
+    else{l.style.whiteSpace='';lw[i]=1e4}}});
+  var A=all('.al').map(function(e){return {e:e,l:[].slice.call(e.parentNode.querySelectorAll('.hw .l'))}});
+  A.forEach(function(x){x.e.style.whiteSpace='nowrap'});
+  A.forEach(function(x){x.a=width(x.e)});
+  A.forEach(function(x){x.e.style.whiteSpace='';
+    x.l=x.l.filter(function(l){return lw[L.indexOf(l)]+x.a+9<=W})[0];
+    if(x.l){x.e.className='al in';x.l.appendChild(x.e)}});
+  ['.ex','.tr','.mn'].forEach(function(q){tune(all(q))});
+  /* 뜻이 두 줄인데 괄호 설명 앞에서 벌어지면 괄호부터 다음 줄로 */
+  all('.mn b').forEach(function(b){var m=b.parentNode,t=b.firstChild,i=t?t.data.indexOf(' ('):-1;
+    if(i>0&&look(m)[0]>.5){t.splitText(i+1);t.data=t.data.slice(0,i);b.insertBefore(document.createElement('br'),t.nextSibling);tune([m])}});
+  /* 줄 높이를 넘는 칸: 남녀 짝을 한 줄로 → 줄 사이 좁히기 → 글자를 2%씩 줄이기 */
+  /* pad: 줄 위아래에 비워 둘 높이(pt). 남녀 짝 두 줄에 예문 한 줄인 칸은 5pt를 비우고 그대로 들어간다 */
+  function over(list,pad){var h=RH-pad*4/3;return list.filter(function(c){return used(c)>h})}
+  var bad=over(all('.de,.ko'),5);
+  bad.forEach(function(c){var h=c.querySelector('.hw');if(!h||h.children.length!==2||h.querySelector('.al'))return;
+    var a=h.children[0],b=h.children[1],l=a.cloneNode(true),sep=document.createElement('span'),w;
+    sep.className='s';sep.textContent=' / ';l.appendChild(sep);
+    [].slice.call(b.childNodes).forEach(function(n){l.appendChild(n.cloneNode(true))});
+    l.style.setProperty('--k',1);l.style.whiteSpace='nowrap';h.appendChild(l);w=width(l);
+    if(W/w>=.9){h.removeChild(a);h.removeChild(b);if(w>W)l.style.setProperty('--k',(W/w-.004).toFixed(3))}else h.removeChild(l)});
+  /* 비슷한 말이 따로 한 줄인 칸: 제시 단어의 글자를 조금 줄여 비슷한 말을 그 줄 끝에(남녀 짝은 두 줄을 똑같이 줄인다) */
+  over(bad,5).forEach(function(c){var e=c.querySelector('.al'),l=all('.hw .l',c);if(!e||e.className!=='al')return;
+    l.forEach(function(x){x.style.setProperty('--k',1)});e.className='al in';l[0].style.whiteSpace='nowrap';l[0].appendChild(e);
+    var k=(W-2)/width(l[0]);
+    if(k>=.85)l.forEach(function(x){x.style.setProperty('--k',Math.min(1,k).toFixed(3))});
+    else{c.insertBefore(e,c.querySelector('.ex'));e.className='al'}});
+  bad=over(bad,5);fewer([].concat.apply([],bad.map(function(c){return all('.ex,.tr',c)})));
+  bad=over(bad,5);bad.forEach(function(c){c.classList.add('tt')});bad=over(bad,2.4);
+  for(var v=.98;bad.length&&v>.74;v-=.02){
+    bad.forEach(function(c){c.style.setProperty('--v',v.toFixed(2))});
+    tune([].concat.apply([],bad.map(function(c){return all('.ex,.tr,.mn',c)})));
+    bad=over(bad,2.4)}
+  RP.left=bad.length;
+  all('.de,.ko').forEach(function(c){RP.small=Math.min(RP.small,+(c.style.getPropertyValue('--v')||1))});
+  all('.ex,.tr,.mn').forEach(function(e){var g=look(e)[0];if(g>.6)RP.wide++;RP.widest=Math.max(RP.widest,+g.toFixed(2))});
+  RP.hyph=all('.ex.hy').length;RP.cut=all('.ex.sm,.ex.au').length;
+  /* 쓰지 않은 나눌 자리는 지운다(남겨 두면 PDF 에서 그 낱말을 검색할 때 걸리지 않는다) */
+  all('.ex b').forEach(function(b){if(!/ (sm|au)/.test(b.parentNode.className))b.textContent=b.textContent.replace(/\u00ad/g,'')})}
+/* 찾아보기: 네 단에 차례로 채우고, 쪽 머리에 그 쪽의 처음 낱말과 끝 낱말을 적는다 */
+function index(){
+  var src=document.getElementById('ix'),tp=document.getElementById('ixp');if(!src)return;
+  var H=737*4/3,no=+tp.dataset.no,es=[].slice.call(src.children),hs=es.map(function(e){return e.getBoundingClientRect().height});
+  var i=0,n=es.length;
+  while(i<n){
+    var pg=tp.content.firstElementChild.cloneNode(true),first=null,last=null;pg.id='p'+no;pg.querySelector('.ft b').textContent=no;
+    for(var c=0;c<4&&i<n;c++){
+      var col=document.createElement('div'),y=0;col.className='ic';col.style.left=(34.02+c*135.08)+'pt';pg.appendChild(col);
+      while(i<n){
+        var hd=es[i].className==='il',need=hs[i]+(hd?(hs[i+1]||0)+(hs[i+2]||0):0);
+        if(!y&&hd)need-=7.4*4/3;
+        if(y+need>H)break;
+        y+=hs[i]-(!y&&hd?7.4*4/3:0);
+        if(hd)RP.letters.push([es[i].textContent,no]);
+        else{first=first||es[i].dataset.w;last=es[i].dataset.w}
+        col.appendChild(es[i]);i++}}
+    pg.querySelector('.gw').textContent=first+' – '+last;
+    document.body.insertBefore(pg,src);no++}
+  src.parentNode.removeChild(src);RP.pages=no-1}
+function run(){
+  try{fit();index();document.title='FIT '+JSON.stringify(RP)}
+  catch(e){document.title='ERROR '+e.message}}
+/* Chrome 은 독일어 음절 사전을 처음 쓸 때 불러온다. 시험 낱말이 두 줄로 나뉘는 것을 보고 시작한다. */
+function wait(n){var h=document.getElementById('hp');if(h.offsetHeight>20||n>200){RP.dict=h.offsetHeight>20?1:0;document.body.removeChild(h);run()}else setTimeout(function(){wait(n+1)},20)}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){wait(0)});
+})();
 '''
+
+PER = 14        # 한 쪽에 넣는 단어 수. 5쪽이 70단어라서 앱의 주차별 목표(70·140·210·280·420개)와 쪽이 맞아떨어진다
+UNIT = 5        # 차례와 책갈피 한 칸에 묶는 쪽 수(70단어)
+APP = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/'
+# APP 주소의 QR 코드(33×33칸, 한 줄이 16진수 하나). 주소를 바꾸면 이것도 새로 만든다
+QR = ('1fc50f27f 104fbcc41 175c30d5d 175aaef5d 175a97b5d 1055f4841 1fd55557f 001f22d00 17c7e857c 1b249f26d 13f0f9dd6 '
+      '041d629dc 16e90973a 153a9b843 11716ddc6 0d81718fc 0778885b9 1d9e57aef 07c539df6 122376dfe 1ace085b9 1a9e9788d '
+      '16f775c3e 163363edd 1ccae97f3 00169f715 1fccf8b56 105ab1b1f 175e295fa 175e97e97 175730e60 104dc6d14 1fde897e2')
+
+
+def num(n):
+    return '{:,}'.format(n)
+
+
+def meanings(w):
+    """(뜻, 더 받는 답, 품사). 더 받는 답 가운데 뜻에 이미 적힌 말은 뺀다(띄어쓰기·괄호·물결표만 다른 것도 같은 말로 본다)."""
+    mean, pos = split_ko(w['ko'])
+
+    def key(s):
+        return re.sub(r'[\s~()·…]', '', s)
+    have = {key(x) for x in re.split(r'[,;/]', mean)} | {key(mean)}
+    alt = []
+    for a in w.get('koAlt') or []:
+        if key(a) not in have:
+            have.add(key(a))
+            alt.append(a)
+    return mean, alt, pos
+
+
+def synonyms(w):
+    """비슷한 말(deAlt). 채점용으로 적어 둔 것 가운데 제시 단어와 같은 말(붙임표만 다르거나, / 나 ↔ 로 묶인 말의 한쪽)과 되풀이를 뺀다."""
+    def key(s):
+        return re.sub(r'[^a-zäöüß]', '', s.lower())
+
+    def toks(s):
+        return {key(x) for x in re.split(r'[\s/]+', re.sub(r'\+ ?[ADGN]\b', '', s))}
+    de = w['de']
+    same = {re.sub(r', .*$', '', p).lower().replace('-', '') for x in (de, re.sub(r'\([^)]*\)', '', de), re.sub(r'[()]', '', de)) for p in variants(x)}
+    many = re.search(r'[/↔(]', re.sub(r', /(?= |$)', '', de))
+    out = []
+    for x in w.get('deAlt') or []:
+        if x.lower().replace('-', '') in same or (many and toks(x) <= toks(de.replace('|', '')) | {'der', 'die', 'das'}):
+            continue
+        dup = [i for i, y in enumerate(out) if key(re.sub(r'\s*\+ .*$', '', y)) == key(re.sub(r'\s*\+ .*$', '', x))]
+        if dup:                                           # sich beklagen über, sich beklagen über + A → 격이 적힌 쪽
+            if '+' in x and '+' not in out[dup[0]]:
+                out[dup[0]] = x
+        else:
+            out.append(x)
+    return out
 
 
 def row_html(no, w, star):
-    mean, pos = split_ko(w['ko'])
-    alt = w.get('deAlt') or []
-    ka = w.get('koAlt') or []
+    mean, ka, pos = meanings(w)
+    alt = synonyms(w)
     mn = '<b>%s</b>' % esc(mean) + (', ' + esc(', '.join(ka)) if ka else '')
     if pos and pos != '명사':
-        mn += '\u2060<span class="pos">%s</span>' % esc(pos)
-    ck = '○○○'
-    return ('<div class="r"><div class="ck a">%s</div><div class="no">%d</div>%s'
+        mn += '<span class="pos">%s</span>' % esc(pos)
+    head = head_html(w['de'])
+    if w.get('vc'):                                       # 현재형에서 바뀌는 모음(a→ä)
+        head = re.sub(r'</div>$', '<span class="vc">%s</span></div>' % esc(w['vc']), head)
+    mark = '<div class="no">%s%s</div><div class="ck"><i>○</i><i>○</i><i>○</i></div>' % (num(no), '<i>★</i>' if star else '')
+    return ('<div class="r"><div class="mk a">%s</div>'
             '<div class="de"><div class="hw">%s</div>%s<div class="ex" lang="de">%s</div></div>'
             '<div class="ko"><div class="mn">%s</div><div class="tr">%s</div></div>'
-            '<div class="ck b">%s</div></div>') % (
-        ck, no, '<div class="st">★</div>' if star else '', head_html(w['de']),
-        '<div class="alt">= %s</div>' % esc(', '.join(alt)) if alt else '',
-        ex_html(w['de'], pos, w.get('ex', '')), mn, esc(w.get('exKo', '')), ck)
+            '<div class="mk b">%s</div></div>') % (
+        mark, head, '<span class="al">= %s</span>' % esc(', '.join(alt)) if alt else '',
+        ex_html(w['de'], pos, w.get('ex', '')), mn, esc(w.get('exKo', '')), mark)
+
+
+# ---------------------------------------------------------------- 찾아보기
+def fold(s):
+    """ABC순으로 놓을 때 쓰는 꼴: ä·ö·ü는 a·o·u, ß는 ss로 보고 글자와 띄어쓰기만 남긴다."""
+    s = unicodedata.normalize('NFD', s.lower().replace('ß', 'ss'))
+    return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', '', s)).strip()
+
+
+LEAD = re.compile(r'^((?:der|die|das)(?:/(?:der|die|das))*|\(sich\)|sich|jd[mn]\.) (?=\S)')
+
+
+def index_words(w):
+    """표제어 하나 → 찾아보기에 놓을 [(앞말: 관사·sich·jdm., 낱말)]. 남녀 짝은 글자가 이어지면 하나로 적는다."""
+    pos = split_ko(w['ko'])[1]
+    parts = w['de'].split(' ↔ ')
+    if any(' ' in re.sub(r'^(?:der|die|das) ', '', x) for x in parts):      # an Bedeutung gewinnen ↔ verlieren 은 나누지 않는다
+        parts = [w['de']]
+    out = []
+    for p in (q for x in parts for q in variants(x)):
+        p = re.sub(r'\s*\((?:Pl|[a-zA-Z°%]{1,2})\)', '', p)
+        m = LEAD.match(p)
+        lead, rest = (m.group(1), p[m.end():]) if m else ('', p)
+        if '…' in rest or '...' in rest:
+            ws = [rest]
+        elif lead == 'der/die/das':                       # der/die/das erste, zweite, …
+            lead, ws = '', rest.split(', ')
+        elif lead[:1] == 'd':                             # 명사: 복수형 자리를 뗀다
+            ws = [re.sub(r', (?:-|⸚|/|[A-ZÄÖÜ]|die |das ).*$', '', rest)]
+        elif pos == '수사':
+            ws = rest.split(', ')
+        else:                                             # dieser, diese, dieses → dieser
+            ws = [rest.split(', ')[0]]
+        for x in ws:                                      # 격 표시, 빈 괄호, 끝에 남은 빗금을 뗀다
+            x = re.sub(r'\s*\+ [A-Z][a-z]*(?=\W|$)', '', x)
+            x = re.sub(r'\s*\((?:\s*/\s*)*\)', '', x)
+            x = re.sub(r'(?:\s*/)+\s*$', '', x).replace('|', '').strip()
+            if x and not (out and fold(out[-1][1]) == fold(x) and out[-1][0] == lead):
+                out.append((lead, x))
+    if len(out) == 2 and out[0][0] == 'der' and out[1][0] == 'die':
+        a, b = fold(out[0][1]), fold(out[1][1])
+        if a[:max(3, len(a) - 2)] == b[:max(3, len(a) - 2)]:
+            out = out[:1]
+    return out
+
+
+def index_html(words):
+    es = []
+    for no, w in enumerate(words, 1):
+        for lead, x in index_words(w):
+            es.append((fold(re.sub(r'^(?:der|die|das|etwas) ', '', x)), x.lower(), no, lead, x))
+    es.sort()
+    out, letter = [], ''
+    for key, _, no, lead, x in es:
+        a = key[:1].upper()
+        if a != letter:
+            letter = a
+            out.append('<div class="il">%s</div>' % a)
+        out.append('<a class="ie" href="#p%d" data-w="%s"><i%s>%s</i><span>%s</span><b>%s</b></a>' % (
+            2 + (no - 1) // PER, esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(x), num(no)))
+    return ''.join(out), len(es)
+
+
+# ---------------------------------------------------------------- 쪽
+def head_block(L, exam, right, date=False):
+    logo = 'file://' + os.path.join(ROOT, 'assets', 'logo.png')
+    return ('<div class="hd"><img src="%s" alt=""><span class="br">SODA Vokalab</span><span class="pill">%s</span>%s%s'
+            '<span class="rg">%s</span></div>') % (
+        logo, esc(L['label']), '<span class="pill x">시험용</span>' if exam else '',
+        '<span class="dt">공부한 날<i></i>월<i></i>일</span>' if date else '', right)
+
+
+def foot_block(no):
+    return ('<div class="ft"><a href="#p1">↑ 차례</a><span>Sophia Deutsch Akademie<b>%s</b></span></div>') % no
+
+
+def word_page(L, exam, chunk, start, no, stars):
+    rows = ''.join(row_html(start + k + 1, w, w['i'] in stars) for k, w in enumerate(chunk))
+    return ('<div class="pg" id="p%d">%s<div class="sh">'
+            '<div class="d d1"><span>1일</span><span>3일</span><span>7일</span></div>'
+            '<div class="c c1"><b>독일어</b> 보고 <b>뜻</b> 말하기</div>'
+            '<div class="c c2"><b>뜻</b> 보고 <b>독일어</b> 말하기</div>'
+            '<div class="d d2"><span>1일</span><span>3일</span><span>7일</span></div></div>'
+            '<div class="fold"></div><div class="fl">접는 선</div><div class="rows">%s</div>%s</div>') % (
+        no, head_block(L, exam, '<span>단어</span>%s–%s' % (num(start + 1), num(start + len(chunk))), True),
+        rows, foot_block(no))
+
+
+def units(n):
+    """차례 한 칸씩: (첫 단어, 끝 단어, 쪽)"""
+    step = UNIT * PER
+    return [(a + 1, min(n, a + step), 2 + a // PER) for a in range(0, n, step)]
+
+
+def front_page(D, L, exam, words, last):
+    """첫 쪽: 제목, 쓰는 법, 기호, 차례. last 는 단어 쪽의 마지막 쪽 번호."""
+    n = len(words)
+    text = ' '.join(w['de'] for w in words)
+    sign = [('<u class="gm">der</u> <u class="gf">die</u> <u class="gn">das</u>',
+             '파랑 남성, 노랑 여성, 초록 중성'),
+            ('Baum<span class="s">, %s</span>' % soften('⸚e'), '복수형에서 모음이 바뀜 (Bäume)')]
+    if re.search(r', /( |$)', text):
+        sign.append(('Milch<span class="s">, /</span>', '복수형 없이 쓰는 명사'))
+    if '(Pl)' in text:
+        sign.append(('Eltern <span class="s">(Pl)</span>', '복수형으로만 쓰는 명사'))
+    if '|' in text:
+        sign.append((soften('an|rufen'), '분리 동사. | 앞이 떨어집니다'))
+    if re.search(r'\+ [ADG]', text):
+        sign.append(('<span class="s">+ D, + A, + G</span>', '3격, 4격, 2격과 함께 씁니다'))
+    if any(synonyms(w) for w in words):
+        sign.append(('<span class="s">= unbedingt</span>', '뜻이 같거나 비슷한 말'))
+    if any(w.get('vc') for w in words):
+        sign.append(('<span class="s">e→i</span>', 'du, er/sie/es에서 바뀌는 모음'))
+    if not exam and any(w.get('x') for w in words):
+        sign.append(('<span class="st">★</span>', '시험용 PDF에도 있는 시험 필수 단어'))
+    us = units(n)
+    per_col = max(4, -(-len(us) // 4))
+    toc = ''.join('<a href="#p%d">%s–%s<b>%d<i>쪽</i></b></a>' % (p, num(a), num(b), p) for a, b, p in us)
+    desc = esc(L.get('desc') or '%s단어' % num(n))
+    if exam:
+        desc = '%s 필수 단어 %s개' % (esc((D['exam'][L['id']]).get('name', '')), num(n))
+    d = []
+    for y, r in enumerate(QR.split()):
+        bits = bin(int(r, 16))[2:].zfill(33)
+        d += ['M%d %dh%dv1h-%dz' % (m.start(), y, len(m.group()), len(m.group())) for m in re.finditer('1+', bits)]
+    qr = '<svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#1f2e4a" d="%s"/></svg>' % ''.join(d)
+    return ('<div class="pg fp" id="p1"><div class="top"><img src="file://%s" alt=""><span class="br">SODA Vokalab</span>'
+            '<span class="ac">Sophia Deutsch Akademie</span></div>'
+            '<h1>단어장%s</h1><div class="lv">%s</div><p class="ds">%s</p>'
+            '<a class="qr" href="%s">%s발음 듣기와 테스트는<br>Vokalab 앱에서</a>'
+            '<section><h2>쓰는 법</h2><ol>'
+            '<li>가운데 점선을 따라 종이를 뒤로 접습니다.</li>'
+            '<li>독일어 쪽을 보고 뜻을 말합니다. 종이를 뒤집어 맞았는지 확인합니다.</li>'
+            '<li>익숙해지면 뜻 쪽을 보고 독일어를 말합니다. 명사는 관사와 복수형까지 말합니다.</li>'
+            '<li>공부한 날을 적어 두고 1일, 3일, 7일 뒤에 다시 합니다. 맞힌 단어는 그날의 ○를 칠합니다.</li></ol></section>'
+            '<section><h2>기호</h2><dl class="lg" style="margin:0">%s</dl></section>'
+            '<section><h2>차례</h2><div><div class="toc" style="--th:%.1fpt;grid-template-rows:repeat(%d,auto);grid-template-columns:repeat(4,1fr)">%s</div>'
+            '<p class="more"><a href="#p%d"><b>찾아보기</b> ABC순 단어 목록 <b>%d</b>쪽</a><br>'
+            '한 쪽에 14단어, 다섯 쪽에 70단어입니다. 단어 번호는 Vokalab 앱과 같고, 쪽 번호는 인쇄 창에 넣는 쪽 번호와 같습니다.</p></div></section></div>') % (
+        os.path.join(ROOT, 'assets', 'logo.png'), '<span class="pill x">시험용</span>' if exam else '', esc(L['label']), desc,
+        APP, qr, ''.join('<dt>%s</dt><dd>%s</dd>' % x for x in sign), min(18, 236 / per_col), per_col, toc, last + 1, last + 1)
+
+
+def pick(D, lv, exam, limit=None):
+    """(레벨, 이 PDF에 넣는 단어 목록). 순서와 번호는 앱의 전체 학습·시험용 학습과 같다."""
+    L = [x for x in D['levels'] if x['id'] == lv][0]
+    by = {w['i']: w for w in L['words']}
+    words = [by[i] for i in D['exam'][lv]['seq'] if i in by] if exam else L['words']
+    return L, words[:limit] if limit else words
 
 
 def build_html(D, lv, exam, limit=None):
-    L = [x for x in D['levels'] if x['id'] == lv][0]
-    seq = (D.get('exam') or {}).get(lv, {}).get('seq', [])
-    by = {w['i']: w for w in L['words']}
-    xs = set(seq)
-    words = [by[i] for i in seq if i in by] if exam else L['words']
-    if limit:
-        words = words[:limit]
-    per = ROWS[lv]
+    L, words = pick(D, lv, exam, limit)
+    stars = set() if exam else set((D.get('exam') or {}).get(lv, {}).get('seq', []))
     title = 'Vokalab 단어장 %s%s' % (L['label'], ' 시험용' if exam else '')
-    logo = 'file://' + os.path.join(ROOT, 'assets', 'logo.png')
-    pages = []
-    for p in range(0, len(words), per):
-        chunk = words[p:p + per]
-        rows = ''.join(row_html(p + k + 1, w, (not exam) and w['i'] in xs) for k, w in enumerate(chunk))
-        pages.append(
-            '<div class="pg"><div class="hd"><img src="%s" alt=""><span class="br">SODA Vokalab</span>'
-            '<span class="pill">%s</span>%s<span class="rg"><span>단어</span>%d–%d</span></div>'
-            '<div class="sh"><div class="d d1"><span>1</span><span>3</span><span>7</span></div>'
-            '<div class="c c1"><b>독일어</b> 보고 <b>뜻</b> 말하기</div>'
-            '<div class="c c2"><b>뜻</b> 보고 <b>독일어</b> 말하기</div>'
-            '<div class="d d2"><span>1</span><span>3</span><span>7</span></div></div>'
-            '<div class="fold"></div><div class="fl">접는 선</div>'
-            '<div class="rows" style="--h:%.3fpt">%s</div>'
-            '<div class="ft">Sophia Deutsch Akademie<b>%d</b></div></div>' % (
-                logo, esc(L['label']), '<span class="pill x">시험용</span>' if exam else '',
-                p + 1, p + len(chunk), AREA / per, rows, p // per + 1))
-    body = ''.join(pages)
+    n = len(words)
+    last = 1 + -(-n // PER)
+    pages = [front_page(D, L, exam, words, last)]
+    for p in range(0, n, PER):
+        pages.append(word_page(L, exam, words[p:p + PER], p, 2 + p // PER, stars))
+    ix, _ = index_html(words)
+    tail = ('<template id="ixp" data-no="%d"><div class="pg">%s%s</div></template><div id="ix">%s</div>') % (
+        last + 1, head_block(L, exam, '<span>찾아보기</span><span class="gw" style="font-family:var(--la);margin:0"></span>'),
+        foot_block(0), ix)
+    tail += ('<div id="hp" lang="de" style="position:absolute;left:0;top:0;width:60pt;visibility:hidden;font:9pt/12pt VLora;'
+             'hyphens:auto">Arbeitsbedingungen und</div>')
+    body = ''.join(pages) + tail
     return title, ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title>'
                    '<style>%s%s</style></head><body>%s<script>%s</script>'
-                   '</body></html>') % (esc(title), fonts_css(set(re.sub(r'<[^>]+>', '', body))), CSS, body, FIT), len(words)
+                   '</body></html>') % (esc(title), fonts_css(set(re.sub(r'<[^>]+>', '', body)) | set('0123456789–¨-')), CSS,
+                                        body, FIT), n
 
 
 # ---------------------------------------------------------------- 글꼴
@@ -739,43 +1207,88 @@ def chrome():
     sys.exit('Chrome 또는 Chromium 을 찾지 못했습니다. 환경 변수 CHROME 에 실행 파일 경로를 넣어 주세요.')
 
 
-def to_pdf(html_path, pdf_path, title):
+def finish(pdf, title, outline, report):
+    """책갈피와 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키게 바꾼다."""
+    import pikepdf
+    pages = list(pdf.pages)
+    top = float(pages[0].MediaBox[3])
+    # Chrome 은 링크를 「이름 붙은 자리」로 적는데, 핸드폰의 PDF 뷰어 가운데에는 이것을 따라가지 못하는 것이 있다.
+    # 그래서 /Dest 에 쪽과 위치를 직접 적는다(grammatik/tools/pdf-build.py 와 같은 방식).
+    named = pdf.Root.get('/Dests')
+    idx = {pg.objgen: i for i, pg in enumerate(pages)}
+    lost = links = 0
+    for pg in pages:
+        for a in pg.get('/Annots') or []:
+            d = a.get('/Dest')
+            if not isinstance(d, (pikepdf.Name, pikepdf.String)):
+                continue
+            links += 1
+            t = named.get('/' + str(d).lstrip('/')) if named is not None else None
+            if not isinstance(t, pikepdf.Array) or t[0].objgen not in idx:
+                lost += 1
+                continue
+            a.Dest = pikepdf.Array([t[0], pikepdf.Name.XYZ, 0, top, 0])
+    if '/Dests' in pdf.Root:
+        del pdf.Root['/Dests']
+    with pdf.open_outline() as ol:
+        def item(text, no):
+            return pikepdf.OutlineItem(text, no - 1, 'XYZ', left=0, top=top)
+        ol.root.append(item('쓰는 법과 차례', 1))
+        words = item('단어', 2)
+        words.children.extend(item('%s–%s' % (num(a), num(b)), p) for a, b, p in outline)
+        ol.root.append(words)
+        if report.get('letters'):
+            ix = item('찾아보기', report['letters'][0][1])
+            ix.children.extend(item(a, p) for a, p in report['letters'])
+            ix.is_closed = True
+            ol.root.append(ix)
+    for k in list(pdf.docinfo.keys()):                    # 만든 시각을 빼서, 내용이 같으면 파일도 같게
+        del pdf.docinfo[k]
+    for k, v in DOCINFO.items():
+        pdf.docinfo[k] = v
+    pdf.docinfo['/Title'] = title
+    pdf.Root.PageMode = pikepdf.Name.UseOutlines
+    pdf.Root.Lang = pikepdf.String('ko-KR')
+    pdf.Root.ViewerPreferences = pikepdf.Dictionary(DisplayDocTitle=True)
+    if lost:
+        print('주의: 갈 곳을 찾지 못한 링크가 %d개 있습니다.' % lost, file=sys.stderr)
+    return links
+
+
+DOCINFO = {'/Author': 'Sophia Deutsch Akademie', '/Subject': '접어서 가리기 + 예문', '/Creator': 'tools/vokalab_pdf.py'}
+
+
+def to_pdf(html_path, pdf_path, title, outline):
+    """인쇄하고 다듬는다. → 화면 코드(FIT)의 보고 {left, wide, widest, small, hyph, cut, dict, pages, letters}"""
     tmp = pdf_path + '.tmp'
     subprocess.run([chrome(), '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
                     '--disable-pdf-tagging', '--virtual-time-budget=600000', '--print-to-pdf=' + tmp,
                     'file://' + html_path],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=1800)
-    info = {'/Title': title, '/Author': 'Sophia Deutsch Akademie', '/Subject': '접어서 가리기 + 예문',
-            '/Creator': 'tools/vokalab_pdf.py'}
-    left = ''
-    try:                                                  # 다시 압축해 크기를 줄이고 문서 정보를 넣는다
+    try:                                                  # 다시 압축해 크기를 줄이고 책갈피와 문서 정보를 넣는다
         import pikepdf
+        pikepdf.settings.set_flate_compression_level(9)
         with pikepdf.open(tmp) as pdf:
-            left = str(pdf.docinfo.get('/Title', ''))
-            for k in list(pdf.docinfo.keys()):            # 만든 시각을 빼서, 내용이 같으면 파일도 같게
-                del pdf.docinfo[k]
-            for k, v in info.items():
-                pdf.docinfo[k] = v
+            said, n = str(pdf.docinfo.get('/Title', '')), len(pdf.pages)
+            report = json.loads(said[4:]) if said.startswith('FIT ') else {}
+            finish(pdf, title, outline, report)
             pdf.save(pdf_path, compress_streams=True, recompress_flate=True, deterministic_id=True,
                      object_stream_mode=pikepdf.ObjectStreamMode.generate)
         os.remove(tmp)
     except ImportError:
-        try:
-            from pypdf import PdfReader, PdfWriter
-            rd = PdfReader(tmp)
-            left = str((rd.metadata or {}).get('/Title', ''))
-            w = PdfWriter(clone_from=rd)
-            w.metadata = None
-            w.add_metadata(info)
-            w.compress_identical_objects()
-            with open(pdf_path, 'wb') as f:
-                w.write(f)
-            os.remove(tmp)
-        except ImportError:
-            os.replace(tmp, pdf_path)
-    if left.startswith('OVERFLOW'):
-        print('주의: 줄 높이에 맞추지 못한 줄이 %s개 있습니다 (%s).' % (left.split()[-1], os.path.basename(pdf_path)),
-              file=sys.stderr)
+        print('pikepdf 가 없어 책갈피를 넣지 못했고 링크를 고치지 못했습니다. pikepdf 를 설치하고 다시 만들어 주세요.', file=sys.stderr)
+        os.replace(tmp, pdf_path)
+        return {}
+    name = os.path.basename(pdf_path)
+    if not report:
+        sys.exit('%s: 줄을 맞추는 코드가 끝나지 않았습니다(%s).' % (name, said[:200]))
+    if report['pages'] != n:
+        sys.exit('%s: 쪽 수가 맞지 않습니다(계산 %d, 실제 %d).' % (name, report['pages'], n))
+    if not report['dict']:
+        print('주의: Chrome 이 독일어 음절 사전을 불러오지 못해 띄어쓰기가 벌어진 줄이 남았습니다 (%s).' % name, file=sys.stderr)
+    if report['left']:
+        print('주의: 줄 높이에 맞추지 못한 칸이 %d개 있습니다 (%s).' % (report['left'], name), file=sys.stderr)
+    return report
 
 
 def stats(D):
@@ -810,7 +1323,7 @@ def main():
         return stats(D)
     os.makedirs(a.out, exist_ok=True)
     kinds = [True] if a.exam else [False] if a.all else [False, True]
-    for lv in a.levels or list(ROWS):
+    for lv in a.levels or [x['id'] for x in D['levels']]:
         for exam in kinds:
             if exam and not (D.get('exam') or {}).get(lv):
                 continue                                   # 시험용 목록이 없는 묶음(분야별 단어 7개)
@@ -819,13 +1332,14 @@ def main():
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
                 f.write(doc)
             out = os.path.join(a.out, 'vokalab-%s-%s.pdf' % (lv, 'exam' if exam else 'all'))
-            to_pdf(hp, out, title)
+            r = to_pdf(hp, out, title, units(n))
             if a.keep_html:
                 print('   html:', hp)
             else:
                 os.remove(hp)
-            print('%s  단어 %d개, %d쪽, %.1f MB' % (os.path.basename(out), n, -(-n // ROWS[lv]),
-                                               os.path.getsize(out) / 1e6))
+            print('%s  단어 %d개, %d쪽, %.1f MB  (넓은 띄어쓰기 %d곳, 가장 넓은 곳 %.2f · 가장 작게 줄인 칸 %d%% · 음절 나눔 %d곳, 그 가운데 제시 단어 %d곳)' % (
+                os.path.basename(out), n, r.get('pages', 0), os.path.getsize(out) / 1e6, r.get('wide', 0),
+                r.get('widest', 0), round(100 * r.get('small', 1)), r.get('hyph', 0), r.get('cut', 0)), flush=True)
 
 
 if __name__ == '__main__':
