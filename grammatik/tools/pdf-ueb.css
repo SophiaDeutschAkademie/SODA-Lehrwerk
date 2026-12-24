@@ -40,11 +40,11 @@ i,em{font-style:normal}
 .ft b{font-family:var(--la);font-weight:600;color:var(--ink);margin-left:9pt}
 .ft a+a{margin-left:12pt}
 
-/* 문항: 한 쪽을 같은 높이로 나눈다. 내용은 줄의 가운데 */
+/* 문항: 한 쪽을 같은 높이로 나눈다. 내용은 줄의 가운데. 내용이 많아 더 높은 문항에도 위아래로 모두 12pt 가 남는다(보기가 다음 문항에 붙어 보이지 않게) */
 .sh:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:.65pt solid var(--rule)}
 .its{position:absolute;left:var(--mx);right:var(--mx);top:82pt;height:716pt;display:grid;grid-template-rows:repeat(var(--n),minmax(min-content,1fr))}
 .its.part{height:calc(716pt / 8 * var(--n))}
-.it{display:grid;grid-template-columns:27pt minmax(0,1fr);align-content:start;padding:2pt 0}
+.it{display:grid;grid-template-columns:27pt minmax(0,1fr);align-content:start;padding:2pt 0 var(--g,10pt)}
 .no{position:relative;padding-top:0}
 .no b{display:block;font-family:var(--la);font-weight:700;font-size:12pt;line-height:22pt;color:var(--navy)}
 .no i{display:block;width:8.5pt;height:8.5pt;margin-top:2.5pt;border:.75pt solid #a3afbf;border-radius:1.6pt}

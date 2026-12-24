@@ -1,4 +1,4 @@
-"""문법 연습의 「하루 한 쪽」 인쇄용 PDF. Übung 01~37 과 통합 복습 1~4 가 이 모양이다(C1 은 pdf-blatt.py 의 「하루 한 장」).
+"""문법 연습의 「하루 한 쪽」 인쇄용 PDF. Übung 01~37 과 통합 복습 1~4, C1 의 Übung 38~46 과 통합 복습 5 가 모두 이 모양이다.
 
 pdf-build.py 가 불러 쓰는 파일이라 혼자 실행하지 않는다(python3 grammatik/tools/pdf-build.py U03 ubook).
 글꼴 · 자료 읽기 · Chrome 은 pdf-build.py 의 것을 쓰고(P), 모양은 pdf-ueb.css, 폭과 높이 맞추기는 pdf-ueb.js 에 있다.
@@ -9,7 +9,7 @@ pdf-build.py 가 불러 쓰는 파일이라 혼자 실행하지 않는다(python
     1쪽       시작 쪽: 확인할 것 · 핵심 정리(교재의 「이 과 정리」와 변화표) · 푸는 법 · 오답 기록
     2~6쪽     문제: 한 쪽에 한 구역만. 기본 1 · 기본 2 · 중간 · 도전 · 보강(아래쪽에 「틀린 문장 다시 쓰기」)
     7~8쪽     정답과 해설: 한 쪽에 두 단
-통합 복습은 시작 쪽(틀린 번호로 다시 볼 과를 찾는 표가 있다) · 문제 두 쪽 · 정답 한 쪽으로 4쪽이다.
+통합 복습은 시작 쪽(틀린 번호로 다시 볼 과를 찾는 표가 있다) · 문제 · 정답으로, 1~4 는 4쪽(1 + 2 + 1), 5 는 6쪽(1 + 3 + 2)이다.
 전체 PDF 는 표지 · 목차 뒤에 이 묶음을 차례로 놓은 것이다. 묶음이 모두 짝수 쪽이라 과의 첫 쪽은 언제나 홀수 쪽이고, 쪽 번호를 미리 안다.
 쪽을 더하거나 뺄 때는 두 쪽씩 한다.
 
@@ -49,7 +49,7 @@ TOC = ('제목을 누르면 그 연습으로 갑니다. 쪽마다 왼쪽 아래�
 COVER = {'main': ('', '문법 연습', '풀면서 익히는 독일어 문법'), 'c1': ('C1', 'C1 문법 연습', '풀면서 익히는 C1 문법')}
 WORDS = ('SODA Grammatikübungen C1 Sophia Deutsch Akademie 소피아 독일어학원 GRAMMATIK ÜBUNGEN Innovative Learning Beyond the Traditional '
          'Übungen Wiederholungen 목차 Inhalt 시작 쪽 확인할 것 핵심 정리 푸는 법 오답 기록 묶음 문항 틀린 번호 일 뒤 이름 푼 날 월 맞은 개수 문제 '
-         '정답과 해설 다시 볼 과 번 또는 도 정답 빈칸 은 는 비워 두어도 읽고, 위의 핵심 정리를 읽고 ↑ → · … – — ~ 0123456789 통합 복습 ')
+         '정답과 해설 다시 볼 과 번 또는 도 정답 빈칸 은 는 비워 두어도 읽고, 위의 핵심 정리를 읽고 ↑ → · … – — ~ 0123456789 통합 복습 이 문장 질문 표현 과 을 의 에서 에 ')
 
 
 def T(e):
@@ -57,6 +57,31 @@ def T(e):
 
 
 # ════════════════════════════════════════════════════════════════ 자료 → 문항
+DASHES = ('-', '–', '—')                             # 「관사가 필요 없음」 을 뜻하는 정답의 여러 표기
+
+# 문장이 끝나는 자리: 마침표·물음표·느낌표(닫는 따옴표가 따라올 수 있다) 뒤에 빈칸이 있고 대문자로 새 문장이 시작하는 곳.
+# 여러 문장으로 된 문항이 한 줄에 들어가지 않으면 이 자리에서 줄을 나눈다. 날짜·서수(3. Mai)와 줄임말(z. B.) 뒤는 문장의 끝이 아니다.
+SENT_END = re.compile(r'([.!?…]+["“”’\')»]*)\s+(?=(?:[–—→]\s*)?[„"“‚«]*[A-ZÄÖÜ])')
+SENT_TAIL = re.compile(r'([.!?…]+["“”’\')»]*)\s+$')
+ABBR = {'z', 'B', 'd', 'h', 'u', 'a', 'o', 'ä', 'Ä', 'usw', 'bzw', 'ca', 'Dr', 'Prof', 'Nr', 'Str', 'Hr', 'Fr', 'evtl', 'ggf',
+        'inkl', 'vgl', 'bzgl', 'Tel', 'St', 'etc', 'sog', 'v', 'n', 'Chr', 'Mio', 'Mrd', 'Jh', 'Mo', 'Di', 'Mi', 'Do', 'Sa', 'So'}
+
+
+def sentence_cuts(text, blank_next=False):
+    """text 에서 문장이 끝나는 자리들(끝 부호와 그 뒤 빈칸 다음). blank_next: 이 글 바로 뒤에 빈칸(쓸 자리)이 온다."""
+    def real(m):
+        if not m.group(1).startswith('.'):
+            return True
+        w = re.search(r'([0-9A-Za-zÄÖÜäöüß]+)$', text[:m.start()])
+        return not (w and (w.group(1).isdigit() or w.group(1) in ABBR or (len(w.group(1)) == 1 and w.group(1).isupper())))
+    cuts = [m.end() for m in SENT_END.finditer(text) if real(m)]
+    if blank_next:
+        m = SENT_TAIL.search(text)
+        if m and real(m) and len(text) not in cuts:
+            cuts.append(len(text))
+    return cuts
+
+
 def blank_mm(answers):
     """빈칸의 폭(mm). 답의 길이가 드러나지 않게 세 단계만 둔다: 답이 6자까지면 모두 같다. 힌트가 더 길면 pdf-ueb.js 가 힌트 폭까지 넓힌다."""
     n = max((len(a) for a in answers), default=0)
@@ -92,7 +117,7 @@ def lines_of(qq, accepted=()):
             text = re.sub(r'\s+', ' ', str(x))
             blank = getattr(nxt, 'name', None) == 'input' or (getattr(nxt, 'name', None) == 'span' and 'qblank' in (nxt.get('class') or []))
             pos = 0
-            for c in P._sentence_cuts(text, blank):          # 문장이 끝나는 자리. 한 줄에 들어가지 않으면 여기서 줄을 나눈다
+            for c in sentence_cuts(text, blank):
                 cur.append(esc(text[pos:c], quote=False))
                 close_sent()
                 pos = c
@@ -127,11 +152,14 @@ strip = lambda s: re.sub(r'<[^>]+>', '', s)
 # 객관식에는 독일어 문장과 한국어 질문(또는 뜻)이 한 줄에 섞인 것이 있다: 「Diese Handschrift ist kaum zu lesen. — 뜻은?」, 「빈칸에 들어갈 수 없는 것은? 'Der Aufzug …'」
 DE_KO = re.compile(r'^([^가-힣]*?[.!?…]["“”]?)\s+((?:[—→]\s+)?[^가-힣(]{0,12}[가-힣].*)$', re.S)      # 괄호 속의 뜻은 GLOSS 가 다룬다
 KO_DE = re.compile(r'^([^?]*[가-힣][^?]*\?)\s+(?:—\s*)?([^가-힣]+)$', re.S)
+# 독일어 문장이 한국어 질문에 끼어 있는 것: 「'Er will den Unfall nicht gesehen haben.'와 뜻이 같은 문장은?」, 「Den Vogel sieht die Katze.의 뜻은?」
+QUOTE = re.compile(r"^(?:([가-힣 ]+) )?'([^가-힣']+)'(과|와|을|를|의|에서|에)\s*(.+\?)$|^()([A-ZÄÖÜ][^가-힣']+[.!?])(과|와|을|를|의|에서|에)\s+(.+\?)$")
 LABEL = re.compile(r'^\[[가-힣 ]+\]\s*')            # 문장 앞의 [기사]
 
 
 def unmix(lines):
-    """섞인 줄을 독일어 줄과 한국어 줄로 가른다 → (줄들, 문장 뒤에 붙어 있던 한국어 뜻)."""
+    """섞인 줄을 독일어 줄과 한국어 줄로 가른다 → (줄들, 문장 뒤에 붙어 있던 한국어 뜻).
+    질문에 끼어 있던 문장은 윗줄로 올리고, 질문에는 「이 문장」이라고 적는다."""
     out, gloss = [], ''
     for sents in lines:
         m = DE_KO.match(sents[-1])
@@ -147,6 +175,13 @@ def unmix(lines):
         if m and HAN.search(re.sub(r'\([^()]*\)', '', strip(m.group(1)))):
             out += [[m.group(1)], [re.sub(r"^'(.*)'$", r'\1', m.group(2))]]
             continue
+        m = QUOTE.match(''.join(sents))
+        if m:
+            pre, de, josa, rest = [x or '' for x in (m.groups()[:4] if m.group(2) else m.groups()[4:])]
+            if len(de.split()) > 2:                  # 낱말 두 개까지('auch wenn')는 그대로 둔다
+                it = pre or ('질문' if de[-1] == '?' else '문장' if de[-1] in '.!…' else '표현')
+                out += [[de], ['이 %s%s %s' % (it, {'와': '과', '를': '을'}.get(josa, josa), rest)]]
+                continue
         out.append(sents)
     return out, gloss
 
@@ -325,7 +360,7 @@ def fill_option(it):
     """객관식: 정답을 빈칸에 넣은 문장. 넣어서 문장이 되지 않는 문항(한국어 질문, 「들어갈 수 없는 것은?」)은 None."""
     right = [x for _, x, ok in it['opts'] if ok][0]
     sents = [s for line in it['lines'] for s in line]
-    if HAN.search(right) or right in P.DASHES + ('×',) or re.search('없는|않는|않은|틀린|아닌', strip(' '.join(sents))):
+    if HAN.search(right) or right in DASHES + ('×',) or re.search('없는|않는|않은|틀린|아닌', strip(' '.join(sents))):
         return None
     sents = [LABEL.sub('', s) for s in sents if 'class="b"' in s]
     n = sum(s.count('class="b"') for s in sents)
@@ -349,10 +384,10 @@ def answer(it):
     if t == 'fill':
         alts = []
         for i, opts in enumerate(acc):
-            first = '-' if opts[0] in P.DASHES else opts[0]
+            first = '-' if opts[0] in DASHES else opts[0]
             rest = []
             for a in opts[1:]:
-                a = '-' if a in P.DASHES else a
+                a = '-' if a in DASHES else a
                 if a != first and a not in rest:
                     rest.append(a)
             if rest:
@@ -500,29 +535,6 @@ def source_text(meta):
     return bits_raw(meta)
 
 
-def fonts_css():
-    """pdf-build.py 의 글꼴(Inter · Pretendard)에 독일어 문장용 Lora 를 더한다. 준비한 파일은 pdf-blatt.py · pdf-seite.py 와 함께 쓰므로 같은 방법으로 만든다."""
-    from fontTools.ttLib import TTFont
-    from fontTools.varLib import instancer
-    css = P.fonts_css('ueb')
-    for w, name in P.vp.LORA.items():                    # 400 Regular · 700 Bold
-        out = os.path.join(P.FONT_DIR, 'Lora-%s.ttf' % name)
-        if not os.path.exists(out):
-            src = P.vp._find_font(['Lora-Variable.ttf', 'Lora[wght].ttf', 'Lora-VariableFont_wght.ttf'])
-            if not src:
-                raise SystemExit('글꼴 Lora 를 찾지 못했습니다. Lora(구글 글꼴, 가변 글꼴 파일)를 깔아 주세요.')
-            font = instancer.instantiateVariableFont(TTFont(src), {'wght': w})
-            for rec in font['name'].names:
-                if rec.nameID == 6:
-                    rec.string = 'Lora-' + name
-            font['head'].created = font['head'].modified = P.FONT_TIME       # 준비한 시각이 PDF 에 남지 않게
-            font.recalcTimestamp = False
-            font.save(out + '.tmp')
-            os.replace(out + '.tmp', out)
-        css += '@font-face{font-family:PLora;font-weight:%d;src:url("file://%s") format("truetype")}' % (w, out)
-    return css
-
-
 def build_html(target):
     """→ (HTML, [(과, 첫 쪽)], 문서 제목, 쪽 수). 부르기 전에 P.use() 로 묶음을 골라 둔다."""
     ux, wx = P.load_umeta()
@@ -539,7 +551,7 @@ def build_html(target):
         ex = parse([m for m in ux + wx if m['key'] == target][0])
         units, total = [(ex, 1)], length(ex)
         body, title = unit(ex, 1, False), P.BRAND[P.PART]['ueb'][0] + ' ' + run_title(ex)
-    css = [fonts_css(), P._tool_file('pdf-ueb.css')]
+    css = [P.fonts_css('ueb'), P.lora_css(), P._tool_file('pdf-ueb.css')]
     doc = ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s<script>%s</script></body></html>'
            % (esc(title), '\n'.join(css), body, P._tool_file('pdf-ueb.js')))
     return doc, units, title, total
@@ -636,4 +648,5 @@ def build(chrome, target, out_pdf, keep_html=False):
 def note(n):
     """만들 때 한 줄로 알리는 것."""
     return ('높이 같은 문항 %d/%d · 글자 줄인 문항 %d · 쉼표에서 나눈 문장 %d · 두 줄이 된 단어 조각 %d'
-            % (n.get('same', 0), n.get('items', 0), n.get('small', 0), n.get('cut', 0), n.get('chips', 0)))
+            % (n.get('same', 0), n.get('items', 0), n.get('small', 0), n.get('cut', 0), n.get('chips', 0))
+            + (' · 정답에서 앞 문장을 뺀 과 %d' % n['short'] if n.get('short') else ''))

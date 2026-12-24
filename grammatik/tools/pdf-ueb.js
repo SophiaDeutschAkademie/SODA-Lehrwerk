@@ -5,13 +5,14 @@
            글자를 줄인다(12.6pt → 9pt 까지, 한 문항 안에서는 같은 크기) → 그래도 길면 쉼표 뒤에서 둘로 나누고 뒤를 들여 쓴다.
    보기    네 칸 → 두 칸 → 한 줄에 하나.   단어 조각  안쪽 여백과 글자를 조금 줄여 한 줄에, 그래도 넘치면 두 줄.
    높이    문항은 쪽을 같은 높이로 나눠 갖고(pdf-ueb.css 의 .its), 내용이 많은 문항만 더 높다.
-   정답    두 쪽에 두 단씩. 문항 사이를 넉넉히 두고 시작해 들어갈 때까지 좁히고, 그래도 넘치면 글자를 조금 줄인다.
+   정답    두 쪽에 두 단씩. 문항 사이를 넉넉히 두고 시작해 들어갈 때까지 좁히고, 그래도 넘치면 문제 쪽에 그대로 있는 앞 문장을 빼고,
+           그래도 넘치면 글자를 조금 줄인다.
    맞춘 뒤에도 넘친 것은 report 에 적어 pdf-build.py 가 「고칠 것」 으로 알린다. */
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   var K_MIN = 0.72;                                    /* 한 문장을 한 줄에 넣으려고 글자를 줄이는 한계(12.6pt 의 0.72배 = 약 9pt) */
-  var N = { items: 0, same: 0, small: 0, cut: 0, chips: 0 }, over = [];
+  var N = { items: 0, same: 0, small: 0, cut: 0, chips: 0, short: 0 }, over = [];
   function all(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
   function rect(e) { return e.getBoundingClientRect(); }
   function key(e) { var x = e.closest('.it') || e.closest('.pg'); return x ? x.id : ''; }
@@ -128,6 +129,7 @@
   /* ── 문항의 자리: 첫 줄을 줄 위에서 같은 자리(13pt)에 놓는다. 그러면 번호가 같은 간격으로 놓인다. 내용이 높은 문항은 가운데 ── */
   function place() {
     all('.pp .its').forEach(function (g) {
+      for (var gap = 10; g.scrollHeight > g.clientHeight + 1 && gap > 2;) g.style.setProperty('--g', (gap -= 0.5) + 'pt');      /* 글이 아주 많은 쪽은 사이를 좁혀 담는다 */
       var its = all('.it', g), hs = its.map(function (x) { return rect(x).height; }), base = Math.min.apply(null, hs);
       N.items += hs.length;
       N.same += hs.filter(function (h) { return h - base < 1; }).length;
@@ -212,11 +214,26 @@
     });
   }
 
+  /* 「준 문장 → 바꾼 문장」의 정답에서 준 문장을 뺀다(문제 쪽에 그대로 있다). 뺀 문항의 수를 돌려준다 */
+  function shorten(tank) {
+    var n = 0;
+    all('.aa', tank).forEach(function (a) {
+      var x = a.firstChild, br;
+      while (x && x.nodeName !== 'B' && !(x.nodeName === 'BR' && x.nextSibling && /^\s*[→=]/.test(x.nextSibling.data || ''))) x = x.nextSibling;
+      if (!x || x.nodeName !== 'BR') return;
+      br = x; br.nextSibling.data = br.nextSibling.data.replace(/^\s*[→=]\s*/, '');
+      while (a.firstChild !== br) a.removeChild(a.firstChild);
+      a.removeChild(br); n++;
+    });
+    if (n) N.short++;
+    return n;
+  }
+
   /* ── 정답과 해설: 띠(.tank)의 문항들을 쪽마다 두 단에 나눠 담는다. 구역 이름은 다음 문항과 떨어지지 않는다 ── */
   function answers() {
     all('.tank').forEach(function (tank) {
       var u = tank.closest('.unit'), boxes = all('.as', u), max = +tank.getAttribute('data-pages') * 2, H = boxes[0].clientHeight, el = all(':scope>*', tank);
-      var h, cols, q, pad, lo, hi, mid, done = false;
+      var h, cols, q, lo, hi, mid, done = false;
       function measure() { h = el.map(function (e) { return rect(e).height; }); }
       function fill(lim) {
         var used = 0, i, need;
@@ -228,10 +245,15 @@
         }
         return cols.length <= max;
       }
-      for (q = 1; q > 0.86 && !done; q -= 0.015) for (pad = q === 1 ? 6 : 2.6; pad >= 2.6 && !done; pad -= 0.2) {
-        tank.style.setProperty('--q', q.toFixed(3)); tank.style.setProperty('--p', pad.toFixed(1) + 'pt');
-        measure(); done = fill(H);
+      function fit(q, pad) {
+        for (; pad >= 2.6 && !done; pad -= 0.2) {
+          tank.style.setProperty('--q', q.toFixed(3)); tank.style.setProperty('--p', pad.toFixed(1) + 'pt');
+          measure(); done = fill(H);
+        }
       }
+      fit(1, 6);
+      if (!done && shorten(tank)) fit(1, 6);
+      for (q = 0.985; q > 0.86 && !done; q -= 0.015) fit(q, 2.6);
       spacing(tank); measure();
       if (!fill(H)) bad(boxes[0], '정답이 ' + max / 2 + '쪽에 들어가지 않음 ' + tank.getAttribute('data-key'), 1);
       else {                                           /* 단들의 길이를 고르게 */

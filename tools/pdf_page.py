@@ -33,7 +33,7 @@ BOOKS = [
     ('syntalab', 'book', '문법 교재', 'SODA Syntalab 문법 교재', [1, 9, 10]),
     ('uebungen', 'ubook', '문법 연습', 'SODA Grammatikübungen 문법 연습', [1, 21, 25]),      # Übung 03 의 문제 쪽과 정답 쪽
     ('c1', 'c1book', 'C1 문법 교재', 'SODA Syntalab C1 문법 교재', [1, 3, 4]),
-    ('c1u', 'c1ubook', 'C1 문법 연습', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 4]),      # 문제 쪽과 그 뒷면의 정답 쪽
+    ('c1u', 'c1ubook', 'C1 문법 연습', 'SODA Grammatikübungen C1 문법 연습', [1, 21, 25]),      # Übung 40 의 문제 쪽과 정답 쪽
     ('anhang', 'anhang', '암기 노트', 'SODA Syntalab 부록 암기 노트', ['1L', '14L', '14R']),      # 14쪽의 왼쪽 반(완성된 표)과 오른쪽 반(빈칸)
 ]
 # 단어장: (Vokalab 레벨 id, 이름)
@@ -259,7 +259,7 @@ def lessons():
 def lektionen():
     """pdf/lektionen.json — 고른 과를 한 권으로 묶는 pdf/buch.js 와 레벨 테스트(저장소 test)가 읽습니다.
       lek   과 → { ko, de, lv, L 교재, U 연습 }. L · U 는 [파일(grammatik-pdf/ 안), v, 쪽수, 바이트].
-            연습은 뒤에 1이 더 붙습니다. 정답이 문제의 뒷면이나 넷째 장에 있어, buch.js 가 묶을 때 홀수 쪽에서 시작하게 합니다
+            연습은 뒤에 1이 더 붙습니다. 종이 한 장 단위로 짜여 있어(정답은 마지막 장), buch.js 가 묶을 때 홀수 쪽에서 시작하게 합니다
       voka  레벨 → [시험용 단어장 파일, 쪽수, 이름]
       prf   시험 이름 → { 레벨: 모의고사 주소 }"""
     def f(k):
