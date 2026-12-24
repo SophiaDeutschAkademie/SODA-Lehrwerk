@@ -15,6 +15,8 @@ src/*.txt(글 원고)를 읽어 한 장짜리 오프라인 페이지 lernmethode
           date = 글을 쓴 날(2026-12-24). 그날부터 3일 동안 목록의 글과 분류에 NEW 가 붙는다.
           upd = 생략할 수 있음. 이미 있는 글에 내용을 더한 날, 또는 전에 쓴 글을 옮겨 온 날.
           적으면 그날부터 3일 동안 NEW 가 붙는다. 문장만 다듬었을 때는 적지 않는다.
+          br = 생략할 수 있음. 제목이 두 줄이 될 때 둘째 줄에 놓을 말(제목의 끝부분 그대로).
+          적지 않으면 쌍점 뒤, 쌍점이 없으면 쉼표 뒤에서 나눈다. 둘 다 없는 긴 제목에만 적는다.
   본문:   ## 큰 제목, ### 작은 제목, 일반 줄 = 문단 하나
           - 목록, 1. 번호 목록, > 강조 상자, de| 독일어 예문, |표|머리줄이 첫 줄
           ref| 참고문헌, link| 이름 | 설명 | 주소, tag| 근거 표시 | 문단
@@ -116,6 +118,18 @@ def parse(path):
             sys.exit('%s: 머리말의 %s 에 앞날이 적혀 있습니다: %s' % (path, k, d))
     meta['body'] = body.strip('\n')
     return meta
+
+
+def titel(m):
+    """목록의 제목. 한 줄에 다 들어가지 않는 화면에서는 뜻이 나뉘는 곳(br, 쌍점 뒤, 쉼표 뒤)에서 두 줄이 되게 두 도막(.z)으로 나눈다"""
+    t, br = m['title'], m.get('br')
+    if br and not t.endswith(' ' + br):
+        sys.exit('%s: 머리말의 br 은 제목의 끝부분과 같아야 합니다: %s' % (m['id'], br))
+    at = [len(t) - len(br)] if br else [x.end() for x in re.finditer(': ', t)] or [x.end() for x in re.finditer(', ', t)]
+    if not at:
+        return esc(t) + NEW
+    p = min(at, key=lambda i: max(i, len(t) - i))
+    return '<span class="z">%s</span> <span class="z">%s%s</span>' % (esc(t[:p - 1]), esc(t[p:]), NEW)
 
 
 def render_body(body, pfx):
@@ -390,13 +404,23 @@ html[data-theme="dark"] .cta{color:#14181E}
 @media print{.cover,.pill,.pn,.cta{display:none!important}.reader{padding:0}}
 """
 
-# 목록의 NEW. 모양은 목차(../index.html)의 .tile>.new 와 같다. 글 페이지(a/article.css)에는 필요 없어 따로 둔다
-NEU_CSS = r"""
-/* NEW: 새로 더한 글의 제목 뒤와 그 분류의 편수 뒤. 앞의 &nbsp; 가 마지막 낱말에 붙여 주어 NEW 만 다음 줄로 넘어가지 않는다 */
+# 목록에만 쓰는 스타일. 글 페이지(a/article.css)에는 필요 없어 따로 둔다
+LIST_CSS = r"""
+/* 글 제목: 한 줄에 들어가면 한 줄, 아니면 두 도막(.z, build.py 의 titel)이 한 줄씩. 도막이 더 길면 줄의 길이를 고르게 */
+.row .rt{text-wrap:balance}
+.z{display:inline-block}
+/* NEW(모양은 목차 ../index.html 의 .tile>.new 와 같음): 새로 더한 글의 제목 뒤와 그 분류의 편수 뒤. 앞의 &nbsp; 가 마지막 낱말에 붙여 주어 NEW 만 다음 줄로 넘어가지 않는다 */
 .new b{position:relative;top:-2px;margin-left:3px;padding:1.5px 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em}
 html[data-theme="dark"] .new b{color:#14181E}
 .cat-h .cnt{white-space:nowrap}
 .cat-h .new b{top:-1px;margin-right:-24px} /* 폭 360px 에서도 분류 이름과 한 줄에 놓이게, 화살표 왼쪽의 빈 자리까지 씀 */
+/* 핸드폰: 폭 340px 부터 지금 있는 모든 제목이 두 줄 안에 드는 크기. NEW 는 제목 자리를 빼앗지 않게 번호 아래에 */
+@media (max-width:560px){
+  .row{position:relative}
+  .row .rt{font-size:clamp(14.5px,5.1vw - 2.8px,16px)}
+  .row .new{position:absolute;left:4px;top:54px;display:flex;justify-content:center;width:30px;font-size:0;line-height:12px}
+  .row .new b{top:0;margin:0}
+}
 """
 
 JS = r"""
@@ -641,7 +665,7 @@ def build():
                 '<li><a class="row" href="#a/%s" data-upd="%s"><span class="n">%d</span><span class="tx">'
                 '<span class="rt">%s</span><span class="rs">%s</span></span>'
                 '<span class="go" aria-hidden="true">%s</span></a></li>'
-                % (a['id'], a['neu'].replace('-', '.'), a['no'], esc(a['title']) + NEW, esc(a['sum']), ARROW))
+                % (a['id'], a['neu'].replace('-', '.'), a['no'], titel(a), esc(a['sum']), ARROW))
         toc.append(
             '<section class="cat" aria-labelledby="cat-%s"><h2 class="cat-hd"><button type="button" class="cat-h" '
             'aria-expanded="false" aria-controls="rows-%s"><span class="cat-n" id="cat-%s">%s</span>'
@@ -751,7 +775,7 @@ def build():
 <script>%(js)s</script>
 %(a2hs)s</body>
 </html>
-""" % dict(theme=theme, fonts=fonts, css=CSS + NEU_CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
+""" % dict(theme=theme, fonts=fonts, css=CSS + LIST_CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
            back=BACK, toc='\n'.join(toc), pages='\n'.join(pages), js=JS, a2hs=a2hs)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(doc)
