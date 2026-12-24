@@ -1284,7 +1284,7 @@ def topic_html(k, t):
 def build_html():
     """→ (HTML, 문서 제목). 쪽은 아직 나누지 않았다 — 주제들이 #flow 에 차례로 들어 있고 pdf-merk.js 가 쪽에 담는다."""
     P.fonts_css()                                        # 빈칸의 폭을 재는(width) 글꼴 파일을 먼저 준비해 둔다
-    lora = P.blatt.lora_css()
+    lora = P.lora_css()
     ts = topics()
     n = len(ab.PARTS)
     data = json.dumps({'parts': {i: [ko, de] for i, (ko, de, _) in enumerate(ab.PARTS, 1)}, 'logo': P._asset('assets/logo.png'), 'front': FRONT}, ensure_ascii=False)

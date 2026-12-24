@@ -16,7 +16,7 @@
     uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 (정답과 해설은 과마다 끝에). 모양이 다르다(아래)
     uebungen-U01.pdf …    연습 하나씩(시작 쪽 · 문제 다섯 쪽 · 정답과 해설 두 쪽),  uebungen-W1.pdf …  통합 복습
     syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 정답과 해설 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …). 모양이 다르다(아래)
-    uebungen-c1.pdf       C1 문법 연습 전체 — 쓰는 법 · 차례 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …). 모양이 다르다(아래)
+    uebungen-c1.pdf       C1 문법 연습 전체 — 표지 · 목차 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …). 모양이 다르다(아래)
     manifest.json         파일마다 쪽 수 · 크기 · 원본 지문. 다음에 바뀐 것만 다시 만드는 데 쓴다.
 그리고 grammatik/index.html 의 sx-pdf 블록(목차의 내려받기 단추가 읽는 정보)과 sw.js 의 VERSION 을 맞춘다.
 
@@ -30,9 +30,8 @@
      (Chrome 이 쓰는 이름 방식은 핸드폰의 PDF 뷰어 가운데 따라가지 못하는 것이 있다).
 
 C1 문법 교재(c1book · L38 …)는 위의 1~3 가운데 과를 종이용으로 바꾸는 일과 모양을 pdf-seite.py 가 맡는다: A4 한 단, 한 쪽에 한 항목.
-문법 연습은 쪽의 짜임이 전혀 달라 위의 1~4 대신 따로 둔 파일이 만든다. 이 파일은 자료 읽기 · 글꼴 · Chrome · manifest 를 맡는다.
-  37과까지(ubook · U01 … · W1 …)     pdf-ueb.py 의 「하루 한 쪽」: 과마다 시작 쪽, 문제 다섯 쪽, 정답과 해설 두 쪽
-  C1(c1ubook · U38 … · W5)          pdf-blatt.py 의 「하루 한 장」: 앞면이 문제, 뒷면이 그 문제의 정답과 해설
+문법 연습(ubook · U01 … · W1 …, C1 의 c1ubook · U38 … · W5)은 쪽의 짜임이 전혀 달라 위의 1~4 대신 pdf-ueb.py 가 「하루 한 쪽」 모양으로 만든다:
+과마다 시작 쪽, 문제 다섯 쪽, 정답과 해설 두 쪽. 이 파일은 자료 읽기 · 글꼴 · Chrome · manifest 를 맡는다.
 부록 하나짜리 파일(anhang)은 pdf-merk.py 가 「접어서 외우기」 모양으로 만든다: A4 가로, 왼쪽 반이 완성된 표, 오른쪽 반이 외울 말만 비운 같은 표다.
 
 PDF 를 grammatik/ 밖에 두는 까닭: grammatik/sw.js 는 그 폴더 안의 모든 페이지 이동 요청에 교재 화면(index.html)을 돌려준다.
@@ -101,8 +100,7 @@ def _load_form(name):
     return mod
 
 
-ueb = _load_form('pdf-ueb')                          # 「하루 한 쪽」: 37과까지의 문법 연습
-blatt = _load_form('pdf-blatt')                      # 「하루 한 장」: C1 문법 연습
+ueb = _load_form('pdf-ueb')                          # 「하루 한 쪽」: 문법 연습
 merk = _load_form('pdf-merk')                        # 「접어서 외우기」: 부록 암기 노트
 _seite = None
 
@@ -204,11 +202,6 @@ def load_umeta():
 def kind_of(target):
     """'ueb'(문법 연습) 또는 'lehr'(교재)."""
     return 'ueb' if target in ('ubook', 'c1ubook') or target[:1] in ('U', 'W') else 'lehr'
-
-
-def is_blatt(target):
-    """문법 연습 가운데 「하루 한 장」(pdf-blatt.py)으로 만드는 PDF 인가. 지금은 C1 문법 연습만이고, 나머지는 「하루 한 쪽」(pdf-ueb.py)이다."""
-    return kind_of(target) == 'ueb' and part_of(target) == 'c1'
 
 
 def is_seite(target):
@@ -434,6 +427,29 @@ def fonts_css(kind='lehr'):
         face('PPret', w, out)
     _cache['fonts-' + kind] = ''.join(css)
     return _cache['fonts-' + kind]
+
+
+def lora_css():
+    """독일어 문장용 Lora 의 @font-face 규칙(문법 연습 pdf-ueb.py, 암기 노트 pdf-merk.py). 시스템의 가변 글꼴에서 두 굵기를 떠낸다."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+    css = ''
+    for w, name in vp.LORA.items():                      # 400 Regular · 700 Bold
+        out = os.path.join(FONT_DIR, 'Lora-%s.ttf' % name)
+        if not os.path.exists(out):
+            src = vp._find_font(['Lora-Variable.ttf', 'Lora[wght].ttf', 'Lora-VariableFont_wght.ttf'])
+            if not src:
+                raise SystemExit('글꼴 Lora 를 찾지 못했습니다. Lora(구글 글꼴, 가변 글꼴 파일)를 깔아 주세요.')
+            font = instancer.instantiateVariableFont(TTFont(src), {'wght': w})
+            for rec in font['name'].names:
+                if rec.nameID == 6:
+                    rec.string = 'Lora-' + name
+            font['head'].created = font['head'].modified = FONT_TIME       # 준비한 시각이 PDF 에 남지 않게
+            font.recalcTimestamp = False
+            font.save(out + '.tmp')
+            os.replace(out + '.tmp', out)
+        css += '@font-face{font-family:PLora;font-weight:%d;src:url("file://%s") format("truetype")}' % (w, out)
+    return css
 
 
 # ════════════════════════════════════════════════════════════════ 그림
@@ -730,32 +746,6 @@ class Lesson:
         return ('부록 · %s' % self.title) if self.is_ax else ('Lektion %s · %s' % (self.num, self.title))
 
 
-# ════════════════════════════════════════════════════════════════ 문법 연습의 두 모양(pdf-ueb.py · pdf-blatt.py)이 함께 쓰는 것
-DASHES = ('-', '–', '—')                             # 「관사가 필요 없음」 을 뜻하는 정답의 여러 표기
-
-# 문장이 끝나는 자리: 마침표·물음표·느낌표(닫는 따옴표가 따라올 수 있다) 뒤에 빈칸이 있고 대문자로 새 문장이 시작하는 곳.
-# 여러 문장으로 된 문항을 문장마다 한 줄로 나눌 때 쓴다. 날짜·서수(3. Mai)와 줄임말(z. B.) 뒤는 문장의 끝이 아니다.
-SENT_END = re.compile(r'([.!?…]+["“”’\')»]*)\s+(?=(?:[–—→]\s*)?[„"“‚«]*[A-ZÄÖÜ])')
-SENT_TAIL = re.compile(r'([.!?…]+["“”’\')»]*)\s+$')
-ABBR = {'z', 'B', 'd', 'h', 'u', 'a', 'o', 'ä', 'Ä', 'usw', 'bzw', 'ca', 'Dr', 'Prof', 'Nr', 'Str', 'Hr', 'Fr', 'evtl', 'ggf',
-        'inkl', 'vgl', 'bzgl', 'Tel', 'St', 'etc', 'sog', 'v', 'n', 'Chr', 'Mio', 'Mrd', 'Jh', 'Mo', 'Di', 'Mi', 'Do', 'Sa', 'So'}
-
-
-def _sentence_cuts(text, blank_next=False):
-    """text 에서 문장이 끝나는 자리들(끝 부호와 그 뒤 빈칸 다음). blank_next: 이 글 바로 뒤에 빈칸(쓸 자리)이 온다."""
-    def real(m):
-        if not m.group(1).startswith('.'):
-            return True
-        w = re.search(r'([0-9A-Za-zÄÖÜäöüß]+)$', text[:m.start()])
-        return not (w and (w.group(1).isdigit() or w.group(1) in ABBR or (len(w.group(1)) == 1 and w.group(1).isupper())))
-    cuts = [m.end() for m in SENT_END.finditer(text) if real(m)]
-    if blank_next:
-        m = SENT_TAIL.search(text)
-        if m and real(m) and len(text) not in cuts:
-            cuts.append(len(text))
-    return cuts
-
-
 # ════════════════════════════════════════════════════════════════ 문서 조립
 def pn(ref):
     """쪽 번호 자리. 한 번 찍어 본 뒤에 채운다(그동안은 자리만 잡는 000)."""
@@ -878,7 +868,7 @@ def page_css(lessons, single):
 
 def build_html(target):
     """→ (HTML, 과들, 문서 제목). target: 'book' · 과의 key, C1 문법은 'c1book' 과 그 과의 key.
-    부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다. 문법 연습의 HTML 은 pdf-ueb.py 와 pdf-blatt.py 가 만든다."""
+    부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다. 문법 연습의 HTML 은 pdf-ueb.py 가 만든다."""
     if is_seite(target):
         return seite().build_html(target)
     single = target not in BOOKS
@@ -1164,7 +1154,7 @@ def build(chrome, target, out_pdf, keep_html=False):
     """target 하나를 만든다. → dict(pages, bytes, report)"""
     use(part_of(target))
     if kind_of(target) == 'ueb':
-        return (blatt if is_blatt(target) else ueb).build(chrome, target, out_pdf, keep_html)
+        return ueb.build(chrome, target, out_pdf, keep_html)
     if is_merk(target):
         return merk.build(chrome, target, out_pdf, keep_html)
     single = target not in BOOKS
@@ -1249,20 +1239,20 @@ def all_targets():
 
 def signature(target):
     """이 PDF 의 원본 지문: 과(연습)의 내용, 본문 스타일, 이 도구의 파일들. 지문이 같으면 다시 만들지 않는다.
-    쪽 모양의 파일(교재의 pdf-print.css · pdf-fit.js, 「하루 한 쪽」 pdf-ueb.*, 「하루 한 장」 pdf-blatt.*, 「한 쪽 한 항목」 pdf-seite.*,
+    쪽 모양의 파일(교재의 pdf-print.css · pdf-fit.js, 「하루 한 쪽」 pdf-ueb.*, 「한 쪽 한 항목」 pdf-seite.*,
     「접어서 외우기」 pdf-merk.*)은 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
     use(part_of(target))
-    kind = 'blatt' if is_blatt(target) else 'seite' if is_seite(target) else 'merk' if is_merk(target) else kind_of(target)
+    kind = 'seite' if is_seite(target) else 'merk' if is_merk(target) else kind_of(target)
     if 'sig-' + kind not in _cache:
         h = hashlib.sha256()
-        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ueb.FILES, 'blatt': blatt.FILES, 'seite': seite().FILES, 'merk': merk.FILES}
+        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ueb.FILES, 'seite': seite().FILES, 'merk': merk.FILES}
         for name in ('pdf-build.py',) + own[kind]:
             h.update(_tool_file(name).encode())
         if kind == 'lehr':                           # 나머지 모양은 교재 앱의 스타일을 쓰지 않는다
             h.update(app_css().encode())
         h.update(open(os.path.join(G, 'assets', 'logo.png'), 'rb').read())
         _cache['sig-' + kind] = h.hexdigest()
-    if kind in ('ueb', 'blatt'):
+    if kind == 'ueb':
         every = sum(load_umeta(), [])
         parts = every if target in BOOKS else [m for m in every if m['key'] == target]
     else:
@@ -1273,10 +1263,10 @@ def signature(target):
     for m in parts:
         h.update(json.dumps([m.get(k, '') for k in ('key', 'n', 'ko', 'de', 'title')], ensure_ascii=False).encode())
         h.update(_lesson_raw(m).encode())
-        if kind in ('ueb', 'blatt'):
+        if kind == 'ueb':
             h.update(json.dumps(sorted(order_sentences(m['key']).values()), ensure_ascii=False).encode())
-        if kind in ('ueb', 'blatt', 'merk'):
-            h.update({'ueb': ueb, 'blatt': blatt, 'merk': merk}[kind].source_text(m).encode())
+        if kind in ('ueb', 'merk'):
+            h.update((ueb if kind == 'ueb' else merk).source_text(m).encode())
     return h.hexdigest()[:16]
 
 
@@ -1368,11 +1358,11 @@ def main():
                 res = build(chrome, t, path, keep_html=a.html)
                 files[t] = {'file': file_name(t), 'src': sigs[t], 'pages': res['pages'], 'bytes': res['bytes'],
                             'v': hashlib.sha256(open(path, 'rb').read()).hexdigest()[:8]}
-                if kind_of(t) == 'ueb':              # 정답이 뒷면이나 따로 떼는 장에 있는 연습: 책으로 묶을 때 홀수 쪽에서 시작한다(pdf/buch.js)
+                if kind_of(t) == 'ueb':              # 종이 한 장(Blatt) 단위로 짠 것이라 책으로 묶을 때 홀수 쪽에서 시작한다(pdf/buch.js)
                     files[t]['blatt'] = 1
                 n = res['report'].get('n', {})
                 if kind_of(t) == 'ueb':
-                    note = (blatt if is_blatt(t) else ueb).note(n)
+                    note = ueb.note(n)
                 elif is_seite(t):
                     note = seite().note(n)
                 elif is_merk(t):
