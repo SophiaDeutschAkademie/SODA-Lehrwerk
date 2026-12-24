@@ -1,7 +1,8 @@
 /* 목차의 다섯 탭 시험: node tools/lern-test/tabs.test.js
    - 루트 index.html 의 탭(#soda-tabs)과 학습 앱의 하단 탭(assets/lern/tabs.js 의 TABS)이 이름 · 순서 · 아이콘까지 같은지
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
-   - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱) */
+   - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
+   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지 */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -66,6 +67,22 @@ Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {
   globalThis.location.hash = h;
   ok(SHOW[f][1]() === !k, f + '/' + h + ' 에서 하단 탭이 ' + (k ? '숨어야' : '보여야') + ' 함');
 })));
+
+/* 5. 컴퓨터 화면(폭 1240px 이상): 다섯 칸을 나란히 놓는 경계가 네 곳(index.html 의 스타일 · 스크립트, toc.css, toc.js)에서 같은지, 위쪽 띠의 빈 자리와 옮길 묶음이 있는지 */
+const WIDE = '(min-width:1240px)', tocJs = rd('assets/lern/toc.js'), tocCss = rd('assets/lern/toc.css');
+const style = (/<style>[\s\S]*?<\/style>/.exec(html) || [''])[0], tabJs = html.slice(html.indexOf('/* 표지와 목차의 다섯 탭.'));
+ok(style.includes('@media ' + WIDE + '{'), 'index.html 의 스타일에 @media ' + WIDE + ' 가 없음');
+ok(tabJs.includes("matchMedia('" + WIDE + "')"), 'index.html 의 탭 스크립트가 ' + WIDE + ' 를 보지 않음');
+ok(tocCss.includes('@media ' + WIDE + '{'), 'toc.css 에 @media ' + WIDE + ' 가 없음');
+ok(tocJs.includes("matchMedia('" + WIDE + "')"), 'toc.js 가 ' + WIDE + ' 를 보지 않음');
+[...(style + tocCss).matchAll(/@media \(min-width:(12\d\d|13\d\d)px\)/g)].forEach(m => ok(m[1] === '1240', '다섯 칸 경계와 다른 폭이 섞임: ' + m[0]));
+const kopf = (/<header class="tb">[\s\S]*?<\/header>/.exec(html) || [''])[0];
+['tb-s', 'tb-l'].forEach(id => {
+  ok(html.split('id="' + id + '"').length === 2 && kopf.includes('id="' + id + '"'), '위쪽 띠에 #' + id + ' 가 한 번 있어야 함(컴퓨터 화면의 검색 · 링크 자리)');
+  ok(tocJs.includes("getElementById('" + id + "')"), 'toc.js 가 #' + id + ' 를 찾지 않음');
+});
+ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
+ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');
 
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
 process.exit(bad ? 1 : 0);
