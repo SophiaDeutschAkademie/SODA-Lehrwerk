@@ -91,7 +91,25 @@ def line_html(p):
         '<span class="s">', '<span>') if tail else '')
 
 
+PAIR = re.compile(r'^der ([^/]+?)(, [^/]*)? / die ([^/]+?)(, [^/]*)?$')
+
+
+def pair(de):
+    """남녀 짝 → (남성형, 여성형), 짝이 아니면 None. 여성형이 남성형에 -in만 붙인 꼴이면 「die -in, -nen」으로 줄이고,
+    글자가 바뀌면(der Arzt – die Ärztin, der Kollege – die Kollegin) 다 적는다. 두 꼴이 같으면 「der/die Reisende, -n」 하나로 적는다."""
+    m = PAIR.match(de)
+    if not m:
+        return None
+    x, a, y, b = m.group(1), m.group(2) or '', m.group(3), m.group(4) or ''
+    if (x, a) == (y, b):
+        return 'der/die ' + x + a, ''
+    return 'der ' + x + a, 'die ' + ('-in' if y == x + 'in' and b == ', -nen' else y) + b
+
+
 def head_html(de):
+    p = pair(de)
+    if p:                                                 # 여성형은 남성형 옆에 작은 글씨로
+        return '<div class="l">%s%s</div>' % (line_html(p[0]), '<span class="fm">%s</span>' % line_html(p[1]) if p[1] else '')
     return ''.join('<div class="l">%s</div>' % line_html(p) for p in variants(de))
 
 
@@ -577,7 +595,7 @@ i{font-style:normal}
 /* 복습 동그라미: 바깥 여백에 세로로 셋(1일 · 3일 · 7일 뒤) */
 .ck{position:absolute;top:50%;transform:translateY(-50%);width:9pt}
 .ck.a{left:-13.4pt}.ck.b{right:-13.4pt}
-.ck i{width:9pt;height:9pt;margin:1.5pt 0;font-size:5.5pt}
+.ck i{width:9pt;height:9pt;margin:4.5pt 0;font-size:5.5pt}      /* 예문이 한 줄이면 1은 표제어 줄, 7은 예문 줄 높이에 온다 */
 .de,.ko{position:absolute;top:0;bottom:0;width:252.02pt;display:flex;flex-direction:column;justify-content:center;
   --v:1}
 .de{left:0}
@@ -591,6 +609,10 @@ u{text-decoration:underline 1.5pt;text-underline-offset:2pt;text-decoration-skip
 u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-decoration-color:#3c9a5f}
 .um{position:relative;display:inline-block;transform:scaleX(1.28);margin:0 .07em 0 .05em}
 .um:after{content:"¨";position:absolute;left:50%;top:.13em;transform:translateX(-50%) scaleX(.86);font-weight:600}
+/* 여성형: 남성형 옆에 작은 글씨로. 같은 줄에 들어가지 않으면(br) 바로 아래 줄에 */
+.fm{margin-left:.6em;font-size:.8em;font-weight:500;color:#3d4d66;white-space:nowrap}
+.fm u{text-decoration-thickness:1.2pt;text-underline-offset:1.8pt}
+.fm.br{display:block;margin:1.2pt 0 0;line-height:1.3}
 .vc{font-weight:400;font-size:.74em;color:#5e6e83;margin-left:.6em;white-space:nowrap}
 .al{font-weight:400;font-size:calc(9.2pt*var(--v));line-height:1.3;color:#5e6e83;text-align:justify}
 .al.in{margin-left:6.5pt;white-space:nowrap;font-size:calc(9.2pt*var(--v)*var(--k))}
@@ -612,10 +634,10 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
 .mn.ba{word-break:normal}
 .al{margin-top:calc(1.2pt*var(--v))}.al.in{margin-top:0}
 .hw:has(u)+.al{margin-top:calc(2.4pt*var(--v))}             /* 관사 밑줄과 비슷한 말 사이 */
-.wl{flex:none;height:21pt}                                  /* 뜻 쪽에서 독일어를 쓰는 자리 */
+.wl{flex:none;height:19pt}                                  /* 뜻 쪽에서 독일어를 쓰는 자리 */
 .tt .hw{line-height:1.19}.tt .al{line-height:1.2}
-.tt .ex{line-height:1.26;margin-top:calc(2.4pt*var(--v))}
-.tt .mn{line-height:1.24}.tt .tr{line-height:1.3;margin-top:calc(2pt*var(--v))}
+.tt .ex{line-height:1.26;margin-top:calc(3.5pt*var(--v))}
+.tt .mn{line-height:1.24}.tt .tr{line-height:1.3;margin-top:calc(2pt*var(--v))}.tt .wl{height:18pt}
 .ft{position:absolute;left:12mm;right:12mm;top:805.4pt;display:flex;justify-content:space-between;
   font-size:7.9pt;color:#5e6e83;line-height:12pt}
 .ft a{font-family:var(--kr);font-size:7.4pt;color:#8b97a8}
@@ -666,7 +688,8 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
   color:#5e6e83;word-break:keep-all}
 .fp .lg dt{font-family:var(--la);font-size:9.6pt;line-height:1.27;color:#1f2e4a;font-weight:600;white-space:nowrap}
 .fp .lg dd{margin:0}
-.fp .lg dt i{display:inline-flex;width:9pt;height:9pt;font-size:5.5pt;margin-right:2.2pt;vertical-align:-.6pt}
+.fp .lg .fm{margin-left:0;font-size:inherit}
+.fp .lg dt i{display:inline-flex;width:9pt;height:9pt;font-size:5.5pt;margin-right:4.5pt;vertical-align:-.6pt}
 .fp .lg .st{color:#0e756e}
 .fp .toc{display:grid;grid-auto-flow:column;column-gap:15pt}
 .fp .toc a{display:flex;align-items:center;height:var(--th);font-family:var(--la);font-size:8.2pt;color:#5e6e83;white-space:nowrap}
@@ -778,13 +801,19 @@ function fit(){
   /* 제시 단어: 칸보다 조금 길면 글자를 줄여 한 줄로, 비슷한 말(=)은 자리가 있으면 같은 줄에 */
   var L=all('.hw .l');L.forEach(function(l){l.style.whiteSpace='nowrap'});
   var lw=L.map(width);
+  /* 여성형: 같은 줄에 들어가지 않으면 여성형의 글자를 14%까지, 그다음 줄 전체를 5%까지 줄이고, 그래도 안 되면 아래 줄로 */
+  var F=[];L.forEach(function(l,i){var f=l.querySelector('.fm');if(f&&lw[i]>W)F.push({f:f,i:i,w:width(f)})});
+  F.forEach(function(x){var k=(W-lw[x.i]+x.w)/x.w-.006;
+    if(k>=.86||W/(lw[x.i]-.14*x.w)>=.95)x.f.style.fontSize=(.8*Math.max(k,.86)).toFixed(3)+'em';else x.f.className='fm br'});
+  F.forEach(function(x){lw[x.i]=width(L[x.i])});
+  RP.fem=[all('.hw .fm').length,all('.hw .fm.br').length];
   L.forEach(function(l,i){if(lw[i]>W){if(W/lw[i]>=.85){l.style.setProperty('--k',(W/lw[i]-.004).toFixed(3));lw[i]=W}
     else{l.style.whiteSpace='';lw[i]=1e4}}});
   var A=all('.al').map(function(e){return {e:e,l:[].slice.call(e.parentNode.querySelectorAll('.hw .l'))}});
   A.forEach(function(x){x.e.style.whiteSpace='nowrap'});
   A.forEach(function(x){x.a=width(x.e)});
   A.forEach(function(x){x.e.style.whiteSpace='';
-    x.l=x.l.filter(function(l){return lw[L.indexOf(l)]+x.a+9<=W})[0];
+    x.l=x.l.map(function(l){return l.querySelector('.fm.br')||l}).filter(function(l){return (l.className==='l'?lw[L.indexOf(l)]:width(l))+x.a+9<=W})[0];
     if(x.l){x.e.className='al in';x.l.appendChild(x.e)}});
   ['.ex','.tr','.mn'].forEach(function(q){tune(all(q))});
   /* 뜻이 두 줄인데 괄호 설명 앞에서 벌어지면 괄호부터 다음 줄로 */
@@ -801,7 +830,7 @@ function fit(){
     l.style.setProperty('--k',1);l.style.whiteSpace='nowrap';h.appendChild(l);w=width(l);
     if(W/w>=.9){h.removeChild(a);h.removeChild(b);if(w>W)l.style.setProperty('--k',(W/w-.004).toFixed(3))}else h.removeChild(l)});
   /* 비슷한 말이 따로 한 줄인 칸: 제시 단어의 글자를 조금 줄여 비슷한 말을 그 줄 끝에(남녀 짝은 두 줄을 똑같이 줄인다) */
-  over(bad,8).forEach(function(c){var e=c.querySelector('.al'),l=all('.hw .l',c);if(!e||e.className!=='al')return;
+  over(bad,8).forEach(function(c){var e=c.querySelector('.al'),l=all('.hw .l',c);if(!e||e.className!=='al'||c.querySelector('.fm.br'))return;
     l.forEach(function(x){x.style.setProperty('--k',1)});e.className='al in';l[0].style.whiteSpace='nowrap';l[0].appendChild(e);
     var k=(W-2)/width(l[0]);
     if(k>=.85)l.forEach(function(x){x.style.setProperty('--k',Math.min(1,k).toFixed(3))});
@@ -827,6 +856,19 @@ function reserve(){
   n.forEach(function(e){w=Math.max(w,e.getBoundingClientRect().width)});
   n.forEach(function(e){e.style.width=''});
   document.body.style.setProperty('--nw',(w+8*4/3)+'px')}
+/* 표제어와 예문, 뜻과 해석 사이: 글자 크기와 줄바꿈을 모두 정한 뒤, 줄에 남는 자리로 GAP 까지 넓힌다. 글자는 줄이지 않는다.
+   EDGE 는 줄의 위아래에 남길 높이의 합 [보통 칸, 줄 사이를 좁힌 칸(tt)]. 간격이 LEAST 에 못 미치는 칸은 줄 사이를 좁혀 자리를 만든다 */
+var GAP={ex:10,tr:8},LEAST={ex:7,tr:5.5},EDGE={ex:[10,4.8],tr:[10,4]};      /* pt */
+function gaps(){
+  var h=document.querySelector('.r').clientHeight*.75,a=all('.ex,.tr').map(function(e){return {e:e,c:e.parentNode,k:kind(e)}});
+  function room(x){var t=x.c.classList.contains('tt')?1:0,m=parseFloat(css(x.e).marginTop)*.75;
+    x.g=Math.max(m,Math.min(GAP[x.k],h-EDGE[x.k][t]-used(x.c)*.75+m))}
+  a.forEach(room);
+  var t=a.filter(function(x){return x.g<LEAST[x.k]});
+  t.forEach(function(x){x.c.classList.add('tt')});t.forEach(room);
+  a.forEach(function(x){x.e.style.marginTop=x.g.toFixed(2)+'pt'});
+  RP.gap=+a.reduce(function(m,x){return Math.min(m,x.g)},99).toFixed(1);
+  RP.near=a.filter(function(x){return x.g<GAP[x.k]-.05}).length}
 /* 번호를 표제어 · 뜻의 첫 줄 글자 밑선에 맞춘다(높이가 0인 조각의 아래쪽이 그 줄의 밑선이다) */
 function marks(){
   function probe(e){var p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0';
@@ -869,7 +911,7 @@ function index(){
     document.body.insertBefore(pg,src);no++}
   src.parentNode.removeChild(src);RP.pages=no-1}
 function run(){
-  try{fit();marks();checks();index();document.title='FIT '+JSON.stringify(RP)}
+  try{fit();gaps();marks();checks();index();document.title='FIT '+JSON.stringify(RP)}
   catch(e){document.title='ERROR '+e.message}}
 /* Chrome 은 독일어 음절 사전을 처음 쓸 때 불러온다. 시험 낱말이 두 줄로 나뉘는 것을 보고 시작한다. */
 function wait(n){var h=document.getElementById('hp');if(h.offsetHeight>20||n>200){RP.dict=h.offsetHeight>20?1:0;document.body.removeChild(h);run()}else setTimeout(function(){wait(n+1)},20)}
@@ -1140,6 +1182,8 @@ def front_page(D, L, exam, words, last):
         sign.append(('<span class="s">e→i</span>', 'du, er/sie/es에서 바뀌는 모음'))
     if not exam and any(w.get('x') for w in words):
         sign.append(('<span class="st">★</span>', '시험용 PDF에도 있는 시험 필수 단어'))
+    if any((pair(w['de']) or ('', ''))[1].startswith('die -in') for w in words):
+        sign.append(('<span class="fm">%s</span>' % line_html('die -in, -nen'), '여성형 (die Lehrerin, -nen)'))
     sign.append(('<i>1</i><i>3</i><i>7</i>', '복습에서 맞히면 표시'))
     us = units(n)
     per_col = max(4, -(-len(us) // 4))
@@ -1414,7 +1458,7 @@ DOCINFO = {'/Author': 'Sophia Deutsch Akademie', '/Subject': '접어서 가리�
 
 
 def to_pdf(html_path, pdf_path, title, outline):
-    """인쇄하고 다듬는다. → 화면 코드(FIT)의 보고 {left, wide, widest, small, hyph, cut, dict, pages, letters}"""
+    """인쇄하고 다듬는다. → 화면 코드(FIT)의 보고 {left, wide, widest, small, hyph, cut, gap, near, fem, dict, pages, letters}"""
     tmp = pdf_path + '.tmp'
     subprocess.run([chrome(), '--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer',
                     '--disable-pdf-tagging', '--virtual-time-budget=600000', '--print-to-pdf=' + tmp,
@@ -1494,9 +1538,10 @@ def main():
                 print('   html:', hp)
             else:
                 os.remove(hp)
-            print('%s  단어 %d개, %d쪽, %.1f MB  (넓은 띄어쓰기 %d곳, 가장 넓은 곳 %.2f · 가장 작게 줄인 칸 %d%% · 음절 나눔 %d곳, 그 가운데 제시 단어 %d곳)' % (
+            print('%s  단어 %d개, %d쪽, %.1f MB  (넓은 띄어쓰기 %d곳, 가장 넓은 곳 %.2f · 가장 작게 줄인 칸 %d%% · 음절 나눔 %d곳, 그 가운데 제시 단어 %d곳 · 예문과의 간격을 다 넓히지 못한 칸 %d곳, 가장 좁은 곳 %.1fpt · 여성형 %d개, 아래 줄로 내린 것 %d개)' % (
                 os.path.basename(out), n, r.get('pages', 0), os.path.getsize(out) / 1e6, r.get('wide', 0),
-                r.get('widest', 0), round(100 * r.get('small', 1)), r.get('hyph', 0), r.get('cut', 0)), flush=True)
+                r.get('widest', 0), round(100 * r.get('small', 1)), r.get('hyph', 0), r.get('cut', 0),
+                r.get('near', 0), r.get('gap', 0), *r.get('fem', (0, 0))), flush=True)
 
 
 if __name__ == '__main__':
