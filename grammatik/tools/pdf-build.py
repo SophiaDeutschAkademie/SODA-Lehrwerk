@@ -15,7 +15,7 @@
     uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 · 정답과 해설
     uebungen-U01.pdf …    연습 하나씩(문제 + 다음 쪽부터 정답과 해설),  uebungen-W1.pdf …  통합 복습
     syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …)
-    uebungen-c1.pdf       C1 문법 연습 전체 — 표지 · 목차 · Übung 38~46 · 통합 복습 5 · 정답과 해설 (하나씩은 uebungen-U38.pdf …)
+    uebungen-c1.pdf       C1 문법 연습 전체 — 쓰는 법 · 차례 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …). 모양이 다르다(아래)
     manifest.json         파일마다 쪽 수 · 크기 · 원본 지문. 다음에 바뀐 것만 다시 만드는 데 쓴다.
 그리고 grammatik/index.html 의 sx-pdf 블록(목차의 내려받기 단추가 읽는 정보)과 sw.js 의 VERSION 을 맞춘다.
 
@@ -29,6 +29,8 @@
      (첫 번째에서 제목들이 놓인 쪽을 알아내 목차의 쪽 번호를 채우고 다시 찍는다).
   4. pikepdf 로 책갈피, 쪽마다 왼쪽 아래 「↑ 목차」 링크, 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키는 방식으로 바꾼다
      (Chrome 이 쓰는 이름 방식은 핸드폰의 PDF 뷰어 가운데 따라가지 못하는 것이 있다).
+
+C1 문법 연습(c1ubook · U38 … · W5)은 위의 2~4 대신 pdf-blatt.py 가 「하루 한 장」 모양으로 만든다: 앞면이 문제, 뒷면이 그 문제의 정답과 해설이다.
 
 PDF 를 grammatik/ 밖에 두는 까닭: grammatik/sw.js 는 그 폴더 안의 모든 페이지 이동 요청에 교재 화면(index.html)을 돌려준다.
 PDF 가 그 안에 있으면 주소로 들어온 사람이 PDF 대신 교재 화면을 보게 된다.
@@ -85,6 +87,18 @@ def _load_vokalab():
 
 
 vp = _load_vokalab()                                 # _find_font, _otf_to_ttf, _brotli_shim, _ranges, chrome
+
+
+def _load_blatt():
+    """「하루 한 장」 모양(pdf-blatt.py). 그 파일은 여기의 자료 읽기 · 글꼴 · Chrome 을 P 라는 이름으로 쓴다."""
+    spec = importlib.util.spec_from_file_location('pdf_blatt', os.path.join(HERE, 'pdf-blatt.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    mod.P = sys.modules[__name__]
+    return mod
+
+
+blatt = _load_blatt()
 
 
 # ════════════════════════════════════════════════════════════════ 자료 읽기
@@ -173,6 +187,11 @@ def load_umeta():
 def kind_of(target):
     """'ueb'(문법 연습) 또는 'lehr'(교재)."""
     return 'ueb' if target in ('ubook', 'c1ubook') or target[:1] in ('U', 'W') else 'lehr'
+
+
+def is_blatt(target):
+    """「하루 한 장」 모양(pdf-blatt.py)으로 만드는 PDF 인가. 지금은 C1 문법 연습만이다."""
+    return kind_of(target) == 'ueb' and part_of(target) == 'c1'
 
 
 def _lesson_raw(meta):
@@ -1096,23 +1115,14 @@ def key_block(L):
             '<div class="lx ky-l">%s</div></section>' % (L.key, esc(L.run_title()), L.key_html()))
 
 
-# C1 문법의 표지와 목차에만 나오는 글(글꼴에 넣을 글자를 모을 때도 쓴다)
-C1_SUB = {'lehr': ('C1 문법 교재', '글에서 쓰는 독일어 문법'), 'ueb': ('C1 문법 연습', '풀면서 익히는 C1 문법')}
+# C1 문법 교재의 표지와 목차에만 나오는 글(글꼴에 넣을 글자를 모을 때도 쓴다)
+C1_SUB = ('C1 문법 교재', '글에서 쓰는 독일어 문법')
 C1_HOW = ('제목을 누르면 그 과로 갑니다. 본문 속 「39과」처럼 이 책에 실린 과 번호도 누르면 그 과로 가고, '
           '쪽마다 왼쪽 아래의 「↑ 목차」를 누르면 이 목차로 돌아옵니다.')
-C1_TEXT = 'C1 Lektion Übungen Wiederholung 0123456789–' + ''.join(C1_SUB['lehr'] + C1_SUB['ueb']) + C1_HOW
+C1_TEXT = 'C1 Lektion Übungen Wiederholung 0123456789– 연습 풀면서 익히는' + ''.join(C1_SUB) + C1_HOW      # 글자가 바뀌면 교재 PDF 의 글꼴도 바뀐다
 
 
 def ucover_html(n_u, n_w):
-    if PART == 'c1':
-        return ('<section class="pcv pcv-u" id="cover"><div class="pcv-brand"><img src="%s" alt="">'
-                '<div><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></div>'
-                '<div class="pcv-hero"><h1><span class="pt1">SODA</span><span class="pt2">GRAMMATIK</span>'
-                '<span class="pt2">ÜBUNGEN</span><span class="pt1">C1</span></h1>'
-                '<div class="pcv-sub"><b>%s</b><span>%s</span></div></div>'
-                '<div class="pcv-foot"><span>Innovative Learning Beyond the Traditional</span>'
-                '<span>%d Übungen · %d Wiederholung%s</span></div></section>'
-                % ((_asset('assets/logo.png'),) + C1_SUB['ueb'] + (n_u, n_w, '' if n_w == 1 else 'en')))
     return ('<section class="pcv pcv-u" id="cover"><div class="pcv-brand"><img src="%s" alt="">'
             '<div><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></div>'
             '<div class="pcv-hero"><h1><span class="pt1">SODA</span><span class="pt2">GRAMMATIK</span>'
@@ -1147,7 +1157,7 @@ def cover_html(n_lessons):
                 '<div class="pcv-sub"><b>%s</b><span>%s</span></div></div>'
                 '<div class="pcv-foot"><span>Innovative Learning Beyond the Traditional</span>'
                 '<span>Lektion %s–%s</span></div></section>'
-                % ((_asset('assets/logo.png'),) + C1_SUB['lehr'] + (meta[0]['n'], meta[-1]['n'])))
+                % ((_asset('assets/logo.png'),) + C1_SUB + (meta[0]['n'], meta[-1]['n'])))
     return ('<section class="pcv" id="cover"><div class="pcv-brand"><img src="%s" alt="">'
             '<div><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></div>'
             '<div class="pcv-hero"><h1><span class="pt1">SODA</span><span class="pt2">SYNTALAB</span></h1>'
@@ -1212,7 +1222,7 @@ def page_css(lessons, single):
 
 def build_html(target):
     """→ (HTML, 과들, 문서 제목). target: 'book' · 과의 key(교재), 'ubook' · U01 … · W1 …(문법 연습).
-    C1 문법은 'c1book' · 'c1ubook' 과 그 과 · 연습의 key. 부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다."""
+    C1 문법은 'c1book' 과 그 과의 key(C1 문법 연습의 HTML 은 pdf-blatt.py). 부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다."""
     kind = kind_of(target)
     single = target not in BOOKS
     if kind == 'ueb':
@@ -1521,6 +1531,8 @@ FILL_JS = ('(function(p){var l=document.querySelectorAll(".pn[data-ref]");'
 def build(chrome, target, out_pdf, keep_html=False):
     """target 하나를 만든다. → dict(pages, bytes, report)"""
     use(part_of(target))
+    if is_blatt(target):
+        return blatt.build(chrome, target, out_pdf, keep_html)
     single = target not in BOOKS
     doc, lessons, title = build_html(target)
     work = tempfile.mkdtemp(prefix='syntalab-pdf-')
@@ -1600,17 +1612,20 @@ def all_targets():
 
 def signature(target):
     """이 PDF 의 원본 지문: 과(연습)의 내용, 본문 스타일, 이 도구의 파일들. 지문이 같으면 다시 만들지 않는다.
-    문법 연습만의 모양(pdf-ueb.css)은 연습의 지문에만 들어간다 — 그것만 고치면 교재 PDF 는 다시 만들지 않는다."""
+    문법 연습만의 모양(pdf-ueb.css)은 연습의 지문에만 들어간다 — 그것만 고치면 교재 PDF 는 다시 만들지 않는다.
+    「하루 한 장」의 모양(pdf-blatt.*)도 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
     use(part_of(target))
-    kind = kind_of(target)
+    kind = 'blatt' if is_blatt(target) else kind_of(target)
     if 'sig-' + kind not in _cache:
         h = hashlib.sha256()
-        for name in ('pdf-build.py', 'pdf-print.css', 'pdf-fit.js') + (('pdf-ueb.css',) if kind == 'ueb' else ()):
+        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ('pdf-print.css', 'pdf-fit.js', 'pdf-ueb.css'), 'blatt': blatt.FILES}
+        for name in ('pdf-build.py',) + own[kind]:
             h.update(_tool_file(name).encode())
-        h.update(app_css().encode())
+        if kind != 'blatt':                          # 「하루 한 장」은 교재 앱의 스타일을 쓰지 않는다
+            h.update(app_css().encode())
         h.update(open(os.path.join(G, 'assets', 'logo.png'), 'rb').read())
         _cache['sig-' + kind] = h.hexdigest()
-    if kind == 'ueb':
+    if kind != 'lehr':
         every = sum(load_umeta(), [])
         parts = every if target in BOOKS else [m for m in every if m['key'] == target]
     else:
@@ -1621,6 +1636,8 @@ def signature(target):
     for m in parts:
         h.update(json.dumps([m.get(k, '') for k in ('key', 'n', 'ko', 'de', 'title')], ensure_ascii=False).encode())
         h.update(_lesson_raw(m).encode())
+        if kind == 'blatt':
+            h.update(blatt.source_text(m).encode())
     return h.hexdigest()[:16]
 
 
@@ -1712,8 +1729,12 @@ def main():
                 res = build(chrome, t, path, keep_html=a.html)
                 files[t] = {'file': file_name(t), 'src': sigs[t], 'pages': res['pages'], 'bytes': res['bytes'],
                             'v': hashlib.sha256(open(path, 'rb').read()).hexdigest()[:8]}
+                if is_blatt(t):                      # 앞면 문제 · 뒷면 정답: 책으로 묶을 때 홀수 쪽에서 시작해야 한다(pdf/buch.js)
+                    files[t]['blatt'] = 1
                 n = res['report'].get('n', {})
-                if kind_of(t) == 'ueb':
+                if is_blatt(t):
+                    note = blatt.note(n)
+                elif kind_of(t) == 'ueb':
                     note = ('글자 줄인 줄 %d · 문장마다 나눈 문항 %d · 쉼표에서 나눈 문장 %d · 접은 뜻 %d · 글자 줄인 보기 %d'
                             % (n.get('rs', 0), n.get('sp', 0), n.get('cl', 0), n.get('wr', 0), n.get('os', 0)))
                 else:
