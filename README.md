@@ -1,6 +1,6 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물여덟 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물아홉 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
@@ -30,6 +30,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `studium/` | SODA Studium | 대학생 독일어 교재(B2–C1 Hochschule, 네 단계 28과)의 목차와 본문. 「성인 독일어」를 마친 뒤 이어지는 교재입니다. 본문은 네 단계 40화면(과 28개, 복습 8개, 단계 평가 4개)이 모두 있습니다. B2.1과 B2.2는 음성이 들어 있고 2026.12.07에 공개했습니다. C1.1과 C1.2는 글과 그림까지 만들었고(2026.12.24), 음성을 만든 뒤에 공개합니다. 그때까지 목차에서 잇지 않습니다. 원고와 빌드 도구는 `erwachsene/tools/` |
 | `beruf/` | SODA Beruf | 직장인과 성인을 위한 독일어 교재 「직장인 독일어」(B2, 두 단계 16과)의 목차와 본문. 「성인 독일어」를 마친 뒤 이어지는 교재입니다. 본문은 두 단계 22화면(과 16개, 복습 4개, 단계 평가 2개)이 모두 있고(2026.12.24), 음성은 아직 없습니다. 지금은 비공개이고, 음성을 만든 뒤에 공개합니다. 원고와 빌드 도구는 `erwachsene/tools/` |
 | `lernmethoden/` | SODA Lernmethoden | 독일어 공부법, 학습 계획·어휘·문법·읽기·듣기·말하기·쓰기·시험·특별 주제 글 45편 |
+| `nachschlagen/` | SODA Nachschlagen | 찾아보기(2026.12.25). 앱 안에만 있던 내용을 앱을 열지 않고 읽는 글로 만든 페이지 925장과 목록 13장. 문법 46과, 문법표 12, 전치사 80, 전철 47, 동사변화 153, 비슷한 단어 158, 회화 표현 62, 동사와 전치사 · 명사와 동사 결합 21, 단어 목록 36, 대화문 60, 독해 지문 150, 쓰기 예시 100. 구글 · 네이버 검색으로 처음 오는 사람이 들어오는 문입니다. 아래 「찾아보기(`nachschlagen/`)」 |
 | `sprechen/` | SODA Sprechen | 말하기 실전 연습(시험관·파트너와 Teil별 연습, 평가, 결과 파일). Modelltest 연습 기록은 같은 브라우저(localStorage `soda-sprechen:mdt:<시험 id>`)에도 저장되어, Modelltest 디지털 시험의 「선생님께 제출하기」가 필기 결과와 함께 보냅니다. 소피아 독일어학원 수강생 전용이라 아이디와 비밀번호로 로그인해야 합니다. 학습 포탈(`SODA-LERNPORTAL` 저장소)에 로그인한 브라우저에서는 그 로그인으로 바로 들어가서 로그인 화면이 나오지 않습니다(같은 브라우저의 localStorage `soda-portal:session`에 들어 있는 말하기 계정을 씁니다. 로그인 요청에는 포탈 로그인 확인값을 함께 보내, 말하기 서버가 그 학생의 계정이 없으면 만들고 비밀번호가 다르면 맞춥니다. 자세한 규칙은 `SODA-LERNPORTAL`의 README 「계정 자동 맞춤」에 있습니다. 포탈이 그 계정을 확인하는 중에 열리면 입력 칸 없이 잠시 기다렸다가 들어가고, 열려 있는 동안 포탈 로그인이 생기거나 바뀌어도 그때 바로 들어갑니다. 그 브라우저에 학생의 포탈 로그인이 없으면(로그인이 없거나 관리자 화면에서 남긴 선생님 통과 로그인만 있을 때) 로그인 화면에 「학습 포탈에서 로그인」 링크가 나오고, 포탈에서 로그인하면 이 페이지로 돌아와 열립니다. 로그인 화면 맨 아래의 「이 브라우저의 학습 포탈 로그인: …」 줄은 그 창에서 보이는 포탈 로그인 상태와 화면 번호(`PORTAL_BUILD`, 이 부분을 고칠 때 함께 올립니다)를 그대로 적습니다. 로그인 화면이 다시 나올 때 원인을 구분하는 방법은 `SODA-LERNPORTAL`의 README 「말하기 연습(SODA Sprechen) 연결」). 목차의 「SODA Modelltest」 묶음 맨 아래 전체 너비 타일과, Goethe A2·B1·B2, telc B1·B2 Modelltest 1·2의 「말하기 실전 연습」 줄에서 열립니다. SODA GRAMMATIK KURS 과제의 말하기 연습(`#ueb-a1-NN`)과 SODA A2·B1·B2 챕터 연습(`#ueb-a2-NN`, `#ueb-b1-NN`, `#ueb-b2-NN`)은 대화를 녹음합니다: 마이크와 파트너 목소리를 한 파일로 녹음해 WAV(16 kHz·모노)로 바꿉니다. 녹음은 서버로 보내지 않고 어디에도 저장하지 않으며, 연습이 끝난 화면의 「대화 녹음」 칸에서만 다시 듣고 내려받습니다. 그 화면을 나가거나 창을 닫으면 녹음은 지워지고(내려받지 않은 녹음이 있으면 창을 닫을 때 브라우저가 한 번 묻습니다), 「기록 보기」에서는 지워졌다고 안내합니다. 예전 판이 IndexedDB(`soda-sprechen-rec`)에 남긴 녹음은 페이지를 열 때 지웁니다. 녹음하는 연습은 코드의 `REC_ON`으로 정합니다. 준비 화면에는 말하기 속도 막대를 두지 않습니다(모든 연습·모의고사, 그 브라우저에 저장된 속도를 씁니다). 챕터·과제 연습(Übung) 화면에는 `<html>`에 `ueb` 클래스가 붙어 진행자 칸을 감추고, 핸드폰(640px 이하)에서는 따로 배치합니다: 머리 막대 축소, 과제지 왼쪽 정렬과 좁은 여백, 연습 중 시간·단계·말하는 사람을 위에 고정하고 「여기서 끝내기·중단」을 아래에 고정, 준비 화면 아래에 「연습 시작」 고정. 이 과의 핵심 어휘와 표현은 Übung 화면에서 (컴퓨터에서도) 단어와 뜻을 한 줄에 쓴 작은 칩으로 이어서 보여 줍니다. SODA GRAMMATIK KURS 과제의 말하기 연습(`#ueb-a1-NN`)은 처음 배우는 학생에게 맞춘 단계별 대화입니다(2026-11): 파트너가 화면에 보이는 질문 네 개를 하나씩 하고, 학생은 대답 틀·넣을 단어·예시 대답을 보며 대답한 뒤 마지막에 파트너에게 질문 하나를 합니다. 질문·대답 틀·예시 대답에는 그 과까지 배운 문법만 쓰고, 내용은 코드의 A1 Übung 블록(`CH`의 `steps`·`ask`)에 있습니다. 준비 화면은 과제지 대신 「대화 순서」를 보이고 상대 실력·준비 메모를 감춥니다. 연습 화면의 단계 카드(`#gdCard`)는 지금 질문과 뜻, 대답 틀, 넣을 단어, 예시 대답, 파트너의 마지막 말과 내 말(인식된 문장)을 글자로 보여 주고, 「질문 다시 듣기·예시 대답 듣기·다음 질문으로」 버튼은 파트너에게 `[Hinweis:]`를 보냅니다. 파트너 에이전트의 지시문은 그대로 두고, 앱이 만드는 변수(flow, level_rules, task_text, redemittel)로 진행 방법을 줍니다(`gdFlow`): 한 단어 대답은 문장으로 바꿔 다시 말해 주고, 머뭇거리거나 한국어로 말하면 예시 대답을 말하고, 두 번 조용하면 다음 질문으로 넘어갑니다. 몇 번째 질문인지는 파트너의 말에서 질문 문장을 찾아 정하고(`gdTrack`), 파트너가 「Danke! Das war super.」라고 말하면 연습이 끝납니다(끝난 이유 `done`, 최대 5분). 자동 점검은 대답한 질문 수, 세 단어 이상 대답, 이 과의 문법, 마지막 질문을 보고, AI 평가는 A·B·C 기준(`RUB_A1G`)을 씁니다. 모의고사 화면은 바뀌지 않습니다. telc C1 Hochschule 말하기(2026.12.24): 시험 시간은 시험 그대로 Teil 1 10분, Teil 2 6분이고, 말하는 도중에 시간이 끝나는 일이 있어 그 뒤의 추가 시간을 1분씩 늘렸습니다(Teil 1 2:00 → 3:00, Teil 2 1:30 → 2:30). 추가 시간의 마지막 1분에는 남은 시간을 머리 막대와, 아래로 내려도 보이는 「나」 칸에 보이고, 파트너에게는 새 질문 없이 학생의 말을 들으라고 알립니다(`LAST_HINT`). 시험 시간과 추가 시간을 얼마나 썼는지는 연습 기록, 평가 화면, 결과 파일, 선생님 메일에 적고, 전사에는 시험 시간이 끝난 자리를 한 줄로 표시합니다(`overOf`·`timeHtml`·`turnBlocks`). 다른 시험에도 쓰려면 그 Teil의 `timing`에 `last`(초)를 넣습니다. ElevenLabs 파트너 에이전트의 최대 대화 시간(Advanced → Max conversation duration, 기본값 600초)이 Teil의 최대 시간보다 짧으면 음성 서버가 먼저 끊으므로, 가장 긴 C1 Teil 1(13:00)에 맞춰 900초 이상이어야 합니다 |
 | `testdaf/` | 디지털 TestDaF 모의고사 | Modelltest 1–3(4–10은 음성이 아직 없어 목록에 「작업 중」으로만 나오고 열리지 않음). 표지·디지털 목록·Modelltest 페이지(`index.html`)와 시험 화면(`digital.html`, 주소 `digital.html#1-lesen`·`#1-hoeren`·`#1-schreiben`·`#1-sprechen`, 전체 시험 `#1-gesamt`, 정답·스크립트 `#1-loesungen`). Lesen 7과제·Hören 7과제(영상 2)·Schreiben 2과제·Sprechen 7과제(컴퓨터 녹음)를 실제 시험의 순서와 시간으로 풉니다. 화면 모양·다크 모드·「선생님께 제출하기」(영역이 끝나면 자동 제출, 학습 포탈 로그인)는 SODA-Goethe·SODA-TELC Modelltest와 같습니다. Modelltest 페이지 맨 아래의 「결과 제출하기」는 그 Modelltest의 저장된 결과를 한 번에 보냅니다(학습 포탈 로그인 때만 켜짐). 음성은 `audio/N/`(N = Modelltest 번호), 원본과 빌드 도구는 `digital-src/`(아래 「디지털 TestDaF(`testdaf/`) 고치기」) |
 | `dtz/` | DTZ 모의고사 | 페이퍼 DTZ(Deutsch-Test für Zuwanderer, A2–B1), Modelltest 1–2. 표지·페이퍼 목록·Modelltest 페이지(`index.html`, 주소 `#list`, `#1`)에서 문제지 PDF(25쪽: Hören·Lesen·Schreiben·Sprechen, Lösungsschlüssel, 모범 답안, 듣기 대본, 해설)를 열거나 내려받고, Hören Aufgabe 1–4의 음원(MP3 4개)을 듣거나 내려받습니다. 화면 모양·다크 모드·「풀이 PDF 제출하기」(학습 포탈 로그인)는 SODA-Goethe·SODA-TELC의 페이퍼 시험 페이지와 같습니다. 원본과 빌드 도구는 `src/`(아래 「DTZ 모의고사(`dtz/`) 고치기」) |
@@ -55,6 +56,7 @@ notices.json      목차 「공지사항」에 나오는 공지 (아래 「공�
 manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
+tools/og.py       링크 미리보기 그림(assets/og/, nachschlagen/og/)을 만드는 스크립트
 tools/lern_build.py  Mein Lernen이 쓰는 파일을 다른 자료에서 만드는 스크립트 (아래 「Mein Lernen」)
 tools/lern-test/  Mein Lernen 공통 모듈 시험 (node tools/lern-test/core.test.js)과 다섯 탭 시험 (tabs.test.js)
 assets/lern/      Mein Lernen 공통 모듈: 복습 일정·내 단어·이어서 하기(core.js), 학습 기록 요약(rec-lib.js), 학습 시각 칸(track.js), 목차의 홈 탭(toc.js·toc.css), 학습 앱의 하단 탭(tabs.js), 네 화면의 공통 모양(base.css·ui.js)
@@ -88,6 +90,7 @@ jugend/                      청소년 독일어 교재 SODA Jugendliche 목차 
 basis/, studium/, beruf/     성인 교재 세 권(SODA Basis A1–B1, SODA Studium B2–C1, SODA Beruf B2)의 목차와 과 화면 (목차 index.html, 과 화면 단계/과/index.html, 아이콘 icons/)
 erwachsene/                  위 세 교재가 함께 쓰는 원고와 도구 (단계와 과 목록 tools/inhalt.json, 목차 빌드 tools/build.py, 과 화면 도구 tools/lektion.py, 과 원고 tools/src/, 과 화면의 모양과 동작 lektion.css·lektion.js, 그림 img/, 아이콘 tools/icons.py, 글꼴 fonts/, erwachsene/README.md)
 lernmethoden/                독일어 공부법 글 45편(단일 HTML, 원고와 빌드 스크립트 포함). lernmethoden/a/<글 id>.html은 글마다 따로 만든 검색용 페이지
+nachschlagen/                찾아보기: 검색으로 들어오는 글 페이지 (모두 nachschlagen/tools/build.py가 앱의 자료에서 만듦, 모양은 seite.css, 아래 「찾아보기」)
 zertifikat/                  옛 모의고사 주소를 새 주소로 넘기는 안내 페이지만 있음 (zertifikat/README.md)
 testdaf/                     디지털 TestDaF 모의고사 (목록 index.html, 시험 화면 digital.html, 음성 audio/N/, 원본과 빌드 도구 digital-src/, 설명은 testdaf/digital-src/README.md)
 dtz/                         DTZ 모의고사, 페이퍼 시험 (목록 index.html, 문제지 「DTZ Modelltest N.pdf」, 듣기 음원 「DTZ Modelltest N Hören Aufgabe 1–4.mp3」, 원본과 빌드 도구 src/, 설명은 dtz/src/README.md)
@@ -104,7 +107,7 @@ Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SO
 | 탭 | 주소 | 든 것 |
 |---|---|---|
 | 홈 | `#inhalt` | 검색, PDF 교재(2026.12.24)와 그 아래 학원 홈페이지 배너, 오늘 할 것, 이번 주에 공부한 날, 이어서 하기, 내 단어 · 나의 학습 · 공부법, 전체 자료(폭 901~1239px에서만), 접속자 수. 처음 온 사람에게는 오늘 할 것 대신 목표 여섯 가지와 시작 순서 |
-| 교재·문법 | `#grammatik` | Lehrbuch(어린이 · 청소년 · 성인 · 대학생 · 직장인), Grammatik(문법 교재 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화), Lernmethoden(독일어 공부법) |
+| 교재·문법 | `#grammatik` | Lehrbuch(어린이 · 청소년 · 성인 · 대학생 · 직장인), Grammatik(문법 교재 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 찾아보기), Lernmethoden(독일어 공부법) |
 | 훈련 | `#training` | 독해 · 듣기 · 말하기 · 쓰기 · 받아쓰기 · 뉘앙스 훈련 |
 | 단어 | `#wortschatz` | Vokalab, 그 밖의 일곱 자료 |
 | 시험 | `#modelltest` | SODA Modelltest: Goethe-Zertifikat, telc Deutsch, TestDaF, DTZ, SODA Sprechen(말하기 실전 연습) |
@@ -879,6 +882,27 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 페이퍼 시험의 풀이 PDF 제출은 SODA-Goethe·SODA-TELC의 `index.html`에서 이루어지며, 같은 제출 주소(Apps Script)를 씁니다.
 
+## 찾아보기(`nachschlagen/`)
+
+2026.12.25에 만들었습니다. 그때까지 처음 온 사람 174명(로봇 제외, 일주일) 가운데 검색으로 온 사람은 많아야 2명이었습니다. 문법 · 전치사 · 단어 · 대화문은 앱이 자바스크립트로 그리고 주소가 `#/L23` 꼴이라서, 검색엔진에는 앱마다 첫 화면 하나만 보였기 때문입니다. 찾아보기는 같은 내용을 과 · 전치사 · 동사마다 주소가 따로 있는 보통 웹 페이지로 만듭니다.
+
+| 묶음 | 주소 | 자료 |
+|---|---|---|
+| 문법 · 문법표 | `grammatik/`, `tabellen/` | `grammatik/lessons/`의 과와 부록 「암기 노트」. 문제도 그 자리에서 풀 수 있음 |
+| 전치사 · 전철 | `praepositionen/`, `vorsilben/` | 전치사 앱, `praefixe/src/daten/` |
+| 동사변화 | `verben/` | `formentrainer/tools/build.py`의 동사와 변화 규칙, 전철 앱의 동사 가족 |
+| 비슷한 단어 | `unterschiede/` | `nuancentraining/data/`, 전철 앱의 동사 비교 |
+| 표현 · 결합 | `ausdruecke/`, `verbindungen/` | Redemittel · Kürze-Würze · Business-Deutsch · Verben mit Präpositionen · Nomen-Verb-Verbindungen |
+| 단어 목록 | `wortschatz/` | `vokalab/data/words.js`(레벨별 시험용 단어와 분야별 단어) |
+| 대화문 · 지문 · 쓰기 | `dialoge/`, `lesetexte/`, `schreiben/` | `sprechtraining/data/`, `lesetraining/data/`, `schreibtraining/data/` |
+
+- **다시 만들기.** `python3 nachschlagen/tools/build.py`(node와 python3만 있으면 됩니다). 위의 자료를 고치거나 더한 뒤 실행합니다. 끝에 `tools/seo.py`가 실행되어 사이트맵도 바뀝니다. `--check`는 만들지 않고 지금 페이지가 자료와 같은지만 봅니다. **만든 html은 직접 고치지 않습니다.** 자료에서 없어진 페이지는 지워집니다.
+- **제목과 주소.** 손으로 쓰는 제목 · 설명 · 주소는 `nachschlagen/tools/texte.py`, 묶음마다 무엇을 보일지는 `nachschlagen/tools/seiten.py`에 있습니다. 제목은 학생이 검색 칸에 쓰는 말(「독일어 형용사 어미변화 표」, 「독일어 gehen 동사변화」)로 시작하고 링크 이름과 같은 형식(`… | SODA 앱 이름 레벨`)으로 끝납니다. **주소는 한번 올리면 바꾸지 않습니다.** 검색엔진이 주소로 페이지를 기억합니다.
+- **날짜.** `nachschlagen/tools/daten.json`에 페이지마다 처음 올린 날과 내용이 바뀐 날이 있습니다. 사이트맵과 구조화 데이터가 이 날짜를 씁니다. 모양(`seite.css`)만 바꾸면 날짜는 그대로입니다.
+- **모양.** `nachschlagen/seite.css`는 직접 고칩니다. `lektion.css`(교재 앱의 스타일 + `tools/lektion.zusatz.css`)와 `seite.js`(`tools/seite.src.js` + 접속자 신호 코드)는 build.py가 만듭니다. 그래서 `tools/presence.py`의 코드를 바꿨을 때도 build.py를 다시 실행합니다.
+- **동사 더하기.** 변화 훈련에 없는 동사는 `texte.py`의 `VERB_EXTRA`에 형태를 적습니다. 만든 뒤 명령형 · 과거형을 눈으로 확인합니다.
+- **접속 통계.** 통계 페이지의 「처음 들어온 페이지」에 「찾아보기(검색으로 들어오는 글)」로, 「들어온 경로」에 구글 · 네이버로 나옵니다.
+
 ## 링크 이름
 
 주소를 복사해 Teams나 카카오톡에 붙일 때 나오는 글자는 모든 화면이 같은 형식입니다(2026.12.24). 브라우저는 탭 제목을, 카카오톡과 Teams의 미리보기는 `og:title`을 씁니다.
@@ -901,14 +925,16 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 ## 검색 노출
 
-네이버·구글 검색에 자료가 잡히도록 세 가지를 해 두었습니다.
+네이버·구글 검색에 자료가 잡히도록 아래와 같이 해 두었습니다. 검색으로 들어오는 글은 위 「찾아보기(`nachschlagen/`)」에 있습니다.
 
 - **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`(검색 제목), 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 검색 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를, 링크 이름(탭 제목과 미리보기 제목, 위 「링크 이름」)을 고치려면 `NAMES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 이거나 목록에 없는 동안 noindex 가 들어가고 사이트맵에서 빠집니다(지금 비공개인 교재는 `beruf/` 하나). 공개한 교재 안에서 아직 비공개인 단계(`erwachsene/tools/status.json` 의 `zu`. 지금은 `studium/c1-1/`, `studium/c1-2/`)도 같습니다.
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 26개, 청소년·성인·대학생 교재의 과 화면 146개, 공부법 글 45편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **자바스크립트를 쓰지 않는 검색엔진**: 화면을 자바스크립트로만 그리는 앱에는 `<noscript>` 안에 앱의 이름 · 설명과 찾아보기로 가는 링크를 넣습니다(`tools/seo.py`의 `OHNE_JS`). 보통 화면에는 나오지 않습니다. `grammatik/`과 `hoertraining/`의 `index.html`이 바뀌면 `seo.py`가 `sw.js`의 VERSION도 맞춥니다.
+- **링크 미리보기 그림**: `assets/og/<폴더>.jpg`(1200×630)가 있으면 카카오톡 · 스레드 · Teams에서 크게 나옵니다. `python3 tools/og.py`로 만듭니다(Playwright와 Chrome 필요). 모의고사 저장소의 페이지도 이 그림의 주소를 씁니다. 개수는 자주 바뀌므로 그림에 적지 않습니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 26개, 청소년·성인·대학생 교재의 과 화면 146개, 공부법 글 45편, 찾아보기 938장의 주소입니다. 맨 위 저장소 `sophiadeutschakademie.github.io`가 이 파일과 모의고사 두 저장소의 사이트맵을 모아 `https://sophiadeutschakademie.github.io/sitemap.xml` 하나로 만듭니다. 네이버 서치어드바이저와 구글 서치 콘솔에는 그 파일을 제출해 두었습니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
-사이트 소유 확인 코드는 `tools/seo.py`의 `VERIFY`에 적고 스크립트를 실행하면 목차(`index.html`) 머리에 들어갑니다.
+사이트 소유 확인은 네이버와 구글 모두 맨 위 저장소 `sophiadeutschakademie.github.io`의 첫 화면에서 합니다(구글 서치 콘솔은 2026.12.25에 `https://sophiadeutschakademie.github.io/`로 등록). 이 저장소에서 따로 확인해야 할 때만 `tools/seo.py`의 `VERIFY`에 코드를 적고 스크립트를 실행합니다.
 
-`robots.txt`는 두지 않았습니다. 이 사이트는 `sophiadeutschakademie.github.io/SODA-Lehrwerk/` 아래에 있어서, 검색엔진은 도메인 맨 위(`sophiadeutschakademie.github.io/robots.txt`)만 읽고 이 저장소 안의 robots.txt는 읽지 않습니다. robots.txt가 없으면 모든 페이지를 수집해도 된다는 뜻입니다.
+`robots.txt`는 이 저장소에 두지 않습니다. 이 사이트는 `sophiadeutschakademie.github.io/SODA-Lehrwerk/` 아래에 있어서, 검색엔진은 도메인 맨 위(`sophiadeutschakademie.github.io/robots.txt`)만 읽고 이 저장소 안의 robots.txt는 읽지 않습니다. 수집을 막을 주소는 맨 위 저장소의 robots.txt에 적습니다.
 
