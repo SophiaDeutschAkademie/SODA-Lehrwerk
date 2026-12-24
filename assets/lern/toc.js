@@ -9,12 +9,17 @@
      이어서 하기      마지막으로 공부한 자리 두 곳(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
      내 단어 · 나의 학습 · 공부법 으로 가는 버튼
      처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계
+   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 검색 칸과 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l)에 그리고,
+   나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재) 그립니다. 공부법 버튼은 내지 않습니다(자료 열에 있음).
    이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표만 그 창(sessionStorage 'soda-ziel')에 둡니다. */
 (function () {
   'use strict';
   var L = window.SodaLern, box = document.getElementById('ml');
   if (!L || !box) return;
   var esc = L.esc, home = box.parentNode;
+  /* 컴퓨터(폭 1240px 이상)인가. 위쪽 띠에 검색 자리(#tb-s)와 링크 자리(#tb-l)가 있을 때만 */
+  var mq = window.matchMedia ? window.matchMedia('(min-width:1240px)') : null, slotS = document.getElementById('tb-s'), slotL = document.getElementById('tb-l');
+  function wide() { return !!(mq && mq.matches && slotS && slotL); }
   var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var IC = {
     find: '<svg ' + S + '><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -148,27 +153,39 @@
   function isNew(words, v) {
     try { return !words && !v && !L.resume().length; } catch (e) { return false; }
   }
+  function searchHTML() {
+    return '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
+      '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
+      '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>';
+  }
   function render() {
-    var q = box.querySelector('#ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0, v = null, T, P, h, left, html;
+    var q = document.getElementById('ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0, v = null, T, P, h, left, head, body, links, w = wide();
     try { words = Object.keys(L.mw.load().w).length; } catch (e) { words = 0; }
     try { v = L.vokaToday(); } catch (e) { v = null; }
     var fresh = isNew(words, v);
-    html = '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
-      '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
-      '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>' + pdfHTML();
-    if (fresh) html += goalsHTML();
+    if (fresh) body = goalsHTML();
     else {
       T = tasks(v); P = places(); h = pick(T, P, v);
       left = T.filter(function (t) { return !t.done && !t.soft; }).length;
-      html += '<div class="ml-h"><p>' + L.mmdd(L.today()) + ' ' + L.wday(L.today()) + '요일</p><h2 class="ml-t">' + (left ? '오늘 할 것이 ' + left + '가지 남았어요' : '오늘 할 것을 모두 마쳤어요') + '</h2></div>' +
-        weekHTML(v) + heroHTML(h, T) + restHTML(T, h) + resumeHTML(P, h, v);
+      head = '<div class="ml-h"><p>' + L.mmdd(L.today()) + ' ' + L.wday(L.today()) + '요일</p><h2 class="ml-t">' + (left ? '오늘 할 것이 ' + left + '가지 남았어요' : '오늘 할 것을 모두 마쳤어요') + '</h2></div>';
+      body = w ? head + heroHTML(h, T) + restHTML(T, h) + resumeHTML(P, h, v) + weekHTML(v)
+               : head + weekHTML(v) + heroHTML(h, T) + restHTML(T, h) + resumeHTML(P, h, v);
     }
-    html += '<p class="ml-links"><a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a><a href="lernmethoden/">공부법</a></p>';
-    box.innerHTML = html;
+    links = '<a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a>';
+    if (w) {
+      /* 컴퓨터: 검색 칸은 위쪽 띠에 한 번만 그리고(쓰던 글과 초점이 그대로), 내 단어 · 나의 학습도 위쪽 띠에 */
+      if (!slotS.firstChild) slotS.innerHTML = searchHTML();
+      slotL.innerHTML = links;
+      box.innerHTML = body + pdfHTML();
+    } else {
+      if (slotS && slotS.firstChild) slotS.innerHTML = '';
+      if (slotL && slotL.firstChild) slotL.innerHTML = '';
+      box.innerHTML = searchHTML() + pdfHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
+    }
     home.classList.toggle('first', fresh);
-    q = box.querySelector('#ml-q');
-    q.value = val;
-    if (had) q.focus();
+    q = document.getElementById('ml-q');
+    if (q && q.value !== val) q.value = val;
+    if (had && q && document.activeElement !== q) q.focus();
     box.hidden = false;
   }
   /* 목표를 고르면 그 버튼과 시작 순서만 바꿉니다(초점과 화면 높이가 그대로) */
@@ -180,13 +197,19 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-ziel]'), function (z) { z.setAttribute('aria-pressed', z === b ? 'true' : 'false'); });
     box.querySelector('#ml-st').innerHTML = stepsHTML();
   });
-  box.addEventListener('submit', function (e) {
+  function onSearch(e) {
+    var i = e.target && e.target.querySelector ? e.target.querySelector('#ml-q') : null;
+    if (!i) return;
     e.preventDefault();
-    var q = String(box.querySelector('#ml-q').value || '').replace(/\s+/g, ' ').trim();
+    var q = String(i.value || '').replace(/\s+/g, ' ').trim();
     location.href = 'suche/' + (q ? '#q=' + encodeURIComponent(q) : '');
-  });
-  function soon() { if (box.contains(document.activeElement) && document.activeElement.id === 'ml-q' && document.activeElement.value) return; try { render(); } catch (e) {} }
+  }
+  box.addEventListener('submit', onSearch);
+  if (slotS) slotS.addEventListener('submit', onSearch);
+  function soon() { var a = document.activeElement; if (a && a.id === 'ml-q' && a.value) return; try { render(); } catch (e) {} }
   try { render(); } catch (e) { box.hidden = true; return; }
+  /* 창 폭이 1240px 을 넘나들 때: 검색 칸과 링크의 자리, 그리는 차례가 달라지므로 다시 그림(검색 칸에 쓰던 글과 초점은 옮겨 감) */
+  if (mq) { var onMq = function () { try { render(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
   /* 다른 기기의 기록을 받았거나, 학습 앱에서 돌아왔을 때 다시 셈 */
   window.addEventListener('soda-sync', soon);
   window.addEventListener('pageshow', function (e) { if (e.persisted) soon(); });

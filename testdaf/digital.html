@@ -1125,9 +1125,9 @@ function L1(t, A, main){
   const p = pane('one', 'Text', 'Lücken (1)–(' + t.segs.filter(s => s.gap).length + ')');
   p.pb.classList.add('markable', 'txt');
   p.pb.append(anw(t), h('div', {class:'ttl'}, t.titel));
-  const para = h('p', {style:'line-height:2.15'});
+  let para = h('p', {style:'line-height:2.15'}); const paras = [para];
   t.segs.forEach(s => {
-    if (s.t != null){ para.append(s.t); return; }
+    if (s.t != null){ s.t.split('\n').forEach((x, i) => { if (i){ para = h('p', {style:'line-height:2.15'}); paras.push(para); } para.append(x); }); return; }
     const w = h('span', {class:'gapw'});
     const b = h('button', {class:'gapb' + (A[s.gap] != null ? ' filled' : ''), type:'button'}, h('b', null, '(' + s.gap + ')'), h('span', null, A[s.gap] != null ? s.opts[A[s.gap]] : '…'));
     b.addEventListener('click', e => {
@@ -1138,7 +1138,7 @@ function L1(t, A, main){
     });
     w.append(b); para.append(w);
   });
-  p.pb.append(para); main.append(p);
+  p.pb.append(...paras); main.append(p);
 }
 function L2(t, A, main){
   A.slots = A.slots || [null, null, null, null, null];
@@ -1176,10 +1176,10 @@ function L3(t, A, main){
 function L4(t, A, main){
   const left = pane('l', 'Text'); left.pb.classList.add('markable', 'txt');
   left.pb.append(anw(t), h('div', {class:'ttl'}, t.titel));
-  const p = h('p');
-  t.segs.forEach(s => { if (s.t != null) p.append(s.t); else p.append(h('span', {class:'act'}, h('span', {class:'an'}, s.n), s.s)); });
-  left.pb.append(p);
-  const right = pane('r', 'Aufgaben 1–4', 'Was tut der Experte?');
+  let p = h('p'); const ps = [p];
+  t.segs.forEach(s => { if (s.t != null) s.t.split('\n').forEach((x, i) => { if (i){ p = h('p'); ps.push(p); } p.append(x); }); else p.append(h('span', {class:'act'}, h('span', {class:'an'}, s.n), s.s)); });
+  left.pb.append(...ps.filter(x => /\S/.test(x.textContent)));
+  const right = pane('r', 'Aufgaben 1–4', 'Was tut ' + (/^Die /.test(t.optionen[0]) ? 'die Expertin' : 'der Experte') + '?');
   [1, 2, 3, 4].forEach(n => {
     const q = h('div', {class:'q' + (A[n] != null ? ' ans' : '')}, h('span', {class:'qn'}, String(n)));
     const sel = h('select', {'aria-label':'Satz ' + n}, h('option', {value:''}, '– bitte auswählen –'), ...t.optionen.map((o, i) => h('option', {value:i, selected:A[n] === i}, o)));
@@ -1354,8 +1354,8 @@ function H1(t, A, main){
     h('tr', null, h('th', {colspan:tb.tage.length + 1, style:'text-align:center;font-size:1.05em'}, tb.titel)),
     h('tr', null, h('td', {colspan:tb.tage.length + 1}, h('b', null, tb.kopf[0] + ' '), inp(tb.kopf[1]))),
     h('tr', null, h('th', null, ''), ...tb.tage.map(d => h('th', null, d))),
-    h('tr', null, h('td', {class:'rh'}, 'Vormittag'), ...tb.vormittag.map(cell)),
-    h('tr', null, h('td', {class:'rh'}, 'Nachmittag'), ...tb.nachmittag.map(cell)));
+    h('tr', null, h('td', {class:'rh'}, (tb.zeilen || [])[0] || 'Vormittag'), ...tb.vormittag.map(cell)),
+    h('tr', null, h('td', {class:'rh'}, (tb.zeilen || [])[1] || 'Nachmittag'), ...tb.nachmittag.map(cell)));
   p.pb.append(anw(t), table);
   main.append(p);
 }
@@ -1424,7 +1424,7 @@ function runSchreiben(t, tok, ui){
   if (t.typ === 'forum'){
     left.pb.append(h('div', {class:'ttl'}, t.feldtitel));
     t.statements.forEach(s => left.pb.append(h('div', {class:'post'}, h('div', {class:'pt'}, h('b', null, s[0])), h('p', null, s[1]))));
-  } else left.pb.append(h('div', {class:'txt'}, h('div', {class:'ttl'}, t.titel), h('p', null, t.text)), h('div', {html:t.grafik}));
+  } else left.pb.append(h('div', {class:'txt'}, h('div', {class:'ttl'}, t.titel), ...t.text.split('\n').map(x => h('p', null, x))), h('div', {html:t.grafik}));
   const right = pane('r wr', 'Ihr Text');
   const wc = h('div', {class:'wc'});
   const minW = t.min || 0;

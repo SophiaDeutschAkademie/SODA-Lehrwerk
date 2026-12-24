@@ -44,6 +44,11 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,56px);line-
 .toc li:first-child a.tocl{border-top:1px solid var(--line)}
 .toc a.tocl:hover{background:var(--mist);padding-left:10px}
 @media (max-width:560px){.toc a.tocl{grid-template-columns:34px minmax(0,1fr) auto}}
+/* 작업 중(음성이 아직 없는 회차): 링크가 아닌 줄. 줄의 칸과 높이는 다른 회차와 같음 */
+.toc .soon{border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:16px 2px;cursor:default}
+.toc .soon .no,.toc .soon .nm{color:var(--ink-3)}
+.toc .soon .wip{font-size:13px;font-weight:600;color:var(--ink-3);white-space:nowrap}
+@media (max-width:560px){.toc .soon{grid-template-columns:34px minmax(0,1fr) auto}}
 
 .mdt .main{max-width:820px}
 .mdt h2{margin:16px 0 6px}

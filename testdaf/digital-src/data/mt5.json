@@ -1,0 +1,1621 @@
+{
+ "meta": {
+  "titel": "Digitaler TestDaF · Modelltest 5",
+  "kurz": "Modelltest 5",
+  "version": "2026-12",
+  "ohne_audio": true
+ },
+ "lesen": [
+  {
+   "id": "L1",
+   "typ": "gaps",
+   "zeit": 240,
+   "titel": "Weshalb wir auf Eis ausrutschen",
+   "segs": [
+    {
+     "t": "Dass man auf einem zugefrorenen See leicht ausrutscht, überrascht niemanden, doch die scheinbar einfache Frage, weshalb Eis überhaupt so glatt ist, stellt die Physik seit fast zwei Jahrhunderten vor ein "
+    },
+    {
+     "gap": 1,
+     "opts": [
+      "Geheimnis",
+      "Mysterium",
+      "Rätsel",
+      "Wunder"
+     ],
+     "key": 2
+    },
+    {
+     "t": ". In zahlreichen Schulbüchern steht noch heute, dass Eis unter dem Druck einer Schuhsohle oder einer Schlittschuhkufe schmilzt und sich dadurch ein hauchdünner Wasserfilm bildet. Diese Erklärung hält einer genaueren Überprüfung jedoch nicht "
+    },
+    {
+     "gap": 2,
+     "opts": [
+      "aus",
+      "durch",
+      "stand",
+      "zusammen"
+     ],
+     "key": 2
+    },
+    {
+     "t": ", denn bei strengem Dauerfrost reicht das Körpergewicht eines Menschen dafür bei Weitem nicht aus. Auch der Reibungswärme kommt offenbar eine geringere "
+    },
+    {
+     "gap": 3,
+     "opts": [
+      "Bedeutung",
+      "Berechnung",
+      "Deutung",
+      "Wertung"
+     ],
+     "key": 0
+    },
+    {
+     "t": " zu, als man bisher angenommen hat.\nEine Forschungsgruppe der Universität des Saarlandes "
+    },
+    {
+     "gap": 4,
+     "opts": [
+      "erlangte",
+      "gelangte",
+      "langte",
+      "verlangte"
+     ],
+     "key": 1
+    },
+    {
+     "t": " 2025 anhand von Computersimulationen zu einem anderen Ergebnis. Ausschlaggebend sind demnach die elektrischen Ladungen der Moleküle, die in Eis und Schuhsohle unterschiedlich ausgerichtet sind und sich gegenseitig beeinflussen. Berühren sich die beiden Oberflächen, gerät die regelmäßige Kristallstruktur des Eises durcheinander, sodass sich die oberste Schicht selbst bei extremer Kälte verflüssigt, wobei der Film dann allerdings so zähflüssig ist, dass man darauf kaum noch "
+    },
+    {
+     "gap": 5,
+     "opts": [
+      "begleiten",
+      "entgleiten",
+      "geleiten",
+      "gleiten"
+     ],
+     "key": 3
+    },
+    {
+     "t": " kann."
+    }
+   ],
+   "beleg": {
+    "1": "Dass man auf einem zugefrorenen See leicht ausrutscht, überrascht niemanden, doch die scheinbar einfache Frage, weshalb Eis überhaupt so glatt ist, stellt die Physik seit fast zwei Jahrhunderten vor ein (1).",
+    "2": "Diese Erklärung hält einer genaueren Überprüfung jedoch nicht (2), denn bei strengem Dauerfrost reicht das Körpergewicht eines Menschen dafür bei Weitem nicht aus.",
+    "3": "Auch der Reibungswärme kommt offenbar eine geringere (3) zu, als man bisher angenommen hat.",
+    "4": "Eine Forschungsgruppe der Universität des Saarlandes (4) 2025 anhand von Computersimulationen zu einem anderen Ergebnis.",
+    "5": "Berühren sich die beiden Oberflächen, gerät die regelmäßige Kristallstruktur des Eises durcheinander, sodass sich die oberste Schicht selbst bei extremer Kälte verflüssigt, wobei der Film dann allerdings so zähflüssig ist, dass man darauf kaum noch (5) kann."
+   },
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Entscheiden Sie, welches Wort passt.</b> Klicken Sie dazu in die Lücken (1)–(5).</p><p>Sie haben <b>4 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L2",
+   "typ": "order",
+   "zeit": 300,
+   "cards": [
+    {
+     "l": "a",
+     "text": "Das Ergebnis war überraschend eindeutig, denn auf den Kühen mit dem Zebramuster ließen sich nur ungefähr halb so viele Insekten nieder wie auf den Tieren der beiden Vergleichsgruppen.",
+     "pos": 3
+    },
+    {
+     "l": "b",
+     "text": "Ein japanisches Forschungsteam wollte herausfinden, ob sich dieser Effekt auch auf Nutztiere übertragen lässt, und bemalte mehrere schwarze Kühe mit weißen Streifen.",
+     "pos": 1
+    },
+    {
+     "l": "c",
+     "text": "Für die Landwirtschaft wäre das eine erfreuliche Nachricht, weil sich dadurch der Einsatz von Insektengift verringern ließe, doch bislang fehlt eine Farbe, die länger als einige Tage hält.",
+     "pos": 4
+    },
+    {
+     "l": "d",
+     "text": "Andere Kühe erhielten lediglich schwarze Streifen oder blieben vollkommen unbehandelt. Anschließend wurden sämtliche Tiere auf der Weide fotografiert und die Stechfliegen auf ihrem Fell gezählt.",
+     "pos": 2
+    },
+    {
+     "l": "e",
+     "text": "Wozu Zebras ihre auffälligen Streifen besitzen, beschäftigt die Biologie seit mehr als hundert Jahren. Vieles deutet inzwischen darauf hin, dass dieses Muster blutsaugende Insekten fernhält.",
+     "pos": 0
+    }
+   ],
+   "hinweise": [
+    "Abschnitt 1 führt mit der Frage nach den Streifen in das Thema ein und nennt die Vermutung (Schutz vor Insekten).",
+    "„dieser Effekt“ meint die Wirkung des Musters aus Abschnitt 1; hier beginnt die Beschreibung des Versuchs.",
+    "„Andere Kühe“ ergänzt die bemalten Kühe aus Abschnitt 2; „sämtliche Tiere“ fasst beide Gruppen zusammen.",
+    "„Das Ergebnis“ und „die beiden Vergleichsgruppen“ setzen voraus, dass der Versuch und die anderen Kühe schon beschrieben sind.",
+    "„wäre das eine erfreuliche Nachricht“ bezieht sich auf das Ergebnis; am Ende folgt der Ausblick auf die Praxis."
+   ],
+   "anweisung": "<p>Lesen Sie die Textabschnitte rechts.<br><b>Bringen Sie die Textabschnitte in die richtige Reihenfolge.</b> Ziehen Sie die Abschnitte dazu von rechts nach links.<br>Es gibt genau eine richtige Reihenfolge.</p><p>Sie haben <b>5 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L3",
+   "typ": "mc",
+   "zeit": 900,
+   "titel": "Lesen, ohne zu öffnen",
+   "absaetze": [
+    "Als im Jahr 79 der Vesuv ausbrach, begruben glühende Gase und Asche nicht nur Pompeji, sondern auch den reichen Küstenort Herculaneum. In einer prächtigen Villa verkohlten dabei mehrere Hundert Schriftrollen, die einzige große Bibliothek der Antike, die uns bis heute erhalten geblieben ist. Die Hitze vernichtete sie nämlich nicht, sondern entzog ihnen schlagartig jede Feuchtigkeit und machte sie dadurch haltbar, während die Rollen in anderen Städten Italiens längst zu Staub zerfallen sind. Von außen gleichen sie den Resten eines Lagerfeuers. Als Arbeiter um 1750 auf die schwarzen Klumpen stießen, hielten sie diese für gewöhnliche Holzkohle und sollen so manche davon achtlos weggeworfen haben.",
+    "Die Freude über den Fund wich bald der Ernüchterung. Fast jeder Versuch, die brüchigen Rollen zu öffnen, endete mit Verlusten. Man schnitt sie auf, tränkte sie mit Flüssigkeiten oder zog sie mithilfe einer eigens dafür gebauten Maschine Millimeter für Millimeter auseinander. Einige Texte kamen auf diese Weise tatsächlich ans Licht, vor allem Schriften des Philosophen Philodem, doch viele Rollen zerfielen dabei in winzige Stücke, die niemand mehr zusammensetzen konnte. Rund dreihundert blieben deshalb bis heute verschlossen. Die Verantwortlichen wollten lieber warten, bis künftige Generationen über bessere Mittel verfügten, eine Zurückhaltung, die sich als ausgesprochen weitsichtig erweisen sollte.",
+    "Die Wende kam aus einer Richtung, mit der in den Altertumswissenschaften kaum jemand gerechnet hatte. Der amerikanische Informatiker Brent Seales hatte jahrelang daran gearbeitet, beschädigte Schriften am Computer zu entrollen. Dazu werden sie mit besonders starker Röntgenstrahlung durchleuchtet, sodass ein räumliches Bild entsteht, in dem sich die einzelnen Lagen des Papyrus verfolgen und glätten lassen. Berühren muss man das kostbare Original dafür nicht mehr. Ein großes Hindernis blieb jedoch bestehen. Antike Tinte wurde aus Ruß hergestellt und enthält damit im Wesentlichen denselben Stoff wie der verkohlte Papyrus. Auf den Aufnahmen hebt sie sich deshalb so gut wie gar nicht vom Untergrund ab.",
+    "Im März 2023 entschloss sich Seales gemeinsam mit zwei Unternehmern zu einem ungewöhnlichen Schritt. Sie stellten die Aufnahmen ins Internet und versprachen allen, die darin Buchstaben sichtbar machen konnten, hohe Preisgelder. Weltweit nahmen in den folgenden Monaten mehr als tausend Gruppen teil, und wer einen Zwischenpreis gewann, musste sein Verfahren offenlegen, sodass alle voneinander lernen konnten. Schon im Herbst desselben Jahres erkannte ein einundzwanzigjähriger Student mithilfe eines lernfähigen Programms das erste Wort, den griechischen Ausdruck für Purpur. Wenige Monate später legten drei junge Männer aus Berlin, den USA und der Schweiz mehr als zweitausend entzifferte Zeichen vor und erhielten den Hauptpreis. Griechisch hatte keiner von ihnen studiert.",
+    "Was aber steht nun eigentlich in den Rollen? Der erste längere Abschnitt stammt vermutlich ebenfalls von Philodem. Er behandelt die Frage, ob seltene Genüsse mehr Freude bereiten als alltägliche, was der Autor am Beispiel des Essens verneint. Im Frühjahr 2025 konnte bei einer anderen Rolle, die in Oxford aufbewahrt wird, erstmals sogar der Titel gelesen werden. Die Fachwelt erhofft sich freilich weit mehr, nämlich verschollene Werke berühmter Autoren, von denen bislang nur die Titel bekannt sind. Auch wissenschaftliche Abhandlungen oder verlorene Theaterstücke könnten darunter sein. Dass ein großer Teil der Villa noch immer unter der Erde liegt, beflügelt solche Erwartungen zusätzlich.",
+    "Bei aller Begeisterung mahnen Papyrologen zur Vorsicht. Programme, die mit Wahrscheinlichkeiten rechnen, könnten Muster erkennen, wo gar keine sind. Jede Lesung wird deshalb von mehreren Fachleuten unabhängig voneinander überprüft, und jeder einzelne Arbeitsschritt muss nachvollziehbar dokumentiert werden. Überflüssig wird die Philologie durch die Technik keineswegs, denn einen Text voller Lücken zu verstehen, erfordert viele Jahre Erfahrung. Umgekehrt wäre ohne die Fachfremden bis heute wohl keine einzige Zeile aus dem Inneren der verschlossenen Rollen bekannt. Gerade darin liegt die eigentliche Lehre dieses Vorhabens. Manche Rätsel lassen sich erst lösen, wenn Disziplinen zusammenarbeiten, die sonst kaum miteinander sprechen."
+   ],
+   "fragen": [
+    {
+     "stem": "Laut Absatz 1 blieben die Schriftrollen erhalten, weil …",
+     "opts": [
+      "Arbeiter sie rechtzeitig in Sicherheit brachten.",
+      "das Klima in Italien besonders trocken ist.",
+      "die Hitze ihnen das gesamte Wasser nahm.",
+      "sie aus ungewöhnlich festem Material bestanden."
+     ],
+     "key": 2,
+     "beleg": "entzog ihnen schlagartig jede Feuchtigkeit und machte sie dadurch haltbar"
+    },
+    {
+     "stem": "Dass man viele Rollen ungeöffnet ließ, bewertet der Autor in Absatz 2 als …",
+     "opts": [
+      "ängstlich.",
+      "gleichgültig.",
+      "nachlässig.",
+      "vernünftig."
+     ],
+     "key": 3,
+     "beleg": "eine Zurückhaltung, die sich als ausgesprochen weitsichtig erweisen sollte"
+    },
+    {
+     "stem": "Auf den Röntgenbildern ist die Schrift kaum zu erkennen, da …",
+     "opts": [
+      "der Papyrus bei der Aufnahme zerfällt.",
+      "Farbe und Blatt chemisch ähnlich sind.",
+      "sie für die Strahlung zu dünn ist.",
+      "sie im Lauf der Jahrhunderte verblasst ist."
+     ],
+     "key": 1,
+     "beleg": "enthält damit im Wesentlichen denselben Stoff wie der verkohlte Papyrus"
+    },
+    {
+     "stem": "Welche der folgenden Überschriften passt inhaltlich am besten zu Absatz 4?",
+     "opts": [
+      "Gemeinsames Tüfteln um die Wette",
+      "Unternehmer kaufen antike Schriften",
+      "Warum Purpur einst so kostbar war",
+      "Wie Fachleute ihr Wissen geheim halten"
+     ],
+     "key": 0,
+     "beleg": "versprachen allen, die darin Buchstaben sichtbar machen konnten, hohe Preisgelder"
+    },
+    {
+     "stem": "In Absatz 5 wird gesagt, dass …",
+     "opts": [
+      "das Gebäude inzwischen vollständig freigelegt wurde.",
+      "der antike Autor seltene Speisen besonders schätzte.",
+      "die Hoffnung auf literarische Schätze groß ist.",
+      "eine der Rollen in Oxford vollständig entziffert wurde."
+     ],
+     "key": 2,
+     "beleg": "Die Fachwelt erhofft sich freilich weit mehr, nämlich verschollene Werke berühmter Autoren"
+    },
+    {
+     "stem": "Mit der Formulierung „Muster erkennen, wo gar keine sind“ in Absatz 6 ist gemeint, dass …",
+     "opts": [
+      "die Rollen mit Verzierungen versehen waren.",
+      "es zu Fehldeutungen kommen kann.",
+      "Fachleute einander häufig widersprechen.",
+      "nur wenige Zeichen gut erhalten sind."
+     ],
+     "key": 1,
+     "beleg": "Programme, die mit Wahrscheinlichkeiten rechnen, könnten Muster erkennen, wo gar keine sind."
+    },
+    {
+     "stem": "Hauptanliegen des Textes ist es, …",
+     "opts": [
+      "den Ausbruch des Vesuvs möglichst genau zu rekonstruieren.",
+      "den Wert fachübergreifender Zusammenarbeit zu zeigen.",
+      "die Lehren des Philosophen Philodem zusammenzufassen.",
+      "für die Ausgrabung der gesamten Villa zu werben."
+     ],
+     "key": 1,
+     "beleg": "Manche Rätsel lassen sich erst lösen, wenn Disziplinen zusammenarbeiten, die sonst kaum miteinander sprechen."
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text und die Fragen 1–7.<br><b>Entscheiden Sie, welche Antwort richtig ist.</b><br>Für jede Frage gibt es nur eine richtige Lösung.</p><p>Sie haben <b>15 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L4",
+   "typ": "acts",
+   "zeit": 360,
+   "titel": "Kommentar eines Umweltethikers zu künstlichen Eingriffen ins Klima",
+   "segs": [
+    {
+     "t": "Angesichts steigender Durchschnittstemperaturen wird inzwischen ernsthaft darüber diskutiert, das Klima künstlich zu beeinflussen. Flugzeuge sollen dafür Schwefelverbindungen in großer Höhe versprühen, damit ein Teil der Sonneneinstrahlung ins Weltall zurückgeworfen wird. "
+    },
+    {
+     "n": 1,
+     "s": "Dass ein solcher Mechanismus grundsätzlich funktioniert, hat beispielsweise der Ausbruch des philippinischen Vulkans Pinatubo im Jahr 1991 bewiesen, nach dem sich die Erde vorübergehend um etwa ein halbes Grad abkühlte."
+    },
+    {
+     "t": "\n"
+    },
+    {
+     "n": 2,
+     "s": "Vermutlich würden sich durch künstliche Schwefelwolken allerdings auch die Niederschläge verschieben, sodass ausgerechnet in den dicht besiedelten Regionen Südasiens der lebenswichtige Monsunregen ausbleiben könnte."
+    },
+    {
+     "t": " Ungeklärt ist außerdem, wer über die gewünschte Temperatur überhaupt entscheiden dürfte. Was für den Norden angenehm wäre, könnte weiter im Süden zu Dürre und Hunger führen.\n"
+    },
+    {
+     "n": 3,
+     "s": "Das häufig wiederholte Argument, man gewinne durch derartige Eingriffe wertvolle Zeit für den Klimaschutz, ist schlichtweg falsch."
+    },
+    {
+     "t": " Wer nur die Symptome bekämpft, verliert erfahrungsgemäß das Interesse an den Ursachen, und sobald die Maßnahmen eines Tages unterbrochen würden, stiegen die Temperaturen innerhalb weniger Jahre sprunghaft an.\n"
+    },
+    {
+     "n": 4,
+     "s": "Erfreulicherweise setzen sich inzwischen mehrere Hundert Wissenschaftlerinnen und Wissenschaftler für ein internationales Abkommen ein, das Versuche unter freiem Himmel vorerst untersagen soll."
+    },
+    {
+     "t": " Berechnungen am Computer dürfen selbstverständlich weiterhin durchgeführt werden, denn nur wer die Risiken kennt, kann verantwortungsvoll entscheiden. Eine technische Abkürzung, die uns die mühsame Verringerung der Treibhausgase erspart, wird es jedoch auch in absehbarer Zeit nicht geben."
+    }
+   ],
+   "optionen": [
+    "Der Experte bedauert etwas.",
+    "Der Experte begrüßt etwas.",
+    "Der Experte definiert etwas.",
+    "Der Experte fordert etwas.",
+    "Der Experte nennt ein Beispiel.",
+    "Der Experte vergleicht etwas.",
+    "Der Experte vermutet etwas.",
+    "Der Experte weist etwas zurück."
+   ],
+   "key": {
+    "1": 4,
+    "2": 6,
+    "3": 7,
+    "4": 1
+   },
+   "signal": {
+    "1": "hat beispielsweise der Ausbruch",
+    "2": "Vermutlich",
+    "3": "ist schlichtweg falsch",
+    "4": "Erfreulicherweise"
+   },
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Was tut der Experte in den markierten Sätzen 1–4? Wählen Sie für jeden Satz die passende Sprachhandlung aus.</b><br>Nicht alle Sprachhandlungen werden gebraucht.</p><p>Sie haben <b>6 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L5",
+   "typ": "matrix",
+   "zeit": 540,
+   "titel": "Gemeinsam wirtschaften – aber wie?",
+   "text": "Wer ein Unternehmen gründen möchte, muss sich für eine Rechtsform entscheiden. Reicht das eigene Geld nicht aus, bietet es sich an, weitere Personen zu beteiligen. Zwei Modelle, die im 19. Jahrhundert ihre heutige Gestalt annahmen und die deutsche Wirtschaft bis in die Gegenwart prägen, verfolgen dabei sehr unterschiedliche Ziele.\nDie Aktiengesellschaft eignet sich vor allem für Vorhaben, die besonders viel Kapital erfordern, etwa den Bau großer Fabriken. Für ihre Gründung sind mindestens 50 000 Euro vorgeschrieben. Das Kapital wird in Aktien aufgeteilt, die bei vielen Gesellschaften an der Börse gehandelt werden, sodass sich eine Beteiligung jederzeit wieder verkaufen lässt. Wer zahlreiche Aktien besitzt, verfügt auf der Hauptversammlung auch über entsprechend viele Stimmen und damit über erheblichen Einfluss. Im Vordergrund steht die Erwartung der Anleger, dass der Wert des Unternehmens steigt und ein Teil des Gewinns an sie ausgeschüttet wird, während die meisten es für zweitrangig halten, welche Waren oder Dienstleistungen dafür verkauft werden.\nAnders funktioniert die Genossenschaft, die ursprünglich als Selbsthilfe von Handwerkern und Bauern entstand, weil diese allein weder günstige Kredite erhielten noch größere Mengen einkaufen konnten. Für die Gründung genügen drei Personen, ein Mindestkapital ist nicht vorgesehen. Laut Gesetz besteht der Zweck darin, die Mitglieder wirtschaftlich, sozial oder kulturell zu fördern, beispielsweise durch bezahlbare Wohnungen oder umweltfreundlichen Strom. Unabhängig davon, wie viele Anteile jemand erworben hat, besitzt jedes Mitglied grundsätzlich nur eine Stimme, was feindliche Übernahmen praktisch ausschließt. An der Börse lassen sich die Anteile dagegen nicht veräußern. Wer austreten möchte, muss fristgerecht kündigen und bekommt sein Geld oft erst nach Monaten oder sogar Jahren zurück, was zum Problem werden kann, wenn man es dringend braucht.\nTrotz aller Unterschiede gibt es grundlegende Gemeinsamkeiten. In beiden Fällen haftet gegenüber Gläubigern in der Regel nur das Unternehmen selbst, sodass die Beteiligten höchstens das eingezahlte Geld verlieren. Vor einer Pleite schützt allerdings keine der beiden Formen, auch wenn Genossenschaften wegen der vorgeschriebenen regelmäßigen Prüfungen durch ihren Verband als besonders stabil gelten.",
+   "kategorien": [
+    "Genossenschaft",
+    "Aktiengesellschaft",
+    "beide",
+    "passt nicht"
+   ],
+   "aussagen": [
+    {
+     "s": "Der Einfluss des Einzelnen hängt nicht von der Höhe seiner Einlage ab.",
+     "key": 0,
+     "beleg": "Unabhängig davon, wie viele Anteile jemand erworben hat, besitzt jedes Mitglied grundsätzlich nur eine Stimme"
+    },
+    {
+     "s": "Das Privatvermögen bleibt bei Zahlungsunfähigkeit normalerweise unangetastet.",
+     "key": 2,
+     "beleg": "sodass die Beteiligten höchstens das eingezahlte Geld verlieren"
+    },
+    {
+     "s": "Viele Beteiligte interessieren sich in erster Linie für die Rendite.",
+     "key": 1,
+     "beleg": "während die meisten es für zweitrangig halten, welche Waren oder Dienstleistungen dafür verkauft werden"
+    },
+    {
+     "s": "Eine Insolvenz ist durch gesetzliche Vorschriften ausgeschlossen.",
+     "key": 3,
+     "beleg": "Vor einer Pleite schützt allerdings keine der beiden Formen"
+    },
+    {
+     "s": "Den eingezahlten Betrag erhält man nur mit erheblicher Verzögerung zurück.",
+     "key": 0,
+     "beleg": "bekommt sein Geld oft erst nach Monaten oder sogar Jahren zurück"
+    },
+    {
+     "s": "Zur Gründung ist mindestens ein Dutzend Personen erforderlich.",
+     "key": 3,
+     "beleg": "Für die Gründung genügen drei Personen"
+    },
+    {
+     "s": "Wer besonders kostspielige Pläne verwirklichen will, ist damit gut beraten.",
+     "key": 1,
+     "beleg": "eignet sich vor allem für Vorhaben, die besonders viel Kapital erfordern"
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Ordnen Sie die Aussagen 1–7 zu: Entscheiden Sie für jede Aussage, ob sie zur Genossenschaft, zur Aktiengesellschaft, zu beiden oder zu keiner der beiden Rechtsformen passt.</b><br>Für jede Aussage gibt es nur eine richtige Lösung.<br>Die Aussagen folgen nicht dem Textverlauf.</p><p>Sie haben <b>9 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L6",
+   "typ": "table",
+   "zeit": 420,
+   "titel": "Ein Bündnis ohne Gründungsurkunde",
+   "text": "Vom 13. bis zum 16. Jahrhundert beherrschte ein Bündnis norddeutscher Kaufleute und Städte den Handel zwischen Nowgorod im Osten und London im Westen. Zeitweise gehörten der Hanse bis zu zweihundert Städte an. Dabei verfügte sie weder über eine gemeinsame Kasse noch über ein stehendes Heer, und wann sie eigentlich entstand, ist in der Forschung bis heute umstritten.\nAm Anfang stand der Wunsch nach Sicherheit. Weil Seeräuber und Überfälle das Reisen gefährlich machten, schlossen sich Fernhändler zu Fahrtgemeinschaften zusammen. Daraus entwickelte sich allmählich ein Städtebund, dessen Mitglieder im Ausland gemeinsam verhandelten und dadurch Zollbefreiungen und andere Vorrechte durchsetzten. Eigene Niederlassungen in London, Brügge, Bergen und Nowgorod verschafften ihnen außerdem einen Informationsvorsprung, denn die Kaufleute vor Ort meldeten regelmäßig, wo welche Güter gerade knapp waren. Begünstigt wurde der Erfolg durch die Kogge, ein bauchiges Schiff, das mit kleiner Mannschaft wesentlich größere Mengen Getreide, Salz oder Holz transportierte als frühere Schiffstypen.\nIm 15. Jahrhundert begann sich das Blatt zu wenden. In Dänemark, England und Russland erstarkten die Herrscher, die immer weniger bereit waren, Fremden Sonderrechte einzuräumen. 1494 ließ der Moskauer Großfürst die Niederlassung in Nowgorod schließen, die für den Handel mit Pelzen und Wachs besonders wichtig gewesen war. Gleichzeitig drängten zahlreiche niederländische Kaufleute in den Ostseeraum und unterboten die Frachtpreise der Hanse. Nach der Entdeckung der Seewege nach Amerika und Indien verlagerten sich die Handelsströme schließlich zum Atlantik. Innerhalb des Bundes fiel es unterdessen zunehmend schwer, sich auf ein gemeinsames Vorgehen zu einigen, da jede Stadt ihre eigenen Interessen verfolgte.\nZur letzten Versammlung im Jahr 1669 erschienen nur noch Vertreter von neun Städten. Offiziell aufgelöst wurde die Hanse nie, und in den Autokennzeichen von Hamburg, Bremen und Lübeck lebt ihr Name bis heute fort.",
+   "kategorien": [
+    "Gründe für den Aufstieg",
+    "Gründe für den Niedergang"
+   ],
+   "tabellentitel": "Die Hanse",
+   "aussagen": [
+    {
+     "l": "a",
+     "s": "Ausländische Machthaber gewährten keine Vergünstigungen mehr.",
+     "key": 1,
+     "beleg": "die immer weniger bereit waren, Fremden Sonderrechte einzuräumen"
+    },
+    {
+     "l": "b",
+     "s": "Eine eigene Armee schützte die wichtigsten Handelswege.",
+     "key": null,
+     "beleg": "weder über eine gemeinsame Kasse noch über ein stehendes Heer"
+    },
+    {
+     "l": "c",
+     "s": "Auf gemeinsamen Reisen boten die Händler einander Schutz.",
+     "key": 0,
+     "beleg": "Weil Seeräuber und Überfälle das Reisen gefährlich machten, schlossen sich Fernhändler zu Fahrtgemeinschaften zusammen."
+    },
+    {
+     "l": "d",
+     "s": "Die Mitglieder stritten über die Verwendung der gemeinsamen Kasse.",
+     "key": null,
+     "beleg": "weder über eine gemeinsame Kasse noch über ein stehendes Heer"
+    },
+    {
+     "l": "e",
+     "s": "Neuartige Schiffe konnten deutlich mehr Fracht aufnehmen.",
+     "key": 0,
+     "beleg": "wesentlich größere Mengen Getreide, Salz oder Holz transportierte als frühere Schiffstypen"
+    },
+    {
+     "l": "f",
+     "s": "Holländische Händler verlangten höhere Preise für den Transport.",
+     "key": null,
+     "beleg": "unterboten die Frachtpreise der Hanse"
+    },
+    {
+     "l": "g",
+     "s": "Der Bund endete 1669 durch einen förmlichen Beschluss.",
+     "key": null,
+     "beleg": "Offiziell aufgelöst wurde die Hanse nie"
+    },
+    {
+     "l": "h",
+     "s": "Ein großer Teil des Warenverkehrs verlief nun über andere Meere.",
+     "key": 1,
+     "beleg": "verlagerten sich die Handelsströme schließlich zum Atlantik"
+    }
+   ],
+   "anweisung": "<p>Lesen Sie den Text.<br><b>Entscheiden Sie, welche Aussagen richtig sind. Ziehen Sie die richtigen Aussagen an die passende Stelle in der Tabelle.</b><br>Es müssen vier Aussagen zugeordnet werden.</p><p>Sie haben <b>7 Minuten</b> Zeit.</p>"
+  },
+  {
+   "id": "L7",
+   "typ": "summary",
+   "zeit": 420,
+   "titel": "Fisch aus Netz und Teich",
+   "text": "Für mehr als drei Milliarden Menschen gehören Fisch und Meeresfrüchte zu den wichtigsten Eiweißquellen. Lange Zeit stammten sie fast nur aus Meeren, Seen und Flüssen. Weil viele Bestände bereits bis an ihre Grenzen befischt werden, lässt sich die Fangmenge jedoch seit Jahrzehnten kaum noch steigern, obwohl die Flotten über immer größere Schiffe und immer genauere Geräte zur Ortung verfügen.\nDie wachsende Nachfrage wird deshalb zunehmend durch Aquakultur gedeckt, also durch die kontrollierte Aufzucht von Fischen, Muscheln und Krebstieren in Teichen, Becken oder Netzkäfigen. Fast neunzig Prozent dieser Produktion entfallen auf Asien, wo die Teichwirtschaft eine jahrtausendealte Tradition besitzt.\nEine Lösung für überfischte Meere ist die Aquakultur allerdings nur bedingt. Raubfische wie der Lachs brauchen eiweißreiches Futter, das zum Teil noch immer aus gefangenen Wildfischen hergestellt wird. Gelangen Futterreste und Medikamente aus den Netzkäfigen ins offene Wasser, belasten sie die Umgebung, und für die Anlage von Garnelenteichen wurden an tropischen Küsten ganze Wälder gerodet. Besser für die Umwelt sind geschlossene Anlagen an Land, in denen das Wasser ständig gereinigt wird, doch ihr hoher Energieverbrauch macht sie bislang recht teuer. Fachleute raten deshalb dazu, stärker auf Arten wie Karpfen oder Muscheln zu setzen, die weitgehend ohne tierisches Futter auskommen.",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Fischfang und Aquakultur weltweit</b><span>Fische, Muscheln und Krebstiere (in Millionen Tonnen)</span></figcaption><div style=\"display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 8px;font-size:.85em;color:var(--ink-2)\"><div><i style=\"display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--acc)\"></i>Fang</div><div><i style=\"display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#c98500\"></i>Aquakultur</div></div><svg viewBox=\"0 0 560 290\" class=\"chart\" role=\"img\" aria-label=\"Fischfang und Aquakultur weltweit – 1990: Fang 86, Aquakultur 13; 2000: Fang 94, Aquakultur 32; 2010: Fang 87, Aquakultur 58; 2022: Fang 91, Aquakultur 94\"><line x1=\"44\" x2=\"536\" y1=\"256.0\" y2=\"256.0\" class=\"gl\"/><text x=\"36.0\" y=\"260.0\" class=\"ax\" text-anchor=\"end\">0</text><line x1=\"44\" x2=\"536\" y1=\"208.8\" y2=\"208.8\" class=\"gl\"/><text x=\"36.0\" y=\"212.8\" class=\"ax\" text-anchor=\"end\">20</text><line x1=\"44\" x2=\"536\" y1=\"161.6\" y2=\"161.6\" class=\"gl\"/><text x=\"36.0\" y=\"165.6\" class=\"ax\" text-anchor=\"end\">40</text><line x1=\"44\" x2=\"536\" y1=\"114.4\" y2=\"114.4\" class=\"gl\"/><text x=\"36.0\" y=\"118.4\" class=\"ax\" text-anchor=\"end\">60</text><line x1=\"44\" x2=\"536\" y1=\"67.2\" y2=\"67.2\" class=\"gl\"/><text x=\"36.0\" y=\"71.2\" class=\"ax\" text-anchor=\"end\">80</text><line x1=\"44\" x2=\"536\" y1=\"20.0\" y2=\"20.0\" class=\"gl\"/><text x=\"36.0\" y=\"24.0\" class=\"ax\" text-anchor=\"end\">100</text><polyline points=\"66.0,53.0 206.0,34.2 346.0,50.7 514.0,41.2\" style=\"fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round\"/><polyline points=\"66.0,225.3 206.0,180.5 346.0,119.1 514.0,34.2\" style=\"fill:none;stroke:#c98500;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round\"/><circle cx=\"66.0\" cy=\"53.0\" r=\"5\" style=\"fill:var(--acc);stroke:var(--panel);stroke-width:2\"><title>1990, Fang: 86</title></circle><text x=\"66.0\" y=\"42.0\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">86</text><circle cx=\"66.0\" cy=\"225.3\" r=\"5\" style=\"fill:#c98500;stroke:var(--panel);stroke-width:2\"><title>1990, Aquakultur: 13</title></circle><text x=\"66.0\" y=\"246.3\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">13</text><text x=\"66.0\" y=\"276.0\" class=\"ax\" text-anchor=\"middle\">1990</text><circle cx=\"206.0\" cy=\"34.2\" r=\"5\" style=\"fill:var(--acc);stroke:var(--panel);stroke-width:2\"><title>2000, Fang: 94</title></circle><text x=\"206.0\" y=\"23.2\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">94</text><circle cx=\"206.0\" cy=\"180.5\" r=\"5\" style=\"fill:#c98500;stroke:var(--panel);stroke-width:2\"><title>2000, Aquakultur: 32</title></circle><text x=\"206.0\" y=\"201.5\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">32</text><text x=\"206.0\" y=\"276.0\" class=\"ax\" text-anchor=\"middle\">2000</text><circle cx=\"346.0\" cy=\"50.7\" r=\"5\" style=\"fill:var(--acc);stroke:var(--panel);stroke-width:2\"><title>2010, Fang: 87</title></circle><text x=\"346.0\" y=\"39.7\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">87</text><circle cx=\"346.0\" cy=\"119.1\" r=\"5\" style=\"fill:#c98500;stroke:var(--panel);stroke-width:2\"><title>2010, Aquakultur: 58</title></circle><text x=\"346.0\" y=\"140.1\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">58</text><text x=\"346.0\" y=\"276.0\" class=\"ax\" text-anchor=\"middle\">2010</text><circle cx=\"514.0\" cy=\"41.2\" r=\"5\" style=\"fill:var(--acc);stroke:var(--panel);stroke-width:2\"><title>2022, Fang: 91</title></circle><text x=\"514.0\" y=\"62.2\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">91</text><circle cx=\"514.0\" cy=\"34.2\" r=\"5\" style=\"fill:#c98500;stroke:var(--panel);stroke-width:2\"><title>2022, Aquakultur: 94</title></circle><text x=\"514.0\" y=\"23.2\" class=\"vl\" text-anchor=\"middle\" style=\"fill:var(--ink)\">94</text><text x=\"514.0\" y=\"276.0\" class=\"ax\" text-anchor=\"middle\">2022</text></svg><div class=\"quelle\">Quelle: nach Angaben der Welternährungsorganisation FAO (gerundet)</div></figure>",
+   "saetze": [
+    {
+     "s": "Fischzucht gilt als Alternative zum Fang auf dem offenen Meer, ist aber nicht immer umweltfreundlich.",
+     "falsch": false,
+     "beleg": "Eine Lösung für überfischte Meere ist die Aquakultur allerdings nur bedingt.",
+     "gbeleg": null
+    },
+    {
+     "s": "So mussten an manchen Küsten Bäume der Garnelenzucht weichen.",
+     "falsch": false,
+     "beleg": "für die Anlage von Garnelenteichen wurden an tropischen Küsten ganze Wälder gerodet",
+     "gbeleg": null
+    },
+    {
+     "s": "Auch Rückstände aus den Käfigen verunreinigen die umliegenden Gewässer.",
+     "falsch": false,
+     "beleg": "Gelangen Futterreste und Medikamente aus den Netzkäfigen ins offene Wasser, belasten sie die Umgebung",
+     "gbeleg": null
+    },
+    {
+     "s": "Geschlossene Anlagen an Land gelten derzeit als sauberere und zugleich kostengünstigere Lösung.",
+     "falsch": true,
+     "beleg": "doch ihr hoher Energieverbrauch macht sie bislang recht teuer",
+     "gbeleg": null
+    },
+    {
+     "s": "Trotz aller Kritik gewinnt die Aquakultur an Bedeutung, die überwiegend in asiatischen Ländern betrieben wird.",
+     "falsch": false,
+     "beleg": "Fast neunzig Prozent dieser Produktion entfallen auf Asien",
+     "gbeleg": null
+    },
+    {
+     "s": "Laut Grafik hat sich ihre weltweite Produktionsmenge seit 1990 ungefähr verdoppelt.",
+     "falsch": true,
+     "beleg": null,
+     "gbeleg": "Grafik: 1990 = 13, 2022 = 94 Mio. Tonnen – rund das Siebenfache, nicht das Doppelte."
+    },
+    {
+     "s": "Im Jahr 2022 übertraf sie knapp die Menge der gefangenen Tiere.",
+     "falsch": false,
+     "beleg": null,
+     "gbeleg": "Grafik: 2022 lagen die Aquakultur bei 94 und der Fang bei 91 Mio. Tonnen."
+    },
+    {
+     "s": "Dank moderner Technik konnten die Fangmengen zuletzt allerdings ebenfalls erheblich gesteigert werden.",
+     "falsch": true,
+     "beleg": "lässt sich die Fangmenge jedoch seit Jahrzehnten kaum noch steigern",
+     "gbeleg": null
+    },
+    {
+     "s": "Für die Zucht empfehlen Fachleute vor allem Arten, die sich überwiegend pflanzlich ernähren.",
+     "falsch": false,
+     "beleg": "stärker auf Arten wie Karpfen oder Muscheln zu setzen, die weitgehend ohne tierisches Futter auskommen",
+     "gbeleg": null
+    }
+   ],
+   "anzahl": 3,
+   "anweisung": "<p>Lesen Sie den Text. Beachten Sie auch die Informationen aus der Grafik.<br>Sie sehen eine Zusammenfassung. Diese Zusammenfassung folgt nicht dem Textverlauf.<br><b>Klicken Sie auf die Sätze in der Zusammenfassung, die inhaltlich falsch sind.</b> Ein erneuter Klick löscht die Auswahl wieder.<br>Es gibt genau drei inhaltlich falsche Sätze.</p><p>Sie haben <b>7 Minuten</b> Zeit.</p>"
+  }
+ ],
+ "hoeren": [
+  {
+   "id": "H1",
+   "anweisung": "<p>Sie hören ein Gespräch zwischen den Studierenden Samuel und Frieda. Samuel möchte beim Filmfestival der Universität helfen und hat Fragen zum Einsatzplan. Sie hören das Gespräch <b>einmal</b>.<br><b>Ergänzen Sie beim Hören die fünf leeren Felder in der Tabelle.</b><br>Schreiben Sie pro Feld maximal 2 Wörter.</p><p>Nach dem Hören haben Sie noch <b>20 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>15 Sekunden</b> Zeit, um sich die Tabelle anzuschauen.</p>",
+   "lesen": 15,
+   "nach": 20,
+   "narr": "N-H1",
+   "narrDur": 31.82,
+   "audio": "H1",
+   "audioDur": 204.25,
+   "video": false,
+   "thema": "Studentisches Filmfestival",
+   "transkript": [
+    {
+     "sp": "Samuel",
+     "name": "Samuel",
+     "text": "Hallo Frieda, du organisierst doch das Filmfestival an der Uni mit, oder? Ich habe mich nämlich als Helfer angemeldet, aber in der E-Mail standen so viele verschiedene Zeiten und Orte, dass ich inzwischen völlig durcheinander bin. Kannst du mir kurz erklären, wann ich was machen muss?",
+     "start": 0.6,
+     "end": 21.03
+    },
+    {
+     "sp": "Frieda",
+     "name": "Frieda",
+     "text": "Na klar, und gut, dass du fragst, denn die E-Mail ist leider nicht mehr aktuell. Am besten fange ich mit dem Freitag an, weil wir dich da am dringendsten brauchen. Nachmittags kommen nämlich unsere Gäste aus Polen, die jemand abholen muss. Zuerst wollten sie mit dem Zug fahren, aber dann haben sie doch einen Flug gebucht, deshalb musst du zum Flughafen und nicht zum Hauptbahnhof. Das Auto dafür leihen wir uns vom Institut.",
+     "start": 21.83,
+     "end": 54.01
+    },
+    {
+     "sp": "Samuel",
+     "name": "Samuel",
+     "text": "Gut, das notiere ich mir, aber hoffentlich finde ich die Leute dort überhaupt! Und wie geht es am Donnerstag los, hängen wir da wirklich nur Plakate auf?",
+     "start": 54.81,
+     "end": 66.55
+    },
+    {
+     "sp": "Frieda",
+     "name": "Frieda",
+     "text": "Nachmittags ja, aber abends findet dann schon die große Eröffnung statt. Im Programm ist zwar noch der Hörsaal 1 angegeben, doch der Wetterbericht ist so gut, dass wir die Leinwand lieber draußen aufbauen, und zwar im Innenhof. Du stehst dort am Eingang und kontrollierst die Eintrittskarten, und falls es wider Erwarten regnet, bekommst du rechtzeitig eine Nachricht von mir.",
+     "start": 67.35,
+     "end": 93.0
+    },
+    {
+     "sp": "Samuel",
+     "name": "Samuel",
+     "text": "Kino unter freiem Himmel, da freue ich mich richtig drauf! Brauche ich eigentlich irgendetwas, damit man mich als Helfer erkennt, oder reicht dafür mein Studierendenausweis?",
+     "start": 93.8,
+     "end": 104.67
+    },
+    {
+     "sp": "Frieda",
+     "name": "Frieda",
+     "text": "Nein, der nützt dir leider nichts, denn hinter die Bühne kommst du nur mit einem Helferausweis, den du ab morgen bei mir im Büro abholen kannst und an allen vier Tagen dabeihaben musst. Am Samstagnachmittag spricht dann eine Regisseurin über ihren neuen Film, und das Publikum darf ihr anschließend Fragen stellen. Ursprünglich solltest du währenddessen Getränke verkaufen, aber das übernimmt inzwischen die Mensa, deshalb gehst du jetzt mit dem Mikrofon durch die Reihen.",
+     "start": 105.47,
+     "end": 137.21
+    },
+    {
+     "sp": "Samuel",
+     "name": "Samuel",
+     "text": "Na gut, solange ich selbst nichts sagen muss! Und abends ist die Preisverleihung, die habe ich mir schon rot angestrichen. Was passiert denn noch am Sonntag?",
+     "start": 138.01,
+     "end": 149.31
+    },
+    {
+     "sp": "Frieda",
+     "name": "Frieda",
+     "text": "Nachmittags bauen wir alles wieder ab, und danach laden wir alle Helferinnen und Helfer als kleines Dankeschön zum Abendessen ein. Im Restaurant war unser Tisch eigentlich für sieben Uhr reserviert, aber weil dort später noch eine Hochzeitsfeier stattfindet, treffen wir uns jetzt schon um halb sieben. Sei bitte pünktlich, sonst gibt es nur noch Reste!",
+     "start": 150.11,
+     "end": 174.03
+    },
+    {
+     "sp": "Samuel",
+     "name": "Samuel",
+     "text": "Das schaffe ich problemlos, ich wohne ja gleich um die Ecke. Sucht ihr eigentlich noch weitere Leute? Meine Schwester hat in dieser Woche frei und interessiert sich sehr für polnische Filme.",
+     "start": 174.83,
+     "end": 188.3
+    },
+    {
+     "sp": "Frieda",
+     "name": "Frieda",
+     "text": "Unbedingt, uns fehlt nämlich noch jemand für die Kasse am Freitagabend! Sie soll mir einfach eine Nachricht schreiben, dann erkläre ich ihr alles Weitere. Bis Donnerstag, Samuel, und vielen Dank, dass du mitmachst!",
+     "start": 189.1,
+     "end": 203.45
+    }
+   ],
+   "typ": "table",
+   "tabelle": {
+    "titel": "Studentisches Filmfestival – Einsatzplan für Samuel",
+    "kopf": [
+     "An allen Tagen mitbringen:",
+     1
+    ],
+    "tage": [
+     "Donnerstag",
+     "Freitag",
+     "Samstag",
+     "Sonntag"
+    ],
+    "zeilen": [
+     "Nachmittag",
+     "Abend"
+    ],
+    "vormittag": [
+     "Plakate aufhängen",
+     "Gäste aus Polen abholen – Ort: {3}",
+     "Gespräch mit einer Regisseurin – Aufgabe: Publikum das {4} reichen",
+     "Abbau"
+    ],
+    "nachmittag": [
+     "Eröffnung, Karten kontrollieren – Ort: {2}",
+     "Kurzfilmabend (frei)",
+     "Preisverleihung",
+     "Essen für alle Helfer – Beginn: {5}"
+    ]
+   },
+   "loesungen": {
+    "1": [
+     "Helferausweis",
+     "den Helferausweis",
+     "der Helferausweis",
+     "Helfer-Ausweis",
+     "Ausweis für Helfer"
+    ],
+    "2": [
+     "Innenhof",
+     "im Innenhof",
+     "der Innenhof",
+     "draußen (Innenhof)",
+     "Hof"
+    ],
+    "3": [
+     "Flughafen",
+     "am Flughafen",
+     "zum Flughafen",
+     "der Flughafen"
+    ],
+    "4": [
+     "Mikrofon",
+     "das Mikrofon",
+     "Mikrophon",
+     "Mikro"
+    ],
+    "5": [
+     "18:30 Uhr",
+     "18.30 Uhr",
+     "halb sieben",
+     "18:30",
+     "18.30",
+     "um halb sieben",
+     "18 Uhr 30",
+     "halb 7"
+    ]
+   },
+   "beleg": {
+    "1": "nur mit einem Helferausweis, den du ab morgen bei mir im Büro abholen kannst und an allen vier Tagen dabeihaben musst",
+    "2": "dass wir die Leinwand lieber draußen aufbauen, und zwar im Innenhof",
+    "3": "deshalb musst du zum Flughafen und nicht zum Hauptbahnhof",
+    "4": "deshalb gehst du jetzt mit dem Mikrofon durch die Reihen",
+    "5": "treffen wir uns jetzt schon um halb sieben"
+   },
+   "falle": {
+    "1": "Der Studierendenausweis reicht nicht.",
+    "2": "Der Hörsaal 1 steht nur noch im alten Programm.",
+    "3": "Die Gäste kommen doch nicht mit dem Zug am Hauptbahnhof an.",
+    "4": "Die Getränke verkauft jetzt die Mensa.",
+    "5": "Sieben Uhr war die ursprüngliche Zeit; halb sieben = 18:30 Uhr."
+   }
+  },
+  {
+   "id": "H2",
+   "anweisung": "<p>Sie hören eine Podiumsdiskussion zum Thema „Sind lange Sommerferien noch zeitgemäß?“. Sie hören das Gespräch <b>einmal</b>.<br><b>Notieren Sie für jede Person auf der linken Seite, was die Person fordert, und auf der rechten Seite ein dazugehöriges Argument in Stichpunkten.</b></p><p>Nach dem Hören haben Sie <b>3 Minuten</b> Zeit, um Ihre Antworten zu kontrollieren.</p>",
+   "lesen": 10,
+   "nach": 180,
+   "narr": "N-H2",
+   "narrDur": 23.64,
+   "audio": "H2",
+   "audioDur": 144.97,
+   "video": false,
+   "thema": "Lange Sommerferien",
+   "transkript": [
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Guten Abend, liebe Gäste. Sechs Wochen Sommerferien, das bedeutet für viele Kinder die schönste Zeit des Jahres und für manche Eltern eine organisatorische Herausforderung. Ob eine derart lange Pause noch zeitgemäß ist, darüber diskutieren heute Sandra Kastner, die Vorsitzende eines Elternverbands, und der Bildungsforscher Professor Ulrich Wintersberg. Frau Kastner, was schlagen Sie vor?",
+     "start": 0.6,
+     "end": 23.64
+    },
+    {
+     "sp": "Kastner",
+     "name": "Frau Kastner",
+     "text": "Vier Wochen im Sommer wären aus unserer Sicht völlig ausreichend, die übrige Zeit könnte man gleichmäßig über das Schuljahr verteilen. Berufstätige haben in der Regel höchstens sechs Wochen Urlaub, Schulkinder dagegen ungefähr zwölf Wochen Ferien im Jahr, und diese Rechnung kann nicht aufgehen. Viele Paare nehmen ihren Urlaub deshalb nacheinander und verbringen kaum noch gemeinsame Zeit mit der ganzen Familie. Wer alleinerziehend ist oder keine Großeltern in der Nähe hat, weiß oft überhaupt nicht, wohin mit den Kindern, und muss im schlimmsten Fall unbezahlten Urlaub nehmen.",
+     "start": 24.44,
+     "end": 61.83
+    },
+    {
+     "sp": "Wintersberg",
+     "name": "Prof. Wintersberg",
+     "text": "Die Schwierigkeiten dieser Familien will ich keineswegs kleinreden, nur hilft ihnen eine solche Verschiebung wenig. Verteilen wir die freien Wochen anders, fehlt die Betreuung eben im November statt im August. Außerdem brauchen Kinder nach einem anstrengenden Schuljahr eine längere Erholungsphase, und in den heißesten Wochen des Jahres wäre konzentriertes Lernen in den meisten Klassenzimmern ohnehin kaum möglich.",
+     "start": 62.63,
+     "end": 87.42
+    },
+    {
+     "sp": "Moderator",
+     "name": "Moderator",
+     "text": "Frau Kastner, überzeugt Sie das Argument mit der Erholung?",
+     "start": 88.22,
+     "end": 92.13
+    },
+    {
+     "sp": "Kastner",
+     "name": "Frau Kastner",
+     "text": "Erholung ist selbstverständlich wichtig, aber dafür genügen vier Wochen, denn danach schlägt die Freude bei vielen in Langeweile um. Lehrkräfte berichten mir jedes Jahr, dass sie den halben September damit verbringen, den vergessenen Unterrichtsstoff zu wiederholen. Kürzere Pausen wären also nicht nur für die Eltern ein Gewinn.",
+     "start": 92.93,
+     "end": 113.37
+    },
+    {
+     "sp": "Wintersberg",
+     "name": "Prof. Wintersberg",
+     "text": "Damit berühren Sie den entscheidenden Punkt, allerdings vergessen längst nicht alle Kinder gleich viel. Wer in den Ferien Museen besucht und Bücher liest, lernt sogar dazu, während Kinder aus ärmeren Familien deutlich zurückfallen. Dieser Abstand wächst mit jedem Sommer. Statt den Kalender umzuschreiben, sollten die Bundesländer deshalb in den Ferien kostenlose Angebote finanzieren, bei denen Lernen, Sport und Ausflüge miteinander verbunden werden, wie es einzelne Städte bereits erfolgreich vormachen.",
+     "start": 114.17,
+     "end": 144.17
+    }
+   ],
+   "typ": "grid",
+   "namen": {
+    "Kastner": "Frau Kastner",
+    "Wintersberg": "Herr Prof. Wintersberg"
+   },
+   "felder": [
+    [
+     "Kastner",
+     "Forderung"
+    ],
+    [
+     "Kastner",
+     "Argument"
+    ],
+    [
+     "Wintersberg",
+     "Forderung"
+    ],
+    [
+     "Wintersberg",
+     "Argument"
+    ]
+   ],
+   "loesungen": [
+    "Sommerferien auf vier Wochen verkürzen, die übrige Zeit gleichmäßig über das Schuljahr verteilen.",
+    "Eltern haben nur etwa sechs Wochen Urlaub, Kinder zwölf Wochen Ferien (Betreuungsproblem, vor allem für Alleinerziehende) / Kinder vergessen zu viel Stoff.",
+    "Länder sollen in den Ferien kostenlose Angebote finanzieren (Lernen, Sport, Ausflüge); Länge der Ferien beibehalten.",
+    "Kinder aus ärmeren Familien fallen in den Ferien zurück, der Abstand zu anderen wächst / Kinder brauchen nach dem Schuljahr eine längere Erholung."
+   ],
+   "stichwoerter": [
+    [
+     [
+      "vier",
+      "woche"
+     ],
+     [
+      "4",
+      "woche"
+     ],
+     [
+      "kürz"
+     ],
+     [
+      "verkürz"
+     ],
+     [
+      "verteil"
+     ]
+    ],
+    [
+     [
+      "urlaub"
+     ],
+     [
+      "zwölf"
+     ],
+     [
+      "12"
+     ],
+     [
+      "sechs"
+     ],
+     [
+      "betreu"
+     ],
+     [
+      "alleinerzieh"
+     ],
+     [
+      "vergess"
+     ],
+     [
+      "wiederhol"
+     ]
+    ],
+    [
+     [
+      "kostenlos"
+     ],
+     [
+      "gratis"
+     ],
+     [
+      "angebot"
+     ],
+     [
+      "programm"
+     ],
+     [
+      "finanzier"
+     ]
+    ],
+    [
+     [
+      "ärmer"
+     ],
+     [
+      "arm"
+     ],
+     [
+      "abstand"
+     ],
+     [
+      "zurückfall"
+     ],
+     [
+      "zurück"
+     ],
+     [
+      "erholung"
+     ],
+     [
+      "erholen"
+     ],
+     [
+      "hitze"
+     ],
+     [
+      "heiß"
+     ]
+    ]
+   ],
+   "beleg": [
+    "Vier Wochen im Sommer wären aus unserer Sicht völlig ausreichend, die übrige Zeit könnte man gleichmäßig über das Schuljahr verteilen.",
+    "Berufstätige haben in der Regel höchstens sechs Wochen Urlaub, Schulkinder dagegen ungefähr zwölf Wochen Ferien im Jahr",
+    "sollten die Bundesländer deshalb in den Ferien kostenlose Angebote finanzieren",
+    "während Kinder aus ärmeren Familien deutlich zurückfallen"
+   ]
+  },
+  {
+   "id": "H3",
+   "anweisung": "<p>Sie hören einen Ausschnitt aus einer Vorlesung im Fach Technikgeschichte zum Thema „Warum ein Blatt Papier so groß ist, wie es ist“. Sie hören den Text <b>einmal</b>. Machen Sie sich beim Hören Notizen. Sie müssen nicht jedes Detail notieren.<br>Nach dem Hörtext sehen Sie eine schriftliche Zusammenfassung.<br><b>Klicken Sie auf die zwei Sätze in der Zusammenfassung, die falsche Informationen enthalten.</b><br>Ein zweiter Klick löscht die Auswahl wieder.</p><p>Nach dem Hören haben Sie <b>2 Minuten und 30 Sekunden</b> Zeit, um die Aufgabe zu bearbeiten.</p>",
+   "lesen": 5,
+   "nach": 150,
+   "narr": "N-H3",
+   "narrDur": 37.73,
+   "audio": "H3",
+   "audioDur": 182.86,
+   "video": false,
+   "thema": "Die Geschichte der Papierformate",
+   "transkript": [
+    {
+     "sp": "Prof. Ahlborn",
+     "name": "Prof. Ahlborn",
+     "text": "Guten Tag, meine Damen und Herren. Ich habe Ihnen heute einen Gegenstand mitgebracht, den Sie vermutlich täglich benutzen, ohne ihn jemals bewusst anzuschauen, nämlich ein ganz gewöhnliches Blatt Papier im Format A4. Es misst 210 mal 297 Millimeter, und die meisten Menschen halten diese Maße für reine Willkür, obwohl sich dahinter einer der erfolgreichsten Einfälle der gesamten Technikgeschichte verbirgt.",
+     "start": 0.6,
+     "end": 26.25
+    },
+    {
+     "sp": "Prof. Ahlborn",
+     "name": "Prof. Ahlborn",
+     "text": "Das Geheimnis liegt im Verhältnis der beiden Seiten. Faltet man das Blatt in der Mitte, erhält man das nächstkleinere Format A5, und zwar mit genau denselben Proportionen, wie Sie zu Hause leicht überprüfen können. Mathematisch ist das nur möglich, wenn die lange Seite ungefähr 1,41-mal so lang ist wie die kurze. Auf diese Eigenschaft wies der Göttinger Physiker Georg Christoph Lichtenberg bereits 1786 in einem Brief hin. Praktische Folgen hatte seine Beobachtung in Deutschland allerdings zunächst nicht.",
+     "start": 27.05,
+     "end": 61.4
+    },
+    {
+     "sp": "Prof. Ahlborn",
+     "name": "Prof. Ahlborn",
+     "text": "Noch zu Beginn des zwanzigsten Jahrhunderts herrschte hierzulande ein beträchtliches Durcheinander, denn nahezu jede Druckerei und jede Behörde verwendete eigene Formate, sodass Formulare, Umschläge und Aktenordner häufig nicht zusammenpassten. Schon das Ablegen eines einfachen Briefes konnte dadurch zur Geduldsprobe werden. Während des Ersten Weltkriegs wurden dann die Rohstoffe knapp, und die Industrie begann, ihre Bauteile zu vereinheitlichen. 1917 entstand zu diesem Zweck in Berlin eine Organisation, aus der das heutige Deutsche Institut für Normung hervorging, kurz DIN.",
+     "start": 62.2,
+     "end": 95.68
+    },
+    {
+     "sp": "Prof. Ahlborn",
+     "name": "Prof. Ahlborn",
+     "text": "Dort arbeitete der Ingenieur Walter Porstmann, der den alten Gedanken wieder aufgriff und ihn mit dem metrischen System verband. Sein Ausgangsformat A0 hat eine Fläche von genau einem Quadratmeter. Alle kleineren Formate entstehen durch fortgesetztes Halbieren, und die Zahl hinter dem A verrät, wie oft halbiert wurde. Ein A4-Blatt entspricht also einem Sechzehntel dieser Fläche. Weil man das Gewicht von Papier im Handel in Gramm pro Quadratmeter angibt, lässt sich ohne Waage ausrechnen, wie schwer ein Brief ist und welches Porto er kostet. Im August 1922 erschien schließlich die entsprechende Norm mit der Nummer 476.",
+     "start": 96.48,
+     "end": 138.22
+    },
+    {
+     "sp": "Prof. Ahlborn",
+     "name": "Prof. Ahlborn",
+     "text": "Die Umstellung ging jedoch nicht ohne Widerstand vonstatten. Verlage und Künstler beklagten, die neuen Formate wirkten unharmonisch, weshalb sich die meisten Bücher bis heute nicht daran halten. Die Behörden erkannten den Vorteil dagegen rasch, denn einheitliche Blätter passen in einheitliche Ordner und diese wiederum in einheitliche Schränke. Inzwischen gilt das System beinahe überall auf der Welt, nur in Nordamerika und in einigen lateinamerikanischen Ländern hält man an einem anderen Format fest, das etwas breiter und dafür kürzer ist. Wer schon einmal ein amerikanisches Dokument ausdrucken wollte, kennt die unangenehmen Folgen, denn manchmal wird dabei ein Teil des Textes abgeschnitten.",
+     "start": 139.02,
+     "end": 182.06
+    }
+   ],
+   "typ": "summary",
+   "ztitel": "Zusammenfassung „Warum ein Blatt Papier so groß ist, wie es ist“",
+   "saetze": [
+    {
+     "s": "Dass ein gewöhnliches Blatt beim Falten in der Mitte seine Proportionen behält, ist kein Zufall.",
+     "falsch": false
+    },
+    {
+     "s": "Auf den mathematischen Zusammenhang, der dahintersteckt, wurde man jedoch erst im 20. Jahrhundert aufmerksam.",
+     "falsch": true
+    },
+    {
+     "s": "Damals verwendeten Druckereien und Behörden jeweils eigene Formate, sodass ein Brief oft nicht in den Umschlag passte.",
+     "falsch": false
+    },
+    {
+     "s": "Als im Ersten Weltkrieg das Material knapp wurde, wuchs das Interesse an einheitlichen Maßen.",
+     "falsch": false
+    },
+    {
+     "s": "Das neue System geht von einem Bogen aus, dessen Fläche genau einen Quadratmeter beträgt.",
+     "falsch": false
+    },
+    {
+     "s": "Deshalb lässt sich auch berechnen, wie viel ein Brief ungefähr wiegt.",
+     "falsch": false
+    },
+    {
+     "s": "Die öffentliche Verwaltung wusste die praktischen Vorzüge bald zu schätzen.",
+     "falsch": false
+    },
+    {
+     "s": "Noch schneller setzten sich die einheitlichen Formate allerdings bei den Verlagen durch.",
+     "falsch": true
+    },
+    {
+     "s": "In den Vereinigten Staaten druckt man dagegen bis heute auf Papier mit abweichenden Seitenlängen.",
+     "falsch": false
+    }
+   ],
+   "anzahl": 2,
+   "beleg": {
+    "1": "Auf diese Eigenschaft wies der Göttinger Physiker Georg Christoph Lichtenberg bereits 1786 in einem Brief hin.",
+    "7": "weshalb sich die meisten Bücher bis heute nicht daran halten"
+   },
+   "korrektur": {
+    "1": "Schon 1786 beschrieb der Physiker Lichtenberg den Zusammenhang in einem Brief; im 20. Jahrhundert wurde er nur wieder aufgegriffen.",
+    "7": "Gerade Verlage lehnten die neuen Formate ab; die meisten Bücher haben bis heute andere Maße."
+   }
+  },
+  {
+   "id": "H4",
+   "anweisung": "<p>Sie sehen eine Diskussion zum Thema „Wie viel Veränderung verträgt ein Klassiker?“. Sie sehen das Video <b>einmal</b>.<br><b>Klicken Sie an, zu wem die Aussagen 1–6 passen.</b><br>Für jede Aussage gibt es genau eine richtige Lösung.</p><p>Nach dem Video haben Sie <b>45 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>45 Sekunden</b> Zeit, um die Aussagen zu lesen.</p>",
+   "lesen": 45,
+   "nach": 45,
+   "narr": "N-H4",
+   "narrDur": 27.27,
+   "audio": "H4",
+   "audioDur": 191.78,
+   "video": true,
+   "thema": "Klassiker auf der Bühne",
+   "transkript": [
+    {
+     "sp": "Moderatorin",
+     "name": "Moderatorin",
+     "text": "Guten Abend und herzlich willkommen im Foyer unseres Stadttheaters. In der vergangenen Woche hatte hier Schillers Drama „Die Räuber“ Premiere, doch die Handlung spielte nicht im 18. Jahrhundert, sondern in einem Computerspiel, und die Hälfte des Textes fehlte. Während manche Zuschauer empört den Saal verließen, klatschten andere begeistert. Wie viel Veränderung ein Klassiker verträgt, darüber sprechen heute die Dramaturgin Elena Santoro und der Literaturwissenschaftler Professor Georg Hollmann. Herr Hollmann, sind Sie bis zum Schluss geblieben?",
+     "start": 0.6,
+     "end": 33.21
+    },
+    {
+     "sp": "Hollmann",
+     "name": "Prof. Hollmann",
+     "text": "Ja, und ich habe mich keinen Augenblick gelangweilt, trotzdem hat mich der Abend geärgert. Im Programmheft steht zwar Schillers Name, doch von seiner Sprache ist kaum etwas übrig geblieben. Wer ein Werk so grundlegend umarbeitet, sollte es wenigstens anders nennen, damit das Publikum weiß, worauf es sich einlässt.",
+     "start": 34.01,
+     "end": 54.88
+    },
+    {
+     "sp": "Santoro",
+     "name": "Frau Santoro",
+     "text": "Das wäre mir zu einfach, Herr Hollmann, denn den einen richtigen Schiller hat es niemals gegeben. Schon vor der Uraufführung 1782 in Mannheim musste der Autor seinen Text umschreiben, weil der Intendant politische Schwierigkeiten befürchtete. Ein Drama ist eben kein fertiges Gemälde, sondern eher eine Partitur, die jede Generation neu zum Klingen bringt. Bleibt immer alles unverändert, wird das Theater irgendwann zum Museum.",
+     "start": 55.68,
+     "end": 83.07
+    },
+    {
+     "sp": "Hollmann",
+     "name": "Prof. Hollmann",
+     "text": "Auch bei einer Partitur lässt das Orchester nicht einfach jede zweite Note weg. Mir geht es übrigens überhaupt nicht um historische Kostüme, auf die kann ich gut verzichten. Mich stört vielmehr, dass Jugendliche heutzutage oft nur noch solche Fassungen kennen und gar nicht ahnen, was ihnen entgeht. Dabei macht gerade die fremd gewordene Sprache den besonderen Reiz aus, auch wenn man sich zunächst ein wenig anstrengen muss.",
+     "start": 83.87,
+     "end": 113.0
+    },
+    {
+     "sp": "Santoro",
+     "name": "Frau Santoro",
+     "text": "Schauspieler in Perücke und Kniehose möchte ich ebenso wenig sehen wie Sie. Bei den Jugendlichen mache ich jedoch ganz andere Erfahrungen. Nach unseren Vorstellungen leihen sich auffallend viele das Original in der Stadtbibliothek aus, weil sie wissen wollen, was wir verändert haben. Eine ungewöhnliche Inszenierung verdrängt den ursprünglichen Text also nicht, sondern sie führt zu ihm hin.",
+     "start": 113.8,
+     "end": 138.58
+    },
+    {
+     "sp": "Hollmann",
+     "name": "Prof. Hollmann",
+     "text": "Wenn das stimmt, freut es mich aufrichtig, nur hätte ich dafür gern Zahlen gesehen. Beunruhigend finde ich außerdem, dass viele Regisseure zu immer lauteren Effekten greifen, weil sie um jeden Preis in die Schlagzeilen kommen wollen. Literweise Kunstblut ersetzt aber keinen einzigen Gedanken.",
+     "start": 139.38,
+     "end": 158.08
+    },
+    {
+     "sp": "Santoro",
+     "name": "Frau Santoro",
+     "text": "Da widerspreche ich Ihnen nicht, ein Skandal allein ist noch lange keine Kunst. Solche Abende sind allerdings viel seltener, als die Zeitungen vermuten lassen. Ich wünsche mir, dass wir künftig vor jeder Vorstellung eine kurze Einführung anbieten, in der wir unsere Entscheidungen erläutern, damit niemand mehr ratlos im Dunkeln sitzen muss.",
+     "start": 158.88,
+     "end": 181.05
+    },
+    {
+     "sp": "Hollmann",
+     "name": "Prof. Hollmann",
+     "text": "Eine solche Einführung würde ich sofort besuchen, und vielleicht lesen wir bei dieser Gelegenheit sogar gemeinsam eine Szene aus dem Original.",
+     "start": 181.85,
+     "end": 190.98
+    }
+   ],
+   "typ": "matrix",
+   "personen": [
+    "Frau Santoro",
+    "Herr Prof. Hollmann"
+   ],
+   "kategorien": [
+    "Frau Santoro",
+    "Herr Prof. Hollmann",
+    "beide",
+    "keiner von beiden"
+   ],
+   "aussagen": [
+    {
+     "s": "Stark bearbeitete Fassungen sollten unter einem anderen Titel laufen.",
+     "key": 1
+    },
+    {
+     "s": "Klassiker wirken am besten in der Kleidung ihrer Entstehungszeit.",
+     "key": 3
+    },
+    {
+     "s": "Dramen verlangen geradezu nach immer neuen Deutungen.",
+     "key": 0
+    },
+    {
+     "s": "Bloße Provokation macht eine Aufführung noch nicht wertvoll.",
+     "key": 2
+    },
+    {
+     "s": "Die ungewohnte Ausdrucksweise älterer Stücke ist einen gewissen Aufwand wert.",
+     "key": 1
+    },
+    {
+     "s": "Moderne Aufführungen wecken bei jungen Leuten Interesse an der Vorlage.",
+     "key": 0
+    }
+   ],
+   "beleg": [
+    "Wer ein Werk so grundlegend umarbeitet, sollte es wenigstens anders nennen",
+    "Hollmann: „Mir geht es übrigens überhaupt nicht um historische Kostüme …“ – Santoro: „Schauspieler in Perücke und Kniehose möchte ich ebenso wenig sehen wie Sie.“",
+    "sondern eher eine Partitur, die jede Generation neu zum Klingen bringt",
+    "Hollmann: „Literweise Kunstblut ersetzt aber keinen einzigen Gedanken.“ – Santoro: „Da widerspreche ich Ihnen nicht, ein Skandal allein ist noch lange keine Kunst.“",
+    "Dabei macht gerade die fremd gewordene Sprache den besonderen Reiz aus, auch wenn man sich zunächst ein wenig anstrengen muss.",
+    "Nach unseren Vorstellungen leihen sich auffallend viele das Original in der Stadtbibliothek aus"
+   ],
+   "video_rollen": {
+    "Moderatorin": "Moderatorin",
+    "Santoro": "Elena Santoro · Dramaturgin",
+    "Hollmann": "Prof. Dr. Georg Hollmann · Literaturwissenschaftler"
+   }
+  },
+  {
+   "id": "H5",
+   "anweisung": "<p>Sie sehen einen Ausschnitt aus einer Vorlesung im Fach Biologie zum Thema „Die innere Uhr des Menschen“. Sie sehen das Video <b>einmal</b>.<br><b>Ergänzen Sie beim Hören die Gliederungspunkte in den Textfeldern in Stichpunkten.</b></p><p>Nach dem Video haben Sie <b>3 Minuten</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>10 Sekunden</b> Zeit, sich die Gliederungspunkte anzuschauen.</p>",
+   "lesen": 10,
+   "nach": 180,
+   "narr": "N-H5",
+   "narrDur": 25.45,
+   "audio": "H5",
+   "audioDur": 145.47,
+   "video": true,
+   "thema": "Die innere Uhr",
+   "transkript": [
+    {
+     "sp": "Prof. Lindau",
+     "name": "Prof. Lindau",
+     "text": "Weshalb werden wir morgens häufig wenige Minuten vor dem Klingeln des Weckers wach, und warum quält uns nach einem langen Flug tagelang die Müdigkeit? Verantwortlich dafür ist die sogenannte innere Uhr. Mit ihr beschäftigt sich die Chronobiologie, eine vergleichsweise junge Wissenschaft, deren bekannteste Experimente in einem oberbayerischen Bunker stattfanden.",
+     "start": 0.6,
+     "end": 21.9
+    },
+    {
+     "sp": "Prof. Lindau",
+     "name": "Prof. Lindau",
+     "text": "Anfang der Sechzigerjahre war weitgehend ungeklärt, ob der menschliche Tagesrhythmus lediglich eine Reaktion auf Sonnenlicht und gesellschaftliche Gewohnheiten darstellt oder ob ihn der Körper selbst erzeugt. Um diese Frage zu beantworten, ließ der Verhaltensforscher Jürgen Aschoff in Andechs einen unterirdischen Bunker errichten. Mehrere Hundert Freiwillige verbrachten dort jeweils einige Wochen ohne Fenster, ohne Uhren und ohne jeden Kontakt zur Außenwelt. Lebensmittel erhielten sie durch eine Schleuse mit zwei Türen, damit niemand versehentlich die Tageszeit verriet. Wann sie schliefen, aßen oder das Licht ausschalteten, entschieden sie ganz nach ihrem persönlichen Empfinden.",
+     "start": 22.7,
+     "end": 61.83
+    },
+    {
+     "sp": "Prof. Lindau",
+     "name": "Prof. Lindau",
+     "text": "Das Ergebnis war eindeutig. Auch ohne äußere Zeitangaben behielten die Versuchspersonen einen regelmäßigen Wechsel zwischen Aktivität und Ruhe bei, und selbst ihre Körpertemperatur schwankte weiterhin im gewohnten Takt. Der Organismus verfügt also über einen eigenen Taktgeber, dessen Geschwindigkeit sich allerdings von Mensch zu Mensch leicht unterscheidet. Außerdem verlängerte sich der Tag im Bunker durchschnittlich auf ungefähr fünfundzwanzig Stunden, sodass manche Teilnehmende bei ihrer Rückkehr überzeugt waren, es müsse noch der Vortag sein.",
+     "start": 62.63,
+     "end": 93.94
+    },
+    {
+     "sp": "Prof. Lindau",
+     "name": "Prof. Lindau",
+     "text": "Jahrzehntelang stand dieser Durchschnittswert in den Lehrbüchern. Inzwischen wissen wir, dass er zu hoch angesetzt war, denn die Versuchspersonen durften abends künstliches Licht einschalten, und genau das verzögerte ihre innere Uhr. Spätere Untersuchungen unter streng kontrollierten Bedingungen ergaben nur etwas mehr als vierundzwanzig Stunden.",
+     "start": 94.74,
+     "end": 113.87
+    },
+    {
+     "sp": "Prof. Lindau",
+     "name": "Prof. Lindau",
+     "text": "Licht ist demnach der wichtigste Zeitgeber, über den wir verfügen. Spezielle Sinneszellen in der Netzhaut melden die Helligkeit an ein winziges Gebiet im Gehirn, das wiederum sämtliche Organe aufeinander abstimmt. Praktische Bedeutung besitzt dieses Wissen beispielsweise für die Gestaltung von Schichtarbeit. Die Beschäftigten sollten möglichst vorwärts wechseln, also von der Früh- über die Spät- zur Nachtschicht, denn damit kommt der Körper nachweislich besser zurecht als mit der umgekehrten Reihenfolge.",
+     "start": 114.67,
+     "end": 144.67
+    }
+   ],
+   "typ": "outline",
+   "gliederung": [
+    "Frage, die im Bunker geklärt werden sollte:",
+    "Wichtigstes Ergebnis der Versuche:",
+    "Ursache für den anfangs zu hohen Messwert:",
+    "Empfehlung für die Schichtarbeit:"
+   ],
+   "folien": [
+    "Die innere Uhr des Menschen",
+    "Prof. Dr. Vera Lindau · Vorlesung Humanbiologie"
+   ],
+   "loesungen": [
+    "Ist der Tagesrhythmus nur eine Reaktion auf die Umwelt (Licht, Gewohnheiten) oder erzeugt ihn der Körper selbst?",
+    "regelmäßiger Rhythmus auch ohne äußere Zeitangaben → der Körper hat einen eigenen Taktgeber",
+    "künstliches Licht am Abend verzögerte die innere Uhr",
+    "vorwärts wechseln: Früh-, Spät-, dann Nachtschicht"
+   ],
+   "stichwoerter": [
+    [
+     [
+      "körper",
+      "selbst"
+     ],
+     [
+      "rhythmus",
+      "licht"
+     ],
+     [
+      "rhythmus",
+      "umwelt"
+     ],
+     [
+      "rhythmus",
+      "gewohn"
+     ],
+     [
+      "rhythmus",
+      "körper"
+     ],
+     [
+      "innere",
+      "uhr",
+      "gibt"
+     ],
+     [
+      "tagesrhythmus"
+     ]
+    ],
+    [
+     [
+      "eigen",
+      "takt"
+     ],
+     [
+      "taktgeber"
+     ],
+     [
+      "regelmäßig"
+     ],
+     [
+      "rhythmus",
+      "ohne"
+     ],
+     [
+      "innere",
+      "uhr"
+     ],
+     [
+      "körper",
+      "uhr"
+     ]
+    ],
+    [
+     [
+      "künstlich",
+      "licht"
+     ],
+     [
+      "licht",
+      "abend"
+     ],
+     [
+      "licht",
+      "einschalt"
+     ],
+     [
+      "lampe"
+     ],
+     [
+      "licht",
+      "verzöger"
+     ],
+     [
+      "beleuchtung"
+     ]
+    ],
+    [
+     [
+      "vorwärts"
+     ],
+     [
+      "früh",
+      "spät",
+      "nacht"
+     ],
+     [
+      "früh",
+      "spät"
+     ]
+    ]
+   ],
+   "beleg": [
+    "ob der menschliche Tagesrhythmus lediglich eine Reaktion auf Sonnenlicht und gesellschaftliche Gewohnheiten darstellt oder ob ihn der Körper selbst erzeugt",
+    "Der Organismus verfügt also über einen eigenen Taktgeber",
+    "denn die Versuchspersonen durften abends künstliches Licht einschalten, und genau das verzögerte ihre innere Uhr",
+    "Die Beschäftigten sollten möglichst vorwärts wechseln, also von der Früh- über die Spät- zur Nachtschicht"
+   ],
+   "video_rollen": {
+    "Prof. Lindau": "Prof. Dr. Vera Lindau · Humanbiologie"
+   }
+  },
+  {
+   "id": "H6",
+   "anweisung": "<p>Sie hören einen Ausschnitt aus einem Vortrag zum Thema „Das Kaffeehaus als Ort der Öffentlichkeit“. Sie hören den Text <b>einmal</b>.<br><b>Beantworten Sie die Fragen 1–5. Klicken Sie die Fragen an und entscheiden Sie, welche Lösung passt.</b><br>Für jede Frage gibt es genau eine richtige Lösung.</p><p>Nach dem Hören haben Sie <b>1 Minute und 30 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.<br>Sie haben jetzt <b>1 Minute und 30 Sekunden</b> Zeit, um die Fragen zu lesen.</p>",
+   "lesen": 90,
+   "nach": 90,
+   "narr": "N-H6",
+   "narrDur": 34.55,
+   "audio": "H6",
+   "audioDur": 179.82,
+   "video": false,
+   "thema": "Kaffeehäuser und Öffentlichkeit",
+   "transkript": [
+    {
+     "sp": "Dr. Keppler",
+     "name": "Dr. Keppler",
+     "text": "Vielen Dank für die nette Begrüßung. Wer heute ein Café betritt, sieht meistens Menschen, die schweigend auf ihre Laptops schauen. Vor dreihundertfünfzig Jahren wäre das undenkbar gewesen, denn damals galt das Kaffeehaus als der lauteste, neugierigste und nach Ansicht mancher Herrscher auch gefährlichste Ort der Stadt. Welche Rolle es für die Entstehung einer politischen Öffentlichkeit gespielt hat, darum geht es in meinem Vortrag.",
+     "start": 0.6,
+     "end": 27.99
+    },
+    {
+     "sp": "Dr. Keppler",
+     "name": "Dr. Keppler",
+     "text": "In London eröffnete das erste Kaffeehaus 1652, und ein halbes Jahrhundert später zählte man dort bereits mehrere Hundert. Für einen Penny bekam man nicht nur eine Tasse des bitteren Getränks, sondern auch Zugang zu Zeitungen und Gesprächen, weshalb der Volksmund bald von Penny-Universitäten sprach. Das wirklich Neue war jedoch die Sitzordnung. An langen Tischen saß der Händler neben dem Gelehrten, und wer zuletzt kam, nahm den nächsten freien Platz, ganz gleich, welchen Rang er besaß. Nachrichten verbreiteten sich auf diese Weise schneller als durch jede Zeitung, und Schriftsteller lasen dort aus ihren neuesten Werken vor. Ausgeschlossen blieben allerdings die Frauen, jedenfalls als Gäste.",
+     "start": 28.79,
+     "end": 74.01
+    },
+    {
+     "sp": "Dr. Keppler",
+     "name": "Dr. Keppler",
+     "text": "Aus solchen Runden gingen Einrichtungen hervor, die wir heute ganz anderen Bereichen zuordnen. In Edward Lloyds Kaffeehaus trafen sich etwa Kapitäne und Kaufleute, um Nachrichten über Schiffe auszutauschen und die Risiken gefährlicher Reisen untereinander aufzuteilen. Daraus entwickelte sich einer der bedeutendsten Versicherungsmärkte der Welt, der bis heute den Namen des Wirtes trägt. In einem anderen Lokal hängte man die aktuellen Kurse von Wertpapieren an die Wand, und so entstand ein Vorläufer der Londoner Börse.",
+     "start": 74.81,
+     "end": 106.98
+    },
+    {
+     "sp": "Dr. Keppler",
+     "name": "Dr. Keppler",
+     "text": "Den Mächtigen war das rege Treiben nicht geheuer. Ende 1675 ordnete König Karl der Zweite an, sämtliche Kaffeehäuser zu schließen, weil dort angeblich Lügen über die Regierung verbreitet wurden. Die Empörung war jedoch so groß, dass er seine Anordnung schon nach wenigen Tagen zurücknahm, noch bevor sie überhaupt in Kraft getreten war. Der Philosoph Jürgen Habermas hat in den Kaffeehäusern später einen Geburtsort der bürgerlichen Öffentlichkeit gesehen, in der nicht die Herkunft zählt, sondern das bessere Argument.",
+     "start": 107.78,
+     "end": 141.26
+    },
+    {
+     "sp": "Dr. Keppler",
+     "name": "Dr. Keppler",
+     "text": "Dieses Bild ist verlockend, aber vermutlich zu schön, um ganz wahr zu sein. Zeitgenössische Berichte erzählen ebenso von Klatsch, Glücksspiel und Schlägereien, und ein Handwerker mit einem zwölfstündigen Arbeitstag hatte für Debatten schlicht keine Zeit. Wichtiger scheint mir etwas anderes. Zum ersten Mal gab es einen Ort, an dem man mit Fremden über öffentliche Angelegenheiten sprechen konnte, ohne einer Zunft oder dem Hof anzugehören. Ob soziale Netzwerke diese Aufgabe heute übernommen haben, wie manchmal behauptet wird, darüber würde ich gern im Anschluss mit Ihnen diskutieren.",
+     "start": 142.06,
+     "end": 179.02
+    }
+   ],
+   "typ": "mc",
+   "fragen": [
+    {
+     "stem": "Neuartig war an den Londoner Kaffeehäusern vor allem, dass dort …",
+     "opts": [
+      "Frauen ebenso willkommen waren wie Männer.",
+      "Fremde aller Stände beieinandersaßen.",
+      "man schon für den Eintritt bezahlen musste.",
+      "Zeitungen gedruckt und verkauft wurden."
+     ],
+     "key": 1
+    },
+    {
+     "stem": "Das Beispiel von Edward Lloyd zeigt, dass …",
+     "opts": [
+      "Kaufleute den Kapitänen oft misstrauten.",
+      "Nachrichten nur gegen Bezahlung verbreitet wurden.",
+      "Versicherungen den Kaffeehandel kontrollierten.",
+      "Wirtschaftszweige im Café entstehen konnten."
+     ],
+     "key": 3
+    },
+    {
+     "stem": "Das Verbot von 1675 wurde aufgehoben, weil …",
+     "opts": [
+      "das Parlament dagegen gestimmt hatte.",
+      "die Regierung Steuereinnahmen verlor.",
+      "es auf heftigen Widerstand stieß.",
+      "sich kaum jemand daran gehalten hatte."
+     ],
+     "key": 2
+    },
+    {
+     "stem": "Die Vorstellung, im Kaffeehaus habe nur das bessere Argument gezählt, hält die Referentin für …",
+     "opts": [
+      "gefährlich.",
+      "idealisiert.",
+      "unbestritten.",
+      "wegweisend."
+     ],
+     "key": 1
+    },
+    {
+     "stem": "Das Hauptziel des Vortrags besteht darin, …",
+     "opts": [
+      "den Einfluss eines Ortes auf die Politik zu zeigen.",
+      "die Ausbreitung des Kaffees in Europa nachzuzeichnen.",
+      "die Freiheit in sozialen Netzwerken zu verteidigen.",
+      "für die Rückkehr zum traditionellen Kaffeehaus zu werben."
+     ],
+     "key": 0
+    }
+   ],
+   "beleg": [
+    "An langen Tischen saß der Händler neben dem Gelehrten, und wer zuletzt kam, nahm den nächsten freien Platz, ganz gleich, welchen Rang er besaß.",
+    "Daraus entwickelte sich einer der bedeutendsten Versicherungsmärkte der Welt",
+    "Die Empörung war jedoch so groß, dass er seine Anordnung schon nach wenigen Tagen zurücknahm",
+    "Dieses Bild ist verlockend, aber vermutlich zu schön, um ganz wahr zu sein.",
+    "Welche Rolle es für die Entstehung einer politischen Öffentlichkeit gespielt hat, darum geht es in meinem Vortrag."
+   ]
+  },
+  {
+   "id": "H7",
+   "anweisung": "<p>Sie hören einen Text zum Thema „Bernstein“, den Sie gleichzeitig mitlesen müssen. Hörtext und schriftlicher Text sind nicht identisch. Vier Wörter sind unterschiedlich. Sie hören den Text <b>einmal</b>.<br><b>Klicken Sie beim Hören auf die vier Wörter, die nicht dem Hörtext entsprechen, um sie zu markieren.</b><br>Ein zweiter Klick löscht die Markierung wieder.</p><p>Nach dem Hören haben Sie <b>20 Sekunden</b> Zeit, um Ihre Antworten zu kontrollieren.</p>",
+   "lesen": 5,
+   "nach": 20,
+   "narr": "N-H7",
+   "narrDur": 29.55,
+   "audio": "H7",
+   "audioDur": 46.62,
+   "video": false,
+   "thema": "Bernstein",
+   "transkript": [
+    {
+     "sp": "Sprecherin",
+     "name": "Sprecherin",
+     "text": "Bernstein ist kein Stein, sondern das erstarrte Harz von Bäumen, die vor mehr als vierzig Millionen Jahren im Norden Europas wuchsen. Weil er sehr leicht ist, wird er bei schweren Stürmen vom Meeresboden gelöst und an die Strände der Ostsee gespült. Schon in der Steinzeit fertigten die Menschen daraus Schmuck, und später gelangte das begehrte Material über weite Handelswege bis nach Rom. Für die Wissenschaft sind vor allem jene Stücke wertvoll, in denen Insekten oder Blüten eingeschlossen sind. Wer selbst danach sucht, sollte allerdings vorsichtig sein, denn aus versunkener Munition stammt ein ähnlich aussehender Stoff, der sich an der Luft von selbst entzünden kann.",
+     "start": 0.6,
+     "end": 45.82
+    }
+   ],
+   "typ": "words",
+   "titel": "Bernstein – ein Schatz aus dem Wald",
+   "lesetext": "Bernstein ist kein Stein, sondern das erstarkte Harz von Bäumen, die vor mehr als vierzig Millionen Jahren im Norden Europas wuchsen. Weil er sehr leicht ist, wird er bei schweren Stürmen vom Meeresboden gelöst und an die Strände der Ostsee gespielt. Schon in der Steinzeit fertigten die Menschen daraus Schmuck, und später gelangte das bekehrte Material über weite Handelswege bis nach Rom. Für die Wissenschaft sind vor allem jene Stücke wertvoll, in denen Insekten oder Blüten eingeschlossen sind. Wer selbst danach sucht, sollte allenfalls vorsichtig sein, denn aus versunkener Munition stammt ein ähnlich aussehender Stoff, der sich an der Luft von selbst entzünden kann.",
+   "hoertext": "Bernstein ist kein Stein, sondern das erstarrte Harz von Bäumen, die vor mehr als vierzig Millionen Jahren im Norden Europas wuchsen. Weil er sehr leicht ist, wird er bei schweren Stürmen vom Meeresboden gelöst und an die Strände der Ostsee gespült. Schon in der Steinzeit fertigten die Menschen daraus Schmuck, und später gelangte das begehrte Material über weite Handelswege bis nach Rom. Für die Wissenschaft sind vor allem jene Stücke wertvoll, in denen Insekten oder Blüten eingeschlossen sind. Wer selbst danach sucht, sollte allerdings vorsichtig sein, denn aus versunkener Munition stammt ein ähnlich aussehender Stoff, der sich an der Luft von selbst entzünden kann.",
+   "abweichungen": [
+    [
+     "erstarrte",
+     "erstarkte"
+    ],
+    [
+     "gespült",
+     "gespielt"
+    ],
+    [
+     "begehrte",
+     "bekehrte"
+    ],
+    [
+     "allerdings",
+     "allenfalls"
+    ]
+   ]
+  }
+ ],
+ "schreiben": [
+  {
+   "id": "S1",
+   "typ": "forum",
+   "zeit": 1800,
+   "anweisung": "<p>Auf einer Lernplattform diskutieren Sie mit Ihrer Dozentin und anderen Seminarteilnehmenden über das Thema „Kleine Krankenhäuser schließen?“.<br>Schreiben Sie einen kurzen Beitrag.<br><b>Erläutern und begründen Sie, welche positiven und negativen Folgen es hat, wenn kleine Krankenhäuser geschlossen und die Patienten stattdessen in großen Kliniken behandelt werden.</b><br>Beziehen Sie dabei auch die beiden Äußerungen aus dem Forum ein.</p><p>Schreiben Sie mindestens <b>200 Wörter</b>.<br>Sie haben <b>30 Minuten</b> Zeit.</p>",
+   "feldtitel": "Kleine Krankenhäuser schließen?",
+   "statements": [
+    [
+     "Nuria, Pflegewissenschaft, 5. Semester",
+     "„Bei uns auf dem Land ist die nächste große Klinik eine Dreiviertelstunde entfernt. Bei einem Herzinfarkt kann das zu lange dauern.“"
+    ],
+    [
+     "Prof. Steinbach, Dozentin",
+     "„Wer eine schwierige Operation nur ein paarmal im Jahr durchführt, macht mehr Fehler. Spezialisierte Zentren retten Leben.“"
+    ]
+   ],
+   "min": 200,
+   "muster": "In Deutschland wird seit Jahren darüber gestritten, ob kleine Krankenhäuser geschlossen werden sollten. Die Entscheidung ist schwierig, weil es sowohl um die Qualität der Behandlung als auch um kurze Wege geht.\nFür größere Kliniken spricht vor allem die Erfahrung. Prof. Steinbach betont zu Recht, dass Ärztinnen und Ärzte sicherer operieren, wenn sie einen Eingriff häufig vornehmen. Außerdem verfügen große Häuser über moderne Geräte und über Fachleute aus vielen Bereichen, die auch nachts erreichbar sind. Nicht zuletzt ist die Zusammenlegung eine finanzielle Frage. Viele kleine Kliniken machen Verluste und finden kaum noch Personal, während die Kosten für Gebäude und Technik gleich bleiben.\nAuf der anderen Seite haben die Menschen auf dem Land verständliche Sorgen. Nuria weist darauf hin, dass bei einem Herzinfarkt jede Minute zählt. Wenn der Weg in die Klinik länger wird, müssen Rettungswagen und Hubschrauber die Entfernung ausgleichen, und auch das kostet Geld. Darüber hinaus wird es für ältere Angehörige schwieriger, jemanden zu besuchen, obwohl gerade das für die Genesung wichtig ist. Und schließlich verliert die Region Arbeitsplätze.\nIch halte deshalb einen Mittelweg für sinnvoll. Planbare und schwierige Operationen sollten in spezialisierten Zentren stattfinden, denn dafür nehmen die meisten Patienten gern eine längere Fahrt in Kauf. In dünn besiedelten Gebieten müssen aber Einrichtungen erhalten bleiben, die Notfälle versorgen und einfache Behandlungen übernehmen. Kleine Krankenhäuser würden dann nicht verschwinden, sondern eine neue Aufgabe bekommen.",
+   "kriterien": [
+    "Ich habe das Thema aufgegriffen und meine eigene Position deutlich gemacht.",
+    "Ich habe positive und negative Folgen erläutert und begründet.",
+    "Ich habe beide Äußerungen aus dem Forum (Nuria, Prof. Steinbach) einbezogen.",
+    "Meine Argumente sind durch Beispiele oder Folgen veranschaulicht.",
+    "Der Text hat einen klaren Aufbau (Einleitung – Hauptteil – Schluss) und Konnektoren.",
+    "Ich habe mindestens 200 Wörter geschrieben."
+   ]
+  },
+  {
+   "id": "S2",
+   "typ": "synthese",
+   "zeit": 1800,
+   "anweisung": "<p>In Ihrem Seminar für Kulturgeografie schreiben Sie eine Hausarbeit zum Thema „Das Dorf im Wandel“. In einem Abschnitt wollen Sie sich mit folgender Frage beschäftigen:<br><b>Welche Ursachen und Folgen hat das Verschwinden der Dorfgasthäuser?</b><br>Fassen Sie zu dieser Frage Informationen aus dem Text und der Grafik zusammen.<br>Benutzen Sie möglichst eigene Formulierungen.<br>Das Abschreiben von Textpassagen ist nicht erlaubt.</p><p>Schreiben Sie ca. <b>100–150 Wörter</b>.<br>Sie haben <b>30 Minuten</b> Zeit.</p>",
+   "frage": "Welche Ursachen und Folgen hat das Verschwinden der Dorfgasthäuser?",
+   "titel": "Wenn der letzte Wirt aufgibt",
+   "text": "Über Jahrhunderte war das Gasthaus neben der Kirche der wichtigste Treffpunkt eines Dorfes. Hier wurden Hochzeiten gefeiert, Geschäfte abgeschlossen und Neuigkeiten ausgetauscht. Inzwischen bleiben jedoch in immer mehr Gemeinden die Lichter im Wirtshaus dauerhaft aus.\nEiner der Hauptgründe ist die fehlende Nachfolge. Viele Betriebe befinden sich seit Generationen im Besitz derselben Familie, doch die Kinder der heutigen Wirtsleute haben andere Berufe erlernt und scheuen die langen Arbeitszeiten an Abenden und Wochenenden. Auch Köche und Bedienungen sind kaum noch zu finden. Gleichzeitig steigen die Preise für Energie und Lebensmittel, während sich das Verhalten der Gäste stark verändert hat. Wer tagsüber in der Stadt arbeitet, setzt sich abends seltener an den Stammtisch, und jüngere Menschen verabreden sich lieber zu Hause oder im Internet. Hinzu kommen strenge Vorschriften, etwa zum Brandschutz, die bei alten Gebäuden teure Umbauten nötig machen.\nSchließt das letzte Lokal, verliert die Gemeinde weit mehr als eine Gelegenheit zum Essen und Trinken. Musikvereine und Feuerwehren suchen vergeblich nach einem Raum für ihre Versammlungen, und für ältere Bewohner, die nicht mehr Auto fahren, entfällt oft der letzte Ort für ein zufälliges Gespräch. Wanderer und Radfahrer machen einen Bogen um Orte, in denen sie nicht einkehren können, worunter wiederum Bäckereien und Hofläden leiden. Häufig stehen die stattlichen Gebäude jahrelang leer und verfallen mitten im Dorfkern.\nMancherorts wollen sich die Einwohner damit nicht abfinden. Sie gründen einen Verein, renovieren das alte Gasthaus gemeinsam und betreiben es ehrenamtlich an einigen Tagen in der Woche. Vor allem in Bayern haben solche Bürgerwirtshäuser inzwischen zahlreiche Nachahmer gefunden.",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Gemeinden ohne Gasthaus</b><span>Anteil der ländlichen Gemeinden, in denen es kein Gasthaus mehr gibt, nach Einwohnerzahl (in %)</span></figcaption><div style=\"display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 8px;font-size:.85em;color:var(--ink-2)\"><div><i style=\"display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--acc)\"></i>2005</div><div><i style=\"display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#c98500\"></i>2025</div></div><svg viewBox=\"0 0 600 250\" class=\"chart\" role=\"img\" aria-label=\"Gemeinden ohne Gasthaus – unter 500: 2005 38, 2025 61; 500–999: 2005 21, 2025 40; 1000–1999: 2005 9, 2025 22; ab 2000: 2005 2, 2025 6\"><line x1=\"110.0\" x2=\"110.0\" y1=\"8\" y2=\"224\" class=\"gl\"/><text x=\"110.0\" y=\"242.0\" class=\"ax\" text-anchor=\"middle\">0</text><line x1=\"222.5\" x2=\"222.5\" y1=\"8\" y2=\"224\" class=\"gl\"/><text x=\"222.5\" y=\"242.0\" class=\"ax\" text-anchor=\"middle\">20</text><line x1=\"335.0\" x2=\"335.0\" y1=\"8\" y2=\"224\" class=\"gl\"/><text x=\"335.0\" y=\"242.0\" class=\"ax\" text-anchor=\"middle\">40</text><line x1=\"447.5\" x2=\"447.5\" y1=\"8\" y2=\"224\" class=\"gl\"/><text x=\"447.5\" y=\"242.0\" class=\"ax\" text-anchor=\"middle\">60</text><line x1=\"560.0\" x2=\"560.0\" y1=\"8\" y2=\"224\" class=\"gl\"/><text x=\"560.0\" y=\"242.0\" class=\"ax\" text-anchor=\"middle\">80</text><text x=\"100.0\" y=\"40.0\" class=\"lb\" text-anchor=\"end\">unter 500</text><path d=\"M110.0 16.5H319.8Q323.8 16.5 323.8 20.5V29.5Q323.8 33.5 319.8 33.5H110.0Z\" style=\"fill:var(--acc)\"><title>unter 500, 2005: 38</title></path><text x=\"330.8\" y=\"29.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">38</text><path d=\"M110.0 36.5H449.1Q453.1 36.5 453.1 40.5V49.5Q453.1 53.5 449.1 53.5H110.0Z\" style=\"fill:#c98500\"><title>unter 500, 2025: 61</title></path><text x=\"460.1\" y=\"49.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">61</text><text x=\"100.0\" y=\"94.0\" class=\"lb\" text-anchor=\"end\">500–999</text><path d=\"M110.0 70.5H224.1Q228.1 70.5 228.1 74.5V83.5Q228.1 87.5 224.1 87.5H110.0Z\" style=\"fill:var(--acc)\"><title>500–999, 2005: 21</title></path><text x=\"235.1\" y=\"83.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">21</text><path d=\"M110.0 90.5H331.0Q335.0 90.5 335.0 94.5V103.5Q335.0 107.5 331.0 107.5H110.0Z\" style=\"fill:#c98500\"><title>500–999, 2025: 40</title></path><text x=\"342.0\" y=\"103.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">40</text><text x=\"100.0\" y=\"148.0\" class=\"lb\" text-anchor=\"end\">1000–1999</text><path d=\"M110.0 124.5H156.6Q160.6 124.5 160.6 128.5V137.5Q160.6 141.5 156.6 141.5H110.0Z\" style=\"fill:var(--acc)\"><title>1000–1999, 2005: 9</title></path><text x=\"167.6\" y=\"137.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">9</text><path d=\"M110.0 144.5H229.8Q233.8 144.5 233.8 148.5V157.5Q233.8 161.5 229.8 161.5H110.0Z\" style=\"fill:#c98500\"><title>1000–1999, 2025: 22</title></path><text x=\"240.8\" y=\"157.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">22</text><text x=\"100.0\" y=\"202.0\" class=\"lb\" text-anchor=\"end\">ab 2000</text><path d=\"M110.0 178.5H117.2Q121.2 178.5 121.2 182.5V191.5Q121.2 195.5 117.2 195.5H110.0Z\" style=\"fill:var(--acc)\"><title>ab 2000, 2005: 2</title></path><text x=\"128.2\" y=\"191.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">2</text><path d=\"M110.0 198.5H139.8Q143.8 198.5 143.8 202.5V211.5Q143.8 215.5 139.8 215.5H110.0Z\" style=\"fill:#c98500\"><title>ab 2000, 2025: 6</title></path><text x=\"150.8\" y=\"211.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">6</text></svg><div class=\"quelle\">Quelle: Modellwerte für Übungszwecke</div></figure>",
+   "woerter": "100–150",
+   "muster": "Auf dem Land gibt es immer weniger Gasthäuser. Laut Grafik trifft das vor allem kleine Orte. In Gemeinden mit weniger als 500 Einwohnern fehlte 2005 schon in 38 Prozent der Fälle ein Gasthaus, 2025 waren es 61 Prozent. In größeren Gemeinden ab 2000 Einwohnern ist der Anteil mit 6 Prozent noch gering.\nDafür gibt es verschiedene Ursachen. Oft findet sich niemand, der den Betrieb übernehmen möchte, und auch Personal ist knapp. Außerdem sind die Kosten gestiegen, und viele Leute verbringen ihre Freizeit heute anders als früher. Bei alten Häusern sind zusätzlich teure Umbauten nötig.\nDie Schließungen haben Folgen für das ganze Dorf. Vereine haben keinen Treffpunkt mehr, und vor allem ältere Menschen verlieren Kontakte. Auch Ausflügler bleiben weg, was anderen Geschäften schadet. Manchmal eröffnen die Bewohner das Gasthaus deshalb gemeinsam wieder.",
+   "kriterien": [
+    "Ich habe beide Teile der Frage beantwortet: Ursachen UND Folgen.",
+    "Ich habe Informationen aus dem Text und aus der Grafik verwendet.",
+    "Ich habe eigene Formulierungen benutzt und nichts abgeschrieben.",
+    "Die Informationen stehen in einer sinnvollen Reihenfolge.",
+    "Mein Text hat ca. 100–150 Wörter."
+   ]
+  }
+ ],
+ "sprechen": [
+  {
+   "id": "SP1",
+   "typ": "Rat geben",
+   "thema": "Prüfung trotz gebrochener Hand",
+   "situation": "Ihr Freund Adrian hat sich beim Sport die rechte Hand gebrochen und kann nicht schreiben. In zehn Tagen findet eine wichtige Klausur statt. Die Professorin bietet ihm an, stattdessen am selben Tag eine mündliche Prüfung abzulegen. Er könnte die Klausur aber auch erst im nächsten Semester schreiben. Adrian fragt Sie um Rat.",
+   "aufgabe": "<p>Sagen Sie Adrian, wozu Sie ihm raten würden.</p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     30
+    ],
+    [
+     "sprechen",
+     45
+    ]
+   ],
+   "narr": "N-S1",
+   "narrDur": 27.27,
+   "muster": "Adrian, das mit deiner Hand tut mir wirklich leid. Trotzdem würde ich an deiner Stelle die mündliche Prüfung machen. Du hast doch schon wochenlang gelernt, und im nächsten Semester hättest du das meiste wieder vergessen. Außerdem kommen dann neue Prüfungen dazu, und das wird schnell zu viel. In einer mündlichen Prüfung kannst du auch nachfragen, wenn du etwas nicht verstehst. Frag die Professorin am besten gleich, wie lange das Gespräch dauert und welche Themen wichtig sind. Und wenn du möchtest, übe ich vorher mit dir.",
+   "check": [
+    "Ich habe Adrian direkt angesprochen und einen klaren Rat gegeben.",
+    "Ich habe meinen Rat begründet (Vorteile / mögliche Probleme).",
+    "Ich habe die 45 Sekunden gut genutzt."
+   ]
+  },
+  {
+   "id": "SP2",
+   "typ": "Optionen abwägen",
+   "thema": "Klimaanlagen in Hörsälen",
+   "situation": "Es ist Ende Juni, und im Hörsaal sind es 33 Grad. Nach der Vorlesung unterhalten Sie sich mit Ihrer Kommilitonin Mila. Sie hat gehört, dass die Hochschule alle großen Hörsäle mit Klimaanlagen ausstatten will. Mila fragt Sie nach Ihrer Meinung.",
+   "aufgabe": "<p>Wägen Sie Vorteile und Nachteile dieses Vorhabens ab.<br>Legen Sie Ihren eigenen Standpunkt dar und begründen Sie Ihre Meinung.</p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     45
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S2",
+   "narrDur": 26.82,
+   "muster": "Nach der Vorlesung heute würde ich am liebsten sofort Ja sagen, Mila. Bei dieser Hitze kann sich ja niemand konzentrieren, und einige sind sogar früher gegangen. Mit Klimaanlagen könnten alle besser lernen, und auch Prüfungen wären im Sommer fairer. Für die Lehrenden, die eineinhalb Stunden lang sprechen müssen, wäre das ebenfalls eine große Erleichterung.\nAndererseits verbrauchen solche Anlagen sehr viel Strom, und der ist teuer. Dieses Geld fehlt dann vielleicht bei den Büchern oder bei den Tutorien. Außerdem heizen Klimaanlagen die Umgebung zusätzlich auf, weil sie die warme Luft nach draußen leiten. Und ehrlich gesagt ist es nur in wenigen Wochen im Jahr so heiß, und davon fällt ein Teil in die Semesterferien.\nDeshalb finde ich, dass man zuerst einfachere Lösungen ausprobieren sollte, zum Beispiel Rollläden, mehr Bäume vor den Gebäuden oder Vorlesungen am frühen Morgen. Wenn das nicht reicht, könnte man zwei oder drei Hörsäle kühlen und dort die Prüfungen stattfinden lassen.",
+   "check": [
+    "Ich habe Vorteile des Vorhabens genannt.",
+    "Ich habe Nachteile genannt.",
+    "Ich habe meinen eigenen Standpunkt dargelegt und begründet."
+   ]
+  },
+  {
+   "id": "SP3",
+   "typ": "Text zusammenfassen",
+   "thema": "Autoreifen aus Löwenzahn",
+   "situation": "In einem Tutorium an Ihrer Hochschule beschäftigen Sie sich gerade mit dem Thema „Rohstoffe der Zukunft“. Sie haben dazu einen interessanten Artikel gelesen und wollen ihn für Ihre Mitstudierenden zusammenfassen.",
+   "aufgabe": "<p><b>Lesen Sie den Text.</b> Der Text ist <b>4 Minuten</b> lang zu sehen.<br><b>Fassen Sie danach die wesentlichen Informationen zusammen.</b></p>",
+   "phasen": [
+    [
+     "lesen",
+     240
+    ],
+    [
+     "sprechen",
+     120
+    ]
+   ],
+   "narr": "N-S3",
+   "narrDur": 22.27,
+   "muster": "In dem Artikel geht es um eine neue Quelle für Naturkautschuk, nämlich um Löwenzahn. Kautschuk braucht man zum Beispiel für Autoreifen. Bisher kommt er fast nur von Kautschukbäumen, die vor allem in Südostasien wachsen. Das ist ein Risiko, denn es gibt einen gefährlichen Pilz, der in Südamerika schon fast alle Plantagen zerstört hat. Außerdem wird für neue Plantagen Regenwald gefällt.\nDeshalb forscht man in Münster am Russischen Löwenzahn. In seinen Wurzeln ist ein Milchsaft, aus dem man ebenso guten Kautschuk machen kann. Das hat man schon im Zweiten Weltkrieg versucht, später aber wieder aufgegeben.\nInzwischen haben die Forscher mit einem Reifenhersteller Pflanzen gezüchtet, die mehr Kautschuk enthalten. Seit 2019 gibt es sogar einen Fahrradreifen aus Löwenzahn. Die Pflanze hat viele Vorteile. Man kann sie schon nach einigen Monaten ernten und nicht erst nach sieben Jahren wie den Baum. Sie wächst auch auf schlechten Böden, und lange Transportwege sind nicht mehr nötig.\nAllerdings gibt es noch Probleme. Man erntet pro Fläche weniger als auf den tropischen Plantagen, und die jungen Pflanzen werden leicht von Unkraut verdrängt. Deshalb wird Löwenzahn den normalen Kautschuk erst einmal nur ergänzen.",
+   "check": [
+    "Ich habe das Thema des Artikels genannt.",
+    "Ich habe die wichtigsten Informationen (Problem, Alternative, Vorteile, offene Probleme) wiedergegeben.",
+    "Ich habe eigene Worte benutzt und nicht vorgelesen."
+   ],
+   "lesetitel": "Vom Unkraut zum Autoreifen",
+   "lesetext": "Ob Autoreifen, Dichtungen oder medizinische Handschuhe, ohne Naturkautschuk käme der moderne Alltag zum Stillstand. Gewonnen wird dieser Rohstoff fast ausschließlich aus dem Milchsaft des Kautschukbaums, der überwiegend auf Plantagen in Südostasien wächst. Diese Abhängigkeit ist riskant, denn ein aggressiver Pilz, der die Bestände in Südamerika bereits weitgehend vernichtet hat, könnte eines Tages auch die asiatischen Anbaugebiete erreichen. Außerdem werden für neue Plantagen immer wieder Regenwälder abgeholzt.\nForschende aus Münster setzen deshalb auf eine unscheinbare Alternative, nämlich den Russischen Löwenzahn, der ursprünglich aus Kasachstan stammt. In seinen Wurzeln befindet sich ein Milchsaft, dessen Kautschuk ebenso gut ist wie der tropische. Die Idee ist keineswegs neu. Schon während des Zweiten Weltkriegs bauten mehrere Länder die Pflanze großflächig an, weil sie von den asiatischen Lieferungen abgeschnitten waren, gaben das Vorhaben nach Kriegsende jedoch wieder auf.\nGemeinsam mit einem großen Reifenhersteller ist es inzwischen gelungen, durch herkömmliche Züchtung den Kautschukgehalt der Wurzeln deutlich zu erhöhen. Seit 2019 wird ein Fahrradreifen in Serie gefertigt, dessen Naturkautschuk aus Löwenzahn stammt. Die Pflanze bietet mehrere Vorteile. Während ein Kautschukbaum erst nach ungefähr sieben Jahren Ertrag bringt, ist der Löwenzahn bereits nach wenigen Monaten reif, und er wächst sogar auf Böden, die sich für Getreide kaum eignen. Der Transport um die halbe Welt entfällt ebenfalls.\nBis zum Autoreifen für den Massenmarkt bleibt allerdings einiges zu tun. Die Erträge pro Hektar liegen noch unter denen der tropischen Plantagen, und Unkraut verdrängt die jungen Pflanzen leicht, weil sie nur langsam wachsen. Fachleute gehen deshalb davon aus, dass Löwenzahnkautschuk den herkömmlichen vorerst nicht ersetzen, sondern lediglich ergänzen wird."
+  },
+  {
+   "id": "SP4",
+   "typ": "Informationen abgleichen und Stellung nehmen",
+   "thema": "Krankheitstage nach Alter",
+   "situation": "In Ihrem Seminar zur Arbeitsmedizin sprechen Sie über krankheitsbedingte Fehlzeiten in Unternehmen. Ihre Dozentin, Frau Dr. Paulus, hat eine Grafik mitgebracht und bittet die Seminarteilnehmenden um eine Stellungnahme.",
+   "aufgabe": "<p><b>Hören Sie, was ein Seminarteilnehmer zum Thema sagt.<br>Nehmen Sie Stellung zu der gehörten Aussage.<br>Beziehen Sie sich dabei auch auf die vorliegende Grafik.</b></p>",
+   "phasen": [
+    [
+     "bild",
+     30
+    ],
+    [
+     "hoeren",
+     0
+    ],
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S4",
+   "narrDur": 23.64,
+   "muster": "Ich sehe das anders als mein Kommilitone, und die Grafik gibt mir teilweise recht. Es stimmt nämlich nicht, dass Ältere ständig fehlen. Am häufigsten melden sich die unter Fünfundzwanzigjährigen krank, und zwar im Durchschnitt 2,6-mal im Jahr. Bei den Fünfundfünfzig- bis Vierundsechzigjährigen sind es nur 1,7 Krankmeldungen. Richtig ist allerdings, dass Ältere dann länger ausfallen. Bei ihnen dauert eine Krankmeldung fast neunzehn Tage, bei den Jüngsten nur gut fünf. Insgesamt kommen bei den Älteren also mehr Fehltage zusammen.\nTrotzdem halte ich seine Schlussfolgerung für falsch und auch für unfair. Ältere Beschäftigte bringen viel Erfahrung mit, die man nicht so leicht ersetzen kann, und in vielen Branchen fehlen sowieso Fachkräfte. Außerdem kann ein Unternehmen selbst etwas tun, zum Beispiel durch bessere Stühle, weniger schweres Heben oder kürzere Schichten. Davon hätten übrigens alle Altersgruppen etwas.",
+   "check": [
+    "Ich habe die Aussage des Seminarteilnehmers aufgegriffen.",
+    "Ich habe die Grafik mit konkreten Zahlen beschrieben und die Altersgruppen verglichen.",
+    "Ich habe Stellung genommen und meine Meinung begründet."
+   ],
+   "beitrag_audio": "S4-B",
+   "beitrag_dur": 28.92,
+   "beitrag": "Ich denke, ältere Beschäftigte werden für ein Unternehmen schnell zum Problem. Sie melden sich doch ständig krank, mal ist es der Rücken, mal das Knie, während die jungen Leute fast nie fehlen. Es lohnt sich deshalb kaum noch, jemanden über fünfzig einzustellen. Ich würde als Chef jedenfalls lieber junge Mitarbeiter suchen, denn die sind gesund und belastbar, und dann muss nicht immer jemand anderes die Arbeit übernehmen.",
+   "beitrag_sprecher": "Seminarteilnehmer",
+   "grafik": "<figure class=\"grafik\"><figcaption><b>Wie oft und wie lange sind Beschäftigte krank?</b><span>Krankmeldungen pro Person und Jahr sowie Dauer pro Krankmeldung in Tagen, nach Alter</span></figcaption><svg viewBox=\"0 0 600 216\" class=\"chart\" role=\"img\" aria-label=\"Wie oft und wie lange sind Beschäftigte krank? – unter 25: Krankmeldungen pro Jahr 2,6, Tage pro Krankmeldung 5,4; 25–34: Krankmeldungen pro Jahr 2,0, Tage pro Krankmeldung 7,5; 35–44: Krankmeldungen pro Jahr 1,7, Tage pro Krankmeldung 10,2; 45–54: Krankmeldungen pro Jahr 1,6, Tage pro Krankmeldung 13,8; 55–64: Krankmeldungen pro Jahr 1,7, Tage pro Krankmeldung 18,9\"><text x=\"71.0\" y=\"16.0\" class=\"lb\" text-anchor=\"start\" style=\"font-weight:700\">Krankmeldungen pro Jahr</text><line x1=\"71.0\" x2=\"71.0\" y1=\"26\" y2=\"210\" class=\"gl\"/><text x=\"61.0\" y=\"53.0\" class=\"lb\" text-anchor=\"end\">unter 25</text><path d=\"M71.0 38.0H254.1Q258.1 38.0 258.1 42.0V54.0Q258.1 58.0 254.1 58.0H71.0Z\" style=\"fill:var(--acc)\"><title>unter 25, Krankmeldungen pro Jahr: 2,6</title></path><text x=\"265.1\" y=\"52.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">2,6</text><text x=\"61.0\" y=\"89.0\" class=\"lb\" text-anchor=\"end\">25–34</text><path d=\"M71.0 74.0H210.9Q214.9 74.0 214.9 78.0V90.0Q214.9 94.0 210.9 94.0H71.0Z\" style=\"fill:var(--acc)\"><title>25–34, Krankmeldungen pro Jahr: 2,0</title></path><text x=\"221.9\" y=\"88.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">2,0</text><text x=\"61.0\" y=\"125.0\" class=\"lb\" text-anchor=\"end\">35–44</text><path d=\"M71.0 110.0H189.3Q193.3 110.0 193.3 114.0V126.0Q193.3 130.0 189.3 130.0H71.0Z\" style=\"fill:var(--acc)\"><title>35–44, Krankmeldungen pro Jahr: 1,7</title></path><text x=\"200.3\" y=\"124.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">1,7</text><text x=\"61.0\" y=\"161.0\" class=\"lb\" text-anchor=\"end\">45–54</text><path d=\"M71.0 146.0H182.1Q186.1 146.0 186.1 150.0V162.0Q186.1 166.0 182.1 166.0H71.0Z\" style=\"fill:var(--acc)\"><title>45–54, Krankmeldungen pro Jahr: 1,6</title></path><text x=\"193.1\" y=\"160.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">1,6</text><text x=\"61.0\" y=\"197.0\" class=\"lb\" text-anchor=\"end\">55–64</text><path d=\"M71.0 182.0H189.3Q193.3 182.0 193.3 186.0V198.0Q193.3 202.0 189.3 202.0H71.0Z\" style=\"fill:var(--acc)\"><title>55–64, Krankmeldungen pro Jahr: 1,7</title></path><text x=\"200.3\" y=\"196.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">1,7</text><text x=\"332.5\" y=\"16.0\" class=\"lb\" text-anchor=\"start\" style=\"font-weight:700\">Tage pro Krankmeldung</text><line x1=\"332.5\" x2=\"332.5\" y1=\"26\" y2=\"210\" class=\"gl\"/><path d=\"M332.5 38.0H381.9Q385.9 38.0 385.9 42.0V54.0Q385.9 58.0 381.9 58.0H332.5Z\" style=\"fill:#c98500\"><title>unter 25, Tage pro Krankmeldung: 5,4</title></path><text x=\"392.9\" y=\"52.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">5,4</text><path d=\"M332.5 74.0H402.7Q406.7 74.0 406.7 78.0V90.0Q406.7 94.0 402.7 94.0H332.5Z\" style=\"fill:#c98500\"><title>25–34, Tage pro Krankmeldung: 7,5</title></path><text x=\"413.7\" y=\"88.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">7,5</text><path d=\"M332.5 110.0H429.4Q433.4 110.0 433.4 114.0V126.0Q433.4 130.0 429.4 130.0H332.5Z\" style=\"fill:#c98500\"><title>35–44, Tage pro Krankmeldung: 10,2</title></path><text x=\"440.4\" y=\"124.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">10,2</text><path d=\"M332.5 146.0H465.1Q469.1 146.0 469.1 150.0V162.0Q469.1 166.0 465.1 166.0H332.5Z\" style=\"fill:#c98500\"><title>45–54, Tage pro Krankmeldung: 13,8</title></path><text x=\"476.1\" y=\"160.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">13,8</text><path d=\"M332.5 182.0H515.6Q519.6 182.0 519.6 186.0V198.0Q519.6 202.0 515.6 202.0H332.5Z\" style=\"fill:#c98500\"><title>55–64, Tage pro Krankmeldung: 18,9</title></path><text x=\"526.6\" y=\"196.5\" class=\"vl\" text-anchor=\"start\" style=\"fill:var(--ink)\">18,9</text></svg><div class=\"quelle\">Quelle: Modellwerte für Übungszwecke</div></figure>"
+  },
+  {
+   "id": "SP5",
+   "typ": "Thema präsentieren",
+   "thema": "Hochschularten in Deutschland",
+   "situation": "Sie haben für Ihren studienvorbereitenden Deutschkurs eine Kurzpräsentation zum Thema „Hochschularten in Deutschland“ vorbereitet. Ihr Kursleiter, Herr Dorn, bittet Sie, Ihre Präsentation vorzutragen.",
+   "aufgabe": "<p><b>Erläutern Sie zunächst den Aufbau Ihrer Präsentation.<br>Gehen Sie dann auf die einzelnen Punkte näher ein und heben Sie wichtige Einzelheiten hervor.</b></p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     120
+    ],
+    [
+     "sprechen",
+     150
+    ]
+   ],
+   "narr": "N-S5",
+   "narrDur": 20.45,
+   "muster": "In meiner Präsentation geht es um die verschiedenen Hochschularten in Deutschland. Zuerst gebe ich Ihnen einen Überblick. Danach vergleiche ich die beiden wichtigsten Typen miteinander, und am Ende möchte ich Ihnen ein paar Tipps für die Wahl geben.\nBeginnen wir mit dem ersten Punkt. In Deutschland gibt es mehr als vierhundert Hochschulen. Die größte Gruppe sind die Hochschulen für angewandte Wissenschaften, die früher Fachhochschulen hießen. Dazu kommen gut hundert Universitäten sowie Kunst- und Musikhochschulen. Die meisten Hochschulen sind staatlich, und dort zahlt man in der Regel keine Studiengebühren, sondern nur einen Semesterbeitrag.\nNun zum zweiten Punkt. An der Universität steht die Forschung im Vordergrund. Man beschäftigt sich viel mit Theorie, und manche Fächer wie Medizin oder Jura gibt es fast nur dort. An den Hochschulen für angewandte Wissenschaften ist das Studium praktischer. Die Gruppen sind meistens kleiner, die Professorinnen und Professoren haben selbst in Unternehmen gearbeitet, und oft gehört ein praktisches Semester dazu. Mit dem Master kann man an beiden Hochschularten abschließen.\nDamit komme ich zu meinen Tipps. Überlegen Sie zuerst, ob Sie sich eher für Forschung oder für die Praxis interessieren. Vergleichen Sie außerdem die Inhalte der Studiengänge, denn der Name allein sagt wenig aus. Und besuchen Sie nach Möglichkeit einen Tag der offenen Tür.\nZusammenfassend kann man sagen, dass keine Hochschulart besser ist als die andere. Wichtig ist, dass sie zu den eigenen Zielen passt. Vielen Dank für Ihre Aufmerksamkeit.",
+   "check": [
+    "Ich habe zuerst den Aufbau der Präsentation erläutert.",
+    "Ich bin auf alle drei Punkte der Folie eingegangen.",
+    "Ich habe wichtige Einzelheiten hervorgehoben und einen Schluss formuliert."
+   ],
+   "folie": {
+    "titel": "Hochschularten in Deutschland",
+    "punkte": [
+     "Welche Hochschulen gibt es?",
+     "Universität oder Hochschule für angewandte Wissenschaften?",
+     "Tipps für die Wahl der passenden Hochschule"
+    ]
+   }
+  },
+  {
+   "id": "SP6",
+   "typ": "Argumente wiedergeben und Stellung nehmen",
+   "thema": "Höhere Parkgebühren für große Autos",
+   "situation": "In Ihrem Seminar zur Verkehrspolitik diskutieren Sie heute über den Vorschlag, für große und schwere Autos in Innenstädten deutlich höhere Parkgebühren zu verlangen. Eine Kommilitonin äußert sich zu diesem Thema. Ihre Dozentin, Frau Prof. Uhlig, bittet Sie, zu der Äußerung Stellung zu nehmen.",
+   "aufgabe": "<p><b>Geben Sie die Argumente Ihrer Kommilitonin wieder und nehmen Sie Stellung zu ihren Argumenten.<br>Begründen Sie Ihren eigenen Standpunkt zum Thema.</b></p>",
+   "phasen": [
+    [
+     "hoeren",
+     0
+    ],
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     120
+    ]
+   ],
+   "narr": "N-S6",
+   "narrDur": 29.09,
+   "muster": "Meine Kommilitonin ist gegen höhere Parkgebühren für große Autos und nennt dafür drei Gründe. Erstens würden sie Familien und Handwerker treffen, die ein großes Fahrzeug wirklich brauchten. Zweitens müssten die Besitzer schon jetzt mehr Steuern und höhere Benzinkosten zahlen. Und drittens hätten die Gebühren keine Wirkung, weil sie wohlhabenden Fahrern egal seien, während andere nicht mehr in der Innenstadt einkaufen würden.\nBeim ersten Punkt gebe ich ihr recht. Dafür gibt es aber eine Lösung, denn man könnte Ausnahmen für Handwerksbetriebe und kinderreiche Familien machen. Das zweite Argument überzeugt mich nicht. Ein großes Auto braucht mehr Platz, und dieser Platz gehört allen und ist in der Stadt sehr knapp. Da finde ich es gerecht, wenn man auch mehr dafür bezahlt. Und ob die Gebühren etwas ändern, hängt von der Höhe ab. In Paris zahlt man für schwere Autos seit einiger Zeit das Dreifache, und das merkt man schon.\nInsgesamt bin ich also dafür, aber nur, wenn die Einnahmen in Busse, Bahnen und Radwege fließen. Dann haben auch die Menschen etwas davon, die gar kein Auto besitzen.",
+   "check": [
+    "Ich habe die Argumente der Kommilitonin wiedergegeben.",
+    "Ich habe zu ihren Argumenten Stellung genommen.",
+    "Ich habe meinen eigenen Standpunkt begründet."
+   ],
+   "beitrag_audio": "S6-B",
+   "beitrag_dur": 59.33,
+   "beitrag": "Von diesem Vorschlag halte ich überhaupt nichts. Er trifft doch die Falschen! Wer drei Kinder hat oder in einem Handwerksbetrieb arbeitet, fährt ein großes Auto nicht aus Spaß, sondern weil er den Platz braucht. Soll eine Familie mit Kinderwagen und Gepäck etwa mit zwei kleinen Autos in die Stadt kommen?\nAußerdem bezahlen die Besitzer solcher Fahrzeuge schon heute mehr als andere. Die Steuer ist höher, die Versicherung kostet mehr, und an der Tankstelle wird es auch jedes Mal teuer. Irgendwann muss auch einmal Schluss sein mit ständig neuen Kosten!\nUnd glaubt wirklich jemand, dass sich durch höhere Gebühren etwas ändert? Wer sich einen teuren Geländewagen leisten kann, dem sind ein paar Euro mehr fürs Parken völlig egal. Am Ende fahren nur die Leute mit wenig Geld woandershin zum Einkaufen, und die Geschäfte in der Innenstadt verlieren einen Teil ihrer Kundschaft.",
+   "beitrag_sprecher": "Kommilitonin"
+  },
+  {
+   "id": "SP7",
+   "typ": "Maßnahmen kritisieren",
+   "thema": "Begrenzte Wohnzeit im Studierendenwohnheim",
+   "situation": "Sie haben am Schwarzen Brett Ihres Wohnheims gelesen, dass Studierende künftig nur noch vier Semester dort wohnen dürfen. Sie vertreten die Bewohnerinnen und Bewohner und möchten bei einer Sitzung des Studierendenwerks dazu Stellung nehmen.",
+   "aufgabe": "<p><b>Äußern Sie die Kritik der Bewohnerinnen und Bewohner an der geplanten Maßnahme.<br>Begründen Sie diese Position.<br>Sagen Sie, wie das Studierendenwerk das Problem anders lösen könnte.</b></p>",
+   "phasen": [
+    [
+     "vorbereitung",
+     90
+    ],
+    [
+     "sprechen",
+     90
+    ]
+   ],
+   "narr": "N-S7",
+   "narrDur": 27.27,
+   "muster": "Vielen Dank, dass wir hier für die Bewohnerinnen und Bewohner sprechen dürfen. Wir finden es richtig, dass möglichst viele Studierende einen Platz bekommen sollen. Die neue Regelung lehnen wir aber ab. Ein Bachelorstudium dauert mindestens sechs Semester. Nach vier Semestern müssten also die meisten mitten im Studium umziehen, und zwar genau dann, wenn die wichtigen Prüfungen kommen und die Abschlussarbeit beginnt. Auf dem freien Wohnungsmarkt kostet ein Zimmer fast das Doppelte, und das können sich viele nicht leisten. Besonders schwierig ist die Suche für internationale Studierende. Außerdem halten wir es für unfair, dass die Regel auch für alte Verträge gelten soll. Wer eingezogen ist, hat sich darauf verlassen, dass er bleiben kann.\nWir hätten einen anderen Vorschlag. Die Mietdauer könnte sich nach der Regelstudienzeit richten, das wäre für alle nachvollziehbar. Außerdem sollten zuerst die Zimmer renoviert und vergeben werden, die im Moment leer stehen. Und langfristig hilft natürlich nur eines, nämlich neue Wohnheime zu bauen.",
+   "check": [
+    "Ich habe die Kritik der Bewohnerinnen und Bewohner klar geäußert.",
+    "Ich habe die Kritik begründet.",
+    "Ich habe einen Alternativvorschlag gemacht."
+   ],
+   "aushang": {
+    "titel": "Neue Regelung der Mietdauer",
+    "text": "Damit mehr Studierende einen Platz bekommen, wird die Mietdauer in unseren Wohnheimen ab Oktober auf höchstens vier Semester begrenzt. Diese Regelung gilt auch für bestehende Mietverträge."
+   }
+  }
+ ]
+}

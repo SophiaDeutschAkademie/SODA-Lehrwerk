@@ -8,8 +8,8 @@
 | `template.html` | 시험 화면 코드. 모든 Modelltest가 함께 씁니다. 이 파일을 직접 고칩니다 |
 | `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
 | `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
-| `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 `tools/seo.py`를 실행합니다 |
-| `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 글꼴 이름에 `Pretendard Variable`을 앞에 더해 씀) |
+| `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 접속자 신호 코드(`tools/presence.py`)를 넣고 `tools/seo.py`를 실행합니다 |
+| `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 글꼴 이름에 `Pretendard Variable`을 앞에 더해 씀). 「작업 중」 줄(`.toc .soon`)도 여기에 있습니다 |
 | `soda-theme.py` | 다크 모드 스위치, 목차 버튼(목록 페이지), 접속 집계, 학습 저장 스크립트를 넣습니다. SODA-TELC `tools/soda-theme.py`의 사본이므로 그쪽이 바뀌면 함께 바꿉니다 |
 | `logo-small.png`, `logo-index.png` | 시험 화면, 목록 페이지의 로고 |
 
@@ -39,7 +39,19 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 ## 새 Modelltest 추가
 
-1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 올라 있는 것은 Modelltest 1·2·3입니다. 번호는 아라비아 숫자로 적습니다.
-   `template.html`에는 회차별 이름이 없습니다. 듣기 2의 인물 칸은 `felder`, 듣기 4 영상의 세 사람은 `transkript`에 처음 나오는 순서(첫 화자 = 사회자, 가운데), 듣기 5의 강연자는 `transkript`의 첫 화자, 화면 아래 자막은 `video_rollen`에서 가져옵니다. 근거가 두 사람의 말을 묶은 것이면 `Name: „…“ – Name: „…“` 형식으로 쓰면 그대로 보여 줍니다.
+1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1·2·3이고, 4–10은 음성이 없어 「작업 중」입니다. 번호는 아라비아 숫자로 적습니다.
+   `template.html`에는 회차별 이름이 없습니다. 듣기 2의 인물 칸은 `felder`, 듣기 4 영상의 세 사람은 `transkript`에 처음 나오는 순서(첫 화자 = 사회자, 가운데), 듣기 5의 강연자는 `transkript`의 첫 화자, 화면 아래 자막은 `video_rollen`에서 가져옵니다. 듣기 1 표의 줄 이름은 `tabelle.zeilen`에서 가져오고, 없으면 Vormittag · Nachmittag입니다. 읽기 1·4와 쓰기 2의 지문은 줄바꿈(`\n`)마다 단락을 나누고, 읽기 4의 부제(der Experte · die Expertin)는 답 항목의 첫 낱말에 맞춥니다. 근거가 두 사람의 말을 묶은 것이면 `Name: „…“ – Name: „…“` 형식으로 쓰면 그대로 보여 줍니다.
 2. `build-digital.py`, `build-index.py`를 실행합니다.
 3. 목차(`../../index.html`) SODA Modelltest 묶음의 TestDaF 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
+
+## 작업 중인 회차 열기
+
+`data/mtN.json`의 `meta.ohne_audio`가 `true`이면 「작업 중」입니다. `build-index.py`는 그 회차를 링크 없이 목록에만 넣고, `build-digital.py`는 시험 화면에 넣지 않습니다. 그래서 문제와 정답이 학생이 여는 두 페이지에 들어가지 않고, 주소(`digital.html#N-lesen`, `index.html#dN`)로 들어가도 목록이 나옵니다.
+
+음성을 만든 뒤에 여는 순서입니다.
+
+1. 음성을 `../audio/N/`에 넣습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio` 값에 `.mp3`를 붙인 것입니다.
+2. `data/mtN.json`에서 `narrDur`, `audioDur`, `beitrag_dur`와 `transkript`의 `start`·`end`(초)를 실제 음성에 맞춥니다. 지금 들어 있는 값은 낱말 수로 어림한 시간입니다.
+3. `meta`에서 `ohne_audio`를 지웁니다.
+4. `build-digital.py`, `build-index.py`를 실행합니다. 음성이 하나라도 빠졌으면 빌드가 멈춥니다.
+5. 위 「새 Modelltest 추가」 3번처럼 목차 칸의 개수와 날짜를 고치고 공지를 올립니다.

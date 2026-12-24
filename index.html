@@ -110,7 +110,8 @@ h1:focus{outline:none}
 /* ───────── 목차: 다섯 탭 (2026.12.23, README 「목차의 다섯 탭」) ─────────
    목차(#inhalt)는 위쪽 띠(.tb)와 탭 칸(.tp) 다섯 개입니다. 주소의 # 뒤가 어느 칸을 보일지 정합니다.
      #inhalt 홈 · #grammatik 교재·문법 · #training 훈련 · #wortschatz 단어 · #modelltest 시험
-   탭(.soda-tabs)은 폭 900px 이하에서 화면 아래에 고정되고, 901px 이상에서는 위쪽 띠 안에 글자로 놓입니다.
+   탭(.soda-tabs)은 폭 900px 이하에서 화면 아래에 고정되고, 901~1239px 에서는 위쪽 띠 안에 글자로 놓입니다.
+   1240px 이상에서는 탭 없이 다섯 칸을 한 화면에 나란히 보입니다(아래 「컴퓨터(폭 1240px 이상)」).
    학습 앱의 표지 · 목록 화면 아래에 나오는 같은 탭은 assets/lern/tabs.js 가 그립니다. 이름 · 순서 · 아이콘을 바꾸면 두 곳을 같게 고칩니다
    (node tools/lern-test/tabs.test.js 가 두 곳이 같은지 봅니다).
    ※ .soda-tabs 를 감싸는 요소(#inhalt · .tb)에는 폭 900px 이하에서 transform · filter · animation 을 주지 않습니다. 주면 탭이 화면 아래에 고정되지 않습니다. */
@@ -308,9 +309,164 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .soda-tabs a{padding:0 12px;font-size:15.5px}
 .ib .mem-t{max-width:5.5em}
 }
+/* ───────── 컴퓨터(폭 1240px 이상): 탭 없이 한 화면 (2026.12.24, README 「목차의 다섯 탭」의 「컴퓨터 화면」) ─────────
+   탭 하나(.tp)가 열 하나입니다. 왼쪽 열에 홈 탭의 내용(오늘 할 것, 모양은 assets/lern/toc.css), 오른쪽에 나머지 네 탭의 자료를 나란히 놓습니다.
+     1240~1699px  자료 세 열: 교재·문법 | 훈련 + 단어 | 시험
+     1700px 이상  자료 네 열: 교재·문법 | 훈련 | 단어 | 시험
+   탭 버튼은 숨기고, 열 머리에 탭 이름(.tp>h1)을 작은 글씨로 보입니다. 검색 · 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l, assets/lern/toc.js 가 채움)에 있습니다.
+   공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮기고, 시험은 기관마다 레벨을 버튼으로 나란히 놓습니다(업데이트 날짜는 기관마다 하나, 스크립트가 .mt-u 로 넣음).
+   글자: 자료 제목 16.5px(1400px부터 17px, 1900px부터 18px), 가장 작은 글자 12px. 열 폭은 273px 아래로 내려가지 않습니다.
+   901~1239px 는 위의 「컴퓨터(901px 이상)」 그대로입니다. 이 아래의 규칙은 그 규칙을 덮어쓰도록 #inhalt 로 시작합니다. */
+.tb-s,.tb-l,.mt-u{display:none}
+@media (min-width:1240px){
+:root{--cmax:372px;--cg:28px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);--f-ttl:16.5px;--f-lab:12.5px;--f-upd:12px;--f-h2:22px;--f-cap:13px;
+--gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(3,minmax(0,var(--cmax))) minmax(calc(var(--sm) - var(--cg)),1fr);
+--tw:calc(320px + var(--cmax)*3 + var(--cg)*3 + var(--sm)*2)}
+/* 위쪽 띠: 아래의 열과 같은 칸에 맞춤. 로고는 오늘 열 위, 검색은 자료 첫 열 위 */
+.tb-in{display:grid;grid-template-columns:var(--gt);column-gap:var(--cg);row-gap:0;align-items:center;max-width:none;height:64px;padding:0}
+.tb-b{grid-column:2;margin:0;font-size:22px}
+.tb-b img{height:31px}
+.soda-tabs{display:none}
+.tb-s{display:block;grid-column:3;min-width:0}
+.tb-t{grid-column:4/-2;justify-self:end;margin:0 46px 0 0}
+.tb-l{display:flex;gap:2px;margin:0 8px 0 0}
+.tb-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:700;white-space:nowrap;color:var(--text-s);transition:background .15s,color .15s}
+.tb-l a:hover{background:var(--bg-s);color:var(--accent)}
+.tb-l a b{margin-left:5px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.tb-l a:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
+html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;right:max(calc(var(--sm) - 6px),calc((100% - var(--tw))/2 + var(--sm) - 6px))}
+
+/* 뼈대 */
+#inhalt{display:grid;grid-template-columns:var(--gt);grid-template-rows:auto auto auto 1fr;column-gap:var(--cg);align-items:start;align-content:start}
+#inhalt>.tb{grid-column:1/-1}
+#inhalt .tp{min-width:0;max-width:none;margin:0;padding:24px 0 0;animation:none;scroll-margin-top:76px}
+#inhalt .tp[hidden]{display:block!important}
+#inhalt .tp[data-tab="grammatik"]{grid-column:3;grid-row:2/5;padding-bottom:36px}
+#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2}
+#inhalt .tp[data-tab="wortschatz"]{grid-column:4;grid-row:3;padding-top:28px;padding-bottom:36px}
+#inhalt .tp[data-tab="modelltest"]{grid-column:5;grid-row:2/5;padding-bottom:36px}
+/* 홈의 링크(#grammatik …)나 주소로 탭을 가리켜 왔을 때: 그 열을 잠깐 표시 */
+@keyframes tpHin{0%,55%{box-shadow:0 0 0 10px var(--accent-bg)}100%{box-shadow:0 0 0 10px transparent}}
+#inhalt .tp.hin{border-radius:14px;animation:tpHin 1.8s ease-out both}
+
+/* 열 머리: 탭 이름을 작은 글씨로, 그 아래에 묶음 이름 */
+#inhalt .tp:not(.home)>h1.vh{position:static;width:auto;height:19px;overflow:visible;clip-path:none;margin:0 0 1px;font-size:var(--f-cap);font-weight:700;line-height:19px;white-space:nowrap;color:var(--text-m)}
+#inhalt .cat+.cat{margin-top:24px}
+#inhalt .cat-h{margin:0 0 11px;gap:4px 10px}
+#inhalt .cat-h h2{font-size:var(--f-h2);line-height:1.3}
+#inhalt .cat-note{order:2;flex-basis:100%;font-size:13px;line-height:1.45}
+#inhalt .cat-h .tag{order:1;font-size:12px}
+/* 묶음마다 상자 하나, 한 줄에 자료 하나. 줄 전체가 누르는 자리이고 마우스를 올리면 바탕이 바뀜 */
+#inhalt .grid{grid-template-columns:minmax(0,1fr);gap:0;padding:3px 0;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);overflow:hidden}
+#inhalt .grid li+li{border-top:0;background:linear-gradient(var(--bd-l),var(--bd-l)) top center/calc(100% - var(--bp)*2) 1px no-repeat}
+#inhalt .tile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"l u" "t u";align-content:center;column-gap:14px;min-height:55px;margin:0;padding:7px var(--bp);border:0;border-radius:0;background:none;box-shadow:none;transition:background .12s}
+#inhalt .tile>.lab{display:block;font-size:var(--f-lab);line-height:1.4}
+#inhalt .tile>.ttl{margin:0;font-size:var(--f-ttl);line-height:1.3}
+#inhalt .tile>.dsc,#inhalt .tile>.go{display:none}
+#inhalt .tile>.upd{align-self:center;padding:0;font-size:var(--f-upd);font-weight:500;line-height:1.4;text-align:right}
+#inhalt .upd span{display:block}
+#inhalt .grid a.tile:hover{background:var(--bg-s)}
+#inhalt .grid a.tile:hover>.ttl{text-decoration:none}
+#inhalt .tile:focus-visible{outline-offset:-3px;border-radius:14px}
+/* 교재: 작은 그림, 단계를 제목 위에 */
+#inhalt .buecher .tile{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"p v u" "p t u";column-gap:13px;min-height:58px;padding:7px var(--bp);border-radius:0}
+#inhalt .buecher .tile>.tic{width:44px;height:44px;margin:0;border-radius:11px}
+#inhalt .buecher .tile>.lab{display:none}
+#inhalt .buecher .tile>.ttl{font-size:var(--f-ttl)}
+#inhalt .buecher .ttl .tw{display:inline}
+#inhalt .buecher .tile>.lv{display:block;font-size:var(--f-lab);line-height:1.4}
+#inhalt .buecher .tile>.upd{align-self:center;font-size:var(--f-upd);text-align:right}
+#inhalt .buecher .tile.soon{border:0;background:none}
+/* 문법: 남색 상자 */
+#inhalt .dunkel .grid{border-color:var(--accent);background:var(--accent)}
+#inhalt .dunkel .grid li+li{background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16))}
+#inhalt .dunkel .tile{border:0;background:none}
+#inhalt .dunkel .grid a.tile:hover{border:0;background:rgba(255,255,255,.09)}
+html[data-theme="dark"] #inhalt .dunkel .grid{border-color:#33416A;background:#33416A}
+/* 공부법 */
+#inhalt .breit .tile{grid-template-areas:"t u";min-height:55px;padding:7px var(--bp);border-radius:0}
+#inhalt .breit .tile>.ttl{font-size:var(--f-ttl)}
+/* 훈련: 아이콘 */
+#inhalt .mit-icon .grid{gap:0}
+#inhalt .mit-icon .tile{grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"p l u" "p t u";column-gap:13px;min-height:58px;padding:7px var(--bp);border-radius:0}
+#inhalt .mit-icon .tile>.ic{width:42px;height:42px;margin:0;border-radius:12px}
+#inhalt .mit-icon .ic svg{width:22px;height:22px}
+#inhalt .mit-icon .tile>.ttl{font-size:var(--f-ttl)}
+/* 단어: Vokalab 은 청록 칸, 나머지는 한 상자 */
+#inhalt .wort .zwei{display:block}
+#inhalt .liste .tile{min-height:55px;padding:7px var(--bp)}
+#inhalt .liste .tile>.ttl{font-size:var(--f-ttl)}
+#inhalt .liste .tile>.lab{font-size:var(--f-lab)}
+#inhalt .liste .tile>.upd{font-size:var(--f-upd)}
+#inhalt .liste .vk{grid-template-rows:none;grid-template-areas:"l u" "t u";min-height:82px;margin:0 0 9px;padding:13px var(--bp);border:1px solid #0F766E;border-radius:18px;background:#0F766E}
+#inhalt .liste .vk>.lab{font-size:13.5px}
+#inhalt .liste .vk>.ttl{align-self:auto;font-size:19px;line-height:1.3;letter-spacing:-.015em}
+#inhalt .liste .vk>.upd{align-self:center;font-size:var(--f-upd);text-align:right}
+#inhalt .vk>.upd span{display:block}
+#inhalt .liste .vk:hover{border-color:#13897F;background:#13897F;box-shadow:none}
+#inhalt .liste .vk:focus-visible{outline-offset:2px;border-radius:18px}
+/* 시험: 기관마다 이름 한 줄(오른쪽에 업데이트 날짜), 그 아래에 레벨을 버튼으로 나란히 */
+#inhalt .mt .gruppen{display:block}
+#inhalt .mt-group{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;margin:16px 0 0}
+#inhalt .mt-group:first-child{margin-top:4px}
+#inhalt .mt-h{margin:0 0 7px;font-size:14.5px;line-height:1.4}
+#inhalt .mt-u{display:block;font-size:var(--f-upd);font-weight:500;line-height:1.4;white-space:nowrap;color:var(--text-m);font-variant-numeric:tabular-nums}
+#inhalt .mt-group .grid{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;border-radius:0;background:none;overflow:visible}
+#inhalt .mt-group .grid li,#inhalt .mt-group .grid li+li{flex:1 1 auto;min-width:0;border:0;background:none}
+#inhalt .mt-group .tile{display:flex;flex-direction:column;flex-wrap:nowrap;align-content:normal;align-items:center;justify-content:center;gap:1px;min-height:57px;padding:8px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);text-align:center;transition:border-color .15s,background .12s}
+#inhalt .mt-group .grid a.tile:hover{border-color:#B4BBD2;background:var(--bg-s)}
+#inhalt .mt-group .tile:focus-visible{outline-offset:2px}
+#inhalt .mt-group .tile>.ttl{min-width:0;font-size:var(--f-ttl);white-space:nowrap}
+#inhalt .mt-group .tile>.metas{gap:4px}
+#inhalt .mt-group .metas .meta{padding:0;background:none;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text-m)}
+#inhalt .mt-group .metas .tag{padding:2px 8px;font-size:12px}
+#inhalt .mt-group .tile>.upd{display:none}
+#inhalt .mt-group .tile.mehr{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:flex-start;gap:4px 10px;text-align:left}
+#inhalt .mt-group .tile.lang{display:flex;align-items:flex-start;gap:5px;padding:11px 14px 12px;text-align:left}
+html[data-theme="dark"] #inhalt .mt-group .grid a.tile:hover{border-color:#44506A}
+}
+/* 넓은 노트북: 글자 한 단계 크게 */
+@media (min-width:1400px){
+:root{--cg:32px;--f-ttl:17px;--f-lab:13px}
+}
+/* 넓은 모니터: 자료 네 열(교재·문법 | 훈련 | 단어 | 시험) */
+@media (min-width:1700px){
+:root{--c4:304px;--gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(4,minmax(0,var(--c4))) minmax(calc(var(--sm) - var(--cg)),1fr);--tw:calc(320px + var(--c4)*4 + var(--cg)*4 + var(--sm)*2)}
+#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2/5;padding-bottom:36px}
+#inhalt .tp[data-tab="wortschatz"]{grid-column:5;grid-row:2/5;padding-top:24px}
+#inhalt .tp[data-tab="modelltest"]{grid-column:6}
+}
+/* 큰 모니터: 글자와 간격을 더 크게 */
+@media (min-width:1900px){
+:root{--c4:320px;--cg:36px;--sm:40px;--bp:18px;--f-ttl:18px;--f-lab:13.5px;--f-upd:12.5px;--f-h2:24px;--f-cap:13.5px}
+#inhalt .tile{min-height:61px}
+#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:65px}
+#inhalt .liste .vk>.ttl{font-size:20.5px}
+}
+/* 낮은 창(노트북, 높이 760px 이하): 줄 높이와 위아래 여백만 조금 줄임. 글자 크기는 그대로 */
+@media (min-width:1240px) and (max-height:760px){
+.tb-in{height:58px}
+html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:7px}
+#inhalt .tp{padding-top:18px}
+#inhalt .tp[data-tab="wortschatz"]{padding-top:22px}
+#inhalt .tile,#inhalt .liste .tile{min-height:53px;padding:6px var(--bp)}
+#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:56px;padding:6px var(--bp)}
+#inhalt .buecher .tile>.tic{width:42px;height:42px}
+#inhalt .mit-icon .tile>.ic{width:40px;height:40px}
+#inhalt .cat+.cat{margin-top:20px}
+#inhalt .cat-h{margin-bottom:9px}
+#inhalt .liste .vk{min-height:72px;padding:10px var(--bp)}
+#inhalt .mt-group{margin-top:12px}
+#inhalt .mt-group .tile{min-height:52px;padding:6px 14px}
+#inhalt .mt-group .tile.lang{padding:9px 14px 10px}
+}
+@media (min-width:1700px) and (max-height:760px){
+#inhalt .tp[data-tab="wortschatz"]{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){#inhalt .tp.hin{animation:none;box-shadow:0 0 0 10px var(--accent-bg)}}
 @media print{.soda-tabs,.tb-t{display:none!important}}
 </style>
-<noscript><style>#inhalt[hidden],#inhalt .tp[hidden]{display:block!important}</style></noscript>
+<noscript><style>#inhalt[hidden],#inhalt .tp[hidden]{display:block!important}@media (min-width:1240px){#inhalt[hidden]{display:grid!important}}</style></noscript>
 <style id="soda-dark">
 .soda-theme-btn{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 .soda-theme-btn svg{width:20px;height:20px}
@@ -379,7 +535,9 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
       <a href="#wortschatz" data-tab="wortschatz"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h8A2.5 2.5 0 0 1 17 10.5v7a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 17.5v-7A2.5 2.5 0 0 1 6.5 8zM8 4.5h9A3 3 0 0 1 20 7.5V16"/></svg></i><span>단어</span></a>
       <a href="#modelltest" data-tab="modelltest"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9A2.5 2.5 0 0 1 19 7v11.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5V7a2.5 2.5 0 0 1 2.5-2.5zM9.5 3h5v3h-5zM8.8 13.7l2.3 2.3 4.2-4.6"/></svg></i><span>시험</span></a>
     </nav>
+    <div class="tb-s" id="tb-s"></div>
     <div class="tb-t">
+      <div class="tb-l" id="tb-l"></div>
       <button type="button" class="ib ntc" data-ntc aria-haspopup="dialog" aria-label="공지사항" title="공지사항"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
       <a class="ib mem" href="konto/" data-mem="pill" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원</span></a>
     </div>
@@ -419,7 +577,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <section class="cat breit" aria-labelledby="cat-lernmethoden">
       <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="lernmethoden/"><b class="ttl">독일어 공부법</b><span class="upd"><span>업데이트</span> <span>2026.12.09</span></span></a></li>
+        <li><a class="tile" href="lernmethoden/"><b class="ttl">독일어 공부법</b><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
       </ul>
     </section>
   </div>
@@ -504,29 +662,48 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 
 <script>
 /* 표지와 목차의 다섯 탭. 주소의 # 뒤로 칸을 고릅니다. #inhalt(홈)는 예전부터 쓰던 목차 주소 그대로이고, 다섯 이름이 아닌 주소(빈 #)에서는 표지를 보입니다.
-   탭을 누를 때 방문 기록은 홈에서 다른 탭으로 갈 때만 하나 남깁니다. 어느 탭에서든 「뒤로」를 누르면 홈으로 오고, 홈에서 한 번 더 누르면 목차에 들어오기 전 화면으로 갑니다. */
+   탭을 누를 때 방문 기록은 홈에서 다른 탭으로 갈 때만 하나 남깁니다. 어느 탭에서든 「뒤로」를 누르면 홈으로 오고, 홈에서 한 번 더 누르면 목차에 들어오기 전 화면으로 갑니다.
+   컴퓨터(폭 1240px 이상)에서는 다섯 칸을 모두 나란히 보입니다(위 스타일의 「컴퓨터(폭 1240px 이상)」). 탭을 가리키는 링크(#grammatik …)는 화면을 바꾸지 않고 그 열을 잠깐 표시합니다. */
 (function(){
   var d=document, cover=d.getElementById('cover'), toc=d.getElementById('inhalt'), links=d.querySelectorAll('#soda-tabs a'), tabs={}, cur='', pos={};
+  var mq=window.matchMedia?window.matchMedia('(min-width:1240px)'):null, hinT=0;
+  function wide(){return !!(mq&&mq.matches);}
   var TITLE=d.title;   /* 링크 이름(tools/seo.py 의 NAMES, README 「링크 이름」) */
   function each(l,f){Array.prototype.forEach.call(l,f);}
   each(links,function(a){tabs[a.getAttribute('data-tab')]=a.textContent.trim();});
   function tabOf(h){h=String(h||'').replace(/^#/,'');return Object.prototype.hasOwnProperty.call(tabs,h)?h:'';}
   /* moved: 화면 안에서 옮겨 온 것(처음 연 것이 아님). 그때만 제목으로 초점을 옮기고 그 탭에서 보던 높이로 갑니다 */
   function route(moved){
-    var t=tabOf(location.hash), box=null;
+    var t=tabOf(location.hash), box=null, w=wide();
     cover.hidden=!!t; toc.hidden=!t; d.documentElement.classList.toggle('toc',!!t);
-    d.title=!t||t==='inhalt'?TITLE:tabs[t]+' | SODA Lehrwerk';
+    d.title=!t||t==='inhalt'||w?TITLE:tabs[t]+' | SODA Lehrwerk';   /* 컴퓨터(다섯 칸이 한 화면)에서는 어느 주소에서나 목차의 이름 */
     if(t){
-      each(toc.querySelectorAll('.tp'),function(p){var on=p.getAttribute('data-tab')===t;p.hidden=!on;if(on)box=p;});
+      each(toc.querySelectorAll('.tp'),function(p){var on=p.getAttribute('data-tab')===t;p.hidden=w?false:!on;if(on)box=p;});
       each(links,function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     }
     cur=t;
     if(!moved) return;
+    if(w&&t){if(t==='inhalt')window.scrollTo(0,0);else hin(t);return;}
     window.scrollTo(0,pos[t]||0);
     var h=(box||cover).querySelector('h1');
     if(h){try{h.focus({preventScroll:true});}catch(e){h.focus();}}
   }
+  /* 컴퓨터: 가리킨 열을 화면 안으로 들이고 잠깐 표시(.hin). 제목으로 초점을 옮겨 화면 읽기 프로그램이 그 열부터 읽습니다 */
+  function hin(t){
+    var p=toc.querySelector('.tp[data-tab="'+t+'"]'), h=p&&p.querySelector('h1');
+    if(!p) return;
+    each(toc.querySelectorAll('.tp.hin'),function(x){x.classList.remove('hin');});
+    void p.offsetWidth; p.classList.add('hin');
+    clearTimeout(hinT); hinT=setTimeout(function(){p.classList.remove('hin');},1900);
+    if(h){try{h.focus({preventScroll:true});}catch(e){h.focus();}}
+    try{p.scrollIntoView({block:'nearest'});}catch(e){}
+  }
+  /* 공부법 묶음: 컴퓨터에서는 시험 열 맨 아래, 그 밖에서는 교재·문법 탭 맨 아래(원래 자리) */
+  var lm=d.getElementById('cat-lernmethoden'), pG=toc.querySelector('.tp[data-tab="grammatik"]'), pM=toc.querySelector('.tp[data-tab="modelltest"]');
+  lm=lm&&lm.closest?lm.closest('.cat'):null;
+  function place(){var to=wide()?pM:pG;if(lm&&to&&lm.parentNode!==to)to.appendChild(lm);}
   function go(t){
+    if(wide()){if(t==='inhalt')window.scrollTo(0,0);else hin(t);return;}
     if(t===cur){window.scrollTo(0,0);return;}
     pos[cur]=window.pageYOffset;
     var st=history.state;
@@ -543,7 +720,11 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     e.preventDefault(); go(t);
   });
   window.addEventListener('hashchange',function(){route(true);});
+  place();
   route(false);
+  if(wide()&&cur&&cur!=='inhalt')setTimeout(function(){hin(cur);},350);   /* 컴퓨터에서 #training 같은 주소로 바로 열었을 때도 그 열을 표시 */
+  /* 창 폭이 1240px 을 넘나들 때: 칸을 다시 보이거나 숨기고 공부법 묶음을 옮김 */
+  if(mq){var onMq=function(){place();route(false);};if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);}
   try{sessionStorage.setItem('soda-lw','1');}catch(e){}   /* 이 창에서 목차를 열었다는 표시. 학습 앱의 하단 탭(assets/lern/tabs.js)이 읽습니다 */
   /* 주소에 #inhalt를 붙여 바로 열면 브라우저가 몇 px 내려 두는 일이 있어 맨 위로 되돌립니다(사용자가 스크롤한 경우는 그대로) */
   function top0(){if(cur&&window.pageYOffset>0&&window.pageYOffset<16)window.scrollTo(0,0);}
@@ -561,14 +742,26 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     box.innerHTML='<h2 id="dir-h">전체 자료</h2><div class="dir-g">'+out+'</div>';
     box.hidden=false;
   })();
+
+  /* 컴퓨터(폭 1240px 이상)의 시험 열: 레벨 칸마다 있던 업데이트 날짜 대신, 기관 이름 오른쪽에 그 기관에서 가장 늦은 날짜를 하나 보입니다(.mt-u).
+     칸의 날짜(.upd)를 읽어 만들므로 따로 고치지 않습니다. 날짜가 없는 묶음(말하기 실전 연습)에는 넣지 않습니다.
+     「디지털 전용」 같은 표시(.tag)가 붙은 칸은 가운데 정렬 대신 한 줄로 놓도록 mehr 를 붙입니다(스타일의 .tile.mehr) */
+  each(toc.querySelectorAll('.mt-group'),function(g){
+    var max='', hd=g.querySelector('.mt-h'), s;
+    each(g.querySelectorAll('.tile'),function(t){if(!t.classList.contains('lang')&&t.querySelector('.metas .tag'))t.classList.add('mehr');});
+    each(g.querySelectorAll('.tile .upd'),function(u){var m=/\d{4}\.\d{2}\.\d{2}/.exec(u.textContent);if(m&&m[0]>max)max=m[0];});
+    if(!max||!hd) return;
+    s=d.createElement('span'); s.className='mt-u'; s.textContent='업데이트 '+max;
+    hd.parentNode.insertBefore(s,hd.nextSibling);
+  });
 })();
 </script>
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=f9516d41d8">
+<link rel="stylesheet" href="assets/lern/toc.css?v=cdf5766184">
 <script src="assets/lern/core.js?v=d63699e717" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
-<script src="assets/lern/toc.js?v=bbbcc1e753"></script>
+<script src="assets/lern/toc.js?v=3cd3b8f542"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
