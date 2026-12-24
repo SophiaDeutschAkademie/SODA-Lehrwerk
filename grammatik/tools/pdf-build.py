@@ -11,7 +11,8 @@
 
 만드는 것 (저장소의 grammatik-pdf/)
     syntalab.pdf          교재 전체 — 표지 · 목차 · Lektion 01~37 · 부록 「암기 노트」 · 용어 풀이
-    syntalab-L01.pdf …    교재 한 과씩,  syntalab-anhang.pdf  부록
+    syntalab-L01.pdf …    교재 한 과씩
+    syntalab-anhang.pdf   부록 「암기 노트」 — 쓰는 법 · 차례 · 열두 주제. 모양이 다르다(아래)
     uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 · 정답과 해설
     uebungen-U01.pdf …    연습 하나씩(문제 + 다음 쪽부터 정답과 해설),  uebungen-W1.pdf …  통합 복습
     syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 정답과 해설 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …). 모양이 다르다(아래)
@@ -32,6 +33,7 @@
 
 C1 문법 교재(c1book · L38 …)는 위의 1~3 가운데 과를 종이용으로 바꾸는 일과 모양을 pdf-seite.py 가 맡는다: A4 한 단, 한 쪽에 한 항목.
 C1 문법 연습(c1ubook · U38 … · W5)은 위의 2~4 대신 pdf-blatt.py 가 「하루 한 장」 모양으로 만든다: 앞면이 문제, 뒷면이 그 문제의 정답과 해설이다.
+부록 하나짜리 파일(anhang)은 pdf-merk.py 가 「접어서 외우기」 모양으로 만든다: A4 가로, 왼쪽 반이 완성된 표, 오른쪽 반이 외울 말만 비운 같은 표다.
 
 PDF 를 grammatik/ 밖에 두는 까닭: grammatik/sw.js 는 그 폴더 안의 모든 페이지 이동 요청에 교재 화면(index.html)을 돌려준다.
 PDF 가 그 안에 있으면 주소로 들어온 사람이 PDF 대신 교재 화면을 보게 된다.
@@ -90,16 +92,17 @@ def _load_vokalab():
 vp = _load_vokalab()                                 # _find_font, _otf_to_ttf, _brotli_shim, _ranges, chrome
 
 
-def _load_blatt():
-    """「하루 한 장」 모양(pdf-blatt.py). 그 파일은 여기의 자료 읽기 · 글꼴 · Chrome 을 P 라는 이름으로 쓴다."""
-    spec = importlib.util.spec_from_file_location('pdf_blatt', os.path.join(HERE, 'pdf-blatt.py'))
+def _load_form(name):
+    """교재나 문법 연습과 모양이 다른 PDF 를 만드는 파일. 그 파일은 여기의 자료 읽기 · 글꼴 · Chrome 을 P 라는 이름으로 쓴다."""
+    spec = importlib.util.spec_from_file_location(name.replace('-', '_'), os.path.join(HERE, name + '.py'))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.P = sys.modules[__name__]
     return mod
 
 
-blatt = _load_blatt()
+blatt = _load_form('pdf-blatt')                      # 「하루 한 장」: C1 문법 연습
+merk = _load_form('pdf-merk')                        # 「접어서 외우기」: 부록 암기 노트
 _seite = None
 
 
@@ -210,6 +213,11 @@ def is_blatt(target):
 def is_seite(target):
     """「한 쪽 한 항목」 모양(pdf-seite.py)으로 만드는 PDF 인가. 지금은 C1 문법 교재만이다."""
     return kind_of(target) == 'lehr' and part_of(target) == 'c1'
+
+
+def is_merk(target):
+    """「접어서 외우기」 모양(pdf-merk.py)으로 만드는 PDF 인가. 부록 하나짜리 파일만이다(전체 PDF 끝의 부록은 교재와 같은 두 단)."""
+    return target == 'anhang'
 
 
 def _lesson_raw(meta):
@@ -1572,6 +1580,8 @@ def build(chrome, target, out_pdf, keep_html=False):
     use(part_of(target))
     if is_blatt(target):
         return blatt.build(chrome, target, out_pdf, keep_html)
+    if is_merk(target):
+        return merk.build(chrome, target, out_pdf, keep_html)
     single = target not in BOOKS
     doc, lessons, title = build_html(target)
     work = tempfile.mkdtemp(prefix='syntalab-pdf-')
@@ -1655,15 +1665,16 @@ def all_targets():
 def signature(target):
     """이 PDF 의 원본 지문: 과(연습)의 내용, 본문 스타일, 이 도구의 파일들. 지문이 같으면 다시 만들지 않는다.
     문법 연습만의 모양(pdf-ueb.css)은 연습의 지문에만 들어간다 — 그것만 고치면 교재 PDF 는 다시 만들지 않는다.
-    「하루 한 장」(pdf-blatt.*)과 「한 쪽 한 항목」(pdf-seite.*)의 모양도 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
+    「하루 한 장」(pdf-blatt.*), 「한 쪽 한 항목」(pdf-seite.*), 「접어서 외우기」(pdf-merk.*)의 모양도 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
     use(part_of(target))
-    kind = 'blatt' if is_blatt(target) else 'seite' if is_seite(target) else kind_of(target)
+    kind = 'blatt' if is_blatt(target) else 'seite' if is_seite(target) else 'merk' if is_merk(target) else kind_of(target)
     if 'sig-' + kind not in _cache:
         h = hashlib.sha256()
-        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ('pdf-print.css', 'pdf-fit.js', 'pdf-ueb.css'), 'blatt': blatt.FILES, 'seite': seite().FILES}
+        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ('pdf-print.css', 'pdf-fit.js', 'pdf-ueb.css'), 'blatt': blatt.FILES, 'seite': seite().FILES,
+               'merk': merk.FILES}
         for name in ('pdf-build.py',) + own[kind]:
             h.update(_tool_file(name).encode())
-        if kind not in ('blatt', 'seite'):           # 이 두 모양은 교재 앱의 스타일을 쓰지 않는다
+        if kind not in ('blatt', 'seite', 'merk'):   # 이 세 모양은 교재 앱의 스타일을 쓰지 않는다
             h.update(app_css().encode())
         h.update(open(os.path.join(G, 'assets', 'logo.png'), 'rb').read())
         _cache['sig-' + kind] = h.hexdigest()
@@ -1680,8 +1691,8 @@ def signature(target):
         h.update(_lesson_raw(m).encode())
         if kind in ('ueb', 'blatt'):
             h.update(json.dumps(sorted(order_sentences(m['key']).values()), ensure_ascii=False).encode())
-        if kind == 'blatt':
-            h.update(blatt.source_text(m).encode())
+        if kind in ('blatt', 'merk'):
+            h.update((blatt if kind == 'blatt' else merk).source_text(m).encode())
     return h.hexdigest()[:16]
 
 
@@ -1780,6 +1791,8 @@ def main():
                     note = blatt.note(n)
                 elif is_seite(t):
                     note = seite().note(n)
+                elif is_merk(t):
+                    note = merk.note(n)
                 elif kind_of(t) == 'ueb':
                     note = ('글자 줄인 줄 %d · 문장마다 나눈 문항 %d · 쉼표에서 나눈 문장 %d · 접은 뜻 %d · 글자 줄인 보기 %d'
                             % (n.get('rs', 0), n.get('sp', 0), n.get('cl', 0), n.get('wr', 0), n.get('os', 0)))

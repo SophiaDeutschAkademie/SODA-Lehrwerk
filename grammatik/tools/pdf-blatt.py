@@ -474,11 +474,16 @@ def printed():
 
 def fonts_css():
     """pdf-build.py 의 글꼴(Inter · Pretendard)에 독일어 문장용 Lora 를 더한다."""
-    from fontTools.ttLib import TTFont
-    from fontTools.varLib import instancer
     # 교재의 글자와 '힣'은 찍히지 않지만, 빼면 글꼴 묶음이 달라져 내용이 같은 PDF 도 파일이 모두 달라진다
     P._cache['chars-blatt'] = P.all_chars('ueb') | P.all_chars('lehr') | printed() | {'힣'}
-    css = P.fonts_css('blatt')
+    return P.fonts_css('blatt') + lora_css()
+
+
+def lora_css():
+    """독일어 문장용 Lora 의 @font-face(암기 노트 pdf-merk.py 도 쓴다)."""
+    from fontTools.ttLib import TTFont
+    from fontTools.varLib import instancer
+    css = ''
     for w, name in P.vp.LORA.items():                    # 400 Regular · 700 Bold
         out = os.path.join(P.FONT_DIR, 'Lora-%s.ttf' % name)
         if not os.path.exists(out):

@@ -6,6 +6,7 @@
 
   python3 tools/pdf_page.py            pdf/index.html 을 새로 씁니다
   python3 tools/pdf_page.py bilder     본문 미리보기 그림(pdf/img/)도 다시 만듭니다(PDF의 모양이 바뀌었을 때). pdftoppm · pdftotext 와 Pillow 가 필요합니다
+  python3 tools/pdf_page.py bilder anhang      그 책의 그림만 다시 만듭니다(BOOKS 의 id, 단어장은 voka-a12 처럼)
   python3 tools/pdf_page.py titel      모의고사 커버 그림(pdf/img/mt-*)을 다시 만듭니다(모의고사의 커버가 바뀌었을 때). Goethe · telc 는 다른 저장소의 PDF라서 git 으로 받아 옵니다
 
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
@@ -27,13 +28,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GP, VP = 'grammatik-pdf/', 'vokalab/pdf/'
 IMG = os.path.join(ROOT, 'pdf', 'img')
 
-# 문법: (id, manifest 이름, 제목, 내려받을 때의 파일 이름, 미리 볼 쪽 셋 — 첫 쪽과 본문 두 쪽)
+# 문법: (id, manifest 이름, 제목, 내려받을 때의 파일 이름, 미리 볼 쪽 셋 — 첫 쪽과 본문 두 쪽). 가로로 놓인 쪽은 '14L'(왼쪽 반) · '14R'(오른쪽 반)로 적습니다
 BOOKS = [
     ('syntalab', 'book', '문법 교재', 'SODA Syntalab 문법 교재', [1, 9, 10]),
     ('uebungen', 'ubook', '문법 연습', 'SODA Grammatikübungen 문법 연습', [1, 7, 160]),
     ('c1', 'c1book', 'C1 문법 교재', 'SODA Syntalab C1 문법 교재', [1, 3, 4]),
     ('c1u', 'c1ubook', 'C1 문법 연습', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 4]),      # 문제 쪽과 그 뒷면의 정답 쪽
-    ('anhang', 'anhang', '암기 노트', 'SODA Syntalab 부록 암기 노트', [1, 3, 9]),
+    ('anhang', 'anhang', '암기 노트', 'SODA Syntalab 부록 암기 노트', ['1L', '14L', '14R']),      # 14쪽의 왼쪽 반(완성된 표)과 오른쪽 반(빈칸)
 ]
 # 단어장: (Vokalab 레벨 id, 이름)
 WORDS = [('a12', 'A1·A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1', 'C1')]
@@ -109,9 +110,15 @@ def voka_pages(pdf):
     return out
 
 
+def side(p):
+    """쪽 표시 → (쪽 번호, 어느 반): 9 → (9, ''), '14R' → (14, 'R')"""
+    m = re.fullmatch(r'(\d+)([LR]?)', str(p))
+    return int(m.group(1)), m.group(2)
+
+
 def shots():
     """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check"""
-    out = [('%s-%d' % (bid, p), GP + MAN[key]['file'], p) for bid, key, _, _, ps in BOOKS for p in ps]
+    out = [('%s-%s' % (bid, str(p).lower()), GP + MAN[key]['file'], p) for bid, key, _, _, ps in BOOKS for p in ps]
     for x in [w[0] for w in WORDS] + [f[0] for f in FIELDS]:
         pdf = VP + 'vokalab-%s-all.pdf' % x
         out += [('voka-' + x + end, pdf, p) for (end, _, _), p in zip(VOKA, voka_pages(pdf))]
@@ -122,8 +129,12 @@ def shot(pdf, p, name, sizes):
     """PDF의 한 쪽을 webp 로. sizes: [(이름 끝, 폭, 품질)]"""
     import io
     from PIL import Image
-    raw = subprocess.run(['pdftoppm', '-r', '190', '-f', str(p), '-l', str(p), '-png', pdf], capture_output=True, check=True).stdout
+    n, half = side(p)
+    raw = subprocess.run(['pdftoppm', '-r', '190', '-f', str(n), '-l', str(n), '-png', pdf], capture_output=True, check=True).stdout
     im = Image.open(io.BytesIO(raw)).convert('RGB')
+    if half:                                  # 가로 A4의 반은 다른 쪽과 가로세로 비가 같습니다. 가운데의 접는 선은 뺍니다
+        w = im.width // 2 - 3
+        im = im.crop((0, 0, w, im.height) if half == 'L' else (im.width - w, 0, im.width, im.height))
     for end, w, q in sizes:
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(IMG, name + end + '.webp'), 'WEBP', quality=q, method=6)
 
@@ -137,9 +148,11 @@ def tidy():
     print('pdf_page: 그림 %d장, %s' % (len(want), mb(sum(os.path.getsize(os.path.join(IMG, f)) for f in want if os.path.exists(os.path.join(IMG, f))))))
 
 
-def bilder():
+def bilder(only=()):
     os.makedirs(IMG, exist_ok=True)
     for name, pdf, p in shots():
+        if only and not any(name == x or name.startswith(x + '-') for x in only):
+            continue
         shot(os.path.join(ROOT, pdf), p, name, [('', 1000, 74), ('-s', 264, 80)])
 
 
@@ -189,7 +202,10 @@ def view_btn(view, label):
 
 
 def book_pics(bid, ps):
-    return [('%s-%d' % (bid, p), '%d쪽' % p if p > 1 else '표지') for p in ps]
+    def cap(p):
+        n, half = side(p)
+        return '표지' if n == 1 else '%d쪽%s' % (n, {'L': ' 왼쪽 반', 'R': ' 오른쪽 반'}.get(half, ''))
+    return [('%s-%s' % (bid, str(p).lower()), cap(p)) for p in ps]
 
 
 def voka_pics(x):
@@ -373,7 +389,7 @@ def main():
     MAN = json.loads(rd(GP + 'manifest.json'))['files']
     want = sys.argv[1:]
     if 'bilder' in want:
-        bilder()
+        bilder([x for x in want if x not in ('bilder', 'titel')])
     if 'titel' in want:
         titel()
     if want:
