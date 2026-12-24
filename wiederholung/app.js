@@ -278,6 +278,8 @@
           }).join('') + '</div>' +
           '<div class="sw-act"><button type="button" class="sw-sw" data-in="t">' + SW_ICON.tiles + '<span>조각 배열</span></button><button type="submit" class="btn pri">확인</button></div></form>';
         var f = $('form', ans), inp = $('#sw-inp', ans), um = $('.ft-uml', ans);
+        var growInp = function () { inp.style.height = 'auto'; inp.style.height = (inp.scrollHeight + 2) + 'px'; };   /* 글이 길어지면 칸이 따라 커짐(문장 강화와 같음) */
+        inp.addEventListener('input', growInp);
         f.addEventListener('submit', function (e) { e.preventDefault(); if (st.stage === 'ans') check(inp.value); });
         inp.addEventListener('keydown', function (e) {   /* Enter = 확인(줄바꿈 없음), 답한 뒤에는 「다음」 */
           if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (st.stage === 'ans') check(inp.value); else nextItem(); }
@@ -288,6 +290,7 @@
           if (!k || st.stage !== 'ans') return;
           var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, z = inp.selectionEnd == null ? a : inp.selectionEnd;
           inp.value = inp.value.slice(0, a) + k.getAttribute('data-ch') + inp.value.slice(z);
+          growInp();
           inp.focus(); try { inp.setSelectionRange(a + 1, a + 1); } catch (er) {}
         });
         if (!SW_TOUCH || focusIt) inp.focus({ preventScroll: true });
@@ -347,6 +350,9 @@
         if (!ok) {
           var d = E.diff(given, mp);
           mine = '<p class="sw-mine"><span class="sw-lab">쓴 답</span><span class="sw-mine-t" lang="de">' + (off ? esc(given) : swDiffHTML(d)) + '</span></p>' + (off ? '' : swDiffNote(d));
+          /* 틀린 까닭을 구조 규칙으로(문장 강화의 engine.js diagnose) */
+          var rules = !off && E.diagnose ? E.diagnose(it, given, b.b, true) : [];
+          if (rules.length) mine += '<ul class="sw-rules">' + rules.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
         }
         var tips = '';
         if (ok && typed) {
