@@ -1,0 +1,557 @@
+# SODA SATZWERKSTATT 쓰지 않는 조각(덤 조각)의 까닭. tools/build.py가 읽어 문항의 w로 넣습니다(다시 풀기 전에는 갈래만, 채점 뒤에는 까닭까지 보여 줌).
+# 「= 문형」 아래에 「기본 문장 번호 | 조각 | 갈래 | 까닭」. 갈래: k 격 · 어미, p 전치사, f 동사 꼴, w 낱말 · 품사.
+# 쓰지 않는 조각이 있는 문항은 조각마다 까닭이 하나씩 있어야 합니다(build.py가 검사). 까닭은 한 줄로, 바른 꼴까지 적습니다.
+
+= sein
+se01 | einen Koch | k | 직업을 말할 때는 관사 없이 1격으로 써요: Koch.
+se03 | einer Ärztin | k | werden 뒤의 직업도 관사 없이 1격이에요: Ärztin.
+se07 | eine Lehrerin | k | 직업을 말할 때는 관사를 쓰지 않아요: Lehrerin.
+se10 | einen Schüler | k | 신분을 말할 때는 관사를 쓰지 않아요: Schüler.
+
+= akk
+ak01 | mein Schlüssel | k | 「무엇을」 찾는지라서 4격이에요: meinen Schlüssel.
+ak02 | ein neuer Drucker | k | brauchen 뒤에는 4격이 와요: einen neuen Drucker.
+ak04 | der Schauspieler | k | kennen 뒤에는 4격이 와요: den Schauspieler.
+ak05 | ein Apfel | k | 「무엇을」 먹는지라서 4격이에요: einen Apfel.
+ak06 | ein Termin | k | haben 뒤에는 4격이 와요: einen Termin.
+ak07 | ein Bruder | k | haben 뒤에는 4격이 와요: einen Bruder.
+ak09 | der Lehrer | k | mögen 뒤에는 4격이 와요: den Lehrer.
+ak10 | ein Kaffee | k | 「무엇을」 주문하는지라서 4격이에요: einen Kaffee.
+ak11 | ihr Freund | k | treffen 뒤에는 4격이 와요: ihren Freund.
+ak12 | der Satz | k | verstehen 뒤에는 4격이 와요: den Satz.
+
+= dat
+da01 | mich | k | passen 뒤의 사람은 3격이에요: mir.
+da02 | die Kinder | k | schmecken 뒤의 사람은 3격이에요: den Kindern.
+da03 | meinen Vater | k | helfen 뒤의 사람은 3격이에요: meinem Vater.
+da04 | meine Schwester | k | gehören 뒤의 사람은 3격이에요: meiner Schwester.
+da05 | dich | k | gratulieren 뒤의 사람은 3격이에요: dir.
+da06 | mich | k | antworten 뒤의 사람은 3격이에요: mir.
+da10 | Rückenschmerzen | w | wehtun 문장에서는 아픈 곳이 주어예요: der Rücken.
+da12 | mich | k | helfen 뒤의 사람은 3격이에요: mir.
+
+= datakk
+dk01 | die Gäste | k | 「누구에게」는 3격이에요: den Gästen.
+dk02 | seine Freundin | k | 「누구에게」는 3격이에요: seiner Freundin.
+dk03 | die Schüler | k | 「누구에게」는 3격이에요: den Schülern.
+dk04 | dich | k | 「누구에게」는 3격이에요: dir.
+dk07 | den Chef | k | 「누구에게」는 3격이에요: dem Chef.
+dk08 | die Kinder | k | 「누구에게」는 3격이에요: den Kindern.
+dk09 | seinen Sohn | k | 「누구에게」는 3격이에요: seinem Sohn.
+
+= ort
+or01 | auf den Tisch | k | 「어디에」 있는지라서 3격이에요: auf dem Tisch.
+or02 | auf dem Tisch | k | 「어디로」 놓는지라서 4격이에요: auf den Tisch.
+or03 | in den Keller | k | 「어디에」 있는지라서 3격이에요: im Keller.
+or04 | im Keller | k | 「어디로」 옮기는지라서 4격이에요: in den Keller.
+or05 | über das Sofa | k | 「어디에」 걸려 있는지라서 3격이에요: über dem Sofa.
+or06 | über dem Sofa | k | 「어디로」 거는지라서 4격이에요: über das Sofa.
+or07 | in den Garten | k | 「어디에서」 노는지라서 3격이에요: im Garten.
+or08 | im Garten | k | 「어디로」 가는지라서 4격이에요: in den Garten.
+or09 | unter das Bett | k | 「어디에」 누워 있는지라서 3격이에요: unter dem Bett.
+or10 | im Regal | k | 「어디로」 꽂는지라서 4격이에요: ins Regal.
+or11 | ins Regal | k | 「어디에」 꽂혀 있는지라서 3격이에요: im Regal.
+or12 | im Kino | k | 「어디로」 가는지라서 4격이에요: ins Kino.
+
+= es
+es01 | ein Park | k | es gibt 뒤에는 4격이 와요: einen Park.
+es07 | deine Eltern | k | 안부를 묻는 Wie geht es …? 뒤의 사람은 3격이에요: deinen Eltern.
+es11 | meine Mutter | k | 안부를 말하는 es geht … 문장의 사람은 3격이에요: meiner Mutter.
+
+= refl
+rf01 | mir | k | 4격 목적어가 따로 없으니 재귀대명사는 4격이에요: mich.
+rf02 | mich | k | 씻는 것은 손(4격)이고, 나를 나타내는 말은 3격이에요: mir.
+rf06 | dir | k | sich beeilen: 재귀대명사는 4격이에요: dich.
+rf07 | mir | k | sich erkälten: 재귀대명사는 4격이에요: mich.
+rf10 | mich | k | 사는 것은 휴대폰(4격)이고, 「나에게」는 3격이에요: mir.
+
+= infv
+iv05 | er | k | sehen 뒤에서 그 동작을 하는 사람은 4격이에요: ihn.
+iv11 | der Nachbar | k | hören 뒤에서 그 동작을 하는 사람은 4격이에요: den Nachbarn.
+
+= prap
+pr01 | für den Bus | p | 「~을 기다리다」는 warten auf + 4격이에요: auf den Bus.
+pr02 | über meine Kindheit | p | 「~을 떠올리다」는 denken an + 4격이에요: an meine Kindheit.
+pr03 | an die Ferien | p | 앞으로 올 일을 기대할 때는 sich freuen auf + 4격이에요: auf die Ferien.
+pr04 | über moderne Kunst | p | 「~에 관심이 있다」는 sich interessieren für + 4격이에요: für moderne Kunst.
+pr05 | in einem Deutschkurs | p | 「~에 참가하다」는 teilnehmen an + 3격이에요: an einem Deutschkurs.
+pr06 | für die Katze | p | 「~을 돌보다」는 sich kümmern um + 4격이에요: um die Katze.
+pr07 | über ein eigenes Haus | p | 「~을 꿈꾸다」는 träumen von + 3격이에요: von einem eigenen Haus.
+pr08 | auf das Wetter | p | 「~에 달려 있다」는 abhängen von + 3격이에요: vom Wetter.
+pr09 | auf den ersten Schultag | p | 「~을 기억하다」는 sich erinnern an + 4격이에요: an den ersten Schultag.
+pr10 | auf das Wetter | p | 「~에 대해 불평하다」는 sich beschweren über + 4격이에요: über das Wetter.
+pr11 | für die nächste Prüfung | p | 「~을 준비하다」는 sich vorbereiten auf + 4격이에요: auf die nächste Prüfung.
+pr12 | auf die schnelle Antwort | p | 「~에 고마워하다」는 sich bedanken für + 4격이에요: für die schnelle Antwort.
+
+= akkadj
+aj01 | der Film | k | finden 뒤의 대상은 4격이에요: den Film.
+aj02 | als eine gute Idee | p | 「~라고 여기다」는 halten … für 틀이에요: für eine gute Idee.
+aj03 | ihm | k | nennen 뒤의 사람은 4격이에요: ihn.
+aj04 | mir | k | 「~을 ~하게 만들다」의 대상은 4격이에요: mich.
+aj05 | der Plan | k | halten 뒤의 대상은 4격이에요: den Plan.
+aj07 | mir | k | 「~을 ~하게 만들다」의 대상은 4격이에요: mich.
+aj09 | ihm | k | halten 뒤의 대상은 4격이에요: ihn.
+aj11 | mir | k | 「~을 ~하게 만들다」의 대상은 4격이에요: mich.
+
+= lassen
+la08 | mir | k | 의사가 「누구를」 검사하는지라서 4격이에요: mich.
+la09 | mir | k | lassen 뒤에서 그 일을 하는 사람은 4격이에요: mich.
+
+= als
+al01 | als eine Ärztin | k | 직업을 말하는 als 뒤에는 관사를 쓰지 않아요: als Ärztin.
+al02 | wie Wecker | w | 실제 쓰임은 als + 명사로 말해요. wie + 명사는 「~처럼」이에요.
+al03 | wie Expertin | w | 「~로 통하다」는 gelten als + 명사예요. wie + 명사는 「~처럼」이에요.
+al07 | als zuverlässiger Kollege | k | 가리키는 말이 4격이라서 als 뒤도 4격이에요: als zuverlässigen Kollegen.
+al09 | als ein Dolmetscher | k | 직업을 말하는 als 뒤에는 관사를 쓰지 않아요: als Dolmetscher.
+al10 | wie Tisch | w | 실제 쓰임은 als + 명사로 말해요. wie + 명사는 「~처럼」이에요.
+al12 | wie Universitätsstadt | w | 「~로 알려져 있다」는 als + 명사예요. wie + 명사는 「~처럼」이에요.
+
+= brauchen
+br02 | ausfüllen | f | 문장 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: auszufüllen.
+br09 | einschalten | f | 문장 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: einzuschalten.
+br12 | aufstehen | f | 문장 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: aufzustehen.
+
+= scheinen
+sn03 | funktioniert | f | 문장 끝은 zu + 원형이에요: zu funktionieren.
+sn05 | scheint | f | 주어에 맞춰 활용해요: du scheinst.
+sn05 | verstehst | f | 문장 끝은 zu + 원형이에요: zu verstehen.
+sn09 | kennt | f | 문장 끝은 zu + 원형이에요: zu kennen.
+sn10 | seid | f | 문장 끝은 zu + 원형이에요: zu sein.
+sn12 | gefällt | f | 문장 끝은 zu + 원형이에요: zu gefallen.
+
+= gen
+gv01 | eine | k | bedürfen 뒤에는 2격이 와요: einer.
+gv01 | genaue | k | 관사 뒤 2격이라서 형용사 어미는 -en: genauen.
+gv02 | eine | k | sich bedienen 뒤에는 2격이 와요: einer.
+gv02 | einfache | k | 관사 뒤 2격이라서 형용사 어미는 -en: einfachen.
+gv03 | beliebt | w | sich erfreuen 뒤에는 2격 명사가 와요: Beliebtheit.
+gv06 | dem Mitarbeiter | k | 의심받는 사람은 4격이에요: den Mitarbeiter.
+gv06 | Diebstahl | k | 죄목은 2격이에요: des Diebstahls.
+gv07 | ihm | k | 의심받는 사람은 4격이에요: ihn.
+gv07 | vermutet | w | vermuten 뒤에는 짐작하는 내용이 와요. 사람을 의심할 때는 verdächtigen: verdächtigt.
+gv08 | keine Erklärung | k | bedürfen 뒤에는 2격이 와요: keiner Erklärung.
+gv09 | ihre Sache | k | sich sicher sein: 무엇을 확신하는지는 2격이에요: ihrer Sache.
+gv10 | die Gefahr | k | sich bewusst sein: 무엇을 아는지는 2격이에요: der Gefahr.
+gv11 | dem Mann | k | 기소된 사람은 4격이에요: den Mann.
+gv12 | die Stimme | k | sich enthalten 뒤에는 2격이 와요: der Stimme.
+
+= imp
+im01 | machst | f | du 명령형은 어미(-st)를 빼요: Mach!
+im04 | bist | f | sein 동사의 du 명령형은 따로 외워요: Sei!
+im05 | lese | f | du 형태에서 모음이 바뀌는 동사는 명령형도 바뀌어요: Lies!
+im06 | haben | f | ihr 명령형은 ihr 활용 그대로 써요: Habt!
+im08 | fährst | f | du 명령형은 어미(-st)와 움라우트를 빼요: Fahr!
+im08 | fahren | f | 원형이 아니라 du 명령형을 써요: Fahr!
+im09 | nimmst | f | du 명령형은 어미(-st)를 빼요: Nimm!
+im10 | helfen | f | ihr 명령형은 ihr 활용 그대로 써요: Helft!
+im11 | waschen | f | du 명령형은 동사 어간만 써요: Wasch!
+
+= kein
+ks01 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Hund.
+nk01 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Garten.
+nk02 | keinen | k | 여성 명사라서 어미는 -e: keine Zeit.
+nk03 | keinen | k | 중성 명사라서 어미가 없어요: kein Problem.
+nk04 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Kaffee.
+nk05 | keinen | k | 복수 명사라서 어미는 -e: keine Geschwister.
+nk06 | keinen | k | 여성 명사라서 어미는 -e: keine Tasche.
+nk07 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Hunger.
+nk08 | kein | k | 여성 명사라서 어미는 -e: keine Milch.
+nk09 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Bruder.
+nk10 | keinen | k | 중성 명사라서 어미가 없어요: kein Fleisch.
+nk11 | kein | k | 남성 명사의 4격이라서 어미가 붙어요: keinen Regenschirm.
+nk12 | kein | k | 여성 명사라서 어미는 -e: keine gute Idee.
+
+= klammer
+kd04 | bleibt | f | 조동사가 있으면 문장 끝은 원형이에요: bleiben.
+ke03 | schenke | f | 현재완료의 문장 끝은 과거분사예요: geschenkt.
+sb03 | kauft | f | 조동사가 있으면 문장 끝은 원형이에요: kaufen.
+sb06 | bleibt | f | 조동사가 있으면 문장 끝은 원형이에요: bleiben.
+
+= zuinf
+in01 | wiedersehe | f | 끝은 zu + 원형이에요: wiederzusehen.
+in02 | kommt | f | 끝은 zu + 원형이에요: zu kommen.
+in05 | spricht | f | 끝은 zu + 원형이에요: zu sprechen.
+in13 | lernt | f | 끝은 zu + 원형이에요: zu lernen.
+in15 | raucht | f | 끝은 zu + 원형이에요: zu rauchen.
+in16 | verpasse | f | 끝은 zu + 원형이에요: zu verpassen.
+
+= appos
+ap03 | die Hauptstadt von Sachsen | k | 동격의 격이 앞 명사와 달라요: der Hauptstadt.
+ap04 | der Leiter der Abteilung | k | 동격의 격이 앞 명사와 달라요: dem Leiter.
+ap06 | die Schwester meiner Mutter | k | 동격의 격이 앞 명사와 달라요: der Schwester.
+ap07 | der höchste Berg Deutschlands | k | 동격의 격이 앞 명사와 달라요: den höchsten Berg.
+ap07 | dem höchsten Berg Deutschlands | k | 앞 명사가 3격이 아니라 4격이에요: den höchsten Berg.
+ap09 | eine junge Autorin aus Wien | k | 동격의 격이 앞 명사와 달라요: einer jungen Autorin.
+ap09 | einer junge Autorin aus Wien | k | 관사 뒤 3격이라서 형용사 어미는 -en: einer jungen Autorin.
+ap10 | ein alter Freund meines Vaters | k | 동격의 격이 앞 명사와 달라요: einen alten Freund.
+ap10 | alter | k | 남성 4격이라서 형용사 어미는 -en: alten.
+ap11 | eine der schönsten Städte Deutschlands | k | 동격의 격이 앞 명사와 달라요: einer der schönsten Städte.
+ap11 | eine | k | 앞 명사에 맞춰 3격이에요: einer.
+
+= part
+at01 | wohnt | f | 명사 앞에는 분사 + 어미가 와요: wohnende.
+at02 | gekauft | k | 명사 앞의 분사에는 형용사 어미가 붙어요: gekaufte.
+at03 | telefoniert | f | 명사 앞에는 분사 + 어미가 와요: telefonierende.
+at05 | warten | f | 명사 앞에는 분사 + 어미가 와요: wartenden.
+at14 | gebaut | k | 명사 앞의 분사에는 형용사 어미가 붙어요: gebaute.
+at15 | steigen | f | 명사 앞에는 분사 + 어미가 와요: steigenden.
+at16 | kommt | f | 명사 앞에는 분사 + 어미가 와요: kommende.
+at17 | spielen | f | 명사 앞에는 분사 + 어미가 와요: spielenden.
+at18 | geschrieben | k | 명사 앞의 분사에는 형용사 어미가 붙어요: geschriebene.
+at19 | singen | f | 명사 앞에는 분사 + 어미가 와요: singenden.
+at20 | gewaschen | k | 명사 앞의 분사에는 형용사 어미가 붙어요: gewaschene.
+at21 | verletzt | k | 명사 앞의 분사에는 형용사 어미가 붙어요: verletzten.
+
+= indir
+id01 | ist | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: sei.
+id03 | weiß | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: wisse.
+id04 | braucht | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: brauche.
+id05 | kommt | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: komme.
+id07 | will | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: wolle.
+id08 | kann | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: könne.
+id09 | ist | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: sei.
+id10 | geht | f | 글에서 남의 말을 옮길 때는 접속법 I 꼴을 써요: gehe.
+id11 | müssen | f | 접속법 I 꼴이 직설법과 같아서 접속법 II 꼴을 써요: müssten.
+
+= gerundiv
+gd02 | eingehalten | f | 「~해야 하는」은 zu + 현재분사예요: einzuhaltenden.
+gd03 | ausgefüllt | f | 「~해야 하는」은 zu + 현재분사예요: auszufüllenden.
+gd04 | unterschätzen | f | 명사 앞에는 zu + 현재분사 + 어미가 와요: zu unterschätzendes.
+gd08 | übersetzt | f | 「~해야 하는」은 zu + 현재분사예요: zu übersetzende.
+gd09 | eingereicht | f | 「~해야 하는」은 zu + 현재분사예요: einzureichenden.
+gd10 | überwiesen | f | 「~해야 하는」은 zu + 현재분사예요: zu überweisende.
+gd11 | aufhalten | f | 명사 앞에는 zu + 현재분사 + 어미가 와요: aufzuhaltende.
+gd12 | beantwortet | f | 「~해야 하는」은 zu + 현재분사예요: zu beantwortenden.
+
+= sub2
+zw07 | einschlafen | f | 종속절 끝의 동사는 주어에 맞춰 활용해요: einschläft.
+zw08 | vergessen | f | 종속절 끝의 동사는 주어에 맞춰 활용해요: vergisst.
+
+= umzu
+in07 | verabschiedet | f | 끝은 zu + 원형이에요: zu verabschieden.
+in08 | schaut | f | 끝은 zu + 원형이에요: zu schauen.
+in09 | lernt | f | 끝은 zu + 원형이에요: zu lernen.
+zw05 | einkaufen | f | 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: einzukaufen.
+
+= kurz
+be01 | regnet | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Regen.
+be05 | schön | k | 명사 앞의 형용사에는 어미가 붙어요: schönem.
+ge01 | schneit | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Schnees.
+ge02 | krank | w | 전치사 뒤에는 형용사가 아니라 명사가 와요: Krankheit.
+ge06 | viel | k | 관사 뒤 2격이라서 형용사 어미는 -en: vielen.
+ge06 | Verkehr | k | trotz 뒤에는 2격이 와요: Verkehrs.
+ge07 | hohes | k | 소유관사 뒤 2격이라서 형용사 어미는 -en: hohen.
+ge07 | Fieber | k | trotz 뒤에는 2격이 와요: Fiebers.
+gr01 | müde | w | 전치사 뒤에는 형용사가 아니라 명사가 와요: Müdigkeit.
+gr02 | regnet | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Regens.
+gr02 | stark | k | 명사 앞의 형용사에는 어미가 붙어요: starken.
+gr05 | meine | k | 「내 딸의」라서 2격이에요: meiner Tochter.
+gr05 | krank | w | 전치사 뒤에는 형용사가 아니라 명사가 와요: Krankheit.
+gr07 | streiken | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Streiks.
+kg05 | regnet | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Regens.
+ko04 | stark | k | 명사 앞의 형용사에는 어미가 붙어요: starken.
+ko04 | schneit | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Schnees.
+ze04 | Jahre | k | mit 뒤에는 3격이 와요: Jahren.
+ze05b | frühstücke | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Frühstück.
+ze07b | Abend | w | 「저녁 식사」는 한 낱말이에요: Abendessen.
+ze08 | Studium | k | 「학업의」라서 2격이에요: Studiums.
+ze09 | bügle | w | beim 뒤에는 대문자로 쓴 원형이 와요: Bügeln.
+ze12 | Urlaub | k | während 뒤에는 2격이 와요: Urlaubs.
+ze13 | unterschreibst | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Unterschrift.
+
+= kurz2
+kj04 | eine | k | laut 뒤에는 3격이 와요: einer.
+kj04 | neue | k | 관사 뒤 3격이라서 형용사 어미는 -en: neuen.
+kv03 | gestiegen | k | 명사 앞의 분사에는 형용사 어미가 붙어요: gestiegenen.
+no02 | lange | k | 소유관사 뒤 2격이라서 형용사 어미는 -en: langen.
+no02 | krank | w | 전치사 뒤에는 형용사가 아니라 명사가 와요: Krankheit.
+no03 | nachdem | w | 명사구 앞에는 접속사가 아니라 전치사가 와요: nach.
+no04 | beginnt | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Beginn.
+no05 | sinken | f | 명사 앞에는 분사 + 어미가 와요: sinkenden.
+no06 | verbessern | w | zur 뒤에는 동사가 아니라 명사가 와요: Verbesserung.
+no07 | regelmäßig | k | 명사 앞의 형용사에는 어미가 붙어요: regelmäßigen.
+no09 | stark | k | 명사 앞의 형용사에는 어미가 붙어요: starken.
+no09 | regnete | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Regens.
+no10 | studierte | w | 전치사 뒤에는 동사가 아니라 명사가 와요: Studiums.
+no11 | gestiegen | k | 명사 앞의 분사에는 형용사 어미가 붙어요: gestiegenen.
+
+= moechte
+mo01 | esse | f | möchte 문장의 끝은 원형이에요: essen.
+mo03 | lernt | f | möchte 문장의 끝은 원형이에요: lernen.
+mo04 | kaufst | f | möchte 문장의 끝은 원형이에요: kaufen.
+mo05 | besucht | f | möchte 문장의 끝은 원형이에요: besuchen.
+mo06 | bezahle | f | möchte 문장의 끝은 원형이에요: bezahlen.
+mo09 | schlafe | f | möchte 문장의 끝은 원형이에요: schlafen.
+mo10 | wird | f | möchte 문장의 끝은 원형이에요: werden.
+mo12 | seht | f | möchte 문장의 끝은 원형이에요: sehen.
+
+= bitte
+hf02 | mach | f | 질문으로 부탁할 때 문장 끝은 원형이에요: machen.
+hf10 | helft | f | 질문으로 부탁할 때 문장 끝은 원형이에요: helfen.
+
+= zuum
+zm01 | weiterarbeiten | f | 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: weiterzuarbeiten.
+zm07 | ausgehen | f | 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: auszugehen.
+
+= wenn2
+ir01 | helfe | f | würde 문장의 끝은 원형이에요: helfen.
+ir02 | kaufe | f | würde 문장의 끝은 원형이에요: kaufen.
+ir03 | gehe | f | würde 문장의 끝은 원형이에요: gehen.
+ir12 | besucht | f | würde 문장의 끝은 원형이에요: besuchen.
+ir16 | mache | f | würde 문장의 끝은 원형이에요: machen.
+
+= wunsch
+wu01 | habe | f | 이루어지지 않은 바람은 가정의 형태로 말해요: hätte.
+wu02 | ist | f | 이루어지지 않은 바람은 가정의 형태로 말해요: wäre.
+wu03 | kann | f | 이루어지지 않은 바람은 가정의 형태로 말해요: könnte.
+wu04 | regnet | f | würde 앞에는 원형이 와요: regnen würde.
+wu05 | habe | f | 이루어지지 않은 바람은 가정의 형태로 말해요: gewusst hätte.
+wu06 | sind | f | 이루어지지 않은 바람은 가정의 형태로 말해요: losgefahren wären.
+wu07 | ist | f | 이루어지지 않은 바람은 가정의 형태로 말해요: wäre.
+wu08 | wohnst | f | würde 앞에는 원형이 와요: wohnen würdest.
+wu09 | habe | f | 이루어지지 않은 바람은 가정의 형태로 말해요: hätte.
+wu10 | ist | f | 이루어지지 않은 바람은 가정의 형태로 말해요: wäre.
+wu11 | können | f | 이루어지지 않은 바람은 가정의 형태로 말해요: könnten.
+wu12 | habe | f | 이루어지지 않은 바람은 가정의 형태로 말해요: verpasst hätte.
+
+= v1
+be01 | regnet | f | sollte 문장의 끝은 원형이에요: regnen.
+be04 | kommt | f | sollte 문장의 끝은 원형이에요: kommen.
+ir01 | helfe | f | würde 문장의 끝은 원형이에요: helfen.
+ir02 | kaufe | f | würde 문장의 끝은 원형이에요: kaufen.
+
+= alsob
+ao01 | ist | f | 실제와 다른 일이라서 가정의 형태를 써요: wäre.
+ao02 | ist | f | 실제와 다른 일이라서 가정의 형태를 써요: wäre.
+ao03 | bist | f | 실제와 다른 일이라서 가정의 형태를 써요: wärst.
+ao05 | hat | f | 실제와 다른 일이라서 가정의 형태를 써요: hätte.
+ao09 | weiß | f | 실제와 다른 일이라서 가정의 형태를 써요: wüsste.
+ao12 | kann | f | 실제와 다른 일이라서 가정의 형태를 써요: könnte.
+
+= passiv
+pa07 | unterschreiben | f | 수동이라서 과거분사 + werden: unterschrieben werden.
+pa08 | korrigieren | f | 수동이라서 과거분사 + werden: korrigiert werden.
+pa09 | erreichen | f | 수동이라서 과거분사 + werden: erreicht werden.
+pa10 | fotografieren | f | 수동이라서 과거분사 + werden: fotografiert werden.
+pa11 | bezahlen | f | 수동이라서 과거분사 + werden: bezahlt werden.
+
+= lassen2
+pa09 | erreichen | w | 이 틀에서는 동사를 -bar 형용사로 바꿔요: erreichbar.
+pa13 | lesen | w | 이 틀에서는 동사를 -bar 형용사로 바꿔요: lesbar.
+pa17 | trinken | w | 이 틀에서는 동사를 -bar 형용사로 바꿔요: trinkbar.
+
+= wer
+we01 | man | w | Wer 자체가 주어예요. 다른 주어(man)는 쓰지 않아요.
+we03 | man | w | Wer 자체가 주어예요. 다른 주어(man)는 쓰지 않아요.
+we05 | man | w | Wer 자체가 주어예요. 다른 주어(man)는 쓰지 않아요.
+we07 | reisen | f | Wer 뒤의 동사는 3인칭 단수로 활용해요: reist.
+we07 | lernen | f | 뒤 문장의 동사도 3인칭 단수로 활용해요: lernt.
+we09 | man | w | Wer 자체가 주어예요. 다른 주어(man)는 쓰지 않아요.
+we11 | lesen | f | Wer 뒤의 동사는 3인칭 단수로 활용해요: liest.
+we11 | haben | f | 뒤 문장의 동사도 3인칭 단수로 활용해요: hat.
+we12 | man | w | Wer 자체가 주어예요. 다른 주어(man)는 쓰지 않아요.
+
+= gern
+gn01 | Kochen | w | 좋아하는 일을 명사가 아니라 동사로 말해요: ich koche gern.
+gn04 | Lieblingsessen | w | 「가장 좋아하는 음식」을 동사로 말해요: am liebsten essen.
+gn07 | Lieblingsgetränk | w | 「가장 좋아하는 음료」를 동사로 말해요: am liebsten trinken.
+gn09 | Schönste | w | 「가장 좋은 일」을 동사로 말해요: am liebsten ausschlafen.
+gn10 | gehen | f | 둘째 자리의 동사는 주어에 맞춰 활용해요: ich gehe.
+
+= adjadv
+aa01 | schnelle | k | 동사를 꾸밀 때는 어미가 없어요: schnell.
+aa01 | Läuferin | w | 사람을 나타내는 명사 대신 동사로 말해요: sie läuft.
+aa02 | vorsichtiger | k | 동사를 꾸밀 때는 어미가 없어요: vorsichtig.
+aa03 | schlechte | k | 동사를 꾸밀 때는 어미가 없어요: schlecht.
+aa03 | Lügnerin | w | 사람을 나타내는 명사 대신 동사로 말해요: du lügst.
+aa04 | schöne | k | 동사를 꾸밀 때는 어미가 없어요: schön.
+aa05 | fleißige | k | 동사를 꾸밀 때는 어미가 없어요: fleißig.
+aa06 | langsamer | k | 동사를 꾸밀 때는 어미가 없어요: langsam.
+aa08 | Schwimmer | w | 사람을 나타내는 명사 대신 동사로 말해요: ich schwimme.
+aa09 | deutliche | k | 동사를 꾸밀 때는 어미가 없어요: deutlich.
+aa10 | höfliche | k | 동사를 꾸밀 때는 어미가 없어요: höflich.
+aa11 | schnelle | k | 동사를 꾸밀 때는 어미가 없어요: schnell.
+aa11 | Entscheidungen | w | 명사 대신 동사 하나로 말해요: entscheidet.
+aa12 | sorgfältige | k | 동사를 꾸밀 때는 어미가 없어요: sorgfältig.
+aa12 | Arbeiterin | w | 사람을 나타내는 명사 대신 동사로 말해요: sie arbeitet.
+
+= satzadv
+sa01 | hoffe | w | 주문장(Ich hoffe) 대신 부사 하나로 말해요: hoffentlich.
+sa11 | wiedersehen | f | 주문장이라서 분리동사가 둘로 나뉘어요: sehen … wieder.
+
+= infnom
+nf02 | Auto | w | 딸린 명사까지 붙여 한 낱말로 써요: Autofahren.
+nf06 | lange | k | vom 뒤 3격이라서 형용사 어미는 -en: langen.
+nf07 | Fußball | w | 딸린 명사까지 붙여 한 낱말로 써요: Fußballspielen.
+nf08 | einzukaufen | w | zum 뒤에는 대문자로 쓴 원형이 와요: Einkaufen.
+nf10 | koche | w | beim 뒤에는 대문자로 쓴 원형이 와요: Kochen.
+
+= adjnom
+jn01 | etwas Neue | k | etwas 뒤의 어미는 -es: etwas Neues.
+jn01 | etwas Neuen | k | etwas 뒤의 어미는 -es: etwas Neues.
+jn02 | die Kranke | k | 여러 사람이라서 복수 어미 -en: die Kranken.
+jn03 | ein Deutsche | k | ein 뒤 남성 1격이라서 어미는 -er: ein Deutscher.
+jn06 | die Reisende | k | 여러 사람이라서 복수 어미 -en: die Reisenden.
+jn08 | nichts Besondere | k | nichts 뒤의 어미는 -es: nichts Besonderes.
+jn09 | alles Gutes | k | alles 뒤의 어미는 -e: alles Gute.
+jn10 | ein Bekannte | k | ein 뒤 남성 1격이라서 어미는 -er: ein Bekannter.
+jn12 | etwas Warme | k | etwas 뒤의 어미는 -es: etwas Warmes.
+
+= partadv
+pv01 | weinte | f | 활용한 동사 대신 분사 하나로 줄여요: weinend.
+pv02 | lesende | k | 부사처럼 쓰는 분사에는 어미가 없어요: lesend.
+pv05 | enttäuschte | k | 부사처럼 쓰는 분사에는 어미가 없어요: enttäuscht.
+pv06 | zögerte | f | 활용한 동사 대신 분사 하나로 줄여요: zögernd.
+pv08 | singende | k | 부사처럼 쓰는 분사에는 어미가 없어요: singend.
+pv09 | zitterte | f | 활용한 동사 대신 분사 하나로 줄여요: zitternd.
+pv10 | lächelte | f | 활용한 동사 대신 분사 하나로 줄여요: lächelnd.
+pv12 | bellte | f | 활용한 동사 대신 분사 하나로 줄여요: bellend.
+
+= fvg
+fv01 | entscheiden | w | 동사 하나 대신 명사 + 동사로 말해요: eine Entscheidung treffen.
+fv02 | fragen | w | 동사 하나 대신 명사 + 동사로 말해요: eine Frage stellen.
+fv05 | kritisiert | w | 동사 하나 대신 명사 + 동사로 말해요: Kritik üben an.
+fv08 | wichtig | k | 명사 앞의 형용사에는 어미가 붙어요: eine wichtige Rolle.
+fv12 | interessiert | w | 동사 하나 대신 명사 + 동사로 말해요: auf Interesse stoßen.
+fv12 | viele | k | bei 뒤에는 3격이 와요: vielen.
+
+= vermut
+vm01 | bestimmt | w | 확실하다는 뜻이 조동사에 들어 있으니 부사는 빼요.
+vm05 | kostet | f | 조동사가 있으면 문장 끝은 원형이에요: kosten.
+vm09 | stimmt | f | 조동사가 있으면 문장 끝은 원형이에요: stimmen.
+
+= verbal
+vb01 | schlechten | k | 서술어 자리의 형용사에는 어미가 없어요: schlecht.
+vb01 | Wetters | k | 종속절의 주어라서 1격이에요: das Wetter.
+vb02 | großen | k | 관사 없는 여성 4격이라서 어미는 -e: große Erfahrung.
+vb03 | Konzerts | k | 종속절의 주어라서 1격이에요: das Konzert.
+vb04 | Abreise | w | 명사를 동사로 풀어 써요: abreisten.
+vb05 | schlechtem | k | 서술어 자리의 형용사에는 어미가 없어요: schlecht.
+vb06 | Studiums | w | 명사를 동사로 풀어 써요: studierte.
+vb07 | Verbesserung | w | 명사를 동사로 풀어 써요: verbessern.
+vb07 | ihrer | k | 「무엇을」 고치는지라서 4격이에요: ihre Aussprache.
+vb08 | tägliches | k | 동사를 꾸밀 때는 어미가 없어요: täglich.
+vb08 | Training | w | 명사를 동사로 풀어 써요: trainiert.
+vb09 | seinem | w | 소유관사를 주어로 풀어 써요: er.
+vb10 | Ankunft | w | 명사를 동사로 풀어 써요: ankommt.
+vb11 | Regens | w | 명사를 동사로 풀어 써요: regnete.
+vb12 | Krankheit | w | 명사를 형용사로 풀어 써요: krank war.
+
+= umformen
+uf02 | abbrechen | f | 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: abzubrechen.
+uf05 | einhalten | f | 끝은 zu + 원형이에요. zu 자리는 전철과 동사 사이: einzuhalten.
+
+= nomdass
+nd04 | bald | w | 명사 앞에는 부사가 아니라 형용사가 와요: baldige.
+nd05 | schnell | k | 명사 앞의 형용사에는 어미가 붙어요: schnelle.
+nd06 | schließt | w | 동사를 명사로 바꿔요: die Schließung.
+nd07 | erhöht | w | 동사를 명사로 바꿔요: die Erhöhung.
+nd08 | unterstützt | w | 동사를 명사로 바꿔요: die Unterstützung.
+nd09 | plötzlich | k | 명사 앞의 형용사에는 어미가 붙어요: plötzliche.
+nd10 | veröffentlicht | w | 동사를 명사로 바꿔요: die Veröffentlichung.
+nd11 | Vertrag | k | 「계약의」라서 2격이에요: des Vertrags.
+
+= zeit
+zt01 | am acht Uhr | p | 시각 앞의 전치사는 um: um acht Uhr.
+zt02 | im Montag | p | 요일 앞에는 am: am Montag.
+zt03 | am Juli | p | 달 앞에는 im: im Juli.
+zt04 | am Winter | p | 계절 앞에는 im: im Winter.
+zt05 | im Abend | p | 하루의 때 앞에는 am: am Abend.
+zt06 | am halb elf | p | 시각 앞의 전치사는 um: um halb elf.
+zt07 | im Wochenende | p | 주말 앞에는 am: am Wochenende.
+zt08 | am Mai | p | 달 앞에는 im: im Mai.
+zt09 | am Nacht | p | 하루의 때 가운데 밤만 달라요: in der Nacht.
+zt10 | am zwölf Uhr | p | 시각 앞의 전치사는 um: um zwölf Uhr.
+zt11 | im Morgen | p | 하루의 때 앞에는 am: am Morgen.
+zt12 | im Freitag | p | 요일 앞에는 am: am Freitag.
+
+= vonbis
+vn01 | seit Montag | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von Montag.
+vn02 | aus Köln | p | 「~에서 ~로」는 von … nach 짝을 써요: von Köln.
+vn03 | die Post | k | 「어디에」 있는지라서 3격이에요: zwischen der Post.
+vn04 | bis Schule | p | 장소 앞에서는 bis zu + 3격을 써요: bis zur Schule.
+vn07 | ihren Mann | k | 「어디에」 앉아 있는지라서 3격이에요: zwischen ihrem Mann.
+vn10 | um neun | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von neun.
+vn11 | um zwölf | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von zwölf.
+
+= pfrage
+pf01 | womit | p | 사람을 물을 때는 전치사 + 의문사로 써요: mit wem.
+pf02 | worauf | p | 사람을 물을 때는 전치사 + 의문사로 써요: auf wen.
+pf03 | auf wen | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: worauf.
+pf04 | wofür | p | 사람을 물을 때는 전치사 + 의문사로 써요: für wen.
+pf05 | über wen | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: worüber.
+pf06 | woran | p | 사람을 물을 때는 전치사 + 의문사로 써요: an wen.
+pf07 | für wen | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: wofür.
+pf09 | mit wem | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: womit.
+pf10 | vor wem | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: wovor.
+pf11 | wobei | p | 사람을 물을 때는 전치사 + 의문사로 써요: bei wem.
+pf13 | über wen | p | 사물을 물을 때는 wo(r) + 전치사 한 낱말로 써요: worüber.
+
+= dapro
+dp01 | über es | p | 사물은 da(r) + 전치사 한 낱말로 써요: darüber.
+dp02 | über es | p | 사물은 da(r) + 전치사 한 낱말로 써요: darüber.
+dp03 | dafür | p | 「~을 기다리다」의 전치사는 auf: darauf.
+dp04 | darauf | p | 사람은 전치사 + 대명사로 써요: auf sie.
+dp05 | daran | p | 사람은 전치사 + 대명사로 써요: an ihn.
+dp06 | darauf | p | 「~을 생각하다」의 전치사는 an: daran.
+dp07 | damit | p | 사람은 전치사 + 대명사로 써요: mit ihnen.
+dp08 | mit ihm | p | 사물은 da(r) + 전치사 한 낱말로 써요: damit.
+dp09 | dafür | p | 「~을 챙기다」의 전치사는 um: darum.
+dp10 | darum | p | 「~에 등록하다」의 전치사는 für: dafür.
+dp11 | von ihm | p | 사물은 da(r) + 전치사 한 낱말로 써요: davon.
+dp12 | dabei | p | 사람은 전치사 + 대명사로 써요: bei ihr.
+
+= akkprap
+op01 | an Ihre Hilfe | p | 「~에 고마워하다」는 danken für + 4격이에요: für Ihre Hilfe.
+op02 | seiner Kollegin | k | bitten 뒤의 사람은 4격이에요: seine Kollegin.
+op03 | mir | k | fragen 뒤의 사람은 4격이에요: mich.
+op04 | mir | k | erinnern 뒤의 사람은 4격이에요: mich.
+op06 | dich | k | gratulieren 뒤의 사람은 3격이에요: dir.
+op07 | ihm | k | warnen 뒤의 사람은 4격이에요: ihn.
+op08 | mich | k | helfen 뒤의 사람은 3격이에요: mir.
+op11 | mir | k | 「누구를」 초대하는지라서 4격이에요: mich.
+op12 | den Schülern | k | erinnern 뒤의 사람은 4격이에요: die Schüler.
+
+= relprap
+rp01 | bei die | k | bei 뒤에는 3격이 와요: bei der.
+rp04 | auf dem | k | warten auf + 4격이에요: auf den.
+rp05 | mit die | k | mit 뒤에는 3격이 와요. 복수라서 mit denen.
+rp06 | nach den | k | nach 뒤에는 3격이 와요: nach dem.
+rp07 | über dem | k | nachdenken über + 4격이에요: über das.
+rp10 | mit die | k | mit 뒤에는 3격이 와요: mit der.
+rp10 | zusammen | f | 관계문 끝에서는 분리동사를 붙여 써요: zusammenarbeite.
+rp11 | in die | k | 「어디에」 사는지라서 3격이에요: in der.
+rp12 | über dem | k | sprechen über + 4격이에요: über das.
+
+= adjprap
+jp01 | über die neue Wohnung | p | 「~에 만족하다」는 zufrieden mit + 3격이에요: mit der neuen Wohnung.
+jp02 | für mich | p | 「~을 자랑스러워하다」는 stolz auf + 4격이에요: auf mich.
+jp03 | mit ihrem Dom | p | 「~로 유명하다」는 bekannt für + 4격이에요: für ihren Dom.
+jp04 | an seinen Eltern | p | 「~에게 의지하다」는 abhängig von + 3격이에요: von seinen Eltern.
+jp06 | für mich | p | 「~에게 화나다」는 böse auf + 4격이에요: auf mich.
+jp07 | für die Prüfung | p | 「~에 대한 두려움」은 Angst vor + 3격이에요: vor der Prüfung.
+jp08 | für einen Kaffee | p | 「~하고 싶은 마음」은 Lust auf + 4격이에요: auf einen Kaffee.
+jp09 | von der Verspätung | p | 「~의 이유」는 Grund für + 4격이에요: für die Verspätung.
+jp10 | über dieses Projekt | p | 「~을 맡고 있다」는 verantwortlich für + 4격이에요: für dieses Projekt.
+jp11 | an seiner Idee | p | 「~을 확신하다」는 überzeugt von + 3격이에요: von seiner Idee.
+jp12 | über Musik | p | 「~에 대한 관심」은 Interesse an + 3격이에요: an Musik.
+
+= postp
+ps03 | den Bahnhof | k | gegenüber 앞의 명사는 3격이에요: dem Bahnhof.
+
+= zirkum
+zk09 | mir | k | auf … zu 사이의 말은 4격이에요: auf mich zu.
+
+= genprap
+gp01 | dem schlechten Wetter | k | aufgrund 뒤에는 2격이 와요: des schlechten Wetters.
+gp02 | den hohen Kosten | k | angesichts 뒤에는 2격이 와요: der hohen Kosten.
+gp03 | dem Unfall | k | infolge 뒤에는 2격이 와요: des Unfalls.
+gp04 | dem Jubiläum | k | anlässlich 뒤에는 2격이 와요: des Jubiläums.
+gp05 | einem Beispiel | k | anhand 뒤에는 2격이 와요: eines Beispiels.
+gp06 | eine App | k | mithilfe 뒤에는 2격이 와요: einer App.
+gp07 | eine Woche | k | innerhalb 뒤에는 2격이 와요: einer Woche.
+gp08 | seine Familie | k | zugunsten 뒤에는 2격이 와요: seiner Familie.
+gp09 | dem Preis | k | hinsichtlich 뒤에는 2격이 와요: des Preises.
+gp10 | den Öffnungszeiten | k | außerhalb 뒤에는 2격이 와요: der Öffnungszeiten.
+gp11 | dem Direktor | k | anstelle 뒤에는 2격이 와요: des Direktors.
+gp12 | Ihre Anfrage | k | bezüglich 뒤에는 2격이 와요: Ihrer Anfrage.

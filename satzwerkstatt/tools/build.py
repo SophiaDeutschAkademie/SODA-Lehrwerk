@@ -2,6 +2,8 @@
 """SODA SATZWERKSTATT(문장 강화) 문항 만들기: tools/saetze.txt → assets/data.js
    만들기 전에 모든 문항을 검사하고, 틀린 곳이 있으면 data.js를 쓰지 않고 멈춥니다. 끝에 tools/stamp.py를 부릅니다.
    실행: python3 satzwerkstatt/tools/build.py   (검사만: --check, 성분 조각까지 찍어 보기: --dump)
+   함께 읽는 파일: bedeutung.txt(완성 문장의 뜻) · warum.txt(쓰지 않는 조각의 까닭) · beispiele.txt(문형마다 보기 세 문장) · lernen.py(배우는 순서 · 제시어의 뜻 · 섞어 풀 때의 과제 · 쓰임 묶음 · 쓰기 훈련과의 연결).
+   새 문항을 넣으면 뜻(bedeutung.txt)과, 쓰지 않는 조각이 있으면 까닭(warum.txt)도 씁니다. 빠지면 아래 검사에서 멈춥니다.
 
    묶음(FAMS: 문형 · 자리 · 늘리기 · 잇기 · 구문 · 품사 · 전치사) → 문형(PATS) → 문항. 문법 항목이 아니라 문장의 구조(자리 · 틀)로 나눕니다.
    품사 묶음은 같은 뜻을 다른 품사로 바꿔 말하는 문형(형용사 → 부사, 동사 → 명사 …), 전치사 묶음은 전치사와 전치사구가 놓이는 자리를 다룹니다.
@@ -17,6 +19,10 @@ import sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(TOOLS)
+sys.path.insert(0, TOOLS)
+sys.dont_write_bytecode = True
+import lernen as LN  # noqa: E402  배우는 순서와 쓰임(같은 폴더의 lernen.py)
+
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
 LESSONS = {
     '01': '명사의 성과 관사', '02': '명사의 복수', '03': '격과 관사 변화', '04': '인칭대명사', '05': '현재형 동사변화와 명령형',
@@ -461,6 +467,9 @@ MAIN_FIRST = {'sub', 'sub2', 'sub3'}   # 주문장이 앞인 답을 모범 문�
 AUTO_DANN = {'sub', 'sub2', 'vorn', 'v1', 'wenn2', 'verbal'}   # 「…, dann + 동사 …」 꼴도 받는 문형(조건 · 가정이 앞에 올 때)
 NAMES = {'Anna', 'Peter', 'Maria', 'Paul', 'Herr', 'Erwachsene', 'Arbeitslose'}   # 문장 맨 앞에만 나와도 대문자로 두는 이름 · 호칭 · 명사가 된 형용사
 ASK_MAKE = '주어진 말로 이 뜻의 문장을 만드세요.'
+ASK_FREE = '이 뜻의 문장을 쓰세요.'   # 만들기 문항의 마지막 단계: 주어진 말 없이
+# 구조만 바뀌고 뜻은 그대로인 문형: bedeutung.txt에 뜻이 없으면 기본 문장의 뜻을 그대로 씀
+SAME = {'dat', 'brauchen', 'scheinen', 'gen', 'inv', 'imp', 'platz', 'kurz2', 'lassen2', 'satzadv', 'infnom', 'adjnom', 'fvg', 'vermut', 'verbal', 'umformen'}
 
 LAT = 'A-Za-zÄÖÜäöüßéè'
 # 독일어 낱말 바로 뒤에 붙으면 안 되는 조사(받침에 따라 모양이 바뀌는 것). 띄어 써도 안 됩니다(BAD_GAP).
@@ -786,6 +795,239 @@ def row_px(row):
     return tot + 12 * (len(row) - 1)
 
 
+def sections(name, cols, errs):
+    """「= 문형」 아래에 「칸 | 칸 …」 줄이 이어지는 파일(bedeutung.txt · warum.txt · beispiele.txt) → [(문형, [칸 …], 줄 번호 글)]"""
+    out, sk = [], ''
+    for no, line in enumerate(open(os.path.join(TOOLS, name), encoding='utf-8'), 1):
+        line = line.rstrip('\n')
+        where = '%s:%d' % (name, no)
+        if not line.strip() or line.startswith('#'):
+            continue
+        if '  ' in line or line != line.strip():
+            errs.append('%s 빈칸이 이상함' % where)
+        if line.startswith('= '):
+            sk = line[2:].strip()
+            continue
+        f = [x.strip() for x in line.split(' | ')]
+        if not sk or len(f) != cols or not all(f):
+            errs.append('%s 줄 모양이 다름(%d칸): %s' % (where, cols, line))
+            continue
+        out.append((sk, f, where))
+    return out
+
+
+def learn_data(items, BY_BASE, SK, errs, warns):
+    """뜻 · 까닭 · 보기 · 배우는 순서 · 쓰임 묶음 · 쓰기 훈련 연결을 읽고 검사해, 문항에는 k(완성 문장의 뜻) · w(덤 조각의 까닭) · cs(섞어 풀 때의 연결어 후보)를 달고,
+    문형마다 덧붙일 값과 data.js의 groups · texts · codes를 돌려줍니다."""
+    BY = {it['i']: it for it in items}
+    extra = {k: {} for k in SK}
+
+    def ko_ok(where, txt):
+        for b in bad_ko(txt):
+            errs.append('%s 낱말 뒤 조사 「%s」: %s' % (where, b, txt))
+
+    # 뜻
+    seen = set()
+    for sk, (bid, ko), where in sections('bedeutung.txt', 2, errs):
+        iid = '%s.%s' % (bid, sk)
+        it = BY.get(iid)
+        if it is None or it['m']:
+            errs.append('%s 기본 문장이 있는 문항이 아님: %s' % (where, iid))
+            continue
+        if iid in seen:
+            errs.append('%s 뜻이 두 번: %s' % (where, iid))
+        seen.add(iid)
+        if ko == '=':
+            continue
+        ko_ok(where, ko)
+        if not re.search(r'[.?!]$', ko):
+            errs.append('%s 뜻 끝에 문장부호가 없음: %s' % (where, ko))
+        if ko != BY_BASE[it['b']]['k']:
+            it['k'] = ko
+    for it in items:
+        if not it['m'] and it['i'] not in seen and it['s'] not in SAME:
+            errs.append('bedeutung.txt: %s 뜻이 없음' % it['i'])
+
+    # 덤 조각의 까닭
+    codes = {c[0] for c in LN.CODES}
+    why = {}
+    for sk, (bid, piece, code, txt), where in sections('warum.txt', 4, errs):
+        iid = '%s.%s' % (bid, sk)
+        it = BY.get(iid)
+        if it is None:
+            errs.append('%s 없는 문항: %s' % (where, iid))
+            continue
+        if piece not in it['x']:
+            errs.append('%s 이 문항에 없는 조각: %s — %s (있는 조각: %s)' % (where, iid, piece, ' / '.join(it['x'])))
+            continue
+        if code not in codes:
+            errs.append('%s 갈래 %r' % (where, code))
+        if (iid, piece) in why:
+            errs.append('%s 까닭이 두 번: %s — %s' % (where, iid, piece))
+        ko_ok(where, txt)
+        if not re.search(r'[.!?]$', txt):
+            errs.append('%s 까닭 끝에 문장부호가 없음: %s' % (where, txt))
+        if len(txt) > 78:
+            errs.append('%s 까닭이 길어요(%d자): %s' % (where, len(txt), txt))
+        why[(iid, piece)] = [code, ko_html(txt)]
+    for it in items:
+        if it['x']:
+            miss = [x for x in it['x'] if (it['i'], x) not in why]
+            for x in miss:
+                errs.append('warum.txt: %s 까닭이 없음 — %s' % (it['i'], x))
+            if not miss:
+                it['w'] = [why[(it['i'], x)] for x in it['x']]
+
+    # 보기 세 문장
+    ans = {norm(plain(a)) for it in items for a in it['a']}
+    exs = {}
+    for sk, (de, ko), where in sections('beispiele.txt', 2, errs):
+        if sk not in SK:
+            errs.append('%s 문형 %r' % (where, sk))
+            continue
+        st, l = SK[sk], exs.setdefault(sk, [])
+        ko_ok(where, ko)
+        if not re.search(r'[.?!]$', ko):
+            errs.append('%s 뜻 끝에 문장부호가 없음' % where)
+        if de == '*':
+            rows = [' '.join(c[1] for c in row) for row in st['slots']] if st.get('alt') else [st['mini']]
+            n = sum(1 for x in l if x.get('g'))
+            if n >= len(rows):
+                errs.append('%s * 가 구조 그림의 줄보다 많음' % where)
+                continue
+            l.append({'d': rows[n], 'k': ko, 'g': 1})
+        else:
+            if not marks_ok(de) or not marked_words(de):
+                errs.append('%s 표시 [ ] { } 가 맞지 않음: %s' % (where, de))
+            if not re.search(r'[.?!]$', plain(de)):
+                errs.append('%s 문장 끝에 문장부호가 없음: %s' % (where, de))
+            if norm(plain(de)) in ans:
+                errs.append('%s 문항으로 내는 문장: %s' % (where, plain(de)))
+            l.append({'d': de, 'k': ko})
+    for k, st in SK.items():
+        l = exs.get(k, [])
+        if len(l) != 3 or sum(1 for x in l if x.get('g')) != (len(st['slots']) if st.get('alt') else 1):
+            errs.append('beispiele.txt: 문형 %s 보기가 세 문장이 아니거나 구조 그림의 문장(*)이 빠짐' % k)
+        extra[k]['exs'] = l
+
+    # 배우는 순서
+    rank = {}
+    for lv in LEVELS:
+        for k in LN.ORDER.get(lv, '').split():
+            if k not in SK or SK[k]['l'] != lv or k in rank:
+                errs.append('lernen.py ORDER %s: %r' % (lv, k))
+                continue
+            rank[k] = len(rank)
+    for k in SK:
+        if k not in rank:
+            errs.append('lernen.py ORDER: 문형 %s 가 없음' % k)
+    for k, pre in LN.PRE.items():
+        for q in pre.split():
+            if k not in SK or q not in SK:
+                errs.append('lernen.py PRE: %s ← %s' % (k, q))
+            elif rank.get(q, 0) >= rank.get(k, 0):
+                errs.append('lernen.py: %s 는 %s 보다 앞에 와야 함' % (q, k))
+        extra.get(k, {})['pre'] = pre.split()
+    for k in rank:
+        extra[k]['r'] = rank[k]
+
+    # 제시어의 뜻
+    cues = {}
+    for it in items:
+        if it['c']:
+            cues.setdefault(it['s'], set()).add(it['c'])
+    for k, g in LN.GLOSS.items():
+        for c, ko in g.items():
+            ko_ok('lernen.py GLOSS %s' % k, ko)
+            if c not in cues.get(k, ()):
+                errs.append('lernen.py GLOSS %s: 문항에 없는 제시어 %r' % (k, c))
+        for c in cues.get(k, ()):
+            if c not in g:
+                errs.append('lernen.py GLOSS %s: 뜻이 없는 제시어 %r' % (k, c))
+        extra[k]['gl'] = g
+
+    # 섞어 풀 때의 과제와 연결어 후보
+    for k, st in SK.items():
+        if bool(st['how']) != (k in LN.MIX):
+            errs.append('lernen.py MIX: 기본 문장이 있는 문형마다 하나씩 있어야 함 — %s' % k)
+            continue
+        if k in LN.MIX:
+            m = LN.MIX[k]
+            ko_ok('lernen.py MIX %s' % k, m[0])
+            extra[k]['mx'] = m[0]
+            if len(m) > 1:
+                extra[k]['mc'] = m[1]
+            if k in LN.HIDE_CUE:
+                extra[k]['mh'] = 1
+    nopair = {frozenset(p) for p in LN.NOPAIR}
+    for k, ask in LN.CHOOSE.items():
+        extra[k]['ch'] = ask
+        cs = list(LN.GLOSS[k])
+        for n, it in enumerate(x for x in items if x['s'] == k):
+            c = it['c']
+            ok = [x for x in cs if x != c and frozenset((x, c)) not in nopair]
+            inans = {w for a in it['a'] for w in norm(plain(a)).split()}
+            ok = [x for x in ok if fold(x) not in inans]
+            pick = [x for x in ok if x == LN.RIVAL.get(c)]
+            rest = [x for x in ok if x not in pick]
+            while len(pick) < 2 and rest:   # 문항마다 후보가 달라지게 돌려 가며 고름
+                pick.append(rest.pop(n % len(rest)))
+            if len(pick) < 2:
+                errs.append('lernen.py CHOOSE %s: %s 후보가 모자람(%s)' % (k, it['i'], c))
+            it['cs'] = pick
+
+    # 쓰임 묶음
+    groups, gk = [], set()
+    for g in LN.GROUPS:
+        w = 'lernen.py GROUPS %s' % g['k']
+        if not re.match(r'^[a-z]+$', g['k']) or g['k'] in gk:
+            errs.append('%s: 열쇠' % w)
+        gk.add(g['k'])
+        for t in (g['ko'], g['sub']):
+            ko_ok(w, t)
+        ms = []
+        for sk, flt, txt, bid in g['m']:
+            ko_ok(w, txt)
+            if sk not in SK:
+                errs.append('%s: 문형 %r' % (w, sk))
+                continue
+            its = [it for it in items if it['s'] == sk and (flt is None or it['c'] in flt or it['b'] in flt)]
+            if not its:
+                errs.append('%s: %s 문항이 없음' % (w, sk))
+            for f in flt or []:
+                if not any(it['c'] == f or it['b'] == f for it in its):
+                    errs.append('%s: %s 거르는 말 %r 에 맞는 문항이 없음' % (w, sk, f))
+            e = '%s.%s' % (bid, sk)
+            if e not in BY or BY[e] not in its:
+                errs.append('%s: 견주어 볼 문항 %s' % (w, e))
+            o = {'s': sk, 'n': ko_html(txt), 'e': e}
+            if flt is not None:
+                o['f'] = flt
+            ms.append(o)
+        ms.sort(key=lambda o: LEVELS.index(SK[o['s']]['l']))   # 쉬운 레벨부터(같은 레벨은 적은 순서대로)
+        groups.append({'k': g['k'], 'ko': g['ko'], 'sub': g['sub'], 'm': ms})
+
+    # 쓰기 훈련의 챕터
+    texts, src = [], open(os.path.join(APP, '..', 'schreibtraining', 'data', 'chapters.js'), encoding='utf-8').read()
+    chap = [m.groups() for m in re.finditer(r"id: '([abc][12]-\d\d)'.*?titleKo: '([^']*)'.*?typeKo: '([^']*)'", src, re.S)]
+    ids = [c[0] for c in chap]
+    if len(set(ids)) != len(ids) or set(ids) != set(LN.TEXTS):
+        errs.append('lernen.py TEXTS: 쓰기 훈련의 챕터와 다름 — %s' % ' '.join(sorted(set(ids) ^ set(LN.TEXTS))))
+    for cid, ko, ty in chap:
+        lv, ss = cid[:2].upper(), LN.TEXTS.get(cid, '').split()
+        for k in ss:
+            if k not in SK:
+                errs.append('lernen.py TEXTS %s: 문형 %r' % (cid, k))
+            elif LEVELS.index(SK[k]['l']) > LEVELS.index(lv):
+                warns.append('쓰기 훈련 %s: %s 문형이 챕터보다 높은 레벨(%s)' % (cid, k, SK[k]['l']))
+        if len(set(ss)) != len(ss) or not 2 <= len(ss) <= 4:
+            errs.append('lernen.py TEXTS %s: 문형이 두 개에서 네 개여야 함' % cid)
+        texts.append({'i': cid, 'l': lv, 'ko': ko, 'ty': ty, 's': ss})
+    for c in LN.CODES:
+        ko_ok('lernen.py CODES', c[1] + ' ' + c[2])
+    return extra, {'groups': groups, 'texts': texts, 'codes': [list(c) for c in LN.CODES]}
+
+
 def main():
     errs, warns = [], []
     SK = {s['k']: s for s in PATS}
@@ -1033,7 +1275,7 @@ def main():
             auto = []
             for w in tiles_of(BY_BASE[it['b']]['b'], keep):
                 fw = fold(w)
-                if fw in inans or len(fw) < 4 or fw in [fold(x) for x in auto]:
+                if fw in inans or len(fw) < 4 or fw in [fold(x) for x in auto + extra]:
                     continue
                 for c in ct:
                     if len(c) >= 4 and c != fw and len(os.path.commonprefix([c, fw])) >= 3:
@@ -1041,6 +1283,8 @@ def main():
                         break
             extra += auto[:max(0, 2 - len(extra))]
         it['x'] = extra
+
+    more, learn = ({}, {}) if errs else learn_data(items, BY_BASE, SK, errs, warns)
 
     for w in warns:
         print('참고', w)
@@ -1060,6 +1304,8 @@ def main():
         print('  %-2s %-4s %3d  %s' % (f['k'], f['ko'], sum(by.get(f['k'], {}).values()), ' '.join('%s %d' % (l, by.get(f['k'], {}).get(l, 0)) for l in LEVELS)))
     print('  레벨별: ' + ' · '.join('%s %d' % (l, sum(1 for it in items if SK[it['s']]['l'] == l)) for l in LEVELS))
     print('  문형별: ' + ' '.join('%s %d' % (s['k'], used.get(s['k'], 0)) for s in PATS))
+    print('  뜻 %d개 · 덤 조각의 까닭 %d개 · 보기 %d문장 · 쓰임 묶음 %d개 · 쓰기 훈련 챕터 %d개' % (
+        sum(1 for it in items if it.get('k')), sum(len(it['x']) for it in items), sum(len(more[k]['exs']) for k in more), len(learn['groups']), len(learn['texts'])))
     if '--dump' in sys.argv:
         only = [a for a in sys.argv[1:] if not a.startswith('--')]
         for it in sorted(items, key=lambda o: (order[o['s']], o['i'])):
@@ -1089,6 +1335,7 @@ def main():
             p['ex'] = {'b': s['ex'][0], 'a': s['ex'][1]}
             if len(s['ex']) == 3:
                 p['ex']['c'] = s['ex'][2]
+        p.update(more[s['k']])
         pats.append(p)
     out_items = []
     for it in items:
@@ -1097,8 +1344,13 @@ def main():
             o['c'] = it['c']
         if it['n']:
             o['n'] = ko_html(it['n'])
+        if it.get('k'):
+            o['k'] = it['k']
         if it['x']:
             o['x'] = it['x']
+            o['w'] = it['w']
+        if it.get('cs'):
+            o['cs'] = it['cs']
         if it['o']:
             o['o'] = it['o']
         if it['m']:
@@ -1107,7 +1359,8 @@ def main():
     out_items.sort(key=lambda o: (order[o['s']], o['i']))
     lessons = {k: v for k, v in LESSONS.items() if any(s['L'] == k for s in PATS)}
     data = {'levels': LEVELS, 'lessons': lessons, 'fams': FAMS, 'structs': pats,
-            'bases': [{'i': b['i'], 'b': b['b'], 'k': b['k']} for b in bases], 'items': out_items, 'chains': chains, 'askMake': ASK_MAKE}
+            'bases': [{'i': b['i'], 'b': b['b'], 'k': b['k']} for b in bases], 'items': out_items, 'chains': chains, 'askMake': ASK_MAKE, 'askFree': ASK_FREE}
+    data.update(learn)
     out = os.path.join(APP, 'assets', 'data.js')
     s = ('/* SODA SATZWERKSTATT 문항 — tools/build.py가 tools/saetze.txt에서 만듭니다. 직접 고치지 마세요. */\n'
          'window.SWD=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
