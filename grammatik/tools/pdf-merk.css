@@ -13,18 +13,23 @@ b{font-weight:700}
 .nb{white-space:nowrap}
 #flow{width:774pt}
 
+/* ---------- 줄 간격: 쪽 아래에 남는 자리를 줄과 줄 사이에 나눈다. pdf-merk.js 의 spread() 가 쪽마다 .bd 에 두 값을 적으면 모두가 함께 움직인다.
+   --e  칸 안의 글줄 하나에 더하는 높이.  --a  표의 한 줄 위와 아래에 더하는 자리. 둘 다 0 이면 자리가 남지 않는 쪽이다.
+   글줄마다 --l 이 본디 높이, --le 가 더하는 높이(해석과 작은 설명은 반만 늘려 위의 독일어에 붙여 둔다) */
+:root{--e:0pt;--a:0pt}
+
 /* ---------- 표: 왼쪽 반 · 접는 자리 · 오른쪽 반. 한 줄이 두 반에 걸쳐 있어 높이가 늘 같다 */
 .r{display:grid;grid-template-columns:368pt minmax(0,1fr) 368pt;width:774pt}
-.tb+.tb{margin-top:11pt}
+.tb+.tb{margin-top:calc(11pt + var(--a)*.7)}
 .tb .b{display:grid}
 .tb.eq .b{grid-auto-rows:1fr}
-.h,.h1{border-bottom:.6pt solid var(--ln);min-height:var(--rh,0);min-width:0}
+.h,.h1{border-bottom:.6pt solid var(--ln);min-height:calc(var(--rh,0pt) + var(--a)*2);min-width:0}
 .h{display:grid;grid-template-columns:var(--c);column-gap:10pt}
 .mid .h{align-items:center}
-.mid:not(.tight):not(.one) .b .h{padding:2.6pt 0 2.4pt}
-.mid:not(.tight):not(.one) .bx.full{margin:.4pt 0}
-.top .h,.h1{align-items:start;padding:3.8pt 0 3.6pt}
-.top.sr .b>.r>.h{padding:2.5pt 0 2.3pt}
+.mid:not(.tight):not(.one) .b .h{padding:calc(2.6pt + var(--a)) 0 calc(2.4pt + var(--a))}
+.mid:not(.tight):not(.one) .bx.full{margin:calc(.4pt - var(--a)*.7) 0}
+.top .h,.h1{align-items:start;padding:calc(3.8pt + var(--a)) 0 calc(3.6pt + var(--a))}
+.top.sr .b>.r>.h{padding:calc(2.5pt + var(--a)) 0 calc(2.3pt + var(--a))}
 .b>.r:last-child>.h,.b>.r:last-child>.h1{border-bottom:.9pt solid #98a4b5}
 .c{min-width:0}
 .hr>.h{min-height:0;border-bottom:.9pt solid var(--navy);padding:0 0 3.4pt;align-items:end;
@@ -32,14 +37,14 @@ b{font-weight:700}
 .sn .r:first-child>.h1{border-top:.9pt solid var(--navy)}
 
 /* ---------- 글 */
-.l{line-height:15.6pt}
+.l{--l:15.6pt;--le:var(--e);line-height:calc(var(--l) + var(--le))}
 .de,.df,.dn{font-family:var(--la);font-size:11.2pt}
 .de{font-weight:600}
 .ex{font-family:var(--se);font-size:11pt}
-.ex.big{font-size:11.6pt;line-height:17pt}
-.ko{font-family:var(--kr);font-size:9.9pt;line-height:13.2pt;color:var(--tx)}
-.sm{font-family:var(--kr);font-size:9.2pt;line-height:13pt;color:var(--mut)}
-.tr{font-family:var(--kr);font-size:9.5pt;line-height:13pt;color:var(--mut)}
+.ex.big{font-size:11.6pt;--l:17pt}
+.ko{font-family:var(--kr);font-size:9.9pt;--l:13.2pt;--le:calc(var(--e)*.5);color:var(--tx)}
+.sm{font-family:var(--kr);font-size:9.2pt;--l:13pt;--le:calc(var(--e)*.5);color:var(--mut)}
+.tr{font-family:var(--kr);font-size:9.5pt;--l:13pt;--le:calc(var(--e)*.5);color:var(--mut)}
 .lab,.cas{font-weight:600;font-size:10.6pt;color:var(--navy)}
 .cas{white-space:nowrap}
 .cas b{font-weight:600}
@@ -54,17 +59,18 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
 /* ---------- 빈칸 */
 .gp{display:inline-block;height:12.4pt;border-bottom:.8pt solid #7c899b;vertical-align:-2.4pt;margin:0 .8pt}
 .gp.sg{height:8.4pt;border-bottom-width:.7pt;vertical-align:-1.6pt;margin:0 1pt}
-.bx{display:block;height:17.4pt;margin:-.7pt 0 .6pt;background:var(--bl);border-radius:3pt}
+.bx{display:block;height:calc(17.4pt + var(--e));margin:-.7pt 0 .6pt;background:var(--bl);border-radius:3pt}
 .c.f{align-self:stretch;display:flex}
 .bx.full{flex:1;height:auto;margin:3pt 0}
-.top .bx.full{margin:-1.4pt 0}
+.top .bx.full{margin:calc(-1.4pt - var(--a)*.7) 0}
 
 /* ---------- 낱말 목록 */
 .it{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:8pt}
-.li .it .l,.li .c>.l.de,.li .c>.l.dn,.li .c>.l.ex,.li .c>.l.lab,.li .c>.l.mk{line-height:18.6pt}
+.li .it .l,.li .c>.l.de,.li .c>.l.dn,.li .c>.l.ex,.li .c>.l.lab,.li .c>.l.mk{--l:18.6pt}
 .li .bx{margin-top:.6pt}
-.tight .l{line-height:14pt}
-.tight .bx.full{margin:2pt 0}
+.tight .l{--l:14pt}
+.tight .b .h{padding:var(--a) 0}
+.tight .bx.full{margin:calc(2pt - var(--a)*.7) 0}
 
 /* ---------- 격변화표: 칸의 자리와 폭이 모든 쪽에서 같다 */
 .dc .h,.cj .h{column-gap:8pt}
@@ -90,15 +96,15 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
   font-weight:600;font-size:7pt;line-height:1;color:#76849a}
 
 /* ---------- 규칙 상자 */
-.nr{margin-top:9pt}
-.nt{background:#f4f6fa;border-radius:5pt;padding:7.5pt 11pt 8pt;font-family:var(--kr);font-size:9.7pt;line-height:15pt;color:var(--tx);text-align:justify}
+.nr{margin-top:calc(9pt + var(--a)*.7)}
+.nt{background:#f4f6fa;border-radius:5pt;padding:calc(7.5pt + var(--a)*.35) 11pt calc(8pt + var(--a)*.35);font-family:var(--kr);font-size:9.7pt;line-height:calc(15pt + var(--e)*.6);color:var(--tx);text-align:justify}
 .nt p{margin:0;text-wrap:pretty}
 .nt p.ln{text-align:left}
 .nt b{font-weight:600;color:var(--ink)}
 .nt .nh{display:block;font-weight:600;font-size:10pt;line-height:14pt;color:var(--navy);margin-bottom:2.5pt}
 .nt.w{background:none;border:.7pt solid var(--ln);overflow:hidden;height:0;min-height:100%;padding-bottom:0}
 .nt.w .nh{font-weight:400;font-size:8.6pt;line-height:9pt;color:var(--mut);margin-bottom:0}
-.wl{display:block;height:17.5pt;border-bottom:.6pt solid var(--ln)}
+.wl{display:block;height:calc(17.5pt + var(--e));border-bottom:.6pt solid var(--ln)}
 .nx{margin-left:7pt;border-radius:6pt;background:var(--bl);padding:.6pt 5pt;font-size:8.6pt;color:var(--navy)}
 
 /* ---------- 쪽 */
@@ -133,8 +139,9 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
 
 .cj.n5 .h{column-gap:6pt}
 .grp .b .h>.c:first-child{position:relative;align-self:stretch}
-.grp .b .h>.c:first-child>.l{position:absolute;left:0;top:2pt;width:100%}
-.grp .b .h>.c:first-child>.bx.full{position:absolute;left:0;right:0;top:2.4pt;height:13.4pt;margin:0}
+.grp .b .h>.c:first-child>.l{position:absolute;left:0;top:calc((var(--rh) - .6pt - var(--l))/2 - var(--p1) - var(--le)/2);width:100%}      /* 그 줄의 낱말과 같은 높이에 */
+.grp{--p1:2.6pt}.grp.tight{--p1:0pt}.grp.tight .lab{--p1:.7pt}
+.grp .b .h>.c:first-child>.bx.full{position:absolute;left:0;right:0;top:calc(2pt - var(--a)*.7);height:calc(13.4pt + var(--a)*1.4);margin:0}
 
 /* 낱말 목록의 자리 맞춤: 독일어 | 해석, 앞말 → 뒷말 */
 .al .t{margin-left:5pt}
@@ -144,20 +151,21 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
 .gp.fill{width:60pt}
 .al.on .d>.gp.fill{width:100%;margin:0}
 .mf{display:flex;align-items:flex-end;column-gap:3pt}
-.mf>.gp.fill,.al.on .d.mf>.gp.fill{width:auto;flex:1;margin:0 0 .8pt}
+.mf>.gp.fill,.al.on .d.mf>.gp.fill{width:auto;flex:1;margin:0 0 calc(.8pt + var(--le)/2)}
 .al.on .t>.gp.fill{width:calc(100% - 17pt)}
 .al.on.spn .t>.gp.fill{width:96pt}
 .al.on .t:has(.gp.fill+.ar)>.gp.fill{width:calc(50% - 20pt)}
 
 /* 한 줄짜리 표에서 예문이 둘인 줄 */
-.one .h{padding:4.2pt 0 4pt;align-items:start;min-height:0}
+.one .h{padding:calc(4.2pt + var(--a)) 0 calc(4pt + var(--a));align-items:start;min-height:0}
+.one .hr>.h{padding:4.2pt 0 4pt}
 .one .c.f{align-self:stretch}
-.one .bx.full{margin:-1.6pt 0;min-height:17.6pt}
-.one .ko,.one .sm{line-height:15.6pt}
+.one .bx.full{margin:calc(-1.6pt - var(--a)*.7) 0;min-height:calc(17.6pt + var(--e))}
+.one .ko,.one .sm{--l:15.6pt;--le:var(--e)}
 
-.gp.all{display:block;width:100%;height:14.6pt;margin:0 0 1pt}
-.li.snug .it .l,.li.snug .c>.l.de{line-height:16.2pt}
-.l.lab{line-height:15.6pt}
+.gp.all{display:block;width:100%;height:calc(14.6pt + var(--le)/2);margin:0 0 calc(1pt + var(--le)/2)}
+.li.snug .it .l,.li.snug .c>.l.de{--l:16.2pt}
+.l.lab{--l:15.6pt}
 
 /* ---------- 첫 쪽 */
 .fp .L,.fp .Rr{position:absolute;top:0;height:100%;width:368pt}
@@ -197,7 +205,7 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
   border-bottom:.8pt solid var(--navy);padding-bottom:1.5pt;margin-bottom:3pt;white-space:nowrap}
 .th b{font-family:var(--la);margin-right:5pt}
 .th em{font-style:normal;font-family:var(--la);font-weight:400;font-size:8.4pt;color:var(--mut);margin-left:6pt}
-.te{display:flex;align-items:center;font-family:var(--la);font-size:9pt;line-height:13.2pt;color:var(--ink);text-decoration:none}
+.te{display:flex;align-items:center;font-family:var(--la);font-size:9pt;line-height:var(--tl,13.2pt);color:var(--ink);text-decoration:none}
 .te i{flex:none;width:6.4pt;height:6.4pt;border:.7pt solid #9aa6b6;border-radius:1.2pt;margin-right:5.4pt}
 .te span{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
 .te small{font-size:7.9pt;color:var(--mut);margin-left:4pt}

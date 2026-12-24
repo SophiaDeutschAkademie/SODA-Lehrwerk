@@ -1494,5 +1494,5 @@ def build(chrome, target, out_pdf, keep_html=False, base=0):
 
 def note(n):
     """만들 때 한 줄로 알리는 것."""
-    return ('묶음 %d · 한 줄짜리 표 %d · 두 줄짜리 표 %d · 글자 줄인 줄 %d(가장 작게 %.2f배) · 두 줄로 나눈 칸 %d'
-            % (n.get('tp', 0), n.get('one', 0), n.get('two', 0), n.get('fs', 0), n.get('min', 1), n.get('br', 0)))
+    return ('묶음 %d · 한 줄짜리 표 %d · 두 줄짜리 표 %d · 글자 줄인 줄 %d(가장 작게 %.2f배) · 두 줄로 나눈 칸 %d · 줄 사이를 넓힌 쪽 %d(아래에 남은 자리 많아야 %dpt)'
+            % (n.get('tp', 0), n.get('one', 0), n.get('two', 0), n.get('fs', 0), n.get('min', 1), n.get('br', 0), n.get('wide', 0), n.get('left', 0)))
