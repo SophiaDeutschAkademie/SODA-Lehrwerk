@@ -2,6 +2,7 @@
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
      검색 칸          suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책 · 단어장 · 모의고사를 모은 pdf/ 로 가는, 색을 채운 칸. 책 그림은 assets/lern/pdf-buecher-1x · 2x · 3x.webp(화면 배율마다 하나)
+     학원 홈페이지    PDF 교재 바로 아래의 낮은 배너. 학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
@@ -11,7 +12,7 @@
      내 단어 · 나의 학습 · 공부법 으로 가는 버튼
      처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계
    컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 검색 칸과 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l)에 그리고,
-   나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재) 그립니다. 공부법 버튼은 내지 않습니다(자료 열에 있음).
+   나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 학원 홈페이지) 그립니다. 공부법 버튼은 내지 않습니다(자료 열에 있음).
    이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표만 그 창(sessionStorage 'soda-ziel')에 둡니다. */
 (function () {
   'use strict';
@@ -25,6 +26,7 @@
   var IC = {
     find: '<svg ' + S + '><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
     go: '<svg ' + S + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    out: '<svg ' + S + '><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>',
     ok: '<svg ' + S + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     plus: '<svg ' + S + '><path d="M12 6v12M6 12h12"/></svg>'
   };
@@ -149,6 +151,13 @@
     return '<a class="ml-pdf" href="pdf/"><span class="ml-pdf-t"><b>PDF 교재</b><small>문법 · 단어장 · 모의고사</small><i aria-hidden="true">' + IC.go + '</i></span>' +
       '<img src="assets/lern/pdf-buecher-2x.webp" srcset="assets/lern/pdf-buecher-1x.webp 1x,assets/lern/pdf-buecher-2x.webp 2x,assets/lern/pdf-buecher-3x.webp 3x" width="150" height="103" alt="" decoding="async"></a>';
   }
+  /* 학원 홈페이지 바로가기: 왼쪽에 학원 로고(원래 색 그대로), 가운데에 이름 · 할 일, 오른쪽에 새 창 화살표 */
+  function hpHTML() {
+    return '<a class="ml-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="38" height="44" alt="">' +
+      '<span class="ml-hp-t"><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><i aria-hidden="true">' + IC.out + '</i></a>';
+  }
+  /* PDF 교재와 그 아래의 홈페이지 배너는 모든 폭에서 한 묶음 */
+  function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + '</div>'; }
   function goalsHTML() {
     return '<section class="ml-ziel"><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
       return '<button type="button" data-ziel="' + i + '" aria-pressed="' + (i === goal) + '"><b>' + g[0] + '</b><span>' + g[1] + '</span></button>';
@@ -180,11 +189,11 @@
       /* 컴퓨터: 검색 칸은 위쪽 띠에 한 번만 그리고(쓰던 글과 초점이 그대로), 내 단어 · 나의 학습도 위쪽 띠에 */
       if (!slotS.firstChild) slotS.innerHTML = searchHTML();
       slotL.innerHTML = links;
-      box.innerHTML = body + pdfHTML();
+      box.innerHTML = body + cardsHTML();
     } else {
       if (slotS && slotS.firstChild) slotS.innerHTML = '';
       if (slotL && slotL.firstChild) slotL.innerHTML = '';
-      box.innerHTML = searchHTML() + pdfHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
+      box.innerHTML = searchHTML() + cardsHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
     }
     home.classList.toggle('first', fresh);
     q = document.getElementById('ml-q');
