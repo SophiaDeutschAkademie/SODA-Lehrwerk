@@ -225,6 +225,15 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   ok(R.appOf('soda-satz:v1') === 'satz' && R.appOf('soda-satz:set') === '', '키 → 자료(화면 설정은 세지 않음)');
   const E2 = makeEnv({ 'soda-satz:v1': { v: 1, it: {}, log: [{ t: T0 - 3600000, m: 'm', k: '', n: 10, s: 8, sec: 300 }] } }, T0);
   eq(E2.L.resume()[0].url, 'satzwerkstatt/#/liste', '섞어서 푼 회차는 목록으로');
+  /* 다시 볼 문형: 1 · 3 · 7일 일정(sch)과, 일정이 없는 예전 기록 */
+  const it4 = (k, t) => Object.fromEntries(['a1', 'a2', 'a3', 'a4'].map(b => [b + '.' + k, [1, 1, 1, t]]));
+  const satz = (it, sch) => { const o = { v: 1, it, log: [] }; if (sch) o.sch = sch; return makeEnv({ 'soda-satz:v1': o }, T0).L.satzDue(); };
+  const TD = L.today();
+  eq(makeEnv({}, T0).L.satzDue(), { due: 0, next: 0 }, '다시 볼 문형: 기록이 없으면 0');
+  eq(satz(it4('sub', T0 - 2 * DAY)), { due: 1, next: 0 }, '일정이 없는 예전 기록: 마지막으로 푼 다음 날부터');
+  eq(satz(it4('sub', T0 - 3600000)), { due: 0, next: TD + 1 }, '오늘 푼 문형은 내일부터');
+  eq(satz({ 'a1.sub': [1, 1, 1, T0 - 5 * DAY], 'a2.sub': [1, 1, 1, T0 - 5 * DAY] }), { due: 0, next: 0 }, '두 문장만 푼 문형은 아직 세지 않음');
+  eq(satz(Object.assign(it4('sub', T0 - DAY), it4('adv', T0 - DAY), it4('dat', T0 - DAY), it4('inv', T0 - DAY)), { sub: [0, TD, T0], adv: [1, TD + 2, T0], dat: [3, 0, T0], inv: [2, TD - 4, T0] }), { due: 2, next: TD + 2 }, '일정: 오늘 · 지난 날은 세고, 앞으로 올 날과 익힌 문형은 세지 않음');
 }
 
 console.log('\n' + (fails ? fails + '개 실패 / ' : '') + n + '개 ' + (fails ? '가운데' : '통과'));

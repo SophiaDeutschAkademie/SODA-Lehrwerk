@@ -471,6 +471,16 @@
         '<p>' + br(K.lead) + '</p>' + (K.brief ? '<blockquote>' + br(K.brief) + '</blockquote>' : '') +
         '<ul>' + K.punkte.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul><p>' + esc(K.close) + '</p></div>' : '');
   }
+  /* 이 글에 도움이 되는 문형: 문장 강화(../satzwerkstatt)로 잇는 칸. 표는 data/saetze.js(satzwerkstatt/tools/build.py가 만듦). 표가 없으면 칸을 내지 않음 */
+  function satzBox(c) {
+    var a = (window.SCHREIB_SATZ || {})[c.id];
+    if (!Array.isArray(a) || !a.length) return '';
+    var de = function (t) { return esc(t).replace(/[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß’'\-]*(?: [A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß’'\-]*)*/g, '<span lang="de">$&</span>'); };
+    return '<div class="st-box st-satz"><h2 class="st-h">이 글에 도움이 되는 문형 <small lang="de">Satzwerkstatt</small></h2>' +
+      '<p>먼저 써 보고, 막힌 문장이 있으면 문형을 익힌 다음 다시 써 보세요. 쓴 글은 그대로 남아 있어요.</p>' +
+      '<div class="st-sl">' + a.map(function (x) { return '<a class="pill" href="../satzwerkstatt/#/s/' + esc(x[0]) + '"><span>' + de(x[1]) + '</span></a>'; }).join('') + '</div>' +
+      '<a class="btn sec" href="../satzwerkstatt/#/t/' + esc(c.id) + '">문형 익히러 가기' + ICON.arrowR + '</a></div>';
+  }
   function writePanel(c) {
     var d = draft(c.id), sent = sentMap()[c.id];
     return '<div class="st-box st-aufgabe"><div class="st-ah"><h2 class="st-h">과제 <small lang="de">Aufgabe</small></h2>' +
@@ -483,7 +493,7 @@
       '<div class="st-wc"><span id="st-wc"></span><span class="st-saved" id="st-saved" aria-live="polite"></span></div>' +
       '<div class="st-kb" aria-label="특수 문자 넣기">' + ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“', '–'].map(function (k) {
         return '<button type="button" data-act="ins" data-k="' + k + '" aria-label="' + k + ' 넣기">' + k + '</button>';
-      }).join('') + '</div></div>' +
+      }).join('') + '</div></div>' + satzBox(c) +
       '<div class="st-box"><h2 class="st-h">스스로 점검하기</h2><ul class="st-check">' +
       c.check.map(function (t, i) {
         return '<li><label><input type="checkbox" data-act="chk" data-i="' + i + '"' + (d.check[i] ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';

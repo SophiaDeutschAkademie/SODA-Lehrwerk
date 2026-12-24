@@ -11,7 +11,9 @@
      6. 문장 키우기: 단계가 이어지는지(앞 단계의 모범 문장이 다음 단계 기본 문장의 앞부분인지)
      7. Syntalab 교재 · 문법 연습(../grammatik)에 똑같은 문장이 있는지(있으면 문장을 바꿈)
      8. (사전이 있으면) 문장에 쓴 낱말이 사전이나 아래 낱말 목록에 있는지 — 없는 낱말은 오타일 수 있으니 확인하고, 바른 낱말이면 OK_WORDS에 더함
-     9. 구조 규칙(engine.js diagnose): 받는 답에는 아무 말도 하지 않는지, 알려진 틀린 답에는 바른 규칙을 말하는지 */
+     9. 구조 규칙(engine.js diagnose · why): 받는 답에는 아무 말도 하지 않는지, 알려진 틀린 답에는 바른 규칙과 갈래를 말하는지
+    10. 배우는 데 쓰는 자료: 뜻 · 까닭 · 보기 · 순서 · 쓰임 묶음 · 쓰기 훈련 연결이 빠짐없이 이어지는지
+    11. 날을 나눠 다시 보기(engine.js planFirst · planNext · pickFirst · pickReview): 1 · 3 · 7일 일정과 문장 고르기 */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -142,6 +144,94 @@ for (const it of D.items) {
   if (!v || E.match(v, 'Ich gehe früh ins Bett, weil ich müde bin.') >= 0 || E.off(v, 'Ich gehe früh ins Bett, weil ich müde bin.') < 0) err('예: 종속절을 앞에 두는 문형에서 뒤에 둔 답이 따로 잡히지 않음');
 })();
 
+/* 10 · 배우는 데 쓰는 자료 */
+(function () {
+  const strip = h => String(h || '').replace(/<[^>]+>/g, '');
+  const CO = {}; (D.codes || []).forEach(c => { CO[c[0]] = 1; });
+  let nk = 0, nw = 0, ncs = 0;
+  D.items.forEach(it => {
+    const st = ST[it.s], b = BA[it.b];
+    if (it.k) { nk++; if (it.m) err(it.i, '만들기 문항에 따로 쓴 뜻이 있음'); if (it.k === b.k) err(it.i, '뜻이 기본 문장의 뜻과 같은데 따로 들어 있음'); }
+    if (!(it.k || b.k)) err(it.i, '완성 문장의 뜻이 없음');
+    if (!!it.x !== !!it.w || (it.x && it.w.length !== it.x.length)) err(it.i, '덤 조각과 까닭의 수가 다름');
+    (it.w || []).forEach((w, i) => {
+      nw++;
+      if (!CO[w[0]] || !strip(w[1])) err(it.i, '까닭이 이상함', JSON.stringify(w));
+      /* 그 조각을 넣은 답에서 갈래를 바르게 알려 주는지, 다시 풀기 전에는 까닭(바른 꼴)을 드러내지 않는지 */
+      const arr = it.t.slice(); let best = 0, bs = -1;
+      it.t.forEach((t, k) => { let n = 0; const a = E.fold(t), c = E.fold(it.x[i]); while (n < a.length && a[n] === c[n]) n++; if (n > bs) { bs = n; best = k; } });
+      arr[best] = it.x[i];
+      const g = arr.join(' '), r1 = E.why(it, g, { base: b.b }), r2 = E.why(it, g, { base: b.b, reveal: true });
+      if (r1.code !== w[0] && (it.x || []).length === 1) err(it.i, '덤 조각을 넣은 답의 갈래가 다름:', g, '→', r1.code, '≠', w[0]);
+      if (r1.msg.join(' ').indexOf(w[1]) >= 0) err(it.i, '다시 풀기 전에 까닭을 드러냄:', g);
+      if ((it.x || []).length === 1 && r2.msg.join(' ').indexOf(w[1]) < 0) err(it.i, '채점 뒤에 까닭이 나오지 않음:', g);
+    });
+    if (it.cs) {
+      ncs++;
+      if (!st.ch || !st.gl) err(it.i, '연결어 후보가 있는데 문형에 과제나 뜻이 없음');
+      if (it.cs.length !== 2 || new Set(it.cs.concat([it.c])).size !== 3) err(it.i, '연결어 후보가 셋이 아님', JSON.stringify(it.cs));
+      it.cs.forEach(c => {
+        if (!st.gl[c]) err(it.i, '뜻이 없는 연결어 후보', c);
+        it.a.forEach(a => { if ((' ' + E.norm(E.plain(a)) + ' ').indexOf(' ' + E.fold(c) + ' ') >= 0) err(it.i, '연결어 후보가 받는 답에 들어 있음', c); });
+        const g = E.plain(it.a[0]).split(' ').map(w => E.fold(E.clean(w)) === E.fold(it.c) ? c : w).join(' ');
+        if (E.match(it, g) >= 0) err(it.i, '다른 연결어를 쓴 답이 정답:', g);
+        const r = E.why(it, g, { base: b.b, gl: st.gl });
+        if (r.code !== 'c') err(it.i, '다른 연결어를 쓴 답의 갈래가 c가 아님:', g, '→', r.code);
+      });
+    } else if (st.ch) err(it.i, '연결어를 고르는 문형인데 후보가 없음');
+  });
+  const rk = {};
+  D.structs.forEach(s => {
+    if (typeof s.r !== 'number' || rk[s.r]) err('문형', s.k, '배우는 순서가 없거나 겹침'); rk[s.r] = s.k;
+    (s.pre || []).forEach(p => { if (!ST[p] || ST[p].r >= s.r) err('문형', s.k, '먼저 익힐 문형이 뒤에 옴:', p); });
+    if (!Array.isArray(s.exs) || s.exs.length !== 3 || s.exs.some(x => !x.d || !x.k)) err('문형', s.k, '보기가 세 문장이 아님');
+    else s.exs.forEach(x => { if (/[\[\]{}]/.test(E.html(x.d))) err('문형', s.k, '보기 표시', x.d); });
+    if (!!s.how !== !!s.mx) err('문형', s.k, '섞어 풀 때의 과제가 없음');
+    if (s.gl) D.items.forEach(it => { if (it.s === s.k && it.c && !s.gl[it.c]) err('문형', s.k, '뜻이 없는 제시어', it.c); });
+  });
+  (D.groups || []).forEach(g => {
+    if (g.m.length < 2) err('쓰임 묶음', g.k, '문형이 둘보다 적음');
+    g.m.forEach(m => { if (!ST[m.s] || !BY[m.e] || BY[m.e].s !== m.s) err('쓰임 묶음', g.k, m.s, m.e); });
+    if (new Set(g.m.map(m => m.s)).size !== g.m.length) err('쓰임 묶음', g.k, '같은 문형이 두 번');
+  });
+  (D.texts || []).forEach(t => t.s.forEach(k => { if (!ST[k]) err('쓰기 훈련', t.i, k); }));
+  note('뜻 ' + nk + '개 · 덤 조각의 까닭 ' + nw + '개 · 연결어 고르기 ' + ncs + '문항 · 쓰임 묶음 ' + (D.groups || []).length + '개 · 쓰기 훈련 챕터 ' + (D.texts || []).length + '개');
+  const T = [   /* [문항, 틀린 답, 갈래] — 직접 쓴 답 */
+    ['gr01.sub', 'Ich gehe früh ins Bett, weil ich bin müde', 'v'], ['of01.oft', 'Wir essen Reis oft', 'o'], ['ge01.sub', 'Die Kinder spielt draußen, obwohl es schneit', 'f'],
+    ['jp01.adjprap', 'Ich bin von der neuen Wohnung zufrieden', 'p'], ['nk02.kein', 'Ich habe heute nicht Zeit', 'm'], ['kc02.nomen', 'Ich suche eine heller Wohnung mit Balkon', 'k']
+  ];
+  T.forEach(([id, g, want]) => { const r = E.why(BY[id], g, { base: BA[BY[id].b].b }); if (r.code !== want) err(id, '틀린 까닭의 갈래가 다름:', g, '→', r.code, '≠', want); });
+})();
+
+/* 11 · 날을 나눠 다시 보기 */
+(function () {
+  const eq = (a, b, w) => { if (JSON.stringify(a) !== JSON.stringify(b)) err('일정:', w, JSON.stringify(a), '≠', JSON.stringify(b)); };
+  let p = E.planFirst(100, 1); eq(p, [0, 101, 1], '첫날');
+  p = E.planNext(p, true, 101, 2); eq(p, [1, 104, 2], '첫째 복습을 맞힘');
+  eq(E.planNext(p, false, 104, 3), [1, 105, 3], '둘째 복습을 틀림');
+  p = E.planNext(p, true, 104, 3); eq(p, [2, 111, 3], '둘째 복습을 맞힘');
+  p = E.planNext(p, true, 111, 4); eq(p, [3, 0, 4], '셋째 복습을 맞힘');
+  const key = x => BA[x.b].b || x.b;
+  D.structs.forEach(s => {
+    const list = D.items.filter(x => x.s === s.k), f = E.pickFirst(list, E.N_FIRST, key);
+    if (f.length !== Math.min(E.N_FIRST, new Set(list.map(key)).size) || new Set(f.map(key)).size !== f.length) err('첫날 문장', s.k, f.map(x => x.i).join(' '));
+    const cu = new Set(list.map(x => x.c || '')), cf = new Set(f.map(x => x.c || ''));
+    if (cu.size <= 4 && cf.size < cu.size) err('첫날 문장에 빠진 제시어', s.k, [...cu].filter(c => !cf.has(c)).join(' · '));
+    /* 배운 뒤 세 번의 복습에서 새 문장이 두 개씩 나오는지 */
+    const R = {}; f.forEach(x => { R[x.i] = [1, 1, 1, 1]; });
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (let n = 0; n < 3; n++) {
+      const a = E.pickReview(list, E.N_REV, x => R[x.i] || null, key, rnd);
+      if (a.length !== 2 || a[0] === a[1]) err('복습 문장 수', s.k, n);
+      if (new Set(list.filter(x => !R[x.i]).map(key)).size >= 2 && a.some(x => R[x.i])) err('복습에 푼 문장이 나옴', s.k, n, a.map(x => x.i).join(' '));
+      a.forEach(x => { R[x.i] = [1, 1, 1, 2 + n]; });
+    }
+  });
+  const il = E.interleave(D.items.filter(x => ['sub', 'adv', 'null'].indexOf(x.s) >= 0).slice(0, 40));
+  if (il.length !== 40) err('interleave가 문항을 잃음');
+  note('날을 나눠 다시 보기: 문형마다 첫날 ' + E.N_FIRST + '문장 + 복습 ' + E.N_REV + '문장씩 세 번');
+})();
+
 /* 문형 · 묶음 */
 const perS = {};
 D.items.forEach(it => { perS[it.s] = (perS[it.s] || 0) + 1; });
@@ -201,6 +291,7 @@ D.structs.forEach(s => {
   D.items.forEach(it => it.a.forEach(a => look(it.i, E.plain(a), '답')));
   D.structs.forEach(s => { if (s.ex) look(s.k, E.plain(s.ex.a), '보기'); look(s.k, s.mini, '구조 그림'); if (s.alt) s.slots.forEach(r => look(s.k, r.map(c => c[1]).join(' '), '구조 그림')); });   /* 줄은 절 하나라 문장 조각임: 따로 선 문장(alt)일 때만 줄마다 견줌 */
   D.bases.forEach(b => { if (b.b) look(b.i, b.b, '기본'); });
+  D.structs.forEach(s => (s.exs || []).forEach(x => look(s.k, E.plain(x.d), '보기 문장')));
   note('Syntalab 교재 · 문법 연습과 같은 문장: ' + hits + '개(네 낱말 이상인 문장만 견줌)');
   if (hits) err('교재와 같은 문장이 있어요. 문장을 바꾸세요.');
 })();
@@ -252,7 +343,9 @@ D.structs.forEach(s => {
     'italien mimi anfrage beliebtheit energiekosten million preiserhöhung rückkehr stellvertreterin unfallzahlen veröffentlichung öffnungszeiten ' +
     'anhand anlässlich anstelle aufgrund außerhalb bezüglich hinsichtlich infolge innerhalb mithilfe zugunsten imstande ' +
     'manchmal meistens nie dazu nächsten abzubrechen zurückkehrt').split(' ');
-  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS));
+  /* 문형마다 보기 세 문장을 쓰면서 넣은 낱말(2026-12-24 눈으로 확인) */
+  const EX_WORDS = 'bern bonn ankam ankommst besten endlich erst gelieferten kaufenden lesenden schlafende umzog ziemlich'.split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS, EX_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
     const l = w.toLowerCase();
@@ -264,7 +357,7 @@ D.structs.forEach(s => {
     if (it.c) see(it.i, it.c.replace(/[+…/·→]|-bar/g, ' '));
   });
   D.bases.forEach(b => see(b.i, b.b));
-  D.structs.forEach(s => { if (s.ex) { see(s.k, s.ex.b); see(s.k, E.plain(s.ex.a)); } see(s.k, s.mini); s.slots.forEach(r => r.forEach(c => see(s.k, c[1]))); });
+  D.structs.forEach(s => { if (s.ex) { see(s.k, s.ex.b); see(s.k, E.plain(s.ex.a)); } see(s.k, s.mini); s.slots.forEach(r => r.forEach(c => see(s.k, c[1]))); (s.exs || []).forEach(x => see(s.k, E.plain(x.d))); });
   const ks = Object.keys(unknown).sort();
   note('사전 · 낱말 목록에 없는 낱말 ' + ks.length + '개' + (ks.length ? ' (오타가 아니면 NEW_WORDS에 더하세요):' : ''));
   ks.forEach(k => console.log('    ' + k + '  ← ' + unknown[k].slice(0, 3).join(', ')));

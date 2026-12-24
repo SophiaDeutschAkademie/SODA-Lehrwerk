@@ -523,6 +523,27 @@
     return { id: h.id, label: String(h.label || ''), exam: !!h.x, quota: num(h.q), n: same ? num(h.n) : 0, due: same ? num(h.r) : null, fresh: same, t: num(h.t) };
   }
 
+  /* ───────── 문장 강화의 다시 볼 문형 ─────────
+     문장 강화(satzwerkstatt/)는 문형을 1 · 3 · 7일 뒤에 새 문장으로 다시 봅니다: soda-satz:v1 의 sch { 문형: [단계 0–3(3 = 익힘), 다시 볼 날, 시각] }.
+     일정이 없는 예전 기록은 세 문장 이상 푼 문형이면 마지막으로 푼 다음 날부터(그 앱의 planOf 와 같은 셈).
+     { due: 오늘까지 다시 볼 문형 수, next: 그다음으로 다시 볼 날(없으면 0) } */
+  function satzDue() {
+    var S = obj(jget('soda-satz:v1')), sch = obj(S.sch), I = obj(S.it), by = {}, T = today(), n = 0, next = 0;
+    Object.keys(I).forEach(function (id) {
+      var x = I[id], k = id.slice(id.indexOf('.') + 1), b;
+      if (!Array.isArray(x) || !k) return;
+      b = by[k] || (by[k] = [0, 0]); b[0]++; b[1] = Math.max(b[1], num(x[3]));
+    });
+    Object.keys(by).forEach(function (k) {
+      var p = sch[k], d;
+      if (Array.isArray(p) && p.length >= 2) { if (num(p[0]) >= 3) return; d = num(p[1]); }
+      else if (by[k][0] >= 3) d = dnum(by[k][1]) + GAP[0];
+      else return;
+      if (d <= T) n++; else if (!next || d < next) next = d;
+    });
+    return { due: n, next: next };
+  }
+
   /* 주소: 이 페이지에서 목차(저장소 루트)까지의 경로. 새 페이지는 한 폴더 아래에 있으므로 '../', 목차는 '' */
   var BASE = (function () {
     var s = W.document && W.document.currentScript && W.document.currentScript.getAttribute('data-base');
@@ -538,7 +559,7 @@
     summary: summary, areas: areas, lastPlaces: lastPlaces, actRows: actRows,
     q: { load: qLoad, save: qSave, put: qPut, scan: scan, scanSave: scanSave, due: due, dueNow: dueNow, upcoming: upcoming, counts: counts, answer: answer, drop: drop, log: logSession, src: srcOf },
     mw: { load: mwLoad, add: mwAdd, has: mwHas, remove: mwRemove, removeDe: mwRemoveDe, update: mwUpdate, list: mwList, mark: mwMark, marked: mwMarked, norm: mwNorm },
-    vokaToday: vokaToday, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
+    vokaToday: vokaToday, satzDue: satzDue, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
     busy: function () { return writing; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
