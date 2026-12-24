@@ -62,6 +62,8 @@ APPS = {
     'testdaf': ('TestDaF 모의고사', '디지털 시험 화면으로 무료 연습', MT),
     'dtz': ('DTZ 모의고사', 'A2–B1 · 문제지와 음원 무료', MT),
     'lernmethoden': ('독일어 공부법', '연구를 근거로 정리한 글', ['Lernplan', 'Wiederholen', 'Lesen', 'Sprechen', 'Prüfung']),
+    'goethe': ('괴테 독일어 시험 모의고사', 'Goethe-Zertifikat A2 · B1 · B2 · 무료', MT),
+    'telc': ('telc 독일어 시험 모의고사', 'telc Deutsch A2 · B1 · B2 · C1 HS · 무료', MT),
     'goethe-a2': ('Goethe A2 모의고사', '괴테 A2 시험 대비 · 무료', MT),
     'goethe-b1': ('Goethe B1 모의고사', '괴테 B1 시험 대비 · 무료', MT),
     'goethe-b2': ('Goethe B2 모의고사', '괴테 B2 시험 대비 · 무료', MT),
