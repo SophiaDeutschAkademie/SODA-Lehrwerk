@@ -30,9 +30,9 @@ IMG = os.path.join(ROOT, 'pdf', 'img')
 
 # 문법: (id, manifest 이름, 제목, 내려받을 때의 파일 이름, 미리 볼 쪽 셋 — 첫 쪽과 본문 두 쪽). 가로로 놓인 쪽은 '14L'(왼쪽 반) · '14R'(오른쪽 반)로 적습니다
 BOOKS = [
-    ('syntalab', 'book', '문법 교재', 'SODA Syntalab 문법 교재', [1, 12, 153]),      # 표와 문제가 한 쪽에 있는 항목(1과 E), 그림이 있는 항목(15과 B)
+    ('syntalab', 'book', '문법 교재', 'SODA Syntalab 문법 교재', [1, 5, 407]),      # 명사와 세 가지 성(1과 B), 종속절의 어순(20과 B)
     ('uebungen', 'ubook', '문법 연습', 'SODA Grammatikübungen 문법 연습', [1, 21, 25]),      # Übung 03 의 문제 쪽과 정답 쪽
-    ('c1', 'c1book', 'C1 문법 교재', 'SODA Syntalab C1 문법 교재', [1, 3, 4]),
+    ('c1', 'c1book', 'C1 문법 교재', 'SODA Syntalab C1 문법 교재', [1, 5, 93]),      # 뜻별 대응표(38과 B), bekommen 수동(42과 C)
     ('c1u', 'c1ubook', 'C1 문법 연습', 'SODA Grammatikübungen C1 문법 연습', [1, 21, 25]),      # Übung 40 의 문제 쪽과 정답 쪽
     ('anhang', 'anhang', '암기 노트', 'SODA Syntalab 부록 암기 노트', ['1L', '14L', '14R']),      # 14쪽의 왼쪽 반(완성된 표)과 오른쪽 반(빈칸)
 ]

@@ -1,17 +1,17 @@
-/* 문법 교재 PDF 의 「한 쪽 한 항목」 모양 (pdf-seite.py 와 함께 쓴다)
-   A4 세로 한 단. 쪽의 세 칸: 번호(--num) · 독일어 · 한국어(--ko). 예문과 문제의 한국어는 늘 오른쪽 칸에 있다.
-   바탕색은 핵심 한 줄에만 쓴다. 문장은 명조(PLora), 설명과 문법 표기는 고딕(PInter · PPret). */
+/* 문법 교재 PDF 의 모양 (pdf-seite.py 와 함께 쓴다)
+   A4 세로 한 단. 모든 글이 왼쪽 한 줄에서 시작하고 위에서 아래로만 읽힌다. 한 쪽에는 한 가지(설명 · 문제 · 정답)만 놓는다.
+   바탕색은 문장 틀의 칸에만, 굵은 글씨는 제목과 눈여겨볼 말에만 쓴다. 독일어 예문은 명조(PLora), 나머지는 고딕(PInter · PPret). */
 
-:root{--navy:#384568;--ink:#1D2230;--ink2:#434B5C;--mute:#6A7284;--line:#D5DAE4;--line2:#E6E9F0;--tint:#F0F2F7;
-  --num:6.5mm;--ko:48mm;--gap:4mm;--lab:33mm;
+:root{--navy:#384568;--ink:#1D2230;--ink2:#59616F;--line:#DCE0E8;--tint:#F1F3F8;
+  --text:146mm;--g:9mm;
   --sans:PInter,PPret,sans-serif;--serif:PLora,PInter,PPret,serif}
 html,body{margin:0;padding:0;background:#fff}
-body{font-family:var(--sans);color:var(--ink);font-size:10pt;line-height:1.62;-webkit-print-color-adjust:exact;print-color-adjust:exact;
+body{font-family:var(--sans);color:var(--ink);font-size:11.4pt;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact;
   word-break:keep-all;overflow-wrap:break-word;font-kerning:normal;
   /* Inter 의 문맥 대체 글자는 PDF 에서 다른 글자로 읽힌다(찾기 · 복사). 끈다 */
   font-variant-ligatures:no-contextual;font-feature-settings:"calt" 0}
 *{box-sizing:border-box}
-h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure{margin:0;padding:0}
 ol,ul{list-style:none}
 a{color:inherit;text-decoration:none}
 i,em{font-style:normal}
@@ -19,8 +19,8 @@ b,strong{font-weight:700}
 .nb{white-space:nowrap}
 .gt{font-weight:inherit}
 .pn{font-style:normal;white-space:nowrap}
-.x-e{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.7mm}
-.x-k{color:#1F6E4C;font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.7mm}
+.x-e{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.8mm}
+.x-k{color:#1F6E4C;font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.8mm}
 .x-x{color:#9A3B3B;text-decoration:line-through;text-decoration-thickness:.3mm}
 .x-m{color:var(--navy);font-weight:700}.x-f{color:#A33F58;font-weight:700}.x-n{color:#28704E;font-weight:700}
 
@@ -42,347 +42,258 @@ b,strong{font-weight:700}
 .pcv-foot{display:flex;justify-content:space-between;gap:8mm;padding-top:5mm;border-top:.3mm solid #DCDCD6;
   font-size:8pt;letter-spacing:.16em;text-transform:uppercase;color:#666;font-weight:600}
 
-/* ---------- 목차: 과마다 문법 항목까지 ---------- */
-.kM{break-after:page}
-.kM-h,.kA-h{display:flex;align-items:baseline;gap:3.5mm;padding-bottom:2.6mm;border-bottom:.5mm solid var(--navy)}
-.kM-h h1{font-size:22pt;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.1}
-.kM-h span,.kA-h span{font-size:9.5pt;color:var(--mute);font-weight:500}
-.kM ol.t{column-count:2;column-gap:9mm;margin-top:4mm}
-.kM .t li{break-inside:avoid;padding-bottom:3.4mm}
-.kM a{display:flex;align-items:baseline;gap:2mm;line-height:1.45}
-.kM a>span{flex:1;min-width:0;text-wrap:balance}
-.kM .m{padding-bottom:1.1mm;margin-bottom:.8mm;border-bottom:.25mm solid var(--line);font-size:10.6pt;font-weight:700}
-.kM .m b{flex:none;width:7.5mm;color:var(--navy);font-weight:800}
-.kM .s{padding:.4mm 0 .4mm 7.5mm;font-size:9.1pt;color:var(--ink2)}
-.kM .s b{flex:none;width:4.6mm;color:var(--navy);font-weight:700}
-.kM .pn{font-weight:600}
-.kM .s .pn{color:var(--mute)}
-
-.kU{display:grid;grid-template-columns:22mm minmax(0,1fr);break-inside:avoid;margin-top:1mm;padding-top:3mm;border-top:.3mm solid var(--navy)}
-.kU h2{font-size:10pt;font-weight:700;color:var(--navy);line-height:1.5}
-.kU li{display:grid;grid-template-columns:5mm minmax(0,1fr);font-size:9.1pt;line-height:1.55;padding-bottom:.7mm;color:var(--ink2)}
-.kU li b{color:var(--navy)}
-
-/* ---------- 과 첫머리 ---------- */
+/* ---------- 과의 첫 쪽과 목차 ---------- */
 .lk{break-before:page}
 .single .lk:first-of-type{break-before:auto}
-.kO{--f:1}.kO.d1{--f:.985}.kO.d2{--f:.97}.kO.d3{--f:.95}
-.kO-t{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7mm;align-items:end;padding-bottom:4mm;border-bottom:.5mm solid var(--navy)}
-.kO-b{position:absolute;right:0;top:-1.6mm;display:flex;align-items:center;gap:2mm;font-size:8pt;line-height:1;color:var(--mute);font-weight:500}
-.kO-b img{height:6mm}
-.kO-b b{color:var(--navy);font-size:9pt}
-.kO-n{font-family:PDisplay,PInter,sans-serif;font-size:40pt;font-weight:800;line-height:.9;color:var(--navy);letter-spacing:-.02em}
-.kO-n small{display:block;font-family:var(--sans);font-size:7.6pt;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);line-height:1;margin-bottom:2.6mm}
-.kO-t h1{font-size:19pt;font-weight:700;line-height:1.25;letter-spacing:-.015em}
-.kO-t p{font-size:10pt;color:var(--mute);line-height:1.4;margin-top:.5mm}
-.kO-c{display:grid;grid-template-columns:minmax(0,1fr) 78mm;column-gap:9mm;margin-top:4.4mm}
-.kO-i{font-size:calc(9.6pt*var(--f));line-height:1.58;color:var(--ink2)}
-.kO-i .kX-l{text-align:justify}
-.kO-i .kX-l+.kX-l{margin-top:.5mm}
-.kO-g{margin-top:3.2mm}
-.kO-g h3{font-size:9pt;font-weight:700;color:var(--navy);margin-bottom:.7mm;line-height:1.4}
-.kO-g li{position:relative;padding:.4mm 0 .4mm 5.2mm;font-size:calc(9.4pt*var(--f));line-height:1.45;color:var(--ink);text-wrap:pretty}
-.kO-g li::before{content:"";position:absolute;left:0;top:1.1mm;width:2.9mm;height:2.9mm;border:.28mm solid var(--navy);border-radius:.6mm}
-.kO-r{align-self:start;font-size:calc(9pt*var(--f))}
-.kO-r .h{display:flex;align-items:center;padding-bottom:.9mm;border-bottom:.3mm solid var(--navy);font-size:8.6pt;font-weight:700;color:var(--navy);line-height:1.3}
-.kO-r .h span{flex:1}
-.kO-r .h em{width:7mm;text-align:right;margin-right:3mm;font-weight:600;color:var(--mute);font-size:8pt}
-.kO-r .h i{flex:none;width:5mm;text-align:center;font-size:8pt;color:var(--mute);font-weight:600}
-.kO-r a{display:flex;align-items:center;min-height:calc(5.25mm*var(--f));border-bottom:.2mm solid var(--line2);line-height:1.24}
-.kO-r a b{flex:none;width:4.6mm;color:var(--navy)}
-.kO-r a>span{flex:1;min-width:0;text-wrap:balance}
-.kO-r a.x span{color:var(--ink2)}
-.kO-r a .pn{width:7mm;text-align:right;margin-right:3mm;color:var(--mute);font-weight:600;font-size:8.6pt}
-.kO-r a i:not(.pn){flex:none;width:3mm;height:3mm;margin:0 1mm;border:.28mm solid #A9B1C4;border-radius:50%}
-.kO-r p{margin-top:1.2mm;font-size:7.8pt;color:var(--mute);line-height:1.4}
+.kO-b{display:flex;align-items:center;gap:2.4mm;font-size:9pt;line-height:1;color:var(--ink2)}
+.kO-b img{height:6.4mm}
+.kO-b b{color:var(--ink)}
+.kO-n{margin-top:var(--ot,14mm);font-family:PDisplay,PInter,sans-serif;font-size:46pt;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.kO h1{margin-top:5mm;font-size:25pt;font-weight:700;line-height:1.3;letter-spacing:-.015em;text-wrap:balance}
+.kO-de{margin-top:1mm;font-size:12pt;color:var(--ink2);line-height:1.5}
+.kO-i{max-width:var(--text);margin-top:9mm;font-size:11.4pt}
+.kO-i p+p{margin-top:1.2mm}
+.kO-r{margin-top:10mm}
+.kO-r a{display:grid;grid-template-columns:9mm minmax(0,1fr) auto;align-items:baseline;max-width:var(--text);padding:var(--oy,1.25mm) 0;line-height:1.5}
+.kO-r b{color:var(--navy);font-weight:700}
+.kO-r .pn{color:var(--ink2);font-weight:500}
+.kO-r a.x{color:var(--ink2)}
+.kO-r a:not(.x)+a.x{margin-top:3.4mm}
+.kM{break-after:page}
+.kM h1{font-size:25pt;font-weight:700;line-height:1.3;letter-spacing:-.015em}
+.kM .kO-r{margin-top:5mm}
+.kM .kO-r a{padding:.42mm 0;font-size:10.6pt;line-height:1.34}
+.kM.few .kO-r{margin-top:9mm}.kM.few .kO-r a{padding:1.5mm 0;font-size:11.4pt;line-height:1.5}
 
 /* ---------- 항목 ---------- */
-.kC{margin-top:0}
-.kS{--mb:5mm;--ty:1.42mm;--ey:1.45mm;--qy:1.45mm;--f:1;margin-top:9mm}
-.kS.d1{--mb:4.2mm;--ty:1.2mm;--ey:1.2mm;--qy:1.15mm}
-.kS.d2{--mb:3.6mm;--ty:1.02mm;--ey:1.02mm;--qy:.95mm;--f:.975}
-.kS.d3{--mb:3mm;--ty:.86mm;--ey:.86mm;--qy:.78mm;--f:.95}
-.kS.top{margin-top:0}
-.kS-rev{margin-top:7mm}
-.kH{display:flex;align-items:center;gap:3mm;margin-bottom:calc(var(--mb)*.7);break-after:avoid}
-.kL{flex:none;display:flex;align-items:center;justify-content:center;width:8mm;height:8mm;border-radius:1.4mm;background:var(--navy);color:#fff;font-size:12pt;font-weight:700;line-height:1}
-.kH h2{font-size:15.5pt;font-weight:700;letter-spacing:-.012em;line-height:1.3}
+.kS{break-before:page}
+.kS.tight{--g:7.4mm}.kS.tight .kE-i+.kE-i{margin-top:3.6mm}.kS.tight .kN{margin-bottom:6mm}.kS.tight .kR{margin-bottom:6.6mm}
+.kH{display:flex;align-items:baseline;gap:4mm;margin-bottom:5mm;break-after:avoid}
+.kL{flex:none;font-size:20pt;font-weight:800;color:var(--navy);line-height:1.35}
+.kH h2{font-size:20pt;font-weight:700;letter-spacing:-.012em;line-height:1.35;text-wrap:balance}
 
-/* 핵심 한 줄: 쪽에서 바탕색이 있는 곳은 여기뿐이다 */
-.kK{display:grid;grid-template-columns:calc(var(--lab) - 4mm) minmax(0,1fr);align-items:baseline;padding:calc(var(--mb)*.58) 4mm;margin-bottom:var(--mb);background:var(--tint);border-radius:1.6mm;break-inside:avoid}
-.kK-l{font-size:9pt;font-weight:700;color:var(--navy)}
-.kK p{font-size:calc(11pt*var(--f));font-weight:600;line-height:1.55;color:var(--ink);text-wrap:pretty}
+/* 핵심: 제목 바로 아래의 큰 글. 규칙 한 줄, 예 한 줄 */
+.kK{max-width:156mm;margin-bottom:var(--g);font-size:13.2pt;line-height:1.6;font-weight:500;break-inside:avoid}
+.kK p{text-wrap:pretty}
+.kK-x{margin-top:1.4mm;color:var(--navy)}
+.kK-x+.kK-r{margin-top:3mm}
+.kK .ko{font-size:.84em;font-weight:400;color:var(--ink2)}
 
-.kX{margin-bottom:calc(var(--mb)*.8);font-size:calc(10pt*var(--f))}
-.kX-l,.kN-i,.kG-n,.kE-k{text-wrap:pretty}
-.kX-l.j{text-align:justify}
-.kX-l.lft,.kN-i.j.lft,.kO-i .kX-l.lft,.kG-n.lft{text-align:left}
-.kX-l+.kX-l{margin-top:.6mm}
-.ns br.s{display:none}
-.kT{font-size:10.6pt;font-weight:700;line-height:1.4;margin:0 0 1.6mm;break-after:avoid}
-.kN+.kT,.kN+.kE,.kN+.kW,.kN+.kX,.kN+.kB,.kN+.kI,.kN+.kF,.kN+.kFP,.kN+.kG,.kN+.kP,.kN+.kD{margin-top:calc(var(--mb)*.9)}
+.kX,.kN,.kG-n,.kP,.kD,.kR,.kZ-l,.kZ-g{max-width:var(--text)}
+.kX{margin-bottom:var(--g)}
+.kX-l,.kN-i,.kG-n,.kE-k,.kR p{text-wrap:pretty}
+.kX-l+.kX-l,.kN-i+.kN-i{margin-top:1.1mm}
+.kT{margin:0 0 3mm;font-size:13pt;font-weight:700;line-height:1.5;break-after:avoid}
+*+.kT{padding-top:2mm}
+.kT+.kX{margin-bottom:5mm}
+.kX+.kW,.kX+.kE,.kX+.kB{margin-top:-2.5mm}
+.kT+.kX+.kW,.kT+.kX+.kE,.kT+.kX+.kB{margin-top:0}
 
-/* 표: 세로줄과 바탕색이 없다. 칸 안의 글은 한 줄 */
-.kW{margin-bottom:var(--mb)}
-.kTb{width:100%;border-collapse:collapse;font-size:calc(9.8pt*var(--f)*var(--tk,1));line-height:1.5;border-bottom:.25mm solid var(--navy)}
+/* 표: 글의 길이만큼만 넓다. 가로줄만 있고 칸 안의 글은 한 줄 */
+.kW{margin-bottom:var(--g)}
+.kTb{min-width:104mm;border-collapse:collapse;font-size:calc(11.2pt*var(--tk,1));line-height:1.5}
 .kTb thead{display:table-header-group}
-.kTb th{padding:0 4mm 1.1mm 0;text-align:left;font-size:8.4pt;font-weight:600;color:var(--mute);border-bottom:.35mm solid var(--navy);white-space:nowrap}
-.kTb td{padding:var(--ty) 4mm var(--ty) 0;vertical-align:baseline;border-top:.2mm solid var(--line);white-space:nowrap}
-.kTb tbody tr:first-child td{border-top:0}
+.kTb th{padding:0 var(--cp,11mm) 1.8mm 0;text-align:left;font-size:9.4pt;font-weight:500;color:var(--ink2);border-bottom:.3mm solid var(--navy);white-space:nowrap;vertical-align:bottom}
+.kTb td{padding:1.85mm var(--cp,11mm) 1.85mm 0;vertical-align:baseline;border-bottom:.2mm solid var(--line);white-space:nowrap}
 .kTb th:last-child,.kTb td:last-child{padding-right:0}
 .kTb.f td:first-child:not(.d){font-weight:600}
-.kTb .d{font-family:var(--serif);font-size:calc(10.6pt*var(--f)*var(--tk,1))}
-.kTb th.d{font-family:var(--sans);font-size:8.4pt}
-.kTb .d strong{color:var(--navy)}
+.kTb strong{color:var(--navy)}
 .kTb .ln{display:block}
-.kTb .ko,.kTb .s,.kTb .ks{font-family:var(--sans);font-size:calc(9.2pt*var(--f)*var(--tk,1));font-weight:400;color:var(--ink2)}
+.kTb .ko,.kTb .s,.kTb .ks{font-size:.93em;font-weight:400;color:var(--ink2)}
 .kTb .ks{margin-left:3mm}
-.kTb .ln.de{font-family:var(--serif);font-size:calc(10.6pt*var(--f)*var(--tk,1))}
-.kTb .ln.de strong{color:var(--navy)}
-/* 격변화표: 격(왼쪽)과 네 성의 칸이 어느 표에서나 같은 자리에 있다 */
-.kTb.dc{table-layout:fixed}
-.kTb.dc th:first-child{width:30mm}
-.kTb.dc th{font-size:9.4pt;font-weight:700;color:var(--ink)}
-.kTb.dc th:first-child{font-size:8.4pt;font-weight:600;color:var(--mute)}
-.kTb.dc td{font-size:calc(10.2pt*var(--f)*var(--tk,1))}
-.kTb.dc td:first-child{font-size:calc(9.8pt*var(--f)*var(--tk,1))}
-.kTb.dc td strong{color:var(--navy)}
-.kTb.dc th:first-child::after{content:"";display:block;height:.7mm;margin-top:.9mm}
-.kTb th.gm::after,.kTb th.gf::after,.kTb th.gn::after,.kTb th.gp::after{content:"";display:block;height:.7mm;margin-top:.9mm;border-radius:.3mm;background:#384568}
-.kTb.dc th{border-bottom:0;padding-bottom:.6mm;vertical-align:bottom}
-.kTb.dc tbody tr:first-child td{border-top:.2mm solid var(--line)}
-.kTb th.gf::after{background:#B24A63}.kTb th.gn::after{background:#2D7A56}.kTb th.gp::after{background:#8B97A8}
+.kTb.dc{table-layout:fixed;min-width:0}
+.kTb.dc th,.kTb.dc td{padding-right:0}
+.kTb.dc th:not(:first-child){font-size:1em;font-weight:700;color:var(--ink)}
+.kTb.dc th.gm{color:var(--navy)}.kTb.dc th.gf{color:#A33F58}.kTb.dc th.gn{color:#28704E}
 .kTb .pc{display:inline-block}
 .kTb .w4{font-weight:400}
-.kTb .g2{display:grid;grid-template-columns:repeat(2,max-content);column-gap:9mm}
 .kTb [data-br] .pc,.kTb .pc [data-br]{display:inline}
-.mk.t{width:auto;margin-right:1.2mm;font-size:.9em}
 .kTb tr{break-inside:avoid}
+/* 낱말과 뜻을 둘 · 셋씩 줄을 맞춰 놓은 칸 */
+.kTb .gr{display:grid;column-gap:5mm;row-gap:.35mm;justify-content:start}
+/* 옆으로 놓으면 칸이 나뉘는 표: 예문을 제 행의 아랫줄에 */
+.kTb.st{min-width:0;width:100%}
+.kTb.st .a{break-after:avoid}
+.kTb.st .a td:first-child{font-weight:600}
+.kTb.st .a td{padding-top:2.3mm;padding-bottom:0;border-bottom:0}
+.kTb.st .b td{padding-top:.5mm;padding-bottom:2.4mm}
+.kTb.st .b td:first-child:not(.x){font-weight:400}
+.kTb.st .a:has(.gr)+.b td{padding-top:1.1mm}
+.kTb.st .b .d{font-family:var(--serif);font-size:1.08em}
+.kTb.st .b .d .ks{font-family:var(--sans);font-size:.88em}
+.kTb.st .b .ks{margin-left:4mm}
+.kTb.st .a td.two{padding-bottom:2.4mm;border-bottom:.2mm solid var(--line)}
+.kTb.st.lo .b .ks{display:block;margin-left:0}
 
-/* 도식 상자 → 제목 · 내용 · 풀이 한 줄 */
-.kG{margin-bottom:var(--mb)}
-.kG .kW,.kG .kE{margin-bottom:2mm}
-.kG-s{margin:0 0 1.4mm;font-size:calc(9.8pt*var(--f));font-weight:700;color:var(--navy);break-after:avoid}
-.kG .kE+.kG-s{margin-top:3mm}
-.kG-n{font-size:calc(9.6pt*var(--f));color:var(--ink2)}
+.kS.tight .kTb td{padding-top:1.5mm;padding-bottom:1.5mm}
+.kS.tight .kTb.st .a td{padding-top:1.7mm;padding-bottom:0}
+.kS.tight .kTb.st .b td{padding-top:.4mm;padding-bottom:1.8mm}
 
-/* 예문: 번호 · 독일어 · 한국어 */
-.kE{margin-bottom:var(--mb);border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line)}
-.kE-i{display:grid;grid-template-columns:var(--num) minmax(0,1fr) var(--ko);align-items:baseline;border-top:.2mm solid var(--line2);break-inside:avoid}
-.kE-i>*{padding-top:var(--ey);padding-bottom:var(--ey)}
-.kE-i:first-child{border-top:0}
-.kE-n{font-size:8.2pt;font-weight:600;color:var(--mute)}
-.kE-d{font-family:var(--serif);font-size:calc(11.4pt*var(--f)*var(--ek,1));line-height:1.55}
-.kE-d strong{color:var(--navy)}
-.kE-l{position:relative;white-space:nowrap}
-.kE-l.to::before{content:attr(data-s);position:absolute;left:calc(var(--num) * -1);font-family:PInter;font-size:.84em;line-height:1.845;color:var(--navy);font-weight:600}
-.kE-k,.kQ-k,.kR .k{font-family:var(--sans);font-size:calc(9.2pt*var(--f));line-height:1.5;color:var(--ink2)}
-.kE-k{align-self:stretch;padding-left:var(--gap);border-left:.3mm dotted #A9B1C4}
-.kE-k>:first-child{padding-top:.3em}
-.kE-k>b{display:block;color:var(--navy);font-weight:600}
-.kE-k>span{display:block}
+/* 도식 상자: 제목 · 내용 · 풀이 한 줄 */
+.kG{margin-bottom:var(--g)}
+.kG .kW,.kG .kE,.kG .kD,.kG .kP,.kG .kB{margin-bottom:4mm}
+.kG>:last-child{margin-bottom:0}
+.kG-s{margin:0 0 2.4mm;font-size:11.4pt;font-weight:700;color:var(--navy);break-after:avoid}
+.kG .kE+.kG-s{margin-top:6mm}
+.kG-n{color:var(--ink2);font-size:10.8pt}
+.kS>.kG-n{margin-bottom:var(--g)}
 
-/* 순서: 번호 · 할 일 · 예 */
-.kP{margin-bottom:var(--mb);font-size:calc(10pt*var(--f));border-top:.25mm solid var(--line)}
-.kP li{display:grid;grid-template-columns:var(--num) 74mm minmax(0,1fr);align-items:baseline;padding:var(--ey) 0;border-bottom:.25mm solid var(--line);break-inside:avoid}
-.kP-n{color:var(--navy);font-weight:800}
-.kP-t{font-weight:600;padding-right:4mm}
-.kP-c{font-size:.98em}
-/* 그림과 순서를 나란히: 그림 속 번호(①~④)와 순서의 번호가 짝이다 */
-.kFP{display:grid;grid-template-columns:83mm minmax(0,1fr);column-gap:8mm;align-items:center;margin-bottom:var(--mb);break-inside:avoid}
-.kFP .kF,.kFP .kP{margin-bottom:0}
-.kFP .kF svg{width:83mm}
-.kFP .kF figcaption{font-size:calc(9pt*var(--f))}
-.kFP .kP li{grid-template-columns:var(--num) minmax(0,1fr)}
-.kFP .kP-c{grid-column:2}
+/* 예문: 독일어 아래에 한국어 */
+.kE{margin-bottom:var(--g)}
+.kE-i{break-inside:avoid}
+.kE-i+.kE-i{margin-top:4.2mm}
+.kE-d{font-family:var(--serif);font-size:13pt;line-height:1.5}
+.kE-d strong,.kI-d strong{color:var(--navy)}
+.kE-l{white-space:nowrap}
+.kE.w .kE-i{display:grid;grid-template-columns:var(--ew) minmax(0,1fr);align-items:baseline}
+.kE.w .kE-i+.kE-i{margin-top:1.7mm}
+.kE-l.to::before{content:attr(data-s) " ";font-family:PInter;font-size:.86em;color:var(--navy)}
+.kE-k{margin-top:.3mm;font-size:10.6pt;line-height:1.55;color:var(--ink2)}
+.kE-k span+i::before{content:" — ";white-space:pre}
 
-/* 흐름: 마디마다 한 줄, 마디 사이의 화살표는 번호 칸에. 정한 답(마지막)은 남색 */
-.kD{margin-bottom:var(--mb);font-size:calc(10pt*var(--f));border-top:.25mm solid var(--line)}
-.kD li{display:grid;grid-template-columns:var(--num) minmax(0,1fr) minmax(0,1fr);align-items:baseline;padding:var(--ey) 0;border-bottom:.25mm solid var(--line);break-inside:avoid}
-.kD li::before{content:"↓";color:var(--navy);font-weight:600}
+/* 순서: 번호 · 할 일, 그 아래에 예 */
+.kP{margin-bottom:var(--g)}
+.kP li{display:grid;grid-template-columns:8mm minmax(0,1fr);align-items:baseline;break-inside:avoid}
+.kP li+li{margin-top:3.6mm}
+.kP-n{color:var(--navy);font-weight:700}
+.kP-t{font-weight:600}
+.kP-c{grid-column:2;color:var(--ink2)}
+
+/* 흐름: 마디마다 한 줄, 그 아래에 예 */
+.kD{margin-bottom:var(--g)}
+.kD li{display:grid;grid-template-columns:8mm minmax(0,1fr);align-items:baseline;break-inside:avoid}
+.kD li+li{margin-top:2.6mm}
+.kD li::before{content:"↓";color:var(--navy)}
 .kD li:first-child::before{content:""}
-.kD b{font-weight:600;padding-right:4mm}
-.kD span{font-size:.96em;color:var(--ink2)}
+.kD b{font-weight:600}
+.kD span{grid-column:2;color:var(--ink2)}
 .kD .end b{color:var(--navy);font-weight:700}
-.kG .kD,.kG .kP,.kG .kB{margin-bottom:2mm}
 
-/* 문장 틀 */
-.kB{margin-bottom:var(--mb);break-inside:avoid}
-.kB-r{display:flex;gap:1.6mm}
-.kB-c{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.4mm;padding:1.5mm 3mm;border:.3mm solid var(--line);border-radius:1.4mm;white-space:nowrap}
-.kB-p{font-size:7.8pt;font-weight:700;color:var(--mute);line-height:1.2;min-height:1.2em}
-.kB-w{font-family:var(--serif);font-size:calc(11pt*var(--f));font-weight:600;line-height:1.4;text-align:center}
-.kB-r:has(.long) .kB-c:not(.long){flex:0 0 auto}
-.kB-c.long{flex:1 1 0;min-width:0;white-space:normal}
-.kB-c.long .kB-w{text-wrap:balance}
-.kB-c.v{background:var(--navy);border-color:var(--navy);color:#fff}
-.kB-c.v .kB-p{color:#D5DBEA}
-.kB-c.e{border:.45mm solid var(--navy);color:var(--navy)}
-.kB-c.e .kB-p{color:var(--navy)}
-.kB-t{margin-top:1.6mm;font-size:9.4pt;color:var(--ink2)}
+/* 문장 틀: 자리마다 칸 하나. 동사만 짙은 칸 */
+.kB{margin-bottom:6mm;break-inside:avoid}
+.kB+:not(.kB){margin-top:calc(var(--g) - 6mm)}
+.kB-r{display:flex;gap:1.5mm}
+.kB-c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:1.7mm 4.2mm 1.9mm;border-radius:1.3mm;background:var(--tint);white-space:nowrap;font-size:11.6pt;line-height:1.4}
+.kB-p{font-size:8.4pt;color:var(--ink2);line-height:1.3;min-height:1.3em}
+.kB-w{text-align:center}
+.kB-c.long{flex:0 1 auto;min-width:0;white-space:normal}
+.kB-r.tight{gap:1mm}.kB-r.tight .kB-c{padding-left:2.4mm;padding-right:2.4mm;flex-shrink:1;font-size:11pt}
+.kB-c.v{background:var(--navy);color:#fff;font-weight:700}
+.kB-c.v .kB-p{color:#D5DBEA;font-weight:500}
+.kB-c.e{background:#D8DEEC;font-weight:700}
+.kB-t{margin-top:1.8mm;font-size:10.6pt;color:var(--ink2)}
 
 /* 그림 */
-.kF{margin:0 0 var(--mb);text-align:center;break-inside:avoid}
-.kF svg{width:112mm;height:auto;max-width:100%;overflow:visible}
-.kF figcaption{font-size:calc(9.4pt*var(--f));color:var(--ink2);margin-top:1.8mm;line-height:1.55}
+.kF{margin-bottom:var(--g);break-inside:avoid}
+.kF svg{width:124mm;height:auto;max-width:100%;overflow:visible;display:block}
+.kF figcaption{margin-top:3mm;font-size:10.6pt;color:var(--ink2);line-height:1.6;max-width:var(--text)}
 .kF figcaption .c{display:block}
-.kF figcaption .m{color:var(--mute)}
-.kF figcaption b.n{font-weight:700;font-size:.94em}
+.kF figcaption b.n{font-weight:700}
 .kF figcaption .f-a{color:var(--navy)}.kF figcaption .f-okt{color:#1F6E6A}.kF figcaption .f-wt{color:#5A5F9C}.kF figcaption .f-t{color:var(--ink)}
 .kF svg text{font-family:var(--sans)}
-/* 1~37과의 그림: 앱의 색 그대로. 폭(--fw)은 pdf-seite.js 가 글자 크기에 맞춰 정한다 */
-.kF.o svg{width:calc(var(--fw,120mm)*var(--fk,1));max-width:100%}
-.kS.d1 .kF.o{--fk:.96}.kS.d2 .kF.o{--fk:.92}.kS.d3 .kF.o{--fk:.88}
-.kI{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7mm;align-items:center;margin-bottom:var(--mb);break-inside:avoid}
-.kI img{width:50mm;height:auto;display:block;border-radius:1.2mm}
-.kS.d1 .kI img{width:45mm}.kS.d2 .kI img{width:41mm}.kS.d3 .kI img{width:37mm}
-.kI-d{display:block;font-family:var(--serif);font-size:12.5pt;line-height:1.45;text-wrap:balance}
-.kI-k+.kI-d{margin-top:1.6mm}
-/* 장면이 둘인 사진: 반쪽씩 제 설명 옆에 */
-.kI.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
-.kI-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:4.5mm;align-items:center}
-.kI-s{--iw:50mm;display:block;width:calc(var(--iw)*.488);overflow:hidden;border-radius:1.2mm}
+.kF.o svg{width:var(--fw,120mm)}
+.kI{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8mm;align-items:center;margin-bottom:var(--g);break-inside:avoid}
+.kI img{width:54mm;height:auto;display:block;border-radius:1.2mm}
+.kI-d{display:block;font-family:var(--serif);font-size:13pt;line-height:1.5;text-wrap:balance}
+.kI-k{display:block;font-size:10.6pt;line-height:1.55;color:var(--ink2)}
+.kI-k+.kI-d{margin-top:3mm}
+.kI.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.kI-s{--iw:80mm;display:block;width:calc(var(--iw)*.488);overflow:hidden;border-radius:1.2mm;margin-bottom:3mm}
 .kI.two .kI-s img{width:var(--iw);max-width:none;border-radius:0}
 .kI-s.r img{margin-left:calc(var(--iw)*-.512)}
-.kI.two .kI-d{font-size:11.4pt}
-.kI.two .kI-k{font-size:9.2pt}
-.kS.d1 .kI-s{--iw:45mm}.kS.d2 .kI-s{--iw:41mm}.kS.d3 .kI-s{--iw:37mm}
-.kI-d strong{color:var(--navy)}
-.kI-k{display:block;margin-top:.8mm;font-size:9.4pt;color:var(--mute)}
 
-/* 알아 두기: 왼쪽 이름, 오른쪽 글 */
-.kN{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);column-gap:0;padding:calc(var(--ey)*1.35) 0;border-top:.25mm solid var(--line);break-inside:avoid;font-size:calc(10pt*var(--f))}
-.kN-l{font-size:9.4pt;font-weight:700;color:var(--navy);line-height:1.5;padding:.2mm 4mm 0 0}
-.kN-i.j{text-align:justify}
-.kN-i .de,.kN-i.de{font-family:var(--serif);font-size:1.055em}
-.kN-i .de strong,.kN-i.de strong{color:var(--navy)}
-.kN-i+.kN-i{margin-top:.5mm}
-.kN strong{font-weight:700}
-.mk{display:inline-block;width:4.6mm;font-family:PInter;font-weight:700;font-size:.95em;color:var(--navy)}
+/* 알아 두기: 이름 아래에 글 */
+.kN{margin-bottom:7.5mm;break-inside:avoid}
+.kN-l{margin-bottom:.8mm;font-size:11.4pt;font-weight:700;line-height:1.6}
+.kN-w{margin-left:2.4mm;font-size:9pt;font-weight:500;color:var(--ink2)}
+.kN strong{font-weight:600}
+.mk{display:inline-block;width:5.4mm;font-family:PInter;font-weight:700;color:var(--navy)}
 .mk.n{color:#9A3B3B}
-.kN-i.m{padding-left:4.6mm;text-indent:-4.6mm}
+.mk.t{width:auto;margin-right:1.2mm;font-size:.9em}
+.kN-i.m{padding-left:5.4mm;text-indent:-5.4mm}
 .kN-i.m>*{text-indent:0}
-
-/* 바로 확인 */
-.kQ{margin-top:calc(var(--mb)*.7);break-inside:avoid}
-.kQ-h{display:flex;align-items:center;gap:2.6mm;padding-bottom:1.5mm;border-bottom:.45mm solid var(--navy);margin-bottom:.8mm;break-after:avoid}
-.kQ-h b{font-size:8.6pt;font-weight:700;color:#fff;background:var(--navy);border-radius:1mm;padding:.5mm 2mm;line-height:1.45}
-.kQ-h span{font-size:10pt;font-weight:600}
-.kQ-a{margin-left:auto;font-size:8.4pt;font-weight:600;color:var(--mute)}
-.kQ-i{display:grid;grid-template-columns:var(--num) minmax(0,1fr) var(--ko);align-items:baseline;padding:var(--qy) 0;break-inside:avoid}
-.kQ-n{font-size:10pt;font-weight:700;color:var(--navy)}
-.kQ-s{font-family:var(--serif);font-size:calc(11pt*var(--f)*var(--qk,1));line-height:1.55;white-space:nowrap}
-.kQ-s.ko{font-family:var(--sans);font-size:calc(10pt*var(--f));font-weight:600}
-.kQ-s .a,.kQ-s .b{display:inline}
-.kQ-s .b::before{content:" "}
-.kQ.two .kQ-s .b{display:block}
-.kQ.two .kQ-s .b::before{content:none}
-.kQ-s u{display:inline-block;width:2.85em;height:.95em;margin:0 .5mm;border-bottom:.3mm solid var(--ink);text-decoration:none;vertical-align:baseline}
-.kQ-k{padding-left:var(--gap)}
-.kQ-k:empty{display:none}
-.kQ-i:has(.kQ-k:empty) .kQ-s{grid-column:2/4}
-.kQ-o{grid-column:2/4;display:grid;column-gap:4mm;font-size:calc(9.8pt*var(--f));line-height:1.5;padding-top:.3mm}
-.kQ-o[data-cols="4"]{grid-column:2/3;grid-template-columns:repeat(4,minmax(0,1fr))}
-.kQ-o[data-cols="4w"]{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kQ-o[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kQ-o[data-cols="1"]{grid-template-columns:minmax(0,1fr)}
-.kQ-o>span{display:flex;align-items:baseline;gap:1.7mm;white-space:nowrap}
-.kQ-o i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:3.9mm;height:3.9mm;border:.28mm solid #8790A5;border-radius:50%;font-size:7.4pt;font-weight:600;color:var(--ink2);line-height:1;transform:translateY(-.15mm)}
+.kS-go{display:block;width:max-content;font-size:10pt;font-weight:600;color:var(--navy)}
 
 /* 많이 하는 실수 */
-.kR{padding:calc(var(--mb)*.48) 0;font-size:calc(10pt*var(--f));border-top:.25mm solid var(--line);break-inside:avoid}
-.kH+.kR{border-top:0;padding-top:0}
-.kR-h{display:flex;align-items:baseline;gap:3mm;margin-bottom:.8mm}
-.kR-h b{font-size:8.6pt;font-weight:700;color:var(--mute)}
-.kR-h strong{font-size:10.4pt;font-weight:700}
-.kR-x{display:grid;grid-template-columns:var(--num) minmax(0,1fr) var(--ko);align-items:baseline}
-.kR-x i{font-size:10pt;font-weight:700}
-.kR-x .d{font-family:var(--serif);font-size:calc(11pt*var(--f)*var(--rk,1));line-height:1.55;white-space:nowrap}
-.kR-x .k{padding-left:var(--gap)}
-.kR-x.no i{color:#9A3B3B}.kR-x.no .d{color:#6F7789}
+.kR{margin-bottom:8mm;break-inside:avoid}
+.kR-h{display:flex;gap:0;margin-bottom:1mm;font-size:11.4pt;font-weight:700}
+.kR-h b{flex:none;width:7mm;color:var(--navy)}
+.kR-x{display:flex;flex-wrap:wrap;align-items:baseline;padding-left:7mm}
+.kR-x i{flex:none;width:6mm;font-weight:700}
+.kR-x .d{max-width:calc(100% - 6mm);font-family:var(--serif);font-size:12.8pt;line-height:1.6}
+.kR-x .k{margin-left:4mm;font-size:10.6pt;color:var(--ink2)}
+.kR-x.no .k.lo{flex:0 0 100%;margin:0 0 0 6mm}
+.kR-x.no i{color:#9A3B3B}.kR-x.no .d{color:var(--ink2)}
 .kR-x.ok i{color:var(--navy)}
-.kR-x.ok .d{font-weight:600;color:var(--navy)}
-.kR p{margin:.6mm 0 0 var(--num);font-size:.96em;color:var(--ink2)}
-.kR-h+p{margin:0 0 .7mm var(--num)}
+.kR-x.ok .k{flex:0 0 100%;margin:0 0 0 6mm}
+.kR p{margin-left:13mm;font-size:10.6pt;color:var(--ink2)}
+.kR-h+p{margin:0 0 1mm 7mm}
 
 /* 이 과 정리 */
-.kZ h2{font-size:13pt;font-weight:700;color:var(--navy);padding-bottom:1.6mm;border-bottom:.45mm solid var(--navy)}
-.kZ-i{display:grid;grid-template-columns:5.6mm 50mm minmax(0,1fr);align-items:baseline;padding:calc(var(--ey)*1.12) 0;border-bottom:.2mm solid var(--line);break-inside:avoid;font-size:calc(9.8pt*var(--f))}
-.kZ-i.one{grid-template-columns:5.6mm minmax(0,1fr)}
-.kZ-i i{width:3mm;height:3mm;border:.3mm solid var(--navy);border-radius:.6mm;transform:translateY(.35mm)}
-.kZ-i b{font-weight:700;padding-right:4mm;text-wrap:balance}
-.kZ-i.one b{padding-right:0}
-.kZ+.kN{border-top:0;margin-top:2mm}
+.kZ-l{margin-bottom:11mm}
+.kZ-i{padding:2mm 0;border-bottom:.2mm solid var(--line);break-inside:avoid;text-wrap:pretty}
+.kZ-i:first-child{padding-top:0}
+.kZ-g{margin-bottom:11mm}
+.kZ-g li{display:grid;grid-template-columns:8mm minmax(0,1fr);align-items:baseline;padding:1mm 0;break-inside:avoid}
+.kZ-g i{width:3.4mm;height:3.4mm;border:.3mm solid var(--navy);border-radius:.6mm;transform:translateY(.4mm)}
+
+/* 문제 */
+.kQ{margin-bottom:9mm}
+.kQ-h{display:flex;align-items:baseline;gap:3mm;margin-bottom:2.8mm;font-size:12.6pt;line-height:1.5;break-after:avoid}
+.kQ-h h3{font-size:inherit;font-weight:700}
+.kQ-b{font-weight:800;color:var(--navy)}
+.kQ-i{display:grid;grid-template-columns:8mm max-content minmax(0,1fr);align-items:baseline;break-inside:avoid}
+.kQ-i+.kQ-i{margin-top:4.2mm}
+.kQ-n{font-weight:700;color:var(--navy)}
+.kQ-s{font-family:var(--serif);font-size:12.8pt;line-height:1.55;white-space:nowrap}
+.kQ-s.ko{font-family:var(--sans);font-size:11.4pt;font-weight:600}
+.kQ-s .a,.kQ-s .b{display:inline}
+.kQ-s .b::before{content:" "}
+.kQ-s.brk{grid-column:2/4}
+.kQ-s.brk .b{display:block}
+.kQ-s.brk .b::before{content:none}
+.kQ-s.wrap{grid-column:2/4;white-space:normal}
+.kQ-s u{display:inline-block;width:13mm;height:.95em;margin:0 .6mm;border-bottom:.3mm solid var(--ink);text-decoration:none;vertical-align:baseline}
+.kQ-k{padding-left:5mm;font-size:10.6pt;color:var(--ink2);white-space:nowrap}
+.kQ-k.lo{grid-column:2/4;padding-left:0}
+.kQ-o{grid-column:2/4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.6mm;font-size:11.2pt;line-height:1.52}
+.kQ-o[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kQ-o[data-cols="1"]{grid-template-columns:minmax(0,1fr)}
+.kQ-o>span{display:flex;align-items:baseline;white-space:nowrap}
+.kQ-o i{flex:none;width:5mm;font-size:10pt;color:var(--ink2)}
 
 /* 정답과 해설 · 용어 풀이 */
-.kA-h{margin-bottom:3mm}
-.kA-h h2{font-size:13pt;font-weight:700;color:var(--navy)}
-.kA-c{column-count:2;column-gap:9mm;font-size:calc(9pt*var(--f));line-height:1.5}
-.kA-g{padding-bottom:calc(var(--mb)*.56)}
-.kA-g h3{font-size:1em;font-weight:700;margin-bottom:.5mm;break-after:avoid}
-.kA-g h3 b{color:var(--navy);margin-right:1.6mm}
-.kA-g li{display:grid;grid-template-columns:4mm 4mm minmax(0,1fr);align-items:baseline;break-inside:avoid}
-.kA-g li>b{color:var(--mute);font-weight:600}
+.kA-g{margin-bottom:4.4mm}
+.kA-g h3{margin-bottom:1mm;font-size:11.4pt;font-weight:700;break-after:avoid}
+.kA-g h3 b{margin-right:2.6mm;color:var(--navy);font-weight:800}
+.kA-g li{display:grid;grid-template-columns:7mm 6mm minmax(0,1fr);align-items:baseline;padding:.3mm 0;font-size:10.6pt;line-height:1.5;break-inside:avoid}
+.kA-g li>b{color:var(--ink2);font-weight:500}
 .kA-g li>i{font-weight:700;color:var(--navy)}
 .kA-g strong{font-weight:600}
-.kA-g em{color:var(--mute)}
+.kA-g em{color:var(--ink2)}
 .kA-g em::before{content:"— "}
-.kV dl{column-count:2;column-gap:9mm}
-.kV-i{break-inside:avoid;padding:calc(var(--ey)*.9) 0;border-bottom:.2mm solid var(--line2);font-size:calc(8.8pt*var(--f));line-height:1.5}
-.kV-i dt{font-weight:700;font-size:1.045em}
-.kV-i dd{color:var(--ink2)}
-.kV-i dd span[lang]{display:block;color:var(--mute)}
-.kV.sh dt span[lang]{font-weight:400;font-size:.957em;color:var(--mute);margin-left:2.4mm}
-.kV.bk h2{font-size:22pt;font-weight:800}
+.kV-i{display:grid;grid-template-columns:34mm minmax(0,1fr);align-items:baseline;padding:1.4mm 0;border-bottom:.2mm solid var(--line);font-size:10.4pt;line-height:1.55;break-inside:avoid}
+.kV-i dt{font-weight:700}
+.kS.tight .kV-i{padding:.9mm 0;font-size:10.2pt;line-height:1.5}
+.kV-i dd span[lang]{color:var(--ink2)}
+
+/* 둘째 쪽부터의 머리: 어느 항목인지만 작게 */
+.kJ{break-before:page;break-after:avoid;margin-bottom:6mm;font-size:10pt;color:var(--ink2);line-height:1.5}
+.kJ b{margin-right:2.4mm;color:var(--navy)}
+@media screen{html{width:var(--pw)}}
 
 /* 그림 속 색: 남색 짙기와 선 모양으로만 나눈다 */
-.f-t{fill:var(--ink)}.f-m{fill:var(--mute)}.f-a{fill:var(--navy)}.f-w{fill:#fff}
+.f-t{fill:var(--ink)}.f-m{fill:var(--ink2)}.f-a{fill:var(--navy)}.f-w{fill:#fff}
 .f-okt,.f-gn{fill:#1F6E6A}.f-not{fill:#8A4B4B}.f-wt{fill:#5A5F9C}.f-gm{fill:var(--navy)}.f-gf{fill:#8E4A66}
 .f-box{fill:#fff;stroke:#BCC3D1;stroke-width:1.5}
 .f-boxa{fill:#E9ECF5;stroke:var(--navy);stroke-width:1.5}
 .f-boxo{fill:#E6F2F1;stroke:#1F6E6A;stroke-width:1.5}
 .f-boxw{fill:#ECECF7;stroke:#5A5F9C;stroke-width:1.5}
 .f-boxn{fill:#F6ECEC;stroke:#8A4B4B;stroke-width:1.5}
-.f-boxs{fill:var(--tint);stroke:var(--mute);stroke-width:1.5}
-.f-ln{stroke:var(--mute);stroke-width:2;fill:none}.f-la{stroke:var(--navy);stroke-width:2.5;fill:none}
+.f-boxs{fill:var(--tint);stroke:var(--ink2);stroke-width:1.5}
+.f-ln{stroke:var(--ink2);stroke-width:2;fill:none}.f-la{stroke:var(--navy);stroke-width:2.5;fill:none}
 .f-lo{stroke:#1F6E6A;stroke-width:2.5;fill:none}.f-lw{stroke:#5A5F9C;stroke-width:2.5;fill:none}
-.f-mki{fill:var(--mute)}.f-mka{fill:var(--navy)}.f-mko{fill:#1F6E6A}.f-mkn{fill:#8A4B4B}.f-mkw{fill:#5A5F9C}
-
-/* 복습 문제는 두 줄로 나란히(앞 과의 내용이라 짧다) */
-.kS-rev .kQ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9mm}
-.kS-rev .kQ-h{grid-column:1/-1}
-.kS-rev .kQ-i{display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:3mm;position:relative;padding-left:var(--num)}
-.kS-rev .kQ-n{position:absolute;left:0}
-.kS-rev .kQ-s{font-size:calc(10.6pt*var(--f)*var(--qk,1))}
-.kS-rev .kQ-k{padding-left:0;white-space:nowrap}
-.kS-rev .kQ-o{flex:0 0 100%;min-width:0;max-width:100%}
-.kS-rev .kQ-o[data-cols="f"]{display:flex;column-gap:5mm}
-.kS-rev .kQ-s.brk .b{display:block}
-.kS-rev .kQ-s.brk .b::before{content:none}
-
-/* 내 문장: 남는 자리에 쓰는 줄 */
-.kY{margin-top:calc(var(--mb)*1.1);break-inside:avoid}
-.kY h3{font-size:10pt;font-weight:600;color:var(--ink);line-height:1.4}
-.kY h3 em{margin-left:2.4mm;font-size:9pt;font-weight:400;color:var(--mute)}
-.kY i{display:block;height:9.5mm;border-bottom:.2mm solid #A9B1C4}
-
-/* 두 쪽에 걸친 항목의 둘째 쪽 머리 */
-.kJ{display:flex;align-items:center;gap:2.6mm;padding-bottom:2mm;margin-bottom:4mm;border-bottom:.25mm solid var(--line);font-size:9.6pt;font-weight:600;color:var(--ink2);line-height:1.4;break-before:page;break-after:avoid}
-.kJ b{display:inline-flex;align-items:center;justify-content:center;width:5.2mm;height:5.2mm;border:.35mm solid var(--navy);border-radius:1mm;color:var(--navy);font-size:8.6pt;line-height:1}
-.kJ em{margin-left:auto;font-weight:500;color:var(--mute);font-size:8.6pt}
-
-/* 책 뒤의 정답 */
-.kA-L{padding:1mm 0 2.4mm;break-after:avoid;break-inside:avoid}
-.kA-L h2{font-size:10.6pt;font-weight:700;padding-bottom:1mm;border-bottom:.3mm solid var(--navy)}
-.kA-L b{color:var(--navy);margin-right:2.4mm;font-weight:800}
-.kA.bk,.kV.bk{margin-top:0}
-.kA.bk .kA-h h2{font-size:22pt;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.kA-g+.kA-L{margin-top:3mm}
-.kA-g{break-inside:avoid}
-
-/* ---------- 쪽 나누기 ---------- */
-.kS.pb{break-before:page}
-@media screen{html{width:var(--pw)}}
+.f-mki{fill:var(--ink2)}.f-mka{fill:var(--navy)}.f-mko{fill:#1F6E6A}.f-mkn{fill:#8A4B4B}.f-mkw{fill:#5A5F9C}
 
 /* 1~37과 그림의 색(앱과 같음) */
 .kF.o .f-t{fill:var(--ink)}.kF.o .f-m{fill:#5B6373}.kF.o .f-a,.kF.o .f-gm{fill:#384568}.kF.o .f-w{fill:#fff}
