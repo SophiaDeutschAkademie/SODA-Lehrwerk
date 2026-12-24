@@ -110,8 +110,7 @@ def voka_pages(pdf):
 
 
 def shots():
-    """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check.
-    syntalab-1 · uebungen-1 · voka-b1 의 작은 그림은 홈의 「PDF 교재」 줄(assets/lern/toc.js 의 pdfHTML)도 쓰므로, 이름을 바꾸면 그쪽도 함께 고칩니다."""
+    """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check"""
     out = [('%s-%d' % (bid, p), GP + MAN[key]['file'], p) for bid, key, _, _, _, ps in BOOKS for p in ps]
     for x in [w[0] for w in WORDS] + [f[0] for f in FIELDS]:
         pdf = VP + 'vokalab-%s-all.pdf' % x
