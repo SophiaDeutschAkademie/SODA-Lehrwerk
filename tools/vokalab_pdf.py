@@ -6,9 +6,9 @@
     python3 tools/vokalab_pdf.py b1 --exam    # B1 시험용만
     python3 tools/vokalab_pdf.py --stats      # 예문 굵은 글씨 표시 비율만 출력
 
-vokalab/data/words.js 를 읽어 「접어서 가리기 + 예문」 모양의 A4 PDF를 만든다.
-첫 쪽(쓰는 법·기호·차례) → 단어 쪽(한 쪽에 14단어) → 찾아보기(ABC순) 순서다.
-단어 쪽은 가운데 접는 선을 기준으로 왼쪽이 독일어(단어·예문), 오른쪽이 뜻·해석이다.
+vokalab/data/words.js 를 읽어 「하루 한 쪽」 모양의 A4 PDF를 만든다.
+첫 쪽(쓰는 법·기호·차례) → 단어 쪽(한 쪽에 10단어, 70단어마다 확인 쪽) → 찾아보기(ABC순) 순서다.
+단어 쪽은 가운데 접는 선을 기준으로 왼쪽이 독일어(단어·예문), 오른쪽이 뜻·해석과 독일어를 쓰는 자리다.
 모든 줄의 높이가 같고, 내용이 길면 그 칸의 글자만 줄여서 맞춘다.
 
 필요한 것: Chrome 또는 Chromium(환경 변수 CHROME 으로 경로 지정 가능),
@@ -18,6 +18,7 @@ pikepdf 또는 pypdf(다시 압축하고 문서 정보를 넣는다).
 단어 자료가 같으면 만들어지는 파일도 같다(만든 시각을 넣지 않는다).
 """
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -521,7 +522,8 @@ def ex_html(de, pos, ex):
 
 # ---------------------------------------------------------------- HTML
 # 치수: A4(595.28 × 841.89pt), 바깥 여백 12mm, 접는 선 105mm.
-# 접는 선을 가운데 두고 왼쪽과 오른쪽의 칸 폭이 같다: 번호·복습 칸 30.4pt, 글 칸 213pt.
+# 접는 선을 가운데 두고 왼쪽과 오른쪽의 글 칸 폭이 같다(252pt). 번호는 첫 줄의 오른쪽 끝에, 복습 동그라미는 바깥 여백에 둔다.
+# 한 쪽에 10줄이고 줄 높이는 72.66pt 다.
 CSS = r'''
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
@@ -542,7 +544,7 @@ a{color:inherit;text-decoration:none}
 .pill{margin-left:8pt;border:.9pt solid #374567;border-radius:9pt;font-weight:600;font-size:7.9pt;color:#374567;
   padding:0 6.6pt;height:13.1pt;line-height:11.3pt;white-space:nowrap}
 .pill.x{background:#374567;color:#fff;margin-left:4.5pt;font-family:var(--kr)}
-.hd .dt{position:absolute;left:275.4pt;bottom:8.6pt;font-family:var(--kr);font-size:8.2pt;color:#5e6e83;line-height:1}
+.hd .dt{position:absolute;left:275.22pt;bottom:8.6pt;font-family:var(--kr);font-size:8.2pt;color:#5e6e83;line-height:1}
 .hd .dt i{display:inline-block;width:21pt;height:8pt;margin:0 2pt 0 5pt;border-bottom:.6pt solid #8b97a8;vertical-align:-1.4pt}
 .hd .rg{margin-left:auto;font-weight:600;font-size:10.5pt;color:#1f2e4a;white-space:nowrap}
 .hd .rg span{font-family:var(--kr);font-weight:600;margin-right:3pt}
@@ -550,31 +552,37 @@ a{color:inherit;text-decoration:none}
   font-family:var(--kr);font-size:7.2pt;color:#8b97a8}
 .sh b{font-weight:600;color:#5e6e83}
 .sh .c{position:absolute;bottom:5.4pt;line-height:1}
-.sh .c1{left:38.8pt}
-.sh .c2{left:275.4pt}
-.sh .d{position:absolute;bottom:5.7pt;width:30.4pt;font-size:6pt;color:#5e6e83;line-height:1;
-  display:flex;justify-content:space-between;letter-spacing:-.03em}
-.sh .d span{width:8.8pt;display:flex;justify-content:center;white-space:nowrap}
-.sh .d1{left:0}.sh .d2{right:0}
+.sh .c1{left:0}
+.sh .c2{left:275.22pt}
+/* 복습할 날: 1일 · 3일 · 7일 뒤의 날짜를 적는 자리 */
+.sh .rv{position:absolute;right:0;bottom:4.4pt;display:flex;align-items:flex-end;line-height:1;white-space:nowrap}
+.rv b{margin-right:6pt}
+i{font-style:normal}
+.rv i,.ck i,.lg dt i{display:flex;align-items:center;justify-content:center;border:.6pt solid #a3afbf;border-radius:50%;
+  font-family:VInter,Inter;font-weight:600;line-height:1;color:#8b97a8}
+.rv i{width:8pt;height:8pt;font-size:4.9pt;margin-bottom:-.8pt}
+.rv span{width:31pt;height:11pt;border-bottom:.6pt solid #a3afbf;margin:0 8pt 0 2.5pt}
+.rv span:last-child{margin-right:0}
 .fold{position:absolute;left:105mm;top:52pt;height:748.6pt;width:.75pt;margin-left:-.375pt;
   background:repeating-linear-gradient(to bottom,#b4becd 0,#b4becd 2.2pt,transparent 2.2pt,transparent 4.4pt)}
 .fl{position:absolute;right:calc(105mm + 5pt);top:60.6pt;
   font-family:var(--kr);font-size:6.8pt;color:#5e6e83;line-height:1;white-space:nowrap}
-/* 단어 줄 */
+/* 단어 줄. 줄 아래의 가로줄은 뜻 쪽에서 독일어를 쓰는 줄이기도 하다 */
 .rows{position:absolute;left:12mm;right:12mm;top:74pt}
-.r{position:relative;height:51.9pt;border-bottom:.65pt solid #dde2ea}
-.mk{position:absolute;top:0;bottom:0;width:30.4pt;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.mk.a{left:0}.mk.b{right:0}
-.no{font-size:7.4pt;color:#6d7b8f;line-height:1;white-space:nowrap}
-i{font-style:normal}
+.r{position:relative;height:72.66pt;border-bottom:.65pt solid #c3ccd8}
+/* 번호: 표제어와 뜻의 첫 줄 오른쪽 끝. 세로 자리는 FIT 의 marks 가 첫 줄의 글자 밑선에 맞춘다 */
+.no{position:absolute;top:0;width:252.02pt;text-align:right;font-size:7.4pt;line-height:1;color:#7c899b;white-space:nowrap}
+.no.a{left:0}.no.b{left:275.22pt}
 .no i{font-size:6.6pt;color:#0e756e;margin-left:1.4pt}
-.ck{align-self:stretch;display:flex;justify-content:space-between;font-family:VInter,Inter;font-weight:400;
-  font-size:10.6pt;line-height:1;color:#b4becd;margin:3.2pt -.9pt 0}
-.de,.ko{position:absolute;top:0;bottom:0;width:213pt;display:flex;flex-direction:column;justify-content:center;
+/* 복습 동그라미: 바깥 여백에 세로로 셋(1일 · 3일 · 7일 뒤) */
+.ck{position:absolute;top:50%;transform:translateY(-50%);width:9pt}
+.ck.a{left:-13.4pt}.ck.b{right:-13.4pt}
+.ck i{width:9pt;height:9pt;margin:1.5pt 0;font-size:5.5pt}
+.de,.ko{position:absolute;top:0;bottom:0;width:252.02pt;display:flex;flex-direction:column;justify-content:center;
   --v:1}
-.de{left:38.8pt}
-.ko{left:275.4pt;font-family:var(--kr)}
-.hw{font-weight:600;font-size:calc(11.6pt*var(--v));line-height:1.25;text-align:justify}
+.de{left:0}
+.ko{left:275.22pt;font-family:var(--kr);justify-content:flex-end}
+.hw{font-weight:600;font-size:calc(13.5pt*var(--v));line-height:1.22;text-align:justify;margin-right:var(--nw,30pt)}
 .hw .l{--k:1;font-size:calc(1em*var(--k))}
 .s,.s span{font-weight:400;color:#5e6e83}
 .bar{font-weight:400;color:#8b97a8;margin:0 -.02em}
@@ -584,32 +592,58 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
 .um{position:relative;display:inline-block;transform:scaleX(1.28);margin:0 .07em 0 .05em}
 .um:after{content:"¨";position:absolute;left:50%;top:.13em;transform:translateX(-50%) scaleX(.86);font-weight:600}
 .vc{font-weight:400;font-size:.74em;color:#5e6e83;margin-left:.6em;white-space:nowrap}
-.al{font-weight:400;font-size:calc(8.3pt*var(--v));line-height:1.3;color:#5e6e83;text-align:justify}
-.al.in{margin-left:6.5pt;white-space:nowrap;font-size:calc(8.3pt*var(--v)*var(--k))}
-.ex{--k:1;font-family:VLora,Lora,'Noto Serif',Georgia,serif;font-size:calc(9.3pt*var(--k)*var(--v));line-height:1.33;
-  color:#293853;margin-top:calc(3.2pt*var(--v));text-align:justify;hyphens:manual;
+.al{font-weight:400;font-size:calc(9.2pt*var(--v));line-height:1.3;color:#5e6e83;text-align:justify}
+.al.in{margin-left:6.5pt;white-space:nowrap;font-size:calc(9.2pt*var(--v)*var(--k))}
+.ex{--k:1;font-family:VLora,Lora,'Noto Serif',Georgia,serif;font-size:calc(11.5pt*var(--k)*var(--v));line-height:1.32;
+  color:#293853;margin-top:calc(4pt*var(--v));text-align:justify;hyphens:manual;
   hyphenate-limit-chars:7 3 3}
 .ex.hy{hyphens:auto;-webkit-hyphens:auto}
 .ex b{font-weight:700;color:#1f2e4a;hyphens:none;-webkit-hyphens:none}
 .ex.sm b{hyphens:manual;-webkit-hyphens:manual}
 .ex.au b{hyphens:auto;-webkit-hyphens:auto}
-.mn{--k:1;font-size:calc(10.7pt*var(--k)*var(--v));line-height:1.33;color:#5e6e83;text-align:justify;word-break:keep-all}
+.mn{--k:1;font-size:calc(12.2pt*var(--k)*var(--v));line-height:1.3;color:#5e6e83;text-align:justify;word-break:keep-all;
+  margin-right:var(--nw,30pt)}
 .mn b{font-weight:600;color:#1f2e4a}
 .mn .pos{font-size:.68em;margin-left:4.5pt;white-space:nowrap}
-.tr{--k:1;font-size:calc(8.8pt*var(--k)*var(--v));line-height:1.4;color:#5e6e83;margin-top:calc(3pt*var(--v));
+.tr{--k:1;font-size:calc(10.6pt*var(--k)*var(--v));line-height:1.36;color:#5e6e83;margin-top:calc(3.2pt*var(--v));
   text-align:justify;word-break:keep-all}
 .tr.ba{word-break:normal}
 .ex.hy:after{content:"";display:inline-block;width:0}      /* 이것이 없으면 Chrome 이 문장의 마지막 낱말은 나누지 않는다 */
 .mn.ba{word-break:normal}
 .al{margin-top:calc(1.2pt*var(--v))}.al.in{margin-top:0}
 .hw:has(u)+.al{margin-top:calc(2.4pt*var(--v))}             /* 관사 밑줄과 비슷한 말 사이 */
-.tt .hw{line-height:1.21}.tt .al{line-height:1.2}
-.tt .ex{line-height:1.25;margin-top:calc(2pt*var(--v))}
-.tt .mn{line-height:1.24}.tt .tr{line-height:1.3;margin-top:calc(1.8pt*var(--v))}
+.wl{flex:none;height:21pt}                                  /* 뜻 쪽에서 독일어를 쓰는 자리 */
+.tt .hw{line-height:1.19}.tt .al{line-height:1.2}
+.tt .ex{line-height:1.26;margin-top:calc(2.4pt*var(--v))}
+.tt .mn{line-height:1.24}.tt .tr{line-height:1.3;margin-top:calc(2pt*var(--v))}
 .ft{position:absolute;left:12mm;right:12mm;top:805.4pt;display:flex;justify-content:space-between;
   font-size:7.9pt;color:#5e6e83;line-height:12pt}
 .ft a{font-family:var(--kr);font-size:7.4pt;color:#8b97a8}
 .ft b{font-weight:600;color:#1f2e4a;margin-left:9pt}
+/* 확인 쪽: 뜻을 보고 쓰기 · 문장 완성하기 · 틀린 단어 다시 쓰기 */
+.tp .sc{position:absolute;right:0;bottom:4.2pt;display:flex;align-items:flex-end;line-height:1;white-space:nowrap}
+.tp .sc b{margin-right:4pt}
+.tp .sc span{width:26pt;height:11pt;border-bottom:.6pt solid #a3afbf;margin-right:4pt}
+.tb{position:absolute;left:12mm;right:12mm;top:87pt;height:707.6pt;font-family:var(--kr);
+  display:flex;flex-direction:column;justify-content:space-between}
+.tb h3{margin:0 0 3pt;font-size:10.6pt;line-height:1.3;font-weight:600;color:#1f2e4a;display:flex;align-items:center}
+.tb h3 b{display:flex;align-items:center;justify-content:center;width:15pt;height:15pt;border-radius:50%;background:#374567;
+  color:#fff;font-family:var(--la);font-size:8.6pt;font-weight:600;margin-right:7pt}
+.tb h3 span{margin-left:9pt;font-weight:400;font-size:8.4pt;color:#7c899b}
+.ta,.tc{display:grid;grid-template-columns:1fr 1fr;column-gap:23.2pt}
+.qa{position:relative;height:38pt;padding-top:7.5pt;border-bottom:.65pt solid #c3ccd8}
+.qa .q{--k:1;font-size:calc(11.8pt*var(--k));line-height:1.3;font-weight:600;color:#1f2e4a;white-space:nowrap;overflow:hidden;
+  margin-right:28pt}
+.qa .q .pos{font-size:.68em;font-weight:400;color:#5e6e83;margin-left:4.5pt}
+.tb .n{position:absolute;right:0;top:11pt;font-family:var(--la);font-size:7.4pt;line-height:1;color:#7c899b}
+.qb{position:relative;padding:6pt 0;border-bottom:.65pt solid #e2e6ed}
+.qb:last-child{border-bottom:0}
+.qb .s{--k:1;margin:0 30pt 0 0;font-family:VLora,Lora,'Noto Serif',Georgia,serif;font-size:calc(11.5pt*var(--k));line-height:1.5;
+  color:#293853}
+.qb .t{margin:1.5pt 30pt 0 0;font-size:10.2pt;line-height:1.36;color:#5e6e83;word-break:keep-all}
+.gap{display:inline-block;height:11pt;border-bottom:.75pt solid #7c899b;margin:0 1.5pt;vertical-align:-1.6pt}
+.tc div{height:24pt;border-bottom:.65pt solid #c3ccd8}
+.tb.tg .qa{height:35pt;padding-top:6pt}.tb.tg .qb{padding:3.6pt 0}.tb.tg .tc div{height:22pt}
 /* 첫 쪽 */
 .fp{padding:42pt 19mm 0;font-family:var(--kr)}
 .fp .top{display:flex;align-items:center}
@@ -632,6 +666,7 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
   color:#5e6e83;word-break:keep-all}
 .fp .lg dt{font-family:var(--la);font-size:9.6pt;line-height:1.27;color:#1f2e4a;font-weight:600;white-space:nowrap}
 .fp .lg dd{margin:0}
+.fp .lg dt i{display:inline-flex;width:9pt;height:9pt;font-size:5.5pt;margin-right:2.2pt;vertical-align:-.6pt}
 .fp .lg .st{color:#0e756e}
 .fp .toc{display:grid;grid-auto-flow:column;column-gap:15pt}
 .fp .toc a{display:flex;align-items:center;height:var(--th);font-family:var(--la);font-size:8.2pt;color:#5e6e83;white-space:nowrap}
@@ -658,7 +693,7 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
 # 예문 속 제시 단어(b)는 외울 낱말이라 되도록 나누지 않는다. 긴 합성어만 이음매에서 나누고, 이음매도 없는데 아주 벌어질 때만 음절에서 나눈다.
 FIT = r'''
 (function(){
-var OK=.43,R=document.createRange(),RP={left:0,wide:0,widest:0,small:1,hyph:0,cut:0,dict:1,pages:0,letters:[]};
+var OK=.43,R=document.createRange(),RP={left:0,wide:0,widest:0,small:1,hyph:0,cut:0,dict:1,pages:0,tover:0,letters:[]};
 function css(e){return getComputedStyle(e)}
 function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function lines(e){return Math.round(e.offsetHeight/parseFloat(css(e).lineHeight))}
@@ -678,7 +713,8 @@ function look(e){
   R.selectNodeContents(e);b=R.getClientRects();var x=0;
   for(i=0;i<b.length;i++)if(b[i].bottom>q.bottom-h*.6)x=Math.max(x,b[i].right-q.left);
   return [g,n,x/q.width]}
-var KIND={ex:['ex','ex hy','ex hy sm','ex hy au'],tr:['tr','tr ba'],mn:['mn','mn ba']},MIN={ex:.915,tr:.9,mn:.85},LOW=.865;   /* 한 줄로 만들려고 글자를 줄이는 한계 */
+var KIND={ex:['ex','ex hy','ex hy sm','ex hy au'],tr:['tr','tr ba'],mn:['mn','mn ba']},MIN={ex:.915,tr:.9,mn:.85},LOW=.865,   /* 한 줄로 만들려고 글자를 줄이는 한계 */
+    FL={ex:.7,tr:.72,mn:.76};          /* 띄어쓰기를 고르느라 줄일 때의 바닥(예문 8pt · 해석 7.6pt · 뜻 9.3pt) */
 function kind(e){return e.className.slice(0,2)}
 function put(e,c){var k=kind(e);e.style.setProperty('--k',c[0]);e.style.letterSpacing=c[1]?c[1]+'em':'';e.className=KIND[k][c[2]]}
 var TRY=[[.98,0],[1.02,0],[1,.01],[1,-.01],[.97,-.005],[1.03,.005],[.96,0],[1.03,.012],[.96,-.01],[1.04,.015],[1,.02],[.95,-.012]];
@@ -703,7 +739,7 @@ function tune(list){
       u.forEach(function(s){put(s.e,[c[0],c[1],h])});
       u=u.filter(function(s){var g=look(s.e);
         /* 음절에서 나눈 뒤 마지막 줄에 꼬리만 남는 것(Medika-ment.)은 아주 벌어진 줄에서만 받는다 */
-        if(c[0]*s.v>=LOW&&g[1]<=s.n&&g[0]<s.g-(h>s.c[2]?.08:.015)&&!(h&&g[1]===2&&g[2]<.17&&s.g<.75)){s.g=g[0];s.n=g[1];s.c=[c[0],c[1],h]}
+        if(c[0]*s.v>=FL[kind(s.e)]&&g[1]<=s.n&&g[0]<s.g-(h>s.c[2]?.08:.015)&&!(h&&g[1]===2&&g[2]<.17&&s.g<.75)){s.g=g[0];s.n=g[1];s.c=[c[0],c[1],h]}
         return s.g>OK})});
     a.forEach(function(s){put(s.e,s.c)})}
   pass(0,OK);pass(1,OK);
@@ -718,7 +754,7 @@ function tune(list){
   a.forEach(function(s){
     var hs=s.c[2]||!KIND[kind(s.e)][3]?[s.c[2]]:[0,1],hit=s.g>.6;
     if(hit)[[.93,-.01],[.91,-.012],[.89,-.012],[1.05,.02],[1.06,.03]].forEach(function(c){hs.forEach(function(h){
-      if(s.g<=.5||c[0]*s.v<LOW)return;
+      if(s.g<=.5||c[0]*s.v<FL[kind(s.e)])return;
       put(s.e,[c[0],c[1],h]);var g=look(s.e);if(g[1]<=s.n&&g[0]<s.g-.05){s.g=g[0];s.c=[c[0],c[1],h]}})});
     if(hit)put(s.e,s.c)})}
 function one(t,min){
@@ -737,7 +773,8 @@ function fewer(list){
     put(s.e,s.c)})}
 function used(c){var t=0,k=c.children;for(var i=0;i<k.length;i++)t+=k[i].offsetHeight+parseFloat(css(k[i]).marginTop);return t}
 function fit(){
-  var W=document.querySelector('.de').clientWidth,RH=document.querySelector('.r').clientHeight;
+  reserve();
+  var W=document.querySelector('.hw').clientWidth,RH=document.querySelector('.r').clientHeight;
   /* 제시 단어: 칸보다 조금 길면 글자를 줄여 한 줄로, 비슷한 말(=)은 자리가 있으면 같은 줄에 */
   var L=all('.hw .l');L.forEach(function(l){l.style.whiteSpace='nowrap'});
   var lw=L.map(width);
@@ -754,9 +791,9 @@ function fit(){
   all('.mn b').forEach(function(b){var m=b.parentNode,t=b.firstChild,i=t?t.data.indexOf(' ('):-1;
     if(i>0&&look(m)[0]>.5){t.splitText(i+1);t.data=t.data.slice(0,i);b.insertBefore(document.createElement('br'),t.nextSibling);tune([m])}});
   /* 줄 높이를 넘는 칸: 남녀 짝을 한 줄로 → 줄 사이 좁히기 → 글자를 2%씩 줄이기 */
-  /* pad: 줄 위아래에 비워 둘 높이(pt). 남녀 짝 두 줄에 예문 한 줄인 칸은 5pt를 비우고 그대로 들어간다 */
+  /* pad: 줄 위아래에 비워 둘 높이(pt). 보통 8pt, 줄 사이를 좁힌 칸은 5.4pt */
   function over(list,pad){var h=RH-pad*4/3;return list.filter(function(c){return used(c)>h})}
-  var bad=over(all('.de,.ko'),5);
+  var bad=over(all('.de,.ko'),8);
   bad.forEach(function(c){var h=c.querySelector('.hw');if(!h||h.children.length!==2||h.querySelector('.al'))return;
     var a=h.children[0],b=h.children[1],l=a.cloneNode(true),sep=document.createElement('span'),w;
     sep.className='s';sep.textContent=' / ';l.appendChild(sep);
@@ -764,23 +801,53 @@ function fit(){
     l.style.setProperty('--k',1);l.style.whiteSpace='nowrap';h.appendChild(l);w=width(l);
     if(W/w>=.9){h.removeChild(a);h.removeChild(b);if(w>W)l.style.setProperty('--k',(W/w-.004).toFixed(3))}else h.removeChild(l)});
   /* 비슷한 말이 따로 한 줄인 칸: 제시 단어의 글자를 조금 줄여 비슷한 말을 그 줄 끝에(남녀 짝은 두 줄을 똑같이 줄인다) */
-  over(bad,5).forEach(function(c){var e=c.querySelector('.al'),l=all('.hw .l',c);if(!e||e.className!=='al')return;
+  over(bad,8).forEach(function(c){var e=c.querySelector('.al'),l=all('.hw .l',c);if(!e||e.className!=='al')return;
     l.forEach(function(x){x.style.setProperty('--k',1)});e.className='al in';l[0].style.whiteSpace='nowrap';l[0].appendChild(e);
     var k=(W-2)/width(l[0]);
     if(k>=.85)l.forEach(function(x){x.style.setProperty('--k',Math.min(1,k).toFixed(3))});
     else{c.insertBefore(e,c.querySelector('.ex'));e.className='al'}});
-  bad=over(bad,5);fewer([].concat.apply([],bad.map(function(c){return all('.ex,.tr',c)})));
-  bad=over(bad,5);bad.forEach(function(c){c.classList.add('tt')});bad=over(bad,2.4);
+  bad=over(bad,8);fewer([].concat.apply([],bad.map(function(c){return all('.ex,.tr',c)})));
+  bad=over(bad,8);bad.forEach(function(c){c.classList.add('tt')});bad=over(bad,5.4);
   for(var v=.98;bad.length&&v>.74;v-=.02){
     bad.forEach(function(c){c.style.setProperty('--v',v.toFixed(2))});
     tune([].concat.apply([],bad.map(function(c){return all('.ex,.tr,.mn',c)})));
-    bad=over(bad,2.4)}
+    bad=over(bad,5.4)}
   RP.left=bad.length;
   all('.de,.ko').forEach(function(c){RP.small=Math.min(RP.small,+(c.style.getPropertyValue('--v')||1))});
-  all('.ex,.tr,.mn').forEach(function(e){var g=look(e)[0];if(g>.6)RP.wide++;RP.widest=Math.max(RP.widest,+g.toFixed(2))});
+  /* 띄어쓰기가 없는 줄(g=3)은 벌어질 것이 없으므로, 뜻과 해석에서는 세지 않는다 */
+  all('.ex,.tr,.mn').forEach(function(e){var g=look(e)[0];if(g===3&&kind(e)!=='ex')return;
+    if(g>.6)RP.wide++;RP.widest=Math.max(RP.widest,+g.toFixed(2))});
   RP.hyph=all('.ex.hy').length;RP.cut=all('.ex.sm,.ex.au').length;
   /* 쓰지 않은 나눌 자리는 지운다(남겨 두면 PDF 에서 그 낱말을 검색할 때 걸리지 않는다) */
   all('.ex b').forEach(function(b){if(!/ (sm|au)/.test(b.parentNode.className))b.textContent=b.textContent.replace(/\u00ad/g,'')})}
+/* 번호 자리: 가장 긴 번호의 폭만큼 표제어와 뜻의 첫 줄 오른쪽을 비운다 */
+function reserve(){
+  var n=all('.no'),w=0;
+  n.forEach(function(e){e.style.width='auto'});
+  n.forEach(function(e){w=Math.max(w,e.getBoundingClientRect().width)});
+  n.forEach(function(e){e.style.width=''});
+  document.body.style.setProperty('--nw',(w+8*4/3)+'px')}
+/* 번호를 표제어 · 뜻의 첫 줄 글자 밑선에 맞춘다(높이가 0인 조각의 아래쪽이 그 줄의 밑선이다) */
+function marks(){
+  function probe(e){var p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0';
+    e.insertBefore(p,e.firstChild);return p}
+  var a=[];
+  all('.r').forEach(function(r){[['.no.a','.de .hw .l'],['.no.b','.ko .mn']].forEach(function(q){
+    a.push([r.querySelector(q[0]),r.querySelector(q[1])])})});
+  var ps=a.map(function(x){return [probe(x[0]),probe(x[1])]});
+  var ys=ps.map(function(p){return p[1].getBoundingClientRect().bottom-p[0].getBoundingClientRect().bottom});
+  ps.forEach(function(p){p[0].parentNode.removeChild(p[0]);p[1].parentNode.removeChild(p[1])});
+  a.forEach(function(x,i){x[0].style.top=ys[i]+'px'})}
+/* 확인 쪽: 긴 뜻은 글자를 줄여 한 줄로, 두 줄이 된 문장은 13%까지 줄여 한 줄로. 그래도 넘치면 문항 사이를 좁힌다 */
+function checks(){
+  all('.qa .q').forEach(function(e){var w=e.scrollWidth,c=e.clientWidth;
+    if(w>c){e.style.setProperty('--k',Math.max(.8,c/w-.004).toFixed(3));if(e.scrollWidth>e.clientWidth+1)RP.tover++}});
+  all('.qb .s').forEach(function(e){var h=parseFloat(css(e).lineHeight);
+    if(e.offsetHeight>h*1.5){e.style.whiteSpace='nowrap';var r=e.clientWidth/e.scrollWidth;e.style.whiteSpace='';
+      if(r>=.87)e.style.setProperty('--k',(r-.004).toFixed(3))}});
+  all('.tb').forEach(function(t){
+    function tall(){var u=0,k=t.children;for(var i=0;i<k.length;i++)u+=k[i].offsetHeight;return u>t.clientHeight+1}
+    if(tall()){t.classList.add('tg');if(tall())RP.tover++}})}
 /* 찾아보기: 네 단에 차례로 채우고, 쪽 머리에 그 쪽의 처음 낱말과 끝 낱말을 적는다 */
 function index(){
   var src=document.getElementById('ix'),tp=document.getElementById('ixp');if(!src)return;
@@ -802,7 +869,7 @@ function index(){
     document.body.insertBefore(pg,src);no++}
   src.parentNode.removeChild(src);RP.pages=no-1}
 function run(){
-  try{fit();index();document.title='FIT '+JSON.stringify(RP)}
+  try{fit();marks();checks();index();document.title='FIT '+JSON.stringify(RP)}
   catch(e){document.title='ERROR '+e.message}}
 /* Chrome 은 독일어 음절 사전을 처음 쓸 때 불러온다. 시험 낱말이 두 줄로 나뉘는 것을 보고 시작한다. */
 function wait(n){var h=document.getElementById('hp');if(h.offsetHeight>20||n>200){RP.dict=h.offsetHeight>20?1:0;document.body.removeChild(h);run()}else setTimeout(function(){wait(n+1)},20)}
@@ -810,8 +877,8 @@ function wait(n){var h=document.getElementById('hp');if(h.offsetHeight>20||n>200
 })();
 '''
 
-PER = 14        # 한 쪽에 넣는 단어 수. 5쪽이 70단어라서 앱의 주차별 목표(70·140·210·280·420개)와 쪽이 맞아떨어진다
-UNIT = 5        # 차례와 책갈피 한 칸에 묶는 쪽 수(70단어)
+PER = 10        # 한 쪽에 넣는 단어 수. 앱에서 주 70개 목표의 하루치(Day)와 같다. 주차별 목표(70·140·210·280·420개)는 7·14·21·28·42쪽
+UNIT = 7        # 차례와 책갈피 한 칸에 묶는 쪽 수(70단어). 묶음마다 뒤에 확인 쪽이 하나 붙는다
 APP = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/'
 # APP 주소의 QR 코드(33×33칸, 한 줄이 16진수 하나). 주소를 바꾸면 이것도 새로 만든다
 QR = ('1fc50f27f 104fbcc41 175c30d5d 175aaef5d 175a97b5d 1055f4841 1fd55557f 001f22d00 17c7e857c 1b249f26d 13f0f9dd6 '
@@ -870,13 +937,16 @@ def row_html(no, w, star):
     head = head_html(w['de'])
     if w.get('vc'):                                       # 현재형에서 바뀌는 모음(a→ä)
         head = re.sub(r'</div>$', '<span class="vc">%s</span></div>' % esc(w['vc']), head)
-    mark = '<div class="no">%s%s</div><div class="ck"><i>○</i><i>○</i><i>○</i></div>' % (num(no), '<i>★</i>' if star else '')
-    return ('<div class="r"><div class="mk a">%s</div>'
-            '<div class="de"><div class="hw">%s</div>%s<div class="ex" lang="de">%s</div></div>'
-            '<div class="ko"><div class="mn">%s</div><div class="tr">%s</div></div>'
-            '<div class="mk b">%s</div></div>') % (
-        mark, head, '<span class="al">= %s</span>' % esc(', '.join(alt)) if alt else '',
-        ex_html(w['de'], pos, w.get('ex', '')), mn, esc(w.get('exKo', '')), mark)
+    mark = num(no) + ('<i>★</i>' if star else '')
+    ck = '<div class="ck %s"><i>1</i><i>3</i><i>7</i></div>'
+    return ''.join([
+        '<div class="r">', ck % 'a',
+        '<div class="de"><div class="hw">', head, '</div>',
+        '<span class="al">= %s</span>' % esc(', '.join(alt)) if alt else '',
+        '<div class="ex" lang="de">', ex_html(w['de'], pos, w.get('ex', '')), '</div></div>',
+        '<span class="no a">', mark, '</span>',
+        '<div class="ko"><div class="mn">', mn, '</div><div class="tr">', esc(w.get('exKo', '')), '</div><div class="wl"></div></div>',
+        '<span class="no b">', mark, '</span>', ck % 'b', '</div>'])
 
 
 # ---------------------------------------------------------------- 찾아보기
@@ -936,7 +1006,7 @@ def index_html(words):
             letter = a
             out.append('<div class="il">%s</div>' % a)
         out.append('<a class="ie" href="#p%d" data-w="%s"><i%s>%s</i><span>%s</span><b>%s</b></a>' % (
-            2 + (no - 1) // PER, esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(x), num(no)))
+            page_of(no), esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(x), num(no)))
     return ''.join(out), len(es)
 
 
@@ -956,19 +1026,97 @@ def foot_block(no):
 def word_page(L, exam, chunk, start, no, stars):
     rows = ''.join(row_html(start + k + 1, w, w['i'] in stars) for k, w in enumerate(chunk))
     return ('<div class="pg" id="p%d">%s<div class="sh">'
-            '<div class="d d1"><span>1일</span><span>3일</span><span>7일</span></div>'
             '<div class="c c1"><b>독일어</b> 보고 <b>뜻</b> 말하기</div>'
-            '<div class="c c2"><b>뜻</b> 보고 <b>독일어</b> 말하기</div>'
-            '<div class="d d2"><span>1일</span><span>3일</span><span>7일</span></div></div>'
+            '<div class="c c2"><b>뜻</b> 보고 <b>독일어</b> 쓰기</div>'
+            '<div class="rv"><b>복습할 날</b><i>1</i><span></span><i>3</i><span></span><i>7</i><span></span></div></div>'
             '<div class="fold"></div><div class="fl">접는 선</div><div class="rows">%s</div>%s</div>') % (
         no, head_block(L, exam, '<span>단어</span>%s–%s' % (num(start + 1), num(start + len(chunk))), True),
         rows, foot_block(no))
 
 
+# ---------------------------------------------------------------- 확인 쪽
+def _order(items, seed):
+    """(번호, 낱말) 목록을 늘 같은 차례로 섞는다. 파이썬 버전이 달라도 같도록 해시로 줄을 세운다."""
+    return sorted(items, key=lambda x: hashlib.sha1(('%s-%d' % (seed, x[0])).encode()).hexdigest())
+
+
+def _wide(s):
+    """글 한 줄의 폭을 어림한다(글자 크기의 몇 배): 한글·한자 1, 띄어쓰기 0.28, 나머지 0.55"""
+    return sum(1.0 if ord(c) > 0x2e7f else .28 if c == ' ' else .55 for c in s)
+
+
+def cloze(w):
+    """예문에서 제시 단어 자리를 빈칸으로 바꾼 HTML. 제시 단어를 찾지 못했거나 예문이 길면 None"""
+    ex = w.get('ex', '')
+    sp = spans(w['de'], split_ko(w['ko'])[1], ex)
+    if not sp or len(ex) > 92:
+        return None
+    out, p = [], 0
+    for a, b in sp:
+        out.append(esc(ex[p:a]) + '<span class="gap" style="width:%.1fpt"></span>' % max(36, (b - a) * 6.6 + 12))
+        p = b
+    return ''.join(out) + esc(ex[p:])
+
+
+def check_page(L, exam, items, no):
+    """70단어 묶음 뒤의 확인 쪽. items: [(번호, 낱말)]. 단어 쪽마다 뜻 쓰기 둘과 문장 하나를 고른다(늘 같은 문항).
+    마지막 묶음이 짧으면 문장 7개, 뜻 쓰기 14개가 될 때까지 쪽을 돌아가며 더 고른다."""
+    seed = '%s-%s' % (L['id'], 'x' if exam else 'a')
+
+    def short(w):                                         # 뜻과 품사 표시가 한 줄에 들어가는 낱말만
+        mean, _, pos = meanings(w)
+        return _wide(mean) + (.68 * _wide(pos) + .6 if pos and pos != '명사' else 0) <= 21
+    days = [_order(items[k:k + PER], seed) for k in range(0, len(items), PER)]
+    A, B, used = [], [], set()
+
+    def take(out, ok, want, each):                        # 쪽마다 each 개씩, want 개가 될 때까지
+        while len(out) < want:
+            got = 0
+            for day in days:
+                for x in [x for x in day if x[0] not in used and ok(x[1])][:each]:
+                    if len(out) < want:
+                        out.append(x); used.add(x[0]); got += 1
+            if not got:
+                break
+    take(B, cloze, 7, 1)
+    take(A, short, 14, 2)
+    A, B = _order(A, seed + 'A'), _order(B, seed + 'B')
+
+    def qa(n, w):
+        mean, _, pos = meanings(w)
+        tag = '<span class="pos">%s</span>' % esc(pos) if pos and pos != '명사' else ''
+        return '<div class="qa"><div class="q">%s%s</div><span class="n">%s</span></div>' % (esc(mean), tag, num(n))
+
+    def qb(n, w):
+        return '<div class="qb"><p class="s" lang="de">%s</p><p class="t">%s</p><span class="n">%s</span></div>' % (
+            cloze(w), esc(w.get('exKo', '')), num(n))
+    head = head_block(L, exam, '<span>확인</span>%s–%s' % (num(items[0][0]), num(items[-1][0])), True).replace('공부한 날', '푼 날')
+    return ('<div class="pg tp" id="p%d">%s<div class="sh">'
+            '<div class="c c1">단어 쪽을 보지 않고 풉니다. 다 풀면 문항 옆 번호의 단어를 찾아 맞춰 봅니다.</div>'
+            '<div class="sc"><b>맞힌 수</b><span></span>/ %d</div></div><div class="tb">'
+            '<section><h3><b>1</b>뜻을 보고 독일어로 쓰기<span>명사는 관사와 복수형까지 씁니다</span></h3><div class="ta">%s</div></section>'
+            '<section><h3><b>2</b>문장 완성하기<span>해석을 보고 빈칸에 알맞은 꼴로 씁니다</span></h3><div class="tq">%s</div></section>'
+            '<section><h3><b>3</b>틀린 단어 다시 쓰기</h3><div class="tc"><div></div><div></div><div></div><div></div></div></section>'
+            '</div>%s</div>') % (
+        no, head, len(A) + len(B), ''.join(qa(n, w) for n, w in A), ''.join(qb(n, w) for n, w in B), foot_block(no))
+
+
+# ---------------------------------------------------------------- 쪽 번호
+def page_of(no):
+    """단어 번호 → 그 단어가 있는 쪽. 첫 쪽이 1쪽이고, 70단어 묶음마다 뒤에 확인 쪽이 하나 끼어 있다."""
+    k = no - 1
+    return 2 + k // PER + k // (PER * UNIT)
+
+
+def last_page(n):
+    """단어 쪽과 확인 쪽을 합친 마지막 쪽 번호(n: 단어 수)"""
+    return 1 + -(-n // PER) + -(-n // (PER * UNIT))
+
+
 def units(n):
     """차례 한 칸씩: (첫 단어, 끝 단어, 쪽)"""
     step = UNIT * PER
-    return [(a + 1, min(n, a + step), 2 + a // PER) for a in range(0, n, step)]
+    return [(a + 1, min(n, a + step), page_of(a + 1)) for a in range(0, n, step)]
 
 
 def front_page(D, L, exam, words, last):
@@ -992,6 +1140,7 @@ def front_page(D, L, exam, words, last):
         sign.append(('<span class="s">e→i</span>', 'du, er/sie/es에서 바뀌는 모음'))
     if not exam and any(w.get('x') for w in words):
         sign.append(('<span class="st">★</span>', '시험용 PDF에도 있는 시험 필수 단어'))
+    sign.append(('<i>1</i><i>3</i><i>7</i>', '복습에서 맞히면 표시'))
     us = units(n)
     per_col = max(4, -(-len(us) // 4))
     toc = ''.join('<a href="#p%d">%s–%s<b>%d<i>쪽</i></b></a>' % (p, num(a), num(b), p) for a, b, p in us)
@@ -1008,14 +1157,16 @@ def front_page(D, L, exam, words, last):
             '<h1>단어장%s</h1><div class="lv">%s</div><p class="ds">%s</p>'
             '<a class="qr" href="%s">%s발음 듣기와 테스트는<br>Vokalab 앱에서</a>'
             '<section><h2>쓰는 법</h2><ol>'
-            '<li>가운데 점선을 따라 종이를 뒤로 접습니다.</li>'
-            '<li>독일어 쪽을 보고 뜻을 말합니다. 종이를 뒤집어 맞았는지 확인합니다.</li>'
-            '<li>익숙해지면 뜻 쪽을 보고 독일어를 말합니다. 명사는 관사와 복수형까지 말합니다.</li>'
-            '<li>공부한 날을 적어 두고 1일, 3일, 7일 뒤에 다시 합니다. 맞힌 단어는 그날의 ○를 칠합니다.</li></ol></section>'
+            '<li>하루에 한 쪽, 10단어씩 익힙니다. 공부한 날과 복습할 날(1일, 3일, 7일 뒤)을 쪽 위에 적어 둡니다.</li>'
+            '<li>가운데 점선을 따라 종이를 뒤로 접습니다. 독일어 쪽을 보고 뜻을 말한 뒤 종이를 뒤집어 확인합니다.</li>'
+            '<li>뜻 쪽을 보고 독일어를 빈 자리에 씁니다. 명사는 관사와 복수형까지 씁니다.</li>'
+            '<li>복습하는 날에는 다시 가리고 말해 봅니다. 맞힌 단어는 그날의 동그라미(1 · 3 · 7)에 표시합니다.</li>'
+            '<li>70단어마다 있는 확인 쪽은 단어 쪽을 보지 않고 풉니다. 문항 옆 번호의 단어를 찾아 맞춰 봅니다.</li></ol></section>'
             '<section><h2>기호</h2><dl class="lg" style="margin:0">%s</dl></section>'
             '<section><h2>차례</h2><div><div class="toc" style="--th:%.1fpt;grid-template-rows:repeat(%d,auto);grid-template-columns:repeat(4,1fr)">%s</div>'
             '<p class="more"><a href="#p%d"><b>찾아보기</b> ABC순 단어 목록 <b>%d</b>쪽</a><br>'
-            '한 쪽에 14단어, 다섯 쪽에 70단어입니다. 단어 번호는 Vokalab 앱과 같고, 쪽 번호는 인쇄 창에 넣는 쪽 번호와 같습니다.</p></div></section></div>') % (
+            '한 쪽에 10단어입니다. 주 70개 목표라면 한 쪽이 하루치이고, 70단어마다 확인 쪽이 있습니다. '
+            '단어 번호는 Vokalab 앱과 같고, 쪽 번호는 인쇄 창에 넣는 쪽 번호와 같습니다.</p></div></section></div>') % (
         os.path.join(ROOT, 'assets', 'logo.png'), '<span class="pill x">시험용</span>' if exam else '', esc(L['label']), desc,
         APP, qr, ''.join('<dt>%s</dt><dd>%s</dd>' % x for x in sign), min(18, 236 / per_col), per_col, toc, last + 1, last + 1)
 
@@ -1033,10 +1184,14 @@ def build_html(D, lv, exam, limit=None):
     stars = set() if exam else set((D.get('exam') or {}).get(lv, {}).get('seq', []))
     title = 'Vokalab 단어장 %s%s' % (L['label'], ' 시험용' if exam else '')
     n = len(words)
-    last = 1 + -(-n // PER)
+    last = last_page(n)
     pages = [front_page(D, L, exam, words, last)]
+    step = PER * UNIT
     for p in range(0, n, PER):
-        pages.append(word_page(L, exam, words[p:p + PER], p, 2 + p // PER, stars))
+        pages.append(word_page(L, exam, words[p:p + PER], p, page_of(p + 1), stars))
+        if (p + PER) % step == 0 or p + PER >= n:           # 70단어 묶음의 마지막 쪽 뒤에 확인 쪽
+            a = p // step * step
+            pages.append(check_page(L, exam, [(a + k + 1, w) for k, w in enumerate(words[a:a + step])], page_of(p + 1) + 1))
     ix, _ = index_html(words)
     tail = ('<template id="ixp" data-no="%d"><div class="pg">%s%s</div></template><div id="ix">%s</div>') % (
         last + 1, head_block(L, exam, '<span>찾아보기</span><span class="gw" style="font-family:var(--la);margin:0"></span>'),
@@ -1288,6 +1443,8 @@ def to_pdf(html_path, pdf_path, title, outline):
         print('주의: Chrome 이 독일어 음절 사전을 불러오지 못해 띄어쓰기가 벌어진 줄이 남았습니다 (%s).' % name, file=sys.stderr)
     if report['left']:
         print('주의: 줄 높이에 맞추지 못한 칸이 %d개 있습니다 (%s).' % (report['left'], name), file=sys.stderr)
+    if report.get('tover'):
+        print('주의: 확인 쪽에서 넘치는 곳이 %d곳 있습니다 (%s).' % (report['tover'], name), file=sys.stderr)
     return report
 
 
