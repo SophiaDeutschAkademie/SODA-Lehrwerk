@@ -421,7 +421,7 @@
      "gbeleg": null
     },
     {
-     "s": "Eine günstige Unterkunft finden die meisten nach ihrer Ankunft dagegen erstaunlich schnell.",
+     "s": "Eine feste Unterkunft müssen die Studierenden zu diesem Zeitpunkt ebenfalls schon vorweisen.",
      "falsch": true,
      "beleg": "Danach beginnt in den größeren Städten häufig eine monatelange Suche nach einem bezahlbaren Zimmer.",
      "gbeleg": null
@@ -900,8 +900,8 @@
      "falsch": false
     },
     {
-     "s": "Die schwereren steigen danach nach oben, während sich die leichteren unten sammeln.",
-     "falsch": true
+     "s": "Dabei steigen die leichteren nach oben, während die schwereren unten bleiben.",
+     "falsch": false
     },
     {
      "s": "Dadurch baut sich zwischen der Wolke und dem Boden eine gewaltige Spannung auf.",
@@ -912,8 +912,8 @@
      "falsch": false
     },
     {
-     "s": "Der Donner entsteht, weil sich die erhitzte Luft plötzlich ausdehnt.",
-     "falsch": false
+     "s": "Der Großteil aller Blitze schlägt am Ende in den Erdboden ein.",
+     "falsch": true
     },
     {
      "s": "Rätselhaft bleibt, dass die Felder in den Wolken für einen Blitz eigentlich zu schwach sind.",
@@ -930,11 +930,11 @@
    ],
    "anzahl": 2,
    "beleg": {
-    "2": "Die Kristalle laden sich dabei positiv auf und werden vom Aufwind nach oben getragen",
+    "5": "Die meisten Blitze erreichen den Boden übrigens niemals, sondern bleiben innerhalb der Wolken.",
     "7": "Mehrere Blitze folgten diesem Weg, einer davon nachweislich über fünfzig Meter."
    },
    "korrektur": {
-    "2": "Es ist umgekehrt: Die leichten Eiskristalle steigen auf, die schwereren Graupelkörner bleiben unten.",
+    "5": "Die meisten Blitze bleiben innerhalb der Wolken und erreichen den Boden nie.",
     "7": "Der Versuch auf dem Säntis war erfolgreich; ein Blitz folgte dem Laserstrahl nachweislich über fünfzig Meter."
    }
   },
@@ -1345,24 +1345,24 @@
    ],
    "typ": "words",
    "titel": "Der Strandkorb – eine Erfindung gegen den Wind",
-   "lesetext": "Der Strandkorb gehört zur deutschen Küste wie der Leuchtturm, dabei verdankt er seine Entstehung einer Krankheit. Im Jahr 1882 bat eine ältere Dame den Rostocker Korbmacher Wilhelm Bartelmann um einen Sitz, der sie am Strand vor Wind und Sonne stützen sollte. Wegen ihres Rheumas hatten ihr die Ärzte nämlich davon angeraten, im feuchten Sand zu liegen. Der gefochtene Stuhl erregte großes Aufsehen, und schon im folgenden Sommer konnten Badegäste in Warnemünde die ersten Körbe gegen eine geringe Gebühr mieten. Ein Patent hat der Erfinder allerdings niemals beauftragt, weshalb seine Idee bald an der ganzen Küste nachgeahmt wurde.",
+   "lesetext": "Der Strandkorb gehört zur deutschen Küste wie der Leuchtturm, dabei verdankt er seine Entwicklung einer Krankheit. Im Jahr 1882 bat eine ältere Dame den Rostocker Korbmacher Wilhelm Bartelmann um einen Sitz, der sie am Strand vor Wind und Sonne schützen sollte. Wegen ihres Rheumas hatten ihr die Ärzte nämlich davon abgeraten, im feinen Sand zu liegen. Der geflochtene Stuhl erregte großes Aufsehen, und schon im folgenden Sommer konnten Badegäste in Warnemünde die ersten Körbe gegen eine gewisse Gebühr mieten. Ein Patent hat der Erfinder allerdings niemals beansprucht, weshalb seine Idee bald an der ganzen Küste nachgeahmt wurde.",
    "hoertext": "Der Strandkorb gehört zur deutschen Küste wie der Leuchtturm, dabei verdankt er seine Entstehung einer Krankheit. Im Jahr 1882 bat eine ältere Dame den Rostocker Korbmacher Wilhelm Bartelmann um einen Sitz, der sie am Strand vor Wind und Sonne schützen sollte. Wegen ihres Rheumas hatten ihr die Ärzte nämlich davon abgeraten, im feuchten Sand zu liegen. Der geflochtene Stuhl erregte großes Aufsehen, und schon im folgenden Sommer konnten Badegäste in Warnemünde die ersten Körbe gegen eine geringe Gebühr mieten. Ein Patent hat der Erfinder allerdings niemals beantragt, weshalb seine Idee bald an der ganzen Küste nachgeahmt wurde.",
    "abweichungen": [
     [
-     "schützen",
-     "stützen"
+     "Entstehung",
+     "Entwicklung"
     ],
     [
-     "abgeraten",
-     "angeraten"
+     "feuchten",
+     "feinen"
     ],
     [
-     "geflochtene",
-     "gefochtene"
+     "geringe",
+     "gewisse"
     ],
     [
      "beantragt",
-     "beauftragt"
+     "beansprucht"
     ]
    ]
   }

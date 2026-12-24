@@ -415,16 +415,16 @@
      "gbeleg": null
     },
     {
-     "s": "Laut Grafik konnten 1975 bereits knapp zwei Drittel aller Erwachsenen lesen und schreiben.",
-     "falsch": false,
-     "beleg": null,
-     "gbeleg": "Grafik: 1975 lag der Anteil bei 65 %."
-    },
-    {
-     "s": "Innerhalb der folgenden vier Jahrzehnte hat sich dieser Anteil noch einmal verdoppelt.",
+     "s": "Laut Grafik konnte 1975 erst knapp die Hälfte aller Erwachsenen lesen und schreiben.",
      "falsch": true,
      "beleg": null,
-     "gbeleg": "Grafik: Von 1975 bis 2015 stieg der Anteil von 65 % auf 86 % – das ist keine Verdoppelung."
+     "gbeleg": "Grafik: 1975 lag der Anteil bei 65 % – das sind fast zwei Drittel, nicht knapp die Hälfte."
+    },
+    {
+     "s": "Bis 2015 stieg dieser Anteil um gut zwanzig Prozentpunkte.",
+     "falsch": false,
+     "beleg": null,
+     "gbeleg": "Grafik: 1975 = 65 %, 2015 = 86 % – das sind 21 Prozentpunkte mehr."
     },
     {
      "s": "Entscheidend dafür war vor allem, dass fast überall der Schulbesuch vorgeschrieben wurde.",
@@ -451,14 +451,14 @@
      "gbeleg": null
     },
     {
-     "s": "In wohlhabenden Ländern wurde das Problem dagegen inzwischen vollständig gelöst.",
-     "falsch": true,
+     "s": "Auch in wohlhabenden Ländern ist das Problem bis heute nicht vollständig gelöst.",
+     "falsch": false,
      "beleg": "Auch in Deutschland gibt es Millionen Erwachsene, die trotz jahrelangen Schulbesuchs erhebliche Schwierigkeiten mit zusammenhängenden Texten haben.",
      "gbeleg": null
     },
     {
-     "s": "Betroffene sprechen allerdings häufig nicht einmal im engsten Freundeskreis darüber.",
-     "falsch": false,
+     "s": "Betroffene vertrauen sich in der Regel zumindest ihren engsten Freunden an.",
+     "falsch": true,
      "beleg": "Viele von ihnen verheimlichen das aus Scham sogar ihren engsten Freunden.",
      "gbeleg": null
     }
@@ -870,12 +870,12 @@
      "falsch": false
     },
     {
-     "s": "Ein beträchtlicher Teil davon wird vom Regen aus Gestein gelöst und durch Flüsse ins Meer transportiert.",
-     "falsch": false
+     "s": "Die Flüsse tragen dazu kaum etwas bei, weil ihr Wasser praktisch salzfrei ist.",
+     "falsch": true
     },
     {
-     "s": "Beim Verdunsten steigt das Salz in die Atmosphäre auf und kehrt anschließend mit dem Regen zurück.",
-     "falsch": true
+     "s": "Wenn Meerwasser verdunstet, bleibt das Salz zurück und sammelt sich im Meer an.",
+     "falsch": false
     },
     {
      "s": "Der Physiker John Joly wollte mithilfe der Salzmenge das Alter der Erde bestimmen.",
@@ -904,11 +904,11 @@
    ],
    "anzahl": 2,
    "beleg": {
-    "2": "denn wenn die Sonne das Wasser verdunsten lässt, bleibt das Salz dort zurück",
+    "1": "Dabei sind es ausgerechnet die Flüsse, die einen großen Teil dieses Salzes herantransportieren.",
     "5": "Das Meer wird deshalb seit Hunderten Millionen Jahren nicht mehr nennenswert salziger"
    },
    "korrektur": {
-    "2": "Beim Verdunsten bleibt das Salz im Meer zurück; nur das Wasser kehrt als Regen zurück.",
+    "1": "Gerade die Flüsse bringen einen großen Teil des Salzes ins Meer; im Flusswasser schmeckt man es nur nicht.",
     "5": "Zufuhr und Verlust halten sich die Waage; der Salzgehalt nimmt schon lange nicht mehr nennenswert zu."
    }
   },
@@ -1320,24 +1320,24 @@
    ],
    "typ": "words",
    "titel": "Das Streichholz – Feuer aus der Schachtel",
-   "lesetext": "Dass man heute überall bequem Feuer machen kann, verdanken wir einem glücklichen Zerfall. 1826 wollte der englische Apotheker John Walker ein Holzstäbchen, an dem noch Chemikalien klebten, am Steinboden sauber reiben, und plötzlich stand es in Flammen. Die ersten Streichhölzer waren aber sehr gefährlich. Ihre Töpfe enthielten giftigen Phosphor und entzündeten sich manchmal schon in der Hosentasche. 1848 stellte der Frankfurter Chemiker Rudolf Böttger dann Hölzer her, die nur brannten, wenn man sie an einer besonderen Flasche rieb. Den Erfolg brachten allerdings erst Fabriken in Schweden. In Deutschland lag der Verlauf noch bis 1983 in der Hand einer einzigen Gesellschaft.",
+   "lesetext": "Dass man heute überall bequem Feuer machen kann, verdanken wir einem glücklichen Einfall. 1826 wollte der englische Apotheker John Walker ein Holzstäbchen, an dem noch Chemikalien klebten, am Steinboden sauber reiben, und plötzlich stand es in Flammen. Die ersten Streichhölzer waren aber sehr gefährlich. Ihre Köpfe enthielten giftigen Phosphor und entzündeten sich oftmals schon in der Hosentasche. 1848 stellte der Frankfurter Chemiker Rudolf Böttger dann Hölzer her, die nur brannten, wenn man sie an einer bestimmten Fläche rieb. Den Erfolg brachten allerdings erst Fabriken in Schweden. In Deutschland lag der Vertrieb noch bis 1983 in der Hand einer einzigen Gesellschaft.",
    "hoertext": "Dass man heute überall bequem Feuer machen kann, verdanken wir einem glücklichen Zufall. 1826 wollte der englische Apotheker John Walker ein Holzstäbchen, an dem noch Chemikalien klebten, am Steinboden sauber reiben, und plötzlich stand es in Flammen. Die ersten Streichhölzer waren aber sehr gefährlich. Ihre Köpfe enthielten giftigen Phosphor und entzündeten sich manchmal schon in der Hosentasche. 1848 stellte der Frankfurter Chemiker Rudolf Böttger dann Hölzer her, die nur brannten, wenn man sie an einer besonderen Fläche rieb. Den Erfolg brachten allerdings erst Fabriken in Schweden. In Deutschland lag der Verkauf noch bis 1983 in der Hand einer einzigen Gesellschaft.",
    "abweichungen": [
     [
      "Zufall",
-     "Zerfall"
+     "Einfall"
     ],
     [
-     "Köpfe",
-     "Töpfe"
+     "manchmal",
+     "oftmals"
     ],
     [
-     "Fläche",
-     "Flasche"
+     "besonderen",
+     "bestimmten"
     ],
     [
      "Verkauf",
-     "Verlauf"
+     "Vertrieb"
     ]
    ]
   }
