@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var TITLE = document.title, APP_NAME = 'SODA Lesetraining';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var LEVELS = [
     { code: 'A1', de: 'Anfänger', ko: '처음 읽는 독일어', step: 1, words: '90–140',
       desc: '일상에서 만나는 짧은 글을 읽어요.' },
@@ -386,7 +387,7 @@
   function renderCover() {
     var total = 0;
     LEVELS.forEach(function (l) { total += (INDEX[l.code] || []).length; });
-    document.title = '독일어 독해 훈련 · A1–C1 텍스트 150개 | SODA Lesetraining';
+    document.title = TITLE;
     app.innerHTML =
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
@@ -400,7 +401,7 @@
 
   /* ───────── 레벨 선택 ───────── */
   function renderLevels() {
-    document.title = '레벨 선택 · SODA LESETRAINING';
+    document.title = TITLE;
     var cards = LEVELS.map(function (l, i) {
       var n = (INDEX[l.code] || []).length;
       return '<li><a class="lv" href="#/' + l.code.toLowerCase() + '" style="--i:' + i + '">' +
@@ -422,7 +423,7 @@
   function renderList(lv) {
     var L = LEVEL_BY[lv];
     var items = INDEX[lv] || [];
-    document.title = lv + ' · SODA LESETRAINING';
+    document.title = '독일어 독해 훈련 | ' + APP_NAME + ' ' + lv;
     var dm = doneMap();
     var cards = items.map(function (t, i) {
       var tags = (t.focus || []).slice(0, 3).map(function (f) { return '<span class="tag">' + esc(f) + '</span>'; }).join('');
@@ -457,7 +458,7 @@
 
   function buildReader(t, tab, list) {
     var lv = t.level, lc = lv.toLowerCase();
-    document.title = t.title + ' · ' + lv + ' · SODA LESETRAINING';
+    document.title = pad(t.no) + ' ' + t.title + ' | ' + APP_NAME + ' ' + lv;
     var idx = list.indexOf(t);
     var prev = list[idx - 1], next = list[idx + 1];
     var html =

@@ -27,7 +27,8 @@
   var D = window.FKD, IT = D.items, LV = D.levels, BY = {}, TY = {};
   IT.forEach(function (x) { BY[x.i] = x; });
   D.types.forEach(function (t) { TY[t.k] = t; });
-  var LOGO = 'assets/logo.png', TITLE = document.title, BRAND = 'SODA FEHLERKLINIK';
+  var LOGO = 'assets/logo.png', BRAND = 'SODA FEHLERKLINIK';
+  var TITLE = document.title, APP_NAME = 'SODA Fehlerklinik';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var KEY = 'soda-fehler:v1', SKEY = 'soda-fehler:set', STKEY = 'soda-fehler:stats', SENT = 'soda-ans:sent';
   var API = 'https://soda-counter.windschlaf.workers.dev/ans', MIN_N = 5, N_SESSION = 20;
   var PRIO = { wo: 1.5, ar: 1.4, ka: 1.35, pr: 1.3, vf: 1.2, te: 1.2, aj: 1.1, kn: 1.05, wa: 1, rs: 0.95, po: 0.95, vk: 0.95, ng: 1, zs: 0.95 };
@@ -403,7 +404,7 @@
     ul.outerHTML = typeGrid(true);
   }
   function renderList() {
-    document.title = '진료실 · ' + BRAND;
+    document.title = TITLE;
     loadStats();
     var cur = curLv(), all = pool(''), hid = D.types.filter(function (t) { return !pool(t.k).length; });   /* 고른 레벨 문장이 없는 유형은 숨김 */
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + topBar() +
@@ -424,7 +425,7 @@
     var t = TY[k];
     if (!t) { location.replace('#/liste'); return; }
     stopPlay();
-    document.title = t.ko + ' · ' + BRAND;
+    document.title = t.ko + ' | ' + APP_NAME;
     var cur = curLv(), list = pool(k), tot = IT.filter(function (x) { return x.t === k; }), r = sumRec(list);
     var ms = missed(list).sort(function (a, b) { var ra = rec(a.i), rb = rec(b.i); return (ra[2] - rb[2]) || ((ra[1] / ra[0]) - (rb[1] / rb[0])) || (rb[3] - ra[3]); }).slice(0, 6);
     var recHTML = r.seen ? '<div class="ft-box"><h2 class="ft-box-h">내 기록<small>' + (cur || '전체') + '</small></h2><p class="ft-rec"><span><b>' + pct(r.c, r.n) + '%</b> 정답률</span><span><b>' + r.seen + '</b> / ' + list.length + ' 문장</span>' +
@@ -449,7 +450,7 @@
     var list = lesOf(L);
     if (!list.length || !D.lessons[L]) { location.replace('#/liste'); return; }
     stopPlay();
-    document.title = 'Lektion ' + L + ' · ' + BRAND;
+    document.title = 'Lektion ' + L + ' · ' + D.lessons[L] + ' | ' + APP_NAME;
     var r = sumRec(list);
     var ms = missed(list).sort(function (a, b) { var ra = rec(a.i), rb = rec(b.i); return (ra[2] - rb[2]) || ((ra[1] / ra[0]) - (rb[1] / rb[0])) || (rb[3] - ra[3]); }).slice(0, 6);
     var recHTML = r.seen ? '<div class="ft-box"><h2 class="ft-box-h">내 기록<small>Lektion ' + L + '</small></h2><p class="ft-rec"><span><b>' + pct(r.c, r.n) + '%</b> 정답률</span><span><b>' + r.seen + '</b> / ' + list.length + ' 문장</span>' +
@@ -486,7 +487,7 @@
     else items = pickList(list, N_SESSION, !ty && !les);   /* 유형별 가중치는 모든 유형을 섞을 때만. 과 하나는 그 과의 문장을 골고루 */
     if (!items.length) return;
     P = { mode: mode, ty: ty || '', any: !!any, les: les || '', back: hash(), items: items, k: -1, it: null, n: 0, s: 0, found: 0, wrong: [], t0: Date.now(), done: false };
-    document.title = (les ? 'Lektion ' + les : ty ? TY[ty].ko : '모든 유형') + ' · 진료 · ' + BRAND;
+    document.title = (les ? 'Lektion ' + les : ty ? TY[ty].ko : '모든 유형') + ' · 진료 | ' + APP_NAME;
     app.innerHTML = '<main id="main" class="page view ft-play fk-play" tabindex="-1">' +
       '<div class="ft-bar"><button type="button" class="pill" data-act="quit">' + ICON.no + '그만하기</button>' +
       '<div class="ft-prog" aria-live="off"><span class="ft-prog-l" id="prog-l"></span><span class="ft-prog-t" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100" id="prog-t"><i></i></span></div>' +
@@ -664,7 +665,7 @@
         (it.r ? '<li class="fk-kr"><span class="fk-lab">왜 헷갈릴까</span>' + it.r + '</li>' : '') + '</ul></details></li>';
     }).join('');
     var ms = missed(P.les ? lesOf(P.les) : P.any ? allOf(P.ty) : pool(P.ty));
-    document.title = '결과 · ' + label + ' · ' + BRAND;
+    document.title = label + ' · 결과 | ' + APP_NAME;
     app.innerHTML = '<main id="main" class="page view ft-res" tabindex="-1">' + topBar() +
       '<a class="pill" href="#/' + back + '">' + ICON.left + backT + '</a>' +
       '<div class="score ft-score-box"><div><span class="ft-res-k">' + esc(label) + '</span><p class="ft-res-big"><b>' + P.s + '</b> / ' + P.n + '</p></div>' +

@@ -2,9 +2,11 @@
 """SODA Lehrwerk 검색 노출 도구.
 
 하는 일
-  1. 아래 PAGES 의 페이지마다 <title>을 바꾸고, <head> 안에 검색용 태그 묶음
+  1. 아래 PAGES 의 페이지마다 <title>(검색 제목)을 바꾸고, <head> 안에 검색용 태그 묶음
      (설명, canonical 주소, 카카오톡·SNS 미리보기 og 태그)을 넣거나 새로 고칩니다.
      묶음은 <!-- seo:begin --> … <!-- seo:end --> 사이에 들어가므로 여러 번 실행해도 한 번만 들어갑니다.
+     링크 이름(NAMES)은 og:title 에 넣고, 페이지가 열리면 탭 제목도 같은 이름으로 바꿉니다.
+     주소를 복사해 Teams 같은 곳에 붙이면 탭 제목이 링크 글자로 나옵니다.
   2. 검색에 내보내지 않을 페이지(NOINDEX)에는 noindex 태그를 넣습니다.
   3. 저장소 루트에 sitemap.xml 을 만듭니다(PAGES + Lernmethoden 글 페이지 lernmethoden/a/*.html).
   4. VERIFY 에 네이버 서치어드바이저·구글 서치 콘솔 확인 코드를 적으면 목차(index.html)에 확인 태그를 넣습니다.
@@ -32,7 +34,43 @@ VERIFY = {
     'google-site-verification': '',
 }
 
-# (파일, 제목, 설명, 미리보기 그림)
+# 링크 이름: 주소를 복사해 붙일 때 나오는 글자(탭 제목)이면서 카카오톡 · Teams 미리보기의 제목입니다.
+# 형식은 모두 같습니다:  한국어 이름 | SODA 앱 이름 레벨
+# 앱 안의 레벨 · 세트 화면(각 앱의 app.js), SODA 과정(A2–C1), 모의고사 저장소(SODA-Goethe, SODA-TELC)도 같은 형식입니다.
+# 개수나 부연 설명은 여기 넣지 않고 아래 PAGES 의 검색 제목과 설명에 적습니다(README 「링크 이름」).
+NAMES = {
+    'index.html': '무료 독일어 학습 자료 | SODA Lehrwerk',
+    'grammatik/index.html': '독일어 문법 교재 | SODA Syntalab A1–C1',
+    'pdf/index.html': '독일어 PDF 교재 | SODA Lehrwerk A1–C1',
+    'formentrainer/index.html': '독일어 변화 훈련 | SODA Formentrainer A1–C1',
+    'fehlerklinik/index.html': '독일어 오류 클리닉 | SODA Fehlerklinik A1–C1',
+    'satzwerkstatt/index.html': '독일어 문장 강화 | SODA Satzwerkstatt A1–C1',
+    'lesetraining/index.html': '독일어 독해 훈련 | SODA Lesetraining A1–C1',
+    'hoertraining/index.html': '독일어 듣기 훈련 | SODA Hörtraining A1–C1',
+    'schreibtraining/index.html': '독일어 쓰기 훈련 | SODA Schreibtraining A1–C1',
+    'sprechtraining/index.html': '독일어 말하기 훈련 | SODA Sprechtraining A1–C1',
+    'diktattraining/index.html': '독일어 받아쓰기 훈련 | SODA Diktattraining A1–C1',
+    'nuancentraining/index.html': '독일어 뉘앙스 훈련 | SODA Nuancentraining A1–C1',
+    'vokalab/index.html': '독일어 단어장 | SODA Vokalab A1–C1',
+    'praepositionen/index.html': '독일어 전치사의 모든 것 | SODA Präpositionen',
+    'praefixe/index.html': '독일어 전철의 모든 것 | SODA Präfixe',
+    'verben-mit-praepositionen/index.html': '독일어 동사와 전치사 결합 | SODA Verben mit Präpositionen A1–C2',
+    'nomen-verb-verbindungen/index.html': '독일어 명사와 동사 연어 | SODA Nomen-Verb-Verbindungen A1–C2',
+    'redemittel/index.html': '독일어 회화 패턴과 반응 표현 | SODA Alltagsredemittel A1–B2',
+    'kuerze-wuerze/index.html': '일상을 위한 MSG | SODA In der Kürze liegt die Würze A2–C1',
+    'business-deutsch/index.html': '비즈니스 독일어 표현 | SODA Business-Deutsch A2–C1',
+    'kinder/index.html': '어린이 독일어 교재 | SODA Kinder',
+    'jugend/index.html': '청소년 독일어 교재 | SODA Jugendliche A1–B1',
+    'basis/index.html': '성인 독일어 교재 | SODA Basis A1–B1',
+    'studium/index.html': '대학생 독일어 교재 | SODA Studium B2–C1',
+    'beruf/index.html': '직장인 독일어 교재 | SODA Beruf B2',
+    'testdaf/index.html': 'TestDaF 모의고사 | SODA Modelltest',
+    'dtz/index.html': 'DTZ 모의고사 | SODA Modelltest',
+    'lernmethoden/index.html': '독일어 공부법 | SODA Lernmethoden',
+}
+NAME_RE = re.compile(r'[^|]+ \| SODA [^|]+')
+
+# (파일, 검색 제목, 설명, 미리보기 그림)
 PAGES = [
     ('index.html',
      'SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원',
@@ -197,6 +235,12 @@ if _closed:
     PAGES = [x for x in PAGES if x[0].split('/')[0] not in _closed]
     NOINDEX = NOINDEX + ['%s/index.html' % b for b in _closed]
 
+# 탭 제목을 링크 이름(og:title)으로 바꿉니다. <title>은 검색 제목 그대로 둡니다.
+# 인쇄할 때는 제목이 PDF 파일 이름이 되는데 | 는 파일 이름에 쓸 수 없어 밑줄로 바뀌므로, 인쇄하는 동안만 · 로 바꿉니다.
+TITLE_JS = ('<script id="soda-title">(function(d,t){var m=d.querySelector(\'meta[property="og:title"]\');if(m)d.title=m.content;'
+            "addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \\| /g,' · ')});"
+            "addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>")
+
 BEGIN = '<!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->'
 END = '<!-- seo:end -->'
 BLOCK_RE = re.compile(r'\n?<!-- seo:begin[^>]*-->.*?<!-- seo:end -->', re.S)
@@ -273,17 +317,21 @@ def lastmod(path):
 def main():
     for path, title, desc, img in PAGES:
         u = url_of(path)
+        name = NAMES.get(path, '')
+        if not NAME_RE.fullmatch(name):
+            raise SystemExit('%s: 링크 이름이 없거나 형식이 다릅니다. NAMES 에 「한국어 이름 | SODA 앱 이름 레벨」로 적으세요' % path)
         lines = [
             '<meta name="description" content="%s">' % esc(desc),
             '<link rel="canonical" href="%s">' % u,
             '<meta property="og:type" content="website">',
             '<meta property="og:site_name" content="%s">' % esc(SITE_NAME),
             '<meta property="og:locale" content="ko_KR">',
-            '<meta property="og:title" content="%s">' % esc(title),
+            '<meta property="og:title" content="%s">' % esc(name),
             '<meta property="og:description" content="%s">' % esc(desc),
             '<meta property="og:url" content="%s">' % u,
             '<meta property="og:image" content="%s">' % (SITE + img),
             '<meta name="twitter:card" content="summary">',
+            TITLE_JS,
         ]
         if path == 'index.html':
             for k, v in VERIFY.items():

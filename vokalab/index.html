@@ -43,11 +43,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="독일어 단어장 A1–C1 · 16,098단어 | SODA Vokalab">
+<meta property="og:title" content="독일어 단어장 | SODA Vokalab A1–C1">
 <meta property="og:description" content="A1부터 C1까지의 독일어 단어와 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학 분야 단어 16,098개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
 <!-- seo:end -->
 <style>
 
@@ -4363,8 +4364,7 @@ function usePortalUser() {
   return u;
 }
 // =====================
-const REPORT_TITLE = typeof document !== 'undefined' && document.title ?
-document.title.replace(/\s*[—–]\s*Interactive\s*$/, '').trim() : 'VOKA';
+const REPORT_TITLE = window.__CFG && window.__CFG.title || 'VOKA';   // 제출 기록에 적는 교재 이름(허브의 launch 가 넣음). 탭 제목과 따로 둔다
 
 const LOG_TAG = {
   study: { label: '학습', color: '#122F63' },
@@ -10452,7 +10452,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     return;
   }
   var TOTAL_WORDS = 0; LEVELS.forEach(function (L) { TOTAL_WORDS += L.words.length; });
-  var PAGE_TITLE = '독일어 단어장 A1–C1 · ' + String(TOTAL_WORDS).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '단어 | SODA Vokalab';
+  var PAGE_TITLE = document.title;   // 링크 이름(tools/seo.py 의 NAMES, README 「링크 이름」)
   var DAYMS = 86400000;
   var ls = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -11009,6 +11009,8 @@ function makeLevel(L, shell) {
   function realFrom(s) { var c = 0; for (var k = s; k < N; k++) if (SEQ[k]) c++; return c; }
   var PK = L.prefix + 'plan';
   var TITLE = L.title;
+  /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. README 「링크 이름」 */
+  var LINK = (L.exam ? '독일어 시험용 단어장' : '독일어 단어장') + ' | SODA Vokalab ' + L.label;
   var DAYMS = 86400000;
 
   /* ---------- 저장소 ---------- */
@@ -11613,7 +11615,7 @@ function makeLevel(L, shell) {
     st.layout = 6;
     ls.set(sk(i + 1), st);
     shell.tick++;
-    window.__CFG = { key: sk(i + 1), logKey: lk(i + 1), oldKey: 'voka-legacy-unused-' + L.id + '-' + (i + 1), weekNo: i + 1, label: L.sideLabel };
+    window.__CFG = { key: sk(i + 1), logKey: lk(i + 1), oldKey: 'voka-legacy-unused-' + L.id + '-' + (i + 1), weekNo: i + 1, label: L.sideLabel, title: 'VOKA ' + L.short + ' ' + (i + 1) + '주차 단어장' };
     window.__IMG_BASE = 'img/' + (L.baseId || L.id) + '/'; window.__IMG_V = window.VOKA_IMG_V || 1;
     window.__WORD_BY_DE = byDe(L.allWords || L.words);
     window.__MC_WORDS = L.allWords || L.words;      // 객관식 오답 보기를 뽑는 범위: 그 레벨의 모든 단어
@@ -11628,7 +11630,7 @@ function makeLevel(L, shell) {
     window.DAY_NAMES = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
     window.LAYOUT_VERSION = 6; window.INDEX_MAP = {};
     window.__VOKA_NO_FLUSH = false;
-    document.title = 'VOKA ' + L.short + ' ' + (i + 1) + '주차 단어장 — Interactive';
+    document.title = (i + 1) + '주차 ' + (L.exam ? '시험용 단어장' : '단어장') + ' | SODA Vokalab ' + L.label;
     hub.style.display = 'none'; rootEl.style.display = ''; fab.style.display = ''; document.body.classList.add('voka-engine');
     document.body.classList.toggle('voka-exam', !!L.exam); document.body.classList.toggle('voka-full', !L.exam);
     fab.textContent = L.exam ? '← 시험용 목표·기록' : '← 목표·기록 허브';
@@ -11649,7 +11651,7 @@ function makeLevel(L, shell) {
       try { if (window.__ENGINE_ROOT) window.__ENGINE_ROOT.unmount(); } catch (e) {}
       window.__ENGINE_ROOT = null; curWeek = null; rootEl.innerHTML = ''; rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine', 'voka-exam', 'voka-full');
       fab.disabled = false; fab.textContent = '← 목표·기록 허브';
-      document.title = TITLE + ' — Interactive';
+      document.title = LINK;
       hub.style.display = ''; render(); window.scrollTo(0, 0);
     }, 900);
   }
@@ -11758,7 +11760,7 @@ function makeLevel(L, shell) {
     plan = grow(ls.get(PK, null));
     if (!plan || !plan.weeks || !plan.weeks[i]) {
       curWeek = null; rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine', 'voka-exam', 'voka-full');
-      document.title = TITLE + ' — Interactive'; hub.style.display = ''; render(); window.scrollTo(0, 0);
+      document.title = LINK; hub.style.display = ''; render(); window.scrollTo(0, 0);
       return;
     }
     launch(i);
@@ -11769,9 +11771,9 @@ function makeLevel(L, shell) {
     window.__VOKA_NO_FLUSH = true;
     try { if (window.__ENGINE_ROOT) window.__ENGINE_ROOT.unmount(); } catch (e) {}
     window.__ENGINE_ROOT = null; curWeek = null; rootEl.innerHTML = ''; rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine', 'voka-exam', 'voka-full');
-    document.title = TITLE + ' — Interactive'; hub.style.display = ''; render(); window.scrollTo(0, 0);
+    document.title = LINK; hub.style.display = ''; render(); window.scrollTo(0, 0);
   }
-  var api = { render: render, back: backToHub, summary: summary, title: TITLE, total: REAL, reopen: reopen, close: closeEngine, farmInfo: farmInfo };
+  var api = { render: render, back: backToHub, summary: summary, title: TITLE, link: LINK, total: REAL, reopen: reopen, close: closeEngine, farmInfo: farmInfo };
   return api;
 }
 
@@ -11974,10 +11976,10 @@ function makeLevel(L, shell) {
     if (goBack()) guard();
   });
   function remember(i, x) { try { localStorage.setItem('voka-last', JSON.stringify({ i: i, x: x ? 1 : 0, t: Date.now() })); } catch (e) {} }
-  function enter(i) { gate(function () { guard(); remember(i, 0); screen = 'level'; current = apis[i]; document.title = LEVELS[i].title; apis[i].render(); hub.scrollTop = 0; }); }
+  function enter(i) { gate(function () { guard(); remember(i, 0); screen = 'level'; current = apis[i]; document.title = apis[i].link; apis[i].render(); hub.scrollTop = 0; }); }
   /* 관사·복수 훈련(voka-art-js): 레벨의 모든 명사로 엽니다. 기록은 <레벨 접두어>art */
   function artOpen(i) { gate(function () { guard(); var L = LEVELS[i]; window.VokaArt.open({ L: L, base: L, twin: XLEVELS[i] || null, back: showLevels, backLabel: '← 레벨 선택' }, 'a'); hub.scrollTop = 0; }); }
-  function enterX(i) { gate(function () { guard(); remember(i, 1); screen = 'level'; current = xapis[i]; document.title = XLEVELS[i].title; xapis[i].render(); hub.scrollTop = 0; }); }
+  function enterX(i) { gate(function () { guard(); remember(i, 1); screen = 'level'; current = xapis[i]; document.title = xapis[i].link; xapis[i].render(); hub.scrollTop = 0; }); }
   function rerender() { if (screen === 'level' && current) current.render(); else if (screen === 'levels') showLevels(); else showCover(); }
 
   /* 학습 기록 자동 저장이 다른 기기의 기록을 받은 뒤 부릅니다 */

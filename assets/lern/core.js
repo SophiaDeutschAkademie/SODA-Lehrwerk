@@ -448,8 +448,15 @@
 
   /* ───────── 이어서 하기 · 오늘 할 것(목차) ─────────
      rec-lib.js 없이 가볍게 셉니다(목차는 열 때마다 이 셈을 하므로 큰 기록을 다 풀지 않음). */
-  function cleanTitle(s) {
-    return String(s || '').replace(/\s+[—|]\s+Interactive$/i, '').replace(/\s*[·|—–-]\s*(SODA|Sophia)\b[^·|]*$/i, '').replace(/\s+/g, ' ').trim();
+  /* 화면 제목(링크 이름, README 「링크 이름」)을 이어서 하기에 쓸 글로 다듬습니다. 앱 이름은 떼고 레벨은 남깁니다.
+       「03 Beim Bäcker | SODA Lesetraining A2」 → 「03 Beim Bäcker · A2」,  레벨 목록 「독일어 독해 훈련 | SODA Lesetraining A2」 → 「A2」,  표지 → 빈 글
+     2026.12.24 전에 적힌 제목(「어순 · SODA FEHLERKLINIK」, 「A2 · SODA LESETRAINING」)도 읽습니다 */
+  function plainName(s) { return String(s || '').replace(/^독일어 /, '').replace(/ 교재$/, ''); }
+  function cleanTitle(s, id) {
+    s = String(s || '').replace(/\s+[—|]\s+Interactive$/i, '').replace(/\s+/g, ' ').trim();
+    var m = /^(.*?) \| SODA [^|]*?(?: (MZ|[A-C][12](?:·[A-C][12])?))?$/.exec(s), a = APP[id];
+    if (!m) return s.replace(/\s*[·|—–-]\s*(SODA|Sophia)\b[^·|]*$/i, '').trim();
+    return [a && plainName(m[1]) === plainName(a.ko) ? '' : m[1], m[2]].filter(Boolean).join(' · ');
   }
   /* 마지막으로 공부한 자리: 학습 시각 칸(track.js)이 적은 주소가 가장 정확하고, 없으면 앱이 남긴 기록의 마지막 시각으로 그 앱(가능하면 그 자리)을 가리킵니다.
      [{ id, t, url(목차 기준), title }] 최근 것부터, 자료마다 하나 */
@@ -458,7 +465,7 @@
     function put(id, tm, url, title) {
       tm = num(tm);
       if (!APP[id] || !(tm > 0) || tm > now() + DAY) return;
-      if (!by[id] || tm > by[id].t) by[id] = { id: id, t: tm, url: url || APP[id].url, title: cleanTitle(title) };
+      if (!by[id] || tm > by[id].t) by[id] = { id: id, t: tm, url: url || APP[id].url, title: cleanTitle(title, id) };
     }
     try {
       var o = obj(jget('sda-lehrwerk-grammatik-v1')), n = String(o.last || ''), r = obj(obj(o.ls)[n]);
@@ -478,7 +485,7 @@
       x = obj(jget('voka-heute'));
       put('vokalab', x.t, '', x.label ? x.label + (x.x ? ' 시험용' : '') : '');
     } catch (e) {}
-    lastPlaces().forEach(function (p) { if (!by[p.id] || p.t >= by[p.id].t - 60000) by[p.id] = { id: p.id, t: p.t, url: p.url || APP[p.id].url, title: cleanTitle(p.title) }; });
+    lastPlaces().forEach(function (p) { if (!by[p.id] || p.t >= by[p.id].t - 60000) by[p.id] = { id: p.id, t: p.t, url: p.url || APP[p.id].url, title: cleanTitle(p.title, p.id) }; });
     return Object.keys(by).map(function (k) { return by[k]; }).filter(function (p) { return ['wdh', 'woerter', 'lernen', 'suche', 'lernmethoden'].indexOf(p.id) < 0; })
       .sort(function (a, b) { return b.t - a.t; });
   }

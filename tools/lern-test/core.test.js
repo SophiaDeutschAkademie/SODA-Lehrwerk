@@ -153,6 +153,16 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   const E2 = makeEnv({ 'voka-heute': seed['voka-heute'] }, T0 + DAY);
   eq([E2.L.vokaToday().fresh, E2.L.vokaToday().n, E2.L.vokaToday().due], [false, 0, null], '어제 적은 값이면 오늘 수는 0, 목표만 남김');
   eq(makeEnv({}, T0).L.resume(), [], '기록이 없으면 빈 목록');
+  /* 화면 제목(링크 이름) → 이어서 하기에 쓰는 글. 앞의 넷은 2026.12.24 전에 적힌 제목 */
+  const T = (id, title) => makeEnv({ 'soda-act:last': { v: 1, a: { [id]: [T0 - 1000, '', title] } } }, T0).L.resume()[0].title;
+  eq(['A2 · SODA SCHREIBTRAINING', 'Eine Einladung · A2 · SODA SCHREIBTRAINING', 'Lektion 05 · 현재형 동사변화와 명령형', 'VOKA B1 3주차 단어장 — Interactive'].map(x => T('schreib', x)),
+    ['A2', 'Eine Einladung · A2', 'Lektion 05 · 현재형 동사변화와 명령형', 'VOKA B1 3주차 단어장'], '예전 형식의 제목');
+  eq([T('schreib', '독일어 쓰기 훈련 | SODA Schreibtraining A1–C1'), T('schreib', '독일어 쓰기 훈련 | SODA Schreibtraining A2'), T('schreib', '03 Eine Einladung | SODA Schreibtraining A2')],
+    ['', 'A2', '03 Eine Einladung · A2'], '링크 이름: 표지는 빈 글, 레벨 목록은 레벨, 챕터는 제목 · 레벨');
+  eq([T('sprechtraining', '독일어 말하기 훈련 | SODA Sprechtraining MZ'), T('vokalab', '3주차 단어장 | SODA Vokalab A1·A2'), T('vokalab', '독일어 단어장 | SODA Vokalab Business'), T('nuance', 'sagen | SODA Nuancentraining')],
+    ['MZ', '3주차 단어장 · A1·A2', '', 'sagen'], '링크 이름: 레벨이 아닌 묶음');
+  eq([T('syntalab', '독일어 문법 교재 | SODA Syntalab A1–C1'), T('uebungen', '독일어 문법 연습 | SODA Grammatikübungen A1–C1'), T('basis', '성인 독일어 교재 | SODA Basis A1–B1'), T('basis', 'Lektion 1 Guten Tag! · 인사와 소개 | SODA Basis A1.1')],
+    ['', '', '', 'Lektion 1 Guten Tag! · 인사와 소개'], '링크 이름: 교재');
 }
 
 /* ── 오늘의 추천 훈련 ── */
