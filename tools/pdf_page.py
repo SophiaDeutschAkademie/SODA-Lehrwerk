@@ -262,7 +262,7 @@ def page():
 %s
 %s
 </section>
-<section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">종이를 반으로 접어 한쪽만 보고 떠올리는 형식입니다. 단어마다 예문과 복습 칸이 있고, 맨 뒤에 ABC순 찾아보기가 있습니다.</p>
+<section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">하루 한 쪽, 10단어씩 익힙니다. 종이를 반으로 접어 한쪽만 보고 떠올리고, 뜻 쪽에는 독일어를 써 봅니다. 70단어마다 확인 쪽이 있고, 맨 뒤에 ABC순 찾아보기가 있습니다.</p>
 %s
 </section>
 <section aria-labelledby="f"><h2 class="pd-h" id="f">분야별 단어장</h2>
