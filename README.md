@@ -34,9 +34,9 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `testdaf/` | 디지털 TestDaF 모의고사 | Modelltest 1–3(4–10은 음성이 아직 없어 목록에 「작업 중」으로만 나오고 열리지 않음). 표지·디지털 목록·Modelltest 페이지(`index.html`)와 시험 화면(`digital.html`, 주소 `digital.html#1-lesen`·`#1-hoeren`·`#1-schreiben`·`#1-sprechen`, 전체 시험 `#1-gesamt`, 정답·스크립트 `#1-loesungen`). Lesen 7과제·Hören 7과제(영상 2)·Schreiben 2과제·Sprechen 7과제(컴퓨터 녹음)를 실제 시험의 순서와 시간으로 풉니다. 화면 모양·다크 모드·「선생님께 제출하기」(영역이 끝나면 자동 제출, 학습 포탈 로그인)는 SODA-Goethe·SODA-TELC Modelltest와 같습니다. Modelltest 페이지 맨 아래의 「결과 제출하기」는 그 Modelltest의 저장된 결과를 한 번에 보냅니다(학습 포탈 로그인 때만 켜짐). 음성은 `audio/N/`(N = Modelltest 번호), 원본과 빌드 도구는 `digital-src/`(아래 「디지털 TestDaF(`testdaf/`) 고치기」) |
 | `dtz/` | DTZ 모의고사 | 페이퍼 DTZ(Deutsch-Test für Zuwanderer, A2–B1), Modelltest 1–2. 표지·페이퍼 목록·Modelltest 페이지(`index.html`, 주소 `#list`, `#1`)에서 문제지 PDF(25쪽: Hören·Lesen·Schreiben·Sprechen, Lösungsschlüssel, 모범 답안, 듣기 대본, 해설)를 열거나 내려받고, Hören Aufgabe 1–4의 음원(MP3 4개)을 듣거나 내려받습니다. 화면 모양·다크 모드·「풀이 PDF 제출하기」(학습 포탈 로그인)는 SODA-Goethe·SODA-TELC의 페이퍼 시험 페이지와 같습니다. 원본과 빌드 도구는 `src/`(아래 「DTZ 모의고사(`dtz/`) 고치기」) |
 | 별도 저장소 `SODA-Goethe` | Goethe A2·B1·B2 모의고사 | Modelltest 10·10·7개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, A2·B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
-| 별도 저장소 `SODA-TELC` | telc B1·B2·C1 Hochschule 모의고사 | Modelltest 8·7·8개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, B1·B2·C1 Hochschule에는 쓰기·말하기 시험 대비 가이드 |
+| 별도 저장소 `SODA-TELC` | telc A2·B1·B2·C1 Hochschule 모의고사 | Modelltest 5·8·7·8개, 페이퍼(PDF, 듣기 음원)와 디지털 시험 화면, 네 레벨 모두 쓰기·말하기 시험 대비 가이드. telc A2의 듣기 음원은 음원만 두는 저장소 `SODA-TELC-AUDIO`에 있습니다 |
 
-루트의 `index.html`이 표지와 목차입니다. 목차는 다섯 탭(홈 · 교재·문법 · 훈련 · 단어 · 시험)으로 나뉘고, 탭마다 든 자료와 칸을 쓰는 법은 아래 「목차의 다섯 탭」에 있습니다. 주소 끝에 `#inhalt`를 붙이면 목차의 홈 탭이 바로 열려요. Goethe·telc 여섯 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다.
+루트의 `index.html`이 표지와 목차입니다. 목차는 다섯 탭(홈 · 교재·문법 · 훈련 · 단어 · 시험)으로 나뉘고, 탭마다 든 자료와 칸을 쓰는 법은 아래 「목차의 다섯 탭」에 있습니다. 주소 끝에 `#inhalt`를 붙이면 목차의 홈 탭이 바로 열려요. Goethe·telc 일곱 항목은 용량 한도(GitHub Pages 1 GB) 때문에 별도 저장소(`SODA-Goethe`, `SODA-TELC`)의 주소로 연결됩니다.
 
 ## 웹 주소로 열기 (GitHub Pages)
 
@@ -93,7 +93,7 @@ testdaf/                     디지털 TestDaF 모의고사 (목록 index.html, 
 dtz/                         DTZ 모의고사, 페이퍼 시험 (목록 index.html, 문제지 「DTZ Modelltest N.pdf」, 듣기 음원 「DTZ Modelltest N Hören Aufgabe 1–4.mp3」, 원본과 빌드 도구 src/, 설명은 dtz/src/README.md)
 ```
 
-Goethe(A2·B1·B2)와 telc(B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-Goethe`, `SODA-TELC` 저장소에 있습니다. 디지털 TestDaF(`testdaf/`)와 DTZ(`dtz/`)는 이 저장소에 있습니다.
+Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-Goethe`, `SODA-TELC` 저장소에 있습니다. 디지털 TestDaF(`testdaf/`)와 DTZ(`dtz/`)는 이 저장소에 있습니다.
 
 각 폴더는 통합 전 저장소와 파일 내용이 같고, 자료끼리 서로 참조하지 않습니다. 파일 경로가 모두 상대 경로라서 폴더 안에서 그대로 동작해요. 통합 전 저장소는 그대로 남아 있습니다. 예외는 2026.12.18에 더한 Mein Lernen입니다(아래 「Mein Lernen」): 학습 앱 페이지가 `../assets/lern/track.js`를 부르고, Lesetraining은 `../assets/lern/core.js`도 부르며, Syntalab·Lesetraining·오류 클리닉이 서로의 화면으로 링크를 겁니다. 이 저장소 밖으로 폴더 하나만 떼어 쓰면 그 파일이 없어 그 기능만 빠지고 나머지는 그대로 돌아갑니다.
 
@@ -115,7 +115,7 @@ Goethe(A2·B1·B2)와 telc(B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-G
   - 세로선: 열과 열 사이에 위쪽 띠부터 화면 끝까지 이어지는 가는 선이 하나씩 있습니다(`#inhalt .tp:not(.home)::before`). 묶음을 싸던 흰 상자는 없앴습니다. 상자 테두리와 선이 함께 있으면 열 사이마다 세로줄이 셋씩 나란히 보이기 때문입니다. 줄과 줄 사이는 가는 가로선으로 나눕니다.
   - 자료 열: 자료를 한 줄에 하나씩 놓습니다. 왼쪽에 분류와 그 아래 이름, 바뀐 지 3일이 안 됐으면 오른쪽 끝에 NEW이고 설명(`.dsc`)과 화살표는 숨깁니다. 문법 · 단어 · 시험의 줄은 글자가 시작하는 자리, 크기, 줄 높이가 모두 같습니다(교재와 훈련은 왼쪽에 그림이 있어 3px 높음). 열마다 첫 줄의 글자도 같은 높이에서 시작합니다. 색을 채운 칸은 문법 교재 · 문법 연습(남색)과 Vokalab(짙은 청록) 셋뿐입니다(아래 「목차의 강조 색」). 열 머리에는 탭 이름(「교재·문법」)을 작은 글씨로 보이고, 시험의 안내(「페이퍼 시험과 디지털 시험 · 가이드·해설 포함」)도 그 줄에 놓습니다.
   - 글자: 아래 「목차의 글씨」.
-  - 첫 화면에 보이는 자료(34개 가운데): 1280×610에서 23개, 1366×650에서 24개, 1440×780에서 28개, 1700×900 이상에서 34개. 탭 화면의 홈에서는 0개였습니다.
+  - 첫 화면에 보이는 자료(35개 가운데): 1280×610에서 23개, 1366×650에서 24개, 1440×780에서 28개, 1700×900 이상에서 35개. 탭 화면의 홈에서는 0개였습니다.
   - 주소: `#training` 같은 탭 주소는 그대로 받습니다. 화면을 바꾸지 않고 그 열을 2초쯤 옅게 표시하고(`.hin`) 초점을 그 열의 제목으로 옮깁니다. 창 제목은 어느 주소에서나 목차의 이름(아래 「링크 이름」의 표지 이름)입니다. 창을 1240px 아래로 줄이면 탭 화면으로 돌아가고 주소의 탭이 열립니다.
   - 스크립트가 하는 일: 탭 스크립트(`index.html`의 `wide()` · `hin()` · `place()`)가 다섯 칸의 `hidden`을 풀고, 공부법 묶음을 시험 열 아래로 옮깁니다(좁아지면 교재·문법 탭 맨 아래로 되돌림). `assets/lern/toc.js`의 `render()`는 검색 칸을 위쪽 띠의 `#tb-s`에, 내 단어 · 나의 학습을 `#tb-l`에 그립니다(아래 「Mein Lernen」).
   - 스타일이 있는 곳: 틀과 자료 열은 `index.html` 스타일의 「컴퓨터(폭 1240px 이상)」 블록, 왼쪽 열은 `assets/lern/toc.css` 끝의 같은 이름 블록입니다. 경계 1240px는 두 스타일과 두 스크립트 네 곳에 있으므로 바꿀 때는 함께 고칩니다(`tabs.test.js`가 봅니다).
