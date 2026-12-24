@@ -5,10 +5,12 @@
 쪽수 · 크기 · ?v= 값은 파일에서 읽으므로, PDF를 다시 만든 뒤 이 도구를 실행하면 화면이 따라옵니다.
 
   python3 tools/pdf_page.py            pdf/index.html 을 새로 씁니다
-  python3 tools/pdf_page.py bilder     본문 미리보기 그림(pdf/img/)도 다시 만듭니다(PDF의 모양이 바뀌었을 때). pdftoppm 과 Pillow 가 필요합니다
+  python3 tools/pdf_page.py bilder     본문 미리보기 그림(pdf/img/)도 다시 만듭니다(PDF의 모양이 바뀌었을 때). pdftoppm · pdftotext 와 Pillow 가 필요합니다
+  python3 tools/pdf_page.py titel      모의고사 커버 그림(pdf/img/mt-*)을 다시 만듭니다(모의고사의 커버가 바뀌었을 때). Goethe · telc 는 다른 저장소의 PDF라서 git 으로 받아 옵니다
 
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
   화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js, 과를 골라 한 권으로 받는 부분은 pdf/wahl.js(화면)와 pdf/buch.js(PDF 묶기)입니다. 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
+  책은 모두 같은 모양의 칸입니다(표지 · 이름과 받기 · 본문 세 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
   글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
   pdf/lektionen.json(과마다의 이름 · 레벨 · 파일 · 쪽수)은 레벨 테스트(저장소 test)도 읽습니다. 키 이름을 바꾸면 test/index.html 도 함께 고칩니다.
 """
@@ -19,29 +21,37 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GP, VP = 'grammatik-pdf/', 'vokalab/pdf/'
+IMG = os.path.join(ROOT, 'pdf', 'img')
 
-# 문법: (id, manifest 이름, 제목, 독일어 이름과 범위, 내려받을 때의 파일 이름, 미리 볼 쪽)
+# 문법: (id, manifest 이름, 제목, 독일어 이름과 범위, 내려받을 때의 파일 이름, 미리 볼 쪽 넷 — 표지와 본문 세 쪽)
 BOOKS = [
     ('syntalab', 'book', '문법 교재', 'Syntalab · A1–B2', 'SODA Syntalab 문법 교재', [1, 9, 10, 150]),
-    ('uebungen', 'ubook', '문법 연습', 'Grammatikübungen · A1–B2', 'SODA Grammatikübungen 문법 연습', [1, 7, 120]),
-    ('c1', 'c1book', 'C1 문법 교재', 'Syntalab · C1', 'SODA Syntalab C1 문법 교재', [1, 4, 5]),
-    ('c1u', 'c1ubook', 'C1 문법 연습', 'Grammatikübungen · C1', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 4]),
-    ('anhang', 'anhang', '암기 노트', '변화표와 목록 · A1–B2', 'SODA Syntalab 부록 암기 노트', [1, 2, 5]),
+    ('uebungen', 'ubook', '문법 연습', 'Grammatikübungen · A1–B2', 'SODA Grammatikübungen 문법 연습', [1, 7, 120, 160]),
+    ('c1', 'c1book', 'C1 문법 교재', 'Syntalab · C1', 'SODA Syntalab C1 문법 교재', [1, 3, 4, 16]),
+    ('c1u', 'c1ubook', 'C1 문법 연습', 'Grammatikübungen · C1', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 14, 44]),
+    ('anhang', 'anhang', '암기 노트', '변화표와 목록 · A1–B2', 'SODA Syntalab 부록 암기 노트', [1, 3, 9, 15]),
 ]
 # 단어장: (Vokalab 레벨 id, 이름)
 WORDS = [('a12', 'A1·A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1', 'C1')]
 # 분야별 단어장: (Vokalab 분야 id, 독일어 이름, 한국어 이름)
 FIELDS = [('biz', 'Business', '비즈니스'), ('pfl', 'Pflege', '간호 · 돌봄'), ('med', 'Medizin', '의학'), ('tec', 'Technik', '공학'),
           ('mus', 'Musik', '음악'), ('kun', 'Kunst', '미술 · 디자인'), ('phi', 'Philosophie', '철학')]
-# 모의고사 페이퍼 시험: (이름, [(레벨, 주소)]). 문제지와 음원은 그 화면에서 받습니다
+# 단어장마다 보여 주는 네 쪽: (그림 이름의 끝, 보기 창에 적는 말, 그 쪽의 머리글에 있는 말). 첫 쪽(쓰는 법과 차례)이 표지입니다
+VOKA = [('', '첫 쪽', None), ('-wort', '단어 쪽', r'단어 \d'), ('-check', '확인 쪽', r'확인 \d'), ('-index', '찾아보기', '찾아보기')]
+# 모의고사 페이퍼 시험: (이름, [(레벨, 주소, 커버 그림 이름, 커버를 가져올 저장소, PDF)]). 저장소가 비어 있으면 이 저장소의 파일. 문제지와 음원은 그 화면에서 받습니다
 PAGES = 'https://sophiadeutschakademie.github.io/'
 EXAMS = [
-    ('Goethe-Zertifikat', [('A2', PAGES + 'SODA-Goethe/goethe-a2/#list'), ('B1', PAGES + 'SODA-Goethe/goethe-b1/#list'), ('B2', PAGES + 'SODA-Goethe/goethe-b2/#list')]),
-    ('telc Deutsch', [('B1', PAGES + 'SODA-TELC/telc-b1/#list'), ('B2', PAGES + 'SODA-TELC/telc-b2/#list'), ('C1 Hochschule', PAGES + 'SODA-TELC/telc-c1-hs/#list')]),
-    ('DTZ', [('A2–B1', '../dtz/')]),
+    ('Goethe-Zertifikat', [('A2', PAGES + 'SODA-Goethe/goethe-a2/#list', 'mt-goethe-a2', 'SODA-Goethe', 'goethe-a2/Goethe A2 Modelltest 1.pdf'),
+                           ('B1', PAGES + 'SODA-Goethe/goethe-b1/#list', 'mt-goethe-b1', 'SODA-Goethe', 'goethe-b1/Goethe B1 Modelltest 1.pdf'),
+                           ('B2', PAGES + 'SODA-Goethe/goethe-b2/#list', 'mt-goethe-b2', 'SODA-Goethe', 'goethe-b2/Goethe B2 Modelltest 1.pdf')]),
+    ('telc Deutsch', [('B1', PAGES + 'SODA-TELC/telc-b1/#list', 'mt-telc-b1', 'SODA-TELC', 'telc-b1/telc B1 Modelltest 1.pdf'),
+                      ('B2', PAGES + 'SODA-TELC/telc-b2/#list', 'mt-telc-b2', 'SODA-TELC', 'telc-b2/telc B2 Modelltest 1.pdf'),
+                      ('C1 Hochschule', PAGES + 'SODA-TELC/telc-c1-hs/#list', 'mt-telc-c1-hs', 'SODA-TELC', 'telc-c1-hs/telc C1 HS Modelltest 1.pdf')]),
+    ('DTZ', [('A2–B1', '../dtz/#list', 'mt-dtz', '', 'dtz/DTZ Modelltest 1.pdf')]),
 ]
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
 TEST = PAGES + 'test/'      # 레벨 테스트(저장소 test)
@@ -86,35 +96,69 @@ def mb(n):
 
 
 # ───────────────────────── 미리보기 그림 ─────────────────────────
-def shots():
-    """(그림 이름, PDF, 쪽, 목록에 쓰는 작은 그림도 만들지) — 단어장은 첫 쪽(쓰는 법과 차례, voka-<레벨>)과 첫 단어 쪽(voka-<레벨>-2)을 보여 줍니다.
-    voka-b1 의 작은 그림은 홈의 「PDF 교재」 줄(assets/lern/toc.js 의 pdfHTML)도 쓰므로, 이름을 바꾸면 그쪽도 함께 고칩니다."""
+def voka_pages(pdf):
+    """단어장에서 보여 줄 쪽 번호: 첫 쪽, 그리고 단어 · 확인 · 찾아보기의 첫 쪽(쪽 위의 머리글로 찾음)"""
+    txt = subprocess.run(['pdftotext', '-layout', os.path.join(ROOT, pdf), '-'], capture_output=True, text=True, encoding='utf-8', check=True).stdout.split('\f')
+    heads = [' '.join(p.split('\n')[:4]) for p in txt]
     out = []
-    for bid, key, _, _, _, ps in BOOKS:
-        f = MAN[key]['file']
-        out += [('%s-%d' % (bid, p), GP + f, p, p == ps[0] or bid == BOOKS[0][0]) for p in ps]
-    out += [('voka-' + lv + x, VP + 'vokalab-%s-exam.pdf' % lv, p, p == 1) for lv, _ in WORDS for p, x in ((1, ''), (2, '-2'))]
-    out += [('voka-%s-2' % fid, VP + 'vokalab-%s-all.pdf' % fid, 2, False) for fid, _, _ in FIELDS[:1]]
+    for _, cap, pat in VOKA:
+        n = 1 if pat is None else next((i for i, h in enumerate(heads, 1) if re.search(pat, h)), 0)
+        if not n:
+            sys.exit('%s 에서 「%s」를 찾지 못했습니다' % (pdf, cap))
+        out.append(n)
     return out
 
 
-def bilder():
+def shots():
+    """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check · -index.
+    syntalab-1 · uebungen-1 · voka-b1 의 작은 그림은 홈의 「PDF 교재」 줄(assets/lern/toc.js 의 pdfHTML)도 쓰므로, 이름을 바꾸면 그쪽도 함께 고칩니다."""
+    out = [('%s-%d' % (bid, p), GP + MAN[key]['file'], p) for bid, key, _, _, _, ps in BOOKS for p in ps]
+    for x in [w[0] for w in WORDS] + [f[0] for f in FIELDS]:
+        pdf = VP + 'vokalab-%s-all.pdf' % x
+        out += [('voka-' + x + end, pdf, p) for (end, _, _), p in zip(VOKA, voka_pages(pdf))]
+    return out
+
+
+def shot(pdf, p, name, sizes):
+    """PDF의 한 쪽을 webp 로. sizes: [(이름 끝, 폭, 품질)]"""
     import io
     from PIL import Image
-    d = os.path.join(ROOT, 'pdf', 'img')
-    os.makedirs(d, exist_ok=True)
-    want = set()
-    for name, pdf, p, small in shots():
-        raw = subprocess.run(['pdftoppm', '-r', '190', '-f', str(p), '-l', str(p), '-png', os.path.join(ROOT, pdf)], capture_output=True, check=True).stdout
-        im = Image.open(io.BytesIO(raw)).convert('RGB')
-        for suffix, w, q in (('', 1000, 74), ('-s', 264, 80))[:2 if small else 1]:
-            fn = name + suffix + '.webp'
-            im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(d, fn), 'WEBP', quality=q, method=6)
-            want.add(fn)
-    for fn in os.listdir(d):
+    raw = subprocess.run(['pdftoppm', '-r', '190', '-f', str(p), '-l', str(p), '-png', pdf], capture_output=True, check=True).stdout
+    im = Image.open(io.BytesIO(raw)).convert('RGB')
+    for end, w, q in sizes:
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(os.path.join(IMG, name + end + '.webp'), 'WEBP', quality=q, method=6)
+
+
+def tidy():
+    """화면이 쓰지 않는 그림을 지우고 합계를 적습니다"""
+    want = {n + e + '.webp' for n, _, _ in shots() for e in ('', '-s')} | {x[2] + '-s.webp' for _, links in EXAMS for x in links}
+    for fn in os.listdir(IMG):
         if fn.endswith('.webp') and fn not in want:
-            os.remove(os.path.join(d, fn))
-    print('pdf_page: 미리보기 그림 %d장, %s' % (len(want), mb(sum(os.path.getsize(os.path.join(d, f)) for f in want))))
+            os.remove(os.path.join(IMG, fn))
+    print('pdf_page: 그림 %d장, %s' % (len(want), mb(sum(os.path.getsize(os.path.join(IMG, f)) for f in want if os.path.exists(os.path.join(IMG, f))))))
+
+
+def bilder():
+    os.makedirs(IMG, exist_ok=True)
+    for name, pdf, p in shots():
+        shot(os.path.join(ROOT, pdf), p, name, [('', 1000, 74), ('-s', 264, 80)])
+
+
+def titel():
+    """모의고사 커버: 시험마다 Modelltest 1의 첫 쪽. 목록에 쓰는 작은 그림만 만듭니다"""
+    os.makedirs(IMG, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for x in [x for _, links in EXAMS for x in links]:
+            _, _, name, repo, pdf = x
+            src = os.path.join(ROOT, pdf)
+            if repo:
+                d = os.path.join(tmp, repo)
+                if not os.path.isdir(d):      # 파일 내용은 빼고 목록만 받은 뒤, 필요한 PDF 하나씩만 받습니다
+                    subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', 'https://github.com/SophiaDeutschAkademie/%s.git' % repo, d], check=True)
+                src = os.path.join(tmp, name + '.pdf')
+                with open(src, 'wb') as f:
+                    subprocess.run(['git', '-C', d, 'show', 'HEAD:' + pdf], stdout=f, check=True)
+            shot(src, 1, name, [('-s', 264, 80)])
 
 
 # ───────────────────────── 화면 ─────────────────────────
@@ -129,26 +173,38 @@ def gpdf(key):
     return '../' + GP + f['file'] + '?v=' + f['v']
 
 
-def cover(name, view, label, k=0):
-    """작은 그림. 누르면 본문 보기 창이 그 책의 k번째 그림부터 열립니다."""
-    return ('<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s"><img src="img/%s-s.webp?v=%s" width="264" height="373" alt="" loading="lazy" decoding="async"></button>'
-            % (view, k, esc(label), name, md5('pdf/img/%s-s.webp' % name)))
+def pic(name):
+    return '<img src="img/%s-s.webp?v=%s" width="264" height="373" alt="" loading="lazy" decoding="async">' % (name, md5('pdf/img/%s-s.webp' % name))
+
+
+def card(view, ko, title, lines, buttons, pics):
+    """책 한 권: 표지 · 이름과 받기 · 본문 세 쪽. 그림을 누르면 본문 보기 창이 그 쪽부터 열립니다.
+    pics 는 [(그림 이름, 쪽 이름)] 넷. 본문 그림은 표지와 같은 창을 열므로 Tab 으로는 표지에만 멈춥니다."""
+    def b(k, label, more=''):
+        return '<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s"%s>%s</button>' % (view, k, esc(label), more, pic(pics[k][0]))
+    return ('<li class="pd-b">' + b(0, ko + ' 본문 보기') + '<div class="pd-t"><h3>%s</h3>%s</div><div class="pd-a">%s</div>' % (title, ''.join(lines), buttons) +
+            '<div class="pd-in">' + ''.join(b(k, '%s %s 크게 보기' % (ko, pics[k][1]), ' tabindex="-1"') for k in range(1, len(pics))) + '</div></li>')
 
 
 def view_btn(view, label):
     return '<button type="button" class="pd-v" data-view="%s" aria-label="%s 본문 보기">%s본문 보기</button>' % (view, esc(label), EYE)
 
 
+def book_pics(bid, ps):
+    return [('%s-%d' % (bid, p), '%d쪽' % p if p > 1 else '표지') for p in ps]
+
+
+def voka_pics(x):
+    return [('voka-' + x + end, cap) for end, cap, _ in VOKA]
+
+
 def books():
-    """맨 앞의 책은 본문 세 쪽도 목록에서 바로 보이게 합니다."""
     out = []
-    for i, (bid, key, ko, de, fn, ps) in enumerate(BOOKS):
+    for bid, key, ko, de, fn, ps in BOOKS:
         f = MAN[key]
-        inside = '' if i else '<div class="pd-in">' + ''.join(cover('%s-%d' % (bid, p), bid, '%s %d쪽 크게 보기' % (ko, p), k) for k, p in enumerate(ps) if k) + '</div>'
-        out.append(
-            '<li class="pd-b%s">' % ('' if i else ' pd-b1') + cover('%s-%d' % (bid, ps[0]), bid, ko + ' 본문 보기') +
-            '<div class="pd-t"><h3>%s</h3><p lang="de">%s</p><p class="pd-n">%d쪽 · %s</p></div>' % (esc(ko), esc(de), f['pages'], mb(f['bytes'])) +
-            '<div class="pd-a">' + a_pdf(gpdf(key), fn, DOWN + 'PDF 받기', 'pd-dl', '%s PDF 받기, %d쪽, %s' % (ko, f['pages'], mb(f['bytes'])), bid) + view_btn(bid, ko) + '</div>' + inside + '</li>')
+        size = '%d쪽 · %s' % (f['pages'], mb(f['bytes']))
+        out.append(card(bid, ko, esc(ko), ['<p lang="de">%s</p>' % esc(de), '<p class="pd-n">%s</p>' % size],
+                        a_pdf(gpdf(key), fn, DOWN + 'PDF 받기', 'pd-dl', '%s PDF 받기, %s' % (ko, size.replace(' · ', ', ')), bid) + view_btn(bid, ko), book_pics(bid, ps)))
     return '<ul class="pd-books">' + ''.join(out) + '</ul>'
 
 
@@ -158,6 +214,11 @@ def lektion():
     meta, ux, c1 = block(g, 'sx-meta'), block(g, 'sx-ux'), block(g, 'sx-c1')
     lv = {u['n']: u['level'] for u in ux}
     return [(m['n'], m['ko'], m['de'], lv.get(m['n'], 'C1')) for m in meta + c1['lessons']]
+
+
+def nav():
+    """책이 많아 화면이 길어졌으므로, 맨 위에서 네 묶음으로 바로 갑니다"""
+    return '<nav class="pd-nav" aria-label="바로 가기">' + ''.join('<a href="#%s">%s</a>' % x for x in (('g', '문법'), ('w', '단어장'), ('f', '분야별 단어장'), ('e', '모의고사'))) + '</nav>'
 
 
 def fit():
@@ -196,7 +257,7 @@ def lektionen():
         p = VP + 'vokalab-%s-exam.pdf' % lv
         for one in name.split('·'):
             voka[one] = [p, pages_of(p), name]
-    prf = {name: {lv: u.replace('#list', '') for lv, u in links} for name, links in EXAMS if name != 'DTZ'}
+    prf = {name: {x[0]: x[1].replace('#list', '') for x in links} for name, links in EXAMS if name != 'DTZ'}
     prf['TestDaF'] = {'B2': PAGES + 'SODA-Lehrwerk/testdaf/', 'C1': PAGES + 'SODA-Lehrwerk/testdaf/'}
     d = {'lek': {n: {'ko': ko, 'de': de, 'lv': lv, 'L': f('L' + n), 'U': f('U' + n)} for n, ko, de, lv in lektion()}, 'voka': voka, 'prf': prf}
     with open(os.path.join(ROOT, 'pdf', 'lektionen.json'), 'w', encoding='utf-8', newline='\n') as fh:
@@ -205,37 +266,43 @@ def lektionen():
 
 def words():
     out = []
-    for k, (lv, name) in enumerate(WORDS):
-        a, x = VP + 'vokalab-%s-all.pdf' % lv, VP + 'vokalab-%s-exam.pdf' % lv
-        pa, px = pages_of(a), pages_of(x)
-        out.append(
-            '<li class="pd-w">' + cover('voka-' + lv, 'voka', name + ' 단어장 본문 보기', 2 * k) + '<h3 lang="de">%s</h3>' % esc(name) +
-            '<div class="pd-wa">' +
-            a_pdf('../' + a, 'Vokalab 단어장 %s 일반' % name, '<b>전체</b><small>%d쪽</small>' % pa, 'pd-w2', '%s 전체 단어장 PDF 받기, %d쪽' % (name, pa), 'voka-%s-all' % lv) +
-            a_pdf('../' + x, 'Vokalab 단어장 %s 시험용' % name, '<b>시험용</b><small>%d쪽</small>' % px, 'pd-w2', '%s 시험 필수 단어장 PDF 받기, %d쪽' % (name, px), 'voka-%s-exam' % lv) + '</div></li>')
-    return '<ul class="pd-ws">' + ''.join(out) + '</ul>'
+    for lv, name in WORDS:
+        ko, lines, btn = name + ' 단어장', [], ''
+        for kind, word, fn, cls in (('all', '전체', '일반', 'pd-dl'), ('exam', '시험용', '시험용', 'pd-v')):
+            p = VP + 'vokalab-%s-%s.pdf' % (lv, kind)
+            n, size = pages_of(p), mb(os.path.getsize(os.path.join(ROOT, p)))
+            lines.append('<p class="pd-n">%s %d쪽 · %s</p>' % (word, n, size))
+            btn += a_pdf('../' + p, 'Vokalab 단어장 %s %s' % (name, fn), DOWN + word + ' 받기', cls, '%s %s 단어장 PDF 받기, %d쪽, %s' % (name, word, n, size), 'voka-%s-%s' % (lv, kind))
+        out.append(card('voka-' + lv, ko, esc(ko), lines, btn, voka_pics(lv)))
+    return '<ul class="pd-books">' + ''.join(out) + '</ul>'
 
 
 def fields():
     out = []
     for fid, de, ko in FIELDS:
         p = VP + 'vokalab-%s-all.pdf' % fid
-        n = pages_of(p)
-        out.append('<li>' + a_pdf('../' + p, 'Vokalab 단어장 %s 일반' % de, '<span><b lang="de">%s</b><small>%s</small></span><em>%d쪽</em>' % (esc(de), esc(ko), n) + DOWN, 'pd-f',
-                                  '%s(%s) 단어장 PDF 받기, %d쪽' % (de, ko, n), 'voka-' + fid) + '</li>')
-    return '<ul class="pd-fs">' + ''.join(out) + '</ul>'
+        n, size = pages_of(p), mb(os.path.getsize(os.path.join(ROOT, p)))
+        name = de + ' 단어장'
+        out.append(card('voka-' + fid, name, '<span lang="de">%s</span>' % esc(de), ['<p>%s</p>' % esc(ko), '<p class="pd-n">%d쪽 · %s</p>' % (n, size)],
+                        a_pdf('../' + p, 'Vokalab 단어장 %s 일반' % de, DOWN + 'PDF 받기', 'pd-dl', '%s(%s) 단어장 PDF 받기, %d쪽, %s' % (de, ko, n, size), 'voka-' + fid) + view_btn('voka-' + fid, name),
+                        voka_pics(fid)))
+    return '<ul class="pd-books">' + ''.join(out) + '</ul>'
 
 
 def exams():
-    return '<ul class="pd-es">' + ''.join(
-        '<li><b lang="de">%s</b><span>%s</span></li>' % (esc(name), ''.join('<a href="%s">%s%s</a>' % (esc(u), esc(lv), GO) for lv, u in links))
-        for name, links in EXAMS) + '</ul>'
+    """시험마다 커버 그림만 놓습니다(본문 미리보기 없음). 누르면 그 시험의 문제지 목록으로 갑니다"""
+    def one(name, x):
+        lv, more = (x[0].split(' ', 1) + [''])[:2]
+        return ('<a class="pd-e" href="%s" aria-label="%s %s 모의고사 문제지"><span class="pd-c">%s</span><b lang="de">%s</b>%s</a>'
+                % (esc(x[1]), esc(name), esc(x[0]), pic(x[2]), esc(lv), '<small lang="de">%s</small>' % esc(more) if more else ''))
+    return '<ul class="pd-es">' + ''.join('<li style="--n:%d"><h3 lang="de">%s</h3><div class="pd-ec">%s</div></li>' % (len(links), esc(name), ''.join(one(name, x) for x in links)) for name, links in EXAMS) + '</ul>'
 
 
 def views():
-    """본문 보기 창이 읽는 목록: 이름 → [제목, [그림, 쪽]…]"""
-    v = {bid: [ko, [['%s-%d' % (bid, p), '%d쪽' % p if p > 1 else '표지'] for p in ps]] for bid, _, ko, _, _, ps in BOOKS}
-    v['voka'] = ['단어장', [['voka-' + lv + x, name + t] for lv, name in WORDS for x, t in (('', ' 첫 쪽'), ('-2', ' 본문'))] + [['voka-biz-2', 'Business 본문']]]
+    """본문 보기 창이 읽는 목록: 이름 → [제목, [그림, 쪽, v]…]"""
+    v = {bid: [ko, book_pics(bid, ps)] for bid, _, ko, _, _, ps in BOOKS}
+    v.update({'voka-' + lv: [name + ' 단어장', voka_pics(lv)] for lv, name in WORDS})
+    v.update({'voka-' + fid: [de + ' 단어장', voka_pics(fid)] for fid, de, _ in FIELDS})
     return {k: [t, [[n, cap, md5('pdf/img/%s.webp' % n)] for n, cap in L]] for k, (t, L) in v.items()}
 
 
@@ -258,6 +325,7 @@ def page():
 <main id="main">
 <header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 문법책과 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
 %s
+%s
 <section aria-labelledby="g"><h2 class="pd-h" id="g">문법</h2>
 %s
 %s
@@ -275,7 +343,7 @@ def page():
 </div>
 <dialog class="pv" id="pv" aria-labelledby="pv-t"><div class="pv-h"><b id="pv-t"></b><span id="pv-n" aria-live="polite"></span><button type="button" class="pv-x" id="pv-x" aria-label="닫기">%s</button></div><div class="pv-s" id="pv-s" tabindex="0"></div></dialog>
 <dialog class="pd-ask" id="ask" aria-labelledby="ask-t"><h2 id="ask-t">브라우저에서 열어 주세요</h2><p>카카오톡, 스레드, 인스타그램 안에서 연 화면에서는 PDF가 저장되지 않을 수 있습니다.</p><ol><li>화면 위나 아래의 <b>⋮</b> 또는 <b>⋯</b> 메뉴를 누르세요.</li><li><b>다른 브라우저로 열기</b>나 <b>외부 브라우저에서 열기</b>를 누르세요. 고른 과가 그대로 열립니다.</li></ol><div class="pd-ask-a"><a class="pd-dl" id="ask-k" hidden>다른 브라우저로 열기</a><button type="button" class="pd-dl" id="ask-c">주소 복사</button><button type="button" class="pd-v" id="ask-go">여기서 받기</button><button type="button" class="pd-0" id="ask-x">닫기</button></div></dialog>
-<script type="application/json" id="pd-views">%s</script>''' % (fit(), books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+<script type="application/json" id="pd-views">%s</script>''' % (nav(), fit(), books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -307,8 +375,13 @@ def page():
 def main():
     global MAN
     MAN = json.loads(rd(GP + 'manifest.json'))['files']
-    if 'bilder' in sys.argv[1:] or not os.path.isdir(os.path.join(ROOT, 'pdf', 'img')):
+    want = sys.argv[1:]
+    if 'bilder' in want:
         bilder()
+    if 'titel' in want:
+        titel()
+    if want:
+        tidy()
     lektionen()
     with open(os.path.join(ROOT, 'pdf', 'index.html'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(page())
