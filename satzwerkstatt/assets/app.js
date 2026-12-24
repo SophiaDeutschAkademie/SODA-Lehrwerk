@@ -525,7 +525,9 @@
     if (!any) return '<div class="sw-go home">' + (nx ? newA('pri', (cur ? cur + ' ' : '') + '첫 문형 · ') : '') + '</div>';
     var nd = Math.min(N_DUE, due.length), out = '<div class="sw-go home">';
     if (nd) out += startBtn('r', 'pri', ICON.cal, '다시 볼 문형 ' + nd + '개 · ' + nd * E.N_REV + '문장');
+    var up = !nx && cur ? LV[LV.indexOf(cur) + 1] : '';   /* 이 레벨의 문형을 모두 시작했으면 다음 레벨로 */
     if (nx) out += newA(nd ? 'sec' : 'pri', '다음 문형 · ');
+    else if (up) out += '<button type="button" class="btn ' + (nd ? 'sec' : 'pri') + '" data-lv="' + up + '"><span>' + up + ' 문형으로 넘어가기</span>' + ICON.right + '</button>';
     out += '</div>';
     /* 더 연습하기 */
     var ms = missed(pool()), er = errOften(), more = [];
@@ -767,7 +769,7 @@
   function planHTML(s) {
     var x = stateOf(s.k), n = x.p ? Math.min(3, +x.p[0] || 0) : 0, t;
     if (x.st === 'new') t = '첫날 ' + Math.min(E.N_FIRST, OF_S[s.k].length) + '문장을 풀고, 1 · 3 · 7일 뒤에 새 문장 두 개씩으로 다시 봐요.';
-    else if (x.st === 'try') t = '세 문장 넘게 풀면 다시 볼 날이 정해져요.';
+    else if (x.st === 'try') t = '세 문장 이상 풀면 다시 볼 날이 정해져요.';
     else if (x.st === 'done') t = '날을 나눠 세 번 모두 맞혔어요. 익힌 문형이에요.';
     else if (x.st === 'due') t = '오늘 다시 볼 문형이에요. 두 문장을 모두 맞히면 ' + (n >= 2 ? '익힌 문형이 돼요.' : '다음은 ' + E.GAP[n + 1] + '일 뒤예요.');
     else t = '다음에 다시 볼 날은 ' + inDays(x.d) + '예요.';
@@ -1531,6 +1533,7 @@
         var m0 = seg.getAttribute('data-in');
         if (P.stage === 'ans' && m0 !== P.in) {
           if (P.force) P.noForce = true;   /* 쓰기 단계에서 다른 방식을 고르면 이 회차에서는 더 권하지 않음 */
+          if (P.free) { P.free = false; document.getElementById('task').innerHTML = taskHTML(P.it); }   /* 뜻만 보고 쓰는 것은 쓰기에서만 */
           P.force = ''; setInMode(m0); resetAns(); drawInput(true);
         }
         return;
@@ -1593,7 +1596,7 @@
     if (ms && t.closest('[data-act="mine-send"]')) { mineSend(ms[1]); return; }
     if (ms && t.closest('[data-act="mine-copy"]')) { mineCopy(ms[1]); return; }
     if (t.closest('[data-act="clear"]')) {
-      if (ms && ST[ms[1]] && window.confirm('「' + ST[ms[1]].tp + '」 문형의 기록(정답률 · 다시 볼 문장)을 모두 지울까요?')) { clearStruct(ms[1]); renderStruct(ms[1]); }
+      if (ms && ST[ms[1]] && window.confirm('「' + ST[ms[1]].tp + '」 문형의 기록(정답률 · 다시 볼 문장 · 다시 볼 날)을 모두 지울까요?')) { clearStruct(ms[1]); renderStruct(ms[1]); }
     }
   });
   document.addEventListener('keydown', function (e) {
