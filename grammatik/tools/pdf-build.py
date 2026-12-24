@@ -14,7 +14,7 @@
     syntalab-L01.pdf …    교재 한 과씩,  syntalab-anhang.pdf  부록
     uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 · 정답과 해설
     uebungen-U01.pdf …    연습 하나씩(문제 + 다음 쪽부터 정답과 해설),  uebungen-W1.pdf …  통합 복습
-    syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …)
+    syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 정답과 해설 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …). 모양이 다르다(아래)
     uebungen-c1.pdf       C1 문법 연습 전체 — 쓰는 법 · 차례 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …). 모양이 다르다(아래)
     manifest.json         파일마다 쪽 수 · 크기 · 원본 지문. 다음에 바뀐 것만 다시 만드는 데 쓴다.
 그리고 grammatik/index.html 의 sx-pdf 블록(목차의 내려받기 단추가 읽는 정보)과 sw.js 의 VERSION 을 맞춘다.
@@ -30,6 +30,7 @@
   4. pikepdf 로 책갈피, 쪽마다 왼쪽 아래 「↑ 목차」 링크, 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키는 방식으로 바꾼다
      (Chrome 이 쓰는 이름 방식은 핸드폰의 PDF 뷰어 가운데 따라가지 못하는 것이 있다).
 
+C1 문법 교재(c1book · L38 …)는 위의 1~3 가운데 과를 종이용으로 바꾸는 일과 모양을 pdf-seite.py 가 맡는다: A4 한 단, 한 쪽에 한 항목.
 C1 문법 연습(c1ubook · U38 … · W5)은 위의 2~4 대신 pdf-blatt.py 가 「하루 한 장」 모양으로 만든다: 앞면이 문제, 뒷면이 그 문제의 정답과 해설이다.
 
 PDF 를 grammatik/ 밖에 두는 까닭: grammatik/sw.js 는 그 폴더 안의 모든 페이지 이동 요청에 교재 화면(index.html)을 돌려준다.
@@ -99,6 +100,18 @@ def _load_blatt():
 
 
 blatt = _load_blatt()
+_seite = None
+
+
+def seite():
+    """「한 쪽 한 항목」 모양(pdf-seite.py). 그 파일은 여기의 Lesson 을 이어받으므로, 이 파일을 다 읽은 뒤 처음 쓸 때 불러온다."""
+    global _seite
+    if _seite is None:
+        spec = importlib.util.spec_from_file_location('pdf_seite', os.path.join(HERE, 'pdf-seite.py'))
+        _seite = importlib.util.module_from_spec(spec)
+        _seite.P = sys.modules[__name__]
+        spec.loader.exec_module(_seite)
+    return _seite
 
 
 # ════════════════════════════════════════════════════════════════ 자료 읽기
@@ -192,6 +205,11 @@ def kind_of(target):
 def is_blatt(target):
     """「하루 한 장」 모양(pdf-blatt.py)으로 만드는 PDF 인가. 지금은 C1 문법 연습만이다."""
     return kind_of(target) == 'ueb' and part_of(target) == 'c1'
+
+
+def is_seite(target):
+    """「한 쪽 한 항목」 모양(pdf-seite.py)으로 만드는 PDF 인가. 지금은 C1 문법 교재만이다."""
+    return kind_of(target) == 'lehr' and part_of(target) == 'c1'
 
 
 def _lesson_raw(meta):
@@ -1138,11 +1156,9 @@ def key_block(L):
             '<div class="lx ky-l">%s</div></section>' % (L.key, esc(L.run_title()), L.key_html()))
 
 
-# C1 문법 교재의 표지와 목차에만 나오는 글(글꼴에 넣을 글자를 모을 때도 쓴다)
+# C1 문법 교재의 표지에만 나오는 글(글꼴에 넣을 글자를 모을 때도 쓴다)
 C1_SUB = ('C1 문법 교재', '글에서 쓰는 독일어 문법')
-C1_HOW = ('제목을 누르면 그 과로 갑니다. 본문 속 「39과」처럼 이 책에 실린 과 번호도 누르면 그 과로 가고, '
-          '쪽마다 왼쪽 아래의 「↑ 목차」를 누르면 이 목차로 돌아옵니다.')
-C1_TEXT = 'C1 Lektion Übungen Wiederholung 0123456789– 연습 풀면서 익히는' + ''.join(C1_SUB) + C1_HOW      # 글자가 바뀌면 교재 PDF 의 글꼴도 바뀐다
+C1_TEXT = 'C1 Lektion 0123456789–' + ''.join(C1_SUB)
 
 
 def ucover_html(n_u, n_w):
@@ -1198,8 +1214,6 @@ def toc_html(lessons, ax, has_gloss):
         extra.append(row % ('book-gloss', '', '용어 풀이', 'Fachwörter', pn('book-gloss')))
     how = ('<p class="ptc-how">제목을 누르면 그 과로 갑니다. 본문 속 「3과」 같은 과 번호도 누르면 그 과로 가고, '
            '쪽마다 왼쪽 아래의 「↑ 목차」를 누르면 이 목차로 돌아옵니다.</p>')
-    if PART == 'c1':
-        how = '<p class="ptc-how">%s</p>' % C1_HOW
     return ('<section class="ptc" id="toc" style="page:ptoc"><div class="ptc-h"><h1>목차</h1><span lang="de">Inhalt</span></div>%s'
             '<ol class="ptc-l">%s</ol><ol class="ptc-l ptc-x">%s</ol></section>' % (how, ''.join(rows), ''.join(extra)))
 
@@ -1216,7 +1230,7 @@ def key_title(lessons, single):
 
 def page_css(lessons, single):
     """@page 규칙: 여백, 머리말(왼쪽 책 이름·오른쪽 과 제목), 꼬리말(왼쪽 목차로·오른쪽 쪽 번호)."""
-    mt, mr, mb, ml = MARGIN
+    mt, mr, mb, ml = getattr(lessons[0], 'margin', MARGIN)      # 「한 쪽 한 항목」은 제 여백이 있다
     f = 'font-family:PInter,PPret,sans-serif;'
     navy, mute = '#384568', '#6b7280'
     none = '@top-left{content:none}@top-right{content:none}@bottom-left{content:none}'
@@ -1246,6 +1260,8 @@ def page_css(lessons, single):
 def build_html(target):
     """→ (HTML, 과들, 문서 제목). target: 'book' · 과의 key(교재), 'ubook' · U01 … · W1 …(문법 연습).
     C1 문법은 'c1book' 과 그 과의 key(C1 문법 연습의 HTML 은 pdf-blatt.py). 부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다."""
+    if is_seite(target):
+        return seite().build_html(target)
     kind = kind_of(target)
     single = target not in BOOKS
     if kind == 'ueb':
@@ -1446,7 +1462,7 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
     import pikepdf
     pikepdf.settings.set_flate_compression_level(9)
     pages, _ = dest_pages(tmp_pdf)
-    mt, mr, mb, ml = MARGIN
+    mt, mr, mb, ml = getattr(lessons[0], 'margin', MARGIN)
     with pikepdf.open(tmp_pdf) as pdf:
         # 「↑ 목차」 가 찍힌 쪽: 전체 PDF 는 표지와 목차를 뺀 모든 쪽, 한 과 파일은 첫 쪽을 뺀 모든 쪽
         if single:
@@ -1488,16 +1504,16 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
                     top_item.is_closed = True
                     ol.root.append(top_item)
             if not single:
-                it = item('용어 풀이', 'book-gloss')
-                if it:
-                    ol.root.append(it)
-                it = item('정답과 해설', 'key')                      # 문법 연습: 책 뒤의 정답, 연습마다 하나씩
+                it = item('정답과 해설', 'key')                      # 문법 연습과 C1 문법 교재: 책 뒤의 정답, 연습(과)마다 하나씩
                 if it:
                     for L in lessons:
-                        ch = item(L.run_title(), L.key + '-key')
+                        ch = item(L.run_title(), L.key + '-key') or item(L.run_title(), L.key + '-solutions')
                         if ch:
                             it.children.append(ch)
                     it.is_closed = True
+                    ol.root.append(it)
+                it = item('용어 풀이', 'book-gloss')
+                if it:
                     ol.root.append(it)
         for k in list(pdf.docinfo.keys()):              # 만든 시각을 빼서, 내용이 같으면 파일도 같게
             del pdf.docinfo[k]
@@ -1538,7 +1554,7 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
         for obj in pdf.objects:
             if isinstance(obj, pikepdf.Dictionary) and obj.get('/Type') == '/Font':
                 name, sub = str(obj.get('/BaseFont', '')), str(obj.get('/Subtype', ''))
-                if sub == '/Type3' or not re.match(r'/(?:[A-Z]{6}\+)?(?:%s)\b' % '|'.join(FONT_NAMES), name):
+                if sub == '/Type3' or not re.match(r'/(?:[A-Z]{6}\+)?(?:%s)\b' % '|'.join(getattr(lessons[0], 'font_names', FONT_NAMES)), name):
                     odd.add('%s (%s)' % (name.lstrip('/') or '이름 없음', sub.lstrip('/')))
         pdf.save(out_pdf, compress_streams=True, recompress_flate=True, deterministic_id=True,
                  object_stream_mode=pikepdf.ObjectStreamMode.generate)
@@ -1605,6 +1621,9 @@ def show_report(target, rep):
     if rep.get('moved'):
         bad += 1
         print('  고칠 것 %s: 쪽 번호를 채운 뒤 쪽이 달라져 목차의 쪽 번호가 틀릴 수 있습니다.' % target, file=sys.stderr)
+    for x in rep.get('warn', []):                         # 「한 쪽 한 항목」: 나눌 곳을 찾지 못한 항목 · 표
+        bad += 1
+        print('  고칠 것 %s: %s' % (target, x), file=sys.stderr)
     for o in rep.get('small', []):
         print('  참고 %s: 그림 속 글자가 %.1fpt 로 작음 — 「%s」' % (o.get('key') or target, o['pt'], o['text']), file=sys.stderr)
     return bad
@@ -1636,19 +1655,19 @@ def all_targets():
 def signature(target):
     """이 PDF 의 원본 지문: 과(연습)의 내용, 본문 스타일, 이 도구의 파일들. 지문이 같으면 다시 만들지 않는다.
     문법 연습만의 모양(pdf-ueb.css)은 연습의 지문에만 들어간다 — 그것만 고치면 교재 PDF 는 다시 만들지 않는다.
-    「하루 한 장」의 모양(pdf-blatt.*)도 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
+    「하루 한 장」(pdf-blatt.*)과 「한 쪽 한 항목」(pdf-seite.*)의 모양도 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
     use(part_of(target))
-    kind = 'blatt' if is_blatt(target) else kind_of(target)
+    kind = 'blatt' if is_blatt(target) else 'seite' if is_seite(target) else kind_of(target)
     if 'sig-' + kind not in _cache:
         h = hashlib.sha256()
-        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ('pdf-print.css', 'pdf-fit.js', 'pdf-ueb.css'), 'blatt': blatt.FILES}
+        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ('pdf-print.css', 'pdf-fit.js', 'pdf-ueb.css'), 'blatt': blatt.FILES, 'seite': seite().FILES}
         for name in ('pdf-build.py',) + own[kind]:
             h.update(_tool_file(name).encode())
-        if kind != 'blatt':                          # 「하루 한 장」은 교재 앱의 스타일을 쓰지 않는다
+        if kind not in ('blatt', 'seite'):           # 이 두 모양은 교재 앱의 스타일을 쓰지 않는다
             h.update(app_css().encode())
         h.update(open(os.path.join(G, 'assets', 'logo.png'), 'rb').read())
         _cache['sig-' + kind] = h.hexdigest()
-    if kind != 'lehr':
+    if kind in ('ueb', 'blatt'):
         every = sum(load_umeta(), [])
         parts = every if target in BOOKS else [m for m in every if m['key'] == target]
     else:
@@ -1659,7 +1678,7 @@ def signature(target):
     for m in parts:
         h.update(json.dumps([m.get(k, '') for k in ('key', 'n', 'ko', 'de', 'title')], ensure_ascii=False).encode())
         h.update(_lesson_raw(m).encode())
-        if kind != 'lehr':
+        if kind in ('ueb', 'blatt'):
             h.update(json.dumps(sorted(order_sentences(m['key']).values()), ensure_ascii=False).encode())
         if kind == 'blatt':
             h.update(blatt.source_text(m).encode())
@@ -1759,6 +1778,8 @@ def main():
                 n = res['report'].get('n', {})
                 if is_blatt(t):
                     note = blatt.note(n)
+                elif is_seite(t):
+                    note = seite().note(n)
                 elif kind_of(t) == 'ueb':
                     note = ('글자 줄인 줄 %d · 문장마다 나눈 문항 %d · 쉼표에서 나눈 문장 %d · 접은 뜻 %d · 글자 줄인 보기 %d'
                             % (n.get('rs', 0), n.get('sp', 0), n.get('cl', 0), n.get('wr', 0), n.get('os', 0)))
