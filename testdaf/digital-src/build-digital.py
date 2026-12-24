@@ -5,6 +5,7 @@ python3 digital-src/build-digital.py                        # 이 앱 폴더(tes
 python3 digital-src/build-digital.py --offline OUT [--mt N] # 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴을 파일 안에 넣음)
 
 - 음성: 앱 폴더의 audio/N/*.mp3 (N = Modelltest 번호, 파일 이름 = data의 narr, audio, beitrag_audio 값)
+- 음성이 아직 없는 회차(data의 meta.ohne_audio가 true)는 넣지 않습니다. 목록에는 「작업 중」으로만 나옵니다(build-index.py).
 - 다크 모드 스위치, 접속 집계, 학습 저장은 같은 폴더의 soda-theme.py가 넣습니다(SODA-TELC tools/soda-theme.py 사본).
 - 제출 주소는 SODA-Goethe·SODA-TELC Modelltest와 같은 Apps Script 웹 앱입니다(SUBMIT_URL).
 """
@@ -67,6 +68,11 @@ def font_css_offline(text):
     return '<style id="soda-font">' + ''.join(out) + '</style>'
 
 
+def ohne_audio(mt):
+    """음성이 아직 없는 회차(작업 중)인지"""
+    return bool(json.load(open(os.path.join(HERE, 'data', f'mt{mt}.json'), encoding='utf-8'))['meta'].get('ohne_audio'))
+
+
 def build(nums, offline_out=None):
     tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     data, audio, n_audio = {}, {}, 0
@@ -111,12 +117,13 @@ def main():
     ap.add_argument('--offline', default='', help='Pfad der Einzeldatei (Audio und Schrift eingebettet)')
     a = ap.parse_args()
     nums = sorted(int(re.search(r'mt(\d+)\.json$', f).group(1)) for f in glob.glob(os.path.join(HERE, 'data', 'mt*.json')))
+    nums = [n for n in nums if not ohne_audio(n)]
     if not nums:
-        sys.exit('data/mtN.json이 없습니다')
+        sys.exit('음성이 있는 data/mtN.json이 없습니다')
     if a.offline:
         build([a.mt or nums[-1]], a.offline)      # Einzeldatei: ein Modelltest
     else:
-        build(nums)                                # digital.html: alle Modelltests (digital.html#N-lesen …)
+        build(nums)                                # digital.html: alle Modelltests mit Audio (digital.html#N-lesen …)
 
 
 if __name__ == '__main__':

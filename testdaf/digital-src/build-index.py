@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """index.html(표지 · 디지털 목록 · Modelltest별 페이지)을 data/mtN.json으로 만듭니다.
 모양은 SODA-Goethe·SODA-TELC Modelltest 목록 페이지(index-style.css)와 같습니다.
+음성이 아직 없는 회차(data의 meta.ohne_audio가 true)는 목록에 「작업 중」으로만 나오고 링크와 페이지가 없습니다.
 
 python3 digital-src/build-index.py        # 이 앱 폴더(testdaf/)의 index.html을 다시 씁니다
 """
@@ -73,7 +74,7 @@ def it(tag, title, desc, right, mod=''):
 
 
 def short(d):
-    return " · ".join([d['lesen'][0]['titel'], d['lesen'][2]['titel'], d['hoeren'][5]['thema']])
+    return "\u00a0· ".join([d['lesen'][0]['titel'], d['lesen'][2]['titel'], d['hoeren'][5]['thema']])      # 가운뎃점이 줄 첫머리로 내려가지 않게
 
 
 def digital_page(n, d):
@@ -208,7 +209,7 @@ JS = r"""(function(){
   });
   function cur(){var h=location.hash.replace('#','');return /^d(__NUMRE__)$/.test(h)?h.slice(1):'';}
   function refreshCur(){var n=cur();if(n){status(n);render(n);}}
-  function route(){var h=location.hash.replace('#','');var p='cover';if(h==='digital')p=h;else if(/^d(__NUMRE__)$/.test(h))p=h;root.setAttribute('data-page',p);window.scrollTo(0,0);refreshCur();}
+  function route(){var h=location.hash.replace('#','');var p='cover';if(h==='digital')p=h;else if(/^d(__NUMRE__)$/.test(h))p=h;else if(/^d\d+$/.test(h))p='digital';root.setAttribute('data-page',p);window.scrollTo(0,0);refreshCur();}
   window.addEventListener('hashchange',route);
   /* Ergebnisse aus einem anderen Tab, Rückkehr zur Seite, An-/Abmeldung im Lernportal */
   window.addEventListener('storage',refreshCur);
@@ -222,8 +223,9 @@ JS = r"""(function(){
 
 
 def main():
-    nums = sorted(int(re.search(r"mt(\d+)\.json$", f).group(1)) for f in glob.glob(os.path.join(HERE, "data", "mt*.json")))
-    tests = {n: json.load(open(os.path.join(HERE, "data", f"mt{n}.json"), encoding="utf-8")) for n in nums}
+    alle = sorted(int(re.search(r"mt(\d+)\.json$", f).group(1)) for f in glob.glob(os.path.join(HERE, "data", "mt*.json")))
+    tests = {n: json.load(open(os.path.join(HERE, "data", f"mt{n}.json"), encoding="utf-8")) for n in alle}
+    nums = [n for n in alle if not tests[n]["meta"].get("ohne_audio")]      # 열 수 있는 회차(음성 있음). 나머지는 목록에 「작업 중」
     ids = ["cover", "digital"] + [f"d{n}" for n in nums]
     hide = ",".join(f'html:not([data-page="{i}"]) #{i}' for i in ids) + "{display:none}"
     anim = ",".join(f"#{i}" for i in ids) + "{animation:pgIn .35s ease both}"
@@ -238,7 +240,7 @@ def main():
            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
            '<meta name="color-scheme" content="light">\n'
            "<script>(function(){var h=location.hash.replace('#','');var p='cover';if(h==='digital')p=h;"
-           f"else if(/^d({numre})$/.test(h))p=h;"
+           f"else if(/^d({numre})$/.test(h))p=h;else if(/^d\\d+$/.test(h))p='digital';"
            "document.documentElement.setAttribute('data-page',p);})();</script>\n"
            '<title>디지털 TestDaF 모의고사 · SODA Lehrwerk</title>\n'
            '<link rel="stylesheet" href="../assets/pretendard.css">\n'
@@ -246,10 +248,13 @@ def main():
            f'<style>\n{css}</style>\n</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'
     toc = []
-    for n in nums:
-        toc.append(f'<li><a class="tocl" href="#d{n}"><span class="no">{n:02d}</span><span>'
-                   f'<span class="nm" lang="de">Modelltest {n}</span><span class="ds" lang="de">{e(short(tests[n]))}</span></span>'
-                   f'<span class="lk">{ARROW}</span></a></li>')
+    for n in alle:
+        zeile = (f'<span class="no">{n:02d}</span><span><span class="nm" lang="de">Modelltest {n}</span>'
+                 f'<span class="ds" lang="de">{e(short(tests[n]))}</span></span>')
+        if n in nums:
+            toc.append(f'<li><a class="tocl" href="#d{n}">{zeile}<span class="lk">{ARROW}</span></a></li>')
+        else:
+            toc.append(f'<li><div class="tocl soon" aria-disabled="true">{zeile}<span class="wip">작업 중</span></div></li>')
     body = f'''<header class="page" id="cover">
   <div class="brand"><img src="__LOGO__" alt="Sophia Deutsch Akademie 로고"><b>Sophia Deutsch Akademie</b></div>
   <div class="main">
@@ -288,11 +293,21 @@ def main():
     out = os.path.join(APP, "index.html")
     open(out, "w", encoding="utf-8").write(doc)
     subprocess.run([sys.executable, os.path.join(HERE, "soda-theme.py"), out, "--kind", "index", "--toc", TOC], check=True, stdout=subprocess.DEVNULL)
-    # 검색 태그(SODA-Lehrwerk tools/seo.py)를 다시 넣습니다: index.html을 통째로 새로 썼으므로
+    # 접속자 신호 코드(SODA-Lehrwerk tools/presence.py)와 검색 태그(tools/seo.py)를 다시 넣습니다: index.html을 통째로 새로 썼으므로
+    presence = os.path.join(os.path.dirname(APP), "tools", "presence.py")
+    if os.path.exists(presence):
+        tag = subprocess.run([sys.executable, presence, "--print"], check=True, capture_output=True, text=True).stdout.strip()
+        s = open(out, encoding="utf-8").read()
+        s, k = re.subn(r'(<script id="soda-analytics"[^>]*></script>\n)', lambda m: m.group(1) + tag + "\n", s)
+        if k != 1:
+            sys.exit("접속 집계 태그(soda-analytics)를 찾지 못해 접속자 신호 코드를 넣지 못했습니다")
+        open(out, "w", encoding="utf-8").write(s)
     seo = os.path.join(os.path.dirname(APP), "tools", "seo.py")
     if os.path.exists(seo):
         subprocess.run([sys.executable, seo], check=True, stdout=subprocess.DEVNULL)
-    print(f"geschrieben: {out} ({os.path.getsize(out) / 1024:.0f} KB), Modelltests: {', '.join(str(n) for n in nums)}")
+    soon = [str(n) for n in alle if n not in nums]
+    print(f"geschrieben: {out} ({os.path.getsize(out) / 1024:.0f} KB), Modelltests: {', '.join(str(n) for n in nums)}"
+          + (f" · 작업 중: {', '.join(soon)}" if soon else ""))
 
 
 if __name__ == "__main__":
