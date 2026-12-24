@@ -5,7 +5,8 @@
    2. 자리 맞춤: 목록의 「독일어 | 해석」이 줄마다 같은 자리에서 시작하게 한다. 왼쪽과 오른쪽을 짝지어 재므로 두 반의 자리도 같다.
    3. 한 줄에 넣기: 넘치면 빈칸 → 글자 차례로 조금 줄이고, 그래도 넘치는 뜻과 예문만 두 줄로 나눈다.
    4. 쪽 나누기: 부록의 차례를 거의 지키면서 빈자리가 적게 담는다. 셋 넘게 떨어지면 벌점이 커진다. 결과는 늘 같다(난수의 씨앗이 정해져 있음).
-   5. 차례를 채우고, 겹치거나 반쪽 밖으로 나간 글이 없는지 본다.
+   5. 줄 간격: 쪽 아래에 남는 자리를 글줄의 높이 · 표의 한 줄 위아래 · 주제 사이에 나눠 넓힌다. 답을 쓰는 칸과 줄도 함께 커진다.
+   6. 차례를 채우고, 겹치거나 반쪽 밖으로 나간 글이 없는지 본다.
    끝나면 <html> 에 data-pdf-report 와 data-pdf-fit="1" 을 적는다. */
 (function () {
   'use strict';
@@ -20,7 +21,7 @@
   }
 
   function fit() {
-    var RP = { shrunk: 0, min: 1, wrapped: 0, pages: 0 },
+    var RP = { shrunk: 0, min: 1, wrapped: 0, pages: 0, t: [], left: [] },
       D = window.D;
     var F = document.getElementById('flow');
     /* 0. 칸 폭 고르기: 두 줄로 넘어가는 칸과 줄인 글자가 가장 적은 폭을 찾는다(왼쪽과 오른쪽이 같은 폭을 쓴다) */
@@ -513,15 +514,30 @@
       over('칸보다 김', a - b, e.textContent);
       e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) / 1.2 + 'px';
     });
-    /* 칸 전체를 비운 자리는 왼쪽 답과 같은 높이로 */
-    all('.tb .b .bx:not(.full)', F).forEach(function (x) {
-      var r = x.closest('.r'),
-        L = all('.l[data-x="' + x.dataset.x + '"]', r.children[0]);
-      if (!L.length) return;
-      var a = L[0].getBoundingClientRect().top,
-        b = L[L.length - 1].getBoundingClientRect().bottom;
-      if (b - a > 20 * PT) x.style.height = b - a + 1 * PT + 'px';
-    });
+    /* 칸 전체를 비운 자리는 왼쪽 답과 같은 높이로. e: 글줄 하나에 더한 높이(--e, pt) */
+    function boxes(root, e) {
+      all('.tb .b .bx:not(.full)', root).forEach(function (x) {
+        var r = x.closest('.r'),
+          L = all('.l[data-x="' + x.dataset.x + '"]', r.children[0]);
+        if (!L.length) return;
+        var a = L[0].getBoundingClientRect().top,
+          b = L[L.length - 1].getBoundingClientRect().bottom;
+        x.style.height = b - a > (20 + e) * PT ? b - a + 1 * PT + 'px' : '';
+      });
+    }
+    boxes(F, 0);
+    /* 규칙을 떠올려 적는 상자의 줄을 고르게 놓는다. 마지막 줄이 상자의 아랫선에 붙거나 잘리지 않게 */
+    function ruled(root, e) {
+      all('.nt.w', root).forEach(function (x) {
+        var L = all('.wl', x),
+          h = x.getBoundingClientRect().bottom - L[0].getBoundingClientRect().top - 7 * PT,
+          n = Math.max(1, Math.min(L.length, Math.round(h / ((17.5 + e) * PT))));
+        L.forEach(function (w, i) {
+          w.style.height = h / n + 'px';
+          w.style.display = i < n ? '' : 'none';
+        });
+      });
+    }
     /* 왼쪽은 한 줄인데 오른쪽만 두 줄이 된 문장 */
     all('.tb .b>.r', F).forEach(function (r) {
       [].forEach.call(r.children[0].children, function (cc, ci) {
@@ -561,10 +577,50 @@
         });
       });
     });
+    /* 쪽 아래에 남는 자리를 줄과 줄 사이에 나눈다. t = 0 이면 그대로, 1 이면 가장 넓게(EM · AM).
+       주제 사이가 먼저 벌어지고, 글줄의 높이와 표의 한 줄 위아래가 함께 는다. 답을 쓰는 칸과 줄도 같이 커진다(pdf-merk.css 의 --e · --a) */
+    function spread(bd, n) {
+      var top = bd.getBoundingClientRect().top,
+        HB = bd.getBoundingClientRect().height,
+        g0 = bd.style.gap,
+        lo = 0,
+        hi = 1;
+      function set(t) {
+        bd.style.setProperty('--e', (EM * t).toFixed(3) + 'pt');
+        bd.style.setProperty('--a', (AM * t).toFixed(3) + 'pt');
+        bd.style.gap = (n > 1 ? G0 + (G1 - G0) * Math.min(1, t * 5) : 0) + 'px';
+        boxes(bd, EM * t);
+        return bd.lastElementChild.getBoundingClientRect().bottom - top;
+      }
+      if (set(0.02) > HB) {
+        bd.style.removeProperty('--e');
+        bd.style.removeProperty('--a');
+        boxes(bd, 0);
+        bd.style.gap = g0;
+        RP.t.push(0);
+        return;
+      }
+      if (set(1) <= HB) lo = 1;
+      else {
+        for (var i = 0; i < 10; i++) {
+          var m = (lo + hi) / 2;
+          if (set(m) <= HB) lo = m;
+          else hi = m;
+        }
+      }
+      var left = HB - set(lo);
+      ruled(bd, EM * lo);
+      if (n > 1) bd.style.gap = Math.min(G2, parseFloat(bd.style.gap) + left / (n - 1)) + 'px';
+      RP.t.push(lo);
+      RP.left.push((HB - (bd.lastElementChild.getBoundingClientRect().bottom - top)) / PT);
+    }
     /* 2. 쪽 나누기: 부마다 새 쪽에서 시작하고, 묶음은 나누지 않는다 */
     var H = 503 * PT,
       G0 = 15 * PT,
       G1 = 32 * PT,
+      G2 = 42 * PT,
+      EM = 9,
+      AM = 12,
       T = all('.tp', F),
       by = {};
     T.forEach(function (t, i) {
@@ -726,6 +782,7 @@
           });
         });
         out.appendChild(d);
+        spread(bd, g.length);
       });
     });
     F.remove();
@@ -791,6 +848,12 @@
             } else if (q < 1) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * q * 0.985 + 'px';
           }
         });
+        /* 차례의 줄도 네 칸에 들어가는 만큼 넓힌다(부는 칸 사이에서 나뉘지 않는다) */
+        for (var tl = 17; tl > 13.2; tl -= 0.1) {
+          bx.style.setProperty('--tl', tl.toFixed(1) + 'pt');
+          if (bx.scrollWidth <= bx.clientWidth + 1) break;
+        }
+        if (tl <= 13.2) bx.style.removeProperty('--tl');
         if (bx.scrollWidth > bx.clientWidth + 1) over('차례가 넘침', bx.scrollWidth - bx.clientWidth, '차례');
       });
     }
@@ -909,7 +972,16 @@
           toc: rp.toc,
           pages: rp.pages,
           left: leftText(),
-          n: { tp: n, one: rp.one, two: rp.two, fs: rp.shrunk, min: rp.min, br: rp.wrapped },
+          n: {
+            tp: n,
+            one: rp.one,
+            two: rp.two,
+            fs: rp.shrunk,
+            min: rp.min,
+            br: rp.wrapped,
+            wide: rp.t.filter(Boolean).length,
+            left: Math.round(Math.max.apply(0, rp.left))
+          },
           ref: ref.getBoundingClientRect().width
         })
       );
