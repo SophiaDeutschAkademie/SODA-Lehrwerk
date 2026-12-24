@@ -139,6 +139,9 @@ body{font-family:'SODA Latin','Pretendard Variable','Pretendard',-apple-system,B
 .prog-bar{height:8px;background:rgba(255,255,255,.2);border-radius:4px;overflow:hidden;margin-bottom:4px}
 .prog-fill{height:100%;background:#fff;border-radius:4px;transition:width .4s}
 .prog-detail{display:flex;gap:16px;font-size:11px;opacity:.7}
+/* 진행률 막대가 오른쪽 위의 홈·다크 모드 단추 앞에서 끝나게 한다(96px = 두 단추 84px + 사이 12px). 860px 이하에서는 이 줄이 나오지 않는다.
+   자리가 모자라면 막대는 200px을 지키고(아래 숫자가 한 줄에 들어가는 너비) 긴 이름을 …으로 줄인다 */
+@media(min-width:861px){.prog-hd{padding-right:calc(max(10px,env(safe-area-inset-right)) + 96px)}.prog-hd-left{flex-shrink:1;min-width:0;white-space:nowrap}.prog-name{min-width:0;overflow:hidden;text-overflow:ellipsis}.prog-bar-wrap{min-width:200px}.prog-detail{white-space:nowrap}}
 
 .mhd{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:#fff;border-bottom:1px solid #ddd5c4;flex-shrink:0;gap:12px;flex-wrap:wrap}
 .mhd-left{display:flex;align-items:baseline;gap:10px;min-width:0}
