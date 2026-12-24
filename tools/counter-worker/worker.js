@@ -21,6 +21,9 @@
                    한 번 와서 1분이 안 되어 나간 브라우저는 빼고 셉니다(아래 「재방문을 세는 법」)
    - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
+   - POST /click   버튼을 누른 신호(2026.12.24). 본문: id, 둘째 줄 버튼 이름(CLICK_KEYS 에 있는 것만), 셋째 줄 표시(w 자동화 브라우저).
+                   id는 /ping 과 같은 번호이고, 쿠키가 없는 브라우저이면 빈 줄입니다. 응답은 쓰지 않습니다.
+                   지금은 목차 홈 탭의 학원 홈페이지 배너(homepage/banner)만 셉니다. 로봇의 신호는 적지 않습니다.
    - GET  /        상태 확인 {ok}
    - POST /ans     학습 앱의 답 하나(이름 없이). 본문(JSON, 1500자까지): {a 앱, q 문항 열쇠, ok 1 맞음 · 0 틀림, g 틀린 답(60자까지, sw는 문장이라 160자까지),
                    x 정답(80자까지), s 문장(200자까지)}. a는 fk(Fehlerklinik) · sx(Syntalab 문법 연습) · ft(Formentrainer) · sw(Satzwerkstatt 문장 강화).
@@ -62,7 +65,7 @@
    - id만 보내는 예전 화면(기기에 남아 있던 화면)으로 처음 온 브라우저는 land · src 가 비어 통계 페이지에 「기록 없음」으로 나옵니다.
 
    저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 네 가지 중 하나),
-   들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수.
+   들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수, 학원 홈페이지 배너를 누른 학습일과 횟수.
    이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
@@ -76,6 +79,8 @@ const DEFAULT_RANGE = '14';    // 통계 페이지에서 기간을 고르지 않
 const ANS_APPS = { fk: 'Fehlerklinik', sx: 'Syntalab 문법 연습', ft: 'Formentrainer', sw: 'Satzwerkstatt' };   // /ans를 쓰는 학습 앱
 const ANS_G_LEN = { sw: 160 };  // 틀린 답을 적는 길이(앱마다). 없으면 60자. 문장 강화는 답이 문장 하나라 길게 둠
 const ANS_MAX_G = 40;          // 문항마다 모아 두는 서로 다른 틀린 답의 수
+const BANNER = 'homepage/banner';   // 목차 홈 탭의 학원 홈페이지 배너(assets/lern/toc.js 의 onHp). GoatCounter 이벤트 이름과 같음
+const CLICK_KEYS = [BANNER];        // /click 이 받는 버튼 이름
 
 const dayOf = t => Math.floor((t + DAY_SHIFT) / DAY_MS);           // 학습일 번호
 const dayStart = d => d * DAY_MS - DAY_SHIFT;                     // 그 학습일이 시작되는 시각(새벽 4시)
@@ -220,6 +225,14 @@ export default {
         }
         return json({ ok: true }, 200, cors);
       }
+      if (request.method === 'POST' && path === '/click') {
+        /* 본문: id 줄바꿈 버튼 이름 [줄바꿈 표시] */
+        const body = await request.text();
+        const f = body.split('\n').map(x => x.trim());
+        if (body.length > 200 || !/^([0-9a-f]{32})?$/.test(f[0]) || CLICK_KEYS.indexOf(f[1]) < 0) return json({ error: 'input' }, 400, cors);
+        if (kindOf(request.headers.get('User-Agent')) !== 'bot' && (f[2] || '').indexOf('w') < 0) await click(env, f[1], f[0], Date.now());
+        return json({ ok: true }, 200, cors);
+      }
       return json({ error: 'notfound' }, 404, cors);
     } catch (e) {
       return json({ error: 'server' }, 500, cors);
@@ -248,7 +261,9 @@ function schema(env) {
         env.DB.prepare("CREATE TABLE IF NOT EXISTS ans_q (a TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 0, x TEXT NOT NULL DEFAULT '', s TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q)) WITHOUT ROWID"),
         env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID'),
         /* 학습일별 로봇 신호 수(접속자로 세지 않음, 2026.12.17) */
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)')
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'),
+        /* 버튼을 누른 수(/click, 2026.12.24): 버튼 · 학습일 · 브라우저마다 한 줄, n은 그날 누른 횟수 */
+        env.DB.prepare('CREATE TABLE IF NOT EXISTS clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID')
       ]);
       /* 예전에 만든 visitors 표에 없는 칸을 더합니다. 있는 칸을 먼저 읽어 없는 것만 더하고,
          여러 곳에서 동시에 더하다 「이미 있음」 오류가 나면 그냥 넘어갑니다 */
@@ -263,7 +278,9 @@ function schema(env) {
       if (!cols.cc) await add('cc TEXT');
       await env.DB.batch([
         env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('kinds_since', ?1)").bind(Date.now()),
-        env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('lands_since', ?1)").bind(Date.now())
+        env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('lands_since', ?1)").bind(Date.now()),
+        /* 버튼을 누른 수를 세기 시작한 시각 */
+        env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('clicks_since', ?1)").bind(Date.now())
       ]);
       /* 2026.12.13 전에 만든 visitors 표에는 방문 일수(days) 칸이 없어 더합니다.
          칸을 더할 때, 처음 온 학습일과 마지막 신호의 학습일이 다른 브라우저는 2일로 채웁니다(그 사이에 며칠 더 왔는지는 기록이 없음). */
@@ -304,6 +321,11 @@ async function ping(env, vid, now, kind, land, src, cc) {
 /* 로봇의 신호: 접속자로 세지 않고 학습일별 신호 수만 셉니다 */
 async function botPing(env, now) {
   await env.DB.prepare('INSERT INTO bots (day, n) VALUES (CAST(?1 AS INTEGER), 1) ON CONFLICT (day) DO UPDATE SET n = bots.n + 1').bind(dayOf(now)).run();
+}
+
+/* 버튼을 한 번 누른 것을 적습니다. 쿠키가 없는 브라우저(빈 id)는 하루에 한 줄로 모입니다 */
+async function click(env, key, vid, now) {
+  await env.DB.prepare('INSERT INTO clicks (k, day, vid, n) VALUES (?1, CAST(?2 AS INTEGER), ?3, 1) ON CONFLICT (k, day, vid) DO UPDATE SET n = clicks.n + 1').bind(key, dayOf(now), vid).run();
 }
 
 /* 목차 카운터용 숫자. rate(재방문율, %)는 통계 페이지의 「전체」 기간과 같은 기준입니다:
@@ -443,7 +465,8 @@ async function report(env, q) {
     env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
     env.DB.prepare("SELECT v FROM meta WHERE k = 'visits_since'"),
     env.DB.prepare("SELECT v FROM meta WHERE k = 'kinds_since'"),
-    env.DB.prepare("SELECT v FROM meta WHERE k = 'lands_since'")
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'lands_since'"),
+    env.DB.prepare("SELECT v FROM meta WHERE k = 'clicks_since'")
   ]);
   const head = h[0].results[0] || {};
   const total = num(head.total);
@@ -451,6 +474,7 @@ async function report(env, q) {
   const trackDay = dayOf(h[1].results[0] ? Number(h[1].results[0].v) : now);                 // 이 학습일부터 온 날이 빠짐없이 적혀 있음
   const kindsLabel = dateLabel(h[2].results[0] ? Number(h[2].results[0].v) : now);           // 브라우저 종류를 적고 로봇을 빼기 시작한 날
   const landsLabel = dateLabel(h[3].results[0] ? Number(h[3].results[0].v) : now);           // 들어온 페이지 · 들어온 경로 · 나라를 적기 시작한 날
+  const clickDay = dayOf(h[4].results[0] ? Number(h[4].results[0].v) : now), clickLabel = dateLabel(dayStart(clickDay));   // 이 학습일부터 홈페이지 배너를 누른 수를 셈
   const { from, to } = pickRange(q, today, firstDay);
   const tr = pickTrendRange(q, today, firstDay, from, to);
   const tfs = dayStart(tr.from), tte = dayStart(tr.to + 1);
@@ -482,7 +506,11 @@ async function report(env, q) {
     env.DB.prepare(`SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n, SUM(${QUICK}) AS quick, SUM(days >= 2) AS back FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY k`).bind(fs, te),
     /* 12 · 13 접속자 추이 그래프 기간의 날짜별 처음 온 사람 · 방문한 사람 */
     env.DB.prepare(`SELECT ${DAY_SQL('first')} AS d, COUNT(*) AS n FROM visitors WHERE first >= ?1 AND first < ?2 GROUP BY d`).bind(tfs, tte),
-    env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY day').bind(tr.from, tr.to)
+    env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM visits WHERE day BETWEEN ?1 AND ?2 GROUP BY day').bind(tr.from, tr.to),
+    /* 14 학원 홈페이지 배너를 누른 사람 · 누른 횟수, 15 날짜별 누른 사람, 16 세기 시작한 날부터 방문한 사람(비율의 분모) */
+    env.DB.prepare('SELECT COUNT(DISTINCT vid) AS p, COALESCE(SUM(n), 0) AS n FROM clicks WHERE k = ?1 AND day BETWEEN ?2 AND ?3').bind(BANNER, from, to),
+    env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM clicks WHERE k = ?1 AND day BETWEEN ?2 AND ?3 GROUP BY day').bind(BANNER, from, to),
+    env.DB.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day BETWEEN ?1 AND ?2').bind(Math.max(from, clickDay), to)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
@@ -491,9 +519,10 @@ async function report(env, q) {
   for (const x of r[7].results) byKind[x.k] = { n: num(x.n), quick: num(x.quick), back: num(x.back) };
   const newQuick = Object.keys(byKind).reduce((a, k) => a + byKind[k].quick, 0);
   const botN = num(one(8).n);
-  const newBy = {}, visBy = {};
+  const newBy = {}, visBy = {}, hpBy = {};
   for (const x of r[4].results) newBy[x.d] = num(x.n);
   for (const x of r[5].results) visBy[x.d] = num(x.n);
+  for (const x of r[15].results) hpBy[x.d] = num(x.n);
   const base = Math.max(0, Math.floor(Number(env.BASE_TOTAL) || 0));
   const trackLabel = dateLabel(dayStart(trackDay));
 
@@ -504,6 +533,12 @@ async function report(env, q) {
   const rateNote = cohort ? `${fmt(cohort)}명 중 ${fmt(cohortBack)}명` + (cohortQuick ? ` · 1분 안에 나간 ${fmt(cohortQuick)}명 뺌` : '')
     : (cohortQuick ? '처음 온 사람이 모두 1분 안에 나갔습니다'
       : (to >= today && newcomers > 0 ? '오늘 처음 온 사람은 내일부터 셉니다' : '이 기간에 처음 온 사람이 없습니다'));
+
+  /* 학원 홈페이지 배너: 세기 시작하기 전만 고르면 「—」. 비율은 세기 시작한 날부터 방문한 사람 가운데 */
+  const hpN = num(one(14).p), hpVis = num(one(16).n), hpFrom = from < clickDay ? clickLabel + '부터 ' : '';
+  const hpVal = to < clickDay ? '—' : fmt(hpN) + '<small>명</small>';
+  const hpNote = to < clickDay ? `${clickLabel}부터 셉니다`
+    : (hpN ? `모두 ${fmt(one(14).n)}회 누름 · ${hpFrom}방문한 ${fmt(hpVis)}명의 ${pct(hpVis ? hpN / hpVis * 100 : 0)}` : `${hpFrom}누른 사람이 없습니다`);
 
   /* 표의 한 줄: 이름 · 처음 온 사람 · 1분 안에 나감(그 비율) · 다른 날 다시 옴 */
   const row3 = (label, x, cls) => `<tr${cls ? ` class="${cls}"` : ''}><td>${label}</td><td>${fmt(x.n)}</td><td>${fmt(x.quick)}${x.n ? ` <em class="p">${Math.round(x.quick / x.n * 100)}%</em>` : ''}</td><td>${fmt(x.back)}</td></tr>`;
@@ -537,11 +572,13 @@ async function report(env, q) {
   for (let d = to; d >= Math.max(from, firstDay); d--) {
     const nNew = newBy[d] || 0, nVis = Math.max(visBy[d] || 0, nNew), isToday = d === today;
     rows.push(`<tr${isToday ? ' class="today"' : ''}><td>${dayLabel(d)}${isToday ? ' <span class="tag">오늘</span>' : ''}</td><td>${fmt(nNew)}</td>` +
-      (d >= trackDay ? `<td>${fmt(nVis - nNew)}</td><td>${fmt(nVis)}</td>` : '<td class="na">—</td><td class="na">—</td>') + '</tr>');
+      (d >= trackDay ? `<td>${fmt(nVis - nNew)}</td><td>${fmt(nVis)}</td>` : '<td class="na">—</td><td class="na">—</td>') +
+      (d >= clickDay ? `<td>${fmt(hpBy[d])}</td>` : '<td class="na">—</td>') + '</tr>');
   }
-  if (!rows.length) rows.push('<tr><td colspan="4" class="empty">이 기간에는 기록이 없습니다.</td></tr>');
+  if (!rows.length) rows.push('<tr><td colspan="5" class="empty">이 기간에는 기록이 없습니다.</td></tr>');
   const tableNotes = [];
   if (Math.max(from, firstDay) < trackDay && to >= firstDay) tableNotes.push(`「다시 온 사람」과 「방문한 사람」은 ${trackLabel}부터 날마다 셉니다. 그 전 날짜는 「—」로 나옵니다.`);
+  if (to >= firstDay) tableNotes.push(`「배너 누름」은 그날 학원 홈페이지 배너를 누른 사람 수입니다. ${clickLabel}부터 셉니다.`);
   if (from < firstDay) tableNotes.push(`기록은 ${dateLabel(dayStart(firstDay))}부터 있습니다.`);
 
   const tNew = {}, tVis = {};
@@ -615,6 +652,7 @@ a.chip:hover{border-color:var(--accent)}
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card.full{grid-column:1/-1}
 .k{font-size:13px;font-weight:600;color:var(--sub)}
 .v{margin-top:2px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
 .v small{margin-left:2px;font-size:15px;font-weight:700}
@@ -662,7 +700,7 @@ tr.none td{color:var(--faint)}
 .notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
 .notes li{position:relative;margin:0 0 6px;padding-left:12px}
 .notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
+@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.days th,.days td{padding-left:5px;padding-right:5px}.days th:first-child,.days td:first-child{padding-left:10px}.days th:last-child,.days td:last-child{padding-right:10px}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
 </style>
 </head>
 <body>
@@ -691,6 +729,7 @@ tr.none td{color:var(--faint)}
   <div class="card"><div class="k">처음 온 사람</div><div class="v">${fmt(newcomers)}<small>명</small></div><div class="s">이 기간에 처음 온 사람${newQuick ? ` · 1분 안에 나간 ${fmt(newQuick)}명 포함` : ''}</div></div>
   <div class="card"><div class="k">다시 온 사람</div><div class="v">${fmt(back)}<small>명</small>${mk}</div><div class="s">처음 온 날 뒤에 이 기간 안에 다시 온 사람</div></div>
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
+  <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 
@@ -709,8 +748,8 @@ ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 �
 ${trend.note ? `<p class="note">${trend.note}</p>` : ''}
 
 <h2>날짜별</h2>
-<div class="box"><table>
-<thead><tr><th>날짜</th><th>처음 온 사람</th><th>다시 온 사람</th><th>방문한 사람</th></tr></thead>
+<div class="box"><table class="days">
+<thead><tr><th>날짜</th><th>처음 온 사람</th><th>다시 온 사람</th><th>방문한 사람</th><th>배너 누름</th></tr></thead>
 <tbody>${rows.join('')}</tbody>
 </table></div>
 ${tableNotes.map(t => `<p class="note">${t}</p>`).join('\n')}
@@ -755,7 +794,8 @@ ${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장�
   <li>1분 안에 나간 브라우저: 다른 날 오지 않았고, 열자마자 보낸 신호 뒤로 40초 넘게 신호가 없는 브라우저입니다. 잠깐 들른 사람, 앱 안에서 잠깐 연 화면, 로봇이 대부분입니다.</li>
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
-  <li>이름·IP·학습 기록·들어온 주소 전체는 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라만 씁니다.</li>
+  <li>배너는 Lehrwerk 홈의 「PDF 교재」 아래에 있는 「소피아 독일어학원 홈페이지 바로가기」입니다. 한 사람이 여러 번 눌러도 누른 사람은 1명입니다. 표지의 학원 이름에 건 링크는 세지 않습니다.</li>
+  <li>이름·IP·학습 기록·들어온 주소 전체는 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다.</li>
 </ul>
 </main>
 </body>
