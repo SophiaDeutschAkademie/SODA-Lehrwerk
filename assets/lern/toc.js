@@ -1,7 +1,7 @@
 /* SODA Lehrwerk · 목차의 홈 탭 「오늘 먼저」 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
      검색 칸          suche/#q=낱말 로 보냄
-     PDF 교재         인쇄용 문법책과 단어장을 모은 pdf/ 로 가는 줄. 표지 그림 세 장은 pdf/img/ 의 작은 그림
+     PDF 교재         인쇄용 문법책과 단어장을 모은 pdf/ 로 가는, 색을 채운 칸. 표지 그림 세 장은 pdf/img/ 의 작은 그림
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
@@ -148,7 +148,7 @@
   function pdfHTML() {
     return '<a class="ml-pdf" href="pdf/"><span class="ml-pdf-c" aria-hidden="true">' + ['syntalab-1', 'uebungen-1', 'voka-b1'].map(function (n) {
       return '<img src="pdf/img/' + n + '-s.webp" width="264" height="373" alt="" decoding="async">';
-    }).join('') + '</span><span class="ml-pdf-t"><b>PDF 교재</b><small>문법 교재 · 문법 연습 · 단어장</small></span>' + IC.go + '</a>';
+    }).join('') + '</span><span class="ml-pdf-t"><b>PDF 교재</b><small>문법&nbsp;교재 · 문법&nbsp;연습 · 단어장</small></span>' + IC.go + '</a>';
   }
   function goalsHTML() {
     return '<section class="ml-ziel"><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
