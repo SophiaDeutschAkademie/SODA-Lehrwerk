@@ -35,16 +35,16 @@ SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
 
 # (id, 독일어 이름, 한국어 이름, 설명)
 CATS = [
-    ('allgemein', 'Allgemeines', '일반', '공부 전반에 걸친 원리: 인출, 간격, 정체기, 마음가짐'),
-    ('lernplanung', 'Lernplanung', '학습 계획', '필요한 시간을 계산하고, 쉬었다가 다시 시작하는 법'),
-    ('wortschatz', 'Wortschatz', '어휘', '단어를 얼마나, 어떻게 공부할 것인가'),
-    ('grammatik', 'Grammatik', '문법', '문법책을 읽고 몸에 붙이는 방법'),
-    ('lesen', 'Lesen', '읽기', '독해 습관, 수집하며 읽기, 모르는 단어 찾기'),
-    ('hoeren', 'Hören', '듣기', '듣기 루틴, 듣기가 늘지 않는 이유, 받아쓰기로 못 듣는 소리 찾기'),
-    ('sprechen', 'Sprechen', '말하기', '독일에 가지 않고 말하기 실력을 키우는 훈련'),
+    ('allgemein', 'Allgemeines', '일반', '모든 공부에 해당하는 방법: 떠올리기, 간격 두고 복습하기, 정체기, 마음가짐'),
+    ('lernplanung', 'Lernplanung', '학습 계획', '필요한 시간 계산하기, 쉬었다가 다시 시작하기, 일주일 계획 짜기'),
+    ('wortschatz', 'Wortschatz', '어휘', '단어를 몇 개, 언제, 어떻게 외우면 좋은지'),
+    ('grammatik', 'Grammatik', '문법', '문법책 읽는 방법, 배운 문법을 말하고 쓸 때 맞게 쓰는 방법'),
+    ('lesen', 'Lesen', '읽기', '독해 습관, 표현을 모으며 읽기, 모르는 단어 찾기'),
+    ('hoeren', 'Hören', '듣기', '듣기 공부 순서, 듣기가 늘지 않는 이유, 받아쓰기로 못 듣는 소리 찾기'),
+    ('sprechen', 'Sprechen', '말하기', '한국에서도 할 수 있는 말하기 훈련 방법'),
     ('schreiben', 'Schreiben', '쓰기', '연어, 연결어, 다시 쓰기, 문장의 첫머리'),
-    ('pruefungen', 'Prüfungen', '시험', '시험 직전 한 달, 말하기 시험의 파트너, telc와 Goethe 고르기, 종이 시험과 디지털 시험'),
-    ('sonder', 'Sonderthemen', '특별 주제', 'ADHD 학습자, 나이와 외국어 학습, AI로 공부하기, 절대음감, 과제 미루기'),
+    ('pruefungen', 'Prüfungen', '시험', '시험 전 한 달, 말하기 시험의 파트너, telc와 Goethe 고르기, 종이 시험과 디지털 시험'),
+    ('sonder', 'Sonderthemen', '특별 주제', 'ADHD와 독일어 공부, 나이와 외국어 학습, AI로 공부하기, 절대음감, 과제 미루기'),
 ]
 
 
@@ -640,7 +640,7 @@ def build():
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lernmethoden">
-<meta name="description" content="Sophia Deutsch Akademie의 독일어 공부법. 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 직전 한 달까지, 연구를 근거로 정리한 글 %(total)d편.">
+<meta name="description" content="Sophia Deutsch Akademie의 독일어 공부법. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 준비 방법을 연구를 근거로 정리한 글 %(total)d편.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -682,12 +682,12 @@ def build():
         <h1 class="big" tabindex="-1"><span class="t1">SODA</span><span class="t2">Lernmethoden</span></h1>
         <p class="eyebrow">INHALT</p>
         <h2>독일어 공부법</h2>
-        <p class="lead">분류를 누르면 글 목록이 아래에 열립니다. 분류마다 글이 번호 순서로 이어집니다.</p>
+        <p class="lead">분류를 누르면 아래에 글 목록이 열립니다. 분류마다 1편부터 차례로 읽으면 좋습니다.</p>
       </div>
     </aside>
     <div class="side-r">
 %(toc)s
-      <p class="foot">글마다 근거를 밝혔습니다. 연구로 확인된 것, 수업에서 관찰한 것, 제 해석을 섞지 않으려고 했습니다.</p>
+      <p class="foot">글마다 근거를 적었습니다. 연구로 확인된 것, 수업에서 본 것, 제 의견을 나누어 썼습니다.</p>
     </div>
   </div>
 </section>
