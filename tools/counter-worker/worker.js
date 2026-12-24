@@ -116,7 +116,7 @@ const LANDS = {
   'verben-mit-praepositionen': '동사와 전치사 결합', 'nomen-verb-verbindungen': '명사와 동사 연어', redemittel: '회화 표현',
   'kuerze-wuerze': '일상을 위한 MSG', 'business-deutsch': '비즈니스 독일어', testdaf: 'TestDaF 모의고사', dtz: 'DTZ 모의고사',
   sprechen: 'Sprechen(말하기 연습)', wiederholung: '오늘 복습', 'meine-woerter': '내 단어', 'mein-lernen': '나의 학습', suche: '검색',
-  konto: '회원 가입·로그인', lernmethoden: '독일어 공부법'
+  konto: '회원 가입·로그인', lernmethoden: '독일어 공부법', nachschlagen: '찾아보기(검색으로 들어오는 글)', pdf: 'PDF 교재'
 };
 function landOf(s) {
   s = String(s || '').trim();

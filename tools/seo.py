@@ -8,8 +8,11 @@
      링크 이름(NAMES)은 og:title 에 넣고, 페이지가 열리면 탭 제목도 같은 이름으로 바꿉니다.
      주소를 복사해 Teams 같은 곳에 붙이면 탭 제목이 링크 글자로 나옵니다.
   2. 검색에 내보내지 않을 페이지(NOINDEX)에는 noindex 태그를 넣습니다.
-  3. 저장소 루트에 sitemap.xml 을 만듭니다(PAGES + Lernmethoden 글 페이지 lernmethoden/a/*.html).
+  3. 저장소 루트에 sitemap.xml 을 만듭니다(PAGES + Lernmethoden 글 페이지 lernmethoden/a/*.html + 교재의 과 + 찾아보기 nachschlagen/).
+     맨 위 저장소 sophiadeutschakademie.github.io 의 GitHub 작업이 날마다 이 파일을 읽어 전체 사이트맵을 만들고, 새 주소를 검색엔진에 알립니다.
   4. VERIFY 에 네이버 서치어드바이저·구글 서치 콘솔 확인 코드를 적으면 목차(index.html)에 확인 태그를 넣습니다.
+     (지금은 두 곳 모두 맨 위 저장소의 첫 화면에서 확인하므로 비워 둡니다.)
+  5. 화면을 자바스크립트로만 그리는 앱(OHNE_JS)에 자바스크립트를 쓰지 않는 검색엔진이 읽을 글과 링크를 <noscript> 로 넣습니다.
 
 실행: python3 tools/seo.py   (저장소 어디에서 실행해도 됩니다)
 앱 index.html 을 통째로 새로 만드는 빌드를 돌린 뒤에는 이 스크립트를 한 번 더 실행합니다.
@@ -21,6 +24,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
@@ -237,6 +241,29 @@ if _closed:
 
 # 탭 제목을 링크 이름(og:title)으로 바꿉니다. <title>은 검색 제목 그대로 둡니다.
 # 인쇄할 때는 제목이 PDF 파일 이름이 되는데 | 는 파일 이름에 쓸 수 없어 밑줄로 바뀌므로, 인쇄하는 동안만 · 로 바꿉니다.
+# 화면을 자바스크립트로만 그리는 앱: 네이버와 빙은 자바스크립트를 잘 실행하지 않아 빈 화면으로 봅니다.
+# <noscript> 안에 앱의 이름과 설명(PAGES), 자바스크립트 없이 읽을 수 있는 페이지(nachschlagen/)로 가는 링크를 적어 둡니다. 보통 화면에는 나오지 않습니다.
+OHNE_JS = {
+    'formentrainer/index.html': [('nachschlagen/tabellen/', '독일어 문법표 모음: 격변화 · 동사변화 · 형용사 어미'), ('nachschlagen/verben/', '독일어 동사변화표'), ('nachschlagen/grammatik/', '독일어 문법 총정리 A1–C1')],
+    'fehlerklinik/index.html': [('nachschlagen/grammatik/', '독일어 문법 총정리 A1–C1'), ('nachschlagen/praepositionen/', '독일어 전치사 정리'), ('nachschlagen/unterschiede/', '독일어 비슷한 단어 차이')],
+    'satzwerkstatt/index.html': [('nachschlagen/grammatik/wortstellung-fragen.html', '독일어 어순과 의문문'), ('nachschlagen/grammatik/nebensaetze.html', '독일어 종속접속사와 종속절 어순'), ('nachschlagen/tabellen/konnektoren.html', '독일어 접속사 표 총정리')],
+    'lesetraining/index.html': [('nachschlagen/lesetexte/', '독일어 독해 지문과 해석 A1–C1'), ('nachschlagen/wortschatz/', '독일어 단어 목록')],
+    'hoertraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석'), ('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
+    'schreibtraining/index.html': [('nachschlagen/schreiben/', '독일어 쓰기 예시와 해석 A1–C1'), ('nachschlagen/ausdruecke/beruf-mail-anrede-gruss.html', '독일어 이메일 인사말과 끝인사')],
+    'sprechtraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석 A1–C1'), ('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
+    'diktattraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석'), ('nachschlagen/wortschatz/', '독일어 단어 목록')],
+    'nuancentraining/index.html': [('nachschlagen/unterschiede/', '독일어 비슷한 단어 차이 A1–C1')],
+    'vokalab/index.html': [('nachschlagen/wortschatz/', '독일어 단어 목록 A1–C1과 분야별 용어'), ('pdf/', '독일어 단어장 PDF')],
+    'praepositionen/index.html': [('nachschlagen/praepositionen/', '독일어 전치사 80개의 뜻과 격'), ('nachschlagen/tabellen/praepositionen.html', '독일어 전치사 표 총정리')],
+    'praefixe/index.html': [('nachschlagen/vorsilben/', '독일어 전철(접두사) 정리'), ('nachschlagen/verben/', '독일어 동사변화표')],
+    'verben-mit-praepositionen/index.html': [('nachschlagen/verbindungen/', '독일어 동사와 전치사 결합 목록')],
+    'nomen-verb-verbindungen/index.html': [('nachschlagen/verbindungen/', '독일어 명사와 동사 결합 목록')],
+    'redemittel/index.html': [('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
+    'kuerze-wuerze/index.html': [('nachschlagen/ausdruecke/', '독일어 구어 표현 모음')],
+    'business-deutsch/index.html': [('nachschlagen/ausdruecke/', '비즈니스 독일어 표현 모음')],
+    'grammatik/index.html': [('nachschlagen/grammatik/', '독일어 문법 총정리 A1–C1'), ('nachschlagen/tabellen/', '독일어 문법표 모음'), ('pdf/', '독일어 문법 PDF')],
+}
+
 TITLE_JS = ('<script id="soda-title">(function(d,t){var m=d.querySelector(\'meta[property="og:title"]\');if(m)d.title=m.content;'
             "addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \\| /g,' · ')});"
             "addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>")
@@ -256,6 +283,36 @@ def url_of(path):
 
 def block(lines):
     return '\n' + BEGIN + '\n' + '\n'.join(lines) + '\n' + END
+
+
+TEXT_RE = re.compile(r'\n?<!-- seo-text:begin[^>]*-->.*?<!-- seo-text:end -->', re.S)
+OLD_NOSCRIPT = re.compile(r'<noscript>(?:<p[^>]*>)?이 학습 (?:앱|파일|자료)[^<]*(?:</p>)?</noscript>')
+
+
+def ohne_js(path, title, desc):
+    """자바스크립트로만 그리는 앱의 <body> 맨 앞에 검색엔진이 읽을 글을 넣습니다."""
+    full = os.path.join(ROOT, path)
+    s = open(full, encoding='utf-8').read()
+    out = OLD_NOSCRIPT.sub('', TEXT_RE.sub('', s))
+    up = '../' * path.count('/')
+    text = ('\n<!-- seo-text:begin (tools/seo.py에서 만듦) --><noscript><div style="max-width:680px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.7">'
+            '<h1 style="font-size:26px">%s</h1><p>%s</p><p>이 앱은 자바스크립트를 켜야 움직입니다. 아래 페이지는 자바스크립트 없이도 볼 수 있습니다.</p><ul>%s</ul></div></noscript><!-- seo-text:end -->') % (
+        esc(title.split(' | ')[0]), esc(desc), ''.join('<li><a href="%s%s">%s</a></li>' % (up, h, esc(t)) for h, t in OHNE_JS[path] + [('', '무료 독일어 학습 자료 전체 목차')]))
+    m = re.search(r'<body[^>]*>', out) or re.search(r'</head>', out)
+    if not m:
+        raise SystemExit('%s: <body> 를 찾지 못했습니다' % path)
+    out = out[:m.end()] + text + out[m.end():]
+    if out != s:
+        open(full, 'w', encoding='utf-8').write(out)
+
+
+def bild(path, img):
+    """링크 미리보기 그림: assets/og/<폴더>.jpg(tools/og.py, 1200×630)가 있으면 크게, 없으면 앱 아이콘을 작게"""
+    big = 'assets/og/%s.jpg' % (path.split('/')[0] if '/' in path else 'index')
+    if os.path.exists(os.path.join(ROOT, big)):
+        return ['<meta property="og:image" content="%s">' % (SITE + big), '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                '<meta name="twitter:card" content="summary_large_image">']
+    return ['<meta property="og:image" content="%s">' % (SITE + img), '<meta name="twitter:card" content="summary">']
 
 
 def put(path, lines, title=None):
@@ -315,6 +372,8 @@ def lastmod(path):
 
 
 def main():
+    # 오프라인 캐시를 쓰는 두 앱: index.html 이 바뀌면 sw.js 의 VERSION 도 맞춰야 학생 기기에 새 화면이 나옵니다(tools/presence.py)
+    cached = {p: open(os.path.join(ROOT, p), encoding='utf-8').read() for p in ('grammatik/index.html', 'hoertraining/index.html')}
     for path, title, desc, img in PAGES:
         u = url_of(path)
         name = NAMES.get(path, '')
@@ -329,8 +388,7 @@ def main():
             '<meta property="og:title" content="%s">' % esc(name),
             '<meta property="og:description" content="%s">' % esc(desc),
             '<meta property="og:url" content="%s">' % u,
-            '<meta property="og:image" content="%s">' % (SITE + img),
-            '<meta name="twitter:card" content="summary">',
+        ] + bild(path, img) + [
             TITLE_JS,
         ]
         if path == 'index.html':
@@ -338,6 +396,12 @@ def main():
                 if v.strip():
                     lines.append('<meta name="%s" content="%s">' % (k, esc(v.strip())))
         put(path, lines, title)
+        if path in OHNE_JS:
+            ohne_js(path, title, desc)
+    if any(open(os.path.join(ROOT, p), encoding='utf-8').read() != t for p, t in cached.items()):
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import presence
+        presence.sw_versions()
 
     for path in NOINDEX:
         put(path, ['<meta name="robots" content="noindex">'])
@@ -375,6 +439,12 @@ def main():
             p = '%s/%s/%s/index.html' % (where[lid][0], where[lid][1], name)
             if os.path.exists(os.path.join(ROOT, p)):
                 urls.append((url_of(p), lastmod(p), '0.6'))
+    # 찾아보기(nachschlagen/): 페이지마다 내용이 바뀐 날을 nachschlagen/tools/build.py 가 daten.json 에 적어 둡니다
+    reg = os.path.join(ROOT, 'nachschlagen', 'tools', 'daten.json')
+    if os.path.exists(reg):
+        for p, (_, changed, _h) in json.load(open(reg, encoding='utf-8')).items():
+            if os.path.exists(os.path.join(ROOT, 'nachschlagen', p)):
+                urls.append((url_of('nachschlagen/' + p), changed, '0.8' if p.endswith('index.html') else '0.7' if p.split('/')[0] in ('grammatik', 'tabellen', 'praepositionen', 'verben') else '0.6'))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d, pr in urls:
