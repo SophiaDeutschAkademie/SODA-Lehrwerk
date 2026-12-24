@@ -2,7 +2,8 @@
    - 루트 index.html 의 탭(#soda-tabs)과 학습 앱의 하단 탭(assets/lern/tabs.js 의 TABS)이 이름 · 순서 · 아이콘까지 같은지
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
-   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지 */
+   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지
+   - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지 */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -83,6 +84,21 @@ const kopf = (/<header class="tb">[\s\S]*?<\/header>/.exec(html) || [''])[0];
 });
 ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
 ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');
+
+/* 6. NEW 표시: 바뀐 지 3일이 안 된 자료에만(README 「NEW 표시」) */
+const inhalt = html.slice(html.indexOf('<section id="inhalt"'), html.indexOf('/* 표지와 목차의 다섯 탭.'));
+const kacheln = [...inhalt.matchAll(/<a class="tile[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)];
+ok(kacheln.length >= 33, '자료 칸을 찾지 못함: ' + kacheln.length);
+kacheln.forEach(m => {
+  const d = (/ data-upd="([^"]*)"/.exec(m[2]) || [])[1] || '', t = /^\d{4}\.\d\d\.\d\d$/.test(d) ? Date.parse(d.replace(/\./g, '-') + 'T00:00:00+09:00') : NaN;
+  ok(!isNaN(t), m[1] + ' 칸에 바뀐 날이 없거나 모양이 틀림(data-upd="2026.12.24"): ' + d);
+  ok(!(t > Date.now() + 864e5), m[1] + ' 칸에 앞날이 적힘: ' + d);
+  ok(!/업데이트|\d{4}\.\d\d\.\d\d|class="(?:upd|new)"/.test(m[3]), m[1] + ' 칸에 날짜나 NEW 를 손으로 적음(data-upd 만 적습니다)');
+});
+const src = (/function frisch\(s,now\)\{.*\}/.exec(tabJs) || [''])[0], frisch = src ? new Function('return (' + src + ')')() : () => null;
+[['2026.12.24', '2026-12-24T00:00:00+09:00', true], ['2026.12.24', '2026-12-26T23:59:59+09:00', true], ['2026.12.24', '2026-12-27T00:00:00+09:00', false], ['2026.12.24', '2026-12-26T16:00:00+01:00', false],
+ ['2026.12.31', '2027-01-02T12:00:00+09:00', true], ['2026.12.31', '2027-01-03T00:00:00+09:00', false], ['2027.12.24', '2026-12-24T12:00:00+09:00', false], ['', '2026-12-24T12:00:00+09:00', false]]
+  .forEach(([d, t, soll]) => ok(frisch(d, Date.parse(t)) === soll, 'NEW: ' + (d || '날짜 없음') + ' 자료가 ' + t + ' 에 ' + (soll ? '보여야' : '없어야') + ' 함'));
 
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
 process.exit(bad ? 1 : 0);

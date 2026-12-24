@@ -222,7 +222,7 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 
 1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium", "beruf"]`).
 2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
-3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile buch" href="beruf/">` 처럼 링크로 바꾸고, 「작업 중」 자리에 업데이트 날짜(`.upd`)를, 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
+3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile" href="beruf/" data-upd="공개한 날">` 처럼 링크로 바꾸고(날짜는 `2026.12.24` 모양, 그날부터 3일 동안 NEW가 붙음), 「작업 중」을 지우고 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
 4. `notices.json` 에 공지를 올립니다.
 5. 「직장인 독일어」를 공개할 때는 `suche/app.js` 에서 `beruf` 를 건너뛰는 조건을 빼고 `python3 tools/lern_build.py stamp` 를 실행합니다(검색에서 「직장인」을 찾으면 교재가 나오게).
 
