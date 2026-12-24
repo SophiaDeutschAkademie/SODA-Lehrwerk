@@ -50,7 +50,7 @@ b,strong{font-weight:700}
 .kM ol.t{column-count:2;column-gap:9mm;margin-top:4mm}
 .kM .t li{break-inside:avoid;padding-bottom:3.4mm}
 .kM a{display:flex;align-items:baseline;gap:2mm;line-height:1.45}
-.kM a span{flex:1;min-width:0;text-wrap:balance}
+.kM a>span{flex:1;min-width:0;text-wrap:balance}
 .kM .m{padding-bottom:1.1mm;margin-bottom:.8mm;border-bottom:.25mm solid var(--line);font-size:10.6pt;font-weight:700}
 .kM .m b{flex:none;width:7.5mm;color:var(--navy);font-weight:800}
 .kM .s{padding:.4mm 0 .4mm 7.5mm;font-size:9.1pt;color:var(--ink2)}
@@ -90,7 +90,7 @@ b,strong{font-weight:700}
 .kO-r .h i{flex:none;width:5mm;text-align:center;font-size:8pt;color:var(--mute);font-weight:600}
 .kO-r a{display:flex;align-items:center;min-height:calc(5.25mm*var(--f));border-bottom:.2mm solid var(--line2);line-height:1.24}
 .kO-r a b{flex:none;width:4.6mm;color:var(--navy)}
-.kO-r a span{flex:1;min-width:0;text-wrap:balance}
+.kO-r a>span{flex:1;min-width:0;text-wrap:balance}
 .kO-r a.x span{color:var(--ink2)}
 .kO-r a .pn{width:7mm;text-align:right;margin-right:3mm;color:var(--mute);font-weight:600;font-size:8.6pt}
 .kO-r a i:not(.pn){flex:none;width:3mm;height:3mm;margin:0 1mm;border:.28mm solid #A9B1C4;border-radius:50%}
@@ -118,6 +118,7 @@ b,strong{font-weight:700}
 .kX-l.j{text-align:justify}
 .kX-l.lft,.kN-i.j.lft,.kO-i .kX-l.lft,.kG-n.lft{text-align:left}
 .kX-l+.kX-l{margin-top:.6mm}
+.ns br.s{display:none}
 .kT{font-size:10.6pt;font-weight:700;line-height:1.4;margin:0 0 1.6mm;break-after:avoid}
 .kN+.kT,.kN+.kE,.kN+.kW,.kN+.kX,.kN+.kB,.kN+.kI,.kN+.kF,.kN+.kFP,.kN+.kG,.kN+.kP,.kN+.kD{margin-top:calc(var(--mb)*.9)}
 
@@ -309,7 +310,8 @@ b,strong{font-weight:700}
 .kZ-i{display:grid;grid-template-columns:5.6mm 50mm minmax(0,1fr);align-items:baseline;padding:calc(var(--ey)*1.12) 0;border-bottom:.2mm solid var(--line);break-inside:avoid;font-size:calc(9.8pt*var(--f))}
 .kZ-i.one{grid-template-columns:5.6mm minmax(0,1fr)}
 .kZ-i i{width:3mm;height:3mm;border:.3mm solid var(--navy);border-radius:.6mm;transform:translateY(.35mm)}
-.kZ-i b{font-weight:700;padding-right:4mm}
+.kZ-i b{font-weight:700;padding-right:4mm;text-wrap:balance}
+.kZ-i.one b{padding-right:0}
 .kZ+.kN{border-top:0;margin-top:2mm}
 
 /* 정답과 해설 · 용어 풀이 */
@@ -330,6 +332,7 @@ b,strong{font-weight:700}
 .kV-i dt{font-weight:700;font-size:1.045em}
 .kV-i dd{color:var(--ink2)}
 .kV-i dd span[lang]{display:block;color:var(--mute)}
+.kV.sh dt span[lang]{font-weight:400;font-size:.957em;color:var(--mute);margin-left:2.4mm}
 .kV.bk h2{font-size:22pt;font-weight:800}
 
 /* 그림 속 색: 남색 짙기와 선 모양으로만 나눈다 */

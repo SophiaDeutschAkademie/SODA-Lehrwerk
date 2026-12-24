@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement, PX = 96 / 25.4;
-  var N = { tbl: 0, tblSmall: 0, tblWrap: 0, tblBad: 0, brk: 0, exSmall: 0, two: 0, qSmall: 0, opt4: 0, opt4w: 0, opt2: 0, opt1: 0, d0: 0, d1: 0, d2: 0, d3: 0, split: 0, many: 0, mine: 0, fig: 0, dash: 0, left: 0, just: 0 };
+  var N = { tbl: 0, tblSmall: 0, tblWrap: 0, tblBad: 0, brk: 0, exSmall: 0, two: 0, qSmall: 0, opt4: 0, opt4w: 0, opt2: 0, opt1: 0, d0: 0, d1: 0, d2: 0, d3: 0, split: 0, many: 0, mine: 0, fig: 0, dash: 0, left: 0, just: 0, lone: 0, sh: 0 };
   var WARN = [];                                      /* 사람이 손봐야 하는 것 */
   var PH = parseFloat(getComputedStyle(root).getPropertyValue('--ph')) * PX;   /* 쪽에서 본문이 차지하는 높이 */
   function all(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
@@ -204,6 +204,27 @@
       rest = t.splitText(at); br = doc.createElement('br'); rest.parentNode.insertBefore(br, rest);
       if (rowsOf(el).length > n0) { br.remove(); el.normalize(); } else N.dash++;
     });
+    /* 여러 줄이 되는 글은 줄이 늘지 않으면 문장마다 줄을 바꾼다: 한국어 문장이 끝난 뒤, 「문장. 뜻. · 문장. 뜻.」 의 가운뎃점 뒤 */
+    all('.kN-i,.kX-l,.kG-n,.kK p').forEach(function (el) {
+      var n0 = rowsOf(el).length, W = w(el), at = [], i, c, rest, br, R; if (n0 < 2) return;
+      Array.prototype.forEach.call(el.childNodes, function (x) {
+        if (x.nodeType !== 3) return;
+        var re = /[.!?)][ \u00a0]· |[가-힣)][.!?]['"’”]?[ \u00a0](?!·)/g, m, pre = x.previousSibling ? x.previousSibling.textContent.slice(-2) : '', d = pre + x.data;
+        while ((m = re.exec(d))) if (m.index + m[0].length > pre.length && (m.index + m[0].length < d.length || x.nextSibling)) at.push([x, m.index + m[0].length - pre.length]);
+      });
+      for (i = at.length - 1; i >= 0; i--) {
+        c = at[i][0]; rest = c.splitText(at[i][1]); br = doc.createElement('br'); br.className = 's'; el.insertBefore(br, rest);
+        R = rowsOf(el);
+        if (R.length > n0 || R[0].r - R[0].l < 0.25 * W) { br.remove(); c.appendData(rest.data); rest.remove(); } else N.dash++;
+      }
+    });
+  }
+  /* 좁은 칸의 글: 마지막 줄에 짧은 낱말 하나만 남으면 줄의 길이를 고르게 한다(줄 수는 같다) */
+  function lonely() {
+    all('.kE-k>span,.kQ-k,.kB-t,.kP-c,.kP-t,.kD b,.kD span,.kR-x .k,.kI-k,.kO-g li').forEach(function (el) {
+      var R = rowsOf(el), z = R[R.length - 1]; if (R.length < 2 || z.r - z.l > 13 * PX) return;
+      el.style.textWrap = 'balance'; if (rowsOf(el).length > R.length) el.style.textWrap = ''; else N.lone++;
+    });
   }
   /* 양쪽 맞춤은 쪽을 다 나눈 뒤에 살핀다(줄인 쪽은 낱말 사이가 달라진다). 맞춤을 바꿔도 줄 수는 그대로다 */
   function align() {
@@ -211,7 +232,8 @@
       if (getComputedStyle(el).textAlign !== 'justify') return;
       el.style.textAlign = 'left';
       var R = rowsOf(el), W = el.clientWidth, em = parseFloat(getComputedStyle(el).fontSize), bad = false;
-      for (var i = 0; i < R.length - 1; i++) { var gap = W - (R[i].r - R[i].l); if (R[i].sp && gap / R[i].sp > 0.16 * em) bad = true; }
+      all('br', el).forEach(function (b) { var q = b.getBoundingClientRect(), y = (q.top + q.bottom) / 2; R.forEach(function (z) { if (Math.abs(z.y - y) < 6) z.end = 1; }); });
+      for (var i = 0; i < R.length - 1; i++) { var gap = W - (R[i].r - R[i].l); if (!R[i].end && R[i].sp && gap / R[i].sp > 0.16 * em) bad = true; }
       el.style.textAlign = ''; if (bad) { el.classList.add('lft'); N.left++; } else if (R.length > 1) N.just++;
     });
   }
@@ -220,12 +242,12 @@
      항목(section)은 쪽을 넘기지 않는다. 남은 자리에 통째로 들어가면 이어 놓고, 아니면 새 쪽에서 시작한다.
      한 쪽보다 긴 항목은 간격(d1 → d3, 글자는 많아야 5%)을 줄여 한 쪽에 넣고, 그래도 길면 뜻이 끊기지 않는 곳에서 두 쪽으로 나눈다. */
   var D = ['', 'd1', 'd2', 'd3'];
-  function setD(els, i) { els.forEach(function (e) { e.classList.remove('d1', 'd2', 'd3'); if (i) e.classList.add(D[i]); }); }
+  function setD(els, i, ns) { els.forEach(function (e) { e.classList.remove('d1', 'd2', 'd3', 'ns'); if (i) e.classList.add(D[i]); if (ns) e.classList.add('ns'); }); }
   function mt(el) { return parseFloat(getComputedStyle(el).marginTop) || 0; }
   function cost(el, top) { return h(el) + (top ? 0 : mt(el)); }
   function fit(els, room, top, max) {
-    for (var i = 0; i <= max; i++) {
-      setD(els, i);
+    for (var i = 0; i <= max; i++) for (var ns = 0; ns < 2; ns++) {
+      setD(els, i, ns);                                                        /* ns: 문장마다 바꾼 줄(br.s)을 도로 잇는다 */
       var s = 0; els.forEach(function (e, k) { s += cost(e, top && !k); });
       if (s <= room) return { d: i, h: s };
     }
@@ -298,6 +320,11 @@
     sec.insertBefore(j, el);
   }
 
+  /* 용어 풀이의 예를 이름 옆으로 올려 줄 수를 줄인다 */
+  function short(v, on) {
+    v.classList.toggle('sh', on);
+    all('.kV-i', v).forEach(function (x) { var e = x.querySelector('span[lang]'); if (e) x.children[on ? 0 : 1].appendChild(e); });
+  }
   function pages() {
     var P = PH - 5;
     all('article.lk').forEach(function (art) {
@@ -314,7 +341,8 @@
         var s = secs[i], flow = s.classList.contains('kA') || s.classList.contains('kV');
         if (flow) {
           /* 한 과 파일의 끝: 정답과 해설 · 용어 풀이를 되도록 한 쪽에 */
-          var end = secs.slice(i), fe = end.length > 1 ? fit(end, P - 6, true, 3) : null;
+          var end = secs.slice(i), v = end[1], fe = v ? fit(end, P - 6, true, 3) : null;
+          if (v && !fe) { short(v, true); fe = fit(end, P - 6, true, 3); if (fe) N.sh++; else short(v, false); }
           if (fe) { close(); s.classList.add('pb', 'top'); y = fe.h; page = end; break; }
           if (end.length > 1 && fit([s], P - 6, true, 1) && fit([end[1]], P - 6, true, 1)) {      /* 둘이 한 쪽에 안 들어가면 한 쪽씩 */
             close(); s.classList.add('pb', 'top'); end[1].classList.add('pb', 'top'); page = [end[1]]; break;
@@ -450,7 +478,7 @@
   function run() {
     try {
       titles(); figText(); pictures(); captions(); tables(); examples(); quiz(); prose();
-      pages(); align();
+      pages(); lonely(); align();
       var a = doc.querySelector('.kO-r a'), over = report();
       root.setAttribute('data-pdf-report', JSON.stringify({ n: N, over: over, warn: WARN, ref: a ? w(a) : 0 }));
     } catch (e) { root.setAttribute('data-pdf-error', String(e && e.stack || e)); }
