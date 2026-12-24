@@ -18,10 +18,10 @@ html[data-theme="dark"] .pd-c img{filter:brightness(.9)}
 
 /* 책 한 권: 이름과 받기, 그리고 그림 세 장(첫 쪽과 본문 두 쪽) 한 줄. 문법책, 단어장, 분야별 단어장이 모두 이 모양입니다 */
 .pd-books{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.pd-b{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c)}
-.pd-t h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--accent);word-break:keep-all}
-.pd-t p{margin-top:2px;font-size:14px;line-height:1.45;color:var(--text-s)}
-.pd-t .pd-n{color:var(--text-m);font-variant-numeric:tabular-nums}
+.pd-b{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px;padding:14px 16px 16px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c)}
+.pd-t{display:contents}
+.pd-b h3{grid-column:1/-1;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--accent);word-break:keep-all}
+.pd-b h3 small{margin-left:3px;font-size:14px;font-weight:600;letter-spacing:0;color:var(--text-m)}
 .pd-a{display:flex;flex-wrap:wrap;gap:8px;align-self:end}
 .pd-dl,.pd-v{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:12px;font-size:14.5px;font-weight:800;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 .pd-dl{background:var(--accent);color:#fff}
@@ -37,8 +37,12 @@ html[data-theme="dark"] .pd-dl{color:#14181E}
 .pd-go{padding:0 15px}
 .pd-fit .pd-dl{gap:4px;padding-right:11px}
 
+/* 핸드폰: 칸을 낮게 하려고 이름 아래 왼쪽에 단추 둘을 위아래로, 오른쪽에 그림 세 장을 놓습니다. 단추의 아이콘은 뺍니다 */
+.pd-b .pd-a{flex-flow:column;align-items:stretch;align-self:center;gap:6px}
+.pd-b .pd-a a,.pd-b .pd-a button{padding:0 13px}
+.pd-b .pd-a svg{display:none}
 /* 첫 쪽과 본문 두 쪽: 가까이 서므로 그림자를 옅게 */
-.pd-in{display:grid;grid-template-columns:repeat(3,minmax(0,128px));gap:10px;margin-top:4px}
+.pd-in{display:grid;grid-template-columns:repeat(3,minmax(0,68px));justify-content:end;gap:7px}
 .pd-in .pd-c{border-radius:5px;box-shadow:0 0 0 1px rgba(30,30,30,.1),0 3px 10px rgba(30,34,48,.08)}
 .pd-in .pd-c img{border-radius:5px}
 .pd-in .pd-c:hover{box-shadow:0 0 0 1px rgba(30,30,30,.12),0 8px 18px rgba(30,34,48,.16)}
@@ -117,13 +121,21 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pv-s img{flex:none;width:min(calc(100vw - 32px),calc((100dvh - 92px)*.707));height:auto;border-radius:6px;background:#fff;scroll-snap-align:center}
 .pv :focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
 
-/* 폭 700px 이상(태블릿 · 컴퓨터): 왼쪽에 이름과 받기, 오른쪽 끝에 그림 세 장. 모의고사는 두 시험씩 나란히 */
+/* 폭 620px 이상(태블릿 · 컴퓨터): 왼쪽에 이름과 받기 단추 한 줄, 오른쪽 끝에 그림 세 장 */
+@media (min-width:620px){
+.pd-b{grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:16px 20px}
+.pd-t{display:grid;gap:11px}
+.pd-b h3{font-size:20px}
+.pd-b h3 small{margin-left:4px;font-size:15px}
+.pd-b .pd-a{flex-flow:wrap;gap:8px}
+.pd-b .pd-a a,.pd-b .pd-a button{padding:0 15px 0 12px}
+.pd-b .pd-a svg{display:block}
+.pd-in{grid-template-columns:repeat(3,88px);gap:10px}
+}
+/* 폭 700px 이상: 모의고사는 두 시험씩 나란히 */
 @media (min-width:700px){
 .pd-nav{gap:8px}
 .pd-nav a{padding:0 17px}
-.pd-books{gap:16px}
-.pd-b{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;padding:20px;gap:14px 20px}
-.pd-in{grid-column:2;grid-row:1/span 2;align-self:center;grid-template-columns:repeat(3,112px);margin:0}
 .pd-es{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pd-es>li{padding:18px 20px}
 .pd-es>li:nth-child(2){border-top:0;box-shadow:-1px 0 0 var(--bd-l)}
@@ -141,11 +153,6 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pd-ls section ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 .pd-ls li,.pd-ls li+li{border-top:0;border-bottom:1px solid var(--bd-l)}
 }
-@media (min-width:820px){
-.pd-b{column-gap:26px}
-.pd-in{grid-template-columns:repeat(3,132px);gap:14px}
-.pd-t h3{font-size:21px}
-}
 /* 폭 900px 이상: 세 시험을 옆으로 놓고, 커버 일곱 장의 폭을 같게 합니다(안쪽 여백과 간격을 뺀 나머지를 장수대로 나눔) */
 @media (min-width:900px){
 .pd-es{display:flex}
@@ -157,7 +164,7 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pd-nav a{padding:0 11px;font-size:14px}
 }
 @media (max-width:359px){
-.pd-b{padding:14px}
+.pd-b{gap:10px;padding:12px 14px 14px}
 .pd-ls{padding:0 12px 12px}
 .pd-lp{padding:0 12px 12px}
 .pd-ls li{gap:0 6px}
