@@ -217,7 +217,10 @@ D.structs.forEach(s => {
   const ADD_WORDS = ('heidelberg lee service unpünktlichkeit weltreise arbeiterin ' +
     'vermutlich wohin anderen davor meisten koreanische schönsten schüchtern wohler zwölf ' +
     'aufsteht seid verließ verstehe geschriebene gestiegenen gewaschene singenden spielenden ' +
-    'aufzuhaltende beantwortenden einzureichenden überweisende').split(' ');
+    'aufzuhaltende beantwortenden einzureichenden überweisende ' +
+    'italien mimi anfrage beliebtheit energiekosten million preiserhöhung rückkehr stellvertreterin unfallzahlen veröffentlichung öffnungszeiten ' +
+    'anhand anlässlich anstelle aufgrund außerhalb bezüglich hinsichtlich infolge innerhalb mithilfe zugunsten imstande ' +
+    'manchmal meistens nie dazu nächsten abzubrechen zurückkehrt').split(' ');
   const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
