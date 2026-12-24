@@ -9,14 +9,14 @@ se07 | eine Lehrerin | k | 직업을 말할 때는 관사를 쓰지 않아요: L
 se10 | einen Schüler | k | 신분을 말할 때는 관사를 쓰지 않아요: Schüler.
 
 = akk
-ak01 | mein Schlüssel | k | 「무엇을」 찾는지라서 4격이에요: meinen Schlüssel.
+ak01 | mein Schlüssel | k | 「무엇을」 찾는지 말하니까 4격이에요: meinen Schlüssel.
 ak02 | ein neuer Drucker | k | brauchen 뒤에는 4격이 와요: einen neuen Drucker.
 ak04 | der Schauspieler | k | kennen 뒤에는 4격이 와요: den Schauspieler.
-ak05 | ein Apfel | k | 「무엇을」 먹는지라서 4격이에요: einen Apfel.
+ak05 | ein Apfel | k | 「무엇을」 먹는지 말하니까 4격이에요: einen Apfel.
 ak06 | ein Termin | k | haben 뒤에는 4격이 와요: einen Termin.
 ak07 | ein Bruder | k | haben 뒤에는 4격이 와요: einen Bruder.
 ak09 | der Lehrer | k | mögen 뒤에는 4격이 와요: den Lehrer.
-ak10 | ein Kaffee | k | 「무엇을」 주문하는지라서 4격이에요: einen Kaffee.
+ak10 | ein Kaffee | k | 「무엇을」 주문하는지 말하니까 4격이에요: einen Kaffee.
 ak11 | ihr Freund | k | treffen 뒤에는 4격이 와요: ihren Freund.
 ak12 | der Satz | k | verstehen 뒤에는 4격이 와요: den Satz.
 
@@ -40,18 +40,18 @@ dk08 | die Kinder | k | 「누구에게」는 3격이에요: den Kindern.
 dk09 | seinen Sohn | k | 「누구에게」는 3격이에요: seinem Sohn.
 
 = ort
-or01 | auf den Tisch | k | 「어디에」 있는지라서 3격이에요: auf dem Tisch.
-or02 | auf dem Tisch | k | 「어디로」 놓는지라서 4격이에요: auf den Tisch.
-or03 | in den Keller | k | 「어디에」 있는지라서 3격이에요: im Keller.
-or04 | im Keller | k | 「어디로」 옮기는지라서 4격이에요: in den Keller.
-or05 | über das Sofa | k | 「어디에」 걸려 있는지라서 3격이에요: über dem Sofa.
-or06 | über dem Sofa | k | 「어디로」 거는지라서 4격이에요: über das Sofa.
-or07 | in den Garten | k | 「어디에서」 노는지라서 3격이에요: im Garten.
-or08 | im Garten | k | 「어디로」 가는지라서 4격이에요: in den Garten.
-or09 | unter das Bett | k | 「어디에」 누워 있는지라서 3격이에요: unter dem Bett.
-or10 | im Regal | k | 「어디로」 꽂는지라서 4격이에요: ins Regal.
-or11 | ins Regal | k | 「어디에」 꽂혀 있는지라서 3격이에요: im Regal.
-or12 | im Kino | k | 「어디로」 가는지라서 4격이에요: ins Kino.
+or01 | auf den Tisch | k | 「어디에」 있는지 말하니까 3격이에요: auf dem Tisch.
+or02 | auf dem Tisch | k | 「어디로」 놓는지 말하니까 4격이에요: auf den Tisch.
+or03 | in den Keller | k | 「어디에」 있는지 말하니까 3격이에요: im Keller.
+or04 | im Keller | k | 「어디로」 옮기는지 말하니까 4격이에요: in den Keller.
+or05 | über das Sofa | k | 「어디에」 걸려 있는지 말하니까 3격이에요: über dem Sofa.
+or06 | über dem Sofa | k | 「어디로」 거는지 말하니까 4격이에요: über das Sofa.
+or07 | in den Garten | k | 「어디에서」 노는지 말하니까 3격이에요: im Garten.
+or08 | im Garten | k | 「어디로」 가는지 말하니까 4격이에요: in den Garten.
+or09 | unter das Bett | k | 「어디에」 누워 있는지 말하니까 3격이에요: unter dem Bett.
+or10 | im Regal | k | 「어디로」 꽂는지 말하니까 4격이에요: ins Regal.
+or11 | ins Regal | k | 「어디에」 꽂혀 있는지 말하니까 3격이에요: im Regal.
+or12 | im Kino | k | 「어디로」 가는지 말하니까 4격이에요: ins Kino.
 
 = es
 es01 | ein Park | k | es gibt 뒤에는 4격이 와요: einen Park.
@@ -94,7 +94,7 @@ aj09 | ihm | k | halten 뒤의 대상은 4격이에요: ihn.
 aj11 | mir | k | 「~을 ~하게 만들다」의 대상은 4격이에요: mich.
 
 = lassen
-la08 | mir | k | 의사가 「누구를」 검사하는지라서 4격이에요: mich.
+la08 | mir | k | 의사가 「누구를」 검사하는지 말하니까 4격이에요: mich.
 la09 | mir | k | lassen 뒤에서 그 일을 하는 사람은 4격이에요: mich.
 
 = als
@@ -429,7 +429,7 @@ vb04 | Abreise | w | 명사를 동사로 풀어 써요: abreisten.
 vb05 | schlechtem | k | 서술어 자리의 형용사에는 어미가 없어요: schlecht.
 vb06 | Studiums | w | 명사를 동사로 풀어 써요: studierte.
 vb07 | Verbesserung | w | 명사를 동사로 풀어 써요: verbessern.
-vb07 | ihrer | k | 「무엇을」 고치는지라서 4격이에요: ihre Aussprache.
+vb07 | ihrer | k | 「무엇을」 고치는지 말하니까 4격이에요: ihre Aussprache.
 vb08 | tägliches | k | 동사를 꾸밀 때는 어미가 없어요: täglich.
 vb08 | Training | w | 명사를 동사로 풀어 써요: trainiert.
 vb09 | seinem | w | 소유관사를 주어로 풀어 써요: er.
@@ -468,9 +468,9 @@ zt12 | im Freitag | p | 요일 앞에는 am: am Freitag.
 = vonbis
 vn01 | seit Montag | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von Montag.
 vn02 | aus Köln | p | 「~에서 ~로」는 von … nach 짝을 써요: von Köln.
-vn03 | die Post | k | 「어디에」 있는지라서 3격이에요: zwischen der Post.
+vn03 | die Post | k | 「어디에」 있는지 말하니까 3격이에요: zwischen der Post.
 vn04 | bis Schule | p | 장소 앞에서는 bis zu + 3격을 써요: bis zur Schule.
-vn07 | ihren Mann | k | 「어디에」 앉아 있는지라서 3격이에요: zwischen ihrem Mann.
+vn07 | ihren Mann | k | 「어디에」 앉아 있는지 말하니까 3격이에요: zwischen ihrem Mann.
 vn10 | um neun | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von neun.
 vn11 | um zwölf | p | 시작과 끝을 함께 말할 때는 von … bis 짝을 써요: von zwölf.
 
@@ -509,7 +509,7 @@ op04 | mir | k | erinnern 뒤의 사람은 4격이에요: mich.
 op06 | dich | k | gratulieren 뒤의 사람은 3격이에요: dir.
 op07 | ihm | k | warnen 뒤의 사람은 4격이에요: ihn.
 op08 | mich | k | helfen 뒤의 사람은 3격이에요: mir.
-op11 | mir | k | 「누구를」 초대하는지라서 4격이에요: mich.
+op11 | mir | k | 「누구를」 초대하는지 말하니까 4격이에요: mich.
 op12 | den Schülern | k | erinnern 뒤의 사람은 4격이에요: die Schüler.
 
 = relprap
@@ -520,7 +520,7 @@ rp06 | nach den | k | nach 뒤에는 3격이 와요: nach dem.
 rp07 | über dem | k | nachdenken über + 4격이에요: über das.
 rp10 | mit die | k | mit 뒤에는 3격이 와요: mit der.
 rp10 | zusammen | f | 관계문 끝에서는 분리동사를 붙여 써요: zusammenarbeite.
-rp11 | in die | k | 「어디에」 사는지라서 3격이에요: in der.
+rp11 | in die | k | 「어디에」 사는지 말하니까 3격이에요: in der.
 rp12 | über dem | k | sprechen über + 4격이에요: über das.
 
 = adjprap
