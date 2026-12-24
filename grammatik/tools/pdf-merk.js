@@ -572,6 +572,7 @@
     });
     var out = document.getElementById('out'),
       no = D.front || 0,
+      base = D.base || 0 /* 전체 교재 끝에 붙일 때 앞에 있는 쪽 수: 찍는 쪽 번호에 더한다 */,
       toc = [];
     Object.keys(by).forEach(function (p) {
       /* 원본의 차례를 거의 지키면서(한 묶음이 옮기는 거리를 벌점으로 셈) 쪽 수가 적은 차례를 찾는다. 결과는 늘 같다 */
@@ -705,8 +706,10 @@
           P[1] +
           '</em></span></div><i></i>' +
           '<div><span class="dt">공부한 날<u></u>월<u></u>일</span><span class="dt rv">복습할 날<i>1</i><u></u><i>3</i><u></u><i>7</i><u></u></span></div></div>' +
-          '<div class="bd"></div><div class="ft"><div><a href="#toc">↑ 차례</a><span></span></div><i></i><div><span></span><span>Sophia Deutsch Akademie<b>' +
-          no +
+          '<div class="bd"></div><div class="ft"><div>' +
+          (D.back || '<a href="#toc">↑ 차례</a>') +
+          '<span></span></div><i></i><div><span></span><span>Sophia Deutsch Akademie<b>' +
+          (base + no) +
           '</b></span></div></div>';
         var bd = d.querySelector('.bd');
         bd.style.gap = gap + 'px';
@@ -766,8 +769,8 @@
                 t.m.replace(/&/g, '&amp;') +
                 (t.s ? '<small>' + t.s + '</small>' : '') +
                 '</span><b>' +
-                t.no +
-                (t.to > t.no ? '–' + t.to : '') +
+                (base + t.no) +
+                (t.to > t.no ? '–' + (base + t.to) : '') +
                 '</b></a>'
               );
             }).join('') +

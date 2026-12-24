@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var doc = document, root = doc.documentElement, PX = 96 / 25.4;
-  var N = { tbl: 0, tblSmall: 0, tblWrap: 0, tblBad: 0, brk: 0, exSmall: 0, two: 0, qSmall: 0, opt4: 0, opt4w: 0, opt2: 0, opt1: 0, d0: 0, d1: 0, d2: 0, d3: 0, split: 0, mine: 0, dash: 0, left: 0, just: 0 };
+  var N = { tbl: 0, tblSmall: 0, tblWrap: 0, tblBad: 0, brk: 0, exSmall: 0, two: 0, qSmall: 0, opt4: 0, opt4w: 0, opt2: 0, opt1: 0, d0: 0, d1: 0, d2: 0, d3: 0, split: 0, many: 0, mine: 0, fig: 0, dash: 0, left: 0, just: 0 };
   var WARN = [];                                      /* 사람이 손봐야 하는 것 */
   var PH = parseFloat(getComputedStyle(root).getPropertyValue('--ph')) * PX;   /* 쪽에서 본문이 차지하는 높이 */
   function all(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
@@ -27,8 +27,9 @@
           var a = r.getBoundingClientRect().right - x0; r.setEnd(n, k + 1); var b = r.getBoundingClientRect().right - x0;
           var rest = n.data.slice(k + 1); if (!rest) { var nx = tw.nextNode(); rest = nx ? nx.data : ''; if (nx) tw.previousNode(); }
           var t = txt.replace(/\u00a0/g, ' '), pen = 0.35;
-          if (/[,;:.!?]$/.test(t) || /·$/.test(t)) pen = 0;
-          else if (/^[→=]/.test(rest)) pen = 0;
+          if (/^·/.test(rest)) pen = 0.8;
+          else if (/[,;:.!?]$/.test(t) || /·$/.test(t)) pen = 0;
+          else if (/^[→=]/.test(rest)) pen = / · /.test(full) ? 0.5 : 0;
           else if (/—$/.test(t) || /^\(/.test(rest)) pen = 0.05;
           else if (/^(?:und|oder|aber) /.test(rest)) pen = 0.1;
           else if (HOLD.test(t) || /^[·—+]/.test(rest)) pen = 0.8;
@@ -107,10 +108,18 @@
   }
 
   /* 예문: 가장 긴 줄이 독일어 칸을 넘으면 그 묶음의 글자를 함께 줄인다(묶음 안에서는 크기가 같다). */
+  function atArrow(l) {
+    var t = Array.prototype.filter.call(l.childNodes, function (c) { return c.nodeType === 3 && /[ \u00a0][→=][ \u00a0]/.test(c.data); })[0], n, r; if (!t) return;
+    r = t.splitText(t.data.search(/[ \u00a0][→=][ \u00a0]/)); n = doc.createElement('div'); n.className = 'kE-l to'; n.setAttribute('data-s', r.data[1]); r.data = r.data.slice(3);
+    while (r) { var q = r.nextSibling; n.appendChild(r); r = q; }
+    l.parentNode.insertBefore(n, l.nextSibling);
+  }
   function examples() {
     all('.kE').forEach(function (e) {
-      var W = 1e9, m = 0;
-      all('.kE-d', e).forEach(function (d) { W = Math.min(W, w(d)); all('.kE-l', d).forEach(function (l) { m = Math.max(m, rangeW(l)); }); });
+      var W = 1e9, m = 0, size = function () { m = 0; all('.kE-d', e).forEach(function (d) { W = Math.min(W, w(d)); all('.kE-l', d).forEach(function (l) { m = Math.max(m, rangeW(l)); }); }); };
+      size();
+      /* 7% 넘게 줄여야 하는 묶음은 글자를 줄이지 않고 「문장 → 바꾼 문장」 을 화살표에서 두 줄로 */
+      if (m > (W - 6) / 0.93) { all('.kE-l:not(.to)', e).forEach(atArrow); size(); }
       if (m > W - 6) { e.style.setProperty('--ek', ((W - 6) / m).toFixed(4)); N.exSmall++; }
     });
     all('.kR').forEach(function (e) {
@@ -143,7 +152,7 @@
         /* 복습(두 단): 넷이 제 폭대로 한 줄에 들어가면 한 줄, 아니면 둘씩 */
         all('.kQ-o', q).forEach(function (o) {
           o.setAttribute('data-cols', 'f');
-          var sum = 0, W = w(o), os = all('span', o); os.forEach(function (s) { sum += rangeW(s); });
+          var sum = 0, W = w(o), os = [].slice.call(o.children); os.forEach(function (s) { sum += rangeW(s); });
           var gap = 5 * PX; if (sum + gap * (os.length - 1) > W) { gap = 3 * PX; o.style.columnGap = '3mm'; }
           if (sum + gap * (os.length - 1) > W) { o.style.columnGap = ''; var mx = 0; os.forEach(function (s) { mx = Math.max(mx, rangeW(s)); });
             if (mx > (W - 4 * PX) / 2) { o.setAttribute('data-cols', '1'); N.opt1++; } else { o.setAttribute('data-cols', '2'); N.opt2++; } } else N.opt4++;
@@ -152,7 +161,7 @@
       }
       var os = all('.kQ-o', q).map(function (o) {
         var mx = 0; o.setAttribute('data-cols', '4'); var A = w(o); o.setAttribute('data-cols', '4w'); var B = w(o), g = parseFloat(getComputedStyle(o).columnGap) || 0;
-        all('span', o).forEach(function (s) { mx = Math.max(mx, rangeW(s)); });
+        [].forEach.call(o.children, function (s) { mx = Math.max(mx, rangeW(s)); });
         var c = mx <= (A - 3 * g) / 4 ? '4' : mx <= (B - 3 * g) / 4 ? '4w' : mx <= (B - g) / 2 ? '2' : '1';
         if (c === '4w') wide = true;
         return [o, c];
@@ -191,7 +200,8 @@
       if (el.querySelector('br') || / · /.test(x) || (x.match(/[→=]/g) || []).length !== 1) return;
       n0 = rowsOf(el).length; if (n0 < 2) return;
       t = Array.prototype.filter.call(el.childNodes, function (c) { return c.nodeType === 3 && /[ \u00a0][→=]/.test(c.data); })[0]; if (!t) return;
-      at = t.data.search(/[→=]/); rest = t.splitText(at); br = doc.createElement('br'); rest.parentNode.insertBefore(br, rest);
+      at = t.data.search(/[→=]/); if (x.search(/[→=]/) < 12) return;
+      rest = t.splitText(at); br = doc.createElement('br'); rest.parentNode.insertBefore(br, rest);
       if (rowsOf(el).length > n0) { br.remove(); el.normalize(); } else N.dash++;
     });
   }
@@ -222,23 +232,72 @@
     setD(els, 0);
     return null;
   }
-  function splitAt(sec, P, whole) {
+  /* 항목 안의 i 번째 요소 앞에서 쪽을 나눠도 되는 정도: 0 문제 앞 · 1 소제목 앞 · 2 표 · 예문 · 도식 앞 · 3 되도록 안 나눔 · null 안 됨 */
+  function has(el, names) { return names.split(' ').some(function (n) { return el.classList.contains(n); }); }
+  function level(kids, i) {
+    var c = kids[i], p = kids[i - 1];
+    if (i < 2 || has(p, 'kT kK kH') || (has(p, 'kX') && has(kids[i - 2], 'kT'))) return null;      /* 소제목과 그 설명은 뒤의 표와 함께 */
+    if (has(c, 'kQ')) return 0;
+    if (has(c, 'kT')) return 1;
+    if (has(c, 'kN kX') || has(p, 'kX') || (has(c, 'kB') && has(p, 'kB'))) return 3;                 /* 표에 딸린 말, 설명 바로 뒤의 표, 이어진 문장 틀 */
+    return 2;
+  }
+  function splitAt(sec, P, max) {
     /* 두 쪽에 놓을 때: 설명이 모두 첫 쪽에 들어가면 문제부터 둘째 쪽(설명 한 쪽 · 연습 한 쪽).
-       설명만으로도 한 쪽이 넘으면(whole=false) 소제목 · 표 · 예문 · 도식 앞에서 나누되 두 쪽의 길이가 고른 곳을 고른다. */
+       설명만으로도 한 쪽이 넘으면 소제목 앞, 그다음으로 표 · 예문 · 도식 앞에서 나누되 두 쪽의 길이가 고른 곳을 고른다. */
     var kids = Array.prototype.slice.call(sec.children), r0 = sec.getBoundingClientRect().top, best = null, i;
     for (i = 2; i < kids.length; i++) {
-      var c = kids[i], cl = c.classList, pv = kids[i - 1].classList, isQ = cl.contains('kQ');
-      if (whole !== isQ) continue;
-      if (pv.contains('kT') || pv.contains('kK') || pv.contains('kH')) continue;
-      var good = isQ || cl.contains('kT') || cl.contains('kE') || cl.contains('kW') || cl.contains('kG') || cl.contains('kB') || cl.contains('kP');
-      if (!good && !cl.contains('kN')) continue;
-      var a = c.getBoundingClientRect().top - r0, b = h(sec) - a + 46;
-      if (a > P || b > P) continue;
-      var pen = Math.abs(a - b) + (a < b ? 140 : 0) + (good ? 0 : 60);
-      if (!best || pen < best.pen) best = { pen: pen, el: c, a: a, b: b };
+      var v = level(kids, i);
+      if (v === null || v > max) continue;
+      var a = kids[i].getBoundingClientRect().top - r0, b = h(sec) - a + 46;
+      if (a > P || b > P || (max === 1 && a < P * 0.38)) continue;
+      var pen = Math.abs(a - b) + (a < b ? 140 : 0) + (v === 3 ? 60 : 0);
+      if (!best || pen < best.pen) best = { pen: pen, el: kids[i], a: a, b: b };
     }
     return best;
   }
+  /* 두 쪽으로도 모자란 항목: 나눌 수 있는 자리를 모두 모아, 쪽 수가 가장 적고 쪽마다 고르게 차도록 나눈다.
+     긴 표는 줄과 줄 사이에서도 나눈다(뒤쪽에 머리글을 다시 단다). */
+  function splitMany(sec, P) {
+    var kids = Array.prototype.slice.call(sec.children), r0 = sec.getBoundingClientRect().top, C = [], H = h(sec), HEAD = 46;
+    kids.forEach(function (c, i) {
+      var v = level(kids, i);
+      if (v !== null) C.push({ y: c.getBoundingClientRect().top - r0, el: c, add: 0, pen: [0, 0, 12, 45][v] });
+      if (has(c, 'kW') && h(c) > P * 0.45) {
+        var t = c.firstChild, R = t.tBodies[0].rows;
+        for (var r = 6; r <= R.length - 6; r++) C.push({ y: R[r].getBoundingClientRect().top - r0, tb: c, row: r, add: h(t.tHead), pen: 30 });
+      }
+    });
+    C.sort(function (a, b) { return a.y - b.y; });
+    var B = C.map(function () { return null; }), end = null, j, k;
+    function part(a, y) { return a ? y - a.y + HEAD + a.add : y; }
+    function cost(x) { return x > P ? Infinity : Math.pow((P - x) / P, 2) * 100; }
+    function better(a, b) { return !b || a.n < b.n || (a.n === b.n && a.v < b.v); }
+    for (j = 0; j <= C.length; j++) {
+      var y = j < C.length ? C[j].y : H, best = null, v = cost(part(null, y));
+      if (v < Infinity) best = { n: 1, v: v, from: -1 };
+      for (k = 0; k < j; k++) if (B[k]) { v = cost(part(C[k], y)); if (v < Infinity) { var q = { n: B[k].n + 1, v: B[k].v + C[k].pen + v, from: k }; if (better(q, best)) best = q; } }
+      if (j < C.length) B[j] = best; else end = best;
+    }
+    if (!end) return null;
+    var cuts = [], x = end; while (x.from >= 0) { cuts.unshift(C[x.from]); x = B[x.from]; }
+    return { cuts: cuts, last: part(cuts[cuts.length - 1], H), bad: cuts.filter(function (c) { return c.pen >= 45; }).length };
+  }
+  function cutTable(kw, row) {
+    var t = kw.firstChild, n = kw.cloneNode(false), u = t.cloneNode(false), body = doc.createElement('tbody'), R = t.tBodies[0].rows;
+    u.appendChild(t.tHead.cloneNode(true)); while (R.length > row) body.appendChild(R[row]);
+    u.appendChild(body); n.appendChild(u); kw.parentNode.insertBefore(n, kw.nextSibling);
+    /* 나눈 표의 칸 폭을 앞 표와 같게 */
+    [].forEach.call(t.rows[0].cells, function (c, i) { u.rows[0].cells[i].style.width = w(c) + 'px'; });
+    return n;
+  }
+  function cont(sec, el) {
+    var j = doc.createElement('div'), H2 = sec.querySelector('.kH h2'), L = sec.querySelector('.kH .kL');
+    j.className = 'kJ'; j.innerHTML = '<b></b><span></span><em>이어서</em>';
+    j.firstChild.textContent = L.textContent; j.children[1].textContent = H2.textContent;
+    sec.insertBefore(j, el);
+  }
+
   function pages() {
     var P = PH - 5;
     all('article.lk').forEach(function (art) {
@@ -257,6 +316,9 @@
           /* 한 과 파일의 끝: 정답과 해설 · 용어 풀이를 되도록 한 쪽에 */
           var end = secs.slice(i), fe = end.length > 1 ? fit(end, P - 6, true, 3) : null;
           if (fe) { close(); s.classList.add('pb', 'top'); y = fe.h; page = end; break; }
+          if (end.length > 1 && fit([s], P - 6, true, 1) && fit([end[1]], P - 6, true, 1)) {      /* 둘이 한 쪽에 안 들어가면 한 쪽씩 */
+            close(); s.classList.add('pb', 'top'); end[1].classList.add('pb', 'top'); page = [end[1]]; break;
+          }
           if (y + mt(s) + 60 * PX > P) { close(); s.classList.add('pb', 'top'); y = h(s) % P; }
           else y = (y + mt(s) + h(s)) % P;
           page.push(s); continue;
@@ -274,13 +336,17 @@
         if (f) { y = f.h; page = [s]; N['d' + f.d]++; continue; }
         var b = null, k;
         var sub = Array.prototype.some.call(s.children, function (e) { return e.classList.contains('kT'); });
-        for (k = 0; k < 2 && !b && !sub; k++) { setD([s], k); b = splitAt(s, P, true); }
-        for (k = 0; k < 4 && !b; k++) { setD([s], k); b = splitAt(s, P, false); }
-        if (!b) { WARN.push('한 쪽보다 긴데 나눌 곳을 찾지 못한 항목 ' + s.id); y = h(s) % P; page = [s]; continue; }
-        var j = doc.createElement('div'), H2 = s.querySelector('.kH h2'), L = s.querySelector('.kH .kL');
-        j.className = 'kJ'; j.innerHTML = '<b></b><span></span><em>이어서</em>';
-        j.firstChild.textContent = L.textContent; j.children[1].textContent = H2.textContent;
-        s.insertBefore(j, b.el);
+        for (var v = sub ? 1 : 0; v < 4 && !b; v++) for (k = 0; k < (v === 3 ? 4 : 3) && !b; k++) { setD([s], k); b = splitAt(s, P, v); }
+        if (!b) {
+          var m = null, mk = 0;
+          for (k = 0; k < 4; k++) { setD([s], k); var m2 = splitMany(s, P); if (m2 && (!m || m2.cuts.length < m.cuts.length || (m2.cuts.length === m.cuts.length && m2.bad < m.bad))) { m = m2; mk = k; } }
+          setD([s], mk); if (m) m = splitMany(s, P);
+          if (!m) { WARN.push('한 쪽보다 긴데 나눌 곳을 찾지 못한 항목 ' + s.id); y = h(s) % P; page = [s]; continue; }
+          m.cuts.reverse().forEach(function (c) { cont(s, c.tb ? cutTable(c.tb, c.row) : c.el); });
+          N.split++; N.many++;
+          y = m.last; page = [s]; continue;
+        }
+        cont(s, b.el);
         N.split++;
         left.push({ last: s, room: P - b.a, n: 1, part: 1 });
         y = b.b; page = [s];
@@ -290,10 +356,10 @@
       left.forEach(function (x) {
         var s = x.last;
         if (x.part || !s.querySelector('.kK')) return;
-        var n = Math.min(8, Math.floor((x.room / PX - 13) / 9.5));
+        var n = Math.min(+root.getAttribute('data-mine-n') || 8, Math.floor((x.room / PX - 13) / 9.5));
         if (n < 2) return;
         var d = doc.createElement('div'); d.className = 'kY';
-        d.innerHTML = '<h3>내 문장<em>이 항목의 표현으로 내 이야기를 써 봐요.</em></h3>' + new Array(n + 1).join('<i></i>');
+        d.innerHTML = '<h3>내 문장<em>' + root.getAttribute('data-mine') + '</em></h3>' + new Array(n + 1).join('<i></i>');
         s.appendChild(d); N.mine++;
       });
     });
@@ -301,7 +367,7 @@
 
   function report() {
     var over = [], toc = doc.querySelector('.kM');
-    if (toc && h(toc) > PH - 2) WARN.push('목차가 한 쪽을 넘음(' + Math.round((h(toc) - PH + 2) / PX) + 'mm)');
+    if (toc && all('.kM .m').length < 20 && h(toc) > PH - 2) WARN.push('목차가 한 쪽을 넘음(' + Math.round((h(toc) - PH + 2) / PX) + 'mm)');
     all('article.lk').forEach(function (art) {
       var R = root.getBoundingClientRect().left + w(root);
       all('.kC *, .kO *', art).forEach(function (el) {
@@ -315,12 +381,75 @@
         if (e > 1) over.push({ key: art.id, over: +e.toFixed(1), tag: 'line.' + el.className, text: (el.textContent || '').slice(0, 60) });
       });
     });
+    /* 그림 속 글자: 제 상자 밖으로 나가거나 다른 글자와 겹치는 것 */
+    all('.kF.o svg').forEach(function (v) {
+      if (v.querySelector('[transform]')) return;
+      var rs = all('rect', v).map(function (r) { return r.getBBox(); }), key = v.closest('article').id, T = all('text', v).map(function (t) { return { b: t.getBBox(), s: t.textContent }; });
+      T.forEach(function (t, i) {
+        var r = boxOf(rs, t.b), o = r ? Math.max(r.x - t.b.x, t.b.x + t.b.width - r.x - r.width) + 2 : -1;
+        if (o > 0) over.push({ key: key, over: +o.toFixed(1), tag: 'svg.box', text: t.s.slice(0, 50) });
+        for (var j = i + 1; j < T.length; j++) {
+          var q = T[j].b, dx = Math.min(t.b.x + t.b.width, q.x + q.width) - Math.max(t.b.x, q.x), dy = Math.min(t.b.y + t.b.height, q.y + q.height) - Math.max(t.b.y, q.y);
+          if (dx > 1 && dy > Math.min(t.b.height, q.height) * 0.36) over.push({ key: key, over: +dx.toFixed(1), tag: 'svg.text', text: (t.s + ' / ' + T[j].s).slice(0, 60) });
+        }
+      });
+    });
     return over.slice(0, 60);
+  }
+
+  /* 1~37과의 그림: 둘레의 빈자리를 자르고, 어느 그림이나 글자가 같은 크기로 찍히게 폭을 정한다(그림의 1칸 = 0.216mm, 13칸 글자가 8pt) */
+  function pictures() {
+    all('.kF.o svg').forEach(function (v) {
+      var b = v.getBBox(), p = 5;
+      v.setAttribute('viewBox', [b.x - p, b.y - p, b.width + 2 * p, b.height + 2 * p].map(function (x) { return x.toFixed(1); }).join(' '));
+      v.style.setProperty('--fw', Math.min((b.width + 2 * p) * 0.216, 178).toFixed(2) + 'mm');
+    });
+  }
+
+  /* 그림 속 글자가 제 상자의 테두리에 닿으면 조금 줄인다. 같은 줄에 나란한 상자들의 같은 크기 글자는 함께 줄여 크기를 맞춘다 */
+  function boxOf(rs, b) {
+    var x = b.x + b.width / 2, y = b.y + b.height / 2, best = null;
+    rs.forEach(function (r) { if (x > r.x && x < r.x + r.width && y > r.y && y < r.y + r.height && b.height < r.height + 6 && (!best || r.width * r.height < best.width * best.height)) best = r; });
+    return best;
+  }
+  function figText() {
+    all('.kF.o svg').forEach(function (v) {
+      if (v.querySelector('[transform]')) return;
+      var rs = all('rect', v).map(function (r) { return r.getBBox(); }), G = {};
+      all('text', v).forEach(function (t) {
+        var b = t.getBBox(), r = boxOf(rs, b), fs = parseFloat(getComputedStyle(t).fontSize); if (!r) return;
+        var g = G[[fs, r.y, r.height].join()] || (G[[fs, r.y, r.height].join()] = { fs: fs, k: 1, t: [] });
+        g.t.push(t); g.k = Math.min(g.k, (r.width - 13) / b.width);
+      });
+      Object.keys(G).forEach(function (q) { var g = G[q]; if (g.k < 1) { N.fig++; g.t.forEach(function (t) { t.style.fontSize = (g.fs * Math.max(g.k, 0.8)).toFixed(2) + 'px'; }); } });
+    });
+  }
+
+  /* 사진 설명: 독일어 문장이 두 줄이 되면 글자를 조금 줄여(많아야 14%) 한 줄에 넣는다. 장면이 둘인 사진은 두 설명의 크기가 같다 */
+  function captions() {
+    all('.kI').forEach(function (f) {
+      var k = 1;
+      all('.kI-d', f).forEach(function (d) { d.style.whiteSpace = 'nowrap'; k = Math.min(k, (w(d) - 1) / rangeW(d)); d.style.whiteSpace = ''; });
+      if (k < 1 && k >= 0.86) all('.kI-d', f).forEach(function (d) { d.style.whiteSpace = 'nowrap'; d.style.fontSize = (parseFloat(getComputedStyle(d).fontSize) * k * 0.995).toFixed(3) + 'px'; });
+    });
+  }
+
+  function titles() {
+    all('.kO-b').forEach(function (b) {
+      var t = b.parentNode.querySelector('h1'), k = (b.getBoundingClientRect().left - 5 * PX - t.getBoundingClientRect().left) / rangeW(t);
+      if (k < 1) t.style.fontSize = (parseFloat(getComputedStyle(t).fontSize) * Math.max(k, 0.8)).toFixed(2) + 'px';
+    });
+    /* 두 줄로 나란히 놓은 칸(.g2)은 한 표 안에서 둘째 줄의 자리가 같게 */
+    all('.kTb').forEach(function (t) {
+      var g = all('.g2', t), m = 0; if (!g.length) return;
+      g.forEach(function (x) { [].forEach.call(x.children, function (s) { m = Math.max(m, rangeW(s)); }); });
+      g.forEach(function (x) { x.style.gridTemplateColumns = 'repeat(2,' + Math.ceil(m) + 'px)'; });
+    });
   }
 
   function run() {
     try {
-      tables(); examples(); quiz(); prose();
+      titles(); figText(); pictures(); captions(); tables(); examples(); quiz(); prose();
       pages(); align();
       var a = doc.querySelector('.kO-r a'), over = report();
       root.setAttribute('data-pdf-report', JSON.stringify({ n: N, over: over, warn: WARN, ref: a ? w(a) : 0 }));

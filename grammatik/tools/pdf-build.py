@@ -10,29 +10,28 @@
           C1 문법(index.html 의 sx-c1)은 c1book(교재 전체) · L38 … · c1ubook(연습 전체) · U38 … · W5
 
 만드는 것 (저장소의 grammatik-pdf/)
-    syntalab.pdf          교재 전체 — 표지 · 목차 · Lektion 01~37 · 부록 「암기 노트」 · 용어 풀이
-    syntalab-L01.pdf …    교재 한 과씩
-    syntalab-anhang.pdf   부록 「암기 노트」 — 쓰는 법 · 차례 · 열두 주제. 모양이 다르다(아래)
-    uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 (정답과 해설은 과마다 끝에). 모양이 다르다(아래)
+    syntalab.pdf          교재 전체 — 표지 · 목차 · Lektion 01~37 · 정답과 해설 · 용어 풀이 · 부록 「암기 노트」
+    syntalab-L01.pdf …    교재 한 과씩(정답과 해설 · 용어 풀이는 과 끝에)
+    syntalab-anhang.pdf   부록 「암기 노트」만 — 쓰는 법 · 차례 · 열두 주제
+    uebungen.pdf          문법 연습 전체 — 표지 · 목차 · Übung 01~37 · 통합 복습 1~4 (정답과 해설은 과마다 끝에)
     uebungen-U01.pdf …    연습 하나씩(시작 쪽 · 문제 다섯 쪽 · 정답과 해설 두 쪽),  uebungen-W1.pdf …  통합 복습
-    syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 정답과 해설 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …). 모양이 다르다(아래)
-    uebungen-c1.pdf       C1 문법 연습 전체 — 표지 · 목차 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …). 모양이 다르다(아래)
+    syntalab-c1.pdf       C1 문법 교재 전체 — 표지 · 목차 · Lektion 38~46 · 정답과 해설 · 용어 풀이 (과 하나씩은 syntalab-L38.pdf …)
+    uebungen-c1.pdf       C1 문법 연습 전체 — 표지 · 목차 · Übung 38~46 · 통합 복습 5 (하나씩은 uebungen-U38.pdf …)
     manifest.json         파일마다 쪽 수 · 크기 · 원본 지문. 다음에 바뀐 것만 다시 만드는 데 쓴다.
 그리고 grammatik/index.html 의 sx-pdf 블록(목차의 내려받기 단추가 읽는 정보)과 sw.js 의 VERSION 을 맞춘다.
 
-하는 일
-  1. 과의 HTML(grammatik/lessons/*.json)을 읽어 종이용으로 바꾼다.
-     문제의 단추 → 글자, 말풍선 용어 풀이 → 용어 풀이 목록, 본문의 「3과」 → 그 과로 가는 링크(전체 PDF), 그림 → JPEG.
-  2. 교재 앱의 화면용 스타일(index.html 의 <style>)에 pdf-print.css 를 얹어 HTML 한 장으로 만든다. A4 두 단이다.
-  3. Chrome 에 띄워 pdf-fit.js 로 좁은 단에 선지·표·도식을 맞춘 뒤 PDF 로 두 번 찍는다
-     (첫 번째에서 제목들이 놓인 쪽을 알아내 목차의 쪽 번호를 채우고 다시 찍는다).
-  4. pikepdf 로 책갈피, 쪽마다 왼쪽 아래 「↑ 목차」 링크, 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키는 방식으로 바꾼다
-     (Chrome 이 쓰는 이름 방식은 핸드폰의 PDF 뷰어 가운데 따라가지 못하는 것이 있다).
+쪽의 모양은 셋이고, 모양마다 따로 둔 파일(.py · .css · .js)이 만든다. 이 파일은 자료 읽기 · 글꼴 · Chrome · 책갈피와 링크 · manifest 를 맡는다.
+  교재(book · L01 … · c1book · L38 …)      pdf-seite 의 「한 쪽 한 항목」: A4 한 단, 한 쪽에 한 항목
+  부록 암기 노트(anhang, 그리고 book 의 끝)  pdf-merk 의 「접어서 외우기」: A4 가로, 왼쪽 반이 완성된 표, 오른쪽 반이 외울 말만 비운 같은 표
+  문법 연습(ubook · U01 … · W1 …, c1ubook · U38 … · W5)  pdf-ueb 의 「하루 한 쪽」: 과마다 시작 쪽, 문제 다섯 쪽, 정답과 해설 두 쪽
 
-C1 문법 교재(c1book · L38 …)는 위의 1~3 가운데 과를 종이용으로 바꾸는 일과 모양을 pdf-seite.py 가 맡는다: A4 한 단, 한 쪽에 한 항목.
-문법 연습(ubook · U01 … · W1 …, C1 의 c1ubook · U38 … · W5)은 쪽의 짜임이 전혀 달라 위의 1~4 대신 pdf-ueb.py 가 「하루 한 쪽」 모양으로 만든다:
-과마다 시작 쪽, 문제 다섯 쪽, 정답과 해설 두 쪽. 이 파일은 자료 읽기 · 글꼴 · Chrome · manifest 를 맡는다.
-부록 하나짜리 파일(anhang)은 pdf-merk.py 가 「접어서 외우기」 모양으로 만든다: A4 가로, 왼쪽 반이 완성된 표, 오른쪽 반이 외울 말만 비운 같은 표다.
+교재를 만드는 차례
+  1. 과의 HTML(grammatik/lessons/*.json)을 읽어 종이용으로 바꾼다(여기의 Lesson 과 pdf-seite.py 의 Seite).
+     문제의 단추 → 글자, 말풍선 용어 풀이 → 용어 풀이 목록, 본문의 「3과」 → 그 과로 가는 링크(전체 PDF), 그림 → JPEG.
+  2. Chrome 에 띄워 pdf-seite.js 로 폭과 쪽을 맞춘 뒤 PDF 로 두 번 찍는다
+     (첫 번째에서 제목들이 놓인 쪽을 알아내 목차의 쪽 번호를 채우고 다시 찍는다). book 은 그 사이에 암기 노트를 쪽 번호를 이어 세어 만든다.
+  3. pikepdf 로 책갈피, 쪽마다 왼쪽 아래 「↑ 목차」 링크, 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키는 방식으로 바꾼다
+     (Chrome 이 쓰는 이름 방식은 핸드폰의 PDF 뷰어 가운데 따라가지 못하는 것이 있다). book 에는 암기 노트의 쪽들을 뒤에 붙인다.
 
 PDF 를 grammatik/ 밖에 두는 까닭: grammatik/sw.js 는 그 폴더 안의 모든 페이지 이동 요청에 교재 화면(index.html)을 돌려준다.
 PDF 가 그 안에 있으면 주소로 들어온 사람이 PDF 대신 교재 화면을 보게 된다.
@@ -61,7 +60,7 @@ import tempfile
 import time
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, NavigableString
 
 sys.dont_write_bytecode = True                       # tools/ 에 __pycache__ 를 남기지 않는다
 
@@ -74,9 +73,6 @@ FONT_DIR = os.path.join(tempfile.gettempdir(), 'syntalab-pdf-fonts-2')
 IMG_DIR = os.path.join(tempfile.gettempdir(), 'syntalab-pdf-img-2')
 esc = H.escape
 
-# 쪽: A4 세로. 여백(mm)은 위 · 오른쪽 · 아래 · 왼쪽. 본문은 화면용 스타일(17px 글자)을 ZOOM 배로 줄여 쓴다(약 8.4pt).
-MARGIN = (17, 13, 16, 13)
-ZOOM = 0.66
 MM = 72 / 25.4                                       # 1mm 를 pt 로
 IMG_MAX = 800                                        # 사진의 가로 픽셀(가장 크게 놓여도 88mm 이므로 이만하면 넉넉하다)
 
@@ -204,14 +200,9 @@ def kind_of(target):
     return 'ueb' if target in ('ubook', 'c1ubook') or target[:1] in ('U', 'W') else 'lehr'
 
 
-def is_seite(target):
-    """「한 쪽 한 항목」 모양(pdf-seite.py)으로 만드는 PDF 인가. 지금은 C1 문법 교재만이다."""
-    return kind_of(target) == 'lehr' and part_of(target) == 'c1'
-
-
-def is_merk(target):
-    """「접어서 외우기」 모양(pdf-merk.py)으로 만드는 PDF 인가. 부록 하나짜리 파일만이다(전체 PDF 끝의 부록은 교재와 같은 두 단)."""
-    return target == 'anhang'
+def form(target):
+    """이 PDF 의 모양을 만드는 파일: pdf-ueb(문법 연습) · pdf-merk(부록 하나짜리 파일) · pdf-seite(교재. 전체 교재의 끝에는 pdf-merk 의 쪽들이 붙는다)."""
+    return ueb if kind_of(target) == 'ueb' else merk if target == 'anhang' else seite()
 
 
 def _lesson_raw(meta):
@@ -245,69 +236,6 @@ def with_marks(key, answers):
     return [full[_words(a)] for a in answers]
 
 
-# 교재 틀(목차·표지·다크 모드 단추 …)의 규칙을 알아보는 표시. 인쇄용 문서에는 이런 요소가 없다.
-SHELL = re.compile(r'\.sx-|\.uc\b|\.uc-|\.soda-|#lx-|#fp\b|\.fc\b|\.fc-')
-
-
-def _rules(css):
-    """맨 바깥 규칙을 (머리, 몸통) 으로. 화면 폭·인쇄·다크 모드용 @media, 글꼴, 애니메이션, 다크 모드 규칙은 뺀다."""
-    i, n = 0, len(css)
-    while i < n:
-        j = css.find('{', i)
-        if j < 0:
-            break
-        depth, k = 1, j + 1
-        while k < n and depth:
-            c = css[k]
-            if c == '{':
-                depth += 1
-            elif c == '}':
-                depth -= 1
-            k += 1
-        head = re.sub(r'/\*.*?\*/', '', css[i:j], flags=re.S).strip()
-        if not head.startswith('@') and 'data-theme="dark"' not in head:
-            yield head, css[j:k]
-        i = k
-
-
-def _split_selectors(head):
-    out, depth, cur = [], 0, ''
-    for c in head:
-        if c in '([':
-            depth += 1
-        elif c in ')]':
-            depth -= 1
-        if c == ',' and depth == 0:
-            out.append(cur.strip())
-            cur = ''
-        else:
-            cur += c
-    out.append(cur.strip())
-    return [s for s in out if s]
-
-
-def app_css():
-    """과 본문에 쓰는 화면용 스타일.
-
-    과의 스타일(<style id="sx-lesson-css">)은 그대로 쓴다. 그 밖의 <style> 에서는 교재 틀의 규칙을 뺀다 —
-    인쇄용 문서에서는 어차피 걸리지 않고, 빼 두어야 틀만 고쳤을 때 PDF 를 다시 만들지 않는다.
-    """
-    if 'css' not in _cache:
-        out = []
-        for attrs, body in re.findall(r'<style([^>]*)>(.*?)</style>', _index(), re.S):
-            lesson = 'sx-lesson-css' in attrs
-            for head, block in _rules(body):
-                if lesson:
-                    out.append(head + block)
-                    continue
-                sels = [s for s in _split_selectors(head)
-                        if not SHELL.search(s) and not re.match(r'(html|body|:root|\[hidden\])$', s)]
-                if sels:
-                    out.append(','.join(sels) + block)
-        _cache['css'] = '\n'.join(out)
-    return _cache['css']
-
-
 def _tool_file(name):
     return open(os.path.join(HERE, name), encoding='utf-8').read()
 
@@ -321,7 +249,6 @@ INTER = {300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bol
 INTER_IT = {400: 'Italic', 600: 'SemiBoldItalic'}
 DISPLAY = {300: 'Light', 800: 'ExtraBold'}
 PRET = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold'}
-FONT_NAMES = ('Inter', 'InterDisplay', 'Pretendard')   # PDF 에 들어가도 되는 글꼴(이름의 앞부분)
 # 준비한 글꼴 파일에 적는 시각(2026-01-01, 1904년부터 센 초). 글꼴 파일의 시각은 PDF 에 그대로 들어가므로, 준비한 때의 시각을 적으면
 # 글꼴을 다시 준비할 때마다(다른 컴퓨터, 지워진 임시 폴더) 내용이 같은 PDF 도 파일이 달라진다.
 FONT_TIME = 3850070400
@@ -516,23 +443,12 @@ def _text(node):
 
 
 class Lesson:
-    """과 하나(또는 부록)를 읽어 종이용으로 바꾼 결과. book: 전체 PDF 에 넣을 것인지(과 사이 링크를 건다)."""
-    brand = ('SODA Syntalab', '문법 교재')          # 책 이름: 쪽 머리말, 한 과 파일 첫머리의 상표 줄
-
-    @property
-    def nav_label(self):
-        return '차례' if self.is_ax else '이 과의 차례'
-
+    """과 하나를 읽은 결과. 모양은 이것을 이어받는 pdf-seite.py 의 Seite 가 만든다. book: 전체 PDF 에 넣을 것인지(과 사이 링크를 건다)."""
     def __init__(self, meta, book):
         self.meta, self.book = meta, book
         self.brand = BRAND[PART]['lehr']
         self.key = meta['key']
-        self.is_ax = self.key == 'anhang'
         raw = _lesson_raw(meta).replace('✕', '×').replace('⏭', '→')     # 글꼴에 없는 기호
-        if self.is_ax and not book:
-            # 부록만 받는 파일에서는 과로 가는 링크가 없다
-            raw = raw.replace('제목 옆의 과 번호를 누르면 그 과로 가서 설명을 다시 볼 수 있어요.',
-                              '제목 옆의 과 번호는 그 내용을 설명한 과예요.')
         self.soup = BeautifulSoup('<div id="x-root">' + raw + '</div>', 'lxml')
         self.root = self.soup.select_one('#x-root')
         self.terms = []          # [(용어, 풀이, 예)] 나온 순서, 중복 없음
@@ -544,7 +460,6 @@ class Lesson:
         self._head()
         self._sections()
         self._links()
-        self._breaks()
 
     def _images(self):
         for img in self.root.select('img'):
@@ -584,7 +499,7 @@ class Lesson:
                 seen.add(term)
                 self.terms.append((term, body, re.sub(r'^예:\s*', '', exs)))
 
-    # 문제: 단추 → 글자(선지 글자 a~d 는 동그라미 안에), 해설은 뺀다. 한 줄에 몇 개 놓을지는 pdf-fit.js 가 정한다.
+    # 문제: 단추 → 글자(선지 글자 a~d 는 동그라미 안에), 해설은 뺀다. 한 줄에 몇 개 놓을지는 pdf-seite.js 가 정한다.
     def _quiz(self):
         for qi in self.root.select('.quiz-block .qi'):
             for o in qi.select('.qo'):
@@ -606,10 +521,9 @@ class Lesson:
     def _nobreak(self):
         nobreak(self.soup, self.root)
 
-    # 과 머리(번호·제목·소개·목표)를 읽고 본문에서 뺀다. 첫머리는 opener() 가 새로 짠다.
+    # 과 머리(번호·제목·소개·목표)를 읽고 본문에서 뺀다. 첫머리는 pdf-seite.py 의 opener() 가 새로 짠다.
     def _head(self):
         hd = self.root.select_one('header.lk-hd')
-        self.kicker = _text(hd.select_one('.lk-kicker')) if hd.select_one('.lk-kicker') else ''
         big = hd.select_one('.lk-big')
         self.num = _text(big) if big else ''
         self.title = _text(hd.select_one('h1'))
@@ -624,9 +538,6 @@ class Lesson:
                 self.goals_t = _text(gt) if gt else '이 과에서 익힐 것'
                 self.goals = [x.decode_contents() for x in g.select('.x-goal')]
                 g.decompose()
-            nav = intro.select_one('.ax-toc')
-            if nav is not None:
-                nav.decompose()
             self.intro = intro.decode_contents().strip()
         hd.decompose()
 
@@ -641,24 +552,10 @@ class Lesson:
             elif sid == 'solutions':
                 self.sections.append((sec['id'], '', '정답'))
             elif h2 is not None:
-                t = copy.copy(h2)
-                for x in t.select('.ax-de'):
-                    x.decompose()
-                self.sections.append((sec['id'], _text(sl) if sl else '', _text(t)))
+                self.sections.append((sec['id'], _text(sl) if sl else '', _text(h2)))
 
-    # 부록의 「N과」 단추와 「맨 위로」, 본문의 「N과」
+    # 본문의 링크와 「N과」
     def _links(self):
-        for a in self.root.select('a.ax-src'):
-            m = re.match(r'#/(L\d\d)$', a.get('href', ''))
-            if m and self.book:
-                a['href'] = '#' + m.group(1)
-            else:
-                a.name = 'span'
-                del a['href']
-            if a.has_attr('aria-label'):
-                del a['aria-label']
-        for x in self.root.select('.ax-up'):
-            x.decompose()
         # 본문에서 사이트의 다른 앱으로 가는 링크(「../nomen-verb-verbindungen/」): 웹 주소로 건다.
         # 그대로 두면 PDF 를 만든 자리의 파일 주소(file:///tmp/…)가 되어 눌러도 열리지 않는다.
         for a in self.root.select('a[href]'):
@@ -713,37 +610,15 @@ class Lesson:
                     node.insert_before(part)
             node.extract()
 
-    # 긴 상자는 쪽·단을 넘겨도 되게 표시한다(짧은 상자와 격변화표는 통째로 둔다 — pdf-print.css)
-    def _breaks(self):
-        def mark(el):
-            el['class'] = (el.get('class') or []) + ['brk']
-        for d in self.root.select('.dgm'):
-            kids = [c for c in d.children if isinstance(c, Tag)]
-            heavy = len(d.select('.dgm-step,.dgm-row,.exl-i,tr,.klam,.dgm-side')) + 2 * len(d.select('table,figure,svg'))
-            if _width(_text(d)) > 420 or heavy >= 4 or len(kids) >= 4:
-                mark(d)
-        for e in self.root.select('.exl'):
-            if len(e.select('.exl-i')) >= 6:
-                mark(e)
-        for w in self.root.select('.tbl-wrap'):
-            t = w.find('table')
-            if t is None or 'decl-m' in (t.get('class') or []):
-                continue
-            if len(t.select('tbody tr')) >= 9 or _width(_text(t)) > 900:
-                mark(w)
-        for c in self.root.select('.callout,.summary-card'):
-            if _width(_text(c)) > 700:
-                mark(c)
-
     def body_html(self):
         return self.root.decode_contents()
 
     def gloss_title(self):
-        return '부록에 나온 용어' if self.is_ax else '이 과에 나온 용어'
+        return '이 과에 나온 용어'
 
     def run_title(self):
         """쪽 머리말과 책갈피에 쓰는 이름."""
-        return ('부록 · %s' % self.title) if self.is_ax else ('Lektion %s · %s' % (self.num, self.title))
+        return 'Lektion %s · %s' % (self.num, self.title)
 
 
 # ════════════════════════════════════════════════════════════════ 문서 조립
@@ -758,43 +633,6 @@ def nav_entries(L):
     if L.terms and not L.book:
         out.append((L.key + '-gloss', '', L.gloss_title()))
     return out
-
-
-def opener(L):
-    """과의 첫머리: 번호·제목·소개·목표, 이 과의 차례."""
-    brand = ''
-    if not L.book:
-        brand = ('<div class="op-brand"><img src="%s" alt=""><b>%s</b><span>%s</span>'
-                 '<em>Sophia Deutsch Akademie</em></div>' % ((_asset('assets/logo.png'),) + L.brand))
-    goals = ''
-    if L.goals:
-        goals = ('<div class="op-goals"><div class="op-lab">%s</div><ul>%s</ul></div>'
-                 % (esc(L.goals_t), ''.join('<li>%s</li>' % g for g in L.goals)))
-    rows = ['<a href="#%s"><b>%s</b><span>%s</span>%s</a>' % (sid, esc(letter), esc(title), pn(sid))
-            for sid, letter, title in nav_entries(L)]
-    nav = ('<nav class="op-nav"><div class="op-lab">%s</div><div class="op-nav-l">%s</div></nav>'
-           % (L.nav_label, ''.join(rows)))
-    num = '<div class="op-n">%s</div>' % esc(L.num) if L.num else ''
-    return ('<header class="op%s">%s<div class="op-cols"><div class="op-main"><div class="op-hd">'
-            '<div class="op-k">%s</div>%s<h1 class="op-t">%s</h1><div class="op-de" lang="de">%s</div></div>'
-            '<div class="op-box"><div class="op-intro">%s</div>%s</div></div>%s</div></header>'
-            % (' op-ax' if L.is_ax else '', brand, esc(L.kicker), num, esc(L.title), esc(L.de), L.intro, goals, nav))
-
-
-def gloss_block(terms, key, title, sub, cls=''):
-    items = ''.join('<div class="gl-i"><dt>%s</dt><dd>%s%s</dd></div>'
-                    % (nb_html(esc(t)), nb_html(esc(b)), '<span class="gl-ex">%s</span>' % nb_html(esc(x)) if x else '')
-                    for t, b, x in terms)
-    return ('<section class="gl%s" id="%s-gloss"><div class="gl-h"><h2>%s</h2><span lang="de">%s</span></div>'
-            '<dl class="gl-l">%s</dl></section>' % (cls, key, esc(title), esc(sub), items))
-
-
-def lesson_html(L):
-    tail = ''
-    if L.terms and not L.book:
-        tail = gloss_block(L.terms, L.key, L.gloss_title(), 'Fachwörter')
-    return ('<article class="lk%s" id="%s" style="page:p%s">%s<div class="lx">%s</div>%s</article>'
-            % (' lk-ax' if L.is_ax else '', L.key, L.key.lower(), opener(L), L.body_html(), tail))
 
 
 # C1 문법 교재의 표지에만 나오는 글(글꼴에 넣을 글자를 모을 때도 쓴다)
@@ -821,19 +659,6 @@ def cover_html(n_lessons):
             '<span>%d Lektionen</span></div></section>' % (_asset('assets/logo.png'), n_lessons))
 
 
-def toc_html(lessons, ax, has_gloss):
-    row = ('<li><a href="#%s"><b class="ptc-n">%s</b><span class="ptc-t"><span class="ptc-ko">%s</span>'
-           '<span class="ptc-de" lang="de">%s</span></span>%s</a></li>')
-    rows = [row % (L.key, esc(L.num), esc(L.title), esc(L.de), pn(L.key)) for L in lessons]
-    extra = [row % (ax.key, '부록', esc(ax.title), esc(ax.de), pn(ax.key))] if ax else []
-    if has_gloss:
-        extra.append(row % ('book-gloss', '', '용어 풀이', 'Fachwörter', pn('book-gloss')))
-    how = ('<p class="ptc-how">제목을 누르면 그 과로 갑니다. 본문 속 「3과」 같은 과 번호도 누르면 그 과로 가고, '
-           '쪽마다 왼쪽 아래의 「↑ 목차」를 누르면 이 목차로 돌아옵니다.</p>')
-    return ('<section class="ptc" id="toc" style="page:ptoc"><div class="ptc-h"><h1>목차</h1><span lang="de">Inhalt</span></div>%s'
-            '<ol class="ptc-l">%s</ol><ol class="ptc-l ptc-x">%s</ol></section>' % (how, ''.join(rows), ''.join(extra)))
-
-
 def toc_label(single):
     """쪽 왼쪽 아래에 찍는 글자. 누르면 목차(한 과만 받는 파일에서는 첫 쪽의 차례)로 간다."""
     return '↑ 차례' if single else '↑ 목차'
@@ -841,7 +666,7 @@ def toc_label(single):
 
 def page_css(lessons, single):
     """@page 규칙: 여백, 머리말(왼쪽 책 이름·오른쪽 과 제목), 꼬리말(왼쪽 목차로·오른쪽 쪽 번호)."""
-    mt, mr, mb, ml = getattr(lessons[0], 'margin', MARGIN)      # 「한 쪽 한 항목」은 제 여백이 있다
+    mt, mr, mb, ml = lessons[0].margin
     f = 'font-family:PInter,PPret,sans-serif;'
     navy, mute = '#384568', '#6b7280'
     none = '@top-left{content:none}@top-right{content:none}@bottom-left{content:none}'
@@ -866,54 +691,11 @@ def page_css(lessons, single):
     return '\n'.join(rules)
 
 
-def build_html(target):
-    """→ (HTML, 과들, 문서 제목). target: 'book' · 과의 key, C1 문법은 'c1book' 과 그 과의 key.
-    부르기 전에 use(part_of(target)) 로 묶음을 골라 둔다. 문법 연습의 HTML 은 pdf-ueb.py 가 만든다."""
-    if is_seite(target):
-        return seite().build_html(target)
-    single = target not in BOOKS
-    if single:
-        meta, axm = load_meta()
-        m = axm if target == 'anhang' else [x for x in meta if x['key'] == target][0]
-        lessons = [Lesson(m, book=False)]
-        parts = [lesson_html(lessons[0])]
-        title = lessons[0].brand[0] + ' ' + lessons[0].run_title()
-    else:
-        meta, axm = load_meta()
-        lessons = [Lesson(m, book=True) for m in meta]
-        ax = Lesson(axm, book=True) if axm else None
-        terms, seen = [], set()
-        for L in lessons + ([ax] if ax else []):
-            for t in L.terms:
-                if t[0] not in seen:
-                    seen.add(t[0])
-                    terms.append(t)
-        terms.sort(key=lambda t: t[0])
-        parts = [cover_html(len(lessons)), toc_html(lessons, ax, bool(terms))]
-        if ax:
-            lessons.append(ax)
-        parts += [lesson_html(L) for L in lessons]
-        if terms:
-            parts.append('<article class="lk lk-gl" style="page:pgloss">%s</article>'
-                         % gloss_block(terms, 'book', '용어 풀이', 'Fachwörter', ' gl-book'))
-        title = ' '.join(lessons[0].brand)
-    mt, mr, mb, ml = MARGIN
-    css = [fonts_css(), app_css(), _tool_file('pdf-print.css'),
-           ':root{--z:%s;--pw:%smm}' % (ZOOM, 210 - ml - mr), page_css(lessons, single)]
-    # 쪽 여백 상자(머리말·꼬리말)에 찍는 글자. pdf-fit.js 가 이 글자에 쓸 글꼴을 미리 불러 둔다.
-    margin_text = lessons[0].brand[0] + ' 목차 용어 풀이 ↑ 차례 0123456789 ' + ' '.join(L.run_title() for L in lessons)
-    doc = ('<!doctype html><html lang="ko" data-margin-text="%s"><head><meta charset="utf-8"><title>%s</title>'
-           '<style>%s</style></head><body class="%s">%s<script>%s</script></body></html>'
-           % (esc(margin_text, quote=True), esc(title), '\n'.join(css), 'single' if single else 'book',
-              ''.join(parts), _tool_file('pdf-fit.js')))
-    return doc, lessons, title
-
-
 # ════════════════════════════════════════════════════════════════ Chrome
 class Chrome:
     """Chrome 을 하나 띄워 두고 DevTools 프로토콜로 시킨다(파이프로 주고받으므로 다른 꾸러미가 필요 없다).
 
-    명령줄의 --print-to-pdf 대신 이렇게 하는 까닭: 인쇄하기 전에 pdf-fit.js 가 끝났는지 확인하고 그 결과를 읽어야 하고,
+    명령줄의 --print-to-pdf 대신 이렇게 하는 까닭: 인쇄하기 전에 pdf-seite.js 가 끝났는지 확인하고 그 결과를 읽어야 하고,
     쪽 번호를 채운 뒤 같은 화면에서 한 번 더 찍어야 한다.
     """
 
@@ -1039,13 +821,14 @@ def dest_pages(pdf_path):
         return out, len(pdf.pages)
 
 
-def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
+def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0, tail=None):
     """책갈피, 쪽마다 왼쪽 아래 「↑ 목차」 링크, 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키게 바꾸고, 다시 압축한다.
-    → (뜻밖의 글꼴 이름들, 찍힌 배율, 갈 곳을 찾지 못한 링크 수)"""
+    tail: 뒤에 붙일 암기 노트 (PDF, 그 차례) — 전체 교재에만.
+    → (뜻밖의 글꼴 이름들, 찍힌 배율, 갈 곳을 찾지 못한 링크 수, 쪽 수)"""
     import pikepdf
     pikepdf.settings.set_flate_compression_level(9)
     pages, _ = dest_pages(tmp_pdf)
-    mt, mr, mb, ml = getattr(lessons[0], 'margin', MARGIN)
+    mt, mr, mb, ml = lessons[0].margin
     with pikepdf.open(tmp_pdf) as pdf:
         # 「↑ 목차」 가 찍힌 쪽: 전체 PDF 는 표지와 목차를 뺀 모든 쪽, 한 과 파일은 첫 쪽을 뺀 모든 쪽
         if single:
@@ -1054,7 +837,7 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
             home = pages.get('toc', (2, 0))[0] - 1
             first = pages.get(lessons[0].key, (home + 2, 0))[0] - 1
             skip = {0} | set(range(home, first))
-        # 글자는 왼쪽 여백 선에서 시작하고, 아래 여백 선에서 5mm 내려온 곳이 글자 위쪽이다(pdf-print 의 @bottom-left)
+        # 글자는 왼쪽 여백 선에서 시작하고, 아래 여백 선에서 5mm 내려온 곳이 글자 위쪽이다(page_css 의 @bottom-left)
         top = mb * MM - 5 * MM
         rect = [ml * MM - 4, top - 14, ml * MM + 36, top + 5]
         for i, page in enumerate(pdf.pages):
@@ -1087,7 +870,7 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
                     top_item.is_closed = True
                     ol.root.append(top_item)
             if not single:
-                it = item('정답과 해설', 'key')                      # C1 문법 교재: 책 뒤의 정답, 과마다 하나씩
+                it = item('정답과 해설', 'key')                      # 책 뒤의 정답, 과마다 하나씩
                 if it:
                     for L in lessons:
                         ch = item(L.run_title(), L.key + '-solutions')
@@ -1133,15 +916,21 @@ def finish(tmp_pdf, out_pdf, lessons, title, single, ref_px=0):
                 a.Dest = pikepdf.Array(list(t))
                 if act is not None:
                     del a['/A']
+        if tail:
+            node, n = merk.attach(pdf, tail[0], tail[1], pages)
+            lost += n
+            with pdf.open_outline() as ol:
+                ol.root.append(node)
+        n_pages = len(pdf.pages)
         odd = set()
         for obj in pdf.objects:
             if isinstance(obj, pikepdf.Dictionary) and obj.get('/Type') == '/Font':
                 name, sub = str(obj.get('/BaseFont', '')), str(obj.get('/Subtype', ''))
-                if sub == '/Type3' or not re.match(r'/(?:[A-Z]{6}\+)?(?:%s)\b' % '|'.join(getattr(lessons[0], 'font_names', FONT_NAMES)), name):
+                if sub == '/Type3' or not re.match(r'/(?:[A-Z]{6}\+)?(?:%s)\b' % '|'.join(lessons[0].font_names), name):
                     odd.add('%s (%s)' % (name.lstrip('/') or '이름 없음', sub.lstrip('/')))
         pdf.save(out_pdf, compress_streams=True, recompress_flate=True, deterministic_id=True,
                  object_stream_mode=pikepdf.ObjectStreamMode.generate)
-    return sorted(odd), scale, lost
+    return sorted(odd), scale, lost, n_pages
 
 
 ATTR_JS = '(document.documentElement?document.documentElement.getAttribute("%s"):null)'
@@ -1153,12 +942,10 @@ FILL_JS = ('(function(p){var l=document.querySelectorAll(".pn[data-ref]");'
 def build(chrome, target, out_pdf, keep_html=False):
     """target 하나를 만든다. → dict(pages, bytes, report)"""
     use(part_of(target))
-    if kind_of(target) == 'ueb':
-        return ueb.build(chrome, target, out_pdf, keep_html)
-    if is_merk(target):
-        return merk.build(chrome, target, out_pdf, keep_html)
+    if form(target) is not seite():
+        return form(target).build(chrome, target, out_pdf, keep_html)
     single = target not in BOOKS
-    doc, lessons, title = build_html(target)
+    doc, lessons, title = seite().build_html(target)
     work = tempfile.mkdtemp(prefix='syntalab-pdf-')
     hp = os.path.join(work, target + '.html')
     p1, p2 = os.path.join(work, 'pass1.pdf'), os.path.join(work, 'pass2.pdf')
@@ -1168,18 +955,27 @@ def build(chrome, target, out_pdf, keep_html=False):
         s, tab = chrome.open('file://' + hp, ATTR_JS % 'data-pdf-fit' + '==="1"')
         err = chrome.eval(s, ATTR_JS % 'data-pdf-error')
         if err:
-            raise RuntimeError('pdf-fit.js 오류 (%s): %s' % (target, err))
+            raise RuntimeError('pdf-seite.js 오류 (%s): %s' % (target, err))
         report = json.loads(chrome.eval(s, ATTR_JS % 'data-pdf-report') or '{}')
         chrome.pdf(s, p1)
         pages, n1 = dest_pages(p1)
-        chrome.eval(s, FILL_JS % json.dumps({k: v[0] for k, v in pages.items()}))
+        nums, tail = {k: v[0] for k, v in pages.items()}, None
+        if target == 'book':                             # 부록 「암기 노트」: 가로 쪽이라 따로 찍어 뒤에 붙인다. 쪽 번호는 이어 센다
+            ax = os.path.join(work, 'anhang.pdf')
+            res = merk.build(chrome, target, ax, base=n1)
+            tail = (ax, res['toc'])
+            nums.update(merk.numbers(res['toc'], n1))
+            for k in ('over', 'fonts', 'warn'):
+                report.setdefault(k, []).extend(res['report'].get(k) or [])
+        chrome.eval(s, FILL_JS % json.dumps(nums))
         chrome.pdf(s, p2)
         chrome.close_page(tab)
         pages2, n2 = dest_pages(p2)
         moved = [k for k in pages if pages2.get(k, (0,))[0] != pages[k][0]]
         if n1 != n2 or moved:
             report['moved'] = len(moved) or 1
-        report['fonts'], report['scale'], report['lost'] = finish(p2, out_pdf, lessons, title, single, report.get('ref', 0))
+        odd, report['scale'], report['lost'], n2 = finish(p2, out_pdf, lessons, title, single, report.get('ref', 0), tail)
+        report['fonts'] = sorted(set(report.get('fonts', []) + odd))
         if keep_html:
             shutil.copy(hp, os.path.splitext(out_pdf)[0] + '.html')
     finally:
@@ -1188,7 +984,7 @@ def build(chrome, target, out_pdf, keep_html=False):
 
 
 def show_report(target, rep):
-    """맞춘 결과에서 손봐야 할 것을 알린다. → 고쳐야 할 것의 개수(그림 속 작은 글자는 알리기만 한다)"""
+    """맞춘 결과에서 손봐야 할 것을 알린다. → 고쳐야 할 것의 개수"""
     bad = 0
     for o in rep.get('over', []):
         bad += 1
@@ -1209,8 +1005,6 @@ def show_report(target, rep):
     for x in rep.get('warn', []):                         # 「한 쪽 한 항목」: 나눌 곳을 찾지 못한 항목 · 표
         bad += 1
         print('  고칠 것 %s: %s' % (target, x), file=sys.stderr)
-    for o in rep.get('small', []):
-        print('  참고 %s: 그림 속 글자가 %.1fpt 로 작음 — 「%s」' % (o.get('key') or target, o['pt'], o['text']), file=sys.stderr)
     return bad
 
 
@@ -1239,34 +1033,35 @@ def all_targets():
 
 def signature(target):
     """이 PDF 의 원본 지문: 과(연습)의 내용, 본문 스타일, 이 도구의 파일들. 지문이 같으면 다시 만들지 않는다.
-    쪽 모양의 파일(교재의 pdf-print.css · pdf-fit.js, 「하루 한 쪽」 pdf-ueb.*, 「한 쪽 한 항목」 pdf-seite.*,
-    「접어서 외우기」 pdf-merk.*)은 그 모양으로 만드는 PDF 의 지문에만 들어간다."""
+    모양의 파일(pdf-seite.* · pdf-merk.* · pdf-ueb.*)은 그 모양으로 만드는 PDF 의 지문에만 들어간다.
+    전체 교재(book)에는 뒤에 붙는 암기 노트의 것도 들어간다."""
     use(part_of(target))
-    kind = 'seite' if is_seite(target) else 'merk' if is_merk(target) else kind_of(target)
-    if 'sig-' + kind not in _cache:
+    mod = form(target)
+    if 'sig-' + mod.__name__ not in _cache:
         h = hashlib.sha256()
-        own = {'lehr': ('pdf-print.css', 'pdf-fit.js'), 'ueb': ueb.FILES, 'seite': seite().FILES, 'merk': merk.FILES}
-        for name in ('pdf-build.py',) + own[kind]:
+        for name in ('pdf-build.py',) + mod.FILES:
             h.update(_tool_file(name).encode())
-        if kind == 'lehr':                           # 나머지 모양은 교재 앱의 스타일을 쓰지 않는다
-            h.update(app_css().encode())
         h.update(open(os.path.join(G, 'assets', 'logo.png'), 'rb').read())
-        _cache['sig-' + kind] = h.hexdigest()
-    if kind == 'ueb':
+        _cache['sig-' + mod.__name__] = h.hexdigest()
+    if kind_of(target) == 'ueb':
         every = sum(load_umeta(), [])
         parts = every if target in BOOKS else [m for m in every if m['key'] == target]
     else:
         meta, ax = load_meta()
         every = meta + ([ax] if ax else [])
         parts = every if target in BOOKS else [m for m in every if m['key'] == target]
-    h = hashlib.sha256((_cache['sig-' + kind] + target).encode())
+    h = hashlib.sha256((_cache['sig-' + mod.__name__] + target).encode())
     for m in parts:
         h.update(json.dumps([m.get(k, '') for k in ('key', 'n', 'ko', 'de', 'title')], ensure_ascii=False).encode())
         h.update(_lesson_raw(m).encode())
-        if kind == 'ueb':
+        if mod is ueb:
             h.update(json.dumps(sorted(order_sentences(m['key']).values()), ensure_ascii=False).encode())
-        if kind in ('ueb', 'merk'):
-            h.update((ueb if kind == 'ueb' else merk).source_text(m).encode())
+        if mod is not seite():
+            h.update(mod.source_text(m).encode())
+    if target == 'book':
+        for name in merk.FILES:
+            h.update(_tool_file(name).encode())
+        h.update(merk.source_text(None).encode())
     return h.hexdigest()[:16]
 
 
@@ -1360,16 +1155,7 @@ def main():
                             'v': hashlib.sha256(open(path, 'rb').read()).hexdigest()[:8]}
                 if kind_of(t) == 'ueb':              # 종이 한 장(Blatt) 단위로 짠 것이라 책으로 묶을 때 홀수 쪽에서 시작한다(pdf/buch.js)
                     files[t]['blatt'] = 1
-                n = res['report'].get('n', {})
-                if kind_of(t) == 'ueb':
-                    note = ueb.note(n)
-                elif is_seite(t):
-                    note = seite().note(n)
-                elif is_merk(t):
-                    note = merk.note(n)
-                else:
-                    note = ('넘친 표 %d · 첫 칸 푼 표 %d · 두 단에 걸친 표 %d · 낱말 맞춤 %d · 그림 글자 키움 %d'
-                            % (n.get('tf', 0), n.get('tb', 0), n.get('span', 0), n.get('wf', 0), n.get('svg', 0)))
+                note = form(t).note(res['report'].get('n', {}))
                 print('%-20s %3d쪽  %5.2f MB  %4.1f초   %s' % (file_name(t), res['pages'], res['bytes'] / 1e6, time.time() - t0, note))
                 bad += show_report(t, res['report'])
         finally:
