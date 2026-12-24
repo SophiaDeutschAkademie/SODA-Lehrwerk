@@ -15,17 +15,18 @@
 .ml-s button::after{content:'';position:absolute;inset:-4px}
 .ml-s button svg{width:17px;height:17px}
 .ml-s input:placeholder-shown~button{visibility:hidden}
-/* PDF 교재: 색을 채운 칸 하나. 왼쪽에 표지 세 장, 가운데에 이름, 오른쪽에 화살표. 컴퓨터(1240px 이상)에서는 표지가 이름 아래에 옵니다 */
-.ml-pdf{display:flex;align-items:center;gap:14px;min-height:104px;padding:15px 16px;border-radius:20px;background:#41708F;color:#fff;transition:background .12s}
-.ml-pdf-c{flex:none;display:flex}
-.ml-pdf-c img{display:block;width:52px;height:auto;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(30,30,30,.08),0 4px 12px rgba(16,30,44,.3)}
-.ml-pdf-c img+img{margin-left:-29px}
-.ml-pdf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+/* PDF 교재: 색을 채운 칸 하나. 왼쪽에 이름 · 들어 있는 것 · 화살표, 오른쪽에 책 그림. 모든 폭에서 배치가 같습니다.
+   바탕(--pdf)은 남색을 옅게 푼 색이라 진한 남색 칸(지금 할 것 · 문법 교재)과 한 계열이고, 따뜻한 색은 그림에만 있습니다 */
+.ml-pdf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:122px;padding:14px 16px 14px 18px;border-radius:20px;background:var(--pdf);color:var(--accent);transition:background .12s}
+.ml-pdf-t{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .ml-pdf-t b{font-size:calc(var(--f-ttl) + 1.5px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
-.ml-pdf-t small{font-size:var(--f-lab);line-height:1.4;color:#EAF2F7;word-break:keep-all}
-.ml-pdf>svg{flex:none;box-sizing:border-box;width:36px;height:36px;padding:9px;border-radius:50%;background:#fff;color:#2F5A76}
-html[data-theme="dark"] .ml-pdf{background:#2F5872}
-html[data-theme="dark"] .ml-pdf-c img{filter:brightness(.92);box-shadow:0 0 0 1px rgba(20,24,30,.5),0 4px 12px rgba(0,0,0,.4)}
+.ml-pdf-t small{margin-top:2px;font-size:var(--f-lab);line-height:1.4;color:#4C5670;word-break:keep-all}
+.ml-pdf-t i{display:grid;place-items:center;width:34px;height:34px;margin-top:11px;border-radius:50%;background:var(--accent);color:var(--bg-c)}
+.ml-pdf-t svg{width:17px;height:17px}
+.ml-pdf img{display:block;width:148px;height:auto}
+html[data-theme="dark"] .ml-pdf{color:#E3E6F0}
+html[data-theme="dark"] .ml-pdf-t small{color:#B4BCD3}
+html[data-theme="dark"] .ml-pdf img{filter:brightness(.94)}
 /* 날짜 · 제목 */
 .ml-h p{font-size:var(--f-lab);font-weight:500;line-height:1.5;color:var(--text-m)}
 .home .ml-t{font-size:var(--f-h2);font-weight:700;line-height:1.3;letter-spacing:-.025em;color:var(--text);word-break:keep-all}
@@ -108,10 +109,10 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .vc-dot{flex:none;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#2FA36B;animation:vcp 2.4s ease-out infinite}
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 .home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
+.home .ml-pdf:focus-visible{border-radius:20px}
 @media (max-width:374px){
-.ml-pdf{gap:12px;padding:14px 12px 14px 14px}
-.ml-pdf-c img{width:42px}
-.ml-pdf-c img+img{margin-left:-26px}
+.ml-pdf{padding:14px 12px 14px 16px}
+.ml-pdf img{width:120px}
 .home .ml-now h2{font-size:25px}
 .ml-w b{width:32px;height:32px}
 .ml-ziele button{padding:10px 12px}
@@ -124,9 +125,8 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:24px 28px;align-items:stretch}
 .ml-h{grid-column:1;grid-row:1;align-self:end}
 .ml-s{grid-column:2;grid-row:1;align-self:end;height:52px;margin-bottom:3px}
-.ml-pdf{grid-column:2;grid-row:2;padding:15px 20px}
-.ml-pdf:hover{background:#365F7B}
-html[data-theme="dark"] .ml-pdf:hover{background:#396884}
+.ml-pdf{grid-column:2;grid-row:2;padding:14px 18px 14px 22px}
+.ml-pdf:hover{background:var(--pdf-h)}
 .ml-now{grid-column:1;grid-row:2/span 2;min-height:0;padding:28px 32px 30px;border-radius:28px}
 .home .ml-now h2{margin-top:10px}
 .ml-now-i{margin-top:4px}
@@ -223,12 +223,10 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-w b{width:30px;height:30px;font-size:var(--f-lab)}
 #inhalt .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 #inhalt .ml-w:hover small{color:var(--accent)}
-/* PDF 교재: 위에 이름과 화살표, 아래에 표지 세 장. 표지는 위쪽(제목까지)만 보이고 칸의 아래 끝에서 잘립니다 */
-#inhalt .home .ml-pdf{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t g" "c c";gap:12px;min-height:0;margin-top:2px;padding:14px var(--bp) 0;border-radius:18px;overflow:hidden}
-#inhalt .ml-pdf-t{grid-area:t;gap:1px}
-#inhalt .ml-pdf>svg{grid-area:g}
-#inhalt .ml-pdf-c{grid-area:c;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#inhalt .ml-pdf-c img{width:100%;margin:0;aspect-ratio:264/213;object-fit:cover;object-position:top;border-radius:4px 4px 0 0}
+/* PDF 교재: 그림은 열 폭을 따라 커짐 */
+#inhalt .home .ml-pdf{grid-template-columns:auto minmax(0,1fr);gap:12px;min-height:0;margin-top:2px;padding:14px 12px 14px var(--bp);border-radius:18px}
+#inhalt .ml-pdf-t i{width:32px;height:32px;margin-top:10px}
+#inhalt .ml-pdf img{justify-self:end;width:100%;max-width:150px}
 #inhalt .home .ml-st+.ml-pdf{margin-top:10px}
 /* 접속자 수 */
 #inhalt .home>.vc{margin-top:14px}

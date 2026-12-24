@@ -3,7 +3,8 @@
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
    - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지
-   - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지 */
+   - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지
+   - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -113,6 +114,29 @@ ok(zeilen.length >= 9, '시험 줄을 찾지 못함: ' + zeilen.length);
 zeilen.forEach(m => ok(/<a class="tile"[^>]*><span class="lab"[^>]*>[^<]+<\/span><b class="ttl"[^>]*>[^<]+<\/b>(?:<span class="metas">[^<]+<\/span>)?<\/a>/.test(m[1]), '시험 줄의 모양이 다른 목록과 다름(기관 .lab, 레벨 .ttl, 개수 .metas): ' + m[1].replace(/<[^>]+>/g, ' ').trim().slice(0, 40)));
 const dunkel = [...inhalt.matchAll(/<li class="dk[^"]*">[\s\S]*?<b class="ttl"[^>]*>([^<]+)/g)].map(m => m[1]);
 ok(dunkel.join(' · ') === '문법 교재 · 문법 연습', '남색 칸은 문법 교재와 문법 연습 둘뿐이어야 함: ' + dunkel.join(' · '));
+
+/* 8. 강조 칸의 색(README 「목차의 강조 색」): 진한 두 색(남색 · Vokalab)의 밝기와 선명도가 비슷하고, PDF 교재는 남색과 같은 색상이고, 그 위의 글자가 읽히는지 */
+const lin = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4));
+const licht = h => lin(h).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const kontrast = (a, b) => (Math.max(licht(a), licht(b)) + .05) / (Math.min(licht(a), licht(b)) + .05);
+const oklch = h => {
+  const [r, g, b] = lin(h), l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b);
+  const A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s;
+  return { l: .2104542553 * l + .793617785 * m - .0040720468 * s, c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
+};
+const wert = (block, k) => (new RegExp('--' + k + ':(#[0-9A-Fa-f]{6})').exec(block) || [])[1];
+const dunkelCss = (/<style id="soda-dark">[\s\S]*?<\/style>/.exec(html) || [''])[0], farbe = re => (re.exec(style + dunkelCss + tocCss) || [])[1];
+const hellB = (/:root\{[^}]*--vk:[^}]*\}/.exec(style) || [''])[0], dunkelB = (/html\[data-theme="dark"\]\{[^}]*--vk:[^}]*\}/.exec(dunkelCss) || [''])[0];
+[['밝은 화면', hellB, wert(hellB, 'accent'), wert(hellB, 'accent'), farbe(/\n\.ml-pdf-t small\{[^}]*color:(#[0-9A-Fa-f]{6})/)],
+ ['어두운 화면', dunkelB, farbe(/html\[data-theme="dark"\] \.dk>\.tile\{[^}]*background:(#[0-9A-Fa-f]{6})/), farbe(/html\[data-theme="dark"\] \.ml-pdf\{color:(#[0-9A-Fa-f]{6})/), farbe(/html\[data-theme="dark"\] \.ml-pdf-t small\{color:(#[0-9A-Fa-f]{6})/)]]
+  .forEach(([name, block, navy, titel, klein]) => {
+    const [vk, vkh, pdf, pdfh] = ['vk', 'vk-h', 'pdf', 'pdf-h'].map(k => wert(block, k));
+    if (![navy, titel, klein, vk, vkh, pdf, pdfh].every(Boolean)) return ok(false, name + ': 강조 칸의 색을 찾지 못함(--vk · --vk-h · --pdf · --pdf-h, 남색, .ml-pdf 의 글자)');
+    const a = oklch(navy), v = oklch(vk), p = oklch(pdf);
+    ok(Math.abs(a.l - v.l) <= .05 && Math.abs(a.c - v.c) <= .02, name + ': Vokalab(' + vk + ')의 밝기나 선명도가 남색(' + navy + ')과 너무 다름');
+    ok(Math.abs(a.h - p.h) <= 10, name + ': PDF 교재(' + pdf + ')가 남색과 다른 계열');
+    [[vk, '#FFFFFF'], [vkh, '#FFFFFF'], [pdf, titel], [pdfh, titel], [pdf, klein], [pdfh, klein]].forEach(([b, t]) => ok(kontrast(b, t) >= 4.5, name + ': 강조 칸의 글자가 흐림 ' + t + ' / ' + b + ' = ' + kontrast(b, t).toFixed(2)));
+  });
 
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
 process.exit(bad ? 1 : 0);
