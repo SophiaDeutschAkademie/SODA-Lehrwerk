@@ -213,7 +213,12 @@ D.structs.forEach(s => {
     'angestellten arbeitslose erwachsene studierende schönste bester höchste höchsten dritten letztes nächstes liebsten andere ' +
     'abfährt abreisten ankomme ankommt arbeitest arbeitete aufhört ausschaltet besteht bist gearbeitet gewesen verstehst wärest wärst bestandenen ' +
     'auszufüllenden einzuhaltenden klärenden lösende unterschätzendes zahlende übersetzende lesende singende unten reisende reisenden').split(' ');
-  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS));
+  /* 문형마다 12문장 이상으로 늘리고 새 문형 · 문장 키우기를 더하면서 넣은 낱말(2026-12-24 눈으로 확인) */
+  const ADD_WORDS = ('heidelberg lee service unpünktlichkeit weltreise arbeiterin ' +
+    'vermutlich wohin anderen davor meisten koreanische schönsten schüchtern wohler zwölf ' +
+    'aufsteht seid verließ verstehe geschriebene gestiegenen gewaschene singenden spielenden ' +
+    'aufzuhaltende beantwortenden einzureichenden überweisende').split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
     const l = w.toLowerCase();
