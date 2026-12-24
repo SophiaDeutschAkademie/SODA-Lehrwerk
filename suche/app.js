@@ -289,7 +289,7 @@
   var TIPS = ['weil', 'sich freuen', 'Termin', '약속', '수동태', 'Konjunktiv II', 'ab-'];
 
   function shell() {
-    document.title = '검색 · SODA Lehrwerk';
+    document.title = '검색 | SODA Lehrwerk';
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + U.top('SODA SUCHE', L.base + '#inhalt') + U.nav('suche') +
       '<div class="sec-h"><span class="kicker">SUCHE</span><h1>검색</h1>' +
       '<p>독일어 낱말이나 한국어 뜻, 문법 용어를 넣으면 단어 · 표현 · 문법 · 문장을 한 번에 찾아요.</p></div>' +

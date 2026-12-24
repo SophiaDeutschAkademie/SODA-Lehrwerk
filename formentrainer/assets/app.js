@@ -19,7 +19,7 @@
   var E = window.FTE.init(window.FTD);
   var LOGO = 'assets/logo.png';
   var KEY = 'soda-formen:v1', SKEY = 'soda-formen:set';
-  var TITLE = document.title;
+  var TITLE = document.title, APP_NAME = 'SODA Formentrainer';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var N_PRACTICE = 20, T_LIMIT = 60;
   /* 검사용(주소에 ?fttest=1): 지금 문항을 밖에서 읽고, ?t=초 로 도전 시간을 줄입니다 */
   var TEST = /[?&]fttest=1(&|$)/.test(location.search);
@@ -203,7 +203,7 @@
 
   /* ───────── 연습 목록 ───────── */
   function renderList() {
-    document.title = '연습 목록 · SODA FORMENTRAINER';
+    document.title = TITLE;
     var all = store(), tn = 0, tc = 0, lv = getLv();
     Object.keys(all.d).forEach(function (k) { var r = all.d[k]; if (r && E.BY[k]) { tn += +r.n || 0; tc += +r.c || 0; } });
     var td = todayCount();
@@ -249,7 +249,7 @@
     var d = E.BY[id];
     if (!d) { location.replace('#/liste'); return; }
     stopPlay();
-    document.title = d.ko + ' · SODA FORMENTRAINER';
+    document.title = d.ko + ' | ' + APP_NAME + ' ' + d.lv;
     var r = rec(id), o = drillOpts(id), wk = weakWeights(id, o);
     var optHTML = '';
     if (d.opt) {
@@ -307,7 +307,7 @@
     if (mode === 'w') { var wk = weakWeights(id, o); if (!wk) mode = 'p'; else o.weights = wk.w; }
     P = { id: id, d: E.BY[id], mode: mode, o: o, R: E.rng(seed()), n: 0, s: 0, it: null, done: false, busy: false,
       recent: [], wrong: [], t0: Date.now(), end: mode === 't' ? Date.now() + T_LIMIT * 1000 : 0, timer: 0, given: '' };
-    document.title = P.d.ko + ' · ' + MODE[mode] + ' · SODA FORMENTRAINER';
+    document.title = P.d.ko + ' · ' + MODE[mode] + ' | ' + APP_NAME + ' ' + P.d.lv;
     var d = P.d;
     app.innerHTML = '<main id="main" class="page view ft-play' + (d.input ? ' is-text' : ' is-pad') + (mode === 't' ? ' is-timed' : '') + '" tabindex="-1">' +
       '<div class="ft-bar"><button type="button" class="pill" data-act="quit">' + ICON.x + '그만하기</button>' +
@@ -521,7 +521,7 @@
         '<details><summary>풀이</summary><ul class="ft-why">' + it.why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></details></li>';
     }).join('');
     var wk = weakWeights(P.id, drillOpts(P.id));
-    document.title = '결과 · ' + d.ko + ' · SODA FORMENTRAINER';
+    document.title = d.ko + ' · 결과 | ' + APP_NAME + ' ' + d.lv;
     app.innerHTML = '<main id="main" class="page view ft-res" tabindex="-1">' + topBar() +
       '<button type="button" class="pill" data-act="lobby">' + ICON.left + esc(d.ko) + '</button>' +
       '<div class="score ft-score-box"><div><span class="ft-res-k">' + esc(d.ko) + ' · ' + MODE[P.mode] + '</span><p class="ft-res-big">' + big + '</p></div><span>' + esc(sub) + '</span></div>' +

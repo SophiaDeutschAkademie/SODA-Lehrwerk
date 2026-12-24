@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var TITLE = document.title, APP_NAME = 'SODA Schreibtraining';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var LEVELS = [
     { code: 'A1', de: 'Anfänger', ko: '처음 쓰는 독일어', desc: '자기소개와 가족·집·도시·음식 소개, 하루 일과, 약속·초대·부탁·안부 메시지, 엽서, 메모와 게시판 광고, 간단한 문의·예약·취소 메일을 써요. 부르는 말과 끝인사부터 익혀요.' },
     { code: 'A2', de: 'Grundlegende Kenntnisse', ko: '생활 속 이메일', desc: '소식과 휴가 이야기를 전하고, 축하하고, 사과하고, 고마움을 말하고, 묻고, 제안하고, 길과 요리법을 알려 주고, 고장과 분실을 알리는 생활 속 이메일과 문자, 추천 글을 써요.' },
@@ -183,7 +184,7 @@
 
   /* ───────── 표지 ───────── */
   function renderCover() {
-    document.title = '독일어 쓰기 훈련 · A1–C1 구성·표현·모범답안 | SODA Schreibtraining';
+    document.title = TITLE;
     app.innerHTML =
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
@@ -197,7 +198,7 @@
 
   /* ───────── 레벨 선택 ───────── */
   function renderLevels() {
-    document.title = '레벨 선택 · SODA SCHREIBTRAINING';
+    document.title = TITLE;
     var cards = LEVELS.map(function (l, i) {
       var p = progressFor(l.code);
       return '<li><a class="lv" href="#/' + l.code.toLowerCase() + '" style="--i:' + i + '">' +
@@ -224,7 +225,7 @@
   }
   function renderList(lv) {
     var L = LEVEL_BY[lv], items = BY_LEVEL[lv] || [];
-    document.title = lv + ' · SODA SCHREIBTRAINING';
+    document.title = '독일어 쓰기 훈련 | ' + APP_NAME + ' ' + lv;
     var cards = items.map(function (c, i) {
       return '<li><a class="card" href="#/' + lv.toLowerCase() + '/' + pad(c.no) + '" style="--i:' + i + '">' +
         '<div class="card-top"><span class="num">' + pad(c.no) + '</span><span class="chip" title="' + esc(c.type) + '">' + esc(c.typeKo) + '</span></div>' +
@@ -247,7 +248,7 @@
   function renderChapter(r) {
     var c = BY_ID[r.id], lc = c.level.toLowerCase(), list = BY_LEVEL[c.level], idx = list.indexOf(c);
     var prev = list[idx - 1], next = list[idx + 1];
-    document.title = c.title + ' · ' + c.level + ' · SODA SCHREIBTRAINING';
+    document.title = pad(c.no) + ' ' + c.title + ' | ' + APP_NAME + ' ' + c.level;
     app.innerHTML =
       '<header class="rd-top"><div class="rd-top-in">' +
       '<a class="pill" href="#/' + lc + '">' + ICON.left + c.level + ' 목록</a>' +

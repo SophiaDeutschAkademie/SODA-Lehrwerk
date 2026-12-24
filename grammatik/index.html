@@ -36,11 +36,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk">
+<meta property="og:title" content="독일어 문법 교재 | SODA Syntalab A1–C1">
 <meta property="og:description" content="독일어 문법을 Lektion 37개로 정리한 무료 교재. 과마다 연습문제가 있고 통합 복습 4세트와 부록 암기 노트가 있습니다. C1 문법 9개 과와 연습도 함께 있습니다. 소피아 독일어학원.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/grammatik/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/grammatik/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
 <!-- seo:end -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1157 1333"%3E%3Cpath fill="#57585A" d="M0 348.6 686 0v678.2L0 1026.8z"/%3E%3Cpath fill="#ED1C24" d="M235.4 501.5 921.4 153v678.2l-686 348.6z"/%3E%3Cpath fill="#F3C811" d="M470.8 654.3 1156.8 305.7v678.2l-686 348.6z"/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
@@ -951,6 +952,10 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
   C1U.forEach(function (u) { u.g = 'c1'; UBY[u.n] = u; });
   C1W.forEach(function (u) { u.g = 'c1'; UBY[u.n] = u; });
   function inC1(n) { var x = BY[n] || UBY[n]; return !!(x && x.g === 'c1'); }
+  /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
+  var TITLE = document.title;
+  function lvOf(n) { return inC1(n) ? 'C1' : UBY[n] && UBY[n].level || ''; }
+  function linkName(what, app, lv) { return what + ' | SODA ' + app + (lv ? ' ' + lv : ''); }
   function part(n) { return inC1(n) ? C1L : META; } /* the lessons that are counted together with lesson n */
 
   /* ── saved progress (this browser only) ─────────────────────── */
@@ -1343,7 +1348,7 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
     r.seen = true; r.t = Date.now(); state.last = n;
     save();
 
-    document.title = m.title;
+    document.title = linkName(m.title, 'Syntalab', lvOf(n));
     $('sx-now-n').textContent = n;
     $('sx-now-t').textContent = m.ko;
     paintCounts();
@@ -1463,7 +1468,7 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
     chrome(true, inC1(n));
     ansFlush();
     curN = null; axOpen = false; curU = n; mounted = false;
-    document.title = (w ? 'Wiederholung ' + n.slice(1) : 'Übung ' + n) + ' · ' + m.ko;
+    document.title = linkName((w ? 'Wiederholung ' + n.slice(1) : 'Übung ' + n) + ' · ' + m.ko, 'Grammatikübungen', lvOf(n));
     $('sx-now-n').textContent = w ? '복습 ' + n.slice(1) : '연습 ' + n;
     $('sx-now-t').textContent = m.ko;
     paintCounts();
@@ -1829,7 +1834,7 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
     chrome(false);
     var resumeAt = (state.ax > 0.02 && state.ax < 0.98) ? state.ax : 0;
     curN = null; axOpen = true; mounted = false;
-    document.title = AX.title;
+    document.title = linkName(AX.title, 'Syntalab');
     $('sx-now-n').textContent = '부록';
     $('sx-now-t').textContent = AX.ko;
     paintCounts();
@@ -2117,23 +2122,23 @@ html[data-theme="dark"] .sx-end-nav .is-go small{color:rgba(20,24,30,.72)}
     prevRoute = cur;
     cur = r.key;
     if (r.v === 'toc') {
-      document.title = '독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk';
+      document.title = TITLE;
       renderContents();
       jump(prevRoute && (prevRoute === 'AX' || prevRoute.charAt(0) === 'L') ? tocY : 0);
     } else if (r.v === 'c1toc') {
-      document.title = 'C1 문법 · 교재와 연습 | Syntalab';
+      document.title = linkName('C1 문법 · 교재와 연습', 'Syntalab', 'C1');
       renderC1();
       jump(prevRoute && /^[LU]/.test(prevRoute) && inC1(prevRoute.slice(1)) ? tocY : 0);
     } else if (r.v === 'utoc') {
-      document.title = 'Grammatikübungen';
+      document.title = linkName('독일어 문법 연습', 'Grammatikübungen', 'A1–C1');
       jump(prevRoute && prevRoute.charAt(0) === 'U' && prevRoute !== 'utoc' && prevRoute !== 'ucover' ? tocY : 0);
     } else if (r.v === 'ucover') {
-      document.title = 'Grammatikübungen';
+      document.title = linkName('독일어 문법 연습', 'Grammatikübungen', 'A1–C1');
       jump(0);
     } else if (r.v === 'lesson') {
       if (r.ax) openAppendix(); else if (r.u) openExercise(r.n); else openLesson(r.n);
     } else {
-      document.title = '독일어 문법 교재 Syntalab · Lektion 37개와 C1 문법, 연습문제 | SODA Lehrwerk';
+      document.title = TITLE;
       jump(0);
     }
   }

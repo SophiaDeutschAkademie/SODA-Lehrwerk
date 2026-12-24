@@ -78,7 +78,7 @@
   function place() {
     placeTimer = 0;
     if (D.visibilityState === 'hidden') return;
-    var id = appId(), url = rel + location.search + location.hash, title = String(D.title || '').slice(0, 90), tag = id + '\n' + url + '\n' + title;
+    var id = appId(), url = rel + location.search + location.hash, title = String(D.title || '').slice(0, 160), tag = id + '\n' + url + '\n' + title;
     if (tag === lastPlace) return;
     lastPlace = tag;
     var o = get('soda-act:last') || {};

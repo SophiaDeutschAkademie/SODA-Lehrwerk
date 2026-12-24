@@ -104,7 +104,7 @@
   }
   function render(keep) {
     var y = window.scrollY, S = L.summary(true), T = L.today(), has = S.apps.length || S.days.length;
-    document.title = '나의 학습 · SODA Lehrwerk';
+    document.title = '나의 학습 | SODA Lehrwerk';
     var ar = areaRows(S), st = streak(S, T), due = 0;
     try { due = L.q.dueNow().n; } catch (e) { due = 0; }
     var body = !has

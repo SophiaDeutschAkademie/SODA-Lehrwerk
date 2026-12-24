@@ -921,7 +921,7 @@
   }
   function renderHub() {
     P = null;
-    document.title = '오늘 복습 · SODA Wiederholung';
+    document.title = '오늘 복습 | SODA Lehrwerk';
     var o = Q.scanSave(), d = Q.due(o), c = Q.counts(o), up = Q.upcoming(o, 14), vt = L.vokaToday(), T = L.today();
     var sess = Math.min(N_SESSION, d.n), main;
     if (d.n) {
@@ -1011,7 +1011,7 @@
       }
       P = { items: items.map(function (x) { return { key: x.key, src: x.src, stage: x.stage, again: 0 }; }), k: -1, n: 0, s: 0, total: items.length, t0: Date.now(), done: false, answered: false, keys: null, wrong: [], left: Math.max(0, good.length - items.length) };
       if (location.hash !== '#/run') history.pushState(null, '', '#/run');
-      document.title = '복습 중 · SODA Wiederholung';
+      document.title = '오늘 복습 · 복습 중 | SODA Lehrwerk';
       app.innerHTML = '<main id="main" class="page view ft-play wd-play" tabindex="-1">' +
         '<div class="ft-bar"><button type="button" class="pill" data-act="quit">' + ICON.no + '그만하기</button>' +
         '<div class="ft-prog" aria-live="off"><span class="ft-prog-l" id="prog-l"></span><span class="ft-prog-t" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100" id="prog-t"><i></i></span></div>' +
@@ -1089,7 +1089,7 @@
   }
   function renderResult() {
     var o = Q.load(), d = Q.due(o), up = Q.upcoming(o, 7), n = P.n, s = P.s;
-    document.title = '복습 결과 · SODA Wiederholung';
+    document.title = '오늘 복습 · 결과 | SODA Lehrwerk';
     if (location.hash === '#/run') history.replaceState(null, '', '#/');
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + U.top('SODA WIEDERHOLUNG', L.base + '#inhalt') + U.nav('wdh') +
       '<header class="sec-h"><span class="kicker">ERGEBNIS</span><h1>복습을 마쳤어요</h1></header>' +
