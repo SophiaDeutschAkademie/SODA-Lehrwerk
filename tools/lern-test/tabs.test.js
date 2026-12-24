@@ -100,5 +100,19 @@ const src = (/function frisch\(s,now\)\{.*\}/.exec(tabJs) || [''])[0], frisch = 
  ['2026.12.31', '2027-01-02T12:00:00+09:00', true], ['2026.12.31', '2027-01-03T00:00:00+09:00', false], ['2027.12.24', '2026-12-24T12:00:00+09:00', false], ['', '2026-12-24T12:00:00+09:00', false]]
   .forEach(([d, t, soll]) => ok(frisch(d, Date.parse(t)) === soll, 'NEW: ' + (d || '날짜 없음') + ' 자료가 ' + t + ' 에 ' + (soll ? '보여야' : '없어야') + ' 함'));
 
+/* 7. 글씨와 줄 모양(README 「목차의 글씨」 · 「시험 칸」): 글자 크기는 이름(--f-…)으로만 적고, 시험의 한 줄은 다른 목록과 같은 모양이고, 남색 칸은 문법 교재 · 문법 연습 둘뿐 */
+const FREI = { '.tb-b': '로고', '.soda-tabs span': '하단 탭(학습 앱의 하단 탭과 같게)', '.tile>.new': 'NEW', '.ml-s input': '검색 칸(16px 아래면 아이폰이 누를 때 화면을 키움)', '.home .ml-now h2': '폭 374px 이하의 큰 제목' };
+ok(style.includes('/* 글씨('), 'index.html 의 스타일에 「글씨」 블록이 없음');
+[...(style.slice(style.indexOf('/* 글씨(')) + tocCss).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(m => {
+  const px = /font-size:([\d.]+px)/.exec(m[2]);
+  if (px) ok(FREI[m[1].trim()], '글자 크기를 숫자로 적음(--f-… 를 씁니다): ' + m[1].trim() + ' ' + px[1]);
+});
+['big', 'h2', 'ttl', 'sub', 'lab', 'xs'].forEach(k => ok(style.includes('--f-' + k + ':'), '글자 크기 --f-' + k + ' 가 없음'));
+const mt = inhalt.slice(inhalt.indexOf('aria-labelledby="cat-modelltest"')), zeilen = [...mt.slice(0, mt.indexOf('</section>')).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)];
+ok(zeilen.length >= 9, '시험 줄을 찾지 못함: ' + zeilen.length);
+zeilen.forEach(m => ok(/<a class="tile"[^>]*><span class="lab"[^>]*>[^<]+<\/span><b class="ttl"[^>]*>[^<]+<\/b>(?:<span class="metas">[^<]+<\/span>)?<\/a>/.test(m[1]), '시험 줄의 모양이 다른 목록과 다름(기관 .lab, 레벨 .ttl, 개수 .metas): ' + m[1].replace(/<[^>]+>/g, ' ').trim().slice(0, 40)));
+const dunkel = [...inhalt.matchAll(/<li class="dk[^"]*">[\s\S]*?<b class="ttl"[^>]*>([^<]+)/g)].map(m => m[1]);
+ok(dunkel.join(' · ') === '문법 교재 · 문법 연습', '남색 칸은 문법 교재와 문법 연습 둘뿐이어야 함: ' + dunkel.join(' · '));
+
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
 process.exit(bad ? 1 : 0);

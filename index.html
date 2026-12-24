@@ -151,17 +151,25 @@ html.toc .soda-theme-btn::after{content:none}
 #inhalt{padding-bottom:calc(51px + env(safe-area-inset-bottom))}
 }
 
+/* 글씨(2026.12.24, README 「목차의 글씨」). 목차의 글자 크기는 아래 여섯과 NEW 의 10px 뿐이고, 묶음마다 따로 정하지 않습니다.
+     --f-big 지금 할 것의 제목   --f-h2 탭 · 묶음의 제목   --f-ttl 자료 이름   --f-sub 버튼 · 홈의 이름   --f-lab 분류 · 단계 · 설명   --f-xs 칩 · 메모
+   굵기는 700(이름) · 600(버튼 · 칩) · 500(분류 · 메모) · 400(설명). 화면 폭마다 값만 바꿉니다. */
+:root{--f-big:28px;--f-h2:22px;--f-ttl:16px;--f-sub:14.5px;--f-lab:13px;--f-xs:12px}
+@media (min-width:901px){:root{--f-big:32px;--f-h2:25px;--f-ttl:18px;--f-sub:15px;--f-lab:13.5px}}
+@media (min-width:1240px){:root{--f-big:26px;--f-h2:21px;--f-ttl:16px;--f-sub:14.5px;--f-lab:12.5px}}
+@media (min-width:1400px){:root{--f-ttl:16.5px;--f-lab:13px}}
+@media (min-width:1900px){:root{--f-big:28px;--f-h2:22px;--f-ttl:17px;--f-sub:15px}}
+
 /* 탭 칸 */
 .tp{max-width:680px;margin:0 auto;padding:4px max(20px,env(safe-area-inset-right)) 28px max(20px,env(safe-area-inset-left));animation:tpIn .28s var(--ease) backwards}
 @keyframes tpIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .tp h1:focus{outline:none}
 .cat+.cat{margin-top:24px}
 .cat-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 10px}
-.cat-h h2{font-size:24px;font-weight:800;line-height:1.3;letter-spacing:-.025em;color:var(--accent)}
-.cat-note{font-size:13px;color:var(--text-m);word-break:keep-all}
-.tag,.meta{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.4;white-space:nowrap}
-.tag{background:var(--accent-bg);color:var(--accent);font-weight:700}
-.meta{background:var(--bg-s);color:var(--text-m)}
+.cat-h h2{font-size:var(--f-h2);font-weight:700;line-height:1.3;letter-spacing:-.02em;color:var(--accent)}
+.cat-note{font-size:var(--f-lab);color:var(--text-m);word-break:keep-all}
+.cat-i{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;flex-basis:100%}   /* 묶음 이름 아래(901px 부터는 옆)의 안내. 컴퓨터 화면에서는 열 머리의 작은 글씨 줄로 올라감 */
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:var(--f-xs);font-weight:600;line-height:1.4;white-space:nowrap}
 
 /* 칸 하나(.tile): 왼쪽에 분류(.lab) · 제목(.ttl), 오른쪽 가운데에 NEW(.new). 칸 전체가 링크입니다.
    NEW 는 바뀐 지 3일이 안 된 자료에만 아래 스크립트가 붙입니다. 바뀐 날은 칸의 data-upd 에 적고 화면에는 보이지 않습니다.
@@ -169,12 +177,12 @@ html.toc .soda-theme-btn::after{content:none}
 .grid{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .grid li{display:flex;min-width:0}
 .tile{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l u" "t u";align-content:center;column-gap:12px;min-height:58px;padding:8px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);transition:border-color .15s,background .15s,box-shadow .2s}
-.tile>.lab{grid-area:l;font-size:12px;font-weight:600;line-height:1.35;color:var(--text-m)}
-.tile>.ttl{grid-area:t;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--accent);word-break:keep-all}
-.tile>.dsc{grid-area:d;display:none;font-size:13.5px;line-height:1.5;color:var(--text-m);word-break:keep-all}
-.tile>.st{grid-area:u;align-self:center;font-size:11px;font-weight:600;line-height:1.35;color:var(--text-m);white-space:nowrap}   /* 「작업 중」 */
+.tile>.lab{grid-area:l;font-size:var(--f-lab);font-weight:500;line-height:1.35;letter-spacing:.005em;color:var(--text-m)}
+.tile>.ttl{grid-area:t;font-size:var(--f-ttl);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--accent);word-break:keep-all}
+.tile>.dsc{grid-area:d;display:none;font-size:var(--f-lab);line-height:1.5;color:var(--text-m);word-break:keep-all}
+.tile>.st{grid-area:u;align-self:center;font-size:var(--f-xs);font-weight:500;line-height:1.35;color:var(--text-m);white-space:nowrap}   /* 「작업 중」 */
 .tile>.new{grid-area:u;align-self:center;justify-self:end}
-.tile>.new,.mt-n>.new{padding:0 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;line-height:20px;letter-spacing:.03em;white-space:nowrap}
+.tile>.new{padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;line-height:15px;letter-spacing:.04em;white-space:nowrap}
 .tile>.go{grid-area:g;display:none;width:34px;height:34px;border-radius:50%;background:var(--accent-bg);color:var(--accent);align-items:center;justify-content:center;transition:background .2s,color .2s}
 .go svg{width:16px;height:16px}
 /* 교재: 두 칸씩, 그림 옆에 이름 · 단계 */
@@ -182,21 +190,21 @@ html.toc .soda-theme-btn::after{content:none}
 .buecher .tile{grid-template-columns:52px minmax(0,1fr);grid-template-areas:"p t" "p v";column-gap:10px;min-height:76px;padding:9px;border-radius:16px}
 .tile>.tic{grid-area:p;align-self:center;width:52px;height:52px;border-radius:11px;background:#fff;object-fit:cover}
 .buecher .tile>.lab,.buecher .ttl .tw{display:none}
-.buecher .tile>.ttl{font-size:15.5px}
-.tile>.lv{grid-area:v;font-size:12.5px;line-height:1.35;color:var(--text-m)}
+.tile>.lv{grid-area:v;font-size:var(--f-lab);font-weight:500;line-height:1.35;letter-spacing:.005em;color:var(--text-m)}
 .buecher .tile.soon{border:1.5px dashed #B4BBD2;background:none}
 .buecher .soon .tic{opacity:.65}
 .buecher .soon .ttl{color:var(--text-s)}
-/* 문법: 남색 칸 */
-.dunkel .tile{border-color:var(--accent);background:var(--accent)}
-.dunkel .tile>.ttl{color:#fff}
-.dunkel .tile>.lab,.dunkel .tile>.dsc{color:#D5DAEA}
-.dunkel .tile>.new{background:#fff;color:var(--accent)}
-.dunkel .tile>.go{background:rgba(255,255,255,.16);color:#fff}
+/* 문법: 문법 교재와 문법 연습만 남색(li.dk), 나머지는 다른 칸과 같음 */
+.dk>.tile{border-color:var(--accent);background:var(--accent)}
+.dk>.tile>.ttl{color:#fff}
+.dk>.tile>.lab,.dk>.tile>.dsc{color:#D5DAEA}
+.dk>.tile>.new{background:#fff;color:var(--accent)}
+.dk>.tile>.go{background:rgba(255,255,255,.16);color:#fff}
 /* 훈련: 아이콘 */
 .mit-icon .grid{gap:8px}
+.mit-icon .tile>.lab{align-self:end}
+.mit-icon .tile>.ttl{align-self:start}
 .mit-icon .tile{grid-template-columns:50px minmax(0,1fr) auto;grid-template-areas:"p l u" "p t u";column-gap:14px;min-height:72px;padding:10px 16px 10px 11px;border-radius:18px}
-.mit-icon .tile>.ttl{font-size:17px}
 .tile>.ic{grid-area:p;display:grid;place-items:center;align-self:center;width:50px;height:50px;border-radius:14px;background:var(--accent-bg);color:var(--accent)}
 .ic svg{width:25px;height:25px}
 /* 공부법: 분류 없이 제목만 */
@@ -205,20 +213,16 @@ html.toc .soda-theme-btn::after{content:none}
 .liste .grid{gap:0;padding:2px 16px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c)}
 .liste .grid li+li{border-top:1px solid var(--bd-l)}
 .liste .tile{padding:8px 0;border:0;border-radius:0;background:none}
-.liste .tile>.ttl{font-size:15.5px}
 .liste .vk{min-height:92px;margin:0 0 8px;padding:14px 18px;border:1px solid #0F766E;border-radius:18px;background:#0F766E}
-.liste .vk>.lab{font-size:13px}
-.liste .vk>.ttl{font-size:21px}
+.liste .vk>.ttl{font-size:calc(var(--f-ttl) + 1.5px)}
 .vk>.lab,.vk>.ttl,.vk>.dsc{color:#fff}
 .vk>.new{background:#fff;color:#0F766E}
 .vk>.go{background:rgba(255,255,255,.18);color:#fff}
-.mt-group{margin-top:18px}
-.mt-h{margin:0 0 7px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
-.mt-group .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t m u";min-height:54px;column-gap:14px}
-.mt-group .tile>.ttl{align-self:center;min-width:30px;font-size:17px}
-.tile>.metas{grid-area:m;align-self:center;display:flex;flex-wrap:wrap;gap:4px}
-.metas .meta,.metas .tag{padding:2px 7px;font-size:11px}
-.mt-group .tile.lang{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t u" "m m";row-gap:4px;padding:11px 0 12px}
+/* 시험: 단어와 같은 줄. 위에 시험 이름, 아래에 레벨과 그 옆에 개수 · 안내(.metas). 기관마다 상자 하나 */
+.mt .gruppen{display:grid;gap:8px}
+.mt .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l l u" "t m u";column-gap:8px}
+.mt .tile>.ttl{align-self:baseline}
+.tile>.metas{grid-area:m;align-self:baseline;font-size:var(--f-xs);font-weight:500;line-height:1.35;color:var(--text-m)}
 .tile:focus-visible,.tb-b:focus-visible,.ib:focus-visible,.soda-tabs a:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
 /* 교재(핸드폰): 이름과 단계는 그림 높이의 가운데. 칸이 좁아 NEW 는 오른쪽 위 모서리에 걸침 */
 @media (max-width:900px){
@@ -226,7 +230,7 @@ html.toc .soda-theme-btn::after{content:none}
 .buecher .tile.soon{grid-template-areas:"p t" "p v" "p u"}
 .buecher .tile>.ttl{align-self:end}
 .buecher .tile>.lv{align-self:start}
-.buecher .tile>.new{position:absolute;grid-area:auto;top:-9px;right:12px}
+.buecher .tile>.new{position:absolute;grid-area:auto;top:-7px;right:12px}
 }
 @media (min-width:360px) and (max-width:620px){.buecher li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:359px){
@@ -248,84 +252,74 @@ html.toc .soda-theme-btn::after{content:none}
 .tb-b img{height:33px}
 .soda-tabs{display:flex;gap:4px;margin-right:auto}
 .soda-tabs i{display:none}
-.soda-tabs a{display:inline-flex;align-items:center;height:42px;padding:0 17px;border-radius:12px;font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:var(--text-s);transition:background .15s,color .15s}
+.soda-tabs a{display:inline-flex;align-items:center;height:44px;padding:0 17px;border-radius:12px;font-size:var(--f-sub);font-weight:600;letter-spacing:-.01em;color:var(--text-s);transition:background .15s,color .15s}
 .soda-tabs a:hover{background:var(--bg-s)}
 .soda-tabs a[aria-current]{background:var(--accent-bg);color:var(--accent)}
 .tb-t{display:flex;align-items:center;gap:2px}
 .ib:hover,html.toc .soda-theme-btn:hover{color:var(--accent)}
 .ib.mem{gap:7px;padding:0 10px}
-.ib .mem-t{display:block;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px;font-weight:700}
+.ib .mem-t{display:block;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f-sub);font-weight:600}
 html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fixed;top:14px;right:max(40px,calc((100% - 1200px)/2 + 40px))}
 .tp{padding-top:36px;padding-bottom:64px}
+.cat-i{flex-basis:auto}
 .cat+.cat{margin-top:44px}
 .cat-h{margin-bottom:16px}
-.cat-h h2{font-size:28px}
-.cat-note{font-size:14px}
 .tile:hover{border-color:#B4BBD2;box-shadow:0 10px 26px rgba(30,40,70,.09)}
 .tile:hover>.go{background:var(--accent);color:var(--bg-c)}
 .karten .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .karten .tile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"p p" "l l" "t t" "d d" "u g";align-content:stretch;column-gap:10px;padding:20px 20px 18px;border-radius:20px}
-.karten .tile>.lab{display:block;font-size:12.5px}
-.karten .tile>.ttl{margin-top:2px;font-size:20px}
+.karten .tile>.lab{display:block}
+.karten .tile>.ttl{margin-top:2px}
 .karten .ttl .tw{display:inline}
 .karten .tile>.dsc{display:block;margin-top:7px}
 .karten .tile>.lv{display:none}
-.karten .tile>.st{align-self:end;padding-bottom:9px;font-size:12px}
-.karten .tile>.new{align-self:end;justify-self:start;margin-bottom:7px}
+.karten .tile>.st{align-self:end;padding-bottom:9px}
+.karten .tile>.new{align-self:end;justify-self:start;margin-bottom:9px}
 .karten .tile>.go{display:flex;align-self:end;margin-top:16px}
 .karten .tile>.tic{width:88px;height:88px;margin-bottom:14px;border-radius:16px}
 .karten .tile>.ic{width:58px;height:58px;margin-bottom:16px;border-radius:16px}
 .karten .ic svg{width:29px;height:29px}
 .karten.mit-icon .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.karten.mit-icon .tile>.ttl{font-size:22px}
-.dunkel .tile:hover{border-color:var(--accent-d);background:var(--accent-d)}
-.dunkel .tile:hover>.go{background:#fff;color:var(--accent)}
+.dk>.tile:hover{border-color:var(--accent-d);background:var(--accent-d)}
+.dk>.tile:hover>.go{background:#fff;color:var(--accent)}
 .breit .grid{grid-template-columns:minmax(0,1fr)}
 .breit .tile{min-height:74px;padding:16px 22px;border-radius:18px}
-.breit .tile>.ttl{font-size:19px}
 /* 단어: 왼쪽에 Vokalab, 오른쪽에 나머지 일곱 자료를 한 줄에 하나씩 */
 .wort .zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
 .liste .grid{padding:6px 24px;border-radius:22px}
 .liste .tile{min-height:66px;padding:10px 0}
 .liste .tile:hover{box-shadow:none}
-.liste .tile>.ttl{font-size:18px;transition:color .15s}
-.liste .tile>.lab{font-size:12.5px}
+.liste .tile>.ttl{transition:color .15s}
 .liste .grid .tile:hover>.ttl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#B4BBD2}
 .liste .vk{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"l l" "t t" "d d" "u g";align-content:stretch;margin:0;padding:28px 28px 24px;border-radius:24px}
-.liste .vk>.lab{font-size:15px}
-.liste .vk>.ttl{align-self:end;font-size:34px;line-height:1.25;letter-spacing:-.025em}
-.vk>.dsc{display:block;margin:12px 0 26px;font-size:15px;line-height:1.65;opacity:.92}
-.liste .vk>.new{justify-self:start;padding:0 9px;font-size:13px;line-height:24px}
+.liste .vk>.ttl{align-self:end;font-size:var(--f-h2);line-height:1.25;letter-spacing:-.025em}
+.vk>.dsc{display:block;margin:10px 0 26px;line-height:1.65;opacity:.92}
+.liste .vk>.new{justify-self:start}
 .vk>.go{display:flex;align-self:end;width:44px;height:44px}
 .liste .vk:hover{border-color:#13897F;background:#13897F;box-shadow:0 10px 26px rgba(30,40,70,.12)}
 .vk:hover>.go{background:#fff;color:#0F766E}
-/* 시험: 묶음을 두 줄로 나란히 */
-.mt .gruppen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-items:start}
-.mt-group{margin:0}
-.mt-group:last-child:nth-child(odd){grid-column:1/-1}
-.mt-h{margin-bottom:10px;font-size:17px}
-.mt-group .tile{min-height:62px;column-gap:18px}
-.mt-group .tile>.ttl{min-width:38px;font-size:20px}
-.mt-group .tile.lang{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t m u"}
-.metas .meta,.metas .tag{padding:3px 10px;font-size:12px}
+/* 시험: 기관의 상자를 두 개씩 나란히 */
+.mt .gruppen{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.mt .gruppen>:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media (min-width:901px) and (max-width:1120px){
 .karten .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tb-in{gap:14px}
-.soda-tabs a{padding:0 12px;font-size:15.5px}
+.soda-tabs a{padding:0 12px}
 .ib .mem-t{max-width:5.5em}
 }
 /* ───────── 컴퓨터(폭 1240px 이상): 탭 없이 한 화면 (2026.12.24, README 「목차의 다섯 탭」의 「컴퓨터 화면」) ─────────
    탭 하나(.tp)가 열 하나입니다. 왼쪽 열에 홈 탭의 내용(오늘 할 것, 모양은 assets/lern/toc.css), 오른쪽에 나머지 네 탭의 자료를 나란히 놓습니다.
      1240~1699px  자료 세 열: 교재·문법 | 훈련 + 단어 | 시험
      1700px 이상  자료 네 열: 교재·문법 | 훈련 | 단어 | 시험
+   열과 열 사이에는 세로선을 긋고, 묶음은 상자 없이 가는 가로선으로 나눕니다. 색을 채운 칸은 지금 할 것 · 문법 교재와 문법 연습(남색) · Vokalab(청록)뿐입니다.
    탭 버튼은 숨기고, 열 머리에 탭 이름(.tp>h1)을 작은 글씨로 보입니다. 검색 · 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l, assets/lern/toc.js 가 채움)에 있습니다.
-   공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮기고, 시험은 기관마다 레벨을 버튼으로 나란히 놓습니다(NEW 는 버튼이 좁아 기관 이름 오른쪽에. 아래 스크립트가 .mt-n 으로 넣음).
-   글자: 자료 제목 16.5px(1400px부터 17px, 1900px부터 18px), 가장 작은 글자 12px. 열 폭은 273px 아래로 내려가지 않습니다.
+   모든 묶음이 같은 줄 모양입니다: 위에 분류(단계 · 시험 이름), 아래에 이름, 오른쪽 끝에 NEW. 공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮깁니다.
+   글씨 크기는 위의 「글씨」 값(--f-…)을 씁니다. 열 폭은 265px 아래로 내려가지 않습니다.
    901~1239px 는 위의 「컴퓨터(901px 이상)」 그대로입니다. 이 아래의 규칙은 그 규칙을 덮어쓰도록 #inhalt 로 시작합니다. */
-.tb-s,.tb-l,.mt-n{display:none}
+.tb-s,.tb-l{display:none}
 @media (min-width:1240px){
-:root{--cmax:372px;--cg:28px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);--f-ttl:16.5px;--f-lab:12.5px;--f-h2:22px;--f-cap:13px;
+:root{--cmax:372px;--cg:36px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);
 --gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(3,minmax(0,var(--cmax))) minmax(calc(var(--sm) - var(--cg)),1fr);
 --tw:calc(320px + var(--cmax)*3 + var(--cg)*3 + var(--sm)*2)}
 /* 위쪽 띠: 아래의 열과 같은 칸에 맞춤. 로고는 오늘 열 위, 검색은 자료 첫 열 위 */
@@ -336,115 +330,107 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .tb-s{display:block;grid-column:3;min-width:0}
 .tb-t{grid-column:4/-2;justify-self:end;margin:0 46px 0 0}
 .tb-l{display:flex;gap:2px;margin:0 8px 0 0}
-.tb-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font-size:15px;font-weight:700;white-space:nowrap;color:var(--text-s);transition:background .15s,color .15s}
+.tb-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font-size:var(--f-sub);font-weight:600;white-space:nowrap;color:var(--text-s);transition:background .15s,color .15s}
 .tb-l a:hover{background:var(--bg-s);color:var(--accent)}
-.tb-l a b{margin-left:5px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.tb-l a b{margin-left:5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .tb-l a:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
 html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;right:max(calc(var(--sm) - 6px),calc((100% - var(--tw))/2 + var(--sm) - 6px))}
 
-/* 뼈대 */
-#inhalt{display:grid;grid-template-columns:var(--gt);grid-template-rows:auto auto auto 1fr;column-gap:var(--cg);align-items:start;align-content:start}
+/* 뼈대. 열을 세로로 끝까지 늘여(stretch) 사이의 선이 위쪽 띠에서 화면 끝까지 이어지게 함 */
+#inhalt{display:grid;grid-template-columns:var(--gt);grid-template-rows:auto auto auto 1fr;column-gap:var(--cg);align-items:stretch;align-content:start}
 #inhalt>.tb{grid-column:1/-1}
-#inhalt .tp{min-width:0;max-width:none;margin:0;padding:24px 0 0;animation:none;scroll-margin-top:76px}
+#inhalt .tp{position:relative;min-width:0;max-width:none;margin:0;padding:24px 0 36px;animation:none;scroll-margin-top:76px}
 #inhalt .tp[hidden]{display:block!important}
-#inhalt .tp[data-tab="grammatik"]{grid-column:3;grid-row:2/5;padding-bottom:36px}
-#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2}
-#inhalt .tp[data-tab="wortschatz"]{grid-column:4;grid-row:3;padding-top:28px;padding-bottom:36px}
-#inhalt .tp[data-tab="modelltest"]{grid-column:5;grid-row:2/5;padding-bottom:36px}
-/* 홈의 링크(#grammatik …)나 주소로 탭을 가리켜 왔을 때: 그 열을 잠깐 표시 */
-@keyframes tpHin{0%,55%{box-shadow:0 0 0 10px var(--accent-bg)}100%{box-shadow:0 0 0 10px transparent}}
-#inhalt .tp.hin{border-radius:14px;animation:tpHin 1.8s ease-out both}
+#inhalt .tp[data-tab="grammatik"]{grid-column:3;grid-row:2/5}
+#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2;padding-bottom:0}
+#inhalt .tp[data-tab="wortschatz"]{grid-column:4;grid-row:3/5;padding-top:28px}
+#inhalt .tp[data-tab="modelltest"]{grid-column:5;grid-row:2/5}
+#inhalt .tp:not(.home)::before{content:'';position:absolute;top:0;bottom:0;left:calc(var(--cg)/-2);width:1px;background:var(--bd)}
+/* 홈의 링크(#grammatik …)나 주소로 탭을 가리켜 왔을 때: 그 열을 선과 선 사이만큼 잠깐 표시 */
+@keyframes tpHin{0%,55%{background-color:var(--accent-bg);box-shadow:0 0 0 calc(var(--cg)/2 - 1px) var(--accent-bg)}100%{background-color:transparent;box-shadow:0 0 0 calc(var(--cg)/2 - 1px) transparent}}
+#inhalt .tp.hin{clip-path:inset(0 calc(var(--cg)/-2));animation:tpHin 1.8s ease-out both}
 
 /* 열 머리: 탭 이름을 작은 글씨로, 그 아래에 묶음 이름 */
-#inhalt .tp:not(.home)>h1.vh{position:static;width:auto;height:19px;overflow:visible;clip-path:none;margin:0 0 1px;font-size:var(--f-cap);font-weight:700;line-height:19px;white-space:nowrap;color:var(--text-m)}
-#inhalt .cat+.cat{margin-top:24px}
+#inhalt .tp:not(.home)>h1.vh{position:static;width:auto;height:19px;overflow:visible;clip-path:none;margin:0 0 1px;font-size:var(--f-lab);font-weight:500;line-height:19px;white-space:nowrap;color:var(--text-m)}
+#inhalt .cat+.cat{margin-top:26px}
 #inhalt .cat-h{margin:0 0 11px;gap:4px 10px}
-#inhalt .cat-h h2{font-size:var(--f-h2);line-height:1.3}
-#inhalt .cat-note{order:2;flex-basis:100%;font-size:13px;line-height:1.45}
-#inhalt .cat-h .tag{order:1;font-size:12px}
-/* 묶음마다 상자 하나, 한 줄에 자료 하나. 줄 전체가 누르는 자리이고 마우스를 올리면 바탕이 바뀜 */
-#inhalt .grid{grid-template-columns:minmax(0,1fr);gap:0;padding:3px 0;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);overflow:hidden}
-#inhalt .grid li+li{border-top:0;background:linear-gradient(var(--bd-l),var(--bd-l)) top center/calc(100% - var(--bp)*2) 1px no-repeat}
-#inhalt .tile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"l u" "t u";align-content:center;column-gap:14px;min-height:55px;margin:0;padding:7px var(--bp);border:0;border-radius:0;background:none;box-shadow:none;transition:background .12s}
-#inhalt .tile>.lab{display:block;font-size:var(--f-lab);line-height:1.4}
-#inhalt .tile>.ttl{margin:0;font-size:var(--f-ttl);line-height:1.3}
+/* 한 줄에 자료 하나, 줄 사이에 가는 선. 줄 전체가 누르는 자리이고 마우스를 올리면 바탕이 바뀜(바탕만 좌우로 10px 나감) */
+#inhalt .grid{grid-template-columns:minmax(0,1fr);gap:0;padding:0;border:0;border-radius:0;background:none}
+#inhalt .grid li+li{border-top:1px solid var(--bd-l)}
+#inhalt .tile{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none;grid-template-areas:"l u" "t u";align-content:center;column-gap:14px;min-height:55px;margin:0 -10px;padding:7px 10px;border:0;border-radius:10px;background:none;box-shadow:none;transition:background .12s}
+#inhalt .tile>.lab{display:block;line-height:1.4}
+#inhalt .tile>.ttl{margin:0;line-height:1.3}
 #inhalt .tile>.dsc,#inhalt .tile>.go{display:none}
-#inhalt .tile>.st{align-self:center;padding:0;font-size:12px;font-weight:500;line-height:1.4}
-#inhalt .tile>.new{align-self:center;justify-self:end;margin:0;padding:0 7px;font-size:12px;line-height:20px}
+#inhalt .tile>.st{align-self:center;padding:0;line-height:1.4}
+#inhalt .tile>.new{align-self:center;justify-self:end;margin:0}
 #inhalt .grid a.tile:hover{background:var(--bg-s)}
 #inhalt .grid a.tile:hover>.ttl{text-decoration:none}
-#inhalt .tile:focus-visible{outline-offset:-3px;border-radius:14px}
-/* 교재: 작은 그림, 단계를 제목 위에 */
-#inhalt .buecher .tile{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"p v u" "p t u";column-gap:13px;min-height:58px;padding:7px var(--bp);border-radius:0}
+#inhalt .tile:focus-visible{outline-offset:-3px}
+/* 교재: 작은 그림, 단계를 제목 위에. 첫 그림의 위쪽을 옆 열의 색칸 위쪽에 맞춤 */
+#inhalt .buecher .cat-h,#inhalt .mit-icon .cat-h{margin-bottom:3px}
+#inhalt .buecher .tile{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"p v u" "p t u";column-gap:13px;min-height:58px;padding:7px 10px;border-radius:10px}
 #inhalt .buecher .tile>.tic{width:44px;height:44px;margin:0;border-radius:11px}
 #inhalt .buecher .tile>.lab{display:none}
-#inhalt .buecher .tile>.ttl{font-size:var(--f-ttl)}
 #inhalt .buecher .ttl .tw{display:inline}
-#inhalt .buecher .tile>.lv{display:block;font-size:var(--f-lab);line-height:1.4}
+#inhalt .buecher .tile>.lv{display:block;align-self:end;line-height:1.4}
+#inhalt .buecher .tile>.ttl{align-self:start}
 #inhalt .buecher .tile.soon{border:0;background:none}
-/* 문법: 남색 상자 */
-#inhalt .dunkel .grid{border-color:var(--accent);background:var(--accent)}
-#inhalt .dunkel .grid li+li{background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16))}
-#inhalt .dunkel .tile{border:0;background:none}
-#inhalt .dunkel .grid a.tile:hover{border:0;background:rgba(255,255,255,.09)}
-html[data-theme="dark"] #inhalt .dunkel .grid{border-color:#33416A;background:#33416A}
+/* 문법: 교재와 연습 두 줄을 남색 칸 하나로 붙임(o 위, u 아래) */
+#inhalt .dk>.tile{min-height:57px;margin:0;padding:8px var(--bp);border-radius:0;background:var(--accent)}
+#inhalt .dk.o>.tile{border-radius:18px 18px 0 0}
+#inhalt .dk.u>.tile{border-radius:0 0 18px 18px}
+#inhalt .dk+.dk{position:relative;border-top:0}
+#inhalt .dk+.dk::before{content:'';position:absolute;z-index:1;top:0;left:var(--bp);right:var(--bp);height:1px;background:rgba(255,255,255,.18);pointer-events:none}
+#inhalt .dk+li:not(.dk){margin-top:5px;border-top:0}
+#inhalt .grid .dk>a.tile:hover{background:var(--accent-d)}
+#inhalt .dk>.tile:focus-visible{outline-offset:-4px;border-radius:16px}
+html[data-theme="dark"] #inhalt .dk>.tile{background:#33416A}
+html[data-theme="dark"] #inhalt .grid .dk>a.tile:hover{background:#3D4D7C}
 /* 공부법 */
-#inhalt .breit .tile{grid-template-areas:"t u";min-height:55px;padding:7px var(--bp);border-radius:0}
-#inhalt .breit .tile>.ttl{font-size:var(--f-ttl)}
+#inhalt .breit .cat-h{margin-bottom:3px}
+#inhalt .breit .tile{grid-template-areas:"t u";min-height:46px}
 /* 훈련: 아이콘 */
 #inhalt .mit-icon .grid{gap:0}
-#inhalt .mit-icon .tile{grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"p l u" "p t u";column-gap:13px;min-height:58px;padding:7px var(--bp);border-radius:0}
+#inhalt .mit-icon .tile{grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"p l u" "p t u";column-gap:13px;min-height:58px;padding:7px 10px;border-radius:10px}
 #inhalt .mit-icon .tile>.ic{width:42px;height:42px;margin:0;border-radius:12px}
 #inhalt .mit-icon .ic svg{width:22px;height:22px}
-#inhalt .mit-icon .tile>.ttl{font-size:var(--f-ttl)}
-/* 단어: Vokalab 은 청록 칸, 나머지는 한 상자 */
+/* 단어: Vokalab 은 청록 칸, 나머지는 줄로 */
 #inhalt .wort .zwei{display:block}
-#inhalt .liste .tile{min-height:55px;padding:7px var(--bp)}
-#inhalt .liste .tile>.ttl{font-size:var(--f-ttl)}
-#inhalt .liste .tile>.lab{font-size:var(--f-lab)}
-#inhalt .liste .vk{grid-template-rows:none;grid-template-areas:"l u" "t u";min-height:82px;margin:0 0 9px;padding:13px var(--bp);border:1px solid #0F766E;border-radius:18px;background:#0F766E}
-#inhalt .liste .vk>.lab{font-size:13.5px}
-#inhalt .liste .vk>.ttl{align-self:auto;font-size:19px;line-height:1.3;letter-spacing:-.015em}
-#inhalt .liste .vk:hover{border-color:#13897F;background:#13897F;box-shadow:none}
+#inhalt .liste .tile{min-height:55px;padding:7px 10px}
+#inhalt .liste .vk{grid-template-rows:none;grid-template-areas:"l u" "t u";min-height:76px;margin:0 0 5px;padding:12px var(--bp);border:0;border-radius:18px;background:#0F766E}
+#inhalt .liste .vk>.ttl{align-self:auto;font-size:calc(var(--f-ttl) + 1.5px);line-height:1.3;letter-spacing:-.01em}
+#inhalt .liste .vk:hover{background:#13897F;box-shadow:none}
 #inhalt .liste .vk:focus-visible{outline-offset:2px;border-radius:18px}
-/* 시험: 기관마다 이름 한 줄(오른쪽에 NEW, 일부 레벨만 바뀌었으면 그 레벨을 함께), 그 아래에 레벨을 버튼으로 나란히 */
-#inhalt .mt .gruppen{display:block}
-#inhalt .mt-group{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;margin:16px 0 0}
-#inhalt .mt-group:first-child{margin-top:4px}
-#inhalt .mt-h{margin:0 0 7px;font-size:14.5px;line-height:1.4}
-#inhalt .mt-n{display:flex;align-items:baseline;gap:7px;font-size:12.5px;font-weight:700;line-height:1.4;white-space:nowrap;color:var(--text-s)}
-#inhalt .mt-group .grid{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;border-radius:0;background:none;overflow:visible}
-#inhalt .mt-group .grid li,#inhalt .mt-group .grid li+li{flex:1 1 auto;min-width:0;border:0;background:none}
-#inhalt .mt-group .tile{display:flex;flex-direction:column;flex-wrap:nowrap;align-content:normal;align-items:center;justify-content:center;gap:1px;min-height:57px;padding:8px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);text-align:center;transition:border-color .15s,background .12s}
-#inhalt .mt-group .grid a.tile:hover{border-color:#B4BBD2;background:var(--bg-s)}
-#inhalt .mt-group .tile:focus-visible{outline-offset:2px}
-#inhalt .mt-group .tile>.ttl{min-width:0;font-size:var(--f-ttl);white-space:nowrap}
-#inhalt .mt-group .tile>.metas{gap:4px}
-#inhalt .mt-group .metas .meta{padding:0;background:none;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text-m)}
-#inhalt .mt-group .metas .tag{padding:2px 8px;font-size:12px}
-#inhalt .mt-group .tile>.new{display:none}
-#inhalt .mt-group .tile.mehr{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:flex-start;gap:4px 10px;text-align:left}
-#inhalt .mt-group .tile.lang{align-items:flex-start;gap:5px;padding:11px 14px 12px;text-align:left}
-#inhalt .mt-group .tile.lang>.ttl,#inhalt .mt-group .tile.lang>.metas{align-self:flex-start}
-html[data-theme="dark"] #inhalt .mt-group .grid a.tile:hover{border-color:#44506A}
+/* 시험: 다른 열과 같은 줄. 안내(페이퍼 · 디지털, 해설)는 첫 줄의 높이를 옆 열과 맞추려고 열 머리의 작은 글씨 줄, 탭 이름 뒤로 올림 */
+#inhalt .mt .cat-h{position:relative;margin-bottom:3px}
+#inhalt .mt .cat-i{position:absolute;top:-20px;left:0;display:block;height:19px;font-size:var(--f-lab);font-weight:500;line-height:19px;white-space:nowrap;color:var(--text-m)}
+#inhalt .mt .cat-i::before{content:'시험 ';visibility:hidden;white-space:pre}
+#inhalt .mt .cat-note{font-size:inherit;line-height:inherit}
+#inhalt .mt .cat-note::before{content:'· '}
+#inhalt .mt .cat-i .tag{padding:0;background:none;font:inherit;color:inherit}
+#inhalt .mt .cat-i .tag::before{content:' · ';white-space:pre}
+#inhalt .mt .gruppen{display:block;padding-top:1.5px}   /* 첫 줄의 글자가 교재 · 훈련 열의 첫 줄과 같은 높이에 오게 */
+#inhalt .mt .grid+.grid{border-top:1px solid var(--bd)}   /* 기관이 바뀌는 자리는 조금 진하게 */
+#inhalt .mt .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l l u" "t m u";column-gap:8px}
 }
-/* 넓은 노트북: 글자 한 단계 크게 */
 @media (min-width:1400px){
-:root{--cg:32px;--f-ttl:17px;--f-lab:13px}
+:root{--cg:40px}
 }
 /* 넓은 모니터: 자료 네 열(교재·문법 | 훈련 | 단어 | 시험) */
 @media (min-width:1700px){
 :root{--c4:304px;--gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(4,minmax(0,var(--c4))) minmax(calc(var(--sm) - var(--cg)),1fr);--tw:calc(320px + var(--c4)*4 + var(--cg)*4 + var(--sm)*2)}
-#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2/5;padding-bottom:36px}
+#inhalt .tp[data-tab="training"]{grid-column:4;grid-row:2/5}
 #inhalt .tp[data-tab="wortschatz"]{grid-column:5;grid-row:2/5;padding-top:24px}
 #inhalt .tp[data-tab="modelltest"]{grid-column:6}
 }
-/* 큰 모니터: 글자와 간격을 더 크게 */
+/* 큰 모니터: 간격을 더 넓게 */
 @media (min-width:1900px){
-:root{--c4:320px;--cg:36px;--sm:40px;--bp:18px;--f-ttl:18px;--f-lab:13.5px;--f-h2:24px;--f-cap:13.5px}
-#inhalt .tile{min-height:61px}
-#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:65px}
-#inhalt .liste .vk>.ttl{font-size:20.5px}
+:root{--c4:320px;--cg:44px;--sm:40px;--bp:18px}
+#inhalt .tile,#inhalt .liste .tile{min-height:59px}
+#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:62px}
+#inhalt .buecher .cat-h,#inhalt .mit-icon .cat-h,#inhalt .breit .cat-h,#inhalt .mt .cat-h{margin-bottom:1px}
+#inhalt .dk>.tile{min-height:60px}
+#inhalt .liste .vk{min-height:78px}
 }
 /* 낮은 창(노트북, 높이 760px 이하): 줄 높이와 위아래 여백만 조금 줄임. 글자 크기는 그대로 */
 @media (min-width:1240px) and (max-height:760px){
@@ -452,21 +438,20 @@ html[data-theme="dark"] #inhalt .mt-group .grid a.tile:hover{border-color:#44506
 html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:7px}
 #inhalt .tp{padding-top:18px}
 #inhalt .tp[data-tab="wortschatz"]{padding-top:22px}
-#inhalt .tile,#inhalt .liste .tile{min-height:53px;padding:6px var(--bp)}
-#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:56px;padding:6px var(--bp)}
+#inhalt .tile,#inhalt .liste .tile{min-height:52px;padding-top:6px;padding-bottom:6px}
+#inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:55px;padding-top:6px;padding-bottom:6px}
 #inhalt .buecher .tile>.tic{width:42px;height:42px}
 #inhalt .mit-icon .tile>.ic{width:40px;height:40px}
 #inhalt .cat+.cat{margin-top:20px}
 #inhalt .cat-h{margin-bottom:9px}
-#inhalt .liste .vk{min-height:72px;padding:10px var(--bp)}
-#inhalt .mt-group{margin-top:12px}
-#inhalt .mt-group .tile{min-height:52px;padding:6px 14px}
-#inhalt .mt-group .tile.lang{padding:9px 14px 10px}
+#inhalt .buecher .cat-h,#inhalt .mit-icon .cat-h,#inhalt .breit .cat-h,#inhalt .mt .cat-h{margin-bottom:2px}
+#inhalt .dk>.tile{min-height:54px;padding:6px var(--bp)}
+#inhalt .liste .vk{min-height:68px;padding:9px var(--bp)}
 }
 @media (min-width:1700px) and (max-height:760px){
 #inhalt .tp[data-tab="wortschatz"]{padding-top:18px}
 }
-@media (prefers-reduced-motion:reduce){#inhalt .tp.hin{animation:none;box-shadow:0 0 0 10px var(--accent-bg)}}
+@media (prefers-reduced-motion:reduce){#inhalt .tp.hin{animation:none;background-color:var(--accent-bg);box-shadow:0 0 0 calc(var(--cg)/2 - 1px) var(--accent-bg)}}
 @media print{.soda-tabs,.tb-t{display:none!important}}
 </style>
 <noscript><style>#inhalt[hidden],#inhalt .tp[hidden]{display:block!important}@media (min-width:1240px){#inhalt[hidden]{display:grid!important}}</style></noscript>
@@ -495,15 +480,15 @@ html[data-theme="dark"] .cta.sub:hover{color:var(--accent)}
 html[data-theme="dark"] .soda-tabs a[aria-current] i{background:#2B3550}
 html[data-theme="dark"] .tile:hover{border-color:#44506A;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 html[data-theme="dark"] .tile>.go{color:#C8D0EA}
-html[data-theme="dark"] .tile>.new,html[data-theme="dark"] .mt-n>.new{color:#14181E}
-html[data-theme="dark"] .dunkel .tile>.new{color:#33416A}
+html[data-theme="dark"] .tile>.new{color:#14181E}
+html[data-theme="dark"] .dk>.tile>.new{color:#33416A}
 html[data-theme="dark"] .vk>.new{color:#0F766E}
 html[data-theme="dark"] .tile:hover>.go{background:#AEB9DD;color:#14181E}
 html[data-theme="dark"] .buecher .tile.soon{border-color:#3B486E}
-html[data-theme="dark"] .dunkel .tile{border-color:#33416A;background:#33416A}
-html[data-theme="dark"] .dunkel .tile:hover{border-color:#3D4D7C;background:#3D4D7C}
-html[data-theme="dark"] .dunkel .tile>.go{color:#fff}
-html[data-theme="dark"] .dunkel .tile:hover>.go{background:#fff;color:#33416A}
+html[data-theme="dark"] .dk>.tile{border-color:#33416A;background:#33416A}
+html[data-theme="dark"] .dk>.tile:hover{border-color:#3D4D7C;background:#3D4D7C}
+html[data-theme="dark"] .dk>.tile>.go{color:#fff}
+html[data-theme="dark"] .dk>.tile:hover>.go{background:#fff;color:#33416A}
 html[data-theme="dark"] .vk>.go{color:#fff}
 html[data-theme="dark"] .vk:hover>.go{background:#fff;color:#0F766E}
 html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
@@ -570,11 +555,11 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
         <li><div class="tile soon" aria-disabled="true"><img class="tic" src="assets/lehrbuch/beruf.webp" alt="" width="88" height="88"><span class="lab">SODA Beruf</span><b class="ttl">직장인<span class="tw"> 독일어</span></b><span class="lv">B2</span><span class="dsc">B2, 일터에서 쓰는 독일어</span><span class="st">작업 중</span></div></li>
       </ul>
     </section>
-    <section class="cat dunkel karten" aria-labelledby="cat-grammatik">
+    <section class="cat karten" aria-labelledby="cat-grammatik">
       <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="grammatik/" data-upd="2026.12.20"><span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="grammatik/#/uebungen" data-upd="2026.12.20"><span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="dk o"><a class="tile" href="grammatik/" data-upd="2026.12.20"><span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li class="dk u"><a class="tile" href="grammatik/#/uebungen" data-upd="2026.12.20"><span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="formentrainer/" data-upd="2026.12.19"><span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="fehlerklinik/" data-upd="2026.12.19"><span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="satzwerkstatt/" data-upd="2026.12.24"><span class="lab">Satzwerkstatt</span><b class="ttl">문장 강화</b><span class="dsc">문형과 어순으로 독일어 문장 세우기</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
@@ -625,42 +610,27 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
   <div class="tp" data-tab="modelltest" hidden>
     <h1 class="vh" tabindex="-1">시험</h1>
     <section class="cat mt liste" aria-labelledby="cat-modelltest">
-      <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-note">페이퍼 시험과 디지털 시험 · 말하기 실전 연습</span><span class="tag">가이드·해설 포함</span></header>
+      <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-i"><span class="cat-note">페이퍼 시험과 디지털 시험</span><span class="tag">가이드·해설 포함</span></span></header>
       <div class="gruppen">
-        <div class="mt-group" role="group" aria-labelledby="mt-goethe-h">
-          <h3 class="mt-h" id="mt-goethe-h">Goethe-Zertifikat</h3>
-          <ul class="grid">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-upd="2026.12.24" data-n="Goethe A2"><b class="ttl">A2</b><span class="metas"><span class="meta">10개</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-upd="2026.12.24" data-n="Goethe B1"><b class="ttl">B1</b><span class="metas"><span class="meta">10개</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-upd="2026.12.24" data-n="Goethe B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span></a></li>
-          </ul>
-        </div>
-        <div class="mt-group" role="group" aria-labelledby="mt-telc-h">
-          <h3 class="mt-h" id="mt-telc-h">telc Deutsch</h3>
-          <ul class="grid">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-upd="2026.12.24" data-n="telc B1"><b class="ttl">B1</b><span class="metas"><span class="meta">8개</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-upd="2026.12.24" data-n="telc B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-upd="2026.12.24" data-n="telc C1 Hochschule"><b class="ttl">C1 Hochschule</b><span class="metas"><span class="meta">8개</span></span></a></li>
-          </ul>
-        </div>
-        <div class="mt-group" role="group" aria-labelledby="mt-testdaf-h">
-          <h3 class="mt-h" id="mt-testdaf-h">TestDaF</h3>
-          <ul class="grid">
-          <li><a class="tile" href="testdaf/" data-upd="2026.12.24" data-n="TestDaF"><b class="ttl">TDN 3–5</b><span class="metas"><span class="meta">3개</span><span class="tag">디지털 전용</span><span class="tag">전체 시험</span></span></a></li>
-          </ul>
-        </div>
-        <div class="mt-group" role="group" aria-labelledby="mt-dtz-h">
-          <h3 class="mt-h" id="mt-dtz-h">DTZ · Deutsch-Test für Zuwanderer</h3>
-          <ul class="grid">
-          <li><a class="tile" href="dtz/" data-upd="2026.12.23" data-n="DTZ"><b class="ttl">A2–B1</b><span class="metas"><span class="meta">2개</span><span class="tag">페이퍼 전용</span></span></a></li>
-          </ul>
-        </div>
-        <div class="mt-group" role="group" aria-labelledby="mt-sprechen-h">
-          <h3 class="mt-h" id="mt-sprechen-h">SODA Sprechen</h3>
-          <ul class="grid">
-          <li><a class="tile lang" href="sprechen/" data-upd="2026.12.24" data-n="말하기 실전 연습"><b class="ttl">말하기 실전 연습</b><span class="metas"><span class="meta">시험관·파트너와 Teil별 연습</span><span class="tag">수강생 전용 · 로그인</span></span></a></li>
-          </ul>
-        </div>
+        <ul class="grid" aria-label="Goethe-Zertifikat">
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-upd="2026.12.24" data-n="Goethe A2"><span class="lab">Goethe-Zertifikat</span><b class="ttl">A2</b><span class="metas">10개</span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-upd="2026.12.24" data-n="Goethe B1"><span class="lab">Goethe-Zertifikat</span><b class="ttl">B1</b><span class="metas">10개</span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-upd="2026.12.24" data-n="Goethe B2"><span class="lab">Goethe-Zertifikat</span><b class="ttl">B2</b><span class="metas">7개</span></a></li>
+        </ul>
+        <ul class="grid" aria-label="telc Deutsch">
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-upd="2026.12.24" data-n="telc B1"><span class="lab">telc Deutsch</span><b class="ttl">B1</b><span class="metas">8개</span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-upd="2026.12.24" data-n="telc B2"><span class="lab">telc Deutsch</span><b class="ttl">B2</b><span class="metas">7개</span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-upd="2026.12.24" data-n="telc C1 Hochschule"><span class="lab">telc Deutsch</span><b class="ttl">C1 Hochschule</b><span class="metas">8개</span></a></li>
+        </ul>
+        <ul class="grid" aria-label="TestDaF">
+          <li><a class="tile" href="testdaf/" data-upd="2026.12.24" data-n="TestDaF"><span class="lab">TestDaF</span><b class="ttl">TDN 3–5</b><span class="metas">3개 · 디지털 전용 · 전체 시험</span></a></li>
+        </ul>
+        <ul class="grid" aria-label="DTZ">
+          <li><a class="tile" href="dtz/" data-upd="2026.12.23" data-n="DTZ"><span class="lab">DTZ · Deutsch-Test für Zuwanderer</span><b class="ttl">A2–B1</b><span class="metas">2개 · 페이퍼 전용</span></a></li>
+        </ul>
+        <ul class="grid" aria-label="SODA Sprechen">
+          <li><a class="tile" href="sprechen/" data-upd="2026.12.24" data-n="말하기 실전 연습" title="시험관·파트너와 Teil별 연습"><span class="lab">SODA Sprechen</span><b class="ttl">말하기 실전 연습</b><span class="metas">수강생 전용 · 로그인</span></a></li>
+        </ul>
       </div>
     </section>
   </div>
@@ -752,35 +722,21 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
   /* NEW: 바뀐 지 3일이 안 된 자료에만 붙입니다(2026.12.24. 그전에는 칸마다 업데이트 날짜를 적었음). 바뀐 날은 칸의 data-upd 에 있습니다.
      그날 0시(한국 시간)부터 72시간을 셉니다: 24일에 바꾼 자료는 26일까지 보이고 27일 0시에 저절로 없어집니다. 어느 나라에서 열어도 같습니다 */
   function frisch(s,now){var m=/^(\d{4})\.(\d\d)\.(\d\d)$/.exec(s||''),age=m?(now-Date.UTC(+m[1],m[2]-1,+m[3])+324e5)/864e5:9;return age>-1&&age<3;}
-  function mark(){var e=d.createElement('span');e.className='new';e.textContent='NEW';return e;}
   function neu(){
     var now=Date.now();
     each(toc.querySelectorAll('.tile[data-upd]'),function(t){
       var on=frisch(t.getAttribute('data-upd'),now), e=t.querySelector('.new');
-      if(on&&!e) t.insertBefore(mark(),t.querySelector('.go')); else if(!on&&e) t.removeChild(e);
-    });
-    /* 컴퓨터(폭 1240px 이상)의 시험 열: 레벨 버튼이 좁아 기관 이름 오른쪽에 하나만 둡니다(.mt-n). 일부 레벨만 바뀌었으면 「B1 NEW」처럼 그 레벨을 함께 적습니다 */
-    each(toc.querySelectorAll('.mt-group'),function(g){
-      var all=g.querySelectorAll('.tile'), hd=g.querySelector('.mt-h'), box=g.querySelector('.mt-n'), nm=[];
-      each(all,function(t){if(t.querySelector('.new'))nm.push(t.querySelector('.ttl').textContent);});
-      if(box) g.removeChild(box);
-      if(!nm.length||!hd) return;
-      box=d.createElement('span'); box.className='mt-n';
-      if(nm.length<all.length) box.appendChild(d.createTextNode(nm.join(' · ')+' '));
-      box.appendChild(mark());
-      g.insertBefore(box,hd.nextSibling);
+      if(on&&!e){e=d.createElement('span');e.className='new';e.textContent='NEW';t.insertBefore(e,t.querySelector('.go'));}
+      else if(!on&&e) t.removeChild(e);
     });
   }
   neu();
   d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')neu();});   /* 열어 둔 채 날이 바뀐 화면 */
-
-  /* 시험: 「디지털 전용」 같은 표시(.tag)가 붙은 칸은 컴퓨터 화면에서 가운데 정렬 대신 한 줄로 놓도록 mehr 를 붙입니다(스타일의 .tile.mehr) */
-  each(toc.querySelectorAll('.mt-group .tile'),function(t){if(!t.classList.contains('lang')&&t.querySelector('.metas .tag'))t.classList.add('mehr');});
 })();
 </script>
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=cdf5766184">
+<link rel="stylesheet" href="assets/lern/toc.css?v=8b959f51ad">
 <script src="assets/lern/core.js?v=d63699e717" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
 <script src="assets/lern/toc.js?v=3cd3b8f542"></script>
