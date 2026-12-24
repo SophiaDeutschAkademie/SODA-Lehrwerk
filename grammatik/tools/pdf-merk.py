@@ -12,7 +12,7 @@ pdf-build.py 가 불러 쓰는 파일이라 혼자 실행하지 않는다(python
 
 무엇을 비울지는 아래 CFG 에 표마다 적는다. 부록에 표를 새로 넣고 CFG 에 적지 않으면 첫 칸만 보이는 기본 모양이 되고 도구가 「참고」로 알린다.
 만든 뒤에는 원본의 낱말이 왼쪽 반에 빠짐없이 있는지 세어 보고, 빠진 것이 있으면 멈춘다(check_words).
-전체 PDF(syntalab.pdf) 끝에 실리는 부록은 이 파일과 상관없이 교재와 같은 두 단이다.
+전체 PDF(syntalab.pdf) 끝의 부록도 이 쪽들이다: build(base=앞의 쪽 수)가 쪽 번호를 이어 세어 만들고 attach() 가 교재 뒤에 붙인다.
 """
 import collections
 import html as H
@@ -29,6 +29,8 @@ FILES = ('pdf-merk.py', 'pdf-merk.css', 'pdf-merk.js')
 FONT_NAMES = ('Inter', 'Pretendard', 'Lora')         # PDF 에 들어가도 되는 글꼴
 FRONT = 3                                            # 본문 앞의 쪽 수(쓰는 법 1 + 차례 2)
 esc = H.escape
+# 전체 교재에 붙일 때 두 문서 사이의 링크: 이 주소로 적어 두고 attach() 가 그 쪽을 직접 가리키게 바꾼다(TO + 부 번호 · 0 은 첫 쪽 · toc 은 책의 목차)
+TO = 'https://anhang.invalid/'
 WJ = '\u2060'                                        # 줄이 바뀌지 않는 폭 없는 글자
 HAN = re.compile('[가-힣]')
 
@@ -1246,7 +1248,7 @@ def _logo():
     return '<img src="%s" alt="">' % P._asset('assets/logo.png')
 
 
-def first_page():
+def first_page(book=False):
     dark = []
     for y, row in enumerate(QR.split()):
         dark += ['M%d %dh%dv1h-%dz' % (m.start(), y, len(m.group()), len(m.group())) for m in re.finditer('1+', format(int(row, 16), '033b'))]
@@ -1255,22 +1257,24 @@ def first_page():
             '<h1>암기 노트</h1><div class="su">독일어 문법 A1–B2</div>'
             '<div class="ds">Syntalab 1과부터 %d과까지 나온 변화표와 목록 가운데 외워 둘 것만 골라 %s 주제로 모았습니다.</div>'
             '<a class="qr" href="%s"><svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#1f2e4a" d="%s"/></svg>'
-            '<span>설명은 Syntalab 앱에서<br>볼 수 있습니다.</span></a></div>'
+            '<span>%s</span></a></div>'
             '<div class="Rr"><section><h2>쓰는 법</h2><div class="fo">%s</div><ol>%s</ol></section>'
             '<section><h2>기호</h2><dl>%s</dl></section><span class="ac">Sophia Deutsch Akademie</span></div></div>') % (
         _logo(), last, '열두' if n == 12 else '%d개' % n, esc(app), ''.join(dark),
+        '화면으로는 Syntalab 앱에서<br>볼 수 있습니다.' if book else '설명은 Syntalab 앱에서<br>볼 수 있습니다.',
         ''.join('<div>%s%s</div>' % (fold_svg(k), x) for k, x in enumerate(('펴고 읽기', '왼쪽을 뒤로 접기', '빈칸에 답하기', '펴서 맞추기'), 1)),
-        ''.join('<li>%s</li>' % x for x in STEPS), ''.join('<dt>%s</dt><dd>%s</dd>' % x for x in SIGNS))
+        ''.join('<li>%s</li>' % x for x in STEPS),
+        ''.join('<dt>%s</dt><dd>%s</dd>' % (a, '그 내용을 설명한 과. 화면에서 누르면 이 책의 그 과로 갑니다' if book and '3과' in a else b) for a, b in SIGNS))
 
 
-def toc_page(no, parts):
+def toc_page(no, parts, base=0, back=''):
     """차례 한 쪽. 쪽 번호와 제목은 쪽을 나눈 뒤 pdf-merk.js 가 채운다(data-p 의 부 번호)"""
     first = no == 2
     return ('<div class="pg tc" id="%s"><div class="hd"><div>%s<span class="br">SODA Syntalab</span><span class="pill">암기 노트</span>'
             '<span class="pn2">차례</span></div><i></i><div></div></div>%s<div class="toc-l" data-p="%s"></div>'
-            '<div class="ft"><div></div><i></i><div><span></span><span>Sophia Deutsch Akademie<b>%d</b></span></div></div></div>') % (
+            '<div class="ft"><div>%s</div><i></i><div><span></span><span>Sophia Deutsch Akademie<b>%d</b></span></div></div></div>') % (
         'toc' if first else 'toc%d' % no, _logo(),
-        '<h2>차례<small>외운 표에 표시합니다. 제목을 누르면 그 쪽으로 갑니다.</small></h2>' if first else '', ','.join(map(str, parts)), no)
+        '<h2>차례<small>외운 표에 표시합니다. 제목을 누르면 그 쪽으로 갑니다.</small></h2>' if first else '', ','.join(map(str, parts)), back, base + no)
 
 
 # ════════════════════════════════════════════════════════════════ 문서
@@ -1281,19 +1285,24 @@ def topic_html(k, t):
             % (k, part, name, '%s#/L%02d' % (P.SITE, les), les, name, DOTS, body))
 
 
-def build_html():
-    """→ (HTML, 문서 제목). 쪽은 아직 나누지 않았다 — 주제들이 #flow 에 차례로 들어 있고 pdf-merk.js 가 쪽에 담는다."""
+def build_html(base=0):
+    """→ (HTML, 문서 제목). 쪽은 아직 나누지 않았다 — 주제들이 #flow 에 차례로 들어 있고 pdf-merk.js 가 쪽에 담는다.
+    base: 전체 교재 끝에 붙일 때 앞에 있는 쪽 수(따로 된 파일은 0)."""
     P.fonts_css()                                        # 빈칸의 폭을 재는(width) 글꼴 파일을 먼저 준비해 둔다
     lora = P.lora_css()
     ts = topics()
     n = len(ab.PARTS)
-    data = json.dumps({'parts': {i: [ko, de] for i, (ko, de, _) in enumerate(ab.PARTS, 1)}, 'logo': P._asset('assets/logo.png'), 'front': FRONT}, ensure_ascii=False)
+    data = {'parts': {i: [ko, de] for i, (ko, de, _) in enumerate(ab.PARTS, 1)}, 'logo': P._asset('assets/logo.png'), 'front': FRONT}
+    back = '<a href="%stoc">↑ 목차</a>' % TO if base else ''
+    if base:                                             # 전체 교재: 꼬리말에 암기 노트의 차례와 책의 목차로 가는 링크를 함께 둔다
+        data.update(base=base, back='<a href="#toc">↑ 암기 노트 차례</a>' + back.replace('<a ', '<a class="b2" '))
+    data = json.dumps(data, ensure_ascii=False)
     title = P.BRAND['main']['lehr'][0] + ' 암기 노트'
     body = ('<div id="flow">%s</div><div id="out">%s</div>'
             % (''.join(topic_html(k, t) for k, t in enumerate(ts, 1)),
-               first_page() + toc_page(2, range(1, n // 2 + 1)) + toc_page(3, range(n // 2 + 1, n + 1))))
+               first_page(bool(base)) + toc_page(2, range(1, n // 2 + 1), base, back) + toc_page(3, range(n // 2 + 1, n + 1), base, back)))
     # 찍히는 글자만 모은다(도구의 설명을 고쳐도 글꼴이 달라지지 않게). 끝의 몇 자는 pdf-merk.js 가 찍는다
-    P._cache['chars-merk'] = P.all_chars('lehr') | set(re.sub('<[^>]+>', '', body)) | set('공부한 날 월 일 복습할 ↑ 차례')
+    P._cache['chars-merk'] = P.all_chars('lehr') | set(re.sub('<[^>]+>', '', body)) | set('공부한 날 월 일 복습할 ↑ 차례' + ('암기 노트 목차' if base else ''))
     css = P.fonts_css('merk') + lora
     return ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title><style>%s%s</style></head><body>%s<script>window.D=%s;</script><script>%s</script></body></html>'
             % (esc(title), css, P._tool_file('pdf-merk.css'), body, data.replace('</', '<\\/'), P._tool_file('pdf-merk.js'))), title
@@ -1329,6 +1338,83 @@ def check_words(left):
     return lost
 
 
+def outline(toc, n0, top):
+    """책갈피: 쓰는 법 · 차례, 그리고 부마다 하나(그 아래에 표들). n0: 앞에 있는 쪽 수"""
+    import pikepdf
+
+    def item(name, p):
+        return pikepdf.OutlineItem(name.replace(WJ, '').replace('\u00a0', ' '), n0 + p - 1, 'XYZ', left=0, top=top)
+    out, part, seen = [item('쓰는 법', 1), item('차례', 2)], 0, set()
+    for t in toc:
+        if t['p'] != part:
+            part = t['p']
+            node = item('%d %s' % (part, ab.PARTS[part - 1][0]), t['no'])
+            node.is_closed = True
+            out.append(node)
+        name = t['m'] + (' — ' + t['s'] if t['s'] else '')
+        if (part, name) not in seen:                     # 1/2 · 2/2 로 나눈 목록은 첫 쪽에만
+            seen.add((part, name))
+            node.children.append(item(name, t['no']))
+    return out
+
+
+def numbers(toc, n0):
+    """책의 목차에 적을 쪽 번호: ax-0(첫 쪽), ax-1 …(부마다 첫 쪽)"""
+    out = {'ax-0': n0 + 1}
+    for t in toc:
+        out.setdefault('ax-%d' % t['p'], n0 + t['no'])
+    return out
+
+
+def attach(pdf, ax_pdf, toc, pages):
+    """전체 교재(열어 둔 pdf) 뒤에 암기 노트의 쪽들을 붙이고 두 문서 사이의 링크를 잇는다. pages: 이름 붙은 자리 → (쪽, 높이)
+    → (책갈피 항목, 갈 곳을 찾지 못한 링크 수)"""
+    import pikepdf
+    n0, lost = len(pdf.pages), 0
+    with pikepdf.open(ax_pdf) as ax:
+        at = {p.objgen: i for i, p in enumerate(ax.pages)}
+        to = []                                          # 쪽마다 [링크가 가리키는 쪽]. 쪽을 옮기면 쪽을 가리키던 값이 비므로 적어 두고 다시 넣는다
+        for page in ax.pages:
+            row = []
+            for a in page.get('/Annots') or []:
+                d = a.get('/Dest')
+                row.append(at.get(d[0].objgen) if isinstance(d, pikepdf.Array) else None)
+                if d is not None:
+                    del a['/Dest']
+            to.append(row)
+        pdf.pages.extend(ax.pages)
+    side = float(pdf.pages[n0].MediaBox[3])
+
+    def go(a, i, top):
+        a.Dest = pikepdf.Array([pdf.pages[i].obj, pikepdf.Name.XYZ, 0, top, 0])
+        if '/A' in a:
+            del a['/A']
+    first = numbers(toc, n0)
+    for i, page in enumerate(pdf.pages):
+        for j, a in enumerate(page.get('/Annots') or []):
+            uri = str(a.A.URI) if '/A' in a and '/URI' in a.A else ''
+            if i >= n0 and to[i - n0][j] is not None:
+                go(a, n0 + to[i - n0][j], side)
+            elif uri.startswith(TO):
+                k = uri[len(TO):]
+                if k == 'toc':                           # 목차는 표지 다음 쪽(finish 의 home 과 같다)
+                    go(a, pages.get('toc', (2, 0))[0] - 1, float(pdf.pages[0].MediaBox[3]))
+                elif 'ax-' + k in first:
+                    go(a, first['ax-' + k] - 1, side)
+                else:
+                    lost += 1
+            elif i >= n0 and uri.startswith(P.SITE + '#/L'):      # 「3과」: 앱이 아니라 이 책의 그 과로
+                p = pages.get(uri.rsplit('/', 1)[1])
+                if p and p[0]:
+                    go(a, p[0] - 1, p[1])
+                else:
+                    lost += 1
+    node = pikepdf.OutlineItem('부록 · 암기 노트', n0, 'XYZ', left=0, top=side)
+    node.children.extend(outline(toc, n0, side))
+    node.is_closed = True
+    return node, lost
+
+
 def finish(tmp_pdf, out_pdf, title, toc, ref_px):
     """책갈피와 문서 정보를 넣고, 문서 안 링크를 쪽을 직접 가리키게 바꾼다(까닭은 pdf-build.py 의 finish).
     → (뜻밖의 글꼴 이름들, 찍힌 배율, 갈 곳을 찾지 못한 링크 수, 쪽 수)"""
@@ -1352,20 +1438,7 @@ def finish(tmp_pdf, out_pdf, title, toc, ref_px):
         if '/Dests' in pdf.Root:
             del pdf.Root['/Dests']
         with pdf.open_outline() as ol:
-            def item(name, p):
-                return pikepdf.OutlineItem(name.replace(WJ, '').replace('\u00a0', ' '), p - 1, 'XYZ', left=0, top=top)
-            ol.root += [item('쓰는 법', 1), item('차례', 2)]
-            part, seen = 0, set()
-            for t in toc:
-                if t['p'] != part:                       # 부마다 하나, 그 아래에 표들
-                    part = t['p']
-                    node = item('%d %s' % (part, ab.PARTS[part - 1][0]), t['no'])
-                    node.is_closed = True
-                    ol.root.append(node)
-                name = t['m'] + (' — ' + t['s'] if t['s'] else '')
-                if (part, name) not in seen:             # 1/2 · 2/2 로 나눈 목록은 첫 쪽에만
-                    seen.add((part, name))
-                    node.children.append(item(name, t['no']))
+            ol.root += outline(toc, 0, top)
         for k in list(pdf.docinfo.keys()):               # 만든 시각을 빼서, 내용이 같으면 파일도 같게
             del pdf.docinfo[k]
         pdf.docinfo['/Title'] = title
@@ -1387,11 +1460,11 @@ def finish(tmp_pdf, out_pdf, title, toc, ref_px):
     return sorted(odd), scale, lost, n
 
 
-def build(chrome, target, out_pdf, keep_html=False):
-    """→ dict(pages, bytes, report) — pdf-build.py 의 build() 와 같은 모양"""
+def build(chrome, target, out_pdf, keep_html=False, base=0):
+    """→ dict(pages, bytes, report, toc) — pdf-build.py 의 build() 와 같은 모양. base: 전체 교재 끝에 붙일 쪽들이면 앞에 있는 쪽 수"""
     import shutil
     import tempfile
-    doc, title = build_html()
+    doc, title = build_html(base)
     work = tempfile.mkdtemp(prefix='syntalab-pdf-')
     hp, tmp = os.path.join(work, target + '.html'), os.path.join(work, 'print.pdf')
     try:
@@ -1410,12 +1483,13 @@ def build(chrome, target, out_pdf, keep_html=False):
             with open(os.path.splitext(out_pdf)[0] + '.html', 'w', encoding='utf-8') as f:
                 f.write('<!doctype html>' + re.sub(r'<script>.*?</script>', '', chrome.eval(s, 'document.documentElement.outerHTML'), flags=re.S))
         chrome.close_page(tab)
-        report['fonts'], report['scale'], report['lost'], n = finish(tmp, out_pdf, title, report.pop('toc'), report.get('ref', 0))
+        toc = report.pop('toc')
+        report['fonts'], report['scale'], report['lost'], n = finish(tmp, out_pdf, title, toc, report.get('ref', 0))
         if n != report['pages']:
             report['over'].append({'key': target, 'tag': '쪽 수', 'over': n - report['pages'], 'text': '%d쪽이어야 하는데 %d쪽' % (report['pages'], n)})
     finally:
         shutil.rmtree(work, ignore_errors=True)
-    return dict(pages=n, bytes=os.path.getsize(out_pdf), report=report)
+    return dict(pages=n, bytes=os.path.getsize(out_pdf), report=report, toc=toc)
 
 
 def note(n):

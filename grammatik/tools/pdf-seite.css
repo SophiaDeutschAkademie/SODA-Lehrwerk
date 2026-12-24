@@ -20,8 +20,11 @@ b,strong{font-weight:700}
 .gt{font-weight:inherit}
 .pn{font-style:normal;white-space:nowrap}
 .x-e{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.7mm}
+.x-k{color:#1F6E4C;font-weight:700;text-decoration:underline;text-decoration-thickness:.35mm;text-underline-offset:.7mm}
+.x-x{color:#9A3B3B;text-decoration:line-through;text-decoration-thickness:.3mm}
+.x-m{color:var(--navy);font-weight:700}.x-f{color:#A33F58;font-weight:700}.x-n{color:#28704E;font-weight:700}
 
-/* ---------- 표지: pdf-print.css 의 것과 같다. 표지를 바꾸면 두 곳을 함께 고친다 ---------- */
+/* ---------- 표지. 문법 연습의 표지(pdf-ueb.css 의 .pcv)와 짝이 되는 모양이라, 바꾸면 그쪽도 함께 바꾼다 ---------- */
 .pcv{width:210mm;height:297mm;padding:24mm 24mm 20mm;display:flex;flex-direction:column;break-after:page;overflow:hidden}
 .pcv-brand{display:flex;align-items:center;gap:5mm}
 .pcv-brand img{height:17mm;width:auto}
@@ -55,7 +58,7 @@ b,strong{font-weight:700}
 .kM .pn{font-weight:600}
 .kM .s .pn{color:var(--mute)}
 
-.kU{display:grid;grid-template-columns:22mm minmax(0,1fr);margin-top:1mm;padding-top:3mm;border-top:.3mm solid var(--navy)}
+.kU{display:grid;grid-template-columns:22mm minmax(0,1fr);break-inside:avoid;margin-top:1mm;padding-top:3mm;border-top:.3mm solid var(--navy)}
 .kU h2{font-size:10pt;font-weight:700;color:var(--navy);line-height:1.5}
 .kU li{display:grid;grid-template-columns:5mm minmax(0,1fr);font-size:9.1pt;line-height:1.55;padding-bottom:.7mm;color:var(--ink2)}
 .kU li b{color:var(--navy)}
@@ -116,7 +119,7 @@ b,strong{font-weight:700}
 .kX-l.lft,.kN-i.j.lft,.kO-i .kX-l.lft,.kG-n.lft{text-align:left}
 .kX-l+.kX-l{margin-top:.6mm}
 .kT{font-size:10.6pt;font-weight:700;line-height:1.4;margin:0 0 1.6mm;break-after:avoid}
-.kN+.kT,.kN+.kE,.kN+.kW,.kN+.kX,.kN+.kB{margin-top:calc(var(--mb)*.9)}
+.kN+.kT,.kN+.kE,.kN+.kW,.kN+.kX,.kN+.kB,.kN+.kI,.kN+.kF,.kN+.kFP,.kN+.kG,.kN+.kP,.kN+.kD{margin-top:calc(var(--mb)*.9)}
 
 /* 표: 세로줄과 바탕색이 없다. 칸 안의 글은 한 줄 */
 .kW{margin-bottom:var(--mb)}
@@ -131,7 +134,26 @@ b,strong{font-weight:700}
 .kTb th.d{font-family:var(--sans);font-size:8.4pt}
 .kTb .d strong{color:var(--navy)}
 .kTb .ln{display:block}
+.kTb .ko,.kTb .s,.kTb .ks{font-family:var(--sans);font-size:calc(9.2pt*var(--f)*var(--tk,1));font-weight:400;color:var(--ink2)}
+.kTb .ks{margin-left:3mm}
+.kTb .ln.de{font-family:var(--serif);font-size:calc(10.6pt*var(--f)*var(--tk,1))}
+.kTb .ln.de strong{color:var(--navy)}
+/* 격변화표: 격(왼쪽)과 네 성의 칸이 어느 표에서나 같은 자리에 있다 */
+.kTb.dc{table-layout:fixed}
+.kTb.dc th:first-child{width:30mm}
+.kTb.dc th{font-size:9.4pt;font-weight:700;color:var(--ink)}
+.kTb.dc th:first-child{font-size:8.4pt;font-weight:600;color:var(--mute)}
+.kTb.dc td{font-size:calc(10.2pt*var(--f)*var(--tk,1))}
+.kTb.dc td:first-child{font-size:calc(9.8pt*var(--f)*var(--tk,1))}
+.kTb.dc td strong{color:var(--navy)}
+.kTb.dc th:first-child::after{content:"";display:block;height:.7mm;margin-top:.9mm}
+.kTb th.gm::after,.kTb th.gf::after,.kTb th.gn::after,.kTb th.gp::after{content:"";display:block;height:.7mm;margin-top:.9mm;border-radius:.3mm;background:#384568}
+.kTb.dc th{border-bottom:0;padding-bottom:.6mm;vertical-align:bottom}
+.kTb.dc tbody tr:first-child td{border-top:.2mm solid var(--line)}
+.kTb th.gf::after{background:#B24A63}.kTb th.gn::after{background:#2D7A56}.kTb th.gp::after{background:#8B97A8}
 .kTb .pc{display:inline-block}
+.kTb .w4{font-weight:400}
+.kTb .g2{display:grid;grid-template-columns:repeat(2,max-content);column-gap:9mm}
 .kTb [data-br] .pc,.kTb .pc [data-br]{display:inline}
 .mk.t{width:auto;margin-right:1.2mm;font-size:.9em}
 .kTb tr{break-inside:avoid}
@@ -156,8 +178,8 @@ b,strong{font-weight:700}
 .kE-k,.kQ-k,.kR .k{font-family:var(--sans);font-size:calc(9.2pt*var(--f));line-height:1.5;color:var(--ink2)}
 .kE-k{align-self:stretch;padding-left:var(--gap);border-left:.3mm dotted #A9B1C4}
 .kE-k>:first-child{padding-top:.3em}
-.kE-k b{display:block;color:var(--navy);font-weight:600}
-.kE-k span{display:block}
+.kE-k>b{display:block;color:var(--navy);font-weight:600}
+.kE-k>span{display:block}
 
 /* 순서: 번호 · 할 일 · 예 */
 .kP{margin-bottom:var(--mb);font-size:calc(10pt*var(--f));border-top:.25mm solid var(--line)}
@@ -172,6 +194,16 @@ b,strong{font-weight:700}
 .kFP .kF figcaption{font-size:calc(9pt*var(--f))}
 .kFP .kP li{grid-template-columns:var(--num) minmax(0,1fr)}
 .kFP .kP-c{grid-column:2}
+
+/* 흐름: 마디마다 한 줄, 마디 사이의 화살표는 번호 칸에. 정한 답(마지막)은 남색 */
+.kD{margin-bottom:var(--mb);font-size:calc(10pt*var(--f));border-top:.25mm solid var(--line)}
+.kD li{display:grid;grid-template-columns:var(--num) minmax(0,1fr) minmax(0,1fr);align-items:baseline;padding:var(--ey) 0;border-bottom:.25mm solid var(--line);break-inside:avoid}
+.kD li::before{content:"↓";color:var(--navy);font-weight:600}
+.kD li:first-child::before{content:""}
+.kD b{font-weight:600;padding-right:4mm}
+.kD span{font-size:.96em;color:var(--ink2)}
+.kD .end b{color:var(--navy);font-weight:700}
+.kG .kD,.kG .kP,.kG .kB{margin-bottom:2mm}
 
 /* 문장 틀 */
 .kB{margin-bottom:var(--mb);break-inside:avoid}
@@ -197,10 +229,23 @@ b,strong{font-weight:700}
 .kF figcaption b.n{font-weight:700;font-size:.94em}
 .kF figcaption .f-a{color:var(--navy)}.kF figcaption .f-okt{color:#1F6E6A}.kF figcaption .f-wt{color:#5A5F9C}.kF figcaption .f-t{color:var(--ink)}
 .kF svg text{font-family:var(--sans)}
+/* 1~37과의 그림: 앱의 색 그대로. 폭(--fw)은 pdf-seite.js 가 글자 크기에 맞춰 정한다 */
+.kF.o svg{width:calc(var(--fw,120mm)*var(--fk,1));max-width:100%}
+.kS.d1 .kF.o{--fk:.96}.kS.d2 .kF.o{--fk:.92}.kS.d3 .kF.o{--fk:.88}
 .kI{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7mm;align-items:center;margin-bottom:var(--mb);break-inside:avoid}
 .kI img{width:50mm;height:auto;display:block;border-radius:1.2mm}
 .kS.d1 .kI img{width:45mm}.kS.d2 .kI img{width:41mm}.kS.d3 .kI img{width:37mm}
-.kI-d{display:block;font-family:var(--serif);font-size:12.5pt;line-height:1.45}
+.kI-d{display:block;font-family:var(--serif);font-size:12.5pt;line-height:1.45;text-wrap:balance}
+.kI-k+.kI-d{margin-top:1.6mm}
+/* 장면이 둘인 사진: 반쪽씩 제 설명 옆에 */
+.kI.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8mm}
+.kI-h{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:4.5mm;align-items:center}
+.kI-s{--iw:50mm;display:block;width:calc(var(--iw)*.488);overflow:hidden;border-radius:1.2mm}
+.kI.two .kI-s img{width:var(--iw);max-width:none;border-radius:0}
+.kI-s.r img{margin-left:calc(var(--iw)*-.512)}
+.kI.two .kI-d{font-size:11.4pt}
+.kI.two .kI-k{font-size:9.2pt}
+.kS.d1 .kI-s{--iw:45mm}.kS.d2 .kI-s{--iw:41mm}.kS.d3 .kI-s{--iw:37mm}
 .kI-d strong{color:var(--navy)}
 .kI-k{display:block;margin-top:.8mm;font-size:9.4pt;color:var(--mute)}
 
@@ -240,7 +285,7 @@ b,strong{font-weight:700}
 .kQ-o[data-cols="4w"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kQ-o[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kQ-o[data-cols="1"]{grid-template-columns:minmax(0,1fr)}
-.kQ-o span{display:flex;align-items:baseline;gap:1.7mm;white-space:nowrap}
+.kQ-o>span{display:flex;align-items:baseline;gap:1.7mm;white-space:nowrap}
 .kQ-o i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:3.9mm;height:3.9mm;border:.28mm solid #8790A5;border-radius:50%;font-size:7.4pt;font-weight:600;color:var(--ink2);line-height:1;transform:translateY(-.15mm)}
 
 /* 많이 하는 실수 */
@@ -257,6 +302,7 @@ b,strong{font-weight:700}
 .kR-x.ok i{color:var(--navy)}
 .kR-x.ok .d{font-weight:600;color:var(--navy)}
 .kR p{margin:.6mm 0 0 var(--num);font-size:.96em;color:var(--ink2)}
+.kR-h+p{margin:0 0 .7mm var(--num)}
 
 /* 이 과 정리 */
 .kZ h2{font-size:13pt;font-weight:700;color:var(--navy);padding-bottom:1.6mm;border-bottom:.45mm solid var(--navy)}
@@ -334,3 +380,16 @@ b,strong{font-weight:700}
 /* ---------- 쪽 나누기 ---------- */
 .kS.pb{break-before:page}
 @media screen{html{width:var(--pw)}}
+
+/* 1~37과 그림의 색(앱과 같음) */
+.kF.o .f-t{fill:var(--ink)}.kF.o .f-m{fill:#5B6373}.kF.o .f-a,.kF.o .f-gm{fill:#384568}.kF.o .f-w{fill:#fff}
+.kF.o .f-okt,.kF.o .f-gn{fill:#28704E}.kF.o .f-not{fill:#B03A2B}.kF.o .f-wt{fill:#985A14}.kF.o .f-gf{fill:#B24A63}
+.kF.o .f-box{fill:#fff;stroke:#CFD3DB}.kF.o .f-boxa{fill:#ECEDF3;stroke:#384568}.kF.o .f-boxo{fill:#E8F5EE;stroke:#287450}
+.kF.o .f-boxn{fill:#FBE8E5;stroke:#C44B3A}.kF.o .f-boxw{fill:#FFF4E5;stroke:#A56818}.kF.o .f-boxs{fill:#F2F2EE;stroke:#666}
+.f-boxs2{fill:#E3E0D8;stroke:#666;stroke-width:1.5}
+.f-fa{fill:#384568}.f-fok{fill:#287450}.f-fw{fill:#A56818}.f-fno{fill:#C44B3A}.f-fp{fill:#B24A63}.f-fwall{fill:#666}
+.f-hm{fill:#384568}.f-hf{fill:#B24A63}.f-hn{fill:#2D7A56}.f-hp{fill:#666}
+.f-leg{stroke:#666;stroke-width:3;fill:none}.f-ring{fill:none;stroke:#666;stroke-width:2.5}
+.f-river{fill:none;stroke:#A9C3E0;stroke-width:12;stroke-linecap:round}
+.kF.o .f-ln{stroke:#666}.kF.o .f-la{stroke:#384568}.kF.o .f-lo{stroke:#287450}.kF.o .f-lw{stroke:#A56818}
+.kF.o .f-mki{fill:#666}.kF.o .f-mka{fill:#384568}.kF.o .f-mko{fill:#287450}.kF.o .f-mkn{fill:#C44B3A}.kF.o .f-mkw{fill:#A56818}

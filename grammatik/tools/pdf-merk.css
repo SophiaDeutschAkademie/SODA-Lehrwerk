@@ -123,6 +123,7 @@ u.e{color:var(--en);font-weight:700;text-decoration:underline .8pt;text-underlin
 .ft{position:absolute;left:33.95pt;top:572pt;width:774pt;display:grid;grid-template-columns:368pt 1fr 368pt;font-size:8pt;line-height:11pt;color:var(--mut)}
 .ft>div{display:flex;justify-content:space-between}
 .ft a{font-family:var(--kr);color:var(--mut);text-decoration:none}
+.ft .b2{margin:0 auto 0 12pt}
 .ft b{font-weight:600;color:var(--ink);margin-left:8pt}
 
 /* 묶음(전치사별 · 모음별): 묶음 안은 옅은 선, 묶음 사이는 진한 선 */

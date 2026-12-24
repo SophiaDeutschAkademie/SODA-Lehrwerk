@@ -1,4 +1,4 @@
-/* 문법 연습(Grammatikübungen) 인쇄용 PDF 의 모양. pdf-ueb.py 가 읽는다. 교재의 pdf-print.css 와 앱의 화면용 스타일은 쓰지 않는다.
+/* 문법 연습(Grammatikübungen) 인쇄용 PDF 의 모양. pdf-ueb.py 가 읽는다. 앱의 화면용 스타일은 쓰지 않는다.
 
    쪽(.pg)은 A4 크기의 상자이고 안의 것은 모두 pt 로 자리를 잡는다. 머리(.hd) 54pt · 구역 줄(.sh) 81pt 까지 · 본문 82~798pt · 꼬리(.ft) 806pt.
    단어장 PDF(tools/vokalab_pdf.py)와 같은 틀 · 색 · 글꼴이다: 독일어 문장은 Lora, 나머지는 Inter 와 Pretendard.
@@ -148,7 +148,7 @@ i,em{font-style:normal}
 .lk b{flex:none;width:34pt;font-weight:600;color:var(--navy)}
 .tb.full{grid-template-columns:1fr}
 
-/* 전체 PDF 의 표지. 교재(pdf-print.css 의 .pcv)와 짝이 되는 모양이라, 그쪽을 바꾸면 여기도 함께 바꾼다 */
+/* 전체 PDF 의 표지. 교재(pdf-seite.css 의 .pcv)와 짝이 되는 모양이라, 그쪽을 바꾸면 여기도 함께 바꾼다 */
 .cv{padding:24mm 24mm 20mm;display:flex;flex-direction:column;color:#1e1e1e;line-height:1.6}
 .cv-b{display:flex;align-items:center;gap:5mm}
 .cv-b img{height:17mm;width:auto}
