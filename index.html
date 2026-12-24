@@ -534,11 +534,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     </div>
   </div></header>
 
-  <!-- 홈: 오늘 할 것(assets/lern/toc.js) · 새 소식(notices.json) · 전체 자료(컴퓨터 화면) · 접속자 수 -->
+  <!-- 홈: 오늘 할 것 · PDF 교재(assets/lern/toc.js) · 전체 자료(폭 901~1239px) · 접속자 수. 공지는 위쪽 띠의 종에서만 봅니다 -->
   <div class="tp home" data-tab="inhalt">
     <h1 class="vh" tabindex="-1">홈</h1>
     <div class="ml" id="ml" hidden></div>
-    <section class="neu" id="neu" aria-labelledby="neu-h" hidden></section>
     <nav class="dir" id="dir" aria-labelledby="dir-h" hidden></nav>
     <p class="vc" id="vc" role="group" aria-label="접속자 수" hidden><span class="vc-dot" aria-hidden="true"></span><span class="vc-i">지금 <b id="vc-live">0</b>명 공부 중</span><span class="vc-i">누적<span class="vc-w"> 접속자</span> <b id="vc-total">0</b></span><span class="vc-i" id="vc-rate-i" hidden>재방문<span class="vc-w">율</span> <b id="vc-rate">0%</b></span><span class="vc-i" id="vc-mem-i" hidden>회원 <b id="vc-mem">0</b>명</span></p>
   </div>
@@ -736,10 +735,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 </script>
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=d8bd4fa363">
+<link rel="stylesheet" href="assets/lern/toc.css?v=bd68ed38f3">
 <script src="assets/lern/core.js?v=3ce7b7f4ac" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
-<script src="assets/lern/toc.js?v=393a293fd2"></script>
+<script src="assets/lern/toc.js?v=741c7a3a49"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
@@ -794,7 +793,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 @media print{.nt-sheet{display:none!important}}
 </style>
 <script id="ntc-js">
-/* 목차 공지사항: 목차 오른쪽 위 「공지사항」 버튼(읽지 않은 공지 수), 공지 목록 창, 홈 탭의 「새 소식」(최근 공지 세 개).
+/* 목차 공지사항: 목차 오른쪽 위 「공지사항」 버튼(종 모양, 읽지 않은 공지 수)과 공지 목록 창.
    - 공지는 저장소 루트의 notices.json에 씁니다. 형식과 규칙은 README 「공지사항」에 있습니다.
    - 새 공지: 이 기기에서 아직 열어 보지 않았고 올린 지 30일이 안 된 공지(중요 공지는 기간 없이). 버튼에 그 수가 나옵니다.
    - 이 기기에서 공지를 처음 받을 때(읽음 기록이 없을 때)는 그때 있던 공지를 모두 읽은 것으로 둡니다(중요 공지는 빼고). 처음 온 사람에게는 0이 나오고, 그 뒤에 올라온 공지부터 셉니다.
@@ -803,7 +802,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
    - 창은 휴대폰에서 아래에서 올라오고 컴퓨터에서 가운데에 열립니다. 닫기, 창 바깥, Esc, 휴대폰의 뒤로 가기로 닫힙니다. */
 (function(){
   var KEY='soda-lehrwerk:notice', NEW_DAYS=30, OPEN_MAX=3, TTL=5*60*1000;
-  var NT={list:null,raw:'',state:'idle',at:0,p:null,seen:{},seenN:0,want:''};
+  var NT={list:null,raw:'',state:'idle',at:0,p:null,seen:{},seenN:0};
   var IC_X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var IC_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   var IC_GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -824,17 +823,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
     var list=norm(j), raw=JSON.stringify(list), ch=raw!==NT.raw;
     NT.list=list; NT.raw=raw; NT.state='ok'; NT.at=Date.now();
     firstSeen(list);
-    badge(); if(ch){news(); render();}
-  }
-  /* 홈 탭의 「새 소식」: 최근 공지 세 개의 제목. 자료 주소가 있는 공지는 그 자료로 가고, 없는 공지는 공지 창에서 그 공지를 펼칩니다 */
-  function news(){
-    var box=document.getElementById('neu'); if(!box) return;
-    var a=(NT.list||[]).slice(0,3);
-    box.innerHTML='<div class="neu-h"><h2 id="neu-h">새 소식</h2><button type="button" data-ntc-open="">모두 보기</button></div><ul>'+a.map(function(n){
-      var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(n.date), inner='<span>'+esc(n.title||'공지')+'</span>'+(m?'<em>'+m[1]+'.'+m[2]+'</em>':'');
-      return '<li>'+(n.href?'<a href="'+esc(n.href)+'">'+inner+'</a>':'<button type="button" data-ntc-open="'+esc(n.id)+'">'+inner+'</button>')+'</li>';
-    }).join('')+'</ul>';
-    box.hidden=!a.length;
+    badge(); if(ch) render();
   }
   /* 이 기기에 읽음 기록이 아직 없으면(처음 온 사람) 지금 있는 공지는 읽은 것으로 둡니다. 중요 공지만 새 공지로 남습니다 */
   function firstSeen(list){
@@ -939,7 +928,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
       var nw=!!NT.seen[n.id]||isNew(n,r);
       if(nw){if(!NT.seen[n.id]) NT.seen[n.id]=++NT.seenN; mark.push(n.id);}
       /* 처음 그릴 때는 새 공지 가운데 위의 세 개만 펼칩니다. 다시 그릴 때는 펼쳐 둔 그대로 둡니다 */
-      h+=item(n,nw,had?!!keep[n.id]:(n.id===NT.want||(!NT.want&&nw&&NT.seen[n.id]<=OPEN_MAX)));
+      h+=item(n,nw,had?!!keep[n.id]:(nw&&NT.seen[n.id]<=OPEN_MAX));
     });
     bd.innerHTML=h+foot;
     markRead(mark);
@@ -953,9 +942,7 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
     }
     render();
     if(first){
-      var bd=s.querySelector('.nt-bd'), w=null; bd.scrollTop=0; s.querySelector('.nt-box').focus();
-      if(NT.want) Array.prototype.forEach.call(bd.querySelectorAll('.nt-it'),function(x){if(x.getAttribute('data-id')===NT.want) w=x;});
-      if(w) bd.scrollTop=Math.max(0,w.offsetTop-bd.offsetTop-10);
+      s.querySelector('.nt-bd').scrollTop=0; s.querySelector('.nt-box').focus();
     }
   }
   /* fromPop=true: 뒤로 가기로 닫았거나 자료로 넘어갈 때. 이때는 기록을 되돌리지 않습니다 */
@@ -969,13 +956,12 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
     if(!(l&&l.focus&&document.contains(l))) l=document.querySelector('[data-ntc]');
     if(l) try{l.focus({preventScroll:true});}catch(e){}
   }
-  /* id: 그 공지를 펼친 채로 엽니다(홈 탭의 「새 소식」에서 누른 공지) */
-  function open(id){
-    NT.seen={}; NT.seenN=0; NT.want=id||'';
+  function open(){
+    NT.seen={}; NT.seenN=0;
     show();
     if(NT.state!=='ok'||Date.now()-NT.at>60000) load(true);
   }
-  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-ntc],[data-ntc-open]'); if(!b) return; e.preventDefault(); open(b.getAttribute('data-ntc-open'));});
+  document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('[data-ntc]'))) return; e.preventDefault(); open();});
   document.addEventListener('keydown',function(e){
     if(!sh||sh.hidden) return;
     if(e.key==='Escape'||e.key==='Esc'){e.preventDefault(); close(); return;}
