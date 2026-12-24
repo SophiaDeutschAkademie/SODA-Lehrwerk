@@ -3,7 +3,7 @@
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
    - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지
-   - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지
+   - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지, 공부법 목록의 NEW 와 어긋나지 않는지
    - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -100,6 +100,13 @@ const src = (/function frisch\(s,now\)\{.*\}/.exec(tabJs) || [''])[0], frisch = 
 [['2026.12.24', '2026-12-24T00:00:00+09:00', true], ['2026.12.24', '2026-12-26T23:59:59+09:00', true], ['2026.12.24', '2026-12-27T00:00:00+09:00', false], ['2026.12.24', '2026-12-26T16:00:00+01:00', false],
  ['2026.12.31', '2027-01-02T12:00:00+09:00', true], ['2026.12.31', '2027-01-03T00:00:00+09:00', false], ['2027.12.24', '2026-12-24T12:00:00+09:00', false], ['', '2026-12-24T12:00:00+09:00', false]]
   .forEach(([d, t, soll]) => ok(frisch(d, Date.parse(t)) === soll, 'NEW: ' + (d || '날짜 없음') + ' 자료가 ' + t + ' 에 ' + (soll ? '보여야' : '없어야') + ' 함'));
+/* 공부법 목록(lernmethoden/)의 NEW: 세는 법이 목차와 같은지, 글마다 날짜가 있는지, 목차 칸의 날짜가 가장 나중에 더한 글보다 이르지 않은지(이르면 목차에는 NEW 가 없고 안에만 있음) */
+const lm = rd('lernmethoden/index.html'), lmZeilen = [...lm.matchAll(/<a class="row" href="#a\/([^"]+)"([^>]*)>/g)].map(m => [m[1], (/ data-upd="([^"]*)"/.exec(m[2]) || [])[1] || '']);
+ok(src && lm.includes(src) && rd('lernmethoden/build.py').includes(src), '공부법 목록의 frisch() 가 목차와 다름(lernmethoden/build.py)');
+ok(lmZeilen.length > 40, '공부법 목록의 글을 찾지 못함: ' + lmZeilen.length);
+lmZeilen.forEach(([id, d]) => ok(/^\d{4}\.\d\d\.\d\d$/.test(d), '공부법 목록의 ' + id + ' 에 날짜가 없거나 모양이 틀림: ' + d));
+const lmNeu = lmZeilen.map(z => z[1]).sort().pop() || '', lmKachel = (/ data-upd="([^"]*)"/.exec((kacheln.find(m => m[1] === 'lernmethoden/') || [])[2]) || [])[1] || '';
+ok(lmKachel >= lmNeu, '목차의 독일어 공부법 칸 날짜(' + lmKachel + ')가 가장 나중에 더한 글(' + lmNeu + ')보다 이름');
 
 /* 7. 글씨와 줄 모양(README 「목차의 글씨」 · 「시험 칸」): 글자 크기는 이름(--f-…)으로만 적고, 시험의 한 줄은 다른 목록과 같은 모양이고, 남색 칸은 문법 교재 · 문법 연습 둘뿐 */
 const FREI = { '.tb-b': '로고', '.soda-tabs span': '하단 탭(학습 앱의 하단 탭과 같게)', '.tile>.new': 'NEW', '.ml-s input': '검색 칸(16px 아래면 아이폰이 누를 때 화면을 키움)', '.home .ml-now h2': '폭 374px 이하의 큰 제목' };
