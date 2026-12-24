@@ -1,2 +1,2 @@
 /* tools/lern_build.py suche 가 만듭니다 */
-window.SUCHE_V="bbc4408e4f";
+window.SUCHE_V="834d9f15fd";
