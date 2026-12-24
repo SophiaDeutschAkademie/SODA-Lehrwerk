@@ -66,7 +66,7 @@ def lines_of(el):
     def flush(g=False):
         nonlocal cur
         if ''.join(x.t for x in cur).strip():
-            out.append((quotes(trim(cur)), g))
+            out.append((trim(cur), g))
         cur = []
 
     def walk(n, b, e, k):
@@ -105,21 +105,6 @@ def trim(ss):
         ss = [x.like(x.t) for x in ss]
         ss[0].t = ss[0].t.lstrip()
         ss[-1].t = ss[-1].t.rstrip()
-    return ss
-
-
-def quotes(ss):
-    """„ 로 연 인용은 “ 로 닫는다(원본 33과의 몇 줄은 곧은 따옴표로 닫혀 있다)"""
-    op = False
-    for x in ss:
-        o = ''
-        for ch in x.t:
-            if ch == '„':
-                op = True
-            elif ch in '“"' and op:
-                ch, op = '“', False
-            o += ch
-        x.t = o
     return ss
 
 

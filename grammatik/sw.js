@@ -1,7 +1,7 @@
 /* Lehrwerk Grammatik — offline cache.
    Every file name below carries ?v=<content hash>, so a new upload only
    re-downloads the files that actually changed. */
-const VERSION = 'c5ef929d33';
+const VERSION = 'de89d5a90e';
 const PREFIX = 'lehrwerk-grammatik-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
@@ -48,7 +48,7 @@ const LESSONS = [
   "lessons/L30.json?v=b657c65215",
   "lessons/L31.json?v=7aa370a48d",
   "lessons/L32.json?v=bb289eb28b",
-  "lessons/L33.json?v=b3bc862ff2",
+  "lessons/L33.json?v=9c57fe0439",
   "lessons/L34.json?v=cee5129665",
   "lessons/L35.json?v=7ba61831e2",
   "lessons/L36.json?v=19296d0b72",
@@ -62,7 +62,7 @@ const LESSONS = [
   "lessons/L44.json?v=d648032d63",
   "lessons/L45.json?v=faacff3780",
   "lessons/L46.json?v=562e814c0a",
-  "lessons/anhang.json?v=3fc0a1ae90"
+  "lessons/anhang.json?v=c885764f75"
 ];
 
 const UEBUNGEN = [
