@@ -27,6 +27,15 @@
 html[data-theme="dark"] .ml-pdf{color:#E3E6F0}
 html[data-theme="dark"] .ml-pdf-t small{color:#B4BCD3}
 html[data-theme="dark"] .ml-pdf img{filter:brightness(.94)}
+/* 학원 홈페이지 바로가기: PDF 교재 바로 아래의 낮은 배너(둘을 .ml-k 가 묶음). 로고를 원래 색 그대로 보이려고 색을 채우지 않고 흰 바탕에 가는 테두리만 둡니다 */
+.ml-k{display:flex;flex-direction:column;gap:12px}
+.ml-hp{display:flex;align-items:center;gap:14px;min-height:68px;padding:11px 16px 11px 18px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c);transition:border-color .15s}
+.ml-hp img{flex:none;width:auto;height:44px}
+.ml-hp-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.ml-hp b{font-size:var(--f-ttl);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--accent);word-break:keep-all}
+.ml-hp small{font-size:var(--f-lab);line-height:1.4;color:var(--text-m);word-break:keep-all}
+.ml-hp i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-bg);color:var(--accent)}
+.ml-hp i svg{width:17px;height:17px}
 /* 날짜 · 제목 */
 .ml-h p{font-size:var(--f-lab);font-weight:500;line-height:1.5;color:var(--text-m)}
 .home .ml-t{font-size:var(--f-h2);font-weight:700;line-height:1.3;letter-spacing:-.025em;color:var(--text);word-break:keep-all}
@@ -109,9 +118,10 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .vc-dot{flex:none;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#2FA36B;animation:vcp 2.4s ease-out infinite}
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 .home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
-.home .ml-pdf:focus-visible{border-radius:20px}
+.home .ml-pdf:focus-visible,.home .ml-hp:focus-visible{border-radius:20px}
 @media (max-width:374px){
 .ml-pdf{padding:14px 12px 14px 16px}
+.ml-hp{padding-left:16px;padding-right:12px}
 .ml-pdf img{width:120px}
 .home .ml-now h2{font-size:25px}
 .ml-w b{width:32px;height:32px}
@@ -125,17 +135,19 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:24px 28px;align-items:stretch}
 .ml-h{grid-column:1;grid-row:1;align-self:end}
 .ml-s{grid-column:2;grid-row:1;align-self:end;height:52px;margin-bottom:3px}
-.ml-pdf{grid-column:2;grid-row:2;padding:14px 18px 14px 22px}
+.ml-k{grid-column:2;grid-row:2}
+.ml-pdf{flex:1;padding:14px 18px 14px 22px}
 .ml-pdf:hover{background:var(--pdf-h)}
+.ml-hp{padding:11px 18px 11px 22px}
 .ml-now{grid-column:1;grid-row:2/span 2;min-height:0;padding:28px 32px 30px;border-radius:28px}
 .home .ml-now h2{margin-top:10px}
 .ml-now-i{margin-top:4px}
-.ml-bar{height:9px;margin-top:20px}
+.ml-bar{height:9px;margin:20px 0 22px}
 .ml-now-b{align-self:flex-start;min-height:52px;padding:0 34px;font-size:var(--f-sub)}
 .ml-now-b:hover{background:#ECEDF3}
-.ml-bar+.ml-now-b{margin-top:22px}
+.ml-bar+.ml-now-b{margin-top:auto}   /* 오른쪽 열이 길어 칸이 늘어나면 버튼은 칸 아래쪽에 */
 .ml-w{grid-column:2;grid-row:3;align-content:center;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
-.ml-w:hover,.ml-re a:hover{border-color:#B4BBD2}
+.ml-w:hover,.ml-re a:hover,.ml-hp:hover{border-color:#B4BBD2}
 .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg-c),0 0 0 4px var(--accent)}
 .home .ml-rest{grid-column:2;grid-row:4;align-self:stretch;padding:14px 20px 8px 18px}
 .ml-rest h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:2px}
@@ -148,7 +160,7 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .ml-links a{min-height:52px;transition:background .15s}
 .ml-links a:hover{background:#DFE2EC}
 html[data-theme="dark"] .ml-links a:hover{background:#2B3550}
-html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
+html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover,html[data-theme="dark"] .ml-hp:hover{border-color:#44506A}
 /* 처음 온 사람 */
 .first .ml-ziel{grid-column:1;grid-row:1/span 3}
 .first .ml-ziel{display:flex;flex-direction:column}
@@ -170,8 +182,8 @@ html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{borde
 .vc-w{display:inline}
 }
 /* 컴퓨터(폭 1240px 이상): 탭 없이 한 화면(index.html 의 「컴퓨터(폭 1240px 이상)」). 홈 탭은 왼쪽 열에 위에서 아래로 놓입니다.
-   차례는 toc.js 가 그리는 순서 그대로입니다: 날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 접속자 수.
-   지금 할 것과 PDF 교재만 색을 채운 칸이고, 나머지는 상자 없이 가는 가로선으로 나눕니다(자료 열의 줄과 같은 모양).
+   차례는 toc.js 가 그리는 순서 그대로입니다: 날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 학원 홈페이지 → 접속자 수.
+   지금 할 것과 PDF 교재만 색을 채운 칸이고, 학원 홈페이지는 테두리만 있는 배너, 나머지는 상자 없이 가는 가로선으로 나눕니다(자료 열의 줄과 같은 모양).
    검색 칸과 내 단어 · 나의 학습은 toc.js 가 위쪽 띠(#tb-s · #tb-l)에 그립니다. 열 폭과 글씨 크기는 index.html 의 값(--rw · --f-…)을 씁니다. */
 @media (min-width:1240px){
 #inhalt .tp.home,#inhalt .tp.home[hidden]{display:flex!important;flex-direction:column;gap:0;grid-column:2;grid-row:2/5}
@@ -194,7 +206,7 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-now-l span+span{display:none}
 #inhalt .home .ml-now h2{grid-area:t;margin:0;font-size:calc(var(--f-ttl) + 1.5px);line-height:1.3;letter-spacing:-.01em}
 #inhalt .ml-now-i{grid-area:i;margin:1px 0 0;font-size:var(--f-lab);line-height:1.4}
-#inhalt .ml-bar{grid-area:p;height:4px;margin-top:11px}
+#inhalt .ml-bar{grid-area:p;height:4px;margin:11px 0 0}
 #inhalt .ml-bar i{height:4px}
 #inhalt .ml-now-b{grid-area:b;align-self:center;width:36px;height:36px;min-height:0;margin:0;padding:0;border-radius:50%}
 #inhalt .ml-now-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -223,11 +235,15 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-w b{width:30px;height:30px;font-size:var(--f-lab)}
 #inhalt .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 #inhalt .ml-w:hover small{color:var(--accent)}
-/* PDF 교재: 그림은 열 폭을 따라 커짐 */
-#inhalt .home .ml-pdf{grid-template-columns:auto minmax(0,1fr);gap:12px;min-height:0;margin-top:2px;padding:14px 12px 14px var(--bp);border-radius:18px}
+/* PDF 교재: 그림은 열 폭을 따라 커짐. 그 아래 홈페이지 배너 */
+#inhalt .home .ml-k{gap:10px;margin-top:2px}
+#inhalt .home .ml-hp{gap:12px;min-height:62px;padding:10px 12px 10px var(--bp);border-radius:18px}
+#inhalt .ml-hp img{height:40px}
+#inhalt .ml-hp i{width:32px;height:32px}
+#inhalt .home .ml-pdf{grid-template-columns:auto minmax(0,1fr);gap:12px;flex:none;min-height:0;padding:14px 12px 14px var(--bp);border-radius:18px}
 #inhalt .ml-pdf-t i{width:32px;height:32px;margin-top:10px}
 #inhalt .ml-pdf img{justify-self:end;width:100%;max-width:150px}
-#inhalt .home .ml-st+.ml-pdf{margin-top:10px}
+#inhalt .home .ml-st+.ml-k{margin-top:10px}
 /* 접속자 수 */
 #inhalt .home>.vc{margin-top:14px}
 /* 처음 온 사람: 목표 여섯(두 칸씩 세 줄), 그 아래 시작 순서 */
