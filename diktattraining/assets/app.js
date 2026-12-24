@@ -16,6 +16,7 @@
   var G = window.DiktatGrade;
   var DATA = window.DIKTAT_DATA || { topics: [], sets: [] };
   var AUDIO_V = '2';
+  var TITLE = document.title, APP_NAME = 'SODA Diktattraining';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var LEVELS = [
     { code: 'A1', de: 'Anfänger', ko: '짧은 생활 문장', desc: '약속, 장보기, 길 묻기, 예약' },
     { code: 'A2', de: 'Grundlegende Kenntnisse', ko: '생활 속 대화', desc: '집 보기, 운동 등록, 이웃과의 대화' },
@@ -190,7 +191,7 @@
 
   /* ───────── 표지 ───────── */
   function renderCover() {
-    document.title = '독일어 받아쓰기 훈련 · A1–C1 문장 ' + TOTAL + '개 | SODA Diktattraining';
+    document.title = TITLE;
     app.innerHTML =
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
@@ -204,7 +205,7 @@
 
   /* ───────── 레벨 선택 ───────── */
   function renderLevels() {
-    document.title = '레벨 선택 · SODA DIKTATTRAINING';
+    document.title = TITLE;
     var cards = LEVELS.map(function (l, i) {
       var p = progressFor(l.code), rv = revCount(l.code);
       return '<li><a class="lv" href="#/' + l.code.toLowerCase() + '" style="--i:' + i + '">' +
@@ -238,7 +239,7 @@
   }
   function renderList(lv) {
     var L = LEVEL_BY[lv], items = BY_LEVEL[lv] || [], rv = revCount(lv);
-    document.title = lv + ' · SODA DIKTATTRAINING';
+    document.title = '독일어 받아쓰기 훈련 | ' + APP_NAME + ' ' + lv;
     var cards = items.map(function (s, i) {
       return '<li><a class="card" href="#/' + lv.toLowerCase() + '/' + pad(s.no) + '" style="--i:' + Math.min(i, 12) + '">' +
         '<div class="card-top"><span class="num">' + pad(s.no) + '</span><span class="chip">문장 ' + s.items.length + '개</span></div>' +
@@ -301,6 +302,11 @@
     if (sess.kind === 'retry') return setCode(BY_SET[sess.set]) + ' 틀린 문장';
     return setCode(BY_SET[sess.set]);
   }
+  function runName() {              // 링크 이름에 쓰는 세트 이름: 「03 Beim Bäcker」
+    if (sess.kind === 'review') return '다시 쓸 문장';
+    var s = BY_SET[sess.set];
+    return pad(s.no) + ' ' + titleOf(s) + (sess.kind === 'retry' ? ' · 틀린 문장' : '');
+  }
   function viewIdx() { return sess.back != null ? sess.back : sess.idx; }
   function cur() { return sess ? sess.items[viewIdx()] : null; }
   function audioSrc(it) { return 'audio/' + it.lv.toLowerCase() + '/' + it.id + '.mp3?v=' + AUDIO_V; }
@@ -308,7 +314,7 @@
   function renderRun() {
     var v = viewIdx(), it = sess.items[v], tp = DATA.topics[it.tp], lc = sess.lv.toLowerCase(), n = sess.items.length;
     var seen = sess.back != null, r0 = sess.res[v];
-    document.title = runTitle() + ' · SODA DIKTATTRAINING';
+    document.title = runName() + ' | ' + APP_NAME + ' ' + sess.lv;
     var dots = sess.items.map(function (x, i) {
       var r = sess.res[i], c = r ? (r.a1 === 100 ? 'ok' : r.a2 === 100 ? 'mid' : 'no') : (i === sess.idx ? 'on' : '');
       return '<i class="' + c + (seen && i === v ? ' see' : '') + '"></i>';
@@ -654,7 +660,7 @@
     return { runs: H.length, sent: sent, a1: avg(a1), a2: avg(a2), secs: secs, errs: errs };
   }
   function renderRecord() {
-    document.title = '나의 기록 · SODA DIKTATTRAINING';
+    document.title = '나의 기록 | ' + APP_NAME;
     var T = totals(), p = progressFor(null);
     var lvRows = LEVELS.map(function (l) {
       var pp = progressFor(l.code), hs = S.hist.filter(function (h) { return h.lv === l.code; });
@@ -685,7 +691,7 @@
 
   /* ───────── 이렇게 공부하세요 ───────── */
   function renderGuide() {
-    document.title = '이렇게 공부하세요 · SODA DIKTATTRAINING';
+    document.title = '이렇게 공부하세요 | ' + APP_NAME;
     var steps = [
       ['먼저 끝까지 듣기', '쓰지 말고 문장을 한 번 끝까지 들어요. 누가 어떤 상황에서 하는 말인지부터 잡아요. 입력란 위에 지문 제목이 있어요.'],
       ['들으면서 쓰기', '다시 들으면서 들리는 만큼 써요. 몇 번이든 다시 들을 수 있어요. 빠르게 느껴지면 「느리게」를 켜요.'],

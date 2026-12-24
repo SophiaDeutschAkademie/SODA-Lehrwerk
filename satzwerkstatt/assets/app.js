@@ -28,7 +28,8 @@
   D.bases.forEach(function (b) { BA[b.i] = b; });
   IT.forEach(function (x) { BY[x.i] = x; OF_S[x.s].push(x); });
   (D.chains || []).forEach(function (c) { c.items = c.steps.map(function (id) { return BY[id]; }); CH[c.k] = c; });
-  var LOGO = 'assets/logo.png', TITLE = document.title, BRAND = 'SODA SATZWERKSTATT';
+  var LOGO = 'assets/logo.png', BRAND = 'SODA SATZWERKSTATT';
+  var TITLE = document.title, APP_NAME = 'SODA Satzwerkstatt';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var KEY = 'soda-satz:v1', SKEY = 'soda-satz:set', SENT = 'soda-ans:sent';
   var API = 'https://soda-counter.windschlaf.workers.dev/ans', N_SESSION = 10;
   var TEST = /[?&]swtest=1(&|$)/.test(location.search);
@@ -343,7 +344,7 @@
     return true;
   }
   function renderList() {
-    document.title = '문장 강화 · ' + BRAND;
+    document.title = TITLE;
     var cur = curLv(), all = pool(), r = sumRec(IT), td = todayCount(), tab = curTab();
     setTab(tab);
     app.innerHTML = '<main id="main" class="page view sw-home" tabindex="-1">' + topBar() +
@@ -365,7 +366,7 @@
     var s = ST[k];
     if (!s) { location.replace('#/liste'); return; }
     stopPlay();
-    document.title = s.tp + ' · ' + BRAND;
+    document.title = s.tp + ' | ' + APP_NAME + ' ' + s.l;
     var list = OF_S[k], ex = s.ex, f = FA[s.f];
     app.innerHTML = '<main id="main" class="page view sw-pat" tabindex="-1">' + topBar() +
       '<a class="pill" href="#/liste/' + s.f + '">' + ICON.left + esc(f.ko) + '</a>' +
@@ -385,7 +386,7 @@
     var ss = lesStructs(L), list = lesItems(L);
     if (!ss.length || !D.lessons[L]) { location.replace('#/liste'); return; }
     stopPlay();
-    document.title = 'Lektion ' + L + ' · ' + BRAND;
+    document.title = 'Lektion ' + L + ' · ' + D.lessons[L] + ' | ' + APP_NAME;
     app.innerHTML = '<main id="main" class="page view sw-les" tabindex="-1">' + topBar() +
       '<a class="pill" href="#/liste">' + ICON.left + '문장 강화</a>' +
       '<header class="sw-ph"><p class="sw-ph-m"><span class="sw-de" lang="de">Syntalab Lektion ' + L + '</span><span>' + list.length + '문장</span></p>' +
@@ -418,7 +419,7 @@
     if (!items.length) return;
     P = { mode: o.mode, sk: o.sk || '', ch: o.ch || '', les: o.les || '', back: hash(), items: items, k: -1, it: null, n: 0, s: 0, wrong: [], res: {}, t0: Date.now(), done: false, stage: '' };
     var name = o.sk ? ST[o.sk].tp : o.ch ? CH[o.ch].ko + ' · 문장 키우기' : o.les ? 'Lektion ' + o.les : '모든 문형';
-    document.title = name + ' · ' + BRAND;
+    document.title = name + ' | ' + APP_NAME + (o.sk ? ' ' + ST[o.sk].l : '');
     app.innerHTML = '<main id="main" class="page view ft-play sw-play" tabindex="-1">' +
       '<div class="ft-bar"><button type="button" class="pill" data-act="quit">' + ICON.no + '그만하기</button>' +
       '<div class="ft-prog" aria-live="off"><span class="ft-prog-l" id="prog-l"></span><span class="ft-prog-t" role="progressbar" aria-label="진행" aria-valuemin="0" aria-valuemax="100" id="prog-t"><i></i></span></div>' +
@@ -655,7 +656,7 @@
         '<details><summary>구조 보기</summary>' + whyHTML(it) + '</details></li>';
     }).join('');
     var o = { sk: P.sk, ch: P.ch, les: P.les }, ms = missed(scopeList(o));
-    document.title = '결과 · ' + scopeP + ' · ' + kind + ' · ' + BRAND;
+    document.title = scopeP + ' · ' + kind + ' · 결과 | ' + APP_NAME + (P.sk ? ' ' + ST[P.sk].l : '');
     app.innerHTML = '<main id="main" class="page view ft-res" tabindex="-1">' + topBar() +
       '<a class="pill sw-t" href="#/' + back + '">' + ICON.left + '<span>' + backT + '</span></a>' +
       '<div class="score ft-score-box"><div><span class="ft-res-k sw-t">' + scopeH + ' · ' + kind + '</span><p class="ft-res-big"><b>' + P.s + '</b> / ' + P.n + '</p></div>' +

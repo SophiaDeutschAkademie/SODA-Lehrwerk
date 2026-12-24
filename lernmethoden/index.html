@@ -41,11 +41,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원">
+<meta property="og:title" content="독일어 공부법 | SODA Lernmethoden">
 <meta property="og:description" content="독일어를 효과적으로 공부하는 방법을 연구를 근거로 정리한 글 43편. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 직전 한 달까지 다룹니다.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="../assets/pretendard.css">
 <style>
@@ -2403,17 +2404,17 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 (function(){
   var views={cover:document.getElementById('cover'),toc:document.getElementById('inhalt')};
   var arts=Array.prototype.slice.call(document.querySelectorAll('.article'));
-  var T0='독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원';
+  var T0=document.title;   // 링크 이름(탭 제목): tools/seo.py 의 NAMES, README 「링크 이름」
   function show(el){
     views.cover.hidden=el!==views.cover; views.toc.hidden=el!==views.toc;
     arts.forEach(function(a){a.hidden=a!==el;});
   }
   function route(moved){
     var h=location.hash, el=views.cover, t=T0;
-    if(h==='#inhalt'){el=views.toc;t='독일어 공부법 목차 · SODA Lernmethoden';}
+    if(h==='#inhalt'){el=views.toc;}
     else if(h.indexOf('#a/')===0){
       var a=document.getElementById('a-'+h.slice(3));
-      if(a){el=a;t=a.getAttribute('data-title')+' · SODA Lernmethoden';}
+      if(a){el=a;t=a.getAttribute('data-title')+' | SODA Lernmethoden';}
     }
     show(el); document.title=t;
     window.scrollTo(0,0);

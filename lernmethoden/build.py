@@ -27,6 +27,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
+# 탭 제목을 링크 이름(og:title)으로 바꾸는 줄: 앱 페이지와 같은 것을 tools/seo.py 에서 가져온다
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools'))
+from seo import TITLE_JS  # noqa: E402
 SHARED = os.path.join(SRC, 'shared')
 OUT = os.path.join(HERE, 'index.html')
 # 글마다 따로 만드는 검색용 페이지(lernmethoden/a/<id>.html)와 그 공통 스타일
@@ -371,17 +375,17 @@ JS = r"""
 (function(){
   var views={cover:document.getElementById('cover'),toc:document.getElementById('inhalt')};
   var arts=Array.prototype.slice.call(document.querySelectorAll('.article'));
-  var T0='독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원';
+  var T0=document.title;   // 링크 이름(탭 제목): tools/seo.py 의 NAMES, README 「링크 이름」
   function show(el){
     views.cover.hidden=el!==views.cover; views.toc.hidden=el!==views.toc;
     arts.forEach(function(a){a.hidden=a!==el;});
   }
   function route(moved){
     var h=location.hash, el=views.cover, t=T0;
-    if(h==='#inhalt'){el=views.toc;t='독일어 공부법 목차 · SODA Lernmethoden';}
+    if(h==='#inhalt'){el=views.toc;}
     else if(h.indexOf('#a/')===0){
       var a=document.getElementById('a-'+h.slice(3));
-      if(a){el=a;t=a.getAttribute('data-title')+' · SODA Lernmethoden';}
+      if(a){el=a;t=a.getAttribute('data-title')+' | SODA Lernmethoden';}
     }
     show(el); document.title=t;
     window.scrollTo(0,0);
@@ -501,12 +505,13 @@ def static_pages(series, catname, theme, chrome, fonts):
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="%(h)s">
+<meta property="og:title" content="%(h)s | SODA Lernmethoden">
 <meta property="og:description" content="%(sum)s">
 <meta property="og:url" content="%(url)s">
 <meta property="og:image" content="%(site)slernmethoden/icons/icon-512.png">
 <meta property="article:published_time" content="%(date)s">
 <meta name="twitter:card" content="summary">
+%(tjs)s
 <meta name="theme-color" content="#14181E">
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
@@ -536,7 +541,7 @@ def static_pages(series, catname, theme, chrome, fonts):
 </html>
 """ % dict(theme=th, title=esc(title), h=esc(a['title']), sum=esc(a['sum']), url=url, site=SITE, date=a['date'],
                 cv=cv, ld=ld_txt, back=BACK, de=de, ko=ko, i=idx + 1, n=len(lst), mins=mins, body=body, pn=pn_html,
-                total=sum(len(v) for v in series.values()), more=more, js=STATIC_JS)
+                total=sum(len(v) for v in series.values()), more=more, js=STATIC_JS, tjs=TITLE_JS)
             fn = '%s.html' % a['id']
             keep.add(fn)
             with open(os.path.join(ADIR, fn), 'w', encoding='utf-8') as f:

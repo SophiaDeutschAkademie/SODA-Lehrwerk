@@ -32,11 +32,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원">
+<meta property="og:title" content="무료 독일어 학습 자료 | SODA Lehrwerk">
 <meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 16,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
 <!-- seo:end -->
 <meta name="theme-color" content="#FAFAF8">
 <meta name="color-scheme" content="light">
@@ -506,7 +507,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
    탭을 누를 때 방문 기록은 홈에서 다른 탭으로 갈 때만 하나 남깁니다. 어느 탭에서든 「뒤로」를 누르면 홈으로 오고, 홈에서 한 번 더 누르면 목차에 들어오기 전 화면으로 갑니다. */
 (function(){
   var d=document, cover=d.getElementById('cover'), toc=d.getElementById('inhalt'), links=d.querySelectorAll('#soda-tabs a'), tabs={}, cur='', pos={};
-  var T_COVER='SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원';
+  var TITLE=d.title;   /* 링크 이름(tools/seo.py 의 NAMES, README 「링크 이름」) */
   function each(l,f){Array.prototype.forEach.call(l,f);}
   each(links,function(a){tabs[a.getAttribute('data-tab')]=a.textContent.trim();});
   function tabOf(h){h=String(h||'').replace(/^#/,'');return Object.prototype.hasOwnProperty.call(tabs,h)?h:'';}
@@ -514,7 +515,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
   function route(moved){
     var t=tabOf(location.hash), box=null;
     cover.hidden=!!t; toc.hidden=!t; d.documentElement.classList.toggle('toc',!!t);
-    d.title=!t?T_COVER:(t==='inhalt'?'목차':tabs[t])+' · SODA Lehrwerk';
+    d.title=!t||t==='inhalt'?TITLE:tabs[t]+' | SODA Lehrwerk';
     if(t){
       each(toc.querySelectorAll('.tp'),function(p){var on=p.getAttribute('data-tab')===t;p.hidden=!on;if(on)box=p;});
       each(links,function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -565,7 +566,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
 <link rel="stylesheet" href="assets/lern/toc.css?v=f9516d41d8">
-<script src="assets/lern/core.js?v=0c22bfa3aa" data-base=""></script>
+<script src="assets/lern/core.js?v=d63699e717" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
 <script src="assets/lern/toc.js?v=bbbcc1e753"></script>
 <!-- ===== /목차의 홈 탭 ===== -->

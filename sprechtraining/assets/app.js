@@ -2,6 +2,7 @@
 (function () {
   'use strict';
 
+  var TITLE = document.title, APP_NAME = 'SODA Sprechtraining';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var LEVELS = [
     { code: 'A1', de: 'Anfänger', ko: '처음 말하는 독일어', step: 1,
       desc: '자기소개, 길 묻기, 주문, 약속, 기차표 구입처럼 짧은 생활 대화를 따라 말해요.' },
@@ -270,7 +271,7 @@
   function renderCover() {
     var total = 0;
     LEVELS.forEach(function (l) { total += (DATA[l.code] || []).length; });
-    document.title = '독일어 말하기 훈련 · 레벨별 대화문과 원어민 음성 | SODA Sprechtraining';
+    document.title = TITLE;
     app.innerHTML =
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="assets/logo.png" alt="Sophia Deutsch Akademie 로고">' +
@@ -284,7 +285,7 @@
 
   /* ───────── 레벨 선택 ───────── */
   function renderLevels() {
-    document.title = '레벨 선택 · SODA SPRECHTRAINING';
+    document.title = TITLE;
     var cards = LEVELS.map(function (l, i) {
       return '<li><a class="lv" href="#/' + l.code.toLowerCase() + '" style="--i:' + i + '">' +
         '<span class="lv-code">' + l.code + '</span>' +
@@ -341,7 +342,7 @@
     '녹음을 듣기 싫어서 건너뛰어요. 처음엔 어색해도 비교해 보는 단계에서 가장 많이 늘어요.'
   ];
   function renderGuide() {
-    document.title = '이렇게 공부하세요 · SODA SPRECHTRAINING';
+    document.title = '이렇게 공부하세요 | ' + APP_NAME;
     var steps = GUIDE_STEPS.map(function (g, i) {
       return '<li class="g-step"><div class="g-head"><span class="g-no">' + (i + 1) + '</span><b>' + esc(g.t) + '</b><span class="g-min">' + esc(g.m) + '</span></div>' +
         '<ul>' + g.b.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></li>';
@@ -363,7 +364,7 @@
   function renderList(lv) {
     var L = LEVEL_BY[lv];
     var items = DATA[lv] || [];
-    document.title = lv + ' · SODA SPRECHTRAINING';
+    document.title = '독일어 말하기 훈련 | ' + APP_NAME + ' ' + lv;
     var cards = items.map(function (t, i) {
       return '<li><a class="card" href="#/' + lv.toLowerCase() + '/' + pad(t.no) + '" style="--i:' + i + '">' +
         '<div class="card-top"><span class="num">' + pad(t.no) + '</span><span class="chip" title="' + esc(t.type) + '">' + esc(t.typeKo) + '</span></div>' +
@@ -466,7 +467,7 @@
         (idx < all.length - 1 ? '<a class="dnav-a next" href="#/' + t.lv.toLowerCase() + '/' + pad(all[idx + 1].no) + '"><span><small>다음 대화</small><b lang="de">' + esc(all[idx + 1].title) + '</b></span>' + ICON.right + '</a>' : '<span></span>') +
         '</nav>';
     }
-    document.title = t.title + ' · SODA SPRECHTRAINING';
+    document.title = pad(t.no) + ' ' + t.title + ' | ' + APP_NAME + ' ' + t.lv;
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + brandTop('#/' + t.lv.toLowerCase(), t.lv) +
       '<div class="sec-h"><span class="kicker" lang="de">' + esc(t.type) + ' · ' + esc(t.typeKo) + '</span>' +
       '<h1 class="de" lang="de">' + esc(t.title) + '</h1>' +

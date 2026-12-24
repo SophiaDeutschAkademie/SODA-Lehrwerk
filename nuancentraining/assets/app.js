@@ -18,7 +18,7 @@
   /* 제출 주소: Lesetraining·Hörtraining·Schreibtraining·Diktattraining 과 같은 Google Apps Script 웹 앱 */
   var SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxMAWjrhVgLqgKBYa3tZBIxbfnQ7Y1DYzmKO9fOonJbSdHE6_g1TDEXeykziZo1ujTt7g/exec';
   var REVIEW_N = 8;
-  var TITLE = document.title;   /* 검색용 제목(tools/seo.py 가 index.html 에 적음). 표지에서는 이 제목을 그대로 둠 */
+  var TITLE = document.title, APP_NAME = 'SODA Nuancentraining';   /* 링크 이름(탭 제목): 「한국어 이름 | SODA 앱 이름 레벨」. 표지의 이름은 tools/seo.py 의 NAMES 가 정함(README 「링크 이름」) */
   var SETS = window.NU_SETS || [], SET_BY = {};
   SETS.forEach(function (s) { SET_BY[s.id] = s; });
 
@@ -329,7 +329,7 @@
      「단어 펼치기」를 누르면 세트마다 들어 있는 단어가 단계별로 펼쳐집니다(목록을 다시 그리지 않고 클래스만 바꿈).
      줄 전체가 눌리도록 단추의 ::after 가 줄을 덮고, 단어 목록은 단추 밖에 둡니다(화면 낭독기가 단어를 따로 읽을 수 있게) */
   function renderSets() {
-    document.title = '세트 선택 · SODA NUANCENTRAINING';
+    document.title = TITLE;
     var tabs = POS.map(function (p) {
       return '<button class="tab" role="tab" aria-selected="' + (state.tab === p.id) + '" data-tab="' + p.id + '">' + p.ko + '<small lang="de">' + p.de + '</small></button>';
     }).join('');
@@ -373,7 +373,7 @@
 
   /* ───────── 세트 화면 ───────── */
   function renderSet(set) {
-    document.title = set.word + ' · SODA NUANCENTRAINING';
+    document.title = set.word + ' | ' + APP_NAME;
     var p = prog(set);
     var lvs = set.levels.map(function (l) {
       var d = p.by[l.id];
@@ -463,7 +463,7 @@
       hRepl(pathOf({ v: 'set', set: S.set.id }));
       body = resHTML(); ft = resFoot();
     }
-    document.title = S.set.word + ' ' + (S.kind === 'review' ? '복습' : S.lv.code) + ' · SODA NUANCENTRAINING';
+    document.title = S.set.word + (S.kind === 'review' ? ' · 복습 | ' + APP_NAME : ' | ' + APP_NAME + ' ' + S.lv.code);
     app.innerHTML = '<main id="main" class="rd nu-run' + (anim ? ' view' : '') + '" tabindex="-1">' + runTop() + body + '</main>' + foot(ft);
     if (st.k !== 'res') keepRun();
     fitOrd();

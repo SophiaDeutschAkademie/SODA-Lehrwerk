@@ -398,7 +398,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - `tabs`: 학습 앱의 하단 탭 태그가 없는 페이지와 빌드 틀에 태그를 넣습니다(`TABS_PAGES`, 위 「목차의 다섯 탭」).
   - `stamp`: 네 화면 · 목차 · Lesetraining 페이지가 부르는 이 기능의 js · css 주소 뒤 `?v=`를 파일 내용에 맞춥니다. `assets/lern/`이나 네 화면의 js · css를 고친 뒤.
 - **학습 앱을 새로 만들면.** 하단 탭은 위 「목차의 다섯 탭」대로 더합니다. `assets/lern/core.js`의 `APPS`(이름 · 주소 · 영역), `assets/lern/track.js`의 `IDS`(폴더 → 자료 id), `tools/lern_build.py`의 `TRACK_PAGES`에 더하고 `track`을 실행합니다. SODA 캐기 탭의 「오늘 공부한 곳」에 보일 이름은 `assets/lern/mine.js`의 `NAMES`에 더합니다. 기록을 남기는 앱이면 회원 서버의 `APP_LIST` · `recLib`에도 더한 뒤 `rec`을 실행합니다. 검색에 넣을 내용이 있으면 `build_suche`에 더합니다.
-- **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약, 문장 강화의 자료 목록 · 이어서 하기 · 요약, 문장 강화의 틀린 문장 모으기, 과정 과제의 틀린 문항 모으기 69가지). 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
+- **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약, 문장 강화의 자료 목록 · 이어서 하기 · 요약, 문장 강화의 틀린 문장 모으기, 과정 과제의 틀린 문항 모으기, 링크 이름 읽기 73가지). 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
 - **확인(2026.12.19, 오늘 복습에 문장 강화를 더한 뒤).** 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 문장 강화 문항을 조각 배열과 직접 쓰기로 풀어 맞힘 · 틀림 · 문형이 아닌 답의 풀이, 한 번 더 내기, 일정(처음에 맞히면 1단계, 틀리면 0단계), 없어진 문항 지우기, 문장 강화의 기록이 그대로인지, 가로 넘침과 스크립트 오류를 봤습니다. 문장 강화에서 실제로 틀린 문장이 다음 날 오늘 복습에 나오는지, 키보드(Backspace로 마지막 조각 빼기, Enter로 확인 · 다음), 목차의 복습 수와 나의 학습의 요약도 확인했습니다.
 - **확인(2026.12.18).** Chromium에서 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 네 화면과 목차 칸, Syntalab 과 끝, Lesetraining 문법 · 어휘 탭, 오류 클리닉의 과 화면을 열어 가로 넘침과 스크립트 오류가 없는지 확인했습니다. 기록이 없는 브라우저, 기록이 있는 브라우저, 값이 망가진 브라우저 모두에서 화면이 뜨는지, 복습 한 회차를 끝까지 풀었을 때 다른 앱의 기록이 바뀌지 않는지, 학습 시각 칸이 스무 개 페이지에서 제 자료 이름으로 적히는지도 봤습니다.
 
@@ -755,11 +755,31 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 페이퍼 시험의 풀이 PDF 제출은 SODA-Goethe·SODA-TELC의 `index.html`에서 이루어지며, 같은 제출 주소(Apps Script)를 씁니다.
 
+## 링크 이름
+
+주소를 복사해 Teams나 카카오톡에 붙일 때 나오는 글자는 모든 화면이 같은 형식입니다(2026.12.24). 브라우저는 탭 제목을, 카카오톡과 Teams의 미리보기는 `og:title`을 씁니다.
+
+`한국어 이름 | SODA 앱 이름 레벨`
+
+| 화면 | 예 |
+|---|---|
+| 표지, 레벨 선택, 목록 | 독일어 쓰기 훈련 \| SODA Schreibtraining A1–C1 |
+| 레벨 하나 | 독일어 쓰기 훈련 \| SODA Schreibtraining A2 |
+| 세트 · 챕터 · 과 | 03 Danke für das Geschenk! \| SODA Schreibtraining A2, Lektion 05 · 현재형 동사변화와 명령형 \| SODA Syntalab A1 |
+| 모의고사 | TestDaF 모의고사 \| SODA Modelltest, Goethe B1 모의고사 \| SODA Modelltest |
+| 과정(SODA-A2 · B1 · B2 · C1 저장소) | 독일어 B1 과정 \| SODA B1, 02 Medien im Alltag \| SODA B1 |
+
+- **표지의 이름**은 `tools/seo.py`의 `NAMES`에 적습니다. `seo.py`가 `og:title`에 넣고, 같은 묶음의 `#soda-title` 스크립트가 페이지를 열 때 탭 제목을 `og:title`로 바꿉니다. HTML의 `<title>`은 검색 제목(`PAGES`)이라 개수와 부연 설명이 더 들어 있습니다. `NAMES`에 없거나 형식이 다르면 `seo.py`가 멈춥니다.
+- **앱 안의 화면**은 각 앱 스크립트가 `document.title`을 바꿉니다. 새 화면을 만들 때도 같은 형식으로 적고, 레벨이 있으면 맨 끝에 붙입니다. 화면마다 주소(`#/a2`, `#/a2/05`)가 있으면 그 화면의 이름을, 주소가 없으면 표지의 이름을 씁니다. 그래야 이름과 링크가 여는 화면이 같습니다. Vokalab은 레벨마다 주소가 없지만 이름에는 레벨을 적습니다(링크는 표지를 엽니다).
+- **Hörtraining의 주소**(2026.12.24): 레벨 목록은 `hoertraining/#/a2`, 세트는 `hoertraining/#/a2/05`로 바로 열립니다. 코드는 `hoertraining/index.html`의 `place()`(이름과 주소를 적음)와 `openPlace()`(주소를 엶)입니다.
+- **제목을 읽는 곳.** 목차의 「이어서 하기」는 학습 시각 칸(`track.js`)이 적어 둔 제목에서 앱 이름을 떼고 레벨을 남깁니다(`assets/lern/core.js`의 `cleanTitle`). 형식을 바꾸면 여기도 고치고 `node tools/lern-test/core.test.js`를 돌립니다. Vokalab이 제출 기록에 적는 교재 이름(`VOKA B1 3주차 단어장`)은 탭 제목이 아니라 허브의 `launch`가 `window.__CFG.title`에 넣습니다.
+- **인쇄.** 인쇄 창은 탭 제목을 PDF 파일 이름으로 씁니다. `|`는 파일 이름에 쓸 수 없어 밑줄이 되므로, `#soda-title`이 인쇄하는 동안만 ` | `를 ` · `로 바꿉니다.
+
 ## 검색 노출
 
 네이버·구글 검색에 자료가 잡히도록 세 가지를 해 두었습니다.
 
-- **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`, 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
+- **페이지마다 검색용 태그**: 목차와 각 앱의 `<title>`(검색 제목), 설명, canonical 주소, 카카오톡 미리보기(og 태그)를 `tools/seo.py`가 `<!-- seo:begin -->` … `<!-- seo:end -->` 사이에 넣습니다. 검색 제목과 설명을 고치려면 `tools/seo.py`의 `PAGES`를, 링크 이름(탭 제목과 미리보기 제목, 위 「링크 이름」)을 고치려면 `NAMES`를 고친 뒤 `python3 tools/seo.py`를 실행합니다. 여러 번 실행해도 태그는 한 번만 들어갑니다. 앱의 index.html을 통째로 새로 만드는 빌드를 돌렸다면 이 스크립트를 다시 실행합니다.
 - **검색에서 빼는 페이지**: 수강생 전용 `sprechen/`과 옛 모의고사 주소 안내 `zertifikat/`에는 noindex 태그가 들어갑니다(`NOINDEX`). 비공개로 만들고 있는 교재(`jugend/`, `basis/`, `studium/`, `beruf/`)도 `jugend/tools/status.json`, `erwachsene/tools/status.json` 의 `public` 이 `false` 이거나 목록에 없는 동안 noindex 가 들어가고 사이트맵에서 빠집니다(지금 비공개인 교재는 `beruf/` 하나). 공개한 교재 안에서 아직 비공개인 단계(`erwachsene/tools/status.json` 의 `zu`. 지금은 `studium/c1-1/`, `studium/c1-2/`)도 같습니다.
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
 - **sitemap.xml**: 목차, 앱 첫 화면 26개, 청소년·성인·대학생 교재의 과 화면 146개, 공부법 글 43편의 주소입니다. 네이버 서치어드바이저와 구글 서치 콘솔에 `https://sophiadeutschakademie.github.io/SODA-Lehrwerk/sitemap.xml`로 제출합니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.

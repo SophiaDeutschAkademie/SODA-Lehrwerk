@@ -43,11 +43,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="독일어 듣기 훈련 · A1–C1 113세트 | SODA Hörtraining">
+<meta property="og:title" content="독일어 듣기 훈련 | SODA Hörtraining A1–C1">
 <meta property="og:description" content="A1부터 C1까지 독일어 듣기 훈련 113세트. 음원을 나눠 다시 듣고 스크립트와 해석으로 확인하는 듣기 루틴입니다. 소피아 독일어학원.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/hoertraining/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/hoertraining/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
 <!-- seo:end -->
 <style>
 :root{--accent:var(--accent-user,#1B7A6B);--ink:#2A2925;--mut:#6b675f;--faint:#77736b;--line:#E5E1DA;--bg:#F6F4EF;--card:#fff;--deep:#1B4332;--ok:#2F7D4F;--no:#C54B4B;--warn:#9A6A12;--c:var(--accent)}
@@ -785,13 +786,25 @@ var h;if(S.screen==='cover')h=vCover();else if(S.screen==='levels')h=vLevels();e
 app.setAttribute('data-screen',S.screen);app.setAttribute('data-step',S.screen==='loop'?S.step:'');
 if(S.screen!=='print')prDrop();
 if(S.screen==='loop'||S.screen==='texts')app.style.setProperty('--c',sec().color);else if(S.screen==='print'&&S.pr)app.style.setProperty('--c',LVC[S.pr.lv]||'');else app.style.removeProperty('--c');
-app.innerHTML=h;
+app.innerHTML=h;place();
 var im=app.querySelectorAll('img[data-img]');for(var i=0;i<im.length;i++)im[i].src=media(im[i].getAttribute('data-img'));
 var sk=app.querySelector('.seek');if(sk){sk.addEventListener('input',function(){sk._drag=true;});sk.addEventListener('change',function(){sk._drag=false;var d=isFinite(au.duration)&&au.duration>0?au.duration:item().dur;stopSeg();try{au.currentTime=d*sk.value/1000;}catch(e){}});}
 syncPlayer();markSeg();
 if(keep){window.scrollTo(0,y);if(fk){var el=app.querySelector('[data-act="'+fk[0]+'"]'+(fk[1]!=null?'[data-arg="'+fk[1]+'"]':''));if(el&&el.focus)try{el.focus({preventScroll:true});}catch(e){}}}else window.scrollTo(0,0);}
 
 function go(screen){S.screen=screen;S.confirmClear=false;if(screen!=='loop'){seg=null;au.pause();}render(false);}
+/* 링크 이름(탭 제목)과 주소(README 「링크 이름」). 레벨 목록은 #/a2, 세트는 #/a2/05 로 바로 열린다(다른 훈련 앱과 같은 모양). 주소가 없는 화면(표지·레벨 선택·기록·인쇄)은 표지의 이름을 쓴다.
+   replaceState 로 바꾸므로 브라우저의 뒤로 가기 기록은 늘어나지 않는다 */
+var TITLE=document.title,APP_NAME='SODA Hörtraining';
+function place(){var s=sec(),l,h='',t=TITLE;
+if(LVS.length&&S.screen==='home'){l=curLv();h='#/'+l.toLowerCase();t='독일어 듣기 훈련 | '+APP_NAME+' '+l;}
+else if(LVS.length&&s&&(S.screen==='loop'||S.screen==='texts')){l=lvOf(s);h=s.id.slice(l.length+1);t=h+' '+ITEMS[s.items[0]].topic+' | '+APP_NAME+' '+l;h='#/'+l.toLowerCase()+'/'+h;}
+if(document.title!==t)document.title=t;
+if(location.hash!==h)try{history.replaceState(history.state,'',location.pathname+location.search+h);}catch(e){}}
+/* 주소의 레벨이나 세트를 연다. 없는 레벨이면 false */
+function openPlace(){var m=/^#\/([a-z]\d)(?:\/(\d+))?$/i.exec(location.hash),l=m?m[1].toUpperCase():'';if(LVS.indexOf(l)<0)return false;
+S.lv=l;lsSet(HK+'-lv',l);warmLevel(l);
+if(m[2]&&secById[l+'_'+m[2]])ACT.sec(l+'_'+m[2]);else go('home');return true;}
 function enterItem(ix){S.idx=ix;S.step=1;S.L=newLoop();S.screen='loop';loadAudio();render(false);}
 function save(){var it=item(),L=S.L,s=sec(),f=tally(L.first.ans),g=tally(L.fin),wt=[];it.questions.forEach(function(q,qi){if(scorable(q)&&q.trap&&L.first.ans[qi]!=null&&L.first.ans[qi]!==q.answer)wt.push(q.trap);});
 var toArr=function(o){return it.questions.map(function(_,qi){return o[qi]==null?null:o[qi];});};
@@ -886,7 +899,8 @@ if(add){out.sort(function(x,y){return((y&&y.ts)||0)-((x&&x.ts)||0);});lsSet(HK,J
 var lv0=lsGet(HK+'-lv');if(LVS.indexOf(lv0)>=0)window.__sxWarmQ=levelUrls(lv0);}
 else window.__sxWarmQ='all';
 window.__routine={state:S,data:D,version:'1.1'};
-render(false);
+window.addEventListener('hashchange',function(){if(!openPlace()&&!location.hash)go('cover');});
+if(!openPlace())render(false);
 })();
 </script>
 <script>
