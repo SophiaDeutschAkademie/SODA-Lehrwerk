@@ -3,7 +3,7 @@
      검색 칸          suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책과 단어장을 모은 pdf/ 로 가는 줄. 표지 그림 세 장은 pdf/img/ 의 작은 그림
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
-     지금 할 것       큰 칸 하나. 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
+     지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
                       · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
      이어서 하기      마지막으로 공부한 자리 두 곳(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
@@ -117,7 +117,7 @@
       '<p class="ml-now-l"><span>' + (h.end ? '모두 마친 날' : h.place ? '마지막으로 공부한 곳' : '지금 할 것 · ' + esc(h.ko)) + '</span>' + (h.place || h.end ? '' : '<span>' + (done + 1) + ' / ' + all.length + '</span>') + '</p>' +
       '<h2' + (h.end || h.id === 'wdh' ? '' : ' lang="de"') + '>' + esc(h.title) + '</h2><p class="ml-now-i">' + esc(h.info) + '</p>' +
       (typeof h.pct === 'number' ? '<span class="ml-bar" aria-hidden="true"><i style="width:' + Math.round(h.pct * 100) + '%"></i></span>' : '') +
-      '<a class="ml-now-b" href="' + esc(h.url) + '">' + h.cta + IC.go + '</a></section>';
+      '<a class="ml-now-b" href="' + esc(h.url) + '"><span>' + h.cta + '</span>' + IC.go + '</a></section>';
   }
   function restHTML(T, h) {
     var rest = T.filter(function (t) { return t !== h; });
