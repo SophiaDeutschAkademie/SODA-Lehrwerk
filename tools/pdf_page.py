@@ -87,13 +87,14 @@ def mb(n):
 
 # ───────────────────────── 미리보기 그림 ─────────────────────────
 def shots():
-    """(그림 이름, PDF, 쪽, 목록에 쓰는 작은 그림도 만들지) — 단어장은 첫 쪽이 곧 본문이라 표지가 없습니다."""
+    """(그림 이름, PDF, 쪽, 목록에 쓰는 작은 그림도 만들지) — 단어장은 첫 쪽(쓰는 법과 차례, voka-<레벨>)과 첫 단어 쪽(voka-<레벨>-2)을 보여 줍니다.
+    voka-b1 의 작은 그림은 홈의 「PDF 교재」 줄(assets/lern/toc.js 의 pdfHTML)도 쓰므로, 이름을 바꾸면 그쪽도 함께 고칩니다."""
     out = []
     for bid, key, _, _, _, ps in BOOKS:
         f = MAN[key]['file']
         out += [('%s-%d' % (bid, p), GP + f, p, p == ps[0] or bid == BOOKS[0][0]) for p in ps]
-    out += [('voka-%s' % lv, VP + 'vokalab-%s-exam.pdf' % lv, 1, True) for lv, _ in WORDS]
-    out += [('voka-%s' % fid, VP + 'vokalab-%s-all.pdf' % fid, 1, False) for fid, _, _ in FIELDS[:1]]
+    out += [('voka-' + lv + x, VP + 'vokalab-%s-exam.pdf' % lv, p, p == 1) for lv, _ in WORDS for p, x in ((1, ''), (2, '-2'))]
+    out += [('voka-%s-2' % fid, VP + 'vokalab-%s-all.pdf' % fid, 2, False) for fid, _, _ in FIELDS[:1]]
     return out
 
 
@@ -208,7 +209,7 @@ def words():
         a, x = VP + 'vokalab-%s-all.pdf' % lv, VP + 'vokalab-%s-exam.pdf' % lv
         pa, px = pages_of(a), pages_of(x)
         out.append(
-            '<li class="pd-w">' + cover('voka-' + lv, 'voka', name + ' 단어장 본문 보기', k) + '<h3 lang="de">%s</h3>' % esc(name) +
+            '<li class="pd-w">' + cover('voka-' + lv, 'voka', name + ' 단어장 본문 보기', 2 * k) + '<h3 lang="de">%s</h3>' % esc(name) +
             '<div class="pd-wa">' +
             a_pdf('../' + a, 'Vokalab 단어장 %s 일반' % name, '<b>전체</b><small>%d쪽</small>' % pa, 'pd-w2', '%s 전체 단어장 PDF 받기, %d쪽' % (name, pa), 'voka-%s-all' % lv) +
             a_pdf('../' + x, 'Vokalab 단어장 %s 시험용' % name, '<b>시험용</b><small>%d쪽</small>' % px, 'pd-w2', '%s 시험 필수 단어장 PDF 받기, %d쪽' % (name, px), 'voka-%s-exam' % lv) + '</div></li>')
@@ -234,7 +235,7 @@ def exams():
 def views():
     """본문 보기 창이 읽는 목록: 이름 → [제목, [그림, 쪽]…]"""
     v = {bid: [ko, [['%s-%d' % (bid, p), '%d쪽' % p if p > 1 else '표지'] for p in ps]] for bid, _, ko, _, _, ps in BOOKS}
-    v['voka'] = ['단어장', [['voka-' + lv, name] for lv, name in WORDS] + [['voka-biz', 'Business']]]
+    v['voka'] = ['단어장', [['voka-' + lv + x, name + t] for lv, name in WORDS for x, t in (('', ' 첫 쪽'), ('-2', ' 본문'))] + [['voka-biz-2', 'Business 본문']]]
     return {k: [t, [[n, cap, md5('pdf/img/%s.webp' % n)] for n, cap in L]] for k, (t, L) in v.items()}
 
 
@@ -261,7 +262,7 @@ def page():
 %s
 %s
 </section>
-<section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">종이를 반으로 접어 한쪽만 보고 떠올리는 형식입니다. 단어마다 예문과 복습 칸이 있습니다.</p>
+<section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">종이를 반으로 접어 한쪽만 보고 떠올리는 형식입니다. 단어마다 예문과 복습 칸이 있고, 맨 뒤에 ABC순 찾아보기가 있습니다.</p>
 %s
 </section>
 <section aria-labelledby="f"><h2 class="pd-h" id="f">분야별 단어장</h2>
