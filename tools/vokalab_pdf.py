@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vokalab 암기용 PDF 만들기.
 
-    python3 tools/vokalab_pdf.py              # 모두 (vokalab/pdf/, 레벨 4개 × 2 + 분야 7개)
+    python3 tools/vokalab_pdf.py              # 모두 (vokalab/pdf/, 레벨 4개 × 2 + 분야 8개)
     python3 tools/vokalab_pdf.py b1           # B1 전체·시험용
     python3 tools/vokalab_pdf.py b1 --exam    # B1 시험용만
     python3 tools/vokalab_pdf.py --stats      # 예문 굵은 글씨 표시 비율만 출력
@@ -1035,6 +1035,16 @@ def index_words(w):
     return out
 
 
+def soft(x):
+    """찾아보기의 칸보다 긴 낱말은 이음매에서 붙임표로 나뉘게 한다(Unabhängigkeits-bewegung). 자리가 모자랄 때만 나뉜다."""
+    def one(m):
+        w = m.group(0)
+        for p in reversed(seams(w, '') if len(w) >= 20 else []):
+            w = w[:p] + '\u00ad' + w[p:]
+        return w
+    return re.sub(r'\w+', one, x)
+
+
 def index_html(words):
     es = []
     for no, w in enumerate(words, 1):
@@ -1048,7 +1058,7 @@ def index_html(words):
             letter = a
             out.append('<div class="il">%s</div>' % a)
         out.append('<a class="ie" href="#p%d" data-w="%s"><i%s>%s</i><span>%s</span><b>%s</b></a>' % (
-            page_of(no), esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(x), num(no)))
+            page_of(no), esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(soft(x)), num(no)))
     return ''.join(out), len(es)
 
 
@@ -1511,7 +1521,7 @@ def stats(D):
 
 def main():
     ap = argparse.ArgumentParser(description='Vokalab 암기용 PDF 만들기')
-    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi kun tec med (비우면 전부)')
+    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi kun tec med ges (비우면 전부)')
     ap.add_argument('--exam', action='store_true', help='시험용만')
     ap.add_argument('--all', action='store_true', help='전체 단어만')
     ap.add_argument('--out', default=OUT, help='PDF를 둘 폴더')
@@ -1527,7 +1537,7 @@ def main():
     for lv in a.levels or [x['id'] for x in D['levels']]:
         for exam in kinds:
             if exam and not (D.get('exam') or {}).get(lv):
-                continue                                   # 시험용 목록이 없는 묶음(분야별 단어 7개)
+                continue                                   # 시험용 목록이 없는 묶음(분야별 단어 8개)
             title, doc, n = build_html(D, lv, exam, a.limit)
             fd, hp = tempfile.mkstemp(suffix='.html', prefix='vokalab-pdf-')
             with os.fdopen(fd, 'w', encoding='utf-8') as f:
