@@ -16,10 +16,9 @@
 html[data-theme="dark"] .pd-c{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.4)}
 html[data-theme="dark"] .pd-c img{filter:brightness(.9)}
 
-/* 책 한 권: 표지 · 이름과 받기 · 본문 세 쪽. 문법책, 단어장, 분야별 단어장이 모두 이 모양입니다 */
+/* 책 한 권: 이름과 받기, 그리고 그림 세 장(첫 쪽과 본문 두 쪽) 한 줄. 문법책, 단어장, 분야별 단어장이 모두 이 모양입니다 */
 .pd-books{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.pd-b{display:grid;grid-template-columns:clamp(104px,100vw - 256px,128px) minmax(0,1fr);grid-template-rows:1fr auto;gap:12px 16px;padding:16px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c)}
-.pd-b>.pd-c{grid-row:1/span 2;align-self:center}
+.pd-b{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c)}
 .pd-t h3{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--accent);word-break:keep-all}
 .pd-t p{margin-top:2px;font-size:14px;line-height:1.45;color:var(--text-s)}
 .pd-t .pd-n{color:var(--text-m);font-variant-numeric:tabular-nums}
@@ -38,8 +37,12 @@ html[data-theme="dark"] .pd-dl{color:#14181E}
 .pd-go{padding:0 15px}
 .pd-fit .pd-dl{gap:4px;padding-right:11px}
 
-/* 본문 세 쪽 */
-.pd-in{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,128px));gap:10px;margin-top:6px}
+/* 첫 쪽과 본문 두 쪽: 가까이 서므로 그림자를 옅게 */
+.pd-in{display:grid;grid-template-columns:repeat(3,minmax(0,128px));gap:10px;margin-top:4px}
+.pd-in .pd-c{border-radius:5px;box-shadow:0 0 0 1px rgba(30,30,30,.1),0 3px 10px rgba(30,34,48,.08)}
+.pd-in .pd-c img{border-radius:5px}
+.pd-in .pd-c:hover{box-shadow:0 0 0 1px rgba(30,30,30,.12),0 8px 18px rgba(30,34,48,.16)}
+html[data-theme="dark"] .pd-in .pd-c{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.3)}
 
 /* 필요한 과만 */
 .pd-l{margin-top:12px;border:1px solid var(--bd);border-radius:20px;background:var(--bg-c);scroll-margin-top:64px}
@@ -114,13 +117,13 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pv-s img{flex:none;width:min(calc(100vw - 32px),calc((100dvh - 92px)*.707));height:auto;border-radius:6px;background:#fff;scroll-snap-align:center}
 .pv :focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
 
-/* 폭 700px 이상(태블릿 · 컴퓨터): 본문 세 쪽이 오른쪽에 섭니다. 모의고사는 두 시험씩 나란히 */
+/* 폭 700px 이상(태블릿 · 컴퓨터): 왼쪽에 이름과 받기, 오른쪽 끝에 그림 세 장. 모의고사는 두 시험씩 나란히 */
 @media (min-width:700px){
 .pd-nav{gap:8px}
 .pd-nav a{padding:0 17px}
 .pd-books{gap:16px}
-.pd-b{grid-template-columns:132px 176px minmax(0,1fr);padding:20px;gap:14px 20px}
-.pd-in{grid-column:3;grid-row:1/span 2;align-self:center;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.pd-b{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;padding:20px;gap:14px 20px}
+.pd-in{grid-column:2;grid-row:1/span 2;align-self:center;grid-template-columns:repeat(3,112px);margin:0}
 .pd-es{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pd-es>li{padding:18px 20px}
 .pd-es>li:nth-child(2){border-top:0;box-shadow:-1px 0 0 var(--bd-l)}
@@ -139,8 +142,8 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pd-ls li,.pd-ls li+li{border-top:0;border-bottom:1px solid var(--bd-l)}
 }
 @media (min-width:820px){
-.pd-b{grid-template-columns:168px 176px minmax(0,1fr);gap:14px 26px}
-.pd-in{gap:14px}
+.pd-b{column-gap:26px}
+.pd-in{grid-template-columns:repeat(3,132px);gap:14px}
 .pd-t h3{font-size:21px}
 }
 /* 폭 900px 이상: 세 시험을 옆으로 놓고, 커버 일곱 장의 폭을 같게 합니다(안쪽 여백과 간격을 뺀 나머지를 장수대로 나눔) */
@@ -154,8 +157,7 @@ html[data-theme="dark"] .pd-bar{background:#222831;box-shadow:0 8px 28px rgba(0,
 .pd-nav a{padding:0 11px;font-size:14px}
 }
 @media (max-width:359px){
-.pd-b{grid-template-columns:84px minmax(0,1fr);padding:14px;gap:10px 14px}
-.pd-b [data-view].pd-v{display:none}
+.pd-b{padding:14px}
 .pd-ls{padding:0 12px 12px}
 .pd-lp{padding:0 12px 12px}
 .pd-ls li{gap:0 6px}
