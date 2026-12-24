@@ -705,6 +705,7 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
 .ie i{flex:none;width:20pt;font-size:6.6pt;color:#8b97a8;text-align:right;padding-right:3pt;white-space:nowrap;letter-spacing:-.01em}
 .ie i.m{font-size:5.4pt}
 .ie span{flex:1;min-width:0;overflow-wrap:break-word}
+#ix.nw .ie span{overflow-wrap:normal}
 .ie b{flex:none;font-weight:400;color:#5e6e83;margin-left:4pt}
 .il{font-weight:700;font-size:10.4pt;line-height:1;color:#374567;padding:7.4pt 0 3pt 20pt}
 .ic .il:first-child{padding-top:0}
@@ -890,9 +891,21 @@ function checks(){
   all('.tb').forEach(function(t){
     function tall(){var u=0,k=t.children;for(var i=0;i<k.length;i++)u+=k[i].offsetHeight;return u>t.clientHeight+1}
     if(tall()){t.classList.add('tg');if(tall())RP.tover++}})}
+/* 찾아보기의 긴 낱말: 칸보다 긴 것만 이음매(U+00AD)에서 나뉘게 하고, 칸에 들어가는 것에서는 나눌 자리를 뺀다.
+   칸보다 긴데 이음매가 없는 낱말은 아무 데서나 나뉘므로 RP.ixlong 에 적어 알린다 */
+function ixfit(src){
+  var sp=[].slice.call(src.querySelectorAll('.ie span')),raw=sp.map(function(s){return s.textContent});
+  function plain(t){return t.replace(/\u00ad/g,'')}
+  function over(s){var r=document.createRange();r.selectNodeContents(s);return r.getBoundingClientRect().right>s.getBoundingClientRect().right+.05}
+  src.className='nw';
+  sp.forEach(function(s,i){if(plain(raw[i])!==raw[i])s.textContent=plain(raw[i])});
+  var big=sp.map(over);
+  sp.forEach(function(s,i){if(big[i])s.textContent=raw[i]});
+  RP.ixlong=sp.filter(function(s,i){return big[i]&&over(s)}).map(function(s){return plain(s.textContent)});
+  src.className=''}
 /* 찾아보기: 네 단에 차례로 채우고, 쪽 머리에 그 쪽의 처음 낱말과 끝 낱말을 적는다 */
 function index(){
-  var src=document.getElementById('ix'),tp=document.getElementById('ixp');if(!src)return;
+  var src=document.getElementById('ix'),tp=document.getElementById('ixp');if(!src)return;ixfit(src);
   var H=737*4/3,no=+tp.dataset.no,es=[].slice.call(src.children),hs=es.map(function(e){return e.getBoundingClientRect().height});
   var i=0,n=es.length;
   while(i<n){
@@ -1035,11 +1048,21 @@ def index_words(w):
     return out
 
 
+# 단어장에 뒷말이 따로 없어 seams() 가 이음매를 찾지 못하는 긴 낱말. 「|」가 나눌 자리다
+JOINT = {w.replace('|', ''): w.index('|') for w in 'Magnetresonanz|tomographie Rechtsbehelfs|belehrung'.split()}
+# -ung·-heit·-keit·-schaft·-ion·-tät 에 s 가 붙어 다른 말로 이어지는 자리는 이음매다(Betriebswirtschafts|lehre)
+FUGE = re.compile(r'.+(?:ung|heit|keit|schaft|ion|tät)s(?=\w{4,}$)')
+
+
 def soft(x):
-    """찾아보기의 칸보다 긴 낱말은 이음매에서 붙임표로 나뉘게 한다(Unabhängigkeits-bewegung). 자리가 모자랄 때만 나뉜다."""
+    """찾아보기의 칸보다 긴 낱말은 이음매에서 붙임표로 나뉘게 한다(Unabhängigkeits-bewegung).
+    여기서는 나눌 자리만 넣는다. 칸에 들어가는 낱말에서는 화면 코드(ixfit)가 도로 빼므로 자리가 모자랄 때만 나뉜다."""
     def one(m):
         w = m.group(0)
-        for p in reversed(seams(w, '') if len(w) >= 20 else []):
+        if len(w) < 14:
+            return w
+        f = FUGE.match(w)
+        for p in reversed([JOINT[w]] if w in JOINT else seams(w, '') or ([f.end()] if f else [])):
             w = w[:p] + '\u00ad' + w[p:]
         return w
     return re.sub(r'\w+', one, x)
@@ -1497,6 +1520,9 @@ def to_pdf(html_path, pdf_path, title, outline):
         print('주의: Chrome 이 독일어 음절 사전을 불러오지 못해 띄어쓰기가 벌어진 줄이 남았습니다 (%s).' % name, file=sys.stderr)
     if report['left']:
         print('주의: 줄 높이에 맞추지 못한 칸이 %d개 있습니다 (%s).' % (report['left'], name), file=sys.stderr)
+    if report.get('ixlong'):
+        print('주의: 찾아보기의 칸보다 긴데 나눌 자리를 찾지 못한 낱말이 있습니다. JOINT 에 적어 주세요: %s (%s).' % (
+            ', '.join(report['ixlong']), name), file=sys.stderr)
     if report.get('tover'):
         print('주의: 확인 쪽에서 넘치는 곳이 %d곳 있습니다 (%s).' % (report['tover'], name), file=sys.stderr)
     return report

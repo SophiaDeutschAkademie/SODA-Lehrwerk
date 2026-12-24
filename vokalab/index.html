@@ -522,6 +522,10 @@ html[data-theme="dark"] .uc{--uc-bg:#14181E;--uc-ink:#ECEAE4;--uc-mut:#A9B0BA;--
 #hub .wrap{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
 #hub .wrap.narrow{max-width:620px}
 #hub .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+/* 머리글의 단추가 오른쪽 위의 홈·다크 모드 단추에 가려지지 않게, 두 단추가 차지하는 만큼만 오른쪽을 비운다(860px 이하는 머리글이 그 아래로 내려간다).
+   80px = 두 단추 84px + 사이 12px − .wrap 의 안쪽 여백 16px, --hw = .wrap 의 최대 너비 */
+#hub .wrap{--hw:1000px}#hub .wrap.l4-wrap{--hw:960px}#hub .wrap.narrow{--hw:620px}
+@media (min-width:861px){#hub .hd{padding-right:max(0px,calc(max(10px,env(safe-area-inset-right)) + 80px - max(0px,(100vw - var(--hw))/2)))}}
 #hub .logo{width:44px;height:44px;object-fit:contain}
 #hub h1{font-size:22px;letter-spacing:-.4px;color:#384568}
 #hub h2{font-size:17px;margin-bottom:10px;color:#384568}
