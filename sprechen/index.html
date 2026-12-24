@@ -134,6 +134,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #v-exam>.level{margin-top:12px}
 .err{color:var(--bad);min-height:1.2em;font-size:14px}
 .notice{min-height:1.4em;font-size:14px;color:var(--ink-2)}
+.notice.last,.spk span.last{color:var(--ext);font-weight:700}
 
 /* 표지 */
 .cover{min-height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center;gap:40px;padding:40px 4px 44px;position:relative;isolation:isolate}
@@ -317,6 +318,11 @@ table.sched td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;
 .who.partner{background:var(--part-w);color:var(--part)}
 .who.student{background:var(--acc-w);color:var(--acc-2)}
 .transcript .tx{font-family:var(--serif);font-size:16px}
+/* 시험 시간이 끝난 자리(telc C1 HS). 색은 시간 막대의 추가 시간과 같습니다. */
+.transcript .cut{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:13px;font-weight:700;color:var(--ext);text-align:center}
+.transcript .cut::before,.transcript .cut::after{content:"";flex:1;min-width:12px;height:1px;background:currentColor;opacity:.55}
+.transcript .cut+.t{border-top:0}
+.ovt{color:var(--ext)}
 table.sc{width:100%;border-collapse:collapse;font-size:14px}
 table.sc th,table.sc td{border-top:1px solid var(--line-2);padding:8px 6px;text-align:left;vertical-align:top}
 table.sc th{font-weight:600;color:var(--ink-2);border-top:0;background:var(--panel-2)}
@@ -884,7 +890,8 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
 /* 시험 데이터: telc B2 · Goethe A2 · Goethe B1 (모두 Modelltest 1)
    - 과제지 원문은 SODA-TELC(telc B2), SODA-Goethe(A2, B1) 저장소의 Modelltest 1 PDF에서 옮겼습니다.
    - A2 Teil 3 일정표의 시간은 PDF 그림에서 읽은 값입니다(정확하지 않으면 이 파일에서 고칩니다).
-   - 시간 배분(official)은 시험지에 적힌 시간, extra는 SODA가 더한 연장 시간입니다.
+   - 시간 배분(official)은 시험지에 적힌 시간, extra는 SODA가 더한 연장 시간입니다. last(초)가 있으면 연장 시간의 마지막 그만큼을 화면에 따로 알리고,
+     시험 시간과 추가 시간을 얼마나 썼는지 리포트에 적습니다(2026-12-24, telc C1 HS).
    - flows의 자리표시자: {N} 파트너 이름, {C} 내가 고른 항목, {O} 파트너의 항목, {STANCE} 파트너의 입장 */
 const APP = { /* 에이전트 ID는 accounts.py가 계정별로 암호화합니다(로그인 후에만 풀림). */
   partner: { name: 'Mila', gender: 'f' },
@@ -3711,6 +3718,8 @@ const EXAMS = [
    - 과제지 원문(Thema, Zitat, Aufgabenstellung)은 SODA-TELC(telc C1 Hochschule) 저장소의 Modelltest 1~5 PDF와 Modelltest 6~8 PDF(Mündlicher Ausdruck Teil 1·2)에서 옮겼습니다.
    - 시험 구성(48점): Teil 1A Präsentation(ca. 3 Min.) + Teil 1B Zusammenfassung und Anschlussfragen(ca. 2 Min.), 역할 교대, Teil 2 Diskussion über ein Zitat(ca. 6 Min.). 준비 시간 20분, 앞의 Kennenlernen(채점 없음)은 연습하지 않습니다.
    - 연습 단위: 앱의 Teil 1 = 1A + 1B(발표하고 질문받고, 역할을 바꿔 요약하고 질문하기), 앱의 Teil 2 = Diskussion.
+   - 시간: 시험 시간(official)은 시험 그대로 Teil 1 10분(3 + 2분씩 두 사람), Teil 2 6분입니다. 말하는 도중에 시간이 끝나는 일이 있어 2026-12-24에 추가 시간(extra)을
+     1분씩 늘렸습니다(Teil 1 2:00 → 3:00, Teil 2 1:30 → 2:30). 추가 시간의 마지막 1분(last)에는 남은 시간을 보이고, 파트너는 새 질문 없이 학생의 말을 듣습니다.
    - 채점(전사로 추정): 내용 Teil 1A 6/4/2/0, Teil 1B 4/2/1/0, Teil 2 6/4/2/0점. 언어는 전체 말하기에 한 번 매기며 Flüssigkeit·Repertoire·Grammatische Richtigkeit·Aussprache 각 8/5/2/0점(최대 32). 발음·억양은 전사로 평가할 수 없어 제외합니다. 합격은 48점 중 29점입니다.
    - 접근 키: 'telc-C1-HS' (로그인 계정의 levels에 넣어야 열립니다. telc B1의 'telc-B1'과 같은 방식).
    - 이 블록은 전역 EXAMS만 씁니다. 도우미(채점 기준, 정규식, 틀)는 모두 이 블록 안에 있습니다. */
@@ -3784,7 +3793,7 @@ const EXAMS = [
     return {
       n: 1, no: 'Teil 1', name: 'Präsentation, Zusammenfassung und Anschlussfragen', ko: '발표·요약·후속 질문',
       summary_ko: '주제를 하나 골라 약 3분 동안 발표하고(1A), 파트너가 요약하고 묻는 질문에 답합니다(1B). 그다음 역할을 바꿔 파트너의 발표를 요약하고 질문합니다.',
-      kind: 'dialog', askStarter: true, timing: { official: 600, extra: 120, prep: 1200 }, minFinish: 150, prepLabel: '준비 시간(실제 시험은 20분, 메모는 키워드만 가능)',
+      kind: 'dialog', askStarter: true, timing: { official: 600, extra: 180, last: 60, prep: 1200 }, minFinish: 150, prepLabel: '준비 시간(실제 시험은 20분, 메모는 키워드만 가능)',
       longHint: [195000, '[Hinweis: Die Redezeit von A (ca. 3 Minuten) ist vorbei. Warte, bis A fertig ist, und fasse dann kurz zusammen, was besonders bemerkenswert war, und stelle deine Fragen.]'],
       rubric: RUB_T1,
       evalNotes: ['Teil 1A und Teil 1B der telc-Prüfung sind hier ein zusammenhängender Ablauf: Präsentation von A, danach Zusammenfassung und Fragen der Partnerin, Antworten von A, dann Rollentausch. Bewerte 1A anhand der Präsentation von A und 1B anhand der Zusammenfassung und der Fragen von A zur Präsentation der Partnerin. Die Antworten auf Fragen zählen zum Inhalt.'],
@@ -3840,7 +3849,7 @@ const EXAMS = [
     return {
       n: 2, no: 'Teil 2', name: 'Diskussion über ein Zitat', ko: '인용문 토론',
       summary_ko: '시험관이 제시한 인용문의 뜻을 짧게 설명하고, 동의하거나 반대하며 이유와 예를 들고, 파트너의 논거에 반응하면서 약 6분 토론합니다.',
-      kind: 'dialog', askStarter: true, stance: true, stanceOptions: ['pro', 'contra', 'gemischt'], timing: { official: 360, extra: 90, prep: 120 }, minFinish: 100, prepLabel: '인용문을 읽고 생각하는 시간(실제 시험에는 별도 준비 시간이 없습니다)',
+      kind: 'dialog', askStarter: true, stance: true, stanceOptions: ['pro', 'contra', 'gemischt'], timing: { official: 360, extra: 150, last: 60, prep: 120 }, minFinish: 100, prepLabel: '인용문을 읽고 생각하는 시간(실제 시험에는 별도 준비 시간이 없습니다)',
       longHint: [55000, '[Hinweis: A spricht schon länger. Reagiere beim nächsten Satzende kurz auf die Argumente von A.]'],
       rubric: RUB_T2,
       instruction: 'Diskutieren Sie mit Ihrem Partner bzw. Ihrer Partnerin das folgende Thema:',
@@ -6036,6 +6045,8 @@ const Pref = {
 Pref.load();
 const CLOSING_TIME = 'Entschuldigung, wenn ich unterbreche. Die Zeit ist leider um. Bitte kommen Sie jetzt zum Schluss.';
 const CLOSING_USER = 'Gut. Möchten Sie noch etwas ergänzen?';
+/* 추가 시간의 마지막 1분(timing.last)이 시작될 때 파트너에게 보내는 말: 그 1분은 학생이 말하는 시간입니다. */
+const LAST_HINT = '[Hinweis: Es bleibt noch eine Minute, und sie gehört A. Falls du gerade sprichst, beende deinen Beitrag mit einem Satz. Lass A danach zu Ende sprechen (skip_turn), stelle keine neue Frage mehr und antworte höchstens mit einem kurzen Schlusssatz.]';
 
 /* ------------------------------------------------------------------ 오디오 */
 const AudioIO = {
@@ -7029,7 +7040,8 @@ function startPrep(ex, tn) {
   $('#prepTimerNote').textContent = (T.prepLabel || '준비 시간') + ': ' + fmt(tm.prep) + (ex.hidden ? '. 카드를 읽고 먼저 생각해 보는 시간입니다.' : '. 실제 시험의 준비 시간을 따릅니다.');
   clearInterval(S.prepTimer); $('#btnPrepTimer').disabled = false;
   const who = ex.hidden ? '시작하면 파트너가 먼저 인사하며 대화를 이끌어 갑니다. 진행자는 없습니다. ' + SLOW_HINT : T.askStarter ? '시작하면 시험관이 먼저 누가 시작할지 묻습니다.' : (T.kind === 'monolog' ? '시작하면 시험관의 안내 뒤에 바로 이야기를 시작합니다.' : '시작하면 시험관의 안내 뒤에 파트너가 먼저 발표합니다.');
-  $('#timeInfo').innerHTML = '시험 시간 <b>' + fmt(tm.official) + '</b>에 연장 시간 <b>' + fmt(tm.extra) + '</b>이 더해져 최대 <b>' + fmt(tm.official + tm.extra) + '</b>입니다. ' + (ex.hidden ? '시간이 되면 대화가 끝납니다. ' : '시간이 되면 시험관이 안내합니다. ') + who;
+  $('#timeInfo').innerHTML = '시험 시간 <b>' + fmt(tm.official) + '</b>에 연장 시간 <b>' + fmt(tm.extra) + '</b>이 더해져 최대 <b>' + fmt(tm.official + tm.extra) + '</b>입니다. ' + (ex.hidden ? '시간이 되면 대화가 끝납니다. ' : '시간이 되면 시험관이 안내합니다. ') +
+    (tm.last ? '마지막 1분에는 남은 시간이 화면에 나옵니다. 추가 시간을 얼마나 썼는지는 리포트에 표시됩니다. ' : '') + who;
   /* 단계 대화(guided): 과제지 대신 대화 순서를 보이고, 상대 실력·준비 메모·준비 타이머는 감춥니다. */
   const G = gdOf(T);
   ['#optSkill', '#skillNote', '#notesCard'].forEach(q => { $(q).hidden = !!G; });
@@ -7186,8 +7198,12 @@ function runDialog() {
     A.dialogStart = performance.now(); A.started = new Date().toISOString(); A.heard = false;
     S.V = { lastVoiceAt: performance.now(), voicedMs: 0, voice: false };
     let finished = false, endHint = false, hintSent = false, timeUpAt = 0, wasSpeaking = false, switched = false, partnerEndAt = 0, lastNudge = 0, nudges = 0;
+    /* 추가 시간의 마지막 1분을 따로 알리는 Teil(timing.last). told: 화면에 알린 단계(1 = 시험 시간 끝, 2 = 마지막 1분) */
+    const last = G ? 0 : tm.last || 0;
+    let told = 0;
     const finish = reason => {
       if (finished) return; finished = true;
+      if (last) { $('#exNotice').classList.remove('last'); $('#spkStudentName').className = ''; $('#spkStudentName').textContent = S.user.id; }
       clearInterval(S.tick); A.dialogEnd = performance.now(); A.endReason = reason;
       s.close(); AudioIO.sink = null; AudioIO.stopPlayback(); resolve(reason);
     };
@@ -7198,11 +7214,12 @@ function runDialog() {
     if (A.starter === 'partner' && !mono) s.sendText('Bitte beginnen Sie.');
     const h = longHint(A);
     S.tick = setInterval(() => {
-      const now = performance.now(), el = (now - A.dialogStart) / 1000, total = tm.official + tm.extra;
+      const now = performance.now(), el = (now - A.dialogStart) / 1000, total = tm.official + tm.extra, inLast = last > 0 && el >= total - last;
       $('#exClock').textContent = fmt(el);
       const bar = $('#exBar'); bar.style.width = Math.min(100, el / total * 100) + '%'; bar.classList.toggle('ext', el > tm.official);
       $('#exMark').style.left = (tm.official / total * 100) + '%';
-      $('#exLimit').textContent = el <= tm.official ? '시험 시간 ' + fmt(tm.official) + ' · 추가 ' + fmt(tm.extra) : '추가 시간 중 · 최대 ' + fmt(total);
+      $('#exLimit').textContent = el <= tm.official ? '시험 시간 ' + fmt(tm.official) + ' · 추가 ' + fmt(tm.extra) : inLast ? '남은 시간 ' + fmt(total - el) : '추가 시간 중 · 최대 ' + fmt(total);
+      if (inLast) { $('#spkStudentName').className = 'last'; $('#spkStudentName').textContent = fmt(total - el) + ' 남음'; }   // 과제지를 보려고 아래로 내려도 보이는 자리
       $('#btnFinish').disabled = el < T.minFinish;
       if (G) { bar.style.width = gdProgress(A) + '%'; bar.classList.remove('ext'); $('#exLimit').textContent = '최대 ' + fmt(total); }
       const sp = AudioIO.speaking;
@@ -7234,13 +7251,19 @@ function runDialog() {
         s.sendText('Bitte beginnen Sie.');
         setStage('대화 중', A.partner.name + '가 먼저 말합니다. 끝까지 듣고 질문이나 반응으로 이어 가십시오.');
       }
-      if (h && !hintSent && S.V.voicedMs > h[0]) { hintSent = true; s.sendContext(h[1]); }
-      if (!mono && !endHint && el >= total - 30) {
+      if (h && !hintSent && !inLast && S.V.voicedMs > h[0]) { hintSent = true; s.sendContext(h[1]); }
+      if (!mono && !endHint && el >= total - (last || 30)) {
         endHint = true;
         if (G) { A.gs.endHint = true; s.sendContext('[Hinweis: Die Zeit ist fast um. Sage nach der nächsten Antwort von A nur noch „Danke! Das war super.“]'); }
-        else s.sendContext('[Hinweis: Die Zeit ist fast um. Komm in deinem nächsten Beitrag zu einem Abschluss.]');
+        else s.sendContext(last ? LAST_HINT : '[Hinweis: Die Zeit ist fast um. Komm in deinem nächsten Beitrag zu einem Abschluss.]');
       }
-      if (el > tm.official && !timeUpAt && !G) setStage(mono ? '혼자 이야기하기 · 추가 시간' : '대화 중 · 추가 시간');
+      if (el > tm.official && !timeUpAt && !G) setStage((mono ? '혼자 이야기하기' : '대화 중') + (inLast ? ' · 마지막 1분' : ' · 추가 시간'));
+      if (last && el > tm.official && told < (inLast ? 2 : 1)) {
+        told = inLast ? 2 : 1;
+        $('#exNotice').classList.toggle('last', inLast);
+        $('#exNotice').textContent = inLast ? '1분 더 말할 수 있습니다. 하던 말을 마무리하십시오. 말을 마쳤으면 「여기서 끝내기」를 누르십시오.' :
+          '시험 시간 ' + fmt(tm.official) + '이 끝났습니다. 추가 시간 안에서 계속 말할 수 있고, 쓴 시간은 리포트에 표시됩니다.';
+      }
       if (el >= total) {
         if (!timeUpAt) timeUpAt = now;
         if ((!sp && now - S.V.lastVoiceAt > 1200) || now - timeUpAt > 15000) finish('time');
@@ -7528,13 +7551,34 @@ function analyze(T, a, studentItem) {
 /* ------------------------------------------------------------------ 시도 종료 화면 */
 const REASON = { done: '질문을 모두 마치고 대화가 끝났습니다.', reload: '시험 도중 새로고침하거나 창을 닫아 중단되었습니다. 1회로 계산됩니다.', time: '시간이 되어 대화가 끝났습니다.', user: '내가 끝냈습니다.', abort: '중단했습니다.', disconnect: '연결이 끊어졌습니다.' };
 const WHO_KO = { examiner: '시험관', partner: '파트너', student: '나' };
-function transcriptHtml(turns, whoStudent) {
-  const bl = [];
+/* 시험 시간과 추가 시간(2026-12-24): timing.last가 있는 Teil(telc C1 HS)은 추가 시간을 얼마나 썼는지 연습 기록·평가 화면·결과 파일·선생님 메일에 적고,
+   전사에는 시험 시간이 끝난 자리를 한 줄로 표시합니다. 시간은 그 시도에 저장된 값(official, extra)을 씁니다. 표시하지 않는 Teil이면 null입니다. */
+function overOf(T, a) {
+  if (!T.timing.last || !a || !a.official || !a.durationSec) return null;
+  const over = Math.max(0, a.durationSec - a.official);
+  return { official: a.official, extra: a.extra, used: Math.min(over, a.extra), all: over >= a.extra, own: a.endReason === 'user' };
+}
+const overNote = o => !o ? '' : '시험 시간 ' + fmt(o.official) + (o.used ? ' · 추가 시간 ' + fmt(o.used) + (o.all ? ' 모두 사용' : ' 사용(최대 ' + fmt(o.extra) + ')') : (o.own ? ' 안에 끝냄' : '') + ' · 추가 시간 사용 안 함');
+const overCut = (T, a) => { const o = overOf(T, a); return o && o.used ? o.official : 0; };
+function timeHtml(T, attempts) {
+  const rows = attempts.map(a => [a, overOf(T, a)]).filter(x => x[1]);
+  if (!rows.length) return '';
+  return '<div class="card"><h2>시험 시간과 추가 시간</h2><table class="sc"><tr><th>시도</th><th>시험 시간</th><th>추가 시간</th><th>전체</th></tr>' +
+    rows.map(([a, o]) => '<tr><td>' + a.no + '번째</td><td>' + fmt(Math.min(a.durationSec, o.official)) + ' / ' + fmt(o.official) + '</td><td>' + (o.used ? '<b class="ovt">' + fmt(o.used) + '</b> / ' + fmt(o.extra) : '사용 안 함') + '</td><td>' + fmt(a.durationSec) + '</td></tr>').join('') +
+    '</table><p class="muted small" style="margin-top:8px">추가 시간은 연습에만 있고 실제 시험에는 없습니다.' + (rows.some(x => x[1].used) ? ' 전사에는 시험 시간이 끝난 자리를 표시했습니다.' : '') + '</p></div>';
+}
+/* 전사를 같은 사람의 말끼리 묶습니다. cut(초)이 있으면 그 시각이 지난 첫 말 앞에 시험 시간이 끝난 자리(role 'cut')를 넣습니다. */
+function turnBlocks(turns, cut) {
+  const bl = []; let open = cut > 0;
   for (const t of turns) {
+    if (open && t.phase === 'dialog' && t.t > cut) { open = false; bl.push({ role: 'cut', phase: 'cut', text: '' }); }
     const l = bl[bl.length - 1];
     if (l && l.role === t.role && l.phase === t.phase) l.text += ' ' + t.text; else bl.push({ role: t.role, phase: t.phase, text: t.text });
   }
-  return bl.map(b => '<div class="t"><span class="who ' + b.role + '">' + (b.role === 'student' && whoStudent ? whoStudent : WHO_KO[b.role]) + '</span><div class="tx">' + esc(b.text) + '</div></div>').join('') || '<p class="muted">기록이 없습니다.</p>';
+  return bl;
+}
+function transcriptHtml(turns, whoStudent, cut) {
+  return turnBlocks(turns, cut).map(b => b.role === 'cut' ? '<div class="cut">시험 시간 ' + fmt(cut) + ' 끝 · 여기부터 추가 시간</div>' : '<div class="t"><span class="who ' + b.role + '">' + (b.role === 'student' && whoStudent ? whoStudent : WHO_KO[b.role]) + '</span><div class="tx">' + esc(b.text) + '</div></div>').join('') || '<p class="muted">기록이 없습니다.</p>';
 }
 function checksHtml(checks) {
   return checks.map(c => '<div class="chk"><div class="mk ' + c.status + '">' + (c.status === 'yes' ? '✓' : c.status === 'maybe' ? '△' : '✗') + '</div><div>' + esc(c.ko) + '<small>' + esc(c.note) + '</small></div></div>').join('');
@@ -7546,7 +7590,9 @@ function showAfter(ex, t, idx) {
   $('#afEyebrow').textContent = ex.label + ' · ' + T.no + ' · ' + a.no + '번째 시도';
   $('#afTitle').textContent = '연습 기록';
   $('#afInfo').textContent = (REASON[a.endReason] || '') + (mono ? ' 혼자 말하기 연습입니다.' : ' 파트너: ' + a.partnerName + '. 시작한 사람: ' + (a.starter === 'student' ? '나' : a.partnerName) + '.');
+  const ov = overOf(T, a);
   let tiles = [[fmt(a.durationSec), mono ? '말한 시간' : '대화 시간'], [m.studentWords, '내 단어 수']];
+  if (ov) { tiles.splice(1, 0, [fmt(ov.used), '추가 시간(최대 ' + fmt(ov.extra) + ')']); $('#afInfo').textContent += ' ' + overNote(ov) + '.'; }
   if (mono) { if (T.followup) tiles.push([m.followWords, '추가 질문 답변(단어)']); } else tiles.push([m.share + '%', '내 발화 비율']);
   tiles.push([m.longestTurn, '가장 긴 발화(단어)'], [m.phraseKinds, '쓴 고정 표현 종류'], [m.fillers, '머뭇거림(ähm 등)']);
   if (gdOf(T) && a.guided) {
@@ -7565,7 +7611,7 @@ function showAfter(ex, t, idx) {
   if (unlimited() && r.evaluation) mk('다시 평가 받기', 'secondary', () => askEvaluate(ex, t));
   mk('Teil 목록으로', 'ghost', renderToc);
   $('#afChecks').innerHTML = checksHtml(m.checks);
-  $('#afTranscript').innerHTML = transcriptHtml(a.turns, '나');
+  $('#afTranscript').innerHTML = transcriptHtml(a.turns, '나', overCut(T, a));
   recPaint(ex, t, a);
   const mm = $('#afMail'); mm.className = 'mailnote'; mm.textContent = '';
   if (ex.hidden) { if (hasSpeech(a)) { saveUeb(ex); setUebNote('#afMail'); } }
@@ -7669,7 +7715,7 @@ function evalHtml(T, e, attempts) {
   const errs = (e.errors || []).map(x => '<div class="err-item"><div class="o">✗ ' + esc(x.original_de) + '</div><div class="c">✓ ' + esc(x.corrected_de) + '</div><div class="small"><b>' + esc(x.type_ko) + '</b> · ' + esc(x.why_ko) + '</div></div>').join('');
   const red = e.redemittel || {};
   const note = rb.points ? '기준 합계 ' + pts + '/' + max + '점. ' + rb.note_ko : rb.note_ko;
-  return '<div class="card"><h2>총평</h2><p>' + esc(e.overall_ko) + '</p></div>' +
+  return '<div class="card"><h2>총평</h2><p>' + esc(e.overall_ko) + '</p></div>' + timeHtml(T, attempts) +
     '<div class="card"><h2>등급(SODA 추정)</h2><table class="sc"><tr><th>기준</th><th>등급' + (rb.points ? '·점수' : '') + '</th><th>근거</th></tr>' + rows + '</table><p class="muted small" style="margin-top:8px">' + esc(note) + ' 발음·억양은 전사로 평가할 수 없어 제외했습니다. 공식 채점이 아닙니다.</p></div>' +
     '<div class="card"><h2>과제 수행 점검</h2>' + (e.task_checks || []).map(c => '<div class="chk"><div class="mk ' + (c.done ? 'yes' : 'no') + '">' + (c.done ? '✓' : '✗') + '</div><div>' + esc(c.item_ko) + '<small>' + esc(c.evidence_ko) + '</small></div></div>').join('') + '</div>' +
     '<div class="card"><h2>잘한 점</h2>' + list(e.strengths_ko) + '</div>' +
@@ -7715,9 +7761,9 @@ function buildResult(examIds, only) {
     const r = recOf(ex, T.n);
     return '<h3 class="teilh">' + esc(T.no + ' · ' + T.name + ' (' + T.ko + ')') + '</h3>' +
       (r.evaluation ? evalHtml(T, r.evaluation, r.attempts).replace(/<div class="card">/g, '<div class="box">') :
-        '<p class="note">이 Teil은 평가를 받지 않았습니다. 아래 자동 점검과 전사를 확인해 주십시오.</p><div class="box">' + localSummaryHtml(r.attempts) + '</div>') +
-      r.attempts.map(a => '<div class="box"><h3>' + a.no + '번째 시도 전사</h3><p class="note">' + (T.kind === 'monolog' ? '혼자 말하기' : '파트너 ' + esc(a.partnerName) + ' · 시작 ' + (a.starter === 'student' ? '학생' : '파트너')) + ' · ' + fmt(a.durationSec) + ' · 학생 ' + a.metrics.studentWords + '단어 · ' + esc(REASON[a.endReason] || '') + '</p>' +
-        (a.studentTopic ? '<p class="note">고른 주제·카드: ' + esc(a.studentTopic) + '</p>' : '') + '<div class="transcript">' + transcriptHtml(a.turns, '학생') + '</div></div>').join('');
+        '<p class="note">이 Teil은 평가를 받지 않았습니다. 아래 자동 점검과 전사를 확인해 주십시오.</p>' + timeHtml(T, r.attempts).replace('<div class="card">', '<div class="box">') + '<div class="box">' + localSummaryHtml(r.attempts) + '</div>') +
+      r.attempts.map(a => '<div class="box"><h3>' + a.no + '번째 시도 전사</h3><p class="note">' + (T.kind === 'monolog' ? '혼자 말하기' : '파트너 ' + esc(a.partnerName) + ' · 시작 ' + (a.starter === 'student' ? '학생' : '파트너')) + ' · ' + fmt(a.durationSec) + ' · 학생 ' + a.metrics.studentWords + '단어 · ' + esc([REASON[a.endReason] || '', overNote(overOf(T, a))].filter(Boolean).join(' ')) + '</p>' +
+        (a.studentTopic ? '<p class="note">고른 주제·카드: ' + esc(a.studentTopic) + '</p>' : '') + '<div class="transcript">' + transcriptHtml(a.turns, '학생', overCut(T, a)) + '</div></div>').join('');
   }).join('') + '</section>').join('');
   const css = document.getElementById('appcss').textContent;
   const title = exs.length === 1 ? exs[0].label : 'SODA Sprechen';
@@ -7743,20 +7789,13 @@ function makeResultFile(examIds) {
    보낸 기록은 시도마다 a.sent, 평가마다 r.evalSent(= evaluatedAt)에 남겨 같은 것을 두 번 보내지 않습니다. */
 const evalDone = r => !!r.evalSent && (r.evalSent === 'legacy' || r.evalSent === r.evaluatedAt);
 const hasSpeech = a => a && a.turns && a.turns.some(x => x.role === 'student');
-const reportBlocks = turns => {
-  const bl = [];
-  for (const t of turns) {
-    const l = bl[bl.length - 1];
-    if (l && l.role === t.role && l.phase === t.phase) l.text += ' ' + t.text; else bl.push({ role: t.role, phase: t.phase, text: t.text });
-  }
-  return bl.map(b => ({ who: b.role === 'student' ? '학생' : WHO_KO[b.role], text: b.text }));
-};
+const reportBlocks = (turns, cut) => turnBlocks(turns, cut).map(b => b.role === 'cut' ? { who: '추가 시간', text: '시험 시간 ' + fmt(cut) + ' 끝. 여기부터 추가 시간에 한 말입니다.' } : { who: b.role === 'student' ? '학생' : WHO_KO[b.role], text: b.text });
 function attemptSummary(ex, T, a) {
   const m = a.metrics;
   return {
-    no: a.no, durationSec: a.durationSec, reason: REASON[a.endReason] || '', words: m.studentWords, share: T.kind === 'monolog' ? null : m.share,
+    no: a.no, durationSec: a.durationSec, reason: [REASON[a.endReason] || '', overNote(overOf(T, a))].filter(Boolean).join(' '), words: m.studentWords, share: T.kind === 'monolog' ? null : m.share,
     longest: m.longestTurn, phrases: m.phraseKinds, fillers: m.fillers, partner: T.kind === 'monolog' ? '' : a.partnerName, topic: a.studentTopic || '',
-    checks: m.checks.map(c => ({ ko: c.ko, status: c.status, note: c.note })), transcript: reportBlocks(a.turns)
+    checks: m.checks.map(c => ({ ko: c.ko, status: c.status, note: c.note })), transcript: reportBlocks(a.turns, overCut(T, a))
   };
 }
 function evaluationSummary(T, e) {
