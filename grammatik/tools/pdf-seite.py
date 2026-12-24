@@ -1,16 +1,17 @@
-"""문법 교재의 「한 쪽 한 항목」 인쇄용 PDF(book · L01 … L37, C1 문법의 c1book · L38 … L46).
+"""문법 교재의 인쇄용 PDF(book · L01 … L37, C1 문법의 c1book · L38 … L46): 한 쪽에 한 가지만, 위에서 아래로 한 줄기로 읽는 모양.
 
 pdf-build.py 가 불러 쓰는 파일이라 혼자 실행하지 않는다(python3 grammatik/tools/pdf-build.py --out DIR --html L38).
 과의 HTML 읽기 · 글꼴 · Chrome · 책갈피 · 링크는 pdf-build.py 의 것을 쓰고(P), 여기서는 과를 종이용 요소로 바꾼다.
 모양은 pdf-seite.css, 폭과 쪽을 맞추는 일은 pdf-seite.js 에 있다. 교재 앱의 화면용 스타일은 쓰지 않는다.
 
-배치 — A4 세로 한 단, 본문 10pt. 독일어 문장은 명조(Lora), 설명과 문법 표기는 고딕(Inter · Pretendard)
-    항목        제목 → 핵심 한 줄 → 표 · 도식 → 예문 → 알아 두기 → 바로 확인. 차례가 늘 같고 한 쪽에서 끝난다.
-                한 쪽보다 긴 항목은 간격을 줄여 넣고, 그래도 길면 뜻이 끊기지 않는 곳에서 두 쪽으로 나눈다(pdf-seite.js 의 pages)
-    예문 · 문제  번호 | 독일어(한 줄) | 한국어. 한쪽을 가리고 읽거나 말하는 연습을 할 수 있다
-    정답        해설까지 책 뒤(과 하나짜리 파일은 과 끝)에 모으고, 문제마다 오른쪽 위에 그 쪽 번호를 적는다
+배치 — A4 세로 한 단, 본문 11.4pt · 독일어 예문 13pt. 모든 글이 왼쪽 한 줄에서 시작한다. 독일어 문장은 명조(Lora), 설명과 문법 표기는 고딕(Inter · Pretendard)
+    과의 차례    첫 쪽(소개 · 차례) → 항목들 → 많이 하는 실수 → 참고 → 이 과 정리 → 문제 → 정답과 해설
+    항목        제목 → 핵심 → 설명 · 표 · 도식 · 예문 → 알아 두기 → 「문제 ○쪽」. 항목마다 새 쪽에서 시작한다
+                한 쪽을 넘거나 여러 가지가 빽빽하면 뜻이 끊기지 않는 곳에서 나눈다(pdf-seite.js 의 pages). 글자를 줄여 밀어 넣지 않는다
+    예문        독일어 아래에 한국어. 낱말의 보기는 오른쪽 한 줄에 맞춘 뜻
+    표          칸의 글은 한 줄. 옆으로 다 들어가지 않으면 예문을 제 행의 아랫줄로 내린다. 낱말을 늘어놓은 칸은 줄을 맞춰 놓는다
+    본문에서 뺀 것  문제는 모두 과 끝의 「문제」 로(_exercises), 「참고 · 도움말」 은 과 끝의 「참고」 로(_more) 모은다. 어느 항목의 것인지 글자를 단다
     부록        book 의 끝에는 pdf-merk.py 가 만든 암기 노트의 쪽들(가로)이 붙는다. 여기서는 목차에 그 자리만 적는다
-    더한 것     과 첫 쪽의 1 · 3 · 7일 동그라미, 자리가 남는 쪽의 「내 문장」 줄, 목차 아래의 「쓰는 법」
 
 글은 과의 원본 그대로이고 요소의 이름과 자리만 바꾼다. 과에 새 종류의 요소가 생기면 「모르는 요소」 라고 알리고 멈춘다: _block 에 더한다.
 """
@@ -25,24 +26,13 @@ from bs4 import NavigableString, Tag
 # P: pdf-build.py. 불러 온 쪽(그 파일의 seite)이 이 파일을 읽기 전에 넣어 준다. Seite 가 그쪽의 Lesson 을 이어받는다.
 esc = H.escape
 _text = P._text
-MARGIN = (19, 16, 16, 16)                            # 위 · 오른쪽 · 아래 · 왼쪽 (mm)
+MARGIN = (24, 22, 24, 24)                            # 위 · 오른쪽 · 아래 · 왼쪽 (mm)
 LORA = {400: 'Regular', 600: 'SemiBold', 700: 'Bold'}
 FILES = ('pdf-seite.py', 'pdf-seite.css', 'pdf-seite.js')
 FONT_NAMES = ('Inter', 'InterDisplay', 'Pretendard', 'Lora')      # PDF 에 들어가도 되는 글꼴
 
-# 목차 아래의 「쓰는 법」
-USE = (
-    '한 항목은 한 쪽에서 끝납니다. 핵심 한 줄, 표, 예문, 바로 확인 순서로 공부합니다. 긴 항목만 두 쪽입니다.',
-    '예문은 점선 오른쪽의 한국어를 가리고 읽은 뒤 확인합니다. 복습할 때는 한국어만 보고 독일어로 말합니다.',
-    '바로 확인의 정답과 해설은 책 뒤에 있습니다. 문제 오른쪽 위의 쪽 번호를 누르면 그 자리로 갑니다.',
-    '공부한 뒤 1일, 3일, 7일에 다시 보고 과 첫 쪽의 동그라미에 표시합니다.',
-)
-USE_AX = '부록 암기 노트는 가로 종이입니다. 왼쪽이 답, 오른쪽이 빈칸이라 반으로 접어 외웁니다.'      # 부록이 실린 책에만
-# 남는 자리의 「내 문장」 옆에 적는 말과 쓰는 줄의 최대 수. 1~37과에는 낱말이나 어미를 배우는 항목이 많아 「내 이야기」 라고 하지 않는다
-MINE = {'c1': ('이 항목의 표현으로 내 이야기를 써 봐요.', 8), 'main': ('이 항목에서 배운 말로 문장을 써 봐요.', 6)}
-# 원본에 없는 글(머리말 · 쓰는 법 · 내 문장 …)에 나오는 글자. 글꼴에 함께 넣는다
-TEXT = ('쓰는 법 내 문장 ' + ''.join(x for x, _ in MINE.values()) + ' 이어서 공부한 뒤 1일 · 3일 · 7일에 다시 보고 표시해요. 정답과 해설 Lösungen'
-        + ''.join(USE) + USE_AX)
+# 원본에 없는 글(이 파일이 더하는 말)에 나오는 글자. 글꼴에 함께 넣는다
+TEXT = '문제 정답과 해설 Lösungen 스스로 확인 차례 목차 Inhalt 용어 풀이 Fachwörter 쪽 Lektion ↑ · 0123456789'
 
 
 def fonts_css():
@@ -78,6 +68,8 @@ BREAKS = {
     'Weil sie von der Nachricht überrascht war, sagte sie nichts.': 'überrascht war,',
     '과거분사 — sein과 완료형을 만드는 동사': '—',
 }
+# 칸마다 같은 차례로 늘어놓은 말이 서로 짝인 표(「machen · kaufen | gemacht · gekauft」): 짝끼리 한 줄에 놓는다. 내용을 보고 고른 것이다.
+PAIRED = {'L05-sec-D', 'L12-sec-C', 'L15-sec-E', 'L25-sec-C', 'L35-sec-G', 'L40-sec-B'}
 FORMS = {'표현', '구문', '동사', '명사', '형용사', '전치사', '접속사 + 문장', '전치사 + 명사', '동사 하나', '기능동사 구문', '명사 + 기능동사',
          '독일어 이름', '쉬운 말', '기능동사', '자리', '동사 · 형용사'}
 SENT = re.compile(r'[.!?…][“”"’»)]*$')
@@ -154,7 +146,7 @@ def _plain(n):
 
 
 class Seite(P.Lesson):
-    """과 하나를 「한 쪽 한 항목」 모양으로 바꾼 결과. 글은 원본 그대로이고 요소의 이름과 자리만 바꾼다."""
+    """과 하나를 종이용 요소로 바꾼 결과. 글은 원본 그대로이고 요소의 이름과 자리만 바꾼다."""
     margin, font_names = MARGIN, FONT_NAMES           # pdf-build.py 의 page_css · finish 가 읽는다
 
     def __init__(self, meta, book):
@@ -224,6 +216,9 @@ class Seite(P.Lesson):
 
     def _restyle(self):
         r = self.root
+        for x in r.select('wbr'):                         # lxml 은 <wbr> 뒤의 글을 그 안에 넣어 읽는다: 밖으로 꺼낸다
+            for n in list(x.contents)[::-1]:
+                x.insert_after(n.extract())
         for x in r.select('.flow-node[style]'):            # 흐름도에서 정한 답(바탕색이 있는 마디)
             x['class'] = x['class'] + ['end']
         for x in r.select('[style]'):
@@ -236,30 +231,20 @@ class Seite(P.Lesson):
         for n in list(rev.previous_siblings)[::-1]:
             if isinstance(n, Tag):
                 rev.append(n.extract())
-        if not rev.contents:                              # 1과에는 앞 과의 복습이 없다
-            rev.decompose()
-        qn = 0
         for sec in r.select('section'):
             sid = sec['id']
-            sec['class'] = ['kS'] + (['kS-rev'] if sid.endswith('-rev') else [])
+            sec['class'] = ['kS']
             if sid.endswith('-solutions'):
                 sec.decompose()
                 continue
             for el in [c for c in sec.children if isinstance(c, Tag)]:
                 self._block(sec, el)
-            for q in sec.select('.kQ'):
-                q['id'] = '%s-q%d' % (self.key, qn)
-                self.keys[qn][0] = q['id']
-                a = q.select_one('.kQ-a')
-                a['href'] = '#%s-a%d' % (self.key, qn)
-                a.append(NavigableString('정답 '))
-                a.append(self._t('i', 'pn', '000', **{'data-ref': '%s-a%d' % (self.key, qn)}))
-                a.append(NavigableString('쪽'))
-                qn += 1
-        for x in r.select('.kK p,.kN-b,.kP-c,.kP-t,.kX,.kG-n,.kZ-i,.kB-t,.kR p'):
+        self._more()
+        self._exercises()
+        rev.decompose()
+        for x in r.select('.kK p,.kN-b,.kP-c,.kP-t,.kX,.kG-n,.kZ-i,.kB-t,.kR p,.kI-d,.kI-k'):
             glue(x)
-        self._pair_fig()
-        for x in r.select('.kK p,.kN-i,.kP-c,.kP-t,.kX-l,.kG-n,.kZ-i span,.kR p,.kB-t'):
+        for x in r.select('.kK p,.kN-i,.kP-c,.kP-t,.kX-l,.kG-n,.kZ-i span,.kR p,.kB-t,.kI-d'):
             self._keep(x)
         for node in list(r.find_all(string=re.compile(' [·—] '))):       # 가운뎃점과 줄표가 줄 맨 앞에 오지 않게
             if node.find_parent(['svg', 'script', 'style']) is None:
@@ -271,6 +256,42 @@ class Seite(P.Lesson):
         for x in r.select('.kN-i strong,.kK p strong,.kG-n strong,.kR p strong'):
             if ' ' in x.get_text() and len(x.get_text()) <= 26:
                 x['class'] = ['nb']
+
+    def _more(self):
+        """본문에는 핵심과 주의만 남긴다. 몰라도 넘어갈 수 있는 「참고 · 도움말」 은 과 끝의 「참고」 로 모으고, 어느 항목의 것인지 글자를 단다.
+        둘레의 표를 가리키는 것(「위에 든 말」)은 제자리에 둔다."""
+        secs = self.root.select('section')
+        goal = next(x for x in secs if x.select_one('.kH h2') is not None and _text(x.select_one('.kH h2')) == '참고')
+        at = goal.select_one('.kH')
+        for sec in secs:
+            if sec is goal or sec.select_one('.kL') is None:
+                continue
+            for n in sec.select('.kN.r'):
+                if re.search('위에 든|위 (?:표|규칙)', _text(n)):
+                    continue
+                n.select_one('.kN-l').append(self._t('a', 'kN-w', _text(sec.select_one('.kL')), href='#' + sec['id']))
+                at.insert_after(n.extract())
+                at = n
+
+    def _exercises(self):
+        """문제를 모두 과 끝의 「문제」 로 모은다: 설명을 읽는 쪽과 문제를 푸는 쪽이 따로다. 항목 끝에는 그 문제가 있는 쪽을 적는다."""
+        ex = self._t('section', 'kS kS-ex', id=self.key + '-ex')
+        h = self._t('header', 'kH')
+        h.append(self._t('h2', None, '문제'))
+        ex.append(h)
+        for i, q in enumerate(self.root.select('.kQ')):
+            sec = q.find_parent('section')
+            q['id'] = self.keys[i][0] = '%s-q%d' % (self.key, i)
+            letter = self.keys[i][1]
+            if letter:
+                q.select_one('.kQ-h').insert(0, self._t('a', 'kQ-b', letter, href='#' + sec['id']))
+                if sec.select_one('.kS-go') is None:
+                    go = self._t('a', 'kS-go', '문제 ', href='#' + q['id'])
+                    go.append(self._t('i', 'pn', '000', **{'data-ref': q['id']}))
+                    go.append(NavigableString('쪽'))
+                    sec.append(go)
+            ex.append(q.extract())
+        self.root.select_one('.kZ-l').find_parent('section').insert_after(ex)
 
     # 「bei Regen · nach Ankunft · …」 처럼 이어진 표현은 표현 가운데에서 줄이 바뀌지 않게 싼다
     def _keep(self, el):
@@ -323,10 +344,7 @@ class Seite(P.Lesson):
             h.append(self._mv(el.select_one('h2'), self._t('h2')))
             el.replace_with(h)
         elif 'callout-easy' in c:
-            k = self._t('div', 'kK')
-            k.append(self._t('b', 'kK-l', _text(el.select_one('.co-badge'))))
-            k.append(self._mv(el.select_one('p') or el.find('div'), self._t('p')))
-            el.replace_with(k)
+            el.replace_with(self._key(el.select_one('p') or el.find('div')))
         elif 'callout' in c:
             el.replace_with(self._note(el))
         elif 'tbl-wrap' in c:
@@ -371,11 +389,54 @@ class Seite(P.Lesson):
         elif 'trap' in c:
             el.replace_with(self._trap(el))
         elif 'summary-card' in c:
-            el.replace_with(self._summary(el))
+            for x in self._summary(el):
+                el.insert_before(x)
+            el.decompose()
         elif {'kQ', 'kE', 'kN'} & set(c):
             pass
         else:
             raise SystemExit('모르는 요소 %s %s %s' % (self.key, el.name, c))
+
+    # 핵심: 「규칙 — 예」 를 줄표에서 두 줄로. 규칙은 규칙끼리, 예는 예끼리 읽힌다. 「규칙 — 예. 규칙 — 예.」 는 네 줄로.
+    # 줄표 뒤가 한국어 설명이면 예가 아니라 이어지는 규칙이다(.kK-r). 예에 붙은 한국어 뜻은 흐리게(.ko).
+    RULE = re.compile(r'(?<=[.!?])\s(?=(?:[가-힣]|[A-Za-zÄÖÜäöüß]+[가-힣]))')
+    KO = re.compile(r'(?<!\S)(?:~\u2060?)?[가-힣][^·/→↔]*?(?=\s*[·/→↔]|\s*$)')
+
+    def _key(self, src):
+        k = self._t('div', 'kK')
+        nodes = [n.extract() for n in list(src.contents)]
+        text = lambda q: ''.join(x.get_text() if isinstance(x, Tag) else str(x) for x in q)
+        rule, cur = True, self._t('p', 'kK-r')
+        k.append(cur)
+        while nodes:
+            n = nodes.pop(0)
+            t = str(n) if isinstance(n, NavigableString) else ''
+            m = re.search(r'\s—\s', t) if rule else self.RULE.search(t)
+            rest = t[m.end():] + text(nodes) if m else ''
+            if not m or not rule and not re.search(r'[A-Za-zÄÖÜäöüß—]', re.split(r'\s[·/]\s', rest)[0]):
+                cur.append(n)
+                continue
+            cur.append(NavigableString(t[:m.start()]))
+            rule = not rule or bool(re.match(r'\s*(?:[가-힣]|\d격)', rest))
+            cur = self._t('p', 'kK-r' if rule else 'kK-x')
+            k.append(cur)
+            nodes.insert(0, NavigableString(t[m.end():]))
+        for p in k.select('.kK-x'):
+            full = p.get_text()
+            runs = [m.span() for m in self.KO.finditer(full) if full[:m.start()].count('(') == full[:m.start()].count(')')]
+            at = 0
+            for n in list(p.find_all(string=True)):
+                t, pos = str(n), 0
+                for a, b in runs:
+                    a, b = max(a - at, 0), min(b - at, len(t))
+                    if a < b:
+                        n.insert_before(NavigableString(t[pos:a]))
+                        n.insert_before(self._t('span', 'ko', t[a:b]))
+                        pos = b
+                if pos:
+                    n.replace_with(NavigableString(t[pos:]))
+                at += len(t)
+        return k
 
     def _part(self, el):
         """도식에 쓰는 요소 하나 → 종이용 요소들."""
@@ -502,7 +563,9 @@ class Seite(P.Lesson):
         for k in ('viewbox', 'viewBox'):
             if svg.has_attr(k):
                 del svg[k]
+        top = min([top] + [num(t, 'y') - 0.8 * num(t, 'font-size') for t in svg.find_all('text')])       # 상자 위에 적힌 번호(① …)까지
         svg['viewBox'] = '%g %g %g %g' % (left - 3, top - 3, right - left + 6, bottom - top + 6)
+        svg['style'] = 'width:%.1fmm' % (0.23 * (right - left + 6))                    # 어느 그림이나 글자가 같은 크기
         old = el.find('figcaption')
         if old is not None:
             cap.append(self._mv(old, self._t('span', 'c')))
@@ -521,16 +584,16 @@ class Seite(P.Lesson):
             f.append(cap)
         return f
 
-    # 알아 두기(참고 · 핵심 · 도움말 · 주의): 왼쪽에 이름, 오른쪽에 글. 줄마다 한 줄로 시작한다.
+    # 알아 두기: 이름 아래에 글. 줄마다 한 줄로 시작한다. r: 참고 · 도움말(본문에서 빼어 과 끝에 모으는 것, _more)
     def _note(self, el):
         c = el.get('class')
-        n = self._t('div', 'kN' + (' w' if 'callout-warn' in c else ''))
-        n.append(self._mv(el.select_one('.co-badge'), self._t('b', 'kN-l')))
+        n = self._t('div', 'kN' + (' r' if {'callout-note', 'callout-tip'} & set(c) else ''))
+        n.append(self._mv(el.select_one('.co-badge'), self._t('h3', 'kN-l')))
         box = self._t('div', 'kN-b')
         src = el.select_one('p') or el.find('div')
-        for ln in self._lines(src, 'kN-i'):
+        for ln in [y for x in self._lines(src, 'kN-i') for y in self._right(x)]:
             t = _text(ln)
-            if is_de(t):
+            if is_de(t) or re.match(r'[×✓]', t) and is_de(t[1:]):
                 if len(t.split()) >= 3:
                     ln['class'] = ['kN-i', 'de']
             elif re.match(r'[×✓]', t) and ' — ' in t:
@@ -547,6 +610,22 @@ class Seite(P.Lesson):
             box.append(ln)
         n.append(box)
         return n
+
+    def _right(self, ln):
+        """「설명 — × 틀린 문장. → ✓ 바른 문장.」 은 많이 하는 실수와 같이 한 줄에 하나씩."""
+        out = [ln]
+        for n in list(ln.contents):
+            parts = re.split(r'\s*[→·/—]\s*(?=[✓×]\s)', str(n)) if isinstance(n, NavigableString) else [n]
+            for k, x in enumerate(parts):
+                if k:
+                    out.append(self._t('div', 'kN-i'))
+                x = NavigableString(x) if len(parts) > 1 else n.extract()
+                out[-1].append(x)
+            if len(parts) > 1:
+                n.extract()
+        for x in out[1:]:                                  # 설명과 갈라진 뒤의 줄은 한국어 줄이 아니다
+            x['class'] = ['kN-i']
+        return out
 
     # 표: 독일어 문장이 든 칸은 명조체. 「 · 」 로 이어진 문장은 문장마다 한 줄.
     # 칸에 든 해석(tc-ko)은 맨 오른쪽 칸이 거의 다 그럴 때 제 칸을 주고, 그 밖에는 문장 옆(맨 오른쪽 칸)이나 아래에 작게 둔다.
@@ -600,9 +679,10 @@ class Seite(P.Lesson):
         th.append(tr)
         t.append(th)
         tb = self._t('tbody')
-        many = sum(1 + max(len(c.find_all('br')) for c in r) for r in cells)      # 표의 줄 수
         long = [max([len(_text(r[i])) for r in cells if len(r) > i] or [0]) for i in range(ncol)]
-        par = [self._parallel(r) if P.PART == 'main' else [False] * len(r) for r in cells]
+        sec = table.find_parent('section')
+        pair = sec is not None and sec['id'] in PAIRED
+        par = [self._pairs_of(r, 't-first' in cls) if pair else self._parallel(r) if P.PART == 'main' else [False] * len(r) for r in cells]
         for y, r in enumerate(cells):
             tr = self._t('tr')
             for i, src in enumerate(r):
@@ -614,10 +694,6 @@ class Seite(P.Lesson):
                     self._split_cell(src, td, par[y][i])
                 if decl and ' / ' in td.get_text() and long[i] > 24:
                     self._two(td)
-                if not i and 't-first' in cls:
-                    self._light(td)
-                if many >= 20 and len(td.find_all('br', recursive=False)) >= 2:
-                    self._columns(td)
                 for x in list(td.find_all(string=re.compile('×'))):
                     a, b = str(x).split('×', 1)
                     m = self._t('i', 'mk n t', '×')
@@ -653,29 +729,6 @@ class Seite(P.Lesson):
         for x in out:
             td.append(x)
 
-    def _light(self, td):
-        """굵은 첫 칸의 「독일어 뜻」 에서 뜻은 보통 굵기로."""
-        n = td.contents[-1] if td.contents else None
-        if isinstance(n, NavigableString):
-            m = re.match(r'(.*[A-Za-zÄÖÜäöüß)] )([(~]?[가-힣][^A-Za-z]*)$', ('x ' if len(td.contents) > 1 else '') + str(n))
-            if m and (is_de(m.group(1)) or len(td.contents) > 1):
-                a = m.group(1)[2:] if len(td.contents) > 1 else m.group(1)
-                n.replace_with(NavigableString(a))
-                td.append(self._t('span', 'w4', m.group(2)))
-
-    def _columns(self, td):
-        """긴 표의 여러 줄짜리 칸(bleiben – blieb – geblieben …): 두 줄로 나란히 놓아 높이를 줄인다."""
-        g = self._t('div', 'g2')
-        cur = self._t('span')
-        for n in [n.extract() for n in list(td.contents)]:
-            if getattr(n, 'name', None) == 'br':
-                g.append(cur)
-                cur = self._t('span')
-            else:
-                cur.append(n)
-        g.append(cur)
-        td.append(g)
-
     def _pairs(self, pairs, how, td, side):
         """문장과 해석이 번갈아 든 칸: 해석을 오른쪽 칸(col) · 문장 옆(in) · 문장 아래(under)에."""
         many = len(pairs) > 1 or how == 'under'
@@ -700,15 +753,31 @@ class Seite(P.Lesson):
         parts = [_text(c).split(' · ') for c in row]
         n = max([len(q) for q in parts if len(q) > 1 and all(is_de(x) and re.search(r'[.!?]$', x) for x in q)
                  and max(len(x.split()) for x in q) > 2] or [0])
-        return [bool(n) and len(q) == n and bool(HANGUL.search(''.join(q))) for q in parts]
+        return [bool(n) and len(q) == n and bool(HANGUL.search(''.join(q))) and ' · ' for q in parts]
+
+    def _pairs_of(self, row, head):
+        """PAIRED 의 표: 짝의 수가 같은 칸들을 나눌 기호. 「warm · kalt 따뜻한 · 추운」 은 「warm 따뜻한 · kalt 추운」 으로 짝짓는다. head: 첫 칸은 이름이라 나누지 않는다."""
+        n, seps = {}, []
+        for i, c in enumerate(row):
+            m = re.match(r'([^가-힣]+) ([가-힣].*)$', _text(c))
+            if m and len(m.group(1).split(' · ')) == len(m.group(2).split(' · ')) > 1:
+                c.string = ' · '.join(a + ' ' + b for a, b in zip(m.group(1).split(' · '), m.group(2).split(' · ')))
+            t = _text(c)
+            sep = ' / ' if ' / ' in t else ' · '
+            seps.append((sep, 1 if head and not i else len(t.split(sep))))
+        for _, k in seps:
+            n[k] = n.get(k, 0) + (k > 1)
+        best = max(n, key=lambda k: (n[k], k))
+        return [sep if n[best] > 1 and k == best else False for sep, k in seps]
 
     def _split_cell(self, src, td, each=False):
         """「문장. · 문장.」 처럼 온전한 문장이 이어진 칸은 문장마다 한 줄(.ln)로, 나열(「a · b · c」)은 덩어리(.pc)로 싼다.
-        한두 낱말짜리 말(「Komm! · Lern!」)은 나열로 본다. each: 하나에 한 줄."""
+        한두 낱말짜리 말(「Komm! · Lern!」)은 나열로 본다. each: 하나에 한 줄(나누는 기호 「 · 」 나 「 / 」)."""
         parts, cur, seps = [], [], 0
+        sep = each or ' · '
         for n in list(src.contents):
-            if isinstance(n, NavigableString) and ' · ' in str(n):
-                for j, b in enumerate(str(n).split(' · ')):
+            if isinstance(n, NavigableString) and sep in str(n):
+                for j, b in enumerate(str(n).split(sep)):
                     if j:
                         parts.append(cur)
                         cur = []
@@ -746,12 +815,11 @@ class Seite(P.Lesson):
                     if j < len(ln) - 1:
                         box.append(NavigableString(' '))
 
-    # 예문: 번호 · 독일어 · 한국어. 바꾼 문장(→)은 다음 줄에 놓고 화살표는 번호 칸에 둔다.
+    # 예문: 독일어 아래에 한국어. 바꾼 문장(→)은 다음 줄에 놓는다. 짧은 설명(nt)은 한국어 뒤에.
     def _examples(self, el):
-        box = self._t('div', 'kE' + (' talk' if 'talk-l' in (el.get('class') or []) else ''))
-        for k, it in enumerate(el.select('.exl-i'), 1):
+        box = self._t('div', 'kE')
+        for it in el.select('.exl-i'):
             row = self._t('div', 'kE-i')
-            row.append(self._t('span', 'kE-n', str(k)))
             de = self._t('div', 'kE-d', lang='de')
             for ln in self._lines(it.select_one('.exl-de'), 'kE-l'):
                 f = ln.find(string=True)
@@ -765,13 +833,13 @@ class Seite(P.Lesson):
                 de.append(ln)
             row.append(de)
             side = self._t('div', 'kE-k')
-            nt = it.select_one('.exl-nt')
-            if nt is not None:
-                side.append(self._mv(nt, self._t('b')))
-            ko = it.select_one('.exl-ko')
+            ko, nt = it.select_one('.exl-ko'), it.select_one('.exl-nt')
             if ko is not None:
                 side.append(self._mv(ko, self._t('span')))
-            row.append(side)
+            if nt is not None:
+                side.append(self._mv(nt, self._t('i')))
+            if side.contents:
+                row.append(side)
             box.append(row)
         return box
 
@@ -803,23 +871,11 @@ class Seite(P.Lesson):
             f.append(caption(el, self._t('figcaption')))
         el.replace_with(f)
 
-    # 그림 바로 뒤에 순서(1 · 2 · 3 · 4)가 오면 나란히 놓는다: 그림 속 번호와 순서의 번호를 한눈에 맞춰 본다
-    def _pair_fig(self):
-        for f in self.root.select('.kF'):
-            nx = f.find_next_sibling()
-            if nx is not None and 'kP' in (nx.get('class') or []) and float(f.find('svg')['viewBox'].split()[2]) < 520:
-                g = self._t('div', 'kFP')
-                f.insert_before(g)
-                g.append(f.extract())
-                g.append(nx.extract())
-
-    # 문제: 문장 / 선지. 한국어 힌트는 오른쪽 칸. 바꿔 쓰는 문제(→ · =)는 줄을 나눌 수 있게 싸 둔다.
+    # 문제: 문장 / 선지. 한국어 힌트는 문장 바로 뒤에. 바꿔 쓰는 문제(→ · =)는 줄을 나눌 수 있게 싸 둔다.
     def _quizbox(self, sub, el):
         box = self._t('div', 'kQ')
         h = self._t('header', 'kQ-h')
-        h.append(self._mv(sub.select_one('.sub-badge'), self._t('b')))
-        h.append(self._mv(sub.select_one('.sub-title'), self._t('span')))
-        h.append(self._t('a', 'kQ-a'))
+        h.append(self._mv(sub.select_one('.sub-title'), self._t('h3')))
         box.append(h)
         for qi in el.select('.qi'):
             it = self._t('div', 'kQ-i')
@@ -831,7 +887,8 @@ class Seite(P.Lesson):
             s = self._t('div', 'kQ-s')
             self._question(qq, s)
             it.append(s)
-            it.append(self._mv(hint, self._t('div', 'kQ-k')) if hint is not None else self._t('div', 'kQ-k'))
+            if hint is not None:
+                it.append(self._mv(hint, self._t('div', 'kQ-k')))
             o = self._t('div', 'kQ-o')
             for q in qi.select('.qo'):
                 sp = self._t('span')
@@ -871,18 +928,18 @@ class Seite(P.Lesson):
                     pos = m.end()
                 seg.append(NavigableString(part[pos:]))
 
-    # 많이 하는 실수: 제목(→ 틀리기 쉬운 까닭, 1~4과) → × → ✓ → 설명. 오른쪽 칸에는 원래의 짧은 설명.
+    # 많이 하는 실수: 제목(→ 틀리기 쉬운 까닭, 1~4과) → × → ✓ → 뜻과 설명
     def _trap(self, el):
         t = self._t('div', 'kR')
-        h = self._t('div', 'kR-h')
-        h.append(self._mv(el.select_one('.trap-badge'), self._t('b')))
+        h = self._t('h3', 'kR-h')
+        h.append(self._t('b', None, re.sub(r'\D', '', _text(el.select_one('.trap-badge')))))
         title = el.select_one('.trap-head').find_next_sibling('div')
         why = [x for x in el.find_all('p', recursive=False)]
         rest = [x for x in el.find_all(True, recursive=False) if x is not title and x not in why
                 and not {'trap-head', 'trap-ex', 'trap-note'} & set(x.get('class') or [])]
         if rest:
             raise SystemExit('모르는 요소 %s %s(실수 상자 안) — 「%s」' % (self.key, rest[0].name, _text(rest[0])[:40]))
-        h.append(self._mv(title, self._t('strong')))
+        h.append(self._mv(title, self._t('span')))
         t.append(h)
         for x in why:
             t.append(self._mv(x, self._t('p')))
@@ -901,40 +958,34 @@ class Seite(P.Lesson):
             t.append(self._mv(nt, self._t('p')))
         return t
 
-    # 이 과 정리: 「이름 — 내용」 을 두 칸으로. 오른쪽을 가리고 말해 볼 수 있게 한다.
+    # 이 과 정리: 한 줄에 하나. 「이름 — 내용」 은 이름을 굵게. 그 아래에 과의 목표를 「스스로 확인」 으로.
     def _summary(self, el):
-        w = self._t('div', 'kZ')
-        w.append(self._t('h2', None, _text(el.select_one('.sum-title'))))
+        h = self._t('header', 'kH')
+        h.append(self._t('h2', None, _text(el.select_one('.sum-title'))))
         dl = self._t('div', 'kZ-l')
         for li in el.select('.sum-li'):
-            row = self._t('div', 'kZ-i')
+            row = self._t('p', 'kZ-i')
             f = li.find(string=re.compile(' — '))
-            if f is not None and f.parent is li:
+            if f is not None and f.parent is li and P._width(''.join(_text(x) if isinstance(x, Tag) else str(x) for x in f.previous_siblings)
+                                                            + str(f).split(' — ', 1)[0]) <= 44:
                 a, b = str(f).split(' — ', 1)
-                left, right = self._t('b'), self._t('span')
+                left = self._t('b')
                 for n in list(li.contents):
                     if n is f:
                         left.append(NavigableString(a))
                         break
                     left.append(n.extract())
-                row.append(self._t('i'))
-                if P._width(_text(left)) > 44:
-                    row['class'].append('one')
-                    f.replace_with(NavigableString(' — ' + b))
-                    right.append(left)
-                    self._mv(li, right)
-                else:
-                    f.replace_with(NavigableString(b))
-                    self._mv(li, right)
-                    row.append(left)
-                row.append(right)
-            else:
-                row['class'].append('one')
-                row.append(self._t('i'))
-                row.append(self._mv(li, self._t('span')))
+                f.replace_with(NavigableString(' — ' + b))
+                row.append(left)
+            self._mv(li, row)
             dl.append(row)
-        w.append(dl)
-        return w
+        out = [h, dl]
+        if self.goals:
+            ul = self._t('ul', 'kZ-g')
+            for g in self.goals:
+                ul.append(P.BeautifulSoup('<li><i></i><span>%s</span></li>' % g, 'lxml').li)
+            out += [self._t('h3', 'kT', '스스로 확인'), ul]
+        return out
 
     def key_html(self):
         """정답과 해설: 문제 묶음마다 「번호 · 선지 · 정답 — 해설」."""
@@ -944,14 +995,14 @@ class Seite(P.Lesson):
                            % (esc(n), a, P.nb_html(esc(t)), ' <em>%s</em>' % P.nb_html(e) if e else '') for n, a, t, e in items)
             out.append('<div class="kA-g" id="%s"><h3><a href="#%s">%s%s</a></h3><ol>%s</ol></div>'
                        % (qid.replace('-q', '-a'), qid, '<b>%s</b>' % esc(letter) if letter else '', esc(title), rows))
-        return ('<section class="kS kA" id="%s-solutions"><header class="kA-h"><h2>정답과 해설</h2><span lang="de">Lösungen</span></header>'
-                '<div class="kA-c">%s</div></section>' % (self.key, ''.join(out)) if not self.book else
-                '<div class="kA-L" id="%s-solutions"><h2><a href="#%s"><b>%s</b>%s</a></h2></div>%s'
-                % (self.key, self.key, esc(self.num), esc(self.title), ''.join(out)))
+        return ('<section class="kS kA" id="%s-solutions"><header class="kH"><h2>정답과 해설</h2></header>'
+                '%s</section>' % (self.key, ''.join(out)))
 
     def _sections(self):
         super()._sections()
         self.sections = [(i, a, '정답과 해설' if t == '정답' else t) for i, a, t in self.sections]
+        at = next(k for k, x in enumerate(self.sections) if x[0].endswith('-solutions'))
+        self.sections.insert(at, (self.key + '-ex', '', '문제'))
 
 
 def ttl(t):
@@ -962,63 +1013,59 @@ def ttl(t):
 
 
 def opener(L):
-    brand = ''
-    if not L.book:
-        brand = '<div class="kO-b"><img src="%s" alt=""><b>%s</b><span>%s</span></div>' % ((P._asset('assets/logo.png'),) + L.brand)
-    goals = ''.join('<li>%s</li>' % g for g in L.goals)
-    rows = []
-    for sid, letter, title in P.nav_entries(L):
-        rows.append('<a href="#%s"%s><b>%s</b><span>%s</span>%s<i></i><i></i><i></i></a>'
-                    % (sid, '' if letter else ' class="x"', esc(letter), ttl(title), P.pn(sid)))
-    return ('<header class="kO"><div class="kO-t">%s<div class="kO-n"><small>Lektion</small>%s</div>'
-            '<div><h1>%s</h1><p lang="de">%s</p></div></div>'
-            '<div class="kO-c"><div class="kO-l"><div class="kO-i">%s</div>'
-            '<div class="kO-g"><h3>%s</h3><ul>%s</ul></div></div>'
-            '<nav class="kO-r"><div class="h"><span>이 과의 차례</span><em>쪽</em><i>1</i><i>3</i><i>7</i></div>%s'
-            '<p>공부한 뒤 1일 · 3일 · 7일에 다시 보고 표시해요.</p></nav></div></header>'
-            % (brand, esc(L.num), esc(L.title), esc(L.de),
-               ''.join('<div class="kX-l">%s</div>' % x for x in re.split(r'<br\s*/?>', L.intro)),
-               esc(L.goals_t), goals, ''.join(rows)))
+    """과의 첫 쪽: 번호와 제목, 소개, 차례."""
+    rows = ''.join('<a href="#%s"%s><b>%s</b><span>%s</span>%s</a>' % (sid, '' if letter else ' class="x"', esc(letter), ttl(title), P.pn(sid))
+                   for sid, letter, title in P.nav_entries(L))
+    return ('<header class="kO"><div class="kO-b"><img src="%s" alt=""><b>%s</b><span>%s</span></div>'
+            '<div class="kO-n">%s</div><h1>%s</h1><p class="kO-de" lang="de">%s</p>'
+            '<div class="kO-i">%s</div><nav class="kO-r">%s</nav></header>'
+            % ((P._asset('assets/logo.png'),) + tuple(esc(x) for x in L.brand)
+               + (esc(L.num), esc(L.title), esc(L.de), ''.join('<p>%s</p>' % x for x in re.split(r'<br\s*/?>', L.intro)), rows)))
 
 
-def gloss_block(terms, key, title, sub, cls=''):
+def gloss_block(terms, key, title, cls=''):
     items = ''.join('<div class="kV-i"><dt>%s</dt><dd>%s%s</dd></div>'
-                    % (P.nb_html(esc(t)), P.nb_html(esc(b)), '<span lang="de">%s</span>' % P.nb_html(esc(x)) if x else '')
+                    % (P.nb_html(esc(t)), P.nb_html(esc(b)), ' <span lang="de">%s</span>' % P.nb_html(esc(x)) if x else '')
                     for t, b, x in terms)
-    return ('<section class="kS kV%s" id="%s-gloss"><header class="kA-h"><h2>%s</h2><span lang="de">%s</span></header><dl>%s</dl></section>'
-            % (cls, key, esc(title), esc(sub), items))
+    return ('<section class="kS kV%s" id="%s-gloss"><header class="kH"><h2>%s</h2></header><dl class="kV-l">%s</dl></section>'
+            % (cls, key, esc(title), items))
 
 
 def lesson_html(L):
-    tail = '' if L.book else L.key_html()
+    tail = L.key_html()
     if L.terms and not L.book:
-        tail += gloss_block(L.terms, L.key, L.gloss_title(), 'Fachwörter')
-    return ('<article class="lk" id="%s" style="page:p%s">%s<div class="kC">%s%s</div></article>'
+        tail += gloss_block(L.terms, L.key, L.gloss_title())
+    return ('<article class="lk" id="%s" style="page:p%s">%s%s%s</article>'
             % (L.key, L.key.lower(), opener(L), L.body_html(), tail))
 
 
 def toc_html(lessons, has_gloss, ax=None):
-    """목차: 과마다 항목까지. 되풀이되는 구역(실수 · 참고 · 회화 · 정리 · 정답)은 빼고 문법 항목만 싣는다.
+    """목차: 한 줄에 한 과. 과 안의 항목은 과의 첫 쪽에 있다.
     ax: 책 끝에 붙는 부록 「암기 노트」. 그 쪽들은 다른 문서로 찍어 붙이므로 링크와 쪽 번호를 merk.attach 가 읽는 이름으로 적는다."""
-    out = []
-    skip = ('한국어로 먼저 보기', '가장 많이 하는 실수', '참고', '바로 쓰는 문장 · 일상 회화')
-    for L in lessons:
-        subs = ''.join('<a class="s" href="#%s"><b>%s</b><span>%s</span>%s</a>' % (sid, esc(letter), ttl(t), P.pn(sid))
-                       for sid, letter, t in L.sections if letter and t not in skip)
-        name = re.sub(r'([^\s·]+·)(?=[^\s·])', r'<span class="nb">\1</span>', esc(L.title)) if P._width(L.title) > 36 else esc(L.title)      # 긴 제목
-        out.append('<li><a class="m" href="#%s"><b>%s</b><span>%s</span>%s</a>%s</li>'
-                   % (L.key, esc(L.num), name, P.pn(L.key), subs))
+    rows = ''.join('<a href="#%s"><b>%s</b><span>%s</span>%s</a>' % (L.key, esc(L.num), ttl(L.title), P.pn(L.key)) for L in lessons)
     if has_gloss:
-        out.append('<li class="g"><a class="m" href="#key"><b></b><span>정답과 해설</span>%s</a>'
-                   '<a class="m" href="#book-gloss"><b></b><span>용어 풀이</span>%s</a></li>' % (P.pn('key'), P.pn('book-gloss')))
+        rows += '<a class="x" href="#book-gloss"><b></b><span>용어 풀이</span>%s</a>' % P.pn('book-gloss')
     if ax:
-        out.append('<li class="g"><a class="m" href="%s0"><b></b><span>%s</span>%s</a>%s</li>'
-                   % (P.merk.TO, ttl(ax['title']), P.pn('ax-0'),
-                      ''.join('<a class="s" href="%s%d"><b>%d</b><span>%s</span>%s</a>' % (P.merk.TO, i, i, ttl(ko), P.pn('ax-%d' % i))
-                              for i, (ko, _, _) in enumerate(P.merk.ab.PARTS, 1))))
-    how = ''.join('<li><b>%d</b><span>%s</span></li>' % (i, esc(x)) for i, x in enumerate(USE + ((USE_AX,) if ax else ()), 1))
-    return ('<section class="kM" id="toc" style="page:ptoc"><header class="kM-h"><h1>목차</h1><span lang="de">Inhalt</span></header>'
-            '<ol class="t">%s</ol><div class="kU"><h2>쓰는 법</h2><ol>%s</ol></div></section>' % (''.join(out), how))
+        rows += '<a class="x" href="%s0"><b></b><span>%s</span>%s</a>' % (P.merk.TO, ttl(ax['title']), P.pn('ax-0'))
+    return '<section class="kM%s" id="toc" style="page:ptoc"><h1>목차</h1><nav class="kO-r">%s</nav></section>' % (' few' if len(lessons) < 20 else '', rows)
+
+
+def page_css(lessons, single):
+    """쪽의 가장자리: 아래 왼쪽에 차례로 가는 글자와 과 이름, 아래 오른쪽에 쪽 번호. 위에는 아무것도 없다."""
+    mt, mr, mb, ml = MARGIN
+    f = 'font-family:PInter,PPret,sans-serif;vertical-align:top;padding-top:5mm;'
+    up = '↑ 차례' if single else '↑ 목차'
+    rules = ['@page{size:A4;margin:%smm %smm %smm %smm;@bottom-left{content:"";%sfont-size:8pt;font-weight:500;color:#6A7284;white-space:pre}'
+             '@bottom-right{content:counter(page);%sfont-size:9pt;font-weight:700;color:#384568}}' % (mt, mr, mb, ml, f, f)]
+    for L in lessons:
+        name = ('%s   Lektion %s · %s' % (up, L.num, L.title)).replace('\\', '\\\\').replace('"', '\\"')
+        rules.append('@page p%s{@bottom-left{content:"%s"}}' % (L.key.lower(), name))
+    rules.append('@page pgloss{@bottom-left{content:"%s   용어 풀이"}}' % up)
+    if single:
+        rules.append('@page p%s:first{@bottom-left{content:""}}' % lessons[0].key.lower())       # 첫 쪽이 차례다
+    else:
+        rules.append('@page :first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}')      # 표지
+    return '\n'.join(rules)
 
 
 def build_html(target):
@@ -1040,24 +1087,19 @@ def build_html(target):
         terms.sort(key=lambda t: t[0])
         parts = [P.cover_html(len(lessons)), toc_html(lessons, bool(terms), ax)]
         parts += [lesson_html(L) for L in lessons]
-        parts.append('<article class="lk" id="key" style="page:pkey"><div class="kC"><section class="kS kA bk"><header class="kA-h"><h2>정답과 해설</h2>'
-                     '<span lang="de">Lösungen</span></header><div class="kA-c">%s</div></section></div></article>'
-                     % ''.join(L.key_html() for L in lessons))
-        parts.append('<article class="lk" style="page:pgloss"><div class="kC">%s</div></article>'
-                     % gloss_block(terms, 'book', '용어 풀이', 'Fachwörter', ' bk'))
+        parts.append('<article class="lk" style="page:pgloss">%s</article>' % gloss_block(terms, 'book', '용어 풀이', ' bk'))
         title = ' '.join(lessons[0].brand)
     mt, mr, mb, ml = MARGIN
-    css = [fonts_css(), P._tool_file('pdf-seite.css'), ':root{--pw:%smm;--ph:%smm}' % (210 - ml - mr, 297 - mt - mb), P.page_css(lessons, single),
-           '@page pkey{@top-right{content:"정답과 해설"}}']
-    margin_text = lessons[0].brand[0] + ' 목차 용어 풀이 ↑ 차례 0123456789 ' + ' '.join(L.run_title() for L in lessons)
-    doc = ('<!doctype html><html lang="ko" data-margin-text="%s" data-mine="%s" data-mine-n="%d"><head><meta charset="utf-8"><title>%s</title>'
+    css = [fonts_css(), P._tool_file('pdf-seite.css'), ':root{--pw:%smm;--ph:%smm}' % (210 - ml - mr, 297 - mt - mb), page_css(lessons, single)]
+    margin_text = '↑ 차례 목차 용어 풀이 0123456789 ' + ' '.join(L.run_title() for L in lessons)
+    doc = ('<!doctype html><html lang="ko" data-margin-text="%s"><head><meta charset="utf-8"><title>%s</title>'
            '<style>%s</style></head><body class="%s">%s<script type="application/json" id="brk">%s</script><script>%s</script></body></html>'
-           % ((esc(margin_text, quote=True),) + MINE[P.PART] + (esc(title), '\n'.join(css), 'single' if single else 'book',
-              ''.join(parts), json.dumps(BREAKS, ensure_ascii=False), P._tool_file('pdf-seite.js'))))
+           % (esc(margin_text, quote=True), esc(title), '\n'.join(css), 'single' if single else 'book',
+              ''.join(parts), json.dumps(BREAKS, ensure_ascii=False), P._tool_file('pdf-seite.js')))
     return doc, lessons, title
 
 
 def note(n):
     """만들 때 한 줄로 알리는 것."""
-    return ('두 쪽 항목 %d · 간격 줄인 쪽 %d · 한 줄에 안 들어간 표 %d(나눈 칸 %d) · 내 문장 %d'
-            % (n.get('split', 0), sum(n.get(k, 0) for k in ('d1', 'd2', 'd3')), n.get('tblWrap', 0), n.get('brk', 0), n.get('mine', 0)))
+    return ('항목 %d · 여러 쪽 항목 %d · 간격 좁힌 항목 %d · 예문을 아래에 둔 표 %d · 칸을 나눈 표 %d(나눈 칸 %d) · 접은 예문 %d · 접은 문제 %d'
+            % (n.get('sec', 0), n.get('split', 0), n.get('tight', 0), n.get('tblStack', 0), n.get('tblWrap', 0), n.get('brk', 0), n.get('exWrap', 0), n.get('qWrap', 0)))
