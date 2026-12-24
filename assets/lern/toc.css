@@ -1,4 +1,4 @@
-/* SODA Lehrwerk · 목차의 홈 탭(index.html 의 .tp.home) — 내용은 assets/lern/toc.js(#ml)와 index.html 의 공지사항(#neu) · 전체 자료(#dir) · 접속자(#vc) 스크립트가 채웁니다.
+/* SODA Lehrwerk · 목차의 홈 탭(index.html 의 .tp.home) — 내용은 assets/lern/toc.js(#ml)와 index.html 의 전체 자료(#dir) · 접속자(#vc) 스크립트가 채웁니다.
    색은 목차의 색 이름(--accent · --bg-c · --bd …)을 그대로 씁니다. 핸드폰은 위에서 아래로 한 줄, 901~1239px 는 두 칸, 1240px 이상은 왼쪽 열 하나입니다(맨 아래). */
 .home:not([hidden]){display:flex;flex-direction:column;gap:20px}
 .ml:not([hidden]){display:contents}
@@ -15,16 +15,17 @@
 .ml-s button::after{content:'';position:absolute;inset:-4px}
 .ml-s button svg{width:17px;height:17px}
 .ml-s input:placeholder-shown~button{visibility:hidden}
-/* PDF 교재 */
-.ml-pdf{display:flex;align-items:center;gap:16px;min-height:84px;padding:12px 16px 12px 14px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);color:var(--accent);transition:border-color .15s}
+/* PDF 교재: 색을 채운 칸 하나. 왼쪽에 표지 세 장, 가운데에 이름, 오른쪽에 화살표. 컴퓨터(1240px 이상)에서는 표지가 이름 아래에 옵니다 */
+.ml-pdf{display:flex;align-items:center;gap:14px;min-height:104px;padding:15px 16px;border-radius:20px;background:#41708F;color:#fff;transition:background .12s}
 .ml-pdf-c{flex:none;display:flex}
-.ml-pdf-c img{display:block;width:42px;height:auto;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(30,30,30,.1),0 3px 8px rgba(30,34,48,.14)}
-.ml-pdf-c img+img{margin-left:-14px}
-html[data-theme="dark"] .ml-pdf-c img{filter:brightness(.9);box-shadow:0 0 0 1px rgba(20,24,30,.5),0 3px 8px rgba(0,0,0,.4)}
-.ml-pdf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-.ml-pdf-t b{font-size:var(--f-ttl);font-weight:700;line-height:1.35;letter-spacing:-.01em}
-.ml-pdf-t small{font-size:var(--f-lab);line-height:1.4;color:var(--text-m);word-break:keep-all}
-.ml-pdf>svg{flex:none;width:18px;height:18px}
+.ml-pdf-c img{display:block;width:52px;height:auto;border-radius:3px;background:#fff;box-shadow:0 0 0 1px rgba(30,30,30,.08),0 4px 12px rgba(16,30,44,.3)}
+.ml-pdf-c img+img{margin-left:-29px}
+.ml-pdf-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ml-pdf-t b{font-size:calc(var(--f-ttl) + 1.5px);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.ml-pdf-t small{font-size:var(--f-lab);line-height:1.4;color:#EAF2F7;word-break:keep-all}
+.ml-pdf>svg{flex:none;box-sizing:border-box;width:36px;height:36px;padding:9px;border-radius:50%;background:#fff;color:#2F5A76}
+html[data-theme="dark"] .ml-pdf{background:#2F5872}
+html[data-theme="dark"] .ml-pdf-c img{filter:brightness(.92);box-shadow:0 0 0 1px rgba(20,24,30,.5),0 4px 12px rgba(0,0,0,.4)}
 /* 날짜 · 제목 */
 .ml-h p{font-size:var(--f-lab);font-weight:500;line-height:1.5;color:var(--text-m)}
 .home .ml-t{font-size:var(--f-h2);font-weight:700;line-height:1.3;letter-spacing:-.025em;color:var(--text);word-break:keep-all}
@@ -73,14 +74,6 @@ html[data-theme="dark"] .ml-now{background:#33416A}
 .ml-re b{font-size:var(--f-ttl);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--accent);overflow:hidden;text-overflow:ellipsis}
 .ml-re span{margin-top:1px;font-size:var(--f-lab);line-height:1.4;color:var(--text-s);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all}
 .ml-re em{margin-top:auto;padding-top:6px;font-style:normal;font-size:var(--f-xs);font-weight:500;color:var(--text-m)}
-/* 새 소식 */
-.neu-h{display:flex;align-items:center;justify-content:space-between}
-.neu-h button{position:relative;padding:4px 0 4px 10px;border:0;background:none;font:inherit;font-size:var(--f-lab);font-weight:600;color:var(--accent);cursor:pointer}
-.neu-h button::after{content:'';position:absolute;inset:-9px -8px}
-.neu li+li{border-top:1px solid var(--bd)}
-.neu li>a,.neu li>button{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:8px 0;border:0;background:none;font:inherit;text-align:left;color:var(--text);cursor:pointer}
-.neu li span{flex:1;min-width:0;font-size:var(--f-sub);font-weight:500;line-height:1.45;word-break:keep-all}
-.neu li em{flex:none;font-style:normal;font-size:var(--f-xs);font-weight:500;color:var(--text-m);font-variant-numeric:tabular-nums}
 /* 내 단어 · 나의 학습 · 공부법 */
 .ml-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ml-links a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 6px;border-radius:14px;background:var(--accent-bg);font-size:var(--f-sub);font-weight:600;color:var(--accent);white-space:nowrap}
@@ -116,8 +109,9 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}70%{box-shadow:0 0 0 6px rgba(47,163,107,0)}100%{box-shadow:0 0 0 0 rgba(47,163,107,0)}}
 .home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
 @media (max-width:374px){
-.ml-pdf{gap:12px;padding:10px 12px}
-.ml-pdf-c img{width:36px}
+.ml-pdf{gap:12px;padding:14px 12px 14px 14px}
+.ml-pdf-c img{width:42px}
+.ml-pdf-c img+img{margin-left:-26px}
 .home .ml-now h2{font-size:25px}
 .ml-w b{width:32px;height:32px}
 .ml-ziele button{padding:10px 12px}
@@ -125,36 +119,36 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 }
 @media (prefers-reduced-motion:reduce){.vc-dot{animation:none}.vc{transition:none}}
 
-/* 컴퓨터: 두 칸. 왼쪽 제목 · 지금 할 것 · 이어서 하기, 오른쪽 검색 · 이번 주 · 나머지 할 것 · 새 소식 */
+/* 컴퓨터: 두 칸. 왼쪽 제목 · 지금 할 것 · 이어서 하기, 오른쪽 검색 · PDF 교재 · 이번 주 · 나머지 할 것. 그 아래는 두 칸을 합쳐 버튼 세 개 */
 @media (min-width:901px){
-.home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:24px 28px;align-items:stretch}
+.home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:24px 28px;align-items:stretch}
 .ml-h{grid-column:1;grid-row:1;align-self:end}
 .ml-s{grid-column:2;grid-row:1;align-self:end;height:52px;margin-bottom:3px}
-.ml-pdf{grid-column:2;grid-row:2;min-height:88px}
-.ml-pdf:hover{border-color:#B4BBD2}
-.ml-now{grid-column:1;grid-row:2/span 3;min-height:250px;padding:28px 32px 30px;border-radius:28px}
+.ml-pdf{grid-column:2;grid-row:2;padding:15px 20px}
+.ml-pdf:hover{background:#365F7B}
+html[data-theme="dark"] .ml-pdf:hover{background:#396884}
+.ml-now{grid-column:1;grid-row:2/span 2;min-height:0;padding:28px 32px 30px;border-radius:28px}
 .home .ml-now h2{margin-top:10px}
 .ml-now-i{margin-top:4px}
 .ml-bar{height:9px;margin-top:20px}
 .ml-now-b{align-self:flex-start;min-height:52px;padding:0 34px;font-size:var(--f-sub)}
 .ml-now-b:hover{background:#ECEDF3}
 .ml-bar+.ml-now-b{margin-top:22px}
-.ml-w{grid-column:2;grid-row:3;align-self:start;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
+.ml-w{grid-column:2;grid-row:3;align-content:center;margin:0;padding:16px 14px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
 .ml-w:hover,.ml-re a:hover{border-color:#B4BBD2}
 .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg-c),0 0 0 4px var(--accent)}
 .home .ml-rest{grid-column:2;grid-row:4;align-self:stretch;padding:14px 20px 8px 18px}
 .ml-rest h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-bottom:2px}
 .ml-rest a{min-height:54px}
 .ml-rest a:hover b{color:var(--accent)}
-.ml-re{grid-column:1}
+.ml-re{grid-column:1;grid-row:4}
+.ml:not(:has(.ml-re)) .ml-rest,.ml:not(:has(.ml-rest)) .ml-re{grid-column:1/-1}   /* 둘 가운데 하나만 있으면 두 칸을 다 씀 */
 .ml-re a{min-height:104px;padding:16px 20px 14px}
-.neu{grid-column:2;grid-row:5/span 2}
-.neu li>a:hover span,.neu li>button:hover span{color:var(--accent)}
-.ml-links{grid-column:1;align-self:end}
+.ml-links{grid-column:1/-1}
 .ml-links a{min-height:52px;transition:background .15s}
 .ml-links a:hover{background:#DFE2EC}
 html[data-theme="dark"] .ml-links a:hover{background:#2B3550}
-html[data-theme="dark"] .ml-pdf:hover,html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
+html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover{border-color:#44506A}
 /* 처음 온 사람 */
 .first .ml-ziel{grid-column:1;grid-row:1/span 3}
 .first .ml-ziel{display:flex;flex-direction:column}
@@ -164,8 +158,6 @@ html[data-theme="dark"] .ml-pdf:hover,html[data-theme="dark"] .ml-w:hover,html[d
 .ml-st{grid-column:2;grid-row:3}
 .ml-st a{min-height:68px}
 .ml-st a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
-.first .neu{grid-column:1;grid-row:4/span 2}
-.first .ml-links{grid-column:2;grid-row:4;align-self:start}
 /* 전체 자료 */
 .dir:not([hidden]){display:block;grid-column:1/-1;margin-top:14px;padding-top:28px;border-top:1px solid var(--bd)}
 .home .dir>h2{font-size:var(--f-h2);font-weight:700;letter-spacing:-.02em;color:var(--accent)}
@@ -178,8 +170,8 @@ html[data-theme="dark"] .ml-pdf:hover,html[data-theme="dark"] .ml-w:hover,html[d
 .vc-w{display:inline}
 }
 /* 컴퓨터(폭 1240px 이상): 탭 없이 한 화면(index.html 의 「컴퓨터(폭 1240px 이상)」). 홈 탭은 왼쪽 열에 위에서 아래로 놓입니다.
-   차례는 toc.js 가 그리는 순서 그대로입니다: 날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 새 소식 → 접속자 수.
-   지금 할 것만 색을 채운 칸이고, 나머지는 상자 없이 가는 가로선으로 나눕니다(자료 열의 줄과 같은 모양).
+   차례는 toc.js 가 그리는 순서 그대로입니다: 날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 접속자 수.
+   지금 할 것과 PDF 교재만 색을 채운 칸이고, 나머지는 상자 없이 가는 가로선으로 나눕니다(자료 열의 줄과 같은 모양).
    검색 칸과 내 단어 · 나의 학습은 toc.js 가 위쪽 띠(#tb-s · #tb-l)에 그립니다. 열 폭과 글씨 크기는 index.html 의 값(--rw · --f-…)을 씁니다. */
 @media (min-width:1240px){
 #inhalt .tp.home,#inhalt .tp.home[hidden]{display:flex!important;flex-direction:column;gap:0;grid-column:2;grid-row:2/5}
@@ -195,7 +187,7 @@ html[data-theme="dark"] .ml-pdf:hover,html[data-theme="dark"] .ml-w:hover,html[d
 #inhalt .home .ml-t{height:calc(var(--f-h2)*1.3);margin-bottom:11px;white-space:nowrap}
 /* 지금 할 것: 자료 열의 색칠한 칸(문법 교재 · Vokalab)과 같은 크기의 낮은 칸. 왼쪽에 분류 · 이름 · 설명, 오른쪽에 화살표, 맨 아래에 막대.
    칸 전체가 누르는 자리(버튼의 ::after)이고, 버튼의 글(「이어서 하기」)은 화면 낭독기에만 들립니다. 「1 / 2」는 바로 위 제목이 남은 수를 말하므로 내지 않습니다 */
-#inhalt .ml-now{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t b" "i b" "p p";column-gap:12px;min-height:0;margin-bottom:6px;padding:14px var(--bp) 15px;border-radius:18px;transition:background .12s}
+#inhalt .ml-now{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "t b" "i b" "p p";column-gap:12px;min-height:0;padding:14px var(--bp) 15px;border-radius:18px;transition:background .12s}
 #inhalt .ml-now:hover{background:var(--accent-d)}
 html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-now-l{grid-area:l;font-weight:500}
@@ -208,7 +200,7 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-now-b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #inhalt .ml-now-b::after{content:'';position:absolute;inset:0;border-radius:18px}
 /* 나머지 묶음: 가는 가로선으로 나눔 */
-#inhalt .home .ml-rest,#inhalt .home .ml-re,#inhalt .home .ml-w,#inhalt .ml-pdf,#inhalt .home .ml-st{padding:15px 0 9px;border:0;border-top:1px solid var(--bd);border-radius:0;background:none}
+#inhalt .home .ml-rest,#inhalt .home .ml-re,#inhalt .home .ml-w,#inhalt .home .ml-st{padding:15px 0 9px;border:0;border-top:1px solid var(--bd);border-radius:0;background:none}
 #inhalt .home .ml-now+.ml-rest,#inhalt .home .ml-now+.ml-re{border-top:0;padding-top:10px}
 #inhalt .ml-rest h2,#inhalt .ml-re h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin:0;white-space:normal}
 /* 오늘 할 것의 한 줄은 두 층: 위에 이름과 오른쪽 메모, 아래에 설명. 열이 좁아 한 층에 다 넣으면 설명이 잘림(「오늘 복습할 것은 없어요」 · 「Vokalab B1 · 복습 24개」) */
@@ -224,23 +216,22 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-re b{grid-area:b;font-size:var(--f-sub);line-height:1.35;overflow:visible;overflow-wrap:break-word}   /* 긴 이름(Nomen-Verb-Verbindungen)은 줄이지 않고 두 줄로 */
 #inhalt .ml-re span{grid-area:s;margin:0;line-height:1.35;-webkit-line-clamp:1}
 #inhalt .ml-re em{grid-area:e;align-self:center;margin:0;padding:0}
-#inhalt .ml-re a:hover b,#inhalt .ml-pdf:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
+#inhalt .ml-re a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
 /* 이번 주 */
 #inhalt .home .ml-w{padding:14px 0 15px}
 #inhalt .ml-w span{gap:4px}
 #inhalt .ml-w b{width:30px;height:30px;font-size:var(--f-lab)}
 #inhalt .ml-w .on.now b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
 #inhalt .ml-w:hover small{color:var(--accent)}
-/* PDF 교재 */
-#inhalt .ml-pdf{min-height:0;gap:13px;padding:13px 0}
-#inhalt .ml-pdf-c img{width:34px}
-#inhalt .ml-pdf-c img+img{margin-left:-12px}
-#inhalt .ml-pdf-t b{font-size:var(--f-sub)}
-/* 새 소식 · 접속자 수 */
-#inhalt .home>.neu{padding-top:15px;border-top:1px solid var(--bd)}
-#inhalt .home>.neu li+li{border-top-color:var(--bd-l)}
-#inhalt .home>.neu li>a,#inhalt .home>.neu li>button{gap:12px;min-height:46px;padding:8px 0}
-#inhalt .home>.vc{margin-top:10px}
+/* PDF 교재: 위에 이름과 화살표, 아래에 표지 세 장. 표지는 위쪽(제목까지)만 보이고 칸의 아래 끝에서 잘립니다 */
+#inhalt .home .ml-pdf{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t g" "c c";gap:12px;min-height:0;margin-top:2px;padding:14px var(--bp) 0;border-radius:18px;overflow:hidden}
+#inhalt .ml-pdf-t{grid-area:t;gap:1px}
+#inhalt .ml-pdf>svg{grid-area:g}
+#inhalt .ml-pdf-c{grid-area:c;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#inhalt .ml-pdf-c img{width:100%;margin:0;aspect-ratio:264/213;object-fit:cover;object-position:top;border-radius:4px 4px 0 0}
+#inhalt .home .ml-st+.ml-pdf{margin-top:10px}
+/* 접속자 수 */
+#inhalt .home>.vc{margin-top:14px}
 /* 처음 온 사람: 목표 여섯(두 칸씩 세 줄), 그 아래 시작 순서 */
 #inhalt .first .ml-ziel{display:block}
 #inhalt .first .ml-ziel .ml-t{margin:20px 0 11px}
@@ -263,4 +254,4 @@ html[data-theme="dark"] #inhalt .ml-now:hover{background:#3D4D7C}
 #inhalt .ml-bar{margin-top:9px}
 #inhalt .ml-rest a,#inhalt .ml-re a{min-height:46px;padding:4px 0}
 }
-@media print{.ml-s,.neu,.vc{display:none!important}}
+@media print{.ml-s,.vc{display:none!important}}
