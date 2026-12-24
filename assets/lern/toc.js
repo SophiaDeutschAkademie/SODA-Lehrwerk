@@ -2,7 +2,7 @@
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
      검색 칸          suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책 · 단어장 · 모의고사를 모은 pdf/ 로 가는, 색을 채운 칸. 책 그림은 assets/lern/pdf-buecher-1x · 2x · 3x.webp(화면 배율마다 하나)
-     학원 홈페이지    PDF 교재 바로 아래의 낮은 배너. 학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림
+     학원 홈페이지    PDF 교재 바로 아래의 낮은 배너. 학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 GoatCounter 의 homepage/banner
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
@@ -210,6 +210,13 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-ziel]'), function (z) { z.setAttribute('aria-pressed', z === b ? 'true' : 'false'); });
     box.querySelector('#ml-st').innerHTML = stepsHTML();
   });
+  /* 홈페이지 배너를 누른 수(GoatCounter 이벤트). 이 칸은 자주 다시 그려지므로 배너가 아니라 #ml 에서 받음. auxclick 은 휠 버튼(새 탭으로 열기)만 */
+  function onHp(e) {
+    if (e.type === 'auxclick' && e.button !== 1 || !e.target.closest || !e.target.closest('.ml-hp')) return;
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'homepage/banner', title: '학원 홈페이지 · 홈의 배너', event: true }); } catch (x) {}
+  }
+  box.addEventListener('click', onHp);
+  box.addEventListener('auxclick', onHp);
   function onSearch(e) {
     var i = e.target && e.target.querySelector ? e.target.querySelector('#ml-q') : null;
     if (!i) return;
