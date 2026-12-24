@@ -12,6 +12,9 @@ src/*.txt(글 원고)를 읽어 한 장짜리 오프라인 페이지 lernmethode
           cat = 글이 들어갈 분류(CATS 의 id), no = 그 분류 안의 번호(1부터 빠짐없이).
           글을 다른 분류로 옮길 때는 cat 과 no 만 고친다. 그래서 id 앞부분이 분류와 다를 수 있다
           (시험 분류의 sonder-2, sonder-7, sonder-8 은 특별 주제에서 옮긴 글).
+          date = 글을 쓴 날(2026-12-24). 그날부터 3일 동안 목록의 글과 분류에 NEW 가 붙는다.
+          upd = 생략할 수 있음. 이미 있는 글에 내용을 더한 날, 또는 전에 쓴 글을 옮겨 온 날.
+          적으면 그날부터 3일 동안 NEW 가 붙는다. 문장만 다듬었을 때는 적지 않는다.
   본문:   ## 큰 제목, ### 작은 제목, 일반 줄 = 문단 하나
           - 목록, 1. 번호 목록, > 강조 상자, de| 독일어 예문, |표|머리줄이 첫 줄
           ref| 참고문헌, link| 이름 | 설명 | 주소, tag| 근거 표시 | 문단
@@ -20,6 +23,7 @@ src/*.txt(글 원고)를 읽어 한 장짜리 오프라인 페이지 lernmethode
           {♪폴더/파일} 소리 버튼(audio/폴더/파일.mp3), {♪폴더/파일|이름} 이름이 붙은 소리 버튼
           snd| 소리 버튼만 모은 줄
 """
+import datetime
 import html
 import os
 import re
@@ -85,6 +89,11 @@ def slug(s, used):
     return out
 
 
+def heute():
+    """오늘 날짜(한국 시간)"""
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+
+
 def parse(path):
     text = read(path).replace('\r\n', '\n')
     head, _, body = text.partition('\n---\n')
@@ -97,6 +106,14 @@ def parse(path):
         if k not in meta:
             sys.exit('%s: 머리말에 %s 가 없습니다' % (path, k))
     meta['no'] = int(meta['no'])
+    # NEW 를 세는 날: 글을 쓴 날(date)과 내용을 더한 날(upd) 가운데 늦은 날
+    meta['neu'] = max(meta['date'], meta.get('upd', ''))
+    for k in ('date', 'upd'):
+        d = meta.get(k, meta['date'])
+        if not re.fullmatch(r'\d{4}-\d\d-\d\d', d):
+            sys.exit('%s: 머리말의 %s 는 2026-12-24 처럼 적습니다: %s' % (path, k, d))
+        if d > str(heute() + datetime.timedelta(1)):
+            sys.exit('%s: 머리말의 %s 에 앞날이 적혀 있습니다: %s' % (path, k, d))
     meta['body'] = body.strip('\n')
     return meta
 
@@ -192,6 +209,8 @@ BACK = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
         'stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>')
 CHEV = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>')
+# 목록의 NEW: 숨겨 두고, 3일이 안 된 글과 그 분류에서만 스크립트(neu)가 보인다
+NEW = '<span class="new" hidden>&nbsp;<b>NEW</b></span>'
 
 CSS = r"""
 :root{
@@ -371,6 +390,15 @@ html[data-theme="dark"] .cta{color:#14181E}
 @media print{.cover,.pill,.pn,.cta{display:none!important}.reader{padding:0}}
 """
 
+# 목록의 NEW. 모양은 목차(../index.html)의 .tile>.new 와 같다. 글 페이지(a/article.css)에는 필요 없어 따로 둔다
+NEU_CSS = r"""
+/* NEW: 새로 더한 글의 제목 뒤와 그 분류의 편수 뒤. 앞의 &nbsp; 가 마지막 낱말에 붙여 주어 NEW 만 다음 줄로 넘어가지 않는다 */
+.new b{position:relative;top:-2px;margin-left:3px;padding:1.5px 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em}
+html[data-theme="dark"] .new b{color:#14181E}
+.cat-h .cnt{white-space:nowrap}
+.cat-h .new b{top:-1px;margin-right:-24px} /* 폭 360px 에서도 분류 이름과 한 줄에 놓이게, 화살표 왼쪽의 빈 자리까지 씀 */
+"""
+
 JS = r"""
 (function(){
   var views={cover:document.getElementById('cover'),toc:document.getElementById('inhalt')};
@@ -401,6 +429,21 @@ JS = r"""
     if(ul)ul.hidden=!on;
     if(sec){if(on)sec.classList.add('open');else sec.classList.remove('open');}
   });
+  // NEW: 더한 지 3일이 안 된 글과 그 글이 든 분류에만 보인다. 날짜는 줄의 data-upd(원고의 date · upd)에 있고, 세는 법은 목차(../index.html)의 frisch() 와 같다
+  function frisch(s,now){var m=/^(\d{4})\.(\d\d)\.(\d\d)$/.exec(s||''),age=m?(now-Date.UTC(+m[1],m[2]-1,+m[3])+324e5)/864e5:9;return age>-1&&age<3;}
+  function neu(){
+    var now=Date.now(), each=Array.prototype.forEach;
+    each.call(document.querySelectorAll('.cat'),function(c){
+      var any=false;
+      each.call(c.querySelectorAll('.row'),function(r){
+        var on=frisch(r.getAttribute('data-upd'),now);
+        r.querySelector('.new').hidden=!on; any=any||on;
+      });
+      c.querySelector('.cat-h .new').hidden=!any;
+    });
+  }
+  neu();
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')neu();});   // 열어 둔 채 날이 바뀐 화면
   var au=null, cur=null;
   function stop(){if(au){au.pause();au=null;} if(cur){cur.classList.remove('on');cur=null;}}
   document.addEventListener('click',function(e){
@@ -580,6 +623,12 @@ def build():
             if ref not in arts:
                 sys.exit('%s: 없는 글 [[%s]] 을 가리킵니다' % (m['id'], ref))
 
+    # 새로 넣은 글(글 페이지가 아직 없음)의 날짜가 지났으면 NEW 가 붙지 않거나 일찍 없어지므로 알려 준다
+    for m in arts.values():
+        if m['neu'] < str(heute()) and not os.path.exists(os.path.join(ADIR, m['id'] + '.html')):
+            print('알림: 새 글 %s 의 날짜가 %s 입니다. 오늘부터 3일 동안 NEW 를 붙이려면 머리말에 upd: %s 를 더하고 다시 빌드하세요'
+                  % (m['id'], m['neu'], heute()))
+
     total = len(arts)
     catname = {c[0]: c for c in CATS}
 
@@ -589,17 +638,17 @@ def build():
         rows = []
         for a in series[cid]:
             rows.append(
-                '<li><a class="row" href="#a/%s"><span class="n">%d</span><span class="tx">'
+                '<li><a class="row" href="#a/%s" data-upd="%s"><span class="n">%d</span><span class="tx">'
                 '<span class="rt">%s</span><span class="rs">%s</span></span>'
                 '<span class="go" aria-hidden="true">%s</span></a></li>'
-                % (a['id'], a['no'], esc(a['title']), esc(a['sum']), ARROW))
+                % (a['id'], a['neu'].replace('-', '.'), a['no'], esc(a['title']) + NEW, esc(a['sum']), ARROW))
         toc.append(
             '<section class="cat" aria-labelledby="cat-%s"><h2 class="cat-hd"><button type="button" class="cat-h" '
             'aria-expanded="false" aria-controls="rows-%s"><span class="cat-n" id="cat-%s">%s</span>'
-            '<span class="ko">%s</span><span class="cnt">글 %d편</span><span class="note">%s</span>'
+            '<span class="ko">%s</span><span class="cnt">글 %d편%s</span><span class="note">%s</span>'
             '<span class="chev" aria-hidden="true">%s</span></button></h2>'
             '<ul class="rows" id="rows-%s" hidden>%s</ul></section>'
-            % (cid, cid, cid, de, ko, len(series[cid]), esc(note), CHEV, cid, ''.join(rows)))
+            % (cid, cid, cid, de, ko, len(series[cid]), NEW, esc(note), CHEV, cid, ''.join(rows)))
 
     # 글
     pages = []
@@ -702,7 +751,7 @@ def build():
 <script>%(js)s</script>
 %(a2hs)s</body>
 </html>
-""" % dict(theme=theme, fonts=fonts, css=CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
+""" % dict(theme=theme, fonts=fonts, css=CSS + NEU_CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
            back=BACK, toc='\n'.join(toc), pages='\n'.join(pages), js=JS, a2hs=a2hs)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(doc)
