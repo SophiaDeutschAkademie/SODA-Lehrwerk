@@ -48,7 +48,10 @@ def first(a):
 
 
 def item_id(it):
-    """문항의 고정 번호. 질문과 정답이 같으면 늘 같은 번호예요(해설·힌트를 고쳐도 그대로)."""
+    """문항의 고정 번호. 질문과 정답이 같으면 늘 같은 번호예요(해설·힌트를 고쳐도 그대로).
+    원본에 id가 있으면 그것을 써요(다른 정답만 더하거나 뺄 때 전 번호를 적어 두면 학생이 푼 답이 남아요)."""
+    if it.get('id'):
+        return it['id']
     core = [it.get('t'), it.get('q'), it.get('s'), it.get('a'), it.get('o'), it.get('x'), it.get('r')]
     return hashlib.sha1(json.dumps(core, ensure_ascii=False, sort_keys=True).encode('utf8')).hexdigest()[:10]
 

@@ -1,7 +1,7 @@
 /* Lehrwerk Grammatik — offline cache.
    Every file name below carries ?v=<content hash>, so a new upload only
    re-downloads the files that actually changed. */
-const VERSION = 'b553d711ba';
+const VERSION = '4f095844f1';
 const PREFIX = 'lehrwerk-grammatik-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
@@ -99,7 +99,7 @@ const UEBUNGEN = [
   "uebungen/U31.json?v=e314f0712a",
   "uebungen/U32.json?v=f8f8bb68a4",
   "uebungen/U33.json?v=95ac1dc103",
-  "uebungen/U34.json?v=52c113e867",
+  "uebungen/U34.json?v=6634c91c93",
   "uebungen/U35.json?v=292ab20a28",
   "uebungen/U36.json?v=794d5fda84",
   "uebungen/U37.json?v=1fb1cb0dbe",
