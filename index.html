@@ -163,7 +163,8 @@ html.toc .soda-theme-btn::after{content:none}
 .tag{background:var(--accent-bg);color:var(--accent);font-weight:700}
 .meta{background:var(--bg-s);color:var(--text-m)}
 
-/* 칸 하나(.tile): 왼쪽에 분류(.lab) · 제목(.ttl), 오른쪽 가운데에 업데이트 날짜(.upd). 칸 전체가 링크입니다.
+/* 칸 하나(.tile): 왼쪽에 분류(.lab) · 제목(.ttl), 오른쪽 가운데에 NEW(.new). 칸 전체가 링크입니다.
+   NEW 는 바뀐 지 3일이 안 된 자료에만 아래 스크립트가 붙입니다. 바뀐 날은 칸의 data-upd 에 적고 화면에는 보이지 않습니다.
    설명(.dsc)과 화살표(.go)는 컴퓨터 화면에서만 보입니다. */
 .grid{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .grid li{display:flex;min-width:0}
@@ -171,26 +172,26 @@ html.toc .soda-theme-btn::after{content:none}
 .tile>.lab{grid-area:l;font-size:12px;font-weight:600;line-height:1.35;color:var(--text-m)}
 .tile>.ttl{grid-area:t;font-size:16px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--accent);word-break:keep-all}
 .tile>.dsc{grid-area:d;display:none;font-size:13.5px;line-height:1.5;color:var(--text-m);word-break:keep-all}
-.tile>.upd{grid-area:u;align-self:center;font-size:11px;font-weight:600;line-height:1.35;text-align:right;color:var(--text-m);white-space:nowrap;font-variant-numeric:tabular-nums}
-.upd span{display:block}
+.tile>.st{grid-area:u;align-self:center;font-size:11px;font-weight:600;line-height:1.35;color:var(--text-m);white-space:nowrap}   /* 「작업 중」 */
+.tile>.new{grid-area:u;align-self:center;justify-self:end}
+.tile>.new,.mt-n>.new{padding:0 7px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;line-height:20px;letter-spacing:.03em;white-space:nowrap}
 .tile>.go{grid-area:g;display:none;width:34px;height:34px;border-radius:50%;background:var(--accent-bg);color:var(--accent);align-items:center;justify-content:center;transition:background .2s,color .2s}
 .go svg{width:16px;height:16px}
-/* 교재: 두 칸씩, 그림 옆에 이름 · 단계 · 날짜 */
+/* 교재: 두 칸씩, 그림 옆에 이름 · 단계 */
 .buecher .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.buecher .tile{grid-template-columns:52px minmax(0,1fr);grid-template-areas:"p t" "p v" "p u";column-gap:10px;min-height:76px;padding:9px;border-radius:16px}
+.buecher .tile{grid-template-columns:52px minmax(0,1fr);grid-template-areas:"p t" "p v";column-gap:10px;min-height:76px;padding:9px;border-radius:16px}
 .tile>.tic{grid-area:p;align-self:center;width:52px;height:52px;border-radius:11px;background:#fff;object-fit:cover}
 .buecher .tile>.lab,.buecher .ttl .tw{display:none}
 .buecher .tile>.ttl{font-size:15.5px}
 .tile>.lv{grid-area:v;font-size:12.5px;line-height:1.35;color:var(--text-m)}
-.buecher .tile>.upd{align-self:start;text-align:left;font-size:11px}
-.buecher .upd span{display:inline}
 .buecher .tile.soon{border:1.5px dashed #B4BBD2;background:none}
 .buecher .soon .tic{opacity:.65}
 .buecher .soon .ttl{color:var(--text-s)}
 /* 문법: 남색 칸 */
 .dunkel .tile{border-color:var(--accent);background:var(--accent)}
 .dunkel .tile>.ttl{color:#fff}
-.dunkel .tile>.lab,.dunkel .tile>.dsc,.dunkel .tile>.upd{color:#D5DAEA}
+.dunkel .tile>.lab,.dunkel .tile>.dsc{color:#D5DAEA}
+.dunkel .tile>.new{background:#fff;color:var(--accent)}
 .dunkel .tile>.go{background:rgba(255,255,255,.16);color:#fff}
 /* 훈련: 아이콘 */
 .mit-icon .grid{gap:8px}
@@ -208,8 +209,8 @@ html.toc .soda-theme-btn::after{content:none}
 .liste .vk{min-height:92px;margin:0 0 8px;padding:14px 18px;border:1px solid #0F766E;border-radius:18px;background:#0F766E}
 .liste .vk>.lab{font-size:13px}
 .liste .vk>.ttl{font-size:21px}
-.vk>.lab,.vk>.ttl,.vk>.upd,.vk>.dsc{color:#fff}
-.vk>.upd{align-self:end}
+.vk>.lab,.vk>.ttl,.vk>.dsc{color:#fff}
+.vk>.new{background:#fff;color:#0F766E}
 .vk>.go{background:rgba(255,255,255,.18);color:#fff}
 .mt-group{margin-top:18px}
 .mt-h{margin:0 0 7px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
@@ -217,9 +218,16 @@ html.toc .soda-theme-btn::after{content:none}
 .mt-group .tile>.ttl{align-self:center;min-width:30px;font-size:17px}
 .tile>.metas{grid-area:m;align-self:center;display:flex;flex-wrap:wrap;gap:4px}
 .metas .meta,.metas .tag{padding:2px 7px;font-size:11px}
-.mt-group .tile.lang{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m";row-gap:4px;padding:11px 0 12px}
+.mt-group .tile.lang{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t u" "m m";row-gap:4px;padding:11px 0 12px}
 .tile:focus-visible,.tb-b:focus-visible,.ib:focus-visible,.soda-tabs a:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
-@media (max-width:900px){.buecher .upd span:nth-child(1):not(:last-child){display:none}}
+/* 교재(핸드폰): 이름과 단계는 그림 높이의 가운데. 칸이 좁아 NEW 는 오른쪽 위 모서리에 걸침 */
+@media (max-width:900px){
+.buecher .tile{position:relative}
+.buecher .tile.soon{grid-template-areas:"p t" "p v" "p u"}
+.buecher .tile>.ttl{align-self:end}
+.buecher .tile>.lv{align-self:start}
+.buecher .tile>.new{position:absolute;grid-area:auto;top:-9px;right:12px}
+}
 @media (min-width:360px) and (max-width:620px){.buecher li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:359px){
 .tp{padding-left:16px;padding-right:16px}
@@ -262,8 +270,8 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .karten .ttl .tw{display:inline}
 .karten .tile>.dsc{display:block;margin-top:7px}
 .karten .tile>.lv{display:none}
-.karten .tile>.upd{align-self:end;padding-bottom:9px;text-align:left;font-size:12px}
-.karten .upd span{display:inline}
+.karten .tile>.st{align-self:end;padding-bottom:9px;font-size:12px}
+.karten .tile>.new{align-self:end;justify-self:start;margin-bottom:7px}
 .karten .tile>.go{display:flex;align-self:end;margin-top:16px}
 .karten .tile>.tic{width:88px;height:88px;margin-bottom:14px;border-radius:16px}
 .karten .tile>.ic{width:58px;height:58px;margin-bottom:16px;border-radius:16px}
@@ -282,14 +290,12 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .liste .tile:hover{box-shadow:none}
 .liste .tile>.ttl{font-size:18px;transition:color .15s}
 .liste .tile>.lab{font-size:12.5px}
-.liste .tile>.upd{font-size:12px}
 .liste .grid .tile:hover>.ttl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:#B4BBD2}
 .liste .vk{grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"l l" "t t" "d d" "u g";align-content:stretch;margin:0;padding:28px 28px 24px;border-radius:24px}
 .liste .vk>.lab{font-size:15px}
 .liste .vk>.ttl{align-self:end;font-size:34px;line-height:1.25;letter-spacing:-.025em}
 .vk>.dsc{display:block;margin:12px 0 26px;font-size:15px;line-height:1.65;opacity:.92}
-.liste .vk>.upd{align-self:center;font-size:13px;text-align:left}
-.vk>.upd span{display:inline}
+.liste .vk>.new{justify-self:start;padding:0 9px;font-size:13px;line-height:24px}
 .vk>.go{display:flex;align-self:end;width:44px;height:44px}
 .liste .vk:hover{border-color:#13897F;background:#13897F;box-shadow:0 10px 26px rgba(30,40,70,.12)}
 .vk:hover>.go{background:#fff;color:#0F766E}
@@ -300,7 +306,7 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .mt-h{margin-bottom:10px;font-size:17px}
 .mt-group .tile{min-height:62px;column-gap:18px}
 .mt-group .tile>.ttl{min-width:38px;font-size:20px}
-.mt-group .tile.lang{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t m"}
+.mt-group .tile.lang{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t m u"}
 .metas .meta,.metas .tag{padding:3px 10px;font-size:12px}
 }
 @media (min-width:901px) and (max-width:1120px){
@@ -314,12 +320,12 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
      1240~1699px  자료 세 열: 교재·문법 | 훈련 + 단어 | 시험
      1700px 이상  자료 네 열: 교재·문법 | 훈련 | 단어 | 시험
    탭 버튼은 숨기고, 열 머리에 탭 이름(.tp>h1)을 작은 글씨로 보입니다. 검색 · 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l, assets/lern/toc.js 가 채움)에 있습니다.
-   공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮기고, 시험은 기관마다 레벨을 버튼으로 나란히 놓습니다(업데이트 날짜는 기관마다 하나, 스크립트가 .mt-u 로 넣음).
+   공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮기고, 시험은 기관마다 레벨을 버튼으로 나란히 놓습니다(NEW 는 버튼이 좁아 기관 이름 오른쪽에. 아래 스크립트가 .mt-n 으로 넣음).
    글자: 자료 제목 16.5px(1400px부터 17px, 1900px부터 18px), 가장 작은 글자 12px. 열 폭은 273px 아래로 내려가지 않습니다.
    901~1239px 는 위의 「컴퓨터(901px 이상)」 그대로입니다. 이 아래의 규칙은 그 규칙을 덮어쓰도록 #inhalt 로 시작합니다. */
-.tb-s,.tb-l,.mt-u{display:none}
+.tb-s,.tb-l,.mt-n{display:none}
 @media (min-width:1240px){
-:root{--cmax:372px;--cg:28px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);--f-ttl:16.5px;--f-lab:12.5px;--f-upd:12px;--f-h2:22px;--f-cap:13px;
+:root{--cmax:372px;--cg:28px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);--f-ttl:16.5px;--f-lab:12.5px;--f-h2:22px;--f-cap:13px;
 --gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(3,minmax(0,var(--cmax))) minmax(calc(var(--sm) - var(--cg)),1fr);
 --tw:calc(320px + var(--cmax)*3 + var(--cg)*3 + var(--sm)*2)}
 /* 위쪽 띠: 아래의 열과 같은 칸에 맞춤. 로고는 오늘 열 위, 검색은 자료 첫 열 위 */
@@ -363,8 +369,8 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;ri
 #inhalt .tile>.lab{display:block;font-size:var(--f-lab);line-height:1.4}
 #inhalt .tile>.ttl{margin:0;font-size:var(--f-ttl);line-height:1.3}
 #inhalt .tile>.dsc,#inhalt .tile>.go{display:none}
-#inhalt .tile>.upd{align-self:center;padding:0;font-size:var(--f-upd);font-weight:500;line-height:1.4;text-align:right}
-#inhalt .upd span{display:block}
+#inhalt .tile>.st{align-self:center;padding:0;font-size:12px;font-weight:500;line-height:1.4}
+#inhalt .tile>.new{align-self:center;justify-self:end;margin:0;padding:0 7px;font-size:12px;line-height:20px}
 #inhalt .grid a.tile:hover{background:var(--bg-s)}
 #inhalt .grid a.tile:hover>.ttl{text-decoration:none}
 #inhalt .tile:focus-visible{outline-offset:-3px;border-radius:14px}
@@ -375,7 +381,6 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;ri
 #inhalt .buecher .tile>.ttl{font-size:var(--f-ttl)}
 #inhalt .buecher .ttl .tw{display:inline}
 #inhalt .buecher .tile>.lv{display:block;font-size:var(--f-lab);line-height:1.4}
-#inhalt .buecher .tile>.upd{align-self:center;font-size:var(--f-upd);text-align:right}
 #inhalt .buecher .tile.soon{border:0;background:none}
 /* 문법: 남색 상자 */
 #inhalt .dunkel .grid{border-color:var(--accent);background:var(--accent)}
@@ -397,20 +402,17 @@ html[data-theme="dark"] #inhalt .dunkel .grid{border-color:#33416A;background:#3
 #inhalt .liste .tile{min-height:55px;padding:7px var(--bp)}
 #inhalt .liste .tile>.ttl{font-size:var(--f-ttl)}
 #inhalt .liste .tile>.lab{font-size:var(--f-lab)}
-#inhalt .liste .tile>.upd{font-size:var(--f-upd)}
 #inhalt .liste .vk{grid-template-rows:none;grid-template-areas:"l u" "t u";min-height:82px;margin:0 0 9px;padding:13px var(--bp);border:1px solid #0F766E;border-radius:18px;background:#0F766E}
 #inhalt .liste .vk>.lab{font-size:13.5px}
 #inhalt .liste .vk>.ttl{align-self:auto;font-size:19px;line-height:1.3;letter-spacing:-.015em}
-#inhalt .liste .vk>.upd{align-self:center;font-size:var(--f-upd);text-align:right}
-#inhalt .vk>.upd span{display:block}
 #inhalt .liste .vk:hover{border-color:#13897F;background:#13897F;box-shadow:none}
 #inhalt .liste .vk:focus-visible{outline-offset:2px;border-radius:18px}
-/* 시험: 기관마다 이름 한 줄(오른쪽에 업데이트 날짜), 그 아래에 레벨을 버튼으로 나란히 */
+/* 시험: 기관마다 이름 한 줄(오른쪽에 NEW, 일부 레벨만 바뀌었으면 그 레벨을 함께), 그 아래에 레벨을 버튼으로 나란히 */
 #inhalt .mt .gruppen{display:block}
 #inhalt .mt-group{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;margin:16px 0 0}
 #inhalt .mt-group:first-child{margin-top:4px}
 #inhalt .mt-h{margin:0 0 7px;font-size:14.5px;line-height:1.4}
-#inhalt .mt-u{display:block;font-size:var(--f-upd);font-weight:500;line-height:1.4;white-space:nowrap;color:var(--text-m);font-variant-numeric:tabular-nums}
+#inhalt .mt-n{display:flex;align-items:baseline;gap:7px;font-size:12.5px;font-weight:700;line-height:1.4;white-space:nowrap;color:var(--text-s)}
 #inhalt .mt-group .grid{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:0;border:0;border-radius:0;background:none;overflow:visible}
 #inhalt .mt-group .grid li,#inhalt .mt-group .grid li+li{flex:1 1 auto;min-width:0;border:0;background:none}
 #inhalt .mt-group .tile{display:flex;flex-direction:column;flex-wrap:nowrap;align-content:normal;align-items:center;justify-content:center;gap:1px;min-height:57px;padding:8px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);text-align:center;transition:border-color .15s,background .12s}
@@ -420,9 +422,10 @@ html[data-theme="dark"] #inhalt .dunkel .grid{border-color:#33416A;background:#3
 #inhalt .mt-group .tile>.metas{gap:4px}
 #inhalt .mt-group .metas .meta{padding:0;background:none;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--text-m)}
 #inhalt .mt-group .metas .tag{padding:2px 8px;font-size:12px}
-#inhalt .mt-group .tile>.upd{display:none}
+#inhalt .mt-group .tile>.new{display:none}
 #inhalt .mt-group .tile.mehr{flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:flex-start;gap:4px 10px;text-align:left}
-#inhalt .mt-group .tile.lang{display:flex;align-items:flex-start;gap:5px;padding:11px 14px 12px;text-align:left}
+#inhalt .mt-group .tile.lang{align-items:flex-start;gap:5px;padding:11px 14px 12px;text-align:left}
+#inhalt .mt-group .tile.lang>.ttl,#inhalt .mt-group .tile.lang>.metas{align-self:flex-start}
 html[data-theme="dark"] #inhalt .mt-group .grid a.tile:hover{border-color:#44506A}
 }
 /* 넓은 노트북: 글자 한 단계 크게 */
@@ -438,7 +441,7 @@ html[data-theme="dark"] #inhalt .mt-group .grid a.tile:hover{border-color:#44506
 }
 /* 큰 모니터: 글자와 간격을 더 크게 */
 @media (min-width:1900px){
-:root{--c4:320px;--cg:36px;--sm:40px;--bp:18px;--f-ttl:18px;--f-lab:13.5px;--f-upd:12.5px;--f-h2:24px;--f-cap:13.5px}
+:root{--c4:320px;--cg:36px;--sm:40px;--bp:18px;--f-ttl:18px;--f-lab:13.5px;--f-h2:24px;--f-cap:13.5px}
 #inhalt .tile{min-height:61px}
 #inhalt .buecher .tile,#inhalt .mit-icon .tile{min-height:65px}
 #inhalt .liste .vk>.ttl{font-size:20.5px}
@@ -492,6 +495,9 @@ html[data-theme="dark"] .cta.sub:hover{color:var(--accent)}
 html[data-theme="dark"] .soda-tabs a[aria-current] i{background:#2B3550}
 html[data-theme="dark"] .tile:hover{border-color:#44506A;box-shadow:0 10px 26px rgba(0,0,0,.4)}
 html[data-theme="dark"] .tile>.go{color:#C8D0EA}
+html[data-theme="dark"] .tile>.new,html[data-theme="dark"] .mt-n>.new{color:#14181E}
+html[data-theme="dark"] .dunkel .tile>.new{color:#33416A}
+html[data-theme="dark"] .vk>.new{color:#0F766E}
 html[data-theme="dark"] .tile:hover>.go{background:#AEB9DD;color:#14181E}
 html[data-theme="dark"] .buecher .tile.soon{border-color:#3B486E}
 html[data-theme="dark"] .dunkel .tile{border-color:#33416A;background:#33416A}
@@ -557,27 +563,27 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <section class="cat buecher karten" aria-labelledby="cat-lehrbuch">
       <header class="cat-h"><h2 id="cat-lehrbuch">Lehrbuch</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="kinder/"><img class="tic" src="assets/lehrbuch/kinder.webp" alt="" width="88" height="88"><span class="lab">SODA Kinder</span><b class="ttl">어린이<span class="tw"> 독일어</span></b><span class="lv">첫 독일어</span><span class="dsc">부엉이 Sofi와 놀면서 배우는 첫 독일어</span><span class="upd"><span>업데이트</span> <span>2026.11.28</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="jugend/"><img class="tic" src="assets/lehrbuch/jugend.webp" alt="" width="88" height="88"><span class="lab">SODA Jugendliche</span><b class="ttl">청소년<span class="tw"> 독일어</span></b><span class="lv">A1–B1</span><span class="dsc">Yuna와 함께 A1부터 B1까지</span><span class="upd"><span>업데이트</span> <span>2026.11.28</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="basis/"><img class="tic" src="assets/lehrbuch/basis.webp" alt="" width="88" height="88"><span class="lab">SODA Basis</span><b class="ttl">성인<span class="tw"> 독일어</span></b><span class="lv">A1–B1</span><span class="dsc">A1부터 B1까지 다지는 기초</span><span class="upd"><span>업데이트</span> <span>2026.11.29</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="studium/"><img class="tic" src="assets/lehrbuch/studium.webp" alt="" width="88" height="88"><span class="lab">SODA Studium</span><b class="ttl">대학생<span class="tw"> 독일어</span></b><span class="lv">B2–C1</span><span class="dsc">B2부터 C1까지, 유학 준비</span><span class="upd"><span>업데이트</span> <span>2026.12.07</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><div class="tile soon" aria-disabled="true"><img class="tic" src="assets/lehrbuch/beruf.webp" alt="" width="88" height="88"><span class="lab">SODA Beruf</span><b class="ttl">직장인<span class="tw"> 독일어</span></b><span class="lv">B2</span><span class="dsc">B2, 일터에서 쓰는 독일어</span><span class="upd">작업 중</span></div></li>
+        <li><a class="tile" href="kinder/" data-upd="2026.11.28"><img class="tic" src="assets/lehrbuch/kinder.webp" alt="" width="88" height="88"><span class="lab">SODA Kinder</span><b class="ttl">어린이<span class="tw"> 독일어</span></b><span class="lv">첫 독일어</span><span class="dsc">부엉이 Sofi와 놀면서 배우는 첫 독일어</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="jugend/" data-upd="2026.11.28"><img class="tic" src="assets/lehrbuch/jugend.webp" alt="" width="88" height="88"><span class="lab">SODA Jugendliche</span><b class="ttl">청소년<span class="tw"> 독일어</span></b><span class="lv">A1–B1</span><span class="dsc">Yuna와 함께 A1부터 B1까지</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="basis/" data-upd="2026.11.29"><img class="tic" src="assets/lehrbuch/basis.webp" alt="" width="88" height="88"><span class="lab">SODA Basis</span><b class="ttl">성인<span class="tw"> 독일어</span></b><span class="lv">A1–B1</span><span class="dsc">A1부터 B1까지 다지는 기초</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="studium/" data-upd="2026.12.07"><img class="tic" src="assets/lehrbuch/studium.webp" alt="" width="88" height="88"><span class="lab">SODA Studium</span><b class="ttl">대학생<span class="tw"> 독일어</span></b><span class="lv">B2–C1</span><span class="dsc">B2부터 C1까지, 유학 준비</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><div class="tile soon" aria-disabled="true"><img class="tic" src="assets/lehrbuch/beruf.webp" alt="" width="88" height="88"><span class="lab">SODA Beruf</span><b class="ttl">직장인<span class="tw"> 독일어</span></b><span class="lv">B2</span><span class="dsc">B2, 일터에서 쓰는 독일어</span><span class="st">작업 중</span></div></li>
       </ul>
     </section>
     <section class="cat dunkel karten" aria-labelledby="cat-grammatik">
       <header class="cat-h"><h2 id="cat-grammatik">Grammatik</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="grammatik/"><span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span><span class="upd"><span>업데이트</span> <span>2026.12.20</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="grammatik/#/uebungen"><span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span><span class="upd"><span>업데이트</span> <span>2026.12.20</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="formentrainer/"><span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span><span class="upd"><span>업데이트</span> <span>2026.12.19</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="fehlerklinik/"><span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span><span class="upd"><span>업데이트</span> <span>2026.12.19</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="satzwerkstatt/"><span class="lab">Satzwerkstatt</span><b class="ttl">문장 강화</b><span class="dsc">문형과 어순으로 독일어 문장 세우기</span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="grammatik/" data-upd="2026.12.20"><span class="lab">Syntalab</span><b class="ttl">문법 교재</b><span class="dsc">구조가 보이면 쉬워지는 독일어</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="grammatik/#/uebungen" data-upd="2026.12.20"><span class="lab">Grammatikübungen</span><b class="ttl">문법 연습</b><span class="dsc">풀면서 익히는 독일어 문법</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="formentrainer/" data-upd="2026.12.19"><span class="lab">Formentrainer</span><b class="ttl">변화 훈련</b><span class="dsc">관사 · 어미 · 동사 변화부터 명사체까지</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="fehlerklinik/" data-upd="2026.12.19"><span class="lab">Fehlerklinik</span><b class="ttl">오류 클리닉</b><span class="dsc">한국인이 자주 틀리는 문장 찾아 고치기</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="satzwerkstatt/" data-upd="2026.12.24"><span class="lab">Satzwerkstatt</span><b class="ttl">문장 강화</b><span class="dsc">문형과 어순으로 독일어 문장 세우기</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
       </ul>
     </section>
     <section class="cat breit" aria-labelledby="cat-lernmethoden">
       <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="lernmethoden/"><b class="ttl">독일어 공부법</b><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
+        <li><a class="tile" href="lernmethoden/" data-upd="2026.12.24"><b class="ttl">독일어 공부법</b></a></li>
       </ul>
     </section>
   </div>
@@ -587,12 +593,12 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <section class="cat mit-icon karten" aria-labelledby="cat-training">
       <header class="cat-h"><h2 id="cat-training">Training</h2></header>
       <ul class="grid">
-        <li><a class="tile" href="lesetraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h9"/></svg></span><span class="lab">Lesetraining</span><b class="ttl">독해 훈련</b><span class="upd"><span>업데이트</span> <span>2026.12.23</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="hoertraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7zM16.2 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7z"/></svg></span><span class="lab">Hörtraining</span><b class="ttl">듣기 훈련</b><span class="upd"><span>업데이트</span> <span>2026.12.13</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="sprechtraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.8V17h-2A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5z"/></svg></span><span class="lab">Sprechtraining</span><b class="ttl">말하기 훈련</b><span class="upd"><span>업데이트</span> <span>2026.12.01</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="schreibtraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.3 4.3a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8zM14.5 6.2l3.3 3.3"/></svg></span><span class="lab">Schreibtraining</span><b class="ttl">쓰기 훈련</b><span class="upd"><span>업데이트</span> <span>2026.12.23</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="diktattraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7v4M8 4v10M12 6v6M16 4.5v9M20 7v4M4 19.5h16"/></svg></span><span class="lab">Diktattraining</span><b class="ttl">받아쓰기 훈련</b><span class="upd"><span>업데이트</span> <span>2026.11.30</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
-        <li><a class="tile" href="nuancentraining/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 6 0 1 0 0 12A6 6 0 0 0 9 6zM15 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></span><span class="lab">Nuancentraining</span><b class="ttl">뉘앙스 훈련</b><span class="upd"><span>업데이트</span> <span>2026.12.23</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="lesetraining/" data-upd="2026.12.23"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h9"/></svg></span><span class="lab">Lesetraining</span><b class="ttl">독해 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="hoertraining/" data-upd="2026.12.13"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7zM16.2 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7z"/></svg></span><span class="lab">Hörtraining</span><b class="ttl">듣기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="sprechtraining/" data-upd="2026.12.01"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.8V17h-2A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5z"/></svg></span><span class="lab">Sprechtraining</span><b class="ttl">말하기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="schreibtraining/" data-upd="2026.12.23"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.3 4.3a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8zM14.5 6.2l3.3 3.3"/></svg></span><span class="lab">Schreibtraining</span><b class="ttl">쓰기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="diktattraining/" data-upd="2026.11.30"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7v4M8 4v10M12 6v6M16 4.5v9M20 7v4M4 19.5h16"/></svg></span><span class="lab">Diktattraining</span><b class="ttl">받아쓰기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="nuancentraining/" data-upd="2026.12.23"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 6 0 1 0 0 12A6 6 0 0 0 9 6zM15 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></span><span class="lab">Nuancentraining</span><b class="ttl">뉘앙스 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
       </ul>
     </section>
   </div>
@@ -602,15 +608,15 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <section class="cat wort liste" aria-labelledby="cat-wortschatz">
       <header class="cat-h"><h2 id="cat-wortschatz">Wortschatz</h2></header>
       <div class="zwei">
-      <a class="tile vk" href="vokalab/"><span class="lab">Vokalab</span><b class="ttl">독일어 단어장 A1–C1</b><span class="dsc">주차별 목표, 테스트, 관사·복수 훈련, Business · Pflege · Medizin · Technik · Musik · Kunst · Philosophie 분야 단어</span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tile vk" href="vokalab/" data-upd="2026.12.24"><span class="lab">Vokalab</span><b class="ttl">독일어 단어장 A1–C1</b><span class="dsc">주차별 목표, 테스트, 관사·복수 훈련, Business · Pflege · Medizin · Technik · Musik · Kunst · Philosophie 분야 단어</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <ul class="grid">
-        <li><a class="tile" href="praepositionen/"><span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b><span class="upd"><span>업데이트</span> <span>2026.11.05</span></span></a></li>
-        <li><a class="tile" href="praefixe/"><span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b><span class="upd"><span>업데이트</span> <span>2026.12.10</span></span></a></li>
-        <li><a class="tile" href="verben-mit-praepositionen/"><span class="lab">Verben mit Präpositionen</span><b class="ttl">동사와 전치사 결합</b><span class="upd"><span>업데이트</span> <span>2026.11.05</span></span></a></li>
-        <li><a class="tile" href="nomen-verb-verbindungen/"><span class="lab">Nomen-Verb-Verbindungen</span><b class="ttl">명사와 동사 연어</b><span class="upd"><span>업데이트</span> <span>2026.11.05</span></span></a></li>
-        <li><a class="tile" href="redemittel/"><span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b><span class="upd"><span>업데이트</span> <span>2026.11.05</span></span></a></li>
-        <li><a class="tile" href="kuerze-wuerze/"><span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b><span class="upd"><span>업데이트</span> <span>2026.11.05</span></span></a></li>
-        <li><a class="tile" href="business-deutsch/"><span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b><span class="upd"><span>업데이트</span> <span>2026.11.16</span></span></a></li>
+        <li><a class="tile" href="praepositionen/" data-upd="2026.11.05"><span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b></a></li>
+        <li><a class="tile" href="praefixe/" data-upd="2026.12.10"><span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b></a></li>
+        <li><a class="tile" href="verben-mit-praepositionen/" data-upd="2026.11.05"><span class="lab">Verben mit Präpositionen</span><b class="ttl">동사와 전치사 결합</b></a></li>
+        <li><a class="tile" href="nomen-verb-verbindungen/" data-upd="2026.11.05"><span class="lab">Nomen-Verb-Verbindungen</span><b class="ttl">명사와 동사 연어</b></a></li>
+        <li><a class="tile" href="redemittel/" data-upd="2026.11.05"><span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b></a></li>
+        <li><a class="tile" href="kuerze-wuerze/" data-upd="2026.11.05"><span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b></a></li>
+        <li><a class="tile" href="business-deutsch/" data-upd="2026.11.16"><span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b></a></li>
       </ul>
       </div>
     </section>
@@ -624,35 +630,35 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
         <div class="mt-group" role="group" aria-labelledby="mt-goethe-h">
           <h3 class="mt-h" id="mt-goethe-h">Goethe-Zertifikat</h3>
           <ul class="grid">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-n="Goethe A2"><b class="ttl">A2</b><span class="metas"><span class="meta">10개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-n="Goethe B1"><b class="ttl">B1</b><span class="metas"><span class="meta">10개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-n="Goethe B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-upd="2026.12.24" data-n="Goethe A2"><b class="ttl">A2</b><span class="metas"><span class="meta">10개</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-upd="2026.12.24" data-n="Goethe B1"><b class="ttl">B1</b><span class="metas"><span class="meta">10개</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-upd="2026.12.24" data-n="Goethe B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span></a></li>
           </ul>
         </div>
         <div class="mt-group" role="group" aria-labelledby="mt-telc-h">
           <h3 class="mt-h" id="mt-telc-h">telc Deutsch</h3>
           <ul class="grid">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-n="telc B1"><b class="ttl">B1</b><span class="metas"><span class="meta">8개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-n="telc B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-n="telc C1 Hochschule"><b class="ttl">C1 Hochschule</b><span class="metas"><span class="meta">8개</span></span><span class="upd"><span>업데이트</span> <span>2026.12.24</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-upd="2026.12.24" data-n="telc B1"><b class="ttl">B1</b><span class="metas"><span class="meta">8개</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-upd="2026.12.24" data-n="telc B2"><b class="ttl">B2</b><span class="metas"><span class="meta">7개</span></span></a></li>
+          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-upd="2026.12.24" data-n="telc C1 Hochschule"><b class="ttl">C1 Hochschule</b><span class="metas"><span class="meta">8개</span></span></a></li>
           </ul>
         </div>
         <div class="mt-group" role="group" aria-labelledby="mt-testdaf-h">
           <h3 class="mt-h" id="mt-testdaf-h">TestDaF</h3>
           <ul class="grid">
-          <li><a class="tile" href="testdaf/" data-n="TestDaF"><b class="ttl">TDN 3–5</b><span class="metas"><span class="meta">3개</span><span class="tag">디지털 전용</span><span class="tag">전체 시험</span></span><span class="upd"><span>업데이트</span> <span>2026.12.23</span></span></a></li>
+          <li><a class="tile" href="testdaf/" data-upd="2026.12.24" data-n="TestDaF"><b class="ttl">TDN 3–5</b><span class="metas"><span class="meta">3개</span><span class="tag">디지털 전용</span><span class="tag">전체 시험</span></span></a></li>
           </ul>
         </div>
         <div class="mt-group" role="group" aria-labelledby="mt-dtz-h">
           <h3 class="mt-h" id="mt-dtz-h">DTZ · Deutsch-Test für Zuwanderer</h3>
           <ul class="grid">
-          <li><a class="tile" href="dtz/" data-n="DTZ"><b class="ttl">A2–B1</b><span class="metas"><span class="meta">2개</span><span class="tag">페이퍼 전용</span></span><span class="upd"><span>업데이트</span> <span>2026.12.23</span></span></a></li>
+          <li><a class="tile" href="dtz/" data-upd="2026.12.23" data-n="DTZ"><b class="ttl">A2–B1</b><span class="metas"><span class="meta">2개</span><span class="tag">페이퍼 전용</span></span></a></li>
           </ul>
         </div>
         <div class="mt-group" role="group" aria-labelledby="mt-sprechen-h">
           <h3 class="mt-h" id="mt-sprechen-h">SODA Sprechen</h3>
           <ul class="grid">
-          <li><a class="tile lang" href="sprechen/" data-n="말하기 실전 연습"><b class="ttl">말하기 실전 연습</b><span class="metas"><span class="meta">시험관·파트너와 Teil별 연습</span><span class="tag">수강생 전용 · 로그인</span></span></a></li>
+          <li><a class="tile lang" href="sprechen/" data-upd="2026.12.24" data-n="말하기 실전 연습"><b class="ttl">말하기 실전 연습</b><span class="metas"><span class="meta">시험관·파트너와 Teil별 연습</span><span class="tag">수강생 전용 · 로그인</span></span></a></li>
           </ul>
         </div>
       </div>
@@ -743,17 +749,33 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     box.hidden=false;
   })();
 
-  /* 컴퓨터(폭 1240px 이상)의 시험 열: 레벨 칸마다 있던 업데이트 날짜 대신, 기관 이름 오른쪽에 그 기관에서 가장 늦은 날짜를 하나 보입니다(.mt-u).
-     칸의 날짜(.upd)를 읽어 만들므로 따로 고치지 않습니다. 날짜가 없는 묶음(말하기 실전 연습)에는 넣지 않습니다.
-     「디지털 전용」 같은 표시(.tag)가 붙은 칸은 가운데 정렬 대신 한 줄로 놓도록 mehr 를 붙입니다(스타일의 .tile.mehr) */
-  each(toc.querySelectorAll('.mt-group'),function(g){
-    var max='', hd=g.querySelector('.mt-h'), s;
-    each(g.querySelectorAll('.tile'),function(t){if(!t.classList.contains('lang')&&t.querySelector('.metas .tag'))t.classList.add('mehr');});
-    each(g.querySelectorAll('.tile .upd'),function(u){var m=/\d{4}\.\d{2}\.\d{2}/.exec(u.textContent);if(m&&m[0]>max)max=m[0];});
-    if(!max||!hd) return;
-    s=d.createElement('span'); s.className='mt-u'; s.textContent='업데이트 '+max;
-    hd.parentNode.insertBefore(s,hd.nextSibling);
-  });
+  /* NEW: 바뀐 지 3일이 안 된 자료에만 붙입니다(2026.12.24. 그전에는 칸마다 업데이트 날짜를 적었음). 바뀐 날은 칸의 data-upd 에 있습니다.
+     그날 0시(한국 시간)부터 72시간을 셉니다: 24일에 바꾼 자료는 26일까지 보이고 27일 0시에 저절로 없어집니다. 어느 나라에서 열어도 같습니다 */
+  function frisch(s,now){var m=/^(\d{4})\.(\d\d)\.(\d\d)$/.exec(s||''),age=m?(now-Date.UTC(+m[1],m[2]-1,+m[3])+324e5)/864e5:9;return age>-1&&age<3;}
+  function mark(){var e=d.createElement('span');e.className='new';e.textContent='NEW';return e;}
+  function neu(){
+    var now=Date.now();
+    each(toc.querySelectorAll('.tile[data-upd]'),function(t){
+      var on=frisch(t.getAttribute('data-upd'),now), e=t.querySelector('.new');
+      if(on&&!e) t.insertBefore(mark(),t.querySelector('.go')); else if(!on&&e) t.removeChild(e);
+    });
+    /* 컴퓨터(폭 1240px 이상)의 시험 열: 레벨 버튼이 좁아 기관 이름 오른쪽에 하나만 둡니다(.mt-n). 일부 레벨만 바뀌었으면 「B1 NEW」처럼 그 레벨을 함께 적습니다 */
+    each(toc.querySelectorAll('.mt-group'),function(g){
+      var all=g.querySelectorAll('.tile'), hd=g.querySelector('.mt-h'), box=g.querySelector('.mt-n'), nm=[];
+      each(all,function(t){if(t.querySelector('.new'))nm.push(t.querySelector('.ttl').textContent);});
+      if(box) g.removeChild(box);
+      if(!nm.length||!hd) return;
+      box=d.createElement('span'); box.className='mt-n';
+      if(nm.length<all.length) box.appendChild(d.createTextNode(nm.join(' · ')+' '));
+      box.appendChild(mark());
+      g.insertBefore(box,hd.nextSibling);
+    });
+  }
+  neu();
+  d.addEventListener('visibilitychange',function(){if(d.visibilityState==='visible')neu();});   /* 열어 둔 채 날이 바뀐 화면 */
+
+  /* 시험: 「디지털 전용」 같은 표시(.tag)가 붙은 칸은 컴퓨터 화면에서 가운데 정렬 대신 한 줄로 놓도록 mehr 를 붙입니다(스타일의 .tile.mehr) */
+  each(toc.querySelectorAll('.mt-group .tile'),function(t){if(!t.classList.contains('lang')&&t.querySelector('.metas .tag'))t.classList.add('mehr');});
 })();
 </script>
 </script>
