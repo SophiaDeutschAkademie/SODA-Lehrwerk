@@ -44,20 +44,6 @@ def _text(node):
     return re.sub(r'\s+', ' ', node.get_text()).strip() if node is not None else ''
 
 
-def _bare(s):
-    return re.sub(r'[^A-Za-zÄÖÜäöüß0-9]+', ' ', s).strip()
-
-
-def _source(key):
-    """연습 원본(uebungen-src). 앱의 단어 배열 문항은 정답 문장의 문장부호를 뺀 채 적혀 있어, 다른 정답의 쉼표를 여기서 되찾는다."""
-    cache = P._cache.setdefault('blatt-src', {})
-    if key not in cache:
-        with open(os.path.join(P.HERE, 'uebungen-src', key + '.json'), encoding='utf-8') as f:
-            src = json.load(f)
-        cache[key] = {_bare(a): a for it in src['items'] if it['t'] == 'order' for a in it['a']}
-    return cache[key]
-
-
 # 「A = …, B = …」처럼 한 줄에 표현이 여럿 든 정리는 표현마다 한 줄로 나눈다
 SPLIT = re.compile(r', (?=(?:과거분사|auch wenn|selbst wenn \+ 접속법 II|außer wenn|sonst · andernfalls|nicht dürfen|sollte|아직 되어야 한다)(?: = |\())')
 
@@ -148,8 +134,7 @@ class Uebung:
                 it['opts'].append((m.group(1), m.group(2), o.get('data-c') == '1'))
         elif t == 'order':
             it['chips'] = [_text(c) for c in qi.select('.qc')]
-            full = _source(self.key)
-            it['acc'] = [full.get(_bare(a), a) for a in it['acc']]
+            it['acc'] = P.with_marks(self.key, it['acc'])
         elif t == 'tr':
             it['src'] = _text(qi.select_one('.qsrc'))
         elif t == 'err':
@@ -480,12 +465,19 @@ def unit(U, no, home=False):
 
 
 # ════════════════════════════════════════════════════════════════ 문서
+def printed():
+    """이 모양의 PDF 에 찍히는 글자 모두. 어느 파일을 만들든 같은 글꼴을 쓰도록 모든 연습에서 모은다."""
+    us = [Uebung(m) for m in sum(P.load_umeta(), [])]
+    html = first_page(None, [(U, 2) for U in us]) + ''.join(first_page(U) + unit(U, 2)[0] for U in us)
+    return set(re.sub('<[^>]+>', '', html)) | set('번→=')          # 끝의 셋은 pdf-blatt.js 와 pdf-blatt.css 가 찍는다
+
+
 def fonts_css():
     """pdf-build.py 의 글꼴(Inter · Pretendard)에 독일어 문장용 Lora 를 더한다."""
     from fontTools.ttLib import TTFont
     from fontTools.varLib import instancer
-    with open(__file__, encoding='utf-8') as f:
-        P._cache['chars-blatt'] = P.all_chars('ueb') | P.all_chars('lehr') | set(f.read())
+    # 교재의 글자와 '힣'은 찍히지 않지만, 빼면 글꼴 묶음이 달라져 내용이 같은 PDF 도 파일이 모두 달라진다
+    P._cache['chars-blatt'] = P.all_chars('ueb') | P.all_chars('lehr') | printed() | {'힣'}
     css = P.fonts_css('blatt')
     for w, name in P.vp.LORA.items():                    # 400 Regular · 700 Bold
         out = os.path.join(P.FONT_DIR, 'Lora-%s.ttf' % name)
@@ -529,9 +521,8 @@ def build_html(target):
 
 
 def source_text(meta):
-    """지문(signature)에 넣을 다른 원본: 핵심 정리와 단어 배열의 정답 문장."""
-    return json.dumps([summary(meta['n']) if not meta['key'].startswith('W') else [m['ko'] for m in P.load_umeta()[0]],
-                       sorted(_source(meta['key']).values())], ensure_ascii=False)
+    """지문(signature)에 넣을 다른 원본: 핵심 정리 쪽에 싣는 교재의 「이 과 정리」(통합 복습은 과 이름들)."""
+    return json.dumps(summary(meta['n']) if not meta['key'].startswith('W') else [m['ko'] for m in P.load_umeta()[0]], ensure_ascii=False)
 
 
 # ════════════════════════════════════════════════════════════════ 만들기
