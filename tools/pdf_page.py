@@ -10,7 +10,7 @@
 
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
   화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js, 과를 골라 한 권으로 받는 부분은 pdf/wahl.js(화면)와 pdf/buch.js(PDF 묶기)입니다. 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
-  책은 모두 같은 모양의 칸입니다(표지 · 이름과 받기 · 본문 세 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
+  책은 모두 같은 모양의 칸입니다(왼쪽에 이름과 받기, 오른쪽 한 줄에 첫 쪽과 본문 세 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
   글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
   pdf/lektionen.json(과마다의 이름 · 레벨 · 파일 · 쪽수)은 레벨 테스트(저장소 test)도 읽습니다. 키 이름을 바꾸면 test/index.html 도 함께 고칩니다.
 """
@@ -178,12 +178,12 @@ def pic(name):
 
 
 def card(view, ko, title, lines, buttons, pics):
-    """책 한 권: 표지 · 이름과 받기 · 본문 세 쪽. 그림을 누르면 본문 보기 창이 그 쪽부터 열립니다.
-    pics 는 [(그림 이름, 쪽 이름)] 넷. 본문 그림은 표지와 같은 창을 열므로 Tab 으로는 표지에만 멈춥니다."""
-    def b(k, label, more=''):
-        return '<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s"%s>%s</button>' % (view, k, esc(label), more, pic(pics[k][0]))
-    return ('<li class="pd-b">' + b(0, ko + ' 본문 보기') + '<div class="pd-t"><h3>%s</h3>%s</div><div class="pd-a">%s</div>' % (title, ''.join(lines), buttons) +
-            '<div class="pd-in">' + ''.join(b(k, '%s %s 크게 보기' % (ko, pics[k][1]), ' tabindex="-1"') for k in range(1, len(pics))) + '</div></li>')
+    """책 한 권: 이름과 받기, 그리고 첫 쪽과 본문 세 쪽을 한 줄로. 그림은 한쪽에만 둡니다(양쪽에 두니 어수선해서 2026.12.24에 모음).
+    pics 는 [(그림 이름, 쪽 이름)] 넷. 누르면 본문 보기 창이 그 쪽부터 열립니다. 넷이 같은 창을 열므로 Tab 으로는 첫 쪽에만 멈춥니다."""
+    def b(k):
+        return '<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s %s 크게 보기"%s>%s</button>' % (view, k, esc(ko), esc(pics[k][1]), ' tabindex="-1"' if k else '', pic(pics[k][0]))
+    return ('<li class="pd-b"><div class="pd-t"><h3>%s</h3>%s</div><div class="pd-a">%s</div><div class="pd-in">%s</div></li>'
+            % (title, ''.join(lines), buttons, ''.join(b(k) for k in range(len(pics)))))
 
 
 def view_btn(view, label):
