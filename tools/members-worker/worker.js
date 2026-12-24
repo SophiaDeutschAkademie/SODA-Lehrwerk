@@ -969,7 +969,9 @@ function recLib() {
     je: 'je + 비교급, desto + 비교급', paar: '짝 연결어', einer: 'einerseits …, andererseits …', dadass: 'da(r)- + dass · zu', wenn2: '가정의 틀', wunsch: '소망을 말하는 틀', v1: '동사로 시작하는 조건문', alsob: 'als ob + 가정의 형태',
     passiv: 'werden … 과거분사', lassen2: 'sich lassen · sein + zu + 원형', wer: 'Wer …, (der) …', soauch: 'so + 형용사 … auch', was: '강조하는 틀', gern: '좋아하는 일', adjadv: '형용사로 동사 꾸미기', satzadv: '생각을 부사 하나로',
     infnom: '동사를 명사로', adjnom: '형용사를 명사로', partadv: '분사로 동작 덧붙이기', fvg: '동사를 명사 + 동사로', verbal: '명사구를 문장으로 풀기', vonbis: '짝으로 쓰는 전치사', klprap: '전치사구와 분리 전철', pfrage: '전치사로 묻기', dapro: '전치사 + 대명사',
-    akkprap: '사람 + 전치사 목적어', relprap: '전치사 + 관계대명사', adjprap: '형용사 · 명사에 딸린 전치사', postp: '명사 뒤에 오는 전치사', zirkum: '명사를 감싸는 전치사' };
+    akkprap: '사람 + 전치사 목적어', relprap: '전치사 + 관계대명사', adjprap: '형용사 · 명사에 딸린 전치사', postp: '명사 뒤에 오는 전치사', zirkum: '명사를 감싸는 전치사',
+    gen: '주어 + 동사 + 2격', kein: '없다고 말하기', platz: '첫 자리를 채우는 es', oft: '얼마나 자주', indir: '남의 말 옮기기', moechte: 'möchte … + 원형', vermut: '짐작을 조동사로',
+    umformen: '조동사를 풀어 쓰기', nomdass: 'dass 문장을 명사구로', zeit: '때를 말하는 전치사', genprap: '2격 전치사' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
   function num(x) { x = Number(x); return isFinite(x) ? x : 0; }

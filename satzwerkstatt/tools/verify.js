@@ -10,7 +10,8 @@
      5. 소문자로만 쓴 답 · 문장부호 없는 답 · ae/oe/ue/ss로 쓴 답도 정답인지, 표시([ ] { })가 HTML로 바르게 바뀌는지
      6. 문장 키우기: 단계가 이어지는지(앞 단계의 모범 문장이 다음 단계 기본 문장의 앞부분인지)
      7. Syntalab 교재 · 문법 연습(../grammatik)에 똑같은 문장이 있는지(있으면 문장을 바꿈)
-     8. (사전이 있으면) 문장에 쓴 낱말이 사전이나 아래 낱말 목록에 있는지 — 없는 낱말은 오타일 수 있으니 확인하고, 바른 낱말이면 OK_WORDS에 더함 */
+     8. (사전이 있으면) 문장에 쓴 낱말이 사전이나 아래 낱말 목록에 있는지 — 없는 낱말은 오타일 수 있으니 확인하고, 바른 낱말이면 OK_WORDS에 더함
+     9. 구조 규칙(engine.js diagnose): 받는 답에는 아무 말도 하지 않는지, 알려진 틀린 답에는 바른 규칙을 말하는지 */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -99,6 +100,36 @@ for (const it of D.items) {
   if (df.g.some(x => !x[1]) || df.t.some(x => !x[1])) err(it.i, 'diff: 같은 문장인데 다른 낱말이 있음');
 }
 /* 채점 예 */
+/* 구조 규칙(engine.js diagnose): 받는 답 · 「~」 문장에는 아무 말도 하지 않아야 하고, 알려진 틀린 답에는 바른 규칙을 말해야 함 */
+(function () {
+  let said = 0;
+  const strip = h => h.replace(/<[^>]+>/g, '');
+  D.items.forEach(it => {
+    it.a.forEach(a => { const r = E.diagnose(it, E.plain(a), BA[it.b].b, true); if (r.length) { said++; err(it.i, '받는 답에 구조 규칙을 말함:', E.plain(a), '→', r.map(strip).join(' / ')); } });
+    it.a.forEach(a => { const p = E.parse(a).map(x => x.w).join(' '); if (E.norm(p) !== E.norm(E.plain(a))) err(it.i, 'parse 가 낱말을 잃음:', a); });
+  });
+  const T = [   /* [문항, 틀린 답, 규칙 글에 들어 있어야 할 말(없으면 규칙이 없어야 함)] — 학생들이 실제로 쓴 틀린 답에서 */
+    ['ge02.sub', 'Obwohl ist er krank geht er zur Arbeit', ['「Obwohl」 뒤에서는 동사 「ist」 자리가 절의 맨 끝', '그 바로 뒤가 동사 「geht」']],
+    ['kc05.rel', 'Seit drei Monaten suche ich eine helle Wohnung mit Balkon die ist nicht zu teuer', ['「die」 뒤에서는 동사 「ist」']],
+    ['kd04.klammer', 'Weil er erkältet ist er muss heute zu Hause bleiben', ['그 바로 뒤가 동사 「muss」']],
+    ['la03.lassen', 'Wir liefern uns eine Pizza lassen', ['「lassen」 자리는 앞, 「liefern」 자리는 문장의 끝']],
+    ['la05.lassen', 'Das Auto stehen hier lass', ['동사 「Lass」 자리가 맨 앞']],
+    ['pr04.prap', 'Meine Schwester interessiert sich über moderne Kunst', ['쓰지 않는 조각이 들어갔어요: 「über moderne Kunst」']],
+    ['kc04.inv', 'Ich suche seit drei Monaten eine helle Wohnung mit Balkon', ['기본 문장 그대로']],
+    ['sb04.inv', 'Am Abend ich rufe meine Eltern an', ['「Am Abend」 바로 뒤가 동사 「rufe」']],
+    ['ni02.nicht', 'Ich habe gelesen den Artikel nicht', ['「habe」 자리는 앞, 「gelesen」 자리는 문장의 끝']],
+    ['vg04.vergl', 'Wir sind als geplant früher angekommen', []]
+  ];
+  T.forEach(([id, g, want]) => {
+    const it = BY[id]; if (!it) { err('구조 규칙 시험: 없는 문항', id); return; }
+    const r = E.diagnose(it, g, BA[it.b].b, true).map(strip);
+    if (!want.length ? r.length : want.some(w => !r.some(x => x.indexOf(w) >= 0))) err(id, '구조 규칙이 다름:', g, '→', JSON.stringify(r));
+  });
+  if (!E.diagnose(BY['al04.als'], 'Ich wollte Pilot als Kind', '', false).join('').includes('동사가 빠졌')) err('구조 규칙: 빠진 동사를 알리지 않음');
+  if (E.diagnose(BY['al04.als'], 'Ich wollte Pilot als Kind', '', false).join('').includes('werden')) err('구조 규칙: 다시 풀기 전에 모범 문장의 낱말을 드러냄');
+  note('구조 규칙: 받는 답 ' + nAns + '개에 말한 규칙 ' + said + '개 · 틀린 답 시험 ' + T.length + '개');
+})();
+
 (function () {
   const it = BY['gr01.sub'];
   if (!it) { err('예로 쓰는 문항 gr01.sub가 없음'); return; }
@@ -213,7 +244,15 @@ D.structs.forEach(s => {
     'angestellten arbeitslose erwachsene studierende schönste bester höchste höchsten dritten letztes nächstes liebsten andere ' +
     'abfährt abreisten ankomme ankommt arbeitest arbeitete aufhört ausschaltet besteht bist gearbeitet gewesen verstehst wärest wärst bestandenen ' +
     'auszufüllenden einzuhaltenden klärenden lösende unterschätzendes zahlende übersetzende lesende singende unten reisende reisenden').split(' ');
-  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS));
+  /* 문형마다 12문장 이상으로 늘리고 새 문형 · 문장 키우기를 더하면서 넣은 낱말(2026-12-24 눈으로 확인) */
+  const ADD_WORDS = ('heidelberg lee service unpünktlichkeit weltreise arbeiterin ' +
+    'vermutlich wohin anderen davor meisten koreanische schönsten schüchtern wohler zwölf ' +
+    'aufsteht seid verließ verstehe geschriebene gestiegenen gewaschene singenden spielenden ' +
+    'aufzuhaltende beantwortenden einzureichenden überweisende ' +
+    'italien mimi anfrage beliebtheit energiekosten million preiserhöhung rückkehr stellvertreterin unfallzahlen veröffentlichung öffnungszeiten ' +
+    'anhand anlässlich anstelle aufgrund außerhalb bezüglich hinsichtlich infolge innerhalb mithilfe zugunsten imstande ' +
+    'manchmal meistens nie dazu nächsten abzubrechen zurückkehrt').split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
     const l = w.toLowerCase();

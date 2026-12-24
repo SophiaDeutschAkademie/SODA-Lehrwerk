@@ -399,3 +399,109 @@ button.sw-pc{cursor:pointer}
 @media print{
   .ft-foot,.soda-theme-btn,.soda-toc-btn{display:none!important}
 }
+
+/* ───────── 2026-12: 답하는 방식 셋 · 한 번 더 · 듣기 · 내 문장 쓰기 · 바꿔 말하기 · 간단히 보기 ───────── */
+/* 진행 막대: 옅은 부분 = 맞힌 문장, 짙은 부분 = 직접 쓰기로도 맞힌 문장 */
+.sw-row-s i{position:relative}
+.sw-row-s i b{opacity:.42}
+.sw-row-s i u{position:absolute;left:0;top:0;height:100%;border-radius:99px;background:var(--accent);text-decoration:none}
+.sw-row-s.done i u{background:var(--ok)}
+/* 처음 온 사람: 레벨 고르기 */
+.sw-first{margin-top:16px;padding:18px clamp(14px,3vw,24px) 20px;border:1px solid var(--accent-bd);border-radius:16px;background:var(--accent-l)}
+.sw-first h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sw-first p{margin-top:4px;font-size:14px;line-height:1.55;color:var(--text-s);word-break:keep-all}
+.sw-first-b{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.sw-first-b button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:8px 4px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg-c);transition:border-color .15s,background .15s}
+.sw-first-b button b{font-size:17px;font-weight:800;color:var(--accent)}
+.sw-first-b button span{font-size:12px;font-weight:600;color:var(--text-m);white-space:nowrap}
+.sw-first-b button.all b{font-size:15px;color:var(--text-s)}
+/* 목록의 시작 단추 줄: 큰 단추 한 줄 + 작은 단추들 한 줄 */
+.sw-go.home{flex-wrap:wrap}
+.sw-go.home .btn.pri{flex:1 1 100%}
+.sw-go.home .btn.sec{flex:1 1 0;justify-content:space-between}
+.sw-go.home .btn.sec[data-mode]{flex:0 0 auto}
+.sw-go.home .btn.sec svg{width:16px;height:16px}
+/* 간단히 보기: 카드의 구조 그림을 접음 */
+.sw-pn-c{display:flex;justify-content:flex-end;margin-top:2px}
+.sw-cmp{position:relative;min-height:32px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-bd)}
+.sw-cmp::after{content:'';position:absolute;inset:-6px -8px}
+.sw-cards.cmp{gap:6px;margin-top:4px}
+.sw-cards.cmp .sw-gl{display:none}
+.sw-cards.cmp .sw-pc{gap:6px;padding-top:11px;padding-bottom:11px}
+.sw-cards.cmp .sw-pc-x{margin-top:-3px}
+.sw-tabs button.va{margin-left:0}
+/* 답하는 방식: 조각 · 쓰기 · 말하기 */
+.sw-modes{display:inline-grid;grid-template-columns:repeat(3,auto);gap:0;padding:3px;border-radius:11px;background:var(--bg-s);margin-bottom:10px}
+.sw-modes button{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:8px;font-size:13px;font-weight:700;color:var(--text-m);white-space:nowrap;transition:background .15s,color .15s}
+.sw-modes button::after{content:'';position:absolute;inset:-6px 0}   /* 누르는 범위 44px */
+.sw-modes button svg{width:16px;height:16px;flex:none}
+.sw-modes button[aria-pressed="true"]{background:var(--bg-c);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.sw-stage,.sw-say-h{display:flex;align-items:flex-start;gap:7px;margin:2px 0 10px;font-size:13.5px;font-weight:600;line-height:1.55;color:var(--accent);word-break:keep-all}
+.sw-stage svg,.sw-say-h svg{flex:none;width:17px;height:17px;margin-top:2px}
+.sw-say-h{margin:6px 0 2px;padding:14px;border:1.5px dashed var(--bd);border-radius:12px;background:var(--bg);font-size:14.5px;color:var(--text-s)}
+/* 쓰지 않는 조각이 섞여 있다는 알림: 조각 위에 둠(조각을 고르기 전에 보이게) */
+.sw-xn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 11px 4px 8px;border-radius:999px;background:var(--hl-soft);box-shadow:inset 0 0 0 1.5px var(--hl);font-size:12.5px;font-weight:700;line-height:1.5;color:var(--text);word-break:keep-all}
+.sw-xn svg{flex:none;width:15px;height:15px}
+.sw-xn + .sw-bank{margin-top:10px}
+.sw-given .sw-xn{margin-top:8px}
+/* 쓰기 칸: 글이 길어지면 칸이 따라 커짐(app.js 의 grow) */
+.sw-ta{overflow:hidden}
+/* 한 번 더 · 구조 규칙 */
+.fb-res.try{color:var(--accent)}
+.fb-res.self{color:var(--text-s)}
+.sw-rules{list-style:none;display:grid;gap:6px;margin-top:8px}
+.sw-rules li{position:relative;padding:8px 12px 8px 34px;border-radius:10px;background:var(--accent-l);box-shadow:inset 0 0 0 1px var(--accent-bd);font-size:14px;font-weight:600;line-height:1.6;color:var(--text);word-break:keep-all}
+.sw-rules li::before{content:'';position:absolute;left:13px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.sw-rules [lang="de"]{font-family:var(--f-serif);font-size:1.06em;color:var(--accent)}
+.ft-fb > .sw-why:first-of-type{margin-top:12px}
+/* 모범 문장 듣기 */
+.sw-say{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;margin-left:8px;border-radius:50%;background:var(--bg-c);box-shadow:inset 0 0 0 1px var(--bd);color:var(--accent);vertical-align:middle;transition:background .15s,box-shadow .15s}
+.sw-say::after{content:'';position:absolute;inset:-6px}
+.sw-say svg{width:17px;height:17px}
+.sw-say:active{transform:scale(.94)}
+.sw-wl-f{padding:1px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:700}
+/* 내 문장 쓰기 */
+.sw-mb{margin-top:14px;padding:14px 16px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);scroll-margin-top:16px}
+.sw-mb h2{font-size:14px;font-weight:800}
+.sw-mb-p{margin-top:4px;font-size:13.5px;line-height:1.55;color:var(--text-s);word-break:keep-all}
+.sw-mine-ta{min-height:48px;margin-top:8px;padding:10px 12px;font-size:17px;line-height:1.5}
+.sw-mine-ta::placeholder{font:600 14px/1.8 var(--f-sans);color:var(--text-l)}
+.sw-mb-a{display:flex;gap:8px;margin-top:12px}
+.sw-mb-a .btn{height:46px;padding:0 16px;font-size:14.5px}
+.sw-mb-a .btn.pri{flex:1;min-width:0}
+.sw-mb-m{min-height:0;margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-m);word-break:keep-all}
+.sw-mb-m:empty{display:none}
+.sw-mb-m.ok{color:var(--ok);font-weight:700}
+.sw-mb-m.no{color:var(--no);font-weight:700}
+.sw-mb .pl-line{margin-top:8px;font-size:13px}
+.sw-mb-n{display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd-l);font-size:12.5px;line-height:1.6;color:var(--text-m);word-break:keep-all}
+.sw-mb-n svg{flex:none;width:15px;height:15px;margin-top:2px}
+.sw-mgo{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border:1px solid var(--accent-bd);border-radius:14px;background:var(--accent-l);color:var(--accent);transition:border-color .15s}
+.sw-mgo svg{flex:none;width:20px;height:20px}
+.sw-mgo span{flex:1;min-width:0;display:grid;gap:1px}
+.sw-mgo b{font-size:15px;font-weight:800}
+.sw-mgo small{font-size:13px;font-weight:500;color:var(--text-s);word-break:keep-all}
+@media (hover:hover){
+  .sw-first-b button:hover{border-color:var(--accent);background:var(--accent-bg)}
+  .sw-say:hover{background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent-bd)}
+  .sw-mgo:hover{border-color:var(--accent)}
+}
+@media (min-width:960px){
+  .sw-pat-a .sw-mb{margin-top:14px}
+}
+@media (max-width:620px){
+  /* 탭 아홉 개: 다섯 개 + 네 개 두 줄(아랫줄의 긴 이름 둘은 넓게) */
+  .sw-tabs{grid-template-columns:repeat(20,minmax(0,1fr))}
+  .sw-tabs button{grid-column:span 4}
+  .sw-tabs button.ch,.sw-tabs button.va{grid-column:span 6}
+  .sw-first-b{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sw-modes{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .sw-modes button{justify-content:center;height:34px}
+  .sw-mine-ta{font-size:17px;min-height:46px}
+}
+@media (max-width:380px){
+  .sw-tabs button.ch,.sw-tabs button.va{font-size:13.5px;letter-spacing:-.02em}
+}
+@media print{
+  .sw-modes,.sw-say,.sw-mb-a{display:none!important}
+}

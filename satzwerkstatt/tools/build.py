@@ -103,6 +103,11 @@ PATS = [
      'slots': [[('주어', 'Er'), ('동사', 'scheint', 'v'), ('가운데 자리', 'krank'), ('zu + 원형 · 끝', 'zu sein.', 'v')]],
      'ex': ('Er ist anscheinend krank.', 'Er {scheint} krank {zu sein}.')},
 
+    {'k': 'gen', 'f': 'mu', 'l': 'C1', 'L': '46', 't': '주어 + 동사 + 2격 — bedürfen · sich bedienen', 'ko': '격식 있는 글에서 2격을 받는 동사와 형용사', 'how': '바꾸기',
+     'ask': '표시한 말로 같은 뜻의 문장을 쓰세요.',
+     'note': '격식 있는 글에서는 몇몇 동사가 2격 목적어를 받아요: bedürfen(~이 필요하다) · sich bedienen(~을 쓰다) · sich enthalten(~을 삼가다) · sich erfreuen(~을 누리다) · gedenken(~을 기리다). 법률 문장에서는 사람은 4격, 죄목은 2격이에요: jemanden des Diebstahls beschuldigen · verdächtigen · anklagen. 형용사 가운데도 2격을 받는 것이 있어요: sich einer Sache bewusst · sicher sein.',
+     'slots': [[('주어', 'Der Plan'), ('동사', 'bedarf', 'v'), ('2격', 'einer Prüfung.', 'k')]],
+     'ex': ('Der Plan braucht eine Prüfung.', 'Der Plan {bedarf} [einer Prüfung].', 'bedürfen')},
     # ── 자리: 동사와 첫 자리
     {'k': 'inv', 'f': 'po', 'l': 'A1', 'L': '06', 't': '첫 자리 바꾸기 — 동사는 그대로 둘째', 'ko': '시간 · 장소로 문장 시작하기', 'how': '바꾸기',
      'ask': '표시한 말을 첫 자리에 두고 다시 쓰세요.',
@@ -119,6 +124,11 @@ PATS = [
      'note': '명령문은 동사가 맨 앞에 와요. du · ihr에게 말할 때는 주어를 쓰지 않고, Sie에게 말할 때는 동사 + Sie 순서로 써요. 분리 전철은 문장 끝으로 가요. bitte 자리는 맨 앞이나 가운데 자리예요.',
      'slots': [[('동사 · 맨 앞', 'Ruf', 'v'), ('가운데 자리', 'mich morgen'), ('전철 · 끝', 'an!', 'v')]],
      'ex': ('Du sollst mich morgen anrufen.', '{Ruf} mich morgen {an}!')},
+    {'k': 'kein', 'f': 'po', 'l': 'A1', 'L': '09', 't': '없다고 말하기 — ein → kein', 'ko': '부정관사가 있거나 관사가 없는 명사는 kein', 'how': '바꾸기',
+     'ask': '문장을 부정하세요.',
+     'note': '명사 앞에 부정관사가 있거나 관사가 없으면 부정어 nicht 대신 kein + 명사 꼴로 부정해요. 어미는 부정관사와 같아요: ein Auto → kein Auto · einen Hund → keinen Hund · Zeit → keine Zeit.',
+     'slots': [[('주어', 'Er'), ('동사', 'hat', 'v'), ('kein + 명사', 'keinen Hund.', 'k')]],
+     'ex': ('Er hat einen Hund.', 'Er {hat} [keinen] Hund.')},
     {'k': 'klammer', 'f': 'po', 'l': 'A2', 'L': '10', 't': '문장 괄호 — 동사가 둘로 나뉘어요', 'ko': '조동사 … 원형 · haben … 분사 · 분리동사', 'how': '바꾸기',
      'ask': '표시한 조동사를 넣거나 현재완료(Perfekt)로 바꿔 다시 쓰세요.',
      'note': '동사가 두 부분이면 하나는 둘째 자리, 하나는 문장 끝에 와요. 나머지 말은 모두 그 사이에 들어가요.',
@@ -146,7 +156,17 @@ PATS = [
      'slots': [[('주문장', 'Ich weiß,')], [('연결어', 'dass', 'k'), ('주어 …', 'er heute'), ('원형', 'kommen', 'v'), ('활용된 동사 · 끝', 'kann.', 'v')]],
      'ex': ('Er kann heute kommen.', 'Ich {weiß}, [dass] er heute {kommen} {kann}.', 'Ich weiß, dass …')},
 
+    {'k': 'platz', 'f': 'po', 'l': 'C1', 'L': '', 't': '첫 자리를 채우는 es — Es kamen viele Gäste', 'ko': '주어를 뒤로 보내 새 정보로 내세우기', 'how': '바꾸기',
+     'ask': '표시한 말을 첫 자리에 두고 다시 쓰세요.',
+     'note': '주어를 뒤로 보내 새 정보로 내세울 때, 비어 있는 첫 자리에 es 한 낱말을 넣어요. 여기서 es 자체는 주어가 아니라서 동사는 뒤에 오는 진짜 주어에 맞춰요: Es kamen viele Gäste. 다른 말이 첫 자리에 오면 자리만 채우던 이 낱말은 빠져요: Gestern kamen viele Gäste. 주어 없는 수동문도 같아요: Es wurde viel gelacht. → Gestern wurde viel gelacht.',
+     'slots': [[('첫 자리', 'Es', 'k'), ('동사', 'kamen', 'v'), ('주어', 'viele Gäste.')]],
+     'ex': ('Viele Gäste kamen.', '[Es] {kamen} viele Gäste.', 'es')},
     # ── 늘리기: 뼈대에 말을 더하기
+    {'k': 'oft', 'f': 'er', 'l': 'A1', 'L': '06', 't': '얼마나 자주 — immer · oft · manchmal · nie', 'ko': '횟수를 말하는 부사는 동사 바로 뒤', 'how': '늘리기',
+     'ask': '표시한 말을 알맞은 자리에 넣으세요.',
+     'note': '얼마나 자주 하는지 말하는 부사(immer · meistens · oft · manchmal · selten · nie)는 동사 바로 뒤, 명사 목적어 앞에 와요. 대명사 목적어가 있으면 그 뒤에 와요: Ich sehe ihn oft. 문장을 manchmal · oft 같은 부사로 시작할 수도 있어요. 그때도 동사는 둘째 자리예요: Manchmal trinke ich Tee.',
+     'slots': [[('주어', 'Ich'), ('동사', 'trinke', 'v'), ('얼마나 자주', 'oft', 'k'), ('4격', 'Tee.')]],
+     'ex': ('Ich trinke Tee.', 'Ich {trinke} [oft] Tee.', 'oft')},
     {'k': 'angabe', 'f': 'er', 'l': 'A2', 'L': '06', 't': '언제 · 어떻게 · 어디서 넣기 — 시간 → 이유 → 방법 → 장소', 'ko': '', 'how': '늘리기',
      'ask': '표시한 말을 기본 순서(시간 → 이유 → 방법 → 장소)에 맞게 넣으세요. 하나를 첫 자리에 둬도 돼요.',
      'note': '가운데 자리에서는 시간 → 이유 → 방법 → 장소 순서가 기본이에요. 그중 하나를 첫 자리로 옮겨도 돼요.',
@@ -187,6 +207,11 @@ PATS = [
      'note': '관사와 명사 사이에 수식어가 통째로 들어가요: 관사 + 딸린 말 + 분사 + 명사. 지금 하고 있는 일은 현재분사, 끝난 일과 수동은 과거분사예요.',
      'slots': [[('관사', 'Der'), ('딸린 말 + 분사', 'laut bellende', 'k'), ('명사', 'Hund'), ('동사', 'gehört', 'v'), ('', 'mir.')]],
      'ex': ('Der Hund gehört mir. Er bellt laut.', 'Der [laut bellende] Hund {gehört} mir.')},
+    {'k': 'indir', 'f': 'er', 'l': 'B2', 'L': '33', 't': '남의 말 옮기기 — Er sagt, er habe …', 'ko': '간접화법: 접속법 I, 꼴이 같으면 접속법 II', 'how': '바꾸기',
+     'ask': '따옴표 안의 말을 간접화법으로 옮기세요.',
+     'note': '남의 말을 옮길 때 글에서는 접속법 I 꼴을 써요: er habe · sie sei · er komme · sie könne. 말하는 사람에 맞춰 대명사도 바꿔요: ich → er · sie, mein → sein · ihr. 접속법 I 꼴이 직설법과 같으면(sie haben) 접속법 II 꼴로 바꿔요: sie hätten. 접속사 없이 주문장 어순으로 쓰거나, dass + 동사 맨 끝으로 써요.',
+     'slots': [[('옮기는 말', 'Sie sagt,')], [('주어', 'sie'), ('접속법 I', 'habe', 'v'), ('', 'keine Lust.')]],
+     'ex': ('Sie sagt: „Ich habe keine Lust.“', 'Sie {sagt}, sie {habe} keine Lust.')},
     {'k': 'gerundiv', 'f': 'er', 'l': 'C1', 'L': '41', 't': '명사 앞 긴 수식어 2 — zu + 현재분사', 'ko': '~되어야 하는 · ~될 수 있는 + 명사', 'how': '바꾸기',
      'ask': '둘째 문장을 zu + 현재분사 수식어로 바꿔 첫 문장의 명사 앞에 넣으세요.',
      'note': '「~되어야 하는 · ~될 수 있는」을 명사 앞에서 말하는 글말 틀이에요: 관사 + 딸린 말 + zu + 현재분사 + 명사. 둘째 문장의 화법조동사와 수동의 조동사(müssen · können · werden)는 빼요. 분리동사는 한 단어로 써요: auszufüllend.',
@@ -241,6 +266,11 @@ PATS = [
      'ex': ('Nachdem der Zug abgefahren war, wurde der Bahnsteig leer.', '[Nach der Abfahrt des Zuges] {wurde} der Bahnsteig leer.', 'nach')},
 
     # ── 구문: 통째로 익히는 틀
+    {'k': 'moechte', 'f': 'ra', 'l': 'A1', 'L': '10', 't': 'möchte … + 원형 — 하고 싶은 일', 'ko': '동사 möchte + 문장 끝의 원형', 'how': '바꾸기',
+     'ask': '하고 싶은 일로 바꿔 쓰세요(möchte + 원형).',
+     'note': 'möchte(~하고 싶다)는 둘째 자리에 오고, 원래 동사는 원형이 되어 문장 끝으로 가요. 주어에 맞춰 써요: ich möchte · du möchtest · er möchte · wir möchten · ihr möchtet. 명사만 붙여 「~을 원해요」라고도 해요: Ich möchte einen Kaffee.',
+     'slots': [[('주어', 'Ich'), ('동사 1', 'möchte', 'v'), ('가운데 자리', 'einen Tee'), ('원형 · 끝', 'trinken.', 'v')]],
+     'ex': ('Ich trinke einen Tee.', 'Ich {möchte} einen Tee {trinken}.')},
     {'k': 'bitte', 'f': 'ra', 'l': 'A2', 'L': '30', 't': '공손한 부탁 — Könnten Sie …? · Würden Sie …?', 'ko': '명령문 대신 질문으로', 'how': '바꾸기',
      'ask': '표시한 틀로 공손하게 부탁하는 문장을 쓰세요.',
      'note': '부탁을 명령문 대신 질문으로 하면 부드러워져요. 가정의 형태(könnten · würden)가 맨 앞에 오고, 원형은 문장 끝으로 가요. bitte 자리는 가운데 자리예요. 「~을 주세요」는 Ich hätte gern + 4격으로 말해요.',
@@ -357,13 +387,31 @@ PATS = [
      'note': '동사 하나 대신 명사 + 뜻이 옅은 동사(treffen · stellen · nehmen · kommen · stehen)로 말하는 틀이에요. 격식 있는 글에 자주 나와요. 명사(전치사 + 명사)는 가운데 자리의 끝, 문장 끝 동사 바로 앞에 와요.',
      'slots': [[('주어', 'Er'), ('기능동사', 'stellt', 'v'), ('3격', 'mir'), ('명사 · 끝', 'eine Frage.', 'k')]],
      'ex': ('Er fragt mich.', 'Er {stellt} mir [eine Frage].', 'eine Frage stellen')},
+    {'k': 'vermut', 'f': 'wa', 'l': 'B2', 'L': '36', 't': '짐작을 조동사로 — müssen · dürfte · können · sollen', 'ko': 'bestimmt · wahrscheinlich · vielleicht → 화법조동사', 'how': '바꾸기',
+     'ask': '표시한 조동사로 같은 뜻의 문장을 쓰세요.',
+     'note': '얼마나 확실한지를 부사 대신 화법조동사로 말해요: 확실하면 müssen, 그럴 것 같으면 dürfte, 그럴 수도 있으면 können · könnte, 남에게 들은 말이면 sollen, 본인이 그렇게 주장하면 wollen. 지난 일은 문장 끝에 과거분사 + haben · sein: Er muss den Zug verpasst haben.',
+     'slots': [[('주어', 'Der Schlüssel'), ('조동사', 'muss', 'v'), ('', 'im Auto'), ('원형 · 끝', 'sein.', 'v')]],
+     'ex': ('Der Schlüssel ist bestimmt im Auto.', 'Der Schlüssel {muss} im Auto {sein}.', 'müssen')},
     {'k': 'verbal', 'f': 'wa', 'l': 'C1', 'L': '38', 't': '명사구를 문장으로 풀기 — 전치사 → 접속사, 명사 → 동사', 'ko': 'wegen → weil · trotz → obwohl · nach → nachdem', 'how': '바꾸기',
      'ask': '전치사구를 표시한 연결어의 종속절로 풀어 쓰세요.',
      'note': '명사 중심의 문장을 말하듯 풀어 쓰는 틀이에요. 전치사 → 접속사, 명사 → 동사, 명사 뒤의 2격 · 소유관사 → 주어, 형용사 → 부사로 바꿔요. 종속절이 첫 자리에 오면 쉼표 뒤에 바로 주문장의 동사가 와요.',
      'slots': [[('연결어', 'Weil', 'k'), ('주어 …', 'es stark'), ('동사 · 끝', 'regnete,', 'v')], [('동사', 'fiel', 'v'), ('주어', 'das Spiel'), ('끝', 'aus.', 'v')]],
      'ex': ('Wegen des starken Regens fiel das Spiel aus.', '[Weil] es stark {regnete}, {fiel} das Spiel {aus}.', 'weil')},
 
+    {'k': 'umformen', 'f': 'wa', 'l': 'C1', 'L': '43', 't': '조동사를 풀어 쓰기 — können → in der Lage sein', 'ko': '화법조동사 → 형용사 · 명사 + zu + 원형', 'how': '바꾸기',
+     'ask': '표시한 표현으로 같은 뜻의 문장을 쓰세요.',
+     'note': '글에서는 화법조동사를 형용사 · 명사 표현으로 풀어 써요: können → in der Lage sein · fähig sein · imstande sein, müssen → gezwungen sein · notwendig sein, dürfen → erlaubt sein · berechtigt sein, nicht dürfen → verboten sein, wollen → die Absicht haben · beabsichtigen, sollen → verpflichtet sein. 원래 동사는 zu + 원형이 되어 쉼표 뒤로 가요.',
+     'slots': [[('주어', 'Er'), ('동사', 'ist', 'v'), ('표현', 'in der Lage,', 'k')], [('', 'uns'), ('zu + 원형', 'zu helfen.', 'v')]],
+     'ex': ('Er kann uns helfen.', 'Er {ist} [in der Lage], uns {zu helfen}.', 'in der Lage sein')},
+    {'k': 'nomdass', 'f': 'wa', 'l': 'C1', 'L': '39', 't': 'dass 문장을 명사구로 — der Anstieg der Preise', 'ko': '동사 → 명사, 주어 → 2격 · 소유관사', 'how': '바꾸기',
+     'ask': '표시한 명사를 써서 dass 문장을 명사구로 줄이세요.',
+     'note': 'dass 문장을 명사구로 줄이면 글이 짧고 단단해져요. 동사는 명사가 되고(steigen → der Anstieg), 주어는 명사 뒤의 2격(der Preise)이나 소유관사(sein · ihr · dein)가 돼요. 부사는 형용사가 되어 명사 앞에 와요: plötzlich abreisen → die plötzliche Abreise. 동사가 전치사를 받으면 명사구 앞에 그 전치사를 써요: sich freuen über + 4격.',
+     'slots': [[('명사구', 'Der Anstieg der Preise', 'k'), ('동사', 'stört', 'v'), ('4격', 'viele.')]],
+     'ex': ('Dass die Preise steigen, stört viele.', '[Der Anstieg der Preise] {stört} viele.', 'der Anstieg')},
     # ── 전치사: 전치사와 전치사구의 자리
+    {'k': 'zeit', 'f': 'pp', 'l': 'A1', 'L': '07', 't': '때를 말하는 전치사 — um · am · im', 'ko': '시각 um · 요일과 하루의 때 am · 달과 계절 im', 'how': '',
+     'note': '시각 앞에는 um(um acht Uhr), 요일 · 날짜 · 하루의 때 앞에는 am(am Montag · am Abend), 달 · 계절 앞에는 im(im Juli · im Winter)을 써요. 밤은 in der Nacht, 연도 앞에는 전치사를 쓰지 않아요.',
+     'slots': [[('주어', 'Wir'), ('동사', 'essen', 'v'), ('때', 'um zwölf Uhr.', 'k')]]},
     {'k': 'vonbis', 'f': 'pp', 'l': 'A2', 'L': '14', 't': '짝으로 쓰는 전치사 — von … bis · von … nach · zwischen … und', 'ko': '~부터 ~까지 · ~에서 ~로 · ~와 ~ 사이', 'how': '',
      'note': '시작과 끝, 두 기준을 전치사 둘로 묶어 말해요. 시간: von … bis, 이동: von … nach · von … zu, 둘 사이: zwischen … und. 장소 앞에서는 bis zu + 3격: bis zum Bahnhof.',
      'slots': [[('주어', 'Ich'), ('동사', 'arbeite', 'v'), ('~부터', 'von neun', 'k'), ('~까지', 'bis fünf.', 'k')]]},
@@ -399,11 +447,15 @@ PATS = [
     {'k': 'zirkum', 'f': 'pp', 'l': 'B2', 'L': '', 't': '명사를 감싸는 전치사 — um … herum · von … aus · von … an', 'ko': '앞뒤 두 낱말이 한 짝', 'how': '',
      'note': '앞뒤 두 낱말이 한 짝이 되어 명사를 감싸는 전치사가 있어요: um … herum(~ 둘레에) · von … aus(~에서 보면 · ~에서부터) · von … an(~부터 쭉) · an … vorbei(~ 옆을 지나) · um … willen(~을 위해). 뒤의 낱말을 빠뜨리지 않아요.',
      'slots': [[('앞 낱말', 'Von', 'k'), ('명사', 'hier'), ('뒤 낱말', 'aus', 'k'), ('동사', 'sieht', 'v'), ('', 'man alles.')]]},
+    {'k': 'genprap', 'f': 'pp', 'l': 'C1', 'L': '37', 't': '2격 전치사 — aufgrund · angesichts · infolge', 'ko': '격식 있는 글에서 이유 · 근거 · 계기를 말하는 전치사 + 2격', 'how': '',
+     'note': '격식 있는 글에서는 2격을 받는 전치사로 이유 · 근거 · 계기를 짧게 말해요: aufgrund(~ 때문에) · infolge(~의 결과로) · angesichts(~을 생각하면) · anlässlich(~을 맞아) · anhand(~을 근거로) · mithilfe(~의 도움으로) · zugunsten(~을 위해) · hinsichtlich · bezüglich(~에 관해) · innerhalb · außerhalb(~ 안에 · 밖에) · anstelle(~ 대신). 남성 · 중성 명사 끝에는 -(e)s: aufgrund des Wetters.',
+     'slots': [[('전치사', 'Infolge', 'k'), ('2격', 'des Unfalls'), ('동사', 'gibt', 'v'), ('', 'es Stau.')]]},
 ]
 
 HOWS = ['잇기', '바꾸기', '늘리기']
 CUE = {'dat', 'datakk', 'inv', 'frage', 'klammer', 'mitte', 'angabe', 'nomen', 'null', 'adv', 'sub', 'sub2', 'vorn', 'umzu', 'kurz', 'kurz2', 'paar', 'v1', 'lassen2', 'was',
-       'vergl', 'nsverb', 'partikel', 'sub3', 'bitte', 'gern', 'adjadv', 'satzadv', 'infnom', 'fvg', 'verbal', 'klprap', 'pfrage', 'dapro'}   # 기본 문장이 있는 문항마다 제시어가 있어야 하는 문형
+       'vergl', 'nsverb', 'partikel', 'sub3', 'bitte', 'gern', 'adjadv', 'satzadv', 'infnom', 'fvg', 'verbal', 'klprap', 'pfrage', 'dapro',
+       'gen', 'platz', 'oft', 'vermut', 'umformen', 'nomdass'}   # 기본 문장이 있는 문항마다 제시어가 있어야 하는 문형
 CUE_OPT = {'objsatz', 'adjnom'}   # 제시어가 있어도 되고 없어도 되는 문형
 MAIN_FIRST = {'sub', 'sub2', 'sub3'}   # 주문장이 앞인 답을 모범 문장으로 삼는 문형(종속절이 앞인 답도 받음. 종속절을 앞에 두는 연습은 vorn)
 AUTO_DANN = {'sub', 'sub2', 'vorn', 'v1', 'wenn2', 'verbal'}   # 「…, dann + 동사 …」 꼴도 받는 문형(조건 · 가정이 앞에 올 때)

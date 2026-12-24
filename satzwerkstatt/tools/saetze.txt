@@ -22,10 +22,10 @@ klammer(Perfekt) | Ich {bin} um halb sechs {aufgestanden}. / Um halb sechs bin i
 
 @ sb02 | Wir fahren am Wochenende nach Busan. | 우리는 주말에 부산에 가요.
 inv(am Wochenende) | [Am Wochenende] {fahren} wir nach Busan.
-klammer(wollen) | Wir {wollen} am Wochenende nach Busan {fahren}. / Am Wochenende wollen wir nach Busan fahren.
+klammer(wollen) | Wir {wollen} am Wochenende nach Busan {fahren}. / Am Wochenende wollen wir nach Busan fahren. / Nach Busan wollen wir am Wochenende fahren.
 
 @ sb02b | Wir fahren am Wochenende nach Busan. | 우리는 주말에 부산에 가요.
-klammer(Perfekt) | Wir {sind} am Wochenende nach Busan {gefahren}. / Am Wochenende sind wir nach Busan gefahren.
+klammer(Perfekt) | Wir {sind} am Wochenende nach Busan {gefahren}. / Am Wochenende sind wir nach Busan gefahren. / Nach Busan sind wir am Wochenende gefahren.
 
 @ sb03 | Meine Schwester kauft heute ein Fahrrad. | 제 여동생은 오늘 자전거를 사요.
 inv(heute) | [Heute] {kauft} meine Schwester ein Fahrrad.
@@ -50,22 +50,22 @@ klammer(Perfekt) | Die Kinder {haben} im Garten Fußball {gespielt}. / Im Garten
 
 @ sb06 | Er bleibt am Sonntag zu Hause. | 그는 일요일에 집에 있어요.
 inv(am Sonntag) | [Am Sonntag] {bleibt} er zu Hause.
-klammer(müssen) | Er {muss} am Sonntag zu Hause {bleiben}. / Am Sonntag muss er zu Hause bleiben.
+klammer(müssen) | Er {muss} am Sonntag zu Hause {bleiben}. / Am Sonntag muss er zu Hause bleiben. / Zu Hause muss er am Sonntag bleiben.
 
 @ sb06b | Er bleibt am Sonntag zu Hause. | 그는 일요일에 집에 있어요.
-klammer(Perfekt) | Er {ist} am Sonntag zu Hause {geblieben}. / Am Sonntag ist er zu Hause geblieben.
+klammer(Perfekt) | Er {ist} am Sonntag zu Hause {geblieben}. / Am Sonntag ist er zu Hause geblieben. / Zu Hause ist er am Sonntag geblieben.
 
 @ sb07 | Ich fahre nach Leipzig. | 저는 라이프치히에 가요.
-angabe(mit dem Bus · am Samstag) | Ich {fahre} [am Samstag] [mit dem Bus] nach Leipzig. / Am Samstag fahre ich mit dem Bus nach Leipzig. / Mit dem Bus fahre ich am Samstag nach Leipzig.
+angabe(mit dem Bus · am Samstag) | Ich {fahre} [am Samstag] [mit dem Bus] nach Leipzig. / Am Samstag fahre ich mit dem Bus nach Leipzig. / Mit dem Bus fahre ich am Samstag nach Leipzig. / Nach Leipzig fahre ich am Samstag mit dem Bus.
 
 @ sb08 | Wir essen. | 우리는 식사해요.
 angabe(im Restaurant · mit Freunden · heute Abend) | Wir {essen} [heute Abend] [mit Freunden] [im Restaurant]. / Heute Abend essen wir mit Freunden im Restaurant. / Mit Freunden essen wir heute Abend im Restaurant. / Im Restaurant essen wir heute Abend mit Freunden.
 
 @ sb09 | Sie geht zur Arbeit. | 그녀는 일하러 가요.
-angabe(zu Fuß · jeden Tag) | Sie {geht} [jeden Tag] [zu Fuß] zur Arbeit. / Jeden Tag geht sie zu Fuß zur Arbeit. / Zu Fuß geht sie jeden Tag zur Arbeit.
+angabe(zu Fuß · jeden Tag) | Sie {geht} [jeden Tag] [zu Fuß] zur Arbeit. / Jeden Tag geht sie zu Fuß zur Arbeit. / Zu Fuß geht sie jeden Tag zur Arbeit. / Zur Arbeit geht sie jeden Tag zu Fuß.
 
 @ sb10 | Wir fliegen nach Deutschland. | 우리는 독일에 가요.
-angabe(mit der ganzen Familie · im Sommer) | Wir {fliegen} [im Sommer] [mit der ganzen Familie] nach Deutschland. / Im Sommer fliegen wir mit der ganzen Familie nach Deutschland. / Mit der ganzen Familie fliegen wir im Sommer nach Deutschland.
+angabe(mit der ganzen Familie · im Sommer) | Wir {fliegen} [im Sommer] [mit der ganzen Familie] nach Deutschland. / Im Sommer fliegen wir mit der ganzen Familie nach Deutschland. / Mit der ganzen Familie fliegen wir im Sommer nach Deutschland. / Nach Deutschland fliegen wir im Sommer mit der ganzen Familie.
 
 @ sb11 | Du spielst gern Tennis. | 너는 테니스를 즐겨 쳐.
 frage(Ja/Nein-Frage) | {Spielst} du gern Tennis?
@@ -88,72 +88,72 @@ frage(Ja/Nein-Frage) | {Kann} das Kind schon {lesen}?
 @ gr01 | Ich bin müde. Ich gehe früh ins Bett. | 저는 피곤해요. 일찍 자러 가요.
 null(denn) | Ich {gehe} früh ins Bett, [denn] ich {bin} müde.
 sub(weil) | Ich {gehe} früh ins Bett, [weil] ich müde {bin}. / Weil ich müde bin, gehe ich früh ins Bett.
-adv(deshalb) | Ich {bin} müde, [deshalb] {gehe} ich früh ins Bett.
+adv(deshalb) | Ich {bin} müde, [deshalb] {gehe} ich früh ins Bett. / ~Ich bin müde, ich gehe deshalb früh ins Bett.
 vorn(da) | [Da] ich müde {bin}, {gehe} ich früh ins Bett. / ~Ich gehe früh ins Bett, da ich müde bin.
 kurz(wegen) | [Wegen meiner Müdigkeit] {gehe} ich früh ins Bett. / Ich gehe wegen meiner Müdigkeit früh ins Bett. | müde → die Müdigkeit, 주어 ich → 소유관사 meine. wegen 뒤라서 2격 meiner.
 
 @ gr02 | Es regnet stark. Das Konzert fällt aus. | 비가 많이 와요. 콘서트가 취소돼요.
 null(denn) | Das Konzert {fällt} {aus}, [denn] es {regnet} stark.
 sub(weil) | Das Konzert {fällt} {aus}, [weil] es stark {regnet}. / Weil es stark regnet, fällt das Konzert aus.
-adv(deshalb) | Es {regnet} stark, [deshalb] {fällt} das Konzert {aus}.
+adv(deshalb) | Es {regnet} stark, [deshalb] {fällt} das Konzert {aus}. / ~Es regnet stark, das Konzert fällt deshalb aus.
 vorn(da) | [Da] es stark {regnet}, {fällt} das Konzert {aus}. / ~Das Konzert fällt aus, da es stark regnet.
 kurz(wegen) | [Wegen des starken Regens] {fällt} das Konzert {aus}. / Das Konzert fällt wegen des starken Regens aus. | regnen → der Regen, 부사 stark → 형용사 starken(2격 남성).
 
 @ gr03 | Der Zug hat Verspätung. Ich komme zu spät zur Arbeit. | 기차가 연착돼요. 저는 회사에 지각해요.
 null(denn) | Ich {komme} zu spät zur Arbeit, [denn] der Zug {hat} Verspätung.
 sub(weil) | Ich {komme} zu spät zur Arbeit, [weil] der Zug Verspätung {hat}. / Weil der Zug Verspätung hat, komme ich zu spät zur Arbeit.
-adv(deshalb) | Der Zug {hat} Verspätung, [deshalb] {komme} ich zu spät zur Arbeit.
+adv(deshalb) | Der Zug {hat} Verspätung, [deshalb] {komme} ich zu spät zur Arbeit. / ~Der Zug hat Verspätung, ich komme deshalb zu spät zur Arbeit.
 vorn(da) | [Da] der Zug Verspätung {hat}, {komme} ich zu spät zur Arbeit. / ~Ich komme zu spät zur Arbeit, da der Zug Verspätung hat.
 kurz(wegen) | [Wegen der Verspätung des Zuges] {komme} ich zu spät zur Arbeit. / Ich komme wegen der Verspätung des Zuges zu spät zur Arbeit. / [Wegen der Verspätung des Zugs] {komme} ich zu spät zur Arbeit. / Ich {komme} [wegen der Verspätung des Zugs] zu spät zur Arbeit. / [Wegen der Zugverspätung] {komme} ich zu spät zur Arbeit. / Ich {komme} [wegen der Zugverspätung] zu spät zur Arbeit. | 주어 der Zug → 명사 뒤의 2격 des Zuges. 동사(hat)는 빼요.
 
 @ gr04 | Ich habe kein Geld. Ich kann nicht in den Urlaub fahren. | 저는 돈이 없어요. 휴가를 갈 수 없어요.
 null(denn) | Ich {kann} nicht in den Urlaub {fahren}, [denn] ich {habe} kein Geld.
 sub(weil) | Ich {kann} nicht in den Urlaub {fahren}, [weil] ich kein Geld {habe}. / Weil ich kein Geld habe, kann ich nicht in den Urlaub fahren.
-adv(deshalb) | Ich {habe} kein Geld, [deshalb] {kann} ich nicht in den Urlaub {fahren}.
+adv(deshalb) | Ich {habe} kein Geld, [deshalb] {kann} ich nicht in den Urlaub {fahren}. / ~Ich habe kein Geld, ich kann deshalb nicht in den Urlaub fahren.
 vorn(da) | [Da] ich kein Geld {habe}, {kann} ich nicht in den Urlaub {fahren}. / ~Ich kann nicht in den Urlaub fahren, da ich kein Geld habe.
 
 @ gr05 | Meine Tochter ist krank. Ich bleibe heute zu Hause. | 딸이 아파요. 저는 오늘 집에 있어요.
 null(denn) | Ich {bleibe} heute zu Hause, [denn] meine Tochter {ist} krank.
 sub(weil) | Ich {bleibe} heute zu Hause, [weil] meine Tochter krank {ist}. / Weil meine Tochter krank ist, bleibe ich heute zu Hause.
-adv(deshalb) | Meine Tochter {ist} krank, [deshalb] {bleibe} ich heute zu Hause.
+adv(deshalb) | Meine Tochter {ist} krank, [deshalb] {bleibe} ich heute zu Hause. / ~Meine Tochter ist krank, ich bleibe deshalb heute zu Hause. / ~Meine Tochter ist krank, ich bleibe heute deshalb zu Hause.
 vorn(da) | [Da] meine Tochter krank {ist}, {bleibe} ich heute zu Hause. / ~Ich bleibe heute zu Hause, da meine Tochter krank ist.
 kurz(wegen) | [Wegen der Krankheit meiner Tochter] {bleibe} ich heute zu Hause. / Ich bleibe heute wegen der Krankheit meiner Tochter zu Hause. / Heute bleibe ich wegen der Krankheit meiner Tochter zu Hause. / Ich bleibe wegen der Krankheit meiner Tochter heute zu Hause. | krank → die Krankheit, 주어 meine Tochter → 명사 뒤의 2격 meiner Tochter.
 
 @ gr06 | Die Straße ist gesperrt. Wir müssen einen Umweg fahren. | 도로가 통제됐어요. 우리는 돌아서 가야 해요.
 sub(weil) | Wir {müssen} einen Umweg {fahren}, [weil] die Straße gesperrt {ist}. / Weil die Straße gesperrt ist, müssen wir einen Umweg fahren.
-adv(deshalb) | Die Straße {ist} gesperrt, [deshalb] {müssen} wir einen Umweg {fahren}.
+adv(deshalb) | Die Straße {ist} gesperrt, [deshalb] {müssen} wir einen Umweg {fahren}. / ~Die Straße ist gesperrt, wir müssen deshalb einen Umweg fahren.
 vorn(da) | [Da] die Straße gesperrt {ist}, {müssen} wir einen Umweg {fahren}. / ~Wir müssen einen Umweg fahren, da die Straße gesperrt ist.
 kurz(wegen) | [Wegen der Sperrung der Straße] {müssen} wir einen Umweg {fahren}. / Wir müssen wegen der Sperrung der Straße einen Umweg fahren. / [Wegen der Straßensperrung] {müssen} wir einen Umweg {fahren}. / Wir {müssen} [wegen der Straßensperrung] einen Umweg {fahren}. | sperren → die Sperrung, 주어 die Straße → 명사 뒤의 2격 der Straße.
 
 @ gr07 | Die Piloten streiken. Viele Flüge fallen aus. | 조종사들이 파업해요. 많은 항공편이 취소돼요.
 sub(weil) | Viele Flüge {fallen} {aus}, [weil] die Piloten {streiken}. / Weil die Piloten streiken, fallen viele Flüge aus.
-adv(deshalb) | Die Piloten {streiken}, [deshalb] {fallen} viele Flüge {aus}.
+adv(deshalb) | Die Piloten {streiken}, [deshalb] {fallen} viele Flüge {aus}. / ~Die Piloten streiken, viele Flüge fallen deshalb aus.
 kurz(wegen) | [Wegen des Streiks der Piloten] {fallen} viele Flüge {aus}. / Viele Flüge fallen wegen des Streiks der Piloten aus. / [Wegen des Pilotenstreiks] {fallen} viele Flüge {aus}. / Viele Flüge {fallen} [wegen des Pilotenstreiks] {aus}. | streiken → der Streik, 주어 die Piloten → 명사 뒤의 2격 der Piloten.
 
 @ ge01 | Es schneit. Die Kinder spielen draußen. | 눈이 와요. 아이들은 밖에서 놀아요.
 null(aber) | Es {schneit}, [aber] die Kinder {spielen} draußen. / Es schneit, die Kinder spielen aber draußen.
-adv(trotzdem) | Es {schneit}, [trotzdem] {spielen} die Kinder draußen.
+adv(trotzdem) | Es {schneit}, [trotzdem] {spielen} die Kinder draußen. / ~Es schneit, die Kinder spielen trotzdem draußen.
 sub(obwohl) | [Obwohl] es {schneit}, {spielen} die Kinder draußen. / Die Kinder spielen draußen, obwohl es schneit.
 paar(zwar … aber) | Es {schneit} [zwar], [aber] die Kinder {spielen} draußen. / Zwar schneit es, aber die Kinder spielen draußen. / Es schneit zwar, die Kinder spielen aber draußen.
 kurz(trotz) | [Trotz des Schnees] {spielen} die Kinder draußen. / Die Kinder spielen trotz des Schnees draußen. | schneien → der Schnee. trotz 뒤라서 2격 des Schnees.
 
 @ ge02 | Er ist krank. Er geht zur Arbeit. | 그는 아파요. 그는 일하러 가요.
 null(aber) | Er {ist} krank, [aber] er {geht} zur Arbeit. / Er ist krank, aber geht zur Arbeit. / Er ist krank, geht aber zur Arbeit. / Er ist krank, er geht aber zur Arbeit.
-adv(trotzdem) | Er {ist} krank, [trotzdem] {geht} er zur Arbeit.
+adv(trotzdem) | Er {ist} krank, [trotzdem] {geht} er zur Arbeit. / ~Er ist krank, er geht trotzdem zur Arbeit.
 sub(obwohl) | [Obwohl] er krank {ist}, {geht} er zur Arbeit. / Er geht zur Arbeit, obwohl er krank ist.
 kurz(trotz) | [Trotz seiner Krankheit] {geht} er zur Arbeit. / Er geht trotz seiner Krankheit zur Arbeit. | krank → die Krankheit, 주어 er → 소유관사 seine. trotz 뒤라서 2격 seiner.
 soauch | [So krank] er [auch] {ist}, er {geht} zur Arbeit. / So krank er auch ist, geht er zur Arbeit.
 
 @ ge03 | Ich habe wenig Zeit. Ich helfe dir. | 나는 시간이 별로 없어. 너를 도와줄게.
 null(aber) | Ich {habe} wenig Zeit, [aber] ich {helfe} dir. / Ich habe wenig Zeit, ich helfe dir aber. / Ich habe wenig Zeit, helfe dir aber. / Ich habe wenig Zeit, aber helfe dir.
-adv(trotzdem) | Ich {habe} wenig Zeit, [trotzdem] {helfe} ich dir.
+adv(trotzdem) | Ich {habe} wenig Zeit, [trotzdem] {helfe} ich dir. / ~Ich habe wenig Zeit, ich helfe dir trotzdem.
 sub(obwohl) | [Obwohl] ich wenig Zeit {habe}, {helfe} ich dir. / Ich helfe dir, obwohl ich wenig Zeit habe.
 paar(zwar … aber) | Ich {habe} [zwar] wenig Zeit, [aber] ich {helfe} dir. / Zwar habe ich wenig Zeit, aber ich helfe dir. / Ich habe zwar wenig Zeit, ich helfe dir aber. / Ich habe zwar wenig Zeit, helfe dir aber.
 soauch | [So wenig Zeit] ich [auch] {habe}, ich {helfe} dir. / So wenig Zeit ich auch habe, helfe ich dir.
 
 @ ge04 | Das Auto ist alt. Es fährt noch gut. | 그 차는 오래됐어요. 아직 잘 달려요.
 null(aber) | Das Auto {ist} alt, [aber] es {fährt} noch gut. / Das Auto ist alt, fährt aber noch gut. / Das Auto ist alt, aber fährt noch gut. / Das Auto ist alt, es fährt aber noch gut.
-adv(trotzdem) | Das Auto {ist} alt, [trotzdem] {fährt} es noch gut.
+adv(trotzdem) | Das Auto {ist} alt, [trotzdem] {fährt} es noch gut. / ~Das Auto ist alt, es fährt trotzdem noch gut.
 sub(obwohl) | [Obwohl] das Auto alt {ist}, {fährt} es noch gut. / Das Auto fährt noch gut, obwohl es alt ist. / Es fährt noch gut, obwohl das Auto alt ist. / Obwohl es alt ist, fährt das Auto noch gut.
 paar(zwar … aber) | Das Auto {ist} [zwar] alt, [aber] es {fährt} noch gut. / Zwar ist das Auto alt, aber es fährt noch gut. / Das Auto ist zwar alt, fährt aber noch gut. / Das Auto ist zwar alt, aber fährt noch gut. / Das Auto ist zwar alt, es fährt aber noch gut.
 kurz(trotz) | [Trotz seines Alters] {fährt} das Auto noch gut. / Das Auto fährt trotz seines Alters noch gut. | alt → das Alter, 대명사 es → 소유관사 sein. trotz 뒤라서 2격 seines Alters.
@@ -161,18 +161,18 @@ soauch | [So alt] das Auto [auch] {ist}, es {fährt} noch gut. / So alt das Auto
 
 @ ge05 | Die Prüfung war schwer. Ich habe sie bestanden. | 시험은 어려웠어요. 저는 합격했어요.
 null(aber) | Die Prüfung {war} schwer, [aber] ich {habe} sie {bestanden}. / Die Prüfung war schwer, ich habe sie aber bestanden.
-adv(trotzdem) | Die Prüfung {war} schwer, [trotzdem] {habe} ich sie {bestanden}.
+adv(trotzdem) | Die Prüfung {war} schwer, [trotzdem] {habe} ich sie {bestanden}. / ~Die Prüfung war schwer, ich habe sie trotzdem bestanden.
 sub(obwohl) | [Obwohl] die Prüfung schwer {war}, {habe} ich sie {bestanden}. / Ich habe die Prüfung bestanden, obwohl sie schwer war. / Ich habe sie bestanden, obwohl die Prüfung schwer war. / Obwohl sie schwer war, habe ich die Prüfung bestanden.
 paar(zwar … aber) | Die Prüfung {war} [zwar] schwer, [aber] ich {habe} sie {bestanden}. / Zwar war die Prüfung schwer, aber ich habe sie bestanden. / Die Prüfung war zwar schwer, ich habe sie aber bestanden.
 soauch | [So schwer] die Prüfung [auch] {war}, ich {habe} sie {bestanden}. / So schwer die Prüfung auch war, habe ich sie bestanden.
 
 @ ge06 | Es gibt viel Verkehr. Wir kommen pünktlich an. | 차가 많이 막혀요. 우리는 제시간에 도착해요.
-adv(trotzdem) | Es {gibt} viel Verkehr, [trotzdem] {kommen} wir pünktlich {an}.
+adv(trotzdem) | Es {gibt} viel Verkehr, [trotzdem] {kommen} wir pünktlich {an}. / ~Es gibt viel Verkehr, wir kommen trotzdem pünktlich an.
 sub(obwohl) | [Obwohl] es viel Verkehr {gibt}, {kommen} wir pünktlich {an}. / Wir kommen pünktlich an, obwohl es viel Verkehr gibt.
 kurz(trotz) | [Trotz des vielen Verkehrs] {kommen} wir pünktlich {an}. / Wir kommen trotz des vielen Verkehrs pünktlich an. | 주어와 동사(es gibt)는 빼요. 2격 남성 앞이라서 viel → vielen.
 
 @ ge07 | Sie hat hohes Fieber. Sie will an der Besprechung teilnehmen. | 그녀는 열이 높아요. 회의에 참석하려고 해요.
-adv(trotzdem) | Sie {hat} hohes Fieber, [trotzdem] {will} sie an der Besprechung {teilnehmen}.
+adv(trotzdem) | Sie {hat} hohes Fieber, [trotzdem] {will} sie an der Besprechung {teilnehmen}. / ~Sie hat hohes Fieber, sie will trotzdem an der Besprechung teilnehmen.
 sub(obwohl) | [Obwohl] sie hohes Fieber {hat}, {will} sie an der Besprechung {teilnehmen}. / Sie will an der Besprechung teilnehmen, obwohl sie hohes Fieber hat.
 kurz(trotz) | [Trotz ihres hohen Fiebers] {will} sie an der Besprechung {teilnehmen}. / Sie will trotz ihres hohen Fiebers an der Besprechung teilnehmen. | 주어 sie → 소유관사 ihr. trotz 뒤라서 2격 ihres hohen Fiebers.
 
@@ -388,7 +388,7 @@ passiv | Hier {wird} ein neues Krankenhaus {gebaut}. / Ein neues Krankenhaus wir
 passiv | In Österreich {wird} Deutsch {gesprochen}. / Deutsch wird in Österreich gesprochen. / Es {wird} in Österreich Deutsch {gesprochen}.
 
 @ pa03 | Der Mechaniker repariert den Wagen. | 정비사가 차를 수리해요.
-passiv | Der Wagen {wird} [vom Mechaniker] {repariert}. / Der Wagen {wird} [von dem Mechaniker] {repariert}. | 4격 den Wagen → 주어(1격) der Wagen. 행위자는 von + 3격: vom Mechaniker.
+passiv | Der Wagen {wird} [vom Mechaniker] {repariert}. / Der Wagen {wird} [von dem Mechaniker] {repariert}. / Vom Mechaniker wird der Wagen repariert. | 4격 den Wagen → 주어(1격) der Wagen. 행위자는 von + 3격: vom Mechaniker.
 
 @ pa04 | Man gründete die Firma im Jahr 1990. | 1990년에 그 회사를 세웠어요.
 passiv | Die Firma + {wurde} + im Jahr 1990 + {gegründet}. / Im Jahr 1990 wurde die Firma gegründet. | 과거형 수동: wurde + 과거분사.
@@ -397,7 +397,7 @@ passiv | Die Firma + {wurde} + im Jahr 1990 + {gegründet}. / Im Jahr 1990 wurde
 passiv | Mein Fahrrad {ist} {gestohlen} {worden}. / Mein Fahrrad {wurde} {gestohlen}. | 현재완료 수동: sein + 과거분사 + worden.
 
 @ pa06 | Die Nachbarn haben uns zum Essen eingeladen. | 이웃들이 우리를 식사에 초대했어요.
-passiv | Wir {sind} [von den Nachbarn] zum Essen {eingeladen} {worden}. / Wir {wurden} [von den Nachbarn] zum Essen {eingeladen}. | 4격 uns → 주어(1격) wir. 현재완료 수동: sein + 과거분사 + worden.
+passiv | Wir {sind} [von den Nachbarn] zum Essen {eingeladen} {worden}. / Wir {wurden} [von den Nachbarn] zum Essen {eingeladen}. / Von den Nachbarn sind wir zum Essen eingeladen worden. / Zum Essen sind wir von den Nachbarn eingeladen worden. | 4격 uns → 주어(1격) wir. 현재완료 수동: sein + 과거분사 + worden.
 
 @ pa07 | Man muss das Formular unterschreiben. | 그 서류에 서명해야 해요.
 passiv | Das Formular {muss} {unterschrieben} {werden}.
@@ -596,7 +596,7 @@ akk | Ich {kenne} den Schauspieler nicht. / ^der Schauspieler
 @ ak05 | - | 아이가 사과를 하나 먹어요.
 akk | Das Kind {isst} einen Apfel. / ^ein Apfel
 @ ak06 | - | 저는 내일 치과 예약이 있어요.
-akk | Ich {habe} morgen einen Termin beim Zahnarzt. / Morgen habe ich einen Termin beim Zahnarzt. / Ich habe morgen beim Zahnarzt einen Termin. / Morgen habe ich beim Zahnarzt einen Termin. / ^ein Termin
+akk | Ich {habe} morgen einen Termin beim Zahnarzt. / Morgen habe ich einen Termin beim Zahnarzt. / Ich habe morgen beim Zahnarzt einen Termin. / Morgen habe ich beim Zahnarzt einen Termin. / Beim Zahnarzt habe ich morgen einen Termin. / ^ein Termin
 
 # ── 문형 · 주어 + 동사 + 3격
 @ da01 | - | 이 재킷은 저한테 잘 맞아요.
@@ -608,7 +608,7 @@ dat | Ich {helfe} am Wochenende meinem Vater. / Am Wochenende helfe ich meinem V
 @ da04 | - | 그 자전거는 제 여동생 거예요.
 dat | Das Fahrrad {gehört} meiner Schwester. / Meiner Schwester gehört das Fahrrad. / ^meine Schwester
 @ da05 | - | 우리는 네 생일을 축하해.
-dat | Wir {gratulieren} dir zum Geburtstag. / ^dich
+dat | Wir {gratulieren} dir zum Geburtstag. / Zum Geburtstag gratulieren wir dir. / ^dich
 @ da06 | - | 왜 나한테 대답을 안 해?
 dat | Warum {antwortest} du mir nicht? / ^mich
 @ da07 | Ich mag die Stadt. | 저는 그 도시가 좋아요.
@@ -642,19 +642,19 @@ datakk | Ich {schicke} dem Chef morgen eine E-Mail. / Morgen schicke ich dem Che
 @ or01 | - | 열쇠는 탁자 위에 있어요.
 ort | Die Schlüssel {liegen} auf dem Tisch. / Auf dem Tisch liegen die Schlüssel. / ^auf den Tisch
 @ or02 | - | 저는 열쇠를 탁자 위에 놓아요.
-ort | Ich {lege} die Schlüssel auf den Tisch. / ^auf dem Tisch
+ort | Ich {lege} die Schlüssel auf den Tisch. / Auf den Tisch lege ich die Schlüssel. / ^auf dem Tisch
 @ or03 | - | 자전거는 지하실에 있어요.
 ort | Das Fahrrad {steht} im Keller. / Im Keller steht das Fahrrad. / ^in den Keller
 @ or04 | - | 그는 자전거를 지하실에 갖다 놓아요.
-ort | Er {stellt} das Fahrrad in den Keller. / ^im Keller
+ort | Er {stellt} das Fahrrad in den Keller. / In den Keller stellt er das Fahrrad. / ^im Keller
 @ or05 | - | 그 그림은 소파 위에 걸려 있어요.
 ort | Das Bild {hängt} über dem Sofa. / Über dem Sofa hängt das Bild. / ^über das Sofa
 @ or06 | - | 우리는 그 그림을 소파 위에 걸어요.
-ort | Wir {hängen} das Bild über das Sofa. / ^über dem Sofa
+ort | Wir {hängen} das Bild über das Sofa. / Über das Sofa hängen wir das Bild. / ^über dem Sofa
 @ or07 | - | 아이들은 정원에서 놀아요.
 ort | Die Kinder {spielen} im Garten. / Im Garten spielen die Kinder. / ^in den Garten
 @ or08 | - | 아이들이 정원으로 가요.
-ort | Die Kinder {gehen} in den Garten. / ^im Garten
+ort | Die Kinder {gehen} in den Garten. / In den Garten gehen die Kinder. / ^im Garten
 
 # ── 문형 · es 문형
 @ es01 | - | 근처에 공원이 하나 있어요.
@@ -676,21 +676,21 @@ es | In unserer Stadt {gibt} es kein Theater. / Es gibt in unserer Stadt kein Th
 
 # ── 문형 · 주어 + 동사 + 전치사 목적어
 @ pr01 | - | 우리는 20분째 버스를 기다리고 있어요.
-prap | Wir {warten} seit zwanzig Minuten auf den Bus. / Seit zwanzig Minuten warten wir auf den Bus. / ^für den Bus
+prap | Wir {warten} seit zwanzig Minuten auf den Bus. / Seit zwanzig Minuten warten wir auf den Bus. / Auf den Bus warten wir seit zwanzig Minuten. / ^für den Bus
 @ pr02 | - | 저는 어린 시절을 자주 생각해요.
-prap | Ich {denke} oft an meine Kindheit. / Oft denke ich an meine Kindheit. / ^über meine Kindheit
+prap | Ich {denke} oft an meine Kindheit. / Oft denke ich an meine Kindheit. / An meine Kindheit denke ich oft. / ^über meine Kindheit
 @ pr03 | - | 아이들은 방학을 손꼽아 기다려요.
-prap | Die Kinder {freuen} sich auf die Ferien. / ^an die Ferien
+prap | Die Kinder {freuen} sich auf die Ferien. / Auf die Ferien freuen sich die Kinder. / ^an die Ferien
 @ pr04 | - | 제 여동생은 현대 미술에 관심이 있어요.
-prap | Meine Schwester {interessiert} sich für moderne Kunst. / ^über moderne Kunst
+prap | Meine Schwester {interessiert} sich für moderne Kunst. / Für moderne Kunst interessiert sich meine Schwester. / ^über moderne Kunst
 @ pr05 | - | 그는 독일어 강좌에 참가해요.
-prap | Er {nimmt} an einem Deutschkurs {teil}. / ^in einem Deutschkurs
+prap | Er {nimmt} an einem Deutschkurs {teil}. / An einem Deutschkurs nimmt er teil. / ^in einem Deutschkurs
 @ pr06 | - | 주말에는 누가 고양이를 돌봐요?
 prap | Wer {kümmert} sich am Wochenende um die Katze? / Wer kümmert sich um die Katze am Wochenende? / ^für die Katze
 @ pr07 | - | 그녀는 자기 집을 갖는 꿈을 꿔요.
-prap | Sie {träumt} von einem eigenen Haus. / ^über ein eigenes Haus
+prap | Sie {träumt} von einem eigenen Haus. / Von einem eigenen Haus träumt sie. / ^über ein eigenes Haus
 @ pr08 | - | 그건 날씨에 달려 있어요.
-prap | Das {hängt} vom Wetter {ab}. / ^auf das Wetter
+prap | Das {hängt} vom Wetter {ab}. / Vom Wetter hängt das ab. / ^auf das Wetter
 @ pr09 | - | 저는 학교에 처음 간 날을 아직도 잘 기억해요.
 prap | Ich {erinnere} mich noch gut an den ersten Schultag. / An den ersten Schultag erinnere ich mich noch gut. / ^auf den ersten Schultag
 
@@ -716,7 +716,7 @@ lassen | Sie + {lässt} + sich + einmal im Monat + die Haare + {schneiden}. / Ei
 @ la03 | - | 우리는 피자를 배달시켜요.
 lassen | Wir {lassen} uns eine Pizza {liefern}.
 @ la04 | - | 선생님은 학생들에게 그 글을 소리 내어 읽게 해요.
-lassen | Der Lehrer {lässt} die Schüler den Text laut {vorlesen}.
+lassen | Der Lehrer {lässt} die Schüler den Text laut {vorlesen}. / Der Lehrer lässt die Schüler laut den Text vorlesen.
 @ la05 | - | 차는 여기 세워 둬.
 lassen | {Lass} das Auto hier {stehen}!
 @ la06 | - | 저는 여권 연장을 맡겼어요.
@@ -760,31 +760,31 @@ mitte(meinem Bruder → ihm) | Ich {habe} [ihm] das Auto {geliehen}.
 
 # ── 자리 · 부정어 nicht
 @ ni01 | Ich arbeite heute. | 저는 오늘 일해요.
-nicht | Ich {arbeite} heute [nicht]. / ~Ich arbeite nicht heute.
+nicht | Ich {arbeite} heute [nicht]. / Heute arbeite ich nicht. / ~Ich arbeite nicht heute.
 @ ni02 | Ich habe den Artikel gelesen. | 저는 그 기사를 읽었어요.
 nicht | Ich {habe} den Artikel [nicht] {gelesen}.
 @ ni03 | Wir fahren nach Hamburg. | 우리는 함부르크에 가요.
-nicht | Wir {fahren} [nicht] nach Hamburg.
+nicht | Wir {fahren} [nicht] nach Hamburg. / Nach Hamburg fahren wir nicht.
 @ ni04 | Der Film war interessant. | 그 영화는 재미있었어요.
 nicht | Der Film {war} [nicht] interessant.
 @ ni05 | Ich kann dich morgen anrufen. | 내일 너한테 전화할 수 있어.
-nicht | Ich {kann} dich morgen [nicht] {anrufen}.
+nicht | Ich {kann} dich morgen [nicht] {anrufen}. / Morgen kann ich dich nicht anrufen.
 @ ni06 | Er wartet auf uns. | 그는 우리를 기다려요.
-nicht | Er {wartet} [nicht] auf uns.
+nicht | Er {wartet} [nicht] auf uns. / Auf uns wartet er nicht.
 @ ni07 | Sie kauft das Kleid. | 그녀는 그 원피스를 사요.
 nicht | Sie {kauft} das Kleid [nicht].
 @ ni08 | Ich stehe am Sonntag früh auf. | 저는 일요일에 일찍 일어나요.
-nicht | Ich {stehe} am Sonntag [nicht] früh {auf}.
+nicht | Ich {stehe} am Sonntag [nicht] früh {auf}. / Am Sonntag stehe ich nicht früh auf.
 
 # ── 늘리기 · 언제 · 어떻게 · 어디서
 @ an01 | Wir treffen uns. | 우리는 만나요.
 angabe(vor dem Kino · um acht Uhr) | Wir {treffen} uns [um acht Uhr] [vor dem Kino]. / Um acht Uhr treffen wir uns vor dem Kino. / Vor dem Kino treffen wir uns um acht Uhr.
 @ an02 | Mein Vater arbeitet. | 제 아버지는 일하세요.
-angabe(in einer Bank · seit zwanzig Jahren) | Mein Vater {arbeitet} [seit zwanzig Jahren] [in einer Bank]. / Seit zwanzig Jahren arbeitet mein Vater in einer Bank.
+angabe(in einer Bank · seit zwanzig Jahren) | Mein Vater {arbeitet} [seit zwanzig Jahren] [in einer Bank]. / Seit zwanzig Jahren arbeitet mein Vater in einer Bank. / In einer Bank arbeitet mein Vater seit zwanzig Jahren.
 @ an03 | Ich gehe zur Arbeit. | 저는 회사에 가요.
-angabe(zu Fuß · wegen des Streiks · heute) | Ich {gehe} [heute] [wegen des Streiks] [zu Fuß] zur Arbeit. / Heute gehe ich wegen des Streiks zu Fuß zur Arbeit. / Wegen des Streiks gehe ich heute zu Fuß zur Arbeit.
+angabe(zu Fuß · wegen des Streiks · heute) | Ich {gehe} [heute] [wegen des Streiks] [zu Fuß] zur Arbeit. / Heute gehe ich wegen des Streiks zu Fuß zur Arbeit. / Wegen des Streiks gehe ich heute zu Fuß zur Arbeit. / Zu Fuß gehe ich heute wegen des Streiks zur Arbeit. / Zur Arbeit gehe ich heute wegen des Streiks zu Fuß.
 @ an04 | Sie lernt Deutsch. | 그녀는 독일어를 배워요.
-angabe(an der Volkshochschule · zweimal pro Woche) | Sie {lernt} [zweimal pro Woche] [an der Volkshochschule] Deutsch. / Zweimal pro Woche lernt sie an der Volkshochschule Deutsch. / Sie lernt zweimal pro Woche Deutsch an der Volkshochschule.
+angabe(an der Volkshochschule · zweimal pro Woche) | Sie {lernt} [zweimal pro Woche] [an der Volkshochschule] Deutsch. / Zweimal pro Woche lernt sie an der Volkshochschule Deutsch. / Sie lernt zweimal pro Woche Deutsch an der Volkshochschule. / An der Volkshochschule lernt sie zweimal pro Woche Deutsch.
 
 # ── 늘리기 · 명사 늘리기
 @ nm03 | Das Auto ist kaputt. | 차가 고장 났어요.
@@ -812,13 +812,13 @@ null(und) | Am Samstag {räume} ich {auf} [und] am Sonntag {ruhe} ich mich {aus}
 
 # ── 잇기 · 연결어가 첫 자리(dann · außerdem · sonst · danach)
 @ ad01 | Zuerst frühstücken wir. Wir gehen einkaufen. | 먼저 아침을 먹어요. 장을 보러 가요.
-adv(dann) | Zuerst {frühstücken} wir, [dann] {gehen} wir einkaufen.
+adv(dann) | Zuerst {frühstücken} wir, [dann] {gehen} wir einkaufen. / ~Zuerst frühstücken wir, wir gehen dann einkaufen.
 @ ad02 | Das Hotel liegt zentral. Es ist nicht teuer. | 그 호텔은 중심가에 있어요. 비싸지 않아요.
-adv(außerdem) | Das Hotel {liegt} zentral, [außerdem] {ist} es nicht teuer.
+adv(außerdem) | Das Hotel {liegt} zentral, [außerdem] {ist} es nicht teuer. / ~Das Hotel liegt zentral, es ist außerdem nicht teuer.
 @ ad03 | Nimm einen Regenschirm mit! Du wirst nass. | 우산 가져가! 비에 젖어.
-adv(sonst) | {Nimm} einen Regenschirm {mit}, [sonst] {wirst} du nass.
+adv(sonst) | {Nimm} einen Regenschirm {mit}, [sonst] {wirst} du nass. / ~Nimm einen Regenschirm mit, du wirst sonst nass.
 @ ad04 | Ich mache zuerst die Hausaufgaben. Ich treffe meine Freunde. | 저는 먼저 숙제를 해요. 친구들을 만나요.
-adv(danach) | Ich {mache} zuerst die Hausaufgaben, [danach] {treffe} ich meine Freunde.
+adv(danach) | Ich {mache} zuerst die Hausaufgaben, [danach] {treffe} ich meine Freunde. / ~Ich mache zuerst die Hausaufgaben, ich treffe danach meine Freunde.
 
 # ── 잇기 · 종속절을 앞에
 @ vo01 | Ich bin müde. Ich gehe früh ins Bett. | 저는 피곤해요. 일찍 자러 가요.
@@ -921,7 +921,7 @@ refl | Ich {ziehe} mich warm {an}. / ^mir
 @ rf02 | - | 저는 요리하기 전에 손을 씻어요.
 refl | Ich {wasche} mir vor dem Kochen die Hände. / Vor dem Kochen wasche ich mir die Hände. / Ich wasche mir die Hände vor dem Kochen. / ^mich | 4격 목적어(die Hände)가 따로 있어서 재귀대명사는 3격 mir.
 @ rf03 | - | 우리는 내일 카페에서 만나요.
-refl | Wir {treffen} uns morgen im Café. / Morgen treffen wir uns im Café.
+refl | Wir {treffen} uns morgen im Café. / Morgen treffen wir uns im Café. / Im Café treffen wir uns morgen.
 @ rf04 | - | 오늘은 몸이 훨씬 나아요.
 refl | Heute + {fühle} + ich + mich + viel besser. / Ich fühle mich heute viel besser.
 @ rf05 | - | 이쪽으로 앉으세요.
@@ -951,7 +951,7 @@ infv | Ich {sehe} ihn jeden Morgen {joggen}. / Jeden Morgen sehe ich ihn joggen.
 @ iv06 | - | 그녀는 토요일마다 춤추러 가요.
 infv | Sie {geht} jeden Samstag {tanzen}. / Jeden Samstag geht sie tanzen.
 @ iv07 | - | 그는 아직 침대에 누워 있어요.
-infv | Er {bleibt} noch im Bett {liegen}.
+infv | Er {bleibt} noch im Bett {liegen}. / Im Bett bleibt er noch liegen.
 @ iv08 | - | 우리는 일요일마다 산책하러 가요.
 infv | Wir {gehen} sonntags {spazieren}. / Sonntags gehen wir spazieren.
 @ iv09 | - | 저는 그 차가 오는 것을 못 봤어요.
@@ -959,11 +959,11 @@ infv | Ich {habe} das Auto nicht {kommen sehen}. / Ich {habe} das Auto nicht {ko
 
 # ── 문형 · 주어 + 동사 + als + 명사
 @ al01 | - | 그녀는 병원에서 의사로 일해요.
-als | Sie {arbeitet} [als Ärztin] in einem Krankenhaus. / ^als eine Ärztin
+als | Sie {arbeitet} [als Ärztin] in einem Krankenhaus. / Sie arbeitet in einem Krankenhaus als Ärztin. / In einem Krankenhaus arbeitet sie als Ärztin. / Als Ärztin arbeitet sie in einem Krankenhaus. / ^als eine Ärztin
 @ al02 | - | 저는 휴대폰을 알람 시계로 써요.
 als | Ich {benutze} mein Handy [als Wecker]. / ^wie Wecker
 @ al03 | - | 그녀는 현대 미술 전문가로 통해요.
-als | Sie {gilt} [als Expertin] für moderne Kunst. / ^als eine Expertin
+als | Sie {gilt} [als Expertin] für moderne Kunst. / Sie gilt als eine Expertin für moderne Kunst. / ^wie Expertin
 @ al04 | - | 어릴 때 저는 조종사가 되고 싶었어요.
 als | [Als Kind] {wollte} ich Pilot {werden}. / Ich {wollte} [als Kind] Pilot {werden}.
 @ al05 | - | 이 방은 손님방으로 쓰여요.
@@ -973,11 +973,11 @@ als | Er {hat} ein Jahr [als Kellner] {gearbeitet}. / Er {hat} ein Jahr lang [al
 @ al07 | - | 우리는 그를 믿을 만한 동료로 알고 있어요.
 als | Wir {kennen} ihn [als zuverlässigen Kollegen]. / ^als zuverlässiger Kollege | als 뒤의 명사는 가리키는 말(ihn)과 같은 4격이에요.
 @ al08 | - | 교사인 저는 인내심이 많이 필요해요.
-als | [Als Lehrerin] {brauche} ich viel Geduld. / Ich {brauche} [als Lehrerin] viel Geduld.
+als | [Als Lehrerin] {brauche} ich viel Geduld. / Ich {brauche} [als Lehrerin] viel Geduld. / Ich brauche viel Geduld als Lehrerin.
 
 # ── 문형 · brauchen + nicht · nur + zu + 원형
 @ br01 | Du musst nicht auf mich warten. | 나를 기다릴 필요 없어.
-brauchen | Du {brauchst} [nicht] auf mich {zu warten}.
+brauchen | Du {brauchst} [nicht] auf mich {zu warten}. / Auf mich brauchst du nicht zu warten.
 @ br02 | Sie müssen das Formular nicht ausfüllen. | 그 서류는 작성하지 않으셔도 돼요.
 brauchen | Sie {brauchen} das Formular [nicht] {auszufüllen}. | 분리동사는 한 단어로 써요: aus + zu + füllen → auszufüllen.
 @ br03 | Du musst nur anrufen. | 전화만 하면 돼.
@@ -987,7 +987,7 @@ brauchen | Wir {brauchen} heute [nicht] {zu kochen}. / Heute brauchen wir nicht 
 @ br05 | Ihr müsst keine Angst haben. | 너희는 겁낼 필요 없어.
 brauchen | Ihr {braucht} [keine] Angst {zu haben}.
 @ br06 | Sie müssen nur hier unterschreiben. | 여기에 서명만 하시면 돼요.
-brauchen | Sie {brauchen} [nur] hier {zu unterschreiben}. / Sie brauchen hier nur zu unterschreiben.
+brauchen | Sie {brauchen} [nur] hier {zu unterschreiben}. / Sie brauchen hier nur zu unterschreiben. / Hier brauchen Sie nur zu unterschreiben.
 @ br07 | Er muss morgen nicht arbeiten. | 그는 내일 일하지 않아도 돼요.
 brauchen | Er {braucht} morgen [nicht] {zu arbeiten}. / Morgen braucht er nicht zu arbeiten.
 @ br08 | Du musst dir keine Sorgen machen. | 걱정할 필요 없어.
@@ -1007,7 +1007,7 @@ scheinen | Die Kinder {scheinen} schon {zu schlafen}.
 @ sn05 | Es scheint, dass du mich nicht verstehst. | 너는 내 말을 이해하지 못하는 것 같아.
 scheinen | Du {scheinst} mich nicht {zu verstehen}.
 @ sn06 | Anscheinend ist niemand zu Hause. | 집에 아무도 없는 것 같아요.
-scheinen | Niemand {scheint} zu Hause {zu sein}. / Es {scheint} niemand zu Hause {zu sein}.
+scheinen | Niemand {scheint} zu Hause {zu sein}. / Es {scheint} niemand zu Hause {zu sein}. / Zu Hause {scheint} niemand {zu sein}.
 @ sn07 | Er hat anscheinend den Termin vergessen. | 그는 약속을 잊은 것 같아요.
 scheinen | Er {scheint} den Termin {vergessen zu haben}. | 이미 끝난 일이라서 과거분사 + zu haben.
 @ sn08 | Es scheint, dass das Restaurant sehr beliebt ist. | 그 식당은 인기가 많은 것 같아요.
@@ -1403,23 +1403,23 @@ fvg(eine Frage stellen) | {Kann} ich Ihnen kurz [eine Frage] {stellen}? | fragen
 @ fv03 | Diese Lösung ist für uns nicht möglich. | 이 해결책은 우리에게는 불가능해요.
 fvg(in Frage kommen) | Diese Lösung {kommt} für uns nicht [in Frage]. / Diese Lösung {kommt} für uns nicht [infrage]. / Für uns {kommt} diese Lösung nicht [in Frage]. / Für uns {kommt} diese Lösung nicht [infrage]. | in Frage · infrage 둘 다 써요.
 @ fv04 | Ich habe mich von meinen Kollegen verabschiedet. | 저는 동료들에게 작별 인사를 했어요.
-fvg(Abschied nehmen) | Ich {habe} von meinen Kollegen [Abschied] {genommen}.
+fvg(Abschied nehmen) | Ich {habe} von meinen Kollegen [Abschied] {genommen}. / Von meinen Kollegen habe ich Abschied genommen.
 @ fv05 | Der Chef kritisiert den Plan. | 사장님이 그 계획을 비판해요.
-fvg(Kritik üben an) | Der Chef {übt} [Kritik] an dem Plan. / Der Chef {übt} [Kritik] am Plan. / Der Chef {übt} an dem Plan [Kritik]. / Der Chef {übt} am Plan [Kritik].
+fvg(Kritik üben an) | Der Chef {übt} [Kritik] an dem Plan. / Der Chef {übt} [Kritik] am Plan. / Der Chef {übt} an dem Plan [Kritik]. / Der Chef {übt} am Plan [Kritik]. / An dem Plan übt der Chef Kritik.
 @ fv06 | Sie können den Raum jederzeit nutzen. | 그 방은 언제든지 쓰실 수 있어요.
 fvg(zur Verfügung stehen) | Der Raum {steht} Ihnen jederzeit [zur Verfügung]. | 쓰는 사람(Sie)은 3격(Ihnen)이 되고, 쓰는 물건(der Raum)이 주어가 돼요.
 @ fv07 | Wir müssen an die Nachbarn denken. | 우리는 이웃을 생각해야 해요.
-fvg(Rücksicht nehmen auf) | Wir {müssen} auf die Nachbarn [Rücksicht] {nehmen}. / Wir {müssen} [Rücksicht] auf die Nachbarn {nehmen}.
+fvg(Rücksicht nehmen auf) | Wir {müssen} auf die Nachbarn [Rücksicht] {nehmen}. / Wir {müssen} [Rücksicht] auf die Nachbarn {nehmen}. / Auf die Nachbarn müssen wir Rücksicht nehmen.
 @ fv08 | Sport ist für die Gesundheit sehr wichtig. | 운동은 건강에 아주 중요해요.
 fvg(eine wichtige Rolle spielen) | Sport {spielt} für die Gesundheit [eine wichtige Rolle]. / Für die Gesundheit {spielt} Sport [eine wichtige Rolle]. / Sport {spielt} für die Gesundheit [eine sehr wichtige Rolle]. / Für die Gesundheit {spielt} Sport [eine sehr wichtige Rolle]. / Sport {spielt} [eine wichtige Rolle] für die Gesundheit. / Sport {spielt} [eine sehr wichtige Rolle] für die Gesundheit.
 @ fv09 | Die Ärztin hat sofort geholfen. | 의사가 곧바로 도왔어요.
 fvg(Hilfe leisten) | Die Ärztin {hat} sofort [Hilfe] {geleistet}.
 @ fv10 | Die Stadt muss etwas gegen den Lärm tun. | 시는 소음에 대해 뭔가 해야 해요.
-fvg(Maßnahmen ergreifen) | Die Stadt {muss} [Maßnahmen] gegen den Lärm {ergreifen}. / Die Stadt {muss} gegen den Lärm [Maßnahmen] {ergreifen}.
+fvg(Maßnahmen ergreifen) | Die Stadt {muss} [Maßnahmen] gegen den Lärm {ergreifen}. / Die Stadt {muss} gegen den Lärm [Maßnahmen] {ergreifen}. / Gegen den Lärm muss die Stadt Maßnahmen ergreifen.
 @ fv11 | Haben Sie schon ein Visum beantragt? | 비자를 벌써 신청하셨어요?
 fvg(einen Antrag stellen auf) | {Haben} Sie schon [einen Antrag] auf ein Visum {gestellt}?
 @ fv12 | Das Thema interessiert viele Studierende. | 그 주제는 많은 학생의 관심을 끌어요.
-fvg(auf Interesse stoßen) | Das Thema {stößt} bei vielen Studierenden [auf Interesse].
+fvg(auf Interesse stoßen) | Das Thema {stößt} bei vielen Studierenden [auf Interesse]. / Bei vielen Studierenden stößt das Thema auf Interesse.
 
 # ── 품사 · 명사구를 문장으로 풀기
 @ vb01 | Wegen des schlechten Wetters wurde das Spiel abgesagt. | 날씨가 나빠서 경기가 취소됐어요.
@@ -1429,7 +1429,7 @@ verbal(obwohl) | [Obwohl] er große Erfahrung {hatte}, {bekam} er die Stelle nic
 @ vb03 | Nach dem Ende des Konzerts gingen alle nach Hause. | 콘서트가 끝난 뒤에 모두 집에 갔어요.
 verbal(nachdem) | [Nachdem] das Konzert {geendet} {hatte}, {gingen} alle nach Hause. / Alle gingen nach Hause, nachdem das Konzert geendet hatte. / [Nachdem] das Konzert zu Ende {war}, {gingen} alle nach Hause. / Alle {gingen} nach Hause, [nachdem] das Konzert zu Ende {war}. / [Nachdem] das Konzert zu Ende {gegangen} {war}, {gingen} alle nach Hause. / Alle {gingen} nach Hause, [nachdem] das Konzert zu Ende {gegangen} {war}.
 @ vb04 | Vor unserer Abreise kontrollierten wir noch einmal alles. | 떠나기 전에 우리는 모든 것을 한 번 더 확인했어요.
-verbal(bevor) | [Bevor] wir {abreisten}, {kontrollierten} wir noch einmal alles. / Wir kontrollierten noch einmal alles, bevor wir abreisten.
+verbal(bevor) | [Bevor] wir {abreisten}, {kontrollierten} wir noch einmal alles. / Wir kontrollierten noch einmal alles, bevor wir abreisten. / Bevor wir abreisten, kontrollierten wir alles noch einmal. / Wir kontrollierten alles noch einmal, bevor wir abreisten.
 @ vb05 | Bei schlechtem Wetter bleiben wir zu Hause. | 날씨가 나쁘면 우리는 집에 있어요.
 verbal(wenn) | [Wenn] das Wetter schlecht {ist}, {bleiben} wir zu Hause. / Wir bleiben zu Hause, wenn das Wetter schlecht ist.
 @ vb06 | Während seines Studiums arbeitete er in einem Café. | 그는 대학에 다니는 동안 카페에서 일했어요.
@@ -1467,25 +1467,25 @@ vonbis | Ich + {arbeite} + [von neun] + [bis sechs Uhr]. / Ich {arbeite} [von ne
 
 # ── 전치사 · 전치사구와 분리 전철
 @ kp01 | Ich lade dich ein. | 내가 너를 초대할게.
-klprap(zum Abendessen) | Ich {lade} dich [zum Abendessen] {ein}.
+klprap(zum Abendessen) | Ich {lade} dich [zum Abendessen] {ein}. / Zum Abendessen lade ich dich ein.
 @ kp02 | Hör bitte auf! | 그만 좀 해.
 klprap(mit dem Lärm) | {Hör} bitte [mit dem Lärm] {auf}! / Bitte {hör} [mit dem Lärm] {auf}! / {Höre} bitte [mit dem Lärm] {auf}!
 @ kp03 | Wir fangen um neun an. | 우리는 아홉 시에 시작해요.
-klprap(mit dem Unterricht) | Wir {fangen} um neun [mit dem Unterricht] {an}. / Um neun {fangen} wir [mit dem Unterricht] {an}. / Wir {fangen} [mit dem Unterricht] um neun {an}.
+klprap(mit dem Unterricht) | Wir {fangen} um neun [mit dem Unterricht] {an}. / Um neun {fangen} wir [mit dem Unterricht] {an}. / Wir {fangen} [mit dem Unterricht] um neun {an}. / Mit dem Unterricht fangen wir um neun an.
 @ kp04 | Sie bereitet sich vor. | 그녀는 준비해요.
-klprap(auf den Marathon) | Sie {bereitet} sich [auf den Marathon] {vor}.
+klprap(auf den Marathon) | Sie {bereitet} sich [auf den Marathon] {vor}. / Auf den Marathon bereitet sie sich vor.
 @ kp05 | Ich steige am Bahnhof um. | 저는 역에서 갈아타요.
-klprap(in den Bus) | Ich {steige} am Bahnhof [in den Bus] {um}. / Am Bahnhof {steige} ich [in den Bus] {um}.
+klprap(in den Bus) | Ich {steige} am Bahnhof [in den Bus] {um}. / Am Bahnhof {steige} ich [in den Bus] {um}. / In den Bus steige ich am Bahnhof um.
 @ kp06 | Wir kommen morgen zurück. | 우리는 내일 돌아와요.
-klprap(aus dem Urlaub) | Wir {kommen} morgen [aus dem Urlaub] {zurück}. / Morgen {kommen} wir [aus dem Urlaub] {zurück}.
+klprap(aus dem Urlaub) | Wir {kommen} morgen [aus dem Urlaub] {zurück}. / Morgen {kommen} wir [aus dem Urlaub] {zurück}. / Aus dem Urlaub kommen wir morgen zurück.
 @ kp07 | Er hat sich angemeldet. | 그는 등록했어요.
-klprap(für den Kurs) | Er {hat} sich [für den Kurs] {angemeldet}.
+klprap(für den Kurs) | Er {hat} sich [für den Kurs] {angemeldet}. / Für den Kurs hat er sich angemeldet.
 @ kp08 | Der Zug kommt um zehn an. | 기차는 열 시에 도착해요.
-klprap(in Hamburg) | Der Zug {kommt} um zehn [in Hamburg] {an}. / Um zehn {kommt} der Zug [in Hamburg] {an}.
+klprap(in Hamburg) | Der Zug {kommt} um zehn [in Hamburg] {an}. / Um zehn {kommt} der Zug [in Hamburg] {an}. / In Hamburg kommt der Zug um zehn an.
 @ kp09 | Pass bitte auf! | 조심해.
 klprap(auf deine Tasche) | {Pass} bitte [auf deine Tasche] {auf}! / Bitte {pass} [auf deine Tasche] {auf}! | 앞의 auf(전치사)는 명사와 함께 가운데에, 끝의 auf(전철)는 문장 끝에 와요.
 @ kp10 | Ich nehme im Sommer teil. | 저는 여름에 참가해요.
-klprap(an einem Sprachkurs) | Ich {nehme} im Sommer [an einem Sprachkurs] {teil}. / Im Sommer {nehme} ich [an einem Sprachkurs] {teil}.
+klprap(an einem Sprachkurs) | Ich {nehme} im Sommer [an einem Sprachkurs] {teil}. / Im Sommer {nehme} ich [an einem Sprachkurs] {teil}. / An einem Sprachkurs nehme ich im Sommer teil.
 @ kp11 | Kommst du mit? | 같이 갈래?
 klprap(zum Konzert) | {Kommst} du [zum Konzert] {mit}? / {Kommst} du {mit} [zum Konzert]? | 말할 때는 전치사구를 전철 뒤에 두기도 해요: Kommst du mit zum Konzert?
 
@@ -1527,11 +1527,11 @@ dapro(auf die Antwort) | Er {hat} lange [darauf] {gewartet}. / Darauf hat er lan
 @ dp04 | Er hat lange auf seine Schwester gewartet. | 그는 여동생을 오래 기다렸어요.
 dapro(auf seine Schwester) | Er {hat} lange [auf sie] {gewartet}. / [Auf sie] {hat} er lange {gewartet}. / ^darauf
 @ dp05 | Ich denke oft an meinen Großvater. | 저는 할아버지를 자주 생각해요.
-dapro(an meinen Großvater) | Ich {denke} oft [an ihn]. / [An ihn] {denke} ich oft. / ^daran
+dapro(an meinen Großvater) | Ich {denke} oft [an ihn]. / [An ihn] {denke} ich oft. / Oft denke ich an ihn. / ^daran
 @ dp06 | Ich denke oft an die Schulzeit. | 저는 학창 시절을 자주 생각해요.
-dapro(an die Schulzeit) | Ich {denke} oft [daran]. / Daran denke ich oft. / ^darauf
+dapro(an die Schulzeit) | Ich {denke} oft [daran]. / Daran denke ich oft. / Oft denke ich daran. / ^darauf
 @ dp07 | Sie fährt mit ihren Eltern in den Urlaub. | 그녀는 부모님과 휴가를 가요.
-dapro(mit ihren Eltern) | Sie {fährt} [mit ihnen] in den Urlaub. / ^damit
+dapro(mit ihren Eltern) | Sie {fährt} [mit ihnen] in den Urlaub. / Mit ihnen fährt sie in den Urlaub. / In den Urlaub fährt sie mit ihnen. / ^damit
 @ dp08 | Ich bin mit dem Ergebnis sehr zufrieden. | 저는 그 결과에 아주 만족해요.
 dapro(mit dem Ergebnis) | Ich {bin} [damit] sehr zufrieden. / Damit bin ich sehr zufrieden. / ^mit ihm
 @ dp09 | Hast du dich um die Karten gekümmert? | 표는 네가 챙겼어?
@@ -1541,29 +1541,29 @@ dapro(für den Kurs) | Wir {haben} uns [dafür] {angemeldet}. / ^darum
 @ dp11 | Ich habe von dem Unfall gehört. | 저는 그 사고 소식을 들었어요.
 dapro(von dem Unfall) | Ich {habe} [davon] {gehört}. / Davon habe ich gehört. / ^von ihm
 @ dp12 | Ich habe mich bei der Nachbarin bedankt. | 저는 이웃에게 고맙다고 했어요.
-dapro(bei der Nachbarin) | Ich {habe} mich [bei ihr] {bedankt}. / ^dabei
+dapro(bei der Nachbarin) | Ich {habe} mich [bei ihr] {bedankt}. / Bei ihr habe ich mich bedankt. / ^dabei
 
 # ── 전치사 · 사람 + 전치사 목적어
 @ op01 | - | 도와주셔서 감사합니다.
-akkprap | Ich {danke} Ihnen für Ihre Hilfe. / ^an Ihre Hilfe
+akkprap | Ich {danke} Ihnen für Ihre Hilfe. / Für Ihre Hilfe danke ich Ihnen. / ^an Ihre Hilfe
 @ op02 | - | 그는 동료에게 도움을 청했어요.
-akkprap | Er {hat} seine Kollegin um Hilfe {gebeten}. / ^seiner Kollegin
+akkprap | Er {hat} seine Kollegin um Hilfe {gebeten}. / Um Hilfe hat er seine Kollegin gebeten. / ^seiner Kollegin
 @ op03 | - | 한 관광객이 저에게 길을 물었어요.
-akkprap | Ein Tourist {hat} mich nach dem Weg {gefragt}. / ^mir
+akkprap | Ein Tourist {hat} mich nach dem Weg {gefragt}. / Nach dem Weg hat mich ein Tourist gefragt. / ^mir
 @ op04 | - | 회의를 잊지 않게 나한테 말해 줘.
 akkprap | {Erinnere} mich bitte an die Besprechung! / Bitte erinnere mich an die Besprechung! / ^mir
 @ op05 | - | 우리는 이웃들을 파티에 초대해요.
-akkprap | Wir {laden} die Nachbarn zur Party {ein}. / Wir {laden} die Nachbarn zu der Party {ein}.
+akkprap | Wir {laden} die Nachbarn zur Party {ein}. / Wir {laden} die Nachbarn zu der Party {ein}. / Zur Party laden wir die Nachbarn ein.
 @ op06 | - | 시험 합격을 축하해.
-akkprap | Ich {gratuliere} dir zur bestandenen Prüfung. / ^dich
+akkprap | Ich {gratuliere} dir zur bestandenen Prüfung. / Zur bestandenen Prüfung gratuliere ich dir. / ^dich
 @ op07 | - | 의사는 그에게 지나친 스트레스를 조심하라고 해요.
-akkprap | Der Arzt {warnt} ihn vor zu viel Stress. / ^ihm
+akkprap | Der Arzt {warnt} ihn vor zu viel Stress. / Vor zu viel Stress warnt ihn der Arzt. / ^ihm
 @ op08 | - | 이사할 때 나 좀 도와줄 수 있어?
 akkprap | {Kannst} du mir beim Umzug {helfen}? / ^mich
 @ op09 | - | 저는 사장님과 휴가에 대해 이야기했어요.
-akkprap | Ich {habe} mit dem Chef über meinen Urlaub {gesprochen}.
+akkprap | Ich {habe} mit dem Chef über meinen Urlaub {gesprochen}. / Mit dem Chef habe ich über meinen Urlaub gesprochen. / Über meinen Urlaub habe ich mit dem Chef gesprochen.
 @ op10 | - | 그녀는 이웃들에게 소음 때문에 사과했어요.
-akkprap | Sie {hat} sich bei den Nachbarn für den Lärm {entschuldigt}.
+akkprap | Sie {hat} sich bei den Nachbarn für den Lärm {entschuldigt}. / Bei den Nachbarn hat sie sich für den Lärm entschuldigt. / Für den Lärm hat sie sich bei den Nachbarn entschuldigt.
 
 # ── 전치사 · 전치사 + 관계대명사
 @ rp01 | Wie heißt die Firma? Du arbeitest bei ihr. | 그 회사 이름이 뭐야? 너는 그 회사에서 일하잖아.
@@ -1589,11 +1589,11 @@ relprap | Das {ist} alles, [woran] ich mich {erinnere}. | alles · etwas · nich
 @ jp01 | - | 저는 새 집에 만족해요.
 adjprap | Ich {bin} mit der neuen Wohnung zufrieden. / Ich bin zufrieden mit der neuen Wohnung. / Mit der neuen Wohnung bin ich zufrieden. / ^über die neue Wohnung
 @ jp02 | - | 부모님은 저를 자랑스러워하세요.
-adjprap | Meine Eltern {sind} stolz auf mich. / Meine Eltern sind auf mich stolz. / ^für mich
+adjprap | Meine Eltern {sind} stolz auf mich. / Meine Eltern sind auf mich stolz. / Auf mich sind meine Eltern stolz. / ^für mich
 @ jp03 | - | 그 도시는 대성당으로 유명해요.
-adjprap | Die Stadt {ist} für ihren Dom bekannt. / Die Stadt ist bekannt für ihren Dom. / ^mit ihrem Dom
+adjprap | Die Stadt {ist} für ihren Dom bekannt. / Die Stadt ist bekannt für ihren Dom. / Für ihren Dom ist die Stadt bekannt. / ^mit ihrem Dom
 @ jp04 | - | 그는 아직 부모에게 의존하고 있어요.
-adjprap | Er {ist} noch von seinen Eltern abhängig. / Er ist noch abhängig von seinen Eltern. / ^an seinen Eltern
+adjprap | Er {ist} noch von seinen Eltern abhängig. / Er ist noch abhängig von seinen Eltern. / Von seinen Eltern ist er noch abhängig. / ^an seinen Eltern
 @ jp05 | - | 숙제 다 했어?
 adjprap | {Bist} du mit den Hausaufgaben fertig? / Bist du fertig mit den Hausaufgaben?
 @ jp06 | - | 나한테 화났어?
@@ -1605,11 +1605,11 @@ adjprap | {Hast} du Lust auf einen Kaffee? / ^für einen Kaffee
 @ jp09 | - | 지연된 이유는 사고예요.
 adjprap | Der Grund für die Verspätung {ist} ein Unfall. / ^von der Verspätung
 @ jp10 | - | 저는 이 프로젝트를 책임지고 있어요.
-adjprap | Ich {bin} für dieses Projekt verantwortlich. / Ich bin verantwortlich für dieses Projekt. / ^über dieses Projekt
+adjprap | Ich {bin} für dieses Projekt verantwortlich. / Ich bin verantwortlich für dieses Projekt. / Für dieses Projekt bin ich verantwortlich. / ^über dieses Projekt
 @ jp11 | - | 그는 자기 생각이 옳다고 확신해요.
-adjprap | Er {ist} von seiner Idee überzeugt. / Er ist überzeugt von seiner Idee. / ^an seiner Idee
+adjprap | Er {ist} von seiner Idee überzeugt. / Er ist überzeugt von seiner Idee. / Von seiner Idee ist er überzeugt. / ^an seiner Idee
 @ jp12 | - | 그녀는 음악에 관심이 많아요.
-adjprap | Sie {hat} großes Interesse an Musik. / ^über Musik
+adjprap | Sie {hat} großes Interesse an Musik. / An Musik hat sie großes Interesse. / ^über Musik
 
 # ── 전치사 · 명사 뒤에 오는 전치사
 @ ps01 | - | 제 생각에는 그 영화가 너무 길어요.
@@ -1663,7 +1663,7 @@ angabe(am Sonntag) | Wir {frühstücken} [am Sonntag]. / Am Sonntag frühstücke
 @+ ka02 | - | 우리는 일요일에 아침을 먹어요.
 angabe(zusammen) | Wir {frühstücken} am Sonntag [zusammen]. / Am Sonntag frühstücken wir zusammen.
 @+ ka03 | - | 우리는 일요일에 함께 아침을 먹어요.
-angabe(auf dem Balkon) | Wir {frühstücken} am Sonntag zusammen [auf dem Balkon]. / Am Sonntag frühstücken wir zusammen auf dem Balkon. / Auf dem Balkon frühstücken wir am Sonntag zusammen.
+angabe(auf dem Balkon) | Wir {frühstücken} am Sonntag zusammen [auf dem Balkon]. / Am Sonntag frühstücken wir zusammen auf dem Balkon. / Auf dem Balkon frühstücken wir am Sonntag zusammen. / ~Wir frühstücken am Sonntag auf dem Balkon zusammen.
 @+ ka04 | - | 우리는 일요일에 발코니에서 함께 아침을 먹어요.
 inv(am Sonntag) | [Am Sonntag] {frühstücken} wir zusammen auf dem Balkon.
 @+ ka05 | - | 일요일에 우리는 발코니에서 함께 아침을 먹어요.
@@ -1674,9 +1674,9 @@ sub(wenn) | Am Sonntag {wollen} wir zusammen auf dem Balkon {frühstücken}, [we
 
 % k02 | A2 | 주말 여행 | 주말에 우리는 기차를 타고 함부르크에 가고 싶어요. 거기에 제 여동생이 살거든요.
 @ kb01 | Wir fahren nach Hamburg. | 우리는 함부르크에 가요.
-angabe(am Wochenende) | Wir {fahren} [am Wochenende] nach Hamburg. / Am Wochenende fahren wir nach Hamburg.
+angabe(am Wochenende) | Wir {fahren} [am Wochenende] nach Hamburg. / Am Wochenende fahren wir nach Hamburg. / Nach Hamburg fahren wir am Wochenende.
 @+ kb02 | - | 우리는 주말에 함부르크에 가요.
-angabe(mit dem Zug) | Wir {fahren} am Wochenende [mit dem Zug] nach Hamburg. / Am Wochenende fahren wir mit dem Zug nach Hamburg. / Mit dem Zug fahren wir am Wochenende nach Hamburg.
+angabe(mit dem Zug) | Wir {fahren} am Wochenende [mit dem Zug] nach Hamburg. / Am Wochenende fahren wir mit dem Zug nach Hamburg. / Mit dem Zug fahren wir am Wochenende nach Hamburg. / Nach Hamburg fahren wir am Wochenende mit dem Zug.
 @+ kb03 | - | 우리는 주말에 기차를 타고 함부르크에 가요.
 inv(am Wochenende) | [Am Wochenende] {fahren} wir mit dem Zug nach Hamburg.
 @+ kb04 | - | 주말에 우리는 기차를 타고 함부르크에 가요.
@@ -1689,7 +1689,7 @@ null(denn) | Am Wochenende {möchten} wir mit dem Zug nach Hamburg {fahren}, [de
 @ ki01 | Ich lerne Deutsch. | 저는 독일어를 배워요.
 angabe(seit einem halben Jahr) | Ich {lerne} [seit einem halben Jahr] Deutsch. / Seit einem halben Jahr lerne ich Deutsch.
 @+ ki02 | - | 저는 반년 전부터 독일어를 배우고 있어요.
-angabe(in einer Sprachschule) | Ich {lerne} seit einem halben Jahr [in einer Sprachschule] Deutsch. / Seit einem halben Jahr lerne ich in einer Sprachschule Deutsch. / Ich lerne seit einem halben Jahr Deutsch in einer Sprachschule.
+angabe(in einer Sprachschule) | Ich {lerne} seit einem halben Jahr [in einer Sprachschule] Deutsch. / Seit einem halben Jahr lerne ich in einer Sprachschule Deutsch. / Ich lerne seit einem halben Jahr Deutsch in einer Sprachschule. / In einer Sprachschule lerne ich seit einem halben Jahr Deutsch.
 @+ ki03 | - | 저는 반년 전부터 어학원에서 독일어를 배우고 있어요.
 inv(seit einem halben Jahr) | [Seit einem halben Jahr] {lerne} ich in einer Sprachschule Deutsch.
 @+ ki04 | Ich brauche es für meine Arbeit. | 반년 전부터 저는 어학원에서 독일어를 배우고 있어요. 일 때문에 독일어가 필요해요.
@@ -1702,7 +1702,7 @@ nomen(mit Balkon) | Ich {suche} eine Wohnung [mit Balkon].
 @+ kc02 | - | 저는 발코니가 있는 집을 구하고 있어요.
 nomen(hell) | Ich {suche} eine [helle] Wohnung mit Balkon.
 @+ kc03 | - | 저는 발코니가 있는 밝은 집을 구하고 있어요.
-angabe(seit drei Monaten) | Ich {suche} [seit drei Monaten] eine helle Wohnung mit Balkon. / Seit drei Monaten suche ich eine helle Wohnung mit Balkon.
+angabe(seit drei Monaten) | Ich {suche} [seit drei Monaten] eine helle Wohnung mit Balkon. / Seit drei Monaten suche ich eine helle Wohnung mit Balkon. / ~Ich suche eine helle Wohnung mit Balkon seit drei Monaten.
 @+ kc04 | - | 저는 석 달 전부터 발코니가 있는 밝은 집을 구하고 있어요.
 inv(seit drei Monaten) | [Seit drei Monaten] {suche} ich eine helle Wohnung mit Balkon.
 @+ kc05 | Sie ist nicht zu teuer. | 석 달 전부터 저는 발코니가 있는 밝은 집을 구하고 있어요. 그 집은 너무 비싸지 않아요.
@@ -1713,7 +1713,7 @@ null(aber) | Seit drei Monaten {suche} ich eine helle Wohnung mit Balkon, die ni
 
 % k05 | B1 | 감기 | 감기에 걸려서 그는 오늘 집에 있어야 하지만, 내일은 다시 출근해요.
 @ kd01 | Er bleibt zu Hause. | 그는 집에 있어요.
-angabe(heute) | Er {bleibt} [heute] zu Hause. / Heute bleibt er zu Hause.
+angabe(heute) | Er {bleibt} [heute] zu Hause. / Heute bleibt er zu Hause. / Zu Hause bleibt er heute.
 @+ kd02 | Er ist erkältet. | 그는 오늘 집에 있어요. 감기에 걸렸어요.
 sub(weil) | Er {bleibt} heute zu Hause, [weil] er erkältet {ist}. / [Weil] er erkältet {ist}, {bleibt} er heute zu Hause.
 @+ kd03 | - | 그는 감기에 걸려서 오늘 집에 있어요.
@@ -1721,27 +1721,27 @@ vorn(weil) | [Weil] er erkältet {ist}, {bleibt} er heute zu Hause. / ~Er bleibt
 @+ kd04 | - | 감기에 걸려서 그는 오늘 집에 있어요.
 klammer(müssen) | Weil er erkältet {ist}, {muss} er heute zu Hause {bleiben}.
 @+ kd05 | Morgen geht er wieder zur Arbeit. | 감기에 걸려서 그는 오늘 집에 있어야 해요. 내일은 다시 출근해요.
-null(aber) | Weil er erkältet {ist}, {muss} er heute zu Hause {bleiben}, [aber] morgen {geht} er wieder zur Arbeit.
+null(aber) | Weil er erkältet {ist}, {muss} er heute zu Hause {bleiben}, [aber] morgen {geht} er wieder zur Arbeit. / Weil er erkältet ist, muss er heute zu Hause bleiben, aber er geht morgen wieder zur Arbeit.
 %end
 
 % k06 | B1 | 생일 선물 | 저는 여동생에게 생일 선물로, 그 애가 오래전부터 읽고 싶어 하던 책을 줬어요.
 @ ke01 | Ich schenke ein Buch. | 저는 책을 선물해요.
 datakk(meiner Schwester) | Ich {schenke} [meiner Schwester] ein Buch.
 @+ ke02 | - | 저는 여동생에게 책을 선물해요.
-angabe(zum Geburtstag) | Ich {schenke} meiner Schwester [zum Geburtstag] ein Buch. / Zum Geburtstag schenke ich meiner Schwester ein Buch.
+angabe(zum Geburtstag) | Ich {schenke} meiner Schwester [zum Geburtstag] ein Buch. / Zum Geburtstag schenke ich meiner Schwester ein Buch. / Ich schenke meiner Schwester ein Buch zum Geburtstag.
 @+ ke03 | - | 저는 여동생에게 생일 선물로 책을 줘요.
-klammer(Perfekt) | Ich {habe} meiner Schwester zum Geburtstag ein Buch {geschenkt}.
+klammer(Perfekt) | Ich {habe} meiner Schwester zum Geburtstag ein Buch {geschenkt}. / Zum Geburtstag habe ich meiner Schwester ein Buch geschenkt. / Ich habe meiner Schwester ein Buch zum Geburtstag geschenkt.
 @+ ke04 | - | 저는 여동생에게 생일 선물로 책을 줬어요.
-mitte(meiner Schwester → ihr) | Ich {habe} [ihr] zum Geburtstag ein Buch {geschenkt}.
+mitte(meiner Schwester → ihr) | Ich {habe} [ihr] zum Geburtstag ein Buch {geschenkt}. / Zum Geburtstag habe ich ihr ein Buch geschenkt.
 @+ ke05 | Sie wollte das Buch schon lange lesen. | 저는 그 애에게 생일 선물로 책을 줬어요. 그 애는 그 책을 오래전부터 읽고 싶어 했어요.
 rel | Ich {habe} ihr zum Geburtstag ein Buch {geschenkt}, [das] sie schon lange {lesen} {wollte}. / Ich {habe} ihr zum Geburtstag ein Buch, [das] sie schon lange {lesen} {wollte}, {geschenkt}. | 문장 끝에 동사 하나만 남으면 관계문을 그 뒤로 보내는 것이 자연스러워요.
 %end
 
 % k07 | B1 | 여름휴가 | 우리는 8월에 스페인어를 배우러 2주 동안 스페인에 갈 계획이에요.
 @ kf01 | Wir fliegen nach Spanien. | 우리는 스페인에 가요.
-angabe(im August) | Wir {fliegen} [im August] nach Spanien. / Im August fliegen wir nach Spanien.
+angabe(im August) | Wir {fliegen} [im August] nach Spanien. / Im August fliegen wir nach Spanien. / Nach Spanien fliegen wir im August. / ~Wir fliegen nach Spanien im August.
 @+ kf02 | - | 우리는 8월에 스페인에 가요.
-angabe(für zwei Wochen) | Wir {fliegen} im August [für zwei Wochen] nach Spanien. / Im August fliegen wir für zwei Wochen nach Spanien.
+angabe(für zwei Wochen) | Wir {fliegen} im August [für zwei Wochen] nach Spanien. / Im August fliegen wir für zwei Wochen nach Spanien. / Für zwei Wochen fliegen wir im August nach Spanien. / Nach Spanien fliegen wir im August für zwei Wochen.
 @+ kf03 | Das haben wir vor. | 우리는 8월에 2주 동안 스페인에 가요. 그럴 계획이에요.
 zuinf | Wir {haben} {vor}, im August für zwei Wochen nach Spanien {zu fliegen}.
 @+ kf04 | Wir wollen dort Spanisch lernen. | 우리는 8월에 2주 동안 스페인에 갈 계획이에요. 거기서 스페인어를 배우려고 해요.
@@ -1752,7 +1752,7 @@ umzu(um … zu) | Wir {haben} {vor}, im August für zwei Wochen nach Spanien {zu
 @ kg01 | Er geht joggen. | 그는 달리기를 해요.
 angabe(jeden Morgen) | Er {geht} [jeden Morgen] {joggen}. / Jeden Morgen geht er joggen.
 @+ kg02 | - | 그는 매일 아침 달리기를 해요.
-angabe(im Park) | Er {geht} jeden Morgen [im Park] {joggen}. / Jeden Morgen geht er im Park joggen.
+angabe(im Park) | Er {geht} jeden Morgen [im Park] {joggen}. / Jeden Morgen geht er im Park joggen. / Im Park geht er jeden Morgen joggen.
 @+ kg03 | Es regnet oft. | 그는 매일 아침 공원에서 달려요. 비가 자주 와요.
 sub(obwohl) | Er {geht} jeden Morgen im Park {joggen}, [obwohl] es oft {regnet}. / [Obwohl] es oft {regnet}, {geht} er jeden Morgen im Park {joggen}.
 @+ kg04 | - | 그는 비가 자주 오는데도 매일 아침 공원에서 달려요.
@@ -1765,7 +1765,7 @@ umzu(um … zu) | Trotz des Regens {geht} er jeden Morgen im Park {joggen}, [um]
 
 % k09 | B2 | 내일 회의 | 사장님이 제때 돌아오면, 새 프로젝트에 대한 회의는 내일 대회의실에서 열려요.
 @ kh01 | Die Besprechung findet statt. | 회의가 열려요.
-angabe(im großen Saal · morgen) | Die Besprechung {findet} [morgen] [im großen Saal] {statt}. / Morgen findet die Besprechung im großen Saal statt.
+angabe(im großen Saal · morgen) | Die Besprechung {findet} [morgen] [im großen Saal] {statt}. / Morgen findet die Besprechung im großen Saal statt. / Im großen Saal findet die Besprechung morgen statt.
 @+ kh02 | - | 회의는 내일 대회의실에서 열려요.
 nomen(über das neue Projekt) | Die Besprechung [über das neue Projekt] {findet} morgen im großen Saal {statt}.
 @+ kh03 | - | 새 프로젝트에 대한 회의는 내일 대회의실에서 열려요.
@@ -1789,35 +1789,840 @@ kurz2(laut) | [Laut einer neuen Studie der Universität] {verbessern} regelmäß
 
 % k11 | A2 | 저녁 초대 | 새집으로 이사해서 우리는 토요일에 너희를 저녁 식사에 초대하고 싶어.
 @ km01 | Wir laden euch ein. | 우리가 너희를 초대할게.
-klprap(zum Abendessen) | Wir {laden} euch [zum Abendessen] {ein}.
+klprap(zum Abendessen) | Wir {laden} euch [zum Abendessen] {ein}. / Zum Abendessen laden wir euch ein.
 @+ km02 | - | 우리가 너희를 저녁 식사에 초대할게.
-angabe(am Samstag) | Wir {laden} euch [am Samstag] zum Abendessen {ein}. / Am Samstag laden wir euch zum Abendessen ein.
+angabe(am Samstag) | Wir {laden} euch [am Samstag] zum Abendessen {ein}. / Am Samstag laden wir euch zum Abendessen ein. / Zum Abendessen laden wir euch am Samstag ein.
 @+ km03 | - | 우리가 토요일에 너희를 저녁 식사에 초대할게.
-klammer(möchten) | Wir {möchten} euch am Samstag zum Abendessen {einladen}. / Am Samstag möchten wir euch zum Abendessen einladen.
+klammer(möchten) | Wir {möchten} euch am Samstag zum Abendessen {einladen}. / Am Samstag möchten wir euch zum Abendessen einladen. / Zum Abendessen möchten wir euch am Samstag einladen.
 @+ km04 | Wir sind in eine neue Wohnung gezogen. | 우리는 토요일에 너희를 저녁 식사에 초대하고 싶어. 우리는 새집으로 이사했어.
 sub(weil) | Wir {möchten} euch am Samstag zum Abendessen {einladen}, [weil] wir in eine neue Wohnung {gezogen} {sind}. / [Weil] wir in eine neue Wohnung {gezogen} {sind}, {möchten} wir euch am Samstag zum Abendessen {einladen}.
 %end
 
 % k12 | B1 | 면접 준비 | 저는 일주일 전부터 새 회사의 면접을 준비하고 있지만, 그래도 많이 긴장돼요.
 @ kn01 | Ich bereite mich vor. | 저는 준비해요.
-klprap(auf das Vorstellungsgespräch) | Ich {bereite} mich [auf das Vorstellungsgespräch] {vor}.
+klprap(auf das Vorstellungsgespräch) | Ich {bereite} mich [auf das Vorstellungsgespräch] {vor}. / Auf das Vorstellungsgespräch bereite ich mich vor.
 @+ kn02 | - | 저는 면접을 준비해요.
-angabe(seit einer Woche) | Ich {bereite} mich [seit einer Woche] auf das Vorstellungsgespräch {vor}. / Seit einer Woche bereite ich mich auf das Vorstellungsgespräch vor.
+angabe(seit einer Woche) | Ich {bereite} mich [seit einer Woche] auf das Vorstellungsgespräch {vor}. / Seit einer Woche bereite ich mich auf das Vorstellungsgespräch vor. / Auf das Vorstellungsgespräch bereite ich mich seit einer Woche vor.
 @+ kn03 | - | 저는 일주일 전부터 면접을 준비하고 있어요.
 nomen(bei der neuen Firma) | Ich {bereite} mich seit einer Woche auf das Vorstellungsgespräch [bei der neuen Firma] {vor}.
 @+ kn04 | Ich bin sehr nervös. | 저는 일주일 전부터 새 회사의 면접을 준비하고 있어요. 많이 긴장돼요.
-adv(trotzdem) | Ich {bereite} mich seit einer Woche auf das Vorstellungsgespräch bei der neuen Firma {vor}, [trotzdem] {bin} ich sehr nervös.
+adv(trotzdem) | Ich {bereite} mich seit einer Woche auf das Vorstellungsgespräch bei der neuen Firma {vor}, [trotzdem] {bin} ich sehr nervös. / ~Ich bereite mich seit einer Woche auf das Vorstellungsgespräch bei der neuen Firma vor, ich bin trotzdem sehr nervös.
 %end
 
 % k13 | B2 | 늦는 기차 | 철도 회사는 눈이 많이 와서 기차가 예정보다 늦게 뮌헨에 도착한다고 알려요.
 @ ko01 | Der Zug kommt später an. | 기차가 더 늦게 도착해요.
 vergl(als geplant) | Der Zug {kommt} später {an} [als geplant]. / ~Der Zug kommt später als geplant an.
 @+ ko02 | - | 기차가 예정보다 늦게 도착해요.
-klprap(in München) | Der Zug + {kommt} + später + [in München] + {an} + als geplant. / Der Zug {kommt} [in München] später {an} als geplant.
+klprap(in München) | Der Zug + {kommt} + später + [in München] + {an} + als geplant. / Der Zug {kommt} [in München] später {an} als geplant. / In München kommt der Zug später an als geplant.
 @+ ko03 | Es schneit stark. | 기차가 예정보다 늦게 뮌헨에 도착해요. 눈이 많이 와요.
 sub(weil) | Der Zug + {kommt} + später + in München + {an} + als geplant, + [weil] + es + stark + {schneit}. / [Weil] es stark {schneit}, {kommt} der Zug später in München {an} als geplant.
 @+ ko04 | - | 눈이 많이 와서 기차가 예정보다 늦게 뮌헨에 도착해요.
 kurz(wegen) | [Wegen des starken Schnees] + {kommt} + der Zug + später + in München + {an} + als geplant. / Der Zug {kommt} [wegen des starken Schnees] später in München {an} als geplant. / [Wegen des starken Schneefalls] {kommt} der Zug später in München {an} als geplant. / Der Zug {kommt} [wegen des starken Schneefalls] später in München {an} als geplant. | schneien → der Schnee, 부사 stark → 형용사 starken(2격 남성).
 @+ ko05 | - | 눈이 많이 와서 기차가 예정보다 늦게 뮌헨에 도착해요.
 nsverb(Die Bahn meldet, dass …) | Die Bahn + {meldet}, + [dass] + der Zug + wegen des starken Schnees + später + in München + {ankommt} + als geplant. / Die Bahn {meldet}, [dass] wegen des starken Schnees der Zug später in München {ankommt} als geplant.
+%end
+
+# ═════════ 2026-12 더한 문항: 문형마다 12문장 이상 ═════════
+
+# ── 문형 · 주어 + sein + 명사 · 형용사 (더함)
+@ se07 | - | 제 어머니는 교사예요.
+sein | Meine Mutter {ist} Lehrerin. / ^eine Lehrerin
+@ se08 | - | 그 집은 아주 오래됐어요.
+sein | Das Haus {ist} sehr alt.
+@ se09 | - | 수프가 식어요.
+sein | Die Suppe {wird} kalt.
+@ se10 | - | 제 남동생은 아직 학생이에요.
+sein | Mein Bruder {ist} noch Schüler. / ^einen Schüler
+@ se11 | - | 제 딸은 올해 여섯 살이 돼요.
+sein | Meine Tochter {wird} dieses Jahr sechs. / Dieses Jahr wird meine Tochter sechs.
+@ se12 | - | 그 가게는 일요일에도 닫혀 있어요.
+sein | Das Geschäft {bleibt} am Sonntag geschlossen. / Am Sonntag bleibt das Geschäft geschlossen.
+
+# ── 문형 · 주어 + 동사 + 4격 (더함)
+@ ak07 | - | 저는 오빠가 한 명 있어요.
+akk | Ich {habe} einen Bruder. / ^ein Bruder
+@ ak08 | - | 그는 매일 아침 신문을 읽어요.
+akk | Er {liest} jeden Morgen die Zeitung. / Jeden Morgen liest er die Zeitung.
+@ ak09 | - | 우리는 그 선생님을 좋아해요.
+akk | Wir {mögen} den Lehrer. / ^der Lehrer
+@ ak10 | - | 저는 커피 한 잔을 주문해요.
+akk | Ich {bestelle} einen Kaffee. / ^ein Kaffee
+@ ak11 | - | 그녀는 오늘 남자 친구를 만나요.
+akk | Sie {trifft} heute ihren Freund. / Heute trifft sie ihren Freund. / ^ihr Freund
+@ ak12 | - | 저는 그 문장을 이해하지 못해요.
+akk | Ich {verstehe} den Satz nicht. / ^der Satz
+
+# ── 문형 · 주어 + 동사 + 3격 (더함)
+@ da12 | Kannst du mich kurz unterstützen? | 나 좀 잠깐 도와줄 수 있어?
+dat(helfen) | {Kannst} du mir kurz {helfen}? / ^mich
+
+# ── 문형 · 주어 + 동사 + 3격 + 4격 (더함)
+@ dk08 | - | 할머니가 아이들에게 이야기를 들려줘요.
+datakk | Die Großmutter {erzählt} den Kindern eine Geschichte. / ^die Kinder
+@ dk09 | - | 그는 아들에게 자전거를 사 줘요.
+datakk | Er {kauft} seinem Sohn ein Fahrrad. / ^seinen Sohn
+@ dk10 | Ich schreibe eine Postkarte. | 저는 엽서를 써요.
+datakk(meinen Eltern) | Ich {schreibe} [meinen Eltern] eine Postkarte.
+@ dk11 | Sie zeigt die Fotos. | 그녀는 사진을 보여 줘요.
+datakk(ihrer Freundin) | Sie {zeigt} [ihrer Freundin] die Fotos.
+
+# ── 문형 · 장소 (어디에) · 방향 (어디로) (더함)
+@ or09 | - | 고양이는 침대 밑에 누워 있어요.
+ort | Die Katze {liegt} unter dem Bett. / Unter dem Bett liegt die Katze. / ^unter das Bett
+@ or10 | - | 저는 책들을 책장에 꽂아요.
+ort | Ich {stelle} die Bücher ins Regal. / Ins Regal stelle ich die Bücher. / ^im Regal
+@ or11 | - | 책들은 책장에 꽂혀 있어요.
+ort | Die Bücher {stehen} im Regal. / Im Regal stehen die Bücher. / ^ins Regal
+@ or12 | - | 우리는 저녁에 영화관에 가요.
+ort | Wir {gehen} am Abend ins Kino. / Am Abend gehen wir ins Kino. / Ins Kino gehen wir am Abend. / ^im Kino
+
+# ── 문형 · es 문형 (더함)
+@ es09 | - | 여기는 겨울에 아주 추워요.
+es | Hier {ist} es im Winter sehr kalt. / Im Winter ist es hier sehr kalt. / Es ist hier im Winter sehr kalt. / Es ist im Winter hier sehr kalt.
+@ es10 | - | 벌써 자정이 다 됐어요.
+es | Es {ist} schon fast Mitternacht.
+@ es11 | - | 어머니는 다시 좋아지셨어요.
+es | Meiner Mutter {geht} es wieder besser. / Es geht meiner Mutter wieder besser. / ^meine Mutter
+@ es12 | - | 이 책은 우정에 관한 이야기예요.
+es | In diesem Buch {geht} es um Freundschaft. / Es geht in diesem Buch um Freundschaft.
+
+# ── 문형 · 주어 + 동사 + sich (더함)
+@ rf11 | - | 아이들은 지금 이를 닦고 있어요.
+refl | Die Kinder {putzen} sich gerade die Zähne. / Gerade putzen sich die Kinder die Zähne.
+@ rf12 | - | 그는 주말에만 면도해요.
+refl | Er {rasiert} sich nur am Wochenende. / Nur am Wochenende rasiert er sich.
+
+# ── 문형 · 동사 + 원형(zu 없이) (더함)
+@ iv10 | - | 우리는 내일 수영하러 가요.
+infv | Wir {gehen} morgen {schwimmen}. / Morgen gehen wir schwimmen.
+@ iv11 | - | 옆집 사람이 노래하는 소리가 들려요.
+infv | Ich {höre} den Nachbarn {singen}. / ^der Nachbar
+@ iv12 | - | 그는 그 그림 앞에 멈춰 서요.
+infv | Er {bleibt} vor dem Bild {stehen}. / Vor dem Bild bleibt er stehen.
+
+# ── 문형 · 주어 + 동사 + 전치사 목적어 (더함)
+@ pr10 | - | 그는 날씨에 대해 불평해요.
+prap | Er {beschwert} sich über das Wetter. / Über das Wetter beschwert er sich. / ^auf das Wetter
+@ pr11 | - | 우리는 다음 시험을 준비하고 있어요.
+prap | Wir {bereiten} uns auf die nächste Prüfung {vor}. / Auf die nächste Prüfung bereiten wir uns vor. / ^für die nächste Prüfung
+@ pr12 | - | 빠른 답장에 감사드려요.
+prap | Ich {bedanke} mich für die schnelle Antwort. / Für die schnelle Antwort bedanke ich mich. / ^auf die schnelle Antwort
+
+# ── 문형 · 4격 + 설명하는 말 (더함)
+@ aj07 | - | 그 음악이 저를 행복하게 해요.
+akkadj | Die Musik {macht} mich glücklich. / ^mir
+@ aj08 | - | 우리는 딸의 이름을 미아라고 지어요.
+akkadj | Wir {nennen} unsere Tochter Mia.
+@ aj09 | - | 많은 사람이 그를 천재라고 여겨요.
+akkadj | Viele {halten} ihn für ein Genie. / ^ihm
+@ aj10 | - | 저는 그 질문이 너무 어렵다고 생각해요.
+akkadj | Ich {finde} die Frage zu schwer.
+@ aj11 | - | 그 일은 저를 피곤하게 해요.
+akkadj | Die Arbeit {macht} mich müde. / ^mir
+@ aj12 | - | 그녀는 방을 노랗게 칠해요.
+akkadj | Sie {streicht} das Zimmer gelb.
+
+# ── 문형 · lassen + 원형 (더함)
+@ la07 | - | 우리는 집을 새로 칠하게 맡겨요.
+lassen | Wir {lassen} die Wohnung neu {streichen}.
+@ la08 | - | 저는 의사에게 진찰을 받아요.
+lassen | Ich {lasse} mich vom Arzt {untersuchen}. / Vom Arzt lasse ich mich untersuchen. / ^mir
+@ la09 | - | 부모님은 저를 혼자 여행하게 두지 않아요.
+lassen | Meine Eltern {lassen} mich nicht allein {reisen}. / ^mir
+@ la10 | - | 그는 손님들을 오래 기다리게 해요.
+lassen | Er {lässt} die Gäste lange {warten}.
+@ la11 | - | 잠깐 생각할 시간을 주세요.
+lassen | {Lassen} Sie mich bitte kurz {nachdenken}! / Lassen Sie mich kurz nachdenken! / Bitte lassen Sie mich kurz nachdenken!
+@ la12 | - | 저는 우산을 사무실에 두고 왔어요.
+lassen | Ich {habe} meinen Regenschirm im Büro {liegen lassen}. / Ich {habe} meinen Regenschirm im Büro {liegen gelassen}. / Im Büro {habe} ich meinen Regenschirm {liegen lassen}. / Im Büro {habe} ich meinen Regenschirm {liegen gelassen}.
+
+# ── 문형 · 주어 + 동사 + als + 명사 (더함)
+@ al09 | - | 그는 큰 회사에서 통역사로 일해요.
+als | Er {arbeitet} [als Dolmetscher] bei einer großen Firma. / Er arbeitet bei einer großen Firma als Dolmetscher. / Bei einer großen Firma arbeitet er als Dolmetscher. / Als Dolmetscher arbeitet er bei einer großen Firma. / ^als ein Dolmetscher
+@ al10 | - | 우리는 그 상자를 탁자로 써요.
+als | Wir {benutzen} die Kiste [als Tisch]. / ^wie Tisch
+@ al11 | - | 그는 친구로서 저에게 조언을 해 줬어요.
+als | [Als Freund] {hat} er mir einen Rat {gegeben}. / Er {hat} mir [als Freund] einen Rat {gegeben}.
+@ al12 | - | 그 도시는 대학 도시로 유명해요.
+als | Die Stadt {ist} [als Universitätsstadt] bekannt. / ^wie Universitätsstadt
+
+# ── 문형 · brauchen + nicht · nur + zu + 원형 (더함)
+@ br10 | Du musst nicht alles allein machen. | 모든 걸 혼자 할 필요는 없어.
+brauchen | Du {brauchst} [nicht] alles allein {zu machen}.
+@ br11 | Sie müssen nur den Knopf drücken. | 버튼만 누르시면 돼요.
+brauchen | Sie {brauchen} [nur] den Knopf {zu drücken}.
+@ br12 | Wir müssen morgen nicht früh aufstehen. | 우리는 내일 일찍 일어나지 않아도 돼요.
+brauchen | Wir {brauchen} morgen [nicht] früh {aufzustehen}. / Morgen {brauchen} wir [nicht] früh {aufzustehen}. / ^aufstehen
+
+# ── 문형 · scheinen + zu + 원형 (더함)
+@ sn09 | Anscheinend kennt sie die Antwort. | 그녀는 답을 아는 것 같아요.
+scheinen | Sie {scheint} die Antwort {zu kennen}. / ^kennt
+@ sn10 | Es scheint, dass ihr müde seid. | 너희는 피곤한 것 같아.
+scheinen | Ihr {scheint} müde {zu sein}. / ^seid
+@ sn11 | Der Chef ist anscheinend schon gegangen. | 사장님은 벌써 가신 것 같아요.
+scheinen | Der Chef {scheint} schon {gegangen zu sein}.
+@ sn12 | Anscheinend gefällt den Kindern das Geschenk. | 아이들은 선물이 마음에 드는 것 같아요.
+scheinen | Das Geschenk {scheint} den Kindern {zu gefallen}. / Den Kindern {scheint} das Geschenk {zu gefallen}.
+
+# ── 자리 · 첫 자리 바꾸기 · 묻는 문장 (더함)
+@ sb17 | Wir essen heute Abend Pizza. | 우리는 오늘 저녁에 피자를 먹어요.
+inv(heute Abend) | [Heute Abend] {essen} wir Pizza.
+@ sb18 | Du kommst aus Busan. | 너는 부산에서 왔어.
+frage(Ja/Nein-Frage) | {Kommst} du aus Busan?
+@ sb19 | Der Bus nach Köln fährt um zehn Uhr ab. | 쾰른행 버스는 열 시에 출발해요.
+frage(Wann …?) | [Wann] {fährt} der Bus nach Köln {ab}? | 묻는 부분(um zehn Uhr)이 의문사로 바뀌어요. 분리 전철(ab)은 질문에서도 문장 끝에 와요.
+@ sb20 | Das Buch kostet zwölf Euro. | 그 책은 12유로예요.
+frage(Wie viel …?) | [Wie viel] {kostet} das Buch? / [Was] {kostet} das Buch? | 묻는 부분(zwölf Euro)이 의문사로 바뀌어요.
+@ sb21 | Ihr habt morgen Zeit. | 너희는 내일 시간이 있어.
+frage(Ja/Nein-Frage) | {Habt} ihr morgen Zeit?
+@ sb22 | Peter geht am Samstag ins Kino. | 페터는 토요일에 영화관에 가요.
+frage(Wohin …?) | [Wohin] {geht} Peter am Samstag? | 묻는 부분(ins Kino)이 의문사로 바뀌어요.
+@ sb23 | Sie sprechen Deutsch. | 당신은 독일어를 해요.
+frage(Ja/Nein-Frage) | {Sprechen} Sie Deutsch?
+
+# ── 자리 · 부정어 nicht (더함)
+@ ni09 | Das Restaurant ist teuer. | 그 식당은 비싸요.
+nicht | Das Restaurant {ist} [nicht] teuer.
+@ ni10 | Ich habe ihn auf der Party gesehen. | 저는 파티에서 그를 봤어요.
+nicht | Ich {habe} ihn auf der Party [nicht] {gesehen}. / Auf der Party {habe} ich ihn [nicht] {gesehen}.
+@ ni11 | Wir gehen heute ins Kino. | 우리는 오늘 영화관에 가요.
+nicht | Wir {gehen} heute [nicht] ins Kino. / Heute {gehen} wir [nicht] ins Kino. / Ins Kino gehen wir heute nicht.
+@ ni12 | Er hat mir geholfen. | 그는 저를 도와줬어요.
+nicht | Er {hat} mir [nicht] {geholfen}.
+
+# ── 자리 · 비교하는 말의 자리 · 종속절 끝의 동사 (더함)
+@ vg10 | Er hat mehr gearbeitet. | 그는 더 많이 일했어요.
+vergl(als seine Kollegen) | Er {hat} mehr {gearbeitet} [als seine Kollegen]. / ~Er hat mehr als seine Kollegen gearbeitet.
+@ vg11 | Ich möchte genauso gut Deutsch sprechen. | 저는 독일어를 똑같이 잘하고 싶어요.
+vergl(wie du) | Ich {möchte} genauso gut Deutsch {sprechen} [wie du]. / ~Ich möchte genauso gut wie du Deutsch sprechen. / ~Ich möchte genauso gut Deutsch wie du sprechen.
+@ nv11 | Sie musste gestern lange arbeiten. | 그녀는 어제 오래 일해야 했어요.
+nsverb(Er sagt, dass …) | Er {sagt}, [dass] sie gestern lange {arbeiten} {musste}.
+
+# ── 늘리기 · 명사 늘리기 · zu + 원형 (더함)
+@ nm09 | Ich trinke einen Tee. | 저는 차를 마셔요.
+nomen(heiß · mit Zitrone) | Ich {trinke} einen [heißen] Tee [mit Zitrone].
+@ in12 | Ich rufe dich heute Abend an. Ich verspreche es. | 오늘 저녁에 전화할게. 약속해.
+zuinf | Ich {verspreche}, dich heute Abend {anzurufen}. | 분리동사는 한 단어로 써요: an + zu + rufen → anzurufen.
+@ in13 | Sie lernt jeden Tag neue Wörter. Sie versucht es. | 그녀는 매일 새 단어를 외워요. 그렇게 하려고 애써요.
+zuinf | Sie {versucht}, jeden Tag neue Wörter [zu] {lernen}.
+@ in14 | Wir besuchen euch im Sommer. Wir planen es. | 우리는 여름에 너희를 찾아가. 그럴 계획이야.
+zuinf | Wir {planen}, euch im Sommer [zu] {besuchen}.
+@ in15 | Er raucht nicht mehr. Er hat aufgehört. | 그는 이제 담배를 피우지 않아요. 끊었어요.
+zuinf | Er {hat} {aufgehört}, [zu] {rauchen}. | 「그만두었다」에 이미 하지 않는다는 뜻이 있어서 부정어(nicht mehr)는 빼요.
+@ in16 | Ich habe Angst, dass ich den Zug verpasse. | 기차를 놓칠까 봐 걱정이에요.
+zuinf | Ich {habe} Angst, den Zug [zu] {verpassen}. / ^verpasse
+
+# ── 늘리기 · 동격 (더함)
+@ ap10 | Morgen treffe ich Herrn Park. Er ist ein alter Freund meines Vaters. | 내일 저는 박 선생님을 만나요. 그분은 아버지의 오랜 친구예요.
+appos | Morgen {treffe} ich Herrn Park, [einen alten Freund meines Vaters]. / ^ein alter Freund meines Vaters | 앞 명사(Herrn Park)가 4격이라서 동격도 4격: einen alten Freund.
+@ ap11 | Wir waren in Heidelberg. Heidelberg ist eine der schönsten Städte Deutschlands. | 우리는 하이델베르크에 있었어요. 하이델베르크는 독일에서 손꼽히게 아름다운 도시예요.
+appos | Wir {waren} in Heidelberg, [einer der schönsten Städte Deutschlands]. / ^eine der schönsten Städte Deutschlands | in 뒤의 3격에 맞춰 동격도 3격: einer der schönsten Städte.
+@ ap12 | Frau Lee leitet das Projekt. Sie ist unsere neue Kollegin. | 이 선생님이 그 프로젝트를 이끌어요. 그분은 우리의 새 동료예요.
+appos | Frau Lee, [unsere neue Kollegin], {leitet} das Projekt.
+
+# ── 늘리기 · 명사 앞 긴 수식어 (더함)
+@ at17 | Die Kinder stören die Nachbarn. Sie spielen im Hof. | 아이들이 이웃들을 방해해요. 아이들은 마당에서 놀고 있어요.
+part | Die [im Hof spielenden] Kinder {stören} die Nachbarn. / ^spielen | 지금 하고 있는 동작은 현재분사(원형 + d) + 형용사 어미: spielen → spielend → die spielenden Kinder.
+@ at18 | Der Brief liegt auf dem Tisch. Er wurde gestern geschrieben. | 편지는 탁자 위에 있어요. 그 편지는 어제 쓰였어요.
+part | Der [gestern geschriebene] Brief {liegt} auf dem Tisch. / ^geschrieben | 이미 된 일은 과거분사 + 형용사 어미: geschrieben → der geschriebene Brief.
+@ at19 | Ich höre die Vögel. Sie singen im Garten. | 새소리가 들려요. 새들은 정원에서 노래해요.
+part | Ich {höre} die [im Garten singenden] Vögel. / ^singen | 현재분사(원형 + d) + 형용사 어미: singen → singend → die singenden Vögel.
+@ at20 | Das Auto gehört meinem Nachbarn. Es wurde frisch gewaschen. | 그 차는 제 이웃의 것이에요. 그 차는 방금 세차했어요.
+part | Das [frisch gewaschene] Auto {gehört} meinem Nachbarn. / ^gewaschen | 과거분사 + 형용사 어미: gewaschen → das gewaschene Auto.
+@ at21 | Wir helfen den Menschen. Sie wurden bei dem Unfall verletzt. | 우리는 그 사람들을 도와요. 그들은 사고로 다쳤어요.
+part | Wir {helfen} den [bei dem Unfall verletzten] Menschen. / Wir {helfen} den [beim Unfall verletzten] Menschen. / ^verletzt | helfen 뒤의 3격 복수라서 분사에도 어미 -en: den verletzten Menschen.
+
+# ── 늘리기 · 명사 앞 긴 수식어 2 (더함)
+@ gd09 | Das sind die Unterlagen. Sie müssen eingereicht werden. | 이것이 그 서류예요. 그 서류는 제출해야 해요.
+gerundiv | Das {sind} die [einzureichenden] Unterlagen. / ^eingereicht
+@ gd10 | Der Betrag ist hoch. Er muss überwiesen werden. | 금액이 커요. 그 금액은 이체해야 해요.
+gerundiv | Der [zu überweisende] Betrag {ist} hoch. / ^überwiesen
+@ gd11 | Das ist eine Entwicklung. Man kann sie nicht aufhalten. | 그것은 하나의 흐름이에요. 그 흐름은 막을 수 없어요.
+gerundiv | Das {ist} eine [nicht aufzuhaltende] Entwicklung. / ^aufhalten
+@ gd12 | Die Fragen stehen auf Seite zehn. Sie müssen beantwortet werden. | 질문은 10쪽에 있어요. 그 질문에 답해야 해요.
+gerundiv | Die [zu beantwortenden] Fragen {stehen} auf Seite zehn. / ^beantwortet
+
+# ── 잇기 · 종속절 잇기 3 (더함)
+@ sc11 | Wir warten hier. Dann hört der Regen auf. | 우리는 여기서 기다려요. 그러면 비가 그쳐요.
+sub3(bis) | Wir {warten} hier, [bis] der Regen {aufhört}. / [Bis] der Regen {aufhört}, {warten} wir hier.
+@ sc12 | Er hat die Prüfung bestanden. Er hat jeden Tag geübt. | 그는 시험에 합격했어요. 매일 연습했어요.
+sub3(indem) | Er {hat} die Prüfung {bestanden}, [indem] er jeden Tag {geübt} {hat}. / [Indem] er jeden Tag {geübt} {hat}, {hat} er die Prüfung {bestanden}.
+
+# ── 잇기 · 종속절을 명사구로 (더함)
+@ no09 | Obwohl es stark regnete, fand das Konzert statt. | 비가 많이 왔지만 콘서트는 열렸어요.
+kurz2(trotz) | [Trotz des starken Regens] {fand} das Konzert {statt}. / Das Konzert {fand} [trotz des starken Regens] {statt}. / [Trotz starken Regens] {fand} das Konzert {statt}. / Das Konzert {fand} [trotz starken Regens] {statt}. | obwohl → trotz + 2격. 동사(regnen)는 명사(der Regen)로, 부사(stark)는 형용사(des starken Regens)로 바뀌어요.
+@ no10 | Während er studierte, wohnte er bei seinen Eltern. | 그는 대학에 다니는 동안 부모님 댁에 살았어요.
+kurz2(während) | [Während seines Studiums] {wohnte} er bei seinen Eltern. / Er {wohnte} [während seines Studiums] bei seinen Eltern. / ^studierte | 접속사 während(~하는 동안)는 전치사 während + 2격으로. 주어(er)는 소유관사(seines)로 바뀌어요.
+@ no11 | Weil die Preise gestiegen sind, kaufen viele Menschen weniger. | 물가가 올라서 많은 사람이 덜 사요.
+kurz2(wegen) | [Wegen der gestiegenen Preise] {kaufen} viele Menschen weniger. / Viele Menschen {kaufen} [wegen der gestiegenen Preise] weniger. / [Wegen des Preisanstiegs] {kaufen} viele Menschen weniger. / Viele Menschen {kaufen} [wegen des Preisanstiegs] weniger. / [Wegen des Anstiegs der Preise] {kaufen} viele Menschen weniger. / Viele Menschen {kaufen} [wegen des Anstiegs der Preise] weniger. | weil → wegen + 2격. 동사의 과거분사(gestiegen)를 형용사로 써서 명사 앞에 둬요: die gestiegenen Preise.
+
+# ── 구문 · 공손한 부탁 (더함)
+@ hf11 | Warten Sie bitte einen Moment! | 잠깐만 기다려 주세요.
+bitte(Könnten Sie …?) | {Könnten} Sie bitte einen Moment {warten}? / Könnten Sie einen Moment warten? / Könnten Sie einen Moment bitte warten?
+@ hf12 | Hilf mir bitte kurz! | 나 좀 잠깐 도와줘.
+bitte(Würdest du …?) | {Würdest} du mir bitte kurz {helfen}? / Würdest du mir kurz helfen? / Würdest du mir kurz bitte helfen?
+
+# ── 구문 · Es ist + 형용사, … zu + 원형 (더함)
+@ ei09 | - | 새 친구를 사귀는 것은 쉬워요.
+esist | Es {ist} leicht, neue Freunde {zu finden}.
+@ ei10 | - | 여기서 담배를 피우는 것은 금지되어 있어요.
+esist | Es {ist} verboten, hier {zu rauchen}.
+@ ei11 | - | 외국어를 배우는 데는 시간이 오래 걸려요.
+esist | Es {dauert} lange, eine Fremdsprache {zu lernen}.
+@ ei12 | - | 미리 물어보는 것이 더 좋아요.
+esist | Es {ist} besser, vorher {zu fragen}.
+
+# ── 구문 · so + 형용사, dass … (더함)
+@ sd07 | Der Kaffee ist sehr heiß. Ich kann ihn noch nicht trinken. | 커피가 아주 뜨거워요. 아직 마실 수 없어요.
+sodass | Der Kaffee {ist} [so heiß], [dass] ich ihn noch nicht {trinken} {kann}.
+@ sd08 | Er hat sehr leise gesprochen. Niemand hat ihn gehört. | 그는 아주 작게 말했어요. 아무도 그의 말을 듣지 못했어요.
+sodass | Er {hat} [so leise] {gesprochen}, [dass] niemand ihn {gehört} {hat}. / Er {hat} [so leise] {gesprochen}, [dass] ihn niemand {gehört} {hat}.
+@ sd09 | Die Schuhe waren sehr teuer. Ich habe sie nicht gekauft. | 그 신발은 아주 비쌌어요. 저는 그 신발을 사지 않았어요.
+sodass | Die Schuhe {waren} [so teuer], [dass] ich sie nicht {gekauft} {habe}.
+@ sd10 | Der Zug war sehr voll. Wir mussten stehen. | 기차가 아주 붐볐어요. 우리는 서 있어야 했어요.
+sodass | Der Zug {war} [so voll], [dass] wir {stehen} {mussten}.
+@ sd11 | Es hat sehr stark geregnet. Das Spiel wurde abgesagt. | 비가 아주 많이 왔어요. 경기가 취소됐어요.
+sodass | Es {hat} [so stark] {geregnet}, [dass] das Spiel {abgesagt} {wurde}.
+@ sd12 | Sie ist sehr nett. Alle mögen sie. | 그녀는 아주 친절해요. 모두가 그녀를 좋아해요.
+sodass | Sie {ist} [so nett], [dass] alle sie {mögen}. / Sie {ist} [so nett], [dass] sie alle {mögen}.
+
+# ── 구문 · zu + 형용사, um … zu + 원형 (더함)
+@ zm06 | Das Kind ist noch sehr klein. Es kann nicht allein zur Schule gehen. | 아이가 아직 아주 어려요. 혼자 학교에 갈 수 없어요.
+zuum | Das Kind {ist} noch [zu klein], [um] allein zur Schule {zu gehen}.
+@ zm07 | Ich bin heute sehr müde. Ich kann nicht ausgehen. | 저는 오늘 아주 피곤해요. 외출할 수 없어요.
+zuum | Ich {bin} heute [zu müde], [um] {auszugehen}. / Heute {bin} ich [zu müde], [um] {auszugehen}. / ^ausgehen
+@ zm08 | Der Koffer ist sehr schwer. Man kann ihn nicht allein tragen. | 여행 가방이 아주 무거워요. 혼자서는 들 수 없어요.
+zuum | Der Koffer {ist} [zu schwer], [um] ihn allein {zu tragen}.
+@ zm09 | Wir haben sehr wenig Zeit. Wir können nicht alles besichtigen. | 우리는 시간이 아주 부족해요. 다 구경할 수 없어요.
+zuum | Wir {haben} [zu wenig Zeit], [um] alles {zu besichtigen}.
+@ zm10 | Er ist sehr schüchtern. Er kann nicht vor der Klasse sprechen. | 그는 수줍음이 아주 많아요. 반 친구들 앞에서 말하지 못해요.
+zuum | Er {ist} [zu schüchtern], [um] vor der Klasse {zu sprechen}.
+@ zm11 | Die Suppe ist sehr heiß. Man kann sie nicht sofort essen. | 수프가 아주 뜨거워요. 바로 먹을 수 없어요.
+zuum | Die Suppe {ist} [zu heiß], [um] sie sofort {zu essen}.
+@ zm12 | Ich war sehr aufgeregt. Ich konnte nicht schlafen. | 저는 아주 들떠 있었어요. 잠을 잘 수 없었어요.
+zuum | Ich {war} [zu aufgeregt], [um] {zu schlafen}.
+
+# ── 구문 · je + 비교급, desto + 비교급 (더함)
+@ pp14 | Man lernt länger. Man wird müder. | 더 오래 공부해요. 더 피곤해져요.
+je | [Je länger] man {lernt}, [desto müder] {wird} man. / [Je länger] man {lernt}, [umso müder] {wird} man.
+@ pp15 | Das Wetter ist besser. Die Leute sind fröhlicher. | 날씨가 더 좋아요. 사람들이 더 즐거워해요.
+je | [Je besser] das Wetter {ist}, [desto fröhlicher] {sind} die Leute. / [Je besser] das Wetter {ist}, [umso fröhlicher] {sind} die Leute.
+@ pp16 | Ich lese mehr. Ich lerne mehr Wörter. | 제가 더 많이 읽어요. 단어를 더 많이 배워요.
+je | [Je mehr] ich {lese}, [desto mehr Wörter] {lerne} ich. / [Je mehr] ich {lese}, [umso mehr Wörter] {lerne} ich.
+@ pp17 | Die Wohnung ist größer. Die Miete ist höher. | 집이 더 커요. 집세가 더 비싸요.
+je | [Je größer] die Wohnung {ist}, [desto höher] {ist} die Miete. / [Je größer] die Wohnung {ist}, [umso höher] {ist} die Miete.
+@ pp18 | Wir fahren früher los. Wir kommen früher an. | 우리가 더 일찍 출발해요. 더 일찍 도착해요.
+je | [Je früher] wir {losfahren}, [desto früher] {kommen} wir {an}. / [Je früher] wir {losfahren}, [umso früher] {kommen} wir {an}.
+@ pp19 | Er spricht langsamer. Ich verstehe ihn besser. | 그가 더 천천히 말해요. 제가 그의 말을 더 잘 알아들어요.
+je | [Je langsamer] er {spricht}, [desto besser] {verstehe} ich ihn. / [Je langsamer] er {spricht}, [umso besser] {verstehe} ich ihn.
+@ pp20 | Man isst gesünder. Man fühlt sich wohler. | 더 건강하게 먹어요. 몸이 더 가뿐해요.
+je | [Je gesünder] man {isst}, [desto wohler] {fühlt} man sich. / [Je gesünder] man {isst}, [umso wohler] {fühlt} man sich.
+@ pp21 | Das Hotel ist teurer. Der Service ist besser. | 호텔이 더 비싸요. 서비스가 더 좋아요.
+je | [Je teurer] das Hotel {ist}, [desto besser] {ist} der Service. / [Je teurer] das Hotel {ist}, [umso besser] {ist} der Service.
+
+# ── 구문 · einerseits …, andererseits … (더함)
+@ ea08 | Ich esse gern Süßes. Ich möchte gesund leben. | 저는 단것을 즐겨 먹어요. 건강하게 살고 싶기도 해요.
+einer | [Einerseits] {esse} ich gern Süßes, [andererseits] {möchte} ich gesund {leben}. / Ich {esse} [einerseits] gern Süßes, [andererseits] {möchte} ich gesund {leben}.
+@ ea09 | Der Job ist interessant. Er ist schlecht bezahlt. | 그 일은 흥미로워요. 보수는 적어요.
+einer | [Einerseits] {ist} der Job interessant, [andererseits] {ist} er schlecht bezahlt. / Der Job {ist} [einerseits] interessant, [andererseits] {ist} er schlecht bezahlt.
+@ ea10 | Wir wollen sparen. Wir möchten in den Urlaub fahren. | 우리는 돈을 아끼려고 해요. 휴가도 가고 싶어요.
+einer | [Einerseits] {wollen} wir {sparen}, [andererseits] {möchten} wir in den Urlaub {fahren}. / Wir {wollen} [einerseits] {sparen}, [andererseits] {möchten} wir in den Urlaub {fahren}.
+@ ea11 | Das Handy ist nützlich. Es kostet viel Zeit. | 휴대폰은 쓸모가 많아요. 시간을 많이 뺏어요.
+einer | [Einerseits] {ist} das Handy nützlich, [andererseits] {kostet} es viel Zeit. / Das Handy {ist} [einerseits] nützlich, [andererseits] {kostet} es viel Zeit.
+@ ea12 | Er arbeitet gern allein. Er braucht den Austausch mit anderen. | 그는 혼자 일하는 걸 좋아해요. 다른 사람들과의 교류도 필요해요.
+einer | [Einerseits] {arbeitet} er gern allein, [andererseits] {braucht} er den Austausch mit anderen. / Er {arbeitet} [einerseits] gern allein, [andererseits] {braucht} er den Austausch mit anderen.
+
+# ── 구문 · da(r)- + dass · zu (더함)
+@ dd09 | - | 저는 그가 약속을 지킬 거라고 믿어요.
+dadass | Ich {verlasse} mich [darauf], [dass] er sein Versprechen {hält}.
+@ dd10 | - | 그녀는 늦게 온 것을 사과했어요.
+dadass | Sie {hat} sich [dafür] {entschuldigt}, [dass] sie zu spät {gekommen} {ist}.
+@ dd11 | - | 그는 일자리를 잃을까 봐 두려워해요.
+dadass | Er {hat} Angst [davor], seine Stelle {zu verlieren}.
+@ dd12 | - | 네가 와 줘서 기뻐.
+dadass | Ich {freue} mich [darüber], [dass] du {gekommen} {bist}.
+
+# ── 구문 · 가정의 틀 (더함)
+@ ir10 | Sie hat kein Fahrrad. Sie fährt nicht mit dem Rad zur Arbeit. | 그녀는 자전거가 없어요. 자전거로 출근하지 않아요.
+wenn2 | [Wenn] sie ein Fahrrad {hätte}, {würde} sie mit dem Rad zur Arbeit {fahren}. / Sie würde mit dem Rad zur Arbeit fahren, wenn sie ein Fahrrad hätte.
+@ ir11 | Ich bin nicht gesund. Ich komme nicht mit. | 저는 몸이 좋지 않아요. 같이 가지 않아요.
+wenn2 | [Wenn] ich gesund {wäre}, {würde} ich {mitkommen}. / Ich würde mitkommen, wenn ich gesund wäre. / [Wenn] ich gesund {wäre}, {käme} ich {mit}.
+@ ir12 | Er hat keine Zeit. Er besucht uns nicht. | 그는 시간이 없어요. 우리를 찾아오지 않아요.
+wenn2 | [Wenn] er Zeit {hätte}, {würde} er uns {besuchen}. / Er würde uns besuchen, wenn er Zeit hätte.
+@ ir13 | Wir sind nicht in Berlin. Wir gehen nicht ins Museum. | 우리는 베를린에 있지 않아요. 박물관에 가지 않아요.
+wenn2 | [Wenn] wir in Berlin {wären}, {würden} wir ins Museum {gehen}. / Wir würden ins Museum gehen, wenn wir in Berlin wären. / [Wenn] wir in Berlin {wären}, {gingen} wir ins Museum.
+@ ir14 | Ich kann nicht gut kochen. Ich lade euch nicht zum Essen ein. | 저는 요리를 잘 못해요. 너희를 식사에 초대하지 않아요.
+wenn2 | [Wenn] ich gut {kochen} {könnte}, {würde} ich euch zum Essen {einladen}. / Ich würde euch zum Essen einladen, wenn ich gut kochen könnte.
+@ ir15 | Du bist nicht hier. Wir feiern nicht zusammen. | 너는 여기 없어. 우리는 함께 축하하지 못해.
+wenn2 | [Wenn] du hier {wärst}, {würden} wir zusammen {feiern}. / Wir würden zusammen feiern, wenn du hier wärst. / [Wenn] du hier {wärest}, {würden} wir zusammen {feiern}. / Wir {würden} zusammen {feiern}, [wenn] du hier {wärest}.
+@ ir16 | Ich habe kein Geld. Ich mache keine Weltreise. | 저는 돈이 없어요. 세계 여행을 하지 않아요.
+wenn2 | [Wenn] ich Geld {hätte}, {würde} ich eine Weltreise {machen}. / Ich würde eine Weltreise machen, wenn ich Geld hätte.
+
+# ── 구문 · 소망을 말하는 틀 (더함)
+@ wu09 | Ich habe leider keinen Urlaub. | 아쉽게도 저는 휴가가 없어요.
+wunsch | [Wenn] ich [doch] Urlaub {hätte}! / [Wenn] ich [nur] Urlaub {hätte}! / [Wenn] ich [doch nur] Urlaub {hätte}! / [Wenn] ich [bloß] Urlaub {hätte}! / {Hätte} ich [doch] Urlaub! / {Hätte} ich [nur] Urlaub! / {Hätte} ich [doch nur] Urlaub! / {Hätte} ich [bloß] Urlaub! / ^habe
+@ wu10 | Sie ist leider krank. | 아쉽게도 그녀는 아파요.
+wunsch | [Wenn] sie [doch] gesund {wäre}! / [Wenn] sie [nur] gesund {wäre}! / [Wenn] sie [doch nur] gesund {wäre}! / [Wenn] sie [bloß] gesund {wäre}! / {Wäre} sie [doch] gesund! / {Wäre} sie [nur] gesund! / {Wäre} sie [doch nur] gesund! / {Wäre} sie [bloß] gesund! / [Wenn] sie [doch] nicht krank {wäre}! / [Wenn] sie [nur] nicht krank {wäre}! / [Wenn] sie [doch nur] nicht krank {wäre}! / [Wenn] sie [bloß] nicht krank {wäre}! / {Wäre} sie [doch] nicht krank! / {Wäre} sie [nur] nicht krank! / {Wäre} sie [doch nur] nicht krank! / {Wäre} sie [bloß] nicht krank! / ^ist | 「아프다」의 반대말(gesund)을 쓰거나, krank 앞에 부정어(nicht)를 넣어요.
+@ wu11 | Wir können leider nicht länger bleiben. | 아쉽게도 우리는 더 오래 있을 수 없어요.
+wunsch | [Wenn] wir [doch] länger {bleiben} {könnten}! / [Wenn] wir [nur] länger {bleiben} {könnten}! / [Wenn] wir [doch nur] länger {bleiben} {könnten}! / [Wenn] wir [bloß] länger {bleiben} {könnten}! / {Könnten} wir [doch] länger {bleiben}! / {Könnten} wir [nur] länger {bleiben}! / {Könnten} wir [doch nur] länger {bleiben}! / {Könnten} wir [bloß] länger {bleiben}! / ^können
+@ wu12 | Ich habe leider den Bus verpasst. | 아쉽게도 저는 버스를 놓쳤어요.
+wunsch | [Wenn] ich den Bus [doch] nicht {verpasst} {hätte}! / [Wenn] ich den Bus [nur] nicht {verpasst} {hätte}! / [Wenn] ich den Bus [doch nur] nicht {verpasst} {hätte}! / [Wenn] ich den Bus [bloß] nicht {verpasst} {hätte}! / {Hätte} ich den Bus [doch] nicht {verpasst}! / {Hätte} ich den Bus [nur] nicht {verpasst}! / {Hätte} ich den Bus [doch nur] nicht {verpasst}! / {Hätte} ich den Bus [bloß] nicht {verpasst}! / [Wenn] ich [doch] den Bus nicht {verpasst} {hätte}! / [Wenn] ich [nur] den Bus nicht {verpasst} {hätte}! / [Wenn] ich [doch nur] den Bus nicht {verpasst} {hätte}! / [Wenn] ich [bloß] den Bus nicht {verpasst} {hätte}! / {Hätte} ich [doch] den Bus nicht {verpasst}! / {Hätte} ich [nur] den Bus nicht {verpasst}! / {Hätte} ich [doch nur] den Bus nicht {verpasst}! / {Hätte} ich [bloß] den Bus nicht {verpasst}! / ^habe
+
+# ── 구문 · als ob (더함)
+@ ao09 | - | 그녀는 모든 것을 아는 것처럼 말해요.
+alsob | Sie {redet}, [als ob] sie alles {wüsste}. / Sie {redet}, [als] {wüsste} sie alles. / Sie {redet}, [als wenn] sie alles {wüsste}. / ^weiß
+@ ao10 | - | 비가 올 것처럼 보여요.
+alsob | Es {sieht} so {aus}, [als ob] es {regnen} {würde}. / Es {sieht} so {aus}, [als] {würde} es {regnen}. / Es {sieht} so {aus}, [als wenn] es {regnen} {würde}. / Es {sieht} {aus}, [als ob] es {regnen} {würde}. / Es {sieht} {aus}, [als] {würde} es {regnen}.
+@ ao11 | - | 그는 우리를 모르는 척해요.
+alsob | Er {tut} so, [als ob] er uns nicht {kennen} {würde}. / Er {tut} so, [als] {würde} er uns nicht {kennen}. / Er {tut} so, [als wenn] er uns nicht {kennen} {würde}. / Er {tut} so, [als ob] er uns nicht {kennte}. / Er {tut} so, [als] {kennte} er uns nicht.
+@ ao12 | - | 저는 날 수 있을 것 같은 기분이에요.
+alsob | Ich {fühle} mich, [als ob] ich {fliegen} {könnte}. / Ich {fühle} mich, [als] {könnte} ich {fliegen}. / Ich {fühle} mich, [als wenn] ich {fliegen} {könnte}. / ^kann
+
+# ── 구문 · sich lassen · sein + zu + 원형 (더함)
+@ pa15 | Man kann das Problem schnell lösen. | 그 문제는 빨리 풀 수 있어요.
+lassen2(sich lassen) | Das Problem {lässt} [sich] schnell {lösen}.
+@ pa16 | Man muss die Regeln beachten. | 규칙을 지켜야 해요.
+lassen2(sein + zu) | Die Regeln {sind} [zu] {beachten}.
+@ pa17 | Man kann das Wasser aus dem Hahn trinken. | 수돗물은 마실 수 있어요.
+lassen2(-bar) | Das Wasser aus dem Hahn {ist} [trinkbar]. / ^trinken | 동사 줄기 + -bar = 「~될 수 있는」 형용사: trinken → trinkbar.
+@ pa18 | Man kann die Prüfung leider nicht verschieben. | 아쉽게도 그 시험은 미룰 수 없어요.
+lassen2(sich lassen) | Die Prüfung {lässt} [sich] leider nicht {verschieben}. / Leider {lässt} [sich] die Prüfung nicht {verschieben}.
+@ pa19 | Man muss den Antrag bis Ende März stellen. | 신청서는 3월 말까지 내야 해요.
+lassen2(sein + zu) | Der Antrag {ist} bis Ende März [zu] {stellen}. / Bis Ende März {ist} der Antrag [zu] {stellen}.
+
+# ── 구문 · Wer …, (der) … (더함)
+@ we09 | Wenn man früh aufsteht, hat man mehr vom Tag. | 일찍 일어나면 하루를 더 길게 써요.
+wer | [Wer] früh {aufsteht}, {hat} mehr vom Tag. / [Wer] früh {aufsteht}, [der] {hat} mehr vom Tag. / ^man
+@ we10 | Wenn jemand Fragen hat, soll er sich melden. | 질문이 있는 사람은 손을 드세요.
+wer | [Wer] Fragen {hat}, {soll} sich {melden}. / [Wer] Fragen {hat}, [der] {soll} sich {melden}.
+@ we11 | Menschen, die viel lesen, haben einen großen Wortschatz. | 책을 많이 읽는 사람은 어휘가 풍부해요.
+wer | [Wer] viel {liest}, {hat} einen großen Wortschatz. / [Wer] viel {liest}, [der] {hat} einen großen Wortschatz. / ^lesen / ^haben
+@ we12 | Wenn man nicht übt, macht man keine Fortschritte. | 연습하지 않으면 늘지 않아요.
+wer | [Wer] nicht {übt}, {macht} keine Fortschritte. / [Wer] nicht {übt}, [der] {macht} keine Fortschritte. / ^man
+
+# ── 구문 · so + 형용사 … auch (더함)
+@ ge08 | Das Angebot ist verlockend. Ich muss ablehnen. | 그 제안은 솔깃해요. 저는 거절해야 해요.
+soauch | [So verlockend] das Angebot [auch] {ist}, ich {muss} {ablehnen}. / [So verlockend] das Angebot [auch] {ist}, {muss} ich {ablehnen}.
+@ ge09 | Die Wohnung ist schön. Sie ist mir zu teuer. | 그 집은 아름다워요. 저한테는 너무 비싸요.
+soauch | [So schön] die Wohnung [auch] {ist}, sie {ist} mir zu teuer. / [So schön] die Wohnung [auch] {ist}, {ist} sie mir zu teuer.
+@ ge10 | Er hat sich sehr bemüht. Er hat das Ziel nicht erreicht. | 그는 무척 애썼어요. 목표를 이루지 못했어요.
+soauch | [So sehr] er sich [auch] {bemüht} {hat}, er {hat} das Ziel nicht {erreicht}. / [So sehr] er sich [auch] {bemüht} {hat}, {hat} er das Ziel nicht {erreicht}.
+@ ge11 | Die Aufgabe scheint einfach. Sie braucht viel Zeit. | 그 과제는 쉬워 보여요. 시간이 많이 들어요.
+soauch | [So einfach] die Aufgabe [auch] {scheint}, sie {braucht} viel Zeit. / [So einfach] die Aufgabe [auch] {scheint}, {braucht} sie viel Zeit.
+@ ge12 | Ich bin müde. Ich muss den Bericht heute fertig schreiben. | 저는 피곤해요. 오늘 보고서를 다 써야 해요.
+soauch | [So müde] ich [auch] {bin}, ich {muss} den Bericht heute fertig {schreiben}. / [So müde] ich [auch] {bin}, {muss} ich den Bericht heute fertig {schreiben}.
+@ ge13 | Der Vorschlag klingt gut. Er lässt sich nicht umsetzen. | 그 제안은 좋게 들려요. 실행할 수는 없어요.
+soauch | [So gut] der Vorschlag [auch] {klingt}, er {lässt} sich nicht {umsetzen}. / [So gut] der Vorschlag [auch] {klingt}, {lässt} er sich nicht {umsetzen}.
+@ ge14 | Sie ist jung. Sie hat viel Erfahrung. | 그녀는 젊어요. 경험이 많아요.
+soauch | [So jung] sie [auch] {ist}, sie {hat} viel Erfahrung. / [So jung] sie [auch] {ist}, {hat} sie viel Erfahrung.
+@ ge15 | Wir haben lange gesucht. Wir haben den Fehler nicht gefunden. | 우리는 오래 찾았어요. 오류를 찾지 못했어요.
+soauch | [So lange] wir [auch] {gesucht} {haben}, wir {haben} den Fehler nicht {gefunden}. / [So lange] wir [auch] {gesucht} {haben}, {haben} wir den Fehler nicht {gefunden}.
+
+# ── 구문 · 강조하는 틀 Was …, ist … (더함)
+@ wa07 | Mir gefällt an ihm sein Humor. | 저는 그의 유머가 마음에 들어요.
+was(sein Humor) | [Was] mir an ihm {gefällt}, {ist} sein Humor.
+@ wa08 | Wir brauchen jetzt mehr Geduld. | 우리는 지금 인내심이 더 필요해요.
+was(mehr Geduld) | [Was] wir jetzt {brauchen}, {ist} mehr Geduld.
+@ wa09 | Mich ärgert seine Unpünktlichkeit. | 저는 그가 시간을 안 지키는 게 화나요.
+was(seine Unpünktlichkeit) | [Was] mich {ärgert}, {ist} seine Unpünktlichkeit.
+@ wa10 | Den Kindern fehlt vor allem Bewegung. | 아이들에게는 무엇보다 운동이 부족해요.
+was(Bewegung) | [Was] den Kindern vor allem {fehlt}, {ist} Bewegung.
+@ wa11 | Ich vermisse am meisten das koreanische Essen. | 저는 한국 음식이 가장 그리워요.
+was(das koreanische Essen) | [Was] ich am meisten {vermisse}, {ist} das koreanische Essen.
+@ wa12 | Mich hat der Preis gewundert. | 저는 가격에 놀랐어요.
+was(der Preis) | [Was] mich {gewundert} {hat}, {war} der Preis. / [Was] mich {gewundert} {hat}, {ist} der Preis.
+
+# ── 품사 (더함)
+@ aa12 | Sie ist eine sorgfältige Arbeiterin. | 그녀는 꼼꼼하게 일하는 사람이에요.
+adjadv(arbeiten) | Sie {arbeitet} [sorgfältig]. / ^sorgfältige / ^Arbeiterin
+@ sa10 | Ich nehme an, dass sie schon zu Hause ist. | 저는 그녀가 벌써 집에 있다고 짐작해요.
+satzadv(vermutlich) | Sie {ist} [vermutlich] schon zu Hause. / [Vermutlich] {ist} sie schon zu Hause.
+@ sa11 | Es ist sicher, dass wir uns wiedersehen. | 우리가 다시 만나는 건 확실해요.
+satzadv(sicher) | Wir {sehen} uns [sicher] {wieder}. / [Sicher] {sehen} wir uns {wieder}.
+@ sa12 | Es ist schade, dass das Café geschlossen ist. | 그 카페가 문을 닫아서 아쉬워요.
+satzadv(leider) | Das Café {ist} [leider] geschlossen. / [Leider] {ist} das Café geschlossen.
+@ nf10 | Wenn ich koche, höre ich Musik. | 저는 요리할 때 음악을 들어요.
+infnom(beim) | [Beim Kochen] {höre} ich Musik. / Ich {höre} [beim Kochen] Musik. / ^koche
+@ nf11 | Es ist verboten, hier zu rauchen. | 여기서 담배를 피우는 것은 금지되어 있어요.
+infnom(das Rauchen) | [Das Rauchen] {ist} hier verboten. / Hier {ist} [das Rauchen] verboten. / [Rauchen] {ist} hier verboten. / Hier {ist} [Rauchen] verboten.
+@ nf12 | Ich brauche Ruhe, um zu arbeiten. | 저는 일하려면 조용해야 해요.
+infnom(zum) | Ich {brauche} [zum Arbeiten] Ruhe. / [Zum Arbeiten] {brauche} ich Ruhe. / Ich {brauche} Ruhe [zum Arbeiten].
+@ pv10 | Er verließ den Raum. Er lächelte dabei. | 그는 방을 나갔어요. 그러면서 미소를 지었어요.
+partadv | Er {verließ} [lächelnd] den Raum. / [Lächelnd] {verließ} er den Raum. / ^lächelte
+@ pv11 | Sie kam nach Hause. Sie war erkältet. | 그녀는 집에 왔어요. 감기에 걸려 있었어요.
+partadv | Sie {kam} [erkältet] nach Hause. / [Erkältet] {kam} sie nach Hause.
+@ pv12 | Der Hund lief durch den Park. Er bellte dabei. | 개가 공원을 가로질러 달렸어요. 그러면서 짖었어요.
+partadv | Der Hund {lief} [bellend] durch den Park. / [Bellend] {lief} der Hund durch den Park. / ^bellte
+@ vb11 | Trotz des Regens gingen wir spazieren. | 비가 왔지만 우리는 산책했어요.
+verbal(obwohl) | [Obwohl] es {regnete}, {gingen} wir spazieren. / Wir gingen spazieren, obwohl es regnete. / ^Regens
+@ vb12 | Wegen seiner Krankheit konnte er nicht kommen. | 그는 아파서 올 수 없었어요.
+verbal(weil) | [Weil] er krank {war}, {konnte} er nicht {kommen}. / Er konnte nicht kommen, weil er krank war. / ^Krankheit
+
+# ── 전치사 (더함)
+@ vn11 | - | 점심시간은 열두 시부터 한 시까지예요.
+vonbis | Die Mittagspause + {dauert} + [von zwölf] + [bis ein Uhr]. / ^um zwölf
+@ vn12 | - | 저는 6월부터 8월까지 방학이에요.
+vonbis | Ich + {habe} + [von Juni] + [bis August] + Ferien. / [Von Juni] [bis August] {habe} ich Ferien.
+@ op11 | - | 그녀는 저를 생일 파티에 초대했어요.
+akkprap | Sie {hat} mich zu ihrer Geburtstagsfeier {eingeladen}. / Zu ihrer Geburtstagsfeier hat sie mich eingeladen. / ^mir
+@ op12 | - | 선생님이 학생들에게 숙제를 일깨워 줘요.
+akkprap | Die Lehrerin {erinnert} die Schüler an die Hausaufgaben. / An die Hausaufgaben erinnert die Lehrerin die Schüler. / ^den Schülern
+@ rp10 | Das ist die Kollegin. Ich arbeite seit Jahren mit ihr zusammen. | 저분이 그 동료예요. 저는 몇 년 전부터 그분과 함께 일해요.
+relprap | Das {ist} die Kollegin, [mit der] ich seit Jahren {zusammenarbeite}. / ^mit die
+@ rp11 | Die Stadt ist sehr schön. Wir wohnen in ihr. | 그 도시는 아주 아름다워요. 우리는 그 도시에 살아요.
+relprap | Die Stadt, [in der] wir {wohnen}, {ist} sehr schön. / ^in die
+@ rp12 | Das ist das Thema. Wir haben gestern über dieses Thema gesprochen. | 그게 그 주제예요. 우리는 어제 그 주제에 대해 이야기했어요.
+relprap | Das {ist} das Thema, [über das] wir gestern {gesprochen} {haben}. / Das {ist} das Thema, [worüber] wir gestern {gesprochen} {haben}. / ^über dem
+@ ps11 | - | 제 경험으로는 그건 2주 걸려요.
+postp | Meiner Erfahrung + [nach] + {dauert} + das + zwei Wochen. / Das {dauert} meiner Erfahrung [nach] zwei Wochen. / ~Nach meiner Erfahrung dauert das zwei Wochen. / ~Das dauert nach meiner Erfahrung zwei Wochen.
+@ ps12 | - | 우리는 해안을 따라 달려요.
+postp | Wir + {fahren} + die Küste + [entlang]. / ~Wir fahren entlang der Küste. | 뒤에 오는 entlang 앞의 명사는 4격이에요: die Küste entlang.
+@ zk11 | - | 아이들이 탁자 둘레에 앉아 있어요.
+zirkum | Die Kinder + {sitzen} + [um] + den Tisch + [herum]. / [Um] den Tisch [herum] {sitzen} die Kinder. / ~Die Kinder sitzen um den Tisch.
+@ zk12 | - | 오늘부터 저는 담배를 피우지 않아요.
+zirkum | [Von] + heute + [an] + {rauche} + ich + nicht mehr. / Ich {rauche} [von] heute [an] nicht mehr. / ~Ab heute rauche ich nicht mehr.
+
+# ═════════ 2026-12 새 문형 ═════════
+
+# ── 자리 · 없다고 말하기(kein)
+@ nk01 | Unser Haus hat einen Garten. | 우리 집에는 정원이 있어요.
+kein | Unser Haus {hat} [keinen] Garten. / ^kein
+@ nk02 | Ich habe heute Zeit. | 저는 오늘 시간이 있어요.
+kein | Ich {habe} heute [keine] Zeit. / Heute {habe} ich [keine] Zeit. / ^keinen
+@ nk03 | Das ist ein Problem. | 그건 문제예요.
+kein | Das {ist} [kein] Problem. / ^keinen
+@ nk04 | Er trinkt Kaffee. | 그는 커피를 마셔요.
+kein | Er {trinkt} [keinen] Kaffee. / ^kein
+@ nk05 | Sie hat Geschwister. | 그녀는 형제자매가 있어요.
+kein | Sie {hat} [keine] Geschwister. / ^keinen
+@ nk06 | Wir brauchen eine Tasche. | 우리는 가방이 필요해요.
+kein | Wir {brauchen} [keine] Tasche. / ^keinen
+@ nk07 | Meine Schwester hat Hunger. | 제 여동생은 배가 고파요.
+kein | Meine Schwester {hat} [keinen] Hunger. / ^kein
+@ nk08 | Im Kühlschrank ist Milch. | 냉장고에 우유가 있어요.
+kein | Im Kühlschrank {ist} [keine] Milch. / ^kein
+@ nk09 | Er hat einen Bruder. | 그는 남자 형제가 있어요.
+kein | Er {hat} [keinen] Bruder. / ^kein
+@ nk10 | Die Kinder essen Fleisch. | 아이들은 고기를 먹어요.
+kein | Die Kinder {essen} [kein] Fleisch. / ^keinen
+@ nk11 | Hast du einen Regenschirm? | 너 우산 있어?
+kein | {Hast} du [keinen] Regenschirm? / ^kein
+@ nk12 | Das ist eine gute Idee. | 그건 좋은 생각이에요.
+kein | Das {ist} [keine] gute Idee. / ^kein
+
+# ── 늘리기 · 얼마나 자주(immer · oft · manchmal · nie)
+@ of01 | Wir essen Reis. | 우리는 밥을 먹어요.
+oft(oft) | Wir {essen} [oft] Reis. / [Oft] {essen} wir Reis.
+@ of02 | Sie kommt zu spät. | 그녀는 너무 늦게 와요.
+oft(immer) | Sie {kommt} [immer] zu spät.
+@ of03 | Ich sehe Filme. | 저는 영화를 봐요.
+oft(manchmal) | Ich {sehe} [manchmal] Filme. / [Manchmal] {sehe} ich Filme.
+@ of04 | Meine Schwester isst Fisch. | 제 여동생은 생선을 먹어요.
+oft(nie) | Meine Schwester {isst} [nie] Fisch.
+@ of05 | Wir gehen ins Kino. | 우리는 영화관에 가요.
+oft(selten) | Wir {gehen} [selten] ins Kino. / [Selten] {gehen} wir ins Kino. / Ins Kino gehen wir selten.
+@ of06 | Meine Eltern rufen mich an. | 부모님이 저에게 전화해요.
+oft(oft) | Meine Eltern {rufen} mich [oft] {an}. / [Oft] {rufen} mich meine Eltern {an}. / [Oft] {rufen} meine Eltern mich {an}. | 대명사 목적어(mich)는 부사보다 앞에 와요.
+@ of07 | Ich bin müde. | 저는 피곤해요.
+oft(immer) | Ich {bin} [immer] müde.
+@ of08 | Der Bus ist pünktlich. | 버스는 제시간에 와요.
+oft(meistens) | Der Bus {ist} [meistens] pünktlich. / [Meistens] {ist} der Bus pünktlich.
+@ of09 | Sie besucht ihre Großmutter. | 그녀는 할머니를 찾아봬요.
+oft(jeden Sonntag) | Sie {besucht} [jeden Sonntag] ihre Großmutter. / [Jeden Sonntag] {besucht} sie ihre Großmutter. / Sie {besucht} ihre Großmutter [jeden Sonntag].
+@ of10 | Wir treffen sie. | 우리는 그녀를 만나요.
+oft(oft) | Wir {treffen} sie [oft]. / [Oft] {treffen} wir sie. | 대명사 목적어(sie)는 부사보다 앞에 와요.
+@ of11 | Wir kaufen im Supermarkt ein. | 우리는 슈퍼마켓에서 장을 봐요.
+oft(immer) | Wir {kaufen} [immer] im Supermarkt {ein}. / Im Supermarkt kaufen wir immer ein.
+@ of12 | Mein Bruder lernt abends. | 제 남동생은 저녁에 공부해요.
+oft(nie) | Mein Bruder {lernt} abends [nie]. / Mein Bruder {lernt} [nie] abends. / Abends {lernt} mein Bruder [nie].
+
+# ── 구문 · möchte … + 원형
+@ mo01 | Ich esse eine Pizza. | 저는 피자를 먹어요.
+moechte | Ich {möchte} eine Pizza {essen}. / ^esse
+@ mo02 | Wir gehen heute ins Kino. | 우리는 오늘 영화관에 가요.
+moechte | Wir {möchten} heute ins Kino {gehen}. / Heute {möchten} wir ins Kino {gehen}. / Ins Kino möchten wir heute gehen.
+@ mo03 | Er lernt Deutsch. | 그는 독일어를 배워요.
+moechte | Er {möchte} Deutsch {lernen}. / ^lernt
+@ mo04 | Kaufst du das Buch? | 너 그 책 사?
+moechte | {Möchtest} du das Buch {kaufen}? / ^kaufst
+@ mo05 | Sie besucht ihre Freundin. | 그녀는 친구를 찾아가요.
+moechte | Sie {möchte} ihre Freundin {besuchen}. / ^besucht
+@ mo06 | Ich bezahle jetzt. | 저는 지금 계산해요.
+moechte | Ich {möchte} jetzt {bezahlen}. / Jetzt {möchte} ich {bezahlen}. / ^bezahle
+@ mo07 | Die Kinder spielen heute im Park. | 아이들은 오늘 공원에서 놀아요.
+moechte | Die Kinder {möchten} heute im Park {spielen}. / Heute {möchten} die Kinder im Park {spielen}. / Im Park möchten die Kinder heute spielen.
+@ mo08 | Was trinken Sie? | 무엇을 드세요?
+moechte | Was {möchten} Sie {trinken}?
+@ mo09 | Ich schlafe am Sonntag lange. | 저는 일요일에 늦잠을 자요.
+moechte | Ich {möchte} am Sonntag lange {schlafen}. / Am Sonntag {möchte} ich lange {schlafen}. / ^schlafe
+@ mo10 | Mein Sohn wird Arzt. | 제 아들은 의사가 돼요.
+moechte | Mein Sohn {möchte} Arzt {werden}. / ^wird
+@ mo11 | Wir fliegen im Herbst nach Italien. | 우리는 가을에 이탈리아에 가요.
+moechte | Wir {möchten} im Herbst nach Italien {fliegen}. / Im Herbst {möchten} wir nach Italien {fliegen}. / Nach Italien {möchten} wir im Herbst {fliegen}.
+@ mo12 | Ihr seht den Film. | 너희는 그 영화를 봐.
+moechte | Ihr {möchtet} den Film {sehen}. / ^seht
+
+# ── 전치사 · 때를 말하는 전치사(um · am · im)
+@ zt01 | - | 영화는 여덟 시에 시작해요.
+zeit | Der Film {beginnt} [um acht Uhr]. / [Um acht Uhr] {beginnt} der Film. / ^am acht Uhr
+@ zt02 | - | 저는 월요일에 수업이 있어요.
+zeit | Ich {habe} [am Montag] Unterricht. / [Am Montag] {habe} ich Unterricht. / ^im Montag
+@ zt03 | - | 우리는 7월에 휴가를 가요.
+zeit | Wir {machen} [im Juli] Urlaub. / [Im Juli] {machen} wir Urlaub. / ^am Juli
+@ zt04 | - | 겨울에는 눈이 자주 와요.
+zeit | [Im Winter] {schneit} es oft. / Es {schneit} [im Winter] oft. / Es {schneit} oft [im Winter]. / ^am Winter
+@ zt05 | - | 저는 저녁에 책을 읽어요.
+zeit | Ich {lese} [am Abend] ein Buch. / [Am Abend] {lese} ich ein Buch. / ^im Abend
+@ zt06 | - | 기차는 열 시 반에 도착해요.
+zeit | Der Zug {kommt} [um halb elf] {an}. / [Um halb elf] {kommt} der Zug {an}. / ^am halb elf
+@ zt07 | - | 주말에 우리는 부모님을 찾아봬요.
+zeit | [Am Wochenende] {besuchen} wir unsere Eltern. / Wir {besuchen} [am Wochenende] unsere Eltern. / ^im Wochenende
+@ zt08 | - | 제 생일은 5월이에요.
+zeit | Ich {habe} [im Mai] Geburtstag. / [Im Mai] {habe} ich Geburtstag. / ^am Mai
+@ zt09 | - | 밤에는 조용해요.
+zeit | [In der Nacht] {ist} es ruhig. / Es {ist} [in der Nacht] ruhig. / ^am Nacht | 하루의 때 가운데 밤만 in der Nacht.
+@ zt10 | - | 우리는 열두 시에 점심을 먹어요.
+zeit | Wir {essen} [um zwölf Uhr] zu Mittag. / [Um zwölf Uhr] {essen} wir zu Mittag. / ^am zwölf Uhr
+@ zt11 | - | 저는 아침에 커피를 마셔요.
+zeit | Ich {trinke} [am Morgen] Kaffee. / [Am Morgen] {trinke} ich Kaffee. / ^im Morgen
+@ zt12 | - | 수업은 금요일 세 시에 끝나요.
+zeit | Der Kurs {endet} [am Freitag] [um drei Uhr]. / [Am Freitag] {endet} der Kurs [um drei Uhr]. / ^im Freitag
+
+# ── 문형 · 주어 + 동사 + 2격
+@ gv01 | Der Vorschlag braucht eine genaue Prüfung. | 그 제안은 꼼꼼한 검토가 필요해요.
+gen(bedürfen) | Der Vorschlag {bedarf} [einer genauen Prüfung].
+@ gv02 | Der Autor benutzt eine einfache Sprache. | 그 작가는 쉬운 말을 써요.
+gen(sich bedienen) | Der Autor {bedient} sich [einer einfachen Sprache].
+@ gv03 | Die Stadt ist bei Touristen sehr beliebt. | 그 도시는 관광객에게 인기가 많아요.
+gen(sich erfreuen · große Beliebtheit) | Die Stadt {erfreut} sich bei Touristen [großer Beliebtheit]. / Bei Touristen {erfreut} sich die Stadt [großer Beliebtheit]. | 관사 없는 2격 여성 명사 앞의 형용사 어미는 -er: großer Beliebtheit.
+@ gv04 | Ich sage dazu nichts. | 저는 그 일에 대해 아무 말도 하지 않겠어요.
+gen(sich enthalten · ein Kommentar) | Ich {enthalte} mich [eines Kommentars].
+@ gv05 | Wir erinnern heute an die Opfer des Krieges. | 우리는 오늘 전쟁의 희생자들을 기려요.
+gen(gedenken) | Wir {gedenken} heute [der Opfer des Krieges]. / Heute {gedenken} wir [der Opfer des Krieges].
+@ gv06 | Die Firma wirft dem Mitarbeiter Diebstahl vor. | 회사는 그 직원이 도둑질을 했다고 비난해요.
+gen(beschuldigen) | Die Firma {beschuldigt} den Mitarbeiter [des Diebstahls]. / ^dem Mitarbeiter | 사람은 4격(den Mitarbeiter), 죄목은 2격(des Diebstahls)이에요.
+@ gv07 | Die Polizei vermutet, dass er betrogen hat. | 경찰은 그가 사기를 쳤다고 짐작해요.
+gen(verdächtigen · der Betrug) | Die Polizei {verdächtigt} ihn [des Betrugs]. / Die Polizei {verdächtigt} ihn [des Betruges]. / ^ihm
+@ gv08 | - | 그 일은 설명이 필요 없어요.
+gen | Das {bedarf} [keiner Erklärung]. / ^keine Erklärung
+@ gv09 | - | 그녀는 자기 일에 확신이 있어요.
+gen | Sie {ist} sich [ihrer Sache] sicher. / ^ihre Sache
+@ gv10 | - | 그는 그 위험을 알고 있어요.
+gen | Er {ist} sich [der Gefahr] bewusst. / ^die Gefahr
+@ gv11 | - | 검사는 그 남자를 살인 혐의로 기소했어요.
+gen | Der Staatsanwalt {hat} den Mann [des Mordes] {angeklagt}. / ^dem Mann
+@ gv12 | - | 위원회는 투표에서 기권했어요.
+gen | Der Ausschuss {hat} sich [der Stimme] {enthalten}. / ^die Stimme
+
+# ── 자리 · 첫 자리를 채우는 es
+@ pz01 | Viele Menschen haben sich um die Stelle beworben. | 많은 사람이 그 자리에 지원했어요.
+platz(es) | [Es] {haben} sich viele Menschen um die Stelle {beworben}.
+@ pz02 | Ein schwerer Unfall ist passiert. | 큰 사고가 났어요.
+platz(es) | [Es] {ist} ein schwerer Unfall {passiert}.
+@ pz03 | Niemand hat heute angerufen. | 오늘은 아무도 전화하지 않았어요.
+platz(es) | [Es] {hat} heute niemand {angerufen}.
+@ pz04 | Drei Fragen bleiben offen. | 질문 세 개가 풀리지 않은 채 남아 있어요.
+platz(es) | [Es] {bleiben} drei Fragen offen. | 동사는 뒤에 오는 주어(drei Fragen)에 맞춰 복수예요.
+@ pz05 | Noch viele Plätze sind frei. | 아직 빈자리가 많아요.
+platz(es) | [Es] {sind} noch viele Plätze frei.
+@ pz06 | Ein Paket ist für Sie angekommen. | 손님 앞으로 소포가 왔어요.
+platz(es) | [Es] {ist} ein Paket für Sie {angekommen}.
+@ pz07 | Es wurde gestern lange diskutiert. | 어제는 오래 토론했어요.
+platz(gestern) | [Gestern] {wurde} lange {diskutiert}. | 다른 말이 첫 자리에 오면 자리만 채우던 낱말(es)은 빠져요.
+@ pz08 | Es kamen viele Gäste zur Eröffnung. | 개업식에 손님이 많이 왔어요.
+platz(zur Eröffnung) | [Zur Eröffnung] {kamen} viele Gäste.
+@ pz09 | Es wird in diesem Restaurant nicht geraucht. | 이 식당에서는 담배를 피우지 않아요.
+platz(in diesem Restaurant) | [In diesem Restaurant] {wird} nicht {geraucht}.
+@ pz10 | Es fehlen noch zwei Unterschriften. | 서명 두 개가 아직 빠져 있어요.
+platz(zwei Unterschriften) | [Zwei Unterschriften] {fehlen} noch.
+@ pz11 | Es ist gestern etwas Seltsames geschehen. | 어제 이상한 일이 일어났어요.
+platz(gestern) | [Gestern] {ist} etwas Seltsames {geschehen}.
+@ pz12 | Es darf hier nicht geparkt werden. | 여기에 주차하면 안 돼요.
+platz(hier) | [Hier] {darf} nicht {geparkt} {werden}.
+
+# ── 전치사 · 2격 전치사
+@ gp01 | - | 날씨가 나빠서 경기가 취소돼요.
+genprap | [Aufgrund] + des schlechten Wetters + {fällt} + das Spiel + {aus}. / Das Spiel {fällt} [aufgrund] des schlechten Wetters {aus}. / ^dem schlechten Wetter
+@ gp02 | - | 높은 비용을 생각하면 그 계획은 현실적이지 않아요.
+genprap | [Angesichts] + der hohen Kosten + {ist} + der Plan + nicht realistisch. / Der Plan {ist} [angesichts] der hohen Kosten nicht realistisch. / ^den hohen Kosten
+@ gp03 | - | 사고의 결과로 도로가 통제됐어요.
+genprap | [Infolge] + des Unfalls + {wurde} + die Straße + {gesperrt}. / Die Straße {wurde} [infolge] des Unfalls {gesperrt}. / ^dem Unfall
+@ gp04 | - | 창립 기념일을 맞아 회사는 잔치를 열어요.
+genprap | [Anlässlich] + des Jubiläums + {veranstaltet} + die Firma + ein Fest. / Die Firma {veranstaltet} [anlässlich] des Jubiläums ein Fest. / ^dem Jubiläum
+@ gp05 | - | 우리는 예를 하나 들어 그 규칙을 설명해요.
+genprap | Wir + {erklären} + die Regel + [anhand] + eines Beispiels. / [Anhand] eines Beispiels {erklären} wir die Regel. / ^einem Beispiel
+@ gp06 | - | 저는 앱의 도움으로 새 단어를 배워요.
+genprap | [Mithilfe] + einer App + {lerne} + ich + neue Wörter. / Ich {lerne} [mithilfe] einer App neue Wörter. / [Mit Hilfe] einer App {lerne} ich neue Wörter. / Ich {lerne} [mit Hilfe] einer App neue Wörter. / ^eine App
+@ gp07 | - | 일주일 안에 답을 받으실 거예요.
+genprap | [Innerhalb] + einer Woche + {bekommen} + Sie + eine Antwort. / Sie {bekommen} [innerhalb] einer Woche eine Antwort. / ^eine Woche
+@ gp08 | - | 그는 가족을 위해 그 일자리를 포기했어요.
+genprap | [Zugunsten] + seiner Familie + {hat} + er + auf die Stelle + {verzichtet}. / Er {hat} [zugunsten] seiner Familie auf die Stelle {verzichtet}. / Er {hat} auf die Stelle [zugunsten] seiner Familie {verzichtet}. / ^seine Familie
+@ gp09 | - | 가격에 관해서는 아직 질문이 있어요.
+genprap | [Hinsichtlich] + des Preises + {gibt} + es + noch Fragen. / Es {gibt} [hinsichtlich] des Preises noch Fragen. / ^dem Preis
+@ gp10 | - | 사무실은 근무 시간 밖에는 닫혀 있어요.
+genprap | [Außerhalb] + der Öffnungszeiten + {ist} + das Büro + geschlossen. / Das Büro {ist} [außerhalb] der Öffnungszeiten geschlossen. / ^den Öffnungszeiten
+@ gp11 | - | 교장 대신 교감이 연설해요.
+genprap | [Anstelle] + des Direktors + {hält} + seine Stellvertreterin + die Rede. / Seine Stellvertreterin {hält} [anstelle] des Direktors die Rede. / ^dem Direktor
+@ gp12 | - | 문의하신 일에 관해서는 내일 연락드리겠습니다.
+genprap | [Bezüglich] + Ihrer Anfrage + {melden} + wir + uns + morgen. / Wir {melden} uns [bezüglich] Ihrer Anfrage morgen. / Wir {melden} uns morgen [bezüglich] Ihrer Anfrage. / ^Ihre Anfrage
+
+# ── 늘리기 · 남의 말 옮기기(간접화법)
+@ id01 | Sie sagt: „Ich bin müde.“ | 그녀가 말해요. “저는 피곤해요.”
+indir | Sie {sagt}, sie {sei} müde. / Sie {sagt}, [dass] sie müde {sei}. / ^ist
+@ id02 | Der Minister erklärt: „Die Lage ist ernst.“ | 장관이 밝혀요. “상황이 심각합니다.”
+indir | Der Minister {erklärt}, die Lage {sei} ernst. / Der Minister {erklärt}, [dass] die Lage ernst {sei}.
+@ id03 | Er behauptet: „Ich weiß nichts davon.“ | 그가 주장해요. “저는 그 일을 전혀 모릅니다.”
+indir | Er {behauptet}, er {wisse} nichts davon. / Er {behauptet}, [dass] er nichts davon {wisse}. / ^weiß
+@ id04 | Die Ärztin sagt: „Der Patient braucht Ruhe.“ | 의사가 말해요. “환자는 안정이 필요합니다.”
+indir | Die Ärztin {sagt}, der Patient {brauche} Ruhe. / Die Ärztin {sagt}, [dass] der Patient Ruhe {brauche}. / ^braucht
+@ id05 | Sie schreibt: „Ich komme morgen.“ | 그녀가 써 보냈어요. “내일 갈게요.”
+indir | Sie {schreibt}, sie {komme} morgen. / Sie {schreibt}, [dass] sie morgen {komme}. / ^kommt
+@ id06 | Die Nachbarn sagen: „Wir haben nichts gehört.“ | 이웃들이 말해요. “우리는 아무 소리도 못 들었어요.”
+indir | Die Nachbarn {sagen}, sie {hätten} nichts {gehört}. / Die Nachbarn {sagen}, [dass] sie nichts {gehört} {hätten}. | 접속법 I 꼴(sie haben)이 직설법과 같아서 접속법 II 꼴(sie hätten)로 써요.
+@ id07 | Der Sprecher teilt mit: „Die Firma will neue Mitarbeiter einstellen.“ | 대변인이 알려요. “회사는 새 직원을 뽑으려고 합니다.”
+indir | Der Sprecher {teilt} {mit}, die Firma {wolle} neue Mitarbeiter {einstellen}. / Der Sprecher {teilt} {mit}, [dass] die Firma neue Mitarbeiter {einstellen} {wolle}. / ^will
+@ id08 | Er sagt: „Ich kann morgen nicht kommen.“ | 그가 말해요. “저는 내일 못 가요.”
+indir | Er {sagt}, er {könne} morgen nicht {kommen}. / Er {sagt}, [dass] er morgen nicht {kommen} {könne}. / ^kann
+@ id09 | Die Zeugin berichtet: „Der Mann ist schnell weggelaufen.“ | 목격자가 전해요. “그 남자는 빠르게 달아났어요.”
+indir | Die Zeugin {berichtet}, der Mann {sei} schnell {weggelaufen}. / Die Zeugin {berichtet}, [dass] der Mann schnell {weggelaufen} {sei}. / ^ist
+@ id10 | Mein Bruder schreibt: „Mir geht es gut.“ | 형이 써 보냈어요. “나는 잘 지내.”
+indir | Mein Bruder {schreibt}, ihm {gehe} es gut. / Mein Bruder {schreibt}, es {gehe} ihm gut. / Mein Bruder {schreibt}, [dass] es ihm gut {gehe}. / ^geht | 말하는 사람에 맞춰 대명사도 바꿔요: mir → ihm.
+@ id11 | Die Lehrerin sagt: „Die Kinder müssen mehr lesen.“ | 선생님이 말해요. “아이들은 책을 더 읽어야 합니다.”
+indir | Die Lehrerin {sagt}, die Kinder {müssten} mehr {lesen}. / Die Lehrerin {sagt}, [dass] die Kinder mehr {lesen} {müssten}. | 접속법 I 꼴(sie müssen)이 직설법과 같아서 접속법 II 꼴(sie müssten)로 써요.
+@ id12 | Der Experte meint: „Die Preise werden weiter steigen.“ | 전문가가 말해요. “물가는 계속 오를 겁니다.”
+indir | Der Experte {meint}, die Preise {würden} weiter {steigen}. / Der Experte {meint}, [dass] die Preise weiter {steigen} {würden}. | 접속법 I 꼴(sie werden)이 직설법과 같아서 접속법 II 꼴(sie würden)로 써요.
+
+# ── 품사 · 짐작을 조동사로
+@ vm01 | Sie ist bestimmt schon zu Hause. | 그녀는 틀림없이 벌써 집에 있어요.
+vermut(müssen) | Sie {muss} schon zu Hause {sein}. / ^bestimmt
+@ vm02 | Vielleicht hat er den Bus verpasst. | 어쩌면 그는 버스를 놓쳤을지도 몰라요.
+vermut(können) | Er {kann} den Bus {verpasst haben}. / Er {könnte} den Bus {verpasst haben}. | 지난 일의 짐작: 과거분사 + haben 원형을 문장 끝에 둬요.
+@ vm03 | Man sagt, dass das neue Restaurant sehr teuer ist. | 새로 생긴 그 식당은 아주 비싸다고들 해요.
+vermut(sollen) | Das neue Restaurant {soll} sehr teuer {sein}.
+@ vm04 | Der Fahrer behauptet, dass er die Ampel nicht gesehen hat. | 운전자는 신호등을 못 봤다고 주장해요.
+vermut(wollen) | Der Fahrer {will} die Ampel nicht {gesehen haben}.
+@ vm05 | Wahrscheinlich kostet das Haus über eine Million Euro. | 그 집은 아마 백만 유로가 넘을 거예요.
+vermut(dürfte) | Das Haus {dürfte} über eine Million Euro {kosten}.
+@ vm06 | Das ist sicher ein Irrtum. | 그건 분명히 착오예요.
+vermut(müssen) | Das {muss} ein Irrtum {sein}.
+@ vm07 | Vielleicht ist der Chef noch im Büro. | 사장님은 어쩌면 아직 사무실에 계실지도 몰라요.
+vermut(könnte) | Der Chef {könnte} noch im Büro {sein}. / Der Chef {kann} noch im Büro {sein}.
+@ vm08 | Angeblich hat sie den Wettbewerb gewonnen. | 그녀가 그 대회에서 우승했다고들 해요.
+vermut(sollen) | Sie {soll} den Wettbewerb {gewonnen haben}.
+@ vm09 | Es ist unmöglich, dass diese Rechnung stimmt. | 이 계산서가 맞을 리가 없어요.
+vermut(nicht können) | Diese Rechnung {kann} [nicht] {stimmen}.
+@ vm10 | Ich bin sicher, dass sie den Termin vergessen hat. | 저는 그녀가 약속을 잊었다고 확신해요.
+vermut(müssen) | Sie {muss} den Termin {vergessen haben}.
+@ vm11 | Wahrscheinlich ist der Zug schon abgefahren. | 기차는 아마 벌써 떠났을 거예요.
+vermut(dürfte) | Der Zug {dürfte} schon {abgefahren sein}. | 지난 일의 짐작: sein 동사와 쓰는 과거분사 뒤에는 원형 sein.
+@ vm12 | Sie behauptet, dass sie krank gewesen ist. | 그녀는 자기가 아팠다고 주장해요.
+vermut(wollen) | Sie {will} krank {gewesen sein}.
+
+# ── 품사 · 조동사를 풀어 쓰기
+@ uf01 | Sie kann die Aufgabe allein lösen. | 그녀는 그 과제를 혼자 해낼 수 있어요.
+umformen(in der Lage sein) | Sie {ist} [in der Lage], die Aufgabe allein {zu lösen}.
+@ uf02 | Wir mussten das Projekt abbrechen. | 우리는 그 프로젝트를 중단해야 했어요.
+umformen(gezwungen sein) | Wir {waren} [gezwungen], das Projekt {abzubrechen}. / ^abbrechen
+@ uf03 | Im Museum darf man nicht fotografieren. | 박물관에서는 사진을 찍으면 안 돼요.
+umformen(verboten sein) | Es {ist} [verboten], im Museum {zu fotografieren}. / Im Museum {ist} es [verboten], {zu fotografieren}. / Es {ist} im Museum [verboten], {zu fotografieren}.
+@ uf04 | Ich will im Ausland studieren. | 저는 외국에서 공부하려고 해요.
+umformen(die Absicht haben) | Ich {habe} [die Absicht], im Ausland {zu studieren}.
+@ uf05 | Die Mitarbeiter müssen die Regeln einhalten. | 직원들은 규칙을 지켜야 해요.
+umformen(verpflichtet sein) | Die Mitarbeiter {sind} [verpflichtet], die Regeln {einzuhalten}. / ^einhalten
+@ uf06 | Sie dürfen das Gebäude betreten. | 그들은 그 건물에 들어가도 돼요.
+umformen(berechtigt sein) | Sie {sind} [berechtigt], das Gebäude {zu betreten}.
+@ uf07 | Er konnte die letzte Frage nicht beantworten. | 그는 마지막 질문에 답하지 못했어요.
+umformen(nicht imstande sein) | Er {war} [nicht imstande], die letzte Frage {zu beantworten}.
+@ uf08 | Man muss den Antrag rechtzeitig stellen. | 신청서는 제때 내야 해요.
+umformen(notwendig sein) | Es {ist} [notwendig], den Antrag rechtzeitig {zu stellen}.
+@ uf09 | Wir wollen die Kosten senken. | 우리는 비용을 줄이려고 해요.
+umformen(beabsichtigen) | Wir [beabsichtigen], die Kosten {zu senken}.
+@ uf10 | Darf man hier parken? | 여기에 주차해도 되나요?
+umformen(erlaubt sein) | {Ist} es [erlaubt], hier {zu parken}? / {Ist} es hier [erlaubt], {zu parken}?
+@ uf11 | Ich kann die Kosten leider nicht übernehmen. | 아쉽게도 저는 그 비용을 부담할 수 없어요.
+umformen(nicht in der Lage sein) | Ich {bin} leider [nicht in der Lage], die Kosten {zu übernehmen}. / Leider {bin} ich [nicht in der Lage], die Kosten {zu übernehmen}.
+@ uf12 | Sie möchte später im Ausland arbeiten. | 그녀는 나중에 외국에서 일하고 싶어 해요.
+umformen(den Wunsch haben) | Sie {hat} [den Wunsch], später im Ausland {zu arbeiten}.
+
+# ── 품사 · dass 문장을 명사구로
+@ nd01 | Dass die Mieten steigen, belastet viele Familien. | 집세가 오르는 것이 많은 가정에 부담이 돼요.
+nomdass(der Anstieg) | [Der Anstieg der Mieten] {belastet} viele Familien.
+@ nd02 | Ich freue mich, dass du gekommen bist. | 네가 와 줘서 기뻐.
+nomdass(über · das Kommen) | Ich {freue} mich [über dein Kommen]. | 주어(du)는 소유관사(dein)가 돼요. sich freuen über + 4격.
+@ nd03 | Wir bedauern, dass der Zug Verspätung hat. | 기차가 늦어져서 유감입니다.
+nomdass(die Verspätung) | Wir {bedauern} [die Verspätung des Zuges]. / Wir {bedauern} [die Verspätung des Zugs].
+@ nd04 | Er hofft, dass er bald zurückkehrt. | 그는 곧 돌아오기를 바라요.
+nomdass(auf · die baldige Rückkehr) | Er {hofft} [auf seine baldige Rückkehr]. / Er {hofft} [auf eine baldige Rückkehr]. | 부사(bald)는 형용사(baldig)가 되어 명사 앞에 와요. hoffen auf + 4격.
+@ nd05 | Dass sie so schnell geantwortet hat, hat mich überrascht. | 그녀가 그렇게 빨리 답해서 저는 놀랐어요.
+nomdass(die schnelle Antwort) | [Ihre schnelle Antwort] {hat} mich {überrascht}.
+@ nd06 | Die Firma kündigt an, dass sie zwei Filialen schließt. | 회사는 지점 두 곳을 닫는다고 알려요.
+nomdass(die Schließung) | Die Firma {kündigt} [die Schließung von zwei Filialen] {an}. / Die Firma {kündigt} [die Schließung zweier Filialen] {an}.
+@ nd07 | Viele kritisieren, dass die Preise erhöht wurden. | 많은 사람이 가격이 오른 것을 비판해요.
+nomdass(die Erhöhung) | Viele {kritisieren} [die Erhöhung der Preise]. / Viele {kritisieren} [die Preiserhöhung].
+@ nd08 | Ich danke Ihnen, dass Sie mich unterstützt haben. | 도와주셔서 감사합니다.
+nomdass(für · die Unterstützung) | Ich {danke} Ihnen [für Ihre Unterstützung].
+@ nd09 | Dass er plötzlich abgereist ist, hat alle verwundert. | 그가 갑자기 떠나서 모두가 의아해했어요.
+nomdass(die plötzliche Abreise) | [Seine plötzliche Abreise] {hat} alle {verwundert}.
+@ nd10 | Wir warten darauf, dass die Ergebnisse veröffentlicht werden. | 우리는 결과가 발표되기를 기다리고 있어요.
+nomdass(auf · die Veröffentlichung) | Wir {warten} [auf die Veröffentlichung der Ergebnisse].
+@ nd11 | Sie besteht darauf, dass der Vertrag geändert wird. | 그녀는 계약을 바꾸자고 고집해요.
+nomdass(auf · eine Änderung) | Sie {besteht} [auf einer Änderung des Vertrags]. / Sie {besteht} [auf einer Änderung des Vertrages]. / Sie {besteht} [auf der Änderung des Vertrags]. / Sie {besteht} [auf der Änderung des Vertrages]. | bestehen auf + 3격: auf einer Änderung.
+@ nd12 | Dass die Zahl der Unfälle zurückgegangen ist, freut die Polizei. | 사고 건수가 줄어서 경찰은 기뻐해요.
+nomdass(der Rückgang) | [Der Rückgang der Unfälle] {freut} die Polizei. / [Der Rückgang der Zahl der Unfälle] {freut} die Polizei. / [Der Rückgang der Unfallzahlen] {freut} die Polizei.
+
+# ═════════ 2026-12 더한 문장 키우기 ═════════
+% k14 | A1 | 저녁의 차 한 잔 | 저녁에 저는 늘 차를 마시고 책을 읽어요.
+@ kq01 | Ich trinke abends Tee. | 저는 저녁에 차를 마셔요.
+oft(immer) | Ich {trinke} abends [immer] Tee. / Ich {trinke} [immer] abends Tee. / Abends trinke ich immer Tee.
+@+ kq02 | - | 저는 저녁에 늘 차를 마셔요.
+inv(abends) | [Abends] {trinke} ich immer Tee.
+@+ kq03 | Ich lese ein Buch. | 저녁에 저는 늘 차를 마셔요. 저는 책을 읽어요.
+null(und) | Abends {trinke} ich immer Tee [und] ich {lese} ein Buch. / Abends {trinke} ich immer Tee [und] {lese} ein Buch.
+%end
+
+% k15 | A1 | 오늘은 영화관에 | 오늘 우리는 영화관에 가고 싶지만 시간이 없어요.
+@ kr01 | Wir gehen heute ins Kino. | 우리는 오늘 영화관에 가요.
+moechte | Wir {möchten} heute ins Kino {gehen}. / Heute möchten wir ins Kino gehen. / Ins Kino möchten wir heute gehen.
+@+ kr02 | - | 우리는 오늘 영화관에 가고 싶어요.
+inv(heute) | [Heute] {möchten} wir ins Kino {gehen}.
+@+ kr03 | Wir haben keine Zeit. | 오늘 우리는 영화관에 가고 싶어요. 우리는 시간이 없어요.
+null(aber) | Heute {möchten} wir ins Kino {gehen}, [aber] wir {haben} keine Zeit.
+%end
+
+% k16 | A1 | 우리 집 고양이 | 우리는 개는 없지만 고양이가 있고, 그 고양이 이름은 미미예요.
+@ ks01 | Wir haben einen Hund. | 우리는 개가 있어요.
+kein | Wir {haben} [keinen] Hund. / ^kein
+@+ ks02 | Wir haben eine Katze. | 우리는 개가 없어요. 우리는 고양이가 있어요.
+null(aber) | Wir {haben} keinen Hund, [aber] wir {haben} eine Katze. / Wir {haben} keinen Hund, [aber] eine Katze.
+@+ ks03 | Sie heißt Mimi. | 우리는 개는 없지만 고양이가 있어요. 그 고양이 이름은 미미예요.
+null(und) | Wir {haben} keinen Hund, aber wir {haben} eine Katze [und] sie {heißt} Mimi.
+%end
+
+% k17 | B2 | 들리는 소식 | 그녀는 함부르크에서 새 일자리를 구했다고 하고, 그래서 다음 달에 이사해요.
+@ ku01 | Sie hat eine neue Stelle gefunden. | 그녀는 새 일자리를 구했어요.
+vermut(sollen) | Sie {soll} eine neue Stelle {gefunden haben}.
+@+ ku02 | - | 그녀는 새 일자리를 구했다고 해요.
+nomen(in Hamburg) | Sie {soll} eine neue Stelle [in Hamburg] {gefunden haben}.
+@+ ku03 | Sie zieht nächsten Monat um. | 그녀는 함부르크에서 새 일자리를 구했다고 해요. 그녀는 다음 달에 이사해요.
+adv(deshalb) | Sie {soll} eine neue Stelle in Hamburg {gefunden haben}, [deshalb] {zieht} sie nächsten Monat {um}. / ~Sie soll eine neue Stelle in Hamburg gefunden haben, sie zieht deshalb nächsten Monat um.
+%end
+
+% k18 | C1 | 오른 에너지 비용 | 오른 에너지 비용 때문에 많은 업체가 절약할 수밖에 없어요.
+@ kv01 | Die Kosten sind gestiegen. | 비용이 올랐어요.
+nomen(für Energie) | Die Kosten [für Energie] {sind} {gestiegen}.
+@+ kv02 | Viele Betriebe müssen sparen. | 에너지 비용이 올랐어요. 많은 업체가 절약해야 해요.
+sub(weil) | Viele Betriebe {müssen} {sparen}, [weil] die Kosten für Energie {gestiegen} {sind}. / [Weil] die Kosten für Energie {gestiegen} {sind}, {müssen} viele Betriebe {sparen}.
+@+ kv03 | - | 에너지 비용이 올라서 많은 업체가 절약해야 해요.
+kurz2(wegen) | [Wegen der gestiegenen Kosten für Energie] {müssen} viele Betriebe {sparen}. / Viele Betriebe {müssen} [wegen der gestiegenen Kosten für Energie] {sparen}. / [Wegen der gestiegenen Energiekosten] {müssen} viele Betriebe {sparen}. / Viele Betriebe {müssen} [wegen der gestiegenen Energiekosten] {sparen}. | weil → wegen + 2격. 과거분사(gestiegen)를 형용사로 써서 명사 앞에 둬요.
+@+ kv04 | - | 오른 에너지 비용 때문에 많은 업체가 절약해야 해요.
+umformen(gezwungen sein) | Wegen der gestiegenen Kosten für Energie {sind} viele Betriebe [gezwungen] {zu sparen}. / Viele Betriebe {sind} wegen der gestiegenen Kosten für Energie [gezwungen] {zu sparen}.
+%end
+
+% k19 | C1 | 끝난 연구, 남은 질문 | 연구가 끝났는데도 많은 질문이 풀리지 않은 채 남아 있어요.
+@ kw01 | Viele Fragen bleiben offen. | 많은 질문이 풀리지 않은 채 남아 있어요.
+platz(es) | [Es] {bleiben} viele Fragen offen.
+@+ kw02 | Die Studie ist abgeschlossen. | 많은 질문이 풀리지 않은 채 남아 있어요. 연구는 끝났어요.
+sub(obwohl) | Es {bleiben} viele Fragen offen, [obwohl] die Studie abgeschlossen {ist}. / [Obwohl] die Studie abgeschlossen {ist}, {bleiben} viele Fragen offen.
+@+ kw03 | - | 연구가 끝났는데도 많은 질문이 풀리지 않은 채 남아 있어요.
+kurz2(trotz) | [Trotz des Abschlusses der Studie] {bleiben} viele Fragen offen. / Viele Fragen {bleiben} [trotz des Abschlusses der Studie] offen. / Es {bleiben} [trotz des Abschlusses der Studie] viele Fragen offen. / [Trotz Abschluss der Studie] {bleiben} viele Fragen offen. | obwohl → trotz + 2격. 첫 자리에 전치사구가 오면 자리만 채우던 낱말(es)은 빠져요.
 %end
