@@ -10,7 +10,7 @@
 
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
   화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js, 과를 골라 한 권으로 받는 부분은 pdf/wahl.js(화면)와 pdf/buch.js(PDF 묶기)입니다. 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
-  책은 모두 같은 모양의 칸입니다(왼쪽에 이름과 받기, 오른쪽 한 줄에 첫 쪽과 본문 세 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
+  책은 모두 같은 모양의 칸입니다(왼쪽에 이름과 받기, 오른쪽 한 줄에 첫 쪽과 본문 두 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
   글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
   pdf/lektionen.json(과마다의 이름 · 레벨 · 파일 · 쪽수)은 레벨 테스트(저장소 test)도 읽습니다. 키 이름을 바꾸면 test/index.html 도 함께 고칩니다.
 """
@@ -27,21 +27,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GP, VP = 'grammatik-pdf/', 'vokalab/pdf/'
 IMG = os.path.join(ROOT, 'pdf', 'img')
 
-# 문법: (id, manifest 이름, 제목, 독일어 이름과 범위, 내려받을 때의 파일 이름, 미리 볼 쪽 넷 — 표지와 본문 세 쪽)
+# 문법: (id, manifest 이름, 제목, 독일어 이름과 범위, 내려받을 때의 파일 이름, 미리 볼 쪽 셋 — 첫 쪽과 본문 두 쪽)
 BOOKS = [
-    ('syntalab', 'book', '문법 교재', 'Syntalab · A1–B2', 'SODA Syntalab 문법 교재', [1, 9, 10, 150]),
-    ('uebungen', 'ubook', '문법 연습', 'Grammatikübungen · A1–B2', 'SODA Grammatikübungen 문법 연습', [1, 7, 120, 160]),
-    ('c1', 'c1book', 'C1 문법 교재', 'Syntalab · C1', 'SODA Syntalab C1 문법 교재', [1, 3, 4, 16]),
-    ('c1u', 'c1ubook', 'C1 문법 연습', 'Grammatikübungen · C1', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 14, 44]),
-    ('anhang', 'anhang', '암기 노트', '변화표와 목록 · A1–B2', 'SODA Syntalab 부록 암기 노트', [1, 3, 9, 15]),
+    ('syntalab', 'book', '문법 교재', 'Syntalab · A1–B2', 'SODA Syntalab 문법 교재', [1, 9, 10]),
+    ('uebungen', 'ubook', '문법 연습', 'Grammatikübungen · A1–B2', 'SODA Grammatikübungen 문법 연습', [1, 7, 160]),
+    ('c1', 'c1book', 'C1 문법 교재', 'Syntalab · C1', 'SODA Syntalab C1 문법 교재', [1, 3, 4]),
+    ('c1u', 'c1ubook', 'C1 문법 연습', 'Grammatikübungen · C1', 'SODA Grammatikübungen C1 문법 연습', [1, 3, 44]),
+    ('anhang', 'anhang', '암기 노트', '변화표와 목록 · A1–B2', 'SODA Syntalab 부록 암기 노트', [1, 3, 9]),
 ]
 # 단어장: (Vokalab 레벨 id, 이름)
 WORDS = [('a12', 'A1·A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1', 'C1')]
 # 분야별 단어장: (Vokalab 분야 id, 독일어 이름, 한국어 이름)
 FIELDS = [('biz', 'Business', '비즈니스'), ('pfl', 'Pflege', '간호 · 돌봄'), ('med', 'Medizin', '의학'), ('tec', 'Technik', '공학'),
           ('mus', 'Musik', '음악'), ('kun', 'Kunst', '미술 · 디자인'), ('phi', 'Philosophie', '철학')]
-# 단어장마다 보여 주는 네 쪽: (그림 이름의 끝, 보기 창에 적는 말, 그 쪽의 머리글에 있는 말). 첫 쪽(쓰는 법과 차례)이 표지입니다
-VOKA = [('', '첫 쪽', None), ('-wort', '단어 쪽', r'단어 \d'), ('-check', '확인 쪽', r'확인 \d'), ('-index', '찾아보기', '찾아보기')]
+# 단어장마다 보여 주는 세 쪽: (그림 이름의 끝, 보기 창에 적는 말, 그 쪽의 머리글에 있는 말). 첫 쪽은 쓰는 법과 차례입니다
+VOKA = [('', '첫 쪽', None), ('-wort', '단어 쪽', r'단어 \d'), ('-check', '확인 쪽', r'확인 \d')]
 # 모의고사 페이퍼 시험: (이름, [(레벨, 주소, 커버 그림 이름, 커버를 가져올 저장소, PDF)]). 저장소가 비어 있으면 이 저장소의 파일. 문제지와 음원은 그 화면에서 받습니다
 PAGES = 'https://sophiadeutschakademie.github.io/'
 EXAMS = [
@@ -97,7 +97,7 @@ def mb(n):
 
 # ───────────────────────── 미리보기 그림 ─────────────────────────
 def voka_pages(pdf):
-    """단어장에서 보여 줄 쪽 번호: 첫 쪽, 그리고 단어 · 확인 · 찾아보기의 첫 쪽(쪽 위의 머리글로 찾음)"""
+    """단어장에서 보여 줄 쪽 번호: 첫 쪽, 그리고 단어 쪽 · 확인 쪽 가운데 맨 앞의 것(쪽 위의 머리글로 찾음)"""
     txt = subprocess.run(['pdftotext', '-layout', os.path.join(ROOT, pdf), '-'], capture_output=True, text=True, encoding='utf-8', check=True).stdout.split('\f')
     heads = [' '.join(p.split('\n')[:4]) for p in txt]
     out = []
@@ -110,7 +110,7 @@ def voka_pages(pdf):
 
 
 def shots():
-    """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check · -index.
+    """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check.
     syntalab-1 · uebungen-1 · voka-b1 의 작은 그림은 홈의 「PDF 교재」 줄(assets/lern/toc.js 의 pdfHTML)도 쓰므로, 이름을 바꾸면 그쪽도 함께 고칩니다."""
     out = [('%s-%d' % (bid, p), GP + MAN[key]['file'], p) for bid, key, _, _, _, ps in BOOKS for p in ps]
     for x in [w[0] for w in WORDS] + [f[0] for f in FIELDS]:
@@ -178,8 +178,8 @@ def pic(name):
 
 
 def card(view, ko, title, lines, buttons, pics):
-    """책 한 권: 이름과 받기, 그리고 첫 쪽과 본문 세 쪽을 한 줄로. 그림은 한쪽에만 둡니다(양쪽에 두니 어수선해서 2026.12.24에 모음).
-    pics 는 [(그림 이름, 쪽 이름)] 넷. 누르면 본문 보기 창이 그 쪽부터 열립니다. 넷이 같은 창을 열므로 Tab 으로는 첫 쪽에만 멈춥니다."""
+    """책 한 권: 이름과 받기, 그리고 첫 쪽과 본문 두 쪽을 한 줄로. 그림은 한쪽에만, 모두 세 장입니다(어수선하지 않게 2026.12.24에 정함).
+    pics 는 [(그림 이름, 쪽 이름)] 셋. 누르면 본문 보기 창이 그 쪽부터 열립니다. 셋이 같은 창을 열므로 Tab 으로는 첫 쪽에만 멈춥니다."""
     def b(k):
         return '<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s %s 크게 보기"%s>%s</button>' % (view, k, esc(ko), esc(pics[k][1]), ' tabindex="-1"' if k else '', pic(pics[k][0]))
     return ('<li class="pd-b"><div class="pd-t"><h3>%s</h3>%s</div><div class="pd-a">%s</div><div class="pd-in">%s</div></li>'
