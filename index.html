@@ -81,7 +81,8 @@ h1:focus{outline:none}
 
 /* ───────── 표지 ───────── */
 .cover{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(24px,4vw,48px) clamp(24px,7vw,112px);padding-bottom:max(clamp(24px,3vw,36px),env(safe-area-inset-bottom))}
-.brand{display:flex;align-items:center;gap:18px;animation:fade .9s .05s ease both}
+.brand{display:flex;align-items:center;animation:fade .9s .05s ease both}
+.brand a{display:flex;align-items:center;gap:18px}   /* 학원 이름과 로고: 학원 홈페이지로 가는 링크(2026-12-24) */
 .brand img{height:58px;width:auto}
 .brand-t{display:flex;flex-direction:column;line-height:1.25}
 .brand-t b{font-size:21px;font-weight:700;letter-spacing:.2px}
@@ -500,10 +501,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 <body>
 
 <main id="cover" class="cover view">
-  <div class="brand">
+  <div class="brand"><a href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener" aria-label="Sophia Deutsch Akademie 소피아 독일어학원 홈페이지 (새 창)">
     <img src="assets/logo.png" alt="">
     <div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div>
-  </div>
+  </a></div>
   <div class="hero">
     <h1 class="title" tabindex="-1"><span class="t1">SODA</span><span class="t2">Lehrwerk</span></h1>
     <p class="cv-desc">단어, 문법, 훈련, 교재, 모의고사를 한곳에 모은 무료 독일어 학습 자료입니다.</p>
