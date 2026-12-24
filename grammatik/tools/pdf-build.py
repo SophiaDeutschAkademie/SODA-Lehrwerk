@@ -202,6 +202,29 @@ def _lesson_raw(meta):
     return _cache[path]
 
 
+def order_sentences(key):
+    """단어 배열 문항의 정답 문장 모두: 낱말만 이은 것 → 문장부호까지 있는 문장. 연습 원본(uebungen-src)에서 읽는다."""
+    cache = _cache.setdefault('order', {})
+    if key not in cache:
+        with open(os.path.join(HERE, 'uebungen-src', key + '.json'), encoding='utf-8') as f:
+            src = json.load(f)
+        cache[key] = {_words(a): a for it in src['items'] + (src.get('plus') or []) if it['t'] == 'order' for a in it['a']}
+    return cache[key]
+
+
+def _words(s):
+    return re.sub(r'[^A-Za-zÄÖÜäöüß0-9]+', ' ', s).strip()
+
+
+def with_marks(key, answers):
+    """단어 배열의 정답 문장들에 문장부호를 되돌린다. 앱은 고른 낱말만 견주므로 앱용 파일의 문장(data-a)에는 쉼표가 없다."""
+    full = order_sentences(key)
+    lost = [a for a in answers if _words(a) not in full]
+    if lost:
+        sys.exit('%s: 연습 원본(uebungen-src)에 없는 정답 문장입니다 — %s\n원본을 고쳤다면 uebungen-build.py 를 먼저 실행해 주세요.' % (key, lost[0]))
+    return [full[_words(a)] for a in answers]
+
+
 # 교재 틀(목차·표지·다크 모드 단추 …)의 규칙을 알아보는 표시. 인쇄용 문서에는 이런 요소가 없다.
 SHELL = re.compile(r'\.sx-|\.uc\b|\.uc-|\.soda-|#lx-|#fp\b|\.fc\b|\.fc-')
 
@@ -957,7 +980,7 @@ class Exercise:
         for c in qi.select('.qc'):
             px.append(self._tag('span', 'qc', _text(c)))
         rows = [self._task_row(qq, qi.select_one('.qko')), pool, self._write_row()]
-        return rows, sol + self._other_sentences(accepted, sol)
+        return rows, sol + self._other_sentences(with_marks(self.key, accepted), sol)
 
     # 바꿔 쓰기: 지시문 · 원래 문장 / 문장을 쓸 줄
     def _tr(self, qi, qq, accepted, sol):
@@ -986,7 +1009,7 @@ class Exercise:
         return rows, sol
 
     def _other_sentences(self, accepted, sol):
-        """대표 정답 말고도 맞는 문장들. 앱의 목록에는 문장부호가 없는 것이 있어 대표 정답의 끝 부호를 붙인다."""
+        """대표 정답 말고도 맞는 문장들. 원본에 끝 부호가 없는 것이 있어 대표 정답의 끝 부호를 붙인다."""
         if len(accepted) < 2:
             return ''
         end = _text(BeautifulSoup(sol, 'lxml'))[-1:]
@@ -1636,6 +1659,8 @@ def signature(target):
     for m in parts:
         h.update(json.dumps([m.get(k, '') for k in ('key', 'n', 'ko', 'de', 'title')], ensure_ascii=False).encode())
         h.update(_lesson_raw(m).encode())
+        if kind != 'lehr':
+            h.update(json.dumps(sorted(order_sentences(m['key']).values()), ensure_ascii=False).encode())
         if kind == 'blatt':
             h.update(blatt.source_text(m).encode())
     return h.hexdigest()[:16]
