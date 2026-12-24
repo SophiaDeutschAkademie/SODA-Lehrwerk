@@ -674,8 +674,8 @@
     P.k++;
     var it = P.it = P.items[P.k], s = ST[it.s], b = BA[it.b], sq = seq(P);
     P.stage = 'ans'; P.given = ''; P.line = []; P.tryN = 1; P.first = null;
-    /* 조각으로만 맞힌 문장은 이번에 직접 쓰기로(차례가 정해진 회차는 빼고). 학생이 방식을 바꾸면 그 문항에서는 따르지 않음 */
-    P.force = !sq && needsWrite(it) && inMode() === 't' ? 'w' : '';
+    /* 조각으로만 맞힌 문장은 이번에 직접 쓰기로(차례가 정해진 회차는 빼고). 학생이 다른 방식을 고르면 그 회차에서는 더 권하지 않음 */
+    P.force = !sq && !P.noForce && needsWrite(it) && inMode() === 't' ? 'w' : '';
     /* 조각이 우연히 모범 문장 순서로 섞였으면(쓰지 않는 조각은 빼고 봄) 다시 섞음 */
     var order = shuffle(it.t.concat(it.x || []));
     for (var tries = 0; tries < 10 && inOrder(it, order); tries++) order = shuffle(order);
@@ -908,9 +908,9 @@
     var alts = others.length ? '<p class="ft-alt">이것도 맞아요: ' + others.slice(0, 3).map(function (a) { return '<span lang="de">' + esc(E.plain(a)) + '</span>'; }).join(' · ') +
       (others.length > 3 ? ' 외 ' + (others.length - 3) + '개' : '') + '</p>' : '';
     var sum = '';
-    if (seq(P) && P.k === P.items.length - 1) {   /* 마지막 단계: 문장이 자란 길 · 같은 뜻의 여러 구조를 한데 보여 줌 */
+    if (seq(P) && P.k === P.items.length - 1) {   /* 마지막 단계: 문장이 자란 길 · 한 문장에서 나온 여러 구조를 한데 보여 줌 */
       var c = P.mode === 'c' ? CH[P.ch] : null;
-      sum = '<div class="sw-sum"><p class="sw-sum-h">' + (c ? ICON.grow + '이 문장이 자란 길' : ICON.swap + '같은 뜻, 여러 구조') + '</p><ol><li class="b"><span class="sw-lab">' + (c ? '뼈대' : '기본') + '</span><span lang="de">' + esc(BA[P.items[0].b].b) + '</span></li>' +
+      sum = '<div class="sw-sum"><p class="sw-sum-h">' + (c ? ICON.grow + '이 문장이 자란 길' : ICON.swap + '한 문장에서 나온 여러 구조') + '</p><ol><li class="b"><span class="sw-lab">' + (c ? '뼈대' : '기본') + '</span><span lang="de">' + esc(BA[P.items[0].b].b) + '</span></li>' +
         P.items.map(function (x, i) {
           return '<li><span class="sw-lvb">' + (i + 1) + '</span><span lang="de">' + E.html(x.a[0]) + '</span></li>';
         }).join('') + '</ol>' + (c ? '<p class="sw-sum-k">' + esc(c.end) + '</p>' : '') + '</div>';
@@ -999,10 +999,8 @@
       if (seg) {
         var m0 = seg.getAttribute('data-in');
         if (P.stage === 'ans' && m0 !== P.in) {
-          var keep = P.in === 'w' && document.getElementById('inp') ? document.getElementById('inp').value : '';
+          if (P.force) P.noForce = true;   /* 쓰기 단계에서 다른 방식을 고르면 이 회차에서는 더 권하지 않음 */
           P.force = ''; setInMode(m0); resetAns(); drawInput(true);
-          if (P.tryN === 2) drawActs();
-          if (keep && m0 === 'w') document.getElementById('inp').value = keep;
         }
         return;
       }
