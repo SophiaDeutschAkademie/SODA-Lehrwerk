@@ -185,6 +185,8 @@
     while ((m = SW_LAT.exec(t))) { out += esc(t.slice(last, m.index)) + '<span lang="de">' + esc(m[0]) + '</span>'; last = m.index + m[0].length; }
     return out + esc(t.slice(last));
   }
+  /* 제시어와 그 뜻(문형의 gl. 문장 강화와 같음) */
+  function swCue(s, c) { var g = s.gl && s.gl[c]; return '<span class="sw-cue sw-t">' + swMix(c) + (g ? '<small>' + esc(g) + '</small>' : '') + '</span>'; }
   function swDe(a) { return a.map(function (t) { return '<span class="sw-de" lang="de">' + esc(t) + '</span>'; }).join(' · '); }
   function swInMode() {   /* 't' 조각 배열 · 'w' 직접 쓰기 */
     if (SW.mode) return SW.mode;
@@ -241,7 +243,7 @@
       host.innerHTML = '<div class="fk-meta"><span class="chip g">' + esc(s.l) + '</span><span class="fk-ty sw-t">' + s.t1 + '</span></div>' +
         '<div class="sw-base' + (it.m ? ' make' : '') + '" role="group" aria-label="' + (it.m ? '이 뜻의 문장' : '기본 문장') + '">' +
         (it.m ? '' : '<p class="sw-base-de" lang="de">' + esc(b.b) + '</p>') + '<p class="sw-base-ko">' + esc(b.k) + '</p></div>' +
-        '<div class="sw-task">' + (it.c ? '<span class="sw-cue sw-t">' + swMix(it.c) + '</span>' : '') + '<p class="sw-ask">' + esc(it.m ? D.askMake : s.ask) + '</p></div>' +
+        '<div class="sw-task">' + (it.c ? swCue(s, it.c) : '') + '<p class="sw-ask">' + esc(it.m ? D.askMake : s.ask) + '</p></div>' +
         '<div class="sw-ans"></div><div class="ft-fb"></div>';
       var ans = $('.sw-ans', host), fb = $('.ft-fb', host);
       function reset() { st.line = []; st.bank.forEach(function (x) { x.u = false; }); }
@@ -350,7 +352,7 @@
         if (!ok) {
           var d = E.diff(given, mp);
           mine = '<p class="sw-mine"><span class="sw-lab">쓴 답</span><span class="sw-mine-t" lang="de">' + (off ? esc(given) : swDiffHTML(d)) + '</span></p>' + (off ? '' : swDiffNote(d));
-          /* 틀린 까닭을 구조 규칙으로(문장 강화의 engine.js diagnose) */
+          /* 틀린 까닭을 구조 규칙과 쓰지 않는 조각의 까닭으로(문장 강화의 engine.js diagnose) */
           var rules = !off && E.diagnose ? E.diagnose(it, given, b.b, true) : [];
           if (rules.length) mine += '<ul class="sw-rules">' + rules.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
         }
@@ -364,7 +366,8 @@
         var others = it.a.filter(function (x, i) { return i !== show; });
         var alts = others.length ? '<p class="ft-alt">이것도 맞아요: ' + others.slice(0, 3).map(function (a) { return '<span lang="de">' + esc(E.plain(a)) + '</span>'; }).join(' · ') +
           (others.length > 3 ? ' 외 ' + (others.length - 3) + '개' : '') + '</p>' : '';
-        fb.innerHTML = head + mine + '<p class="ft-full sw-full" lang="de">' + E.html(model) + '</p>' + SW_LEGEND + tips + alts +
+        /* 완성 문장의 뜻(기본 문장의 뜻과 다를 때) */
+        fb.innerHTML = head + mine + '<p class="ft-full sw-full" lang="de">' + E.html(model) + '</p>' + (!it.m && it.k ? '<p class="sw-mean">' + esc(it.k) + '</p>' : '') + SW_LEGEND + tips + alts +
           '<div class="sw-why"><span class="sw-lab">구조</span>' + swSkel(s) + '<ul class="ft-why"><li>' + s.note + '</li>' + (it.n ? '<li>' + it.n + '</li>' : '') + '</ul></div>' +
           '<div class="ft-fb-l wd-sw-l">' + lessonLink(s.L, obj(D.lessons)[s.L]) +
           '<a class="ft-les sm" href="' + L.base + 'satzwerkstatt/#/s/' + esc(s.k) + '" target="_blank" rel="noopener">' + SW_ICON.tiles + '<span>문장 강화 · ' + esc(s.tp) + '</span></a></div>';
@@ -947,6 +950,9 @@
       voka = '<a class="card wd-voka" href="' + L.base + 'vokalab/"><div><b>Vokalab ' + esc(vt.label) + '</b><span>' +
         (vt.fresh && vt.due ? '오늘 복습할 단어 ' + vt.due + '개 · ' : '') + '단어 복습은 Vokalab의 「오늘 복습」에서 해요</span></div>' + ICON.right + '</a>';
     }
+    /* 문장 강화의 다시 볼 문형: 배운 문형을 1 · 3 · 7일 뒤 새 문장으로 다시 봄(그 앱에서 풀기) */
+    var sz = L.satzDue().due;
+    if (sz) voka += '<a class="card wd-voka" href="' + L.base + 'satzwerkstatt/#/heute"><div><b>문장 강화 · 다시 볼 문형 ' + sz + '개</b><span>배운 문형을 새 문장 두 개씩으로 다시 봐요</span></div>' + ICON.right + '</a>';
     var upHTML = '';
     if (up.length) {
       var mx = Math.max.apply(null, up.map(function (x) { return x.n; }));

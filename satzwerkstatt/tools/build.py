@@ -10,6 +10,7 @@
    문항은 두 가지: (1) 기본 문장이 있는 문항(바꾸기 · 늘리기 · 잇기) (2) 한국어 뜻과 성분 조각만 주는 문항(만들기, 기본 문장 자리에 -).
    「문장 키우기」(% 줄)는 뼈대 문장 하나를 단계마다 키우는 사슬로, 앞 단계의 모범 문장이 다음 단계의 기본 문장이 됩니다.
    문형의 k(열쇠)와 기본 문장 번호는 학생 기록의 열쇠라서 올린 뒤에는 바꾸지 않습니다."""
+import hashlib
 import html
 import json
 import os
@@ -1028,6 +1029,38 @@ def learn_data(items, BY_BASE, SK, errs, warns):
     return extra, {'groups': groups, 'texts': texts, 'codes': [list(c) for c in LN.CODES]}
 
 
+def write_texts(texts, SK):
+    """쓰기 훈련의 쓰기 탭에 나오는 「이 글에 도움이 되는 문형」: schreibtraining/data/saetze.js (챕터 → [[문형, 이름, 레벨]]). 그 페이지의 ?v= 도 내용이 바뀌면 바꿉니다."""
+    root = os.path.join(APP, '..', 'schreibtraining')
+    d = {t['i']: [[k, SK[k]['t'].split(' — ', 1)[0], SK[k]['l']] for k in t['s']] for t in texts}
+    s = ('/* 쓰기 훈련 챕터마다 도움이 되는 문장 강화 문형 — satzwerkstatt/tools/build.py가 lernen.py의 TEXTS에서 만듭니다. 직접 고치지 마세요. */\n'
+         'window.SCHREIB_SATZ=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    open(os.path.join(root, 'data', 'saetze.js'), 'w', encoding='utf-8').write(s)
+    page = os.path.join(root, 'index.html')
+    h = open(page, encoding='utf-8').read()
+    v = hashlib.sha1(s.encode('utf-8')).hexdigest()[:10]
+    n = re.sub(r'data/saetze\.js\?v=\w+', 'data/saetze.js?v=' + v, h)
+    if 'data/saetze.js?v=' not in h:
+        print('참고 schreibtraining/index.html에 data/saetze.js를 부르는 줄이 없음')
+    elif n != h:
+        open(page, 'w', encoding='utf-8').write(n)
+    print('schreibtraining/data/saetze.js?v=%s' % v)
+
+
+def check_worker(data):
+    """회원관리 화면의 이름표(tools/members-worker/worker.js의 SW 문형 · SWG 쓰임 묶음 · SWC 까닭의 갈래)가 자료와 같은지 봅니다. 다르면 회원관리와 「나의 학습」에 id가 그대로 나오므로 알려 줍니다."""
+    p = os.path.join(APP, '..', 'tools', 'members-worker', 'worker.js')
+    if not os.path.exists(p):
+        return
+    w = open(p, encoding='utf-8').read()
+    for name, want in (('SW', {s['k']: s['tp'] for s in data['structs']}), ('SWG', {g['k']: g['ko'] for g in data['groups']}), ('SWC', {c[0]: c[1] for c in data['codes']})):
+        m = re.search(r'var %s = \{(.*?)\};' % name, w, re.S)
+        have = dict(re.findall(r"(\w+): '([^']*)'", m.group(1))) if m else {}
+        for k in want:
+            if have.get(k) != want[k]:
+                print('참고 tools/members-worker/worker.js의 %s에 %s: %r 을(를) 적으세요(지금 %r). 적은 다음 python3 tools/lern_build.py rec' % (name, k, want[k], have.get(k)))
+
+
 def main():
     errs, warns = [], []
     SK = {s['k']: s for s in PATS}
@@ -1366,6 +1399,8 @@ def main():
          'window.SWD=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(out, 'w', encoding='utf-8').write(s)
     print('assets/data.js %d KB' % (len(s.encode('utf-8')) // 1024))
+    write_texts(learn['texts'], SK)
+    check_worker(data)
     if os.path.exists(os.path.join(APP, 'index.html')):
         subprocess.run([sys.executable, os.path.join(TOOLS, 'stamp.py')], check=False)
 

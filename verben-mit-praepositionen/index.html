@@ -1264,6 +1264,16 @@ $("btn-view").addEventListener("click",function(){
   if(l)renderList();else renderStudy();
 });
 $("q").addEventListener("input",renderList);
+// 다른 자료(문장 강화 등)에서 동사 하나를 찾아 온 주소: #q=warten%20auf → 모든 동사의 목록에서 그 말로 찾은 화면을 바로 엽니다
+(function(){
+  var m=/^#q=(.+)$/.exec(location.hash||""),q="";
+  if(!m)return;
+  try{q=decodeURIComponent(m[1]).trim().slice(0,60);}catch(e){return;}
+  if(!q)return;
+  openDeck(ALL,"동사 찾기");
+  $("btn-view").click();
+  $("q").value=q;renderList();
+})();
 $("btn-reset").addEventListener("click",function(){
   if(confirm("모든 학습 기록을 초기화할까요?")){known={};save();renderLevels();}
 });

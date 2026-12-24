@@ -972,6 +972,10 @@ function recLib() {
     akkprap: '사람 + 전치사 목적어', relprap: '전치사 + 관계대명사', adjprap: '형용사 · 명사에 딸린 전치사', postp: '명사 뒤에 오는 전치사', zirkum: '명사를 감싸는 전치사',
     gen: '주어 + 동사 + 2격', kein: '없다고 말하기', platz: '첫 자리를 채우는 es', oft: '얼마나 자주', indir: '남의 말 옮기기', moechte: 'möchte … + 원형', vermut: '짐작을 조동사로',
     umformen: '조동사를 풀어 쓰기', nomdass: 'dass 문장을 명사구로', zeit: '때를 말하는 전치사', genprap: '2격 전치사' };
+  /* 쓰임 묶음(satzwerkstatt/tools/lernen.py의 GROUPS)과 틀린 까닭의 갈래(CODES) 이름 */
+  var SWG = { grund: '이유 말하기', gegen: '양보하기', ziel: '목적 말하기', falls: '조건과 가정', wann: '때 말하기', dass: '말과 생각 옮기기', welch: '명사 꾸미기', nein: '부정하기', will: '바람과 부탁', viell: '짐작하기',
+    man: '하는 사람 빼고 말하기', mehr: '견주기와 정도', praep: '동사와 전치사', verb: '동사 자리' };
+  var SWC = { v: '동사 자리', k: '격과 어미', p: '전치사', f: '동사 꼴', w: '낱말과 품사', c: '연결어 고르기', o: '말의 순서', m: '빠진 말' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
   function num(x) { x = Number(x); return isFinite(x) ? x : 0; }
@@ -1154,10 +1158,14 @@ function recLib() {
     return { amount: '푼 문장 ' + n0(seen) + '개 · 맞힌 문장 ' + n0(ok) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : ''), items: items, events: events };
   };
   /* Satzwerkstatt(문장 강화): soda-satz:v1 { it: { 문항 번호(기본 문장 번호.문형): [푼 횟수, 맞힌 횟수, 마지막 결과 0 · 1(맞힘), 마지막 시각] },
-       log: [{ t, m: 'p' 문형 하나 · 'm' 섞어서 · 'w' 틀린 문장 다시 · 'c' 문장 키우기 · 'L' Syntalab 과, k: 문형 · 문장 키우기 줄(k01 …) · 과 번호(없으면 ''), n, s, sec }] }
+       sch: { 문형: [단계 0–3(3 = 익힘), 다시 볼 날, 시각] },
+       log: [{ t, m: 'p' 문형 하나 · 'm' 섞어서 · 'w' 틀린 문장 다시 · 'c' 문장 키우기 · 'v' 바꿔 말하기 · 'L' Syntalab 과 · 'r' 다시 보기 · 'g' 쓰임 묶음 · 't' 자주 틀리는 곳 · 'x' 쓰기 과제의 문형 · 'f' 빨리 말하기,
+               k: 문형 · 문장 키우기 줄(k01 …) · 과 번호 · 묶음 · 갈래 · 챕터(없으면 ''), n, s, sec }] }
      (soda-satz:set은 화면 설정이라 APP_SKIP) 문항 번호의 점 뒤가 문형이라 문형별 숫자는 문항 기록으로 셉니다. */
   P.satz = function (R) {
-    var S = obj(first(R, 'soda-satz:v1')), I = obj(S.it), n = 0, c = 0, ok = 0, seen = 0, items = [], events = [], by = {}, order = [];
+    var S = obj(first(R, 'soda-satz:v1')), I = obj(S.it), sch = obj(S.sch), n = 0, c = 0, ok = 0, seen = 0, done = 0, items = [], events = [], by = {}, order = [];
+    var has = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+    Object.keys(sch).forEach(function (k) { if (num(arr(sch[k])[0]) >= 3) done++; });
     Object.keys(I).forEach(function (id) {
       var x = arr(I[id]); if (!num(x[0])) return;
       seen++; n += num(x[0]); c += num(x[1]); if (num(x[2]) === 1) ok++;
@@ -1167,13 +1175,14 @@ function recLib() {
     });
     arr(S.log).forEach(function (x) {
       x = obj(x); var t = num(x.t); if (t <= 0) return;
-      var k = String(x.k || ''), nm = Object.prototype.hasOwnProperty.call(SW, k) ? SW[k] : /^\d\d$/.test(k) ? 'Lektion ' + k : /^k\d+$/.test(k) ? '문장 키우기' : '모든 문형';
-      ev(events, t, kday(t), nm + ' · ' + (x.m === 'w' ? '틀린 문장 다시 ' : '') + num(x.s) + '/' + num(x.n), num(x.sec) / 60);
+      var k = String(x.k || ''), m = String(x.m || ''), nm = m === 'g' && has(SWG, k) ? SWG[k] : m === 't' && has(SWC, k) ? '자주 틀리는 곳: ' + SWC[k] : m === 'x' ? '쓰기 과제 ' + k + '의 문형' : m === 'v' ? '바꿔 말하기' : m === 'f' ? '빨리 말하기'
+        : has(SW, k) ? SW[k] : /^\d\d$/.test(k) ? 'Lektion ' + k : /^k\d+$/.test(k) ? '문장 키우기' : m === 'r' ? '배운 문형' : '모든 문형';
+      ev(events, t, kday(t), nm + ' · ' + (m === 'f' ? num(x.n) + '문장' : (m === 'w' ? '틀린 문장 다시 ' : m === 'r' ? '다시 보기 ' : '') + num(x.s) + '/' + num(x.n)), num(x.sec) / 60);
     });
-    Object.keys(SW).concat(order.filter(function (k) { return !Object.prototype.hasOwnProperty.call(SW, k); })).forEach(function (k) {
-      if (by[k]) items.push((Object.prototype.hasOwnProperty.call(SW, k) ? SW[k] : k) + ' · 맞힌 문장 ' + by[k].ok + '/' + by[k].n);
+    Object.keys(SW).concat(order.filter(function (k) { return !has(SW, k); })).forEach(function (k) {
+      if (by[k]) items.push((has(SW, k) ? SW[k] : k) + ' · 맞힌 문장 ' + by[k].ok + '/' + by[k].n + (num(arr(sch[k])[0]) >= 3 ? ' · 익힘' : ''));
     });
-    return { amount: '푼 문장 ' + n0(seen) + '개 · 맞힌 문장 ' + n0(ok) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : ''), items: items, events: events };
+    return { amount: '푼 문장 ' + n0(seen) + '개 · 맞힌 문장 ' + n0(ok) + '개' + (n ? ' · 정답률 ' + pct(c, n) + '%' : '') + (done ? ' · 익힌 문형 ' + n0(done) + '개' : ''), items: items, events: events };
   };
   /* 오늘 복습(wiederholung/): soda-wdh:v1 { q: { 항목: [단계 0–3(3 = 익힘), 다음 복습 날, 틀린 시각] }, log: [{ t, n, s, sec }] }
      항목 이름의 앞머리가 어느 학습에서 왔는지입니다(assets/lern/core.js). */

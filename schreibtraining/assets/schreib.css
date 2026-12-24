@@ -212,3 +212,11 @@ html[data-theme="dark"] .st-wrong span{background:#2E1B19}
 
 /* 연습: 한국어 문제 문장은 다른 한국어 글과 같은 글씨체(Pretendard) */
 .q-t.q-ko{font-family:var(--f-sans);font-size:calc(16.5px * var(--scale));font-weight:700;line-height:1.6;letter-spacing:-.005em;word-break:keep-all}
+
+/* 이 글에 도움이 되는 문형(문장 강화로 잇는 칸) */
+.st-satz p{margin-top:4px;font-size:14px;line-height:1.6;color:var(--text-s);word-break:keep-all}
+.st-sl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.st-sl .pill{max-width:100%}
+.st-sl .pill span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.st-satz .btn{margin-top:12px}
+@media print{.st-satz{display:none!important}}
