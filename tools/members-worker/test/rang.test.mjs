@@ -24,6 +24,8 @@ function syncDb() {
   d._db.exec('CREATE TABLE rec (sid TEXT NOT NULL, app TEXT NOT NULL, k TEXT NOT NULL, v TEXT, t INTEGER NOT NULL, r INTEGER NOT NULL, up INTEGER NOT NULL, PRIMARY KEY (sid, app, k))');
   return d;
 }
+const post = async (w, env, path, body) => (await w.fetch(new Request('https://soda-members.example' + path, { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }), env)).json();
+const real = j => j.top.filter(x => !x.v), bots = j => j.top.filter(x => x.v);
 const put = (d, sid, k, v, up = NOW) => d._db.prepare("INSERT OR REPLACE INTO rec (sid, app, k, v, t, r, up) VALUES (?, 'vokalab', ?, ?, ?, 1, ?)").run(sid, k, typeof v === 'string' ? v : JSON.stringify(v), up, up);
 /* 단어 n개를 days일 전에 누른 주차 상태. 자리마다 시각이 1초씩 다름 */
 const state = (n, days = 1, from = 0) => ({ mastery: Object.fromEntries(Array.from({ length: n }, (_, i) => [from + i, { streak: 1, learned: false, rated: true, ts: NOW - days * DAY + i * 1000 }])) });
@@ -37,10 +39,10 @@ async function member(env, login, n, days) {
 async function fresh(sync = true) { const env = { DB: makeD1() }; if (sync) env.SYNC = syncDb(); const w = await load(); await get(w, env, '/stats'); return { env, w }; }
 const again = async env => { env.DB._db.exec("DELETE FROM sys WHERE k = 'rang'"); return (await get(await load(), env)).j; }; // 저장해 둔 결과 없이 다시 셈
 
-await t('기록이 없으면 0명, 평균 0, 빈 순위', async () => {
+await t('기록이 없으면 실제 학습자 0명, 평균 0', async () => {
   const { env, w } = await fresh(), r = await get(w, env);
   assert.equal(r.st, 200); assert.equal(r.h.get('access-control-allow-origin'), ORIGIN);
-  assert.deepEqual(r.j, { ok: true, days: 7, n: 0, avg: 0, top: [] });
+  assert.deepEqual([r.j.ok, r.j.days, r.j.n, r.j.avg, real(r.j)], [true, 7, 0, 0, []]);
 });
 
 await t('회원과 수강생을 함께 세어 하루 평균으로 다섯까지, 아이디는 일부를 가림', async () => {
@@ -58,7 +60,7 @@ await t('회원과 수강생을 함께 세어 하루 평균으로 다섯까지, 
 await t('아이디 가리기: 두 글자 · 숫자가 붙은 이름 · 띄어쓰기 · 긴 글 · 빈 값 · 영문', async () => {
   const names = [['"이수"', '이*'], ['"김민서2"', '김*서2'], ['"김민서b"', '김*서b'], ['"남궁민수"', '남**수'], ['" 박 하 나 "', '박*나'], ['"최지우(부천 B1반)"', '최*우'], ['""', '학습자'], ['"Tom Lee"', 'To***'], ['정', '정*'], [null, '학습자']];
   for (const [v, want] of names) {
-    const { env } = await fresh(); put(env.SYNC, 's', 'voka-all-w1-state', state(70));
+    const { env } = await fresh(); put(env.SYNC, 's', 'voka-all-w1-state', state(7 * 300));
     env.SYNC._db.prepare("INSERT INTO rec (sid, app, k, v, t, r, up) VALUES ('s', 'vokalab', 'voka-name', ?, 1, 1, ?)").run(v, NOW);
     assert.equal((await again(env)).top[0].n, want, String(v));
   }
@@ -74,7 +76,7 @@ await t('최근 7일에 누른 단어만, 전체 학습과 시험용에 함께 �
   put(env.DB, c, 'voka-all-w1-state', state(90, 20), NOW - 20 * DAY);
   const j = await again(env);
   assert.equal(j.n, 2, '20일 전 기록만 있는 사람은 빠짐');
-  assert.deepEqual(j.top, [{ n: 'an***', d: 30 }, { n: 'bo***', d: 1 }]); assert.equal(j.avg, Math.round((210 + 1) / 2 / 7));
+  assert.deepEqual(real(j), [{ n: 'an***', d: 30 }, { n: 'bo***', d: 1 }]); assert.equal(j.avg, Math.round((210 + 1) / 2 / 7));
 });
 
 await t('망가진 기록이 있어도 나머지를 셈', async () => {
@@ -84,14 +86,28 @@ await t('망가진 기록이 있어도 나머지를 셈', async () => {
   put(env.DB, b, 'voka-all-w1-state', { mastery: { 0: null, 1: 5, 2: { rated: true }, 3: { ts: NOW + 400 * DAY } } });   // 시각이 없거나 먼 앞날
   env.DB._db.prepare("INSERT INTO rec (sid, app, k, v, t, r, up) VALUES (?, 'vokalab', 'voka-all-w5-state', NULL, 1, 1, ?)").run(a, NOW);
   const j = await again(env);
-  assert.deepEqual([j.n, j.top], [1, [{ n: 'do***', d: 10 }]]);
+  assert.deepEqual([j.n, real(j)], [1, [{ n: 'do***', d: 10 }]]);
 });
 
-await t('실제 학습자만: 순위의 모든 줄이 D1의 기록에서 나오고, 다섯보다 적으면 있는 만큼만', async () => {
+await t('봇: 표시가 붙고, 평균과 사람 수에 들지 않고, 실제 평균보다 적으면 나오지 않음', async () => {
   const { env } = await fresh();
   await member(env, 'frida1', 7 * 45); await member(env, 'gustav', 7 * 25);
   const j = await again(env);
-  assert.deepEqual(j, { ok: true, days: 7, n: 2, avg: 35, top: [{ n: 'fr***', d: 45 }, { n: 'gu***', d: 25 }] });
+  assert.deepEqual([j.n, j.avg, real(j)], [2, 35, [{ n: 'fr***', d: 45 }, { n: 'gu***', d: 25 }]]);
+  assert.ok(bots(j).length >= 1 && bots(j).length <= 2 && bots(j).every(x => x.v === 1 && x.d >= 35), '상은 나오고 하(하루 20단어)는 평균 35보다 적어 나오지 않음: ' + JSON.stringify(j.top));
+  for (let i = 0; i < 5; i++) await member(env, 'strong' + i, 7 * 150);
+  assert.equal(bots(await again(env)).length, 0, '다섯째 안에 들지 못하면 나오지 않음');
+});
+
+await t('봇의 양: 날마다 다르고, 가끔 덜 하고 가끔 더 하며, 상·중·하의 차이는 유지', async () => {
+  const { env } = await fresh(), by = {}, start = NOW;
+  for (let d = 0; d < 120; d++) { NOW = start + d * DAY; (await again(env)).top.forEach(x => { assert.equal(x.v, 1); (by[x.n] = by[x.n] || []).push(x.d); }); }
+  NOW = start;
+  const a = Object.values(by); assert.equal(a.length, 3); a.forEach(x => assert.equal(x.length, 120));
+  const mid = x => x.slice().sort((p, q) => p - q)[60], m = a.map(mid).sort((p, q) => q - p);
+  assert.ok(m[0] > m[1] * 1.3 && m[1] > m[2] * 1.5, '차이: ' + m);
+  a.forEach(x => { assert.ok(new Set(x).size > 5, '늘 같은 양'); assert.ok(Math.min(...x) + .5 > (mid(x) - .5) * .55 && Math.max(...x) - .5 < (mid(x) + .5) * 1.6, '이레 평균이 너무 크게 흔들림(반올림한 값이라 0.5의 차이는 봐줌): ' + Math.min(...x) + '–' + Math.max(...x)); });
+  assert.deepEqual((await again(env)).top, (await again(env)).top, '같은 날에는 늘 같은 값');
 });
 
 await t('답의 내용이 바뀌면(RANG_VER) 저장해 둔 예전 결과를 쓰지 않음', async () => {
@@ -127,14 +143,18 @@ await t('학습 포탈 쪽을 읽지 못하면 지난 결과를 주고 1분 뒤�
   NOW += MIN + 1;
   assert.equal((await get(w, env)).j.top[0].n, 'To***');
   delete env.SYNC;
-  assert.deepEqual((await again(env)).top.map(x => x.n), ['ka***'], '바인딩이 없으면 회원만');
+  assert.deepEqual(real(await again(env)).map(x => x.n), ['ka***'], '바인딩이 없으면 회원만');
   env.SYNC = { prepare() { throw new Error('D1 down'); } }; env.DB._db.exec("DELETE FROM sys WHERE k = 'rang'");
   assert.equal((await get(await load(), env)).st, 500, '지난 결과도 없으면 오류(목차는 칸을 숨김)');
 });
 
-await t('다른 사이트에는 CORS를 주지 않음', async () => {
+await t('다른 사이트에는 CORS를 주지 않고, 봇의 아이디로는 가입할 수 없음', async () => {
   const { env, w } = await fresh();
   assert.equal((await get(w, env, '/rang', 'https://evil.example')).h.get('access-control-allow-origin'), null);
+  const pk = Buffer.alloc(32, 1).toString('base64'), b = bots((await get(w, env)).j);
+  assert.equal(b.length, 3);
+  for (const x of b) assert.equal((await post(w, env, '/signup', { login: x.n, pk, hp: '' })).error, 'taken', x.n);
+  assert.equal((await post(w, env, '/signup', { login: 'normal.id', pk, hp: '' })).ok, true);
 });
 
 Date.now = realNow;
