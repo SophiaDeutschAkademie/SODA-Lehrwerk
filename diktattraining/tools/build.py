@@ -65,7 +65,7 @@ Anna Aylin Carla Daniel Felix Hana Jana Jin Jiyoung Jonas Julia Katharina Lena L
 Sara Sarah Tim Timo Tobias Tom Vroni
 Albers Aydin Becker Berger Brenner Brückner Böhm Costa Demir Haller Hartl Hartmann Kessler Kim Kraus Krämer Krüger Kühn Lenz
 Lorenz Neumann Nowak Roth Schmidt Schulz Seidel Strauss Vogt Wagner Weber Wendt Yilmaz Yoon
-Achental Augsburg Berlin Bonn Bremen Freiburg Hamburg Heidelberg Köln Kreuzberg Leipzig München Münster Neukölln Warschau Wien
+Achental Augsburg Berlin Bonn Bremen Donau Freiburg Hamburg Heidelberg Köln Kreuzberg Leipzig Lissabon München Münster Neukölln Warschau Wien
 Gartenstraße Lindenstraße Brandenburger
 FitPunkt Frischmarkt Stradivari Silberlinde Telmara Sole Margherita
 '''.split())
