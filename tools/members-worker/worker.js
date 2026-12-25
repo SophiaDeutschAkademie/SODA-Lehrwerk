@@ -947,7 +947,7 @@ function recLib() {
   var VL = { 'voka-all-': 'A1·A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-biz-': 'Business', 'voka-pfl-': 'Pflege', 'voka-mus-': 'Musik', 'voka-phi-': 'Philosophie', 'voka-kun-': 'Kunst', 'voka-tec-': 'Technik', 'voka-med-': 'Medizin', 'voka-ges-': 'Geschichte' };
   var VX = { a12: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1' };
   /* 단어 카드 앱의 전체 카드 수(Lehrwerk 목차)와 상자별 다음 확인까지 날 수(각 앱의 GAP) */
-  var CARDS = { vmp: 324, nvv: 317, redemittel: 279, kuerze: 256, business: 270 };
+  var CARDS = { vmp: 324, nvv: 317, redemittel: 279, kuerze: 400, business: 270 };
   var GAP = [0, 1, 3, 7, 14, 30];
   var NL = { a: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1', rev: '복습' };   /* Nuancentraining 단계 */
   /* Formentrainer 연습 이름(formentrainer/assets/engine.js의 DRILLS)과 푸는 방식 */
