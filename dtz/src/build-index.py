@@ -262,7 +262,15 @@ def main():
     out = os.path.join(APP, "index.html")
     open(out, "w", encoding="utf-8").write(doc)
     subprocess.run([sys.executable, os.path.join(HERE, "soda-theme.py"), out, "--kind", "index", "--toc", TOC], check=True, stdout=subprocess.DEVNULL)
-    # 검색 태그(SODA-Lehrwerk tools/seo.py)를 다시 넣습니다: index.html을 통째로 새로 썼으므로
+    # 접속자 신호 코드(SODA-Lehrwerk tools/presence.py)와 검색 태그(tools/seo.py)를 다시 넣습니다: index.html을 통째로 새로 썼으므로
+    presence = os.path.join(os.path.dirname(APP), "tools", "presence.py")
+    if os.path.exists(presence):
+        tag = subprocess.run([sys.executable, presence, "--print"], check=True, capture_output=True, text=True).stdout.strip()
+        s = open(out, encoding="utf-8").read()
+        s, k = re.subn(r'(<script id="soda-analytics"[^>]*></script>\n)', lambda m: m.group(1) + tag + "\n", s)
+        if k != 1:
+            sys.exit("접속 집계 태그(soda-analytics)를 찾지 못해 접속자 신호 코드를 넣지 못했습니다")
+        open(out, "w", encoding="utf-8").write(s)
     seo = os.path.join(os.path.dirname(APP), "tools", "seo.py")
     if os.path.exists(seo) and not a.no_seo:
         subprocess.run([sys.executable, seo], check=True, stdout=subprocess.DEVNULL)
