@@ -97,7 +97,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ===== Levels ===== */
 .wrap{max-width:960px;width:100%;margin:0 auto;padding:0 20px 40px;flex:1}
 .lead h2{font-size:clamp(24px,5vw,34px);font-weight:600;letter-spacing:-.02em;margin-top:10px}
-.lead p{color:var(--ink2);font-size:14px;margin-top:8px;max-width:38em}
+.lead p{color:var(--ink2);font-size:14px;margin-top:8px;max-width:38em;word-break:keep-all}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:20px}
 .tile{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:3px;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;overflow:hidden}
 .tile:hover{transform:translateY(-2px);border-color:var(--ink3);box-shadow:0 8px 24px rgba(20,30,40,.06)}
@@ -1342,15 +1342,23 @@ function renderLevels(){
 }
 
 /* ---------- 20장씩 나눈 세트 ----------
-   SPLIT장보다 많은 묶음(레벨, 동사)은 SET장씩 나눈 세트 목록을 먼저 보입니다. 세트는 카드의 차례로만 정해서 따로 저장하는 값이 없습니다. */
-var SET=20,SPLIT=30;
+   SPLIT장보다 많은 묶음(레벨, 동사, 전치사)은 SET장씩 나눈 세트 목록을 먼저 보입니다. 끝에 REST장보다 적게 남으면 앞 세트에 붙입니다.
+   세트는 카드의 차례로만 정해서 따로 저장하는 값이 없습니다. 연어 앱과 동사·전치사 앱의 이 부분은 같은 코드입니다. */
+var SET=20,SPLIT=30,REST=5;
 function openGroup(list,name,short,fam){
   S.group=null;
   if(list.length<=SPLIT){openDeck(list,name,fam);return;}
   S.group={list:list,name:name,short:short,fam:fam,at:-1};
   toSets();
 }
-function setsOf(g){var a=[];for(var i=0;i<g.list.length;i+=SET){var l=g.list.slice(i,i+SET);a.push({no:a.length+1,range:(i+1)+"–"+(i+l.length)+"번",list:l,left:l.length-knownCount(l)});}return a;}
+function setsOf(g){
+  var a=[],n=g.list.length,i=0;
+  while(i<n){
+    var e=n-i-SET<REST?n:i+SET,l=g.list.slice(i,e);
+    a.push({no:a.length+1,range:(i+1)+"–"+e+"번",list:l,left:l.length-knownCount(l)});i=e;
+  }
+  return a;
+}
 /* from번째 세트부터 차례로 보아 아직 다 익히지 않은 첫 세트. 끝까지 없으면 앞에서 찾고, 모두 익혔으면 null */
 function nextSet(sets,from){for(var k=0;k<sets.length;k++){var s=sets[(from+k)%sets.length];if(s.left)return s;}return null;}
 function openSet(s,rest){

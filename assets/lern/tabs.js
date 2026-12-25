@@ -49,7 +49,7 @@
     vokalab: ['wortschatz', seen('#v-cover,#hub .l4-wrap,#hub .wks,#hub #in-name')],
     praepositionen: ['wortschatz', seen('#cover,#listWrap')],
     praefixe: ['wortschatz', seen('#cover,#listWrap')],
-    'verben-mit-praepositionen': ['wortschatz', seen('#v-cover,#v-levels')],
+    'verben-mit-praepositionen': ['wortschatz', seen('#v-cover,#v-levels,#v-sets')],
     'nomen-verb-verbindungen': ['wortschatz', seen('#v-cover,#v-levels,#v-sets')],
     redemittel: ['wortschatz', seen('#v-cover')],
     'kuerze-wuerze': ['wortschatz', seen('#v-cover,#v-home')],
