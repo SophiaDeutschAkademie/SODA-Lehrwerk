@@ -905,7 +905,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 ## DTZ 모의고사(`dtz/`) 고치기
 
-- 페이퍼 DTZ(Deutsch-Test für Zuwanderer, A2–B1) 모의고사입니다. 문제지 PDF와 듣기 음원은 모의 고사 프로젝트의 DTZ 조판·음성 도구로 만들어 이 폴더에 그대로 넣습니다. 이 저장소에서는 목록 페이지만 만듭니다.
+- 페이퍼 DTZ(Deutsch-Test für Zuwanderer, A2–B1) 모의고사입니다. 문제지 PDF는 모의 고사 프로젝트의 DTZ 조판 도구로, 듣기 음원은 `dtz/src/audio-src/`의 스크립트로 만들어 이 폴더에 그대로 넣습니다. 이 저장소에서는 목록 페이지만 만듭니다.
 - 목록 페이지(`dtz/index.html`: 표지 `#`, 페이퍼 목록 `#list`, Modelltest 페이지 `#1`)는 `dtz/src/data/mtN.json`(PDF 이름, 쪽수, 영역별 줄과 PDF 쪽, 음원 이름과 길이)으로 만듭니다. 고친 뒤 `dtz/`에서 `python3 src/build-index.py`를 실행합니다. 끝날 때 다크 모드 블록(`src/soda-theme.py`)을 넣고 `tools/seo.py`를 실행합니다. 일부만 내려받은 복제(sparse checkout)에서는 `--no-seo`로 실행하고 검색 태그와 `sitemap.xml`은 따로 맞춥니다(`tools/seo.py`는 없는 파일의 주소를 sitemap에서 빼기 때문입니다).
 - 화면 모양은 SODA-Goethe·SODA-TELC의 페이퍼 시험 페이지와 같습니다(`src/index-style.css`는 `testdaf/digital-src/index-style.css` 사본에 「풀이 PDF 제출하기」 파일 칸 규칙을 더한 것). 「풀이 PDF 제출하기」 스크립트는 SODA-TELC `tools/add-paper-submit.py`와 같습니다.
 - 새 Modelltest는 「DTZ Modelltest N.pdf」와 「DTZ Modelltest N Hören Aufgabe 1–4.mp3」를 `dtz/`에 넣고 `src/data/mtN.json`을 만든 뒤 빌드합니다(파일이 없으면 빌드가 멈춥니다). 목차 SODA Modelltest 묶음의 DTZ 칸에서 「N개」와 `data-upd` 날짜를 고치고 공지를 올립니다.

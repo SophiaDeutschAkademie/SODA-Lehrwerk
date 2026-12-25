@@ -10,9 +10,10 @@ DTZ 모의고사(페이퍼 시험) 목록 페이지(`../index.html`)의 원본�
 | `index-style.css` | 목록 페이지 스타일(`testdaf/digital-src/index-style.css` 사본 + 「풀이 PDF 제출하기」 파일 칸 규칙) |
 | `soda-theme.py` | 다크 모드 스위치, 목차 버튼, 접속 집계, 학습 저장 스크립트를 넣습니다. SODA-TELC `tools/soda-theme.py`의 사본이므로 그쪽이 바뀌면 함께 바꿉니다 |
 | `logo-index.png` | 목록 페이지의 로고 |
+| `audio-src/` | 듣기 음원(Eleven v4)을 만든 스크립트와 목소리·배경음 목록. 설명은 `audio-src/README.md` |
 
 문제지와 음원은 `../`에 있습니다. 파일 이름은 「DTZ Modelltest N.pdf」, 「DTZ Modelltest N Hören Aufgabe 1.mp3」…「Aufgabe 4.mp3」입니다(PDF의 Hörtexte 쪽에 적힌 이름과 같음).
-PDF와 음원은 모의 고사 프로젝트의 DTZ 도구(조판 `dtz-build.py`, 음성 `dtz-audio-assemble.py`)로 만듭니다. 이 저장소에서는 만들지 않습니다.
+PDF는 모의 고사 프로젝트의 DTZ 조판 도구(`dtz-build.py`)로, 음원은 `audio-src/`의 스크립트로 만듭니다.
 
 ## 다시 만들기
 
