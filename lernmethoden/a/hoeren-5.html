@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script id="soda-theme-js">
+(function(){
+  var KEY='soda-theme', d=document.documentElement, t='dark';
+  try{var s=localStorage.getItem(KEY); if(s==='light'||s==='dark') t=s; else if(!localStorage.length&&!/(?:^|; )soda_vid=/.test(document.cookie||'')){ if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches) t='light'; localStorage.setItem(KEY,t); }}catch(e){}
+  function apply(v){
+    d.setAttribute('data-theme',v); d.style.colorScheme=v;
+    var m=document.querySelector('meta[name="color-scheme"]'); if(m) m.setAttribute('content',v);
+    var c=document.querySelector('meta[name="theme-color"]'); if(c) c.setAttribute('content',v==='dark'?'#14181E':'#FAFAF8');
+  }
+  apply(t);
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  function mount(){
+    if(document.getElementById('soda-theme-btn')) return;
+    var b=document.createElement('button'); b.type='button'; b.id='soda-theme-btn'; b.className='soda-theme-btn';
+    function paint(){ var dk=d.getAttribute('data-theme')==='dark'; b.innerHTML=dk?SUN:MOON; b.setAttribute('aria-pressed',dk?'true':'false'); b.setAttribute('aria-label','다크 모드 '+(dk?'끄기':'켜기')); b.title='다크 모드 '+(dk?'켜짐':'꺼짐')+' · 누르면 '+(dk?'라이트':'다크')+'로 바뀌어요'; }
+    b.addEventListener('click',function(){ var n=d.getAttribute('data-theme')==='dark'?'light':'dark'; apply(n); try{localStorage.setItem(KEY,n);}catch(e){} paint(); });
+    paint(); document.body.appendChild(b);
+    if(!document.getElementById('soda-toc-btn')){ var a=document.createElement('a'); a.id='soda-toc-btn'; a.className='soda-toc-btn'; a.href='../../#inhalt'; a.setAttribute('aria-label','홈(목차)으로 돌아가기'); a.title='홈 · 목차로'; a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>'; document.body.appendChild(a); }
+  }
+  if(document.body) mount(); else document.addEventListener('DOMContentLoaded',mount);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>관사는 대충 들어도 될까: der, die, das로 다음 명사 고르기 · 독일어 공부법 | 소피아 독일어학원</title>
+<meta name="description" content="관사로 다음 명사를 예측하는 데 필요한 것과, 관사까지만 듣고 명사를 고르는 연습">
+<link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/hoeren-5.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="관사는 대충 들어도 될까: der, die, das로 다음 명사 고르기 | SODA Lernmethoden">
+<meta property="og:description" content="관사로 다음 명사를 예측하는 데 필요한 것과, 관사까지만 듣고 명사를 고르는 연습">
+<meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/hoeren-5.html">
+<meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/icons/icon-512.png">
+<meta property="article:published_time" content="2026-12-25">
+<meta name="twitter:card" content="summary">
+<script id="soda-title">(function(d,t){var m=d.querySelector('meta[property="og:title"]');if(m)d.title=m.content;addEventListener('beforeprint',function(){t=d.title;d.title=t.replace(/ \| /g,' · ')});addEventListener('afterprint',function(){if(t)d.title=t;t=''})})(document,'')</script>
+<meta name="theme-color" content="#14181E">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/pretendard.css">
+<link rel="stylesheet" href="article.css?v=a2138a67ef">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "관사는 대충 들어도 될까: der, die, das로 다음 명사 고르기", "description": "관사로 다음 명사를 예측하는 데 필요한 것과, 관사까지만 듣고 명사를 고르는 연습", "inLanguage": "ko", "datePublished": "2026-12-25", "mainEntityOfPage": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/a/hoeren-5.html", "image": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/lernmethoden/icons/icon-512.png", "articleSection": "듣기 (Hören)", "author": {"@type": "Organization", "name": "Sophia Deutsch Akademie (소피아 독일어학원)", "url": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/"}, "publisher": {"@type": "Organization", "name": "Sophia Deutsch Akademie (소피아 독일어학원)", "logo": {"@type": "ImageObject", "url": "https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/icons/icon-512.png"}}}</script>
+<script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<article class="reader">
+<nav class="crumbs" aria-label="위치"><a class="pill" href="../#inhalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>독일어 공부법 목록</a></nav>
+<p class="a-eb">Hören<i>·</i>듣기 5/5</p>
+<h1>관사는 대충 들어도 될까: der, die, das로 다음 명사 고르기</h1>
+<p class="a-sum">관사로 다음 명사를 예측하는 데 필요한 것과, 관사까지만 듣고 명사를 고르는 연습</p>
+<p class="a-meta">약 10분 · 소피아 독일어학원</p>
+<div class="body">
+<p>「관사까지 듣기」를 누르면 문장이 관사에서 끊깁니다. 뒤에 올 명사를 보기에서 하나 고른 다음 「끝까지 듣기」로 확인하세요.</p>
+<p><strong>1번.</strong> Büro, Eingang, Haltestelle</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/eingang-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/eingang.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p><strong>2번.</strong> Fahrrad, Jacke, Rucksack</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/jacke-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/jacke.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p><strong>3번.</strong> Eintritt, Fahrkarte, Frühstück</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/fruehstueck-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/fruehstueck.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p>답은 Eingang, Jacke, Frühstück입니다. 세 문장 모두 명사가 나오기 전에 답을 고를 수 있습니다. 보기 가운데 der와 함께 쓰는 명사는 Eingang, die와 함께 쓰는 명사는 Jacke, das와 함께 쓰는 명사는 Frühstück 하나뿐이기 때문입니다.</p>
+<p>단어를 외울 때는 관사까지 외우면서, 들을 때는 관사를 지나치는 학생이 많습니다. 뜻은 명사에 있으니 관사는 놓쳐도 된다고 생각하기 쉽습니다. 이 글에서는 관사를 듣고 다음 명사를 예측하려면 무엇이 필요한지, 어떻게 연습하는지 정리합니다. 먼저 요점을 적으면 이렇습니다.</p>
+<ul><li>독일어 원어민은 관사를 들으면 성이 맞지 않는 명사를 바로 제외합니다.</li><li>학습자 가운데는 명사의 성을 틀리지 않고 아는 사람만 그렇게 들었습니다. 명사의 성을 훈련한 뒤에는 중급 학습자도 관사를 듣고 다음 명사를 예측했습니다.</li><li>먼저 자주 쓰는 명사의 성을 확실히 외우고, 그다음에 관사까지만 듣고 명사를 고르는 연습을 합니다.</li></ul>
+<h2 id="hoeren-5-원어민은-관사를-듣고-다음-명사를-예측합니다">원어민은 관사를 듣고 다음 명사를 예측합니다</h2>
+<p>연구자들은 화면에 그림 몇 개를 띄우고 문장을 들려주면서 눈이 어디를 보는지 기록합니다. 그림 가운데 남성 명사가 하나뿐일 때 &quot;Wo ist der …&quot;까지 들려주면, 독일어 원어민은 명사가 나오기 전에 벌써 그 그림을 봅니다.</p>
+<p>원어민이 언제나 이렇게 듣는 것은 아닙니다. 독일의 홉(Hopp)은 2016년에 명사의 성을 가끔 틀리게 말하는 사람의 말을 원어민에게 들려주었습니다. 그러자 원어민도 관사로 다음 명사를 예측하지 않게 되었습니다. 관사가 자주 틀리면 예측에 쓸 수 없기 때문입니다.</p>
+<p>학습자도 마찬가지입니다. 내가 외운 성이 자주 틀리면 관사를 들어도 예측에 쓸 수 없습니다.</p>
+<h2 id="hoeren-5-성을-확실히-아는-학습자만-관사로-예측했습니다">성을 확실히 아는 학습자만 관사로 예측했습니다</h2>
+<p>홉은 2013년에 영어가 모국어인 고급 독일어 학습자 20명을 조사했습니다. 그림을 보고 이름을 말하게 해서 명사의 성을 얼마나 정확히 아는지 확인하고, 문장을 들려주면서 눈의 움직임을 기록했습니다.</p>
+<ul><li>성을 일관되게 맞힌 학습자는 원어민처럼 관사를 듣고 다음 명사를 예측했습니다.</li><li>성을 틀리는 일이 있던 학습자는 관사를 예측에 쓰지 못했습니다.</li></ul>
+<p>고급 학습자에게도 명사의 성은 어렵습니다. 홉이 2018년에 정리한 글에 따르면, 영어가 모국어인 고급 학습자가 그림을 보고 맞힌 스페인어나 독일어 명사의 성은 75–90%였습니다.</p>
+<h2 id="hoeren-5-성을-훈련하자-듣는-방법도-달라졌습니다">성을 훈련하자 듣는 방법도 달라졌습니다</h2>
+<p>2016년 연구에서 홉은 영어가 모국어인 중급 학습자 34명에게 명사의 성을 훈련시켰습니다. 훈련 전에는 관사를 듣고도 다음 명사를 예측하지 않던 학습자들이 훈련 뒤에는 예측하기 시작했습니다. 성을 더 정확히 아는 사람일수록 더 잘했습니다.</p>
+<p>영어에는 한국어처럼 명사의 성이 없습니다. 모국어에 성이 없어도 독일어 관사로 다음 명사를 예측할 수 있게 된다는 뜻입니다.</p>
+<h2 id="hoeren-5-관사를-듣고-명사를-고르는-연습">관사를 듣고 명사를 고르는 연습</h2>
+<p>미국의 헨리(Henry)는 2022년에 대학에서 독일어를 처음 배우는 학생 68명을 세 집단으로 나누었습니다. 모두 옷 이름 24개를 성과 함께 배웠습니다.</p>
+<ul><li><strong>듣고 고르기.</strong> 화면에 남성, 여성, 중성 단어가 그림과 함께 하나씩 나옵니다. &quot;Hier ist der …&quot;처럼 관사까지 듣고 이어질 단어를 고릅니다. 10분쯤 걸리는 연습을 두 번 했습니다.</li><li><strong>색으로 보기.</strong> 성에 따라 색을 다르게 한 단어를 보고 맞는 그림을 고릅니다. 이 연습도 두 번 했습니다.</li><li><strong>나누어 쓰기.</strong> 단어를 성별로 나누어 종이에 씁니다. 한 번 했습니다.</li></ul>
+<p>아래는 그림을 보고 관사를 넣어 문장을 쓰는 시험에서 성을 맞힌 비율입니다.</p>
+<div class="tbl c3 fit"><table><thead><tr><th>집단</th><th>연습 직후</th><th>4주 뒤</th></tr></thead><tbody><tr><td>듣고 고르기</td><td class="nw">85%</td><td class="nw">62%</td></tr><tr><td>색으로 보기</td><td class="nw">72%</td><td class="nw">64%</td></tr><tr><td>나누어 쓰기</td><td class="nw">61%</td><td class="nw">62%</td></tr></tbody></table></div>
+<p>연습 직후에는 듣고 고르기를 한 집단이 가장 높았습니다. er, sie, es가 들어 있는 문장을 듣고 뜻을 고르는 시험에서도 92%로 다른 두 집단(63%, 49%)보다 높았습니다. 그러나 4주 뒤에는 세 집단의 관사 점수가 비슷해졌습니다. 10분씩 두 번 연습한 것으로는 효과가 오래가지 않았습니다.</p>
+<p>이 연구에서는 눈의 움직임을 기록하지 않았습니다. 이 연습을 하면 다음 명사를 더 빨리 예측하게 되는지는 알 수 없습니다.</p>
+<h2 id="hoeren-5-성을-알면-대명사도-알아듣습니다">성을 알면 대명사도 알아듣습니다</h2>
+<p>관사와 성은 다음 문장을 이해하는 데에도 필요합니다.</p>
+<div class="de" lang="de"><p>Ich habe den Schlüssel in die Tasche gesteckt. Jetzt finde ich ihn nicht mehr.</p><p>→ ihn은 남성이므로 열쇠를 못 찾는다는 뜻입니다.</p><p>Ich habe den Schlüssel in die Tasche gesteckt. Jetzt finde ich sie nicht mehr.</p><p>→ sie는 여성이므로 가방을 못 찾는다는 뜻입니다.</p></div>
+<p>한국어로 말할 때는 보통 &quot;이제 못 찾겠어요&quot;라고 하고 무엇인지는 생략합니다. 독일어에서는 ihn과 sie를 듣고 무엇인지 알 수 있습니다. den Schlüssel과 die Tasche의 관사를 놓쳤거나 성을 모르면 두 번째 문장에서 무엇을 못 찾는지 알 수 없습니다.</p>
+<h2 id="hoeren-5-관사마다-남는-명사가-다릅니다">관사마다 남는 명사가 다릅니다</h2>
+<p>한국어에서는 &#x27;열쇠를&#x27;처럼 명사를 먼저 듣고 조사를 듣습니다. 독일어에서는 관사를 먼저 듣고 명사를 듣습니다. 단서가 명사보다 먼저 나온다는 점이 다릅니다.</p>
+<p>독일어 관사는 같은 모양이 여러 자리에 쓰입니다. das를 들으면 중성 명사만 남지만, 다른 관사를 들으면 두 가지가 남습니다. 아래 표에서 2격은 뺐습니다.</p>
+<div class="tbl c2 fit"><table><thead><tr><th>들은 관사</th><th>뒤에 올 수 있는 명사</th></tr></thead><tbody><tr><td><span class="de-i" lang="de">das</span></td><td class="nw">중성</td></tr><tr><td><span class="de-i" lang="de">dem</span></td><td>남성, 중성</td></tr><tr><td><span class="de-i" lang="de">den</span></td><td>남성, 복수(3격)</td></tr><tr><td><span class="de-i" lang="de">die</span></td><td>여성, 복수</td></tr><tr><td><span class="de-i" lang="de">der</span></td><td>남성, 여성(3격)</td></tr></tbody></table></div>
+<p>앞에 전치사가 있으면 더 정확히 알 수 있습니다. mit 뒤에는 3격이 오므로 mit der를 들으면 여성 명사만 남습니다. für 뒤에는 4격이 오므로 für den을 들으면 남성 명사만 남습니다. 이번에는 전치사가 있는 문장입니다.</p>
+<p><strong>4번.</strong> Auto, Straßenbahn, U-Bahn</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/auto-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/auto.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p><strong>5번.</strong> Buch, Gitarre, Hund</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/gitarre-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/gitarre.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p><strong>6번.</strong> Fahrrad, Schrank, Tür</p>
+<p class="snd-row"><button type="button" class="snd lbl" data-snd="../audio/hoeren-5/schrank-a.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>관사까지 듣기</span></button> <button type="button" class="snd lbl" data-snd="../audio/hoeren-5/schrank.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>끝까지 듣기</span></button></p>
+<p>답은 Auto, Gitarre, Schrank입니다. 4번은 mit dem이라서 남성이나 중성, 5번은 mit der라서 여성, 6번은 für den이라서 남성 명사가 옵니다.</p>
+<p>부정관사 뒤에서는 형용사 어미도 듣습니다. ein만 들으면 남성과 중성이 남지만, ein neuer까지 들으면 남성, ein neues까지 들으면 중성입니다.</p>
+<h2 id="hoeren-5-연습-순서">연습 순서</h2>
+<h3 id="hoeren-5-1-틀리지-않는-명사를-30개-만듭니다">1. 틀리지 않는 명사를 30개 만듭니다</h3>
+<p>Vokalab에서 레벨을 고르고 「관사·복수 훈련」을 누릅니다. 하루 뒤, 사흘 뒤, 일주일 뒤에 모두 맞힌 명사는 「익힘」이 됩니다. 듣기 연습에는 이 명사만 씁니다. 성을 잘못 외운 명사로 연습하면 엉뚱한 명사를 고르게 됩니다.</p>
+<p>「정답 소리」를 켜 두면 답을 고른 뒤에 관사와 명사를 소리로 들을 수 있습니다.</p>
+<h3 id="hoeren-5-2-관사까지만-듣고-명사를-고릅니다">2. 관사까지만 듣고 명사를 고릅니다</h3>
+<p>문장마다 남성, 여성, 중성 명사를 하나씩 보기로 적어 둡니다.</p>
+<div class="tbl c2"><table><thead><tr><th>문장</th><th>보기</th></tr></thead><tbody><tr><td><span class="de-i" lang="de">Wo ist der …?</span></td><td>Heft, Schlüssel, Tasche</td></tr><tr><td><span class="de-i" lang="de">Wo ist die …?</span></td><td>Bett, Lampe, Stuhl</td></tr><tr><td><span class="de-i" lang="de">Wo ist das …?</span></td><td>Ausweis, Brille, Handy</td></tr></tbody></table></div>
+<ul><li><strong>둘이 할 때.</strong> 한 사람이 관사까지 말하고 2초 멈춥니다. 상대가 보기에서 명사를 골라 말하면, 문장을 끝까지 말해 맞았는지 알려 줍니다.</li><li><strong>혼자 할 때.</strong> 휴대폰으로 문장 열두 개를 녹음합니다. 관사까지 말하고 2초 쉰 다음 명사를 말합니다. 다음 날 녹음을 틀고, 쉬는 2초 동안 보기에서 명사를 골라 말합니다.</li></ul>
+<h3 id="hoeren-5-3-전치사와-함께-듣습니다">3. 전치사와 함께 듣습니다</h3>
+<p>A2부터는 전치사를 넣습니다. mit, nach, bei, von, zu 뒤에는 3격이, für, ohne, durch 뒤에는 4격이 옵니다.</p>
+<div class="de" lang="de"><p>Ich fahre mit dem … Bus.</p><p>Das Geschenk ist für die … Lehrerin.</p></div>
+<p>dem과 den은 끝소리가 약해서 구별하기 어렵습니다(<a class="xref" href="hoeren-4.html">듣기 공부법 4편</a>). 이때는 명사를 들은 다음 성을 떠올려 어느 쪽이었는지 확인합니다.</p>
+<h3 id="hoeren-5-4-실제-지문에서-확인합니다">4. 실제 지문에서 확인합니다</h3>
+<ul><li><strong>Hörtraining.</strong> 「다시 듣기」 단계에서 「빈칸 지문 보기」를 누르면 단어 자리가 빈칸으로 나옵니다. 빈칸 앞에 관사가 있으면 어떤 성의 명사가 올지 먼저 생각하고 듣습니다.</li><li><strong>Diktattraining.</strong> 받아쓴 뒤 &#x27;관사·대명사&#x27;에서 틀린 곳을 봅니다. 여기가 자주 틀리면 1단계로 돌아가 그 명사의 성부터 확인합니다.</li></ul>
+<p class="tagp"><span class="tg">제안</span> 하루 5분, 문장 열두 개면 됩니다. 헨리의 연구에서 10분씩 두 번 연습한 효과는 4주 뒤에 사라졌습니다. 한 번에 오래 하지 말고, 일주일에 세 번씩 한 달 동안 이어서 합니다. 이 횟수는 연구에서 나온 것이 아니라 제가 정한 것입니다.</p>
+<div class="links"><a class="lk" href="../../vokalab/" target="_blank" rel="noopener noreferrer"><span class="lk-t">Vokalab</span><span class="lk-d">단어장 A1–C1. 레벨을 고르면 「관사·복수 훈련」이 있습니다</span><span class="lk-u">../vokalab</span></a><a class="lk" href="../../hoertraining/" target="_blank" rel="noopener noreferrer"><span class="lk-t">Hörtraining</span><span class="lk-d">듣기 훈련 A1–C1. 예측, 듣기, 지문 확인, 성찰 순서로 연습합니다</span><span class="lk-u">../hoertraining</span></a><a class="lk" href="../../diktattraining/" target="_blank" rel="noopener noreferrer"><span class="lk-t">Diktattraining</span><span class="lk-d">받아쓰기 훈련 A1–C1. 틀린 곳을 종류별로 보여 줍니다</span><span class="lk-u">../diktattraining</span></a></div>
+<h2 id="hoeren-5-시험이나-대화에서는-멈추지-않습니다">시험이나 대화에서는 멈추지 않습니다</h2>
+<p>관사에서 멈추고 명사를 고르는 것은 연습할 때만 합니다. 시험을 보거나 대화할 때 관사마다 명사를 떠올리려고 하면 내용을 놓칩니다. 실제로 들을 때는 앞뒤 내용으로 다음 말을 예측하고(<a class="xref" href="hoeren-3.html">듣기 공부법 3편</a>), 관사는 들리는 만큼만 활용합니다. 자주 쓰는 명사의 성을 확실히 알게 되면 따로 생각하지 않아도 관사를 예측에 쓰게 됩니다. 마지막 문장은 홉의 연구를 바탕으로 한 제 해석입니다.</p>
+<h2 id="hoeren-5-확인된-것과-확인되지-않은-것">확인된 것과 확인되지 않은 것</h2>
+<ul><li><strong>확인된 것.</strong> 명사의 성을 정확히 아는 학습자는 관사를 듣고 다음 명사를 예측했습니다. 성을 훈련한 중급 학습자도 그렇게 되었습니다.</li><li><strong>연구가 적은 것.</strong> 관사까지 듣고 명사를 고르는 연습은 헨리의 연구에서 연습 직후의 점수를 높였지만, 4주 뒤에는 다른 방법과 차이가 없었습니다.</li><li><strong>확인되지 않은 것.</strong> 위 연구의 참가자는 모두 영어가 모국어였습니다. 한국어 화자가 독일어 관사로 다음 명사를 예측하는지 조사한 연구는 찾지 못했습니다. 멈추는 시간과 문장 수는 제 제안입니다.</li></ul>
+<h2 id="hoeren-5-정리">정리</h2>
+<ol><li>관사를 들으면 뒤에 올 명사를 예측할 수 있습니다. 명사의 성을 틀리지 않고 알아야 합니다.</li><li>Vokalab의 관사·복수 훈련으로 「익힘」이 된 명사를 30개 만들고, 그 명사로 듣기 연습을 합니다.</li><li>관사까지만 듣고 남성, 여성, 중성 명사 가운데 하나를 고릅니다. 둘이 하거나 휴대폰에 녹음해서 합니다.</li><li>der, die, den, dem은 여러 자리에 쓰입니다. A2부터는 전치사와 함께 들어 어떤 명사가 올지 좁힙니다.</li><li>성을 알면 ihn, sie, es가 무엇을 가리키는지도 알아듣습니다.</li><li>짧게, 여러 주 동안 이어서 연습합니다. 시험이나 대화에서는 멈추지 않고 내용을 듣습니다.</li></ol>
+</div>
+<nav class="pn" aria-label="같은 분류의 글"><a class="pv" href="hoeren-4.html"><small>← 이전 글</small><b>받아쓰기로 못 듣는 소리 찾기</b></a></nav>
+<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 51편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul><li><a href="../../grammatik/">문법 교재</a></li><li><a href="../../lesetraining/">독해 훈련</a></li><li><a href="../../hoertraining/">듣기 훈련</a></li><li><a href="../../schreibtraining/">쓰기 훈련</a></li><li><a href="../../sprechtraining/">말하기 훈련</a></li><li><a href="../../vokalab/">단어장 A1–C1</a></li><li><a href="../../#inhalt">전체 목차</a></li></ul></aside>
+<p class="a-end"><a class="pill" href="../#inhalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>독일어 공부법 목록</a></p>
+<p class="a-note">소피아 독일어학원 · 독일어 공부법</p>
+</article>
+<script>
+(function(){
+  var au=null, cur=null;
+  function stop(){if(au){au.pause();au=null;} if(cur){cur.classList.remove('on');cur=null;}}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.snd'); if(!b)return;
+    var same=b===cur; stop(); if(same)return;
+    au=new Audio(b.getAttribute('data-snd')); cur=b; b.classList.add('on');
+    au.addEventListener('ended',stop); au.addEventListener('error',stop);
+    var pr=au.play(); if(pr&&pr.catch)pr.catch(stop);
+  });
+})();
+</script>
+</body>
+</html>
