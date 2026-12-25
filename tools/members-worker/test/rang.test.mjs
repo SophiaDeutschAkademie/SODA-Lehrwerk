@@ -50,14 +50,14 @@ await t('회원과 수강생을 함께 세어 하루 평균으로 다섯까지, 
   put(env.SYNC, 's2', 'voka-b1n-w1-state', state(630)); put(env.SYNC, 's2', 'voka-name', '"남궁민수"');
   put(env.SYNC, 's3', 'voka-b1n-w1-state', state(490));
   const j = await again(env);
-  assert.deepEqual(j.top, [{ n: 'KON', d: 120 }, { n: 'mi***', d: 100 }, { n: 'NOOS', d: 90 }, { n: 'ju***', d: 80 }, { n: '학습자', d: 70 }]);
+  assert.deepEqual(j.top, [{ n: 'K*N', d: 120 }, { n: 'mi***', d: 100 }, { n: 'N**S', d: 90 }, { n: 'ju***', d: 80 }, { n: '학습자', d: 70 }]);
   assert.equal(j.n, 6); assert.equal(j.days, 7);
   assert.ok(!/[가-힣]|kim|2004|long/.test(JSON.stringify(j).replace('학습자', '')), '이름과 가린 글자가 답에 없어야 함');
 });
 
-await t('수강생은 이니셜(가운데는 O): 두 글자 · 숫자가 붙은 이름 · 띄어쓰기 · 긴 글 · 빈 값 · 영문, 욕이 되는 낱말만 X', async () => {
-  const names = [['"홍길동"', 'HOD'], ['"홍길동2"', 'HOD'], ['"홍길동b"', 'HOD'], ['"이수"', 'LS'], ['"남궁민수"', 'NOOS'], ['" 박 하 나 "', 'PON'], ['"임하영(부천 B1반)"', 'LOY'], ['"유아인"', 'YOI'], ['"강이완"', 'KOW'], ['"백두영"', 'BOY'], ['"이가우"', 'LOW'],
-    ['"김하태"', 'KXT'], ['"한가은"', 'HXE'], ['"최가우"', 'CXW'], ['"박가오"', 'PXO'], ['""', '학습자'], ['"Tom Lee"', 'To***'], ['정', 'J'], [null, '학습자']];
+await t('수강생은 이니셜(가운데는 별표): 두 글자 · 숫자가 붙은 이름 · 띄어쓰기 · 긴 글 · 빈 값 · 영문', async () => {
+  const names = [['"홍길동"', 'H*D'], ['"홍길동2"', 'H*D'], ['"홍길동b"', 'H*D'], ['"이수"', 'LS'], ['"남궁민수"', 'N**S'], ['" 박 하 나 "', 'P*N'], ['"임하영(부천 B1반)"', 'L*Y'], ['"유아인"', 'Y*I'], ['"강이완"', 'K*W'],
+    ['""', '학습자'], ['"Tom Lee"', 'To***'], ['정', 'J'], [null, '학습자']];
   for (const [v, want] of names) {
     const { env } = await fresh(); put(env.SYNC, 's', 'voka-all-w1-state', state(7 * 300));
     env.SYNC._db.prepare("INSERT INTO rec (sid, app, k, v, t, r, up) VALUES ('s', 'vokalab', 'voka-name', ?, 1, 1, ?)").run(v, NOW);
@@ -118,11 +118,11 @@ await t('10분에 한 번만 셈, 다른 Worker도 저장해 둔 결과를 씀',
 await t('학습 포탈 쪽을 읽지 못하면 지난 결과를 주고 1분 뒤에 다시 셈', async () => {
   const { env, w } = await fresh();
   await member(env, 'karla1', 700); put(env.SYNC, 's1', 'voka-all-w1-state', state(840)); put(env.SYNC, 's1', 'voka-name', '"이도현"');
-  assert.equal((await get(w, env)).j.top[0].n, 'LOH');
+  assert.equal((await get(w, env)).j.top[0].n, 'L*H');
   const good = env.SYNC; let tries = 0;
   env.SYNC = { prepare() { tries++; throw new Error('D1 down'); } };
   NOW += 11 * MIN;
-  assert.equal((await get(w, env)).j.top[0].n, 'LOH'); await get(w, env); assert.equal(tries, 1);
+  assert.equal((await get(w, env)).j.top[0].n, 'L*H'); await get(w, env); assert.equal(tries, 1);
   env.SYNC = good; put(env.SYNC, 's2', 'voka-all-w1-state', state(980)); put(env.SYNC, 's2', 'voka-name', '"Tom"');
   NOW += MIN + 1;
   assert.equal((await get(w, env)).j.top[0].n, 'To***');
