@@ -227,7 +227,7 @@ async function publicStats(env) {
    - 순위에는 실제 학습 기록만 넣습니다. n은 최근 7일에 한 단어라도 학습한 사람 수입니다.
    - 셈은 10분에 한 번만 하고 결과를 sys의 rang에 둡니다. 셈에 실패하면 지난 결과를 주고 1분 뒤에 다시 셉니다. */
 const RANG_DAYS = 7, RANG_TOP = 5, RANG_TTL = 10 * 60000, RANG_RETRY = 60000;
-const RANG_VER = 5; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
+const RANG_VER = 6; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
 const RANG_SQL =
   "SELECT r.sid AS u, COUNT(DISTINCT json_extract(e.value, '$.ts')) AS n " +
   "FROM rec AS r, json_each(CASE WHEN json_valid(r.v) THEN r.v ELSE '{}' END, '$.mastery') AS e " +
@@ -277,11 +277,9 @@ async function rangNames(db, top, sql) {
 }
 /* 보이는 아이디
    - 회원: 앞 두 글자와 ***. 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다.
-   - 학습 포탈 학생: 아이디가 이름이라 이니셜로 바꾸고 가운데를 O로 가립니다(홍길동 → HKD → HOD, 남궁민수 → NOOS). 두 글자 이름은 가운데가 없어 이니셜 둘(이수 → LS).
+   - 학습 포탈 학생: 아이디가 이름이라 이니셜로 바꾸고 가운데를 별표로 가립니다(홍길동 → HKD → H*D, 남궁민수 → N**S). 두 글자 이름은 가운데가 없어 이니셜 둘(이수 → LS).
      이름이 같은 학생을 구별하려고 붙인 글자(홍길동2)는 내지 않습니다.
-     이니셜은 음절의 첫소리, ㅇ이면 모음의 로마자 첫 글자입니다. 성은 흔히 쓰는 표기를 따라 이 · 임은 L, 박은 P입니다.
-   - RANG_NO: 사람에게 붙이면 욕이 되거나 배설물을 뜻하는 독일어 · 영어 낱말. 이렇게 되면 가운데를 O 대신 X로 씁니다(KOT → KXT). BOY나 LOW처럼 나쁜 말이 아니면 O 그대로 둡니다 */
-const RANG_NO = ['KOT', 'HOE', 'SOB', 'POO', 'COW'];
+     이니셜은 음절의 첫소리, ㅇ이면 모음의 로마자 첫 글자입니다. 성은 흔히 쓰는 표기를 따라 이 · 임은 L, 박은 P입니다. */
 const INI_C = 'KKNDTRMBPSS-JJCKTPH', INI_V = 'AAYYEEYYOWWOYWWWWYEEI', INI_S = { 이: 'L', 임: 'L', 박: 'P' }; // 첫소리 19개, 모음 21개, 성
 function initial(ch, i) {
   const k = ch.charCodeAt(0) - 0xac00, c = INI_C[Math.floor(k / 588)];
@@ -293,8 +291,8 @@ function rangName(s) {
   t = String(t == null ? '' : t).normalize('NFC').replace(/\s+/g, '');
   const m = /^[\uac00-\ud7a3]+/.exec(t);
   if (m) {
-    const h = Array.from(m[0], initial), n = h.length, hide = c => h[0] + c.repeat(Math.min(Math.max(n - 2, 0), 2)) + (n > 1 ? h[n - 1] : ''), s = hide('O');
-    return RANG_NO.indexOf(s) < 0 ? s : hide('X');
+    const h = Array.from(m[0], initial), n = h.length;
+    return h[0] + '*'.repeat(Math.min(Math.max(n - 2, 0), 2)) + (n > 1 ? h[n - 1] : '');
   }
   const a = Array.from(t.replace(/[^\p{L}\p{N}]/gu, ''));
   return a.length ? a.slice(0, 2).join('') + '***' : '학습자';
