@@ -261,6 +261,7 @@ def shell(p, V, dates):
 <link rel="icon" type="image/png" href="%(up)sassets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="%(up)sassets/apple-touch-icon.png">
 <link rel="stylesheet" href="%(up)sassets/pretendard.css">
+<link rel="stylesheet" href="%(up)sassets/schrift/deutsch.css">
 %(css)s<script type="application/ld+json">%(ld)s</script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script id="soda-tabs-js" src="%(up)sassets/lern/tabs.js" async></script>

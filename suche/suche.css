@@ -11,7 +11,7 @@
 .su-wait{margin:18px 2px 0;font-size:14px;color:var(--text-m)}
 .su-tips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:18px}
 .su-tips > span{width:100%;font-size:12.5px;font-weight:700;color:var(--text-m);margin-bottom:2px}
-.su-tips .tg-b[lang="de"]{font-family:var(--f-serif);font-size:15px;font-weight:600}
+.su-tips .tg-b[lang="de"]{font-family:var(--f-de);font-size:15px;font-weight:600}
 .su-cnts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .su-cnt{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--bg-s);font-size:13px;font-weight:700;color:var(--text-s);transition:background .15s,color .15s}
 .su-cnt:hover{background:var(--accent-bg);color:var(--accent)}
@@ -22,13 +22,13 @@
 .su-row{display:flex;align-items:flex-start;gap:6px;padding:14px clamp(14px,3vw,22px)}
 .su-row + .su-row{border-top:1px solid var(--bd-l)}
 .su-main{flex:1;min-width:0}
-.su-de{font-family:var(--f-serif);font-size:18.5px;font-weight:600;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
+.su-de{font-family:var(--f-de);font-size:18.5px;font-weight:600;line-height:1.45;color:var(--text);overflow-wrap:anywhere}
 .su-ti{font-size:16px;font-weight:800;line-height:1.45;color:var(--text);word-break:keep-all}
 .su-ko{font-size:14.5px;color:var(--text-s);line-height:1.55;word-break:keep-all}
 .su-more{margin-top:3px;font-size:13.5px;color:var(--text-m);line-height:1.55;word-break:keep-all}
 .su-exb:empty{display:none}
 .su-exb{margin-top:7px;padding-left:10px;border-left:2px solid var(--accent-bd)}
-.su-ex{font-family:var(--f-serif);font-size:15.5px;font-weight:600;line-height:1.55;color:var(--text-s);overflow-wrap:break-word}
+.su-ex{font-family:var(--f-de);font-size:15.5px;font-weight:600;line-height:1.55;color:var(--text-s);overflow-wrap:break-word}
 .su-ex.is-main{font-size:17px;color:var(--text)}
 .su-exko{font-size:13.5px;color:var(--text-m);line-height:1.55;word-break:keep-all}
 .su-tr{margin-top:2px}
@@ -49,7 +49,7 @@
 .su-moreb:hover{border-color:var(--accent);color:var(--accent)}
 .su-note{margin:8px 2px}
 .su-none,.su-err{margin-top:18px}
-.su-none b{font-family:var(--f-serif);font-size:18px}
+.su-none b{font-family:var(--f-de);font-size:18px}
 .su-none b[lang="ko"]{font-family:inherit}
 mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 var(--hl)}
 @media (max-width:620px){

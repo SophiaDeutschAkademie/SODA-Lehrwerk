@@ -1,13 +1,12 @@
 /* SODA Studium, SODA Beruf 과 화면 (청소년 교재의 lektion.css 를 옮겨 쓴 것). 강조색은 과 화면의 <style id="soda-buch"> 가 교재마다 바꿉니다.
    Schrift: DM Sans (Latein, 400–900), Copyright 2014 The DM Sans Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt) */
-@font-face{font-family:"DM Sans";font-weight:400 900;font-style:normal;font-display:swap;src:url(fonts/DMSans-latin.woff) format("woff")}
 :root{
   --bg:#FBF8F1;--surface:#FFFFFF;--ink:#2E3A55;--ink2:#5E687F;--line:#E9DFCB;--sand:#DECDB0;--soft:#F4ECDD;--paper:#FFFFFF;
   --accent:#B87830;--accent-ink:#8A591D;--fill:#9C6420;--on-fill:#FFFFFF;--on-ink:#FBF8F1;
   --ok:#2F7D57;--ok-bg:#E3F1E8;--no:#B04A42;--no-bg:#F8E4E1;
   --der:#3F6BB0;--die:#B9564E;--das:#4E8F6A;
-  --de:"DM Sans","Pretendard Variable","Pretendard",system-ui,sans-serif;
-  --ko:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --de:"SODA Deutsch","Pretendard Variable","Pretendard",system-ui,sans-serif;
+  --ko:"SODA Deutsch","Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
   --fz:1;--fzh:1;          /* 글자 크기 배율. 화면의 「가」 버튼(tools/blocks/soda-fz.html)이 html[data-fz] 로 바꿉니다. 여기 값은 그 조각이 없는 화면을 위한 기본값 */
 }
 html[data-theme="dark"]{

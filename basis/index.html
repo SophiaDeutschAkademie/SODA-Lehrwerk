@@ -141,14 +141,13 @@ html[data-theme="dark"] .soda-fz-seg button[aria-pressed="true"]{background:#AEB
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/pretendard.css">
+<link rel="stylesheet" href="../assets/schrift/deutsch.css">
 <style>
-/* Schrift: DM Sans (gekürzt auf Latein, Strichstärke 400–900), Copyright 2014 The DM Sans Project Authors, SIL Open Font License 1.1 (../erwachsene/fonts/OFL.txt) */
-@font-face{font-family:"DM Sans";font-weight:400 900;font-style:normal;font-display:swap;src:url(../erwachsene/fonts/DMSans-latin.woff) format("woff")}
 :root{
   --bg:#FBF8F1;--surface:#FFFFFF;--ink:#2E3A55;--ink2:#5E687F;--line:#E9DFCB;--sand:#DECDB0;--soft:#F4ECDD;--paper:#FFFFFF;
   --accent:#6B4FA3;--accent-ink:#553D86;--fill:#614796;--on-fill:#FFFFFF;--on-ink:#FBF8F1;
-  --de:"DM Sans","Pretendard Variable","Pretendard",system-ui,sans-serif;
-  --ko:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+  --de:"SODA Deutsch","Pretendard Variable","Pretendard",system-ui,sans-serif;
+  --ko:"SODA Deutsch","Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
 }
 html[data-theme="dark"]{
   --bg:#182033;--surface:#232D46;--ink:#F4EFE3;--ink2:#AAB3C7;--line:#36415E;--sand:#4D5979;--soft:#2B3654;--paper:#F3EDE0;
@@ -544,7 +543,7 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
   </div>
 
   <footer>
-    <p><span class="de">SODA Basis</span>, 성인 독일어. 2026.11.29 업데이트. <a href="../#inhalt">SODA Lehrwerk 목차로</a></p>
+    <p><span class="de">SODA Basis</span>, 성인 독일어. 2026.12.25 업데이트. <a href="../#inhalt">SODA Lehrwerk 목차로</a></p>
   </footer>
 </main>
 <!-- ===== SODA 공통 홈 화면에 앱 추가 ===== -->
@@ -554,7 +553,7 @@ html[data-theme="dark"] .a2hs-btn:hover{color:#ECEAE4}
 .a2hs-btn[hidden]{display:none}
 .a2hs-btn{position:relative}
 .a2hs-btn::after{content:'';position:absolute;inset:-7px -6px}
-.a2hs-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+.a2hs-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;font-family:"SODA Deutsch","Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
 .a2hs-sheet[hidden]{display:none}
 .a2hs-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(20,22,30,.4)}
 .a2hs-box{position:relative;width:calc(100% - 24px);max-width:440px;margin:0 0 calc(12px + env(safe-area-inset-bottom));padding:26px 24px 20px;background:#fff;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.2);text-align:left;outline:none;color:#3A3A37}

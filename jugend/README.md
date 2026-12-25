@@ -55,7 +55,7 @@ img/<단계>/<과>/        장면 그림 szene.webp, 단어 그림 c1.webp …, 
 img/c/                  등장인물 얼굴
 img/titel.webp          목차 표지 그림 (1200×900, 흰 바탕. 틀 shell.html 의 figure.titelbild)
 manifest.webmanifest    홈 화면에 추가할 때 쓰는 정보
-icons/, fonts/          앱 아이콘, 독일어 글꼴 DM Sans(라틴 글자만)와 사용 허가서 OFL.txt
+icons/                  앱 아이콘 (독일어 글씨체는 저장소의 assets/schrift/ 를 함께 씁니다)
 tools/inhalt.json       단계, 과 제목, 말하기 목표, 문법, Station, 평가, 과 구성
 tools/shell.html        목차 화면 틀
 tools/build.py          inhalt.json + shell.html + open.json -> index.html

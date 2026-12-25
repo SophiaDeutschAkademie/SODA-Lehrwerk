@@ -184,7 +184,7 @@
     /* 아래 띠(위 띠는 앱의 과 머리줄을 그대로 씁니다) */
     + '.pg-bar{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:space-between;z-index:90;height:48px;box-sizing:content-box;'
     + 'padding:0 max(8px,calc(50% - 350px)) env(safe-area-inset-bottom,0px);border-top:1px solid var(--pg-line);background:var(--pg-desk);color:var(--pg-ink);'
-    + 'font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;-webkit-user-select:none;user-select:none}'
+    + 'font-family:"SODA Deutsch","Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;-webkit-user-select:none;user-select:none}'
     + 'html.pg-on .pg-bar{display:flex}'
     + '.pg-b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--pg-ink);'
     + 'font:700 14px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}'
@@ -204,7 +204,7 @@
     /* 펼침 창 */
     + '.pg-scrim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(10,12,18,.36);display:none}'
     + '.pg-sheet,.pg-pop{position:fixed;z-index:201;display:none;background:var(--pg-card,#fff);color:var(--text,#1E1E1E);'
-    + 'font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;box-shadow:0 -6px 30px rgba(10,12,18,.22)}'
+    + 'font-family:"SODA Deutsch","Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;box-shadow:0 -6px 30px rgba(10,12,18,.22)}'
     + '.pg-open{display:block}'
     + '.pg-sheet{left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:72%;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:18px 18px 0 0;padding:6px 0 calc(12px + env(safe-area-inset-bottom,0px))}'
     + '.pg-sheet-h{position:sticky;top:-6px;background:var(--pg-card,#fff);padding:16px 20px 10px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--pg-ink)}'
@@ -222,7 +222,7 @@
     + '.pg-row button:active{background:rgba(127,127,127,.16)}'
     + '.pg-row button.on{background:var(--pg-acc);border-color:var(--pg-acc);color:var(--pg-card,#fff)}'
     + '.pg-toast{position:fixed;left:50%;bottom:calc(var(--pg-bot,49px) + env(safe-area-inset-bottom,0px) + 14px);transform:translate(-50%,8px);z-index:150;max-width:calc(100% - 32px);padding:10px 16px;border-radius:999px;'
-    + 'background:rgba(28,31,40,.92);color:#fff;font:600 13px/1.45 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}'
+    + 'background:rgba(28,31,40,.92);color:#fff;font:600 13px/1.45 "SODA Deutsch","Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}'
     + '.pg-toast.pg-open{display:block;opacity:1;transform:translate(-50%,0)}'
     + '.fc .fc-page{display:inline-flex;align-items:center;justify-content:center;padding:0}'
     + '.fc .fc-page[hidden]{display:none}'

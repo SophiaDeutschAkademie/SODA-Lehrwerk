@@ -1,7 +1,7 @@
 /* 문법 페이지의 모양. nachschlagen/tools/build.py 가 grammatik/index.html 의 스타일을 옮겨 적은 파일입니다. 직접 고치지 마세요. */
 /* sx-lesson-css */
 :root{--accent:#384568;--accent-bg:#ECEDF3;--accent-l:#F5F5F9;--text:#1E1E1E;--text-s:#444;--text-m:#666;--bg:#FAFAF8;--bg-c:#FFF;--bg-s:#F2F0EB;--bd:#E0E0DB;--bd-l:#ECEAE4;--ok:#287450;--ok-bg:#E8F5EE;--no:#C44B3A;--no-bg:#FBE8E5;--warn:#A56818;--warn-bg:#FFF4E5;--info-bg:#ECEDF3;--info-bd:#CCD0E0}
-html{scroll-behavior:smooth}body{margin:0;padding:0;background:var(--bg);font-family:'Pretendard Variable','Noto Sans KR',system-ui,sans-serif}*{box-sizing:border-box}button{font-family:inherit}table{border-collapse:collapse}
+html{scroll-behavior:smooth}body{margin:0;padding:0;background:var(--bg);font-family:'SODA Deutsch','Pretendard Variable','Noto Sans KR',system-ui,sans-serif}*{box-sizing:border-box}button{font-family:inherit}table{border-collapse:collapse}
 main{max-width:700px;margin:0 auto;padding:48px 32px 120px;font-size:17px;color:var(--text);line-height:1.85}
 @media print{*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}[data-no-print]{display:none!important}section{break-before:page;page-break-before:always}section:first-of-type{break-before:auto;page-break-before:auto}.qi,.dgm,.tbl-wrap,.trap,.callout,.spot-scene,.wp-card,.poss-card,.summary-card{break-inside:avoid;page-break-inside:avoid}h3,.sub-head{break-after:avoid;page-break-after:avoid}}
 .prog-wrap{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--bd-l);z-index:100}.prog-bar{height:100%;background:var(--accent);transition:width .15s;border-radius:0 2px 2px 0;width:0}

@@ -231,7 +231,7 @@ CSS = r"""
   --accent:#384568;--accent-d:#2C3754;--accent-bg:#ECEDF3;
   --text:#1E1E1E;--text-s:#444;--text-m:#666;--text-l:#8A8A86;
   --bg:#FAFAF8;--bg-c:#FFFFFF;--bg-s:#F2F0EB;--bd:#E0E0DB;--bd-l:#ECEAE4;
-  --f-sans:'SODA Latin','Pretendard Variable','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --f-sans:'SODA Deutsch','Pretendard Variable','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--text-l:#7C8591;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#232A33}
@@ -517,10 +517,10 @@ MORE_APPS = [
 ]
 
 
-def static_pages(series, catname, theme, chrome, fonts):
+def static_pages(series, catname, theme, chrome):
     """글마다 본문이 HTML에 그대로 들어 있는 페이지를 만든다. 검색엔진이 글 하나하나를 따로 찾게 하려는 것."""
     os.makedirs(ADIR, exist_ok=True)
-    css = fonts + CSS + STATIC_CSS + chrome
+    css = CSS + STATIC_CSS + chrome
     with open(os.path.join(ADIR, 'article.css'), 'w', encoding='utf-8') as f:
         f.write(css)
     import hashlib
@@ -584,6 +584,7 @@ def static_pages(series, catname, theme, chrome, fonts):
 <link rel="icon" type="image/png" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/pretendard.css">
+<link rel="stylesheet" href="../../assets/schrift/deutsch.css">
 <link rel="stylesheet" href="article.css?v=%(cv)s">
 <script type="application/ld+json">%(ld)s</script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -706,7 +707,6 @@ def build():
     theme = read(os.path.join(SHARED, 'theme.html'))
     chrome = read(os.path.join(SHARED, 'chrome.css'))
     a2hs = read(os.path.join(SHARED, 'a2hs.html'))
-    fonts = read(os.path.join(SHARED, 'fonts.css'))
 
     doc = """<!DOCTYPE html>
 <html lang="ko">
@@ -724,9 +724,9 @@ def build():
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>SODA Lernmethoden · Sophia Deutsch Akademie</title>
 <link rel="stylesheet" href="../assets/pretendard.css">
+<link rel="stylesheet" href="../assets/schrift/deutsch.css">
 <style>
-/* SODA Latin: 움라우트 포함 라틴 문자를 한 글꼴(Inter Display)로 통일 */
-%(fonts)s%(css)s
+%(css)s
 </style>
 <style id="soda-dark">
 %(chrome)s</style>
@@ -775,12 +775,12 @@ def build():
 <script>%(js)s</script>
 %(a2hs)s</body>
 </html>
-""" % dict(theme=theme, fonts=fonts, css=CSS + LIST_CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
+""" % dict(theme=theme, css=CSS + LIST_CSS, chrome=chrome, total=total, ncat=len(CATS), arrow=ARROW,
            back=BACK, toc='\n'.join(toc), pages='\n'.join(pages), js=JS, a2hs=a2hs)
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(doc)
     print('wrote %s (%d bytes, %d articles)' % (OUT, len(doc.encode('utf-8')), total))
-    static_pages(series, catname, theme, chrome, fonts)
+    static_pages(series, catname, theme, chrome)
     # 페이지 머리의 검색용 태그와 sitemap.xml 을 다시 맞춘다
     seo = os.path.join(os.path.dirname(HERE), 'tools', 'seo.py')
     if os.path.exists(seo):

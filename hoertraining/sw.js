@@ -4,7 +4,7 @@
    (the page plays it from memory), so no range requests reach this worker.
    Audio is downloaded per level: when a student picks a level on Wi-Fi,
    the page asks for that level's files only. */
-const VERSION = 'cef6e44461';
+const VERSION = 'd597d2665e';
 const PREFIX = 'soda-hoertraining-web-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
@@ -12,7 +12,8 @@ const CORE = [
   "icons/icon-192.png?v=6741d0ebce",
   "icons/icon-512.png?v=48d5b62eb0",
   "icons/icon-maskable-512.png?v=823493397b",
-  "icons/apple-touch-icon.png?v=26b41a8789"
+  "icons/apple-touch-icon.png?v=26b41a8789",
+  "../assets/schrift/deutsch.css?v=350703afa9"
 ];
 const AUDIO = [
   "audio/a1-08-a.mp3?v=1d9eddbef1",

@@ -5,7 +5,7 @@
   --text:#1E1E1E;--text-s:#444;--text-m:#666;
   --bg:#FAFAF8;--bg-c:#FFFFFF;--bg-s:#F2F0EB;--bd:#E0E0DB;--bd-l:#ECEAE4;
   --ok:#287450;--ok-bg:#E8F5EE;--no:#C44B3A;--no-bg:#FBE8E5;
-  --f-sans:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-sans:'SODA Deutsch','Pretendard Variable','Pretendard','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
 }
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--accent-l:#1E2433;--accent-bd:#34405E;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#242A33;--ok:#5CBF85;--ok-bg:#16291F;--no:#E26A60;--no-bg:#2E1B19}
 *{box-sizing:border-box}
@@ -210,7 +210,7 @@ html[data-theme="dark"] .ns .ns-btn{color:#14181E}
 
 @media print{.soda-theme-btn,.soda-toc-btn,.ns-top,.ns-act,.ns-toc,.ns-go,.ns-rel,.ns-ft{display:none!important}}
 
-/* 동사변화: 휴대폰에서도 두 칸씩 놓아 한 화면에 모든 시제가 보이게 하고, 형태가 긴 동사(w1)만 한 칸으로 */
+/* 동사변화: 휴대폰에서도 두 칸씩 놓아 한 화면에 되도록 많은 시제가 보이게 하고, 형태가 긴 표와 형태가 긴 동사(w1)만 한 칸으로 */
 .ns .ns-s{font-size:15px;color:var(--text-m)}
 .ns-kjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ns-kjs.w1{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -223,9 +223,13 @@ html[data-theme="dark"] .ns .ns-btn{color:#14181E}
 .ns-t.vt td{vertical-align:baseline}
 .ns-t.vt td small{line-height:1.4}
 .ns-t.vt a{display:inline-block;padding:3px 0;font-weight:700;color:var(--accent);text-underline-offset:3px}
+@media (max-width:760px){   /* 두 칸씩 놓되, 형태가 반 칸보다 긴 표는 한 줄을 다 씀(폭은 브라우저가 재므로 글자가 잘리지 않음). 제목은 폭을 정할 때 빼려고 width:0 */
+  .ns-kjs{display:flex;flex-wrap:wrap;gap:8px}
+  .ns-kj{flex:1 1 calc(50% - 4px);min-width:max-content}
+  .ns .ns-kj h3{width:0;min-width:100%}
+}
 @media (max-width:640px){
-  .ns-kjs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .ns-kjs.w1{grid-template-columns:1fr}
+  .ns-kjs.w1 .ns-kj{flex-basis:100%}
   .ns .ns-kj h3{padding:8px 11px 7px;font-size:15px}
   .ns-kj h3{white-space:nowrap}
   .ns-kj h3 small{margin-left:5px;font-size:11.5px;letter-spacing:-.02em}
@@ -236,4 +240,10 @@ html[data-theme="dark"] .ns .ns-btn{color:#14181E}
   .ns-t.vt td,.ns-t.vt th{padding:7px 8px}
   .ns-t.vt td:nth-child(2),.ns-t.vt th:nth-child(2){display:none}
 }
-@media (max-width:350px){.ns-kjs{grid-template-columns:1fr}}
+@media (max-width:400px){   /* 짧은 동사는 360px 폰에서도 두 칸에 들어가게 옆 여백을 조금 줄임 */
+  .ns .ns-kj h3{padding:8px 4px 7px 9px}
+  .ns-kj h3 small{margin-left:4px;letter-spacing:-.03em}
+  .ns-kj .ns-t td{padding:4px 4px 4px 9px}
+  .ns-kj .ns-t td:first-child{padding-right:0}
+}
+@media (max-width:350px){.ns-kj{flex-basis:100%}}

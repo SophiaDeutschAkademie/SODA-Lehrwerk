@@ -1,8 +1,5 @@
 /* SODA Lehrwerk · Mein Lernen 공통 모양 — 오늘 복습(wiederholung/) · 내 단어(meine-woerter/) · 나의 학습(mein-lernen/) · 검색(suche/)
    색 · 글꼴 · 상단 · 단추는 다른 Lehrwerk 앱(formentrainer/assets/formen.css)과 같은 규칙입니다. 다크 모드 색도 이 파일에 있습니다. */
-@font-face{font-family:'SODA Serif';font-style:normal;font-weight:400;font-display:swap;src:url("serif/soda-serif-400.woff") format('woff')}
-@font-face{font-family:'SODA Serif';font-style:normal;font-weight:600;font-display:swap;src:url("serif/soda-serif-600.woff") format('woff')}
-@font-face{font-family:'SODA Serif';font-style:normal;font-weight:700;font-display:swap;src:url("serif/soda-serif-700.woff") format('woff')}
 :root{
   --accent:#384568;--accent-d:#2C3754;--accent-bg:#ECEDF3;--accent-l:#F5F5F9;--accent-bd:#C9CDDB;
   --text:#1E1E1E;--text-s:#444;--text-m:#666;--text-l:#6F6F6B;
@@ -10,8 +7,8 @@
   --ok:#2D7A56;--ok-bg:#E8F5EE;--ok-bd:#A9D3BD;
   --no:#C44B3A;--no-bg:#FBE8E5;--no-bd:#EDB5AC;
   --hl:#FFE58A;--hl-soft:#FFF3C4;
-  --f-sans:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --f-serif:'SODA Serif','Noto Serif KR','Noto Serif',Georgia,'Times New Roman',serif;
+  --f-sans:'SODA Deutsch','Pretendard Variable','Pretendard','Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --f-de:var(--f-sans);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 html[data-theme="dark"]{--accent:#AEB9DD;--accent-d:#C8D0EA;--accent-bg:#232A3D;--accent-l:#1E2433;--accent-bd:#34405E;--text:#ECEAE4;--text-s:#C9CCD3;--text-m:#A9B0BA;--text-l:#8A92A0;--bg:#14181E;--bg-c:#1B2028;--bg-s:#222831;--bd:#2A313B;--bd-l:#242A33;--ok:#5CBF85;--ok-bg:#16291F;--ok-bd:#2F5A45;--no:#E26A60;--no-bg:#2E1B19;--no-bd:#6A3A34;--hl:#6B5A14;--hl-soft:#4A3F14}
@@ -25,7 +22,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 main:focus{outline:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.de,[lang="de"].sf{font-family:var(--f-serif)}
+.de,[lang="de"].sf{font-family:var(--f-de)}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .view{animation:viewIn .4s var(--ease) both}
 

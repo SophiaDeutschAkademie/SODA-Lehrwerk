@@ -121,7 +121,7 @@
   function dstr(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
   function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
   function rnd() { var a = new Uint32Array(1); try { crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return Math.random(); } }
-  /* 산세리프 자리에 나오는 독일어 이름: 다른 독일어와 같은 세리프로(산세리프 글꼴 조각에는 ä · ö가 없음) */
+  /* 한국어 사이에 나오는 독일어 이름: lang 표시를 달아 다른 독일어와 같은 크기로 */
   function deHTML(t) { return '<span class="sw-de" lang="de">' + esc(t) + '</span>'; }
   function deList(a) { return a.map(deHTML).join(' · '); }
   function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -263,7 +263,7 @@
   }
   function setInMode(m) { var s = settings(); if (!s.in || typeof s.in !== 'object') s.in = {}; s.in[TOUCH ? 't' : 'd'] = m; write(SKEY, s); }
 
-  /* 한국어와 독일어가 섞인 짧은 글(제시어 · 단계 이름): 독일어 낱말 묶음만 lang 표시(세리프)로 감쌈 */
+  /* 한국어와 독일어가 섞인 짧은 글(제시어 · 단계 이름): 독일어 낱말 묶음만 lang 표시로 감쌈 */
   var LATRUN = /[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*(?: [A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*)*/g;
   function mix(t) {
     var out = '', last = 0, m;
