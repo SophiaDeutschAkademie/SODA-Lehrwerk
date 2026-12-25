@@ -167,18 +167,19 @@
   function isNew(words, v) {
     try { return !words && !v && !L.resume().length; } catch (e) { return false; }
   }
-  /* 단어 암기 랭킹. RG 는 회원 서버가 준 { top [{ n 가린 아이디(수강생은 이니셜), d 하루 단어 수, v 1이면 봇 }] }. 답에 함께 오는 전체 평균(avg)은 화면에 내지 않습니다.
-     봇은 실제 사람이 아니라 함께 겨루는 상대라서 아이디 옆에 꼭 「봇」이라고 적습니다.
+  /* 단어 암기 랭킹. RG 는 회원 서버가 준 { top [{ n 가린 아이디(수강생은 이니셜), d 하루 단어 수 }] }.
+     실제 학습 기록만 냅니다. v 가 붙은 줄은 2026.12.26에 뺀 봇입니다(그 창에 남아 있는 예전 답). 내지 않습니다.
      받기 전에는 같은 크기의 빈 칸을 보여 아래 내용이 밀리지 않게 하고, 받지 못하면 칸을 내지 않습니다 */
   var RG_URL = 'https://soda-members.windschlaf.workers.dev/rang', RG_TTL = 600000, RG = null, rgAt = 0, rgNo = false;
-  function rgOk(r) { return !!r && r.ok === true && Array.isArray(r.top) && r.top.some(function (x) { return x && !x.v; }); }
+  function rgTop(r) { return r && Array.isArray(r.top) ? r.top.filter(function (x) { return x && !x.v; }).slice(0, 5) : []; }
+  function rgOk(r) { return !!r && r.ok === true && rgTop(r).length > 0; }
   try { var rgS = JSON.parse(sessionStorage.getItem('soda-rang') || 'null'); if (rgS && rgOk(rgS.r)) { RG = rgS.r; rgAt = +rgS.at || 0; } } catch (e) {}
   function rangHTML() {
     if (rgNo && !RG) return '';
-    var top = RG ? RG.top.slice(0, 5) : [0, 0, 0, 0, 0];
+    var top = RG ? rgTop(RG) : [0, 0, 0, 0, 0];
     return '<section class="ml-rk' + (RG ? '' : ' leer') + '" aria-labelledby="ml-rk-h"' + (RG ? '' : ' aria-busy="true"') + '><div class="rk-h"><h2 id="ml-rk-h"><a href="vokalab/">단어 암기 랭킹</a></h2><p>최근 7일 하루 평균 단어 수</p></div>' +
       '<ol>' + top.map(function (x, i) {
-        return '<li' + (x && x.v ? ' class="v"' : '') + '><span><i>' + (i + 1) + '</i><b>' + (x ? esc(x.n) : '') + '</b></span><em>' + (x ? (+x.d || 0) + '<span class="vh">단어</span>' + (x.v ? '<small title="실제 사람이 아니라 함께 겨루는 상대입니다">봇</small>' : '') : '') + '</em></li>';
+        return '<li><span><i>' + (i + 1) + '</i><b>' + (x ? esc(x.n) : '') + '</b></span><em>' + (x ? (+x.d || 0) + '<span class="vh">단어</span>' : '') + '</em></li>';
       }).join('') + '</ol></section>';
   }
   function rangLoad() {
