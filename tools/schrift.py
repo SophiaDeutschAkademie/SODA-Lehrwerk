@@ -248,6 +248,7 @@ def cmd_font(src):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(css_text(data))
     print('%s: 글꼴 %.1f KB, 파일 %.1f KB' % (CSS, len(data) / 1024, os.path.getsize(path) / 1024))
+    print('모의고사 저장소 SODA-Goethe 와 SODA-TELC 의 %s 도 이 파일로 바꾸세요(사본을 씁니다).' % CSS)
     offline()
 
 
