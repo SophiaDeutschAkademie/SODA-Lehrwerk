@@ -4,11 +4,11 @@
    (the page plays it from memory), so no range requests reach this worker.
    Audio is downloaded per level: when a student picks a level on Wi-Fi,
    the page asks for that level's files only. */
-const VERSION = '4cf5d8099d';
+const VERSION = 'cef6e44461';
 const PREFIX = 'soda-hoertraining-web-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
-  "manifest.webmanifest?v=dc388699af",
+  "manifest.webmanifest?v=3bb22214ad",
   "icons/icon-192.png?v=6741d0ebce",
   "icons/icon-512.png?v=48d5b62eb0",
   "icons/icon-maskable-512.png?v=823493397b",
@@ -127,7 +127,13 @@ const AUDIO = [
   "audio/c1-17-a.mp3?v=a10d1227cc",
   "audio/c1-18-a.mp3?v=e45ffb818b",
   "audio/c1-19-a.mp3?v=d2e2b1c3af",
-  "audio/c1-20-a.mp3?v=f71d8411d2"
+  "audio/c1-20-a.mp3?v=f71d8411d2",
+  "audio/c1-21-a.mp3?v=5c2d008dae",
+  "audio/c1-22-a.mp3?v=a0d7de5dfe",
+  "audio/c1-23-a.mp3?v=7522bc0ecf",
+  "audio/c1-24-a.mp3?v=2424aa1062",
+  "audio/c1-25-a.mp3?v=03437a930e",
+  "audio/c1-26-a.mp3?v=8de46f65e7"
 ];
 
 self.addEventListener('install', (event) => {

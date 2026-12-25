@@ -1,0 +1,42 @@
+{
+ "job": "h3_c122a_s1_01",
+ "set": "C1_22",
+ "who": "Richterin",
+ "voice": "Hansen",
+ "voice_id": "rCc3ncX1QOxPUph04Gkc",
+ "items": [
+  {
+   "i": 0,
+   "parts": [
+    "Ich eröffne die Verhandlung in der Sache Behrens gegen Lohmann. Gestritten wird über einen Hahn namens Kasimir."
+   ]
+  },
+  {
+   "i": 1,
+   "parts": [
+    "Herr Behrens, Sie verlangen, dass das Tier nachts nicht mehr zu hören ist. Schildern Sie bitte kurz, worum es Ihnen geht."
+   ]
+  },
+  {
+   "i": 4,
+   "parts": [
+    "Frau Lohmann, bestreiten Sie diese Zahlen?"
+   ]
+  },
+  {
+   "i": 7,
+   "parts": [
+    "Herr Behrens, Sie kommen gleich wieder zu Wort. War Ihnen beim Kauf des Hauses bekannt, dass nebenan Hühner gehalten werden?"
+   ]
+  },
+  {
+   "i": 10,
+   "parts": [
+    "Der Kläger hat eine Tonaufnahme eingereicht. Wir hören sie uns jetzt an."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Ich eröffne die Verhandlung in der Sache Behrens gegen Lohmann. Gestritten wird über einen Hahn namens Kasimir. [pause] Herr Behrens, Sie verlangen, dass das Tier nachts nicht mehr zu hören ist. Schildern Sie bitte kurz, worum es Ihnen geht. [pause] Frau Lohmann, bestreiten Sie diese Zahlen? [pause] Herr Behrens, Sie kommen gleich wieder zu Wort. War Ihnen beim Kauf des Hauses bekannt, dass nebenan Hühner gehalten werden? [pause] Der Kläger hat eine Tonaufnahme eingereicht. Wir hören sie uns jetzt an. [pause] Gut.",
+ "head": "Also.",
+ "tail": "Gut."
+}

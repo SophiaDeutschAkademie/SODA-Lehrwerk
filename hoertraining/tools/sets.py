@@ -11,7 +11,7 @@ index.html 의 routine-data 에만 있습니다. 이 도구는 새 세트를 그
 
 자료 형식(routine-data 1.1)과 낱말 나누는 규칙은 듣기 훈련 루틴 빌더(listening-routine-builder)의 build.py · lrb_common.py 와 같습니다.
 """
-import sys, os, re, json, glob, hashlib, subprocess, datetime, collections
+import tempfile, sys, os, re, json, glob, hashlib, subprocess, datetime, collections
 sys.dont_write_bytecode = True
 T = os.path.dirname(os.path.abspath(__file__)); H = os.path.dirname(T); SRC = os.path.join(T, 'src')
 PAGE = os.path.join(H, 'index.html'); SW = os.path.join(H, 'sw.js')
@@ -23,10 +23,14 @@ MAXLINES = 8; MAXCHARS = 760
 ZIEL = {'A1': 3.2, 'A2': 3.8, 'B1': 4.2, 'B2': 4.4, 'C1': 4.4}
 TEMPO_MIN = 0.85
 LEVEL_COLOR = {'A1': '#D4915E', 'A2': '#5E9E5A', 'B1': '#3F8F8A', 'B2': '#4A7FB5', 'C1': '#7C5BA8'}
-VOICES = {      # 이름 -> ElevenLabs voice_id (Eleven v3, language_code de)
+VOICES = {      # 이름 -> ElevenLabs voice_id (Eleven v3 · C1_21부터 v4, language_code de)
     'Nadine': 'XFigb6fqZPxl2Q2dFOXN', 'Ithaka': 'b07hJVVJyFDBHxFNr1Qb', 'Melissa': 'paJLeKT4SGdqKEMFGc6U', 'Bettina': 'VwrOyjuYiIhDmERAlgrS',
     'Ela': 'NE7AIW5DoJ7lUosXV2KR', 'Andrew': 'bNFIvb6Gmmlk9QMIWo7U', 'Jonas': 'xlbJQnFFGB01bv7HK5CZ', 'Ben': 'aTTiK3YzK3dXETpuDE2h',
     'Toni': 'tR9bEXIX9ixlxSis0fqv', 'Juna': 'uZCiMraXvGgdBPlDzm6l', 'Ava': 'AnvlJBAqSLDzEevYr9Ap', 'Leon': 'KJGvwDt0zADAAvDmMQEN', 'Emily': 'OO0WT3lY2gVNwzZMAjAI',
+    # 2026-12-25 C1_21–26 (Eleven v4)
+    'Alexandra': 'x5q1BXyLc7tegNqnOvnx', 'Johanson': 'AxqgXe9z4gMqt4gvyRfG', 'Hansen': 'rCc3ncX1QOxPUph04Gkc', 'Chris': 'j46AY0iVY3oHcnZbgEJg',
+    'Annika': '4iNvKTplcvykAhCiMnqz', 'Arthur': '3nMIMZ7RlGwsq1WLgxY3', 'Alexander': 'Seca2SXp7hIZ3wdrjhWc', 'Aurora': '8HePnvwzEdJ614CQMPqF',
+    'Axel': 'CD5xyRjkR74P5qby9tmm', 'Arno': '4tVWa6JWnwS0ZoCf6ZzP',
 }
 TRAPS = ('wording', 'number', 'context', 'negation', 'paraphrase', 'speaker')
 GAP_SAME, GAP_TURN, LEAD, TAILGAP = 0.30, 0.45, 0.80, 0.50      # 같은 화자의 다음 줄, 화자가 바뀔 때, 맨 앞, 맨 뒤 (초)
@@ -446,8 +450,8 @@ def polish(x, thr):
     return y
 
 
-def encode(x, path):
-    """mono 32kHz 56kbps CBR mp3, −16 LUFS (기존 음원과 같은 형식: 빌더의 cut.py 와 같은 설정)."""
+def encode(x, path, kbps=56):
+    """mono CBR mp3, −16 LUFS. 기본은 32kHz 56kbps(기존 음원과 같은 형식: 빌더의 cut.py 와 같은 설정). 원고에 @kbps 가 있으면 그 값, 128 이상은 44.1kHz."""
     np = _np()
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
     src = ['-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-']
@@ -458,9 +462,49 @@ def encode(x, path):
     af = 'loudnorm=%s:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true' % (
         target, ms['input_i'], ms['input_tp'], ms['input_lra'], ms['input_thresh'], ms['target_offset'])
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y'] + src + ['-af', af, '-ac', '1', '-ar', '32000', '-codec:a', 'libmp3lame', '-b:a', '56k', path], input=pcm, check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-y'] + src + ['-af', af, '-ac', '1', '-ar', '44100' if kbps >= 128 else '32000', '-codec:a', 'libmp3lame', '-b:a', '%dk' % kbps, path], input=pcm, check=True)
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip())
     return d, float(ms['input_i'])
+
+
+def pegel(x):
+    """말소리(소리가 있는 구간)의 평균 음량 dB. 배경음과 효과음의 크기를 여기에 맞춘다."""
+    db, _ = env_db(x)
+    a = db[db > db.max() - 30]
+    return 10 * float(_np().log10((10 ** (a / 10)).mean()))
+
+
+def klang(y, S, times):
+    """배경음과 효과음을 말소리 아래에 깐다. 말소리의 시각은 바뀌지 않는다.
+    @bett zug.mp3 | -26 | ohne 16-17      말소리보다 26 dB 작게 처음부터 끝까지. 16–17번째 줄에서는 끈다
+    @effekt hahn.mp3 | -4 | nach 11       11번째 줄이 끝난 뒤의 쉼에 한 번"""
+    np = _np(); y = y.copy(); ref = pegel(y); n = len(y)
+    if S.get('bett'):
+        f = [v.strip() for v in S['bett'].split('|')]
+        c = load(os.path.join(T, 'sfx', f[0])); k = SR                                      # 이음매 1초를 겹친다
+        ein = np.sin(np.linspace(0, np.pi / 2, k)); aus = np.cos(np.linspace(0, np.pi / 2, k))
+        bed = np.zeros(n + len(c), np.float32); p = 0; step = len(c) - k
+        while p < n:
+            z = c.astype(np.float32).copy(); z[-k:] *= aus
+            if p:
+                z[:k] *= ein
+            bed[p:p + len(z)] += z[:len(bed) - p]; p += step
+        bed = bed[:n] * 10 ** ((ref + float(f[1]) - pegel(c)) / 20)
+        g = np.ones(n, np.float32); r = int(0.8 * SR)
+        g[:r] = np.linspace(0, 1, r); g[-r:] = np.linspace(1, 0, r)
+        if len(f) > 2:
+            a, _, b = f[2].replace('ohne', '').strip().partition('-'); b = b or a
+            t0 = times[int(a) - 1][0]; t1 = times[int(b) - 1][1]                            # 앞줄 뒤의 쉼에서 줄어들고, 다음 줄 앞의 쉼에서 돌아온다
+            i0 = int((t0 - 1.4) * SR); i1 = int(t0 * SR); j0 = int((t1 + 0.1) * SR); j1 = int((t1 + 1.0) * SR)
+            g[i0:i1] = np.linspace(1, 0, i1 - i0); g[i1:j0] = 0; g[j0:j1] = np.linspace(0, 1, j1 - j0)
+        y += bed * g
+    if S.get('effekt'):
+        f = [v.strip() for v in S['effekt'].split('|')]; nr = int(f[2].replace('nach', ''))
+        c = load(os.path.join(T, 'sfx', f[0])).astype(np.float32)
+        a = times[nr - 1][1] + 0.3; platz = times[nr][0] - 0.2 - a
+        c = c[:int(platz * SR)]; r = int(0.15 * SR); c[-r:] *= np.linspace(1, 0, r)
+        i = int(a * SR); y[i:i + len(c)] += c * 10 ** ((ref + float(f[1]) - pegel(c)) / 20)
+    return y
 
 
 def cmd_mix(raw, args):
@@ -529,10 +573,14 @@ def cmd_mix(raw, args):
         out.append(np.zeros(int(TAILGAP * SR), np.float32))
         y = np.concatenate(out)
         dst = os.path.join(H, 'audio', S['datei'] + '.mp3')
-        dur, lufs = encode(y, dst)
+        kbps = int(S.get('kbps', 56)); probe = dst
+        if S.get('bett') or S.get('effekt'):          # 줄 시각 점검은 말소리만 있는 음원으로 한다
+            probe = os.path.join(tempfile.gettempdir(), S['datei'] + '.stimme.mp3'); encode(y, probe, kbps)
+            y = klang(y, S, times)
+        dur, lufs = encode(y, dst, kbps)
         json.dump({'dur': round(dur, 2), 't': times, 'lufs': lufs, 'tempo': tempo, 'silben': [round(rate0, 2), round(rate1, 2)]}, open(os.path.join(SRC, sid + '.t.json'), 'w'), indent=0)
         # 만든 mp3 를 다시 읽어 줄 시각을 확인한다: 줄 시작·끝에 말소리가 있고, 줄 사이는 조용해야 한다
-        z = load(dst); db, h = env_db(z); top = float(np.percentile(db, 95)); thr2 = top - 30; off = []
+        z = load(probe); db, h = env_db(z); top = float(np.percentile(db, 95)); thr2 = top - 30; off = []
         def lvl(a, b):
             i, j = int(max(0, a) * SR / h), int(min(len(z) / SR, b) * SR / h)
             return float(db[i:j].max()) if j > i else -120.0

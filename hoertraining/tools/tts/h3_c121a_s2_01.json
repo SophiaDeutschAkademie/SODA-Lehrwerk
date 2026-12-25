@@ -1,0 +1,30 @@
+{
+ "job": "h3_c121a_s2_01",
+ "set": "C1_21",
+ "who": "Frau Novak",
+ "voice": "Alexandra",
+ "voice_id": "x5q1BXyLc7tegNqnOvnx",
+ "items": [
+  {
+   "i": 2,
+   "parts": [
+    "Guten Abend, darf ich bitte Ihre Fahrkarte sehen? Sie haben Abteil sieben, das obere Bett. Frühstück bringe ich um halb sieben, es sei denn, Sie möchten länger schlafen."
+   ]
+  },
+  {
+   "i": 4,
+   "parts": [
+    "Früher saßen hier vor allem Leute mit Flugangst und ein paar Eisenbahnfreunde. Heute habe ich Familien, Geschäftsreisende und junge Leute, die mir erklären, wie viel Kohlendioxid sie gerade einsparen."
+   ]
+  },
+  {
+   "i": 5,
+   "parts": [
+    "Ehrlich gesagt glaube ich, den meisten geht es gar nicht ums Klima. Sie wollen sich eine Hotelnacht sparen und morgens mitten in der Stadt ankommen."
+   ]
+  }
+ ],
+ "script": "Also. [pause] Guten Abend, darf ich bitte Ihre Fahrkarte sehen? Sie haben Abteil sieben, das obere Bett. Frühstück bringe ich um halb sieben, es sei denn, Sie möchten länger schlafen. [pause] Früher saßen hier vor allem Leute mit Flugangst und ein paar Eisenbahnfreunde. Heute habe ich Familien, Geschäftsreisende und junge Leute, die mir erklären, wie viel Kohlendioxid sie gerade einsparen. [pause] Ehrlich gesagt glaube ich, den meisten geht es gar nicht ums Klima. Sie wollen sich eine Hotelnacht sparen und morgens mitten in der Stadt ankommen. [pause] Gut.",
+ "head": "Also.",
+ "tail": "Gut."
+}

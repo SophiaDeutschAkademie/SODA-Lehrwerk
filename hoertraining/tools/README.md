@@ -13,6 +13,7 @@ sets.py        원고 검사(check), 음성 대본 묶음(tts), 음원 만들기
 walk.py        넣은 세트를 실제 브라우저에서 7단계 모두 눌러 보는 검사
 basis.json     어느 지문에나 나오는 낱말 344개의 뜻(관사, 대명사, 전치사, 접속사, 조동사, 수, 요일, 달, 인사). 원고에 뜻이 없는 낱말은 여기서 채웁니다
 src/<세트>.txt       원고
+sfx/<이름>.mp3       배경음과 효과음(원고의 @bett, @effekt가 부름)
 src/<세트>.t.json    mix가 쓴 줄별 시작·끝 시각, 음원 길이, 속도 조정값
 tts/<이름>_<파일>_s<화자>_<번호>.json   화자별 음성 대본 묶음, tts/<이름>.plan.json은 묶음 목록
 ```
@@ -22,7 +23,7 @@ tts/<이름>_<파일>_s<화자>_<번호>.json   화자별 음성 대본 묶음, 
 ```
 python3 hoertraining/tools/sets.py check a2-26            # 오류 0이 될 때까지 원고를 고칩니다. -v를 붙이면 공통 낱말에서 채운 낱말도 보여 줍니다
 python3 hoertraining/tools/sets.py tts h2 a2-26           # tts/h2_*.json (화자마다 760자쯤으로 나눈 대본)
-#   묶음마다 ElevenLabs(Eleven v3, language_code de)로 음성을 만들고, 같은 음성의 낱말별 시각을 받아
+#   묶음마다 ElevenLabs(C1_21부터 Eleven v4, 그 전은 Eleven v3, language_code de)로 음성을 만들고, 같은 음성의 낱말별 시각을 받아
 #   한 폴더에 <묶음 이름>.mp3 와 <묶음 이름>.words.json 으로 저장합니다
 python3 hoertraining/tools/sets.py mix 받은폴더 a2-26      # audio/a2-26-a.mp3, src/a2-26.t.json. 마지막 줄이 "NEEDS ATTENTION: none"이어야 합니다
 python3 hoertraining/tools/sets.py merge                  # index.html, sw.js, 세트 수가 적힌 곳을 모두 고칩니다. 여러 번 실행해도 결과가 같습니다
@@ -48,6 +49,9 @@ python3 hoertraining/tools/walk.py A2_26                  # "ALL PASS"
 @prep 45                        문제 읽는 시간(초). A2 45, B1 60, B2 90
 @stimme Mia = Nadine | #C54B4B  화자 = 목소리 | 화자 색
 @tempo 0.9                      (없어도 됩니다) 속도를 직접 정할 때
+@kbps 192                       (없어도 됩니다) mp3 비트레이트. 없으면 56. 128 이상은 44.1kHz로 저장합니다
+@bett zug.mp3 | -24 | ohne 16-17   (없어도 됩니다) 배경음 | 말소리보다 24 dB 작게 | 16–17번째 줄에서는 끔
+@effekt hahn.mp3 | -3 | nach 11    (없어도 됩니다) 효과음 | 말소리보다 3 dB 작게 | 11번째 줄 뒤의 쉼에 한 번(다음 줄 앞에 +초를 넉넉히 줍니다)
 
 [text]
 Mia: Hallo Jonas, hier ist Mia. | 안녕 요나스, 나 미아야.
@@ -81,11 +85,12 @@ richtig / falsch 문항은 선택지 대신 `= richtig` 또는 `= falsch` 한 �
 - 한 줄은 한 화자의 말이고 세 문장, 240자를 넘지 않습니다. 한국어 해석의 문장 수는 독일어와 같아야 합니다(문장 단위로 예문을 뽑기 때문입니다).
 - 수는 숫자가 아니라 글자로 씁니다(`sieben Uhr zweiundvierzig`). 따옴표, 괄호, 줄표, 줄임표는 쓰지 않습니다. 음성 합성이 읽는 방식이 달라지기 때문입니다.
 - 문항은 10개, 정답 위치는 고르게 둡니다. 근거 인용이 지문에 글자 그대로 없으면 `check`가 오류로 알려 줍니다.
-- 길이는 A2 2,000~2,300자, B1 2,300~2,700자, B2 2,600~3,100자쯤입니다. Eleven v3는 글자 하나에 1크레딧이고, 묶음마다 앞뒤에 붙이는 `Also.` `Gut.`까지 셉니다.
+- 길이는 A2 2,000~2,300자, B1 2,300~2,700자, B2 2,600~3,100자쯤입니다. Eleven v3는 글자 하나에 1크레딧, v4는 0.5크레딧(2026.12.25 기준)이고, 묶음마다 앞뒤에 붙이는 `Also.` `Gut.`까지 셉니다.
 
 ## 음성
 
-- 목소리 이름과 voice_id는 `sets.py`의 `VOICES`에 있습니다(Nadine, Ithaka, Melissa, Bettina, Ela, Emily, Juna, Ava, Andrew, Jonas, Ben, Toni, Leon).
+- 목소리 이름과 voice_id는 `sets.py`의 `VOICES`에 있습니다(Nadine, Ithaka, Melissa, Bettina, Ela, Emily, Juna, Ava, Andrew, Jonas, Ben, Toni, Leon, 2026.12.25에 더한 Alexandra, Johanson, Hansen, Chris, Annika, Arthur, Alexander, Aurora, Axel, Arno). 음성은 만든 사람이 언제든 막을 수 있어, 묶음을 만들기 전에 쓸 수 있는지 확인합니다.
+- ElevenLabs 커넥터로 받은 v4 음성은 128kbps mp3이고 비트레이트를 고를 수 없습니다. `@kbps 192`는 저장 형식을 정할 뿐, 받은 음성보다 음질이 좋아지지는 않습니다.
 - 대본 묶음은 한 화자의 줄을 `[pause]`로 이어 붙인 것입니다. 앞의 `Also.`와 뒤의 `Gut.`은 첫 줄과 마지막 줄의 소리가 잘리지 않게 붙였다가 버립니다.
 - `<묶음>.words.json`은 그 음성을 대본에 맞춘 낱말별 시각입니다(`{"words":[{"text","start","end"}, …]}`, `[pause]`도 낱말 하나로 들어 있습니다). `mix`는 이 시각과 실제 무음 구간을 함께 보고 줄을 자릅니다.
 - 음성을 받으면 `mix`의 출력을 봅니다. 묶음 옆에 `<--` 표시가 붙으면 그 묶음만 다시 만듭니다(예: 마지막 `Gut.`을 읽지 않아 끝 줄이 잘린 경우).
@@ -95,7 +100,7 @@ richtig / falsch 문항은 선택지 대신 `= richtig` 또는 `= falsch` 한 �
 1. 묶음을 줄마다 자르고, 줄 안의 긴 쉼(0.55초 넘는 것)을 줄입니다.
 2. 말 빠르기를 레벨에 맞춥니다. 말하는 시간 1초에 읽는 음절 수가 레벨 목표(A1 3.2 · A2 3.8 · B1 4.2 · B2 4.4 · C1 4.4, 처음 88세트의 레벨별 가운데값)보다 3% 넘게 빠르면 높낮이는 그대로 두고 그만큼 느리게 늘입니다(ffmpeg `atempo`, 한도 0.85). 원고에 `@tempo`가 있으면 그 값을 씁니다.
 3. 지문 순서대로 쉼을 넣어 이어 붙입니다(앞 0.8초, 뒤 0.5초).
-4. 모노 32kHz 56kbps CBR mp3, −16 LUFS로 저장합니다. 줄 단위 재생 위치가 어긋나지 않도록 VBR은 쓰지 않습니다.
+4. 원고에 `@bett`나 `@effekt`가 있으면 배경음을 말소리 아래에 깝니다. 줄 시각은 바뀌지 않고, 5번 확인은 배경음을 넣기 전 음원으로 합니다. 모노 32kHz 56kbps(`@kbps`가 있으면 그 값) CBR mp3, −16 LUFS로 저장합니다. 줄 단위 재생 위치가 어긋나지 않도록 VBR은 쓰지 않습니다.
 5. 저장한 mp3를 다시 읽어 줄마다 시작과 끝에 말소리가 있는지, 줄 사이 쉼이 조용한지 확인합니다.
 
 ## merge가 하는 일
@@ -126,6 +131,12 @@ richtig / falsch 문항은 선택지 대신 `= richtig` 또는 `= falsch` 한 �
 | B2_18 | Warum wir vergessen | 강연, 3지선다 | Herr Reuter = Andrew, Zuhörerin = Nadine | 2분 47초 |
 | B2_19 | Bibliothek der Dinge | 르포, R/F | Reporter = Jonas, Frau Petersen = Bettina, Frau Vogt = Ava | 3분 08초 |
 | B2_20 | Dialekte | 인터뷰, 3지선다 | Moderator = Toni, Frau Lenz = Ithaka | 3분 03초 |
+| C1_21 | Nachtzug | 르포, 3지선다, 기차 소리 | Reporter = Jonas, Frau Novak = Alexandra, Herr Stein = Johanson | 3분 43초 |
+| C1_22 | Hahn vor Gericht | 재판, 3지선다, 수탉 소리 | Richterin = Hansen, Herr Behrens = Chris, Frau Lohmann = Annika, Herr Seidel = Arthur | 3분 40초 |
+| C1_23 | Warum Karten lügen | 강의, R/F | Dozent = Alexander, Studentin = Emily | 3분 43초 |
+| C1_24 | Winter in der Antarktis | 음성 일기, R/F, 바람 소리 | Lena = Aurora | 3분 33초 |
+| C1_25 | Redaktionskonferenz | 편집 회의, 3지선다, 사무실 소리 | Frau Kern = Melissa, Herr Rohde = Axel, Frau Aydin = Nadine, Tim = Leon | 3분 19초 |
+| C1_26 | Geigenbauer | 인터뷰, 3지선다 | Moderatorin = Juna, Herr Amend = Arno | 3분 57초 |
 
 2026.11.28에 만들었습니다. 음성 대본은 묶음 56개, 33,563자입니다.
 
