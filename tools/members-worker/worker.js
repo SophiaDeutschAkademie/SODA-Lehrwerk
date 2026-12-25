@@ -277,14 +277,18 @@ async function rangNames(db, top, sql) {
   mine.forEach(x => { x.name = by[x.u]; });
 }
 /* 보이는 아이디: 회원은 앞 두 글자와 ***, 학습 포탈 학생은 아이디가 이름이라 가운데를 가립니다(김민서 → 김*서, 남궁민수 → 남**수, 두 글자는 김*).
-   회원 아이디는 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다 */
+   이름이 같은 학생을 구별하려고 붙인 글자는 그대로 둡니다(김민서2 → 김*서2). 회원 아이디는 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다 */
 function rangName(s) {
   let t = s;
   if (typeof t === 'string' && t[0] === '"') { try { t = JSON.parse(t); } catch (e) { /* 그대로 */ } } // voka-name은 JSON 글자
-  const a = Array.from(String(t == null ? '' : t).replace(/[^\p{L}\p{N}]/gu, ''));
-  if (!a.length) return '학습자';
-  if (!/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]/.test(a[0])) return a.slice(0, 2).join('') + '***';
-  return a.length < 3 ? a[0] + '*' : a[0] + (a.length > 3 ? '**' : '*') + a[a.length - 1];
+  t = String(t == null ? '' : t).normalize('NFC').replace(/\s+/g, '');
+  const m = /^([\uac00-\ud7a3]+)(.*)$/.exec(t);
+  if (m) {
+    const h = m[1], z = /^[A-Za-z0-9]{1,2}$/.test(m[2]) ? m[2] : '';
+    return (h.length < 3 ? h[0] + '*' : h[0] + (h.length > 3 ? '**' : '*') + h[h.length - 1]) + z;
+  }
+  const a = Array.from(t.replace(/[^\p{L}\p{N}]/gu, ''));
+  return a.length ? a.slice(0, 2).join('') + '***' : '학습자';
 }
 
 function schema(env) {

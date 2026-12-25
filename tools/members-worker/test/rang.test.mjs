@@ -56,7 +56,7 @@ await t('회원과 수강생을 함께 세어 하루 평균으로 다섯까지, 
 });
 
 await t('아이디 가리기: 두 글자 · 숫자가 붙은 이름 · 띄어쓰기 · 긴 글 · 빈 값 · 영문', async () => {
-  const names = [['"이수"', '이*'], ['"김민서2"', '김**2'], ['" 박 하 나 "', '박*나'], ['"최지우(부천 B1반)"', '최**반'], ['""', '학습자'], ['"Tom Lee"', 'To***'], ['정', '정*'], [null, '학습자']];
+  const names = [['"이수"', '이*'], ['"김민서2"', '김*서2'], ['"김민서b"', '김*서b'], ['"남궁민수"', '남**수'], ['" 박 하 나 "', '박*나'], ['"최지우(부천 B1반)"', '최*우'], ['""', '학습자'], ['"Tom Lee"', 'To***'], ['정', '정*'], [null, '학습자']];
   for (const [v, want] of names) {
     const { env } = await fresh(); put(env.SYNC, 's', 'voka-all-w1-state', state(70));
     env.SYNC._db.prepare("INSERT INTO rec (sid, app, k, v, t, r, up) VALUES ('s', 'vokalab', 'voka-name', ?, 1, 1, ?)").run(v, NOW);
