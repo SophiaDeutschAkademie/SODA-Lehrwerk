@@ -50,7 +50,7 @@
     praepositionen: ['wortschatz', seen('#cover,#listWrap')],
     praefixe: ['wortschatz', seen('#cover,#listWrap')],
     'verben-mit-praepositionen': ['wortschatz', seen('#v-cover,#v-levels')],
-    'nomen-verb-verbindungen': ['wortschatz', seen('#v-cover,#v-levels')],
+    'nomen-verb-verbindungen': ['wortschatz', seen('#v-cover,#v-levels,#v-sets')],
     redemittel: ['wortschatz', seen('#v-cover')],
     'kuerze-wuerze': ['wortschatz', seen('#v-cover,#v-home')],
     'business-deutsch': ['wortschatz', seen('#v-cover,#v-home')],
