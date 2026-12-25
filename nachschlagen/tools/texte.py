@@ -259,7 +259,8 @@ REDEMITTEL = {
 # 짧은 구어 표현(kuerze-wuerze)의 장 번호 → 주소
 KUERZE = {'1.1': 'kontakt-aufnehmen', '1.2': 'ja-sagen', '1.3': 'nein-sagen', '1.4': 'beruhigen-troesten', '1.5': 'ausweichen', '1.6': 'antreiben-loslegen', '1.7': 'reagieren',
           '1.8': 'befinden', '1.9': 'bestellen-zahlen', '1.10': 'verabschieden', '2.1': 'zeit-haeufigkeit', '2.2': 'grad-einschraenkung', '2.3': 'grund-folge', '2.4': 'vergleich',
-          '2.5': 'art-und-weise', '2.6': 'gespraechssteuerung'}
+          '2.5': 'art-und-weise', '2.6': 'gespraechssteuerung',
+          '1.11': 'danken-entschuldigen', '1.12': 'verabreden-telefonieren', '1.13': 'unterwegs', '2.7': 'modalpartikeln'}
 # 비즈니스 표현(business-deutsch)의 상황 → (주소, 큰 제목, 검색 제목의 뒷부분)
 BUSINESS = {
     'kenn': ('beruf-kennenlernen', '비즈니스 독일어 자기소개', '첫 만남에서 쓰는 표현'), 'talk': ('beruf-smalltalk', '비즈니스 독일어 스몰토크', '회의 전후에 나누는 말'),

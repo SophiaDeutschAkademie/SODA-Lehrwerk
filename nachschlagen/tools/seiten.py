@@ -691,12 +691,13 @@ def ausdruecke(D, files):
         FIND['red', s] = page(c, sl, h1, sub, 'SODA Alltagsredemittel %s' % (lv[0] if len(lv) == 1 else '%s–%s' % (lv[0], lv[-1])), desc, body, eyebrow='%s · %s' % (g, ' · '.join(lv)), lead='<p>%s</p>' % esc(desc.split('.')[0] + '.'), group=g, lv=lv[0], short=esc(h1.replace('독일어 ', '').replace('독일어로 ', '')), note='%d개' % len(rs))
     K = D['kuerze']
     lv3 = {1: 'A2–B1', 2: 'B1–B2', 3: 'B2–C1'}
-    for i, (no, ko, de_, part, cnt) in enumerate(K['chapters']):
+    # 나중에 더한 장은 자료의 끝에 있으므로 Teil과 번호 차례로 놓음
+    for i, (no, ko, de_, part, cnt) in sorted(enumerate(K['chapters']), key=lambda t: (t[1][3], t[0])):
         cs = [x for x in K['cards'] if x[1] == i]
         li = ''.join(karte(esc(x[4]), esc(x[5]), x[6], x[7], lv3[x[2]]) for x in cs)
         name = ko.split(' · ')
         body = '<section id="liste"><h2>%s 표현 %d개</h2><ul class="ns-ka">%s</ul></section>' % (esc(ko), len(cs), li)
-        body += go('카드로 외우기', '독일 사람들이 일상에서 자주 쓰는 짧은 표현 256개를 플래시카드로 외웁니다.', btn(UP + 'kuerze-wuerze/', '짧은 표현 카드 열기'))
+        body += go('카드로 외우기', '독일 사람들이 일상에서 자주 쓰는 짧은 표현 %d개를 플래시카드로 외웁니다.' % len(K['cards']), btn(UP + 'kuerze-wuerze/', '짧은 표현 카드 열기'))
         desc = clip('독일 사람들이 일상에서 쓰는 짧은 구어 표현 가운데 %s 표현 %d개를 대화 예문으로 정리했습니다. %s' % (ko, len(cs), ', '.join(x[4] for x in cs[:5])), 158)
         page(c, 'kurz-' + texte.KUERZE[no], '독일어 구어 표현: %s' % ko, de_, 'SODA In der Kürze liegt die Würze', desc, body, eyebrow='짧은 구어 표현 · A2–C1', lead='<p>교과서에는 잘 나오지 않지만 독일 사람들이 날마다 쓰는 짧은 말입니다. 대화 속에서 어떻게 쓰는지 함께 봅니다.</p>', group='짧은 구어 표현', short=esc(ko), note='%d개' % len(cs))
     Z = D['business']
