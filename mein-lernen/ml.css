@@ -21,12 +21,12 @@
 .ml-area.none{border-style:dashed}
 .ml-area-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
 .ml-area-h b{font-size:16px;font-weight:800}
-.ml-area-h span{font-family:var(--f-serif);font-size:13.5px;color:var(--text-l)}
+.ml-area-h span{font-family:var(--f-de);font-size:13.5px;color:var(--text-l)}
 .ml-area-h em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--text-s);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ml-area.none .ml-area-h em{color:var(--text-l);font-weight:600}
 .ml-area-a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:9px;min-height:20px;font-size:12.5px}
 .ml-area-a > span{font-weight:700;color:var(--text-m)}
-.ml-app{font-family:var(--f-serif);font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-bd)}
+.ml-app{font-family:var(--f-de);font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-bd)}
 .ml-app:hover{text-decoration-color:var(--accent)}
 /* 날짜별 · 자료별 */
 .ml-days,.ml-apps{list-style:none;background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
@@ -38,12 +38,12 @@
 .ml-day-h em,.ml-app-h em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--text-s);white-space:nowrap}
 .ml-day ul{list-style:none;margin-top:6px;display:grid;gap:4px}
 .ml-day li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13.5px;color:var(--text-s)}
-.ml-day li span{font-family:var(--f-serif);font-weight:600;font-size:14.5px;color:var(--text)}
+.ml-day li span{font-family:var(--f-de);font-weight:600;font-size:14.5px;color:var(--text)}
 .ml-day li em{font-style:normal;font-size:12.5px;color:var(--text-m);font-variant-numeric:tabular-nums}
 .ml-day li small{flex-basis:100%;font-size:12.5px;color:var(--text-m);word-break:keep-all;line-height:1.5}
 .ml-app-h{display:flex;align-items:baseline;gap:8px}
 .ml-app-h a{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0}
-.ml-app-h a b{font-family:var(--f-serif);font-size:17px;font-weight:600;color:var(--text)}
+.ml-app-h a b{font-family:var(--f-de);font-size:17px;font-weight:600;color:var(--text)}
 .ml-app-h a:hover b{color:var(--accent)}
 .ml-app-h a span{font-size:12.5px;color:var(--text-m)}
 .ml-app-h em{font-weight:600;color:var(--text-m)}

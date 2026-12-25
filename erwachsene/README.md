@@ -200,7 +200,6 @@ erwachsene/tools/open.json     본문이 있는 과 목록 (site 가 씁니다. 
 erwachsene/lektion.css, lektion.js   과 화면의 모양과 동작 (세 교재가 함께 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
 erwachsene/img/                과 그림: 단계/과/szene.webp(장면), c1.webp …(낱말 그림), c/(인물 얼굴), titel/<교재>.webp(목차 표지 그림 1200×900, 그림 설명은 inhalt.json books 의 bildalt). 폭 700px 이상인 화면에서는 장면 그림을 높이 600px까지만 그립니다(lektion.css 의 `.szene img{max-height:600px;object-fit:contain}`. 세로로 긴 그림이 화면을 넘지 않게 함)
 저장소 SODA-Lehrwerk-AUDIO 의 erwachsene/   과 음성(mp3, 한 줄에 파일 하나, 361MB. 2026.12.25에 이 저장소에서 옮겼습니다. 그날 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s). 받는 곳과 주소는 tools/ton_ort.py
-erwachsene/fonts/              독일어 글꼴 DM Sans(라틴 글자만)와 사용 허가서 OFL.txt
 basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, icons/, 단계/과/index.html)
 ```
 

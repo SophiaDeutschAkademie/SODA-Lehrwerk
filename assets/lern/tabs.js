@@ -77,7 +77,7 @@
   /* 앱마다 a · nav 에 준 모양이 섞이지 않게 all:unset 으로 비우고 다시 정합니다. 색은 다크 모드 버튼이 다는 html[data-theme] 를 따릅니다 */
   var CSS = '#soda-tabs{all:unset;--c:#666;--on:#384568;--pill:#ECEDF3;--bg:#fff;--bd:#E0E0DB;position:fixed;left:0;right:0;bottom:0;z-index:38;box-sizing:border-box;display:flex;justify-content:center;' +
     'padding:6px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-top:1px solid var(--bd);background:var(--bg);' +
-    "font-family:'SODA Latin','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif}" +
+    "font-family:'SODA Deutsch','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif}" +
     'html[data-theme="dark"] #soda-tabs{--c:#A9B0BA;--on:#AEB9DD;--pill:#2B3550;--bg:#1B2028;--bd:#2A313B}' +
     '#soda-tabs[hidden]{display:none!important}' +
     '#soda-tabs a{all:unset;flex:1 1 0;min-width:0;max-width:124px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:50px;border-radius:12px;color:var(--c);cursor:pointer;-webkit-tap-highlight-color:transparent}' +

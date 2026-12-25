@@ -9,12 +9,12 @@
 | `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
 | `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
 | `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 접속자 신호 코드(`tools/presence.py`)를 넣고 `tools/seo.py`를 실행합니다 |
-| `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 글꼴 이름에 `Pretendard Variable`을 앞에 더해 씀). 「작업 중」 줄(`.toc .soon`)도 여기에 있습니다 |
+| `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 만들 때 글꼴 이름 앞에 `SODA Deutsch`와 `Pretendard Variable`을 더함). 「작업 중」 줄(`.toc .soon`)도 여기에 있습니다 |
 | `soda-theme.py` | 다크 모드 스위치, 목차 버튼(목록 페이지), 접속 집계, 학습 저장 스크립트를 넣습니다. SODA-TELC `tools/soda-theme.py`의 사본이므로 그쪽이 바뀌면 함께 바꿉니다 |
 | `logo-small.png`, `logo-index.png` | 시험 화면, 목록 페이지의 로고 |
 
 음성은 `../audio/N/`(N = Modelltest 번호)에 있습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio` 값입니다(예: `N-H1.mp3` 듣기 1 지시문, `H1.mp3` 듣기 1 본문, `S4-B.mp3` 말하기 4의 발언).
-글꼴은 Lehrwerk의 `../../assets/pretendard.css`를 씁니다. 단일 파일에는 그 가운데 화면에 쓰인 글자의 조각만 넣습니다.
+독일어 글씨체는 Lehrwerk의 `../../assets/schrift/deutsch.css`, 한글은 `../../assets/pretendard.css`를 씁니다. 단일 파일에는 독일어 글씨체와, 한글 가운데 화면에 쓰인 글자의 조각만 넣습니다.
 
 ## 다시 만들기
 

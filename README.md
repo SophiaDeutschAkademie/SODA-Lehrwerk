@@ -68,6 +68,7 @@ sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 �
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
 tools/og.py       링크 미리보기 그림(assets/og/, nachschlagen/og/)을 만드는 스크립트
 tools/lern_build.py  Mein Lernen이 쓰는 파일을 다른 자료에서 만드는 스크립트 (아래 「Mein Lernen」)
+tools/schrift.py  독일어 글씨체를 만들고 모든 화면이 그 글씨체를 쓰는지 검사하는 스크립트 (아래 「독일어 글씨체」)
 tools/lern-test/  Mein Lernen 공통 모듈 시험 (node tools/lern-test/core.test.js)과 다섯 탭 시험 (tabs.test.js)
 assets/lern/      Mein Lernen 공통 모듈: 복습 일정·내 단어·이어서 하기(core.js), 학습 기록 요약(rec-lib.js), 학습 시각 칸(track.js), 목차의 홈 탭(toc.js·toc.css), 학습 앱의 하단 탭(tabs.js), 네 화면의 공통 모양(base.css·ui.js)
 wiederholung/     오늘 복습 (화면은 app.js·wdh.css)
@@ -76,7 +77,7 @@ mein-lernen/      나의 학습 (화면은 app.js·ml.css)
 suche/            검색 (화면은 app.js·suche.css, 색인은 data/)
 pdf/              PDF 교재: 인쇄용 PDF를 모아 보여 주는 화면 (index.html과 lektionen.json은 tools/pdf_page.py가 만듦, 모양은 pdf.css, 본문 보기 창은 pdf.js, 과를 골라 한 권으로 받기는 wahl.js·buch.js, 미리보기 그림과 모의고사 커버는 img/, 아래 「PDF 교재」)
 tools/pdf_page.py PDF 교재 화면과 미리보기 그림을 만드는 스크립트
-assets/           표지와 목차에 쓰는 로고, 글꼴, 홈 화면 아이콘(assets/icons/), 제출 버튼의 학습 포탈 로그인 확인(portal-login.js, 아래 「선생님께 제출하기와 학습 포탈 로그인」)
+assets/           표지와 목차에 쓰는 로고, 모든 화면이 부르는 독일어 글씨체(assets/schrift/, 아래 「독일어 글씨체」)와 한글 글꼴(pretendard.css, fonts/), 홈 화면 아이콘(assets/icons/), 제출 버튼의 학습 포탈 로그인 확인(portal-login.js, 아래 「선생님께 제출하기와 학습 포탈 로그인」)
 grammatik/        SODA-Lehrwerk-Grammatik 저장소의 내용
 grammatik-pdf/    Syntalab 문법 교재와 문법 연습의 인쇄용 PDF — 교재 39개, 문법 연습 42개, C1 문법 21개(교재 10개·연습 11개) (grammatik/tools/pdf-build.py가 만듦, 아래 「Syntalab 인쇄용 PDF」)
 lesetraining/     SODA-Lehrwerk-Lesetraining 저장소의 내용
@@ -98,7 +99,7 @@ business-deutsch/            비즈니스 독일어 표현 플래시카드(단�
 kinder/                      어린이 독일어 교재 SODA Kinder (화면은 index.html, 단원 자료는 data/kNN.js, 그림 img/, 음성 audio/, 원본과 빌드 도구는 tools/, kinder/README.md)
 jugend/                      청소년 독일어 교재 SODA Jugendliche 목차 (화면은 index.html, 단계와 과 목록은 tools/inhalt.json, 빌드는 tools/build.py, jugend/README.md)
 basis/, studium/, beruf/     성인 교재 세 권(SODA Basis A1–B1, SODA Studium B2–C1, SODA Beruf B2)의 목차와 과 화면 (목차 index.html, 과 화면 단계/과/index.html, 아이콘 icons/)
-erwachsene/                  위 세 교재가 함께 쓰는 원고와 도구 (단계와 과 목록 tools/inhalt.json, 목차 빌드 tools/build.py, 과 화면 도구 tools/lektion.py, 과 원고 tools/src/, 과 화면의 모양과 동작 lektion.css·lektion.js, 그림 img/, 아이콘 tools/icons.py, 글꼴 fonts/, erwachsene/README.md)
+erwachsene/                  위 세 교재가 함께 쓰는 원고와 도구 (단계와 과 목록 tools/inhalt.json, 목차 빌드 tools/build.py, 과 화면 도구 tools/lektion.py, 과 원고 tools/src/, 과 화면의 모양과 동작 lektion.css·lektion.js, 그림 img/, 아이콘 tools/icons.py, erwachsene/README.md)
 lernmethoden/                독일어 공부법 글 51편(단일 HTML, 원고와 빌드 스크립트 포함). lernmethoden/a/<글 id>.html은 글마다 따로 만든 검색용 페이지
 nachschlagen/                찾아보기: 검색으로 들어오는 글 페이지 (모두 nachschlagen/tools/build.py가 앱의 자료에서 만듦, 모양은 seite.css, 아래 「찾아보기」)
 zertifikat/                  옛 모의고사 주소를 새 주소로 넘기는 안내 페이지만 있음 (zertifikat/README.md)
@@ -108,7 +109,7 @@ dtz/                         DTZ 모의고사, 페이퍼 시험 (목록 index.ht
 
 Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SODA-Goethe`, `SODA-TELC` 저장소에 있습니다. 디지털 TestDaF(`testdaf/`)와 DTZ(`dtz/`)는 이 저장소에 있습니다.
 
-각 폴더는 통합 전 저장소와 파일 내용이 같고, 자료끼리 서로 참조하지 않습니다. 파일 경로가 모두 상대 경로라서 폴더 안에서 그대로 동작해요. 통합 전 저장소는 그대로 남아 있습니다. 예외는 2026.12.18에 더한 Mein Lernen입니다(아래 「Mein Lernen」): 학습 앱 페이지가 `../assets/lern/track.js`를 부르고, Lesetraining은 `../assets/lern/core.js`도 부르며, Syntalab·Lesetraining·오류 클리닉이 서로의 화면으로 링크를 겁니다. 이 저장소 밖으로 폴더 하나만 떼어 쓰면 그 파일이 없어 그 기능만 빠지고 나머지는 그대로 돌아갑니다.
+각 폴더는 통합 전 저장소와 파일 내용이 같고, 자료끼리 서로 참조하지 않습니다. 파일 경로가 모두 상대 경로라서 폴더 안에서 그대로 동작해요. 통합 전 저장소는 그대로 남아 있습니다. 예외는 2026.12.18에 더한 Mein Lernen입니다(아래 「Mein Lernen」): 학습 앱 페이지가 `../assets/lern/track.js`를 부르고, Lesetraining은 `../assets/lern/core.js`도 부르며, Syntalab·Lesetraining·오류 클리닉이 서로의 화면으로 링크를 겁니다. 2026.12.25부터는 모든 화면이 독일어 글씨체 `assets/schrift/deutsch.css`도 함께 부릅니다. 이 저장소 밖으로 폴더 하나만 떼어 쓰면 그 파일이 없어 그 기능과 글씨체만 빠지고 나머지는 그대로 돌아갑니다.
 
 ## 목차의 다섯 탭
 
@@ -784,6 +785,19 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 모든 앱과 목차에 다크 모드 버튼(해·달 아이콘)이 있습니다. 처음 온 사람은 휴대폰(기기)의 화면 설정을 따릅니다(2026.12.18부터. 기기가 라이트면 라이트, 다크면 다크로 열고 그 값을 `soda-theme`에 적어 둠). 처음 온 사람인지는 이 사이트(`sophiadeutschakademie.github.io`)의 localStorage가 비어 있고 접속자 카운터 쿠키 `soda_vid`가 없는지로 봅니다. 전부터 오던 사람은 버튼을 누른 적이 없어도 지금처럼 다크 모드로 엽니다(갑자기 바뀌지 않게). 버튼을 누르면 라이트·다크가 바뀝니다. 선택은 브라우저에 저장되며 `soda-theme` 하나를 모든 앱이 함께 씁니다. 그래서 한 앱에서 바꾸면 다른 앱에도 같은 모드가 적용돼요. 각 `index.html`에 `soda-theme-js`(버튼과 저장)와 `soda-dark`(다크 색) 블록이 들어 있습니다. 버튼은 화면 오른쪽 위에 떠 있지만, 목차(루트 `index.html`)에서는 위쪽 띠의 종 · 회원과 같은 아이콘으로 놓이고 핸드폰에서는 띠와 함께 스크롤됩니다. 화면을 내렸을 때 칸의 날짜를 가리지 않게 하려는 것입니다. 모의고사 여섯 앱(`SODA-Goethe`, `SODA-TELC` 저장소)과 디지털 TestDaF(`testdaf/`)는 `index.html`과 `digital.html` 모두에 같은 블록이 들어 있어요(TestDaF는 `testdaf/digital-src/soda-theme.py`, SODA-TELC `tools/soda-theme.py`의 사본이 빌드할 때 넣습니다). DTZ(`dtz/`)의 `index.html`도 같은 블록을 씁니다(`dtz/src/soda-theme.py`, 같은 사본).
 
+## 독일어 글씨체
+
+2026.12.25에 모든 화면의 독일어 글씨체를 하나로 맞췄습니다(이름 SODA Deutsch). 그전에는 앱마다 Inter Display, Pretendard, Noto Serif, DM Sans로 달랐고, Pretendard 조각에 ä · ö · Ä · Ö · „ 가 없어 그 글자만 기기의 다른 글꼴로 나오는 화면이 있었습니다. 새 글씨체는 Atkinson Hyperlegible Next(브레일 연구소가 잘 안 보이는 사람도 글자를 구분하도록 만든 글꼴)를 이 사이트에 맞게 고친 것입니다. 대문자 I에는 가로획이, 소문자 l에는 꼬리가 있어 I · l · 1이 뚜렷하게 구분됩니다.
+
+- **파일은 하나입니다.** `assets/schrift/deutsch.css`에 글꼴이 들어 있고(약 49 KB) 모든 화면이 이 파일을 부릅니다. 글씨체를 다시 바꿀 때도 이 파일만 바꾸면 됩니다. 사용 허가서는 `assets/schrift/OFL.txt`입니다.
+- **글자를 나누어 맡습니다.** 로마자 · 숫자 · 문장부호는 SODA Deutsch, 한글은 Pretendard입니다. 숫자 모양은 Pretendard의 것을 넣었습니다(원래 글꼴의 0에는 빗금이 있음). 낱말 사이와 가운뎃점(·)의 높이는 Pretendard에 맞춰 한국어 문장이 전과 같이 보이고, 단어장의 복수형 표시 `⸚`도 이 글꼴에 있습니다.
+- **CSS 쓰는 법.** 글꼴 이름은 `'SODA Deutsch','Pretendard Variable','Pretendard',…` 차례로 적습니다. 훈련 앱의 CSS에서는 `--f-sans`(모든 글)와 `--f-de`(독일어 문장)에 들어 있고 지금은 둘이 같습니다. 독일어 문장만 다른 글씨체로 바꾸고 싶으면 `--f-de`만 고칩니다.
+- **새 화면을 만들면** `pretendard.css`를 부르는 줄 바로 아래에 `<link rel="stylesheet" href="../assets/schrift/deutsch.css">`를 넣습니다. `python3 tools/schrift.py`가 모든 화면과 빌드 틀을 검사하고, `--write`를 붙이면 빠진 줄을 넣습니다.
+- **오프라인.** 서비스워커를 쓰는 `grammatik/`과 `hoertraining/`은 주소 뒤에 `?v=`를 붙이고 `sw.js`의 `CORE`에도 넣었습니다. 글꼴을 다시 만들면 `tools/schrift.py`가 두 값을 함께 고칩니다.
+- **다시 만들기.** `python3 tools/schrift.py font 원본.ttf`(fonttools 필요). 원본을 받는 곳과 고친 내용(크기 1.03배, 낱말 사이, 넣는 글자)은 그 파일에 적혀 있습니다. 같은 원본으로 다시 만들면 같은 파일이 나옵니다.
+- **그대로 둔 것.** 어린이 교재(글자를 처음 배우는 학생에게 맞춘 글씨체 Andika)와 PDF(만드는 도구가 정한 Inter · Lora)는 바꾸지 않았습니다.
+- **확인(2026.12.25).** 예전 화면과 새 화면을 같은 크기로 열어 글이 칸을 넘치거나 잘리는 곳을 찾았습니다. 휴대폰 폭 360 · 390px에서 교재의 과 화면 1,002개, 훈련 앱, 카드 앱의 카드 1,590장 앞뒤, Vokalab 단어 15,393개, 찾아보기와 공부법 글 989장, Syntalab 46과와 연습(쪽 보기 포함)을, 컴퓨터 폭 1280px에서 교재와 Syntalab, 앱마다 대표 화면을 봤고, 새로 넘치거나 잘린 글은 찾아보기의 동사변화 표뿐이라 배치를 고쳤습니다. 화면 길이는 전과 거의 같고(2% 안쪽), 세리프체이던 Lesetraining 본문은 7%쯤 짧아졌습니다. `grammatik/`과 `hoertraining/`은 예전 판을 저장해 둔 기기가 새 판으로 넘어가는 것과 오프라인에서 열리는 것도 봤습니다. 모두 리눅스의 크롬으로 본 것이고, 사파리 · 파이어폭스와 실제 휴대폰에서는 열어 보지 못했습니다.
+
 ## 글자 크기(교재)
 
 Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에는 화면 오른쪽 위, 집 모양 버튼 왼쪽에 글자 크기 버튼(「가」)이 있습니다. 누르면 작은 창이 열리고 네 단계(작게 0.9배, 보통, 크게 1.15배, 아주 크게 1.3배)에서 고릅니다. 표지 제목, 단계 계단, 동그라미 안의 숫자, 아래에 고정된 단추처럼 크기가 정해진 자리는 바뀌지 않고, 큰 제목은 절반쯤만 따라갑니다.
@@ -934,6 +948,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **제목과 주소.** 손으로 쓰는 제목 · 설명 · 주소는 `nachschlagen/tools/texte.py`, 묶음마다 무엇을 보일지는 `nachschlagen/tools/seiten.py`에 있습니다. 제목은 학생이 검색 칸에 쓰는 말(「독일어 형용사 어미변화 표」, 「독일어 gehen 동사변화」)로 시작하고 링크 이름과 같은 형식(`… | SODA 앱 이름 레벨`)으로 끝납니다. **주소는 한번 올리면 바꾸지 않습니다.** 검색엔진이 주소로 페이지를 기억합니다.
 - **날짜.** `nachschlagen/tools/daten.json`에 페이지마다 처음 올린 날과 내용이 바뀐 날이 있습니다. 사이트맵과 구조화 데이터가 이 날짜를 씁니다. 모양(`seite.css`)만 바꾸면 날짜는 그대로입니다.
 - **모양.** `nachschlagen/seite.css`는 직접 고칩니다. `lektion.css`(교재 앱의 스타일 + `tools/lektion.zusatz.css`)와 `seite.js`(`tools/seite.src.js` + 접속자 신호 코드)는 build.py가 만듭니다. 그래서 `tools/presence.py`의 코드를 바꿨을 때도 build.py를 다시 실행합니다.
+- **동사변화 표의 칸.** 폭 760px 이하에서는 시제 표를 두 칸씩 놓고, 형태가 반 칸보다 긴 표(würdest bekommen 등)는 한 줄을 다 씁니다. 폭은 브라우저가 재므로 글자가 잘리지 않습니다(2026.12.25. 그전에는 글자 수로 나눠서 360px 폰에서 동사 58개의 긴 형태가 끝에서 잘렸음).
 - **동사 더하기.** 변화 훈련에 없는 동사는 `texte.py`의 `VERB_EXTRA`에 형태를 적습니다. 만든 뒤 명령형 · 과거형을 눈으로 확인합니다.
 - **접속 통계.** 통계 페이지의 「처음 들어온 페이지」에 「찾아보기(검색으로 들어오는 글)」로, 「들어온 경로」에 구글 · 네이버로 나옵니다.
 

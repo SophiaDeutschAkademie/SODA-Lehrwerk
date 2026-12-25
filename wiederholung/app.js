@@ -179,7 +179,7 @@
   };
   var SW_LEGEND = '<p class="sw-leg"><span class="sw-v">색칠</span> 동사 · <b class="sw-k">밑줄</b> 연결어 · 넣은 말</p>';
   var SW_LAT = /[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*(?: [A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9'’\-]*)*/g;
-  function swMix(t) {   /* 한국어와 독일어가 섞인 제시어: 독일어 낱말 묶음만 lang 표시(세리프) */
+  function swMix(t) {   /* 한국어와 독일어가 섞인 제시어: 독일어 낱말 묶음만 lang 표시 */
     var out = '', last = 0, m;
     t = String(t == null ? '' : t); SW_LAT.lastIndex = 0;
     while ((m = SW_LAT.exec(t))) { out += esc(t.slice(last, m.index)) + '<span lang="de">' + esc(m[0]) + '</span>'; last = m.index + m[0].length; }

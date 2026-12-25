@@ -41,7 +41,7 @@ def audio_ids(d):
 
 
 def font_css_offline(text):
-    """Lehrwerk의 assets/pretendard.css에서 이 문서에 쓰인 글자가 들어 있는 조각만 골라 파일 안에 넣습니다."""
+    """Lehrwerk의 독일어 글씨체와, assets/pretendard.css에서 이 문서에 쓰인 글자가 들어 있는 조각만 골라 파일 안에 넣습니다."""
     css_path = os.path.join(ROOT, 'assets', 'pretendard.css')
     if not os.path.exists(css_path):
         return ''
@@ -65,7 +65,8 @@ def font_css_offline(text):
             continue
         f = os.path.join(ROOT, 'assets', url.group(1))
         out.append(rule.replace(url.group(0), 'url(' + data_uri(f, 'font/woff2') + ')'))
-    return '<style id="soda-font">' + ''.join(out) + '</style>'
+    deutsch = open(os.path.join(ROOT, 'assets', 'schrift', 'deutsch.css'), encoding='utf-8').read()      # 독일어 글씨체(글꼴이 안에 들어 있음)
+    return '<style id="soda-font">' + deutsch + ''.join(out) + '</style>'
 
 
 def ohne_audio(mt):
@@ -94,7 +95,7 @@ def build(nums, offline_out=None):
         html = html.replace('<!--FONT-->', font_css_offline(re.sub(r'"[A-Za-z0-9+/=]{400,}"', '""', html)))
     else:
         html = html.replace('<!--PORTAL-->', f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>')
-        html = html.replace('<!--FONT-->', '<link rel="stylesheet" href="../assets/pretendard.css">')
+        html = html.replace('<!--FONT-->', '<link rel="stylesheet" href="../assets/pretendard.css">\n<link rel="stylesheet" href="../assets/schrift/deutsch.css">')
     for ph in ('/*__DATA__*/', '/*__AUDIO__*/', '/*__CONF__*/', '<!--PORTAL-->', '<!--FONT-->'):
         if ph in html:
             sys.exit('자리표시자가 남았습니다: ' + ph)

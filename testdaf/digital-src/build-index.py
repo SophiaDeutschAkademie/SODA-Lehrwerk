@@ -232,7 +232,7 @@ def main():
     reduced = "@media (prefers-reduced-motion:reduce){" + ",".join(f"#{i}" for i in ids) + "{animation:none}}"
     css = open(os.path.join(HERE, "index-style.css"), encoding="utf-8").read()
     css = css.replace("/*HIDE*/", hide).replace("/*ANIM*/", anim).replace("/*REDUCED*/", reduced)
-    css = css.replace('--sans:"Pretendard SODA"', '--sans:"Pretendard Variable","Pretendard SODA"')
+    css = css.replace('--sans:"Pretendard SODA"', '--sans:"SODA Deutsch","Pretendard Variable","Pretendard SODA"')
     logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(HERE, "logo-index.png"), "rb").read()).decode()
     rng = f"{nums[0]}" if len(nums) == 1 else f"{nums[0]}–{nums[-1]}"
     numre = "|".join(str(n) for n in nums)
@@ -244,6 +244,7 @@ def main():
            "document.documentElement.setAttribute('data-page',p);})();</script>\n"
            '<title>디지털 TestDaF 모의고사 · SODA Lehrwerk</title>\n'
            '<link rel="stylesheet" href="../assets/pretendard.css">\n'
+           '<link rel="stylesheet" href="../assets/schrift/deutsch.css">\n'
            f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>\n'
            f'<style>\n{css}</style>\n</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'

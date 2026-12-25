@@ -370,6 +370,7 @@ def page():
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/pretendard.css">
+<link rel="stylesheet" href="../assets/schrift/deutsch.css">
 <link rel="stylesheet" href="../assets/lern/base.css?v=%s">
 <link rel="stylesheet" href="pdf.css?v=%s">
 %s

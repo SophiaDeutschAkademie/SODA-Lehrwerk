@@ -506,7 +506,7 @@ def main():
             rest = [s0 for s0 in sets[1:] if not ONLY or s0["id"] in ONLY]
             every = [s0 for s0 in sets if not ONLY or s0["id"] in ONLY]
             assert page.evaluate("document.documentElement.getAttribute('data-theme')") == "dark", "처음은 다크 모드"
-            assert page.evaluate("getComputedStyle(document.body).fontFamily").startswith('"Pretendard Variable"'), "글꼴"
+            assert page.evaluate("getComputedStyle(document.body).fontFamily").startswith('"SODA Deutsch"'), "글꼴"
             if mobile:
                 page.wait_for_selector(".a2hs-btn:not([hidden])")
             assert page.locator("#soda-toc-btn").get_attribute("href") == "../#inhalt", "집 모양 단추는 목차로"

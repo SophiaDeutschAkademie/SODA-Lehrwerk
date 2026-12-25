@@ -72,8 +72,8 @@ APPS = {
     'telc-b2': ('telc B2 모의고사', 'telc Deutsch B2 시험 대비 · 무료', MT),
     'telc-c1-hs': ('telc C1 Hochschule 모의고사', '독일 대학 입학 시험 대비 · 무료', MT),
 }
-HTML = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/pretendard.css"><style>
-*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#FAFAF8;color:#1E1E1E;font-family:"Pretendard Variable",Pretendard,sans-serif;display:grid;grid-template-columns:1fr 392px;word-break:keep-all}
+HTML = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/pretendard.css"><link rel="stylesheet" href="/assets/schrift/deutsch.css"><style>
+*{box-sizing:border-box;margin:0}body{width:1200px;height:630px;background:#FAFAF8;color:#1E1E1E;font-family:"SODA Deutsch","Pretendard Variable",Pretendard,sans-serif;display:grid;grid-template-columns:1fr 392px;word-break:keep-all}
 .l{padding:64px 40px 60px 72px;display:flex;flex-direction:column}.b{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:300;letter-spacing:-.02em;color:#384568}.b img{height:54px}.b b{font-weight:800}
 h1{margin-top:auto;font-size:%(px)dpx;line-height:1.18;letter-spacing:-.045em;font-weight:800}p{margin-top:22px;font-size:33px;font-weight:600;letter-spacing:-.02em;color:#384568}.f{margin-top:auto;font-size:25px;font-weight:500;color:#666}
 .r{background:#384568;color:#fff;padding:0 30px 0 38px;display:flex;flex-direction:column;justify-content:center;gap:22px}.r span{font-size:36px;font-weight:650;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}.r span:nth-child(2){opacity:.86}.r span:nth-child(3){opacity:.72}.r span:nth-child(4){opacity:.58}.r span:nth-child(5){opacity:.46}

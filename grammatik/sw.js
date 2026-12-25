@@ -1,11 +1,11 @@
 /* Lehrwerk Grammatik — offline cache.
    Every file name below carries ?v=<content hash>, so a new upload only
    re-downloads the files that actually changed. */
-const VERSION = '44d494a6a3';
+const VERSION = 'a9301260aa';
 const PREFIX = 'lehrwerk-grammatik-';
 const CACHE = PREFIX + VERSION;
 const CORE = [
-  "pager.js?v=c8fd5a3e64",
+  "pager.js?v=22fdcfc061",
   "pretendard.css?v=a50de844bc",
   "manifest.webmanifest?v=37cde27c99",
   "icons/icon-192.png?v=6019ff15b8",
@@ -13,7 +13,8 @@ const CORE = [
   "icons/icon-maskable-512.png?v=60d7e39c7b",
   "icons/apple-touch-icon.png?v=e93cc6226d",
   "assets/image-1.webp?v=f15d5b8096",
-  "assets/logo.png?v=d92b73352b"
+  "assets/logo.png?v=d92b73352b",
+  "../assets/schrift/deutsch.css?v=350703afa9"
 ];
 const LESSONS = [
   "lessons/L01.json?v=75093509b7",
