@@ -798,7 +798,7 @@
     if (!s) { location.replace('#/liste'); return; }
     stopPlay();
     document.title = s.tp + ' | ' + APP_NAME + ' ' + s.l;
-    var list = OF_S[k], ex = s.ex, f = FA[s.f], exs = s.exs || [], isNew = !started(s);
+    var list = OF_S[k], ex = s.ex, f = FA[s.f], exs = s.exs || [], isNew = !started(s), more = exs.filter(function (x) { return !x.g; });
     var pre = isNew ? (s.pre || []).filter(function (p) { return !started(ST[p]); }) : [];
     app.innerHTML = '<main id="main" class="page view sw-pat" tabindex="-1">' + topBar() +
       '<a class="pill" href="#/liste/' + s.f + '">' + ICON.left + esc(f.ko) + '</a>' +
@@ -812,7 +812,7 @@
       (ex ? '<p class="sw-st-b"><span lang="de">' + esc(ex.b) + '</span>' + (ex.c ? '<span class="sw-cue c sw-t">' + mix(ex.c) + '</span>' : '') + '</p><span class="sw-st-ar" aria-hidden="true">' + ICON.down + '</span>' : '') +
       glossHTML(s) + '<div class="sw-st-k">' + exs.filter(function (x) { return x.g; }).map(function (x) { return '<p>' + sayBtn(E.plain(x.d), '문장 듣기') + '<span>' + esc(x.k) + '</span></p>'; }).join('') + '</div>' +
       LEGEND + '<p class="sw-rule-t">' + s.note + '</p>' + (s.L ? '<p class="sw-rule-l">' + lessonLink(s.L) + '</p>' : '') + '</section>' +
-      '<section class="sw-exs" aria-labelledby="exs-h"><h2 id="exs-h">다른 보기</h2><ul>' + exs.filter(function (x) { return !x.g; }).map(exHTML).join('') + '</ul></section>' +
+      (more.length ? '<section class="sw-exs" aria-labelledby="exs-h"><h2 id="exs-h">다른 보기</h2><ul>' + more.map(exHTML).join('') + '</ul></section>' : '') +   /* 보기 셋이 모두 구조 그림의 문장이면(비교하기) 없음 */
       glossList(s) + '</div>' +
       /* 시작 단추 줄: 좁은 화면에서는 구조를 읽는 동안 화면 아래에 붙어 있다가(position:sticky) 제자리(구조 아래)에 닿으면 멈춤 */
       patRow(s) +

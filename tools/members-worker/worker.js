@@ -971,10 +971,17 @@ function recLib() {
     infnom: '동사를 명사로', adjnom: '형용사를 명사로', partadv: '분사로 동작 덧붙이기', fvg: '동사를 명사 + 동사로', verbal: '명사구를 문장으로 풀기', vonbis: '짝으로 쓰는 전치사', klprap: '전치사구와 분리 전철', pfrage: '전치사로 묻기', dapro: '전치사 + 대명사',
     akkprap: '사람 + 전치사 목적어', relprap: '전치사 + 관계대명사', adjprap: '형용사 · 명사에 딸린 전치사', postp: '명사 뒤에 오는 전치사', zirkum: '명사를 감싸는 전치사',
     gen: '주어 + 동사 + 2격', kein: '없다고 말하기', platz: '첫 자리를 채우는 es', oft: '얼마나 자주', indir: '남의 말 옮기기', moechte: 'möchte … + 원형', vermut: '짐작을 조동사로',
-    umformen: '조동사를 풀어 쓰기', nomdass: 'dass 문장을 명사구로', zeit: '때를 말하는 전치사', genprap: '2격 전치사' };
+    umformen: '조동사를 풀어 쓰기', nomdass: 'dass 문장을 명사구로', zeit: '때를 말하는 전치사', genprap: '2격 전치사',
+    kmd: 'können · müssen · dürfen + 원형', trenn: '분리동사', wie: 'wie + 형용사로 묻기', lokal: '장소를 말하는 전치사', komp: '비교하기', soll: '시키는 말 전하기', zeit2: '때와 기간의 전치사',
+    wasf: 'Was für ein …? · Welcher …?', mir: '사람(3격) + sein + 형용사', wdass: 'Ich möchte, dass du …', genug: '형용사 + genug, um … zu + 원형', relw: 'wo · was 관계문',
+    zustand: 'sein … 과거분사', futur: 'werden … 원형', fokus: '「~도 · ~만 · ~조차」의 자리', zutun: 'etwas · viel · nichts + zu + 원형', wenn3: '지난 일의 가정',
+    haette: 'hätte … 원형 + sollen', wasrel: '앞 문장 전체를 받는 관계문', odass: '종속절 잇기 4', adv2: '첫 자리 연결어 2', bekom: 'bekommen … 과거분사', adjzu: 'sein + 형용사 + zu + 원형',
+    betr: 'Was … betrifft, …', jenach: 'je nachdem, ob · wie · wann …', partsatz: '분사구문', oboder: 'Ob … oder …, …', insof: 'insofern …, als …',
+    modzu: '조동사처럼 쓰는 동사 + zu + 원형', sub4: '종속절 잇기 5', seidenn: 'es sei denn, … · geschweige denn' };
   /* 쓰임 묶음(satzwerkstatt/tools/lernen.py의 GROUPS)과 틀린 까닭의 갈래(CODES) 이름 */
   var SWG = { grund: '이유 말하기', gegen: '양보하기', ziel: '목적 말하기', falls: '조건과 가정', wann: '때 말하기', dass: '말과 생각 옮기기', welch: '명사 꾸미기', nein: '부정하기', will: '바람과 부탁', viell: '짐작하기',
-    man: '하는 사람 빼고 말하기', mehr: '견주기와 정도', praep: '동사와 전치사', verb: '동사 자리' };
+    man: '하는 사람 빼고 말하기', mehr: '견주기와 정도', praep: '동사와 전치사', verb: '동사 자리',
+    frag: '묻기', wo: '장소 말하기', modal: '할 수 있다 · 해야 한다', kontr: '대조하기', ohne: '하지 않고 · 대신', mittel: '방법과 결과', fall: '경우 나누기' };
   var SWC = { v: '동사 자리', k: '격과 어미', p: '전치사', f: '동사 꼴', w: '낱말과 품사', c: '연결어 고르기', o: '말의 순서', m: '빠진 말' };
   var MOD = { lesen: 'Lesen', hoeren: 'Hören', schreiben: 'Schreiben', sprechen: 'Sprechen', gesamt: '전체 시험' };
 
