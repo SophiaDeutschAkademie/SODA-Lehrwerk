@@ -2,7 +2,7 @@
    - 루트 index.html 의 탭(#soda-tabs)과 학습 앱의 하단 탭(assets/lern/tabs.js 의 TABS)이 이름 · 순서 · 아이콘까지 같은지
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
-   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 검색 · 링크 자리가 있는지
+   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 랭킹 · 링크 자리와 돋보기(검색)가 있는지
    - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지, 공부법 목록의 NEW 와 어긋나지 않는지
    - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
 'use strict';
@@ -79,10 +79,11 @@ ok(tocCss.includes('@media ' + WIDE + '{'), 'toc.css 에 @media ' + WIDE + ' 가
 ok(tocJs.includes("matchMedia('" + WIDE + "')"), 'toc.js 가 ' + WIDE + ' 를 보지 않음');
 [...(style + tocCss).matchAll(/@media \(min-width:(12\d\d|13\d\d)px\)/g)].forEach(m => ok(m[1] === '1240', '다섯 칸 경계와 다른 폭이 섞임: ' + m[0]));
 const kopf = (/<header class="tb">[\s\S]*?<\/header>/.exec(html) || [''])[0];
-['tb-s', 'tb-l'].forEach(id => {
-  ok(html.split('id="' + id + '"').length === 2 && kopf.includes('id="' + id + '"'), '위쪽 띠에 #' + id + ' 가 한 번 있어야 함(컴퓨터 화면의 검색 · 링크 자리)');
+['tb-s', 'tb-l', 'tb-f', 'tb-q'].forEach(id => {   /* 랭킹 자리 · 링크 자리 · 돋보기 · 검색 칸 자리 */
+  ok(html.split('id="' + id + '"').length === 2 && kopf.includes('id="' + id + '"'), '위쪽 띠에 #' + id + ' 가 한 번 있어야 함');
   ok(tocJs.includes("getElementById('" + id + "')"), 'toc.js 가 #' + id + ' 를 찾지 않음');
 });
+ok(/<a class="ib" id="tb-f" href="suche\/"[^>]*aria-label=/.test(kopf), '돋보기가 검색 화면(suche/)으로 가는 이름 있는 링크가 아님');
 ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
 ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');
 

@@ -1,6 +1,7 @@
 /* SODA Lehrwerk · 목차의 홈 탭 「오늘 먼저」 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
-     검색 칸          suche/#q=낱말 로 보냄
+     단어 암기 랭킹   Vokalab 단어를 많이 학습한 다섯 사람과 전체 평균(모두 최근 7일의 하루 평균). 숫자는 회원 서버의 /rang(tools/members-worker). 누르면 Vokalab
+     검색             위쪽 띠의 돋보기(#tb-f)를 누르면 띠 아래(#tb-q)에 검색 칸이 열림. 넣은 말은 suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책 · 단어장 · 모의고사를 모은 pdf/ 로 가는, 색을 채운 칸. 책 그림은 assets/lern/pdf-buecher-1x · 2x · 3x.webp(화면 배율마다 하나)
      학원 홈페이지    PDF 교재 바로 아래의 낮은 배너. 학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 접속 통계 페이지와 GoatCounter 에 homepage/banner 로 남음
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
@@ -11,15 +12,15 @@
      이어서 하기      마지막으로 공부한 자리 두 곳(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
      내 단어 · 나의 학습 · 공부법 으로 가는 버튼
      처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계
-   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 검색 칸과 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l)에 그리고,
+   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 단어 암기 랭킹과 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l)에 그리고,
    나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 학원 홈페이지) 그립니다. 공부법 버튼은 내지 않습니다(자료 열에 있음).
-   이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표만 그 창(sessionStorage 'soda-ziel')에 둡니다. */
+   이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표('soda-ziel')와 마지막으로 받은 랭킹('soda-rang')만 그 창의 sessionStorage 에 둡니다. */
 (function () {
   'use strict';
   var L = window.SodaLern, box = document.getElementById('ml');
   if (!L || !box) return;
   var esc = L.esc, home = box.parentNode;
-  /* 컴퓨터(폭 1240px 이상)인가. 위쪽 띠에 검색 자리(#tb-s)와 링크 자리(#tb-l)가 있을 때만 */
+  /* 컴퓨터(폭 1240px 이상)인가. 위쪽 띠에 랭킹 자리(#tb-s)와 링크 자리(#tb-l)가 있을 때만 */
   var mq = window.matchMedia ? window.matchMedia('(min-width:1240px)') : null, slotS = document.getElementById('tb-s'), slotL = document.getElementById('tb-l');
   function wide() { return !!(mq && mq.matches && slotS && slotL); }
   var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -166,13 +167,43 @@
   function isNew(words, v) {
     try { return !words && !v && !L.resume().length; } catch (e) { return false; }
   }
+  /* 단어 암기 랭킹. RG 는 회원 서버가 준 { n 사람 수, avg 전체 평균, top [{ n 가린 이름, d 하루 단어 수, v 1이면 가상 아이디 }] }.
+     받기 전에는 같은 크기의 빈 칸을 보여 아래 내용이 밀리지 않게 하고, 받지 못하면 칸을 내지 않습니다 */
+  var RG_URL = 'https://soda-members.windschlaf.workers.dev/rang', RG_TTL = 600000, RG = null, rgAt = 0, rgNo = false;
+  function rgOk(r) { return !!r && r.ok === true && r.avg > 0 && Array.isArray(r.top) && r.top.some(function (x) { return x && !x.v; }); }
+  try { var rgS = JSON.parse(sessionStorage.getItem('soda-rang') || 'null'); if (rgS && rgOk(rgS.r)) { RG = rgS.r; rgAt = +rgS.at || 0; } } catch (e) {}
+  function rangHTML() {
+    if (rgNo && !RG) return '';
+    var top = RG ? RG.top.slice(0, 5) : [0, 0, 0, 0, 0];
+    return '<section class="ml-rk' + (RG ? '' : ' leer') + '" aria-labelledby="ml-rk-h"' + (RG ? '' : ' aria-busy="true"') + '><div class="rk-h"><h2 id="ml-rk-h"><a href="vokalab/">단어 암기 랭킹</a></h2><p>최근 7일<span class="rk-w"> 하루 평균</span></p></div>' +
+      '<ol>' + top.map(function (x, i) {
+        return '<li' + (x && x.v ? ' class="v"' : '') + '><span><i>' + (i + 1) + '</i><b>' + (x ? esc(x.n) : '') + '</b></span><em>' + (x ? (+x.d || 0) + '<span class="vh">단어</span>' + (x.v ? '<small title="함께 겨루도록 만든 가상 아이디입니다. 전체 평균에는 넣지 않습니다">가상</small>' : '') : '') + '</em></li>';
+      }).join('') + '</ol><p class="rk-a"><span>전체 평균</span><em>' + (RG ? +RG.avg || 0 : 0) + '<small>단어</small></em></p></section>';
+  }
+  function rangLoad() {
+    if (!window.fetch || document.visibilityState === 'hidden' || L.now() - rgAt < RG_TTL) return;
+    rgAt = L.now();
+    fetch(RG_URL, { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (r) {
+      if (!rgOk(r)) return Promise.reject();
+      RG = r;
+      try { sessionStorage.setItem('soda-rang', JSON.stringify({ at: rgAt, r: r })); } catch (e) {}
+      rangShow();
+    }).catch(function () { rgNo = true; if (!RG) rangShow(); });
+  }
+  /* 랭킹만 다시 그림(다른 칸은 그대로) */
+  function rangShow() {
+    var at = document.querySelector('.ml-rk'), into = wide() ? slotS : box, h = rangHTML();
+    if (at && at.parentNode === into) at.insertAdjacentHTML('beforebegin', h);
+    else if (into) into.insertAdjacentHTML('afterbegin', h);
+    if (at) at.parentNode.removeChild(at);
+  }
   function searchHTML() {
     return '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
       '<input id="ml-q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="낱말 · 문법 찾기" maxlength="60">' +
       '<button type="submit" aria-label="찾기">' + IC.go + '</button></form>';
   }
   function render() {
-    var q = document.getElementById('ml-q'), val = q ? q.value : '', had = q && document.activeElement === q, words = 0, v = null, T, P, h, left, head, body, links, w = wide();
+    var words = 0, v = null, T, P, h, left, head, body, links, w = wide();
     try { words = Object.keys(L.mw.load().w).length; } catch (e) { words = 0; }
     try { v = L.vokaToday(); } catch (e) { v = null; }
     var fresh = isNew(words, v);
@@ -186,19 +217,16 @@
     }
     links = '<a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a>';
     if (w) {
-      /* 컴퓨터: 검색 칸은 위쪽 띠에 한 번만 그리고(쓰던 글과 초점이 그대로), 내 단어 · 나의 학습도 위쪽 띠에 */
-      if (!slotS.firstChild) slotS.innerHTML = searchHTML();
+      /* 컴퓨터: 랭킹과 내 단어 · 나의 학습은 위쪽 띠에 */
+      slotS.innerHTML = rangHTML();
       slotL.innerHTML = links;
       box.innerHTML = body + cardsHTML();
     } else {
       if (slotS && slotS.firstChild) slotS.innerHTML = '';
       if (slotL && slotL.firstChild) slotL.innerHTML = '';
-      box.innerHTML = searchHTML() + cardsHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
+      box.innerHTML = rangHTML() + cardsHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
     }
     home.classList.toggle('first', fresh);
-    q = document.getElementById('ml-q');
-    if (q && q.value !== val) q.value = val;
-    if (had && q && document.activeElement !== q) q.focus();
     box.hidden = false;
   }
   /* 목표를 고르면 그 버튼과 시작 순서만 바꿉니다(초점과 화면 높이가 그대로) */
@@ -222,18 +250,32 @@
   }
   box.addEventListener('click', onHp);
   box.addEventListener('auxclick', onHp);
-  function onSearch(e) {
-    var i = e.target && e.target.querySelector ? e.target.querySelector('#ml-q') : null;
-    if (!i) return;
-    e.preventDefault();
-    var q = String(i.value || '').replace(/\s+/g, ' ').trim();
-    location.href = 'suche/' + (q ? '#q=' + encodeURIComponent(q) : '');
-  }
-  box.addEventListener('submit', onSearch);
-  if (slotS) slotS.addEventListener('submit', onSearch);
-  function soon() { var a = document.activeElement; if (a && a.id === 'ml-q' && a.value) return; try { render(); } catch (e) {} }
+  /* 검색: 돋보기를 누르면 검색 칸이 열리고, 다시 누르거나 Esc · 다른 곳을 누르면 닫힘. 이 스크립트가 없으면 돋보기는 검색 화면(suche/)으로 가는 링크 */
+  (function () {
+    var b = document.getElementById('tb-f'), p = document.getElementById('tb-q');
+    if (!b || !p) return;
+    function show(on, back) {
+      if (on && !p.firstChild) p.innerHTML = searchHTML();
+      p.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.classList.toggle('on', on);
+      if (on) { var i = document.getElementById('ml-q'); i.focus(); i.select(); } else if (back) b.focus();
+    }
+    b.setAttribute('role', 'button'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'tb-q');
+    b.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); show(p.hidden, true); });
+    b.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); b.click(); } });
+    p.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = String(document.getElementById('ml-q').value || '').replace(/\s+/g, ' ').trim();
+      location.href = 'suche/' + (q ? '#q=' + encodeURIComponent(q) : '');
+    });
+    document.addEventListener('keydown', function (e) { if ((e.key === 'Escape' || e.key === 'Esc') && !p.hidden) show(false, p.contains(document.activeElement)); });
+    document.addEventListener('click', function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) show(false); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && !p.hidden) show(false); });
+  })();
+  function soon() { try { render(); } catch (e) {} rangLoad(); }
   try { render(); } catch (e) { box.hidden = true; return; }
-  /* 창 폭이 1240px 을 넘나들 때: 검색 칸과 링크의 자리, 그리는 차례가 달라지므로 다시 그림(검색 칸에 쓰던 글과 초점은 옮겨 감) */
+  rangLoad();
+  setInterval(rangLoad, 60000);
+  /* 창 폭이 1240px 을 넘나들 때: 랭킹과 링크의 자리, 그리는 차례가 달라지므로 다시 그림 */
   if (mq) { var onMq = function () { try { render(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
   /* 다른 기기의 기록을 받았거나, 학습 앱에서 돌아왔을 때 다시 셈 */
   window.addEventListener('soda-sync', soon);

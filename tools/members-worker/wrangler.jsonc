@@ -16,7 +16,9 @@
   // 대시보드에서 정한 변수(MAIL_URL · EXTRA_ORIGINS를 정했다면)를 배포 때 지우지 않습니다. 비밀 변수 ADMIN_PASSWORD는 배포로 지워지지 않습니다.
   "keep_vars": true,
   "d1_databases": [
-    { "binding": "DB", "database_name": "soda-members", "database_id": "57aadfc0-f6e0-470b-b03e-a0ece9286fac" }
+    { "binding": "DB", "database_name": "soda-members", "database_id": "57aadfc0-f6e0-470b-b03e-a0ece9286fac" },
+    // 학습 포탈 저장 서버(soda-sync)의 D1. 단어 암기 랭킹(/rang)에서 수강생의 VOKALAB 기록을 셀 때 읽기만 합니다
+    { "binding": "SYNC", "database_name": "soda-sync", "database_id": "3ca210f3-d8f6-45c7-953a-7560766f2859" }
   ],
   // 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔 — 접속자 카운터와 같게
   "observability": {
