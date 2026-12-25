@@ -15,6 +15,8 @@
 import glob, json, os, re, subprocess, sys, time
 
 T = os.path.dirname(os.path.abspath(__file__)); J = os.path.dirname(T)
+sys.path.insert(0, os.path.join(os.path.dirname(J), 'tools'))
+import ton_ort          # 과 음성은 저장소 SODA-Lehrwerk-AUDIO 에 있다
 
 
 # ---------------------------------------------------------------- 내려받기
@@ -123,7 +125,7 @@ def pruefen(pids):
     erg = json.load(open(cf, encoding='utf-8')) if os.path.exists(cf) else {}; alle = {}
     for pid in pids:
         for key, ident in json.load(open(os.path.join(T, 'audio', pid.replace('/', '_') + '.json'), encoding='utf-8')).items():
-            f = os.path.join(J, 'audio', pid, ident + '.mp3'); k = '%s/%s' % (pid, ident)
+            f = os.path.join(ton_ort.ordner('erwachsene', pid), ident + '.mp3'); k = '%s/%s' % (pid, ident)
             if not os.path.exists(f):
                 print('!! 파일 없음', f); continue
             alle[k] = (f, key.split('|', 1)[1])

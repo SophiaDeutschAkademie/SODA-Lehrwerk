@@ -4,7 +4,7 @@
   python3 jugend/tools/lektion.py check [a1-1/1 ...]      원고(tools/src/<단계>/<이름>.txt)를 읽어 짜임과 음성 글자 수를 검사합니다
   python3 jugend/tools/lektion.py tts NAME a1-1/1 ...      아직 음성이 없는 줄의 음성 대본을 tools/tts/NAME_<화자>_NN.json 에 씁니다
   python3 jugend/tools/lektion.py prompts NAME a1-1/1 ...  아직 그림이 없는 그림의 프롬프트를 tools/tts/NAME.prompts.json 에 씁니다 (--alle: 있는 그림도 모두)
-  python3 jugend/tools/lektion.py cut RAW_DIR              RAW_DIR 의 생성 음성(<job>.mp3 + <job>.words.json)을 줄 단위로 잘라 audio/ 에 넣습니다
+  python3 jugend/tools/lektion.py cut RAW_DIR              RAW_DIR 의 생성 음성(<job>.mp3 + <job>.words.json)을 줄 단위로 잘라 음성 저장소(tools/ton_ort.py)에 넣습니다
   python3 jugend/tools/lektion.py img RAW_DIR              RAW_DIR 의 그림(<단계>_<이름>_szene.webp, _kartenN.webp, cast_N.webp)을 img/ 에 넣습니다
   python3 jugend/tools/lektion.py site [--draft]           과 화면(jugend/<단계>/<이름>/index.html)을 만들고 tools/open.json 을 씁니다
 
@@ -15,6 +15,9 @@ import sys, os, re, json, glob, html, hashlib, subprocess, datetime, random
 T = os.path.dirname(os.path.abspath(__file__))
 J = os.path.dirname(T)
 ROOT = os.path.dirname(J)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ton_ort          # 과 음성은 저장소 SODA-Lehrwerk-AUDIO 에 있다
+BUCH = 'jugend'          # 그 저장소의 폴더
 SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
 SR = 44100
 PAUSE = os.environ.get('SODA_PAUSE', ' [pause] ')          # 줄 사이에 넣는 쉼 표시
@@ -577,7 +580,7 @@ def amap(pid):
 def aid(mp, pid, who, text):
     """음성 파일 이름(확장자 없이). 파일이 없으면 ''."""
     ident = mp.get(who + '|' + text)
-    if ident and os.path.exists(os.path.join(J, 'audio', pid, ident + '.mp3')):
+    if ident and ton_ort.da(BUCH, pid, ident):
         return ident
     return ''
 
@@ -690,10 +693,10 @@ def cmd_prune(args):
         need = {who + '|' + t for who, ts in audio_items(L) for t in ts}
         gone = [k for k in mp if k not in need]
         for k in gone:
-            f = os.path.join(J, 'audio', p['id'], mp.pop(k) + '.mp3')
+            f = os.path.join(ton_ort.ordner(BUCH, p['id']), mp.pop(k) + '.mp3')
             if os.path.exists(f):
                 os.remove(f)
-        d = os.path.join(J, 'audio', p['id']); keep = set(mp.values())
+        d = ton_ort.ordner(BUCH, p['id']); keep = set(mp.values())
         stray = [f for f in (os.listdir(d) if os.path.isdir(d) else []) if f.endswith('.mp3') and f[:-4] not in keep]
         for f in stray:
             os.remove(os.path.join(d, f))
@@ -961,6 +964,7 @@ def mp3(x, path):
 
 
 def cmd_cut(raw, force=()):
+    ton_ort.ordner(BUCH)                                                      # 음성 저장소가 없으면 여기서 멈춘다
     os.makedirs(os.path.join(T, 'audio'), exist_ok=True); bad = []; edge = []
     for jf in sorted(glob.glob(os.path.join(T, 'tts', '*_??.json'))):
         j = json.load(open(jf, encoding='utf-8')); job = j['job']; p = os.path.join(raw, job + '.mp3')
@@ -1004,7 +1008,7 @@ def cmd_cut(raw, force=()):
                         i += 1
                     ident = '%s%02d' % (pre, i)
                 mp[key] = ident
-                mp3(seg, os.path.join(J, 'audio', it['pid'], ident + '.mp3'))
+                mp3(seg, os.path.join(ton_ort.ordner(BUCH, it['pid']), ident + '.mp3'))
             json.dump(mp, open(amap_path(it['pid']), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
         open(done, 'w').write('ok')
     for e_ in edge:
@@ -1580,7 +1584,7 @@ class Page:
             '__TITLE__': E(title), '__DESC__': E(desc), '__URL__': url, '__ID__': self.pid, '__LEVEL__': lv['id'], '__TYP__': p['typ'],
             '__ORT__': ort, '__H1__': E(h1), '__THEMA__': ko(thema), '__STEPS__': steps, '__BODY__': body.replace('__ENDE__', ende),
             '__DATA__': json.dumps(self.data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'),
-            '__AUDIO__': '../../audio/%s/' % self.pid,
+            '__AUDIO__': ton_ort.url(BUCH, self.pid),
         }
         out = tpl
         for k, v in rep.items():

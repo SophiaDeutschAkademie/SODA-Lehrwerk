@@ -50,11 +50,13 @@ Settings → Pages → Build and deployment에서 Source를 `Deploy from a branc
 
 ### 사이트 용량
 
-GitHub Pages로 공개하는 사이트는 1 GB까지입니다. 2026.12.25에 이 저장소의 파일은 모두 1016 MB(0.95 GiB)여서 한도에 거의 닿았습니다. 가장 큰 폴더는 `erwachsene/`(성인 교재 세 권의 음성과 그림) 378 MB, `hoertraining/` 136 MB, `jugend/` 128 MB, `vokalab/` 74 MB입니다.
+GitHub Pages로 공개하는 사이트는 저장소마다 1 GB까지입니다. 2026.12.25에 이 저장소가 1016 MB가 되어, 교재의 과 음성(`erwachsene/audio/` 361 MB, `jugend/audio/` 110 MB)을 음성만 두는 저장소 [SODA-Lehrwerk-AUDIO](https://github.com/SophiaDeutschAkademie/SODA-Lehrwerk-AUDIO)로 옮겼습니다. 옮긴 뒤 이 저장소는 545 MB입니다. 남은 것 가운데 큰 폴더는 `hoertraining/` 136 MB, `vokalab/` 74 MB, `sprechtraining/` 36 MB, `grammatik-pdf/` 35 MB입니다.
 
 - 음성이나 그림을 많이 더하기 전에 크기를 봅니다: `git ls-files -z | xargs -0 du -cb | tail -1`(바이트. 파일이 많으면 합계가 여러 줄로 나뉘므로 모두 더합니다).
+- 과 화면은 `data-audio` 에 적힌 주소(`https://sophiadeutschakademie.github.io/SODA-Lehrwerk-AUDIO/교재/단계/과/`)에서 음성을 듣습니다. 주소와 받아 둘 폴더는 `tools/ton_ort.py` 한 곳에 있습니다.
+- 음성을 바꿀 때는 음성 저장소를 먼저 올리고, 주소에서 열리는 것을 확인한 뒤 이 저장소의 화면을 올립니다.
 - 새 음성은 24 kHz 가변 비트율(LAME -V 6)로 만듭니다(`erwachsene/tools/lektion.py` 의 `mp3()`). 44.1 kHz 64 kbit/s보다 4분의 1쯤 작습니다.
-- 더 줄여야 할 때는 교재 음성(`erwachsene/audio/`, `jugend/audio/`)을 음원만 두는 저장소로 옮기는 방법이 있습니다. 모의고사를 `SODA-Goethe`, `SODA-TELC` 로 나누고 telc A2의 음원을 `SODA-TELC-AUDIO` 에 둔 것과 같은 방법입니다. 화면이 음성을 찾는 주소는 과 화면의 `data-audio` 한 곳입니다.
+- 다른 앱(`hoertraining/` 등)의 음성도 커지면 같은 방법으로 옮길 수 있습니다.
 
 ## 구조
 

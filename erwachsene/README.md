@@ -199,7 +199,7 @@ erwachsene/tools/tts/          그림 설명 묶음(*.prompts.json)과 음성 �
 erwachsene/tools/open.json     본문이 있는 과 목록 (site 가 씁니다. 목차 빌드가 읽어서 링크를 겁니다)
 erwachsene/lektion.css, lektion.js   과 화면의 모양과 동작 (세 교재가 함께 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
 erwachsene/img/                과 그림: 단계/과/szene.webp(장면), c1.webp …(낱말 그림), c/(인물 얼굴), titel/<교재>.webp(목차 표지 그림 1200×900, 그림 설명은 inhalt.json books 의 bildalt). 폭 700px 이상인 화면에서는 장면 그림을 높이 600px까지만 그립니다(lektion.css 의 `.szene img{max-height:600px;object-fit:contain}`. 세로로 긴 그림이 화면을 넘지 않게 함)
-erwachsene/audio/              과 음성(mp3, 한 줄에 파일 하나, 375MB. 2026.12.25에 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s)
+저장소 SODA-Lehrwerk-AUDIO 의 erwachsene/   과 음성(mp3, 한 줄에 파일 하나, 361MB. 2026.12.25에 이 저장소에서 옮겼습니다. 그날 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s). 받는 곳과 주소는 tools/ton_ort.py
 erwachsene/fonts/              독일어 글꼴 DM Sans(라틴 글자만)와 사용 허가서 OFL.txt
 basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, icons/, 단계/과/index.html)
 ```
@@ -340,7 +340,7 @@ Eleven v4로 만드는 방법(flow `QZm2nZLuxJssq9Zulgqa`, 「SODA Lehrwerk Audi
 2026.12.03에 도구가 달라진 것(`tools/lektion.py`): (1) `cut`(`split_words`): 낱말 줄(낱말꼴과 예문 두 조각)의 경계는 알려 준 낱말 시각에 가장 가까운 쉼으로 잡습니다. 그 시각이 어긋나면 경계가 낱말꼴 사이의 쉼표(「die Mensa, | die Mensen. Mittags …」)에 잡힙니다. 그렇게 잡힌 앞 조각이 글자 수에 견주어 너무 짧으면(두 조각 길이의 비를 글자 수의 비로 나눈 값의 로그가 −0.9보다 작으면) 뒤쪽 쉼 가운데 길이 비율이 가장 맞는 곳으로 옮기고, 그 묶음의 줄 끝에 `moved N` 을 적습니다. 예전 다섯 단계의 받은 음성(4,370줄)으로 견주었더니, 그때 손으로 다시 잘랐던 아홉 줄(`a22_n_02` 넷, `b11_n_02` 넷, `b12_n_18` 하나)만 바뀌고 나머지는 그대로였습니다. 그때 쓰던 `fixsplit.py` 는 이제 쓰지 않습니다. (2) `tts`: 문법 예문과 같은 문장을 등장인물이 그 과에서 말하면 화면은 그 사람의 음성을 쓰므로, 그 문장은 해설 목소리로 따로 만들지 않습니다. B2.1의 음성은 이것을 고치기 전에 만들어서 쓰이지 않는 파일이 17개 있습니다(예전 단계에도 단계마다 3개에서 12개 있습니다). `check` 의 음성 글자 수도 이 문장들을 빼고 셉니다(B2.1은 94,596자에서 93,589자가 됐습니다).
 
 1. `python3 erwachsene/tools/lektion.py tts 이름 단계` 로 음성이 없는 줄만 모아 음성 목록을 만듭니다.
-2. 위 「Eleven v4로 만드는 방법」대로 만들어 내려받고, `python3 erwachsene/tools/lektion.py cut 폴더` 로 잘라 `erwachsene/audio/` 에 넣고, `ton.py pruefen` 으로 견줍니다. 실행 전 어림값(`estimate_only`)이 묶음 글자 수의 합(할인 중이면 그 절반)과 같은지 봅니다(글이 잘못 들어간 곳을 잡습니다. 음성의 어림값은 실제 청구와 같았습니다). 그전에 쓰던 v3의 flow는 `ey7DgxIxSWctcTQ7kvGQ`(2026.11.28까지)와 `Q2dQAj0sNMrVx2tGaiJP`(2026.12.03, TTS 노드 20개, 결과에 낱말 시각이 함께 옴)입니다. flow는 만든 계정에서만 열립니다.
+2. 위 「Eleven v4로 만드는 방법」대로 만들어 내려받고, `python3 erwachsene/tools/lektion.py cut 폴더` 로 잘라 음성 저장소에 넣고(저장소 SODA-Lehrwerk-AUDIO 를 이 저장소 옆에 받아 둡니다. `tools/ton_ort.py`), `ton.py pruefen` 으로 견줍니다. 음성 저장소를 먼저 올리고 주소에서 열리는 것을 확인한 뒤 과 화면을 올립니다. 실행 전 어림값(`estimate_only`)이 묶음 글자 수의 합(할인 중이면 그 절반)과 같은지 봅니다(글이 잘못 들어간 곳을 잡습니다. 음성의 어림값은 실제 청구와 같았습니다). 그전에 쓰던 v3의 flow는 `ey7DgxIxSWctcTQ7kvGQ`(2026.11.28까지)와 `Q2dQAj0sNMrVx2tGaiJP`(2026.12.03, TTS 노드 20개, 결과에 낱말 시각이 함께 옴)입니다. flow는 만든 계정에서만 열립니다.
 3. `status.json` 의 `ohne_audio` 에서 그 단계를 빼고 `site` 와 목차 빌드를 다시 실행합니다.
 
 정해 둔 목소리(`tools/lektion.py`의 `CAST`): Jiu는 Nadine, Dohyun은 Andrew, Sora는 Ithaka, Lena는 Lucy, Frau Becker는 Melissa, Markus는 Jonas, Frau Hoffmann은 Bettina, 이름 없는 여자는 Ela, 이름 없는 남자는 Ben, 해설은 Toni. 목소리 설명만 보고 골랐고 만든 음성을 들어 보지는 않았습니다. Dohyun은 처음 고른 Andreas가 소유자에 의해 비활성화되어 있어 Andrew(bNFIvb6Gmmlk9QMIWo7U)로 바꿨습니다. Jiu는 처음에 Leni였는데 2026.11.26에 그 목소리도 소유자가 비활성화해서 Nadine(XFigb6fqZPxl2Q2dFOXN)으로 바꾸고, 한 사람의 목소리가 과마다 달라지지 않게 A1.1 1과부터 5과의 Jiu 대사 29줄도 같은 목소리로 다시 만들어 바꿨습니다. 목소리가 비활성화되면 그 묶음만 실패하고 크레딧은 들지 않습니다. 묶음을 다시 만들 때는 `tts` 를 같은 이름으로 다시 실행하지 않습니다(묶음 번호가 바뀝니다). Lena의 Lucy는 v3로 만들 때 글자당 크레딧이 다른 목소리의 약 2.5배였고, 2026.12.25에 v4로 만들 때는 다른 목소리와 같았습니다.

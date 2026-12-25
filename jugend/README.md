@@ -50,7 +50,7 @@
 index.html              목차 화면 (빌드 결과, 직접 고치지 않습니다)
 a1-1/1/ … a1-1/8/       과 화면 (빌드 결과). a1-1/station-1/, a1-1/station-2/, a1-1/stufentest/ 도 같은 틀입니다. a1-2/, a2-1/, a2-2/, b1-1/, b1-2/ 도 같습니다
 lektion.css, lektion.js 과 화면의 모양과 동작 (모든 과가 같이 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
-audio/<단계>/<과>/      독일어 음성 (mp3, 한 줄에 파일 하나). 여섯 단계 모두 있습니다
+(음성)                  독일어 음성은 저장소 SODA-Lehrwerk-AUDIO 의 jugend/<단계>/<과>/ 에 있습니다 (mp3, 한 줄에 파일 하나). 여섯 단계 모두 있습니다. 받는 곳과 주소는 저장소의 tools/ton_ort.py
 img/<단계>/<과>/        장면 그림 szene.webp, 단어 그림 c1.webp …, Station 이야기 그림 b1.webp …
 img/c/                  등장인물 얼굴
 img/titel.webp          목차 표지 그림 (1200×900, 흰 바탕. 틀 shell.html 의 figure.titelbild)
@@ -75,7 +75,7 @@ tools/blocks/           다크 모드 스위치, 목차 버튼, 글자 크기 �
 
 1. `tools/src/<단계>/<과>.txt`를 고칩니다.
 2. `python3 jugend/tools/lektion.py check`로 원고를 검사합니다.
-3. 독일어 문장을 바꾸거나 더했으면 그 줄의 음성을 새로 만들어야 합니다. `python3 jugend/tools/lektion.py tts 이름`이 음성이 없는 줄만 모아 대본(`tools/tts/이름_*.json`)을 만듭니다. 대본으로 만든 음성과 낱말 시각 파일을 한 폴더에 받아 `python3 jugend/tools/lektion.py cut 폴더`로 자릅니다. 낱말과 예문 사이에 쉼 없이 읽힌 줄은 알려 준 경계 가까이의 가장 조용한 곳에서 나누고 `short pause inside a word line (0.0)`으로 알려 주므로, 그 줄은 한 번 확인합니다.
+3. 독일어 문장을 바꾸거나 더했으면 그 줄의 음성을 새로 만들어야 합니다. `python3 jugend/tools/lektion.py tts 이름`이 음성이 없는 줄만 모아 대본(`tools/tts/이름_*.json`)을 만듭니다. 대본으로 만든 음성과 낱말 시각 파일을 한 폴더에 받아 `python3 jugend/tools/lektion.py cut 폴더`로 자릅니다. 자른 음성은 이 저장소 옆에 받아 둔 음성 저장소(SODA-Lehrwerk-AUDIO)에 들어가고, 그 저장소를 먼저 올린 뒤 과 화면을 올립니다. 낱말과 예문 사이에 쉼 없이 읽힌 줄은 알려 준 경계 가까이의 가장 조용한 곳에서 나누고 `short pause inside a word line (0.0)`으로 알려 주므로, 그 줄은 한 번 확인합니다.
 4. `python3 jugend/tools/lektion.py site`로 과 화면을 다시 만들고, `python3 jugend/tools/build.py`로 목차를 다시 만듭니다. 음성이나 그림이 하나라도 빠진 과는 열리지 않고 목차에도 링크가 생기지 않습니다. `tools/status.json` 의 `ohne_audio` 에 적힌 단계만 음성 없이 열립니다.
 
 목차만 고칠 때는 `tools/inhalt.json`을 고치고 `python3 jugend/tools/build.py`를 실행합니다. 단계마다 과 8개, Station 2개, 평가 1개인지 확인한 뒤 `index.html`을 만들고, 저장소의 `tools/seo.py`를 이어서 실행합니다.
