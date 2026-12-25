@@ -27,11 +27,21 @@
     }
     return out;
   }
+  /* 형제자매: 한국어는 동생(it.sb 'j') · 언니 · 오빠 · 형 · 누나(it.sb 'a')를 나누지만 모범 문장은 Bruder · Schwester 하나라서,
+     jüngerer · kleiner / älterer · großer 를 붙인 답도 받습니다. 어미가 앞말과 맞을 때만 뺍니다. */
+  var SIB = { j: '(?:juenger|klein)', a: '(?:aelter|gross)' };
+  function sib(it, g) {
+    var s = SIB[it.sb];
+    return s ? g.replace(new RegExp('\\b((?:[mds]ein|k?ein|ihr|unser|euer) )' + s + 'er (?=bruder\\b)|\\b(\\w+e )' + s + 'e (?=schwester\\b)|\\b(\\w+e[nmrs] )' + s + 'en (?=bruder|brueder|schwester)|\\b((?:zwei|drei) )' + s + 'e (?=brueder\\b|schwestern\\b)', 'g'),
+      function (m, a, b, c, d) { return a || b || c || d; }) : g;
+  }
   /* 받는 답 가운데 맞는 것의 번호, 없으면 -1 */
   function match(it, given) {
-    var g = norm(given), i;
+    var g = norm(given), h, i;
     if (!g) return -1;
     for (i = 0; i < it.a.length; i++) if (norm(plain(it.a[i])) === g) return i;
+    h = it.sb ? sib(it, g) : g;
+    if (h !== g) for (i = 0; i < it.a.length; i++) if (norm(plain(it.a[i])) === h) return i;
     return -1;
   }
   /* 문장으로는 맞지만 이 문형의 구조가 아닌 답(문항의 o)의 번호, 없으면 -1 */
@@ -107,7 +117,9 @@
   }
   /* 절마다: ws 낱말, k 맨 앞의 표시한 말(없으면 null), vg 동사 묶음들(붙어 있는 동사 표시는 한 묶음),
      type 'sub' 맨 앞 연결어 + 맨 끝의 동사 묶음 하나(종속절 · 관계문) · 'main' 그 밖 */
-  var SUBJ = ' weil dass ob wenn als obwohl damit bevor nachdem waehrend bis seit seitdem sobald solange indem falls da sodass ';
+  var SUBJ = ' weil dass ob wenn als obwohl damit bevor nachdem waehrend bis seit seitdem sobald solange indem falls da sodass ehe sofern zumal wohingegen wenngleich ';
+  /* 바로 뒤에 동사 표시가 와도 「첫 자리 + 둘째 자리 동사」가 아닌 말: um zu lesen · geschweige denn schreiben · aber haben keine Zeit */
+  var NOINV = ' und aber oder denn sondern um ohne statt anstatt geschweige ';
   function clauses(P) {
     var by = [], out = [];
     P.forEach(function (x) { (by[x.c] = by[x.c] || []).push(x); });
@@ -134,6 +146,7 @@
     }
     return -1;
   }
+  function same(a, b) { return a.slice().sort().join(' ') === b.slice().sort().join(' '); }
   function qd(t) { return '「<span lang="de">' + esc(t) + '</span>」'; }
   function ww(a) { return a.map(function (x) { return x.w; }).join(' '); }
   /* 틀린 까닭의 갈래(data.js의 codes와 같은 열쇠): v 동사 자리 · k 격과 어미 · p 전치사 · f 동사 꼴 · w 낱말과 품사 · c 연결어 고르기 · o 말의 순서 · m 빠진 말 */
@@ -172,6 +185,13 @@
       add(w ? w[0] : 'w', '쓰지 않는 조각이 들어갔어요: ' + qd(x) + (w ? '<span class="sw-rw">' + (reveal ? w[1] : HINT[w[0]] || '') + '</span>' : ''));
       return true;
     });
+    /* 끝에 모인 동사들의 차례(anrufen sollen · gestrichen worden)가 바뀐 답 */
+    function turn(vs, from, wo) {
+      for (var n = 0; n + 1 < vs.length; n++) {
+        var x = gw.indexOf(vs[n].f, from), y = gw.indexOf(vs[n + 1].f, from);
+        if (vs[n].f !== vs[n + 1].f && x >= 0 && y >= 0 && y < x) { add('v', wo + ' 끝의 동사 차례를 확인하세요: ' + qd(vs[n].w) + ' → ' + qd(vs[n + 1].w)); return; }
+      }
+    }
     cs.forEach(function (c, ci) {
       var ws = c.ws, k = c.k, vg = c.vg;
       if (!vg.length || msg.length >= 2) return;
@@ -187,6 +207,8 @@
           for (var n = p + k.length; n < gw.length; n++) if (!used[n] && gw[n] === x.f) { used[n] = 1; if (n > mx) mx = n; break; }
         });
         if (mx > q) add('v', qd(ww(k)) + ' 뒤에서는 동사 ' + qd(ww(last)) + ' 자리가 절의 맨 끝이에요.');
+        else if (last.some(function (x) { return x !== fin && gw.indexOf(x.f, p + k.length) > q; })) add('v', qd(ww(k)) + ' 뒤에서는 활용한 동사 ' + qd(fin.w) + ' 자리가 절의 맨 끝이에요.');
+        else turn(last, p + k.length, '절');
         return;
       }
       if (ws[0] === v1) {
@@ -194,9 +216,13 @@
         else if (cs[ci - 1].type === 'sub') {
           var pc = cs[ci - 1], pv = pc.vg[0][pc.vg[0].length - 1], pk = posOf(pc.k, 0);
           q = pk < 0 ? -1 : gw.indexOf(pv.f, pk + pc.k.length);
+          if (q >= 0 && same(gw.slice(pk, pk + pc.ws.length), pc.ws.map(function (x) { return x.f; }))) q = pk + pc.ws.length - 1;   /* 종속절 안의 순서만 틀린 답: 절이 끝난 다음 자리를 봄 */
           if (q >= 0 && gw.indexOf(v1.f) >= 0 && gw[q + 1] !== v1.f) add('v', '종속절이 첫 자리를 차지했어요. 그 바로 뒤가 동사 ' + qd(v1.w) + ' 자리예요.');
+        } else if (!cs[ci - 1].vg.length && cs[ci - 1].k && cs[ci - 1].k.length === cs[ci - 1].ws.length) {   /* 동사 없이 쉼표로 끝나는 첫 덩어리: 분사구문 */
+          p = posOf(cs[ci - 1].k, 0);
+          if (p >= 0 && gw.indexOf(v1.f) >= 0 && gw[p + cs[ci - 1].k.length] !== v1.f) add('v', qd(ww(cs[ci - 1].k)) + ' 덩어리가 첫 자리를 차지했어요. 그 바로 뒤가 동사 ' + qd(v1.w) + ' 자리예요.');
         }
-      } else if (k && ws[k.length] === v1) {
+      } else if (k && ws[k.length] === v1 && !has(NOINV, k[0].f)) {
         p = posOf(k, 0);
         if (p >= 0 && gw.indexOf(v1.f) >= 0 && gw[p + k.length] !== v1.f) add('v', qd(ww(k)) + ' 바로 뒤가 동사 ' + qd(v1.w) + ' 자리예요. 동사는 둘째 자리를 지켜요.');
       }
@@ -206,13 +232,19 @@
           var a2 = gw.indexOf(l0.f, a1 + 1), bad = a2 < 0;
           if (!bad) for (j = ws.indexOf(first[first.length - 1]) + 1; j < ws.indexOf(l0) && !bad; j++) if (gw.indexOf(ws[j].f, a1 + 1) > a2) bad = true;
           if (bad) add('v', '동사가 둘로 나뉘어요. ' + qd(ww(first)) + ' 자리는 앞, ' + qd(ww(last)) + ' 자리는 ' + (cs.length > 1 ? '절' : '문장') + '의 끝이에요.');
+          else turn(last, a1 + 1, cs.length > 1 ? '절' : '문장');
         }
       }
     });
     if (!codes.length) {   /* 자리는 맞는데 낱말이 다르거나 빠졌을 때: 직접 쓴 답의 격 · 어미 · 전치사 · 동사 꼴 */
       var l = lcs(gw, pf), ug = gw.filter(function (x, i) { return !l.a[i]; }), ut = P.filter(function (x, i) { return !l.b[i]; });
       var uf = ut.map(function (x) { return x.f; });
-      if (ug.slice().sort().join(' ') === uf.slice().sort().join(' ')) add('o', '');   /* 낱말은 모두 같고 차례만 다름 */
+      if (same(ug, uf)) {   /* 낱말은 모두 같고 차례만 다름. 한 덩어리로 붙어야 하는 말(Wie lange · Auch ich)이 떨어졌으면 알려 줌 */
+        var gk = {}, sp = '';
+        P.forEach(function (x) { if (x.t === 'k') (gk[x.g] = gk[x.g] || []).push(x); });
+        Object.keys(gk).some(function (g) { if (gk[g].length > 1 && posOf(gk[g], 0) < 0) sp = '한 덩어리로 붙여 써요: ' + qd(ww(gk[g])); return !!sp; });
+        add('o', sp);
+      }
       else {
         var hit = '';
         ug.some(function (g) {

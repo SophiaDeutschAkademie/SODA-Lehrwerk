@@ -32,7 +32,7 @@ const note = (...a) => console.log('  ', ...a);
 
 let nAns = 0, nMut = 0, nMake = 0, nOff = 0;
 const swapsOk = [];
-const SUB = { sub: 1, sub2: 1, sub3: 1, vorn: 1, objsatz: 1, sodass: 1, dadass: 1, wenn2: 1, nsverb: 1, alsob: 1, verbal: 1 };   /* 종속절이 있는 문형: 동사를 둘째 자리로 옮긴 문장은 오답이어야 함 */
+const SUB = { sub: 1, sub2: 1, sub3: 1, vorn: 1, objsatz: 1, sodass: 1, dadass: 1, wenn2: 1, nsverb: 1, alsob: 1, verbal: 1, wdass: 1, relw: 1, wasrel: 1, odass: 1, wenn3: 1, insof: 1, sub4: 1 };   /* 종속절이 있는 문형: 동사를 둘째 자리로 옮긴 문장은 오답이어야 함 */
 for (const it of D.items) {
   const st = ST[it.s], base = BA[it.b];
   if (!st || !base) { err(it.i, '문형이나 기본 문장이 없음'); continue; }
@@ -111,7 +111,7 @@ for (const it of D.items) {
     it.a.forEach(a => { const p = E.parse(a).map(x => x.w).join(' '); if (E.norm(p) !== E.norm(E.plain(a))) err(it.i, 'parse 가 낱말을 잃음:', a); });
   });
   const T = [   /* [문항, 틀린 답, 규칙 글에 들어 있어야 할 말(없으면 규칙이 없어야 함)] — 학생들이 실제로 쓴 틀린 답에서 */
-    ['ge02.sub', 'Obwohl ist er krank geht er zur Arbeit', ['「Obwohl」 뒤에서는 동사 「ist」 자리가 절의 맨 끝', '그 바로 뒤가 동사 「geht」']],
+    ['ge02.sub', 'Obwohl ist er krank geht er zur Arbeit', ['「Obwohl」 뒤에서는 동사 「ist」 자리가 절의 맨 끝']],
     ['kc05.rel', 'Seit drei Monaten suche ich eine helle Wohnung mit Balkon die ist nicht zu teuer', ['「die」 뒤에서는 동사 「ist」']],
     ['kd04.klammer', 'Weil er erkältet ist er muss heute zu Hause bleiben', ['그 바로 뒤가 동사 「muss」']],
     ['la03.lassen', 'Wir liefern uns eine Pizza lassen', ['「lassen」 자리는 앞, 「liefern」 자리는 문장의 끝']],
@@ -120,7 +120,19 @@ for (const it of D.items) {
     ['kc04.inv', 'Ich suche seit drei Monaten eine helle Wohnung mit Balkon', ['기본 문장 그대로']],
     ['sb04.inv', 'Am Abend ich rufe meine Eltern an', ['「Am Abend」 바로 뒤가 동사 「rufe」']],
     ['ni02.nicht', 'Ich habe gelesen den Artikel nicht', ['「habe」 자리는 앞, 「gelesen」 자리는 문장의 끝']],
-    ['vg04.vergl', 'Wir sind als geplant früher angekommen', []]
+    ['vg04.vergl', 'Wir sind als geplant früher angekommen', []],
+    /* 직접 쓴 답: 2026-12-25에 더한 문형에서 흔한 틀린 답 */
+    ['rw01.relw', 'Das ist die Stadt, wo ich habe studiert', ['활용한 동사 「habe」 자리가 절의 맨 끝']],
+    ['wn04.wenn3', 'Wenn sie mich hätte angerufen, wäre ich gekommen', ['활용한 동사 「hätte」 자리가 절의 맨 끝']],
+    ['wn04.wenn3', 'Wenn sie mich angerufen hätte, ich wäre gekommen', ['그 바로 뒤가 동사 「wäre」']],
+    ['ht01.haette', 'Du hättest mich sollen anrufen', ['「anrufen」 → 「sollen」']],
+    ['px01.partsatz', 'Zu Hause angekommen, sie machte sofort das Licht an', ['덩어리가 첫 자리를 차지했어요. 그 바로 뒤가 동사 「machte」']],
+    ['wi01.wie', 'Wie dauert lange der Kurs?', ['한 덩어리로 붙여 써요: 「Wie lange」']],
+    ['wr01.wasrel', 'Sie hat die Prüfung bestanden, was freut mich sehr', ['「was」 뒤에서는 동사 「freut」']],
+    ['av01.adv2', 'Das Zimmer gefällt mir, allerdings es ist zu teuer', ['「allerdings」 바로 뒤가 동사 「ist」']],
+    ['bk01.bekom', 'Ich bekomme geschickt die Unterlagen per Post', ['「geschickt」 자리는 문장의 끝']],
+    ['gg08.genug', 'Das Wasser ist warm genug, zu baden um', []],
+    ['sx06.seidenn', 'Er kann seinen Namen nicht lesen, schreiben geschweige denn', []]
   ];
   T.forEach(([id, g, want]) => {
     const it = BY[id]; if (!it) { err('구조 규칙 시험: 없는 문항', id); return; }
@@ -140,6 +152,9 @@ for (const it of D.items) {
   if (E.match(it, 'Weil ich müde bin, ich gehe früh ins Bett.') >= 0) err('예: 종속절 뒤 도치 없음이 정답');
   const d = E.diff('Ich gehe früh ins Bett, weil ich bin müde.', E.plain(it.a[E.closest(it, 'Ich gehe früh ins Bett, weil ich bin müde.')]));
   if (d.g.filter(x => !x[1]).length !== 1) err('예: diff가 틀린 낱말 하나를 짚지 못함', JSON.stringify(d.g));
+  /* 형제자매: 동생 · 언니처럼 나눠 말하는 한국어를 그대로 옮긴 답도 어미가 맞으면 받음 */
+  [['se10.sein', 'Mein jüngerer Bruder ist noch Schüler.', 1], ['se10.sein', 'Mein älterer Bruder ist noch Schüler.', 0], ['se10.sein', 'Mein jüngeren Bruder ist noch Schüler.', 0], ['ak18.akk', 'Ich habe zwei jüngere Schwestern.', 1], ['ak07.akk', 'Ich habe einen großen Bruder.', 1], ['ak07.akk', 'Ich habe ein älterer Bruder.', 0]]
+    .forEach(([id, g, ok]) => { if ((E.match(BY[id], g) >= 0) !== !!ok) err('예: 형제자매', id, g); });
   const v = BY['vo01.vorn'];
   if (!v || E.match(v, 'Ich gehe früh ins Bett, weil ich müde bin.') >= 0 || E.off(v, 'Ich gehe früh ins Bett, weil ich müde bin.') < 0) err('예: 종속절을 앞에 두는 문형에서 뒤에 둔 답이 따로 잡히지 않음');
 })();
@@ -198,7 +213,8 @@ for (const it of D.items) {
   note('뜻 ' + nk + '개 · 덤 조각의 까닭 ' + nw + '개 · 연결어 고르기 ' + ncs + '문항 · 쓰임 묶음 ' + (D.groups || []).length + '개 · 쓰기 훈련 챕터 ' + (D.texts || []).length + '개');
   const T = [   /* [문항, 틀린 답, 갈래] — 직접 쓴 답 */
     ['gr01.sub', 'Ich gehe früh ins Bett, weil ich bin müde', 'v'], ['of01.oft', 'Wir essen Reis oft', 'o'], ['ge01.sub', 'Die Kinder spielt draußen, obwohl es schneit', 'f'],
-    ['jp01.adjprap', 'Ich bin von der neuen Wohnung zufrieden', 'p'], ['nk02.kein', 'Ich habe heute nicht Zeit', 'm'], ['kc02.nomen', 'Ich suche eine heller Wohnung mit Balkon', 'k']
+    ['jp01.adjprap', 'Ich bin von der neuen Wohnung zufrieden', 'p'], ['nk02.kein', 'Ich habe heute nicht Zeit', 'm'], ['kc02.nomen', 'Ich suche eine heller Wohnung mit Balkon', 'k'],
+    ['zd02.zeit2', 'Sie arbeitet vor drei Jahren hier', 'p'], ['co01.komp', 'Meine Tasche ist schwerer wie deine Tasche', 'w'], ['wd01.wdass', 'Ich möchte, dass du aufräumst dein Zimmer', 'v'], ['mz03.modzu', 'Die alte Brücke droht zu einstürzen', 'f'], ['fo01.fokus', 'Ich auch habe den Film gesehen', 'o']
   ];
   T.forEach(([id, g, want]) => { const r = E.why(BY[id], g, { base: BA[BY[id].b].b }); if (r.code !== want) err(id, '틀린 까닭의 갈래가 다름:', g, '→', r.code, '≠', want); });
 })();
@@ -345,7 +361,17 @@ D.structs.forEach(s => {
     'manchmal meistens nie dazu nächsten abzubrechen zurückkehrt').split(' ');
   /* 문형마다 보기 세 문장을 쓰면서 넣은 낱말(2026-12-24 눈으로 확인) */
   const EX_WORDS = 'bern bonn ankam ankommst besten endlich erst gelieferten kaufenden lesenden schlafende umzog ziemlich'.split(' ');
-  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS, EX_WORDS));
+  /* 문형 31가지와 문장 · 문장 키우기를 더하면서 넣은 낱말(2026-12-25 눈으로 확인. altesten · gutesten · vermögte는 일부러 틀리게 쓴 덤 조각) */
+  const MEHR_WORDS = ('abgenommen abnahm absieht achtzig alleine allerdings altesten anderer anderes anders angeht anmachst anrufst anruft anzusprechen aufpasst aufräume ' +
+    'aufräumst aufstehst ausdrückt ausgebucht bauarbeiten beantwortende beide beiden beste bezahlbar bezahlbare bio-produkte brandfall buslinie dadurch ' +
+    'dagegen daraus darin deinem dennoch diesen dreihundert dreitausend drinnen einkauft einstürzt einverstanden erwartenden fernsieht flecken folglich ' +
+    'frühesten fünfzig ganzes gefallene genug geschweige größere grüßt gutesten halbe hindurch hinein hineinpasst insofern insoweit inzwischen italienische ' +
+    'jedem jeder jedes klimaschutz konto kopfschmerzen kostenlos lena lieblingsspiel lieblingssport luden max miteinander mitgefahren mitkommst mitkommt ' +
+    'mitspielt momo mut per pleitegeht pleitezugehen polizeilicher pool reisekosten respekt rhein schauspielerin schließlich schnellsten schwindlig selber ' +
+    'selbst siebzig siegerin sofern sogar solche sortierende spanierin standen stattdessen stehst ständige ständiger tanzkurs tickets ulm ums umtauschbar ' +
+    'verließen vermögte verzollen vieles wachsende warst wartezimmer welche welchem welchen welcher welches wenige wenngleich wlan wochenlang wogegen woher ' +
+    'wohingegen worum wovon yoga zumal zurzeit ältesten').split(' ');
+  const ok = new Set(FUNC.concat(OK_WORDS, NEW_WORDS, MORE_WORDS, ADD_WORDS, EX_WORDS, MEHR_WORDS));
   const unknown = {};
   const see = (id, txt) => E.words(String(txt || '')).forEach(w => {
     const l = w.toLowerCase();
