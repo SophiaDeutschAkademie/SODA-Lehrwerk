@@ -3244,7 +3244,8 @@ const EXAMS = [
   );
 })();
 
-/* Goethe-Zertifikat B2 · Sprechen — Modelltest 3~5 (exams3.js의 gb2 틀 사용) */
+/* Goethe-Zertifikat B2 · Sprechen — Modelltest 3~12 (exams3.js의 gb2 틀 사용)
+   - 8회부터의 과제는 SODA-Goethe goethe-b2/digital-src/data/mtN.json의 sprechen에서 그대로 옮겼습니다(시험지 14~16쪽). */
 (function () {
   const H = (a, b, c) => '1 ' + a + ' · 2 ' + b + ' · 3 ' + c;
 
@@ -3355,7 +3356,118 @@ const EXAMS = [
     }
   };
 
-  EXAMS.push(EXAMS.builders.gb2(3, GB2_M3), EXAMS.builders.gb2(4, GB2_M4), EXAMS.builders.gb2(5, GB2_M5), EXAMS.builders.gb2(6, GB2_M6), EXAMS.builders.gb2(7, GB2_M7));
+  /* ---------------- Modelltest 8 ---------------- */
+  const GB2_M8 = {
+    t1: {
+      itemsA: [
+        { id: '1', de: 'Zeitmanagement', hint: H('Mehrere Möglichkeiten beschreiben, die eigene Zeit zu planen (z. B. To-do-Listen)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 A · Thema 1 · 시간 관리' },
+        { id: '2', de: 'Fotografieren im Alltag', hint: H('Mehrere Situationen beschreiben, in denen Menschen fotografieren (z. B. auf Reisen)', 'Vor- und Nachteile nennen und bewerten', 'Eine Situation genauer beschreiben'), ko: '카드 A · Thema 2 · 일상 속 사진 찍기' }
+      ],
+      itemsB: [
+        { id: 'B1', de: 'Nebenjobs', hint: H('Mehrere Arten von Nebenjobs beschreiben (z. B. in der Gastronomie)', 'Eine Art genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 B · Thema 1 · 아르바이트와 부업' },
+        { id: 'B2', de: 'Den Haushalt organisieren', hint: H('Mehrere Möglichkeiten beschreiben, die Hausarbeit zu verteilen (z. B. einen Putzplan)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 B · Thema 2 · 집안일 나누기' }
+      ],
+      pool: {
+        '1': ['Was machen Sie, wenn Ihr Plan nicht funktioniert?', 'Sollte man Zeitmanagement schon in der Schule lernen?'],
+        '2': ['Was fotografieren Sie am häufigsten, und warum?', 'Sollte man fremde Menschen immer fragen, bevor man sie fotografiert?']
+      }
+    },
+    t2: {
+      question: 'Sollten Bewertungen im Internet nur unter echtem Namen erlaubt sein?',
+      points: ['Wie ehrlich sind anonyme Bewertungen?', 'Was riskiert, wer Kritik schreibt?', 'Wie schützt man Firmen vor Lügen?', 'Wer soll die Namen prüfen?', '…']
+    }
+  };
+
+  /* ---------------- Modelltest 9 ---------------- */
+  const GB2_M9 = {
+    t1: {
+      itemsA: [
+        { id: '1', de: 'Kulturelle Veranstaltungen', hint: H('Mehrere Arten von kulturellen Veranstaltungen beschreiben (z. B. Lesungen)', 'Eine Art genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 A · Thema 1 · 문화 행사' },
+        { id: '2', de: 'Dinge selbst herstellen', hint: H('Mehrere Dinge beschreiben, die man selbst herstellen kann (z. B. Möbel)', 'Vor- und Nachteile nennen und bewerten', 'Ein Beispiel genauer beschreiben'), ko: '카드 A · Thema 2 · 물건 직접 만들기' }
+      ],
+      itemsB: [
+        { id: 'B1', de: 'Aus Fehlern lernen', hint: H('Mehrere Möglichkeiten beschreiben, mit eigenen Fehlern umzugehen (z. B. offen darüber sprechen)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 B · Thema 1 · 실수에서 배우기' },
+        { id: 'B2', de: 'Pausen bei der Arbeit', hint: H('Mehrere Möglichkeiten beschreiben, eine Arbeitspause zu gestalten (z. B. einen Spaziergang)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 B · Thema 2 · 일할 때의 휴식' }
+      ],
+      pool: {
+        '1': ['Wie erfahren Sie von kulturellen Veranstaltungen in Ihrer Stadt?', 'Sollte der Staat Kultur finanziell unterstützen?'],
+        '2': ['Was würden Sie gern einmal selbst herstellen, und warum?', 'Lohnt sich die Mühe, wenn es dasselbe im Geschäft billiger gibt?']
+      }
+    },
+    t2: {
+      question: 'Sollten Restaurants eine Gebühr verlangen, wenn Gäste trotz Reservierung nicht kommen?',
+      points: ['Welchen Schaden haben die Betriebe?', 'Was gilt bei plötzlicher Krankheit?', 'Wie hoch darf der Betrag sein?', 'Womit könnte man Gäste erinnern?', '…']
+    }
+  };
+
+  /* ---------------- Modelltest 10 ---------------- */
+  const GB2_M10 = {
+    t1: {
+      itemsA: [
+        { id: '1', de: 'Freizeit mit Kindern', hint: H('Mehrere Möglichkeiten beschreiben, die Freizeit mit Kindern zu verbringen (z. B. einen Ausflug)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 A · Thema 1 · 아이들과 보내는 여가 시간' },
+        { id: '2', de: 'Konflikte lösen', hint: H('Mehrere Möglichkeiten beschreiben, einen Konflikt zu lösen (z. B. ein klärendes Gespräch)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 A · Thema 2 · 갈등 해결하기' }
+      ],
+      itemsB: [
+        { id: 'B1', de: 'Geschenke machen', hint: H('Mehrere Arten von Geschenken beschreiben (z. B. Gutscheine)', 'Eine Art genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 B · Thema 1 · 선물하기' },
+        { id: 'B2', de: 'In einer neuen Stadt ankommen', hint: H('Mehrere Möglichkeiten beschreiben, sich in einer neuen Stadt einzuleben (z. B. einen Sprachkurs)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 B · Thema 2 · 새로운 도시에 적응하기' }
+      ],
+      pool: {
+        '1': ['Was kann man mit Kindern unternehmen, wenn es den ganzen Tag regnet?', 'Sollten Kinder auch Tage haben, an denen nichts geplant ist?'],
+        '2': ['Mit wem sprechen Sie, wenn Sie einen Konflikt nicht allein lösen können?', 'Sollte man einen Streit immer sofort klären, oder ist es manchmal besser, zu warten?']
+      }
+    },
+    t2: {
+      question: 'Sollten Eltern Fotos ihrer Kinder im Internet zeigen dürfen?',
+      points: ['Wer kann solche Bilder sehen?', 'Was denken die Kinder später darüber?', 'Wie bleiben Verwandte in Kontakt?', 'Ab welchem Alter entscheidet man selbst?', '…']
+    }
+  };
+
+  /* ---------------- Modelltest 11 ---------------- */
+  const GB2_M11 = {
+    t1: {
+      itemsA: [
+        { id: '1', de: 'Freundschaften pflegen', hint: H('Mehrere Möglichkeiten beschreiben, Freundschaften zu pflegen (z. B. regelmäßige Treffen)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 A · Thema 1 · 친구 관계 이어 가기' },
+        { id: '2', de: 'Selbstständig arbeiten', hint: H('Mehrere Möglichkeiten beschreiben, sich selbstständig zu machen (z. B. ein eigenes Café)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 A · Thema 2 · 자영업으로 일하기' }
+      ],
+      itemsB: [
+        { id: 'B1', de: 'Hausmittel', hint: H('Mehrere Hausmittel gegen leichte Beschwerden beschreiben (z. B. Kräutertee)', 'Ein Hausmittel genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 B · Thema 1 · 민간요법' },
+        { id: 'B2', de: 'Daten im Internet schützen', hint: H('Mehrere Möglichkeiten beschreiben, persönliche Daten zu schützen (z. B. sichere Passwörter)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 B · Thema 2 · 인터넷에서 개인 정보 보호하기' }
+      ],
+      pool: {
+        '1': ['Was machen Sie, wenn sich ein Freund lange nicht meldet?', 'Kann man mit Kolleginnen und Kollegen befreundet sein?'],
+        '2': ['Würden Sie sich gern selbstständig machen? Warum oder warum nicht?', 'Was braucht man Ihrer Meinung nach, um mit einer eigenen Firma Erfolg zu haben?']
+      }
+    },
+    t2: {
+      question: 'Sollten in deutschen Großstädten mehr Hochhäuser gebaut werden?',
+      points: ['Wo gibt es noch freie Flächen?', 'Wie verändert sich das Stadtbild?', 'Wer kann sich dort eine Wohnung leisten?', 'Wie lebt man im zwanzigsten Stock?', '…']
+    }
+  };
+
+  /* ---------------- Modelltest 12 ---------------- */
+  const GB2_M12 = {
+    t1: {
+      itemsA: [
+        { id: '1', de: 'Gut durch den Winter', hint: H('Mehrere Möglichkeiten beschreiben, gut durch den Winter zu kommen (z. B. Spieleabende)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 A · Thema 1 · 겨울을 잘 보내기' },
+        { id: '2', de: 'Die Wohnung gestalten', hint: H('Mehrere Möglichkeiten beschreiben, die eigene Wohnung zu gestalten (z. B. mit Pflanzen)', 'Vor- und Nachteile nennen und bewerten', 'Eine Möglichkeit genauer beschreiben'), ko: '카드 A · Thema 2 · 집 꾸미기' }
+      ],
+      itemsB: [
+        { id: 'B1', de: 'Zeit unterwegs nutzen', hint: H('Mehrere Möglichkeiten beschreiben, die Zeit in Bus und Bahn zu nutzen (z. B. Hörbücher)', 'Eine Möglichkeit genauer beschreiben', 'Vor- und Nachteile nennen und bewerten'), ko: '카드 B · Thema 1 · 이동 시간 활용하기' },
+        { id: 'B2', de: 'Treffpunkte in der Stadt', hint: H('Mehrere Orte beschreiben, an denen man sich in der Stadt treffen kann (z. B. Parks)', 'Vor- und Nachteile nennen und bewerten', 'Einen dieser Orte genauer beschreiben'), ko: '카드 B · Thema 2 · 도시의 만남 장소' }
+      ],
+      pool: {
+        '1': ['Was hilft Ihnen persönlich, wenn es wochenlang dunkel und kalt ist?', 'Würden Sie den Winter lieber in einem warmen Land verbringen?'],
+        '2': ['Was ist Ihnen in der eigenen Wohnung am wichtigsten, und warum?', 'Sollten Mieter ihre Wohnung verändern dürfen, ohne den Vermieter zu fragen?']
+      }
+    },
+    t2: {
+      question: 'Sollte es in Supermärkten nur noch Selbstbedienungskassen geben?',
+      points: ['Spart man damit wirklich Zeit?', 'Wer braucht an der Kasse Hilfe?', 'Was wird aus dem Personal?', 'Wer kontrolliert die Einkäufe?', '…']
+    }
+  };
+
+  EXAMS.push(EXAMS.builders.gb2(3, GB2_M3), EXAMS.builders.gb2(4, GB2_M4), EXAMS.builders.gb2(5, GB2_M5), EXAMS.builders.gb2(6, GB2_M6), EXAMS.builders.gb2(7, GB2_M7),
+    EXAMS.builders.gb2(8, GB2_M8), EXAMS.builders.gb2(9, GB2_M9), EXAMS.builders.gb2(10, GB2_M10), EXAMS.builders.gb2(11, GB2_M11), EXAMS.builders.gb2(12, GB2_M12));
 })();
 
 /* 시험 데이터 확장: telc Deutsch B1 Modelltest 3, 4, 5 (접근 키 'telc-B1')
