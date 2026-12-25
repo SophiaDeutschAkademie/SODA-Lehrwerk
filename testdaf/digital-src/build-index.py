@@ -232,7 +232,7 @@ def main():
     reduced = "@media (prefers-reduced-motion:reduce){" + ",".join(f"#{i}" for i in ids) + "{animation:none}}"
     css = open(os.path.join(HERE, "index-style.css"), encoding="utf-8").read()
     css = css.replace("/*HIDE*/", hide).replace("/*ANIM*/", anim).replace("/*REDUCED*/", reduced)
-    css = css.replace('--sans:"Pretendard SODA"', '--sans:"SODA Deutsch","Pretendard Variable","Pretendard SODA"')
+    css = re.sub(r'--sans:(?:"SODA Deutsch",)?"Pretendard SODA"', '--sans:"SODA Deutsch","Pretendard Variable","Pretendard SODA"', css)
     logo = "data:image/png;base64," + base64.b64encode(open(os.path.join(HERE, "logo-index.png"), "rb").read()).decode()
     rng = f"{nums[0]}" if len(nums) == 1 else f"{nums[0]}–{nums[-1]}"
     numre = "|".join(str(n) for n in nums)
