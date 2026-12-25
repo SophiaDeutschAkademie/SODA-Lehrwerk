@@ -22,8 +22,8 @@ SR = 44100
 PAUSE = os.environ.get('SODA_PAUSE', ' [pause] ')          # 줄 사이에 넣는 쉼 표시
 TAIL = 'Gut.'          # 대본 맨 끝에 붙이고 자를 때 버리는 낱말
 HEAD = 'Also.'         # 대본 맨 앞에 붙이고 자를 때 버리는 낱말 (음성 파일이 첫 소리 중간에서 시작하는 일이 있다)
-MAXLINES = 10
-MAXCHARS = 760
+MAXLINES = int(os.environ.get('SODA_MAXLINES', 42))          # 한 묶음의 줄 수와 글자 수. Eleven v4는 긴 묶음에서도 쉼과 낱말 시각이 고르다(2026.12.25). v3로 만들 때는 10줄, 760자로 했다
+MAXCHARS = int(os.environ.get('SODA_MAXCHARS', 2700))
 
 # 화자: 화면 이름, 음성(ElevenLabs voice_id), 음성 파일 머리글자, 얼굴 그림
 CAST = {
@@ -810,12 +810,13 @@ def cmd_tts(name, args):
         by.setdefault(it['who'], []).append(it)
     plan = []; total = 0
     for who in CAST:
-        items = by.get(who, []); jobs = [[]]
-        for it in items:
-            cur = jobs[-1]; ln = sum(len(' '.join(x['parts'])) + len(PAUSE) for x in cur) + len(' '.join(it['parts']))
-            if cur and (len(cur) >= MAXLINES or ln > MAXCHARS):
-                jobs.append([]); cur = jobs[-1]
-            cur.append(it)
+        items = by.get(who, []); ln = [len(' '.join(x['parts'])) + len(PAUSE) for x in items]; ges = sum(ln)
+        n = max(1, math.ceil(ges / MAXCHARS), math.ceil(len(items) / MAXLINES))
+        while n > 1 and ges / n < 2100:                              # 글을 파일로 넘기려면(sha256:…) 묶음이 2,000자를 넘어야 한다
+            n -= 1
+        jobs = [[] for _ in range(n)]; pos = 0          # 묶음의 길이를 고르게 나눈다 (끝에 짧은 묶음이 남지 않게)
+        for it, k in zip(items, ln):
+            jobs[min(n - 1, int((pos + k / 2) / ges * n))].append(it); pos += k
         for i, job in enumerate(j for j in jobs if j):
             jn = '%s_%s_%02d' % (name, CAST[who]['pre'], i + 1)
             script = HEAD + PAUSE + PAUSE.join(' '.join(x['parts']) for x in job) + PAUSE + TAIL         # 앞뒤에 버리는 낱말을 하나씩 두어 첫 말과 마지막 말이 잘리지 않게 한다
@@ -941,6 +942,38 @@ def units(t):
     return len(re.findall(r'[A-Za-zÄÖÜäöüß]', t)) + 2.0 * len(re.findall(r'[.!?:,–…]', t)) + 2.0
 
 
+def line_breaks(gaps, tags):
+    """쉼 표시마다 실제 묵음 하나를 순서대로 고른다. 표시가 시작하는 때에 가까우면서 긴 묵음이 낫다. Eleven v4가 알려 주는 쉼 표시는
+    진짜 쉼의 끝에 걸치고 다음 낱말 안까지 이어지기도 한다. 표시와 겹치는 길이를 보면 낱말 속의 짧은 틈(ab|weichen)에서 잘리고,
+    길이만 보면 다음 줄의 첫 낱말 뒤(Und? | Kennst du ihn?)에서 잘린다.
+    -> (고른 묵음 번호들, 표시에서 가장 먼 거리, 고른 묵음 가운데 가장 짧은 길이)"""
+    n = len(gaps); NEIN = -1e9
+    if len(tags) > n:
+        return None, 0.0, 0.0
+    def wert(i, j):
+        (g0, g1), ts = gaps[i], tags[j][0]
+        d = max(0.0, g0 - ts, ts - g1)
+        return min(g1 - g0, 0.9) - 1.5 * d, d
+    vor = [0.0] * (n + 1); weg = []                                # vor[i]: 앞의 표시들을 묵음 0..i-1 안에 놓았을 때 가장 좋은 합
+    for j in range(len(tags)):
+        neu = [NEIN] * (n + 1); w = [None] * (n + 1)
+        for i in range(n):
+            v = vor[i] + wert(i, j)[0] if vor[i] > NEIN / 2 else NEIN
+            if v > neu[i]:
+                neu[i + 1], w[i + 1] = v, i
+            else:
+                neu[i + 1], w[i + 1] = neu[i], w[i]
+        vor = neu; weg.append(w)
+    if tags and vor[n] <= NEIN / 2:
+        return None, 0.0, 0.0
+    cut = []; i = n
+    for j in range(len(tags) - 1, -1, -1):
+        i = weg[j][i]; cut.append(i)
+    cut.reverse()
+    far = max([wert(i, j)[1] for j, i in enumerate(cut)] or [0.0])
+    return cut, far, min([gaps[i][1] - gaps[i][0] for i in cut] or [0.0])
+
+
 def split_words(x, words, items, tail='', head=''):
     """음성 엔진이 알려 주는 낱말 시각으로 자른다. 줄 사이는 쉼 표시, 한 줄 안의 두 조각(낱말과 예문)은 낱말 수로 나누고,
     알려 준 시각이 조금 어긋날 수 있어 자를 곳은 가장 가까운 실제 묵음에 맞춘다. 그렇게 고른 곳에서 앞 조각이 글자 수에 견주어
@@ -976,19 +1009,9 @@ def split_words(x, words, items, tail='', head=''):
     runs, thr = speech_runs(x, alltags); gaps = [(runs[i][1], runs[i + 1][0]) for i in range(len(runs) - 1)]
     if len(runs) < len(items) + ntail + nhead:
         return None, {'err': '%d sounds for %d lines' % (len(runs), len(items))}
-    cut = []; far = 0.0
-    for ts, te in tags:
-        best = None; key = None
-        for i, (g0, g1) in enumerate(gaps):
-            if cut and i <= cut[-1]:
-                continue
-            ov = max(0.0, min(g1, te) - max(g0, ts)); dist = 0.0 if ov > 0 else (ts - g1 if g1 <= ts else g0 - te)
-            k = (ov > 0, ov if ov > 0 else -dist, g1 - g0)
-            if key is None or k > key:
-                key = k; best = (i, dist)
-        if best is None:
-            return None, {'err': 'no silence left for a line break'}
-        cut.append(best[0]); far = max(far, best[1])
+    cut, far, eng = line_breaks(gaps, tags)
+    if cut is None:
+        return None, {'err': 'no silence left for a line break'}
     b = [0] + [c + 1 for c in cut] + [len(runs)]
     own = [runs[b[j]:b[j + 1]] for j in range(nhead + len(items) + ntail)]
     headrun = own.pop(0) if nhead else None
@@ -1026,7 +1049,7 @@ def split_words(x, words, items, tail='', head=''):
         hi = min(b_ + 0.20, (b_ + nxt) / 2 if nxt is not None else len(x) / SR)
         win.append((lo, hi))
     it_ = iter(win); out = [[next(it_) for _ in o] for o in out]
-    return out, {'far': round(far, 2), 'off': round(off, 2), 'rate': [round(r / med, 2) for r in rate], 'inner': inner, 'thr': thr, 'moved': moved}
+    return out, {'far': round(far, 2), 'off': round(off, 2), 'gap': round(eng, 2), 'rate': [round(r / med, 2) for r in rate], 'inner': inner, 'thr': thr, 'moved': moved}
 
 
 def squeeze(x, thr, max_gap=0.45):
@@ -1057,10 +1080,12 @@ def polish(x, thr, fo=0.07):
 
 
 def mp3(x, path):
+    """24 kHz, 한 채널, 가변 비트율(LAME -V 6, 말소리에서 평균 49 kbit/s). 2026.12.25까지는 44.1 kHz 64 kbit/s였다. 사이트가 GitHub Pages 한도(1 GB)에
+    가까워져서, 받은 음성에서 바로 이 형식으로 만든다. 받은 음성과 견준 소리의 차이는 거의 같고(1.02 dB와 1.22 dB) 크기는 4분의 3이다."""
     np = _np()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     pcm = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '64k', '-ar', str(SR), path], input=pcm, check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-q:a', '6', '-ar', '24000', path], input=pcm, check=True)
 
 
 def cmd_cut(raw, force=()):
@@ -1086,7 +1111,8 @@ def cmd_cut(raw, force=()):
         if info['off'] > 2.5: flags.append('a line starts %ss away from the reported time' % info['off'])
         if min(info['rate']) < 0.5 or max(info['rate']) > 2.0: flags.append('length off')
         if info['inner'] and min(info['inner']) < 0.15: flags.append('short pause inside a word line (%s)' % min(info['inner']))
-        print('%s: %d lines %.1fs rate %s..%s far %s off %s inner %s%s%s' % (job, len(items), len(x) / SR, min(info['rate']), max(info['rate']), info['far'], info['off'],
+        if info['gap'] < 0.18 and len(items) > 1: flags.append('a line break has only %ss of silence' % info['gap'])
+        print('%s: %d lines %.1fs rate %s..%s far %s off %s gap %s inner %s%s%s' % (job, len(items), len(x) / SR, min(info['rate']), max(info['rate']), info['far'], info['off'], info['gap'],
                                                                            (min(info['inner']) if info['inner'] else '-'), (' moved %d' % info['moved']) if info['moved'] else '',
                                                                            ('   <-- ' + ', '.join(flags)) if flags else ''))
         if flags:

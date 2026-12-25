@@ -1,6 +1,6 @@
 # 성인 교재 세 권: SODA Basis, SODA Studium, SODA Beruf
 
-성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 세 권의 목차와 본문 120화면(과 84개, 복습 24개, 단계 평가 12개)이 모두 있습니다. 「성인 독일어」는 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」는 40화면(과 28개, 복습 8개, 단계 평가 4개), 「직장인 독일어」는 22화면(과 16개, 복습 4개, 단계 평가 2개)입니다. 「성인 독일어」는 2026.11.29에, 「대학생 독일어」는 2026.12.07에 B2.1과 B2.2를 공개했습니다. 「대학생 독일어」의 C1.1과 C1.2는 2026.12.24에 화면을 만들었고, 음성을 만든 뒤에 공개합니다(`tools/status.json` 의 `zu`. 아래 「공개할 때」). 「직장인 독일어」는 본문이 모두 있지만 비공개이고, 음성을 만든 뒤에 공개합니다(`tools/status.json` 의 `public` 이 `["basis", "studium"]`). 음성은 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄)과 「대학생 독일어」 B2.1과 B2.2의 22화면(2026.12.03에 만든 1,609줄과 1,692줄)에 있습니다. 2026.12.24에 올린 네 단계(「대학생 독일어」 C1.1과 C1.2, 「직장인 독일어」 B2.1과 B2.2, 모두 40화면)는 음성을 나중에 만들기로 하고 글과 그림만 먼저 올렸습니다(`status.json` 의 `ohne_audio` 에 네 단계). 그림은 모든 단계에 있습니다(`ohne_bild` 는 비어 있습니다).
+성인 학습자를 위한 독일어 교재 세 권의 원고와 도구가 있는 폴더입니다. 세 권의 목차와 본문 120화면(과 84개, 복습 24개, 단계 평가 12개)이 모두 있습니다. 「성인 독일어」는 58화면(과 40개, 복습 12개, 단계 평가 6개), 「대학생 독일어」는 40화면(과 28개, 복습 8개, 단계 평가 4개), 「직장인 독일어」는 22화면(과 16개, 복습 4개, 단계 평가 2개)입니다. 세 권 모두 공개입니다: 「성인 독일어」는 2026.11.29에, 「대학생 독일어」는 2026.12.07에 B2.1과 B2.2, 2026.12.25에 C1.1과 C1.2를, 「직장인 독일어」는 2026.12.25에 공개했습니다(`tools/status.json` 의 `public` 이 `["basis", "studium", "beruf"]`). 음성은 120화면 모두에 있습니다: 「성인 독일어」 58화면(Eleven v3, 2026.11.25부터 11.28까지 만든 7,364줄), 「대학생 독일어」 B2.1과 B2.2의 22화면(Eleven v3, 2026.12.03에 만든 1,609줄과 1,692줄), 「대학생 독일어」 C1.1과 C1.2, 「직장인 독일어」 B2.1과 B2.2의 40화면(Eleven v4, 2026.12.25에 만든 3,789줄). 그림도 모든 단계에 있습니다. `ohne_audio`, `ohne_bild`, `zu` 는 비어 있습니다.
 
 | 교재 | 이름 | 대상 | 범위 | 목차 주소 |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | SODA Studium | 대학생 독일어 | 독일 유학과 교환 학기를 준비하는 대학생 | B2–C1 Hochschule, 네 단계 28과 | https://sophiadeutschakademie.github.io/SODA-Lehrwerk/studium/ |
 | SODA Beruf | 직장인 독일어 | 독일 취업과 이직을 준비하는 직장인과 성인 | B2, 두 단계 16과 | https://sophiadeutschakademie.github.io/SODA-Lehrwerk/beruf/ |
 
-Lehrwerk 목차에서는 「성인 독일어」와 「대학생 독일어」 칸이 링크로 열립니다. 「직장인 독일어」는 「작업 중」 칸으로 보이고 링크가 없으며, 위 주소를 직접 열면 목차와 본문을 볼 수 있습니다.
+Lehrwerk 목차에서는 세 권의 칸이 모두 링크로 열립니다(「직장인 독일어」는 2026.12.25부터).
 
 2026.11.27에 분류를 바꿨습니다. 그전에는 대학생용(A1–C1 Hochschule, 68과)과 직장인용(A1–B2, 56과) 두 권이었고, A1–B1 40과가 두 권에 똑같이 들어 있었습니다. 같은 과가 두 번 나오지 않게 공통 과정을 「성인 독일어」 한 권으로 떼고, B2부터 두 권으로 나눴습니다. 교재 이름은 2026.11.28에 「성인 독일어 밑바탕」「대학생 독일어 디딤돌」「직장인 독일어 길잡이」에서 뒤의 낱말을 떼어 「성인 독일어」「대학생 독일어」「직장인 독일어」로 줄였습니다(청소년 교재도 「청소년 독일어 발돋움」에서 「청소년 독일어」로). 폴더 이름 `basis` 는 임시로 정한 것입니다. 이름이나 폴더를 바꾸려면 `tools/inhalt.json` 의 `books` 와 `tools/seo.py`, 루트 `index.html` 의 칸을 고치고 폴더를 옮깁니다. `studium/a1-…`, `beruf/a1-…` 주소는 없앴습니다(비공개 상태라 옛 주소에서 넘겨 주는 화면은 두지 않았습니다).
 
@@ -16,9 +16,9 @@ Lehrwerk 목차에서는 「성인 독일어」와 「대학생 독일어」 칸
 
 「대학생 독일어」 본문이 있는 화면 (2026.12.03): B2.1 Auf dem Campus: Lektion 1 Einschreibung und Orientierung, 2 Vorlesung und Mitschrift, 3 Fachtexte lesen, 4 Im Seminar, 5 Das Referat, 6 Grafiken beschreiben, 7 Wohnen und Finanzieren, 8 Lernen und Prüfungen, Wiederholung 1·2, Stufentest. B2.2 Argumentieren: Lektion 1 Pro und Contra, 2 Wissenschaftssprache, 3 Zitieren und Quellen, 4 Sprechstunde, 5 Die Hausarbeit, 6 Forschung und Ethik, 7 Praktikum und Berufseinstieg, 8 Bilanz, Wiederholung 1·2, Stufentest. 주소는 `studium/b2-1/1/`, `studium/b2-2/wiederholung-1/`, `studium/b2-2/stufentest/` 꼴입니다. B2부터는 과제가 한 가지입니다(대학 과제와 직장 과제로 나뉘지 않습니다). 음성과 그림은 2026.12.03에 넣었습니다.
 
-「대학생 독일어」에 더한 화면 (2026.12.24, 음성 없음, 비공개): C1.1 Verstehen: Lektion 1 Wissen und Lernen, 2 Sprache und Denken, 3 Gesellschaft im Wandel, 4 Wirtschaft und Globalisierung, 5 Technik und künstliche Intelligenz, 6 Gesundheit und Psyche, Wiederholung 1·2, Stufentest. C1.2 Mitgestalten: Lektion 1 Umwelt und Verantwortung, 2 Medien und Öffentlichkeit, 3 Wissenschaft und Ethik, 4 Stadt und Mobilität, 5 Arbeit und Bildung der Zukunft, 6 Kultur und Identität, Wiederholung 1·2, Stufentest. C1의 과는 순서가 일곱입니다(아래 「한 과의 순서」).
+「대학생 독일어」에 더한 화면 (글과 그림 2026.12.24, 음성과 공개 2026.12.25): C1.1 Verstehen: Lektion 1 Wissen und Lernen, 2 Sprache und Denken, 3 Gesellschaft im Wandel, 4 Wirtschaft und Globalisierung, 5 Technik und künstliche Intelligenz, 6 Gesundheit und Psyche, Wiederholung 1·2, Stufentest. C1.2 Mitgestalten: Lektion 1 Umwelt und Verantwortung, 2 Medien und Öffentlichkeit, 3 Wissenschaft und Ethik, 4 Stadt und Mobilität, 5 Arbeit und Bildung der Zukunft, 6 Kultur und Identität, Wiederholung 1·2, Stufentest. C1의 과는 순서가 일곱입니다(아래 「한 과의 순서」).
 
-「직장인 독일어」 본문이 있는 화면 (2026.12.24, 음성 없음, 비공개): B2.1 Im Team: Lektion 1 Der Einstieg, 2 E-Mails und Telefonate, 3 Besprechungen, 4 Termine und Projekte, 5 Kunden und Service, 6 Zahlen und Grafiken, 7 Vertrag und Rechte, 8 Feedback und Konflikte, Wiederholung 1·2, Stufentest. B2.2 Verantwortung: Lektion 1 Der nächste Schritt, 2 Präsentieren, 3 Verhandeln, 4 Berichte, 5 Interkulturell arbeiten, 6 Digital arbeiten, 7 Weiterbildung und Karriere, 8 Bilanz, Wiederholung 1·2, Stufentest. 주소는 `beruf/b2-1/1/`, `beruf/b2-2/stufentest/` 꼴입니다. 과마다 대화가 셋이고, 복습의 실전 과제는 회의록(B2.1), 고객 불만 처리(B2.1), 제안서와 협상(B2.2), 이력서와 지원서(B2.2)입니다.
+「직장인 독일어」 본문이 있는 화면 (글과 그림 2026.12.24, 음성과 공개 2026.12.25): B2.1 Im Team: Lektion 1 Der Einstieg, 2 E-Mails und Telefonate, 3 Besprechungen, 4 Termine und Projekte, 5 Kunden und Service, 6 Zahlen und Grafiken, 7 Vertrag und Rechte, 8 Feedback und Konflikte, Wiederholung 1·2, Stufentest. B2.2 Verantwortung: Lektion 1 Der nächste Schritt, 2 Präsentieren, 3 Verhandeln, 4 Berichte, 5 Interkulturell arbeiten, 6 Digital arbeiten, 7 Weiterbildung und Karriere, 8 Bilanz, Wiederholung 1·2, Stufentest. 주소는 `beruf/b2-1/1/`, `beruf/b2-2/stufentest/` 꼴입니다. 과마다 대화가 셋이고, 복습의 실전 과제는 회의록(B2.1), 고객 불만 처리(B2.1), 제안서와 협상(B2.2), 이력서와 지원서(B2.2)입니다.
 
 ## 구조
 
@@ -192,13 +192,14 @@ erwachsene/tools/icons.py      앱 아이콘 만들기: basis/icons/, studium/ic
 erwachsene/tools/status.json   공개 여부(public), 음성을 아직 만들지 않은 단계(ohne_audio), 그림을 아직 만들지 않은 단계(ohne_bild), 공개한 교재 안의 비공개 단계(zu)
 erwachsene/tools/blocks/       다크 모드 스위치, 홈 버튼, 글자 크기 버튼(soda-fz.html), 「홈 화면에 앱 추가」 공통 조각
 erwachsene/tools/lektion.py    과 화면 도구: check, prompts, img, site, tts, cut
+erwachsene/tools/ton.py        음성 도구: holen(내려받기), pruefen(받아써서 원고와 견주기)
 erwachsene/tools/page.html     과 화면 틀
 erwachsene/tools/src/          과 원고 (단계 폴더/과 번호.txt)와 쓰는 법 README.md
 erwachsene/tools/tts/          그림 설명 묶음(*.prompts.json)과 음성 목록(이름.plan.json, 이름_목소리_번호.json)
 erwachsene/tools/open.json     본문이 있는 과 목록 (site 가 씁니다. 목차 빌드가 읽어서 링크를 겁니다)
 erwachsene/lektion.css, lektion.js   과 화면의 모양과 동작 (세 교재가 함께 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
 erwachsene/img/                과 그림: 단계/과/szene.webp(장면), c1.webp …(낱말 그림), c/(인물 얼굴), titel/<교재>.webp(목차 표지 그림 1200×900, 그림 설명은 inhalt.json books 의 bildalt). 폭 700px 이상인 화면에서는 장면 그림을 높이 600px까지만 그립니다(lektion.css 의 `.szene img{max-height:600px;object-fit:contain}`. 세로로 긴 그림이 화면을 넘지 않게 함)
-erwachsene/audio/              과 음성(mp3, 한 줄에 파일 하나, 224MB)
+erwachsene/audio/              과 음성(mp3, 한 줄에 파일 하나, 375MB. 2026.12.25에 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s)
 erwachsene/fonts/              독일어 글꼴 DM Sans(라틴 글자만)와 사용 허가서 OFL.txt
 basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, icons/, 단계/과/index.html)
 ```
@@ -218,27 +219,27 @@ basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, 
 
 ## 공개할 때
 
-`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis", "studium"]` 입니다. 공개는 교재 단위이고, 공개한 교재 안에서 아직 보이지 않게 할 단계는 `zu` 에 적습니다(아래 「공개한 교재의 단계 하나를 비공개로 둘 때」). 「직장인 독일어」는 음성을 만든 뒤에 공개하기로 했습니다(2026.12.24). 본문은 모두 있으므로, 음성을 넣은 다음 아래 순서대로 하면 됩니다.
+`tools/status.json` 의 `public` 은 `true`/`false`(세 권 모두) 또는 공개한 교재 폴더 목록입니다. 지금은 `["basis", "studium", "beruf"]` 로 세 권이 모두 공개입니다(2026.12.25). 공개는 교재 단위이고, 공개한 교재 안에서 아직 보이지 않게 할 단계는 `zu` 에 적습니다(아래 「공개한 교재의 단계 하나를 비공개로 둘 때」). 교재를 새로 공개하거나 내렸다가 다시 올릴 때는 아래 순서대로 합니다. 「직장인 독일어」도 이 순서로 공개했습니다.
 
-1. 공개할 교재 폴더를 `public` 목록에 더합니다(예: `["basis", "studium", "beruf"]`).
-2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
+1. 공개할 교재 폴더를 `public` 목록에 더합니다.
+2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드(`ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py`)를 다시 실행합니다. 그 교재의 목차와 과 화면에서 noindex 가 빠지고, `tools/seo.py` 가 목차에 검색 태그를 넣고 사이트맵에 목차 주소를 넣습니다. 공개한 교재의 과 화면 주소(`tools/open.json` 에 적힌 것. 지금은 basis 58개, studium 40개, beruf 22개)도 사이트맵에 들어갑니다. 날짜만 바뀐 다른 교재의 목차는 `git show HEAD:basis/index.html > basis/index.html` 처럼 되돌립니다.
 3. 루트 `index.html` 의 그 교재 칸을 `<a class="tile" href="beruf/" data-upd="공개한 날">` 처럼 링크로 바꾸고(날짜는 `2026.12.24` 모양, 그날부터 3일 동안 NEW가 붙음), 「작업 중」을 지우고 끝에 화살표(`.go`)를 넣습니다(어린이·청소년·성인·대학생 칸과 같은 모양).
 4. `notices.json` 에 공지를 올립니다.
-5. 「직장인 독일어」를 공개할 때는 `suche/app.js` 에서 `beruf` 를 건너뛰는 조건을 빼고 `python3 tools/lern_build.py stamp` 를 실행합니다(검색에서 「직장인」을 찾으면 교재가 나오게).
+5. 검색(`suche/app.js`)은 `assets/lern/core.js` 의 `APPS` 에 적힌 자료를 모두 찾아 줍니다. 비공개 교재를 검색에서 빼려면 `L.APPS.forEach` 의 첫 줄에 `if (a[0] === '폴더') return;` 을 더하고 `python3 tools/lern_build.py stamp` 를 실행합니다. 공개할 때는 그 조건을 지우고 같은 명령을 실행합니다(「직장인 독일어」의 조건은 2026.12.25에 지웠습니다).
 
 공개한 교재의 목차에는 비공개 교재로 가는 링크가 나오지 않습니다(2026.12.24. 그전에는 「성인 독일어」와 「대학생 독일어」의 목차에 「직장인 독일어 목차 보기」 링크가 있어서, 본문을 올린 뒤에는 비공개 교재로 들어갈 수 있었습니다). `build.py` 가 `public` 을 보고 링크를 빼고, 글에 그 교재 이름이 나오면 「아직 준비 중이에요」를 붙입니다. B1.2 단계 평가의 안내 문장도 원고의 `zu beruf:` 줄로 같이 바뀝니다. 공개하면 모두 저절로 돌아옵니다.
 
-비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon buch" aria-disabled="true">` 와 `<span class="meta st">작업 중</span>` 으로 되돌립니다.
+비공개로 돌리려면 목록에서 빼고 2를 다시 실행한 뒤, 루트 칸을 `<div class="tile soon" aria-disabled="true">` 와 `<span class="st">작업 중</span>` 으로 되돌리고(링크와 화살표를 지움), 검색에서 뺍니다(5).
 
 ### 공개한 교재의 단계 하나를 비공개로 둘 때 (2026.12.24)
 
-`tools/status.json` 의 `zu` 에 단계 id를 적습니다(지금은 `["s-c1-1", "s-c1-2"]`). 그 단계의 화면은 만들어지지만 noindex가 들어가고, 목차에는 「이 단계의 본문은 준비 중이에요」가 나오며 링크가 걸리지 않습니다. 앞 단계의 단계 평가에서도 그 단계로 넘어가지 않고, 사이트맵에도 들어가지 않습니다(`open.json` 의 `open` 이 아니라 `zu` 에 적힙니다). 주소를 직접 열면 볼 수 있으므로 원고를 검토할 때 씁니다(`studium/c1-1/1/`, `studium/c1-2/1/`. 화면끼리는 「다음」으로 이어집니다).
+`tools/status.json` 의 `zu` 에 단계 id를 적습니다(예: `["s-c1-1", "s-c1-2"]`. 지금은 비어 있습니다). 그 단계의 화면은 만들어지지만 noindex가 들어가고, 목차에는 「이 단계의 본문은 준비 중이에요」가 나오며 링크가 걸리지 않습니다. 앞 단계의 단계 평가에서도 그 단계로 넘어가지 않고, 사이트맵에도 들어가지 않습니다(`open.json` 의 `open` 이 아니라 `zu` 에 적힙니다). 주소를 직접 열면 볼 수 있으므로 원고를 검토할 때 씁니다(`studium/c1-1/1/`, `studium/c1-2/1/`. 화면끼리는 「다음」으로 이어집니다).
 
-C1.1과 C1.2는 2026.12.24 새벽에 음성 없이 잠깐 공개됐다가 같은 날 내렸습니다. 음성을 만든 뒤 공개하는 차례:
+C1.1과 C1.2는 2026.12.24 새벽에 음성 없이 잠깐 공개됐다가 같은 날 내렸고, 음성을 만든 뒤 2026.12.25에 다시 공개했습니다. 비공개 단계를 공개하는 차례:
 
-1. `ohne_audio` 와 `zu` 에서 두 단계를 뺍니다.
+1. `ohne_audio` 와 `zu` 에서 그 단계를 뺍니다.
 2. `python3 erwachsene/tools/lektion.py site` 와 목차 빌드를 실행합니다. 목차 링크, 「본문은 …까지 올라와 있어요」, 사이트맵, B2.2 단계 평가의 「C1.1의 과는 아직 준비 중이에요」(원고의 `zu s-c1-1:` 줄)가 저절로 바뀝니다.
-3. 루트 `index.html` 의 대학생 칸 날짜를 그날로 고치고 `notices.json` 에 공지를 올립니다(내린 공지는 커밋 76d0312c 의 `2026-12-24-studium-c1` 에 있습니다. 음성이 없다는 문장은 뺍니다).
+3. 루트 `index.html` 의 그 교재 칸 날짜(`data-upd`)를 그날로 고치고 `notices.json` 에 공지를 올립니다.
 
 과 화면 틀(`tools/page.html`)과 목차 틀(`tools/shell.html`)에는 GoatCounter 줄(`#soda-analytics`) 바로 아래에 접속자 카운터(`#soda-presence`)가 들어 있습니다. 2026.12.06에 카운터를 화면에만 넣고 틀에는 넣지 않아서 다시 만들 때 빠졌던 것을 2026.12.07에 틀에도 넣었습니다(`jugend/tools/`, `kinder/tools/` 의 틀도 같이 고침).
 
@@ -320,14 +321,28 @@ B2.2의 음성도 들어 보지 않았습니다. 일곱 묶음(Felix 1, Prof. Wi
 
 2026.12.24에 「대학생 독일어」 C1.1(65,189자), C1.2(55,412자)와 「직장인 독일어」 B2.1(82,882자), B2.2(85,009자)의 40화면을 음성 없이 올렸습니다(`ohne_audio` 에 네 단계. 글자 수는 쉼 표시 포함, `check 단계` 의 마지막 줄). 모두 288,492자, 3,789줄입니다. 지난 단계들은 실제 청구가 글자 수의 1.033~1.035배였고, Lena의 대사(C1.2에 약 3,800자)는 2.5배일 수 있으므로 약 300,000크레딧으로 봅니다. 계정의 한 달 한도는 731,212이고(2026.12.24에 677,747을 씀) 다음 한도는 2027.01.01 09:33(한국 시각)에 시작합니다. 음성을 만들면 C1.1과 C1.2, 「직장인 독일어」를 공개합니다(2026.12.24에 정함). 새로 말하는 사람(Elif, Tarek, Frau Claasen, Herr Behnke, Herr Jang, 교수들)은 이름 없는 여자와 남자의 목소리(Ela, Ben)를 씁니다. 한 대화에 이름 없는 여자와 남자가 한 명씩만 나오게 썼습니다.
 
+2026.12.25에 이 네 단계 40화면의 음성을 Eleven v4로 만들었습니다(3,789줄: 「대학생 독일어」 C1.1 754줄과 C1.2 738줄, 「직장인 독일어」 B2.1 1,131줄과 B2.2 1,166줄. 받은 음성 111묶음 300분, 자른 조각 5,035개 275분). 묶음마다 한 번씩만 만들었고 실패하거나 다시 만든 묶음은 없습니다. 크레딧은 145,868입니다. 글자 수(쉼 표시와 앞뒤에 붙이는 낱말 포함)의 꼭 절반인데, ElevenLabs 연결 도구로 만드는 음성에 50 % 할인이 적용된 값입니다. Lena의 Lucy도 다른 목소리와 같은 값이었습니다(전에는 약 2.5배로 적어 두었습니다). 이 날 연결된 계정은 12.03의 계정이 아니라 11.28까지 쓰던 계정입니다(pro, 한 달 한도 645,892, 다음 한도는 2027.01.25 10:43 한국 시각에 시작). 작업 뒤 사용량은 375,910입니다. 다른 작업에서도 같은 날 이 계정을 썼으므로 사용량이 늘어난 만큼이 모두 이 작업은 아닙니다. 연결된 계정은 바뀔 수 있으니 만들기 전에 사용량과 한도를 봅니다(`account_get_usage`).
+
+확인: 음성을 귀로 들어 보지는 않았습니다. 대신 자른 조각 5,035개를 모두 음성 인식(sherpa-onnx의 parakeet-tdt-0.6b-v3, 크레딧 없음)으로 받아써 원고와 견주었습니다. 다르게 받아쓴 줄은 빠르기를 바꿔 다시 받아썼습니다. 끝까지 다르게 받아쓴 줄이 100개 남짓 있는데, 이름(Claasen, Behnke, Dohyun, Jang), 소리가 같거나 비슷한 말(per Sie와 per se, Whorf와 Worf, wider와 wieder, wem과 wen), 짧게 줄인 말(bedauere와 bedaure)이어서 받아쓰기의 차이로 보고 그대로 두었습니다. 낱말이 통째로 빠지거나 앞뒤가 잘린 줄은 남아 있지 않습니다. 이 검사로 잘못된 곳 셋을 찾아 고쳤습니다. 둘은 줄 사이가 아니라 낱말 안에서 잘린 곳입니다(`c1b_n_05` 의 ab|weichen, `brf_n_11` 의 한 줄. 아래 「2026.12.25에 도구가 달라진 것」). 하나는 원고에 없는 짧은 소리가 들어간 줄입니다: `b-b2-1/3/do09` 의 「nicht mehr die Uhrzeit」에서 mehr 뒤에 「um」처럼 들리는 0.13초가 있어서 그 부분만 잘라 이어 붙였습니다. `cut` 으로 `brf_do_02` 를 다시 자르면 이 손질이 없어집니다. v3로 만든 전 단계와 목소리는 같지만 말투와 음색은 조금 다를 수 있습니다.
+
+Eleven v4로 만드는 방법(flow `QZm2nZLuxJssq9Zulgqa`, 「SODA Lehrwerk Audio C1 und Beruf (Eleven v4)」):
+
+- 한 묶음은 42줄, 2,700자쯤입니다(`SODA_MAXLINES`, `SODA_MAXCHARS`). v3는 긴 글에서 소리가 흔들려서 10줄, 760자로 만들었지만, v4는 4,100자까지도 쉼과 말하는 속도가 고릅니다(줄 사이의 쉼은 대개 0.4초 이상, 가장 짧은 것이 0.22초).
+- 목소리마다 글 목록 노드(list) 하나, TTS 노드(`eleven_v4`, `language_code` de, 묶음마다 하나씩 실행) 하나, 받아쓰기 노드(`eleven_scribe_v1`, `include_timestamps`) 하나를 잇습니다. 그러면 목소리마다 한 번 실행으로 모든 묶음이 나옵니다. 글은 옮겨 적지 않고 파일로 넘깁니다(묶음의 `script` 를 2,000자가 넘는 텍스트 파일로 저장하고 목록의 `text` 에 `sha256:해시:경로` 를 적음. 한 번에 64 KB까지라 긴 목록은 둘로 나눔). 넣은 뒤 노드의 글이 파일과 같은지 견줍니다.
+- 실행할 때 `generations_count` 를 1로 적습니다. 적지 않으면 음성은 두 벌이 만들어지고 크레딧도 두 배로 듭니다. 동시에 만드는 수의 한도에 걸린 묶음은 ElevenLabs가 저절로 다시 시도합니다.
+- v4의 결과에는 낱말 시각이 없습니다. TTS가 모두 끝난 다음 받아쓰기 노드를 실행하면 저장된 대본의 낱말 시각이 0크레딧으로 옵니다(끝나기 전에 실행하면 크레딧이 듭니다).
+- `creative_get_flow_run_status` 의 답을 파일로 저장해서 `python3 erwachsene/tools/ton.py holen 폴더 답.json …` 으로 `묶음.mp3` 와 `묶음.words.json` 을 만들고, `lektion.py cut 폴더` 로 자르고, `ton.py pruefen 단계/과 …` 로 받아써서 견줍니다(준비물과 쓰는 법은 `ton.py` 맨 위).
+
+2026.12.25에 도구가 달라진 것: (1) `cut` 의 줄 사이 자리(`line_breaks`). 전에는 알려 준 쉼 표시와 가장 많이 겹치는 묵음에서 잘랐는데, v4의 쉼 표시는 진짜 쉼의 끝에 걸치고 다음 낱말 안까지 이어지기도 해서 낱말 속의 짧은 틈에서 잘린 곳이 둘 있었습니다. 이제 표시가 시작하는 때에 가까우면서 긴 묵음을 줄 순서대로 고릅니다. 3,789줄을 견주어 보니 그 두 곳만 바뀌었습니다. 가장 짧은 줄 사이 쉼을 `gap` 으로 보여 주고 0.18초보다 짧으면 알려 줍니다. (2) 음성 파일의 형식. 24 kHz, 가변 비트율(LAME -V 6, 평균 49 kbit/s)로 만듭니다. 그전 단계는 44.1 kHz 64 kbit/s입니다. 받은 음성과 견준 차이는 1.02 dB에서 1.22 dB로 거의 같고 크기는 4분의 3입니다. 이 저장소가 GitHub Pages의 한도(공개 사이트 1 GB)에 가까워서 바꿨습니다(저장소 README 「사이트 용량」). (3) `tts` 는 묶음의 길이를 고르게 나눕니다. (4) `ton.py` 를 더했습니다.
+
 2026.12.24에 도구가 달라진 것: (1) C1의 순서 일곱(`STEPS_C`, `== lesen`), 긴 글 `text artikel`, 짜임표 `text schema`. (2) C1과 직장인 단계는 과제의 입력 칸을 140자까지, 글쓰기 칸을 열두 줄로 넓혔습니다. (3) 그림 설명의 인물 ELIF, TAREK, CLAASEN, BEHNKE(`WHO`, `WHO_KURZ`). (4) 꺾은선(`kurve`)의 첫 값이 가로축 이름과 겹치면 세로축을 한 칸 아래에서 시작합니다. (5) `lektion.css`: 직장인 교재의 서식(`formular`)은 이름 칸을 넓히고 폭 480px 이하에서는 위아래로 쌓습니다. 안내문(`aushang`)의 글은 왼쪽 맞춤, 보통 굵기입니다(제목만 가운데). 메일 머리의 이름 칸을 좁혔습니다. 받는 사람 아래의 `Kopie:` 줄도 머리에 들어가고, 메일 주소는 @ 뒤에서 줄을 바꿉니다. (6) 공개한 교재 안의 비공개 단계(`status.json` 의 `zu`, 원고의 `zu 단계: 줄`). 문장 속 보기 단추는 좁은 화면에서 낱말이 끊기지 않고 줄을 바꿉니다.
 
 2026.12.03에 도구가 달라진 것(`tools/lektion.py`): (1) `cut`(`split_words`): 낱말 줄(낱말꼴과 예문 두 조각)의 경계는 알려 준 낱말 시각에 가장 가까운 쉼으로 잡습니다. 그 시각이 어긋나면 경계가 낱말꼴 사이의 쉼표(「die Mensa, | die Mensen. Mittags …」)에 잡힙니다. 그렇게 잡힌 앞 조각이 글자 수에 견주어 너무 짧으면(두 조각 길이의 비를 글자 수의 비로 나눈 값의 로그가 −0.9보다 작으면) 뒤쪽 쉼 가운데 길이 비율이 가장 맞는 곳으로 옮기고, 그 묶음의 줄 끝에 `moved N` 을 적습니다. 예전 다섯 단계의 받은 음성(4,370줄)으로 견주었더니, 그때 손으로 다시 잘랐던 아홉 줄(`a22_n_02` 넷, `b11_n_02` 넷, `b12_n_18` 하나)만 바뀌고 나머지는 그대로였습니다. 그때 쓰던 `fixsplit.py` 는 이제 쓰지 않습니다. (2) `tts`: 문법 예문과 같은 문장을 등장인물이 그 과에서 말하면 화면은 그 사람의 음성을 쓰므로, 그 문장은 해설 목소리로 따로 만들지 않습니다. B2.1의 음성은 이것을 고치기 전에 만들어서 쓰이지 않는 파일이 17개 있습니다(예전 단계에도 단계마다 3개에서 12개 있습니다). `check` 의 음성 글자 수도 이 문장들을 빼고 셉니다(B2.1은 94,596자에서 93,589자가 됐습니다).
 
-1. `python3 erwachsene/tools/lektion.py tts 이름 단계` 로 음성이 없는 줄만 모아 음성 목록을 만듭니다(다섯 과는 54묶음, 쉼 표시 포함 약 24,000자, 글자 수만큼 크레딧이 듭니다).
-2. ElevenLabs flow(Eleven v3, `language_code` de)의 TTS 노드 20개에 묶음을 넣어 만듭니다. 2026.11.28까지는 flow `ey7DgxIxSWctcTQ7kvGQ` 에서 만들고, 모두 끝난 뒤 낱말 시각 정렬 노드를 돌렸습니다(음성이 끝나기 전에 돌리면 크레딧이 듭니다). 2026.12.03부터는 flow `Q2dQAj0sNMrVx2tGaiJP` 에서 만들고, 결과에 함께 오는 낱말 시각(`media[].words`)을 `묶음.words.json` 으로 저장합니다. 묶음을 넣은 뒤 실행 전 어림값(`estimate_only`)이 묶음 글자 수의 합과 같은지 봅니다(옮겨 적다가 달라진 곳을 잡습니다. 음성의 어림값은 실제 청구와 같았습니다). 받은 파일(`묶음.mp3`, `묶음.words.json`)을 `python3 erwachsene/tools/lektion.py cut 폴더` 로 잘라 `erwachsene/audio/` 에 넣습니다. 방법은 청소년 교재(`jugend/README.md`)와 같습니다.
+1. `python3 erwachsene/tools/lektion.py tts 이름 단계` 로 음성이 없는 줄만 모아 음성 목록을 만듭니다.
+2. 위 「Eleven v4로 만드는 방법」대로 만들어 내려받고, `python3 erwachsene/tools/lektion.py cut 폴더` 로 잘라 `erwachsene/audio/` 에 넣고, `ton.py pruefen` 으로 견줍니다. 실행 전 어림값(`estimate_only`)이 묶음 글자 수의 합(할인 중이면 그 절반)과 같은지 봅니다(글이 잘못 들어간 곳을 잡습니다. 음성의 어림값은 실제 청구와 같았습니다). 그전에 쓰던 v3의 flow는 `ey7DgxIxSWctcTQ7kvGQ`(2026.11.28까지)와 `Q2dQAj0sNMrVx2tGaiJP`(2026.12.03, TTS 노드 20개, 결과에 낱말 시각이 함께 옴)입니다. flow는 만든 계정에서만 열립니다.
 3. `status.json` 의 `ohne_audio` 에서 그 단계를 빼고 `site` 와 목차 빌드를 다시 실행합니다.
 
-정해 둔 목소리(`tools/lektion.py`의 `CAST`): Jiu는 Nadine, Dohyun은 Andrew, Sora는 Ithaka, Lena는 Lucy, Frau Becker는 Melissa, Markus는 Jonas, Frau Hoffmann은 Bettina, 이름 없는 여자는 Ela, 이름 없는 남자는 Ben, 해설은 Toni. 목소리 설명만 보고 골랐고 만든 음성을 들어 보지는 않았습니다. Dohyun은 처음 고른 Andreas가 소유자에 의해 비활성화되어 있어 Andrew(bNFIvb6Gmmlk9QMIWo7U)로 바꿨습니다. Jiu는 처음에 Leni였는데 2026.11.26에 그 목소리도 소유자가 비활성화해서 Nadine(XFigb6fqZPxl2Q2dFOXN)으로 바꾸고, 한 사람의 목소리가 과마다 달라지지 않게 A1.1 1과부터 5과의 Jiu 대사 29줄도 같은 목소리로 다시 만들어 바꿨습니다. 목소리가 비활성화되면 그 묶음만 실패하고 크레딧은 들지 않습니다. 묶음을 다시 만들 때는 `tts` 를 같은 이름으로 다시 실행하지 않습니다(묶음 번호가 바뀝니다). Lena의 Lucy는 글자당 크레딧이 다른 목소리의 약 2.5배입니다.
+정해 둔 목소리(`tools/lektion.py`의 `CAST`): Jiu는 Nadine, Dohyun은 Andrew, Sora는 Ithaka, Lena는 Lucy, Frau Becker는 Melissa, Markus는 Jonas, Frau Hoffmann은 Bettina, 이름 없는 여자는 Ela, 이름 없는 남자는 Ben, 해설은 Toni. 목소리 설명만 보고 골랐고 만든 음성을 들어 보지는 않았습니다. Dohyun은 처음 고른 Andreas가 소유자에 의해 비활성화되어 있어 Andrew(bNFIvb6Gmmlk9QMIWo7U)로 바꿨습니다. Jiu는 처음에 Leni였는데 2026.11.26에 그 목소리도 소유자가 비활성화해서 Nadine(XFigb6fqZPxl2Q2dFOXN)으로 바꾸고, 한 사람의 목소리가 과마다 달라지지 않게 A1.1 1과부터 5과의 Jiu 대사 29줄도 같은 목소리로 다시 만들어 바꿨습니다. 목소리가 비활성화되면 그 묶음만 실패하고 크레딧은 들지 않습니다. 묶음을 다시 만들 때는 `tts` 를 같은 이름으로 다시 실행하지 않습니다(묶음 번호가 바뀝니다). Lena의 Lucy는 v3로 만들 때 글자당 크레딧이 다른 목소리의 약 2.5배였고, 2026.12.25에 v4로 만들 때는 다른 목소리와 같았습니다.
 
 「대학생 독일어」에서 더한 목소리(2026.12.03): Junho는 Leon(KJGvwDt0zADAAvDmMQEN), Clara는 Ava(AnvlJBAqSLDzEevYr9Ap), Frau Hartmann은 Bettina(Frau Hoffmann과 같은 목소리), Prof. Winkler는 Jonas(Markus와 같은 목소리), Felix는 Andrew(Dohyun과 같은 목소리. B2.1에는 대사가 없고 B2.2의 1과에서 처음 말합니다). 「성인 독일어」의 Dohyun, Markus, Frau Hoffmann이 「대학생 독일어」에 나오지 않아서 목소리를 같이 씁니다. Leon과 Ava는 이 저장소의 다른 교재에서 쓰던 목소리이고, 음성을 만들기 전에 새 계정의 목소리 목록에서 쓸 수 있는 것을 확인했습니다. 이 목소리들도 설명만 보고 골랐습니다. 튜터 Malte, Tobias, 사무실 직원은 이름 없는 남자와 여자 목소리(Ben, Ela)를 씁니다. Malte와 Prof. Winkler가 한 과에 같이 나오므로(2과, 8과) 둘의 목소리는 달라야 합니다. B2.2의 Frau Roth, Frau Vogt, Frau Keller, Frau Lorenz는 이름 없는 여자 목소리(Ela), Tobias, Herr Seidel, 과제 속의 Herr Dr. Pohl은 이름 없는 남자 목소리(Ben)를 씁니다. Frau Roth와 Frau Hartmann, Tobias와 Felix가 같은 과에 나오므로 서로 목소리가 달라야 합니다.
