@@ -4,9 +4,10 @@
 재료
   hoertraining/index.html    듣기 훈련의 줄(원문, 해석, 줄 단위 시작·끝 시각)과 hoertraining/audio/*.mp3
   sprechtraining/data/*.js   말하기 훈련 대화의 줄과 sprechtraining/assets/audio/*.mp3 (MZ 챕터는 쓰지 않음)
+  tools/neu/neu.json         두 앱에 쓸 문장이 모자란 레벨을 채우려고 새로 쓴 짧은 대화와 tools/neu/*.mp3 (화자마다 음원 하나)
 
 하는 일
-  1. 두 앱에서 3–12단어 줄을 모읍니다.
+  1. 세 곳에서 3–12단어(B2·C1은 3–14단어) 줄을 모읍니다.
   2. 글로 보아 받아쓰기에 맞지 않는 줄을 뺍니다(아래 reason() 의 규칙 + tools/ausschluss.json 의 목록).
   3. 음원을 검사해 문장 하나만 깨끗하게 들려줄 수 없는 줄을 뺍니다. 줄마다 자를 자리 또는 뺀 이유를 tools/schnitt.json 에 적습니다.
        듣기 훈련: 전화 음질로 만든 줄, 앞뒤에 쉼이 없어 옆 문장과 떼어 낼 수 없는 줄, 줄 시각이 음원과 맞지 않는 줄,
@@ -21,9 +22,11 @@
 
 세트 구성은 한 번 정해지면 바꾸지 않습니다. 학생의 기록이 세트 id(a1-01)와 문장 id로 저장되기 때문입니다.
 새로 생긴 문장은 그 레벨의 새 세트로 뒤에 붙고, 재료에서 없어진 문장은 세트에서 빠집니다.
+(--nur-sets 를 붙이면 새 문장을 붙이지 않고 sets.json 에 적힌 문장만으로 만듭니다. 골라 둔 문장만 더하고 싶을 때는
+ sets.json 의 레벨 끝에 새 세트의 문장 id 를 직접 적고 --nur-sets 로 실행합니다.)
 (--neu 를 붙이면 세트를 처음부터 다시 짭니다. 학생 기록의 세트 번호와 문장이 어긋나므로 평소에는 쓰지 않습니다.)
 
-실행: python3 diktattraining/tools/build.py [--audio] [--neu]      (ffmpeg, node, numpy 필요)
+실행: python3 diktattraining/tools/build.py [--audio] [--nur-sets] [--neu]      (ffmpeg, node, numpy 필요)
 
 배경음 줄이기
   배경음이 있는 지문의 음성을 새로 만들 때만 DeepFilterNet 의 실행 파일 deep-filter (0.5.6) 가 필요합니다.
@@ -53,17 +56,18 @@ PAD_BEFORE = 0.25       # 음성 파일 앞에 붙이는 무음(초). 재생을 
 PAD_AFTER = 0.30        # 음성 파일 뒤에 붙이는 무음(초)
 ATTEN = 24              # 배경음을 줄이는 한도(dB). 더 세게 줄이면 약한 자음까지 깎입니다.
 SET_SIZE = 10
+MAX_WORDS = {'B2': 14, 'C1': 14}      # 문장의 최대 단어 수. 여기 없는 레벨은 12
 LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1']
 
 # 이름 힌트: 받아쓰기 화면에서 미리 보여 주는 사람 이름·지명·상호 (철자를 들어서는 알 수 없는 말)
 NAMES = set('''
-Anna Aylin Felix Jana Jin Jiyoung Jonas Julia Katharina Lena Levi Lisa Marco Marie Mia Mimi Min-jun Niklas Nina Pablo Piotr
+Anna Aylin Carla Daniel Felix Hana Jana Jin Jiyoung Jonas Julia Katharina Lena Levi Lisa Marco Marie Mia Mimi Min-jun Niklas Nina Pablo Peter Piotr
 Sara Sarah Tim Timo Tobias Tom Vroni
 Albers Aydin Becker Berger Brenner Brückner Böhm Costa Demir Haller Hartl Hartmann Kessler Kim Kraus Krämer Krüger Kühn Lenz
 Lorenz Neumann Nowak Roth Schmidt Schulz Seidel Strauss Vogt Wagner Weber Wendt Yilmaz Yoon
-Achental Berlin Bonn Bremen Freiburg Hamburg Heidelberg Köln Kreuzberg Leipzig München Münster Neukölln Warschau Wien
+Achental Augsburg Berlin Bonn Bremen Freiburg Hamburg Heidelberg Köln Kreuzberg Leipzig München Münster Neukölln Warschau Wien
 Gartenstraße Lindenstraße Brandenburger
-FitPunkt Frischmarkt Silberlinde Telmara Sole Margherita
+FitPunkt Frischmarkt Stradivari Silberlinde Telmara Sole Margherita
 '''.split())
 DIG1 = {'null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'}
 
@@ -107,19 +111,32 @@ def sprech_lines():
     return out
 
 
+def neu_lines():
+    """새로 쓴 대화. 줄 시각은 그 줄이 든 음원(화자마다 하나)에서의 시각입니다."""
+    out = []
+    for dlg in json.load(open(os.path.join(HERE, 'neu', 'neu.json'), encoding='utf-8')):
+        for i, t in enumerate(dlg['lines']):
+            out.append(dict(src='n', lv=dlg['lv'], item=dlg['item'], n=i + 1, de=t['de'], ko=t['ko'], t=t['t'],
+                            audio='diktattraining/tools/neu/' + t['audio'], topic=dlg['topic'], topicKo=dlg['topicKo'], kind=dlg['kind']))
+    return out
+
+
 def sid(l):
     return '%s-%s-%02d' % (l['src'], l['item'], l['n'])
 
 
 # ───────── 2. 글로 고르기 ─────────
+LEN_WHY = '길이(3–12단어, B2·C1은 3–14단어가 아님)'
+
+
 def reason(l, manual):
     """받아쓰기에 맞지 않으면 이유를, 맞으면 None 을 돌려줍니다."""
     s = l['de']
     if sid(l) in manual:
         return manual[sid(l)]
     T = [t for t in (strip_tok(w) for w in s.split()) if t]
-    if not 3 <= nwords(s) <= 12:
-        return '길이(3–12단어가 아님)'
+    if not 3 <= nwords(s) <= MAX_WORDS.get(l['lv'], 12):
+        return LEN_WHY
     if '…' in s or '...' in s:
         return '말줄임'
     if re.search(r'\b(z\. ?B\.|usw\.|ca\.|Dr\.|bzw\.|d\. ?h\.|Nr\.|Str\.|etc\.|u\. ?a\.)', s):
@@ -286,10 +303,9 @@ def analyze_passage(src, L, want):
     runs = runs_of(median3(e) <= thr, 6)                # 60ms 이상 이어지는 무음
     dur = len(x) / SR
     out = {}
-    for l in L:
+    for k, l in enumerate(L):                           # L 은 이 음원에 든 줄(순서대로)
         if l['n'] not in want:
             continue
-        k = l['n'] - 1
         if not l.get('t'):
             out[str(l['n'])] = dict(aus='줄 시각이 없음')
             continue
@@ -371,23 +387,22 @@ def analyze_s(src, text):
     return dict(sig=signature(src), fade=fade) if ok else dict(sig=signature(src), aus=why)
 
 
-def audio_plan(cands, all_h, schnitt):
+def audio_plan(cands, passages, schnitt):
     """글로 고른 줄(cands)마다 음원을 검사해 schnitt 를 채웁니다. 음원이 바뀌지 않은 줄은 다시 검사하지 않습니다."""
     by = collections.defaultdict(list)
-    for l in all_h:
-        by[l['item']].append(l)
+    for l in passages:
+        by[l['audio']].append(l)
     want = collections.defaultdict(set)
     for l in cands:
-        if l['src'] == 'h':
+        if l['src'] != 's':
             want[l['audio']].add(l['n'])
-    items = {l['audio']: l['item'] for l in cands if l['src'] == 'h'}
     for rel in sorted(want):
         src = os.path.join(ROOT, rel)
         ent = schnitt.get(rel)
         if ent and ent.get('sig') == signature(src) and all(str(n) in ent['lines'] for n in want[rel]):
             continue
         print('음원 검사:', rel, flush=True)
-        new = analyze_passage(src, by[items[rel]], want[rel])
+        new = analyze_passage(src, by[rel], want[rel])
         if ent and ent.get('sig') == new['sig']:
             ent['lines'].update(new['lines'])
         else:
@@ -404,7 +419,7 @@ def audio_plan(cands, all_h, schnitt):
 
 def audio_reason(l, schnitt):
     ent = schnitt[l['audio']]
-    if l['src'] == 'h':
+    if l['src'] != 's':
         return ent['lines'][str(l['n'])].get('aus')
     return ent.get('aus')
 
@@ -472,7 +487,7 @@ def make_audio(sel, schnitt, force):
     for rel in sorted(todo):
         src = os.path.join(ROOT, rel)
         ent = schnitt[rel]
-        if todo[rel][0][0]['src'] == 'h':
+        if todo[rel][0][0]['src'] != 's':
             rate = 32000
             y = decode(denoised(src) if ent['noisy'] else src, rate)
             for l, dst in todo[rel]:
@@ -524,14 +539,15 @@ def check_clips(sel):
 
 # ───────── 5. 세트 ─────────
 def order_level(sel_lv):
-    """듣기 훈련 지문과 말하기 훈련 대화를 고르게 섞은 순서(지문 안에서는 줄 순서 그대로)"""
+    """듣기 훈련 지문, 말하기 훈련 대화, 새로 쓴 대화를 고르게 섞은 순서(지문 안에서는 줄 순서 그대로)"""
     groups = collections.OrderedDict()
     for l in sel_lv:
         groups.setdefault((l['src'], l['item']), []).append(l)
     hs = [k for k in groups if k[0] == 'h']
     ss = [k for k in groups if k[0] == 's']
+    ns = [k for k in groups if k[0] == 'n']
     pos = {}
-    for arr in (hs, ss):
+    for arr in (hs, ss, ns):
         for i, k in enumerate(arr):
             pos[k] = (i + 0.5) / len(arr)
     keys = sorted(groups, key=lambda k: (pos[k], k[0]))
@@ -552,14 +568,15 @@ def chunk(ids):
 def main():
     force = '--audio' in sys.argv
     manual = json.load(open(os.path.join(HERE, 'ausschluss.json'), encoding='utf-8'))
-    all_h = hoer_lines()
-    lines = all_h + sprech_lines()
+    nur_sets = '--nur-sets' in sys.argv
+    passages = hoer_lines() + neu_lines()
+    lines = passages + sprech_lines()
     dropped = collections.Counter()
     cands = []
     for l in lines:
         r = reason(l, manual)
         if r:
-            if r != '길이(3–12단어가 아님)':
+            if r != LEN_WHY:
                 dropped[r] += 1
         else:
             cands.append(l)
@@ -567,7 +584,7 @@ def main():
     # 음원 검사: 자를 자리를 정하고, 깨끗하게 들려줄 수 없는 줄을 뺍니다.
     schnitt_path = os.path.join(HERE, 'schnitt.json')
     schnitt = json.load(open(schnitt_path, encoding='utf-8')) if os.path.exists(schnitt_path) else {}
-    audio_plan(cands, all_h, schnitt)
+    audio_plan(cands, passages, schnitt)
     json.dump(schnitt, open(schnitt_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     sel, seen, adrop = [], set(), collections.Counter()
     for l in cands:
@@ -581,13 +598,20 @@ def main():
             continue
         seen.add(key)
         sel.append(l)
+    # 세트: 이미 정해진 구성은 그대로 두고, 새 문장만 새 세트로 붙입니다. --nur-sets 이면 새 문장은 쓰지 않습니다.
+    sets_path = os.path.join(HERE, 'sets.json')
+    frozen = json.load(open(sets_path, encoding='utf-8')) if os.path.exists(sets_path) and '--neu' not in sys.argv else {}
+    if nur_sets:
+        fixed = {i for ss in frozen.values() for s in ss for i in s}
+        lost = sorted(fixed - {sid(l) for l in sel})
+        if lost:
+            print('세트에 있지만 쓸 수 없는 문장 %d개: %s' % (len(lost), ', '.join(lost)))
+        print('쓰지 않고 남겨 둔 새 문장 %d개' % sum(1 for l in sel if sid(l) not in fixed))
+        sel = [l for l in sel if sid(l) in fixed]
     by_id = {sid(l): l for l in sel}
 
     made = make_audio(sel, schnitt, force)
 
-    # 세트: 이미 정해진 구성은 그대로 두고, 새 문장만 새 세트로 붙입니다.
-    sets_path = os.path.join(HERE, 'sets.json')
-    frozen = json.load(open(sets_path, encoding='utf-8')) if os.path.exists(sets_path) and '--neu' not in sys.argv else {}
     sets = {}
     for lv in LEVELS:
         old = [[i for i in s if i in by_id] for s in frozen.get(lv, [])]
