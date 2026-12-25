@@ -3103,7 +3103,6 @@ function TtsBtn({ text, word, small, title }) {
 function masteryStat(m) {
   if (!m || !m.rated && !m.learned) return { key: 'new', label: '미학습', color: '#5F6B65', bg: '#F1EFEA' };
   if (m.learned) return { key: 'learned', label: '학습됨', color: '#2B7A4B', bg: '#E8F5ED' };
-  if (m.streak > 0) return { key: 'prog', label: `학습 중 ${m.streak}/2`, color: '#1C4C99', bg: '#E6EFFB' };
   return { key: 'needs', label: '학습 필요', color: '#C0392B', bg: '#FBEDEA' };
 }
 
@@ -3244,15 +3243,6 @@ function HintPopup({ word, level, onMore, onReveal, onClose }) {
     lv < max && React.createElement("button", { className: "hint-more pri", onClick: onReveal }, '뜻 보기')))),
     document.body);
 }
-// 첫 「알아요」 뒤 두 번째를 셀 수 있는 때(4시간 뒤)를 알려 준다
-function waitMsg(m) {
-  if (!m || m.learned || m.streak !== 1 || !m.ts) return '';
-  const at = m.ts + 4 * 3600000, now = Date.now();
-  if (now >= at) return '첫 확인 완료 — 지금 「알아요」를 한 번 더 누르면 학습됨';
-  const d = new Date(at), t = new Date(), p = (n) => String(n).padStart(2, '0');
-  const day = d.toDateString() === t.toDateString() ? '오늘' : '내일';
-  return `첫 확인 완료 — ${day} ${p(d.getHours())}:${p(d.getMinutes())} 이후에 한 번 더 「알아요」를 누르면 학습됨`;
-}
 const WZ_KEY = 'voka-wz', WZ_LIST = [['xs', '가'], ['s', '가'], ['m', '가'], ['l', '가']];
 function wzGet() {try {const v = localStorage.getItem(WZ_KEY);return WZ_LIST.some((x) => x[0] === v) ? v : 'm';} catch (e) {return 'm';}}
 function wzApply(v) {const d = document.documentElement;if (v === 'm') d.removeAttribute('data-wz');else d.setAttribute('data-wz', v);}
@@ -3327,7 +3317,7 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
     ),
 
     React.createElement("div", { className: "wcard-rate" },
-    React.createElement("span", { className: "wcard-rate-label" }, waitMsg(mastery) || "스스로 점검 — 이 단어를 외웠나요?"),
+    React.createElement("span", { className: "wcard-rate-label" }, "스스로 점검 — 이 단어를 외웠나요?"),
     React.createElement("div", { className: "wcard-rate-btns" },
     React.createElement("button", { className: `wc-rate-btn wc-dunno ${dunno ? 'on' : ''}`, onClick: () => onRate(false) }, "몰라요"),
     React.createElement("button", { className: `wc-rate-btn wc-know ${known ? 'on' : ''}`, onClick: () => onRate(true) }, "알아요")
@@ -3381,7 +3371,6 @@ function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, 
   const revealedCount = dayWords.filter((_, i) => revealed[`${dayIndex}-${i}`]).length;
   const allRevealed = revealedCount === dayWords.length;
   const learnedCount = dayWords.filter((_, i) => {const m = mastery[globalStart + i];return m && m.learned;}).length;
-  const waitCount = dayWords.filter((_, i) => {const m = mastery[globalStart + i];return m && m.rated && !m.learned && m.streak > 0;}).length;
   const needCount = dayWords.filter((_, i) => {const m = mastery[globalStart + i];return m && m.rated && !m.learned && !(m.streak > 0);}).length;
   // 휴대폰에서는 글자 크기 · 듣기 · 발음 설정을 「설정」 단추 안에 접어 둔다(2026.12.18, <style id="voka-today-css">)
   const [more, setMore] = useState(false);
@@ -3406,7 +3395,7 @@ function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, 
         background: '#F1EFEA', borderRadius: '9px', fontSize: '12px', color: '#5f5a50', lineHeight: 1.5
       } },
     React.createElement("span", { style: { flexShrink: 0, fontWeight: 700, color: '#1C4C99' } }, "회차 기록"),
-    React.createElement("span", null, "각 단어를 ", React.createElement("strong", null, "알아요"), "로 ", React.createElement("strong", null, "두 번"), " 확인하면 ", React.createElement("strong", null, "학습됨"), "이 됩니다. 두 번째는 첫 확인에서 4시간이 지난 뒤에 셉니다(다음 Day의 누적 복습에서 다시 누르면 됩니다). ", React.createElement("strong", null, "몰라요"), "를 누르면 학습 필요 상태가 되고 횟수가 초기화되며, 그 단어는 ", React.createElement("strong", null, "복습"), " 탭에 모입니다.")
+    React.createElement("span", null, React.createElement("strong", null, "알아요"), "를 누르면 ", React.createElement("strong", null, "학습됨"), "이 됩니다. 학습됨이 된 단어는 3일 뒤부터 허브의 ", React.createElement("strong", null, "오늘 복습"), "에 나옵니다. ", React.createElement("strong", null, "몰라요"), "를 누르면 학습 필요 상태가 되고, 그 단어는 ", React.createElement("strong", null, "복습"), " 탭에 모입니다.")
     );
   return (
     React.createElement("div", { className: "study-view" },
@@ -3427,7 +3416,6 @@ function StudyView({ dayIndex, dayWords, globalStart, revealed, onToggleReveal, 
     window.TtsPanel && React.createElement("div", { className: "sb-opt sb-tts" }, React.createElement(window.TtsPanel, null)),
     React.createElement("span", { className: "study-count", style: { display: 'flex', gap: '12px', alignItems: 'center' } },
     React.createElement("span", { style: { color: '#2B7A4B', fontWeight: 700 } }, "학습됨 ", learnedCount),
-    React.createElement("span", { style: { color: '#1C4C99', fontWeight: 700 } }, "확인 대기 ", waitCount),
     React.createElement("span", { style: { color: '#C0392B', fontWeight: 700 } }, "학습 필요 ", needCount),
     React.createElement("span", { style: { color: '#5f6b65' } }, "/ ", dayWords.length)
     )
@@ -3578,28 +3566,14 @@ function fcMemSet(scope, v) {
 }
 function fcShuffle(a) {for (let i = a.length - 1; i > 0; i--) {const j = Math.floor(Math.random() * (i + 1));const t = a[i];a[i] = a[j];a[j] = t;}return a;}
 function fcKo(ko) {const raw = String(ko || '');const pos = (raw.match(/\[([^\]]*)\]\s*$/) || [])[1] || '';return { mean: raw.replace(/\s*·?\s*\[[^\]]*\]\s*$/, '').trim() || raw, pos };}
-// 알아요·몰라요를 누른 뒤 잠깐 보여 줄 말. 판정과 기록은 App 의 rateWord 가 한다(규칙은 같다: 두 번째 「알아요」는 첫 번째에서 4시간 뒤부터 센다)
+// 알아요·몰라요를 누른 뒤 잠깐 보여 줄 말. 판정과 기록은 App 의 rateWord 가 한다(규칙은 같다: 「알아요」 한 번이면 학습됨)
 function fcOutcome(m, known) {
   if (!known) return { t: '학습 필요 · 복습 탭에 모입니다', k: 'no' };
-  const cur = m || {};
-  if (cur.learned) return { t: '학습됨 유지', k: 'ok' };
-  if (cur.streak === 1 && cur.ts && Date.now() - cur.ts < 4 * 3600000) {
-    const when = (waitMsg(cur).match(/(오늘|내일) \d\d:\d\d/) || [''])[0];   // waitMsg 가 알려 주는 때(「오늘 14:30」)만 빌려 쓴다
-    return { t: (when ? when + ' 이후에' : '4시간 뒤에') + ' 다시 누르면 학습됨', k: 'wait' };
-  }
-  if ((cur.streak || 0) + 1 >= 2) return { t: '학습됨', k: 'ok' };
-  return { t: '학습 중 1/2 · 4시간 뒤에 한 번 더', k: 'prog' };
+  return { t: m && m.learned ? '학습됨 유지' : '학습됨', k: 'ok' };
 }
 
 // 휴대폰 폭(640px 이하)인지. 보기 방식을 고른 적이 없으면 휴대폰은 플래시카드로 연다(eng-2 App, 2026.12.18)
 function fcPhone() {try {return !!(window.matchMedia && window.matchMedia('(max-width: 640px)').matches);} catch (e) {return false;}}
-// 「오늘 14:30」·「내일 09:10」·「지금」: 확인 대기 단어를 다시 확인할 수 있는 때
-function fcWhen(at) {
-  const now = Date.now();
-  if (at <= now) return '지금';
-  const d = new Date(at),t = new Date(),p = (n) => String(n).padStart(2, '0');
-  return (d.toDateString() === t.toDateString() ? '오늘 ' : '내일 ') + p(d.getHours()) + ':' + p(d.getMinutes()) + ' 이후';
-}
 // 마친 화면의 오늘의 목표. 허브가 launch 때 연결한 window.__VOKA_TODAY 로 센다(방금 누른 기록이 저장된 뒤에 세도록 0.7초 기다림)
 function FcGoal() {
   const [g, setG] = useState(null);
@@ -3759,12 +3733,11 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
 
   const frontDe = cfg.dir !== 'kd';
   const cnt = (d) => skipOf(d) ? d.items.filter((it) => !isLearned(it.g)).length : d.items.length;
-  // 확인 대기: 알아요를 한 번 눌러 두 번째 확인(4시간 뒤)을 기다리는 단어. 학습 필요: 몰라요로 둔 단어(2026.12.18에 둘을 나눔)
-  let nLearn = 0,nWait = 0,nNeed = 0,waitAt = 0;
+  // 학습됨: 알아요로 둔 단어. 학습 필요: 몰라요로 둔 단어
+  let nLearn = 0,nNeed = 0;
   R.items.forEach((it) => {
     const m = mastery[it.g];
     if (m && m.learned) nLearn++;else
-    if (m && m.rated && m.streak > 0) {nWait++;if (m.ts && (!waitAt || m.ts < waitAt)) waitAt = m.ts;} else
     if (m && m.rated) nNeed++;
   });
 
@@ -3779,9 +3752,8 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
     React.createElement("button", { type: "button", className: "pri wide", onClick: tap(toggleSkip) }, "학습됨 포함해서 보기")));
 
   } else if (!cur) {
-    // 마친 화면(2026.12.18): 오늘의 목표, 알아요·몰라요 수, 확인 대기 단어가 언제 학습됨이 되는지, 기록 지키기 안내(회원 가입 · 홈 화면에 추가)
-    const waitTxt = nWait > 0 ? ['알아요로 둔 ', React.createElement("b", { key: 'w' }, nWait, '개'), '는 ', fcWhen(waitAt + 4 * 3600000), ' 다시 확인하면 학습됨이 됩니다.'] :
-    nLearn === total ? '모든 카드가 학습됨입니다.' : '알아요를 4시간 넘게 띄워 두 번 확인하면 학습됨이 됩니다.';
+    // 마친 화면(2026.12.18): 오늘의 목표, 알아요·몰라요 수, 학습됨이 된 단어가 언제 다시 나오는지, 기록 지키기 안내(회원 가입 · 홈 화면에 추가)
+    const waitTxt = nLearn === total ? '모든 카드가 학습됨입니다.' : '알아요로 둔 단어는 학습됨이 되고, 3일 뒤부터 허브의 「오늘 복습」에 나옵니다.';
     inner =
     React.createElement("div", { className: "fc-done" },
     React.createElement("h3", null, "카드 ", total, "장을 모두 봤습니다"),
@@ -3831,8 +3803,8 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
     (cur.tags || []).map((t, i) => React.createElement("span", { key: i, className: 'fc-tag fc-tag-' + t.k }, t.t)),
     React.createElement("span", { className: "fc-badge", style: { color: st.color, background: st.bg } }, st.label)),
     face,
-    React.createElement("div", { className: 'fc-foot' + (R.flip && !waitMsg(m) ? ' gen' : '') },
-    R.flip ? waitMsg(m) || '스스로 점검 — 이 단어를 외웠나요?' :
+    React.createElement("div", { className: 'fc-foot' + (R.flip ? ' gen' : '') },
+    R.flip ? '스스로 점검 — 이 단어를 외웠나요?' :
     React.createElement(React.Fragment, null, FLIP_ICON, React.createElement("span", null, frontDe ? '카드를 누르면 뜻이 보입니다' : '카드를 누르면 독일어가 보입니다', React.createElement("span", { className: "tch" }, " · 옆으로 밀면 다음 카드")))));
     after =
     React.createElement(React.Fragment, null,
@@ -3870,7 +3842,7 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
     React.createElement("div", { className: "fc-bar-t", "aria-hidden": "true" }, React.createElement("i", { style: { width: (total ? Math.round(Math.min(R.idx, total) / total * 100) : 0) + '%' } })),
     React.createElement("span", { className: "fc-cnt" }, total ? Math.min(R.idx + 1, total) : 0, " / ", total),
     R.only ? React.createElement("span", { className: "fc-only" }, "몰라요 단어만") :
-    React.createElement("span", { className: "fc-stat" }, React.createElement("b", { className: "ok" }, "학습됨 ", nLearn), React.createElement("b", { className: "wait" }, "확인 대기 ", nWait), React.createElement("b", { className: "no" }, "학습 필요 ", nNeed))),
+    React.createElement("span", { className: "fc-stat" }, React.createElement("b", { className: "ok" }, "학습됨 ", nLearn), React.createElement("b", { className: "no" }, "학습 필요 ", nNeed))),
 
     React.createElement("div", { className: 'fc-stage' + (cur ? '' : ' end') },
     inner,
@@ -4198,7 +4170,8 @@ const LOG_KEY = window.__CFG.logKey;
 const OLD_STORAGE_KEY = window.__CFG.oldKey + '-s';
 const OLD_LOG_KEY = window.__CFG.oldKey + '-l';
 const LOG_MAX = 1500;
-const STREAK_GAP_MS = 4 * 60 * 60 * 1000;
+// 지금 「몰라요」로 둔 단어(학습 필요)인가(허브의 VSRS.dunno). 복습 대상·오답 노트·백업의 이월 후보가 이 기준 하나를 쓴다
+const isDunno = (m) => window.VokaSrs.dunno(m);
 const WEEK_NO = parseInt((STORAGE_KEY.match(/-w(\d+)-/) || [])[1] || '0');
 (function migrateKeys() {try {
     if (!localStorage.getItem(STORAGE_KEY) && localStorage.getItem(OLD_STORAGE_KEY)) localStorage.setItem(STORAGE_KEY, localStorage.getItem(OLD_STORAGE_KEY));
@@ -4352,6 +4325,12 @@ const CARRY = (Array.isArray(SAVED.carry) ? SAVED.carry : []).filter((c) => c &&
 });
 const carrySlim = (c) => {const o = { de: c.de, ko: c.ko, ex: c.ex, exKo: c.exKo, from: c.from || 0 };if (c.i !== undefined) o.i = c.i;return o;};
 const WORDS = WORDS_BASE.concat(CARRY);
+// 「알아요」 한 번이면 학습됨(2026.12.26). 예전 규칙에서 「알아요」를 한 번 누르고 두 번째를 기다리던 기록은 허브가 주차를 열기 전에
+// 학습됨으로 바꿔 적는다(VONE). 그래도 남아 있는 기록은 여기서 학습됨으로 읽고, 다음에 저장할 때 그대로 적힌다
+if (SAVED.mastery && typeof SAVED.mastery === 'object') Object.keys(SAVED.mastery).forEach((g) => {
+  const one = window.VokaSrs.once(SAVED.mastery[g], WORDS[g] && WORDS[g].i !== undefined ? WORDS[g].i : +g);
+  if (one) SAVED.mastery[g] = one;
+});
 const isCarry = (g) => g >= TOTAL;
 
 function fmtDate(ts) {
@@ -4411,7 +4390,7 @@ function txtBar(pct) {
 function carryWordsFrom(state) {
   const s = new Set();
   Object.keys(state.wrongMap || {}).forEach((g) => s.add(parseInt(g)));
-  Object.entries(state.mastery || {}).forEach(([g, m]) => {if (m && m.rated && !m.learned) s.add(parseInt(g));});
+  Object.entries(state.mastery || {}).forEach(([g, m]) => {if (isDunno(m)) s.add(parseInt(g));});
   return [...s].filter((g) => WORDS[g] && !(state.reviewCleared || {})[g]).sort((a, b) => a - b)
     .map((g) => carrySlim({ ...WORDS[g], from: WORDS[g].from || WEEK_NO }));
 }
@@ -4569,7 +4548,7 @@ function buildWrongNote(wrongMap, mastery, reviewCleared) {
   const note = {};
   const put = (g, src) => {g = parseInt(g);if (!WORDS[g]) return;if (!note[g]) note[g] = { g, word: WORDS[g], wrong: 0, last: '', dunno: false, cleared: !!(reviewCleared && reviewCleared[g]) };return note[g];};
   Object.entries(wrongMap || {}).forEach(([g, v]) => {const e = put(g);if (!e) return;if (v && typeof v === 'object') {e.wrong = v.n || 1;e.last = v.last || '';} else e.wrong = 1;});
-  Object.entries(mastery || {}).forEach(([g, m]) => {if (m && m.rated && !m.learned) {const e = put(g);if (e) e.dunno = true;}});
+  Object.entries(mastery || {}).forEach(([g, m]) => {if (isDunno(m)) {const e = put(g);if (e) e.dunno = true;}});
   Object.keys(reviewCleared || {}).forEach((g) => {const e = put(g);if (e) e.cleared = true;});
   return Object.values(note).sort((a, b) => a.g - b.g).map((e) => {
     const open = (e.wrong > 0 && !e.cleared) || (e.dunno && !(mastery[e.g] && mastery[e.g].learned));
@@ -4589,8 +4568,8 @@ const GUIDE_LIST =
 React.createElement("ol", null,
     React.createElement("li", null, React.createElement("b", null, "먼저 떠올린 뒤"), " 뜻 확인"),
     React.createElement("li", null, React.createElement("b", null, "알아요·몰라요"), "를 정직하게 체크"),
-    React.createElement("li", null, React.createElement("b", null, "알아요"), "를 4시간 넘게 띄워 ", React.createElement("b", null, "두 번"), " 누르면 학습됨"),
-    React.createElement("li", null, "빨강(학습 필요)·파랑(학습 중) 단어만 ", React.createElement("b", null, "집중 반복")),
+    React.createElement("li", null, React.createElement("b", null, "알아요"), "는 학습됨, ", React.createElement("b", null, "몰라요"), "는 학습 필요"),
+    React.createElement("li", null, "빨강(학습 필요) 단어를 ", React.createElement("b", null, "집중 반복")),
     React.createElement("li", null, "단어는 ", React.createElement("b", null, "예문과 함께"), " 외우기"),
     React.createElement("li", null, "다른 날 나눠 보는 ", React.createElement("b", null, "간격 반복")),
     React.createElement("li", null, "테스트로 확인 — ", React.createElement("b", null, "한→독 주관식"), "을 맞혀야 통과"),
@@ -4758,12 +4737,13 @@ function LogView({ log, name, portal, studyProg, testProg, results, tally, revie
     const g = TOTAL + i, m = mastery && mastery[g];
     return n + (reviewCleared && reviewCleared[g] || m && m.learned && !(wrongMap && wrongMap[g]) ? 1 : 0);
   }, 0);
-  // 오답 노트에 들어온 까닭. 오답 기록도 지금의 몰라요도 없는 단어는 몰라요로 복습 대상이 되었다가 학습된 단어다
+  // 오답 노트에 들어온 까닭. 오답 기록도 지금의 몰라요도 없는 단어는 복습 테스트를 통과한 단어다
+  // (2026.12.26 까지는 「알아요」를 한 번 누른 단어도 복습 대상이어서, 「몰라요」를 누른 적이 없는 단어일 수 있다)
   const whyOf = (w) => {
     const why = [];
     if (w.wrong > 0) why.push(`오답 ${w.wrong}회`);
     if (w.dunno) why.push('몰라요');
-    if (!why.length) why.push(mastery && mastery[w.g] && mastery[w.g].learned ? '몰라요 → 학습됨' : '복습 테스트 통과');
+    if (!why.length) why.push('복습 테스트 통과');
     return why.join(', ');
   };
   // 진행률은 지금까지 손댄 Day 까지의 단어 수를 기준으로 본다. 주차 전체를 기준으로 하면 Day 1 을 완벽히 끝내도 진행률이 1/7 이라
@@ -4798,7 +4778,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, tally, revie
     L.push('   (진행률 50% + 정답률 50%)');
     L.push('');
     L.push('── 학습 현황 ────────────────────────');
-    L.push(`학습됨       : ${studyProg} / ${TOTAL} 단어 (${pctOf(studyProg, TOTAL)}%)  — 알아요 2회(4시간 간격)`);
+    L.push(`학습됨       : ${studyProg} / ${TOTAL} 단어 (${pctOf(studyProg, TOTAL)}%)  — 알아요로 둔 단어`);
     L.push(`테스트 통과   : ${testProg} / ${TOTAL} 단어 (${pctOf(testProg, TOTAL)}%)  — 한→독 주관식 정답`);
     if (acc.checked > 0) {
       L.push(`테스트 정답률 : ${accPct}% — 답 ${acc.checked}회 중 정답 ${acc.correct}회 (틀린 뒤 다시 푼 답 포함, 객관식 1 : 주관식 2 가중)`);
@@ -5079,7 +5059,7 @@ function ReviewView({ pool, mastery, onRate, wrongMap, view, onTest }) {
         open &&
         React.createElement("div", { style: { display: 'flex', gap: '8px' } },
         React.createElement("button", { className: "btn-check", style: { whiteSpace: 'nowrap', background: '#2B7A4B', color: '#fff', borderColor: '#2B7A4B' },
-          onClick: () => onRate(g, true) }, "알아요 ", m.learned ? '✓' : `${m.streak || 0}/2`),
+          onClick: () => onRate(g, true) }, m.learned ? "알아요 ✓" : "알아요"),
         React.createElement("button", { className: "btn-check", style: { whiteSpace: 'nowrap', background: '#fff', color: '#C0392B', borderColor: '#C0392B' },
           onClick: () => {onRate(g, false);setShow((p) => ({ ...p, [g]: false }));} }, "몰라요")
         )
@@ -5273,7 +5253,7 @@ function App() {
   const reviewPool = useMemo(() => {
     const s = new Set();
     Object.keys(wrongMap).forEach((g) => s.add(parseInt(g)));
-    Object.entries(mastery).forEach(([g, m]) => {if (m && m.rated && !m.learned) s.add(parseInt(g));});
+    Object.entries(mastery).forEach(([g, m]) => {if (isDunno(m)) s.add(parseInt(g));});
     return [...s].filter((g) => WORDS[g] && !reviewCleared[g]).sort((a, b) => a - b);
   }, [wrongMap, mastery, reviewCleared]);
   const reviewPass = useCallback((g, detail) => {
@@ -5331,25 +5311,12 @@ function App() {
       const cur = prev[gIdx] || { streak: 0, learned: false, rated: false };
       let next;
       if (known) {
-        const now = Date.now();
-        // 같은 자리에서 연달아 두 번 누른 것은 외운 것으로 치지 않는다: 첫 「알아요」에서 4시간이 지나야 두 번째를 센다
-        if (!cur.learned && cur.streak === 1 && cur.ts && now - cur.ts < STREAK_GAP_MS) return prev;
-        const streak = (cur.learned ? 2 : cur.streak || 0) + 1;
-        const learned = streak >= 2;
-        next = { streak, learned, rated: true, ts: now };
-        if (learned) {   // 복습 일정: 학습됨이 된 날부터 3·7·14·30·60일 뒤(허브의 「오늘 복습」에서 확인할 때마다 다음 단계로)
-          next.rv = cur.learned && cur.rv !== undefined ? cur.rv : 0;
-          next.due = cur.learned && cur.due ? cur.due : window.VokaSrs ? window.VokaSrs.today() + window.VokaSrs.GAPS[0] : 0;
-        } else {   // 「몰라요」 뒤의 첫 「알아요」: 몰라요로 표시한 시각과 그 뒤에 한→독 주관식을 통과한 시각을 학습됨이 될 때까지 이어 적는다(VSRS.lapsed)
-          if (cur.no) next.no = cur.no;else
-          if (cur.no0 || cur.rated && !(cur.streak > 0)) next.no0 = cur.no0 || cur.ts;
-          if (cur.ok) next.ok = cur.ok;
-        }
-        if (w) {
-          if (learned && !cur.learned) addLog('complete', `학습됨 — ${wl(w)} · 알아요 2회`);else
-          if (learned) addLog('complete', `학습됨 유지 — ${wl(w)} · 알아요`);else
-          addLog('study', `학습 중 ${streak}/2 — ${wl(w)} · 알아요`);
-        }
+        // 「알아요」 한 번이면 학습됨(2026.12.26). 전에는 4시간 넘게 띄워 두 번 눌러야 했다
+        next = { streak: 2, learned: true, rated: true, ts: Date.now() };
+        // 복습 일정: 학습됨이 된 날부터 3·7·14·30·60일 뒤(허브의 「오늘 복습」에서 확인할 때마다 다음 단계로)
+        next.rv = cur.learned && cur.rv !== undefined ? cur.rv : 0;
+        next.due = cur.learned && cur.due ? cur.due : window.VokaSrs ? window.VokaSrs.today() + window.VokaSrs.GAPS[0] : 0;
+        if (w) addLog('complete', cur.learned ? `학습됨 유지 — ${wl(w)} · 알아요` : `학습됨 — ${wl(w)} · 알아요`);
       } else {
         next = { streak: 0, learned: false, rated: true, ts: Date.now() };
         next.no = next.ts;
@@ -10864,7 +10831,9 @@ window.VokaFix = VFIX;
    · 복습 일정: 학습됨이 된 단어는 3·7·14·30·60일 뒤(due, 날짜 번호)에 「오늘 복습」에 나온다. 맞히면 다음 단계(rv), 틀리면 학습 필요로 돌아가 다음 날 다시 나온다(sr).
      기록 칸: mastery[g] = { streak, learned, rated, ts, rv, due, sr, no, no0, ok }. rv·due·sr·no·ok 이 없는 예전 기록도 그대로 읽는다.
      no(2026.12.23부터): 「몰라요」로 표시한 시각. 학습됨이 될 때까지 이어 적는다. ok(2026.12.23부터): 학습됨이 아닌 단어가 한→독 주관식 테스트를 통과한 시각. 「몰라요」를 누르면 지운다.
-     no0: no 가 없던 예전 「몰라요」 기록에서 이어 온 시각(그 뒤에 테스트를 통과했는지 ok 로는 알 수 없음). lapsed() 가 읽는다. */
+     no0: no 가 없던 예전 「몰라요」 기록에서 이어 온 시각(그 뒤에 테스트를 통과했는지 ok 로는 알 수 없음). lapsed() 가 읽는다.
+     「알아요」 한 번이면 학습됨이다(2026.12.26). 그 전에는 4시간 넘게 띄워 두 번 눌러야 했고, 한 번 누른 기록은 { streak: 1, learned: false } 였다(확인 대기).
+     남아 있는 그 기록은 once() 로 학습됨 기록으로 읽고(scan), VONE 이 주차 기록에 바꿔 적는다. */
 var VSRS = (function () {
   var DAYMS = 86400000, GAPS = [3, 7, 14, 30, 60];
   var START = Math.round(new Date(2026, 10, 27).getTime() / DAYMS);   // 복습 일정을 넣은 날. 그 전에 학습됨이 된 단어는 이날부터 14일에 걸쳐 나눠 나온다
@@ -10876,7 +10845,7 @@ var VSRS = (function () {
   function get(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   /* base: 레벨(seq, gone, words). views: [{ prefix, seq, ids }] 전체 학습과 시험용 학습 */
   function scan(base, views) {
-    var out = {}, find = null;
+    var out = {}, find = null, T = today();
     var word = function (v, pos) {
       var id = v.ids ? v.ids[pos] : pos; if (id === undefined) return null;
       var w = base.seq[id]; if (w) return w;
@@ -10901,6 +10870,7 @@ var VSRS = (function () {
         Object.keys(m).forEach(function (g) {
           var r = m[g]; if (!r || typeof r !== 'object') return;
           var wd = at(+g); if (!wd) return;
+          r = once(r, wd.i, T) || r;                                        // 예전 규칙의 「확인 대기」 기록은 학습됨으로 읽는다
           var c = out[wd.i] || (out[wd.i] = { m: null, t: false, loc: null });
           if (!c.m || (r.ts || 0) > (c.m.ts || 0)) { c.m = r; c.loc = { px: v.prefix, k: k, g: +g }; }
           if (r.learned) c.ok = Math.max(c.ok || 0, +r.ts || 0);            // c.ok: 마지막으로 다시 외운 시각(학습됨, 몰라요 뒤 한→독 주관식 통과)
@@ -10939,6 +10909,22 @@ var VSRS = (function () {
       });
     });
   }
+  /* 지금 「몰라요」로 둔 단어(학습 필요)인가. 주차 학습 화면의 복습 대상·오답 노트·백업의 이월 후보(eng-2 isDunno)와
+     다음 주차 이월(unresolvedBefore)이 이 기준 하나를 쓴다. 복습 대상 = 테스트에서 틀린 단어 + 지금 「몰라요」로 둔 단어.
+     2026.12.26 까지는 평가했고 학습됨이 아닌 단어(rated && !learned)를 모두 넣었는데, 그때는 「알아요」를 한 번 누른 단어도 학습됨이 아니어서
+     (확인 대기) 틀린 적이 없어도 복습 · 복습 테스트에 나오고 다음 주차로 이월되었다(오늘 외운 단어가 모두 복습 테스트에 나옴) */
+  function dunno(m) { return !!(m && m.rated && !m.learned && !(m.streak > 0)); }
+  /* 예전 규칙(「알아요」 두 번)의 「확인 대기」 기록(알아요 한 번, 학습됨 아님)을 학습됨으로 바꾼 기록. 바꿀 기록이 아니면 null.
+     · ts(알아요를 누른 때)는 그대로 둔다: 오늘 학습한 단어 수와, 기기끼리 합칠 때의 차례(나중 것)가 달라지지 않는다.
+     · 복습 날짜(due)는 알아요를 누른 날 + 3일. 그날이 지났거나 가까우면 바꾸는 날(day) 다음 날부터 14일에 나눈다(단어 번호 % 14).
+       한 번에 바뀌는 단어가 많아도 「오늘 복습」에 몰려 나오지 않는다.
+     · ok(한→독 주관식을 통과한 시각)는 남긴다: 기기끼리 합칠 때 같은 평가(ts)면 ok 가 늦은 쪽을 쓰므로(mergeState), 지우면 바꾸기 전 기록이 이긴다 */
+  function once(m, id, day) {
+    if (!m || typeof m !== 'object' || m.learned || !m.rated || !(m.streak > 0)) return null;
+    var o = { streak: 2, learned: true, rated: true, ts: m.ts, rv: 0, due: Math.max(dnum(m.ts || 0) + GAPS[0], (day || today()) + 1 + ((+id || 0) % 14)) };
+    if (m.ok) o.ok = m.ok;
+    return o;
+  }
   /* 다음 복습 날짜(날짜 번호). 복습 대상이 아니면 null */
   function dueOf(m, id) {
     if (!m) return null;
@@ -10953,9 +10939,44 @@ var VSRS = (function () {
     var rv = m && m.learned ? Math.min((m.rv === undefined ? -1 : +m.rv) + 1, GAPS.length - 1) : 0;
     return { streak: 2, learned: true, rated: true, ts: now, rv: rv, due: t + GAPS[rv] };
   }
-  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, lapsed: lapsed, dueOf: dueOf, after: after, get: get };
+  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, lapsed: lapsed, dunno: dunno, once: once, dueOf: dueOf, after: after, get: get };
 })();
-window.VokaSrs = { today: VSRS.today, GAPS: VSRS.GAPS };
+window.VokaSrs = { today: VSRS.today, GAPS: VSRS.GAPS, dunno: VSRS.dunno, once: VSRS.once };
+/* ---------- 「알아요」 한 번이면 학습됨(2026.12.26): 예전 「확인 대기」 기록을 학습됨으로 바꿔 적기 ----------
+   전에는 「알아요」를 4시간 넘게 띄워 두 번 눌러야 학습됨이었다. 한 번 누르고 두 번째를 기다리던 기록(streak 1, learned false)이
+   주차 기록에 남아 있으면 학습됨 기록으로 바꿔 적는다(VSRS.once). 레벨 화면을 그릴 때와 주차를 열 때 그 레벨(전체·시험용)의 모든 주차를 본다.
+   · 여러 번 해도 결과가 같다. 예전 화면을 열어 둔 다른 기기가 올린 기록도 다음에 볼 때 바뀐다.
+   · mastery 의 그 칸만 바꾼다. 테스트 답·오답 기록·복습 통과·이월 목록·활동 기록은 건드리지 않는다. 바꾼 주차 기록은 다른 기록처럼 서버로 올라간다. */
+var VONE = (function () {
+  var seen = {};
+  function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  /* L: 레벨(전체 또는 시험용). 바꾼 기록의 수를 돌려준다 */
+  function level(L) {
+    if (!L) return 0;
+    var plan; try { plan = JSON.parse(raw(L.prefix + 'plan') || 'null'); } catch (e) { plan = null; }
+    if (!plan || !Array.isArray(plan.weeks)) return 0;
+    var seq = L.seq || L.words, T = VSRS.today(), done = 0;
+    plan.weeks.forEach(function (pw, k) {
+      var sk = L.prefix + 'w' + (k + 1) + '-state', s0 = raw(sk);
+      if (!s0 || seen[sk] === s0) return;
+      seen[sk] = s0;
+      if (!/"streak"\s*:\s*1\s*[,}]/.test(s0)) return;                     // 「알아요」를 한 번만 누른 기록이 없다
+      var st; try { st = JSON.parse(s0); } catch (e) { return; }
+      if (!st || typeof st !== 'object' || Array.isArray(st) || !st.mastery || typeof st.mastery !== 'object') return;
+      var w = VokaSpan.of(st) || pw, carry = Array.isArray(st.carry) ? st.carry : [], n = 0;
+      Object.keys(st.mastery).forEach(function (g) {
+        var wd = +g < w.size ? seq[w.start + (+g)] : carry[+g - w.size];
+        var one = VSRS.once(st.mastery[g], wd && wd.i !== undefined ? wd.i : w.start + (+g), T);
+        if (one) { st.mastery[g] = one; n++; }
+      });
+      if (!n) return;
+      try { var s1 = JSON.stringify(st); localStorage.setItem(sk, s1); seen[sk] = s1; done += n; } catch (e) {}   // 저장 공간이 모자라면 그대로 둔다(scan 과 주차 화면은 학습됨으로 읽는다)
+    });
+    return done;
+  }
+  return { level: level };
+})();
+window.VokaOne = VONE;
 /* 표기가 특수해 그대로 읽으면 어색한 표제어의 읽을 말(단어 데이터의 say) */
 function sayMap(words) {
   if (words.__say) return words.__say;
@@ -11575,7 +11596,7 @@ function makeLevel(L, shell) {
         eff[g] = m;
       });
       Object.keys(st.wrongMap || {}).forEach(function (g) { open[g] = 1; });
-      Object.keys(eff).forEach(function (g) { var m = eff[g]; if (m && m.rated && !m.learned) open[g] = 1; });
+      Object.keys(eff).forEach(function (g) { if (VSRS.dunno(eff[g])) open[g] = 1; });                 // 지금 「몰라요」로 둔 단어
       words.forEach(function (wd, g) {
         if (!wd || !wd.de) return;                                            // 빈 자리(목록에서 뺀 단어)
         var id = keyOf(wd), cur = wd.i !== undefined ? wd : (find(wd.de) || wd);
@@ -11669,7 +11690,10 @@ function makeLevel(L, shell) {
 
 
   /* 맞게 쓴 답이 오답으로 적힌 지난 기록을 바로잡는다(VFIX). 전체 학습과 시험용 학습을 함께 본다 */
-  function fixOld() { try { VFIX.level(L); if (shell.twin) VFIX.level(shell.twin(L)); } catch (e) {} }
+  function fixOld() {
+    try { VONE.level(L); if (shell.twin) VONE.level(shell.twin(L)); } catch (e) {}   // 예전 「확인 대기」 기록을 학습됨으로
+    try { VFIX.level(L); if (shell.twin) VFIX.level(shell.twin(L)); } catch (e) {}
+  }
 
   function render() { fixOld(); shell.tick++; hub.classList.toggle('xmode', !!L.exam); plan = grow(ls.get(PK, null)); if (!plan) renderSetup(); else renderDash(); }
 
