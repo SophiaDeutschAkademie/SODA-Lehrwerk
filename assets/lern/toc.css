@@ -14,13 +14,11 @@
 .rk-a{grid-area:a;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
 .ml-rk ol{grid-area:o;display:flex;justify-content:space-between;gap:8px;min-width:0;margin:0;padding:0;list-style:none}
 .ml-rk li{flex:0 1 auto;min-width:32px}
-.ml-rk li.v{flex-shrink:999;min-width:55px}   /* 자리가 모자라면 긴 가상 아이디부터 줄임 */
 .ml-rk li>span{display:flex;gap:4px;font-size:var(--f-lab);line-height:1.4;white-space:nowrap}
 .ml-rk i{flex:none;font-style:normal;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .ml-rk b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--text-s)}
 .ml-rk em{display:flex;align-items:baseline;gap:4px;font-style:normal;font-size:var(--f-ttl);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ml-rk small{font-size:var(--f-xs);font-weight:500;letter-spacing:0;color:var(--text-m)}
-.ml-rk li small{align-self:center;padding:0 5px;border-radius:999px;background:var(--accent-bg);font-weight:600;line-height:1.4;color:var(--accent)}   /* 「가상」 */
 .rk-a em{gap:1px;font-size:var(--f-sub);line-height:1;color:var(--accent)}
 .ml-rk.leer li{flex:0 0 13%}
 .ml-rk.leer b,.ml-rk.leer li em{flex:1;height:.8em;margin:.3em 0;border-radius:4px;background:var(--bg-s)}
@@ -146,6 +144,7 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .rk-w{display:none}
 .ml-rk{padding-left:13px;padding-right:13px}
 .ml-rk ol{gap:5px}
+.ml-rk li>span{gap:3px;font-size:var(--f-xs)}
 }
 @media (max-width:374px){
 .ml-pdf{padding:14px 12px 14px 16px}
@@ -238,7 +237,12 @@ html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover,html[
 .tb-s .rk-a{padding-left:12px}
 .tb-s .rk-w{display:none}
 }
-@container (max-width:440px){.tb-s .ml-rk ol{gap:8px}}
+@container (max-width:440px){
+.tb-s .ml-rk{gap:12px}
+.tb-s .ml-rk ol{gap:6px}
+.tb-s .ml-rk li>span{gap:3px;font-size:var(--f-xs)}
+.tb-s .rk-a{padding-left:10px}
+}
 .tb-q{right:max(var(--sm),calc((100% - var(--tw))/2 + var(--sm)))}
 .tb-q .ml-s{height:46px}
 .tb-q .ml-s input{font-size:var(--f-sub)}
