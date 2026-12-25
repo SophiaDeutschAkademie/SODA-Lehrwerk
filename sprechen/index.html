@@ -3714,8 +3714,8 @@ const EXAMS = [
   );
 })();
 
-/* 시험 데이터 확장: telc C1 Hochschule Modelltest 1–8
-   - 과제지 원문(Thema, Zitat, Aufgabenstellung)은 SODA-TELC(telc C1 Hochschule) 저장소의 Modelltest 1~5 PDF와 Modelltest 6~8 PDF(Mündlicher Ausdruck Teil 1·2)에서 옮겼습니다.
+/* 시험 데이터 확장: telc C1 Hochschule Modelltest 1–20
+   - 과제지 원문(Thema, Zitat, Aufgabenstellung)은 SODA-TELC(telc C1 Hochschule) 저장소의 Modelltest 1~8 PDF와, 9~20은 시험 데이터 digital-src/data/mtN.json(muendlich, PDF 16~19쪽과 같음)에서 옮겼습니다.
    - 시험 구성(48점): Teil 1A Präsentation(ca. 3 Min.) + Teil 1B Zusammenfassung und Anschlussfragen(ca. 2 Min.), 역할 교대, Teil 2 Diskussion über ein Zitat(ca. 6 Min.). 준비 시간 20분, 앞의 Kennenlernen(채점 없음)은 연습하지 않습니다.
    - 연습 단위: 앱의 Teil 1 = 1A + 1B(발표하고 질문받고, 역할을 바꿔 요약하고 질문하기), 앱의 Teil 2 = Diskussion.
    - 시간: 시험 시간(official)은 시험 그대로 Teil 1 10분(3 + 2분씩 두 사람), Teil 2 6분입니다. 말하는 도중에 시간이 끝나는 일이 있어 2026-12-24에 추가 시간(extra)을
@@ -4045,6 +4045,222 @@ const EXAMS = [
         ['„Der Mensch ist, was er isst.“', 'Ludwig Feuerbach, 1804–1872, Philosoph', '인간은 그가 먹는 것이다'],
         ['„Die Gedanken entstehen erst beim Reden.“', 'nach Heinrich von Kleist, 1777–1811, Schriftsteller', '생각은 말하는 도중에 비로소 생긴다'],
         ['„Lieber Geld verlieren als Vertrauen.“', 'Robert Bosch, 1861–1942, Unternehmer', '신뢰를 잃느니 차라리 돈을 잃는 편이 낫다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 9 */
+    mk(9, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Stellen Sie ein Bauwerk aus Ihrem Heimatland vor, das Sie beeindruckt. Welche Bedeutung hat es für die Menschen dort?', '고향에서 인상 깊은 건축물과 그 의미'],
+        ['A2', 'Sollten Kinder bereits im Kindergarten eine Fremdsprache lernen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '유치원 외국어 교육 찬반'],
+        ['B1', 'Beschreiben Sie, welche Rolle Gastfreundschaft in Ihrem Heimatland spielt. Was sollten Besucherinnen und Besucher wissen?', '고향의 손님 대접 문화와 방문객이 알아 둘 점'],
+        ['B2', 'Sollten Bewerbungen ohne Foto, Namen und Altersangabe eingereicht werden? Begründen Sie Ihre Meinung.', '사진·이름·나이를 뺀 익명 지원서 찬반'],
+        ['C1', 'Stellen Sie ein Umweltproblem in Ihrem Heimatland vor. Was wird dagegen unternommen, und was halten Sie davon?', '고향의 환경 문제와 대책'],
+        ['C2', 'Sollte der Staat stark zuckerhaltige Getränke besteuern? Begründen Sie Ihre Meinung.', '설탕 음료에 세금을 매길지']
+      ],
+      quotes: [
+        ['„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“', 'Ludwig Wittgenstein, 1889–1951, Philosoph', '내 언어의 한계가 곧 내 세계의 한계이다'],
+        ['„Es gehört oft mehr Mut dazu, seine Meinung zu ändern, als ihr treu zu bleiben.“', 'Friedrich Hebbel, 1813–1863, Schriftsteller', '의견을 지키는 것보다 바꾸는 데 더 큰 용기가 필요할 때가 많다'],
+        ['„Bücher sind nur dickere Briefe an Freunde.“', 'Jean Paul, 1763–1825, Schriftsteller', '책은 친구에게 보내는 조금 두꺼운 편지일 뿐이다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 10 */
+    mk(10, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Stellen Sie eine Sportart vor, die in Ihrem Heimatland besonders beliebt ist. Wie erklären Sie sich ihre Beliebtheit?', '고향에서 인기 있는 스포츠와 그 까닭'],
+        ['A2', 'Sollten Bilder, die mit künstlicher Intelligenz erzeugt wurden, immer gekennzeichnet werden müssen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '인공지능으로 만든 이미지 표시 의무화 찬반'],
+        ['B1', 'Stellen Sie ein Kunstwerk oder eine Künstlerin bzw. einen Künstler aus Ihrem Heimatland vor. Was schätzen Sie daran?', '고향의 예술 작품이나 예술가 소개'],
+        ['B2', 'Sollte das Rauchen auch im Freien verboten werden, zum Beispiel in Parks und an Haltestellen? Begründen Sie Ihre Meinung.', '공원·정류장 같은 야외 흡연 금지 찬반'],
+        ['C1', 'Vergleichen Sie das Leben junger Menschen in Ihrem Heimatland mit dem ihrer Eltern in demselben Alter. Was hat sich verändert?', '고향 젊은이의 삶과 부모 세대의 젊은 시절 비교'],
+        ['C2', 'Sollte das Sitzenbleiben in der Schule abgeschafft werden? Begründen Sie Ihre Meinung.', '학교 유급 제도 폐지 찬반']
+      ],
+      quotes: [
+        ['„Hypothesen sind Netze, nur der wird fangen, der auswirft.“', 'Novalis, 1772–1801, Schriftsteller', '가설은 그물이라 던지는 사람만 잡을 수 있다'],
+        ['„Interessiere dich für andere, wenn du willst, dass andere sich für dich interessieren sollen.“', 'Adolph Freiherr Knigge, 1752–1796, Schriftsteller', '남이 나에게 관심을 갖기를 바라면 남에게 관심을 가져라'],
+        ['„Nichts ist dauernd als der Wechsel.“', 'Ludwig Börne, 1786–1837, Journalist und Schriftsteller', '변화 말고는 아무것도 오래가지 않는다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 11 */
+    mk(11, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Stellen Sie ein historisches Ereignis vor, das Ihr Heimatland bis heute prägt. Warum ist es für die Menschen dort so wichtig?', '고향에 지금까지 영향을 미치는 역사적 사건'],
+        ['A2', 'Sollten Restaurants eine Gebühr verlangen dürfen, wenn Gäste trotz Reservierung nicht erscheinen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '예약하고 오지 않은 손님에게 식당이 요금을 받을지'],
+        ['B1', 'Erklären Sie, worauf man in Ihrem Heimatland beim Schenken achten sollte. Was ist üblich, und was vermeidet man besser?', '고향에서 선물할 때 지킬 점과 피할 점'],
+        ['B2', 'Sollte es ein gesetzliches Mindestalter für die Nutzung sozialer Netzwerke geben? Begründen Sie Ihre Meinung.', '소셜 미디어 이용 최저 연령을 법으로 정할지'],
+        ['C1', 'Stellen Sie ein Hausmittel vor, das in Ihrem Heimatland bei Krankheiten verwendet wird. Was halten Sie davon?', '고향에서 아플 때 쓰는 민간요법과 내 생각'],
+        ['C2', 'Sollten alte Gebäude auch dann erhalten werden, wenn ein Neubau billiger wäre? Begründen Sie Ihre Meinung.', '새로 짓는 것이 더 싸도 오래된 건물을 보존할지']
+      ],
+      quotes: [
+        ['„Kunst gibt nicht das Sichtbare wieder, sondern macht sichtbar.“', 'Paul Klee, 1879–1940, Maler', '예술은 보이는 것을 되풀이하지 않고 보이게 만든다'],
+        ['„Überhaupt hat der Fortschritt das an sich, dass er viel größer ausschaut, als er wirklich ist.“', 'Johann Nestroy, 1801–1862, Dramatiker und Schauspieler', '진보는 실제보다 훨씬 커 보이는 법이다'],
+        ['„Es ist des Lernens kein Ende.“', 'Robert Schumann, 1810–1856, Komponist', '배움에는 끝이 없다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 12 */
+    mk(12, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Erklären Sie, wie in Ihrem Heimatland Vornamen ausgewählt werden. Welche Bedeutung haben sie für die Familien?', '고향에서 이름을 짓는 방식과 그 의미'],
+        ['A2', 'Sollte es ein gesetzliches Recht auf Homeoffice geben? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '재택근무를 법적 권리로 만들지'],
+        ['B1', 'Stellen Sie einige Gesten vor, die in Ihrem Heimatland üblich sind. Welche Missverständnisse können dadurch mit Menschen aus anderen Ländern entstehen?', '고향의 몸짓과 다른 나라 사람과의 오해'],
+        ['B2', 'Sollten private Autos aus den Innenstädten verbannt werden? Begründen Sie Ihre Meinung.', '도심에 개인 자동차를 못 들어오게 할지'],
+        ['C1', 'Beschreiben Sie, wie in Ihrem Heimatland geheiratet wird. Welche Bräuche werden noch gepflegt, und welche verschwinden allmählich?', '고향의 결혼 풍습, 남은 것과 사라지는 것'],
+        ['C2', 'Sollten Mädchen und Jungen in einigen Fächern getrennt unterrichtet werden? Begründen Sie Ihre Meinung.', '일부 과목을 남녀 따로 가르칠지']
+      ],
+      quotes: [
+        ['„Das Bekannte überhaupt ist darum, weil es bekannt ist, nicht erkannt.“', 'Georg Wilhelm Friedrich Hegel, 1770–1831, Philosoph', '익숙한 것은 익숙하다는 이유로 제대로 인식되지 않는다'],
+        ['„Die Menschenrechte haben kein Geschlecht.“', 'Hedwig Dohm, 1831–1919, Schriftstellerin und Frauenrechtlerin', '인권에는 성별이 없다'],
+        ['„Ein Buch muss die Axt sein für das gefrorene Meer in uns.“', 'Franz Kafka, 1883–1924, Schriftsteller', '책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 13 */
+    mk(13, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie, wie die Menschen in Ihrem Heimatland wohnen. Was hat sich daran in den letzten Jahrzehnten verändert?', '고향 사람들의 주거와 최근 수십 년의 변화'],
+        ['A2', 'Sollten Hersteller verpflichtet werden, ihre Elektrogeräte zehn Jahre lang reparierbar zu halten? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '전자 제품을 10년 동안 수리할 수 있게 의무화할지'],
+        ['B1', 'Worüber lachen die Menschen in Ihrem Heimatland? Beschreiben Sie, welche Rolle Humor im Alltag spielt und wann er zu Missverständnissen führen kann.', '고향의 유머와 그것이 부르는 오해'],
+        ['B2', 'Sollten Unternehmen offenlegen müssen, wie viel ihre Beschäftigten verdienen? Begründen Sie Ihre Meinung.', '회사가 직원의 급여를 공개해야 할지'],
+        ['C1', 'Stellen Sie das Schulsystem Ihres Heimatlandes vor. Welche Stärken und welche Schwächen hat es?', '고향의 학교 제도, 강점과 약점'],
+        ['C2', 'Sollten Menschen dafür bezahlt werden, dass sie Blut spenden? Begründen Sie Ihre Meinung.', '헌혈에 돈을 지급할지']
+      ],
+      quotes: [
+        ['„Der Historiker ist ein rückwärts gekehrter Prophet.“', 'Friedrich Schlegel, 1772–1829, Philosoph und Schriftsteller', '역사가는 뒤를 돌아보는 예언자이다'],
+        ['„Wir müssen wissen. Wir werden wissen.“', 'David Hilbert, 1862–1943, Mathematiker', '우리는 알아야 한다, 그리고 알게 될 것이다'],
+        ['„Nicht da ist man daheim, wo man seinen Wohnsitz hat, sondern wo man verstanden wird.“', 'Christian Morgenstern, 1871–1914, Schriftsteller', '사는 곳이 아니라 이해받는 곳이 고향이다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 14 */
+    mk(14, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Stellen Sie ein Getränk vor, das in Ihrem Heimatland eine besondere Rolle spielt. Wann und mit wem trinkt man es?', '고향에서 특별한 역할을 하는 음료'],
+        ['A2', 'Sollten Eltern Fotos ihrer Kinder im Internet veröffentlichen dürfen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '부모가 자녀 사진을 인터넷에 올려도 되는지'],
+        ['B1', 'Welches Tier hat in Ihrem Heimatland eine symbolische Bedeutung? Erklären Sie, woher sie stammt und wo sie einem im Alltag begegnet.', '고향에서 상징적 의미를 지닌 동물'],
+        ['B2', 'Sollten Bürgerinnen und Bürger gesetzlich verpflichtet sein, an Wahlen teilzunehmen? Begründen Sie Ihre Meinung.', '투표 참여를 법으로 의무화할지'],
+        ['C1', 'Stellen Sie ein Verkehrsmittel vor, das in Ihrem Heimatland zum Straßenbild gehört. Wer benutzt es, und wofür?', '고향 거리에서 흔히 보는 교통수단'],
+        ['C2', 'Sollten Computerspiele als olympische Sportart anerkannt werden? Begründen Sie Ihre Meinung.', '컴퓨터 게임을 올림픽 종목으로 인정할지']
+      ],
+      quotes: [
+        ['„Der Mensch ist der erste Freigelassene der Schöpfung.“', 'Johann Gottfried Herder, 1744–1803, Philosoph und Schriftsteller', '인간은 창조물 가운데 처음으로 풀려난 존재이다'],
+        ['„Wenn es Wirklichkeitssinn gibt, muss es auch Möglichkeitssinn geben.“', 'Robert Musil, 1880–1942, Schriftsteller', '현실 감각이 있다면 가능성 감각도 있어야 한다'],
+        ['„Ich will wirken in dieser Zeit.“', 'Käthe Kollwitz, 1867–1945, Künstlerin', '나는 이 시대에 영향을 미치고 싶다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 15 */
+    mk(15, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie, wie in Ihrem Heimatland Geburtstage gefeiert werden. Welche Lebensjahre gelten als besonders wichtig?', '고향의 생일 풍습과 특별히 중요한 나이'],
+        ['A2', 'Sollten Kinder dafür bezahlt werden, dass sie im Haushalt helfen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '아이가 집안일을 도우면 돈을 줄지'],
+        ['B1', 'Welche Jahreszeit prägt den Alltag in Ihrem Heimatland am stärksten? Beschreiben Sie, was sich dann für die Menschen ändert.', '고향의 일상에 가장 큰 영향을 주는 계절'],
+        ['B2', 'Sollten öffentliche Plätze mit Videokameras überwacht werden? Begründen Sie Ihre Meinung.', '공공장소를 감시 카메라로 지켜볼지'],
+        ['C1', 'Beschreiben Sie, was man in Ihrem Heimatland zu besonderen Anlässen trägt. Welche Regeln gelten dabei?', '고향에서 특별한 날에 입는 옷과 규칙'],
+        ['C2', 'Sollten E-Scooter in Städten verboten werden? Begründen Sie Ihre Meinung.', '도시에서 전동 킥보드를 금지할지']
+      ],
+      quotes: [
+        ['„Je näher man ein Wort ansieht, desto ferner sieht es zurück.“', 'Karl Kraus, 1874–1936, Schriftsteller', '낱말은 가까이 들여다볼수록 더 멀리서 돌아본다'],
+        ['„Leben Sie jetzt die Fragen.“', 'Rainer Maria Rilke, 1875–1926, Dichter', '지금 그 물음들을 살아 보라'],
+        ['„Die Stimme des Intellekts ist leise, aber sie ruht nicht, ehe sie sich Gehör geschafft hat.“', 'Sigmund Freud, 1856–1939, Begründer der Psychoanalyse', '지성의 목소리는 작지만 들어 줄 때까지 멈추지 않는다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 16 */
+    mk(16, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie einen typischen Markt in Ihrem Heimatland. Was wird dort angeboten, und welche Rolle spielt er im Alltag der Menschen?', '고향의 전형적인 시장과 그 역할'],
+        ['A2', 'Sollte im Internet jeder unter seinem richtigen Namen schreiben müssen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '인터넷에서 실명을 의무화할지'],
+        ['B1', 'Stellen Sie eine App vor, die Sie regelmäßig benutzen. Was kann sie, und wo liegen ihre Grenzen?', '자주 쓰는 앱의 기능과 한계'],
+        ['B2', 'Sollten Laubbläser verboten werden? Begründen Sie Ihre Meinung.', '낙엽 송풍기를 금지할지'],
+        ['C1', 'Beschreiben Sie, was man in Ihrem Heimatland tut, wenn man krank wird. Wie läuft ein Arztbesuch dort ab?', '고향에서 아플 때 하는 일과 병원 진료 과정'],
+        ['C2', 'Sollte der Staat allen Menschen ein bedingungsloses Grundeinkommen zahlen? Begründen Sie Ihre Meinung.', '국가가 모두에게 조건 없는 기본 소득을 줄지']
+      ],
+      quotes: [
+        ['„Es würde alles besser gehen, wenn man mehr ginge.“', 'Johann Gottfried Seume, 1763–1810, Schriftsteller', '사람들이 더 걷는다면 모든 일이 더 잘될 것이다'],
+        ['„Mit jeder Sprache mehr, die du erlernst, befreist du einen bis daher in dir gebundnen Geist.“', 'Friedrich Rückert, 1788–1866, Dichter und Orientalist', '언어를 하나 더 배울 때마다 안에 묶여 있던 정신이 풀려난다'],
+        ['„Kultur ist Reichtum an Problemen.“', 'Egon Friedell, 1878–1938, Schriftsteller', '문화란 풍부한 문제이다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 17 */
+    mk(17, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Erzählen Sie von einem Fehler, aus dem Sie etwas gelernt haben. Was ist geschehen, und was machen Sie seitdem anders?', '무언가를 배운 실수와 그 뒤 달라진 점'],
+        ['A2', 'Sollten in der Altenpflege Roboter eingesetzt werden? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '노인 돌봄에 로봇을 쓸지'],
+        ['B1', 'Stellen Sie eine Pflanze vor, die in Ihrem Heimatland eine besondere Bedeutung hat.', '고향에서 특별한 의미가 있는 식물'],
+        ['B2', 'Sollten in Städten mehr Hochhäuser gebaut werden? Begründen Sie Ihre Meinung.', '도시에 고층 건물을 더 지을지'],
+        ['C1', 'Beschreiben Sie, wie Kinder in Ihrem Heimatland die Schulferien verbringen. Was hat sich daran in den letzten Jahrzehnten verändert?', '고향 아이들의 방학과 최근 수십 년의 변화'],
+        ['C2', 'Tragen Prominente eine besondere Verantwortung als Vorbilder? Begründen Sie Ihre Meinung.', '유명인에게 본보기로서 특별한 책임이 있는지']
+      ],
+      quotes: [
+        ['„Fremd ist der Fremde nur in der Fremde.“', 'Karl Valentin, 1882–1948, Komiker', '낯선 사람은 낯선 곳에서만 낯설다'],
+        ['„Der Maler soll nicht bloß malen, was er vor sich sieht, sondern auch, was er in sich sieht.“', 'Caspar David Friedrich, 1774–1840, Maler', '화가는 눈앞에 보이는 것뿐 아니라 자기 안에 보이는 것도 그려야 한다'],
+        ['„Der eine fragt: Was kommt danach? Der andre fragt nur: Ist es recht?“', 'Theodor Storm, 1817–1888, Schriftsteller', '한 사람은 나중을 묻고, 다른 사람은 옳은지만 묻는다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 18 */
+    mk(18, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie, welches Verhalten in Ihrem Heimatland als höflich oder unhöflich gilt. Nennen Sie Beispiele aus dem Alltag.', '고향에서 예의 바르거나 무례하게 여기는 행동'],
+        ['A2', 'Sollten öffentliche Toiletten überall kostenlos sein? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '공중화장실을 어디서나 무료로 할지'],
+        ['B1', 'Erzählen Sie von einer Reise, die Sie geprägt hat. Was haben Sie dabei über sich selbst erfahren?', '나를 바꾼 여행과 그때 알게 된 나'],
+        ['B2', 'Sollten Übersetzungsprogramme in Prüfungen erlaubt sein? Begründen Sie Ihre Meinung.', '시험에서 번역 프로그램을 허용할지'],
+        ['C1', 'Stellen Sie ein Produkt vor, für das Ihr Heimatland bekannt ist. Wie wird es hergestellt, und was bedeutet es den Menschen?', '고향을 대표하는 제품, 만드는 법과 의미'],
+        ['C2', 'Sollten private Drohnen verboten werden? Begründen Sie Ihre Meinung.', '개인 드론을 금지할지']
+      ],
+      quotes: [
+        ['„Freiheit ist immer Freiheit der Andersdenkenden.“', 'Rosa Luxemburg, 1871–1919, Politikerin', '자유는 언제나 다르게 생각하는 사람의 자유이다'],
+        ['„Die Tiefe muss man verstecken. Wo? An der Oberfläche.“', 'Hugo von Hofmannsthal, 1874–1929, Schriftsteller', '깊이는 숨겨야 한다, 어디에? 표면에'],
+        ['„Die schlechtsten Früchte sind es nicht, woran die Wespen nagen.“', 'Gottfried August Bürger, 1747–1794, Dichter', '말벌이 갉아 먹는 과일이 가장 나쁜 과일은 아니다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 19 */
+    mk(19, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie, welche Rolle Nachbarn in Ihrem Heimatland spielen. Was tut man füreinander, und was erwartet man voneinander?', '고향에서 이웃이 하는 역할'],
+        ['A2', 'Sollten Nichtraucher zusätzliche Urlaubstage bekommen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '비흡연자에게 휴가를 더 줄지'],
+        ['B1', 'Erzählen Sie von einer Lehrkraft, die Ihnen in guter Erinnerung geblieben ist. Was zeichnet guten Unterricht aus?', '기억에 남는 선생님과 좋은 수업'],
+        ['B2', 'Sollte Fleisch durch eine Steuer deutlich teurer werden? Begründen Sie Ihre Meinung.', '육류세로 고기값을 크게 올릴지'],
+        ['C1', 'Beschreiben Sie, wie in Ihrem Heimatland mit Müll umgegangen wird. Was funktioniert gut, was weniger gut?', '고향의 쓰레기 처리, 잘되는 점과 부족한 점'],
+        ['C2', 'Sollten Eltern bei der Berufswahl ihrer Kinder mitreden? Begründen Sie Ihre Meinung.', '자녀의 직업 선택에 부모가 관여해도 되는지']
+      ],
+      quotes: [
+        ['„Genug ist nicht genug!“', 'Conrad Ferdinand Meyer, 1825–1898, Schriftsteller', '충분함은 충분하지 않다'],
+        ['„Überzeugen ist unfruchtbar.“', 'Walter Benjamin, 1892–1940, Philosoph', '설득하는 일은 열매를 맺지 못한다'],
+        ['„Sich fügen heißt lügen.“', 'Erich Mühsam, 1878–1934, Schriftsteller', '순응하는 것은 거짓말하는 것이다']
+      ]
+    }),
+
+    /* ====================================================================== telc C1 Hochschule · Modelltest 20 */
+    mk(20, {
+      setA: 'In einem Kurs zur Studienvorbereitung',
+      topics: [
+        ['A1', 'Beschreiben Sie, welche Bedeutung Farben in Ihrem Heimatland haben, zum Beispiel bei Festen, bei der Kleidung oder in Redensarten.', '고향에서 색이 지닌 의미(명절·옷·관용구)'],
+        ['A2', 'Sollten Angestellte ihre Vorgesetzten selbst wählen dürfen? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '직원이 상사를 직접 뽑을지'],
+        ['B1', 'Beschreiben Sie Ihren idealen Arbeitsplatz. Was brauchen Sie, um gut arbeiten zu können?', '내가 바라는 일터'],
+        ['B2', 'Sollte das Telefonieren in Zügen verboten werden? Begründen Sie Ihre Meinung.', '기차 안 통화를 금지할지'],
+        ['C1', 'Erzählen Sie, wie Sie sich auf eine wichtige Aufgabe vorbereiten. Was hilft Ihnen dabei, und was stört Sie?', '중요한 일을 준비하는 방법, 도움이 되는 것과 방해되는 것'],
+        ['C2', 'Sollte man für Straßenmusik eine Genehmigung benötigen? Begründen Sie Ihre Meinung.', '거리 공연에 허가를 받게 할지']
+      ],
+      quotes: [
+        ['„Schlage die Trommel und fürchte dich nicht!“', 'Heinrich Heine, 1797–1856, Schriftsteller', '북을 두드려라, 두려워하지 마라'],
+        ['„Wir spielen immer, wer es weiß, ist klug.“', 'Arthur Schnitzler, 1862–1931, Schriftsteller', '우리는 늘 연기한다, 그것을 아는 사람이 똑똑하다'],
+        ['„Ich bin Ich, und hoffe, es immer mehr zu werden.“', 'Paula Modersohn-Becker, 1876–1907, Malerin', '나는 나이고, 점점 더 나답게 되기를 바란다']
       ]
     })
   );
