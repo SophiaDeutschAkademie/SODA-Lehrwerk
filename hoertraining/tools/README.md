@@ -138,7 +138,7 @@ richtig / falsch 문항은 선택지 대신 `= richtig` 또는 `= falsch` 한 �
 | C1_25 | Redaktionskonferenz | 편집 회의, 3지선다, 사무실 소리 | Frau Kern = Melissa, Herr Rohde = Axel, Frau Aydin = Nadine, Tim = Leon | 3분 19초 |
 | C1_26 | Geigenbauer | 인터뷰, 3지선다 | Moderatorin = Juna, Herr Amend = Arno | 3분 57초 |
 
-2026.11.28에 만들었습니다. 음성 대본은 묶음 56개, 33,563자입니다.
+A2_17–C1_20은 2026.11.28에, C1_21–26은 2026.12.25에 만들었습니다(묶음 38개, 22,034자). 11.28 세트의 음성 대본은 묶음 56개, 33,563자입니다.
 
 ## 세트 나누기 (2026.12.13)
 
