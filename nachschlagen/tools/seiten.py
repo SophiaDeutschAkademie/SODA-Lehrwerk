@@ -714,8 +714,9 @@ def ausdruecke(D, files):
 
 # ───────────────────────── 함께 쓰는 말 ─────────────────────────
 def verbindungen(D, files):
+    nvv = sum(len(v) for v in D['nvv'].values())
     c = cat('verbindungen', '동사와 전치사', 'Verbindungen', '독일어 동사와 전치사 결합 목록', '동사 + 전치사, 명사 + 동사', 'SODA Verben mit Präpositionen',
-            'warten auf, sich freuen über처럼 전치사와 함께 외워야 하는 독일어 동사 324개를 전치사별로, eine Entscheidung treffen 같은 명사와 동사 결합 317개를 레벨별로 모았습니다. 격과 뜻, 예문이 있습니다.',
+            'warten auf, sich freuen über처럼 전치사와 함께 외워야 하는 독일어 동사 324개를 전치사별로, eine Entscheidung treffen 같은 명사와 동사 결합 %d개를 레벨별로 모았습니다. 격과 뜻, 예문이 있습니다.' % nvv,
             '동사와 전치사, 명사와 동사는 짝으로 외워야 합니다. 짝마다 격과 뜻, 예문을 적었습니다.',
             [('verben-mit-praepositionen/', '동사 + 전치사 카드'), ('nomen-verb-verbindungen/', '명사 + 동사 카드')])
     V = vmp_nach(D)
@@ -747,7 +748,7 @@ def verbindungen(D, files):
     for lv, rs in D['nvv'].items():
         body = sec('kurz', '%s 목록' % lv, words([(esc(r[0]), esc(r[1])) for r in rs]))
         body += sec('beispiele', '뜻과 예문', '<ul class="ns-vo">%s</ul>' % ''.join('<li><p class="w"><b lang="de">%s</b><span>%s</span></p><p class="e" lang="de">%s</p><p class="e">%s</p>%s</li>' % (esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), '<p class="e">비슷한 말: <span lang="de">%s</span></p>' % esc(r[4]) if r[4] else '') for r in rs))
-        body += go('카드로 외우기', '명사와 동사 결합 317개를 플래시카드로 외웁니다.', btn(UP + 'nomen-verb-verbindungen/', '명사 + 동사 카드 열기') + btn(UP + 'grammatik/#/L40', '기능동사 구문 배우기', True))
+        body += go('카드로 외우기', '명사와 동사 결합 %d개를 플래시카드로 외웁니다.' % nvv, btn(UP + 'nomen-verb-verbindungen/', '명사 + 동사 카드 열기') + btn(UP + 'grammatik/#/L40', '기능동사 구문 배우기', True))
         FIND['nvv', lv] = page(c, 'nomen-verb-' + lv.lower(), '독일어 Nomen-Verb-Verbindungen %s 목록' % lv, '명사와 동사 결합 %d개' % len(rs), 'SODA Nomen-Verb-Verbindungen ' + lv, clip('독일어 %s 명사와 동사 결합(Nomen-Verb-Verbindungen) %d개를 뜻과 예문, 바꿔 쓸 수 있는 동사로 정리했습니다. %s' % (lv, len(rs), ', '.join(r[0] for r in rs[:5])), 158), body,
                                eyebrow='명사 + 동사 · ' + lv, lead='<p>명사가 정해진 동사와 짝을 이루는 표현입니다. 시험의 쓰기와 말하기에서 수준 높은 문장을 만들 때 씁니다.</p>', toc=[('kurz', '%s 목록' % lv), ('beispiele', '뜻과 예문')], group='명사 + 동사', lv=lv, short='명사 + 동사 ' + lv, note='%d개' % len(rs))
     c['top'] = [FIND['vmp', k] for k in big[:8]] + [FIND['nvv', 'B1'], FIND['nvv', 'B2']]
