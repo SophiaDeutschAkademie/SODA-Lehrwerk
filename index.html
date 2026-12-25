@@ -121,6 +121,8 @@ h1:focus{outline:none}
 .tb-b b{font-weight:800;color:var(--accent)}
 .ib{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--text-s);font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .ib svg{width:21px;height:21px;flex:none}
+.tb-m{display:contents}   /* 랭킹(.tb-s)과 아이콘(.tb-t). 1240px 이상에서만 한 줄을 나눠 씀 */
+.tb-t{display:flex;align-items:center}
 .ib .mem-t{display:none}
 .ib.mem[data-on]{color:var(--accent)}
 .ib.mem[data-on] svg circle{fill:currentColor}
@@ -231,10 +233,14 @@ html.toc .soda-theme-btn::after{content:none}
 .buecher .tile>.new{position:absolute;grid-area:auto;top:-7px;right:12px}
 }
 @media (min-width:360px) and (max-width:620px){.buecher li:last-child:nth-child(odd){grid-column:1/-1}}
+/* 좁은 핸드폰: 로고를 조금 줄여 아이콘 넷(돋보기 · 종 · 회원 · 다크 모드)이 한 줄에 들어가게 */
+@media (max-width:374px){.tb-b{gap:8px;font-size:18px}.tb-b img{height:26px}}
 @media (max-width:359px){
 .tp{padding-left:16px;padding-right:16px}
 .tb-in{padding-left:16px}
-.tb-b{font-size:18px}
+.tb-b{gap:7px;font-size:16px}
+.tb-b img{height:24px}
+.ib{min-width:36px}
 .buecher .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:621px) and (max-width:900px){
@@ -253,7 +259,7 @@ html.toc .soda-theme-btn::after{content:none}
 .soda-tabs a{display:inline-flex;align-items:center;height:44px;padding:0 17px;border-radius:12px;font-size:var(--f-sub);font-weight:600;letter-spacing:-.01em;color:var(--text-s);transition:background .15s,color .15s}
 .soda-tabs a:hover{background:var(--bg-s)}
 .soda-tabs a[aria-current]{background:var(--accent-bg);color:var(--accent)}
-.tb-t{display:flex;align-items:center;gap:2px}
+.tb-t{gap:2px}
 .ib:hover,html.toc .soda-theme-btn:hover{color:var(--accent)}
 .ib.mem{gap:7px;padding:0 10px}
 .ib .mem-t{display:block;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--f-sub);font-weight:600}
@@ -311,7 +317,7 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
      1240~1699px  자료 세 열: 교재·문법 | 훈련 + 단어 | 시험
      1700px 이상  자료 네 열: 교재·문법 | 훈련 | 단어 | 시험
    열과 열 사이에는 세로선을 긋고, 묶음은 상자 없이 가는 가로선으로 나눕니다. 색을 채운 칸은 지금 할 것 · 문법 교재와 문법 연습(남색) · Vokalab(청록)뿐입니다.
-   탭 버튼은 숨기고, 열 머리에 탭 이름(.tp>h1)을 작은 글씨로 보입니다. 검색 · 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l, assets/lern/toc.js 가 채움)에 있습니다.
+   탭 버튼은 숨기고, 열 머리에 탭 이름(.tp>h1)을 작은 글씨로 보입니다. 단어 암기 랭킹 · 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l, assets/lern/toc.js 가 채움)에 있습니다.
    모든 묶음이 같은 줄 모양입니다: 위에 분류(단계 · 시험 이름), 아래에 이름, 오른쪽 끝에 NEW. 공부법 묶음은 아래 스크립트가 시험 열 맨 아래로 옮깁니다.
    글씨 크기는 위의 「글씨」 값(--f-…)을 씁니다. 열 폭은 265px 아래로 내려가지 않습니다.
    901~1239px 는 위의 「컴퓨터(901px 이상)」 그대로입니다. 이 아래의 규칙은 그 규칙을 덮어쓰도록 #inhalt 로 시작합니다. */
@@ -320,13 +326,14 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 :root{--cmax:372px;--cg:36px;--sm:32px;--bp:16px;--rw:clamp(272px,21.5%,320px);
 --gt:minmax(calc(var(--sm) - var(--cg)),1fr) var(--rw) repeat(3,minmax(0,var(--cmax))) minmax(calc(var(--sm) - var(--cg)),1fr);
 --tw:calc(320px + var(--cmax)*3 + var(--cg)*3 + var(--sm)*2)}
-/* 위쪽 띠: 아래의 열과 같은 칸에 맞춤. 로고는 오늘 열 위, 검색은 자료 첫 열 위 */
+/* 위쪽 띠: 아래의 열과 같은 칸에 맞춤. 로고는 오늘 열 위, 단어 암기 랭킹은 자료 첫 열 위에서 시작 */
 .tb-in{display:grid;grid-template-columns:var(--gt);column-gap:var(--cg);row-gap:0;align-items:center;max-width:none;height:64px;padding:0}
 .tb-b{grid-column:2;margin:0;font-size:22px}
 .tb-b img{height:31px}
 .soda-tabs{display:none}
-.tb-s{display:block;grid-column:3;min-width:0}
-.tb-t{grid-column:4/-2;justify-self:end;margin:0 46px 0 0}
+.tb-m{display:flex;align-items:center;gap:20px;grid-column:3/-2;min-width:0}
+.tb-s{display:block;flex:1 1 0;min-width:0;container-type:inline-size}   /* 랭킹은 남는 폭에 맞춤(toc.css 의 @container) */
+.tb-t{flex:none;margin:0 46px 0 0}
 .tb-l{display:flex;gap:2px;margin:0 8px 0 0}
 .tb-l a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;font-size:var(--f-sub);font-weight:600;white-space:nowrap;color:var(--text-s);transition:background .15s,color .15s}
 .tb-l a:hover{background:var(--bg-s);color:var(--accent)}
@@ -411,6 +418,7 @@ html[data-theme="dark"] #inhalt .grid .dk>a.tile:hover{background:#3D4D7C}
 #inhalt .mt .grid+.grid{border-top:1px solid var(--bd)}   /* 기관이 바뀌는 자리는 조금 진하게 */
 #inhalt .mt .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l l u" "t m u";column-gap:8px}
 }
+@media (min-width:1240px) and (max-width:1499px){.ib .mem-t{max-width:5.5em}}
 @media (min-width:1400px){
 :root{--cg:40px}
 }
@@ -524,15 +532,18 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
       <a href="#wortschatz" data-tab="wortschatz"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h8A2.5 2.5 0 0 1 17 10.5v7a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 17.5v-7A2.5 2.5 0 0 1 6.5 8zM8 4.5h9A3 3 0 0 1 20 7.5V16"/></svg></i><span>단어</span></a>
       <a href="#modelltest" data-tab="modelltest"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9A2.5 2.5 0 0 1 19 7v11.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5V7a2.5 2.5 0 0 1 2.5-2.5zM9.5 3h5v3h-5zM8.8 13.7l2.3 2.3 4.2-4.6"/></svg></i><span>시험</span></a>
     </nav>
+    <div class="tb-m">
     <div class="tb-s" id="tb-s"></div>
     <div class="tb-t">
       <div class="tb-l" id="tb-l"></div>
+      <a class="ib" id="tb-f" href="suche/" aria-label="낱말이나 문법 찾기" title="낱말 · 문법 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
       <button type="button" class="ib ntc" data-ntc aria-haspopup="dialog" aria-label="공지사항" title="공지사항"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
       <a class="ib mem" href="konto/" data-mem="pill" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원</span></a>
     </div>
-  </div></header>
+    </div>
+  </div><div class="tb-q" id="tb-q" hidden></div></header>
 
-  <!-- 홈: 오늘 할 것 · PDF 교재와 학원 홈페이지 배너(assets/lern/toc.js) · 전체 자료(폭 901~1239px) · 접속자 수. 공지는 위쪽 띠의 종에서만 봅니다 -->
+  <!-- 홈: 단어 암기 랭킹 · 오늘 할 것 · PDF 교재와 학원 홈페이지 배너(assets/lern/toc.js) · 전체 자료(폭 901~1239px) · 접속자 수. 공지는 위쪽 띠의 종에서만 봅니다 -->
   <div class="tp home" data-tab="inhalt">
     <h1 class="vh" tabindex="-1">홈</h1>
     <div class="ml" id="ml" hidden></div>
@@ -735,10 +746,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 </script>
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
-<link rel="stylesheet" href="assets/lern/toc.css?v=9a1c2b8f82">
+<link rel="stylesheet" href="assets/lern/toc.css?v=38d44b5bd3">
 <script src="assets/lern/core.js?v=3ce7b7f4ac" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
-<script src="assets/lern/toc.js?v=6e604bf91d"></script>
+<script src="assets/lern/toc.js?v=320652a49c"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
