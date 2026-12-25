@@ -36,6 +36,8 @@ ORDER = [
     'bringen', 'hoeren', 'schreiben', 'schlafen',
     'erlauben', 'verbieten', 'streiten', 'lachen',
     'passieren', 'steigen', 'kontrollieren', 'treffen',
+    'vergessen', 'sparen', 'kochen', 'antworten',
+    'fallen',
     # 명사
     'problem', 'meinung', 'arbeit', 'zeit',
     'grund', 'ergebnis', 'ziel', 'moeglichkeit',
@@ -47,6 +49,8 @@ ORDER = [
     'kleidung', 'gruppe', 'mensch', 'anfang',
     'ende', 'information', 'fest', 'bild',
     'menge', 'geschichte', 'geraet', 'vorteil',
+    'unfall', 'kind', 'stadt', 'wetter',
+    'mahlzeit',
     # 형용사
     'gut', 'wichtig', 'gross', 'schwierig',
     'schlecht', 'klein', 'schnell', 'neu',
@@ -58,6 +62,8 @@ ORDER = [
     'klug', 'dumm', 'einfach', 'langweilig',
     'langsam', 'falsch', 'richtig', 'gefaehrlich',
     'bekannt', 'normal', 'ehrlich', 'streng',
+    'laut', 'sauber', 'fleissig', 'verschieden',
+    'voll',
 ]
 
 BEGIN = '<!-- nu:data:begin (세트 목록과 ?v= 값은 tools/build.py 가 다시 적습니다. 직접 고치지 마세요) -->'
