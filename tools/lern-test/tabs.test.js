@@ -3,7 +3,7 @@
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
    - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 랭킹 · 링크 자리와 돋보기(검색)가 있는지
-   - 단어 암기 랭킹의 봇(실제 사람이 아닌 상대)에 「봇」이 붙고 실제 학습자에는 붙지 않는지
+   - 단어 암기 랭킹의 봇(실제 사람이 아닌 상대)에 「봇」이 붙고 실제 학습자에는 붙지 않는지, 전체 평균을 내지 않는지
    - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지, 공부법 목록의 NEW 와 어긋나지 않는지
    - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
 'use strict';
@@ -86,7 +86,8 @@ const kopf = (/<header class="tb">[\s\S]*?<\/header>/.exec(html) || [''])[0];
 });
 ok(/<a class="ib" id="tb-f" href="suche\/"[^>]*aria-label=/.test(kopf), '돋보기가 검색 화면(suche/)으로 가는 이름 있는 링크가 아님');
 const rangQ = tocJs.slice(tocJs.indexOf('  function rangHTML()'), tocJs.indexOf('  function rangLoad()'));
-const rangLi = [...new Function('RG', 'rgNo', 'esc', rangQ + 'return rangHTML();')({ ok: true, avg: 9, top: [{ n: '김*늘', d: 90 }, { n: 'alt.b', d: 60, v: 1 }] }, false, String).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+const rangH = new Function('RG', 'rgNo', 'esc', rangQ + 'return rangHTML();')({ ok: true, avg: 7777, top: [{ n: 'KON', d: 90 }, { n: 'alt.b', d: 60, v: 1 }] }, false, String), rangLi = [...rangH.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1]);
+ok(!/7777|전체 평균/.test(rangH), '단어 암기 랭킹에 전체 평균이 보임');
 ok(rangLi.length === 2 && !/<small/.test(rangLi[0]) && /alt\.b[\s\S]*<small[^>]*>봇<\/small>/.test(rangLi[1]), '단어 암기 랭킹: 봇(v)의 아이디 옆에만 「봇」이 있어야 함(README 「단어 암기 랭킹」의 「봇」)');
 ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
 ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');

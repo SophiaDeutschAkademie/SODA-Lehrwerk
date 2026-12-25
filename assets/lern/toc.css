@@ -6,25 +6,21 @@
 .home ul,.home ol{list-style:none;margin:0;padding:0}
 /* 단어 암기 랭킹(2026.12.26, 전에 검색 칸이 있던 자리): 윗줄에 제목과 전체 평균, 아랫줄에 다섯 사람을 나란히. 사람마다 위에 순위 · 이름, 아래에 하루 단어 수.
    칸 전체가 Vokalab 으로 가는 링크(제목의 ::after)입니다. 숫자를 받기 전(.leer)에는 같은 크기의 빈 칸이라 아래 내용이 밀리지 않습니다 */
-.ml-rk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h a" "o o";align-items:baseline;gap:9px 8px;padding:12px 16px 11px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
-.rk-h{grid-area:h;display:flex;align-items:baseline;gap:7px;min-width:0;white-space:nowrap}
+.ml-rk{position:relative;display:grid;gap:9px;padding:12px 16px 11px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);transition:border-color .15s}
+.rk-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-width:0;white-space:nowrap}
 .ml-rk .rk-h h2{font-size:var(--f-sub);font-weight:700;line-height:1.4;letter-spacing:-.01em;color:var(--accent)}
 .rk-h a::after{content:'';position:absolute;inset:0;border-radius:18px}
-.rk-h p,.rk-a{font-size:var(--f-xs);font-weight:500;line-height:1.4;color:var(--text-m)}
-.rk-a{grid-area:a;display:flex;align-items:baseline;gap:4px;white-space:nowrap}
-.ml-rk ol{grid-area:o;display:flex;justify-content:space-between;gap:8px;min-width:0;margin:0;padding:0;list-style:none}
+.rk-h p{font-size:var(--f-xs);font-weight:500;line-height:1.4;color:var(--text-m)}
+.ml-rk ol{display:flex;justify-content:space-between;gap:5px;min-width:0;margin:0;padding:0;list-style:none}
 .ml-rk li{flex:0 1 auto;min-width:32px}
 .ml-rk li.v{flex-shrink:999;min-width:46px}   /* 자리가 모자라면 가리지 않은 봇의 아이디부터 줄임 */
 .ml-rk li>span{display:flex;gap:4px;font-size:var(--f-lab);line-height:1.4;white-space:nowrap}
 .ml-rk i{flex:none;font-style:normal;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .ml-rk b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:500;color:var(--text-s)}
 .ml-rk em{display:flex;align-items:baseline;gap:4px;font-style:normal;font-size:var(--f-ttl);font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
-.ml-rk small{font-size:var(--f-xs);font-weight:500;letter-spacing:0;color:var(--text-m)}
-.ml-rk li small{align-self:center;padding:0 5px;border-radius:999px;background:var(--accent-bg);font-weight:600;line-height:1.4;color:var(--accent)}   /* 「봇」 */
-.rk-a em{gap:1px;font-size:var(--f-sub);line-height:1;color:var(--accent)}
+.ml-rk small{align-self:center;padding:0 5px;border-radius:999px;background:var(--accent-bg);font-size:var(--f-xs);font-weight:600;line-height:1.4;letter-spacing:0;color:var(--accent)}   /* 「봇」 */
 .ml-rk.leer li{flex:0 0 13%}
 .ml-rk.leer b,.ml-rk.leer li em{flex:1;height:.8em;margin:.3em 0;border-radius:4px;background:var(--bg-s)}
-.ml-rk.leer .rk-a{visibility:hidden}
 /* 검색 칸: 위쪽 띠의 돋보기(#tb-f)를 누르면 띠 아래에 열림(#tb-q). 핸드폰에서는 아래 내용을 밀어 내리고, 901px 부터는 띠 아래에 떠 있음 */
 .tb-q{max-width:680px;margin:0 auto;padding:4px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}
 .ib.on{color:var(--accent)}
@@ -143,9 +139,7 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 .home a:focus-visible,.home button:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px;border-radius:10px}
 .home .ml-pdf:focus-visible,.home .ml-hp:focus-visible{border-radius:20px}
 @media (max-width:349px){
-.rk-w{display:none}
 .ml-rk{padding-left:13px;padding-right:13px}
-.ml-rk ol{gap:5px}
 .ml-rk li>span{gap:3px;font-size:var(--f-xs)}
 }
 @media (max-width:374px){
@@ -222,28 +216,23 @@ html[data-theme="dark"] .ml-w:hover,html[data-theme="dark"] .ml-re a:hover,html[
 #inhalt .tp.home,#inhalt .tp.home[hidden]{display:flex!important;flex-direction:column;gap:0;grid-column:2;grid-row:2/5}
 #inhalt .home .ml>*,#inhalt .home>*{grid-column:auto;grid-row:auto;align-self:auto;margin:0;min-width:0}
 #inhalt .home .dir{display:none!important}
-/* 위쪽 띠의 랭킹: 상자 없이 한 줄. 왼쪽에 제목, 가운데에 다섯 사람, 오른쪽에 전체 평균 */
+/* 위쪽 띠의 랭킹: 상자 없이 한 줄. 왼쪽에 제목, 오른쪽에 다섯 사람 */
 .tb-s .ml-rk{display:flex;align-items:center;gap:clamp(16px,1.6vw,28px);width:max-content;max-width:100%;padding:0;border:0;border-radius:10px;background:none}
 .tb-s .rk-h{display:block}
-.tb-s .rk-h p,.tb-s .rk-a span{line-height:1.45}
+.tb-s .rk-h p{line-height:1.45}
 .tb-s .rk-h a::after{inset:-6px -10px;border-radius:12px}
 .tb-s .ml-rk:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#B4BBD2}
 .tb-s .ml-rk ol{gap:clamp(14px,1.5vw,28px)}
 .tb-s .ml-rk em{font-size:var(--f-sub);line-height:1.35}
-.tb-s .rk-a{display:block;padding-left:clamp(14px,1.4vw,24px);border-left:1px solid var(--bd)}
-.tb-s .rk-a span{font-size:var(--f-lab);line-height:1.4}
 .tb-s .ml-rk.leer li{flex:0 0 44px}
 @container (max-width:500px){
 .tb-s .ml-rk{gap:14px}
 .tb-s .ml-rk ol{gap:11px}
-.tb-s .rk-a{padding-left:12px}
-.tb-s .rk-w{display:none}
 }
 @container (max-width:440px){
 .tb-s .ml-rk{gap:12px}
 .tb-s .ml-rk ol{gap:6px}
 .tb-s .ml-rk li>span{gap:3px;font-size:var(--f-xs)}
-.tb-s .rk-a{padding-left:10px}
 }
 .tb-q{right:max(var(--sm),calc((100% - var(--tw))/2 + var(--sm)))}
 .tb-q .ml-s{height:46px}

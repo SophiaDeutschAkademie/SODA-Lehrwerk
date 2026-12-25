@@ -224,13 +224,13 @@ async function publicStats(env) {
      주차 상태(…-state)의 mastery[자리].ts(그 단어를 마지막으로 누른 시각)로 셉니다. 한 단어의 기록이 전체 학습과 시험용 학습에
      같은 시각으로 함께 적히는 일이 있어, 시각이 서로 다른 것만 셉니다.
    - 누구를: 회원(DB)과 학습 포탈 학생(SYNC). 로그인하지 않고 한 학습은 서버에 기록이 없어 들어가지 않습니다.
-   - avg: 최근 7일에 한 단어라도 학습한 사람들의 하루 평균. 봇은 넣지 않습니다.
+   - avg: 최근 7일에 한 단어라도 학습한 사람들의 하루 평균. 봇은 넣지 않습니다. 봇을 낼지 정하는 값이고 화면에는 내지 않습니다.
    - 봇(RANG_BOTS, 상·중·하): 실제 사람이 아니라 함께 겨루는 상대입니다. 답에 v:1을 붙이고 화면은 아이디 옆에 「봇」이라고 적습니다.
      날마다 다른 양을 하고(botDay) 실제 학습자의 평균보다 적거나 다섯째 안에 들지 못하면 나오지 않습니다.
    - 셈은 10분에 한 번만 하고 결과를 sys의 rang에 둡니다. 셈에 실패하면 지난 결과를 주고 1분 뒤에 다시 셉니다. */
 const RANG_DAYS = 7, RANG_TOP = 5, RANG_TTL = 10 * 60000, RANG_RETRY = 60000;
 const RANG_BOTS = [['minseo.k', 60], ['junho_l', 40], ['yuna92', 20]]; // [아이디, 보통 날의 단어 수]. 가입할 수 없는 아이디로도 씁니다
-const RANG_VER = 2; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
+const RANG_VER = 3; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
 const RANG_SQL =
   "SELECT r.sid AS u, COUNT(DISTINCT json_extract(e.value, '$.ts')) AS n " +
   "FROM rec AS r, json_each(CASE WHEN json_valid(r.v) THEN r.v ELSE '{}' END, '$.mastery') AS e " +
@@ -285,16 +285,26 @@ async function rangNames(db, top, sql) {
   (q.results || []).forEach(r => { by[r.u] = r.s; });
   mine.forEach(x => { x.name = by[x.u]; });
 }
-/* 보이는 아이디: 회원은 앞 두 글자와 ***, 학습 포탈 학생은 아이디가 이름이라 가운데를 가립니다(김민서 → 김*서, 남궁민수 → 남**수, 두 글자는 김*).
-   이름이 같은 학생을 구별하려고 붙인 글자는 그대로 둡니다(김민서2 → 김*서2). 회원 아이디는 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다 */
+/* 보이는 아이디
+   - 회원: 앞 두 글자와 ***. 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다.
+   - 학습 포탈 학생: 아이디가 이름이라 이니셜로 바꾸고 가운데를 O로 가립니다(홍길동 → HKD → HOD, 남궁민수 → NOOS). 두 글자 이름은 가운데가 없어 이니셜 둘(이수 → LS).
+     이름이 같은 학생을 구별하려고 붙인 글자(홍길동2)는 내지 않습니다.
+     이니셜은 음절의 첫소리, ㅇ이면 모음의 로마자 첫 글자입니다. 성은 흔히 쓰는 표기를 따라 이 · 임은 L, 박은 P입니다.
+   - RANG_NO: 사람에게 붙이면 거북한 독일어 · 영어 낱말(Kot 배설물, hoe 비속어 등). 이렇게 되면 가운데를 O 대신 X로 씁니다(KOT → KXT) */
+const RANG_NO = ['KOT', 'TOT', 'TOD', 'HOE', 'SOB', 'POO', 'COW', 'BOY', 'LOW'];
+const INI_C = 'KKNDTRMBPSS-JJCKTPH', INI_V = 'AAYYEEYYOWWOYWWWWYEEI', INI_S = { 이: 'L', 임: 'L', 박: 'P' }; // 첫소리 19개, 모음 21개, 성
+function initial(ch, i) {
+  const k = ch.charCodeAt(0) - 0xac00, c = INI_C[Math.floor(k / 588)];
+  return (i === 0 && INI_S[ch]) || (c === '-' ? INI_V[Math.floor(k / 28) % 21] : c);
+}
 function rangName(s) {
   let t = s;
   if (typeof t === 'string' && t[0] === '"') { try { t = JSON.parse(t); } catch (e) { /* 그대로 */ } } // voka-name은 JSON 글자
   t = String(t == null ? '' : t).normalize('NFC').replace(/\s+/g, '');
-  const m = /^([\uac00-\ud7a3]+)(.*)$/.exec(t);
+  const m = /^[\uac00-\ud7a3]+/.exec(t);
   if (m) {
-    const h = m[1], z = /^[A-Za-z0-9]{1,2}$/.test(m[2]) ? m[2] : '';
-    return (h.length < 3 ? h[0] + '*' : h[0] + (h.length > 3 ? '**' : '*') + h[h.length - 1]) + z;
+    const h = Array.from(m[0], initial), n = h.length, hide = c => h[0] + c.repeat(Math.min(Math.max(n - 2, 0), 2)) + (n > 1 ? h[n - 1] : ''), s = hide('O');
+    return RANG_NO.indexOf(s) < 0 ? s : hide('X');
   }
   const a = Array.from(t.replace(/[^\p{L}\p{N}]/gu, ''));
   return a.length ? a.slice(0, 2).join('') + '***' : '학습자';
