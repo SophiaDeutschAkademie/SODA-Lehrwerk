@@ -27,7 +27,7 @@
    요청 (본문은 JSON)
    - GET  /                 상태 확인
    - GET  /stats            {ok, members}  지금 회원 수(Lehrwerk 목차 맨 위 카운터 줄의 맨 오른쪽에 보임)
-   - GET  /rang             {ok, days, n, avg, top:[{n, d[, v]}]}  단어 암기 랭킹(Lehrwerk 목차 홈 탭). 아이디는 일부를 가리고 줍니다. v:1은 봇
+   - GET  /rang             {ok, days, n, top:[{n, d}]}  단어 암기 랭킹(Lehrwerk 목차 홈 탭). 아이디는 일부를 가리고 줍니다
    - POST /signup           {login, pk, hp} → {ok, uid, login, tok, exp, rc}       hp: 사람에게 보이지 않는 칸(채워져 오면 거절)
    - POST /login            {login, pk} → {ok, uid, login, tok, exp}
    - POST /me               {tok} → {ok, uid, login, created, lastSync, recs}
@@ -224,13 +224,10 @@ async function publicStats(env) {
      주차 상태(…-state)의 mastery[자리].ts(그 단어를 마지막으로 누른 시각)로 셉니다. 한 단어의 기록이 전체 학습과 시험용 학습에
      같은 시각으로 함께 적히는 일이 있어, 시각이 서로 다른 것만 셉니다.
    - 누구를: 회원(DB)과 학습 포탈 학생(SYNC). 로그인하지 않고 한 학습은 서버에 기록이 없어 들어가지 않습니다.
-   - avg: 최근 7일에 한 단어라도 학습한 사람들의 하루 평균. 봇은 넣지 않습니다. 봇을 낼지 정하는 값이고 화면에는 내지 않습니다.
-   - 봇(RANG_BOTS, 상·중·하): 실제 사람이 아니라 함께 겨루는 상대입니다. 답에 v:1을 붙이고 화면은 아이디 옆에 「봇」이라고 적습니다.
-     날마다 다른 양을 하고(botDay) 실제 학습자의 평균보다 적거나 다섯째 안에 들지 못하면 나오지 않습니다.
+   - 순위에는 실제 학습 기록만 넣습니다. n은 최근 7일에 한 단어라도 학습한 사람 수입니다.
    - 셈은 10분에 한 번만 하고 결과를 sys의 rang에 둡니다. 셈에 실패하면 지난 결과를 주고 1분 뒤에 다시 셉니다. */
 const RANG_DAYS = 7, RANG_TOP = 5, RANG_TTL = 10 * 60000, RANG_RETRY = 60000;
-const RANG_BOTS = [['minseo.k', 60], ['junho_l', 40], ['yuna92', 20]]; // [아이디, 보통 날의 단어 수]. 가입할 수 없는 아이디로도 씁니다
-const RANG_VER = 3; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
+const RANG_VER = 4; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
 const RANG_SQL =
   "SELECT r.sid AS u, COUNT(DISTINCT json_extract(e.value, '$.ts')) AS n " +
   "FROM rec AS r, json_each(CASE WHEN json_valid(r.v) THEN r.v ELSE '{}' END, '$.mastery') AS e " +
@@ -265,18 +262,11 @@ async function rangCount(env, now) {
     const q = await db.prepare(RANG_SQL).bind(since, now + DAY).all(); // 시계가 조금 빠른 기기의 기록까지
     (q.results || []).forEach(r => { if (r.n > 0) all.push({ db, u: r.u, n: r.n }); });
   }
-  const mean = all.length ? all.reduce((s, x) => s + x.n, 0) / all.length : 0, people = all.length, today = kstDay(now);
-  RANG_BOTS.forEach(b => {
-    let n = 0;
-    for (let i = 1; i <= RANG_DAYS; i++) n += botDay(b, today - i); // 어제까지 이레
-    if (n >= mean) all.push({ bot: 1, name: b[0], n });
-  });
-  all.sort((a, b) => b.n - a.n || (a.bot || 0) - (b.bot || 0)); // 같으면 실제 학습자가 앞
-  const top = all.slice(0, RANG_TOP), daily = n => Math.max(1, Math.round(n / RANG_DAYS));
+  all.sort((a, b) => b.n - a.n);
+  const top = all.slice(0, RANG_TOP);
   await rangNames(env.DB, top, 'SELECT uid AS u, login AS s FROM members WHERE uid IN (SELECT value FROM json_each(?1))');
   if (env.SYNC) await rangNames(env.SYNC, top, "SELECT sid AS u, v AS s FROM rec WHERE app = 'vokalab' AND k = 'voka-name' AND sid IN (SELECT value FROM json_each(?1))");
-  return { ok: true, days: RANG_DAYS, n: people, avg: people ? daily(mean) : 0,
-    top: top.map(x => (x.bot ? { n: x.name, d: daily(x.n), v: 1 } : { n: rangName(x.name), d: daily(x.n) })) };
+  return { ok: true, days: RANG_DAYS, n: all.length, top: top.map(x => ({ n: rangName(x.name), d: Math.max(1, Math.round(x.n / RANG_DAYS)) })) };
 }
 async function rangNames(db, top, sql) {
   const mine = top.filter(x => x.db === db);
@@ -308,15 +298,6 @@ function rangName(s) {
   }
   const a = Array.from(t.replace(/[^\p{L}\p{N}]/gu, ''));
   return a.length ? a.slice(0, 2).join('') + '***' : '학습자';
-}
-/* 봇이 그날 한 단어 수. 아이디와 날짜로 정해져 언제 세어도 같습니다. 열흘에 일곱 번은 보통 날(85–115%), 나머지는 덜 한 날(30–70%)과 더 한 날(140–200%)이 반반입니다 */
-function botDay(bot, day) {
-  const s = bot[0] + '|' + day;
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
-  h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
-  const a = (h & 0xffff) / 65536, b = (h >>> 16) / 65536; // a: 어떤 날인지, b: 그 안에서 얼마나
-  return Math.round(bot[1] * (a < 0.15 ? 0.3 + 0.4 * b : a < 0.3 ? 1.4 + 0.6 * b : 0.85 + 0.3 * b));
 }
 
 function schema(env) {
@@ -434,7 +415,7 @@ async function signup(b, env, cors) {
   const login = normLogin(b.login), pk = pkBytes(b.pk);
   if (!LOGIN_RE.test(login)) return json({ error: 'login-format' }, 400, cors);
   if (!pk) return json({ error: 'input' }, 400, cors);
-  if (RESERVED.indexOf(login) >= 0 || RANG_BOTS.some(b => b[0] === login)) return json({ error: 'taken' }, 409, cors);
+  if (RESERVED.indexOf(login) >= 0) return json({ error: 'taken' }, 409, cors);
   const DB = env.DB, now = Date.now();
   const recent = await DB.prepare('SELECT COUNT(*) AS n FROM members WHERE created > ?1').bind(now - 3600000).first('n');
   if (recent >= SIGNUP_PER_HOUR) return json({ error: 'busy' }, 429, cors);
