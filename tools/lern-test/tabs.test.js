@@ -95,6 +95,9 @@ ok(rangH.includes('<p><span>최근 7일 하루 평균 단어 수</span><span ari
 const handy = (/@media \(max-width:900px\)\{[\s\S]*?\n\}/.exec(tocCss) || [''])[0];
 ok(/\n\.rk-h p span\+span\{display:none\}/.test(tocCss.replace(handy, '')) && handy.includes('.rk-h p span+span{display:inline}') && /\.rk-h p span:first-child\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(handy),
   '랭킹의 짧은 설명은 핸드폰(900px 이하)에서 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「핸드폰」 묶음)');
+/* 핸드폰의 낮은 칸(README 「핸드폰 화면」의 「오늘 할 것」): 「지금 할 것」 버튼의 글과 「이어서 하기」의 자리 · 날짜는 화면에서만 숨김(display:none 이면 화면 낭독기도 읽지 못함) */
+ok(/\n\.ml-now-b span\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(handy) && /\n\.ml-re span,\.ml-re em\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(handy),
+  '핸드폰의 「지금 할 것」 버튼 글과 「이어서 하기」의 자리 · 날짜가 화면 낭독기에는 들려야 함(toc.css 의 「핸드폰」 묶음)');
 const breit = tocCss.slice(tocCss.indexOf('@media ' + WIDE + '{'));
 ok(breit.includes('#inhalt .rk-h p span+span{display:inline}') && /#inhalt \.rk-h p span:first-child\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(breit),
   '랭킹의 짧은 설명은 컴퓨터 화면의 왼쪽 열(1240px 이상)에서도 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「컴퓨터」 묶음)');
@@ -149,7 +152,7 @@ const lmNeu = lmZeilen.map(z => z[1]).sort().pop() || '', lmKachel = (/ data-upd
 ok(lmKachel >= lmNeu, '목차의 독일어 공부법 칸 날짜(' + lmKachel + ')가 가장 나중에 더한 글(' + lmNeu + ')보다 이름');
 
 /* 7. 글씨와 줄 모양(README 「목차의 글씨」 · 「시험 칸」): 글자 크기는 이름(--f-…)으로만 적고, 시험의 한 줄은 다른 목록과 같은 모양이고, 남색 칸은 문법 교재 · 문법 연습 둘뿐 */
-const FREI = { '.tb-b': '로고', '.soda-tabs span': '하단 탭(학습 앱의 하단 탭과 같게)', '.tile>.new': 'NEW', '.ml-s input': '검색 칸(16px 아래면 아이폰이 누를 때 화면을 키움)', '.home .ml-now h2': '폭 374px 이하의 큰 제목' };
+const FREI = { '.tb-b': '로고', '.soda-tabs span': '하단 탭(학습 앱의 하단 탭과 같게)', '.tile>.new': 'NEW', '.ml-s input': '검색 칸(16px 아래면 아이폰이 누를 때 화면을 키움)' };
 ok(style.includes('/* 글씨('), 'index.html 의 스타일에 「글씨」 블록이 없음');
 [...(style.slice(style.indexOf('/* 글씨(')) + tocCss).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(m => {
   const px = /font-size:([\d.]+px)/.exec(m[2]);
