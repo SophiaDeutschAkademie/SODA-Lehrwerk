@@ -10,7 +10,10 @@ if K:
     for k, z in zip(K, L): v = np.array([float(q) for q in z.split()]); Q[k] = dict(gen=S[k]['gen'], ab=[round(float(q), 4) for q in v / np.linalg.norm(v)])
     json.dump(Q, open(F, 'w'))
 if __name__ == '__main__':
-    E = {k: np.array(Q[k]['ab']) for k in Q if k in S and S[k].get('gen') == Q[k]['gen']}; satz = lambda k: ''.join(c for c in k[:2] if c.isdigit())
-    P = sorted(((float(E[a] @ E[b]), a, b) for a, b in itertools.combinations(E, 2)), reverse=True)
+    E = {k: np.array(Q[k]['ab']) for k in Q if k in S and S[k].get('gen') == Q[k]['gen']}; satz = lambda k: ''.join(c for c in k[:2] if c.isdigit()); person = lambda k: S[k]['v']
+    P = {}   # je Personenpaar die größte Ähnlichkeit (eine Person kann mehrere Aufnahmen haben)
+    for a, b in itertools.combinations(E, 2):
+        if person(a) != person(b): g = (S[a].get('gruppe') or a, S[b].get('gruppe') or b); c = float(E[a] @ E[b]); P[g] = max(P.get(g, (0, '', '')), (c, a, b))
+    P = sorted(P.values(), reverse=True)
     print('im selben Test:', ' · '.join(f'{a}/{b} {c:.2f}' for c, a, b in P if satz(a) == satz(b) and c > 0.5) or 'keine über 0,5')
-    print('in verschiedenen Tests:', ' · '.join(f'{a}/{b} {c:.2f}' for c, a, b in P if satz(a) != satz(b) and c > 0.62) or 'keine über 0,62')
+    print('in verschiedenen Tests:', ' · '.join(f'{a}/{b} {c:.2f}' for c, a, b in P if satz(a) != satz(b) and c > 0.7) or 'keine über 0,7')

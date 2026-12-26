@@ -35,6 +35,9 @@ if __name__ == '__main__':
         for i in range(1, len(T) - 1):   # ein einzelnes Wort zwischen zwei Teilen („Beispiel.“): der Erkenner hängt es an den nächsten Teil, deshalb nach dem Pegel schneiden
             if bis[i] - von[i] > 0.1: continue
             L_ = e > np.percentile(e, 95) - 34; p = next(q for q in range(int(bis[i - 1] * 100) + 20, len(e)) if L_[q:q + 3].all()); r = next(q for q in range(p + 20, len(e)) if not L_[q:q + 30].any()); u = next(q for q in range(r + 30, len(e)) if L_[q:q + 3].all()); von[i], bis[i], von[i + 1] = p / 100, r / 100, u / 100
+        if s.get('gruppe'):   # Einzelaufnahme eines Gesprächsbeitrags: Stille und Atmen am Anfang und am Ende gehören nicht dazu
+            L_ = np.flatnonzero(e > np.percentile(e, 95) - 34) / 100; w0 = next(z[1] for z in Z if z[1] is not None); w1 = next(z[2] for z in reversed(Z) if z[2] is not None)
+            von[0] = float(max(0, L_[L_ >= w0 - 0.35][0])); bis[-1] = float(min(len(x) / SR, L_[L_ <= w1 + 0.9][-1] + 0.01))
         satz = [(z[0], z[1], z[2], Z[i + 1][1], Z[i + 1][2]) for i, z in enumerate(Z[:-1]) if re.search(r'[.!?]["“]?$', z[0]) and z[1] is not None and Z[i + 1][1] is not None and i + 1 not in g]
         sp = pausen(x, [(a + 0.1, d + 0.05) for _, a, _, _, d in satz]); st = sum(b - a for a, b in sp); dauer = sum(b - a for a, b in zip(von, bis)); f0 = grundton(x[:int(40 * SR)])
         Q[k] = dict(gen=s.get('gen'), dauer=len(x) / SR, von=von, bis=bis, satz=[(q[0], *p) for q, p in zip(satz, sp)], abw=D, f0=f0, woerter=[(z[0], z[1], z[2]) for z in Z])

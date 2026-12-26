@@ -929,7 +929,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - 인터넷 없이 여는 단일 파일(음성·글꼴 포함)은 `python3 digital-src/build-digital.py --offline 파일 이름`으로 만듭니다. 이 파일에서는 제출하기가 동작하지 않습니다.
 - 음성이 없는 회차(Modelltest 6–10): 자료(`data/mt6.json`–`mt10.json`)만 넣고 `meta.ohne_audio`를 `true`로 두었습니다. 이 회차는 목록에 링크 없이 「작업 중」으로 나오고, 문제와 정답은 `index.html`과 `digital.html`에 들어가지 않습니다. 주소(`digital.html#6-lesen`, `index.html#d6`)로 들어가도 목록이 나옵니다. 목차 칸의 「5개」는 열 수 있는 회차의 수입니다.
 - 회차를 열 때는 음성을 `audio/N/`에 넣고 `data/mtN.json`의 시간을 실제 음성에 맞춘 뒤 `ohne_audio`를 지우고 같은 두 명령을 실행합니다(자세한 순서는 `testdaf/digital-src/README.md` 「작업 중인 회차 열기」). 그러면 목록과 시험 화면(`digital.html#6-lesen` …)에 함께 들어갑니다. 목차 SODA Modelltest 묶음의 TestDaF 칸에서 「N개」와 `data-upd` 날짜를 고치고 공지를 올립니다.
-- 음성을 트는 방식(2026.12.26, Modelltest 4부터): 지시문의 쉼, 음성 앞뒤의 시간, 말하기에서 상대방이 말을 거는 순서를 실제 디지털 TestDaF 녹음에 맞췄고, 배경음과 신호음은 실제 시험에 없어서 넣지 않았습니다. 음성을 만드는 도구는 `testdaf/digital-src/audio-src/`에 있습니다.
+- 음성을 트는 방식(2026.12.26, 모든 회차): 지시문의 쉼, 음성 앞뒤의 시간, 말하기에서 상대방이 말을 거는 순서를 실제 디지털 TestDaF 녹음에 맞췄고, 배경음과 신호음은 실제 시험에 없어서 넣지 않았습니다. 음성을 만드는 도구는 `testdaf/digital-src/audio-src/`에 있습니다.
 - 학생 기록은 브라우저 localStorage `sodaTestDaF.v1.` 아래에 있습니다(`mt1.lesen.state` 진행 중, `mt1.lesen.result` 결과, `mt1.gesamt.state` 전체 시험).
 
 ## DTZ 모의고사(`dtz/`) 고치기

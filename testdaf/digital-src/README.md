@@ -7,7 +7,7 @@
 |---|---|
 | `template.html` | 시험 화면 코드. 모든 Modelltest가 함께 씁니다. 이 파일을 직접 고칩니다 |
 | `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
-| `audio-src/` | 듣기·말하기 음성을 만드는 스크립트와 목소리 목록(Modelltest 4부터). 설명은 그 폴더의 `README.md` |
+| `audio-src/` | 듣기·말하기 음성을 만드는 스크립트와 목소리 목록. 설명은 그 폴더의 `README.md` |
 | `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
 | `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 접속자 신호 코드(`tools/presence.py`)를 넣고 `tools/seo.py`를 실행합니다 |
 | `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 만들 때 글꼴 이름 앞에 `SODA Deutsch`와 `Pretendard Variable`을 더함). 「작업 중」 줄(`.toc .soon`)도 여기에 있습니다 |
@@ -31,10 +31,10 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 - 주소: `digital.html#N-lesen`, `#N-hoeren`, `#N-schreiben`, `#N-sprechen`, 전체 시험 `#N-gesamt`, 정답과 스크립트 `#N-loesungen`. 주소 없이 열면 `index.html#digital`로 갑니다(단일 파일은 영역 고르는 화면).
 - 진행: 과제 7개(쓰기 2개)를 정해진 순서와 시간으로 풀고, 끝낸 과제로 돌아갈 수 없습니다. 읽기·쓰기는 과제마다 시간이 있고(1분 남으면 빨간색), 듣기는 지시문 → 읽기 시간 → 음성 1회 → 정리 시간, 말하기는 지시문 → (읽기·그래프·발언 듣기) → 준비 → (상대방의 말) → 녹음입니다(마지막 10초 빨간색).
-- 음성을 트는 방식은 Modelltest 4부터 실제 디지털 TestDaF 녹음에 맞췄습니다(잰 값은 `audio-src/README.md`). 화면은 data를 보고 정합니다.
+- 음성을 트는 방식은 모든 회차에서 실제 디지털 TestDaF 녹음에 맞췄습니다(2026.12.26, 잰 값은 `audio-src/README.md`). 화면은 data를 보고 정합니다.
   - 듣기의 `lesen`이 5초보다 짧으면(2 · 3 · 7번, 4 · 4 · 2초) 「Lesezeit」라고 적지 않고, 시작 화면의 Hinweise에도 그 과제는 몇 초 뒤에 시작한다고 적습니다.
   - 말하기 과제에 `einleitung`(첫 안내)이 있으면 상황 위에 보입니다. `frage`(상대방의 말), `frage_sprecher`(이름), `frage_audio`가 있고 `phasen`의 `sprechen` 앞에 `['frage', 초]`가 있으면, 준비 시간 뒤에 상대방의 말을 튼 다음 바로 녹음합니다. 이때는 준비·시작·끝을 알리는 신호음이 나지 않습니다. 결과 화면과 정답 화면에는 그 말이 글로 나옵니다.
-  - 1–3회에는 이 값들이 없어서 전과 같이 신호음이 나고, 듣기 2 · 3 · 7번 앞에 10 · 5 · 5초를 쉽니다.
+  - 이 값들은 `audio-src/einsetzen.py`가 data에 적습니다. `frage`가 없으면 준비·시작·끝에 신호음이 납니다(지금 열려 있는 회차에는 모두 `frage`가 있습니다).
 - 시험 모드와 연습 모드: 연습 모드는 시간이 끝나도 넘어가지 않고, 듣기 음성을 멈추거나 10초 뒤로·처음부터 들을 수 있고, 말하기 단계를 건너뛸 수 있습니다.
 - 전체 시험: Lesen → Hören → 쉬는 시간 30분(줄일 수 있음) → Schreiben → Sprechen. 영역이 끝날 때마다 결과를 저장하고 자동 제출합니다. 마지막 화면에 네 영역의 결과와 녹음이 있습니다.
 - 저장: 학생 브라우저 localStorage `sodaTestDaF.v1.mtN.<영역>.state`(진행 중), `.result`(결과), `.result.sent`(제출 기록), 전체 시험 `mtN.gesamt.state`, 글자 크기 `font`, 음량 `vol`. 창을 닫았다 다시 열면 이어서 풉니다(듣기·말하기는 그 과제를 처음부터). 녹음은 저장하지 않으며 결과 화면에서 내려받습니다.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""TestDaF Modelltest bauen: python3 bau.py 4 5   (im Arbeitsordner mit roh/, segmente.json, messung.json)
+"""TestDaF Modelltest bauen: python3 bau.py 4 5   (im Arbeitsordner mit roh/, segmente.json, gleich.json, messung.json)
 
 roh/<Kennung>.mp3 (Eleven v4) -> fertig/N/*.mp3 für den Prüfungsbildschirm (Namen wie in data/mtN.json), fertig/zeitenN.json und
 fertig/ganz/TestDaF Modelltest N Hören Aufgabe K.mp3 (Ansage, Lesezeit, Text einmal, Bearbeitungszeit, wie in der Prüfung).
@@ -14,6 +14,10 @@ S = {s['id']: s for s in json.load(open('segmente.json', encoding='utf-8'))}; M 
 for k, s in S.items():   # neu aufgenommene Teile stehen hinten und überschreiben den alten
     P = [re.sub(r'\[.*?\]\s*', '', p).strip() for p in s['t'].split('\n\n')]; assert len(P) == len(s['teile']), k
     for j, (i, p) in enumerate(zip(s['teile'], P)): ORT[i] = (k, j); TEXT[i] = p
+for a, b in json.load(open('gleich.json', encoding='utf-8')).items(): ORT[a] = ORT[b]; TEXT[a] = TEXT[b]   # Sätze der Ansagen, die in jedem Test gleich sind
+GRUPPE = {}   # was eine Person sagt: eine Aufnahme (mit ihren ersetzten Teilen) oder, in den älteren Tests, mehrere Einzelaufnahmen
+for k, s in S.items(): GRUPPE.setdefault(s.get('gruppe') or s.get('ersetzt') or k, []).append(k)
+gruppe = lambda k: S[k].get('gruppe') or S[k].get('ersetzt') or k
 APP = os.environ.get('TESTDAF', '/home/claude/soda-lehrwerk/testdaf')
 # Maß der offiziellen Beispielaufnahmen (testdaf.de, digitaler TestDaF): Silben je Minute, Pausen
 ZIEL = {'H1': 280, 'H2': 285, 'H3': 249, 'H4': 279, 'H5': 281, 'H6': 251, 'H7': 254, 'SB4': 290, 'SB6': 272, 'N': 281}      # höchstens so viele Silben/min mit Satzpausen
@@ -26,13 +30,15 @@ EINLEITUNG = 2.2; ANWEISUNG = 1.2                                               
 LESEN = {'H1': 15, 'H2': 4, 'H3': 4, 'H4': 45, 'H5': 10, 'H6': 90, 'H7': 2}                                                  # Zeit zwischen Ansage und Text (H2, H3, H7: in der Prüfung nur eine kurze Pause)
 NACH = {'H1': 20, 'H2': 180, 'H3': 150, 'H4': 45, 'H5': 180, 'H6': 90, 'H7': 20}
 RAUSCHT = {'5H4-FrauSantoro': 14, '4S4-Beitrag': 12, '4S7-Frage': 12, '4S4-Frage': 12, '4S5-Frage': 10, '4S2-Frage': 10, '5S4-Beitrag': 9, '5H4-ProfHollmann': 8, '4H6-DrFalkner': 8, '5S3-Frage': 7, '4S3-Frage': 7, '4H5-ProfWallner_3': 6}   # gleichmäßiges Rauschen der Aufnahme mindern (dB)
+LEISER = json.load(open('rauschen.json')) if os.path.exists('rauschen.json') else {}                                                 # dasselbe für alle anderen Tests (rauschen.py): Minderung und Rauschpegel
 ROH = {}; FERTIG = {}; FAKTOR = {}; RAUSCH = {}; PLAN = {}
 
 
 def art(k):
+    k = re.sub(r'^\d+', '', k)
     if 'N-' in k: return 'N'
-    if 'Beitrag' in k: return 'SB' + k[2]
-    return 'F' if 'Frage' in k else k[1:3]
+    if 'Beitrag' in k: return 'SB' + k[1]
+    return 'F' if 'Frage' in k else k[:2]
 
 
 def roh(k):
@@ -40,6 +46,7 @@ def roh(k):
         x = ff(lies(f'roh/{k}.mp3'), 'highpass=f=65:p=2'); x = x * 10 ** ((-20 - lautheit.lufs(x)) / 20)
         if k in RAUSCHT:
             e = 20 * np.log10(np.sqrt((x[:len(x) // 882 * 882].reshape(-1, 882) ** 2).mean(1)) + 1e-7); nf = float(np.clip(np.percentile(e, 5), -75, -30)); x = ff(x, f'afftdn=nr={RAUSCHT[k]}:nf={nf:.0f}:tn=1:gs=6'); x = x * 10 ** ((-20 - lautheit.lufs(x)) / 20)
+        elif k in LEISER: x = ff(x, f'afftdn=nr={LEISER[k][0]}:nf={min(-30, max(-75, LEISER[k][1])):.0f}:tn=1:gs=6'); x = x * 10 ** ((-20 - lautheit.lufs(x)) / 20)
         ROH[k] = x
     return ROH[k]
 
@@ -47,8 +54,11 @@ def roh(k):
 def ruhe(k, sek):
     """Pause mit dem leisen Grundrauschen derselben Aufnahme (damit verlängerte Pausen nicht wie abgeschnitten klingen)"""
     if k not in RAUSCH:
-        x = roh(k); q = M[k]; P = [(c, d) for _, c, d in q['satz']] + [(q['bis'][j], q['von'][j + 1]) for j in range(len(q['von']) - 1)]; P = [(c + 0.04, d - 0.04) for c, d in P if d - c > 0.17]; F = []
-        for c, d in P: y = x[int(c * SR):int(d * SR)]; F += [y[a:a + 2048] for a in range(0, len(y) - 2048, 1024)]
+        F = []
+        for r in [k] + [r for r in GRUPPE[gruppe(k)] if r != k]:   # ohne eigene Pausen: das Rauschen einer anderen Aufnahme derselben Person
+            if F: break
+            x = roh(r); q = M[r]; P = [(c, d) for _, c, d in q['satz']] + [(q['bis'][j], q['von'][j + 1]) for j in range(len(q['von']) - 1)]; P = [(c + 0.04, d - 0.04) for c, d in P if d - c > 0.17]
+            for c, d in P: y = x[int(c * SR):int(d * SR)]; F += [y[a:a + 2048] for a in range(0, len(y) - 2048, 1024)]
         if F:
             F = sorted(F, key=lambda y: (y ** 2).sum())[:max(1, len(F) // 3)]; m = np.sqrt(np.mean([np.abs(np.fft.rfft(y * np.hanning(2048))) ** 2 for y in F], 0)); h = np.roll(np.fft.irfft(m), 1024) * np.hanning(2048); w = np.convolve(np.random.default_rng(5).standard_normal(3 * SR), h, 'valid')
             RAUSCH[k] = (w * np.sqrt(np.mean([(y ** 2).mean() for y in F]) / ((w ** 2).mean() + 1e-20))).astype(np.float32)
@@ -76,14 +86,15 @@ def rohteil(i, satz=0.0):
 
 
 def faktor(k):
-    """ein Tempo je Aufnahme: so weit verlangsamen, dass das Maß der Prüfung nicht überschritten wird"""
-    k = S[k].get('ersetzt', k)   # ein ersetzter Teil bekommt das Tempo der ganzen Aufnahme
-    if k not in FAKTOR:
+    """ein Tempo je Person: so weit verlangsamen, dass das Maß der Prüfung nicht überschritten wird"""
+    g = gruppe(k)   # ein ersetzter Teil bekommt das Tempo der ganzen Aufnahme, Einzelaufnahmen einer Person bekommen dasselbe Tempo
+    if g not in FAKTOR:
         t = art(k)
-        if t == 'F': FAKTOR[k] = (1.0, 0)
+        if t == 'F':   # kurze Sätze der Gesprächspartner: ohne Satzpausen höchstens 300 Silben/min
+            q = M[k]; w = [z for z in q['woerter'] if z[1] is not None]; v = silben(TEXT[S[k]['teile'][0]]) / (w[-1][2] - w[0][1] - sum(b - a for _, a, b in q['satz'])) * 60; f = min(MAXF, max(1.0, v / 300)); FAKTOR[g] = (f if f > 1.012 else 1.0, v)
         else:
-            I = [i for i in S[k]['teile'] if ORT[i][0] == k]; L = [i for i in I if silben(TEXT[i]) >= 12] or I; d = sum(len(rohteil(i, SATZ[t])) / SR - 0.29 for i in L); v = sum(silben(TEXT[i]) for i in L) / d * 60; f = min(MAXF, max(1.0, v / ZIEL[t])); FAKTOR[k] = (f if f > 1.012 else 1.0, v)
-    return FAKTOR[k]
+            I = [i for r in GRUPPE[g] if not S[r].get('ersetzt') for i in S[r]['teile'] if ORT[i][0] == r]; L = [i for i in I if silben(TEXT[i]) >= 12] or I; d = sum(len(rohteil(i, SATZ[t])) / SR - 0.29 for i in L); v = sum(silben(TEXT[i]) for i in L) / d * 60; f = min(MAXF, max(1.0, v / ZIEL[t])); FAKTOR[g] = (f if f > 1.012 else 1.0, v)
+    return FAKTOR[g]
 
 
 laut = lautheit.lufs
@@ -96,7 +107,7 @@ def sprich(i):
     """eine Stelle: Satzpausen, Tempo, −16 LUFS"""
     if i not in FERTIG:
         k, j = ORT[i]; t = art(k); f, v = faktor(k); x = rohteil(i, SATZ.get(t, 0.0)); x = ff(x, f'atempo={1 / f:.5f}') if f > 1 else x; FERTIG[i] = gleichlaut(x)
-        PLAN.setdefault(k, []).append((len(FERTIG[i]) / SR, silben(TEXT[i]), len(TEXT[i].split())))
+        PLAN.setdefault(gruppe(k), []).append((len(FERTIG[i]) / SR, silben(TEXT[i]), len(TEXT[i].split())))
     return FERTIG[i]
 
 
@@ -156,4 +167,4 @@ if __name__ == '__main__':
     for a in sys.argv[1:]: bau(int(a))
     for k, L in PLAN.items():
         if art(k) == 'F': continue
-        d = sum(l - 0.29 for l, _, _ in L); f, v = faktor(k); print(f'{k:22s}{S[k]["stimme"][:24]:25s} vorher {v:3.0f}  Faktor {f:.3f}  jetzt {sum(s for _, s, _ in L) / d * 60:3.0f} Silben/min  {sum(w for _, _, w in L) / d * 60:3.0f} Wörter/min')
+        q = GRUPPE[k][0]; d = sum(l - 0.29 for l, _, _ in L); f, v = faktor(q); print(f'{k:22s}{S[q]["stimme"][:24]:25s} vorher {v:3.0f}  Faktor {f:.3f}  jetzt {sum(s for _, s, _ in L) / d * 60:3.0f} Silben/min  {sum(w for _, _, w in L) / d * 60:3.0f} Wörter/min')
