@@ -4358,12 +4358,16 @@ const CARRY = (Array.isArray(SAVED.carry) ? SAVED.carry : []).filter((c) => c &&
 });
 const carrySlim = (c) => {const o = { de: c.de, ko: c.ko, ex: c.ex, exKo: c.exKo, from: c.from || 0 };if (c.i !== undefined) o.i = c.i;return o;};
 const WORDS = WORDS_BASE.concat(CARRY);
-// 2026.12.26 하루 동안의 화면(「알아요」 한 번이면 학습됨)이 확인 대기 기록을 학습됨으로 바꿔 적었다. 허브가 주차를 열기 전에 되돌려 적지만(VUNDO),
-// 그래도 남아 있으면 여기서 확인 대기로 읽고, 다음에 저장할 때 그대로 적힌다
-if (SAVED.mastery && typeof SAVED.mastery === 'object') Object.keys(SAVED.mastery).forEach((g) => {
-  const u = window.VokaSrs.unonce(SAVED.mastery[g]);
-  if (u) SAVED.mastery[g] = u;
-});
+// 2026.12.26 하루 동안의 화면(「알아요」 한 번이면 학습됨)이 확인 대기 기록을 학습됨으로 바꿔 적었고, 한 번 누른 단어를 바로 학습됨으로 적었다.
+// 허브가 주차를 열기 전에 되돌려 적지만(VUNDO), 그래도 남아 있으면(저장 공간이 모자랐을 때) 여기서 확인 대기로 읽고, 다음에 저장할 때 그대로 적힌다.
+// 모양으로 가려내는 것(unonce)과 활동 기록으로 가려내는 것(unfirst, 판정 함수는 허브가 준다) 둘 다 허브와 같은 기준이다
+if (SAVED.mastery && typeof SAVED.mastery === 'object') {
+  const firstAt = typeof window.__VOKA_FIRST_AT === 'function' ? window.__VOKA_FIRST_AT : null;
+  Object.keys(SAVED.mastery).forEach((g) => {
+    const u = window.VokaSrs.unonce(SAVED.mastery[g]) || window.VokaSrs.unfirst(SAVED.mastery[g], firstAt);
+    if (u) SAVED.mastery[g] = u;
+  });
+}
 const isCarry = (g) => g >= TOTAL;
 
 function fmtDate(ts) {
@@ -10980,12 +10984,54 @@ var VSRS = (function () {
        (학습됨인 단어에 다시 「알아요」를 누르면 due 는 그대로이고 ts 만 늦어진다). due 가 그보다 늦으면 바꿔 적은 기록이다.
        기기의 시간대가 달라도 틀리지 않게 누른 날은 어느 시간대에서든 가장 늦은 날(UTC+12)로 잡는다.
        누른 날 + 3 과 같은 날로 바뀐 기록(바꾸기 직전 며칠 사이에 누른 단어의 일부)은 가려낼 수 없어 학습됨으로 남는다.
-     · 그 화면이 올라간 뒤(ONCE_FROM)에 누른 기록은 되돌리지 않는다: 한 번이면 학습됨이라고 안내받고 누른 단어이거나, 바뀐 뒤에 다시 「알아요」를 누른 단어다.
+     · 그 화면이 올라간 뒤(ONCE_FROM)에 누른 기록은 여기서 되돌리지 않는다: 그 화면에서 한 번 눌러 학습됨이 된 단어와, 바뀐 뒤에 다시 「알아요」를 누른 단어(두 번 누른 셈이므로 학습됨)가
+       모양이 같다. 앞의 것은 활동 기록으로 가려낸다(unfirst).
      · 오늘 복습을 거친 기록(rv 1 이상)도 그대로 둔다. ok(한→독 주관식을 통과한 시각)는 남긴다(mergeState 가 같은 ts 면 ok 가 늦은 쪽을 쓴다) */
   var ONCE_FROM = Date.UTC(2026, 11, 25, 15, 12);
   function unonce(m) {
     if (!m || typeof m !== 'object' || m.learned !== true || m.streak !== 2 || m.rv !== 0) return null;
     if (!(m.ts > 0) || !(m.ts < ONCE_FROM) || !(m.due > Math.floor((m.ts + DAYMS / 2) / DAYMS) + GAPS[0])) return null;
+    var o = { streak: 1, learned: false, rated: true, ts: m.ts };
+    if (m.ok) o.ok = m.ok;
+    return o;
+  }
+  /* unonce 가 가려내지 못하는 기록을 활동 기록(…-log)으로 가려낸다(2026.12.26 오후에 더함).
+     「알아요」·「몰라요」를 누르면 기록(ts)과 활동 기록 한 줄이 같은 때에 적힌다(실제 기록 1,300여 개에서 0–1 밀리초 차이). 학습됨 · rv 0 기록의 ts 에 맞는 줄이
+     · 「학습 중 1/2 — … · 알아요」(첫 번째 알아요)이면: 확인 대기였던 기록을 그 화면이 학습됨으로 바꿔 적은 것(ts 는 그대로 두었다). due 가 누른 날 + 3 과
+       같아 unonce 가 놓친 기록, 예전 화면을 열어 둔 기기에서 ONCE_FROM 뒤에 누른 기록, 지금 화면에서 누른 뒤 그 화면을 열어 둔 기기가 바꿔 올린 기록.
+     · 「학습됨 — … · 알아요」(「2회」가 없다. 그 화면만 이렇게 적었다)이면: 그 화면에서 한 번 눌러 바로 학습됨이 된 기록(새로 고침하지 않은 기기는 지금도 이렇게 적는다).
+     둘 다 「알아요」를 한 번만 누른 단어이므로 확인 대기로 되돌린다. 맞는 줄이 두 번째 알아요(… 알아요 2회), 학습됨인 단어에 다시 누른 알아요(학습됨 유지 …),
+     오늘 복습(… (오늘 복습))이면 그대로 둔다. 줄이 없어도(1,500줄이 넘어 밀려남, 저장되기 전에 화면을 닫음) 그대로 둔다.
+     그 화면에서 한 번 누른 뒤 4시간 안에 다시 누른 단어(맞는 줄이 학습됨 유지)도 학습됨으로 남는다.
+     · 빠르게 잇달아 누르면 줄 사이가 0.13초까지 좁아지므로(실제 기록), ts 에 가장 가까운 평가 줄만 보고 LOG_TOL 안일 때만 맞는 줄로 친다.
+     · 그 하루의 며칠 전(LOG_FROM)보다 오래된 기록은 보지 않는다: 그렇게 오래된 확인 대기는 due 가 늦게 잡혀 unonce 가 모두 가려낸다.
+     rates(log): 활동 기록 배열 → 평가 줄의 [ts, 「알아요 한 번」의 줄인가] 목록. firsts(lines): 그 목록(여러 주차의 것을 이어 붙여도 된다) → (ts) => 그 ts 에 맞는 줄이
+     「알아요 한 번」의 줄인가. cand(m): 활동 기록을 볼 만한 기록인가. unfirst(m, at): 되돌린 기록, 되돌릴 기록이 아니면 null */
+  var LOG_FROM = ONCE_FROM - 4 * DAYMS, LOG_TOL = 30;
+  var RATE_RE = / · (?:알아요|몰라요)(?: 2회| \(오늘 복습[^)]*\))?$/, FIRST_RE = /^(?:학습됨|학습 중 1\/2) — [\s\S]* · 알아요$/;
+  function rates(log) {
+    var R = [];
+    if (Array.isArray(log)) log.forEach(function (e) {
+      if (!e || typeof e !== 'object' || !(e.ts > 0) || typeof e.msg !== 'string' || !RATE_RE.test(e.msg)) return;
+      R.push([+e.ts, FIRST_RE.test(e.msg) ? 1 : 0]);
+    });
+    return R;
+  }
+  function firsts(lines) {
+    var R = (Array.isArray(lines) ? lines : []).slice().sort(function (a, b) { return a[0] - b[0]; });
+    return function (ts) {
+      var lo = 0, hi = R.length, best = Infinity, hit = false, mid, i, d;
+      while (lo < hi) { mid = (lo + hi) >> 1; if (R[mid][0] < ts - LOG_TOL) lo = mid + 1; else hi = mid; }
+      for (i = lo; i < R.length && R[i][0] <= ts + LOG_TOL; i++) {
+        d = Math.abs(R[i][0] - ts);
+        if (d < best) { best = d; hit = !!R[i][1]; } else if (d === best) hit = hit && !!R[i][1];
+      }
+      return hit;
+    };
+  }
+  function cand(m) { return !!(m && typeof m === 'object' && m.learned === true && m.streak === 2 && m.rv === 0 && m.ts >= LOG_FROM); }
+  function unfirst(m, at) {
+    if (!cand(m) || typeof at !== 'function' || !at(m.ts)) return null;
     var o = { streak: 1, learned: false, rated: true, ts: m.ts };
     if (m.ok) o.ok = m.ok;
     return o;
@@ -11004,24 +11050,49 @@ var VSRS = (function () {
     var rv = m && m.learned ? Math.min((m.rv === undefined ? -1 : +m.rv) + 1, GAPS.length - 1) : 0;
     return { streak: 2, learned: true, rated: true, ts: now, rv: rv, due: t + GAPS[rv] };
   }
-  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, lapsed: lapsed, dunno: dunno, wait: wait, unonce: unonce, dueOf: dueOf, after: after, get: get };
+  return { GAPS: GAPS, today: today, dnum: dnum, scan: scan, lapsed: lapsed, dunno: dunno, wait: wait, unonce: unonce, rates: rates, firsts: firsts, cand: cand, unfirst: unfirst, dueOf: dueOf, after: after, get: get };
 })();
-window.VokaSrs = { today: VSRS.today, GAPS: VSRS.GAPS, dnum: VSRS.dnum, dunno: VSRS.dunno, wait: VSRS.wait, unonce: VSRS.unonce };
+window.VokaSrs = { today: VSRS.today, GAPS: VSRS.GAPS, dnum: VSRS.dnum, dunno: VSRS.dunno, wait: VSRS.wait, unonce: VSRS.unonce, rates: VSRS.rates, firsts: VSRS.firsts, unfirst: VSRS.unfirst };
 /* ---------- 「알아요」 한 번이면 학습됨이던 하루(2026.12.26)에 바뀐 기록 되돌리기 ----------
-   그 하루 동안의 화면은 한 번 누르고 두 번째를 기다리던 기록(확인 대기)을 학습됨 기록으로 바꿔 적었다. 확인 대기를 되살렸으므로
-   그렇게 바뀐 칸(VSRS.unonce)을 확인 대기로 되돌려 적는다. 레벨 화면을 그릴 때와 주차를 열 때 그 레벨(전체·시험용)의 모든 주차를 본다.
+   그 하루 동안의 화면은 한 번 누르고 두 번째를 기다리던 기록(확인 대기)을 학습됨 기록으로 바꿔 적었고, 한 번 누른 단어를 바로 학습됨으로 적었다.
+   확인 대기를 되살렸으므로 그런 칸(모양으로 가려내는 VSRS.unonce, 활동 기록으로 가려내는 VSRS.unfirst)을 확인 대기로 되돌려 적는다.
+   레벨 화면을 그릴 때와 주차를 열 때 그 레벨(전체·시험용)의 모든 주차를 본다.
    · 여러 번 해도 결과가 같다. 그 화면을 열어 둔 다른 기기가 다시 바꿔 올린 기록도 다음에 볼 때 되돌린다.
    · mastery 의 그 칸만 바꾼다. 테스트 답·오답 기록·복습 통과·이월 목록·활동 기록은 건드리지 않는다. 바꾼 주차 기록은 다른 기록처럼 서버로 올라간다.
-   · 되돌릴 기록이 더 나오지 않게 되면(그 화면을 열어 둔 기기가 없어지면) 이 블록과 unonce 는 지워도 된다. */
+   · 활동 기록은 그 레벨의 전체 · 시험용 모든 주차의 것을 함께 본다(matcher): 주차를 열 때 같은 단어의 더 최근 기록을 다른 주차(이월 사본)나 다른 학습 방식에서
+     옮겨 적으므로(launch), 기록에 맞는 줄이 다른 주차의 활동 기록에 있을 수 있다. 다른 레벨에서 옮겨 온 단어의 기록까지는 보지 않는다.
+   · 활동 기록은 unonce 가 놓친 학습됨 · rv 0 기록이 새로 보일 때만 읽고, 바뀐 활동 기록만 다시 푼다(lines). 한 번 본 기록은 다시 보지 않으므로(nohit)
+     활동 기록만 나중에 온 경우는 화면을 새로 열 때 본다. 주차 기록이 그대로면 아예 다시 보지 않는다(seen).
+   · 되돌릴 기록이 더 나오지 않게 되면(그 화면을 열어 둔 기기가 없어지면) 이 블록과 unonce · rates · firsts · unfirst 는 지워도 된다. */
 var VUNDO = (function () {
-  var seen = {};
+  var seen = {}, lines = {}, nohit = {};
   function raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  /* L: 레벨(전체 또는 시험용). 되돌린 기록의 수를 돌려준다 */
-  function level(L) {
+  function planOf(X) { var p; try { p = JSON.parse(raw(X.prefix + 'plan') || 'null'); } catch (e) { p = null; } return p && Array.isArray(p.weeks) ? p : null; }
+  /* 레벨들(전체 · 시험용)의 모든 주차 활동 기록에서 평가 줄을 모아 만든 판정 함수(VSRS.firsts) */
+  function matcher(Ls) {
+    var all = [];
+    Ls.forEach(function (X) {
+      var plan = X && planOf(X); if (!plan) return;
+      plan.weeks.forEach(function (pw, k) {
+        var lk = X.prefix + 'w' + (k + 1) + '-log', s = raw(lk); if (!s) return;
+        var c = lines[lk], tail = s.slice(-160);
+        if (!c || c.n !== s.length || c.t !== tail) {
+          var log = null; try { log = JSON.parse(s); } catch (e) { log = null; }
+          c = lines[lk] = { n: s.length, t: tail, r: VSRS.rates(log) };
+        }
+        if (c.r.length) all.push(c.r);
+      });
+    });
+    return VSRS.firsts(Array.prototype.concat.apply([], all));
+  }
+  /* 주차 학습 화면이 읽을 때 쓰는 판정 함수(처음 부를 때 만든다) */
+  function at(L, T) { var f = null; return function (ts) { if (!f) f = matcher([L, T]); return f(ts); }; }
+  /* L: 레벨(전체 또는 시험용), T: 짝 레벨(없으면 null). L 의 주차 기록에서 되돌린 기록의 수를 돌려준다 */
+  function level(L, T) {
     if (!L) return 0;
-    var plan; try { plan = JSON.parse(raw(L.prefix + 'plan') || 'null'); } catch (e) { plan = null; }
-    if (!plan || !Array.isArray(plan.weeks)) return 0;
-    var done = 0;
+    var plan = planOf(L);
+    if (!plan) return 0;
+    var done = 0, first = null;
     plan.weeks.forEach(function (pw, k) {
       var sk = L.prefix + 'w' + (k + 1) + '-state', s0 = raw(sk);
       if (!s0 || seen[sk] === s0) return;
@@ -11029,14 +11100,23 @@ var VUNDO = (function () {
       if (!/"rv"\s*:\s*0\s*[,}]/.test(s0)) return;                          // 바꿔 적은 기록에는 rv 0 이 있다
       var st; try { st = JSON.parse(s0); } catch (e) { return; }
       if (!st || typeof st !== 'object' || Array.isArray(st) || !st.mastery || typeof st.mastery !== 'object') return;
-      var n = 0;
-      Object.keys(st.mastery).forEach(function (g) { var u = VSRS.unonce(st.mastery[g]); if (u) { st.mastery[g] = u; n++; } });
+      var n = 0, rest = [];
+      Object.keys(st.mastery).forEach(function (g) {
+        var m = st.mastery[g], u = VSRS.unonce(m);
+        if (u) { st.mastery[g] = u; n++; }
+        else if (VSRS.cand(m) && !nohit[sk + '|' + g + '|' + m.ts]) rest.push(g);
+      });
+      rest.forEach(function (g) {
+        if (!first) first = matcher([L, T]);
+        var u = VSRS.unfirst(st.mastery[g], first);
+        if (u) { st.mastery[g] = u; n++; } else nohit[sk + '|' + g + '|' + st.mastery[g].ts] = 1;
+      });
       if (!n) return;
-      try { var s1 = JSON.stringify(st); localStorage.setItem(sk, s1); seen[sk] = s1; done += n; } catch (e) {}   // 저장 공간이 모자라면 그대로 둔다(scan 과 주차 화면은 확인 대기로 읽는다)
+      try { var s1 = JSON.stringify(st); localStorage.setItem(sk, s1); seen[sk] = s1; done += n; } catch (e) {}   // 저장 공간이 모자라면 그대로 둔다(주차 화면은 확인 대기로 읽는다. scan 은 unonce 로 가려낸 것만 그렇게 읽는다)
     });
     return done;
   }
-  return { level: level };
+  return { level: level, at: at };
 })();
 window.VokaUndo = VUNDO;
 /* 표기가 특수해 그대로 읽으면 어색한 표제어의 읽을 말(단어 데이터의 say) */
@@ -11687,6 +11767,7 @@ function makeLevel(L, shell) {
     if (sp && !VokaSpan.same(sp, w)) st = VokaSpan.convert(st, sp, w);
     VokaSpan.mark(st, w);
     window.__SPAN = [w.start, w.size];
+    window.__VOKA_FIRST_AT = VUNDO.at(L, shell.twin ? shell.twin(L) : null);   // 주차 학습 화면이 기록을 읽을 때 쓴다(허브가 되돌려 적지 못한 기록)
     if (!st.name && name()) st.name = name();
     if (!plan.carryInit) plan.carryInit = {};
     if (!plan.carryInit[i]) {
@@ -11753,7 +11834,7 @@ function makeLevel(L, shell) {
 
   /* 맞게 쓴 답이 오답으로 적힌 지난 기록을 바로잡는다(VFIX). 전체 학습과 시험용 학습을 함께 본다 */
   function fixOld() {
-    try { VUNDO.level(L); if (shell.twin) VUNDO.level(shell.twin(L)); } catch (e) {}   // 2026.12.26 하루 동안 학습됨으로 바뀐 확인 대기 기록을 되돌린다
+    try { var tw = shell.twin ? shell.twin(L) : null; VUNDO.level(L, tw); if (tw) VUNDO.level(tw, L); } catch (e) {}   // 2026.12.26 하루 동안 학습됨으로 바뀐 확인 대기 기록을 되돌린다
     try { VFIX.level(L); if (shell.twin) VFIX.level(shell.twin(L)); } catch (e) {}
   }
 
