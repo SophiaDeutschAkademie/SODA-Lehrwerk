@@ -4,7 +4,7 @@
 python3 digital-src/build-digital.py                        # 이 앱 폴더(testdaf/)의 digital.html, data/의 모든 Modelltest
 python3 digital-src/build-digital.py --offline OUT [--mt N] # 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴을 파일 안에 넣음)
 
-- 음성: 앱 폴더의 audio/N/*.mp3 (N = Modelltest 번호, 파일 이름 = data의 narr, audio, beitrag_audio 값)
+- 음성: 앱 폴더의 audio/N/*.mp3 (N = Modelltest 번호, 파일 이름 = data의 narr, audio, beitrag_audio, frage_audio 값)
 - 음성이 아직 없는 회차(data의 meta.ohne_audio가 true)는 넣지 않습니다. 목록에는 「작업 중」으로만 나옵니다(build-index.py).
 - 다크 모드 스위치, 접속 집계, 학습 저장은 같은 폴더의 soda-theme.py가 넣습니다(SODA-TELC tools/soda-theme.py 사본).
 - 제출 주소는 SODA-Goethe·SODA-TELC Modelltest와 같은 Apps Script 웹 앱입니다(SUBMIT_URL).
@@ -35,8 +35,9 @@ def audio_ids(d):
         ids.update([t['narr'], t['audio']])
     for t in d['sprechen']:
         ids.add(t['narr'])
-        if t.get('beitrag_audio'):
-            ids.add(t['beitrag_audio'])
+        for k in ('beitrag_audio', 'frage_audio'):
+            if t.get(k):
+                ids.add(t[k])
     return sorted(ids)
 
 

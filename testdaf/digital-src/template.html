@@ -631,6 +631,17 @@ const RULES = {
     ['Die Aufnahmen aus dem Prüfungsteil Sprechen laden Sie am Ende herunter; sie werden nicht gespeichert.', '말하기 녹음은 마지막 화면에서 내려받습니다. 저장되지 않습니다.']
   ]
 };
+/* Hinweise eines Prüfungsteils. Zwei Zeilen hängen vom Modelltest ab: kurze Pause vor dem Hörtext (lesen < 5) und Gesprächspartner vor der Sprechzeit (frage_audio). */
+function rulesOf(mod){
+  const r = RULES[mod].slice();
+  if (mod === 'hoeren'){
+    const k = TASKS(mod).map((t, i) => t.lesen < 5 ? i + 1 : 0).filter(Boolean);
+    if (k.length) r[1] = ['Vor dem Hörtext haben Sie Zeit zum Lesen der Aufgabe, danach Zeit zum Bearbeiten. In Aufgabe ' + (k.length > 1 ? k.slice(0, -1).join(', ') + ' und ' : '') + k[k.length - 1] + ' beginnt der Hörtext wenige Sekunden nach der Aufgabenstellung. Die Zeiten laufen automatisch ab.',
+      '음성 전에는 문항을 읽는 시간, 음성 뒤에는 답을 정리하는 시간이 있습니다. ' + k.join('·') + '번은 지시문이 끝나고 몇 초 뒤에 음성이 시작됩니다. 시간은 모두 자동으로 흘러갑니다.'];
+  }
+  if (mod === 'sprechen' && TASKS(mod).some(t => t.frage_audio)) r.splice(1, 0, ['Nach der Vorbereitungszeit spricht eine Person Sie an, zum Beispiel ein Freund oder Ihre Dozentin. Direkt danach beginnt Ihre Sprechzeit. Einen Signalton gibt es nicht.', '준비 시간이 끝나면 친구나 교수 같은 대화 상대가 말을 겁니다. 그 말이 끝나면 바로 말하기 시간이 시작됩니다. 신호음은 없습니다.']);
+  return r;
+}
 function dur(mod){
   if (mod === 'lesen' || mod === 'schreiben') return TASKS(mod).reduce((a, t) => a + t.zeit, 0);
   if (mod === 'hoeren') return TASKS(mod).reduce((a, t) => a + t.narrDur + t.lesen + t.audioDur + t.nach + 2, 0);
@@ -658,7 +669,7 @@ function bindTop(mod){
   $$('#fz button').forEach(b => b.addEventListener('click', () => { lsSet('font', +b.getAttribute('data-fz')); applyFont(); }));
   const vr = $('#volr'); if (vr){ vr.value = Math.round(getVol() * 100); AUD.volume = getVol(); vr.addEventListener('input', () => setVol(vr.value / 100)); }
   const hp = $('#help'); if (hp) hp.addEventListener('click', () => {
-    const ul = h('ul', null, ...RULES[mod].map(r => h('li', null, r[0], h('small', null, r[1]))));
+    const ul = h('ul', null, ...rulesOf(mod).map(r => h('li', null, r[0], h('small', null, r[1]))));
     modal('Hinweise · ' + MODS[mod].name, [ul], [{label:'Schließen', pri:true}]);
   });
 }
@@ -689,7 +700,7 @@ function factsOf(mod){
   const tot = dur('lesen') + dur('hoeren') + 1800 + dur('schreiben') + dur('sprechen');
   return ['Lesen ' + minsOf(dur('lesen')) + ' Min.', 'Hören ca. ' + minsOf(dur('hoeren')) + ' Min.', 'Pause 30 Min.', 'Schreiben ' + minsOf(dur('schreiben')) + ' Min.', 'Sprechen ca. ' + minsOf(dur('sprechen')) + ' Min.', 'zusammen ca. ' + Math.floor(tot / 3600) + ' Std. ' + Math.round((tot % 3600) / 60) + ' Min.'];
 }
-function rulesHTML(mod){ return '<div class="rules"><h2>Hinweise</h2><ul>' + RULES[mod].map(r => '<li>' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></li>').join('') + '</ul></div>'; }
+function rulesHTML(mod){ return '<div class="rules"><h2>Hinweise</h2><ul>' + rulesOf(mod).map(r => '<li>' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></li>').join('') + '</ul></div>'; }
 function probeHTML(mod){
   if (mod === 'hoeren') return '<div class="rules"><h2>Tonprobe</h2><div class="acts"><div class="vol">' + ICON.vol + '<input type="range" min="0" max="100" step="1" id="volr0" aria-label="Lautstärke"></div><button class="btn sm" id="probe" type="button">Tonprobe abspielen</button></div>' +
     '<p class="note" style="margin-top:8px">Spielt die ersten Sekunden der Aufgabenstellung zu Aufgabe 1 ab. · 음량 확인용으로 1번 지시문 앞부분을 몇 초 들려줍니다.</p></div>';
@@ -1245,7 +1256,7 @@ async function runHoeren(t, tok, ui){
   if (!ok) return;
   ab.el.classList.remove('on'); ab.pg.style.width = '0%';
   // 2) Lesezeit
-  ok = await wait(t.lesen, tok, l => { ab.st.textContent = 'Lesezeit · Das ' + kind + ' startet in ' + fmt(l); ab.tm.textContent = ''; });
+  ok = await wait(t.lesen, tok, l => { ab.st.textContent = (t.lesen < 5 ? 'Das ' : 'Lesezeit · Das ') + kind + ' startet in ' + fmt(l); ab.tm.textContent = ''; });
   if (!ok) return;
   // 3) Hörtext
   ab.st.textContent = kind + ' läuft'; ab.el.classList.add('on');
@@ -1384,21 +1395,24 @@ function levelMeter(stream, barEl){
     loop(); return () => { on = false; barEl.style.width = '0'; try { src.disconnect(); } catch (e) { /* ignore */ } };
   } catch (e) { return () => {}; }
 }
-const PH = {ansage:'Aufgabe hören', lesen:'Text lesen', bild:'Grafik ansehen', hoeren:'Beitrag hören', vorbereitung:'Vorbereitung', sprechen:'Sprechen'};
+const PH = {ansage:'Aufgabe hören', lesen:'Text lesen', bild:'Grafik ansehen', hoeren:'Beitrag hören', vorbereitung:'Vorbereitung', frage:'Frage hören', sprechen:'Sprechen'};
+function frageHTML(t){ return t.frage ? '<p style="margin-top:6px">' + esc(t.frage_sprecher) + ': „' + esc(t.frage) + '“</p>' : ''; }
 async function runSprechen(t, tok, ui){
   const ab = abar();
   const phases = [['ansage', t.narrDur]].concat(t.phasen.map(p => [p[0], p[0] === 'hoeren' ? t.beitrag_dur : p[1]]));
   const left = pane('l', 'Aufgabe', t.typ);
   left.pb.classList.add('markable');
   const extra = h('div');
+  if (t.einleitung) left.pb.append(h('div', {class:'anw'}, h('p', null, t.einleitung)));
   left.pb.append(h('p', {class:'sit'}, t.situation), h('div', {html:t.aufgabe}), extra);
   const right = pane('r', 'Aufnahme');
-  const phEl = h('div', {class:'phases'}, ...phases.map((p, i) => h('span', {class:'phs', id:'ph' + i}, h('b', null, String(i + 1)), PH[p[0]])));
+  const phEl = h('div', {class:'phases'}, ...phases.map((p, i) => h('span', {class:'phs', id:'ph' + i}, h('b', null, String(i + 1)), p[0] === 'frage' && !t.frage.includes('?') ? 'Aufforderung hören' : PH[p[0]])));
   const dot = h('span', {class:'dot'}), bar = h('i'), rlab = h('span', {class:'rlab'}, 'Aufnahme: bereit');
   right.pb.append(phEl, h('div', {class:'recbox'}, dot, rlab, h('div', {class:'meter'}, bar)), h('p', {class:'rh mt'}, 'Notizen · werden nicht bewertet'),
     h('textarea', {class:'ta', rows:9, placeholder:'Notizen · 메모(채점하지 않음)', oninput:e => { S.notes[t.id] = e.target.value; }}, S.notes[t.id] || ''));
   ui.main.append(left, right);
   const nextB = navButton(ui, {disabled:true});
+  const ton = t.frage_audio ? () => {} : beep;   // spricht ein Gesprächspartner die Teilnehmenden an, gibt es wie in der Prüfung keine Signaltöne
   let skipNow = null;
   if (S.mode === 'uebung') ui.nav.insertBefore(h('button', {class:'btn', type:'button', onclick:() => { if (skipNow) skipNow(); }}, 'Phase überspringen'), nextB);
   const setPhase = i => phases.forEach((p, k) => { const e = $('#ph' + k); if (e){ e.classList.toggle('cur', k === i); e.classList.toggle('done', k < i); } });
@@ -1434,16 +1448,21 @@ async function runSprechen(t, tok, ui){
       ab.el.classList.remove('on'); if (tok !== RUN) return;
     } else if (kind === 'vorbereitung'){
       if (t.lesetext) showExtra('vorbereitung');
-      beep(660, 0.2); if (!await phaseWait(sec, 'Vorbereitungszeit', false)) return;
+      ton(660, 0.2); if (!await phaseWait(sec, 'Vorbereitungszeit', false)) return;
+    } else if (kind === 'frage'){
+      if (t.lesetext) showExtra('frage');
+      ab.st.textContent = 'Es spricht: ' + t.frage_sprecher + '. Danach beginnt Ihre Sprechzeit.'; ab.el.classList.add('on'); skipNow = skipAudio;
+      await playAudio(t.frage_audio, tok, c => { setTimer(Math.max(0, sec - c), -1); ab.pg.style.width = Math.min(100, c / sec * 100) + '%'; ab.tm.textContent = fmt(sec - c); });
+      ab.el.classList.remove('on'); if (tok !== RUN) return;
     } else if (kind === 'sprechen'){
       if (t.lesetext) showExtra('sprechen');
-      beep(880, 0.32);
+      ton(880, 0.32);
       const r = await startRec(t.id, dot, bar, rlab);
       curStop = r.stop; ab.el.classList.add('rec');
       const ok = await phaseWait(sec, 'Sprechzeit – bitte sprechen Sie jetzt', true);
       ab.el.classList.remove('rec');
       if (curStop){ curStop = null; await r.stop(); }
-      beep(520, 0.35);
+      ton(520, 0.35);
       if (!ok && tok !== RUN) return;
     }
   }
@@ -1735,7 +1754,7 @@ function showResult(res, keep, fromGesamt){
     TASKS('sprechen').forEach((t, i) => {
       const r = (res.rec || []).find(z => z.id === t.id);
       x += '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '<small>' + (r && r.dur ? r.dur + ' Sekunden aufgenommen' : 'keine Aufnahme') + '</small></h3>' +
-        '<p style="margin-top:6px">' + esc(t.situation) + '</p>' +
+        '<p style="margin-top:6px">' + esc(t.situation) + '</p>' + frageHTML(t) +
         (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') +
         '<details><summary>Selbstkontrolle</summary><ul>' + t.check.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul></details>' +
         '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>';
@@ -1772,7 +1791,7 @@ function showSolutions(){
     '<h2 class="sh">Lesen</h2>' + reviewTable(rl, null, true) +
     '<h2 class="sh">Hören</h2>' + reviewTable(rh, null, true) + TASKS('hoeren').map((t, i) => transcriptBlock(t, i)).join('') +
     '<h2 class="sh">Schreiben</h2>' + TASKS('schreiben').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + (t.typ === 'forum' ? 'Forumsbeitrag' : 'Text und Grafik') + '</h3><details><summary>Aufgabe</summary><div class="anw" style="margin-top:8px">' + t.anweisung + '</div></details><details open><summary>Musterlösung</summary><div class="mdl">' + esc(t.muster) + '</div></details></div>').join('') +
-    '<h2 class="sh">Sprechen</h2>' + TASKS('sprechen').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '</h3><p style="margin-top:6px">' + esc(t.situation) + '</p>' + (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') + '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>').join('') +
+    '<h2 class="sh">Sprechen</h2>' + TASKS('sprechen').map((t, i) => '<div class="wtask"><h3>Aufgabe ' + (i + 1) + ' · ' + esc(t.typ) + '</h3><p style="margin-top:6px">' + esc(t.situation) + '</p>' + frageHTML(t) + (t.beitrag ? '<details><summary>Beitrag · ' + esc(t.beitrag_sprecher) + '</summary><div class="mdl">' + esc(t.beitrag) + '</div></details>' : '') + '<details><summary>Musterlösung</summary><div class="mdl">' + t.muster.split('\n').map(p => '<p>' + esc(p) + '</p>').join('') + '</div></details></div>').join('') +
     '<a class="back" href="' + BACK + '">← Modelltest ' + esc(MT) + ' · 영역 선택</a></section></main></div>';
   app.innerHTML = x;
   bindTranscripts();

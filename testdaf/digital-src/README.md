@@ -7,13 +7,14 @@
 |---|---|
 | `template.html` | 시험 화면 코드. 모든 Modelltest가 함께 씁니다. 이 파일을 직접 고칩니다 |
 | `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
+| `audio-src/` | 듣기·말하기 음성을 만드는 스크립트와 목소리 목록(Modelltest 4부터). 설명은 그 폴더의 `README.md` |
 | `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
 | `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 접속자 신호 코드(`tools/presence.py`)를 넣고 `tools/seo.py`를 실행합니다 |
 | `index-style.css` | 목록 페이지 스타일(SODA-TELC `index-style.css`와 같음, 만들 때 글꼴 이름 앞에 `SODA Deutsch`와 `Pretendard Variable`을 더함). 「작업 중」 줄(`.toc .soon`)도 여기에 있습니다 |
 | `soda-theme.py` | 다크 모드 스위치, 목차 버튼(목록 페이지), 접속 집계, 학습 저장 스크립트를 넣습니다. SODA-TELC `tools/soda-theme.py`의 사본이므로 그쪽이 바뀌면 함께 바꿉니다 |
 | `logo-small.png`, `logo-index.png` | 시험 화면, 목록 페이지의 로고 |
 
-음성은 `../audio/N/`(N = Modelltest 번호)에 있습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio` 값입니다(예: `N-H1.mp3` 듣기 1 지시문, `H1.mp3` 듣기 1 본문, `S4-B.mp3` 말하기 4의 발언).
+음성은 `../audio/N/`(N = Modelltest 번호)에 있습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio`, `frage_audio` 값입니다(예: `N-H1.mp3` 듣기 1 지시문, `H1.mp3` 듣기 1 본문, `S4-B.mp3` 말하기 4의 발언, `S4-F.mp3` 말하기 4에서 상대방이 거는 말).
 독일어 글씨체는 Lehrwerk의 `../../assets/schrift/deutsch.css`, 한글은 `../../assets/pretendard.css`를 씁니다. 단일 파일에는 독일어 글씨체와, 한글 가운데 화면에 쓰인 글자의 조각만 넣습니다.
 
 ## 다시 만들기
@@ -29,7 +30,11 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 ## 시험 화면
 
 - 주소: `digital.html#N-lesen`, `#N-hoeren`, `#N-schreiben`, `#N-sprechen`, 전체 시험 `#N-gesamt`, 정답과 스크립트 `#N-loesungen`. 주소 없이 열면 `index.html#digital`로 갑니다(단일 파일은 영역 고르는 화면).
-- 진행: 과제 7개(쓰기 2개)를 정해진 순서와 시간으로 풀고, 끝낸 과제로 돌아갈 수 없습니다. 읽기·쓰기는 과제마다 시간이 있고(1분 남으면 빨간색), 듣기는 지시문 → 읽기 시간 → 음성 1회 → 정리 시간, 말하기는 지시문 → (읽기·그래프·발언 듣기) → 준비 → 녹음입니다(마지막 10초 빨간색).
+- 진행: 과제 7개(쓰기 2개)를 정해진 순서와 시간으로 풀고, 끝낸 과제로 돌아갈 수 없습니다. 읽기·쓰기는 과제마다 시간이 있고(1분 남으면 빨간색), 듣기는 지시문 → 읽기 시간 → 음성 1회 → 정리 시간, 말하기는 지시문 → (읽기·그래프·발언 듣기) → 준비 → (상대방의 말) → 녹음입니다(마지막 10초 빨간색).
+- 음성을 트는 방식은 Modelltest 4부터 실제 디지털 TestDaF 녹음에 맞췄습니다(잰 값은 `audio-src/README.md`). 화면은 data를 보고 정합니다.
+  - 듣기의 `lesen`이 5초보다 짧으면(2 · 3 · 7번, 4 · 4 · 2초) 「Lesezeit」라고 적지 않고, 시작 화면의 Hinweise에도 그 과제는 몇 초 뒤에 시작한다고 적습니다.
+  - 말하기 과제에 `einleitung`(첫 안내)이 있으면 상황 위에 보입니다. `frage`(상대방의 말), `frage_sprecher`(이름), `frage_audio`가 있고 `phasen`의 `sprechen` 앞에 `['frage', 초]`가 있으면, 준비 시간 뒤에 상대방의 말을 튼 다음 바로 녹음합니다. 이때는 준비·시작·끝을 알리는 신호음이 나지 않습니다. 결과 화면과 정답 화면에는 그 말이 글로 나옵니다.
+  - 1–3회에는 이 값들이 없어서 전과 같이 신호음이 나고, 듣기 2 · 3 · 7번 앞에 10 · 5 · 5초를 쉽니다.
 - 시험 모드와 연습 모드: 연습 모드는 시간이 끝나도 넘어가지 않고, 듣기 음성을 멈추거나 10초 뒤로·처음부터 들을 수 있고, 말하기 단계를 건너뛸 수 있습니다.
 - 전체 시험: Lesen → Hören → 쉬는 시간 30분(줄일 수 있음) → Schreiben → Sprechen. 영역이 끝날 때마다 결과를 저장하고 자동 제출합니다. 마지막 화면에 네 영역의 결과와 녹음이 있습니다.
 - 저장: 학생 브라우저 localStorage `sodaTestDaF.v1.mtN.<영역>.state`(진행 중), `.result`(결과), `.result.sent`(제출 기록), 전체 시험 `mtN.gesamt.state`, 글자 크기 `font`, 음량 `vol`. 창을 닫았다 다시 열면 이어서 풉니다(듣기·말하기는 그 과제를 처음부터). 녹음은 저장하지 않으며 결과 화면에서 내려받습니다.
@@ -39,7 +44,7 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 ## 새 Modelltest 추가
 
-1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1·2·3이고, 4–10은 음성이 없어 「작업 중」입니다. 번호는 아라비아 숫자로 적습니다.
+1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1–5이고, 6–10은 음성이 없어 「작업 중」입니다. 번호는 아라비아 숫자로 적습니다.
    `template.html`에는 회차별 이름이 없습니다. 듣기 2의 인물 칸은 `felder`, 듣기 4 영상의 세 사람은 `transkript`에 처음 나오는 순서(첫 화자 = 사회자, 가운데), 듣기 5의 강연자는 `transkript`의 첫 화자, 화면 아래 자막은 `video_rollen`에서 가져옵니다. 듣기 1 표의 줄 이름은 `tabelle.zeilen`에서 가져오고, 없으면 Vormittag · Nachmittag입니다. 읽기 1·4와 쓰기 2의 지문은 줄바꿈(`\n`)마다 단락을 나누고, 읽기 4의 부제(der Experte · die Expertin)는 답 항목의 첫 낱말에 맞춥니다. 근거가 두 사람의 말을 묶은 것이면 `Name: „…“ – Name: „…“` 형식으로 쓰면 그대로 보여 줍니다.
 2. `build-digital.py`, `build-index.py`를 실행합니다.
 3. 목차(`../../index.html`) SODA Modelltest 묶음의 TestDaF 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
@@ -57,10 +62,9 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 `data/mtN.json`의 `meta.ohne_audio`가 `true`이면 「작업 중」입니다. `build-index.py`는 그 회차를 링크 없이 목록에만 넣고, `build-digital.py`는 시험 화면에 넣지 않습니다. 그래서 문제와 정답이 학생이 여는 두 페이지에 들어가지 않고, 주소(`digital.html#N-lesen`, `index.html#dN`)로 들어가도 목록이 나옵니다.
 
-음성을 만든 뒤에 여는 순서입니다.
+음성을 만들고 여는 순서입니다.
 
-1. 음성을 `../audio/N/`에 넣습니다. 파일 이름은 data의 `narr`, `audio`, `beitrag_audio` 값에 `.mp3`를 붙인 것입니다.
-2. `data/mtN.json`에서 `narrDur`, `audioDur`, `beitrag_dur`와 `transkript`의 `start`·`end`(초)를 실제 음성에 맞춥니다. 지금 들어 있는 값은 낱말 수로 어림한 시간입니다.
-3. `meta`에서 `ohne_audio`를 지웁니다.
-4. `build-digital.py`, `build-index.py`를 실행합니다. 음성이 하나라도 빠졌으면 빌드가 멈춥니다.
-5. 위 「새 Modelltest 추가」 3번처럼 목차 칸의 개수와 날짜를 고치고 공지를 올립니다.
+1. `audio-src/README.md`의 「새 회차 만들기」 순서로 음성을 만듭니다. `einsetzen.py N`이 음성을 `../audio/N/`에 넣고, `data/mtN.json`에 실제 시간(`narrDur`, `audioDur`, `beitrag_dur`, `transkript`의 `start`·`end`, `lesen`)과 말하기의 첫 안내, 상대방의 말을 적고, `meta`에서 `ohne_audio`를 지웁니다. 그 전에 들어 있는 시간은 낱말 수로 어림한 값입니다.
+2. `build-digital.py`, `build-index.py`를 실행합니다. 음성이 하나라도 빠졌으면 빌드가 멈춥니다.
+3. 위 「새 Modelltest 추가」 3번처럼 목차 칸의 개수와 날짜를 고치고 공지를 올립니다. 저장소 `README.md`와 이 문서에 적힌 「열려 있는 회차」도 고칩니다.
+4. 음성은 한 회차에 약 27 MB입니다. 이 저장소의 크기가 Pages 한도(1 GB) 안인지 확인합니다.
