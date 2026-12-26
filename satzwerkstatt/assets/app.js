@@ -789,10 +789,10 @@
     var ts = (D.texts || []).filter(function (t) { return t.s.indexOf(s.k) >= 0; }).sort(function (a, b) { return Math.abs(LV.indexOf(a.l) - n) - Math.abs(LV.indexOf(b.l) - n); });
     if (gs.length) out += '<h2>헷갈리는 구조와 견주기</h2><p class="sw-lk">' + gs.map(function (g) { return '<a href="#/g/' + g.k + '">' + esc(g.ko) + '</a>'; }).join('') + '</p>';
     if (ts.length) out += '<h2>이 문형으로 쓰는 글</h2><ul class="sw-lk-t">' + ts.slice(0, 3).map(function (t) { return '<li><a href="#/t/' + t.i + '"><span class="sw-lvb">' + t.l + '</span><span>' + mix(t.ko) + '</span>' + ICON.right + '</a></li>'; }).join('') + '</ul>';
-    if (VP[s.k]) out += '<h2>동사와 전치사 카드</h2><p class="sw-lk"><a href="../verben-mit-praepositionen/" target="_blank" rel="noopener">동사 324개의 전치사 외우기</a></p>';
+    if (VP[s.k]) out += '<h2>동사와 전치사 카드</h2><p class="sw-lk"><a href="../ausdruecke/#/verben" target="_blank" rel="noopener">동사 324개의 전치사 외우기</a></p>';
     return out ? '<section class="sw-lks" aria-label="이어서 볼 것">' + out + '</section>' : '';
   }
-  var VP = { prap: 1, pfrage: 1, dapro: 1, akkprap: 1, dadass: 1 };   /* 동사와 전치사 카드(../verben-mit-praepositionen)로 잇는 문형 */
+  var VP = { prap: 1, pfrage: 1, dapro: 1, akkprap: 1, dadass: 1 };   /* 표현 카드의 「동사와 전치사」(../ausdruecke/#/verben)로 잇는 문형 */
   function renderStruct(k) {
     var s = ST[k];
     if (!s) { location.replace('#/liste'); return; }
@@ -1270,7 +1270,7 @@
     var r = given ? whyOf(it, given, reveal, choose) : { msg: [], code: '' };
     var v = reveal && r.code === 'p' && (it.s === 'prap' || it.s === 'akkprap') ? /<span lang="de">([^<]+)<\/span> \+ [34]격이에요/.exec((it.w || []).map(function (w) { return w[1]; }).join(' ')) : null;
     return (r.msg.length ? '<ul class="sw-rules">' + r.msg.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
-      (v ? '<p class="sw-rl"><a class="ft-les sm" href="../verben-mit-praepositionen/#q=' + encodeURIComponent(v[1]) + '" target="_blank" rel="noopener">' + ICON.book + '<span>동사와 전치사 카드에서 ' + deHTML(v[1]) + ' 찾기</span></a></p>' : '');
+      (v ? '<p class="sw-rl"><a class="ft-les sm" href="../ausdruecke/#q=' + encodeURIComponent(v[1]) + '" target="_blank" rel="noopener">' + ICON.book + '<span>동사와 전치사 카드에서 ' + deHTML(v[1]) + ' 찾기</span></a></p>' : '');
   }
   function whyHTML(it) {   /* 풀이: 구조 그림 + 구조 설명 + 문항 풀이 */
     var s = ST[it.s];

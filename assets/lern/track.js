@@ -19,8 +19,7 @@
   var IDS = { grammatik: 'syntalab', formentrainer: 'formen', fehlerklinik: 'fehler', satzwerkstatt: 'satz', lesetraining: 'lese', hoertraining: 'hoer',
     diktattraining: 'diktat', schreibtraining: 'schreib', sprechtraining: 'sprechtraining', sprechen: 'sprechen', nuancentraining: 'nuance',
     vokalab: 'vokalab', 'meine-woerter': 'woerter', praepositionen: 'praepositionen', praefixe: 'praefixe',
-    'verben-mit-praepositionen': 'vmp', 'nomen-verb-verbindungen': 'nvv', redemittel: 'redemittel', 'kuerze-wuerze': 'kuerze',
-    'business-deutsch': 'business', kinder: 'kinder', jugend: 'jugend', basis: 'basis', studium: 'studium', beruf: 'beruf',
+    ausdruecke: 'ausdruecke', kinder: 'kinder', jugend: 'jugend', basis: 'basis', studium: 'studium', beruf: 'beruf',
     testdaf: 'testdaf', dtz: 'dtz', wiederholung: 'wdh', lernmethoden: 'lernmethoden' };
   var IDLE = 5 * 60000, TICK = 30000, MAX_LAST = 14, KEEP_MONTHS = 12;   /* 열두 달이 지난 달은 지움(회원 안내문의 보관 기간 1년과 같게) */
 
@@ -31,6 +30,8 @@
   try { root = new URL(me.slice(0, cut)).pathname; } catch (e) { return; }
   if (location.pathname.lastIndexOf(root, 0) !== 0) return;
   var rel = location.pathname.slice(root.length), folder = rel.split('/')[0];
+  /* 표현 카드로 합친 예전 폴더: 홈 화면에 추가해 둔 옛 아이콘으로 열면 옛 주소 그대로 표현 카드가 나옴(ausdruecke/tools/umzug.py) */
+  if (/^(verben-mit-praepositionen|nomen-verb-verbindungen|redemittel|kuerze-wuerze|business-deutsch)$/.test(folder)) { rel = 'ausdruecke/'; folder = 'ausdruecke'; }
   if (!IDS[folder]) return;
 
   function appId() {

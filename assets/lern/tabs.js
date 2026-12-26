@@ -49,11 +49,7 @@
     vokalab: ['wortschatz', seen('#v-cover,#hub .l4-wrap,#hub .wks,#hub #in-name')],
     praepositionen: ['wortschatz', seen('#cover,#listWrap')],
     praefixe: ['wortschatz', seen('#cover,#listWrap')],
-    'verben-mit-praepositionen': ['wortschatz', seen('#v-cover,#v-levels,#v-sets')],
-    'nomen-verb-verbindungen': ['wortschatz', seen('#v-cover,#v-levels,#v-sets')],
-    redemittel: ['wortschatz', seen('#v-cover')],
-    'kuerze-wuerze': ['wortschatz', seen('#v-cover,#v-home')],
-    'business-deutsch': ['wortschatz', seen('#v-cover,#v-home')],
+    ausdruecke: ['wortschatz', hash(/^(liste|q=.*|(verben|nomen|redemittel|msg|business)(\/[^\/]+)?)?$/)],
     wiederholung: ['inhalt', hash(/^$/)], 'meine-woerter': ['inhalt', always], 'mein-lernen': ['inhalt', always], suche: ['inhalt', always],
     lernmethoden: ['grammatik', hash(/^(inhalt)?$/)]
   };

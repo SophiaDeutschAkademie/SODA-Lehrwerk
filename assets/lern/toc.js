@@ -7,8 +7,8 @@
      학원 홈페이지    학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 접속 통계 페이지와 GoatCounter 에 homepage/banner 로 남음.
                       핸드폰과 컴퓨터의 왼쪽 열에서는 PDF 교재와 반 칸씩 나란히, 폭 901~1239px 에서는 PDF 교재 바로 아래의 낮은 배너
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
-     지금 할 것       낮은 칸 하나(폭 901~1239px 에서는 큰 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
-     오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
+     지금 할 것       낮은 칸 하나(폭 901~1239px 에서는 큰 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 표현 카드의 오늘 복습 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
+     오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만) · 표현(표현 카드에서 오늘 복습할 카드가 있을 때만)
                       · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
                       · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
      이어서 하기      마지막으로 공부한 자리 두 곳. 핸드폰에서는 제목 옆에 자료 이름만 한 줄로(두 이름이 다 들어가지 않으면 하나만)
@@ -46,13 +46,13 @@
     ['시험을 준비해요', 'Goethe · telc · TestDaF', [['vokalab/', '시험에 꼭 필요한 단어', 'Vokalab 시험용'], ['lesetraining/', '독해 훈련', 'Lesetraining'],
       ['hoertraining/', '듣기 훈련', 'Hörtraining'], ['#modelltest', '모의고사 풀기', 'SODA Modelltest']]],
     ['단어를 외워요', '하루 목표를 정해서', [['vokalab/', '레벨별 단어장', 'Vokalab A1–C1'], ['praepositionen/', '전치사의 모든 것', 'Präpositionen'],
-      ['praefixe/', '전철의 모든 것', 'Präfixe'], ['nomen-verb-verbindungen/', '명사와 동사 연어', 'Nomen-Verb-Verbindungen']]],
+      ['praefixe/', '전철의 모든 것', 'Präfixe'], ['ausdruecke/#/liste', '표현 카드', 'Ausdrücke A1–C2']]],
     ['문법을 정리해요', '읽고, 풀고, 고치기', [['grammatik/', '문법 교재', 'Syntalab'], ['grammatik/#/uebungen', '문법 연습', 'Grammatikübungen'],
       ['formentrainer/', '변화 훈련', 'Formentrainer'], ['fehlerklinik/', '오류 클리닉', 'Fehlerklinik']]],
     ['듣고 말하고 싶어요', '소리와 대화 중심', [['hoertraining/', '듣기 훈련', 'Hörtraining'], ['diktattraining/', '받아쓰기 훈련', 'Diktattraining'],
-      ['sprechtraining/', '말하기 훈련', 'Sprechtraining'], ['redemittel/', '회화 패턴과 반응 표현', 'Alltagsredemittel']]],
-    ['독일에서 살아요', '생활과 일에 쓰는 표현', [['redemittel/', '회화 패턴과 반응 표현', 'Alltagsredemittel'], ['kuerze-wuerze/', '일상을 위한 MSG', 'In der Kürze liegt die Würze'],
-      ['business-deutsch/', '비즈니스 독일어 표현', 'Business-Deutsch'], ['dtz/', 'DTZ 모의고사', 'Deutsch-Test für Zuwanderer']]]
+      ['sprechtraining/', '말하기 훈련', 'Sprechtraining'], ['ausdruecke/#/redemittel', '회화 패턴과 반응', '표현 카드 A1–B2']]],
+    ['독일에서 살아요', '생활과 일에 쓰는 표현', [['ausdruecke/#/redemittel', '회화 패턴과 반응', '표현 카드 A1–B2'], ['ausdruecke/#/msg', '일상을 위한 MSG', '표현 카드 A2–C1'],
+      ['ausdruecke/#/business', '비즈니스 표현', '표현 카드 A2–C1'], ['dtz/', 'DTZ 모의고사', 'Deutsch-Test für Zuwanderer']]]
   ];
   var goal = 0;
   try { goal = Math.min(GOALS.length - 1, Math.max(0, parseInt(sessionStorage.getItem('soda-ziel'), 10) || 0)); } catch (e) {}
@@ -76,6 +76,10 @@
     var sz = 0;
     try { sz = L.satzDue().due; } catch (e) { sz = 0; }
     if (sz) out.push({ id: 'satz', ko: '문형', de: '문장 강화 · 배운 문형 다시 보기', url: 'satzwerkstatt/#/heute', first: true, right: sz + '개', title: '문형 다시 보기', kt: true, info: '문장 강화 · 다시 볼 문형 ' + sz + '개' + (sz > 5 ? ', 한 번에 5개씩' : ''), cta: '다시 보기' });
+    /* 표현: 표현 카드(ausdruecke/)에서 복습할 때가 된 카드. 한 번에 30장까지 */
+    var ka = 0;
+    try { ka = L.cardsDue().due; } catch (e) { ka = 0; }
+    if (ka) out.push({ id: 'ausdruecke', ko: '표현', de: '표현 카드 · 오늘 복습', url: 'ausdruecke/#/heute', first: true, right: ka + '장', title: '표현 카드 복습', kt: true, info: '표현 카드 · 복습할 카드 ' + ka + '장' + (ka > 30 ? ', 한 번에 30장씩' : ''), cta: '복습 시작하기' });
     /* 추천 훈련 */
     var p = L.pickTraining(), ap = L.APP[p.id], nm = ap.de + (p.id === 'lese' && p.lv ? ' ' + p.lv : '');
     out.push({ id: p.id, ko: L.AREA[p.area].ko, de: nm, url: p.url, done: p.done, right: p.done ? '오늘 했어요' : p.known ? '요즘 적게 한 영역' : '오늘의 추천',

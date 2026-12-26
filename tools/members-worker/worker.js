@@ -107,11 +107,7 @@ const APP_LIST = [
   ['vokalab', 'Vokalab', '독일어 단어장', /^voka-/],
   ['woerter', 'Meine Wörter', '내 단어', /^soda-woerter:v1$/],
   ['wdh', 'Wiederholung', '오늘 복습', /^soda-wdh:v1$/],
-  ['vmp', 'Verben mit Präpositionen', '동사와 전치사 결합', /^soda-vmp-leitner/],
-  ['nvv', 'Nomen-Verb-Verbindungen', '명사와 동사 연어', /^soda-nvv-(leitner|known)/],
-  ['redemittel', 'Alltagsredemittel', '회화 패턴과 반응 표현', /^soda-chunking-known$/],
-  ['kuerze', 'In der Kürze liegt die Würze', '일상을 위한 MSG', /^soda-kuerze-leitner/],
-  ['business', 'Business-Deutsch', '비즈니스 독일어 표현', /^soda-business-leitner/],
+  ['ausdruecke', 'Ausdrücke', '표현 카드', /^soda-(vmp-leitner|nvv-(leitner|known)|redemittel-leitner|chunking-known$|kuerze-leitner|business-leitner)/],
   ['goethe', 'Goethe-Zertifikat', 'Modelltest', /^sodaGZ[A-Z0-9]+\.v\d+\.mt\d/],
   ['telc', 'telc Deutsch', 'Modelltest', /^sodaTelc[A-Za-z0-9]+\.v\d+\.mt\d/],
   ['testdaf', 'TestDaF', 'Modelltest', /^sodaTestDaF\.v\d+\.mt\d/],
@@ -121,7 +117,7 @@ const APP_LIST = [
   ['zdz', 'Zwischen den Zeilen', '독해 텍스트', /^zdz-ans:/],
   ['einstufung', 'Einstufungstest', '레벨 테스트', /^soda-einstufungstest/]
 ];
-const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set|soda-fehler:set|soda-satz:set|soda-ans:sent|soda-lern:set|voka-heute)$|^soda-act:|^soda-kurs-w:/; // 이름 칸과 화면 설정, 이름 없이 보낸 답의 목록, 「나의 학습」의 설정과 학습 시각 칸(학습 기록이 아님)
+const APP_SKIP = /(^|[-_.:])name$|\.v\d+\.font$|^(zdz-level|soda-lese-scale|soda-formen:set|soda-fehler:set|soda-satz:set|soda-ausdruecke:set|soda-ans:sent|soda-lern:set|voka-heute)$|^soda-act:|^soda-kurs-w:/; // 이름 칸과 화면 설정, 이름 없이 보낸 답의 목록, 「나의 학습」의 설정과 학습 시각 칸(학습 기록이 아님)
 const APP_NAMES = {};
 APP_LIST.forEach(x => { APP_NAMES[x[0]] = [x[1], x[2]]; });
 APP_NAMES.other = ['그 밖의 기록', ''];
@@ -1030,9 +1026,11 @@ function recLib() {
   /* Vokalab 레벨: vokalab/data/words.js의 levels(prefix → label). 시험용은 voka-ex-레벨 id- */
   var VL = { 'voka-all-': 'A1·A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-biz-': 'Business', 'voka-pfl-': 'Pflege', 'voka-mus-': 'Musik', 'voka-phi-': 'Philosophie', 'voka-kun-': 'Kunst', 'voka-tec-': 'Technik', 'voka-med-': 'Medizin', 'voka-ges-': 'Geschichte' };
   var VX = { a12: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1' };
-  /* 단어 카드 앱의 전체 카드 수(Lehrwerk 목차)와 상자별 다음 확인까지 날 수(각 앱의 GAP) */
-  var CARDS = { vmp: 324, nvv: 587, redemittel: 279, kuerze: 400, business: 270 };
+  /* 표현 카드(ausdruecke/)의 묶음 이름과 전체 카드 수(저장 키의 가운데 이름 → [이름, 수]), 상자별 다음 복습까지 날 수(engine.js의 GAP) */
+  var CARDS = { vmp: ['동사와 전치사', 324], nvv: ['명사와 동사', 587], redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], business: ['비즈니스', 270] };
   var GAP = [0, 1, 3, 7, 14, 30];
+  /* 2026.12.26에 표현 카드 하나로 합친 카드 앱 다섯 개의 예전 이름(날짜별 학습 시각에 남아 있음) */
+  var OLD = { vmp: 'ausdruecke', nvv: 'ausdruecke', redemittel: 'ausdruecke', kuerze: 'ausdruecke', business: 'ausdruecke' };
   var NL = { a: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1', rev: '복습' };   /* Nuancentraining 단계 */
   /* Formentrainer 연습 이름(formentrainer/assets/engine.js의 DRILLS)과 푸는 방식 */
   var FM = { art: '정관사', ein: '부정관사와 kein', poss: '소유관사', pron: '인칭대명사', refl: '재귀대명사', rel: '관계대명사',
@@ -1358,32 +1356,32 @@ function recLib() {
     Object.keys(sums).forEach(function (d) { var a = days[d], b = sums[d]; if (!a || b.r > a.r || (b.r === a.r && b.ms > a.ms)) days[d] = b; });
     return days;
   }
-  /* 단어 카드 앱(Leitner): { 카드: { b: 상자 0–5, due: 다음 확인 날 번호 } }. 마지막으로 확인한 날 = due − GAP[b] */
-  function leitner(id) {
-    return function (R) {
-      var cards = 0, known = 0, firm = 0, by = {};
-      R.forEach(function (r) {
-        if (!/leitner/.test(r.k)) return;
-        var o = obj(J(r.v));
-        Object.keys(o).forEach(function (c) {
-          var x = o[c]; if (!x || typeof x !== 'object') return;
-          var b = Math.max(0, Math.min(GAP.length - 1, Math.round(num(x.b)))), d = num(x.due) - GAP[b];
-          cards++; if (b >= 1) known++; if (b >= 3) firm++;
-          if (d > 0) by[d] = (by[d] || 0) + 1;
-        });
+  /* 표현 카드: 묶음마다 { 카드: { b: 상자 0–5, due: 다음 복습 날 번호(, m: 1 옛 기록에서 옮긴 카드라 공부한 날을 모름) } }. 마지막으로 답한 날 = due − GAP[b].
+     옛 Alltagsredemittel 기록(soda-chunking-known { 카드: true })은 새 앱을 아직 열지 않아 옮기지 않았을 때만 셉니다 */
+  P.ausdruecke = function (R) {
+    var by = {}, T = {}, n = 0, known = 0, all = 0;
+    R.forEach(function (r) {
+      var m = /^soda-([a-z]+)-leitner/.exec(r.k); if (!m || !CARDS[m[1]]) return;
+      var o = obj(J(r.v)), t = T[m[1]] || (T[m[1]] = { n: 0, k: 0 });
+      Object.keys(o).forEach(function (c) {
+        var x = o[c]; if (!x || typeof x !== 'object') return;
+        var b = Math.max(0, Math.min(GAP.length - 1, Math.round(num(x.b)))), d = num(x.due) - GAP[b];
+        t.n++; if (b >= 1) t.k++;
+        if (d > 0 && !x.m) by[d] = (by[d] || 0) + 1;
       });
-      return {
-        amount: '카드 ' + n0(cards) + '장 공부 · 외운 카드 ' + n0(known) + '장' + (CARDS[id] ? ' (전체 ' + n0(CARDS[id]) + '장)' : ''),
-        items: firm ? ['세 번 이상 연달아 외운 카드 ' + n0(firm) + '장'] : [],
-        events: Object.keys(by).map(function (d) { return { day: +d, t: 0, mins: 0, note: '카드 ' + by[d] + '장 확인' }; })
-      };
+    });
+    if (!T.redemittel) {
+      var o = obj(first(R, 'soda-chunking-known')), k = Object.keys(o).filter(function (c) { return o[c]; }).length;
+      if (k) T.redemittel = { n: k, k: k };
+    }
+    var items = Object.keys(CARDS).filter(function (k) { all += CARDS[k][1]; return T[k] && T[k].n; }).map(function (k) {
+      n += T[k].n; known += T[k].k;
+      return CARDS[k][0] + ' · 공부한 카드 ' + n0(T[k].n) + '/' + n0(CARDS[k][1]) + '장 · 익힌 카드 ' + n0(T[k].k) + '장';
+    });
+    return {
+      amount: '카드 ' + n0(n) + '장 공부 · 익힌 카드 ' + n0(known) + '장 (전체 ' + n0(all) + '장)', items: items,
+      events: Object.keys(by).map(function (d) { return { day: +d, t: 0, mins: 0, note: '카드 ' + by[d] + '장 확인' }; })
     };
-  }
-  P.vmp = leitner('vmp'); P.nvv = leitner('nvv'); P.kuerze = leitner('kuerze'); P.business = leitner('business');
-  /* Alltagsredemittel: { 카드: true } */
-  P.redemittel = function (R) {
-    var o = obj(first(R, 'soda-chunking-known')), n = Object.keys(o).filter(function (k) { return o[k]; }).length;
-    return { amount: '외운 표현 ' + n0(n) + '개 (전체 ' + n0(CARDS.redemittel) + '개)', items: [], events: [] };
   };
   /* Modelltest(Goethe·telc·TestDaF 디지털 시험): 시험.v1.mtN.영역.result { finished: 'YYYY-MM-DD HH:MM', used: 쓴 초, score: { pts, max } }, .state는 푸는 중 */
   function mtest(R) {
@@ -1409,8 +1407,9 @@ function recLib() {
     function nameOf(id) { return arr(names[id])[0] || id; }
     function slot(day, id) { var x = D[day] || (D[day] = {}); return x[id] || (x[id] = { ev: 0, act: 0, n: 0, t0: 0, t1: 0, notes: [] }); }
     var actLast = {};
-    rows.forEach(function (r) { if (r && r.a) (by[r.a] = by[r.a] || []).push(r); });
-    act.forEach(function (x) { var id = String(x[1]); if (!by[id]) by[id] = []; if (num(x[4]) > (actLast[id] || 0)) actLast[id] = num(x[4]); });
+    function idOf(x) { x = String(x); return OLD[x] || x; }
+    rows.forEach(function (r) { if (r && r.a) { var id = idOf(r.a); (by[id] = by[id] || []).push(r); } });
+    act.forEach(function (x) { var id = idOf(x[1]); if (!by[id]) by[id] = []; if (num(x[4]) > (actLast[id] || 0)) actLast[id] = num(x[4]); });
     Object.keys(by).forEach(function (id) {
       var R = by[id], out, evLast = 0, rowLast = 0;
       try { out = R.length ? (P[id] || plain)(R) : { amount: '서버에 남은 기록 없음', items: [], events: [] }; } catch (e) { out = plain(R); }
@@ -1426,8 +1425,8 @@ function recLib() {
       apps.push({ id: id, name: nameOf(id), sub: arr(names[id])[1] || '', amount: out.amount, items: arr(out.items), last: last, recs: R.length, d30: 0, m30: 0 });
     });
     act.forEach(function (x) {
-      var s = slot(num(x[0]), String(x[1]));
-      s.n = num(x[2]); s.t0 = num(x[3]); s.t1 = num(x[4]); s.act = num(x[5]) * SLOT_MIN;
+      var s = slot(num(x[0]), idOf(x[1]));                    /* 한 날에 합친 자료의 줄이 여럿이면 더함 */
+      s.n += num(x[2]); s.t0 = s.t0 ? Math.min(s.t0, num(x[3])) : num(x[3]); s.t1 = Math.max(s.t1, num(x[4])); s.act += num(x[5]) * SLOT_MIN;
     });
     var days = Object.keys(D).map(Number).sort(function (a, b) { return b - a; }).map(function (d) {
       var list = Object.keys(D[d]).map(function (id) {

@@ -10,7 +10,7 @@
                                          lesetraining/data/syntalab.js ← Lesetraining 문법 항목마다 맞는 Syntalab 과(규칙: GRAMMAR_RULES)
                                          --table 을 붙이면 모든 문법 항목이 어느 과에 이어졌는지 보여 줍니다
   python3 tools/lern_build.py hoer       meine-woerter/hoer/<지문 id>.json ← Hörtraining 지문의 낱말 뜻(체크한 단어를 내 단어로 옮길 때 씀)
-  python3 tools/lern_build.py suche      suche/data/*                  ← 검색 색인(Vokalab · Syntalab · 전치사 · 전철 · 연어 · 표현 · 독해 · 듣기 문장)
+  python3 tools/lern_build.py suche      suche/data/*                  ← 검색 색인(Vokalab · Syntalab · 전치사 · 전철 · 표현 카드 · 독해 · 듣기 문장)
   python3 tools/lern_build.py track      학습 앱 페이지에 학습 시각 칸(assets/lern/track.js) 태그를 넣음(없는 페이지에만)
   python3 tools/lern_build.py tabs       학습 앱의 표지 · 목록 화면 아래에 나오는 하단 탭(assets/lern/tabs.js) 태그를 넣음
   python3 tools/lern_build.py stamp      네 화면 · 목차 · Lesetraining 이 부르는 js · css 의 ?v= 값을 파일 내용에 맞춤
@@ -21,7 +21,7 @@
   - Hörtraining 세트를 더하거나 낱말 뜻을 고쳤을 때: hoer
   - 단어 · 카드 · 텍스트를 고치거나 더했을 때: suche (색인이 예전 것이어도 검색 결과만 예전 것이고 다른 기능은 그대로 돌아갑니다)
   - 학습 앱을 새로 만들었을 때: TRACK_PAGES 에 더하고 track, TABS_PAGES 와 assets/lern/tabs.js 의 SHOW 에 더하고 tabs
-  - assets/lern/ · wiederholung/ · meine-woerter/ · mein-lernen/ · suche/ 의 js · css 를 고쳤을 때: stamp
+  - assets/lern/ · wiederholung/ · meine-woerter/ · mein-lernen/ · suche/ · ausdruecke/ 의 js · css 를 고쳤을 때: stamp
     (assets/lern/mine.js 는 목차와 vokalab/index.html 이 부릅니다. SODA 캐기, README 「SODA 캐기」)
 
 node 가 필요합니다(다른 앱의 js 자료를 읽을 때 씁니다).
@@ -509,13 +509,6 @@ def build_suche():
     raw = node(r"""
       const fs = require('fs');
       global.window = {};
-      function lit(file, start) {          // `const DATA = {` … `\n};` 또는 `[` … `\n];` 를 값으로
-        const t = fs.readFileSync(file, 'utf8'), i = t.indexOf(start);
-        if (i < 0) throw new Error(file + ': ' + start + ' 가 없습니다');
-        const open = start.trim().slice(-1), close = open === '{' ? '}' : ']', j = t.indexOf('\n' + close + ';', i);
-        if (j < 0) throw new Error(file + ': 끝을 찾지 못했습니다');
-        return (new Function('return (' + t.slice(i + start.length - 1, j + 2) + ');'))();
-      }
       function between(file, start, end, ret) {
         const t = fs.readFileSync(file, 'utf8'), i = t.indexOf(start), j = t.indexOf(end, i);
         if (i < 0 || j < 0) throw new Error(file + ': ' + start + ' … ' + end + ' 를 찾지 못했습니다');
@@ -524,16 +517,17 @@ def build_suche():
       const out = {};
       require('./vokalab/data/words.js');
       out.voka = window.VOKA_DATA.levels.map(L => ({ id: L.id, label: L.label, words: L.words.map(w => [w.de, w.ko, w.ex || '', w.exKo || '', (w.deAlt || []).concat(w.koAlt || [])]) }));
-      out.vmp = lit('verben-mit-praepositionen/index.html', 'const DATA = {');
-      out.nvv = lit('nomen-verb-verbindungen/index.html', 'const DATA = {');
-      out.rm = lit('redemittel/index.html', 'const DATA = [');
+      ['verben', 'nomen', 'redemittel', 'msg', 'business'].forEach(k => require('./ausdruecke/data/' + k + '.js'));   // 표현 카드의 다섯 묶음
+      out.vmp = window.AUSD.verben.cards;
+      out.nvv = window.AUSD.nomen.cards;
+      out.rm = window.AUSD.redemittel.cards;
+      out.kw = { chapters: window.AUSD.msg.chapters, cards: window.AUSD.msg.cards };
+      out.bd = { chapters: window.AUSD.business.chapters, cards: window.AUSD.business.cards };
       out.pp = between('praepositionen/index.html', 'const P=[', '\nconst PAIRS=[', 'P').map(e => ({ p: e.p, c: e.c, lv: e.lv, core: e.core, s: e.s }));
       const d = 'praefixe/src/daten/';
       const pf = (new Function('const P=[],F=[],V=[],Q=[],IL={};\n' + fs.readdirSync(d).filter(f => f.endsWith('.js')).sort().map(f => fs.readFileSync(d + f, 'utf8')).join('\n') + ';return {P,F};'))();
       out.px = pf.P.map(e => ({ k: e.k, p: e.p, g: e.g, lv: e.lv, core: e.core, s: e.s.map(s => ({ v: s.v, ty: s.ty || '' })) }));
       out.pf = pf.F.map(f => ({ v: f.v, ko: f.ko, lv: f.lv, it: f.it.map(x => [x[0], x[1], x[3]]) }));
-      out.kw = between('kuerze-wuerze/index.html', 'var D={', '\nvar LV=', 'D');
-      out.bd = between('business-deutsch/index.html', 'var D={', '\nvar LEVELS=', 'D');
       fs.readdirSync('nuancentraining/data').filter(f => f.endsWith('.js')).sort().forEach(f => require('./nuancentraining/data/' + f));
       out.nu = window.NU_SETS.map(s => ({ id: s.id, word: s.word, ko: s.ko, cards: [].concat.apply([], s.levels.map(l => l.cards.map(c => [c.w, c.ko, c.nu || '']))) }));
       require('./formentrainer/assets/data.js');
@@ -684,9 +678,7 @@ TRACK_PAGES = [
     'grammatik/index.html', 'formentrainer/index.html', 'fehlerklinik/index.html', 'satzwerkstatt/index.html',
     'lesetraining/index.html', 'hoertraining/index.html', 'diktattraining/index.html', 'schreibtraining/index.html',
     'sprechtraining/index.html', 'sprechen/index.html', 'nuancentraining/index.html',
-    'vokalab/index.html', 'praepositionen/index.html', 'praefixe/src/shell.html',
-    'verben-mit-praepositionen/index.html', 'nomen-verb-verbindungen/index.html', 'redemittel/index.html',
-    'kuerze-wuerze/index.html', 'business-deutsch/index.html',
+    'vokalab/index.html', 'praepositionen/index.html', 'praefixe/src/shell.html', 'ausdruecke/index.html',
     'wiederholung/index.html', 'meine-woerter/index.html',
 ]
 
@@ -759,9 +751,9 @@ def build_tabs():
 
 # ───────────────────────── stamp ─────────────────────────
 # 이 도구가 만든 파일 · 공통 모듈을 부르는 페이지. 그 안의 ?v= 값을 파일 내용의 지문으로 바꿉니다(고친 파일만 브라우저가 새로 받음).
-STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html', 'pdf/index.html',
+STAMP_PAGES = ['wiederholung/index.html', 'meine-woerter/index.html', 'mein-lernen/index.html', 'suche/index.html', 'pdf/index.html', 'ausdruecke/index.html',
                'index.html', 'lesetraining/index.html', 'vokalab/index.html']   # vokalab: SODA 캐기 공통 모듈(assets/lern/mine.js)
-STAMP_OWN = ('wiederholung/', 'meine-woerter/', 'mein-lernen/', 'suche/', 'pdf/', 'assets/lern/', 'lesetraining/data/syntalab.js')
+STAMP_OWN = ('wiederholung/', 'meine-woerter/', 'mein-lernen/', 'suche/', 'pdf/', 'ausdruecke/', 'assets/lern/', 'lesetraining/data/syntalab.js')
 
 
 def build_stamp():

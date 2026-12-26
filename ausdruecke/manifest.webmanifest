@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "SODA AUSDRÜCKE",
+  "short_name": "Ausdrücke",
+  "description": "Sophia Deutsch Akademie · 독일어 표현 카드(동사와 전치사, 명사와 동사, 회화, 일상 표현, 비즈니스)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#FAFAF8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

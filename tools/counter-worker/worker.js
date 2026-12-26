@@ -112,7 +112,8 @@ const LANDS = {
   inhalt: '목차', grammatik: 'Syntalab(문법 교재)', formentrainer: 'Formentrainer(변화 훈련)', fehlerklinik: 'Fehlerklinik(오류 클리닉)',
   kinder: '어린이 독일어', jugend: '청소년 독일어', basis: '성인 독일어', studium: '대학생 독일어', beruf: '직장인 독일어',
   lesetraining: '독해 훈련', hoertraining: '듣기 훈련', sprechtraining: '말하기 훈련', schreibtraining: '쓰기 훈련',
-  diktattraining: '받아쓰기 훈련', nuancentraining: '뉘앙스 훈련', vokalab: 'Vokalab(단어장)', praepositionen: '전치사', praefixe: '전철',
+  diktattraining: '받아쓰기 훈련', nuancentraining: '뉘앙스 훈련', vokalab: 'Vokalab(단어장)', praepositionen: '전치사', praefixe: '전철', ausdruecke: '표현 카드',
+  /* 아래 다섯은 2026.12.26에 표현 카드로 합친 앱(그 전의 기록에 남은 이름) */
   'verben-mit-praepositionen': '동사와 전치사 결합', 'nomen-verb-verbindungen': '명사와 동사 연어', redemittel: '회화 표현',
   'kuerze-wuerze': '일상을 위한 MSG', 'business-deutsch': '비즈니스 독일어', testdaf: 'TestDaF 모의고사', dtz: 'DTZ 모의고사',
   sprechen: 'Sprechen(말하기 연습)', wiederholung: '오늘 복습', 'meine-woerter': '내 단어', 'mein-lernen': '나의 학습', suche: '검색',

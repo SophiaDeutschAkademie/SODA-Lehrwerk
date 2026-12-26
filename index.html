@@ -27,13 +27,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원</title>
 <!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->
-<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 16,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta name="description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 16,000여 단어, 전치사와 전철(접두사) 정리, 연어·회화·비즈니스 표현 카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="무료 독일어 학습 자료 | SODA Lehrwerk">
-<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 16,000여 단어, 전치사와 전철(접두사) 정리, 연어·비즈니스 표현 플래시카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
+<meta property="og:description" content="소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, 단어장 16,000여 단어, 전치사와 전철(접두사) 정리, 연어·회화·비즈니스 표현 카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/og/index.jpg">
 <meta property="og:image:width" content="1200">
@@ -172,7 +172,7 @@ html.toc .soda-theme-btn::after{content:none}
 
 /* 칸 하나(.tile): 왼쪽에 분류(.lab) · 제목(.ttl), 오른쪽 가운데에 NEW(.new). 칸 전체가 링크입니다.
    NEW 는 바뀐 지 3일이 안 된 자료에만 아래 스크립트가 붙입니다. 바뀐 날은 칸의 data-upd 에 적고 화면에는 보이지 않습니다.
-   설명(.dsc)은 폭 901px 부터, 화살표(.go)는 901~1239px 에서만 보입니다. */
+   설명(.dsc)은 폭 901px 부터(단어의 표현 카드는 핸드폰에서도), 화살표(.go)는 901~1239px 에서만 보입니다. */
 .grid{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .grid li{display:flex;min-width:0}
 .tile{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l u" "t u";align-content:center;column-gap:12px;min-height:58px;padding:8px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);transition:border-color .15s,background .15s,box-shadow .2s}
@@ -212,6 +212,8 @@ html.toc .soda-theme-btn::after{content:none}
 .liste .grid{gap:0;padding:2px 16px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c)}
 .liste .grid li+li{border-top:1px solid var(--bd-l)}
 .liste .tile{padding:8px 0;border:0;border-radius:0;background:none}
+.wort .grid .tile{grid-template-areas:"l u" "t u" "d u"}   /* 표현 카드에는 든 묶음을 적은 설명 한 줄이 있음 */
+.wort .grid .tile>.dsc{display:block;margin-top:1px;line-height:1.45}
 .liste .vk{min-height:92px;margin:0 0 8px;padding:14px 18px;border:1px solid var(--vk);border-radius:18px;background:var(--vk)}
 .liste .vk>.ttl{font-size:calc(var(--f-ttl) + 1.5px)}
 .vk>.lab,.vk>.ttl,.vk>.dsc{color:#fff}
@@ -287,7 +289,7 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .dk>.tile:hover>.go{background:#fff;color:var(--accent)}
 .breit .grid{grid-template-columns:minmax(0,1fr)}
 .breit .tile{min-height:74px;padding:16px 22px;border-radius:18px}
-/* 단어: 왼쪽에 Vokalab, 오른쪽에 나머지 일곱 자료를 한 줄에 하나씩 */
+/* 단어: 왼쪽에 Vokalab, 오른쪽에 나머지 세 자료를 한 줄에 하나씩 */
 .wort .zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:stretch}
 .liste .grid{padding:6px 24px;border-radius:22px}
 .liste .tile{min-height:66px;padding:10px 0}
@@ -393,7 +395,7 @@ html[data-theme="dark"] #inhalt .dk>.tile:hover{border-color:#44506A}
 #inhalt .mit-icon .ic svg{width:23px;height:23px}
 /* 연구(공부법): 이름만 있는 낮은 칸 */
 #inhalt .breit .tile{align-content:center;min-height:58px;padding:10px 16px;border-radius:18px}
-/* 단어: 맨 위에 Vokalab(청록, 설명 한 줄), 그 아래 상자 하나에 나머지 일곱 자료를 한 줄에 하나씩(핸드폰과 같은 차례) */
+/* 단어: 맨 위에 Vokalab(청록, 설명 한 줄), 그 아래 상자 하나에 나머지 세 자료를 한 줄에 하나씩(핸드폰과 같은 차례) */
 #inhalt .wort .zwei{display:block}
 #inhalt .liste .grid{padding:3px 16px;border-radius:18px}
 #inhalt .liste .tile{min-height:56px;padding:8px 0}
@@ -579,11 +581,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
       <ul class="grid">
         <li><a class="tile" href="praepositionen/" data-upd="2026.11.05"><span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b></a></li>
         <li><a class="tile" href="praefixe/" data-upd="2026.12.10"><span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b></a></li>
-        <li><a class="tile" href="verben-mit-praepositionen/" data-upd="2026.12.25"><span class="lab">Verben mit Präpositionen</span><b class="ttl">동사와 전치사 결합</b></a></li>
-        <li><a class="tile" href="nomen-verb-verbindungen/" data-upd="2026.12.25"><span class="lab">Nomen-Verb-Verbindungen</span><b class="ttl">명사와 동사 연어</b></a></li>
-        <li><a class="tile" href="redemittel/" data-upd="2026.11.05"><span class="lab">Alltagsredemittel</span><b class="ttl">회화 패턴과 반응 표현</b></a></li>
-        <li><a class="tile" href="kuerze-wuerze/" data-upd="2026.12.25"><span class="lab">In der Kürze liegt die Würze</span><b class="ttl">일상을 위한 MSG</b></a></li>
-        <li><a class="tile" href="business-deutsch/" data-upd="2026.11.16"><span class="lab">Business-Deutsch</span><b class="ttl">비즈니스 독일어 표현</b></a></li>
+        <li><a class="tile" href="ausdruecke/" data-upd="2026.12.26"><span class="lab">Ausdrücke</span><b class="ttl">표현 카드</b><span class="dsc">동사와 전치사 · 명사와 동사 · 회화 · 일상 · 비즈니스</span></a></li>
       </ul>
       </div>
     </section>

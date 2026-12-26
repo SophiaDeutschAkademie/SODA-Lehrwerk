@@ -1,42 +1,43 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""일상을 위한 MSG(kuerze-wuerze/)의 녹음 더하기.
+"""표현 카드의 「일상을 위한 MSG」(data/msg.js) 녹음 더하기.
 
 앱은 문장마다 `audio/<이름>.mp3`를 재생합니다. 이름은 화면에 보이는 문장의 md5 앞 열 자리이고,
-index.html의 `var AU=`에 {"문장": "이름"}으로 적힌 것만 녹음으로 재생합니다(없으면 기기 음성).
+data/ton.js 의 window.AUSD_TON 에 {"문장": "이름"}으로 적힌 것만 녹음으로 재생합니다(없으면 기기 음성).
 
-  python3 kuerze-wuerze/tools/audio.py plan <폴더>
+  python3 ausdruecke/tools/audio.py plan <폴더>
       녹음이 없는 문장을 목소리별로 열 개씩 묶어 <폴더>/chunks.json에 적습니다.
       묶음의 `prompt`를 ElevenLabs Eleven Multilingual v2로 한 번에 만듭니다(문장 사이 2초 쉼).
       목소리: 표제와 대화의 B는 Mila(ZoxS77tXeRuNRJNif3rR), 대화의 A는 Felix(5E7eLPuxPjnAWDRiuU0r).
-  python3 kuerze-wuerze/tools/audio.py cut <폴더> <묶음 번호> <받은 mp3>
+  python3 ausdruecke/tools/audio.py cut <폴더> <묶음 번호> <받은 mp3>
       쉼을 찾아 문장마다 자르고 앞뒤 소리 없는 부분을 뺀 mp3를 audio/에 넣습니다(ffmpeg 필요).
-  python3 kuerze-wuerze/tools/audio.py stamp
-      audio/에 파일이 있는 문장을 index.html의 `var AU=`에 적습니다. 남은 문장 수를 알려 줍니다.
+  python3 ausdruecke/tools/audio.py stamp
+      audio/에 파일이 있는 문장을 data/ton.js 에 적습니다. 남은 문장 수를 알려 줍니다.
+      그다음 python3 tools/lern_build.py stamp 로 ?v= 를 맞춥니다.
 """
 import hashlib, json, os, re, subprocess, sys
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML, AUDIO = os.path.join(APP, 'index.html'), os.path.join(APP, 'audio')
+MSG, TON, AUDIO = os.path.join(APP, 'data', 'msg.js'), os.path.join(APP, 'data', 'ton.js'), os.path.join(APP, 'audio')
 VOICE = {'A': '5E7eLPuxPjnAWDRiuU0r', 'B': 'ZoxS77tXeRuNRJNif3rR'}
 BREAK = ' <break time="2.0s" /> '
 
 
 def read():
-    s = open(HTML, encoding='utf-8').read()
-    out = []
-    for start in ('var D=', 'var AU='):
-        i = s.index(start) + len(start)
-        v, n = json.JSONDecoder().raw_decode(s[i:])
-        out.append((v, i, i + n))
-    return s, out[0][0], out[1]
+    """카드 자료와 지금의 녹음 표(문장 → 이름)"""
+    js = 'global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.AUSD.msg))'
+    D = json.loads(subprocess.check_output(['node', '-e', js, MSG]).decode('utf-8'))
+    s = open(TON, encoding='utf-8').read()
+    i = s.index('window.AUSD_TON = ') + len('window.AUSD_TON = ')
+    AU, n = json.JSONDecoder().raw_decode(s[i:])
+    return s, D, (AU, i, i + n)
 
 
 def name(t): return hashlib.md5(t.encode()).hexdigest()[:10]
 
 
 def say(t):
-    """소리 낼 글. index.html의 say()와 같게 둡니다."""
+    """소리 낼 글. assets/engine.js 의 say()와 같은 규칙입니다(MSG 에 나오는 표시만)."""
     t = re.sub(r'\s*\([^)]*[가-힣][^)]*\)', '', t)
     t = re.sub(r'\s*\+\s*(?:\d\s*)?[가-힣]+', '', t)
     t = re.sub(r'\bLG\b', 'Liebe Grüße', t)
@@ -100,7 +101,7 @@ def stamp():
     s, D, (AU, i, j) = read()
     new = {t: name(t) for t in texts(D) if t not in AU and os.path.exists(os.path.join(AUDIO, name(t) + '.mp3'))}
     AU.update(new)
-    open(HTML, 'w', encoding='utf-8').write(s[:i] + json.dumps(AU, ensure_ascii=False, separators=(',', ':')) + s[j:])
+    open(TON, 'w', encoding='utf-8').write(s[:i] + json.dumps(AU, ensure_ascii=False, separators=(',', ':')) + s[j:])
     print('녹음 %d개를 적었습니다. 녹음이 없는 문장 %d개' % (len(new), sum(t not in AU for t in texts(D))))
 
 

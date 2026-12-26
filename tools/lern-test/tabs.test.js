@@ -65,6 +65,7 @@ const R = {
   nuancentraining: [['', '#/sets/verb', '#/sagen'], ['#/sagen/a1', '#/sagen/review']],
   wiederholung: [['', '#/'], ['#/run']],
   lernmethoden: [['', '#inhalt'], ['#a/allgemein-1']],
+  ausdruecke: [['', '#/', '#/liste', '#/nomen', '#/nomen/A2', '#/verben/%C3%BCber', '#/msg/1.4', '#/verben/tabelle', '#/msg/paare', '#q=warten%20auf', '#q='], ['#/heute', '#/heute/nomen', '#/nomen/A2/1', '#/nomen/A2/3/rest', '#/msg/1.4/alle']],
   suche: [['', '#q=weil'], []]
 };
 Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {
@@ -132,7 +133,7 @@ ok(dts.length === 6 && dts[5].k === 'lernmethoden' && dts[4].k === 'modelltest',
 /* 6. NEW 표시: 바뀐 지 3일이 안 된 자료에만(README 「NEW 표시」) */
 const inhalt = html.slice(html.indexOf('<section id="inhalt"'), html.indexOf('/* 표지와 목차의 다섯 탭.'));
 const kacheln = [...inhalt.matchAll(/<a class="tile[^"]*" href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g)];
-ok(kacheln.length >= 33, '자료 칸을 찾지 못함: ' + kacheln.length);
+ok(kacheln.length >= 29, '자료 칸을 찾지 못함: ' + kacheln.length);
 kacheln.forEach(m => {
   const d = (/ data-upd="([^"]*)"/.exec(m[2]) || [])[1] || '', t = /^\d{4}\.\d\d\.\d\d$/.test(d) ? Date.parse(d.replace(/\./g, '-') + 'T00:00:00+09:00') : NaN;
   ok(!isNaN(t), m[1] + ' 칸에 바뀐 날이 없거나 모양이 틀림(data-upd="2026.12.24"): ' + d);
