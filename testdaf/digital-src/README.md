@@ -6,7 +6,8 @@
 | 파일 | 내용 |
 |---|---|
 | `template.html` | 시험 화면 코드. 모든 Modelltest가 함께 씁니다. 이 파일을 직접 고칩니다 |
-| `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안 |
+| `data/mtN.json` | Modelltest N의 지문, 문항, 정답, 근거(`beleg`), 듣기 스크립트와 시간(`transkript`의 `start`·`end`), 쓰기·말하기 과제와 모범 답안. 열려 있는 회차(1–5)만 있습니다 |
+| `data/in-arbeit.json` | 아직 열지 않은 회차(6–10)의 번호와 목록에 보이는 제목. 문제와 정답은 비공개 저장소에 있습니다(아래 「작업 중인 회차 열기」) |
 | `audio-src/` | 듣기·말하기 음성을 만드는 스크립트와 목소리 목록. 설명은 그 폴더의 `README.md` |
 | `build-digital.py` | `data/`와 `template.html`로 `../digital.html`을 만듭니다. `--offline 파일`이면 인터넷 없이 여는 단일 파일(Modelltest 하나, 음성·글꼴 포함, 제출하기 없음) |
 | `build-index.py` | `../index.html`(표지 · 디지털 목록 · Modelltest별 페이지)을 만들고, 끝나면 저장소의 접속자 신호 코드(`tools/presence.py`)를 넣고 `tools/seo.py`를 실행합니다 |
@@ -44,7 +45,7 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 ## 새 Modelltest 추가
 
-1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1–5이고, 6–10은 음성이 없어 「작업 중」입니다. 번호는 아라비아 숫자로 적습니다.
+1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1–5이고, 6–10은 음성이 없어 「작업 중」입니다. 음성이 아직 없는 회차는 `data/`에 넣지 않고 아래 「작업 중인 회차 열기」를 따릅니다. 번호는 아라비아 숫자로 적습니다.
    `template.html`에는 회차별 이름이 없습니다. 듣기 2의 인물 칸은 `felder`, 듣기 4 영상의 세 사람은 `transkript`에 처음 나오는 순서(첫 화자 = 사회자, 가운데), 듣기 5의 강연자는 `transkript`의 첫 화자, 화면 아래 자막은 `video_rollen`에서 가져옵니다. 듣기 1 표의 줄 이름은 `tabelle.zeilen`에서 가져오고, 없으면 Vormittag · Nachmittag입니다. 읽기 1·4와 쓰기 2의 지문은 줄바꿈(`\n`)마다 단락을 나누고, 읽기 4의 부제(der Experte · die Expertin)는 답 항목의 첫 낱말에 맞춥니다. 근거가 두 사람의 말을 묶은 것이면 `Name: „…“ – Name: „…“` 형식으로 쓰면 그대로 보여 줍니다.
 2. `build-digital.py`, `build-index.py`를 실행합니다.
 3. 목차(`../../index.html`) SODA Modelltest 묶음의 TestDaF 칸에서 「Modelltest N개」와 업데이트 날짜를 고치고, `../../notices.json`에 공지를 올립니다.
@@ -60,11 +61,15 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 
 ## 작업 중인 회차 열기
 
-`data/mtN.json`의 `meta.ohne_audio`가 `true`이면 「작업 중」입니다. `build-index.py`는 그 회차를 링크 없이 목록에만 넣고, `build-digital.py`는 시험 화면에 넣지 않습니다. 그래서 문제와 정답이 학생이 여는 두 페이지에 들어가지 않고, 주소(`digital.html#N-lesen`, `index.html#dN`)로 들어가도 목록이 나옵니다.
+이 저장소는 공개이고 `digital-src/` 안의 파일도 사이트 주소로 열립니다. 그래서 아직 열지 않은 회차의 `mtN.json`(문제와 정답)은 여기에 올리지 않습니다. 비공개 저장소 SODA-Modelltest-QUELLEN의 `testdaf/daten/`에 두고, 여기에는 번호와 제목만 `data/in-arbeit.json`에 적습니다(2026.12.26부터입니다. 그 전에는 6–10회의 파일도 여기 있었습니다).
+
+`build-index.py`는 `in-arbeit.json`에 있는 회차를 링크 없이 「작업 중」으로 목록에만 넣습니다. 주소(`digital.html#N-lesen`, `index.html#dN`)로 들어가도 목록이 나옵니다.
 
 음성을 만들고 여는 순서입니다.
 
-1. `audio-src/README.md`의 「새 회차 만들기」 순서로 음성을 만듭니다. `einsetzen.py N`이 음성을 `../audio/N/`에 넣고, `data/mtN.json`에 실제 시간(`narrDur`, `audioDur`, `beitrag_dur`, `transkript`의 `start`·`end`, `lesen`)과 말하기의 첫 안내, 상대방의 말을 적고, `meta`에서 `ohne_audio`를 지웁니다. 그 전에 들어 있는 시간은 낱말 수로 어림한 값입니다.
-2. `build-digital.py`, `build-index.py`를 실행합니다. 음성이 하나라도 빠졌으면 빌드가 멈춥니다.
-3. 위 「새 Modelltest 추가」 3번처럼 목차 칸의 개수와 날짜를 고치고 공지를 올립니다. 저장소 `README.md`와 이 문서에 적힌 「열려 있는 회차」도 고칩니다.
-4. 음성은 한 회차에 약 27 MB입니다. 이 저장소의 크기가 Pages 한도(1 GB) 안인지 확인합니다.
+1. SODA-Modelltest-QUELLEN의 `testdaf/daten/mtN.json`을 `data/`로 복사합니다. `meta.ohne_audio`가 `true`인 동안 두 빌드는 이 회차를 「작업 중」으로 다룹니다. 회차를 열 때까지 이 파일은 커밋하지 않습니다.
+2. `audio-src/README.md`의 「새 회차 만들기」 순서로 음성을 만듭니다. `einsetzen.py N`이 음성을 `../audio/N/`에 넣고, `data/mtN.json`에 실제 시간(`narrDur`, `audioDur`, `beitrag_dur`, `transkript`의 `start`·`end`, `lesen`)과 말하기의 첫 안내, 상대방의 말을 적고, `meta`에서 `ohne_audio`를 지웁니다. 그 전에 들어 있는 시간은 낱말 수로 어림한 값입니다.
+3. `data/in-arbeit.json`에서 그 회차를 지우고 `build-digital.py`, `build-index.py`를 실행합니다. 음성이 하나라도 빠졌으면 빌드가 멈춥니다.
+4. 위 「새 Modelltest 추가」 3번처럼 목차 칸의 개수와 날짜를 고치고 공지를 올립니다. 저장소 `README.md`와 이 문서에 적힌 「열려 있는 회차」도 고칩니다.
+5. 연 뒤에는 SODA-Modelltest-QUELLEN의 `testdaf/daten/mtN.json`을 지웁니다. 그때부터는 여기 있는 `data/mtN.json`이 기준입니다.
+6. 음성은 한 회차에 약 27 MB입니다. 이 저장소의 크기가 Pages 한도(1 GB) 안인지 확인합니다.

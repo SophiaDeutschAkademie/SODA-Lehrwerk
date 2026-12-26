@@ -80,7 +80,7 @@ testdaf.de의 디지털 TestDaF 예시 녹음을 재서 맞췄습니다. 녹음�
 
 ## 새 회차 만들기
 
-1. 이 폴더를 작업 폴더로 복사합니다. `besetzung.py`의 `B`에 회차와 배역을, `segmente.py`의 `FRAGE`에 상대방의 말 일곱 개를 넣고 `segmente.py`를 실행합니다. 대본은 환경 변수 `TESTDAF`(`testdaf` 폴더)에서 읽습니다. 읽을 글이 `offen/`에 나옵니다. 숫자, 외국 이름, 약자는 `ERSETZEN`에서 풀어 씁니다. 모든 회차에 똑같은 지시문 문장은 저절로 빠지고 `gleich.json`에 적힙니다. 4·5회의 지시문 녹음(`4N-…`, `5N-…`)도 `roh/`에 있어야 합니다.
+1. 이 폴더를 작업 폴더로 복사합니다. `besetzung.py`의 `B`에 회차와 배역을, `segmente.py`의 `FRAGE`에 상대방의 말 일곱 개를 넣고 `segmente.py`를 실행합니다. 대본은 환경 변수 `TESTDAF`(`testdaf` 폴더)의 `digital-src/data/mtN.json`에서 읽습니다. 작업 중인 회차의 `mtN.json`은 비공개 저장소에 있으므로 먼저 복사해 둡니다(`../README.md` 「작업 중인 회차 열기」 1번). 읽을 글이 `offen/`에 나옵니다. 숫자, 외국 이름, 약자는 `ERSETZEN`에서 풀어 씁니다. 모든 회차에 똑같은 지시문 문장은 저절로 빠지고 `gleich.json`에 적힙니다. 4·5회의 지시문 녹음(`4N-…`, `5N-…`)도 `roh/`에 있어야 합니다.
 2. ElevenLabs에서 녹음마다 음성 노드(`eleven_v4`, `voice_id`와 `language_code: de`를 함께)를 만들고, `estimate_only`로 값을 본 뒤 한 번씩 실행합니다. 한 번에 20개까지입니다. 결과(`creative_get_flow_run_status`)를 파일로 저장합니다.
 3. `holen.py <결과 파일>` → `messen.py` → `luecken.py` → `abdruck.py` → `rauschen.py` 순서로 실행하고, 같은 회차에서 0,7을 넘는 두 목소리가 있으면 하나를 바꿉니다. 다르게 읽은 곳은 `horchliste.py`로 다시 확인합니다. 두 인식기가 똑같이 다르게 들으면 그 단락만 `ERSATZ`에 넣어 다시 녹음합니다.
 4. `bau.py N` → `pruef.py N` → `einsetzen.py N`. 그다음 `testdaf/`에서 `python3 digital-src/build-digital.py`와 `python3 digital-src/build-index.py`를 실행합니다.

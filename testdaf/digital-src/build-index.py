@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """index.html(표지 · 디지털 목록 · Modelltest별 페이지)을 data/mtN.json으로 만듭니다.
 모양은 SODA-Goethe·SODA-TELC Modelltest 목록 페이지(index-style.css)와 같습니다.
-음성이 아직 없는 회차(data의 meta.ohne_audio가 true)는 목록에 「작업 중」으로만 나오고 링크와 페이지가 없습니다.
+아직 열지 않은 회차는 data/in-arbeit.json에 번호와 제목만 있고, 목록에 「작업 중」으로만 나옵니다(링크와 페이지 없음).
+그 회차의 mtN.json(문제와 정답)은 공개되는 이 저장소에 넣지 않습니다(README.md 「작업 중인 회차 열기」).
 
 python3 digital-src/build-index.py        # 이 앱 폴더(testdaf/)의 index.html을 다시 씁니다
 """
@@ -74,7 +75,11 @@ def it(tag, title, desc, right, mod=''):
 
 
 def short(d):
-    return "\u00a0· ".join([d['lesen'][0]['titel'], d['lesen'][2]['titel'], d['hoeren'][5]['thema']])      # 가운뎃점이 줄 첫머리로 내려가지 않게
+    return titelzeile([d['lesen'][0]['titel'], d['lesen'][2]['titel'], d['hoeren'][5]['thema']])
+
+
+def titelzeile(titel):
+    return "\u00a0· ".join(titel)      # 가운뎃점이 줄 첫머리로 내려가지 않게
 
 
 def digital_page(n, d):
@@ -223,9 +228,11 @@ JS = r"""(function(){
 
 
 def main():
-    alle = sorted(int(re.search(r"mt(\d+)\.json$", f).group(1)) for f in glob.glob(os.path.join(HERE, "data", "mt*.json")))
-    tests = {n: json.load(open(os.path.join(HERE, "data", f"mt{n}.json"), encoding="utf-8")) for n in alle}
-    nums = [n for n in alle if not tests[n]["meta"].get("ohne_audio")]      # 열 수 있는 회차(음성 있음). 나머지는 목록에 「작업 중」
+    da = sorted(int(re.search(r"mt(\d+)\.json$", f).group(1)) for f in glob.glob(os.path.join(HERE, "data", "mt*.json")))
+    tests = {n: json.load(open(os.path.join(HERE, "data", f"mt{n}.json"), encoding="utf-8")) for n in da}
+    arbeit = {int(n): t for n, t in json.load(open(os.path.join(HERE, "data", "in-arbeit.json"), encoding="utf-8")).items()}
+    nums = [n for n in da if not tests[n]["meta"].get("ohne_audio")]      # 열 수 있는 회차(음성 있음). 나머지는 목록에 「작업 중」
+    alle = sorted(set(da) | set(arbeit))
     ids = ["cover", "digital"] + [f"d{n}" for n in nums]
     hide = ",".join(f'html:not([data-page="{i}"]) #{i}' for i in ids) + "{display:none}"
     anim = ",".join(f"#{i}" for i in ids) + "{animation:pgIn .35s ease both}"
@@ -251,7 +258,7 @@ def main():
     toc = []
     for n in alle:
         zeile = (f'<span class="no">{n:02d}</span><span><span class="nm" lang="de">Modelltest {n}</span>'
-                 f'<span class="ds" lang="de">{e(short(tests[n]))}</span></span>')
+                 f'<span class="ds" lang="de">{e(short(tests[n]) if n in tests else titelzeile(arbeit[n]))}</span></span>')
         if n in nums:
             toc.append(f'<li><a class="tocl" href="#d{n}">{zeile}<span class="lk">{ARROW}</span></a></li>')
         else:
@@ -309,6 +316,11 @@ def main():
     soon = [str(n) for n in alle if n not in nums]
     print(f"geschrieben: {out} ({os.path.getsize(out) / 1024:.0f} KB), Modelltests: {', '.join(str(n) for n in nums)}"
           + (f" · 작업 중: {', '.join(soon)}" if soon else ""))
+    for n in da:
+        if n not in nums:
+            print(f"주의: data/mt{n}.json은 아직 열지 않은 회차의 문제와 정답입니다. 열기 전에는 저장소에 올리지 않습니다.")
+        elif n in arbeit:
+            print(f"주의: Modelltest {n}은 열었으므로 data/in-arbeit.json에서 지웁니다.")
 
 
 if __name__ == "__main__":
