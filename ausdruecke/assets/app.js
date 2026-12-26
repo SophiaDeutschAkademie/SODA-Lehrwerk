@@ -436,7 +436,7 @@
     if (!n || P.done) { finish(stg, ft, k, a); return; }
     c = P.ids[P.i]; m = modeOf(c);
     stg.className = 'stg';
-    h = '<article class="cd' + (m === 'quiz' || m === 'fill' ? ' qz' : '') + (P.flip || P.ask && P.ask.done ? ' bk' : '') + '" style="--pc:' + (c.col || 'var(--accent)') + '"' + (m === 'quiz' || m === 'fill' ? '' : ' data-act="flip"') + '><p class="ch"><span>' + (P.b ? '' : esc(E.D[c.b].ko) + ' · ') + where(c) + '</span><span class="bx" title="' + boxTip(R.box(c)) + '">' + (R.rec(c) ? dots(R.box(c)) : '새 카드') + '</span></p><div class="cf">';
+    h = '<article class="cd' + (m === 'quiz' || m === 'fill' ? ' qz' : '') + (P.flip || P.ask && P.ask.done ? ' bk' : '') + '" style="--pc:' + (c.col || 'var(--accent)') + '"' + (m === 'quiz' || m === 'fill' ? '' : ' data-act="flip"') + '><p class="ch"><span>' + (P.b ? '' : esc(E.D[c.b].ko) + ' · ') + where(c) + '</span><span class="bx"' + (R.rec(c) ? ' title="' + boxTip(R.box(c)) + '">' + dots(R.box(c)) : '>새 카드') + '</span></p><div class="cf">';
     if (m === 'quiz') {
       if (!P.ask) P.ask = { o: E.options(c, P.all) };
       var ask = P.ask, wide = c.b === 'msg' || c.b === 'business';
