@@ -272,7 +272,7 @@ def main():
 
         print('H 묶음 이름')
         for rel, want in [('index.html', 'inhalt'), ('grammatik/', 'grammatik'), ('basis/a1-1/1/', 'basis'), ('studium/', 'studium'),
-                          ('hoertraining/index.html', 'hoertraining'), ('mein-lernen/', 'mein-lernen'), ('nomen-verb-verbindungen/', 'nomen-verb-verbindungen')]:
+                          ('hoertraining/index.html', 'hoertraining'), ('mein-lernen/', 'mein-lernen'), ('ausdruecke/', 'ausdruecke')]:
             t = Tab(browser, name='H')
             t.open(rel)
             got = [h.get('p') for h in t.events()]

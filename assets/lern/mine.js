@@ -25,10 +25,11 @@
     syntalab: 'Syntalab', uebungen: 'Grammatikübungen', formen: 'Formentrainer', fehler: 'Fehlerklinik', satz: 'Satzwerkstatt',
     lese: 'Lesetraining', hoer: 'Hörtraining', diktat: 'Diktattraining', schreib: 'Schreibtraining', sprechtraining: 'Sprechtraining',
     sprechen: 'SODA Sprechen', nuance: 'Nuancentraining', woerter: 'Meine Wörter', praepositionen: 'Präpositionen', praefixe: 'Präfixe',
-    vmp: 'Verben mit Präpositionen', nvv: 'Nomen-Verb-Verbindungen', redemittel: 'Alltagsredemittel', kuerze: 'In der Kürze liegt die Würze',
-    business: 'Business-Deutsch', kinder: 'SODA Kinder', jugend: 'SODA Jugendliche', basis: 'SODA Basis', studium: 'SODA Studium',
+    ausdruecke: 'Ausdrücke', kinder: 'SODA Kinder', jugend: 'SODA Jugendliche', basis: 'SODA Basis', studium: 'SODA Studium',
     beruf: 'SODA Beruf', testdaf: 'TestDaF', dtz: 'DTZ', wdh: 'Wiederholung', lernmethoden: 'Lernmethoden'
   };
+
+  var OLD = { vmp: 1, nvv: 1, redemittel: 1, kuerze: 1, business: 1 };   /* 2026.12.26에 표현 카드(ausdruecke)로 합친 카드 앱의 예전 id */
 
   /* ───────── 저장소(읽기만) ───────── */
   function rawGet(k) {
@@ -64,10 +65,10 @@
     var a = ymd(d), mk = 'soda-act:' + a[0] + '-' + two(a[1]), o;
     if (memo && Object.prototype.hasOwnProperty.call(memo, mk)) o = memo[mk];
     else { o = jget(mk); if (memo) memo[mk] = o; }
-    var day = o && o.d && typeof o.d === 'object' ? o.d[two(a[2])] : null, seen = {}, n = 0, apps = {};
+    var day = o && o.d && typeof o.d === 'object' ? o.d[two(a[2])] : null, seen = {}, n = 0, apps = {}, own = {};
     if (!day || typeof day !== 'object' || Array.isArray(day)) return { n: 0, apps: apps };
     Object.keys(day).forEach(function (id) {
-      var v = day[id], c = 0, mine = {};
+      var v = day[id], c = 0, k = OLD[id] ? 'ausdruecke' : id, mine = own[k] || (own[k] = {});
       if (SKIP[id] || !Array.isArray(v)) return;
       v.forEach(function (s) {
         s = Number(s);
@@ -75,7 +76,7 @@
         mine[s] = 1; c++;
         if (!seen[s]) { seen[s] = 1; n++; }
       });
-      if (c) apps[id] = c;
+      if (c) apps[k] = (apps[k] || 0) + c;
     });
     return { n: n, apps: apps };
   }

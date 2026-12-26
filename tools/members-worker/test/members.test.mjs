@@ -523,14 +523,17 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
       { ts: at(-5, 12), type: 'sum', msg: '평가 30회', s: { d: today - 5, r: 30, ld: 5, ms: 900000, tc: 0, tn: 0 } }
     ], 'vokalab'),
     R('voka-ex-b1-plan', { weeks: [{}], cur: 0 }, 'vokalab'),
-    R('soda-vmp-leitner-v3', { 'auf|denken an': { b: 1, due: today + 1 }, 'an|glauben an': { b: 3, due: today + 7 }, 'für|sorgen für': { b: 0, due: today - 1 } }, 'vmp'),
-    R('soda-chunking-known', { c1: true, c2: true, c3: false }, 'redemittel'),
+    R('soda-vmp-leitner-v3', { 'auf|denken an': { b: 1, due: today + 1 }, 'an|glauben an': { b: 3, due: today + 7 }, 'für|sorgen für': { b: 0, due: today - 1 }, 'A2|옮긴 카드': { b: 1, due: today + 4, m: 1 } }, 'ausdruecke'),
+    R('soda-chunking-known', { c1: true, c2: true, c3: false }, 'ausdruecke'),
+    R('soda-ausdruecke:set', { m: { nomen: 'ko' }, a: 1 }, ''),
     R('sodaGZB1.v1.mt3.lesen.result', { v: 1, mod: 'lesen', finished: '2026-12-11 19:40', used: 3600, name: '민아', score: { pts: 22, max: 30 } }, 'goethe'),
     R('sodaGZB1.v1.mt4.hoeren.state', { v: 1 }, 'goethe'),
     R('zz-unknown', '1', 'other'),
     R('soda-jugend-v1', '{broken', 'jugend')
   ];
-  const act = [[today, 'syntalab', 3, at(0, 17), at(0, 17, 20), 4], [today, 'hoer', 2, at(0, 8), at(0, 8, 12), 1], [today - 1, 'kuerze', 5, at(-1, 22), at(-1, 22, 9), 2]];
+  const act = [[today, 'syntalab', 3, at(0, 17), at(0, 17, 20), 4], [today, 'hoer', 2, at(0, 8), at(0, 8, 12), 1], [today - 1, 'kuerze', 5, at(-1, 22), at(-1, 22, 9), 2],
+    /* 표현 카드로 합치기 전의 이름과 뒤의 이름이 한 날에 섞여 있어도 한 자료로 */
+    [today - 1, 'ausdruecke', 3, at(-1, 21), at(-1, 21, 4), 1]];
   const S = REC.summarize({ rows, act, names, now });
   const A = {}; S.apps.forEach(a => { A[a.id] = a; });
   assert.equal(A.syntalab.amount, '다 읽은 Lektion 1개 · 읽는 중 1개');
@@ -554,13 +557,15 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
       '배운 문형 · 다시 보기 3/4', '종속절 잇기 1 · 다시 보기 2/2', '이유 말하기 · 6/8', '자주 틀리는 곳: 격과 어미 · 4/6', '쓰기 과제 b1-07의 문형 · 7/9', '빨리 말하기 · 5문장'].sort());
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
   assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차']);
-  assert.equal(A.vmp.amount, '카드 3장 공부 · 외운 카드 2장 (전체 324장)');
-  assert.equal(A.redemittel.amount, '외운 표현 2개 (전체 279개)');
+  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 1,860장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
+  assert.deepEqual(A.ausdruecke.items, ['동사와 전치사 · 공부한 카드 4/324장 · 익힌 카드 3장', '회화 패턴과 반응 · 공부한 카드 2/279장 · 익힌 카드 2장']);
+  assert.equal(REC.summarize({ rows: [R('soda-chunking-known', { c1: true, c2: true }, 'ausdruecke'), R('soda-redemittel-leitner-v1', { c1: { b: 2, due: today + 3 }, c2: { b: 1, due: today + 1, m: 1 } }, 'ausdruecke')], act: [], names, now }).apps[0].amount,
+    '카드 2장 공부 · 익힌 카드 2장 (전체 1,860장)', '옮긴 뒤에는 새 기록만 셈');
+  assert.equal(REC.summarize({ rows: [], act: [[today, 'nvv', 1, 1, 2, 1]], names, now }).apps[0].amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
   assert.equal(A.goethe.amount, '마친 영역 1개 · 푸는 중 1개');
   assert.deepEqual(A.goethe.items, ['Goethe B1 Modelltest 3 Lesen · 22/30점 · 12.11', 'Goethe B1 Modelltest 4 Hören · 푸는 중']);
   assert.equal(A.other.amount, '저장된 기록 1개'); assert.equal(A.other.name, '그 밖의 기록');
   assert.equal(A.jugend.amount, '마친 과 0개 · 보는 중 0개', '읽지 못한 값도 화면을 멈추지 않음');
-  assert.equal(A.kuerze.amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
   assert.equal(A.syntalab.name, 'Syntalab'); assert.equal(A.syntalab.sub, '문법 교재');
   assert.equal(S.apps[0].id, 'syntalab', '마지막 학습이 늦은 앱부터');
   /* 날짜별 학습 */
@@ -573,18 +578,20 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
   assert.equal(ap.vokalab.mins, 2); assert.deepEqual(ap.vokalab.notes, ['A1·A2 · 평가 2번 · 학습됨 +1 · 테스트 8/10']);
   assert.deepEqual(ap.basis.notes, ['A1-1 · 2과']);
   assert.deepEqual(ap.lese.notes, ['B1 Text 03 「Der Mauerfall」 8/10']);
-  assert.deepEqual(ap.vmp.notes, ['카드 2장 확인']); assert.deepEqual(D[today - 1].apps.find(x => x.id === 'vmp').notes, ['카드 1장 확인']);
+  assert.deepEqual(ap.ausdruecke.notes, ['카드 2장 확인']); assert.deepEqual(D[today - 1].apps.find(x => x.id === 'ausdruecke').notes, ['카드 1장 확인']);
+  assert.ok(!S.days.some(d => d.apps.some(x => ['vmp', 'nvv', 'redemittel', 'kuerze', 'business'].includes(x.id))), '예전 카드 앱 이름은 나오지 않음');
   assert.deepEqual(D[today - 3].apps.find(x => x.id === 'basis').notes, ['A1-1 · 1과 마침']);
   assert.deepEqual(D[today - 1].apps.find(x => x.id === 'basis').notes, ['A1-1 · 1과 · 문제 2/3']);
   assert.deepEqual(D[today - 5].apps.find(x => x.id === 'vokalab').notes, ['A1·A2 · 평가 30번 · 학습됨 +5'], '앱이 줄여 둔 하루 요약');
   assert.equal(D[today - 5].apps.find(x => x.id === 'vokalab').mins, 15);
   assert.equal(D[today - 2].apps.find(x => x.id === 'goethe').mins, 60);
-  assert.equal(D[today - 1].apps.find(x => x.id === 'kuerze').mins, 10);
+  const dk = D[today - 1].apps.find(x => x.id === 'ausdruecke');
+  assert.equal(dk.mins, 15); assert.equal(dk.n, 8); assert.equal(dk.t0, at(-1, 21)); assert.equal(dk.t1, at(-1, 22, 9));
   assert.equal(d0.mins, d0.apps.reduce((a, x) => a + x.mins, 0));
   assert.equal(S.d30, S.days.length); assert.equal(S.dAll, S.days.length);
   assert.equal(S.last, at(0, 17, 20), '마지막 학습: 서버가 모은 학습 시각(17:20)');
   assert.equal(A.basis.last, at(0, 10), '앱이 남긴 시각이 있으면 값이 서버에 저장된 시각(12:00)보다 그 시각');
-  assert.equal(A.redemittel.last, at(0, 12), '시각이 없는 앱은 저장된 시각');
+  assert.equal(A.kinder.last, at(0, 12), '시각이 없는 앱은 저장된 시각');
   assert.equal(A.vokalab.last, at(0, 11, 2), 'Vokalab: 그날 마지막 기록 시각');
   assert.deepEqual(D[today - 1].apps.find(x => x.id === 'lese').notes, ['B1 Text 03 「Der Mauerfall」 6/10']);
   const txt = JSON.stringify(S);

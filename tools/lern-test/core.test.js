@@ -236,5 +236,24 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   eq(satz(Object.assign(it4('sub', T0 - DAY), it4('adv', T0 - DAY), it4('dat', T0 - DAY), it4('inv', T0 - DAY)), { sub: [0, TD, T0], adv: [1, TD + 2, T0], dat: [3, 0, T0], inv: [2, TD - 4, T0] }), { due: 2, next: TD + 2 }, '일정: 오늘 · 지난 날은 세고, 앞으로 올 날과 익힌 문형은 세지 않음');
 }
 
+/* ── 표현 카드(ausdruecke): 2026.12.26에 합친 카드 앱 다섯 개의 기록을 한 자료로 ── */
+{
+  const TD = Math.floor(Date.UTC(2026, 11, 18) / DAY), seed = {
+    'soda-act:2026-12': { v: 1, d: { '17': { nvv: [100, 101], vmp: [101, 102], lese: [100] }, '18': { ausdruecke: [110], redemittel: [110] } } },
+    'soda-act:last': { v: 1, a: { nvv: [T0 - DAY, 'nomen-verb-verbindungen/', '명사와 동사 연어 | SODA Nomen-Verb-Verbindungen A1–C2'], vmp: [T0 - DAY - 30000, 'verben-mit-praepositionen/', ''], lese: [T0 - 2 * DAY, 'lesetraining/#/a1/01', ''] } },
+    'soda-vmp-leitner-v3': { 'A1|warten auf + Akk.': { b: 1, due: TD }, 'A1|denken an + Akk.': { b: 0, due: TD - 3 } },
+    'soda-nvv-leitner-v2': { 'A1|Hunger haben': { b: 2, due: TD + 2 }, bad: 'x' },
+    'soda-kuerze-leitner-v1': { 1: { b: 3, due: TD + 5 } }, 'soda-business-leitner-v1': '{broken'
+  };
+  const { L, R } = makeEnv(seed, T0), S = L.summary(true), a = S.apps.find(x => x.id === 'ausdruecke');
+  eq([L.APP.ausdruecke.url, L.APP.ausdruecke.ko, L.APP.ausdruecke.area], ['ausdruecke/', '표현 카드', 'wo'], '자료 목록에 표현 카드');
+  eq(L.actRows().map(x => [x[0] - TD, x[1], x[2]]).sort(), [[-1, 'ausdruecke', 3], [-1, 'lese', 1], [0, 'ausdruecke', 1]], '학습 시각: 예전 앱들의 칸을 합치고 같은 5분 칸은 한 번만');
+  eq(L.resume().map(x => [x.id, x.url]), [['ausdruecke', 'ausdruecke/#/nomen'], ['lese', 'lesetraining/#/a1/01']], '이어서 하기: 예전 앱에서 마지막으로 본 묶음으로');
+  eq(L.cardsDue(), { due: 2, next: TD + 2 }, '오늘 복습할 카드: 오늘과 지난 날은 세고 앞으로 올 날은 다음 날로');
+  eq(makeEnv({}, T0).L.cardsDue(), { due: 0, next: 0 }, '카드 기록이 없으면 0');
+  eq([a.amount, a.area, a.url], ['카드 4장 공부 · 익힌 카드 3장 (전체 1,860장)', 'wo', 'ausdruecke/'], '표현 카드 요약');
+  ok(['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-nvv-known-v1', 'soda-redemittel-leitner-v1', 'soda-chunking-known', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'].every(k => R.appOf(k) === 'ausdruecke') && R.appOf('soda-ausdruecke:set') === '', '키 → 자료(화면 설정은 세지 않음)');
+}
+
 console.log('\n' + (fails ? fails + '개 실패 / ' : '') + n + '개 ' + (fails ? '가운데' : '통과'));
 process.exit(fails ? 1 : 0);

@@ -122,16 +122,25 @@
     (raw.pp || []).forEach(function (r) { add({ g: 'ex', src: '전치사', de: r[0], ko: r[1], lv: r[3], url: 'praepositionen/#inhalt', ex: r[4], exko: r[5], tag: r[2], keys: [fold(r[0])], rank: 3 }); });
     (raw.px || []).forEach(function (r) { add({ g: 'ex', src: '전철', de: r[1], ko: r[2], lv: r[3], url: 'praefixe/#p/' + r[0], keys: [fold(r[0])], rank: 3 }); });
     (raw.pv || []).forEach(function (r) { add({ g: 'ex', src: '전철 동사', de: r[0], ko: r[1], lv: '', url: 'praefixe/#' + r[2], tag: r[3], save: 1, rank: 1 }); });
-    (raw.vp || []).forEach(function (r) { add({ g: 'ex', src: '전치사와 쓰는 동사', de: r[0], ko: r[1], lv: r[4], url: 'verben-mit-praepositionen/', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
-    (raw.nv || []).forEach(function (r) { add({ g: 'ex', src: '명사-동사 연어', de: r[0], ko: r[1], lv: r[4], url: 'nomen-verb-verbindungen/', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
-    (raw.rm || []).forEach(function (r) { add({ g: 'ex', src: 'Redemittel', de: r[1], ko: r[0], lv: r[4], url: 'redemittel/', ex: r[2], exko: r[3], tag: r[5], save: 1, keys: [], rank: 1 }); });
-    (raw.kw || []).forEach(function (r) { add({ g: 'ex', src: '일상을 위한 MSG', de: r[0], ko: r[1], lv: r[2], url: 'kuerze-wuerze/', ex: r[4], exko: r[5], tag: r[3], save: 1, rank: 1 }); });
-    (raw.bd || []).forEach(function (r) { add({ g: 'ex', src: 'Business Deutsch', de: r[0], ko: r[1], lv: r[2], url: 'business-deutsch/', ex: r[4], exko: r[5], tag: r[3], save: 1, keys: [], rank: 1 }); });
+    /* 표현 카드(ausdruecke/)의 다섯 묶음. 누르면 그 앱의 찾기에 이 표현을 넣어 엶(#q=) */
+    function ka(de) { return 'ausdruecke/#q=' + encodeURIComponent(de); }
+    (raw.vp || []).forEach(function (r) { add({ g: 'ex', src: '동사와 전치사', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], save: 1, rank: 2 }); });
+    (raw.nv || []).forEach(function (r) { add({ g: 'ex', src: '명사와 동사', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], save: 1, rank: 2 }); });
+    (raw.rm || []).forEach(function (r) { add({ g: 'ex', src: '회화 패턴과 반응', de: r[1], ko: r[0], lv: r[4], url: ka(r[1].split(' / ')[0]), ex: r[2], exko: r[3], tag: r[5], save: 1, keys: [], rank: 1 }); });
+    (raw.kw || []).forEach(function (r) { add({ g: 'ex', src: '일상을 위한 MSG', de: r[0], ko: r[1], lv: r[2], url: ka(r[0]), ex: r[4], exko: r[5], tag: r[3], save: 1, rank: 1 }); });
+    (raw.bd || []).forEach(function (r) { add({ g: 'ex', src: '비즈니스 표현', de: r[0], ko: r[1], lv: r[2], url: ka(r[0]), ex: r[4], exko: r[5], tag: r[3], save: 1, keys: [], rank: 1 }); });
     (raw.nu || []).forEach(function (r) { add({ g: 'ex', src: '뉘앙스 훈련', de: r[0], ko: r[1], lv: '', url: 'nuancentraining/#/' + r[2], more: r[4], tag: r[3] + ' 세트', save: 1, rank: 1 }); });
     (raw.lm || []).forEach(function (r) { add({ g: 'lm', src: 'Lernmethoden', de: '', ko: r[1], lv: '', url: 'lernmethoden/#a/' + r[0], more: r[2], kx: r[2] + ';' + r[3].replace(/ \| /g, ';'), keys: [], rank: 0 }); });
+    function wk(de) { return lemmaKeys(de).concat(fold(de).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; })); }
     L.APPS.forEach(function (a) {
       if (a[0] === 'suche') return;
-      add({ g: 'app', src: '', de: a[2], ko: a[3], lv: '', url: a[1], keys: lemmaKeys(a[2]).concat(fold(a[2]).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; })), rank: 0 });
+      add({ g: 'app', src: '', de: a[2], ko: a[3], lv: '', url: a[1], keys: wk(a[2]), rank: 0 });
+    });
+    /* 표현 카드의 묶음: 이름으로도 찾게 */
+    [['verben', 'Verben mit Präpositionen', '동사와 전치사', '전치사 결합;동사 전치사'], ['nomen', 'Nomen-Verb-Verbindungen', '명사와 동사', '연어;명사 동사;기능동사'],
+      ['redemittel', 'Alltagsredemittel', '회화 패턴과 반응', '회화;반응;말하기 표현'], ['msg', 'In der Kürze liegt die Würze', '일상을 위한 MSG', 'MSG;짧은 표현;일상 표현'],
+      ['business', 'Business-Deutsch', '비즈니스', '비즈니스 독일어;회사;이메일']].forEach(function (b) {
+      add({ g: 'app', src: '', de: b[1], ko: '표현 카드 · ' + b[2], kt: b[2], kx: '표현 카드;' + b[3], lv: '', url: 'ausdruecke/#/' + b[0], keys: wk(b[1]), rank: 0 });
     });
     add({ g: 'app', src: '', de: 'PDF', ko: 'PDF 교재', lv: '', url: 'pdf/', more: '', kx: '인쇄;프린트;내려받기;다운로드;문법책;단어장 PDF', keys: ['pdf', 'drucken'], rank: 0 });
     return out;
@@ -285,7 +294,7 @@
   }
 
   /* ───────── 화면 ───────── */
-  var GROUPS = [['app', '자료', 'Lehrwerk'], ['w', '단어', 'Vokalab'], ['ex', '표현', '전치사 · 전철 · 연어 · 회화'], ['gr', '문법', 'Syntalab · 연습'], ['s', '문장', '독해 · 듣기'], ['lm', '학습법', 'Lernmethoden']];
+  var GROUPS = [['app', '자료', 'Lehrwerk'], ['w', '단어', 'Vokalab'], ['ex', '표현', '전치사 · 전철 · 표현 카드'], ['gr', '문법', 'Syntalab · 연습'], ['s', '문장', '독해 · 듣기'], ['lm', '학습법', 'Lernmethoden']];
   var TIPS = ['weil', 'sich freuen', 'Termin', '약속', '수동태', 'Konjunktiv II', 'ab-'];
 
   function shell() {

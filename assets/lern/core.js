@@ -92,11 +92,7 @@
     ['woerter', 'meine-woerter/', 'Meine Wörter', '내 단어', 'wo'],
     ['praepositionen', 'praepositionen/', 'Präpositionen', '독일어 전치사의 모든 것', 'wo'],
     ['praefixe', 'praefixe/', 'Präfixe', '독일어 전철의 모든 것', 'wo'],
-    ['vmp', 'verben-mit-praepositionen/', 'Verben mit Präpositionen', '동사와 전치사 결합', 'wo'],
-    ['nvv', 'nomen-verb-verbindungen/', 'Nomen-Verb-Verbindungen', '명사와 동사 연어', 'wo'],
-    ['redemittel', 'redemittel/', 'Alltagsredemittel', '회화 패턴과 반응 표현', 'wo'],
-    ['kuerze', 'kuerze-wuerze/', 'In der Kürze liegt die Würze', '일상을 위한 MSG', 'wo'],
-    ['business', 'business-deutsch/', 'Business-Deutsch', '비즈니스 독일어 표현', 'wo'],
+    ['ausdruecke', 'ausdruecke/', 'Ausdrücke', '표현 카드', 'wo'],
     ['kinder', 'kinder/', 'SODA Kinder', '어린이 독일어', 'lb'],
     ['jugend', 'jugend/', 'SODA Jugendliche', '청소년 독일어', 'lb'],
     ['basis', 'basis/', 'SODA Basis', '성인 독일어', 'lb'],
@@ -115,6 +111,10 @@
   APPS.forEach(function (a) { APP[a[0]] = { id: a[0], url: a[1], de: a[2], ko: a[3], area: a[4] }; });
   var AREA = {};
   AREAS.forEach(function (a) { AREA[a[0]] = { id: a[0], ko: a[1], de: a[2] }; });
+  /* 2026.12.26에 표현 카드(ausdruecke/)로 합친 카드 앱 다섯 개. 학습 시각 칸과 마지막으로 본 곳에 예전 id 로 남아 있는 것을 새 자료로 읽음: 예전 id → [새 id, 새 주소] */
+  var OLD = { vmp: ['ausdruecke', 'ausdruecke/#/verben'], nvv: ['ausdruecke', 'ausdruecke/#/nomen'], redemittel: ['ausdruecke', 'ausdruecke/#/redemittel'],
+    kuerze: ['ausdruecke', 'ausdruecke/#/msg'], business: ['ausdruecke', 'ausdruecke/#/business'] };
+  function idOf(id) { return OLD[id] ? OLD[id][0] : id; }
 
   /* ───────── 설정 · 레벨 ───────── */
   function settings() { return obj(jget(K.set)); }
@@ -170,10 +170,14 @@
       if (!m) return;
       var d = obj(obj(jget(k)).d);
       Object.keys(d).forEach(function (dd) {
-        var day = Math.floor(Date.UTC(+m[1], +m[2] - 1, +dd) / DAY), apps = obj(d[dd]);
+        var day = Math.floor(Date.UTC(+m[1], +m[2] - 1, +dd) / DAY), raws = obj(d[dd]), apps = {};
         if (!isFinite(day)) return;
+        Object.keys(raws).forEach(function (id) {   /* 합친 자료의 칸은 한데 모음(같은 5분 칸은 한 번) */
+          var k = idOf(id), l = apps[k] || (apps[k] = []);
+          arr(raws[id]).forEach(function (x) { if (l.indexOf(x) < 0) l.push(x); });
+        });
         Object.keys(apps).forEach(function (id) {
-          var s = arr(apps[id]);
+          var s = apps[id];
           if (!s.length) return;
           var t0 = dayStart(day) + Math.min.apply(null, s) * 300000, t1 = dayStart(day) + (Math.max.apply(null, s) + 1) * 300000;
           out.push([day, id, s.length, t0, t1, s.length]);
@@ -185,10 +189,13 @@
   function lastPlaces() {
     var a = obj(obj(jget(K.actLast)).a), out = [];
     Object.keys(a).forEach(function (id) {
-      var x = arr(a[id]);
-      if (APP[id] && num(x[0])) out.push({ id: id, t: num(x[0]), url: String(x[1] || ''), title: String(x[2] || '') });
+      var x = arr(a[id]), o = OLD[id];
+      if (!num(x[0])) return;
+      if (o) out.push({ id: o[0], t: num(x[0]), url: o[1], title: '' });
+      else if (APP[id]) out.push({ id: id, t: num(x[0]), url: String(x[1] || ''), title: String(x[2] || '') });
     });
-    return out.sort(function (p, q) { return q.t - p.t; });
+    var had = {};
+    return out.sort(function (p, q) { return q.t - p.t; }).filter(function (p) { if (had[p.id]) return false; had[p.id] = 1; return true; });
   }
   var sumCache = null;
   /* { apps, days, d30, m30, dAll, last } — rec-lib 의 summarize 결과에 자료 이름과 영역을 붙임 */
@@ -544,6 +551,24 @@
     return { due: n, next: next };
   }
 
+  /* ───────── 표현 카드의 오늘 복습 ─────────
+     표현 카드(ausdruecke/)의 묶음마다 { 카드: { b: 상자, due: 다음 복습 날 } }. 저장 이름은 ausdruecke/assets/engine.js 의 DECKS 와 같게 둡니다.
+     { due: 오늘까지 복습할 카드 수, next: 그다음으로 복습할 날(없으면 0) } */
+  var CARD_KEYS = ['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'];
+  function cardsDue() {
+    var T = today(), n = 0, next = 0;
+    CARD_KEYS.forEach(function (k) {
+      var o = obj(jget(k));
+      Object.keys(o).forEach(function (c) {
+        var x = o[c], d;
+        if (!x || typeof x !== 'object' || !isFinite(+x.due)) return;
+        d = +x.due;
+        if (d <= T) n++; else if (!next || d < next) next = d;
+      });
+    });
+    return { due: n, next: next };
+  }
+
   /* 주소: 이 페이지에서 목차(저장소 루트)까지의 경로. 새 페이지는 한 폴더 아래에 있으므로 '../', 목차는 '' */
   var BASE = (function () {
     var s = W.document && W.document.currentScript && W.document.currentScript.getAttribute('data-base');
@@ -559,7 +584,7 @@
     summary: summary, areas: areas, lastPlaces: lastPlaces, actRows: actRows,
     q: { load: qLoad, save: qSave, put: qPut, scan: scan, scanSave: scanSave, due: due, dueNow: dueNow, upcoming: upcoming, counts: counts, answer: answer, drop: drop, log: logSession, src: srcOf },
     mw: { load: mwLoad, add: mwAdd, has: mwHas, remove: mwRemove, removeDe: mwRemoveDe, update: mwUpdate, list: mwList, mark: mwMark, marked: mwMarked, norm: mwNorm },
-    vokaToday: vokaToday, satzDue: satzDue, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
+    vokaToday: vokaToday, satzDue: satzDue, cardsDue: cardsDue, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
     busy: function () { return writing; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -955,6 +955,8 @@
     /* 문장 강화의 다시 볼 문형: 배운 문형을 1 · 3 · 7일 뒤 새 문장으로 다시 봄(그 앱에서 풀기) */
     var sz = L.satzDue().due, satz = '';
     if (sz) satz = '<a class="card wd-voka" href="' + L.base + 'satzwerkstatt/#/heute"><div><b>문장 강화 · 다시 볼 문형 ' + sz + '개</b><span>배운 문형을 새 문장 두 개씩으로 다시 봐요</span></div>' + ICON.right + '</a>';
+    var ka = L.cardsDue().due;
+    if (ka) satz += '<a class="card wd-voka" href="' + L.base + 'ausdruecke/#/heute"><div><b>표현 카드 · 오늘 복습 ' + ka + '장</b><span>동사와 전치사, 명사와 동사, 회화 · 일상 · 비즈니스 표현을 카드로 다시 봐요</span></div>' + ICON.right + '</a>';
     if (d.n) voka = satz + voka; else main = satz + main;   /* 틀린 문항이 없는 날에는 문형 칸을 맨 앞에 */
     var upHTML = '';
     if (up.length) {
@@ -977,7 +979,7 @@
   }
   /* 다른 탭 · 다른 기기에서 기록이 바뀌었을 때만 다시 그립니다(읽고 있는 화면이 깜빡이지 않게) */
   var hubSig = '';
-  function sigNow() { var o = Q.load(), d = Q.due(o), c = Q.counts(o); return [d.n, c.wait, c.done, o.log.length, L.satzDue().due, scanning ? 1 : 0, sxNote].join('|'); }
+  function sigNow() { var o = Q.load(), d = Q.due(o), c = Q.counts(o); return [d.n, c.wait, c.done, o.log.length, L.satzDue().due, L.cardsDue().due, scanning ? 1 : 0, sxNote].join('|'); }
   function hubSoon(force) {
     if (P || parse() !== 'hub') return;
     var o = Q.load();

@@ -29,13 +29,6 @@ function loadWindow(files) {
   for (const f of files) vm.runInContext(rd(f), ctx, { filename: f });
   return ctx.window;
 }
-/* 「var D={…};」 처럼 한 줄에 적힌 객체 */
-function inlineObject(src, start) {
-  const i = src.indexOf(start);
-  if (i < 0) throw new Error('자료를 찾지 못했습니다: ' + start);
-  const eol = src.indexOf('\n', i);
-  return vm.runInNewContext('(' + src.slice(i + start.length, eol).replace(/;\s*$/, '') + ')');
-}
 function until(src, end) {
   const i = src.indexOf(end);
   if (i < 0) throw new Error('자료의 끝을 찾지 못했습니다: ' + end);
@@ -56,19 +49,15 @@ const out = {};
   const g = grab(src, ['P', 'F', 'V', 'IL'], 'const P=[],F=[],V=[],Q=[],IL={};');
   out.praefixe = g;
 }
-/* 연어 두 앱 */
-for (const [k, dir] of [['vmp', 'verben-mit-praepositionen'], ['nvv', 'nomen-verb-verbindungen']]) {
-  const s = bigScript(dir + '/index.html'), i = s.indexOf('const DATA'), e = s.indexOf('\n};', i) + 3;
-  out[k] = grab(s.slice(i, e), ['DATA']).DATA;
-}
-/* 회화 표현 */
+/* 표현 카드의 다섯 묶음 */
 {
-  const s = bigScript('redemittel/index.html'), i = s.indexOf('const DATA'), e = s.indexOf('];', i) + 2, r = s.indexOf('const REACTION_SETS'), re = s.indexOf('];', r) + 2;
-  const g = grab(s.slice(i, e) + '\n' + s.slice(r, re), ['DATA', 'REACTION_SETS']);
-  out.redemittel = { cards: g.DATA, reaction: g.REACTION_SETS };
+  const A = loadWindow(['verben', 'nomen', 'redemittel', 'msg', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
+  out.vmp = A.verben.cards;
+  out.nvv = A.nomen.cards;
+  out.redemittel = { cards: A.redemittel.cards, reaction: A.redemittel.reaction };
+  out.kuerze = { chapters: A.msg.chapters, cards: A.msg.cards };
+  out.business = { chapters: A.business.chapters, cards: A.business.cards };
 }
-out.kuerze = inlineObject(bigScript('kuerze-wuerze/index.html'), 'var D=');
-out.business = inlineObject(bigScript('business-deutsch/index.html'), 'var D=');
 
 /* 레벨별 훈련 앱 */
 out.sprech = loadWindow(['a1', 'a2', 'b1', 'b2', 'c1', 'mz'].map(l => 'sprechtraining/data/' + l + '.js')).DIALOG_DATA;
