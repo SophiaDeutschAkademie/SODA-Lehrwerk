@@ -226,7 +226,7 @@ html[data-theme="dark"] a.due:hover{background:#3C4C7A}
 .pb2 i{display:block;height:100%;border-radius:9px;background:var(--accent);transition:width .25s}
 .stg{flex:1;display:flex;flex-direction:column;padding:12px 0 6px}
 .stg:focus{outline:none}
-.cd{flex:1 0 auto;display:flex;flex-direction:column;min-height:300px;padding:14px 20px 22px;border:1px solid var(--bd);border-top:3px solid var(--pc);border-radius:20px;background:var(--bg-c);-webkit-tap-highlight-color:transparent}
+.cd{flex:1 0 auto;display:flex;flex-direction:column;min-height:300px;padding:14px 20px 22px;border:1px solid var(--bd);border-top:3px solid var(--pc);border-radius:20px;background:var(--bg-c);-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}   /* 옆으로 미는 것은 카드 넘기기로만 씀(브라우저의 뒤로 가기가 되지 않게) */
 .cd[data-act="flip"]{cursor:pointer}
 .ch{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:600;color:var(--text-m)}
 .cf{margin:auto 0;padding:14px 0 6px;animation:viewIn .22s var(--ease) both}
@@ -386,11 +386,16 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
 @media (max-height:620px){.cd{min-height:220px}.stg.end{padding-top:12px}.ab{min-height:48px}}
 @media (max-height:460px){.rt{min-height:44px}.rb{margin-top:0}.cd{min-height:160px}}
 @media print{
+  html[data-theme="dark"]{color-scheme:light!important;--text:#1E1E1E;--text-s:#3A3A37;--text-m:#666;--text-l:#8A8A84;--bg:#fff;--bg-c:#fff;--bg-s:#F1F0EB;--bd:#E7E6E1;--bd-l:#EFEEE9;--akk:#b8322a;--dat:#2d5fa8;--mix:78%;--mixc:#000}   /* 다크 모드에서도 흰 종이에 인쇄 */
   .np,.top,.pill,.ft{display:none!important}
   body{background:#fff;color:#000}
   .page{max-width:none;padding:0}
   .sh{column-count:2;column-gap:10px}
-  .sh section,.ov section{border-color:#bbb;break-inside:avoid}
-  .sh header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sh section,.ov section{border-color:#bbb}
+  .ov section{break-inside:avoid}
+  .sh section{break-inside:auto;overflow:visible}   /* 긴 표는 단과 쪽을 넘어 이어짐(빈 자리가 생기지 않게) */
+  .sh header{border-radius:15px 15px 0 0;break-inside:avoid;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sh .hk,.sh h3{break-inside:avoid;break-after:avoid}
+  .sh tr{break-inside:avoid}
   .ov p > span{background:none;border:1px solid #ccc}
 }

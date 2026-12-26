@@ -578,7 +578,7 @@
     if (!b) return;
     k = b.getAttribute('data-act');
     if (k === 'close') { if (t === sheet || b !== sheet) closeSheet(); return; }
-    if (k === 'flip' && b.tagName === 'ARTICLE') { if (Date.now() - swiped < 500 || String(W.getSelection ? W.getSelection() : '')) return; }
+    if (k === 'flip' && b.tagName === 'ARTICLE') { if (Date.now() - swiped < 350 || String(W.getSelection ? W.getSelection() : '')) return; }
     if (k === 'open') { toggleRow(b, (b.closest('#res') ? RC : LC)[+b.getAttribute('data-i')]); return; }
     if (k === 'more') { listInto(LC, +b.getAttribute('data-n')); return; }
     if (k === 'all') { SQ.all[b.getAttribute('data-b')] = 1; results(); return; }

@@ -79,7 +79,7 @@
     /* 표현: 표현 카드(ausdruecke/)에서 복습할 때가 된 카드. 한 번에 30장까지 */
     var ka = 0;
     try { ka = L.cardsDue().due; } catch (e) { ka = 0; }
-    if (ka) out.push({ id: 'ausdruecke', ko: '표현', de: '표현 카드 · 오늘 복습', url: 'ausdruecke/#/heute', first: true, right: ka + '장', title: '표현 카드 복습', kt: true, info: '표현 카드 · 복습할 카드 ' + ka + '장' + (ka > 30 ? ', 한 번에 30장씩' : ''), cta: '복습 시작하기' });
+    if (ka) out.push({ id: 'ausdruecke', ko: '표현', de: '표현 카드 · 오늘 복습', url: 'ausdruecke/#/heute', first: true, right: ka + '장', title: '표현 카드 복습', kt: true, info: '복습할 때가 된 카드 ' + ka + '장' + (ka > 30 ? ' · 한 번에 30장씩' : ''), cta: '복습 시작하기' });
     /* 추천 훈련 */
     var p = L.pickTraining(), ap = L.APP[p.id], nm = ap.de + (p.id === 'lese' && p.lv ? ' ' + p.lv : '');
     out.push({ id: p.id, ko: L.AREA[p.area].ko, de: nm, url: p.url, done: p.done, right: p.done ? '오늘 했어요' : p.known ? '요즘 적게 한 영역' : '오늘의 추천',
