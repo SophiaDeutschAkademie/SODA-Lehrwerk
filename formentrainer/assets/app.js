@@ -35,6 +35,9 @@
     '46': '2격의 격식 표현과 동격'
   };
   var MODE = { p: '20문항', t: '60초 도전', w: '약한 칸' };
+  /* 연습 → 그 꼴을 넣어 문장을 만드는 문형(문장 강화): index.html 의 ft-satz 표(tools/lern_build.py 의 FORM_SATZ). [문형 id, 레벨, 이름, 보기 문장] */
+  var SATZ = {};
+  try { SATZ = JSON.parse(document.getElementById('ft-satz').textContent) || {}; } catch (e) {}
   function optKey(d) { return d.opt === 'case' ? 'cases' : d.opt; }   /* 범위를 적어 두는 이름 */
   var OPT_H = { case: '격', cas3: '격', cas2: '격', dst: '격', vcls: '동사 종류', pcls: '보조 동사 · 동사 종류', tcls: '동사 종류', ptense: '시제', pxt: '바꿔 쓰는 방법',
     dwo: '사물 · 사람', plu: '복수 어미', prp: '전치사', wdir: '위치 · 방향', ngn: '명사 종류', nbl: '만드는 법', nmt: '뜻', gx: '2격과 쓰는 말', ort: '만드는 법', kmp: '비교급 · 최상급', ajn: '앞에 오는 말',
@@ -516,6 +519,14 @@
     var newBest = saveSession(P.id, P.mode, P.n, P.s, P.mode === 't' ? Math.min(sec, T_LIMIT) : sec);
     renderResult(newBest);
   }
+  /* 결과 화면의 「이 꼴로 문장 만들기」: 낱말의 꼴을 익힌 다음 그 꼴로 문장 전체를 만드는 문장 강화로 이어 줌 */
+  function satzHTML(id) {
+    var L = SATZ[id];
+    if (!Array.isArray(L) || !L.length) return '';
+    return '<section class="ft-nx" aria-labelledby="nx-h"><h2 class="ft-nx-h" id="nx-h">이 꼴로 문장 만들기<small>문장 강화</small></h2><ul class="ft-nx-l">' + L.map(function (x) {
+      return '<li><a href="../satzwerkstatt/#/s/' + esc(x[0]) + '"><span class="lv">' + esc(x[1]) + '</span><span class="t"><b>' + esc(x[2]) + '</b><span lang="de">' + esc(x[3]) + '</span></span>' + ICON.right + '</a></li>';
+    }).join('') + '</ul></section>';
+  }
   function renderResult(newBest) {
     var d = P.d, r = rec(P.id);
     var big = P.mode === 't' ? '<b>' + P.s + '</b>개 맞힘' : '<b>' + P.s + '</b> / ' + P.n;
@@ -534,7 +545,7 @@
       (wrong ? '<h2 class="ft-sub">틀린 문항 ' + P.wrong.length + '개</h2><ul class="ft-wl">' + wrong + '</ul>' : (P.n ? '<p class="ft-allok">모두 맞았어요.</p>' : '')) +
       '<div class="actions"><button type="button" class="btn pri" data-again="' + P.mode + '">' + ICON.redo + '다시 하기</button>' +
       (wk && P.mode !== 'w' ? '<button type="button" class="btn sec" data-again="w">' + ICON.target + '약한 칸 연습</button>' : '') +
-      '<a class="btn sec" href="#/liste">' + ICON.list + '연습 목록</a></div></main>';
+      '<a class="btn sec" href="#/liste">' + ICON.list + '연습 목록</a></div>' + satzHTML(P.id) + '</main>';
     var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }

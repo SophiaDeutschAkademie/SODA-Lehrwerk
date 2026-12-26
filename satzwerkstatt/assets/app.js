@@ -453,6 +453,16 @@
     return '<a class="' + (cls || 'ft-les') + '" href="../grammatik/#/L' + L + '" target="_blank" rel="noopener">' + ICON.book +
       '<span>Syntalab L' + L + ' · ' + esc(D.lessons[L]) + '</span></a>';
   }
+  /* 「꼴부터 연습하기」: 이 문형을 쓰려면 먼저 알아야 할 꼴의 연습(변화 훈련)으로. index.html 의 sw-formen 표(tools/lern_build.py 의 SATZ_FORM): 문형 → [연습 id, 레벨, 이름] */
+  var FORMEN = {};
+  try { FORMEN = JSON.parse(document.getElementById('sw-formen').textContent) || {}; } catch (e) {}
+  function formHTML(s) {
+    var L = FORMEN[s.k];
+    if (!Array.isArray(L) || !L.length) return '';
+    return '<div class="sw-fm"><p class="sw-fm-h">꼴부터 연습하기<small>변화 훈련</small></p><p class="sw-lk">' + L.map(function (x) {
+      return '<a href="../formentrainer/#/d/' + esc(x[0]) + '"><i>' + esc(x[1]) + '</i><span>' + mix(x[2]) + '</span></a>';
+    }).join('') + '</p></div>';
+  }
   var LEGEND = '<p class="sw-leg"><span class="sw-v">색칠</span> 동사 · <b class="sw-k">밑줄</b> 연결어 · 넣은 말</p>';
   /* 구조 그림: 보기 문장을 자리(성분)마다 끊어 쓰고 자리 이름을 그 아래에 붙임. 한 줄이 절 하나. 동사는 색칠, 연결어 · 넣은 말은 강조색 */
   function glossHTML(s, cls) {
@@ -811,7 +821,7 @@
       '<section class="sw-st" aria-label="구조">' +
       (ex ? '<p class="sw-st-b"><span lang="de">' + esc(ex.b) + '</span>' + (ex.c ? '<span class="sw-cue c sw-t">' + mix(ex.c) + '</span>' : '') + '</p><span class="sw-st-ar" aria-hidden="true">' + ICON.down + '</span>' : '') +
       glossHTML(s) + '<div class="sw-st-k">' + exs.filter(function (x) { return x.g; }).map(function (x) { return '<p>' + sayBtn(E.plain(x.d), '문장 듣기') + '<span>' + esc(x.k) + '</span></p>'; }).join('') + '</div>' +
-      LEGEND + '<p class="sw-rule-t">' + s.note + '</p>' + (s.L ? '<p class="sw-rule-l">' + lessonLink(s.L) + '</p>' : '') + '</section>' +
+      LEGEND + '<p class="sw-rule-t">' + s.note + '</p>' + (s.L ? '<p class="sw-rule-l">' + lessonLink(s.L) + '</p>' : '') + formHTML(s) + '</section>' +
       (more.length ? '<section class="sw-exs" aria-labelledby="exs-h"><h2 id="exs-h">다른 보기</h2><ul>' + more.map(exHTML).join('') + '</ul></section>' : '') +   /* 보기 셋이 모두 구조 그림의 문장이면(비교하기) 없음 */
       glossList(s) + '</div>' +
       /* 시작 단추 줄: 좁은 화면에서는 구조를 읽는 동안 화면 아래에 붙어 있다가(position:sticky) 제자리(구조 아래)에 닿으면 멈춤 */

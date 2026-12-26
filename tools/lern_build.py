@@ -7,6 +7,8 @@
   python3 tools/lern_build.py            모두 실행(아래 순서)
   python3 tools/lern_build.py rec        assets/lern/rec-lib.js        ← tools/members-worker/worker.js 의 APP_LIST · APP_SKIP · recLib()
   python3 tools/lern_build.py links      grammatik/index.html 의 sx-links 블록(과 끝의 「이 과 연습하기」) ← Formentrainer 연습 · Fehlerklinik 문장 · Satzwerkstatt 문형 · Syntalab 과
+                                         formentrainer/index.html 의 ft-satz(결과 화면의 「이 꼴로 문장 만들기」) · satzwerkstatt/index.html 의 sw-formen(문형 화면의
+                                         「꼴부터 연습하기」) ← 이 파일의 FORM_SATZ · SATZ_FORM
                                          lesetraining/data/syntalab.js ← Lesetraining 문법 항목마다 맞는 Syntalab 과(규칙: GRAMMAR_RULES)
                                          --table 을 붙이면 모든 문법 항목이 어느 과에 이어졌는지 보여 줍니다
   python3 tools/lern_build.py hoer       meine-woerter/hoer/<지문 id>.json ← Hörtraining 지문의 낱말 뜻(체크한 단어를 내 단어로 옮길 때 씀)
@@ -311,6 +313,62 @@ def grammar_lesson(term, level):
     return None, False
 
 
+# 변화 훈련(Formentrainer) ↔ 문장 강화(Satzwerkstatt). 적은 차례대로 나오고 셋까지만 적습니다.
+# FORM_SATZ: 연습 → 그 꼴을 넣어 문장을 만드는 문형. 변화 훈련 결과 화면의 「이 꼴로 문장 만들기」.
+#   짝이 없는 연습(그 꼴이 꼭 들어가는 문형이 없음): plural · indef · ord · adjk · praes · praet · plusq
+FORM_SATZ = {
+    'art': ['akk', 'datakk'], 'ein': ['kein', 'akk'], 'poss': ['akk', 'datakk'], 'pron': ['dat', 'mir'], 'dies': ['wasf'], 'refl': ['refl'],
+    'dawo': ['pfrage', 'dapro'], 'rel': ['rel', 'relprap'],
+    'praep': ['lokal', 'zeit2'], 'wechsel': ['ort'], 'ngen': ['nomen'], 'adjp': ['adjprap'], 'gpr': ['kurz', 'genprap'], 'nomb': ['fvg', 'infnom'],
+    'appos': ['appos'], 'nom': ['kurz2', 'nomdass'], 'genx': ['gen', 'genprap'],
+    'adjw': ['nomen'], 'adjm': ['nomen'], 'adjs': ['nomen'], 'adjx': ['nomen'], 'komp': ['komp', 'je'], 'adjn': ['adjnom'],
+    'part': ['part', 'partadv'], 'pattr': ['gerundiv', 'part'], 'psatz': ['partsatz', 'partadv'],
+    'modal': ['kmd', 'moechte'], 'imp': ['imp'], 'trenn': ['trenn', 'klprap'], 'perf': ['klammer'], 'fut': ['futur'],
+    'k2': ['bitte', 'wunsch', 'wenn2'], 'k2v': ['wenn3'], 'pass': ['passiv', 'zustand'], 'zuinf': ['zuinf', 'umzu', 'esist'], 'k1': ['indir'],
+    'modp': ['haette', 'lassen'], 'vermut': ['vermut'], 'passx': ['lassen2', 'bekom'], 'modx': ['umformen', 'modzu'],
+}
+# SATZ_FORM: 문형 → 그 문형을 쓰려면 먼저 알아야 할 꼴의 연습. 문장 강화 문형 화면의 「꼴부터 연습하기」. 어순 · 연결어처럼 꼴이 중심이 아닌 문형은 적지 않습니다.
+SATZ_FORM = {
+    'akk': ['art', 'ein', 'poss'], 'datakk': ['art', 'poss'], 'kein': ['ein'], 'dat': ['pron'], 'mir': ['pron'], 'mitte': ['pron'], 'wasf': ['dies'], 'refl': ['refl'],
+    'pfrage': ['dawo'], 'dapro': ['dawo'], 'dadass': ['dawo'], 'rel': ['rel'], 'relprap': ['rel'],
+    'lokal': ['praep'], 'zeit2': ['praep'], 'ort': ['wechsel'], 'nomen': ['adjx', 'ngen'], 'adjprap': ['adjp'], 'kurz': ['gpr'], 'genprap': ['gpr'], 'fvg': ['nomb'],
+    'appos': ['appos'], 'kurz2': ['nom'], 'nomdass': ['nom'], 'gen': ['genx'],
+    'komp': ['komp'], 'je': ['komp'], 'vergl': ['komp'], 'adjnom': ['adjn'], 'part': ['part'], 'partadv': ['part'], 'gerundiv': ['pattr'], 'partsatz': ['psatz'],
+    'kmd': ['modal'], 'moechte': ['modal'], 'soll': ['modal'], 'imp': ['imp'], 'trenn': ['trenn'], 'klprap': ['trenn'], 'klammer': ['modal', 'trenn', 'perf'], 'futur': ['fut'],
+    'bitte': ['k2'], 'wunsch': ['k2'], 'wenn2': ['k2'], 'alsob': ['k2', 'k2v'], 'v1': ['k2', 'k2v'], 'wenn3': ['k2v'], 'haette': ['modp'],
+    'passiv': ['pass'], 'zustand': ['pass'], 'lassen2': ['passx'], 'bekom': ['passx'],
+    'zuinf': ['zuinf'], 'umzu': ['zuinf'], 'esist': ['zuinf'], 'brauchen': ['zuinf'], 'scheinen': ['zuinf'], 'zutun': ['zuinf'], 'genug': ['zuinf'], 'zuum': ['zuinf'],
+    'adjzu': ['zuinf'], 'modzu': ['zuinf'], 'umformen': ['modx'], 'indir': ['k1'], 'vermut': ['vermut'],
+}
+
+
+def put_json(page, bid, data, before):
+    """page 안의 <script type="application/json" id="bid"> 표를 바꿉니다. 없으면 before 바로 앞에 넣습니다. 바뀌었으면 True"""
+    block = '<script type="application/json" id="%s">%s</script>' % (bid, json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+    src = rd(page)
+    pat = r'<script type="application/json" id="%s">.*?</script>' % re.escape(bid)
+    if re.search(pat, src, flags=re.S):
+        return wr(page, re.sub(pat, lambda m: block, src, count=1, flags=re.S))
+    if src.count(before) != 1:
+        sys.exit('links: %s 에 %s 가 한 번 나와야 합니다' % (page, before))
+    return wr(page, src.replace(before, block + '\n' + before))
+
+
+def form_satz(drills, structs):
+    """변화 훈련 ↔ 문장 강화의 표를 두 앱의 index.html 에 넣습니다(ft-satz · sw-formen).
+    drills: {연습 id: [레벨, 이름]}, structs: {문형 id: [레벨, 이름, 보기 문장]}. 이름은 두 앱의 자료에서 가져오므로 여기에는 id 만 적습니다."""
+    for name, table, own, other in (('FORM_SATZ', FORM_SATZ, drills, structs), ('SATZ_FORM', SATZ_FORM, structs, drills)):
+        for k, v in table.items():
+            bad = [x for x in [k] if x not in own] + [x for x in v if x not in other]
+            if bad or not v or len(v) > 3 or len(set(v)) != len(v):
+                sys.exit('links: %s 의 %s 를 고치세요(없는 id: %s, 짝은 1–3개)' % (name, k, ', '.join(bad) or '없음'))
+    a = put_json('formentrainer/index.html', 'ft-satz', {k: [[p] + structs[p] for p in FORM_SATZ[k]] for k in drills if k in FORM_SATZ}, '<script src="assets/data.js')
+    b = put_json('satzwerkstatt/index.html', 'sw-formen', {k: [[d] + drills[d] for d in SATZ_FORM[k]] for k in structs if k in SATZ_FORM}, '<script src="assets/data.js')
+    print('links: 변화 훈련 %d/%d가지 → 문장 강화, 문장 강화 %d/%d문형 → 변화 훈련%s' % (
+        len(FORM_SATZ), len(drills), len(SATZ_FORM), len(structs), ' (고침)' if a or b else ' (그대로)'))
+    print('   문형 짝이 없는 연습: ' + ' · '.join('%s(%s)' % (drills[k][1], k) for k in drills if k not in FORM_SATZ))
+
+
 def build_links():
     lessons = syntalab_lessons()
     # Formentrainer: 연습마다 이어진 Syntalab 과(engine.js DRILLS 의 link). Fehlerklinik: 과마다 문장 수(data.js items 의 L)
@@ -327,10 +385,13 @@ def build_links():
       const sw = {}, swL = {};
       window.SWD.structs.forEach(s => { if (s.L) { swL[s.k] = s.L; (sw[s.L] = sw[s.L] || [0, 0])[0]++; } });
       window.SWD.items.forEach(x => { if (swL[x.s]) sw[swL[x.s]][1]++; });
+      const fn = {}, sn = {};
+      E.DRILLS.forEach(d => { fn[d.id] = [d.lv, d.ko]; });
+      window.SWD.structs.forEach(s => { sn[s.k] = [s.l, s.tp, s.mini]; });
       const lese = {};
       ['a1', 'a2', 'b1', 'b2', 'c1'].forEach(l => require('./lesetraining/data/' + l + '.js'));
       Object.keys(window.LESE_DATA).forEach(lv => window.LESE_DATA[lv].forEach(t => { lese[t.id] = { lv: lv, g: t.grammar.map(g => g.term) }; }));
-      process.stdout.write(JSON.stringify({ ft, fk, sw, lese }));
+      process.stdout.write(JSON.stringify({ ft, fk, sw, lese, fn, sn }));
     """)
     table = {}
     for n in sorted(set(list(info['ft']) + list(info['fk']) + list(info['sw']))):
@@ -357,7 +418,9 @@ def build_links():
     if wr('grammatik/index.html', new):
         subprocess.run([sys.executable, os.path.join(ROOT, 'grammatik', 'tools', 'pager-build.py')], check=True)
         print('links: grammatik/index.html 의 sx-links 를 고치고 sw.js VERSION 을 맞췄습니다')
-    # 2) Lesetraining: 텍스트의 문법 항목마다 맞는 Syntalab 과
+    # 2) 변화 훈련 ↔ 문장 강화
+    form_satz(info['fn'], info['sn'])
+    # 3) Lesetraining: 텍스트의 문법 항목마다 맞는 Syntalab 과
     out, miss, n_link, n_all = {}, [], 0, 0
     for tid in sorted(info['lese']):
         t = info['lese'][tid]

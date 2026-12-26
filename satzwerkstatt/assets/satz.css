@@ -182,6 +182,12 @@ button.sw-pc{cursor:pointer}
 .sw-rule-t{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd-l);font-size:14.5px;line-height:1.7;color:var(--text-s);word-break:keep-all}
 .sw-rule-t [lang="de"],.sw-dn [lang="de"]{font-family:var(--f-de);font-size:1.06em;font-weight:600;color:var(--text)}
 .sw-rule-l{margin-top:10px}
+/* 꼴부터 연습하기: 변화 훈련으로 가는 줄(단추 모양은 아래 .sw-lk) */
+.sw-fm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--bd-l)}
+.sw-fm-h{display:flex;align-items:baseline;gap:7px;font-size:13.5px;font-weight:800;color:var(--text)}
+.sw-fm-h small{font-size:12px;font-weight:600;color:var(--text-m)}
+.sw-fm .sw-lk{margin-top:0}
+.sw-fm .sw-lk i{margin-right:6px;font-style:normal;font-size:11.5px;font-weight:800;color:var(--text-m)}
 .ft-les{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-bd);word-break:keep-all}
 .ft-les svg{width:16px;height:16px;flex:none}
 .ft-les.sm{font-size:12.5px}
