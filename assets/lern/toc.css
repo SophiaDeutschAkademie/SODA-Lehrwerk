@@ -151,6 +151,7 @@ html[data-theme="dark"] .ml-ziele [aria-pressed="true"]{border-color:#33416A;bac
 @media (max-width:900px){
 .home:not([hidden]){gap:8px}
 .ml-h,.ml-re,.ml-links,.ml-ziel,.ml-st{margin-top:16px}
+.home .ml-h .ml-t{font-size:calc(var(--f-ttl) + 1.5px)}   /* 「오늘 할 것이 …」: 핸드폰에서는 작게(2026.12.26). 처음 온 사람의 「무엇을 하러 오셨나요?」는 --f-h2 그대로 */
 .ml-w{margin-top:4px}
 .ml-now,.vc{margin-top:8px}
 .ml-rk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:62px;padding:9px 15px}
