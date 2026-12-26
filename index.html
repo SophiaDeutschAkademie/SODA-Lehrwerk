@@ -109,7 +109,7 @@ h1:focus{outline:none}
    목차(#inhalt)는 위쪽 띠(.tb)와 탭 칸(.tp) 다섯 개입니다. 주소의 # 뒤가 어느 칸을 보일지 정합니다.
      #inhalt 홈 · #grammatik 교재·문법 · #training 훈련 · #wortschatz 단어 · #modelltest 시험
    탭(.soda-tabs)은 폭 900px 이하에서 화면 아래에 고정되고, 901~1239px 에서는 위쪽 띠 안에 글자로 놓입니다.
-   1240px 이상에서는 홈이 왼쪽 열로 늘 보이고, 오른쪽에 자료 탭 다섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험)가 따로 있습니다(아래 「컴퓨터(폭 1240px 이상)」).
+   1240px 이상에서는 홈이 왼쪽 열로 늘 보이고, 오른쪽에 자료 탭 여섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험 · 연구)가 따로 있습니다(아래 「컴퓨터(폭 1240px 이상)」).
    학습 앱의 표지 · 목록 화면 아래에 나오는 같은 탭은 assets/lern/tabs.js 가 그립니다. 이름 · 순서 · 아이콘을 바꾸면 두 곳을 같게 고칩니다
    (node tools/lern-test/tabs.test.js 가 두 곳이 같은지 봅니다).
    ※ .soda-tabs 를 감싸는 요소(#inhalt · .tb)에는 폭 900px 이하에서 transform · filter · animation 을 주지 않습니다. 주면 탭이 화면 아래에 고정되지 않습니다. */
@@ -312,10 +312,11 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .ib .mem-t{max-width:5.5em}
 }
 /* ───────── 컴퓨터(폭 1240px 이상): 왼쪽에 오늘, 오른쪽에 자료 탭 (2026.12.26, README 「목차의 다섯 탭」의 「컴퓨터 화면」) ─────────
-   왼쪽 열은 홈 탭의 내용(오늘 할 것, 모양은 assets/lern/toc.css)이고 늘 보입니다. 오른쪽에는 자료 탭 다섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험)와 고른 탭의 자료만 보입니다.
+   왼쪽 열은 홈 탭의 내용(오늘 할 것, 모양은 assets/lern/toc.css)이고 늘 보입니다. 오른쪽에는 자료 탭 여섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험 · 연구)와 고른 탭의 자료만 보입니다.
    2026.12.24~26에는 탭 없이 다섯 칸을 모두 나란히 놓았는데, 자료 36개가 한 화면에 한꺼번에 보여 어수선해서 바꿨습니다.
      뼈대          #inhalt 가 격자입니다: 여백 | 왼쪽 열(--rw) | 사이(--cg) | 자료(--pw 까지) | 여백(--sm 부터). 위쪽 띠의 안쪽 폭(--tw)도 같습니다.
-     자료 탭(#dt)  교재와 문법은 교재·문법 칸(.tp)의 묶음을 나눠 보입니다(묶음의 data-dt, 고른 탭은 #inhalt 의 data-dt). 훈련 · 단어 · 시험은 칸 하나씩입니다. 고르는 일은 아래 탭 스크립트가 합니다.
+     자료 탭(#dt)  교재 · 문법 · 연구는 교재·문법 칸(.tp)의 묶음을 하나씩 나눠 보입니다(묶음의 data-dt, 고른 탭은 #inhalt 의 data-dt). 훈련 · 단어 · 시험은 칸 하나씩입니다. 고르는 일은 아래 탭 스크립트가 합니다.
+                   연구 탭(2026.12.26)은 Lernmethoden(독일어 공부법)입니다. 처음에는 교재 탭 아래에 두었다가 선생님 말씀으로 시험 옆에 따로 뺐습니다.
      자료 칸       901px 부터의 카드 · 목록(karten · liste)을 조금 낮고 촘촘하게 놓습니다. 화살표는 없고 NEW 는 칸의 오른쪽 위입니다. 교재는 그림 64px, 훈련은 아이콘 44px.
                    문법 교재와 문법 연습은 옅은 남색 바탕(--accent-bg)입니다. 진한 남색은 왼쪽 열의 「지금 할 것」 하나뿐이고, Vokalab 은 청록 그대로입니다.
      위쪽 띠       로고, 내 단어 · 나의 학습(#tb-l, assets/lern/toc.js 가 채움), 돋보기, 종, 회원.
@@ -344,7 +345,7 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;ri
 #inhalt .tp.home{grid-column:2;grid-row:2/4;padding:28px 0 40px}
 #inhalt .tp:not(.home){position:relative;isolation:isolate;grid-column:4;align-self:start;padding:22px 0 44px;animation:none}
 
-/* 자료 탭: 옅은 바탕 위에 다섯 개를 나란히. 고른 탭만 흰 바탕 */
+/* 자료 탭: 옅은 바탕 위에 여섯 개를 나란히. 고른 탭만 흰 바탕 */
 .dt{grid-column:4;grid-row:2;justify-self:start;align-self:start;display:flex;flex-wrap:wrap;gap:4px;max-width:100%;margin-top:28px;padding:4px;border-radius:16px;background:var(--bg-s);scroll-margin-top:92px}
 .dt a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:12px;font-size:var(--f-sub);font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--text-s);transition:background .15s,color .15s,box-shadow .15s}
 .dt svg{flex:none;width:20px;height:20px;color:var(--text-m);transition:color .15s}
@@ -355,17 +356,17 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{top:10px;ri
 html[data-theme="dark"] .dt a:hover{background:rgba(255,255,255,.05)}
 html[data-theme="dark"] .dt a[aria-current]{background:#2B3550;box-shadow:none}
 
-/* 자료 칸: 고른 탭의 묶음만. 탭을 바꾸면 묶음이 살짝 떠오름 */
+/* 자료 칸: 고른 탭의 묶음만(교재·문법 칸의 묶음은 탭 스크립트가 hidden 으로 가림). 탭을 바꾸면 묶음이 살짝 떠오름 */
 #inhalt .tp:not(.home)>.cat{animation:tpIn .28s var(--ease) backwards}
-#inhalt[data-dt="lehrbuch"] .cat[data-dt="grammatik"],#inhalt[data-dt="grammatik"] .cat[data-dt="lehrbuch"]{display:none}
 #inhalt .cat+.cat{margin-top:28px}
-#inhalt[data-dt="grammatik"] .cat[data-dt="grammatik"]{margin-top:0}
+#inhalt .cat[hidden]+.cat{margin-top:0}   /* 가려진 묶음 다음의 묶음: 위에 보이는 묶음이 없으면 여백 없이, 있으면 그대로 */
+#inhalt .cat:not([hidden])~.cat[hidden]+.cat{margin-top:28px}
 #inhalt .cat-h{margin:0 0 10px}
 /* 왼쪽 열의 링크(#grammatik · #modelltest)로 탭을 열었을 때: 자료 칸의 바탕을 2초쯤 옅게 표시 */
 @keyframes tpHin{0%,45%{opacity:1}100%{opacity:0}}
 #inhalt .tp.hin::before{content:'';position:absolute;z-index:-1;inset:8px -14px 30px;border-radius:22px;background:var(--accent-bg);pointer-events:none;animation:tpHin 1.8s ease-out both}
 
-/* 카드(교재 · 문법 · 훈련 · 공부법): 세 칸씩(교재는 다섯 칸). 화살표 없이, NEW 는 오른쪽 위 */
+/* 카드(교재 · 문법 · 훈련 · 연구의 공부법): 세 칸씩(교재는 다섯 칸). 화살표 없이, NEW 는 오른쪽 위 */
 #inhalt .tile>.go{display:none}
 #inhalt .karten .grid,#inhalt .breit .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #inhalt .buecher .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -390,7 +391,7 @@ html[data-theme="dark"] #inhalt .dk>.tile:hover{border-color:#44506A}
 #inhalt .mit-icon .tile{grid-template-areas:"p u" "l l" "t t"}
 #inhalt .mit-icon .tile>.ic{width:44px;height:44px;margin:0 0 12px;border-radius:13px}
 #inhalt .mit-icon .ic svg{width:23px;height:23px}
-/* 공부법: 이름만 있는 낮은 칸 */
+/* 연구(공부법): 이름만 있는 낮은 칸 */
 #inhalt .breit .tile{align-content:center;min-height:58px;padding:10px 16px;border-radius:18px}
 /* 단어: 맨 위에 Vokalab(청록, 설명 한 줄), 그 아래 상자 하나에 나머지 일곱 자료를 한 줄에 하나씩(핸드폰과 같은 차례) */
 #inhalt .wort .zwei{display:block}
@@ -513,13 +514,14 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <p class="vc" id="vc" role="group" aria-label="접속자 수" hidden><span class="vc-dot" aria-hidden="true"></span><span class="vc-i">지금 <b id="vc-live">0</b>명 공부 중</span><span class="vc-i">누적<span class="vc-w"> 접속자</span> <b id="vc-total">0</b></span><span class="vc-i" id="vc-rate-i" hidden>재방문<span class="vc-w">율</span> <b id="vc-rate">0%</b></span><span class="vc-i" id="vc-mem-i" hidden>회원 <b id="vc-mem">0</b>명</span></p>
   </div>
 
-  <!-- 컴퓨터 화면(폭 1240px 이상)의 자료 탭. 왼쪽 열(홈) 오른쪽에 놓이고, 고른 탭의 자료만 그 아래에 보입니다. 교재와 문법은 교재·문법 칸의 묶음(data-dt)을 나눠 보입니다. 1240px 아래에서는 숨깁니다 -->
+  <!-- 컴퓨터 화면(폭 1240px 이상)의 자료 탭. 왼쪽 열(홈) 오른쪽에 놓이고, 고른 탭의 자료만 그 아래에 보입니다. 교재 · 문법 · 연구는 교재·문법 칸의 묶음(data-dt)을 하나씩 나눠 보입니다. 1240px 아래에서는 숨깁니다 -->
   <nav class="dt" id="dt" aria-label="자료 분류">
     <a href="#grammatik" data-dt="lehrbuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10 5 7 4.5 4 4.8v13.4c3-.3 6 .2 8 1.8 2-1.6 5-2.1 8-1.8V4.8c-3-.3-6 .2-8 1.8zM12 6.6V20"/></svg><span>교재</span></a>
     <a href="#grammatik" data-dt="grammatik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h6v6H5zM13 13h6v6h-6zM16 5v6M13 8h6M5 16h6"/></svg><span>문법</span></a>
     <a href="#training" data-dt="training"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7zM16.2 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7z"/></svg><span>훈련</span></a>
     <a href="#wortschatz" data-dt="wortschatz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 8h8A2.5 2.5 0 0 1 17 10.5v7a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 17.5v-7A2.5 2.5 0 0 1 6.5 8zM8 4.5h9A3 3 0 0 1 20 7.5V16"/></svg><span>단어</span></a>
     <a href="#modelltest" data-dt="modelltest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5h9A2.5 2.5 0 0 1 19 7v11.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5V7a2.5 2.5 0 0 1 2.5-2.5zM9.5 3h5v3h-5zM8.8 13.7l2.3 2.3 4.2-4.6"/></svg><span>시험</span></a>
+    <a href="#grammatik" data-dt="lernmethoden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg><span>연구</span></a>
   </nav>
 
   <div class="tp" data-tab="grammatik" hidden>
@@ -545,7 +547,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
         <li><a class="tile" href="nachschlagen/" data-upd="2026.12.25"><span class="lab">Nachschlagen</span><b class="ttl">찾아보기</b><span class="dsc">문법 · 전치사 · 동사변화 · 표현 · 단어를 글로 보기</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
       </ul>
     </section>
-    <section class="cat breit" data-dt="lehrbuch" aria-labelledby="cat-lernmethoden">
+    <section class="cat breit" data-dt="lernmethoden" aria-labelledby="cat-lernmethoden">
       <header class="cat-h"><h2 id="cat-lernmethoden">Lernmethoden</h2></header>
       <ul class="grid">
         <li><a class="tile" href="lernmethoden/" data-upd="2026.12.25"><b class="ttl">독일어 공부법</b></a></li>
@@ -620,7 +622,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 <script>
 /* 표지와 목차의 다섯 탭. 주소의 # 뒤로 칸을 고릅니다. #inhalt(홈)는 예전부터 쓰던 목차 주소 그대로이고, 다섯 이름이 아닌 주소(빈 #)에서는 표지를 보입니다.
    탭을 누를 때 방문 기록은 홈에서 다른 탭으로 갈 때만 하나 남깁니다. 어느 탭에서든 「뒤로」를 누르면 홈으로 오고, 홈에서 한 번 더 누르면 목차에 들어오기 전 화면으로 갑니다.
-   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열로 늘 보이고, 오른쪽에 자료 탭 다섯 개(#dt)와 고른 탭의 자료만 보입니다(위 스타일의 「컴퓨터(폭 1240px 이상)」).
+   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열로 늘 보이고, 오른쪽에 자료 탭 여섯 개(#dt)와 고른 탭의 자료만 보입니다(위 스타일의 「컴퓨터(폭 1240px 이상)」).
    자료 탭을 누르면 방문 기록을 남기지 않고 주소만 그 탭의 것으로 바꿉니다. 그래서 「뒤로」는 목차에 들어오기 전 화면으로 갑니다. */
 (function(){
   var d=document, cover=d.getElementById('cover'), toc=d.getElementById('inhalt'), links=d.querySelectorAll('#soda-tabs a'), tabs={}, cur='', pos={};
@@ -630,10 +632,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
   function each(l,f){Array.prototype.forEach.call(l,f);}
   each(links,function(a){tabs[a.getAttribute('data-tab')]=a.textContent.trim();});
   function tabOf(h){h=String(h||'').replace(/^#/,'');return Object.prototype.hasOwnProperty.call(tabs,h)?h:'';}
-  /* 컴퓨터의 자료 탭(#dt): 탭 이름 → 그 자료가 든 칸(.tp 의 data-tab). 교재와 문법은 교재·문법 칸의 묶음을 나눠 씁니다(묶음의 data-dt).
+  /* 컴퓨터의 자료 탭(#dt): 탭 이름 → 그 자료가 든 칸(.tp 의 data-tab). 교재 · 문법 · 연구는 교재·문법 칸의 묶음을 하나씩 나눠 씁니다(묶음의 data-dt 가 탭 이름).
      고른 탭(dt)은 #inhalt 의 data-dt 와 그 창의 sessionStorage 'soda-dt' 에 둡니다. 주소가 #inhalt 이면 마지막에 고른 탭(없으면 교재)이고,
-     #grammatik 이면 교재입니다(마지막에 고른 탭이 문법이면 문법). #training · #wortschatz · #modelltest 는 그 탭입니다. */
-  var DT={lehrbuch:'grammatik',grammatik:'grammatik',training:'training',wortschatz:'wortschatz',modelltest:'modelltest'}, dts=d.querySelectorAll('#dt a'), dt='';
+     #grammatik 이면 교재입니다(마지막에 고른 탭이 문법이나 연구이면 그 탭). #training · #wortschatz · #modelltest 는 그 탭입니다. */
+  var DT={lehrbuch:'grammatik',grammatik:'grammatik',training:'training',wortschatz:'wortschatz',modelltest:'modelltest',lernmethoden:'grammatik'}, dts=d.querySelectorAll('#dt a'), dt='';
   function dtOf(t){
     var k=dt;
     if(!k){try{k=sessionStorage.getItem('soda-dt');}catch(e){}}
@@ -654,6 +656,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     if(t){
       if(w){k=dtOf(t);dtSet(k);}
       each(toc.querySelectorAll('.tp'),function(p){var n=p.getAttribute('data-tab'), on=w?n===DT[k]:n===t;p.hidden=!(on||w&&n==='inhalt');if(on)box=p;});
+      each(toc.querySelectorAll('.cat[data-dt]'),function(c){c.hidden=w&&c.getAttribute('data-dt')!==k;});   /* 컴퓨터: 탭 이름이 적힌 묶음은 그 탭에서만. 그 밖의 폭에서는 모두 보임 */
       each(links,function(a){if(a.getAttribute('data-tab')===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     }
     cur=t;
@@ -741,7 +744,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 <link rel="stylesheet" href="assets/lern/toc.css?v=b80ca2cb1c">
 <script src="assets/lern/core.js?v=3ce7b7f4ac" data-base=""></script>
 <script src="assets/lern/mine.js?v=dd3eef2dfa"></script>
-<script src="assets/lern/toc.js?v=ee51461929"></script>
+<script src="assets/lern/toc.js?v=cc41a01f8b"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">
