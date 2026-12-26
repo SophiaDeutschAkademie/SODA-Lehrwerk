@@ -1,13 +1,13 @@
 /* SODA FORMENTRAINER · Sophia Deutsch Akademie
-   관사 · 형용사 어미 · 동사 변화부터 분사 · 접속법 I · 명사체까지 문장 속에서 빠르게 익히는 연습.
-   문항은 assets/engine.js가 고릅니다: A1–B1은 그때그때 만들고, B2 · C1은 tools/b2c1.py가 미리 만든 문항에서(낱말 · 변화형 · 문항은 assets/data.js).
+   관사 · 명사 · 전치사 · 형용사 · 동사의 꼴을 A1부터 C1까지 문장 속에서 빠르게 익히는 연습.
+   문항은 assets/engine.js가 고릅니다: 처음의 A1–B1 연습은 그때그때 만들고, 나머지는 tools/a1b1.py · b2c1.py가 미리 만든 문항에서(낱말 · 변화형 · 문항은 assets/data.js).
    화면: 표지(#/) → 연습 목록(#/liste, 레벨 거르기) → 연습 하나(#/d/<연습 id>): 고르기 → 풀기 → 결과
 
    저장: localStorage 'soda-formen:v1' 한 칸
      { v: 1, d: { <연습 id>: { n 푼 수, c 맞힌 수, best 60초 최고 기록, cells: { <칸>: [푼 수, 맞힌 수, 최근 틀림 0–3] } } },
        log: [{ t 끝낸 시각, d 연습 id, m 'p' 20문항 · 't' 60초 · 'w' 약한 칸, n 푼 수, s 맞힌 수, sec 걸린 초 }] (최근 300개) }
      칸(cell)은 engine.js가 정한 이름(예: 'w|D|m' 약변화 · 3격 · 남성)이라 올린 뒤에는 바꾸지 않습니다.
-   설정: localStorage 'soda-formen:set' { o: { <연습 id>: { cases · vcls · pcls · tcls · ptense · pxt: [켠 범위] } } }
+   설정: localStorage 'soda-formen:set' { o: { <연습 id>: { <범위 묶음: cases(격) 또는 engine.js OPTS의 이름>: [켠 범위] } } }
    목록의 레벨 거르기는 sessionStorage 'soda-formen:lv'(이 탭에서만).
    답 모으기: 한 문항(it.sig)을 이 브라우저에서 처음 풀었을 때의 결과와 답을 이름 없이 soda-counter Worker(POST /ans, a='ft')로 보냅니다
      (문항 열쇠 '연습 id|칸', 정답 x, 빈칸을 ___로 둔 문장 s, 틀렸으면 쓴 답 g). 60초 도전은 보내지 않습니다.
@@ -25,6 +25,8 @@
   var TEST = /[?&]fttest=1(&|$)/.test(location.search);
   if (TEST) { var tq = /[?&]t=(\d+)/.exec(location.search); if (tq) T_LIMIT = +tq[1]; window.__ft = { cur: function () { return P && P.it; } }; }
   var LESSON = {
+    '02': '명사의 복수', '07': '수와 시간', '11': '분리동사와 비분리동사', '14': '전치사 1 — 4격 지배와 3격 지배', '15': '전치사 2 — 3 · 4격 지배와 장소 표현', '18': '동사의 목적어',
+    '22': 'dieser · welcher와 부정대명사', '25': '비교급과 최상급', '26': '과거완료와 미래', '28': 'zu 부정형', '34': '형용사 · 명사와 전치사', '35': '단어 만들기', '43': '화법조동사 바꿔 쓰기',
     '03': '격과 관사 변화', '04': '인칭대명사', '05': '현재형 동사변화와 명령형', '08': '소유관사', '09': '부정 — kein과 nicht',
     '10': '화법조동사', '12': '현재완료', '13': '과거형', '17': '재귀동사', '23': '형용사 어미 1 — 약변화',
     '24': '형용사 어미 2 — 혼합변화 · 강변화', '29': '관계문', '30': '접속법 II', '31': '수동태',
@@ -33,8 +35,10 @@
     '46': '2격의 격식 표현과 동격'
   };
   var MODE = { p: '20문항', t: '60초 도전', w: '약한 칸' };
-  var OPT_KEY = { case: 'cases', vcls: 'vcls', pcls: 'pcls', tcls: 'tcls', ptense: 'ptense', pxt: 'pxt' };
-  var OPT_H = { case: '격', vcls: '동사 종류', pcls: '보조 동사 · 동사 종류', tcls: '동사 종류', ptense: '시제', pxt: '바꿔 쓰는 방법' };
+  function optKey(d) { return d.opt === 'case' ? 'cases' : d.opt; }   /* 범위를 적어 두는 이름 */
+  var OPT_H = { case: '격', cas3: '격', cas2: '격', dst: '격', vcls: '동사 종류', pcls: '보조 동사 · 동사 종류', tcls: '동사 종류', ptense: '시제', pxt: '바꿔 쓰는 방법',
+    dwo: '사물 · 사람', plu: '복수 어미', prp: '전치사', wdir: '위치 · 방향', ngn: '명사 종류', nbl: '만드는 법', nmt: '뜻', gx: '2격과 쓰는 말', ort: '만드는 법', kmp: '비교급 · 최상급', ajn: '앞에 오는 말',
+    ptr: '분사 종류', psz: '분사 종류', trn: '문장 종류', ax: '보조 동사', zui: '동사 종류', k1t: '때', mdp: '꼴', vrm: '화법조동사', mdx: '화법조동사' };
   var LVKEY = 'soda-formen:lv';
   function getLv() { try { var v = sessionStorage.getItem(LVKEY); return E.LEVELS.indexOf(v) >= 0 ? v : ''; } catch (e) { return ''; } }
   function setLv(v) { try { if (v) sessionStorage.setItem(LVKEY, v); else sessionStorage.removeItem(LVKEY); } catch (e) {} }
@@ -138,7 +142,7 @@
   function drillOpts(id) {
     var d = E.BY[id], s = settings(), r = {};
     if (d.opt) {
-      var k = OPT_KEY[d.opt], v = s.o[id] && s.o[id][k];
+      var k = optKey(d), v = s.o[id] && s.o[id][k];
       var all = E.OPTS[d.opt].map(function (x) { return x.k; });
       v = Array.isArray(v) ? v.filter(function (x) { return all.indexOf(x) >= 0; }) : [];
       if (!v.length) v = d.opt === 'case' ? d.cases.split(' ') : all;
@@ -146,7 +150,7 @@
     }
     return r;
   }
-  function optOn(id) { var d = E.BY[id]; return d.opt ? drillOpts(id)[OPT_KEY[d.opt]] : []; }
+  function optOn(id) { var d = E.BY[id]; return d.opt ? drillOpts(id)[optKey(d)] : []; }
 
   /* 약한 칸: 최근에 틀린 칸과 많이 틀린 칸을 더 자주 */
   function weakWeights(id, o) {
@@ -196,7 +200,7 @@
       '<main id="main" class="cover view" tabindex="-1" aria-labelledby="cover-title">' +
       '<header class="brand"><img src="' + LOGO + '" alt="Sophia Deutsch Akademie 로고">' +
       '<div class="brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header>' +
-      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">FORMENTRAINER</span></h1><p class="hero-desc">관사, 형용사 어미, 동사 변화를 문장 속 빈칸에 써 넣으며 익히는 변화 훈련입니다.</p>' +
+      '<div class="hero"><h1 class="title" id="cover-title"><span class="t1">SODA</span><span class="t2 long">FORMENTRAINER</span></h1><p class="hero-desc">관사, 명사, 전치사, 형용사, 동사의 변화를 문장 속 빈칸에 써 넣으며 익히는 변화 훈련입니다.</p>' +
       '<a class="cta" href="#/liste">연습 고르기' + ICON.right + '</a></div>' +
       '<footer class="cover-foot"><span>Innovative Learning Beyond the Traditional</span><span>A1 – C1 · Formen</span></footer></main>';
   }
@@ -227,7 +231,7 @@
     };
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + topBar() +
       '<div class="sec-h"><span class="kicker">FORMENTRAINER</span><h1>변화 훈련</h1>' +
-      '<p>관사 · 대명사 · 형용사 어미 · 동사 변화부터 분사 · 접속법 I · 명사체까지 문장 속에서 빠르게 익혀요. 틀린 칸은 기록해 두었다가 「약한 칸」 연습에서 다시 나와요.</p></div>' +
+      '<p>관사 · 명사 · 전치사 · 형용사 · 동사의 꼴을 A1부터 C1까지 문장 속에서 빠르게 익혀요. 틀린 칸은 기록해 두었다가 「약한 칸」 연습에서 다시 나와요.</p></div>' +
       (tn ? '<p class="ft-sum">오늘 <b>' + td + '</b>문항 · 지금까지 <b>' + tn.toLocaleString('ko-KR') + '</b>문항 · 정답률 <b>' + pct(tc, tn) + '%</b></p>' : '') +
       '<div class="ft-tg ft-lv" role="group" aria-label="레벨 거르기">' + lvBtn('', '전체') + E.LEVELS.map(function (v) { return lvBtn(v, v); }).join('') + '</div>' +
       groups + '</main>';
@@ -283,7 +287,7 @@
     if (b && !b.disabled) { startPlay(id, b.getAttribute('data-mode')); return true; }
     var op = t.closest('[data-opt]');
     if (op) {
-      var d = E.BY[id], k = OPT_KEY[d.opt], on = optOn(id).slice(), x = op.getAttribute('data-opt'), i = on.indexOf(x);
+      var d = E.BY[id], k = optKey(d), on = optOn(id).slice(), x = op.getAttribute('data-opt'), i = on.indexOf(x);
       if (i >= 0) { if (on.length === 1) { flashNote(); return true; } on.splice(i, 1); } else on.push(x);
       on = E.OPTS[d.opt].map(function (q) { return q.k; }).filter(function (q) { return on.indexOf(q) >= 0; });
       saveSettings(function (s) { var z = s.o[id] && typeof s.o[id] === 'object' ? s.o[id] : (s.o[id] = {}); z[k] = on; });
@@ -347,24 +351,26 @@
       inp.focus(); try { inp.setSelectionRange(s + 1, s + 1); } catch (er) {}
     });
   }
+  /* 빈칸에 붙은 글자(앞의 어간, 뒤의 쉼표 · 마침표)는 빈칸과 같은 줄에 둔다(.ft-nb). */
   function sentHTML(it, st) {
-    return it.parts.map(function (p) {
-      if (typeof p === 'string') return esc(p);
-      var end = it.padPre ? ' end' : '';
-      if (!st) return '<span class="ft-bl' + end + '"><span class="vh">빈칸</span></span>';
-      return '<span class="ft-bl f ' + (st.ok ? 'ok' : 'no') + end + '">' + esc(it.fills[p.b]) + '</span>';
-    }).join('');
+    var end = it.padPre ? ' end' : '';
+    return it.parts.map(function (p) { return typeof p === 'string' ? esc(p) : '\u0001' + p.b + '\u0001'; }).join('')
+      .replace(/([^\s\u0001]*)\u0001(\d+)\u0001([.,!?:;\u2026\u201c\u201d)]*)/g, function (m, pre, b, suf) {
+        var g = st ? '<span class="ft-bl f ' + (st.ok ? 'ok' : 'no') + end + '">' + esc(it.fills[b]) + '</span>'
+          : '<span class="ft-bl' + end + '"><span class="vh">빈칸</span></span>';
+        return pre || suf ? '<span class="ft-nb">' + pre + g + suf + '</span>' : g;
+      });
   }
   function cueHTML(it) {
     var a = [], d = P.d;
-    if (it.chips) {   /* B2 · C1: [독일어, 한국어] — 독일어가 없으면 한국어만 */
+    if (it.chips) {   /* 미리 만든 문항: [독일어, 한국어] — 독일어가 없으면 한국어만 */
       it.chips.forEach(function (c) {
         if (c[0]) a.push('<span class="ft-c v"><b lang="de">' + esc(c[0]) + '</b>' + (c[1] ? '<span>' + esc(c[1]) + '</span>' : '') + '</span>');
         else a.push('<span class="ft-c">' + esc(c[1]) + '</span>');
       });
       return a.join('');
     }
-    if (d.grp === 'verb') {
+    if (d.grp === 'verb' || d.grp === 'mod') {
       a.push('<span class="ft-c v"><b lang="de">' + esc(it.cue) + '</b><span>' + esc(it.cueKo) + '</span></span>');
       if (it.who) a.push('<span class="ft-c">' + esc(it.who) + '에게</span>');
       if (it.tense) a.push('<span class="ft-c">' + esc(it.tense) + '</span>');
@@ -403,7 +409,7 @@
     var it = E.gen(P.id, P.o, P.R, P.recent);
     if (!it) { app.querySelector('#fb').innerHTML = '<p class="ft-err">문항을 만들지 못했어요. 범위를 바꿔 보세요.</p>'; return; }
     P.it = it; it.done = false; P.busy = false; P.given = '';
-    P.recent.push(it.sig); if (P.recent.length > 15) P.recent.shift();
+    P.recent.push(it.sig); if (P.recent.length > 24) P.recent.shift();
     document.getElementById('cue').innerHTML = cueHTML(it);
     var src = document.getElementById('src');
     src.hidden = !it.src;
@@ -413,7 +419,7 @@
     document.getElementById('foot').hidden = true;
     app.querySelector('.ft-q').classList.remove('ok', 'no');
     if (it.input === 'pad') {
-      var cols = it.pad.length > 6 ? 4 : it.pad.length === 5 ? 5 : 3;
+      var cols = it.pad.length > 6 ? 4 : it.pad.length === 5 && !it.pad.some(function (x) { return x.length > 4; }) ? 5 : 3;   /* 긴 보기 다섯은 두 줄로 */
       document.getElementById('ans').innerHTML = '<div class="ft-pad c' + cols + '" role="group" aria-label="보기">' + it.pad.map(function (x, i) {
         return '<button type="button" class="ft-o" data-o="' + i + '"><span class="k" aria-hidden="true">' + (i + 1) + '</span><span class="w" lang="de">' + esc((it.padPre || '') + x) + '</span></button>';
       }).join('') + '</div>';
@@ -472,7 +478,7 @@
   }
   /* 맞은 답이지만 대소문자나 ä · ö · ü · ß를 정답과 다르게 썼을 때: 정확한 꼴을 보여 줌(첫 글자의 대소문자는 따지지 않음) */
   function tipHTML(it, given) {
-    var g = String(given).replace(/[!.?。]+\s*$/, '').replace(/\s+/g, ' ').trim(), n = E.norm(g), a = null;
+    var g = String(given).replace(/[,;…]|\.{2,}/g, ' ').replace(/[!.?。]+\s*$/, '').replace(/\s+/g, ' ').trim(), n = E.norm(g), a = null;
     it.alts.forEach(function (x) { if (!a && E.norm(x) === n) a = x; });
     if (!a || g === a || E.cap(g) === E.cap(a)) return '';
     var why = g.toLowerCase() !== a.toLowerCase() ? 'ä · ö · ü · ß를 그대로 써요' : '대문자 · 소문자를 구별해요(명사는 대문자로)';

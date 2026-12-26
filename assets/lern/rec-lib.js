@@ -59,8 +59,12 @@
   var FM = { art: '정관사', ein: '부정관사와 kein', poss: '소유관사', pron: '인칭대명사', refl: '재귀대명사', rel: '관계대명사',
     adjw: '형용사 어미(정관사 뒤)', adjm: '형용사 어미(ein·kein·mein 뒤)', adjs: '형용사 어미(관사 없이)', adjx: '형용사 어미(섞어서)',
     praes: '현재형', modal: '화법조동사', imp: '명령형', perf: '현재완료', praet: '과거형', k2: '접속법 II', pass: '수동태',
-    part: '분사를 형용사로', pattr: '확장된 분사 수식어', k1: '접속법 I', vermut: '추측의 화법조동사', passx: '수동의 확장과 대체',
-    gpr: '2격 전치사', appos: '동격', nom: '명사체' };
+    part: '분사를 형용사로', pattr: '확장된 분사 수식어', k1: '접속법 I', vermut: '추측과 전언의 화법조동사', passx: '수동의 확장과 대체',
+    gpr: '2격 전치사', appos: '동격', nom: '명사체',
+    dies: 'dieser·jeder·welcher', indef: '명사 없이: einer·meiner', dawo: 'darauf·worauf', plural: '복수형', praep: '전치사와 관사', wechsel: '3·4격 전치사',
+    ngen: '2격과 n-변화 명사', adjp: '형용사·명사 + 전치사', nomb: '명사 만들기', genx: '2격의 격식 표현', ord: '서수와 날짜', komp: '비교급과 최상급',
+    adjk: '비교급·최상급의 어미', adjn: '명사처럼 쓰는 형용사', psatz: '분사구문', trenn: '분리동사', plusq: '과거완료', fut: '미래형',
+    k2v: '접속법 II 과거', zuinf: 'zu 부정형', modp: '화법조동사의 완료', modx: '화법조동사 바꿔 쓰기' };
   var FMM = { p: '20문항', t: '60초 도전', w: '약한 칸' };
   /* Fehlerklinik 유형 이름(fehlerklinik/tools/build.py의 TYPES)과 푸는 방식 */
   var FK = { wo: '어순', ar: '관사와 명사', ka: '격', pr: '전치사', vf: '동사 변화', te: '시제', aj: '형용사', kn: '문장 잇기', wa: '낱말 고르기', rs: '철자', po: '대명사', vk: '동사 구문' };

@@ -5,16 +5,18 @@
   - 동사 변화형(현재·과거·명령형·접속법 II·현재완료·수동)은 규칙과 예외로 만들어 data.js 에 모두 풀어 적습니다.
     화면은 규칙을 다시 계산하지 않고 이 표만 씁니다.
   - 관사·형용사 어미는 표(약변화·혼합변화·강변화)가 정하므로 engine.js 가 문장을 만들 때 고릅니다.
-  - B2 · C1 연습(2격 전치사 · 분사 · 접속법 I · 추측 · 동격 · 명사체 · 분사 수식어 · 수동 대체)의 문항은
-    tools/b2c1.py 가 모두 만들어 data.js 의 cur 에 넣습니다. 이 연습들의 문장을 고치려면 b2c1.py 를 고치세요.
+  - engine.js 의 DRILLS 에 cur: 1 이 붙은 연습의 문항은 문장을 하나씩 적어 둔 tools/a1b1.py(A1–B1)와 tools/b2c1.py(B2 · C1)가
+    모두 만들고, 여기서 data.js 의 cur 에 넣습니다. 이 연습들의 문장을 고치려면 그 두 파일을 고치세요.
 
 실행: python3 formentrainer/tools/build.py   (끝에 tools/stamp.py 로 index.html 의 ?v= 값도 바꿉니다)
 확인: python3 formentrainer/tools/verify_lex.py   동사·명사 형태를 UniMorph 사전과 대조
       node formentrainer/tools/dump.js 60 1 > /tmp/ft-items.json && python3 formentrainer/tools/verify.py /tmp/ft-items.json
                                                  만들어지는 문항을 칸마다 모아 엔진과 따로 짠 표로 다시 채점
 """
+import collections
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -225,6 +227,13 @@ PRON_T = [
     ('A', 'Das Geschenk ist für {P}.', 'es', 'für 뒤에는 4격이 와요.'),
     ('A', 'Wir warten auf {P}.', 'wir ich es', 'warten auf 뒤에는 4격이 와요.'),
     ('A', 'Ohne {P} fahre ich nicht.', 'ich wir es', 'ohne 뒤에는 4격이 와요.'),
+    ('A', 'Ich rufe {P} heute an.', 'ich wir es', 'anrufen은 4격 목적어와 써요.'),
+    ('A', 'Meine Eltern laden {P} zum Essen ein.', 'es sie6', 'einladen은 4격 목적어와 써요.'),
+    ('A', 'Der Hund mag {P}.', '', 'mögen은 4격 목적어와 써요.'),
+    ('A', 'Ich habe {P} gestern im Park gesehen.', 'ich wir', 'sehen은 4격 목적어와 써요.'),
+    ('A', 'Wir holen {P} vom Bahnhof ab.', 'ich wir', 'abholen은 4격 목적어와 써요.'),
+    ('A', 'Tom denkt oft an {P}.', 'er es', 'denken an 뒤에는 4격이 와요.'),
+    ('A', 'Alle sprechen über {P}.', 'es', 'sprechen über 뒤에는 4격이 와요.'),
     ('D', 'Kannst du {P} helfen?', 'du ihr Sie', 'helfen은 3격 목적어와 써요.'),
     ('D', 'Das Buch gehört {P}.', '', 'gehören은 3격 목적어와 써요.'),
     ('D', 'Ich danke {P}.', 'ich wir', 'danken은 3격 목적어와 써요.'),
@@ -232,6 +241,14 @@ PRON_T = [
     ('D', 'Der Film gefällt {P}.', '', 'gefallen은 3격으로 「누구에게」를 말해요.'),
     ('D', 'Ich komme mit {P}.', 'ich wir es', 'mit 뒤에는 3격이 와요.'),
     ('D', 'Ich gebe {P} das Buch.', 'ich wir', 'geben에서 받는 사람은 3격이에요.'),
+    ('D', 'Die Suppe schmeckt {P} nicht.', '', 'schmecken은 3격으로 「누구에게」를 말해요.'),
+    ('D', 'Meine Oma schreibt {P} einen Brief.', 'es sie3', 'schreiben에서 받는 사람은 3격이에요.'),
+    ('D', 'Ich zeige {P} die Stadt.', 'ich wir es', 'zeigen에서 보는 사람은 3격이에요.'),
+    ('D', 'Die Farbe steht {P} gut.', 'es', 'stehen(어울리다)은 3격으로 「누구에게」를 말해요.'),
+    ('D', 'Kommst du zu {P}?', 'du ihr Sie es', 'zu 뒤에는 3격이 와요.'),
+    ('D', 'Der Brief ist von {P}.', 'es', 'von 뒤에는 3격이 와요.'),
+    ('D', 'Ich wohne bei {P}.', 'ich wir es', 'bei 뒤에는 3격이 와요.'),
+    ('D', 'Der Lehrer antwortet {P} sofort.', 'er es', 'antworten은 3격 목적어와 써요.'),
 ]
 
 # ───────────────────────── 재귀대명사 ─────────────────────────
@@ -257,12 +274,31 @@ REFL_T = [
     ('merken', 'D', '{S} {V} {R} die Telefonnummer.'),
     ('ansehen', 'D', '{S} {V} {R} den Film {P}.'),
     ('kaufen', 'D', '{S} {V} {R} ein neues Handy.'),
+    ('freuen', 'A', '{S} {V} {R} über das Geschenk.'),
+    ('ärgern', 'A', '{S} {V} {R} oft über das Wetter.'),
+    ('interessieren', 'A', '{S} {V} {R} für Kunst.'),
+    ('erinnern', 'A', '{S} {V} {R} gut an die Schulzeit.'),
+    ('duschen', 'A', '{S} {V} {R} nach dem Sport.'),
+    ('setzen', 'A', '{S} {V} {R} ans Fenster.'),
+    ('treffen', 'A', '{S} {V} {R} mit Freunden.'),
+    ('waschen', 'A', '{S} {V} {R} mit kaltem Wasser.'),
+    ('kochen', 'D', '{S} {V} {R} einen Tee.'),
+    ('machen', 'D', '{S} {V} {R} einen Kaffee.'),
+    ('nehmen', 'D', '{S} {V} {R} ein Stück Kuchen.'),
+    ('suchen', 'D', '{S} {V} {R} einen Platz.'),
+    ('waschen', 'D', '{S} {V} {R} das Gesicht.'),
+    ('putzen', 'D', '{S} {V} {R} die Nase.'),
+    ('merken', 'D', '{S} {V} {R} den Namen.'),
+    ('anziehen', 'D', '{S} {V} {R} die Schuhe {P}.'),
+    ('ansehen', 'D', '{S} {V} {R} die Fotos {P}.'),
+    ('kaufen', 'D', '{S} {V} {R} eine Fahrkarte.'),
 ]
 REFL_WHY = {
     'freuen': 'sich freuen은 재귀대명사를 4격으로 써요.', 'beeilen': 'sich beeilen은 재귀대명사를 4격으로 써요.',
     'ärgern': 'sich ärgern은 재귀대명사를 4격으로 써요.', 'interessieren': 'sich interessieren은 재귀대명사를 4격으로 써요.',
     'erinnern': 'sich erinnern은 재귀대명사를 4격으로 써요.', 'duschen': '다른 목적어가 없으면 재귀대명사는 4격이에요.',
     'setzen': 'sich setzen은 재귀대명사를 4격으로 써요.', 'ausruhen': 'sich ausruhen은 재귀대명사를 4격으로 써요.',
+    'treffen': 'sich treffen은 재귀대명사를 4격으로 써요.',
     'vorstellen': '', 'anziehen': '', 'waschen': '', 'kämmen': '', 'putzen': '', 'wünschen': '', 'merken': '', 'ansehen': '', 'kaufen': '',
 }
 
@@ -280,6 +316,19 @@ REL_T = [
     ('D', 'vehicle', 'Das ist {ANT}, mit {R} ich zur Arbeit fahre.', '', 'Auto Bus Zug Fahrrad Straßenbahn U-Bahn'),
     ('G', 'person', 'Das ist {ANT}, {R} Auto vor der Tür steht.', 'Das sind {ANT}, {R} Auto vor der Tür steht.', 'Nachbar Nachbarin Lehrer Lehrerin Arzt Ärztin Kollege Kollegin Chef Kunde Freund Freundin Mann Frau Herr'),
     ('G', 'building vehicle', 'Das ist {ANT}, {R} Tür kaputt ist.', '', 'Haus Auto Wohnung Schule Kino'),
+    ('N', 'person', 'Das ist {ANT}, {R} so gut kochen kann.', 'Das sind {ANT}, {R} so gut kochen können.', ''),
+    ('N', 'animal', 'Das ist {ANT}, {R} nachts so laut ist.', 'Das sind {ANT}, {R} nachts so laut sind.', ''),
+    ('A', 'person', 'Das ist {ANT}, {R} ich morgen besuche.', 'Das sind {ANT}, {R} ich morgen besuche.', ''),
+    ('A', 'person', 'Das ist {ANT}, auf {R} wir schon lange warten.', 'Das sind {ANT}, auf {R} wir schon lange warten.', ''),
+    ('A', 'person', 'Das ist {ANT}, für {R} ich das Geschenk gekauft habe.', 'Das sind {ANT}, für {R} ich das Geschenk gekauft habe.', ''),
+    ('A', 'thing vehicle', 'Das ist {ANT}, {R} ich schon lange suche.', 'Das sind {ANT}, {R} ich schon lange suche.', ''),
+    ('D', 'person', 'Das ist {ANT}, von {R} ich dir erzählt habe.', 'Das sind {ANT}, von {R} ich dir erzählt habe.', ''),
+    ('D', 'person', 'Das ist {ANT}, {R} das Fahrrad gehört.', 'Das sind {ANT}, {R} das Fahrrad gehört.', ''),
+    ('D', 'person', 'Das ist {ANT}, {R} ich das Buch gegeben habe.', 'Das sind {ANT}, {R} ich das Buch gegeben habe.', ''),
+    ('D', 'building', 'Das ist {ANT}, in {R} wir oft essen.', 'Das sind {ANT}, in {R} wir oft essen.', 'Restaurant Café Hotel'),
+    ('G', 'person', 'Das ist {ANT}, {R} Namen ich immer vergesse.', 'Das sind {ANT}, {R} Namen ich immer vergesse.', 'Nachbar Nachbarin Lehrer Lehrerin Arzt Ärztin Kollege Kollegin Chef Kunde Freund Freundin Mann Frau Herr'),
+    ('G', 'person', 'Das ist {ANT}, {R} Sohn Medizin studiert.', 'Das sind {ANT}, {R} Sohn Medizin studiert.', 'Nachbar Nachbarin Lehrer Lehrerin Arzt Ärztin Kollege Kollegin Chef Kunde Freund Freundin Mann Frau Herr'),
+    ('G', 'building', 'Das ist {ANT}, {R} Fenster neu sind.', 'Das sind {ANT}, {R} Fenster neu sind.', 'Haus Wohnung Schule'),
 ]
 
 # ───────────────────────── 인칭 ─────────────────────────
@@ -666,11 +715,40 @@ def build_templates():
     return out
 
 
+def pack(A):
+    """미리 만든 문항을 data.js 에 넣을 꼴로 줄입니다: 되풀이되는 풀이 줄은 wp, 표는 tp 에 모으고 문항에는 번호만.
+    풀이의 <span lang="de">…</span> 은 ‹…› 로 적고, 서로 같은 답(a)과 빈칸의 말(f)은 한쪽만 적습니다. engine.js 의 curItem 이 되돌립니다"""
+    span = re.compile(r'<span lang="de">(.*?)</span>')
+    assert not any('‹' in w or '›' in w for v in A.values() for it in v for w in it['w'])
+    n = collections.Counter(w for v in A.values() for it in v for w in it['w'])
+    wp = [w for w, k in n.items() if k > 1]
+    wi, tp, ti = {w: i for i, w in enumerate(wp)}, [], {}
+    out = {}
+    for d, v in A.items():
+        out[d] = []
+        for it in v:
+            x = dict(it, w=[wi[w] if w in wi else span.sub(r'‹\1›', w) for w in it['w']])
+            if 'tb' in x:
+                key = json.dumps(x['tb'][:2], ensure_ascii=False)
+                if key not in ti:
+                    ti[key] = len(tp)
+                    tp.append(x['tb'][:2])
+                x['tb'] = [ti[key], x['tb'][2]]
+            if len(x['f']) == 1 and x['f'][0] == x['a'][0]:
+                del x['f']
+            elif len(x['f']) > 1 and x['a'] == [' '.join(x['f'])]:
+                del x['a']
+            out[d].append(x)
+    return out, [span.sub(r'‹\1›', w) for w in wp], tp
+
+
 def main():
     sys.dont_write_bytecode = True   # tools/__pycache__ 를 만들지 않음
     sys.path.insert(0, HERE)
-    import b2c1   # B2 · C1 연습 문항(미리 만들어 둠)
-    cur = b2c1.for_data(b2c1.build_all())
+    import a1b1   # 미리 만든 문항: A1–B1
+    import b2c1   # 미리 만든 문항: B2 · C1
+    ready = dict(a1b1.build_all(), **b2c1.build_all())
+    cur, wp, tp = pack(b2c1.for_data(ready))
     data = {
         'v': 1,
         'nouns': build_nouns(),
@@ -683,12 +761,12 @@ def main():
         'pronT': [{'c': c, 't': t, 'ex': ex.split(), 'why': w} for c, t, ex, w in PRON_T],
         'reflT': [{'v': v, 'c': c, 't': t, 'why': REFL_WHY.get(v, '')} for v, c, t in REFL_T],
         'relT': [{'c': c, 'cats': cats.split(), 'sg': sg, 'pl': pl, 'only': only.split()} for c, cats, sg, pl, only in REL_T],
-        'cur': cur,
+        'cur': cur, 'wp': wp, 'tp': tp,
     }
     js = ('/* SODA Formentrainer 데이터 — tools/build.py 가 만듭니다. 직접 고치지 말고 build.py 를 고친 뒤 다시 실행하세요. */\n'
           'window.FTD = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(os.path.join(APP, 'assets', 'data.js'), 'w', encoding='utf-8').write(js)
-    print('data.js: 명사 %d · 문장 틀 %d · 동사 %d · B2–C1 문항 %d · %d바이트' % (len(data['nouns']), len(data['tpl']), len(data['verbs']),
+    print('data.js: 명사 %d · 문장 틀 %d · 동사 %d · 미리 만든 문항 %d · %d바이트' % (len(data['nouns']), len(data['tpl']), len(data['verbs']),
                                                                sum(len(v) for v in cur.values()), len(js.encode('utf-8'))))
     import stamp   # index.html 의 ?v= 값 고치기
     stamp.main()

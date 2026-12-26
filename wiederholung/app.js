@@ -389,13 +389,15 @@
     for (t = 0; t < 8; t++) { try { it = E.gen(p.id, o, FT.R, FT.recent); } catch (e) { it = null; } if (it && it.cell === p.cell) { FT.recent.push(it.sig); if (FT.recent.length > 30) FT.recent.shift(); return it; } }
     return null;
   }
+  /* 빈칸에 붙은 글자(앞의 어간, 뒤의 쉼표 · 마침표)는 빈칸과 같은 줄에 둔다(.ft-nb). */
   function ftSent(it, st) {
-    return it.parts.map(function (p) {
-      if (typeof p === 'string') return esc(p);
-      var end = it.padPre ? ' end' : '';
-      if (!st) return '<span class="ft-bl' + end + '"><span class="vh">빈칸</span></span>';
-      return '<span class="ft-bl f ' + (st.ok ? 'ok' : 'no') + end + '">' + esc(it.fills[p.b]) + '</span>';
-    }).join('');
+    var end = it.padPre ? ' end' : '';
+    return it.parts.map(function (p) { return typeof p === 'string' ? esc(p) : '\u0001' + p.b + '\u0001'; }).join('')
+      .replace(/([^\s\u0001]*)\u0001(\d+)\u0001([.,!?:;\u2026\u201c\u201d)]*)/g, function (m, pre, b, suf) {
+        var g = st ? '<span class="ft-bl f ' + (st.ok ? 'ok' : 'no') + end + '">' + esc(it.fills[b]) + '</span>'
+          : '<span class="ft-bl' + end + '"><span class="vh">빈칸</span></span>';
+        return pre || suf ? '<span class="ft-nb">' + pre + g + suf + '</span>' : g;
+      });
   }
   function ftCue(it, d) {
     var a = [];
@@ -406,7 +408,7 @@
       });
       return a.join('');
     }
-    if (d.grp === 'verb') {
+    if (d.grp === 'verb' || d.grp === 'mod') {
       a.push('<span class="ft-c v"><b lang="de">' + esc(it.cue) + '</b><span>' + esc(it.cueKo) + '</span></span>');
       if (it.who) a.push('<span class="ft-c">' + esc(it.who) + '에게</span>');
       if (it.tense) a.push('<span class="ft-c">' + esc(it.tense) + '</span>');
@@ -444,7 +446,7 @@
         '<p class="ft-sent" lang="de">' + ftSent(it, null) + '</p><div class="ft-ans"></div><div class="ft-fb" role="status"></div>';
       var ans = $('.ft-ans', host), fb = $('.ft-fb', host);
       if (it.input === 'pad') {
-        var cols = it.pad.length > 6 ? 4 : it.pad.length === 5 ? 5 : 3;
+        var cols = it.pad.length > 6 ? 4 : it.pad.length === 5 && !it.pad.some(function (x) { return x.length > 4; }) ? 5 : 3;
         ans.innerHTML = '<div class="ft-pad c' + cols + '" role="group" aria-label="보기">' + it.pad.map(function (x, i) {
           return '<button type="button" class="ft-o" data-o="' + i + '"><span class="k" aria-hidden="true">' + (i + 1) + '</span><span class="w" lang="de">' + esc((it.padPre || '') + x) + '</span></button>';
         }).join('') + '</div>';
@@ -471,7 +473,7 @@
           var others = it.alts.filter(function (a) { return E.norm(a) !== E.norm(res.ok ? given : it.ans); });
           if (others.length) alts = '<p class="ft-alt">이것도 맞아요: ' + others.map(function (a) { return '<span lang="de">' + esc(a) + '</span>'; }).join(' · ') + '</p>';
           if (res.ok) {
-            var g = String(given).replace(/[!.?。]+\s*$/, '').replace(/\s+/g, ' ').trim(), n = E.norm(g), a0 = null;
+            var g = String(given).replace(/[,;…]|\.{2,}/g, ' ').replace(/[!.?。]+\s*$/, '').replace(/\s+/g, ' ').trim(), n = E.norm(g), a0 = null;
             it.alts.forEach(function (x) { if (!a0 && E.norm(x) === n) a0 = x; });
             if (a0 && g !== a0 && E.cap(g) !== E.cap(a0)) alts = '<p class="ft-alt ft-tip">정확한 표기 <span lang="de">' + esc(a0) + '</span><small>' +
               (g.toLowerCase() !== a0.toLowerCase() ? 'ä · ö · ü · ß를 그대로 써요' : '대문자 · 소문자를 구별해요(명사는 대문자로)') + '</small></p>' + alts;
