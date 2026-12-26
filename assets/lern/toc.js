@@ -1,9 +1,11 @@
 /* SODA Lehrwerk · 목차의 홈 탭 「오늘 먼저」 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
-     단어 암기 랭킹   Vokalab 단어를 많이 학습한 다섯 사람(최근 7일의 하루 평균 단어 수). 숫자는 회원 서버의 /rang(tools/members-worker). 누르면 Vokalab
+     단어 암기 랭킹   Vokalab 단어를 많이 학습한 다섯 사람(최근 7일의 하루 평균 단어 수). 숫자는 회원 서버의 /rang(tools/members-worker). 누르면 Vokalab.
+                      핸드폰에서는 한 줄(왼쪽에 제목과 「7일 하루 평균」, 오른쪽에 다섯 사람)이고, 다섯 사람이 그 옆에 다 들어가지 않으면 아랫줄로 내려갑니다(toc.css 의 「핸드폰」)
      검색             위쪽 띠의 돋보기(#tb-f)를 누르면 띠 아래(#tb-q)에 검색 칸이 열림. 넣은 말은 suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책 · 단어장 · 모의고사를 모은 pdf/ 로 가는, 색을 채운 칸. 책 그림은 assets/lern/pdf-buecher-1x · 2x · 3x.webp(화면 배율마다 하나)
-     학원 홈페이지    PDF 교재 바로 아래의 낮은 배너. 학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 접속 통계 페이지와 GoatCounter 에 homepage/banner 로 남음
+     학원 홈페이지    학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 접속 통계 페이지와 GoatCounter 에 homepage/banner 로 남음.
+                      핸드폰에서는 PDF 교재와 반 칸씩 나란히, 그보다 넓은 화면에서는 PDF 교재 바로 아래의 낮은 배너
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
@@ -147,17 +149,17 @@
       return '<li><a href="' + x[0] + '"><i aria-hidden="true">' + (i + 1) + '</i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span>' + IC.go + '</a></li>';
     }).join('') + '</ol>';
   }
-  /* PDF 교재: 왼쪽에 이름 · 들어 있는 것 · 화살표, 오른쪽에 책 그림 */
+  /* PDF 교재: 왼쪽에 이름 · 들어 있는 것 · 화살표, 오른쪽에 책 그림. 핸드폰에서는 반 칸(이름 옆에 작은 책 그림, 아래에 들어 있는 것. 화살표는 없음) */
   function pdfHTML() {
     return '<a class="ml-pdf" href="pdf/"><span class="ml-pdf-t"><b>PDF 교재</b><small>문법 · 단어장 · 모의고사</small><i aria-hidden="true">' + IC.go + '</i></span>' +
       '<img src="assets/lern/pdf-buecher-2x.webp" srcset="assets/lern/pdf-buecher-1x.webp 1x,assets/lern/pdf-buecher-2x.webp 2x,assets/lern/pdf-buecher-3x.webp 3x" width="150" height="103" alt="" decoding="async"></a>';
   }
-  /* 학원 홈페이지 바로가기: 왼쪽에 학원 로고(원래 색 그대로), 가운데에 이름 · 할 일, 오른쪽에 새 창 화살표 */
+  /* 학원 홈페이지 바로가기: 왼쪽에 학원 로고(원래 색 그대로), 가운데에 이름 · 할 일, 오른쪽에 새 창 화살표. 핸드폰에서는 반 칸(이름 옆에 로고, 아래에 할 일과 작은 화살표) */
   function hpHTML() {
     return '<a class="ml-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="38" height="44" alt="">' +
       '<span class="ml-hp-t"><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><i aria-hidden="true">' + IC.out + '</i></a>';
   }
-  /* PDF 교재와 그 아래의 홈페이지 배너는 모든 폭에서 한 묶음 */
+  /* PDF 교재와 홈페이지 배너는 모든 폭에서 한 묶음(.ml-k). 핸드폰에서는 옆으로 나란히, 그보다 넓으면 위아래로 */
   function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + '</div>'; }
   function goalsHTML() {
     return '<section class="ml-ziel"><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
@@ -177,7 +179,7 @@
   function rangHTML() {
     if (rgNo && !RG) return '';
     var top = RG ? rgTop(RG) : [0, 0, 0, 0, 0];
-    return '<section class="ml-rk' + (RG ? '' : ' leer') + '" aria-labelledby="ml-rk-h"' + (RG ? '' : ' aria-busy="true"') + '><div class="rk-h"><h2 id="ml-rk-h"><a href="vokalab/">단어 암기 랭킹</a></h2><p>최근 7일 하루 평균 단어 수</p></div>' +
+    return '<section class="ml-rk' + (RG ? '' : ' leer') + '" aria-labelledby="ml-rk-h"' + (RG ? '' : ' aria-busy="true"') + '><div class="rk-h"><h2 id="ml-rk-h"><a href="vokalab/">단어 암기 랭킹</a></h2><p><span>최근 7일 하루 평균 단어 수</span><span aria-hidden="true">7일 하루 평균</span></p></div>' +
       '<ol>' + top.map(function (x, i) {
         return '<li><span><i>' + (i + 1) + '</i><b>' + (x ? esc(x.n) : '') + '</b></span><em>' + (x ? (+x.d || 0) + '<span class="vh">단어</span>' : '') + '</em></li>';
       }).join('') + '</ol></section>';

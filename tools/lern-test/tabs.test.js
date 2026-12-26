@@ -89,6 +89,11 @@ const rangQ = tocJs.slice(tocJs.indexOf('  function rgTop('), tocJs.indexOf('  f
 const rangH = new Function('RG', 'rgNo', 'esc', rangQ + 'return rangHTML();')({ ok: true, avg: 7777, top: [{ n: 'KON', d: 90 }, { n: 'alt.b', d: 60, v: 1 }, { n: 'so***', d: 30 }] }, false, String);
 ok(!/7777|전체 평균/.test(rangH), '단어 암기 랭킹에 전체 평균이 보임');
 ok([...rangH.matchAll(/<i>(\d)<\/i><b>([^<]*)<\/b>/g)].map(m => m[1] + m[2]).join() === '1KON,2so***', '단어 암기 랭킹에 실제 학습자의 줄만 차례대로 나와야 함(README 「단어 암기 랭킹」의 「실제 학습자만」)');
+/* 랭킹의 설명: 긴 말(화면 낭독기와 넓은 화면)과 짧은 말(핸드폰에서만 보임)을 함께 냄(README 「핸드폰 화면」) */
+ok(rangH.includes('<p><span>최근 7일 하루 평균 단어 수</span><span aria-hidden="true">7일 하루 평균</span></p>'), '랭킹의 설명에 긴 말과 핸드폰용 짧은 말(aria-hidden)이 함께 있어야 함');
+const handy = (/@media \(max-width:900px\)\{[\s\S]*?\n\}/.exec(tocCss) || [''])[0];
+ok(/\n\.rk-h p span\+span\{display:none\}/.test(tocCss.replace(handy, '')) && handy.includes('.rk-h p span+span{display:inline}') && /\.rk-h p span:first-child\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(handy),
+  '랭킹의 짧은 설명은 핸드폰(900px 이하)에서만 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「핸드폰」 묶음)');
 ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
 ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');
 
