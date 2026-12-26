@@ -2,7 +2,8 @@
    - 루트 index.html 의 탭(#soda-tabs)과 학습 앱의 하단 탭(assets/lern/tabs.js 의 TABS)이 이름 · 순서 · 아이콘까지 같은지
    - 목차의 탭마다 든 자료가 하단 탭에서도 같은 탭으로 켜지는지, 하단 탭 태그가 앱 페이지와 그 틀에 들어 있는지
    - 하단 탭이 표지 · 목록 화면에서만 보이는지(주소로 가리는 앱)
-   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 랭킹 · 링크 자리와 돋보기(검색)가 있는지
+   - 컴퓨터 화면(폭 1240px 이상)의 경계가 스타일과 스크립트에서 같은지, 위쪽 띠의 링크 자리와 돋보기(검색)가 있는지
+   - 컴퓨터 화면의 자료 탭 다섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험)가 칸(.tp) · 묶음(data-dt) · 탭 스크립트와 맞는지
    - 단어 암기 랭킹에 실제 학습자의 줄만 나오는지(v 가 붙은 줄은 내지 않음), 전체 평균을 내지 않는지
    - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지, 공부법 목록의 NEW 와 어긋나지 않는지
    - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
@@ -71,16 +72,16 @@ Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {
   ok(SHOW[f][1]() === !k, f + '/' + h + ' 에서 하단 탭이 ' + (k ? '숨어야' : '보여야') + ' 함');
 })));
 
-/* 5. 컴퓨터 화면(폭 1240px 이상): 다섯 칸을 나란히 놓는 경계가 네 곳(index.html 의 스타일 · 스크립트, toc.css, toc.js)에서 같은지, 위쪽 띠의 빈 자리와 옮길 묶음이 있는지 */
+/* 5. 컴퓨터 화면(폭 1240px 이상): 왼쪽 열(홈)과 자료 탭으로 나누는 경계가 네 곳(index.html 의 스타일 · 스크립트, toc.css, toc.js)에서 같은지, 위쪽 띠의 빈 자리가 있는지 */
 const WIDE = '(min-width:1240px)', tocJs = rd('assets/lern/toc.js'), tocCss = rd('assets/lern/toc.css');
 const style = (/<style>[\s\S]*?<\/style>/.exec(html) || [''])[0], tabJs = html.slice(html.indexOf('/* 표지와 목차의 다섯 탭.'));
 ok(style.includes('@media ' + WIDE + '{'), 'index.html 의 스타일에 @media ' + WIDE + ' 가 없음');
 ok(tabJs.includes("matchMedia('" + WIDE + "')"), 'index.html 의 탭 스크립트가 ' + WIDE + ' 를 보지 않음');
 ok(tocCss.includes('@media ' + WIDE + '{'), 'toc.css 에 @media ' + WIDE + ' 가 없음');
 ok(tocJs.includes("matchMedia('" + WIDE + "')"), 'toc.js 가 ' + WIDE + ' 를 보지 않음');
-[...(style + tocCss).matchAll(/@media \(min-width:(12\d\d|13\d\d)px\)/g)].forEach(m => ok(m[1] === '1240', '다섯 칸 경계와 다른 폭이 섞임: ' + m[0]));
+[...(style + tocCss).matchAll(/@media \(min-width:(12\d\d|13\d\d)px\)/g)].forEach(m => ok(m[1] === '1240', '컴퓨터 화면의 경계와 다른 폭이 섞임: ' + m[0]));
 const kopf = (/<header class="tb">[\s\S]*?<\/header>/.exec(html) || [''])[0];
-['tb-s', 'tb-l', 'tb-f', 'tb-q'].forEach(id => {   /* 랭킹 자리 · 링크 자리 · 돋보기 · 검색 칸 자리 */
+['tb-l', 'tb-f', 'tb-q'].forEach(id => {   /* 링크 자리(내 단어 · 나의 학습) · 돋보기 · 검색 칸 자리 */
   ok(html.split('id="' + id + '"').length === 2 && kopf.includes('id="' + id + '"'), '위쪽 띠에 #' + id + ' 가 한 번 있어야 함');
   ok(tocJs.includes("getElementById('" + id + "')"), 'toc.js 가 #' + id + ' 를 찾지 않음');
 });
@@ -89,13 +90,38 @@ const rangQ = tocJs.slice(tocJs.indexOf('  function rgTop('), tocJs.indexOf('  f
 const rangH = new Function('RG', 'rgNo', 'esc', rangQ + 'return rangHTML();')({ ok: true, avg: 7777, top: [{ n: 'KON', d: 90 }, { n: 'alt.b', d: 60, v: 1 }, { n: 'so***', d: 30 }] }, false, String);
 ok(!/7777|전체 평균/.test(rangH), '단어 암기 랭킹에 전체 평균이 보임');
 ok([...rangH.matchAll(/<i>(\d)<\/i><b>([^<]*)<\/b>/g)].map(m => m[1] + m[2]).join() === '1KON,2so***', '단어 암기 랭킹에 실제 학습자의 줄만 차례대로 나와야 함(README 「단어 암기 랭킹」의 「실제 학습자만」)');
-/* 랭킹의 설명: 긴 말(화면 낭독기와 넓은 화면)과 짧은 말(핸드폰에서만 보임)을 함께 냄(README 「핸드폰 화면」) */
+/* 랭킹의 설명: 긴 말(화면 낭독기와 폭 901~1239px 의 화면)과 짧은 말(핸드폰과 컴퓨터의 왼쪽 열에서만 보임)을 함께 냄(README 「핸드폰 화면」 · 「컴퓨터 화면」) */
 ok(rangH.includes('<p><span>최근 7일 하루 평균 단어 수</span><span aria-hidden="true">7일 하루 평균</span></p>'), '랭킹의 설명에 긴 말과 핸드폰용 짧은 말(aria-hidden)이 함께 있어야 함');
 const handy = (/@media \(max-width:900px\)\{[\s\S]*?\n\}/.exec(tocCss) || [''])[0];
 ok(/\n\.rk-h p span\+span\{display:none\}/.test(tocCss.replace(handy, '')) && handy.includes('.rk-h p span+span{display:inline}') && /\.rk-h p span:first-child\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(handy),
-  '랭킹의 짧은 설명은 핸드폰(900px 이하)에서만 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「핸드폰」 묶음)');
-ok(/<section class="cat[^"]*" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 없음(컴퓨터 화면에서 시험 열 아래로 옮김)');
-ok(tabJs.includes("getElementById('cat-lernmethoden')"), '탭 스크립트가 공부법 묶음을 옮기지 않음');
+  '랭킹의 짧은 설명은 핸드폰(900px 이하)에서 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「핸드폰」 묶음)');
+const breit = tocCss.slice(tocCss.indexOf('@media ' + WIDE + '{'));
+ok(breit.includes('#inhalt .rk-h p span+span{display:inline}') && /#inhalt \.rk-h p span:first-child\{position:absolute;[^}]*clip-path:inset\(50%\)/.test(breit),
+  '랭킹의 짧은 설명은 컴퓨터 화면의 왼쪽 열(1240px 이상)에서도 보이고, 그때 긴 말은 화면 낭독기에만 들려야 함(toc.css 의 「컴퓨터」 묶음)');
+ok(!/tb-s/.test(tocJs + tocCss + html), '위쪽 띠의 랭킹 자리(#tb-s)는 2026.12.26에 없앰. 랭킹은 왼쪽 열에 그립니다');
+
+/* 5-2. 컴퓨터 화면의 자료 탭(#dt, README 「컴퓨터 화면」): 다섯 개가 교재 · 문법 · 훈련 · 단어 · 시험 차례인지, 탭마다 가리키는 칸(.tp)이 있고 탭 스크립트의 DT 와 같은지,
+   교재 · 문법이 나눠 쓰는 교재·문법 칸의 묶음마다 어느 탭의 것인지(data-dt) 적혀 있는지, 아이콘이 하단 탭과 같은지 */
+const dtNav = (/<nav class="dt" id="dt"[\s\S]*?<\/nav>/.exec(html) || [''])[0];
+const dts = [...dtNav.matchAll(/<a href="#([a-z]+)" data-dt="([a-z]+)">[\s\S]*?<path d="([^"]+)"\/>[\s\S]*?<span>([^<]+)<\/span><\/a>/g)].map(m => ({ tab: m[1], k: m[2], icon: m[3], name: m[4] }));
+ok(dts.map(x => x.name).join(' · ') === '교재 · 문법 · 훈련 · 단어 · 시험', '자료 탭(#dt)이 교재 · 문법 · 훈련 · 단어 · 시험이 아님: ' + dts.map(x => x.name).join(' · '));
+ok(html.split('id="dt"').length === 2 && html.indexOf('id="dt"') > html.indexOf('data-tab="inhalt"') && html.indexOf('id="dt"') < html.indexOf('<div class="tp" data-tab="grammatik"'), '자료 탭(#dt)은 홈 칸과 교재·문법 칸 사이에 한 번 있어야 함(키보드 차례: 왼쪽 열 → 자료 탭 → 자료)');
+const DT = (() => { const m = /var DT=(\{[^}]*\})/.exec(tabJs); try { return m ? new Function('return ' + m[1])() : {}; } catch (e) { return {}; } })();
+ok(Object.keys(DT).join() === dts.map(x => x.k).join(), '탭 스크립트의 DT 와 #dt 의 탭이 다름: ' + Object.keys(DT).join() + ' / ' + dts.map(x => x.k).join());
+dts.forEach(x => {
+  ok(DT[x.k] === x.tab, x.name + ' 탭의 주소(#' + x.tab + ')가 탭 스크립트의 DT(' + DT[x.k] + ')와 다름');
+  ok(x.tab !== 'inhalt' && TABS.some(t => t[0] === x.tab), x.name + ' 탭이 가리키는 칸이 없음: ' + x.tab);
+});
+[['lehrbuch', 'grammatik'], ['training', 'training'], ['wortschatz', 'wortschatz'], ['modelltest', 'modelltest']].forEach(([k, t]) =>
+  ok((dts.find(x => x.k === k) || {}).icon === (TABS.find(x => x[0] === t) || [])[2], k + ' 탭의 아이콘이 하단 탭(' + t + ')과 다름'));
+const grTp = html.slice(html.indexOf('<div class="tp" data-tab="grammatik"'), html.indexOf('<div class="tp" data-tab="training"'));
+const grCats = [...grTp.matchAll(/<section class="cat[^"]*"([^>]*)>/g)].map(m => (/ data-dt="([a-z]+)"/.exec(m[1]) || [])[1] || '');
+ok(grCats.length >= 3 && grCats.every(c => c === 'lehrbuch' || c === 'grammatik') && grCats.includes('lehrbuch') && grCats.includes('grammatik'),
+  '교재·문법 칸의 묶음마다 data-dt="lehrbuch"(교재 탭)나 data-dt="grammatik"(문법 탭)을 적어야 함: ' + grCats.join());
+ok(!/ data-dt=/.test(html.slice(html.indexOf('<div class="tp" data-tab="training"'), html.indexOf('/* 표지와 목차의 다섯 탭.'))), '훈련 · 단어 · 시험 칸의 묶음에는 data-dt 를 적지 않음(칸 하나가 탭 하나)');
+ok(style.includes('#inhalt[data-dt="lehrbuch"] .cat[data-dt="grammatik"],#inhalt[data-dt="grammatik"] .cat[data-dt="lehrbuch"]{display:none}'), '교재 탭과 문법 탭이 서로의 묶음을 가리는 규칙이 없음');
+ok(/\n\.tb-l,\.dt\{display:none\}\n@media \(min-width:1240px\)\{/.test(style), '자료 탭(#dt)과 위쪽 띠의 링크(#tb-l)는 1240px 아래에서 숨겨야 함');
+ok(/<section class="cat[^"]*" data-dt="lehrbuch" aria-labelledby="cat-lernmethoden">/.test(html), '공부법 묶음(#cat-lernmethoden)이 교재 탭에 없음');
 
 /* 6. NEW 표시: 바뀐 지 3일이 안 된 자료에만(README 「NEW 표시」) */
 const inhalt = html.slice(html.indexOf('<section id="inhalt"'), html.indexOf('/* 표지와 목차의 다섯 탭.'));

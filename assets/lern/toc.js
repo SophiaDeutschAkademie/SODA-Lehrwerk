@@ -1,11 +1,11 @@
 /* SODA Lehrwerk · 목차의 홈 탭 「오늘 먼저」 — index.html 이 불러옵니다(assets/lern/core.js 다음에).
    홈 탭의 <div id="ml"> 를 채웁니다. 모양은 assets/lern/toc.css, 셈은 assets/lern/core.js.
      단어 암기 랭킹   Vokalab 단어를 많이 학습한 다섯 사람(최근 7일의 하루 평균 단어 수). 숫자는 회원 서버의 /rang(tools/members-worker). 누르면 Vokalab.
-                      핸드폰에서는 한 줄(왼쪽에 제목과 「7일 하루 평균」, 오른쪽에 다섯 사람)이고, 다섯 사람이 그 옆에 다 들어가지 않으면 아랫줄로 내려갑니다(toc.css 의 「핸드폰」)
+                      핸드폰과 컴퓨터의 왼쪽 열에서는 한 줄(왼쪽에 제목과 「7일 하루 평균」, 오른쪽에 다섯 사람)이고, 다섯 사람이 그 옆에 다 들어가지 않으면 아랫줄로 내려갑니다(toc.css 의 「핸드폰」 · 「컴퓨터」)
      검색             위쪽 띠의 돋보기(#tb-f)를 누르면 띠 아래(#tb-q)에 검색 칸이 열림. 넣은 말은 suche/#q=낱말 로 보냄
      PDF 교재         인쇄용 문법책 · 단어장 · 모의고사를 모은 pdf/ 로 가는, 색을 채운 칸. 책 그림은 assets/lern/pdf-buecher-1x · 2x · 3x.webp(화면 배율마다 하나)
      학원 홈페이지    학원 로고 · 이름 · 「홈페이지 바로가기」. sophiadeutsch.com 이 새 창으로 열림. 누른 수는 접속 통계 페이지와 GoatCounter 에 homepage/banner 로 남음.
-                      핸드폰에서는 PDF 교재와 반 칸씩 나란히, 그보다 넓은 화면에서는 PDF 교재 바로 아래의 낮은 배너
+                      핸드폰과 컴퓨터의 왼쪽 열에서는 PDF 교재와 반 칸씩 나란히, 폭 901~1239px 에서는 PDF 교재 바로 아래의 낮은 배너
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       큰 칸 하나(컴퓨터에서는 낮은 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만)
@@ -13,18 +13,19 @@
                       · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
      이어서 하기      마지막으로 공부한 자리 두 곳(학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
      내 단어 · 나의 학습 · 공부법 으로 가는 버튼
-     처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계
-   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 단어 암기 랭킹과 내 단어 · 나의 학습은 위쪽 띠(#tb-s · #tb-l)에 그리고,
-   나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 → 학원 홈페이지) 그립니다. 공부법 버튼은 내지 않습니다(자료 열에 있음).
+     처음 온 사람     이 기기에 공부한 기록이 없으면 오늘 할 것 대신 「무엇을 하러 오셨나요?」(목표 여섯 가지)와 그 목표에 맞는 시작 순서 네 단계.
+                      컴퓨터에서는 그 위에 안내 한 줄(.ml-zp)
+   컴퓨터(폭 1240px 이상)에서는 홈이 왼쪽 열 하나이고 늘 보입니다(index.html 의 「컴퓨터(폭 1240px 이상)」). 내 단어 · 나의 학습은 위쪽 띠(#tb-l)에 그리고,
+   나머지는 보이는 차례대로(날짜 · 제목 → 지금 할 것 → 오늘 할 것 → 이어서 하기 → 이번 주 → PDF 교재 · 학원 홈페이지 → 단어 암기 랭킹) 그립니다. 공부법 버튼은 내지 않습니다(교재 탭에 있음).
    이 칸은 학습 기록을 읽기만 합니다(localStorage 에 아무 값도 쓰지 않음). 고른 목표('soda-ziel')와 마지막으로 받은 랭킹('soda-rang')만 그 창의 sessionStorage 에 둡니다. */
 (function () {
   'use strict';
   var L = window.SodaLern, box = document.getElementById('ml');
   if (!L || !box) return;
   var esc = L.esc, home = box.parentNode;
-  /* 컴퓨터(폭 1240px 이상)인가. 위쪽 띠에 랭킹 자리(#tb-s)와 링크 자리(#tb-l)가 있을 때만 */
-  var mq = window.matchMedia ? window.matchMedia('(min-width:1240px)') : null, slotS = document.getElementById('tb-s'), slotL = document.getElementById('tb-l');
-  function wide() { return !!(mq && mq.matches && slotS && slotL); }
+  /* 컴퓨터(폭 1240px 이상)인가. 위쪽 띠에 링크 자리(#tb-l)가 있을 때만 */
+  var mq = window.matchMedia ? window.matchMedia('(min-width:1240px)') : null, slotL = document.getElementById('tb-l');
+  function wide() { return !!(mq && mq.matches && slotL); }
   var S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
   var IC = {
     find: '<svg ' + S + '><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
@@ -149,20 +150,20 @@
       return '<li><a href="' + x[0] + '"><i aria-hidden="true">' + (i + 1) + '</i><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span>' + IC.go + '</a></li>';
     }).join('') + '</ol>';
   }
-  /* PDF 교재: 왼쪽에 이름 · 들어 있는 것 · 화살표, 오른쪽에 책 그림. 핸드폰에서는 반 칸(이름 옆에 작은 책 그림, 아래에 들어 있는 것. 화살표는 없음) */
+  /* PDF 교재: 왼쪽에 이름 · 들어 있는 것 · 화살표, 오른쪽에 책 그림. 핸드폰과 컴퓨터의 왼쪽 열에서는 반 칸(이름 옆에 작은 책 그림, 아래에 들어 있는 것. 화살표는 없음) */
   function pdfHTML() {
     return '<a class="ml-pdf" href="pdf/"><span class="ml-pdf-t"><b>PDF 교재</b><small>문법 · 단어장 · 모의고사</small><i aria-hidden="true">' + IC.go + '</i></span>' +
       '<img src="assets/lern/pdf-buecher-2x.webp" srcset="assets/lern/pdf-buecher-1x.webp 1x,assets/lern/pdf-buecher-2x.webp 2x,assets/lern/pdf-buecher-3x.webp 3x" width="150" height="103" alt="" decoding="async"></a>';
   }
-  /* 학원 홈페이지 바로가기: 왼쪽에 학원 로고(원래 색 그대로), 가운데에 이름 · 할 일, 오른쪽에 새 창 화살표. 핸드폰에서는 반 칸(이름 옆에 로고, 아래에 할 일과 작은 화살표) */
+  /* 학원 홈페이지 바로가기: 왼쪽에 학원 로고(원래 색 그대로), 가운데에 이름 · 할 일, 오른쪽에 새 창 화살표. 핸드폰과 컴퓨터의 왼쪽 열에서는 반 칸(이름 옆에 로고, 아래에 할 일과 작은 화살표) */
   function hpHTML() {
     return '<a class="ml-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="38" height="44" alt="">' +
       '<span class="ml-hp-t"><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><i aria-hidden="true">' + IC.out + '</i></a>';
   }
-  /* PDF 교재와 홈페이지 배너는 모든 폭에서 한 묶음(.ml-k). 핸드폰에서는 옆으로 나란히, 그보다 넓으면 위아래로 */
+  /* PDF 교재와 홈페이지 배너는 모든 폭에서 한 묶음(.ml-k). 핸드폰과 컴퓨터(1240px 이상)에서는 옆으로 나란히, 그 사이 폭에서는 위아래로 */
   function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + '</div>'; }
   function goalsHTML() {
-    return '<section class="ml-ziel"><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
+    return '<section class="ml-ziel"><p class="ml-zp">처음 오셨나요? 목표를 고르면 시작 순서를 알려 드려요</p><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
       return '<button type="button" data-ziel="' + i + '" aria-pressed="' + (i === goal) + '"><b>' + g[0] + '</b><span>' + g[1] + '</span></button>';
     }).join('') + '</div></section><section class="ml-st" id="ml-st" aria-labelledby="ml-st-h">' + stepsHTML() + '</section>';
   }
@@ -194,12 +195,11 @@
       rangShow();
     }).catch(function () { rgNo = true; if (!RG) rangShow(); });
   }
-  /* 랭킹만 다시 그림(다른 칸은 그대로) */
+  /* 랭킹만 다시 그림(다른 칸은 그대로). 자리는 render() 와 같게: 컴퓨터에서는 맨 아래, 그 밖에서는 맨 위 */
   function rangShow() {
-    var at = document.querySelector('.ml-rk'), into = wide() ? slotS : box, h = rangHTML();
-    if (at && at.parentNode === into) at.insertAdjacentHTML('beforebegin', h);
-    else if (into) into.insertAdjacentHTML('afterbegin', h);
-    if (at) at.parentNode.removeChild(at);
+    var at = box.querySelector('.ml-rk'), h = rangHTML();
+    if (at) { at.insertAdjacentHTML('beforebegin', h); at.parentNode.removeChild(at); }
+    else box.insertAdjacentHTML(wide() ? 'beforeend' : 'afterbegin', h);
   }
   function searchHTML() {
     return '<form class="ml-s" id="ml-f" role="search" action="suche/" autocomplete="off"><label class="vh" for="ml-q">낱말이나 문법 찾기</label>' + IC.find +
@@ -221,12 +221,10 @@
     }
     links = '<a href="meine-woerter/">내 단어' + (words ? '<b>' + words + '</b>' : '') + '</a><a href="mein-lernen/">나의 학습</a>';
     if (w) {
-      /* 컴퓨터: 랭킹과 내 단어 · 나의 학습은 위쪽 띠에 */
-      slotS.innerHTML = rangHTML();
+      /* 컴퓨터: 내 단어 · 나의 학습은 위쪽 띠에, 랭킹은 왼쪽 열의 맨 아래(PDF 교재 · 학원 홈페이지 다음)에 */
       slotL.innerHTML = links;
-      box.innerHTML = body + cardsHTML();
+      box.innerHTML = body + cardsHTML() + rangHTML();
     } else {
-      if (slotS && slotS.firstChild) slotS.innerHTML = '';
       if (slotL && slotL.firstChild) slotL.innerHTML = '';
       box.innerHTML = rangHTML() + cardsHTML() + body + '<p class="ml-links">' + links + '<a href="lernmethoden/">공부법</a></p>';
     }
