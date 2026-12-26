@@ -190,10 +190,12 @@
     var a = obj(obj(jget(K.actLast)).a), out = [];
     Object.keys(a).forEach(function (id) {
       var x = arr(a[id]), o = OLD[id];
+      if (!num(x[0])) return;
       if (o) out.push({ id: o[0], t: num(x[0]), url: o[1], title: '' });
-      else if (APP[id] && num(x[0])) out.push({ id: id, t: num(x[0]), url: String(x[1] || ''), title: String(x[2] || '') });
+      else if (APP[id]) out.push({ id: id, t: num(x[0]), url: String(x[1] || ''), title: String(x[2] || '') });
     });
-    return out.sort(function (p, q) { return q.t - p.t; });
+    var had = {};
+    return out.sort(function (p, q) { return q.t - p.t; }).filter(function (p) { if (had[p.id]) return false; had[p.id] = 1; return true; });
   }
   var sumCache = null;
   /* { apps, days, d30, m30, dAll, last } — rec-lib 의 summarize 결과에 자료 이름과 영역을 붙임 */

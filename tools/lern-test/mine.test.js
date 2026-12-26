@@ -142,6 +142,15 @@ const range = k => Array.from({ length: k }, (_, i) => i);
   eq(M.state(T0).farm, true, '다시 켠 농장이 있으면 true');
 }
 
+/* ── 표현 카드로 합친 카드 앱 다섯 개: 예전 id 로 적힌 칸도 한 자료로 ── */
+{
+  const { M, store } = makeEnv({}, T0), T = M.dnum(T0);
+  act(store, today, { nvv: [1, 2], vmp: [2, 3], ausdruecke: [3, 4], lese: [4] });
+  const s = M.slotsOf(T);
+  eq([s.n, s.apps], [4, { ausdruecke: 4, lese: 1 }], '예전 카드 앱의 칸을 표현 카드로 모음(같은 5분 칸은 한 번)');
+  eq(M.name('ausdruecke'), 'Ausdrücke', '표현 카드의 이름');
+}
+
 /* ── 학습 포탈 sync.js 가 있는 페이지: 지켜보지 않는 읽기(SodaSync._get) ── */
 {
   const { M, store, reads, quiet } = makeEnv({}, T0, true);
