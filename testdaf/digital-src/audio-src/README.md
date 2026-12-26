@@ -62,7 +62,7 @@ testdaf.de의 디지털 TestDaF 예시 녹음을 재서 맞췄습니다. 녹음�
 | 4 | Julia | Maxim | Juri · Sina · Jakob · Wilmes-Doku · Birgit · Adrian · Daniela |
 | 5 | Lennart | Klara | Julius Berger · Simona · Simin Jung · Antje D · Tom · Bärbel · Oliver |
 
-목소리 지문을 비교하면 같은 회차 안에서는 가장 비슷한 두 사람도 0,62입니다(같은 사람은 0,8부터). 라이브러리에는 한 사람이 다른 이름으로 올린 목소리가 있으므로 이름만 보고 고르지 않습니다. 2회에서는 그런 목소리 때문에 듣기 2의 사회자와 말하기 4의 발언이 지시문을 읽는 사람과 같게 들리고 Leitner 교수가 듣기 4의 Wehrmann 박사와 같게 들려서, 세 역할을 새 목소리로 다시 녹음했습니다(2026.12.26). 회차가 다르면 같은 사람으로 보이는 목소리가 몇 쌍 있습니다(1회 Lindqvist와 2회 Brandt, 1회 듣기 4 사회자와 2회 Wehrmann, 1회 말하기 4 발언과 2회 Jonas, 1회 말하기 7과 4회 듣기 4 사회자, 2회 말하기 7과 5회 듣기 4 사회자).
+목소리 지문을 비교하면 같은 회차 안에서는 가장 비슷한 두 사람도 0,62입니다(같은 사람은 0,8부터). 라이브러리에는 한 사람이 다른 이름으로 올린 목소리가 있으므로 이름만 보고 고르지 않습니다. 2회에서는 그런 목소리 때문에 듣기 2의 사회자와 말하기 4의 발언이 지시문을 읽는 사람과 같게 들리고 Leitner 교수가 듣기 4의 Wehrmann 박사와 같게 들려서, 세 역할을 새 목소리로 다시 녹음했습니다(2026.12.26). 같은 사람의 목소리: Clara Modern Narration = Emma Corporate Professional = Toni – Klar & Engagiert, Lea Voss = Judith Maas. 회차가 다르면 같은 사람으로 보이는 목소리가 몇 쌍 있습니다(1회 Lindqvist와 2회 Brandt, 1회 듣기 4 사회자와 2회 Wehrmann, 1회 말하기 4 발언과 2회 Jonas, 1회 말하기 7과 4회 듣기 4 사회자, 2회 말하기 7과 5회 듣기 4 사회자).
 
 ## 정한 것
 
