@@ -48,7 +48,7 @@ python3 tools/niveau/niveau.py 글.txt --stufe B1 --sorte 기사       원고에
 4. **어려운 단어로 레벨을 올리지 않습니다.** 모의고사 네 시리즈가 문장은 공식과 맞는데 단어가 더 어려웠습니다. A2를 넘는 단어의 비율을 표에 맞춥니다.
 5. **규정문과 안내문에는 수동태와 2격을 씁니다.** B1 규정문의 기준값은 정동사 100개당 수동태 12개입니다.
 6. **B2와 C1의 강연, 인터뷰, 토론, 규정문을 짧은 주절로만 쓰지 않습니다.** 2026년 12월까지 쓴 교재 원고에서는 이 종류가 시험 지문보다 단순했습니다.
-7. **객관식은 지문을 이해해야 풀리게 만듭니다.** 정답과 오답이 지문의 단어를 비슷한 만큼 쓰게 하고, 정답이 가장 긴 선지인 문항도 섞습니다. 해설에서 선지의 길이를 근거로 들지 않습니다.
+7. **객관식은 지문을 이해해야 풀리게 만듭니다.** 정답과 오답이 지문의 단어를 비슷한 만큼 쓰게 하고, 선지의 길이를 서로 비슷하게 맞춥니다. 해설에서 선지의 길이를 근거로 들지 않습니다.
 
 ## 기준값
 
@@ -171,6 +171,8 @@ python3 tools/niveau/niveau.py 글.txt --stufe B1 --sorte 기사       원고에
 
 ## 모의고사 지문을 잴 때
 
+모의고사를 만들 때는 비공개 저장소 SODA-Modelltest-QUELLEN의 `gemeinsam/niveau/`를 씁니다. 시험과 파트별 기준값과 회차 하나를 통째로 재는 도구가 있습니다. 글 하나만 잴 때는 여기서도 됩니다.
+
 시험과 파트를 적으면 같은 파트의 공식 지문과 견줍니다. 파트 이름을 틀리게 적으면 쓸 수 있는 이름이 모두 나옵니다.
 
 ```
@@ -194,5 +196,7 @@ daten/stufen.json.xz     Vokalab 단어의 레벨 (2026.12.27)
 daten/formen.json.xz     동사와 형용사의 변화형
 daten/woerter.json.xz    변화형과 기본형, 자주 쓰는 단어
 ```
+
+`niveau.py`, `satz.py`와 `daten/`의 파일은 SODA-Modelltest-QUELLEN의 `gemeinsam/niveau/`와 같은 사본입니다. 고치면 두 곳을 함께 고칩니다.
 
 `formen.json.xz`와 `woerter.json.xz`는 [simplemma](https://github.com/adbar/simplemma)의 독일어 사전(자료: ODbL, CC BY, CC BY-SA)과 [wordfreq](https://github.com/rspeer/wordfreq)(자료: CC BY-SA 4.0)에서 뽑았습니다. 두 파일은 같은 조건으로 쓸 수 있습니다.
