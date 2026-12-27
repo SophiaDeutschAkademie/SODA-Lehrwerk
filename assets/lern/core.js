@@ -491,7 +491,7 @@
       log = arr(obj(jget('soda-diktat-v1')).hist); x = obj(log[log.length - 1]);
       put('diktat', x.ts, '', x.name || '');
       log = arr(obj(jget('soda-aussprache-v1')).log); x = obj(log[log.length - 1]);
-      put('aussprache', x.t, /^[a-z]+$/.test(String(x.u)) ? 'aussprachetraining/#/' + x.u : '', '');
+      put('aussprache', x.t, /^([a-z]+|[abc][12]-\d+)$/.test(String(x.u)) ? 'aussprachetraining/#/' + x.u : '', /^[abc][12]-/.test(String(x.u)) ? x.u.slice(0, 2).toUpperCase() + ' 문단 읽기' : '');
       x = obj(jget('voka-heute'));
       put('vokalab', x.t, '', x.label ? x.label + (x.x ? ' 시험용' : '') : '');
     } catch (e) {}

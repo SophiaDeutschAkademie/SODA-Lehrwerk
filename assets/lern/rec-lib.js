@@ -56,6 +56,9 @@
   var NL = { a: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1', rev: '복습' };   /* Nuancentraining 단계 */
   /* Aussprachetraining 소리 이름(aussprachetraining/data/laute.js 의 id 와 t) */
   var AU = { laenge: '긴 모음과 짧은 모음', ue: 'ü', oe: 'ö', e: '긴 e와 짧은 e', ei: 'ei · ie · eu · au', ich: 'ich의 ch', ach: 'ach의 ch', r: '모음 앞의 r', er: '-er와 모음 뒤의 r', l: 'l과 r', w: 'f · v · w와 b', pf: 'p · pf · f', s: 's · ß · z', sch: 'sch · sp · st', h: 'h와 소리 없는 h', ptk: 'p · t · k와 b · d · g', ng: 'ng와 nk', aus: '낱말 끝의 b · d · g와 -ig', cluster: '이어지는 자음', en: '약한 -e와 -en', akzent: '단어의 강세', bindung: '끊어 읽기', melodie: '문장의 멜로디' };
+  /* Aussprachetraining 레벨별 글의 제목(aussprachetraining/data/texte.js, 번호 차례) */
+  var AT = { a1: ['자기소개', '나의 하루', '시장에서', '우리 가족', '주말', '나의 집'], a2: ['이사', '호수로 간 소풍', '병원에 간 날', '생일 파티', '늦은 기차', '새 일자리'], b1: ['식탁 위의 휴대폰', '소리 내어 읽기', '동물 보호소의 하루', '적은 돈으로 여행하기', '건강한 습관', '쓰레기 분리하기'], b2: ['재택근무', '중고 옷', '잠이 하는 일', '자동차 없는 도심', '실수에서 배우기', '인터넷 뉴스'], c1: ['너무 많은 선택', '고요함', '예의라는 것', '사진과 기억', '인공지능과 일', '의심의 가치'] };
+  function auName(id) { var p = /^([abc][12])-(\d+)$/.exec(String(id || '')), t = p && AT[p[1]][p[2] - 1]; return t ? p[1].toUpperCase() + ' ' + t : AU[id] || String(id || ''); }
   /* Formentrainer 연습 이름(formentrainer/assets/engine.js의 DRILLS)과 푸는 방식 */
   var FM = { art: '정관사', ein: '부정관사와 kein', poss: '소유관사', pron: '인칭대명사', refl: '재귀대명사', rel: '관계대명사',
     adjw: '형용사 어미(정관사 뒤)', adjm: '형용사 어미(ein·kein·mein 뒤)', adjs: '형용사 어미(관사 없이)', adjx: '형용사 어미(섞어서)',
@@ -227,23 +230,27 @@
     return { amount: '세트 ' + items.length + '개 · 연습 ' + events.length + '번 · 문장 ' + n0(sents) + '개' + (total >= 1 ? ' · 약 ' + dur(total) : ''), items: items, events: events };
   };
   /* Aussprachetraining: soda-aussprache-v1 { u: { 소리: { h: { s: 맞힌 수, t: 문제 수 }, w: { 낱말 번호: [마지막 점수(채점하지 않았으면 null), …] }, s: { 문장 번호: 같은 꼴 } } },
-       log: [{ t, u: 소리, k: 'h' 듣기 · 'w' 낱말 · 's' 문장, n, s: 맞힌 수 · 평균 점수(채점하지 않았으면 0), sec }] } (soda-aussprache:set은 화면 설정이라 APP_SKIP) */
+       레벨별 글은 { 글 id(a1-1): { s: 문장, r: 이어서 읽기 [마지막 점수(채점하지 않았으면 null), 가장 높은 점수, 때, 스스로 확인, 매끄러움, 읽은 시간(초)] } }
+       log: [{ t, u: 소리 · 글, k: 'h' 듣기 · 'w' 낱말 · 's' 문장 · 'r' 이어서 읽기, n, s: 맞힌 수 · 평균 점수(채점하지 않았으면 0), sec }] } (soda-aussprache:set은 화면 설정이라 APP_SKIP) */
   P.aussprache = function (R) {
-    var S = obj(first(R, 'soda-aussprache-v1')), I = obj(S.u), hs = 0, ht = 0, said = 0, all = [], items = [], events = [];
+    var S = obj(first(R, 'soda-aussprache-v1')), I = obj(S.u), hs = 0, ht = 0, said = 0, read = 0, laut = 0, all = [], items = [], events = [];
     function avg(l) { return Math.round(l.reduce(function (a, b) { return a + b; }, 0) / l.length); }
     Object.keys(I).forEach(function (id) {
       var x = obj(I[id]), h = obj(x.h), n = 0, pts = [], p = [];
       ['w', 's'].forEach(function (k) { var o = obj(x[k]); Object.keys(o).forEach(function (i) { if (!Array.isArray(o[i])) return; n++; if (typeof o[i][0] === 'number') pts.push(num(o[i][0])); }); });
       if (num(h.t)) { hs += num(h.s); ht += num(h.t); p.push('듣기 ' + num(h.s) + '/' + num(h.t)); }
       if (n) p.push('말하기 ' + n + '개' + (pts.length ? ' · 평균 ' + avg(pts) + '점' : ''));
+      if (Array.isArray(x.r)) { read++; if (typeof x.r[0] === 'number') pts.push(num(x.r[0])); p.push('이어서 읽기' + (typeof x.r[0] === 'number' ? ' ' + num(x.r[0]) + '점' : '') + (num(x.r[5]) ? '(' + num(x.r[5]) + '초)' : '')); }
       said += n; all = all.concat(pts);
-      if (p.length) items.push((AU[id] || id) + ' · ' + p.join(' · '));
+      if (!p.length) return;
+      if (!/-/.test(id)) laut++;
+      items.push(auName(id) + ' · ' + p.join(' · '));
     });
     arr(S.log).forEach(function (l) {
       l = obj(l); var t = num(l.t); if (t <= 0) return;
-      ev(events, t, kday(t), (AU[l.u] || String(l.u || '')) + ' · ' + (l.k === 'h' ? '듣고 구별하기 ' + num(l.s) + '/' + num(l.n) : (l.k === 's' ? '문장 ' : '낱말 ') + num(l.n) + '개 말하기' + (num(l.s) ? ' · 평균 ' + num(l.s) + '점' : '')), num(l.sec) / 60);
+      ev(events, t, kday(t), auName(l.u) + ' · ' + (l.k === 'h' ? '듣고 구별하기 ' + num(l.s) + '/' + num(l.n) : l.k === 'r' ? '이어서 읽기' + (num(l.s) ? ' ' + num(l.s) + '점' : '') : (l.k === 's' ? '문장 ' : '낱말 ') + num(l.n) + '개 말하기' + (num(l.s) ? ' · 평균 ' + num(l.s) + '점' : '')), num(l.sec) / 60);
     });
-    return { amount: '소리 ' + items.length + '개' + (ht ? ' · 듣기 정답률 ' + pct(hs, ht) + '%' : '') + (said ? ' · 말하기 ' + n0(said) + '개' + (all.length ? ' · 평균 ' + avg(all) + '점' : '') : ''), items: items, events: events };
+    return { amount: (laut || !read ? '소리 ' + laut + '개' : '') + (read ? (laut ? ' · ' : '') + '읽은 글 ' + read + '개' : '') + (ht ? ' · 듣기 정답률 ' + pct(hs, ht) + '%' : '') + (said ? ' · 말하기 ' + n0(said) + '개' + (all.length ? ' · 평균 ' + avg(all) + '점' : '') : ''), items: items, events: events };
   };
   /* Nuancentraining: soda-nuance:세트 { 단계(a·b1·b2·c1·rev): { s: 맞힌 수, t: 문제 수, d: 시각 } } */
   P.nuance = function (R) {

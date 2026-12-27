@@ -149,6 +149,12 @@
       add({ g: 'app', src: '', de: r[2], ko: '발음 훈련 · ' + r[1], kt: r[1], kx: ko.join(';'), lv: '', url: 'aussprachetraining/#/' + r[0], keys: de.map(fold), rank: 0 });
       out[out.length - 1].f = '';           /* 독일어는 찾을 말로만(「er」 · 「das」를 찾을 때 나오지 않게) */
     });
+    /* 발음 훈련의 레벨별 글과 레벨 */
+    (raw.at || []).forEach(function (r) {
+      var lv = r[0].slice(0, 2).toUpperCase(), one = r[0].length > 2;
+      add({ g: 'app', src: '', de: r[2], ko: '발음 훈련 · ' + (one ? r[1] : lv + ' 문단 읽기'), kt: one ? r[1] : lv + ' 문단 읽기', kx: '문단 읽기;낭독;소리 내어 읽기', lv: lv, url: 'aussprachetraining/#/' + r[0], keys: one ? wk(r[2]) : [], rank: 0 });
+      if (!one) out[out.length - 1].f = '';
+    });
     add({ g: 'app', src: '', de: 'PDF', ko: 'PDF 교재', lv: '', url: 'pdf/', more: '', kx: '인쇄;프린트;내려받기;다운로드;문법책;단어장 PDF', keys: ['pdf', 'drucken'], rank: 0 });
     return out;
   }

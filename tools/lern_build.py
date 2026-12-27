@@ -599,6 +599,8 @@ def build_suche():
       require('./fehlerklinik/assets/data.js');
       require('./aussprachetraining/data/laute.js');
       out.au = window.AUS_DATA.units.map(u => [u.id, u.t, u.de, u.k]);   // 발음 훈련의 소리
+      require('./aussprachetraining/data/texte.js');
+      out.at = window.AUS_TEXTE.levels.map(l => [l[0], l[3], l[2]]).concat(window.AUS_TEXTE.texte.map(t => [t.id, t.t, t.de]));   // 발음 훈련의 레벨과 글
       out.fk = window.FKD.types.map(t => [t.k, t.ko, t.de || '', t.sub || '']);
       // 문장 강화의 문형: [id, 이름, 이름 · 풀이에 나온 독일어 낱말(' / '로 이음), 묶음 · 풀이, 레벨, 보기 문장]
       require('./satzwerkstatt/assets/data.js');
@@ -653,6 +655,7 @@ def build_suche():
     K['fk'] = raw['fk']
     K['sw'] = raw['sw']
     K['au'] = raw['au']
+    K['at'] = raw['at']
     lg = []
     for t in raw['lese']:
         for term, title in t['g']:

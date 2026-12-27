@@ -27,33 +27,43 @@
   }
   function plain(w) { return String(w).replace(/[|*+]/g, ''); }
   /* 글자마다의 점수. 채점 서버는 소리의 이름 없이 차례로 점수만 주므로 수가 맞을 때만 나눠 줍니다.
-     소리 수가 글자 묶음 수와 같으면 하나씩. 아니면 늘 둘로 세는 글자(+)만 둘로, 그다음 둘로 셀 수 있는 글자를 모두 둘로 세어 보고, 맞으면 그 둘의 낮은 쪽. 그 밖에는 null(낱말 전체 점수만 씀) */
+     소리 수가 글자 묶음 수와 같으면 하나씩. 아니면 늘 둘로 세는 글자(+)만 둘로, 그다음 둘로 셀 수 있는 글자를 모두 둘로 세어 보고, 맞으면 그 둘의 낮은 쪽. 그 밖에는 null(낱말 전체 점수만 씀). -1 은 잴 수 없는 소리(fair) */
   function align(sg, ph) {
     var i, k, min, n, out;
+    function low(a, b) { return a < 0 ? b : b < 0 ? a : Math.min(a, b); }
     if (!ph || !ph.length) return null;
     if (ph.length === sg.length) return ph.slice();
     for (min = 2; min > 0; min--) {
       n = sg.length; sg.forEach(function (s) { if (s.d >= min) n++; });
       if (n === sg.length || n !== ph.length) continue;
-      for (i = 0, k = 0, out = []; i < sg.length; i++) { if (sg[i].d >= min) { out.push(Math.min(ph[k], ph[k + 1])); k += 2; } else out.push(ph[k++]); }
+      for (i = 0, k = 0, out = []; i < sg.length; i++) { if (sg[i].d >= min) { out.push(low(ph[k], ph[k + 1])); k += 2; } else out.push(ph[k++]); }
       return out;
     }
     return null;
   }
   /* 채점 서버가 돌려준 낱말을 화면의 낱말에 맞춥니다. words: ['Die', 'Tür', …], got: [[낱말, 점수, 표시, 소리들]] → [got 의 한 줄 또는 null]
-     글에 없는 말('i')은 건너뜁니다. 수가 같으면 차례대로, 다르면 글자가 같은 것끼리 */
-  function norm(s) { return String(s).toLowerCase().replace(/ß/g, 'ss').replace(/[^a-zäöü0-9]/g, ''); }
+     글에 없는 말('i')은 건너뜁니다. 글자가 같은 것이 가장 많이 이어지도록 맞추고, 그 사이에 남은 수가 같으면 차례대로 맞춥니다(서버가 다르게 적은 낱말) */
+  function norm(s) { return String(s).toLowerCase().replace(/ß/g, 'ss').replace(/é/g, 'e').replace(/[^a-zäöü0-9]/g, ''); }
   function match(words, got) {
-    var g = (got || []).filter(function (x) { return x[2] !== 'i'; }), k = 0, i, j, out = [];
-    if (g.length === words.length) return g;
-    for (i = 0; i < words.length; i++) {
-      for (j = k; j < g.length && norm(g[j][0]) !== norm(words[i]); j++);
-      if (j < g.length) { out.push(g[j]); k = j + 1; } else out.push(null);
+    var g = (got || []).filter(function (x) { return x[2] !== 'i'; }), n = words.length, m = g.length, L = [], i, j, a, b, out = [], at = [], p, q;
+    a = words.map(norm); b = g.map(function (x) { return norm(x[0]); });
+    if (m === n && (n === 1 || a.join(' ') === b.join(' '))) return g;
+    for (i = n; i >= 0; i--) for (L[i] = [], j = m; j >= 0; j--) L[i][j] = i === n || j === m ? 0 : a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    for (i = 0, j = 0; i < n; i++) {
+      while (j < m && a[i] !== b[j] && L[i][j + 1] >= L[i + 1][j]) j++;
+      at.push(j < m && a[i] === b[j] ? j++ : -1);
     }
+    for (i = 0, q = 0; i < n; i++) {
+      if (at[i] >= 0) { q = at[i] + 1; continue; }
+      for (p = i; p < n && at[p] < 0; p++);                         /* 맞지 않은 낱말 i … p-1, 그 사이에 남은 것 q … */
+      if ((p < n ? at[p] : m) - q === p - i) for (; i < p; i++) at[i] = q++;
+      i = p - 1;
+    }
+    for (i = 0; i < n; i++) out.push(at[i] < 0 ? null : g[at[i]]);
     return out;
   }
 
-  /* ───────── 원어민 기준(data/mass.js) ─────────
+  /* ───────── 원어민 기준(data/mass.js, 레벨별 문단은 data/zeit.js) ─────────
      모범 발음을 채점해도 낮게 나오는 자리가 있습니다(kommen 의 마지막 n 은 67점, 문장 속에서 약하게 읽는 낱말). 그 자리는 모범 발음이 받은 점수를 100으로 놓고 다시 셉니다.
      기준표 한 줄: 「글|개수|차례=점수,차례=점수」. 낱말이면 소리의 수와 차례, 문장(빈칸이 있는 글)이면 낱말의 수와 차례(0부터) */
   function mass(t) {
@@ -66,24 +76,48 @@
     });
     return o;
   }
-  /* 서버의 답 j 를 기준에 맞춘 새 답. 기준이 없거나 수가 다르면 그대로. 전체 점수도 고친 만큼(평균으로) 올림 */
-  function fair(text, j, m) {
-    var r = m && m[text], ws, g, d = 0, w, s;
-    function up(x, i) { return r.b[i] ? Math.min(100, Math.round(x * 100 / Math.max(50, r.b[i]))) : x; }
+  /* 레벨별 문단의 음성을 잰 값(data/zeit.js). 한 줄: 「a1-1-1|여자 음성의 낱말마다 시작 … 끝(0.01초)|남자 음성|기준」 → { 't/a1-1-1': { f: [시작 …, 끝], m: […], n 낱말 수, b 기준 } } */
+  function zeit(t) {
+    var o = {};
+    String(t || '').split('\n').forEach(function (l) {
+      var p = l.split('|'), b = {}, f;
+      if (p.length !== 4) return;
+      f = p[1].split(' ').map(Number);
+      if (p[3]) p[3].split(',').forEach(function (x) { var q = x.split('='); b[+q[0]] = +q[1]; });
+      o['t/' + p[0]] = { f: f, m: p[2].split(' ').map(Number), n: f.length - 1, b: b };
+    });
+    return o;
+  }
+  /* 기준에 맞춘 점수. 모범 음성도 50점을 넘지 못하는 자리(「Alltag」는 원어민도 4점)는 채점 서버가 재지 못하는 것이라 -1: 색도 점수도 매기지 않음 */
+  function up(x, b) { return b === undefined ? x : b < 50 ? -1 : Math.min(100, Math.round(x * 100 / b)); }
+  function mean(a) { a = a.filter(function (x) { return x >= 0; }); return a.length ? a.reduce(function (x, y) { return x + y; }, 0) / a.length : 0; }
+  /* 서버의 답 j 를 기준에 맞춘 새 답. m 기준표, key 표에서 찾을 이름(없으면 글). 기준이 없거나 수가 다르면 그대로. 전체 점수도 고친 만큼(평균으로) 올림. 잴 수 없는 자리는 나머지의 평균으로 셈 */
+  function fair(text, j, m, key) {
+    var r = m && m[key || text], ws, g, w, s, a, b, k;
     if (!r || !j || !j.w) return j;
     ws = /\s/.test(text) ? text.split(' ') : [text]; g = match(ws, j.w);
     if (ws.length > 1 ? ws.length !== r.n : !g[0] || !g[0][3] || g[0][3].length !== r.n) return j;
-    w = j.w.map(function (x) {
-      var i = g.indexOf(x), y = x.slice();
-      if (i < 0) return y;
-      if (ws.length > 1) { y[1] = up(x[1], i); d += y[1] - x[1]; }
-      else { y[3] = x[3].map(up); x[3].forEach(function (q, k) { d += y[3][k] - q; }); }
-      return y;
-    });
-    s = Math.min(100, Math.round(j.s[0] + d / r.n));
+    w = j.w.map(function (x) { return x.slice(); });
+    a = ws.length > 1 ? g.map(function (x) { return x ? x[1] : 0; }) : g[0][3];
+    b = a.map(function (x, i) { return ws.length > 1 && (!g[i] || g[i][2] === 'o') ? x : up(x, r.b[i]); });
+    if (ws.length > 1) g.forEach(function (x, i) { if (x) w[j.w.indexOf(x)][1] = b[i]; }); else w[j.w.indexOf(g[0])][3] = b;
+    k = mean(b);
+    s = Math.max(0, Math.min(100, Math.round(j.s[0] + b.reduce(function (d, x, i) { return d + (x < 0 ? k : x) - a[i]; }, 0) / r.n)));
     if (ws.length === 1) w[j.w.indexOf(g[0])][1] = s;
     return { ok: j.ok, s: [s].concat(j.s.slice(1)), w: w };
   }
+  /* 문단: 낱말마다의 결과 out([낱말, 점수, 표시, …] 또는 빠졌으면 null)에 문장마다의 기준을 맞추고, 평균을 돌려줌(빠진 낱말은 0점). keys: 문장의 음성 이름, sents: 문장 */
+  function fairAll(keys, sents, out, m) {
+    var k = 0;
+    sents.forEach(function (t, q) {
+      var n = t.split(' ').length, r = m && m[keys[q]], i, x;
+      if (r && r.n === n) for (i = 0; i < n; i++) { x = out[k + i]; if (x && x[2] !== 'o') x[1] = up(x[1], r.b[i]); }
+      k += n;
+    });
+    return score(out);
+  }
+  /* 낱말마다의 결과 → 점수(평균). 빠진 낱말은 0점, 잴 수 없는 낱말은 빼고 */
+  function score(out) { return Math.round(mean(out.map(function (x) { return x && x[2] !== 'o' ? x[1] : 0; }))); }
 
   /* ───────── 소리 계산 ───────── */
   function mono(buf) {
@@ -113,19 +147,22 @@
     return o;
   }
   function sorted(a) { return Array.prototype.slice.call(a).sort(function (x, y) { return x - y; }); }
-  /* 말한 곳: { a: 시작 초, b: 끝 초, ok }. 가장 센 곳보다 30dB 넘게 작거나 바닥 소음에 묻힌 곳은 조용한 곳으로 봅니다.
-     말하는 중간의 짧은 틈(0.45초까지)은 이어진 것으로 보고, 숨소리 · 딸깍 소리처럼 0.06초가 안 되는 토막은 버립니다 */
-  function speech(x, sr) {
-    var r = frames(x, sr), n = r.length, q = sorted(r), mx = q[Math.floor(n * .98)] || 0, fl = q[Math.floor(n * .1)] || 0, th = Math.max(mx * .032, fl * 2.2, .0015), i, a = -1, b = -1, runs = [], s = -1;
+  /* 소리가 나는 토막들: [[시작, 끝, 소리가 난 길이]](0.01초 단위). 가장 센 곳보다 30dB 넘게 작거나 바닥 소음에 묻힌 곳은 조용한 곳으로 봅니다.
+     gap 까지의 짧은 틈은 이어진 것으로 보고, 숨소리 · 딸깍 소리처럼 0.06초가 안 되는 토막은 버립니다. 소리가 너무 작으면 빈 목록.
+     top: 바닥 소음으로 볼 수 있는 가장 큰 크기(가장 센 곳의 몇 배). 거의 쉬지 않고 읽은 긴 녹음에서 말소리를 소음으로 보지 않게 함 */
+  function loud(r, gap, top) {
+    var n = r.length, q = sorted(r), mx = q[Math.floor(n * .98)] || 0, fl = q[Math.floor(n * .1)] || 0, th = Math.max(mx * .032, Math.min(fl * 2.2, mx * (top || 9)), .0015), i, s = -1, j = [];
+    function add(a, b) { var l = j[j.length - 1]; if (l && a - l[1] <= gap) { l[1] = b; l[2] += b - a; } else j.push([a, b, b - a]); }
     for (i = 0; i <= n; i++) {
-      if (i < n && r[i] > th) { if (s < 0) s = i; } else if (s >= 0) { runs.push([s, i]); s = -1; }
+      if (i < n && r[i] > th) { if (s < 0) s = i; } else if (s >= 0) { add(s, i); s = -1; }
     }
-    var j = [];
-    runs.forEach(function (u) { var l = j[j.length - 1]; if (l && u[0] - l[1] <= 45) { l[1] = u[1]; l[2] += u[1] - u[0]; } else j.push([u[0], u[1], u[1] - u[0]]); });
-    j = j.filter(function (u) { return u[2] >= 6; });
-    if (!j.length || mx < .004) return { a: 0, b: x.length / sr, ok: false };
+    return mx < .004 ? [] : j.filter(function (u) { return u[2] >= 6; });
+  }
+  /* 말한 곳: { a: 시작 초, b: 끝 초, ok } */
+  function speech(x, sr) {
+    var j = loud(frames(x, sr), 45), a, b, i, m = 0;
+    if (!j.length) return { a: 0, b: x.length / sr, ok: false };
     /* 여러 토막이면 가장 길게 말한 토막과, 거기서 0.8초 안에 이어지는 토막 */
-    var m = 0;
     j.forEach(function (u, k) { if (u[2] > j[m][2]) m = k; });
     a = j[m][0]; b = j[m][1];
     for (i = m - 1; i >= 0 && a - j[i][1] <= 80 && j[i][2] >= 10; i--) a = j[i][0];
@@ -141,6 +178,68 @@
     g = p > 0 ? Math.min(12, .7 / p) : 1;
     for (i = 0; i < y.length; i++) y[i] *= g;
     return { x: y, ok: s.ok, secs: s.b - s.a };
+  }
+  /* ───────── 문단 낭독(이어서 읽기) ─────────
+     긴 문장과 문단은 중간에 오래 쉬기도 하므로 trim() 대신 이것을 씁니다: 처음 말한 곳부터 마지막으로 말한 곳까지 모두 남깁니다.
+     돌려주는 것: { ok, x: 낭독 전체(크기를 맞춘 것), secs: 읽은 길이, rest: [[시작, 끝]] 0.3초 넘게 쉰 곳(x 안의 초), parts: 채점할 토막들 }
+     토막: { x: 보낼 소리, map: [[토막 안의 초, 낭독 안의 초, 길이]] }. 하나에 28초까지(채점 서버는 30초까지 받음), 0.7초 넘게 쉰 곳은 0.7초로 줄여 채점하는 양을 아끼고,
+     나눌 때는 가장 오래 쉰 자리에서 나눕니다 */
+  var PIECE = 28, REST = .3, KEEP = .7;
+  function lese(x, sr, piece) {
+    var h = Math.round(sr / 100), r = frames(x, sr), j = loud(r, REST * 100 - 1, .12), max = piece || PIECE, a, b, y, i, g, pk = [], v, rest = [], seg = [], p = 0, cut = [], L = 0, n, k, lo, hi, best, at, parts = [];
+    /* 앞뒤에 멀리 떨어진 딸깍 소리는 뺌 */
+    while (j.length > 1 && j[0][2] < 15 && j[1][0] - j[0][1] > 80) j.shift();
+    while (j.length > 1 && j[j.length - 1][2] < 15 && j[j.length - 1][0] - j[j.length - 2][1] > 80) j.pop();
+    if (!j.length) return { ok: false, x: x, secs: 0, rest: [], parts: [] };
+    a = Math.max(0, j[0][0] - 15); b = Math.min(r.length, j[j.length - 1][1] + 25);
+    y = new Float32Array((b - a) * h);
+    /* 크기: 0.01초마다의 가장 큰 값 가운데 위에서 200분의 1 자리를 0.7 로(마이크를 친 소리 하나 때문에 말소리가 작아지지 않게) */
+    for (i = 0; i < y.length; i++) { y[i] = x[a * h + i]; if (i % h === 0) pk.push(0); v = Math.abs(y[i]); if (v > pk[pk.length - 1]) pk[pk.length - 1] = v; }
+    v = sorted(pk)[Math.floor(pk.length * .995)] || 0; g = v > 0 ? Math.min(12, .7 / v) : 1;
+    for (i = 0; i < y.length; i++) y[i] = Math.max(-1, Math.min(1, y[i] * g));
+    for (i = 1; i < j.length; i++) rest.push([(j[i - 1][1] - a) / 100, (j[i][0] - a) / 100]);
+    /* 보낼 곳: 오래 쉰 자리의 가운데를 덜어 냄 */
+    rest.forEach(function (q) { if (q[1] - q[0] > KEEP) { seg.push([p, q[0] + KEEP / 2]); p = q[1] - KEEP / 2; } });
+    seg.push([p, (b - a) / 100]);
+    seg.forEach(function (q) { q[2] = L; L += q[1] - q[0]; });      /* q[2]: 줄인 시간에서 이 토막의 시작 */
+    function small(t) { for (var i = 0; i < seg.length; i++) if (t <= seg[i][1] + 1e-6) return seg[i][2] + Math.max(0, t - seg[i][0]); return L; }   /* 낭독 안의 초 → 줄인 시간 */
+    for (n = Math.ceil(L / max), k = 1, p = 0; k < n; k++) {
+      lo = Math.max(p + 5, L - (n - k) * max); hi = p + max; best = 0; at = 0;
+      rest.forEach(function (q) { var m = small(q[0]) + Math.min(KEEP, q[1] - q[0]) / 2; if (m >= lo && m <= hi && q[1] - q[0] > best) { best = q[1] - q[0]; at = m; } });
+      if (!at) {      /* 쉬지 않고 읽었으면 소리가 가장 작은 자리에서 */
+        best = 1e9; at = (lo + hi) / 2;
+        seg.forEach(function (q) { for (i = Math.ceil(q[0] * 100); i < q[1] * 100; i++) { v = q[2] + i / 100 - q[0]; if (v >= lo && v <= hi && r[a + i] < best) { best = r[a + i]; at = v; } } });
+      }
+      cut.push(at); p = at;
+    }
+    cut.push(L + 1);
+    for (k = 0, p = 0; k < cut.length; k++) {
+      var map = [], len = 0, o;
+      seg.forEach(function (q) { var s = Math.max(p, q[2]), e = Math.min(cut[k], q[2] + q[1] - q[0]); if (e - s > .001) { map.push([len, q[0] + s - q[2], e - s]); len += e - s; } });
+      o = new Float32Array(map.reduce(function (t, m) { return t + Math.round(m[2] * sr); }, 0)); i = 0;
+      map.forEach(function (m) { var c = Math.round(m[2] * sr), f = Math.round(m[1] * sr); o.set(y.subarray(f, Math.min(y.length, f + c)), i); i += c; });
+      parts.push({ x: o, map: map }); p = cut[k];
+    }
+    return { ok: true, x: y, secs: (j[j.length - 1][1] - j[0][0]) / 100, rest: rest, parts: parts };
+  }
+  /* 토막 안의 초 → 낭독 안의 초 */
+  function inAll(map, t) { for (var i = map.length - 1; i > 0; i--) if (t >= map[i][0]) break; return map[i][1] + Math.max(0, Math.min(t - map[i][0], map[i][2])); }
+  /* 토막 하나가 글의 어디까지 읽었는지(낱말 수). g: match() 의 결과. 읽은 낱말은 더하고 빠진 낱말은 빼서 가장 커지는 자리까지: 뒤쪽의 낱말 하나가 우연히 맞아도 끌려가지 않음 */
+  function reach(g) {
+    var s = 0, best = 0, k = 0;
+    g.forEach(function (x, i) { s += x && x[2] !== 'o' ? 1 : -1; if (s >= best && s > 0) { best = s; k = i + 1; } });
+    return k;
+  }
+  /* 문장 가운데에서 멈춘 곳: 그 앞 낱말의 차례들. rest: lese() 의 쉰 곳, out: 낱말마다 [낱말, 점수, 표시, 소리들, 시작, 끝](낭독 안의 초), ok: 모범 음성도 쉬는 자리(낱말의 차례) */
+  function stops(words, out, rest, ok) {
+    var r = [];
+    rest.forEach(function (q) {
+      var c = (q[0] + q[1]) / 2, i, k = -1, next = false;
+      if (q[1] - q[0] < .45) return;
+      for (i = 0; i < out.length; i++) if (out[i] && out[i][4] !== undefined) { if (out[i][4] < c) k = i; else next = true; }
+      if (k >= 0 && next && !/[.?!,;:]$/.test(words[k]) && (ok || []).indexOf(k) < 0 && r.indexOf(k) < 0) r.push(k);
+    });
+    return r.sort(function (a, b) { return a - b; });
   }
   function wav(x, sr) {
     var n = x.length, b = new ArrayBuffer(44 + n * 2), d = new DataView(b), i, v;
@@ -274,7 +373,7 @@
     return gum().then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); route('playback'); return 'ok'; }, function (e) { route('playback'); return errName(e); });
   }
   /* 녹음 하나. o: { max 최대 초, quiet 말이 끝나고 이만큼 조용하면 멈춤(초), on(단계 이름), level(0–1) }
-     돌려주는 것: { stop(), kill(), done: Promise<{ x: 16kHz 소리, secs: 말한 길이, ok: 소리가 있었나 }> }   실패하면 done 이 Error(name: 'denied' · 'nomic' · 'fail')로 끝남 */
+     돌려주는 것: { stop(), kill(), done: Promise<{ x: 16kHz 소리, secs: 말한 길이, ok: 소리가 있었나, raw: 다듬기 전의 소리(긴 글은 lese() 로) }> }   실패하면 done 이 Error(name: 'denied' · 'nomic' · 'fail')로 끝남 */
   function rec(o) {
     var stream = null, mr = null, tm = 0, an = null, src = null, over = false, dead = false, chunks = [], res, rej, t0 = 0;
     var done = new Promise(function (a, b) { res = a; rej = b; });
@@ -303,7 +402,7 @@
           if (o.on) o.on('stop');
           read(b).then(function (a) { return decode(a); }).then(function (buf) {
             var x = mono(buf), y;
-            return to16(x, buf.sampleRate).then(function (z) { y = trim(z, SR, o.max); res({ x: y.x, secs: y.secs, ok: y.ok && y.secs >= .08 }); });
+            return to16(x, buf.sampleRate).then(function (z) { y = trim(z, SR, o.max); res({ x: y.x, secs: y.secs, ok: y.ok && y.secs >= .08, raw: z }); });
           }).catch(function () { var e = new Error('fail'); e.name = 'fail'; rej(e); });
         };
         mr.onstart = begin;
@@ -360,7 +459,7 @@
     return W.fetch(url).then(function (r) { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then(decode).then(function (b) { return to16(mono(b), b.sampleRate); }).then(function (x) { return trim(x, SR).x; });
   }
 
-  var api = { SR: SR, slug: slug, segs: segs, plain: plain, align: align, match: match, mass: mass, fair: fair, resample: resample, speech: speech, trim: trim, wav: wav, pitch: pitch, ende: ende, shape: shape, st: st,
+  var api = { SR: SR, slug: slug, segs: segs, plain: plain, align: align, match: match, mass: mass, zeit: zeit, fair: fair, fairAll: fairAll, score: score, resample: resample, speech: speech, trim: trim, lese: lese, inAll: inAll, reach: reach, stops: stops, wav: wav, pitch: pitch, ende: ende, shape: shape, st: st,
     can: can, audio: audio, perm: perm, allow: allow, rec: rec, file: file };
   if (typeof module === 'object' && module.exports) module.exports = api;
   W.AusTon = api;
