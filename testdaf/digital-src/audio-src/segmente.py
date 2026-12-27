@@ -9,9 +9,9 @@ from besetzung import ANSAGE, B
 APP = os.environ.get('TESTDAF', '/home/claude/soda-lehrwerk/testdaf')
 w = hoer.wort
 EINZELN = (1, 2, 3)
-GANZE_PERSON = {(2, 'H2 Moderatorin'), (2, 'H2 Prof. Leitner')}   # in EINZELN mit neuer Stimme noch einmal aufgenommen: wieder eine Aufnahme je Person
+GANZE_PERSON = {(2, 'H2 Moderatorin'), (2, 'H2 Prof. Leitner'),   # in EINZELN mit neuer Stimme noch einmal aufgenommen: wieder eine Aufnahme je Person
+                (1, 'H3 Prof. Reuter'), (1, 'H5 Prof. Lindqvist'), (1, 'H6 Dr. Pfeifer'), (1, 'H7 Sprecherin')}   # leichtere Fassung vom 27.12.2026, gleiche Stimmen
 VERLESEN = {   # ältere Einzelaufnahmen mit Lesefehler: frühere Aufnahme, neuer Sprechtext an dieser Stelle
-    '1H3_06': ('YrMow35Mm8FkHKCjnqkc', 'zu stark hallt', 'zu stark /halt/'),            # klang wie „heilt“
     '2H6_05': ('plljhYqaeKuvMfhwcf6E', 'es entstand die', 'es /ɛntˈʃtant/ die'),        # klang wie „entstammt“
 }
 GANZ = (4, 5)   # diese Tests haben eine vollständige Aufnahme der Ansagen
@@ -22,7 +22,7 @@ ERSETZEN = [
     ('im 18. Jahrhundert', 'im achtzehnten Jahrhundert'), ('Hörsaal 1', 'Hörsaal eins'), ('Ein A4-Blatt', 'Ein A-vier-Blatt'), ('Format A4', 'Format A vier'), ('Format A5', 'Format A fünf'),
     ('Ausgangsformat A0', 'Ausgangsformat A null'), ('kurz DIN', 'kurz /diːn/'), ('Bay of Fundy', '/beɪ əv ˈfʌndi/'), ('in Andechs', 'in /ˈandɛks/'), ('Edward Lloyds', '/ˈɛdwərd ˈlɔɪds/'), ('Thomas Belt', '/ˈtɔməs bɛlt/'),
     ('BAföG', 'Bafög'), ('Frau Prof. ', 'Frau Professorin '), ('Herr Prof. ', 'Herr Professor '), ('Frau Dr. ', 'Frau Doktor '), ('Herr Dr. ', 'Herr Doktor '), ('1000 Euro', 'tausend Euro'),
-    ('1 Minute und', 'eine Minute und'), ('1–6', 'eins bis sechs'), ('1–5', 'eins bis fünf'),
+    ('Malcom McLean', 'Malcom /məkˈleɪn/'), ('Wallace Sabine', 'Wallace /səˈbaɪn/'), ('entdeckte Sabine', 'entdeckte /səˈbaɪn/'), ('1 Minute und', 'eine Minute und'), ('1–6', 'eins bis sechs'), ('1–5', 'eins bis fünf'),
 ]
 
 
@@ -51,7 +51,12 @@ ERSATZ = {
     ('5H1-Frieda', 4): [('pünktlich', '/ˈpʏŋktlɪç/')],              # klang wie „pülklich“
     ('4H5-ProfWallner', 2): [('verlassen das Nest nur', 'verlassen das /nɛst/ nur')],   # klang wie „Mest“
     ('4H5-ProfWallner', 3): [('Nährboden', '/ˈnɛːrˌboːdən/')],      # klang wie „Meerboden“
+    ('1H3-ProfReuter', 3): [('/səˈbaɪn/', 'Sabein')],               # klang wie „Sabane“
+    ('1H3-ProfReuter', 5): [],                                      # „Teppiche“ war verschluckt
+    ('1H3-ProfReuter', 6): [('wenn der Raum selbst zu stark /halt/', 'wenn es im Raum selbst zu stark hallt')],   # klang wie „heilt“, deshalb Skript geändert
 }
+# Aufnahme ist älter als die letzte Änderung am Skript: so wurde sie gesprochen (der geänderte Teil steht in ERSATZ)
+FRUEHER = {'1H3-ProfReuter': [('wenn es im Raum selbst zu stark hallt', 'wenn der Raum selbst zu stark /halt/')]}
 
 # Einleitung der Sprechaufgaben: wie in der Prüfung sagt die Sprecherin zuerst, was zu tun ist und wie lange Vorbereitung und Sprechen dauern
 EINLEITUNG = {
@@ -129,7 +134,9 @@ def bau():
     for n in GANZ[::-1]: GEMEINSAM.update({x: i for L in ansagen(n).values() for i, x in L})
 
     def neu(i, stimme, wer, teile, texte):
-        v, nm = stimme; t = '\n\n[pause] '.join(texte); S[i] = dict(id=i, stimme=nm, v=v, wer=wer, teile=teile, t=t); a = A.get(i)
+        v, nm = stimme; t = '\n\n[pause] '.join(texte)
+        for a, b in FRUEHER.get(i, []): assert a in t, (i, a); t = t.replace(a, b)
+        S[i] = dict(id=i, stimme=nm, v=v, wer=wer, teile=teile, t=t); a = A.get(i)
         if a and a['t'] == t and a['v'] == v: S[i].update({k: a[k] for k in ('node', 'gen', 'cr') if k in a})
 
     def einzel(i, stimme, wer, teile, text, gruppe):
