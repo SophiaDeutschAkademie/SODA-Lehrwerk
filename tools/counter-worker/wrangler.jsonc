@@ -13,6 +13,11 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "soda-counter", "database_id": "7c852f98-27bc-4b30-839e-740b3d2781ba" }
   ],
+  // 발음 채점(aus.js)이 Azure 에 열쇠 없이 들어갈 때 쓰는 5분짜리 증명서를 Cloudflare 가 서명해 줍니다(aus-id.js. 2026.12.27).
+  // 여기서 지우면 다음 배포 때 채점이 꺼집니다. Microsoft 는 RS256 만 받으므로 alg 를 바꾸지 않습니다.
+  "oidc_tokens": [
+    { "binding": "AZURE_ID", "audience": "api://AzureADTokenExchange", "alg": "RS256" }
+  ],
   // 15분마다 복습 알림 보내기(worker.js 의 scheduled(), push.js. 2026.12.27). 여기서 지우면 다음 배포 때 알림이 멈춥니다.
   "triggers": { "crons": ["*/15 * * * *"] },
   // 대시보드 Observability와 같게 둡니다: 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔

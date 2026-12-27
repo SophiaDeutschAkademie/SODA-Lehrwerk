@@ -4,14 +4,16 @@
    하는 일: 학습자가 따라 말한 짧은 녹음을 받아 Microsoft Azure Speech 의 발음 평가에 넘기고, 돌아온 점수를 추려서 돌려줍니다.
    녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이뿐입니다.
 
-   열쇠     Cloudflare 대시보드 → Workers & Pages → soda-counter → Settings → Variables and Secrets
+   Azure 에 들어가는 방법 두 가지. 둘 다 있으면 열쇠를 씁니다
+     열쇠 없이   aus-id.js 의 설명대로 Azure 의 관리 ID 와 연결합니다(지금 쓰는 방법). 적어 둘 비밀이 없습니다
+     열쇠로      Cloudflare 대시보드 → Workers & Pages → soda-counter → Settings → Variables and Secrets
               AZURE_SPEECH_KEY     Secret. Azure Speech 자원의 KEY 1. 코드나 저장소에 적지 않습니다. 이것 하나만 넣으면 켜집니다
               AZURE_SPEECH_REGION  Text.   그 자원의 지역(예: koreacentral). 적지 않으면 열쇠가 통하는 지역을 스스로 찾아 적어 둡니다(아래 where)
               AZURE_SPEECH_HOURS   Text.   한 달에 채점할 음성의 길이(시간). 적지 않으면 4.8. 무료 등급(F0)은 한 달 5시간까지입니다
-            열쇠가 없으면 채점은 꺼져 있고, 화면은 모범 발음과 번갈아 들으며 스스로 확인하는 방식으로 움직입니다.
+            둘 다 없으면 채점은 꺼져 있고, 화면은 모범 발음과 번갈아 들으며 스스로 확인하는 방식으로 움직입니다.
 
-   주소     GET  /aus/state   { on }            채점할 수 있는지. 열쇠가 있고 이번 달 양이 남았으면 true
-            GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 열쇠를 넣은 뒤 이 주소를 열어 보면 됩니다
+   주소     GET  /aus/state   { on }            채점할 수 있는지. Azure 와 연결되어 있고 이번 달 양이 남았으면 true
+            GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 연결을 고친 뒤 이 주소를 열어 보면 됩니다
             POST /aus/score   multipart/form-data  t 읽은 글, v 접속자 번호(쿠키 soda_vid), a 녹음(WAV, 16kHz 모노 16비트, 14초까지)
                               → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수]]] }
                               표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음
@@ -19,6 +21,8 @@
 
    막아 둔 것: 사이트에서 보낸 요청만 받고(Origin), 읽은 글은 사이트의 낱말 · 문장 길이까지만, 한 사람이 하루 300번 · 한 인터넷 주소에서 하루 3,000번까지입니다.
    접속자 번호와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다. */
+
+import { idBound, idPlace, idToken } from './aus-id.js';
 
 const SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/';
 const HOURS = 4.8, MAX_S = 14, MIN_S = 0.2, PER_VID = 300, PER_IP = 3000, PER_CHECK = 60;
@@ -30,7 +34,7 @@ export const AUS_TABLES = [
   'CREATE TABLE IF NOT EXISTS aus_use (ym TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, ms INTEGER NOT NULL DEFAULT 0, err INTEGER NOT NULL DEFAULT 0)',
   /* 오늘 쓴 횟수: who = 날짜를 섞은 해시. 지난 날의 줄은 지움 */
   'CREATE TABLE IF NOT EXISTS aus_who (day INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who)) WITHOUT ROWID',
-  /* region = 「열쇠의 해시 앞 16자|찾은 지역(없으면 빈 글자)|찾아본 때」 */
+  /* region = 「열쇠의 해시 앞 16자|찾은 지역(없으면 빈 글자)|찾아본 때」. azure 는 aus-id.js */
   'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)'
 ];
 /* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */
@@ -47,7 +51,8 @@ async function conf(env, now, again) {
   let region = String(env.AZURE_SPEECH_REGION || '').toLowerCase().replace(/[^a-z0-9]/g, '');   /* 「Korea Central」로 적어도 koreacentral 로 읽음 */
   if (region.length < 4 || region.length > 30) region = '';
   if (key && !region) region = await where(env, key, now, again);
-  return { key, region, on: !!key && !!region, max: (h > 0 ? h : HOURS) * 3600000 };
+  const id = key ? null : await idPlace(env, now, again);
+  return { key, region, id, on: (!!key && !!region) || !!id, max: (h > 0 ? h : HOURS) * 3600000 };
 }
 async function hash(s) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
@@ -97,9 +102,27 @@ export function wavSecs(u) {
 /* ───────── Azure ─────────
    답: { st: 상태 번호, j: 내용(JSON) }. 붐빔(429)과 서버의 잠깐 오류(5xx)는 조금씩 더 기다렸다가 다시 보냅니다 */
 function b64(s) { let o = ''; for (const c of new TextEncoder().encode(s)) o += String.fromCharCode(c); return btoa(o); }
-async function assess(env, c, text, wav, waits) {
-  const url = 'https://' + c.region + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=de-DE&format=detailed';
-  const head = { 'Ocp-Apim-Subscription-Key': c.key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json',
+const V1 = '/speech/recognition/conversation/cognitiveservices/v1?language=de-DE&format=detailed';
+/* 토큰을 적는 꼴 두 가지: Microsoft 문서대로 리소스 ID 를 앞에 붙인 꼴(aad#…#토큰)이 먼저이고, 받지 않으면 토큰만. 통한 쪽을 기억해 둠 */
+let form = 1;
+const bearer = (c, t, k) => 'Bearer ' + (k ? 'aad#' + c.id.id + '#' + t : t);
+async function assess(env, c, text, wav, waits, now) {
+  if (!c.key) return assessId(env, c, text, wav, waits, now);
+  return send(env, 'https://' + c.region + '.stt.speech.microsoft.com' + V1, { 'Ocp-Apim-Subscription-Key': c.key }, text, wav, waits);
+}
+async function assessId(env, c, text, wav, waits, now) {
+  const url = 'https://' + c.id.host + '.cognitiveservices.azure.com/stt' + V1;
+  let t = await idToken(env, c.id, now), r;
+  if (!t.token) return { st: 0, j: null, why: t.why };
+  r = await send(env, url, { Authorization: bearer(c, t.token, form) }, text, wav, waits);
+  if (r.st !== 401) return r;
+  r = await send(env, url, { Authorization: bearer(c, t.token, 1 - form) }, text, wav, waits);
+  if (r.st !== 401) { form = 1 - form; return r; }
+  t = await idToken(env, c.id, now, true);      /* 토큰이 못 쓰게 되었으면(역할을 막 바꿨을 때 등) 새로 받아 한 번 더 */
+  return t.token ? send(env, url, { Authorization: bearer(c, t.token, form) }, text, wav, waits) : r;
+}
+async function send(env, url, auth, text, wav, waits) {
+  const head = { ...auth, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json',
     'Pronunciation-Assessment': b64(JSON.stringify({ ReferenceText: text, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive', EnableMiscue: 'True' })) };
   let st = 0, j = null;
   for (let k = 0; ; k++) {
@@ -163,7 +186,7 @@ export async function ausScore(env, request, now, day) {
   if (secs < MIN_S) return [200, { ok: false, e: 'silent' }];
   if (await used(env, now) + bill(secs) > c.max) return [200, { ok: false, e: 'full' }];
   if (!await room(env, day, vid, request.headers.get('CF-Connecting-IP') || '')) return [200, { ok: false, e: 'day' }];
-  const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || WAITS);
+  const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || WAITS, now);
   if (st !== 200) {
     await add(env, now, 0, true);
     return [200, { ok: false, e: st === 429 ? 'busy' : 'azure', st }];
@@ -177,13 +200,13 @@ export async function ausScore(env, request, now, day) {
 /* 점검. 스무 초에 한 번, 하루 60번까지만 실제로 보냅니다 */
 let lastCheck = 0;
 export async function ausCheck(env, now, day) {
-  if (!String(env.AZURE_SPEECH_KEY || '').trim()) return { ok: false, step: 'key', msg: 'AZURE_SPEECH_KEY 가 없습니다. Cloudflare 의 soda-counter → Settings → Variables and Secrets 에 Secret 으로 넣으세요.' };
+  if (!String(env.AZURE_SPEECH_KEY || '').trim() && !await idPlace(env, now, true)) return { ok: false, step: 'key', bound: idBound(env), msg: 'Azure 와 연결되어 있지 않습니다. README 「발음 훈련」의 「채점을 켜는 방법」을 보세요.' };
   if (now - lastCheck < 20000) return { ok: false, step: 'wait', msg: '20초 뒤에 다시 열어 주세요.' };
   lastCheck = now;
   if (!await checkRoom(env, day)) return { ok: false, step: 'wait', msg: '오늘 할 수 있는 점검을 다 했습니다. 내일 다시 열어 주세요.' };
   const c = await conf(env, now, true);
   if (!c.on) return { ok: false, step: 'region', msg: '넣은 열쇠를 받아 주는 지역이 없습니다. Azure 의 「키 및 엔드포인트」에서 키 1 을 다시 복사해 넣으세요.' };
-  const ms = await used(env, now), out = { ok: false, step: 'site', region: c.region, usedMinutes: Math.round(ms / 6000) / 10, monthMinutes: Math.round(c.max / 60000) };
+  const ms = await used(env, now), out = { ok: false, step: 'site', ...(c.key ? { region: c.region } : { host: c.id.host }), usedMinutes: Math.round(ms / 6000) / 10, monthMinutes: Math.round(c.max / 60000) };
   let wav;
   try {
     const r = await (env.AUS_FETCH || fetch)(SITE + 'aussprachetraining/audio/probe.wav');
@@ -192,12 +215,14 @@ export async function ausCheck(env, now, day) {
   } catch (e) { return { ...out, msg: '사이트의 보기 음성을 읽지 못했습니다.' }; }
   const secs = wavSecs(wav);
   if (!secs) return { ...out, msg: '보기 음성의 형식이 맞지 않습니다.' };
-  const t0 = Date.now(), { st, j } = await assess(env, c, 'Guten Abend', wav, [500, 1200]), o = st === 200 ? pick(j) : null;
+  const t0 = Date.now(), { st, j, why } = await assess(env, c, 'Guten Abend', wav, [500, 1200], now), o = st === 200 ? pick(j) : null;
   await add(env, now, st === 200 ? bill(secs) : 0, st !== 200);
   if (!o) {
-    const msg = st === 401 ? '열쇠가 맞지 않거나 지역이 다릅니다. KEY 1 과 지역 이름을 다시 확인하세요.' : st === 403 ? '이 자원으로 채점할 수 없습니다. 이번 달 무료 양을 다 썼거나 자원이 꺼져 있습니다.'
+    const msg = why === 'sign' ? 'Cloudflare 가 증명서를 만들지 못했습니다. 잠시 뒤에 다시 열어 주세요.' : why ? 'Microsoft 로그인 서버가 토큰을 주지 않았습니다(' + why + '). 관리 ID 의 연결(federated credential)과 aus_meta 의 azure 줄을 확인하세요.'
+      : !c.key && (st === 401 || st === 403) ? '토큰은 받았지만 Speech 자원이 받아 주지 않습니다. 관리 ID 의 역할(Cognitive Services Speech User)을 확인하세요. 역할은 준 뒤 몇 분이 걸립니다. 이번 달 무료 양을 다 썼을 때도 이렇게 나올 수 있습니다.'
+      : st === 401 ? '열쇠가 맞지 않거나 지역이 다릅니다. KEY 1 과 지역 이름을 다시 확인하세요.' : st === 403 ? '이 자원으로 채점할 수 없습니다. 이번 달 무료 양을 다 썼거나 자원이 꺼져 있습니다.'
       : st === 429 ? '채점 서버가 붐빕니다. 잠시 뒤에 다시 열어 주세요.' : st === 0 ? '채점 서버에 연결하지 못했습니다. 지역 이름을 확인하세요.' : '채점 서버가 점수를 돌려주지 않았습니다.';
-    return { ...out, step: 'azure', status: st, msg };
+    return { ...out, step: why ? 'token' : 'azure', status: st, msg };
   }
   return { ...out, ok: true, step: 'done', status: st, ms: Date.now() - t0, score: o.s, words: o.w, msg: '발음 채점이 켜져 있습니다.' };
 }

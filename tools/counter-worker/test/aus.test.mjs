@@ -185,11 +185,80 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   await env.DB.prepare("UPDATE aus_who SET n = 60 WHERE who = 'check'").run();
   r = await C(6); eq([r.ok, r.step], [false, 'wait'], '점검은 하루 60번까지'); ok(/내일/.test(r.msg), '내일 다시');
 }
+{ /* 열쇠 없이 들어가기(aus-id.js): Cloudflare 가 서명한 증명서 → Microsoft 로그인 서버의 토큰 → Speech 자원의 전용 주소. 증명서(AZURE_ID)는 흉내 냄 */
+  const G = '11111111-2222-3333-4444-555555555555', C = '66666666-7777-8888-9999-aaaaaaaaaaaa', RID = '/subscriptions/' + G + '/resourceGroups/soda/providers/Microsoft.CognitiveServices/accounts/soda-x';
+  const AZ = { tenant: G, client: C, host: 'soda-x', id: RID }, ID = await import(pathToFileURL(path.join(path.dirname(file), 'aus-id.js')).href);
+  const put = async (env, v) => { await env.DB.prepare("INSERT INTO aus_meta (k, v) VALUES ('azure', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(typeof v === 'string' ? v : JSON.stringify(v)).run(); await ID.idPlace(env, Date.now(), true); };
+  let signs = 0, sign = async () => 'jwt' + (++signs);
+  const { env, log } = await make({ AZURE_ID: { getToken: () => sign() } });
+  /* 연결하기 전 */
+  eq((await get(env, '/aus/state')).j, { on: false }, '연결하기 전에는 꺼짐');
+  /* 이상하게 적힌 것은 쓰지 않음 */
+  for (const bad of ['{', '{}', { ...AZ, tenant: 'common' }, { ...AZ, client: '' }, { ...AZ, host: 'evil.example/x' }, { ...AZ, host: 'a.b' }, { ...AZ, id: 'x' }, { ...AZ, id: RID + '#x' }]) { await put(env, bad); eq((await get(env, '/aus/state')).j, { on: false }, '잘못 적힌 연결은 쓰지 않음: ' + JSON.stringify(bad).slice(0, 60)); }
+  /* 바인딩이 없으면(옛 설정으로 배포했으면) 꺼짐 */
+  await put(env, AZ);
+  eq((await get({ ...env, AZURE_ID: undefined }, '/aus/state')).j, { on: false }, '바인딩이 없으면 꺼짐');
+  /* 연결 */
+  eq((await get(env, '/aus/state')).j, { on: true }, '연결하면 켜짐'); eq(signs, 0, '켜졌는지만 볼 때는 증명서를 만들지 않음');
+  const base = env.AUS_FETCH, asks = []; let give = () => ({ status: 200, j: { token_type: 'Bearer', expires_in: 3599, access_token: 'tok' + asks.length } });
+  env.AUS_FETCH = async (url, o) => {
+    if (!String(url).startsWith('https://login.microsoftonline.com/')) return base(url, o);
+    asks.push({ url: String(url), ...o, f: new URLSearchParams(o.body) });
+    const a = give(); if (a.throw) throw new Error('net');
+    return new Response(a.raw !== undefined ? a.raw : JSON.stringify(a.j), { status: a.status });
+  };
+  let r = await score(env);
+  eq([r.st, r.j.ok, r.j.s], [200, true, [81, 100, 100, 89]], '채점');
+  eq([asks.length, asks[0].url, asks[0].method, asks[0].redirect], [1, 'https://login.microsoftonline.com/' + G + '/oauth2/v2.0/token', 'POST', 'manual'], '토큰을 청하는 곳');
+  eq([...asks[0].f.entries()], [['client_id', C], ['scope', 'https://cognitiveservices.azure.com/.default'], ['grant_type', 'client_credentials'], ['client_assertion_type', 'urn:ietf:params:oauth:client-assertion-type:jwt-bearer'], ['client_assertion', 'jwt1']], '토큰을 청하는 내용');
+  eq([log.length, log[0].url], [1, 'https://soda-x.cognitiveservices.azure.com/stt/speech/recognition/conversation/cognitiveservices/v1?language=de-DE&format=detailed'], '전용 주소로 보냄');
+  eq([log[0].headers.Authorization, log[0].headers['Ocp-Apim-Subscription-Key']], ['Bearer aad#' + RID + '#tok1', undefined], '토큰만 보냄');
+  ok(/^audio\/wav/.test(log[0].headers['Content-Type']) && JSON.parse(Buffer.from(log[0].headers['Pronunciation-Assessment'], 'base64').toString()).ReferenceText === 'müde', '채점할 글');
+  await score(env); eq([asks.length, log.length, signs], [1, 2, 1], '토큰은 다시 씀');
+  /* 토큰을 적는 꼴: 앞의 것을 받지 않으면 다른 꼴로, 그리고 기억 */
+  env.answers = [{ status: 401 }]; r = await score(env);
+  eq([r.j.ok, log[2].headers.Authorization, log[3].headers.Authorization, asks.length], [true, 'Bearer aad#' + RID + '#tok1', 'Bearer tok1', 1], '받지 않으면 다른 꼴로');
+  await score(env); eq(log[4].headers.Authorization, 'Bearer tok1', '통한 꼴을 기억');
+  /* 토큰이 못 쓰게 되면 새로 받음 */
+  env.answers = [{ status: 401 }, { status: 401 }]; r = await score(env);
+  eq([r.j.ok, asks.length, log[7].headers.Authorization], [true, 2, 'Bearer tok2'], '못 쓰게 된 토큰은 새로');
+  env.answers = [{ status: 401 }, { status: 401 }, { status: 401 }]; r = await score(env);
+  eq([r.j.ok, r.j.e, r.j.st, asks.length], [false, 'azure', 401, 3], '끝내 받지 않으면 오류');
+  /* 여럿이 같이 청해도 토큰은 한 번만 */
+  { const k = asks.length; await Promise.all([1, 2, 3].map(() => ID.idToken(env, AZ, Date.now(), true))); eq(asks.length, k + 1, '같이 청해도 한 번'); }
+  /* 끝나기 5분 전부터는 새로. 짧은 토큰은 3분의 1이 남았을 때 */
+  { const k = asks.length, t = Date.now(); await ID.idToken(env, AZ, t + 3290000); eq(asks.length, k, '아직 쓸 수 있음'); await ID.idToken(env, AZ, t + 3310000); eq(asks.length, k + 1, '끝나기 전에 새로');
+    give = () => ({ status: 200, j: { access_token: 'kurz', expires_in: 300 } }); await ID.idToken(env, AZ, t, true); await ID.idToken(env, AZ, t + 199000); eq(asks.length, k + 2, '짧은 토큰: 아직'); await ID.idToken(env, AZ, t + 201000); eq(asks.length, k + 3, '짧은 토큰: 새로'); }
+  /* 다른 관리 ID 로 바꾸면 새로 */
+  { const k = asks.length; await ID.idToken(env, { ...AZ, client: G }, Date.now()); eq([asks.length, asks[k].f.get('client_id')], [k + 1, G], 'ID 를 바꾸면 새로'); }
+  /* 로그인 서버가 거절 · 끊김, Cloudflare 가 서명하지 못함 */
+  give = () => ({ status: 401, j: { error: 'invalid_client', error_description: 'AADSTS700213: No matching federated identity record found for presented assertion subject. Trace ID: abc' } });
+  { const k = asks.length; eq([await ID.idToken(env, AZ, Date.now(), true), asks.length - k], [{ token: '', why: 'AADSTS700213' }, 1], '거절한 까닭은 번호만, 다시 묻지 않음'); }
+  { let k = 0; give = () => (k++ ? { status: 200, j: { access_token: 'neu', expires_in: 3599 } } : { throw: 1 }); eq(await ID.idToken(env, AZ, Date.now(), true), { token: 'neu', why: '' }, '끊기면 한 번 더'); }
+  give = () => ({ status: 503, raw: '<html>' }); { const k = asks.length; eq([await ID.idToken(env, AZ, Date.now(), true), asks.length - k], [{ token: '', why: 'http503' }, 2], '두 번 해도 안 되면 그만'); }
+  { const old = sign, k = asks.length; let c = 0; sign = async () => { c++; throw new Error('Internal error (reference: x)'); }; eq([await ID.idToken(env, AZ, Date.now(), true), c, asks.length - k], [{ token: '', why: 'sign' }, 2, 0], '증명서를 만들지 못함'); sign = old; }
+  /* 점검 */
+  const real = Date.now, T = real() + 9e5; let k = 0; const CK = async e => { Date.now = () => T + (++k) * 30000; try { return (await get(e || env, '/aus/check')).j; } finally { Date.now = real; } };
+  const bf = env.AUS_FETCH; env.AUS_FETCH = async (u, o) => (/probe\.wav$/.test(String(u)) ? new Response(wav(1.1)) : bf(u, o));
+  give = () => ({ status: 200, j: { access_token: 'gut', expires_in: 3599 } }); await ID.idToken(env, AZ, T, true);
+  let c = await CK(); eq([c.ok, c.step, c.host, c.region], [true, 'done', 'soda-x', undefined], '점검: 켜짐');
+  ok(!/gut|jwt|aad#|subscriptions/.test(JSON.stringify(c)), '점검에 토큰과 리소스 ID 는 나오지 않음');
+  env.answers = [{ status: 401 }, { status: 401 }, { status: 401 }]; c = await CK(); ok(!c.ok && c.step === 'azure' && /Cognitive Services Speech User/.test(c.msg), '점검: 역할이 없음');
+  give = () => ({ status: 401, j: { error_description: 'AADSTS70021: x' } }); env.answers = [{ status: 401 }, { status: 401 }]; c = await CK(); ok(!c.ok && c.status === 401, '점검: 새 토큰을 받지 못함');
+  await env.DB.prepare("DELETE FROM aus_meta WHERE k = 'azure'").run(); c = await CK(); eq([c.ok, c.step, c.bound], [false, 'key', true], '연결을 지우면 바로 꺼짐');
+  c = await CK({ ...env, AZURE_ID: undefined }); eq([c.ok, c.step, c.bound], [false, 'key', false], '점검: 바인딩이 없음');
+  await put(env, { ...AZ, client: C.replace('6', '5') }); c = await CK(); ok(!c.ok && c.step === 'token' && /AADSTS70021/.test(c.msg), '점검: 로그인 서버가 거절');
+  /* 증명서와 토큰은 어느 주소에서도 나오지 않음 */
+  for (const q of ['/aus/state', '/aus/check', '/aus/id', '/report', '/stats']) { const t = await (await W.fetch(new Request(HOST + q), env)).text(); ok(!/jwt\d|tok\d|gut|subscriptions\//.test(t), '비밀이 나오지 않음: ' + q); }
+  /* 열쇠가 있으면 열쇠로 */
+  const two = await make({ ...KEY, AZURE_ID: env.AZURE_ID }); await get(two.env, '/aus/state'); await put(two.env, AZ); await score(two.env);
+  ok(/koreacentral\.stt/.test(two.log[0].url) && two.log[0].headers['Ocp-Apim-Subscription-Key'] === 'geheim123' && !two.log[0].headers.Authorization, '둘 다 있으면 열쇠');
+}
 { /* 통계 페이지 */
   const { env } = await make(KEY);
   await score(env);
   const h = async e => (await (await W.fetch(new Request(HOST + '/report'), e)).text());
   let t = await h(env); ok(/이번 달 발음 채점<\/div><div class="v">1<small>번/.test(t) && /한 달 288분까지/.test(t), '통계: 채점한 수와 한 달 양');
-  const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /AZURE_SPEECH_KEY/.test(t), '통계: 꺼져 있을 때 안내');
+  const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /Azure 와 연결하면 켜집니다/.test(t), '통계: 꺼져 있을 때 안내');
 }
 console.log('aus.test: ' + n + '개 통과');
