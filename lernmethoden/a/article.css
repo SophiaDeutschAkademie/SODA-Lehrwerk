@@ -184,6 +184,7 @@ html[data-theme="dark"] .cta{color:#14181E}
 .more ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .more a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--accent);transition:border-color .15s}
 .more a:hover{border-color:var(--accent)}
+.more ul+p{margin-top:20px}
 .soda-theme-btn{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:2147482000;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(110,118,130,.35);background:rgba(250,250,248,.92);color:#384568;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent}
 .soda-theme-btn svg{width:20px;height:20px}
 html[data-theme="dark"] .soda-theme-btn{background:rgba(27,32,40,.94);color:#E3E6F0;border-color:#3A4350;box-shadow:0 2px 12px rgba(0,0,0,.5)}

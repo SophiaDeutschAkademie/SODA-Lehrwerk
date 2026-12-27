@@ -39,6 +39,7 @@ ROOT = os.path.dirname(NS)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.dont_write_bytecode = True                                    # 도구 폴더에 __pycache__ 를 남기지 않음
+import seo                                                       # noqa: E402  (학원 채널 주소 KANAL)
 import texte                                                     # noqa: E402
 
 SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
@@ -207,7 +208,23 @@ THEME = ("(function(){var K='soda-theme',d=document.documentElement,t='dark';try
          "localStorage.setItem(K,t)}}catch(e){}d.setAttribute('data-theme',t);d.style.colorScheme=t})()")
 
 ORG = {'@type': 'Organization', '@id': 'https://www.sophiadeutsch.com/#organization', 'name': 'Sophia Deutsch Akademie', 'alternateName': '소피아 독일어학원',
-       'url': 'https://www.sophiadeutsch.com/', 'logo': {'@type': 'ImageObject', 'url': SITE + 'assets/icons/icon-512.png'}}
+       'url': 'https://www.sophiadeutsch.com/', 'logo': {'@type': 'ImageObject', 'url': SITE + 'assets/icons/icon-512.png'},
+       # 학원의 다른 채널: 검색엔진이 이 계정들과 학원을 같은 곳으로 알아보게 합니다(tools/seo.py 의 KANAL 과 같음)
+       'sameAs': seo.KANAL}
+
+# 학원 인스타그램 · 스레드: 모든 페이지의 글 끝에 놓는 두 칸(2026.12.27). 누른 수는 GoatCounter 에 sns/… 로 남습니다.
+SNS = [('https://www.instagram.com/soda.sophiadeutsch/', '인스타그램', 'instagram', '독일어 표현과 독일 생활을 카드로 봅니다'),
+       ('https://www.threads.com/@soda.sophiadeutsch', '스레드', 'threads', '짧은 글을 읽고 문제를 풉니다')]
+
+
+def sns(p):
+    a = '<a href="%s" target="_blank" rel="noopener" data-goatcounter-click="sns/%s" data-goatcounter-title="%s · 찾아보기"><b>%s</b><span>%s</span></a>'
+    out = ''
+    if p.path in texte.KARTEN:                                    # 같은 내용을 다룬 인스타그램 게시물
+        u, t = texte.KARTEN[p.path]
+        out = '<li class="is-all">' + a % (u, 'instagram/karte', '인스타그램 게시물', esc(t), '이 내용을 카드로 보기 · 인스타그램') + '</li>'
+    out += ''.join('<li>' + a % (u, k + '/nachschlagen', n, n + ' <small>@soda.sophiadeutsch</small>', d) + '</li>' for u, n, k, d in SNS)
+    return '<nav class="ns-rel ns-sns" aria-label="학원 인스타그램과 스레드(새 창)"><h2>매일 독일어 한 편</h2><ul>%s</ul></nav>' % out
 
 
 def shell(p, V, dates):
@@ -274,6 +291,7 @@ def shell(p, V, dates):
 %(toc)s</div>
 <main%(mid)s class="ns-main">
 %(body)s
+%(sns)s
 </main>
 <footer class="ns-ft"><div>
 <p><a href="https://www.sophiadeutsch.com/" rel="noopener">소피아 독일어학원</a>이 만들어 무료로 공개하는 독일어 학습 자료입니다.</p>
@@ -287,7 +305,7 @@ def shell(p, V, dates):
             eb='<p class="ns-eb">%s</p>' % p.eyebrow if p.eyebrow else '', h1=esc(p.h1),
             sub='<span>%s</span>' % esc(p.sub) if p.sub else '',
             lead='<div class="ns-ld">%s</div>' % nb(p.lead) if p.lead else '', act='<div class="ns-act">%s</div>' % p.act if p.act else '',
-            toc=toc_html + '\n' if toc_html else '', mid=' id="%s"' % p.main_id if p.main_id else '', body=nb(p.body))
+            toc=toc_html + '\n' if toc_html else '', mid=' id="%s"' % p.main_id if p.main_id else '', body=nb(p.body), sns=sns(p))
     return head + body
 
 

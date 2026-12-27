@@ -13,6 +13,7 @@
   4. VERIFY 에 네이버 서치어드바이저·구글 서치 콘솔 확인 코드를 적으면 목차(index.html)에 확인 태그를 넣습니다.
      (지금은 두 곳 모두 맨 위 저장소의 첫 화면에서 확인하므로 비워 둡니다.)
   5. 화면을 자바스크립트로만 그리는 앱(OHNE_JS)에 자바스크립트를 쓰지 않는 검색엔진이 읽을 글과 링크를 <noscript> 로 넣습니다.
+  6. 목차(index.html)에 학원과 학원 채널(인스타그램 · 스레드 · 블로그)을 잇는 구조화 데이터(ORG)를 넣습니다.
 
 실행: python3 tools/seo.py   (저장소 어디에서 실행해도 됩니다)
 앱 index.html 을 통째로 새로 만드는 빌드를 돌린 뒤에는 이 스크립트를 한 번 더 실행합니다.
@@ -29,6 +30,12 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
 SITE_NAME = 'SODA Lehrwerk · 소피아 독일어학원'
+
+# 학원의 공식 채널(2026.12.27). 구조화 데이터의 sameAs 로 넣어, 검색엔진이 이 계정들과 학원을 같은 곳으로 알아보게 합니다.
+# 목차(index.html), 찾아보기(nachschlagen/tools/build.py), 공부법 글(lernmethoden/build.py)이 함께 씁니다. 계정 주소가 바뀌면 여기만 고칩니다.
+KANAL = ['https://www.instagram.com/soda.sophiadeutsch/', 'https://www.threads.com/@soda.sophiadeutsch', 'https://blog.naver.com/sophiadeutsch']
+ORG = {'@type': 'EducationalOrganization', '@id': 'https://www.sophiadeutsch.com/#organization', 'name': '소피아 독일어학원', 'alternateName': 'Sophia Deutsch Akademie',
+       'url': 'https://www.sophiadeutsch.com/', 'logo': SITE + 'assets/icons/icon-512.png', 'sameAs': KANAL}
 
 # 사이트 확인 코드. 서치어드바이저·서치 콘솔에서 받은 content 값만 적습니다.
 #   네이버: <meta name="naver-site-verification" content="여기 값">
@@ -375,6 +382,7 @@ def main():
             TITLE_JS,
         ]
         if path == 'index.html':
+            lines.append('<script type="application/ld+json">%s</script>' % json.dumps(dict({'@context': 'https://schema.org'}, **ORG), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
             for k, v in VERIFY.items():
                 if v.strip():
                     lines.append('<meta name="%s" content="%s">' % (k, esc(v.strip())))

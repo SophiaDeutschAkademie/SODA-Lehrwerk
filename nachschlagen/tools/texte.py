@@ -278,3 +278,18 @@ TABELLE_V = {
     '같은 뜻, 다른 말맛': ('독일어 일상어와 격식어 비교표', 'verben-alltag-gehoben'),
     '전철만 바꾸면 반대말': ('독일어 반대말 동사 표', 'verben-gegenteile'),
 }
+
+# 인스타그램 게시물과 이어지는 페이지: 주소 → (게시물 주소, 보이는 이름). 글 끝 「매일 독일어 한 편」의 첫 칸에 나옵니다(build.py 의 sns).
+# 같은 내용을 다룬 게시물만 적습니다. 게시물을 지우면 여기에서도 지웁니다.
+KARTEN = {
+    'grammatik/plural.html': ('https://www.instagram.com/p/DhIV7Opky1D/', '크리스마스는 하루인데, Frohe Weihnachten은 왜 복수형일까?'),
+    'grammatik/personalpronomen.html': ('https://www.instagram.com/p/DhKOmHYE1GS/', '존댓말 Sie는 왜 ‘그들’과 모양이 같을까?'),
+    'grammatik/nebensaetze.html': ('https://www.instagram.com/p/DhMdo2HkwdB/', 'weil 뒤에 동사가 둘째 자리에 와도 될까?'),
+    'unterschiede/verben-kennen-wissen.html': ('https://www.instagram.com/p/DhQCUkTDXbc/', 'kennen과 wissen 구별하기'),
+    'verben/kennen.html': ('https://www.instagram.com/p/DhQCUkTDXbc/', 'kennen과 wissen 구별하기'),
+    'verben/wissen.html': ('https://www.instagram.com/p/DhQCUkTDXbc/', 'kennen과 wissen 구별하기'),
+    'vorsilben/ent.html': ('https://www.instagram.com/p/DhSeJ0Xk-_E/', '독일에서는 표를 ‘무효로’ 만들어야 탈 수 있다? entwerten'),
+    'verben/sein.html': ('https://www.instagram.com/p/DhWxEy4CLjp/', '독일어에는 ‘자리 비움’을 나타내는 문법이 있다? Anna ist einkaufen.'),
+    'grammatik/perfekt.html': ('https://www.instagram.com/p/DhZV3PuCM86/', 'gehen은 왜 haben이 아니라 sein을 쓸까?'),
+    'verben/gehen.html': ('https://www.instagram.com/p/DhZV3PuCM86/', 'gehen은 왜 haben이 아니라 sein을 쓸까?'),
+}
