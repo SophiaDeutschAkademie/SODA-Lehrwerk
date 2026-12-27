@@ -67,12 +67,13 @@ const KEY = { AZURE_SPEECH_KEY: 'geheim123', AZURE_SPEECH_REGION: 'Korea Central
 /* 로그인 토큰(aus-wer.js): 회원 서버와 학습 저장 서버는 흉내 냄. 토큰의 첫 글자가 회원을 가림 */
 const TOK = 'a'.repeat(43), PTOK = 'v1.' + 'c'.repeat(20) + '.mabc12.' + 'S'.repeat(43);
 async function get(env, p, h = {}) { const r = await W.fetch(new Request(HOST + p, { headers: h }), env); return { st: r.status, h: r.headers, j: await r.json().catch(() => null) }; }
-async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, ua = UA, ip = '1.2.3.4', raw } = {}) {
+/* z: 화면이 알리는 연습 시간(초). 답의 z 는 따로 꺼내 두고 j 에서는 뺌 */
+async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, ua = UA, ip = '1.2.3.4', raw, z, to = '/aus/score' } = {}) {
   const f = new FormData();
-  if (t !== null) f.append('t', t); if (k !== null) f.append('k', k); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
+  if (t !== null) f.append('t', t); if (k !== null) f.append('k', k); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav'); if (z !== undefined) f.append('z', String(z));
   const h = { 'User-Agent': ua, 'CF-Connecting-IP': ip }; if (origin) h.Origin = origin;
-  const r = await W.fetch(new Request(HOST + '/aus/score', { method: 'POST', headers: h, body: raw === undefined ? f : raw }), env);
-  return { st: r.status, h: r.headers, j: await r.json() };
+  const r = await W.fetch(new Request(HOST + to, { method: 'POST', headers: h, body: raw === undefined ? f : raw }), env), { z: zz, ...j } = await r.json();
+  return { st: r.status, h: r.headers, j, z: zz };
 }
 {
   const { env, log } = await make();
@@ -127,7 +128,7 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   eq([u.n, u.ms, u.err, u.ym], [1, 2000, 0, new Date().toISOString().slice(0, 7)], '이번 달 쓴 양(1초 단위로 올림)');
   const who = (await env.DB.prepare('SELECT * FROM aus_who').all()).results;
   eq(who.find(x => x.who[0] === 's').n, 2, '오늘 말한 길이(초)');
-  ok(who.length === 3 && who.every(x => /^[vsi][0-9a-f]{24}$/.test(x.who)) && !JSON.stringify(who).includes('61616161') && !JSON.stringify(who).includes(TOK) && !JSON.stringify(who).includes('1.2.3.4'), '누구인지와 인터넷 주소는 해시로만');
+  ok(who.length === 4 && who.every(x => /^[vsiz][0-9a-f]{24}$/.test(x.who)) && !JSON.stringify(who).includes('61616161') && !JSON.stringify(who).includes(TOK) && !JSON.stringify(who).includes('1.2.3.4'), '누구인지와 인터넷 주소는 해시로만');
 }
 { /* 받지 않는 요청 */
   const { env, log } = await make(KEY);
@@ -211,9 +212,34 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   eq((await score(env, { k: 'c'.repeat(43) })).j, { ok: false, e: 'day' }, '한 주소 3,000번');
   await env.DB.prepare('UPDATE aus_who SET day = day - 1').run();
   ok((await score(env)).j.ok, '다음 날에는 다시');
-  eq((await env.DB.prepare('SELECT COUNT(*) AS n FROM aus_who').first()).n, 3, '지난 날의 줄은 지움');
+  eq((await env.DB.prepare('SELECT COUNT(*) AS n FROM aus_who').first()).n, 4, '지난 날의 줄은 지움');
   await env.DB.prepare("UPDATE aus_who SET n = 571 WHERE who LIKE 's%'").run();
   eq([(await score(env, { a: wav(28.4) })).j.ok, (await score(env)).j, (await score(env, { k: 'e'.repeat(43) })).j.ok], [true, { ok: false, e: 'day' }, true], '한 사람이 하루 소리 10분까지, 다른 사람은 됨');
+}
+{ /* 하루 연습 시간 30분: 화면이 알린 만큼 사람마다 더함 */
+  const { env, log } = await make(KEY), tell = (z, o = {}) => score(env, { a: null, t: null, z, to: '/aus/zeit', ...o });
+  eq([(await score(env)).z, (await score(env, { z: 40 })).z, (await score(env, { z: 25 })).z], [[0, 1800], [40, 1800], [65, 1800]], '채점하면서 알린 시간을 더함');
+  { const r = await tell(35); eq([r.st, r.j, r.z], [200, { ok: true }, [100, 1800]], '채점 없이도 알림'); }
+  eq([(await tell(0)).z, (await tell()).z, (await tell(-50)).z, (await tell('x')).z, (await tell('12.9')).z, (await tell(999999, { k: 'q'.repeat(43) })).z], [[100, 1800], [100, 1800], [100, 1800], [100, 1800], [112, 1800], [3600, 1800]], '묻기만 하거나 이상한 값, 한 번에 한 시간까지');
+  eq([(await tell(7, { k: 'b'.repeat(43) })).z, (await tell(7, { k: PTOK })).z, (await tell(0)).z], [[7, 1800], [7, 1800], [112, 1800]], '사람마다 따로');
+  eq([(await tell(5, { k: null })).j, (await tell(5, { k: 'kurz' })).j, (await tell(5, { origin: 'https://evil.example' })).st, (await tell(5, { ua: 'curl/8' })).st, (await tell(5, { raw: 'x' })).st], [{ ok: false, e: 'login' }, { ok: false, e: 'login' }, 403, 403, 400], '로그인하지 않은 사람 · 다른 사이트 · 로봇 · 이상한 본문');
+  env.down = 'net'; eq([(await tell(5, { k: 'r'.repeat(43) })).j, (await tell(0, { k: 'r'.repeat(43) })).z], [{ ok: false, e: 'azure' }, undefined], '로그인을 확인하지 못하면 더하지 않고 z 도 없음'); env.down = '';
+  const at = log.length;
+  await tell(1688); eq((await score(env, { z: 200 })).j.ok, true, '30분이 되기 바로 앞에 시작한 낭독은 채점함'); eq(log.length, at + 1, '보냄');
+  { const r = await score(env, { z: 41 }); eq([r.j, r.z, log.length], [{ ok: false, e: 'zeit' }, [2041, 1800], at + 1], '그보다 더 오면 채점하지 않음'); }
+  ok((await score(env, { k: 'b'.repeat(43) })).j.ok, '다른 사람은 됨');
+  env.answers = [{ status: 500 }, { status: 500 }, { status: 500 }]; { const r = await score(env, { k: 'b'.repeat(43), z: 3 }); eq([r.j.e, r.z], ['azure', [10, 1800]], '채점하지 못해도 더한 시간은 알려 줌'); }
+  env.answers = [{ status: 200, j: { RecognitionStatus: 'InitialSilenceTimeout' } }]; { const r = await score(env, { k: 'b'.repeat(43), z: 3 }); eq([r.j.e, r.z], ['silent', [13, 1800]], '소리가 없을 때도'); }
+  await env.DB.prepare('UPDATE aus_who SET day = day - 1').run();
+  eq([(await tell(4)).z, (await score(env, { z: 1 })).j.ok], [[4, 1800], true], '다음 날에는 처음부터');
+  eq((await env.DB.prepare("SELECT COUNT(*) AS n FROM aus_who WHERE who LIKE 'z%'").first()).n, 1, '지난 날의 시간은 지움');
+}
+{ /* 날마다 채점한 양(aus_tag): 한 달 셈(aus_use)과 같은 양 */
+  const { env } = await make(KEY), row = q => env.DB.prepare(q).first();
+  await score(env); await score(env, { a: wav(2.5) }); env.answers = [{ status: 500 }, { status: 500 }, { status: 500 }]; await score(env);
+  eq([{ ...await row('SELECT n, ms FROM aus_tag') }, { ...await row('SELECT n, ms, err FROM aus_use') }], [{ n: 2, ms: 5000 }, { n: 2, ms: 5000, err: 1 }], '두 셈이 같고, 실패한 것은 날마다의 셈에 넣지 않음');
+  eq((await row('SELECT day FROM aus_tag')).day, Math.floor((Date.now() + 5 * 3600000) / 86400000), '새벽 4시에 바뀌는 날');
+  await env.DB.prepare('UPDATE aus_tag SET day = day - 1').run(); await score(env); eq((await row('SELECT COUNT(*) AS n FROM aus_tag')).n, 2, '날마다 한 줄, 지난 날의 줄은 남김');
 }
 { /* 점검 주소. 20초에 한 번만 보내므로 시각을 앞으로 옮겨 가며 봄 */
   const { env, log } = await make(KEY), T = Date.now(), probe = Buffer.from(wav(1));

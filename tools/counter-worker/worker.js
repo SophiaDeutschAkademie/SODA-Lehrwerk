@@ -86,7 +86,7 @@
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
 import { PUSH_TABLES, pushCheck, pushKey, pushPost, pushRun } from './push.js';
-import { AUS_TABLES, ausCheck, ausReport, ausScore, ausState } from './aus.js';
+import { AUS_TABLES, ausCheck, ausReport, ausScore, ausState, ausZeit } from './aus.js';
 
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -281,10 +281,11 @@ export default {
         const now = Date.now();
         if (request.method === 'GET' && path === '/aus/state') return json(await ausState(env, now), 200, { ...cors, 'Cache-Control': 'public, max-age=60' });
         if (request.method === 'GET' && path === '/aus/check') return json(await ausCheck(env, now, dayOf(now)), 200, { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
-        if (request.method !== 'POST' || path !== '/aus/score') return json({ error: 'notfound' }, 404, cors);
+        const run = { '/aus/score': ausScore, '/aus/zeit': ausZeit }[path];
+        if (request.method !== 'POST' || !run) return json({ error: 'notfound' }, 404, cors);
         if (!allowed) return json({ error: 'origin' }, 403, cors);
         if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
-        const [status, o] = await ausScore(env, request, now, dayOf(now));
+        const [status, o] = await run(env, request, now, dayOf(now));
         return json(o, status, cors);
       }
       if (request.method === 'POST' && path === '/click') {

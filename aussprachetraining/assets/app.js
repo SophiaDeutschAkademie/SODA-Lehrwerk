@@ -9,8 +9,10 @@
                    <글 id>: { a, s: { <문장 번호>: 같은 꼴 }, r: 이어서 읽기 [마지막 점수, 가장 높은 점수, 때, 스스로 확인, 매끄러움, 읽은 시간(초)] } },
               log: [ { t, u, k: 'h' · 'w' · 's' · 'r'(이어서 읽기), n 문제 · 말한 수, s 맞힌 수 · 평균 점수(채점하지 않았으면 0), sec } ] }     최근 300개
             soda-aussprache:set { v: 목소리 'f' · 'm', slow: 1 천천히, ok: 0 이면 발음 점수를 받지 않음, ko: 1 글의 뜻 보기, rest: 1 쉬는 곳 보기 }
+            soda-aussprache:zeit(sessionStorage) 오늘 말하기를 연습한 시간 가운데 서버에 아직 알리지 않은 것. 아래 「하루 연습 시간」
             소리 · 글의 id 와 낱말 · 문장의 차례(번호)를 바꾸면 기록이 다른 것을 가리킵니다. 더할 때는 끝에 더합니다
    채점     녹음을 채점 서버(tools/counter-worker/aus.js)에 보내 점수를 받습니다. 로그인한 회원과 학습 포탈 학생만 받고, 그 밖에는 모범 발음과 번갈아 들으며 스스로 확인합니다
+   하루 30분  로그인한 사람은 말하기를 하루 30분까지 연습합니다(zFull). 다 쓰면 마이크 자리에 안내가 나옵니다(zBox)
    마이크    말하기 단계를 열면 허용 창이 먼저 뜹니다(askMic). 막혀 있으면 마이크 단추 자리에 푸는 방법이 나옵니다(micNo)
    점검     ?autest=1 이면 window.__aus 로 안을 볼 수 있습니다 */
 (function () {
@@ -220,7 +222,7 @@
   function top() { return '<header class="top"><a class="top-brand" href="#/"><img src="../assets/logo.png" alt=""><div><b>SODA AUSSPRACHE</b><span>Sophia Deutsch Akademie</span></div></a></header>'; }
   function back(h, t) { return '<a class="pill bk" href="' + h + '">' + IC.left + esc(t) + '</a>'; }
   function page(html, cls) { app.innerHTML = '<div class="page' + (cls ? ' ' + cls : '') + '">' + top() + '<main tabindex="-1">' + html + '</main></div>'; }
-  function leave() { hush(); if (R) { R.kill(); R = null; } endLog(); if (L) stopRead(); P = null; Q = null; H = null; L = null; unclip(); }
+  function leave() { if (P || L) zSend(); hush(); if (R) { R.kill(); R = null; } endLog(); if (L) stopRead(); P = null; Q = null; H = null; L = null; unclip(); }
   function route(keep) {
     var y = keep ? W.pageYOffset || 0 : 0;
     leave(); closeSheet(true);
@@ -398,6 +400,73 @@
       try { W.fetch(SRV + 'state', { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) { end(!!(j && j.on)); }, function () { end(false); }); } catch (e) { end(false); }
     });
   }
+  /* ───────── 하루 연습 시간(2026.12.27 선생님 결정: 한 회원이 하루 30분까지) ─────────
+     말하기 화면(소리의 3 · 4단계, 글의 2 · 3단계, 다시 말해 볼 것)에 있던 시간만 재고, 듣기와 소리 설명은 세지 않습니다.
+     마이크 허용이나 채점을 기다리는 시간, 1분 넘게 아무것도 하지 않은 시간, 다른 창을 보던 시간도 세지 않습니다. 새벽 4시에 새로 시작합니다.
+     사람마다의 합은 서버가 가지고 있어서(tools/counter-worker/aus.js 의 z) 다른 기기에서 연습한 시간도 더해집니다. 채점할 때와 화면을 열고 떠날 때 새로 늘어난 만큼 알립니다.
+     Z { d 날, w 누구(wer.js 의 id), s 서버가 알려 준 합, p 알리는 중, n 아직 알리지 않은 것(모두 초), t 이미 한 안내: 1 얼마 남지 않음 · 2 다 씀 } */
+  var ZKEY = 'soda-aussprache:zeit', Z = null, zMax = 1800, zAct = 0, zAsk = 0, zPrev = 0, zSaved = 0;
+  function zNow() {
+    var d = Math.floor((Date.now() + 18000000) / 86400000), w = K.id(), o = null;
+    if (Z && Z.d === d && Z.w === w) return Z;
+    try { o = JSON.parse(W.sessionStorage.getItem(ZKEY)); } catch (e) {}
+    Z = { d: d, w: w, s: 0, p: 0, n: 0, t: 0 }; zAsk = 0;
+    if (o && o.d === d && o.w === w) { Z.s = +o.s || 0; Z.n = +o.n || 0; Z.t = +o.t || 0; }
+    return Z;
+  }
+  function zKeep() { zSaved = Date.now(); try { W.sessionStorage.setItem(ZKEY, JSON.stringify({ d: Z.d, w: Z.w, s: Z.s, n: Z.n, t: Z.t })); } catch (e) {} }
+  function zSum() { if (!K.on()) return 0; var z = zNow(); return z.s + z.p + z.n; }
+  function zFull() { return zSum() >= zMax; }
+  function zMin() { return Math.round(zMax / 60); }
+  function zText() { return '오늘 말하기 연습 ' + Math.floor(Math.min(zSum(), zMax) / 60) + '분 · 하루 ' + zMin() + '분까지'; }
+  /* 얼마 남지 않았을 때와 다 썼을 때 한 번씩 알림(말하는 동안에는 두었다가 끝난 뒤에). 다 썼으면 마이크를 닫음: 말하고 있던 것까지는 하고 채점도 받음 */
+  function zTell() {
+    var z = zNow(), left = zMax - zSum(), t = left <= 0 ? 2 : left <= 300 ? 1 : 0, o = P || L, el = D.getElementById('zl');
+    if (el) el.textContent = zText();
+    if (t <= z.t || (o && /^(ask|rec|send)$/.test(o.st))) return;
+    z.t = t; zKeep();
+    if (!o) return;
+    if (t === 2) { if (o.st === 'idle') idle(); else toast('오늘 말하기 연습 ' + zMin() + '분을 다 했어요.'); } else toast('오늘 말하기 연습 시간이 ' + Math.ceil(left / 60) + '분 남았어요.');
+  }
+  /* 알릴 만큼 꺼냄 → [초, 답을 받았을 때 부를 것]. 답에 z 가 있으면 서버가 더한 것이고, 없으면 돌려놓음 */
+  function zTake() {
+    var z = zNow(), m = Math.floor(z.n), over = false;
+    z.n -= m; z.p += m; zKeep();
+    return [m, function (r) {
+      if (over) return;
+      over = true; z.p -= m;
+      if (Array.isArray(r)) { z.s = Math.max(z.s, +r[0] || 0); if (+r[1] > 0) zMax = +r[1]; } else z.n += m;
+      if (z === Z) { zKeep(); zTell(); }
+    }];
+  }
+  /* 채점 없이 알리기. all: 새로 늘어난 것이 없어도 물어봄(다른 기기에서 한 시간을 알려고) */
+  function zSend(all) {
+    if (!K.on() || (!all && zNow().n < 5)) return;
+    var o = zTake();
+    zAsk = Date.now();
+    K.token().then(function (t) {
+      if (!t) { o[1](); return null; }
+      var f = new FormData();
+      f.append('k', t); f.append('z', o[0]);
+      return W.fetch(SRV + 'zeit', { method: 'POST', body: f, credentials: 'omit', keepalive: true }).then(function (r) { return r.json(); }).then(function (j) { o[1](j && j.z); });
+    }).catch(function () { o[1](); });
+  }
+  function zOpen() { zAct = Date.now(); if (K.on()) { zNow(); if (Date.now() - zAsk > 300000) zSend(true); } }
+  function zBox() { return '<div class="mn" id="zv"><p class="mt">오늘 말하기 연습 ' + zMin() + '분을 다 했어요</p><p class="zv">새벽 4시부터 다시 말할 수 있어요. 듣기와 소리 설명은 지금도 볼 수 있어요.</p><a class="btn sec" href="#/record">내 기록 보기</a></div>'; }
+  setInterval(function () {
+    var t = Date.now(), dt = Math.min(2, (t - zPrev) / 1000), o = P || L;
+    zPrev = t;
+    if (!o || !K.on()) return;
+    if (D.getElementById('zv')) { if (!zFull()) idle(); return; }      /* 안내가 나와 있는데 새벽 4시가 지났으면 마이크를 다시 엶 */
+    if (D.visibilityState === 'hidden' || !/^(idle|rec|res)$/.test(o.st)) return;
+    if (R || !au.paused) zAct = t;
+    if (zFull()) { zTell(); return; }
+    if (t - zAct > 60000) return;
+    zNow().n += dt;
+    if (t - zSaved > 5000) zKeep();
+    zTell();
+  }, 1000);
+  ['pointerdown', 'keydown', 'scroll', 'touchmove'].forEach(function (e) { W.addEventListener(e, function () { zAct = Date.now(); }, { passive: true, capture: true }); });
   /* 로그인한 사람의 소리만 채점함(서버도 로그인을 확인함). 「공부하는 법」에서 점수를 껐으면 보내지 않음 */
   function scoring() { return srv.on === true && !srv.why && pref().ok !== 0 && K.on(); }
   /* 점수를 받을 수 있는데 받지 않는 까닭과 받는 길 */
@@ -419,6 +488,7 @@
   }
   function openSay(p) {
     P = p; P.st = 'idle'; P.res = null; P.t0 = Date.now(); P.did = {}; P.sc = {}; P.nw = {};
+    zOpen();
     drawSay();
     askMic();
     askSrv().then(function () { if (P === p && P.st === 'idle') drawSay(); });
@@ -454,6 +524,7 @@
   function micBox() {
     var st = P.st, lab;
     if (st === 'res') return '';
+    if (st === 'idle' && zFull()) return zBox();
     if (st === 'idle' && MIC === 'no') return micNo();
     lab = { idle: ASK ? '마이크를 「허용」해 주세요' : '눌러서 말하기', ask: MIC === 'ok' ? '마이크를 켜고 있어요' : '마이크를 「허용」해 주세요', rec: '말하세요. 다 말하면 저절로 멈춰요', send: scoring() ? '채점하고 있어요' : '소리를 정리하고 있어요' }[st];
     return '<div class="mic ' + st + '"><button type="button" class="mb" id="mb" data-act="mic"' + (st === 'send' || st === 'ask' ? ' disabled' : '') + ' aria-label="' + (st === 'rec' ? '녹음 멈추기' : '눌러서 말하기') + '"><i id="lv"></i><span>' + (st === 'rec' ? IC.stop : IC.mic) + '</span></button><p aria-live="polite">' + lab + '</p></div>' + (st === 'idle' ? joinBox() : '');
@@ -532,7 +603,7 @@
   function permChange(s) { if (s === 'prompt') asked = false; else ASK = false; setMic(s === 'granted' ? 'ok' : s === 'denied' ? 'no' : ''); }
   /* 말하기 단계를 열면 허용 창을 먼저 띄움. 창만 닫았으면 화면을 다시 열 때까지 또 띄우지 않고, 마이크를 누르면 다시 뜸 */
   function askMic() {
-    if (!T.can() || INAPP || asked || MIC === 'ok') return;
+    if (!T.can() || INAPP || asked || MIC === 'ok' || zFull()) return;
     T.perm(permChange).then(function (s) {
       if (s === 'granted' || s === 'denied') { setMic(s === 'granted' ? 'ok' : 'no'); return; }
       if (asked || !(P || L)) return;
@@ -583,6 +654,7 @@
     if (!P) return;
     if (P.st === 'rec') { if (R) R.stop(); return; }
     if (P.st === 'send' || P.st === 'ask') return;
+    if (zFull()) { P.st = 'idle'; P.res = null; drawSay(); return; }
     if (!T.can()) { noMicSheet(); return; }
     if (MIC === 'no') { P.st = 'idle'; P.res = null; drawSay(); return; }
     hush();
@@ -622,7 +694,7 @@
     if (!scoring()) { show({ self: true, msg: (srv.why || '').trim() }); return; }
     score(c, out).then(show);
   }
-  var WHY = { full: '이번 달에 채점할 수 있는 양을 다 썼어요. 다음 달까지는 모범 발음과 비교하며 연습해 주세요.', day: '오늘 받을 수 있는 채점을 다 받았어요. 점수는 내일 다시 나와요. 비교하며 듣기는 계속할 수 있어요.', off: '', login: '',
+  var WHY = { full: '이번 달에 채점할 수 있는 양을 다 썼어요. 다음 달까지는 모범 발음과 비교하며 연습해 주세요.', day: '오늘 받을 수 있는 채점을 다 받았어요. 점수는 내일 다시 나와요. 비교하며 듣기는 계속할 수 있어요.', zeit: '오늘 말하기 연습 시간을 다 썼어요. 점수는 새벽 4시부터 다시 나와요.', off: '', login: '',
     silent: '무슨 말인지 알아듣지 못했어요. 조금 더 크고 또렷하게 다시 말해 보세요.', busy: '지금 채점하는 사람이 많아요. 잠시 뒤에 다시 말해 보세요.', time: '채점이 오래 걸려서 멈췄어요. 모범 발음과 비교해 보거나 다시 말해 보세요.',
     net: '인터넷 연결이 끊겨 채점하지 못했어요. 모범 발음과 비교해 보세요.', who: '지금은 로그인을 확인할 수 없어요. 모범 발음과 비교해 보세요.', azure: '지금은 채점할 수 없어요. 모범 발음과 비교해 보세요.' };
   /* 채점 서버에 묻기. 서버의 답 { ok: true, s, w } 이나 { e: 까닭 }: 위의 이름 가운데 하나 */
@@ -633,17 +705,18 @@
       /* no: 서버가 받지 않은 로그인 토큰. 한 번은 다른 것(새로 받은 것)으로 다시 보냄 */
       function go(no) { K.token(no).then(function (t) { if (t) send(t, no); else end({ e: K.on() ? 'who' : 'login' }); }); }
       function send(tok, second) {
-        var f = new FormData();
-        f.append('t', text); f.append('k', tok); f.append('a', blob, 'a.wav');
+        var f = new FormData(), z = zTake();
+        f.append('t', text); f.append('k', tok); f.append('a', blob, 'a.wav'); f.append('z', z[0]);
         try {
           W.fetch(SRV + 'score', { method: 'POST', body: f, credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
             var e = j && j.e;
+            z[1](j && j.z);
             if (j && j.ok) end(j);
             else if (e !== 'login') end({ e: WHY[e] === undefined ? 'azure' : e });
             else if (second) K.token(tok).then(function () { end({ e: 'login' }); });
             else go(tok);
-          }, function () { end({ e: 'net' }); });
-        } catch (e) { end({ e: 'azure' }); }
+          }, function () { z[1](); end({ e: 'net' }); });
+        } catch (e) { z[1](); end({ e: 'azure' }); }
       }
       go();
     });
@@ -788,6 +861,7 @@
          res: { score 점수, flu 매끄러움, sent 문장마다의 점수, miss 빠진 낱말 수, stop 문장 가운데에서 멈춘 곳, self 채점하지 않음, mark 스스로 확인, msg } } */
   function startRead(u) {
     var my = L = { u: u, st: 'idle', t0: Date.now() };
+    zOpen();
     drawRead();
     askMic();
     askSrv().then(function () { if (L === my && L.st === 'idle') drawRead(); });
@@ -802,8 +876,8 @@
         : '<button type="button" class="btn sec" data-act="read">' + IC.mic + '다시 읽기</button><a class="btn pri" href="#/' + (nx ? nx.id : u.lv) + '">' + (nx ? '다음 글' : '글 목록') + IC.go + '</a>';
     } else {
       h = '<div class="sc rd ' + st + '"><div class="' + rtCls().replace(' ko', '') + '" id="rt" lang="de">' + textHtml(u, {}) + '</div>' +
-        (st === 'idle' ? '<div class="vb">' + hearBtn('모범 낭독') + voices() + flag('rest', '쉬는 곳') + '</div>' + (MIC === 'no' ? micNo() : joinBox()) : st === 'err' ? '<p class="ms" role="status">' + esc(L.msg) + '</p>' : '') + '</div>';
-      f = st === 'idle' ? MIC === 'no' ? '' : '<button type="button" class="btn pri" data-act="read">' + IC.mic + (ASK ? '마이크를 「허용」해 주세요' : '읽기 시작') + '</button>'
+        (st === 'idle' ? '<div class="vb">' + hearBtn('모범 낭독') + voices() + flag('rest', '쉬는 곳') + '</div>' + (zFull() ? zBox() : MIC === 'no' ? micNo() : joinBox()) : st === 'err' ? '<p class="ms" role="status">' + esc(L.msg) + '</p>' : '') + '</div>';
+      f = st === 'idle' ? zFull() || MIC === 'no' ? '' : '<button type="button" class="btn pri" data-act="read">' + IC.mic + (ASK ? '마이크를 「허용」해 주세요' : '읽기 시작') + '</button>'
         : st === 'ask' ? '<button type="button" class="btn pri" disabled>' + IC.mic + (MIC === 'ok' ? '마이크를 켜고 있어요' : '마이크를 「허용」해 주세요') + '</button>'
         : st === 'rec' ? '<span class="rc" aria-live="off"><i><u id="lv"></u></i><b id="tm">0:00</b></span><button type="button" class="btn stp" data-act="read">' + IC.stop + '다 읽었어요</button>'
         : st === 'send' ? '<p class="wt" role="status"><i></i><span id="wt">' + (scoring() ? '채점하고 있어요' : '소리를 정리하고 있어요') + '</span></p>'
@@ -817,6 +891,7 @@
   function readMic() {
     if (L.st === 'rec') { if (R) R.stop(); return; }
     if (L.st === 'send' || L.st === 'ask') return;
+    if (zFull()) { L.st = 'idle'; L.res = null; drawRead(); return; }
     if (!T.can()) { noMicSheet(); return; }
     hush();
     var my = L, r, t0 = Date.now(), at = 0;
@@ -869,7 +944,7 @@
   }
   function readFail(e) {
     var f = fehl(e);
-    if (/^(full|day|off|login)$/.test(e)) { readShow(f); return; }
+    if (/^(full|day|zeit|off|login)$/.test(e)) { readShow(f); return; }
     L.msg = (e === 'busy' ? '지금 채점하는 사람이 많아요.' : e === 'net' ? '인터넷 연결이 끊겼어요.' : e === 'time' ? '채점이 오래 걸려서 멈췄어요.' : '채점하지 못했어요.') + ' 읽은 소리는 그대로 있으니 잠시 뒤에 「다시 채점받기」를 눌러 주세요.';
     L.st = 'err'; drawRead();
   }
@@ -957,7 +1032,8 @@
     var o = total(), rows = UNITS.filter(function (u) { var x = un(u.id); return x.h || entries(u.id, 'w').length || entries(u.id, 's').length; }), tx = TEXTS.filter(function (u) { return Array.isArray(un(u.id).r) || entries(u.id, 's').length; }), any = rows.length + tx.length;
     function cell(u, k) { var l = items(u, k).length, e = entries(u.id, k), s = e.map(function (x) { return x[0]; }).filter(function (n) { return typeof n === 'number'; }); return !l ? '–' : !e.length ? '<i>0/' + l + '</i>' : (s.length ? '<b class="' + level(avg(s)) + '">' + avg(s) + '점</b>' : '') + '<i>' + e.length + '/' + l + '</i>'; }
     function read(u) { var r = un(u.id).r; return !Array.isArray(r) ? '–' : (typeof r[0] === 'number' ? '<b class="' + level(r[0]) + '">' + r[0] + '점</b>' : '') + '<i>' + (r[5] ? span(r[5]) : '읽음') + '</i>'; }
-    page(back('#/levels', '레벨') + '<div class="hh"><h1>내 기록</h1></div>' + (any ?
+    if (K.on() && Date.now() - zAsk > 60000) zSend(true);
+    page(back('#/levels', '레벨') + '<div class="hh"><h1>내 기록</h1>' + (K.on() ? '<p id="zl">' + zText() + '</p>' : '') + '</div>' + (any ?
       '<div class="stats"><div class="stat"><b>' + o.units + '<small>/' + UNITS.length + '</small></b><span>연습한 소리</span></div><div class="stat"><b>' + o.texts + '<small>/' + TEXTS.length + '</small></b><span>읽은 글</span></div>' +
       '<div class="stat"><b>' + (o.ht ? Math.round(o.hs / o.ht * 100) + '<small>%</small>' : '–') + '</b><span>듣고 구별하기</span></div><div class="stat"><b>' + (o.sc.length ? avg(o.sc) + '<small>점</small>' : '–') + '</b><span>말하기 평균</span></div></div>' +
       (tx.length ? '<h2 class="h2">레벨별 글</h2><div class="tb t3"><table><thead><tr><th>글</th><th>문장</th><th>문단</th></tr></thead><tbody>' + tx.map(function (u) { return '<tr><th><a href="#/' + u.id + '">' + esc(nameOf(u)) + '</a></th><td>' + cell(u, 's') + '</td><td>' + read(u) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '') +
@@ -1042,6 +1118,7 @@
       '<section class="bx"><h2>A1 – C1: 글 하나를 세 단계로</h2><ol><li><b>듣기</b> 글을 보며 끝까지 들어요. 「쉬는 곳」을 켜면 어디에서 끊어 읽는지 나와요.</li><li><b>한 문장씩 말하기</b> 문장을 듣고 따라 말해요.</li><li><b>이어서 읽기</b> 글 전체를 한 번에 소리 내어 읽어요. 다 읽고 나면 낱말마다 색이 나오고, 낱말을 누르면 내 소리와 모범 발음을 견줘 들을 수 있어요.</li></ol></section>' +
       '<section class="bx"><h2>점수 읽기</h2><p>점수는 원어민의 소리와 얼마나 비슷한지를 0점에서 100점으로 나타낸 것이에요. 이 앱은 80점이 넘으면 좋은 발음으로 봐요. 글자의 색으로 어느 소리가 달랐는지 볼 수 있어요. 색이 없는 낱말은 점수를 매기지 못한 것이에요.</p><p>「이어서 읽기」에는 「매끄러움」이 함께 나와요. 낱말 사이가 끊기지 않고 고르게 이어졌는지를 본 점수예요. 「멈춘 곳」은 쉼표나 「쉬는 곳」이 아닌데 멈춘 자리예요.</p><p>주변이 시끄럽거나 마이크가 멀면 점수가 낮게 나와요. 같은 낱말도 말할 때마다 몇 점씩 달라지니, 한 번의 점수보다 여러 번 말하면서 나아지는지를 보세요.</p></section>' +
       '<section class="bx"><h2>소리의 모양</h2><p>말한 다음에 나오는 두 그림은 내 소리와 모범 발음의 세기를 같은 시간 길이로 그린 것이에요. 긴 모음을 충분히 길게 냈는지, 자음 사이에 없는 모음이 들어가지 않았는지 비교해 보세요. 「단어의 강세」와 「문장의 멜로디」에서는 높낮이가 선으로 함께 나와요.</p></section>' +
+      '<section class="bx"><h2>하루 연습 시간</h2><p>회원은 말하기를 하루 ' + zMin() + '분까지 연습할 수 있어요. 말하는 화면에서 연습한 시간만 세고, 듣기와 소리 설명, 채점을 기다리는 시간은 세지 않아요. 시간은 새벽 4시에 새로 시작돼요.</p></section>' +
       '<section class="bx"><h2>발음 점수</h2>' + (K.on() ? '<button type="button" class="sw" role="switch" aria-checked="' + (ok !== 0) + '" data-act="okswitch"><span>말하고 나서 점수 받기</span><i></i></button>'
         : '<p>' + (K.ended() ? '로그인이 끝났어요. 다시 로그인하면 발음 점수가 나와요.' : '회원으로 로그인하면 말하고 나서 점수가 나와요. 로그인하지 않아도 모범 발음과 번갈아 들으며 연습할 수 있어요.') + '</p>' + joinLinks()) + '</section>' +
       '<div class="actions"><a class="btn pri" href="#/levels">연습 고르기' + IC.go + '</a></div>');
@@ -1131,13 +1208,13 @@
   if (W.SODAPortal && W.SODAPortal.onChange) W.SODAPortal.onChange(function () { load(); });
   /* 다른 창에서 로그인하거나 로그아웃했을 때: 점수 안내를 새로 */
   var was = K.on();
-  function login() { var o = K.on(); if (o === was) return; was = o; seenIn(); if (P && (P.st === 'idle' || P.st === 'res')) drawSay(); else if (L && (L.st === 'idle' || L.st === 'res')) drawRead(); else if (view && view.v === 'guide') vGuide(); }
+  function login() { var o = K.on(); if (o === was) return; was = o; seenIn(); if (o && (P || L)) zSend(true); if (P && (P.st === 'idle' || P.st === 'res')) drawSay(); else if (L && (L.st === 'idle' || L.st === 'res')) drawRead(); else if (view && view.v === 'guide') vGuide(); }
   W.addEventListener('storage', login); W.addEventListener('focus', login);
   D.addEventListener('visibilitychange', function () {
-    if (D.visibilityState === 'hidden') { hush(); if (R) R.stop(); endLog(); }
+    if (D.visibilityState === 'hidden') { hush(); if (R) R.stop(); endLog(); if (P || L) zSend(); }
     else if (P && !Object.keys(P.nw).length) P.t0 = Date.now();
   });
-  W.addEventListener('pagehide', function () { hush(); if (R) { R.kill(); R = null; } endLog(); });
-  if (TEST) W.__aus = { P: function () { return P; }, Q: function () { return Q; }, L: function () { return L; }, H: function () { return H; }, au: au, ZEIT: ZEIT, TEXTS: TEXTS, S: function () { return S; }, srv: srv, T: T, U: U, UNITS: UNITS, readScore: readScore, item: item, endNote: endNote, wantUp: wantUp, src: src, weakList: weakList, K: K, mic: function (v) { if (v !== undefined) setMic(v); return [MIC, ASK, asked]; } };
+  W.addEventListener('pagehide', function () { if (P || L) zSend(); hush(); if (R) { R.kill(); R = null; } endLog(); });
+  if (TEST) W.__aus = { P: function () { return P; }, Q: function () { return Q; }, L: function () { return L; }, H: function () { return H; }, au: au, ZEIT: ZEIT, TEXTS: TEXTS, S: function () { return S; }, srv: srv, T: T, U: U, UNITS: UNITS, readScore: readScore, item: item, endNote: endNote, wantUp: wantUp, src: src, weakList: weakList, K: K, mic: function (v) { if (v !== undefined) setMic(v); return [MIC, ASK, asked]; }, zeit: function (n) { if (n) { zNow().n += n; zTell(); } return [zSum(), zMax, zNow()]; } };
   route();
 })();
