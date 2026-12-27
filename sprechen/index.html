@@ -189,7 +189,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .cover .demo{animation-delay:.12s}.cover .steps{animation-delay:.22s}.cover .fine{animation-delay:.3s}
 @keyframes cin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cover .hero>*,.cover .steps,.cover .fine,.cover .demo .wave i{animation:none}.cover .go,.cover .go svg{transition:none}}
-.lvl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:var(--panel)}
+.lvl{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:var(--panel)}
 .lvl i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
 .lvl.a1 i{background:var(--a1)}.lvl.a2 i{background:var(--a2)}.lvl.b1 i{background:var(--b1)}.lvl.b2 i{background:var(--b2)}.lvl.c1 i{background:var(--c1)}
 .login{max-width:420px;margin:24px auto 0}
@@ -233,6 +233,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .choice input{margin-right:8px}
 .choice b{font-weight:600}
 .choice small{display:block;color:var(--muted);margin-left:24px}
+.choices.fotos{grid-template-columns:1fr 1fr}
+.choice img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;border-radius:8px;margin-top:8px;padding:6px}
+.foto{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.foto img{display:block;width:auto;height:auto;max-width:100%;max-height:min(52vh,420px);margin:0 auto}
+/* 연습 중에는 사진을 과제지 맨 위에 둡니다(휴대폰에서 덜 내려도 보이게). */
+#exTask:has(.foto){display:flex;flex-direction:column}
+#exTask .foto{order:-1;margin:0 0 12px}
 
 /* 과제지 */
 .sheet{border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--bg-2);font-size:15px;line-height:1.6}
@@ -544,6 +551,9 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
 
 .cards4 div{overflow-wrap:normal;word-break:normal;hyphens:none}
 .cards4 div,.cards4 div.wide{grid-column:1/-1;text-align:left;font-size:16px;line-height:1.5;padding:10px 16px}
+/* 짧은 단어 카드가 여섯 장 이상이면(telc A2) 한 줄에 여러 장을 놓습니다. */
+.cards4.kurz{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))}
+.cards4.kurz div{grid-column:auto}
 
 
 /* ---------- A1 단계 대화(GRAMMATIK KURS 과제 말하기 연습) · 연습 화면 #gdCard, 준비 화면 ol.gd-prep ---------- */
@@ -2963,8 +2973,8 @@ const EXAMS = [
   );
 })();
 
-/* 시험 데이터 확장: Goethe B1 · Modelltest 3, 4, 5
-   - 과제지 원문(Teil 1 상황·요점, Teil 2 주제와 Folie 지시문, Teil 3 지시문)은 SODA-Goethe 저장소의 Goethe B1 Modelltest 3·4·5 PDF(Sprechen Kandidatenblätter)에서 옮겼습니다.
+/* 시험 데이터 확장: Goethe B1 · Modelltest 3~20
+   - 과제지 원문(Teil 1 상황·요점, Teil 2 주제와 Folie 지시문, Teil 3 지시문)은 SODA-Goethe 저장소의 Goethe B1 Modelltest 3~20 PDF(Sprechen Kandidatenblätter)에서 옮겼습니다.
    - 파트너의 의견과 구체적인 아이디어, 진행 문구, 점검용 정규식, 추가 질문 목록은 직접 썼습니다.
    - 구조는 exams2.js의 Goethe B1 Modelltest 2와 같습니다. exams.js(Modelltest 1)의 Teil 중 주제와 무관한 부분(Teil 2·3의 진행 방식, 규칙 기반 점검, 평가 기준)은 그대로 가져와 씁니다. */
 (function () {
@@ -3295,6 +3305,212 @@ const EXAMS = [
       ]
     }
   );
+
+  /* ====================================================================== Goethe B1 · Modelltest 11~20 (2026-12-27)
+     과제지 원문은 SODA-Goethe의 Goethe B1 Modelltest 11~20 PDF 14~16쪽에서 옮겼습니다. 같은 틀에 회차마다 다른 부분만 적습니다.
+     themen: [Thema 1, Thema 2], 하나는 [독일어 제목, 한국어 제목, [시험관의 추가 질문 2개]] */
+  function b1(n, plan, themen) {
+    const items = themen.map((x, i) => ({ id: String(i + 1), de: x[0], hint: '', ko: 'Thema ' + (i + 1) + ' · ' + x[1] }));
+    return {
+      id: 'goethe-b1-' + n, org: 'Goethe', level: 'B1', mdt: n,
+      name: 'Goethe-Zertifikat B1', short: 'Goethe B1', label: 'Goethe-Zertifikat B1, Modelltest ' + n,
+      ko: 'Goethe B1 · Sprechen', lead_ko: '함께 계획하고, 5장 발표를 하고, 피드백과 질문으로 이어 갑니다.',
+      teile: [teil1(plan), teil2(items), teil3(items, { '1': themen[0][2], '2': themen[1][2] })]
+    };
+  }
+  const PLAN_KO = ' 제안하고, 파트너 제안에 반응하고, 함께 결정합니다.';
+
+  EXAMS.push(
+    b1(11, {
+      summary_ko: '서로 아직 잘 모르는 새 수강생들을 위한 게임의 밤(Spieleabend)을 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Die neuen Teilnehmerinnen und Teilnehmer in Ihrem Deutschkurs kennen sich noch kaum. Sie und Ihr Partner/Ihre Partnerin möchten deshalb einen gemeinsamen Spieleabend organisieren.',
+      title: 'Einen Spieleabend organisieren',
+      points: ['Wann und wo?', 'Welche Spiele passen für alle?', 'Essen und Getränke?', 'Wie informieren wir die anderen?'],
+      introSit: 'Die neuen Teilnehmerinnen und Teilnehmer in Ihrem Deutschkurs kennen sich noch kaum.',
+      introWhat: 'einen gemeinsamen Spieleabend.',
+      procWhat: 'den Spieleabend',
+      plan: 'einen Spieleabend für euren Deutschkurs, weil sich die neuen Teilnehmerinnen und Teilnehmer noch kaum kennen',
+      leit: 'Wann und wo? Welche Spiele passen für alle? Essen und Getränke? Wie informieren wir die anderen?',
+      ideas: 'Du würdest gern am Freitagabend um neunzehn Uhr im Kursraum spielen, weil er nichts kostet und alle den Weg kennen (du fragst im Büro der Sprachschule, ob ihr ihn benutzen dürft). Du möchtest Spiele mit einfachen Regeln nehmen, für die man nicht viel Deutsch braucht, zum Beispiel Karten- und Würfelspiele, und am Anfang ein kurzes Spiel mit Namen, damit sich alle kennenlernen. Jeder bringt eine Kleinigkeit zu essen mit, die Getränke kauft ihr zusammen (zwei Euro pro Person). Die anderen informierst du in der Chatgruppe vom Kurs und mit einem Zettel an der Tür.',
+      opener: 'Sollen wir zuerst überlegen, wann und wo wir spielen?',
+      groups: [/(\bwann\b|\bwo\b|freitag|samstag|sonntag|donnerstag|wochenende|uhr|kursraum|sprachschule|bei mir|bei dir|zu hause|café)/, /(spiele\b|spiel\b|spielen wir|karten|würfel|brettspiel|quiz|\buno\b|schach|regeln|memory|pantomime|gruppen|mannschaft)/, /(essen|getränke|trinken|mitbring|bringt|kuchen|chips|pizza|snack|kleinigkeit|saft|wasser|obst)/, /(informier|nachricht|chat|gruppe schreiben|e-mail|zettel|plakat|einlad|bescheid|handzettel|aushang|sagen wir)/],
+      topicsKo: '네 가지 Leitpunkt(시간·장소, 게임 종류, 음식과 음료, 알리는 방법)를 모두 다뤘다'
+    }, [
+      ['In einer Wohngemeinschaft leben?', '셰어하우스(Wohngemeinschaft)에서 살기', ['Welche Regeln braucht man Ihrer Meinung nach in einer Wohngemeinschaft?', 'Mit was für Menschen würden Sie gern zusammenwohnen?']],
+      ['Jeden Tag frühstücken?', '매일 아침 식사하기', ['Was frühstücken Sie gern, wenn Sie viel Zeit haben?', 'Sollten Schulen den Kindern ein kostenloses Frühstück anbieten? Was meinen Sie?']]
+    ]),
+
+    b1(12, {
+      summary_ko: '3주 뒤에 끝나는 독일어 수업을 기념하는 작은 요리책(모두의 고향 요리법)을 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Ihr Deutschkurs geht in drei Wochen zu Ende. Sie und Ihr Partner/Ihre Partnerin möchten zur Erinnerung ein kleines Kochbuch mit Rezepten aus den Heimatländern aller Teilnehmenden machen.',
+      title: 'Ein Kochbuch für den Kurs machen',
+      points: ['Welche Rezepte?', 'Wer schreibt die Texte?', 'Fotos oder Zeichnungen?', 'Drucken: wo und wer bezahlt?'],
+      introSit: 'Ihr Deutschkurs geht in drei Wochen zu Ende.',
+      introWhat: 'zur Erinnerung ein kleines Kochbuch mit Rezepten aus den Heimatländern aller Teilnehmenden.',
+      procWhat: 'das Kochbuch für den Kurs',
+      plan: 'ein kleines Kochbuch mit Rezepten aus den Heimatländern aller Teilnehmenden, als Erinnerung an euren Deutschkurs, der in drei Wochen zu Ende geht',
+      leit: 'Welche Rezepte? Wer schreibt die Texte? Fotos oder Zeichnungen? Drucken: wo und wer bezahlt?',
+      ideas: 'Du findest, jeder soll ein einfaches Rezept aus seinem Heimatland geben, das man mit Zutaten aus einem deutschen Supermarkt kochen kann (von dir kommen Pierogi mit Kartoffeln und Quark). Jeder schreibt sein Rezept selbst, zwei Personen korrigieren die Texte, und am Ende liest die Lehrerin alles noch einmal. Du möchtest lieber Fotos als Zeichnungen, weil man dann sieht, wie das Essen aussehen soll. Drucken könnt ihr in einem Copyshop in der Nähe; du fragst dort nach dem Preis, und jeder bezahlt sein eigenes Buch (ungefähr fünf Euro). Die Rezepte sollen bis Ende nächster Woche fertig sein.',
+      opener: 'Sollen wir zuerst überlegen, welche Rezepte wir nehmen?',
+      groups: [/(rezepte\b|rezept\b|gericht|vorspeise|hauptgericht|nachspeise|nachtisch|suppe|kuchen|salat|zutaten|kimchi|bibimbap|bulgogi|pierogi)/, /(schreib|\btexte?\b|korrigier|übersetz|lehrerin|lehrer|tippen|computer)/, /(foto|fotografier|zeichn|\bbild|malen|kamera)/, /(druck|copyshop|kopier|bezahl|kosten|kostet|euro|\bgeld\b|preis|\bpdf\b)/],
+      topicsKo: '네 가지 Leitpunkt(요리법 고르기, 글 쓰기, 사진 또는 그림, 인쇄와 비용)를 모두 다뤘다'
+    }, [
+      ['Für den Beruf umziehen?', '직장 때문에 이사하기', ['Was würde Ihnen nach einem Umzug in eine andere Stadt am meisten fehlen?', 'Wie kann eine Firma neuen Mitarbeitern beim Umzug helfen? Was meinen Sie?']],
+      ['Ein Instrument lernen?', '악기 배우기', ['Welches Instrument hören Sie besonders gern, und warum?', 'Sollten alle Kinder in der Schule ein Instrument lernen? Was meinen Sie?']]
+    ]),
+
+    b1(13, {
+      summary_ko: '어둡고 아늑하지 않은 교실을 어학원에서 받은 100유로로 꾸미는 일을 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Ihr Kursraum ist ziemlich dunkel und ungemütlich. Die Sprachschule gibt Ihrem Kurs hundert Euro, damit Sie den Raum selbst verschönern können. Sie und Ihr Partner/Ihre Partnerin sollen das organisieren.',
+      title: 'Den Kursraum verschönern',
+      points: ['Was wollen wir verändern?', 'Was müssen wir kaufen?', 'Wann machen wir das?', 'Wer hilft mit?'],
+      introSit: 'Ihr Kursraum ist ziemlich dunkel und ungemütlich. Die Sprachschule gibt Ihrem Kurs hundert Euro, damit Sie den Raum selbst verschönern können.',
+      introWhat: 'zusammen, wie Sie den Raum schöner machen.',
+      procWhat: 'die Verschönerung des Kursraums',
+      plan: 'die Verschönerung eures Kursraums, der ziemlich dunkel und ungemütlich ist; die Sprachschule gibt euch dafür hundert Euro',
+      leit: 'Was wollen wir verändern? Was müssen wir kaufen? Wann machen wir das? Wer hilft mit?',
+      ideas: 'Du findest, der Raum braucht vor allem mehr Licht und Farbe: Du würdest eine Wand hellgelb streichen, zwei Lampen aufstellen, Pflanzen auf die Fensterbank stellen und eine Weltkarte aufhängen, auf der jeder sein Heimatland zeigt. Farbe und Pinsel kosten im Baumarkt ungefähr vierzig Euro, die Lampen könnt ihr gebraucht kaufen, und die Pflanzen bringt ihr von zu Hause mit, damit das Geld reicht. Du würdest das am übernächsten Samstag ab zehn Uhr machen, weil dann kein Unterricht ist. Du fragst die Sprachschule, ob ihr streichen dürft, und in der Kursgruppe, wer mithelfen kann; fünf oder sechs Personen reichen.',
+      opener: 'Sollen wir zuerst überlegen, was wir verändern wollen?',
+      groups: [/(veränder|licht|lampe|\bhell|farbe|streichen|\bwand\b|wände|pflanz|\bbild|poster|vorhang|vorhänge|teppich|möbel|sofa|weltkarte)/, /(kaufen|einkauf|baumarkt|euro|kosten|kostet|gebraucht|\bgeld\b|teuer|billig|pinsel)/, /(\bwann\b|samstag|sonntag|freitag|wochenende|\buhr\b|nach dem unterricht|ferien|nächste woche|nachmittag|vormittag)/, /(\bwer\b|hilft|helfen|mithelf|mitmach|kursgruppe|personen|\bleute\b|freiwillig)/],
+      topicsKo: '네 가지 Leitpunkt(바꿀 것, 살 것, 작업 날짜, 도울 사람)를 모두 다뤘다'
+    }, [
+      ['Urlaub: Zelt oder Hotel?', '휴가: 텐트 또는 호텔', ['Für wen ist ein Urlaub im Zelt nicht geeignet? Was meinen Sie?', 'Was nehmen Sie auf jede Reise mit, und warum?']],
+      ['In der Wohnung die Schuhe ausziehen?', '집 안에서 신발 벗기', ['Was machen Sie, wenn Ihre Gäste die Schuhe nicht ausziehen?', 'Welche Regeln gibt es in Ihrem Heimatland noch für Gäste?']]
+    ]),
+
+    b1(14, {
+      summary_ko: '6월 거리 축제 무대에서 독일어 반이 할 15분짜리 공연을 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Im Juni findet in Ihrer Stadt ein großes Straßenfest statt. Ihr Deutschkurs darf dort fünfzehn Minuten lang auf der Bühne etwas vorführen. Sie und Ihr Partner/Ihre Partnerin sollen den Auftritt organisieren.',
+      title: 'Einen Auftritt beim Straßenfest planen',
+      points: ['Was führen wir vor? (Lied, Tanz, Theater, …)', 'Wann und wo üben wir?', 'Was ziehen wir an?', 'Wer macht was?'],
+      introSit: 'Im Juni findet in Ihrer Stadt ein großes Straßenfest statt. Ihr Deutschkurs darf dort fünfzehn Minuten lang auf der Bühne etwas vorführen.',
+      introWhat: 'den Auftritt.',
+      procWhat: 'den Auftritt beim Straßenfest',
+      plan: 'einen Auftritt eures Deutschkurses beim Straßenfest im Juni; ihr dürft dort fünfzehn Minuten lang auf der Bühne etwas vorführen',
+      leit: 'Was führen wir vor (Lied, Tanz, Theater)? Wann und wo üben wir? Was ziehen wir an? Wer macht was?',
+      ideas: 'Du würdest gern zwei Lieder singen, eins auf Deutsch und eins mit Strophen in mehreren Sprachen, weil dabei alle mitmachen können, auch wer schüchtern ist. Dazwischen könnten drei Leute eine kurze lustige Szene über den ersten Tag in Deutschland spielen. Üben würdest du ab nächster Woche immer mittwochs nach dem Unterricht eine Stunde im Kursraum und kurz vor dem Fest einmal auf der richtigen Bühne. Anziehen könnten alle ein weißes Hemd und dazu etwas Typisches aus ihrem Heimatland. Du suchst die Lieder aus und bringst einen Lautsprecher mit; ihr braucht noch jemanden, der Gitarre spielt, und jemanden, der die Gruppe auf der Bühne vorstellt.',
+      opener: 'Sollen wir zuerst überlegen, was wir vorführen?',
+      groups: [/(\blied|\bsingen|\btanz|theater|szene|sketch|gedicht|\bmusik|vorführen|\bstück\b)/, /(üben|\bprobe|proben|nach dem unterricht|kursraum|mittwoch|dienstag|donnerstag|samstag|pro woche|\buhr\b)/, /(anziehen|\bziehen wir\b|kleidung|\bkleid|kostüm|hemd|t-shirt|\bweiß|schwarz|tracht|hanbok|\bhose|\bschuhe)/, /(ich könnte|ich kann|ich mache|übernehm|übernimm|kümmer|\bwer\b|du könntest|kannst du|gitarre|anmelden|lautsprecher)/],
+      topicsKo: '네 가지 Leitpunkt(공연 내용, 연습 시간·장소, 의상, 역할 나누기)를 모두 다뤘다'
+    }, [
+      ['Im Restaurant getrennt bezahlen?', '식당에서 따로 계산하기', ['Was machen Sie, wenn jemand im Restaurant sein Geld vergessen hat?', 'Wie viel Trinkgeld sollte man im Restaurant geben? Was meinen Sie?']],
+      ['Mit Kollegen auch privat befreundet sein?', '동료와 사적으로도 친구로 지내기', ['Worüber sprechen Sie mit Kollegen lieber nicht?', 'Sollte ein Chef mit seinen Mitarbeitern befreundet sein? Was meinen Sie?']]
+    ]),
+
+    b1(15, {
+      summary_ko: '친구 네 명과 함께 빌린 호숫가 별장에서 보낼 10월 마지막 주말을 파트너와 함께 준비합니다.' + PLAN_KO,
+      situation: 'Sie haben zusammen mit vier Freunden für das letzte Wochenende im Oktober ein Ferienhaus am See gemietet. Dort gibt es weit und breit keinen Supermarkt. Sie und Ihr Partner/Ihre Partnerin sollen das Wochenende vorbereiten.',
+      title: 'Ein Wochenende im Ferienhaus vorbereiten',
+      points: ['Wie kommen wir hin?', 'Was nehmen wir zum Essen mit?', 'Was machen wir, wenn es regnet?', 'Wer schläft wo?'],
+      introSit: 'Sie haben zusammen mit vier Freunden für das letzte Wochenende im Oktober ein Ferienhaus am See gemietet. Dort gibt es weit und breit keinen Supermarkt.',
+      introWhat: 'dieses Wochenende.',
+      procWhat: 'das Wochenende im Ferienhaus',
+      plan: 'das letzte Wochenende im Oktober in einem Ferienhaus am See, das ihr zusammen mit vier Freunden gemietet habt; ihr seid also sechs Personen, und in der Nähe gibt es keinen Supermarkt',
+      leit: 'Wie kommen wir hin? Was nehmen wir zum Essen mit? Was machen wir, wenn es regnet? Wer schläft wo?',
+      ideas: 'Du würdest gern mit zwei Autos fahren, weil ihr viel Gepäck und Essen habt (ein Freund hat ein Auto, das zweite könnt ihr mieten, und ihr teilt die Kosten durch sechs), und am Freitag um siebzehn Uhr losfahren. Vorher kauft ihr alles ein: Nudeln, Gemüse, Brot, Käse, Eier, Kaffee und genug Wasser; du schreibst die Einkaufsliste. Am Freitagabend gibt es Suppe, am Samstag könnt ihr grillen. Bei Regen möchtest du Karten spielen, Filme ansehen und zusammen einen Kuchen backen, deshalb bringst du Spiele und deinen Laptop mit. Wenn A nichts anderes sagt, hat das Haus drei Zimmer mit je zwei Betten; wer schnarcht, schläft im kleinsten Zimmer.',
+      opener: 'Sollen wir zuerst überlegen, wie wir hinkommen?',
+      groups: [/(\bautos?\b|\bzug\b|\bbus\b|fahren|hinkommen|kommen wir hin|mitfahr|\bbahn|abfahr|losfahr|benzin)/, /(nudeln|\bbrot|gemüse|einkauf|\bliste|kochen|grill|frühstück|getränke|wasser|käse|\beier\b|suppe|kühlschrank|zum essen|essen mit)/, /(\bregen|regnet|karten spielen|\bspiele\b|\bfilm|drinnen|sauna|backen|museum|schlechtes wetter|schlechtem wetter)/, /(schläf|schlafen|zimmer|\bbett|sofa|schlafsack|matratze|schnarch)/],
+      topicsKo: '네 가지 Leitpunkt(가는 방법, 가져갈 음식, 비 올 때 할 일, 방 배정)를 모두 다뤘다'
+    }, [
+      ['Einmal pro Woche oder jeden Tag einkaufen?', '장보기: 일주일에 한 번 또는 매일', ['Was machen Sie, damit Sie keine Lebensmittel wegwerfen müssen?', 'Sollten die Geschäfte auch am Sonntag geöffnet sein? Was meinen Sie?']],
+      ['Immer in derselben Firma arbeiten?', '평생 한 회사에서 일하기', ['Was muss eine Firma bieten, damit die Mitarbeiter lange bleiben?', 'Aus welchem Grund würden Sie sofort eine neue Stelle suchen?']]
+    ]),
+
+    b1(16, {
+      summary_ko: '독일어 반이 도시를 소개하는 어학원 홈페이지용 짧은 영상을 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Ihre Sprachschule möchte auf ihrer Internetseite ein kurzes Video zeigen, in dem Ihr Deutschkurs die Stadt vorstellt. Sie und Ihr Partner/Ihre Partnerin sollen das Video planen.',
+      title: 'Ein Video über die Stadt drehen',
+      points: ['Welche Orte zeigen wir?', 'Wer spricht vor der Kamera?', 'Wann und womit filmen wir?', 'Was tun wir bei schlechtem Wetter?'],
+      introSit: 'Ihre Sprachschule möchte auf ihrer Internetseite ein kurzes Video zeigen, in dem Ihr Deutschkurs die Stadt vorstellt.',
+      introWhat: 'dieses Video.',
+      procWhat: 'das Video über die Stadt',
+      plan: 'ein kurzes Video für die Internetseite eurer Sprachschule, in dem euer Deutschkurs die Stadt vorstellt',
+      leit: 'Welche Orte zeigen wir? Wer spricht vor der Kamera? Wann und womit filmen wir? Was tun wir bei schlechtem Wetter?',
+      ideas: 'Du würdest gern vier Orte zeigen: den Marktplatz, den Park am Fluss, die Stadtbibliothek und ein kleines Café, in dem ihr nach dem Unterricht oft sitzt. Vor der Kamera sollen vier Leute sprechen, an jedem Ort eine andere Person und nur drei oder vier Sätze, die man vorher übt; wer nicht gern spricht, filmt oder schreibt die Texte. Filmen würdest du am Samstag ab zehn Uhr mit einem guten Handy und einem kleinen Stativ (das hast du), weil eine richtige Kamera zu teuer ist. Bei schlechtem Wetter filmt ihr zuerst in der Bibliothek und im Café und den Rest am nächsten Samstag.',
+      opener: 'Sollen wir zuerst überlegen, welche Orte wir zeigen?',
+      groups: [/(marktplatz|\bpark\b|fluss|bibliothek|\bcafé|museum|kirche|\bturm|altstadt|bahnhof|\borte\b|sehenswürdig|brücke|rathaus)/, /(\bwer\b[^.?!]{0,30}(spricht|sprechen)|vor der kamera|interview|moderat|\bsätze\b|ich (spreche|könnte sprechen|möchte sprechen)|sprechen (alle|wir|die))/, /(handy|smartphone|stativ|filmen|mikrofon|drohne|samstag|sonntag|\buhr\b|vormittag|nachmittag|wochenende)/, /(\bregen|regnet|wetter|verschieb|drinnen|regenschirm|\bsonne)/],
+      topicsKo: '네 가지 Leitpunkt(보여 줄 장소, 카메라 앞에서 말할 사람, 촬영 시간과 장비, 날씨가 나쁠 때)를 모두 다뤘다'
+    }, [
+      ['Früh aufstehen oder lange schlafen?', '일찍 일어나기 또는 늦잠 자기', ['Wie viele Stunden Schlaf brauchen Sie, damit es Ihnen gut geht?', 'Sollte die Schule am Morgen später anfangen? Was meinen Sie?']],
+      ['Sollen Kinder mit zwei Sprachen aufwachsen?', '아이를 두 언어로 키우기', ['Welche Sprachen sollten Kinder heute unbedingt lernen, und warum?', 'Was können Eltern tun, wenn ihr Kind eine der beiden Sprachen nicht sprechen will?']]
+    ]),
+
+    b1(17, {
+      summary_ko: '한 해 동안 독일어 반에서 찍은 사진으로 시립 도서관에서 열 전시회를 파트너와 함께 준비합니다.' + PLAN_KO,
+      situation: 'In Ihrem Deutschkurs sind in diesem Jahr viele Fotos entstanden. Die Stadtbibliothek stellt Ihnen dafür einen Monat lang einen Raum zur Verfügung. Sie und Ihr Partner/Ihre Partnerin sollen die Ausstellung vorbereiten.',
+      title: 'Eine Fotoausstellung organisieren',
+      points: ['Welches Thema hat die Ausstellung?', 'Wer wählt die Fotos aus?', 'Wen laden wir zur Eröffnung ein?', 'Was bieten wir den Gästen an?'],
+      introSit: 'In Ihrem Deutschkurs sind in diesem Jahr viele Fotos entstanden. Die Stadtbibliothek stellt Ihnen dafür einen Monat lang einen Raum zur Verfügung.',
+      introWhat: 'die Ausstellung.',
+      procWhat: 'die Fotoausstellung',
+      plan: 'eine Ausstellung mit Fotos aus eurem Deutschkurs; die Stadtbibliothek gibt euch dafür einen Monat lang einen Raum',
+      leit: 'Welches Thema hat die Ausstellung? Wer wählt die Fotos aus? Wen laden wir zur Eröffnung ein? Was bieten wir den Gästen an?',
+      ideas: 'Du würdest das Thema „Unser erstes Jahr in Deutschland“ nehmen, weil dazu jeder etwas erzählen kann. Jeder gibt drei Fotos ab, und eine kleine Gruppe aus vier Leuten wählt am Ende ungefähr dreißig aus. Vorher fragst du alle, ob man sie auf den Fotos zeigen darf. Unter jedem Foto steht ein Satz auf Deutsch. Zur Eröffnung möchtest du die anderen Kurse, eure Familien und Freunde, die Lehrerinnen und jemanden von der Zeitung einladen. Anbieten würdest du Saft, Wasser und Kleinigkeiten aus verschiedenen Ländern; die Getränke bezahlt ihr zusammen, und jemand aus dem Kurs macht ein bisschen Musik.',
+      opener: 'Sollen wir zuerst überlegen, welches Thema die Ausstellung hat?',
+      groups: [/(\bthema|jahr in deutschland|ausflüge|\breisen|\balltag|menschen|\bnatur|\bfeste\b|\btitel|\bmotto)/, /(auswähl|wählt|wählen|aussuch|abstimm|jeder gibt|drei fotos|\bbeste|besten fotos)/, /(einladen|laden wir|einlad|gäste einl|familie|freunde|lehrerin|lehrer|zeitung|bürgermeister|nachbarn|andere kurse|anderen kurse)/, /(anbieten|bieten wir|getränke|\bsaft|wasser|kuchen|snack|\bsekt|\bessen\b|kaffee|brötchen|\bobst|häppchen)/],
+      topicsKo: '네 가지 Leitpunkt(전시 주제, 사진 고를 사람, 개막 행사 초대, 손님 대접)를 모두 다뤘다'
+    }, [
+      ['Am Wochenende nur ausruhen?', '주말에는 쉬기만 하기', ['Was machen Sie, wenn es am Wochenende den ganzen Tag regnet?', 'Was würden Sie machen, wenn das Wochenende drei Tage lang wäre?']],
+      ['Noch Briefe mit der Hand schreiben?', '아직도 손으로 편지 쓰기', ['Wem würden Sie gern einmal einen langen Brief schreiben, und warum?', 'Sollten Kinder in der Schule noch eine schöne Handschrift lernen? Was meinen Sie?']]
+    ]),
+
+    b1(18, {
+      summary_ko: '발이 부러진 이웃을 도와, 토요일에 일곱 살이 되는 딸의 생일잔치를 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Die Tochter Ihrer Nachbarin wird am Samstag sieben Jahre alt. Ihre Nachbarin hat sich aber den Fuß gebrochen und kann das Fest nicht allein vorbereiten. Sie und Ihr Partner/Ihre Partnerin möchten ihr helfen.',
+      title: 'Einen Kindergeburtstag vorbereiten',
+      points: ['Wo feiern die Kinder?', 'Welche Spiele machen wir?', 'Was gibt es zu essen und zu trinken?', 'Wer kümmert sich um das Geschenk?'],
+      introSit: 'Die Tochter Ihrer Nachbarin wird am Samstag sieben Jahre alt. Ihre Nachbarin hat sich aber den Fuß gebrochen und kann das Fest nicht allein vorbereiten.',
+      introWhat: 'den Kindergeburtstag.',
+      procWhat: 'den Kindergeburtstag',
+      plan: 'den siebten Geburtstag der Tochter eurer Nachbarin am Samstag; die Nachbarin hat sich den Fuß gebrochen und kann das Fest nicht allein vorbereiten',
+      leit: 'Wo feiern die Kinder? Welche Spiele machen wir? Was gibt es zu essen und zu trinken? Wer kümmert sich um das Geschenk?',
+      ideas: 'Du würdest gern im Hof hinter dem Haus feiern, weil die Kinder dort laut sein und rennen können, und bei Regen in der Wohnung der Nachbarin, damit sie mit ihrem Fuß nicht weit gehen muss. Als Spiele möchtest du eine Schatzsuche, Topfschlagen und Stopptanz machen; die Schatzsuche bereitest du vor. Zu essen gibt es Kuchen, später kleine Pizzen und Obst, zu trinken Apfelschorle und Wasser, aber keine Cola. Den Kuchen backst du, und vorher fragst du, ob ein Kind etwas nicht essen darf. Als Geschenk findest du ein Buch oder ein Springseil gut; ihr fragt die Mutter nach einem Wunsch, und jeder von euch gibt zehn Euro.',
+      opener: 'Sollen wir zuerst überlegen, wo die Kinder feiern?',
+      groups: [/(\bhof\b|garten|wohnung|\bpark\b|spielplatz|draußen|drinnen|zu hause|bei mir|bei der nachbarin|schwimmbad)/, /(\bspiele\b|\bspiel\b|schatzsuche|topfschlagen|\btanz|luftballon|verstecken|fußball|basteln|\bmalen|\bquiz|reise nach jerusalem)/, /(kuchen|\bessen\b|trinken|\bsaft|wasser|pizza|pommes|\bobst|torte|\beis\b|würstchen|getränke|schorle|süßigkeiten)/, /(geschenk|schenken|\bbuch\b|puppe|spielzeug|wünscht sich|\bwunsch|einpacken|springseil)/],
+      topicsKo: '네 가지 Leitpunkt(잔치 장소, 놀이, 음식과 음료, 선물 담당)를 모두 다뤘다'
+    }, [
+      ['Ein gemeinsames Konto für Paare?', '부부·커플의 공동 계좌', ['Wer sollte in einer Familie über teure Einkäufe entscheiden? Was meinen Sie?', 'Sprechen Sie mit Ihren Freunden offen über Geld? Warum oder warum nicht?']],
+      ['Haben Kinder zu viel Spielzeug?', '아이들에게 장난감이 너무 많을까?', ['Was ist ein gutes Geschenk für ein Kind, das schon alles hat?', 'Was kann man mit altem Spielzeug machen, das niemand mehr braucht?']]
+    ]),
+
+    b1(19, {
+      summary_ko: '도시를 아직 잘 모르는 새 수강생들을 위해 질문과 작은 과제가 있는 도시 탐방 게임(Stadtrallye)을 파트너와 함께 준비합니다.' + PLAN_KO,
+      situation: 'Nächste Woche beginnt an Ihrer Sprachschule ein neuer Deutschkurs. Die Teilnehmenden kennen sich in der Stadt noch nicht aus. Sie und Ihr Partner/Ihre Partnerin sollen für sie eine Stadtrallye mit Fragen und kleinen Aufgaben vorbereiten.',
+      title: 'Eine Stadtrallye für neue Kursteilnehmer',
+      points: ['Welche Orte sollen die Gruppen finden?', 'Welche Aufgaben gibt es dort?', 'Wie lange dauert die Rallye?', 'Was bekommen die Gewinner?'],
+      introSit: 'Nächste Woche beginnt an Ihrer Sprachschule ein neuer Deutschkurs. Die Teilnehmenden kennen sich in der Stadt noch nicht aus.',
+      introWhat: 'für den neuen Kurs eine Stadtrallye mit Fragen und kleinen Aufgaben.',
+      procWhat: 'die Stadtrallye',
+      plan: 'eine Stadtrallye mit Fragen und kleinen Aufgaben für die Teilnehmenden eines neuen Deutschkurses, die sich in der Stadt noch nicht auskennen',
+      leit: 'Welche Orte sollen die Gruppen finden? Welche Aufgaben gibt es dort? Wie lange dauert die Rallye? Was bekommen die Gewinner?',
+      ideas: 'Du würdest fünf Orte nehmen, die man im Alltag wirklich braucht: das Rathaus, die Stadtbibliothek, den Markt, den Bahnhof und eine Apotheke. An jedem Ort gibt es eine leichte Frage, zum Beispiel nach dem Preis für ein Kilo Äpfel, und eine kleine Aufgabe, zum Beispiel ein Gruppenfoto machen oder jemanden nach dem Weg fragen. Die Rallye soll ungefähr zwei Stunden dauern, am Freitag nach dem Unterricht, in Gruppen mit drei oder vier Personen; um sechzehn Uhr treffen sich alle wieder vor der Sprachschule. Die Gewinner bekommen einen Gutschein für ein Eis, die anderen eine kleine Schokolade. Du schreibst die Fragen, und vorher geht ihr den Weg einmal zusammen.',
+      opener: 'Sollen wir zuerst überlegen, welche Orte die Gruppen finden sollen?',
+      groups: [/(rathaus|bibliothek|\bmarkt|bahnhof|apotheke|\bpark\b|museum|kirche|\bpost\b|supermarkt|\borte\b|krankenhaus|\bcafé|\bplatz\b)/, /(aufgabe|\bfragen\b|\bfrage\b|\bfoto|\bquiz|rätsel|antwort|zählen)/, /(\bstunden?\b|minuten|dauert|dauern|\buhr\b|wie lange)/, /(gewinn|\bpreis\b|gutschein|\beis\b|schokolade|geschenk|belohn|\bkino|urkunde)/],
+      topicsKo: '네 가지 Leitpunkt(찾아갈 장소, 과제, 걸리는 시간, 우승 상품)를 모두 다뤘다'
+    }, [
+      ['Mit dem Partner zusammen arbeiten?', '배우자·연인과 함께 일하기', ['Für welche Berufe passt es gut, wenn Paare zusammen arbeiten? Nennen Sie ein Beispiel.', 'Was sollten Paare tun, damit es bei der Arbeit keinen Streit gibt?']],
+      ['Mittags oder abends warm essen?', '따뜻한 식사는 점심에 또는 저녁에', ['Was essen Sie, wenn Sie keine Zeit zum Kochen haben?', 'Sollte es in jeder Firma eine Kantine geben? Was meinen Sie?']]
+    ]),
+
+    b1(20, {
+      summary_ko: '큰 프로젝트를 성공적으로 끝낸 부서 동료들을 위해 회사에서 함께할 아침 식사를 파트너와 함께 계획합니다.' + PLAN_KO,
+      situation: 'Ihre Abteilung hat ein großes Projekt erfolgreich beendet. Als Dankeschön sollen Sie und Ihr Partner/Ihre Partnerin für alle Kolleginnen und Kollegen ein gemeinsames Frühstück in der Firma organisieren.',
+      title: 'Ein Frühstück für die Abteilung',
+      points: ['Wann findet das Frühstück statt?', 'Was gibt es zu essen und zu trinken?', 'Wer bezahlt die Einkäufe?', 'Wer räumt hinterher auf?'],
+      introSit: 'Ihre Abteilung hat ein großes Projekt erfolgreich beendet.',
+      introWhat: 'als Dankeschön ein gemeinsames Frühstück für alle Kolleginnen und Kollegen in der Firma.',
+      procWhat: 'das Frühstück für die Abteilung',
+      plan: 'ein gemeinsames Frühstück in der Firma als Dankeschön für alle Kolleginnen und Kollegen; ihr arbeitet beide in dieser Abteilung, und sie hat gerade ein großes Projekt erfolgreich beendet',
+      leit: 'Wann findet das Frühstück statt? Was gibt es zu essen und zu trinken? Wer bezahlt die Einkäufe? Wer räumt hinterher auf?',
+      ideas: 'Du würdest gern am Freitag um neun Uhr im Besprechungsraum frühstücken, weil es freitags weniger Termine gibt und niemand früher kommen muss. Es soll Brötchen, Käse, Obst, Eier und etwas Süßes geben und dazu Kaffee, Tee und Saft, auch etwas für Leute, die kein Fleisch essen. Du fragst die Chefin, ob die Firma die Einkäufe bezahlt; wenn nicht, gibt jeder fünf Euro. Die Brötchen bestellst du beim Bäcker um die Ecke, den Rest kauft jemand am Donnerstag. Aufräumen sollen alle zusammen: Jeder spült seine Tasse, und zwei Leute bleiben zehn Minuten länger, du bist eine davon.',
+      opener: 'Sollen wir zuerst überlegen, wann das Frühstück stattfindet?',
+      groups: [/(freitag|montag|dienstag|mittwoch|donnerstag|\buhr\b|\bwann\b|morgens|vormittag|nächste woche|\btermin)/, /(brötchen|käse|\bobst|\beier\b|kaffee|\btee\b|\bsaft|kuchen|joghurt|wurst|marmelade|\bbrot|müsli|croissant)/, /(bezahl|kosten|\beuro\b|firma zahlt|\bchef|\bgeld\b|sammeln|quittung|rechnung|budget)/, /(aufräum|räumt|räumen|spülen|\bspül|abwasch|geschirr|\bmüll|\bsauber|putzen)/],
+      topicsKo: '네 가지 Leitpunkt(날짜와 시간, 음식과 음료, 비용 부담, 뒷정리)를 모두 다뤘다'
+    }, [
+      ['Eine Putzhilfe im eigenen Haushalt?', '집안 청소를 도우미에게 맡기기', ['Welche Hausarbeit machen Sie am wenigsten gern, und warum?', 'Würden Sie einer fremden Person Ihren Wohnungsschlüssel geben? Warum oder warum nicht?']],
+      ['Ein eigenes Zimmer für jedes Kind?', '아이마다 자기 방 주기', ['Ab welchem Alter braucht ein Kind ein eigenes Zimmer? Was meinen Sie?', 'Worüber streiten Geschwister oft, wenn sie sich ein Zimmer teilen?']]
+    ])
+  );
 })();
 
 /* Goethe-Zertifikat B2 · Sprechen — Modelltest 3~12 (exams3.js의 gb2 틀 사용)
@@ -3523,9 +3739,9 @@ const EXAMS = [
     EXAMS.builders.gb2(8, GB2_M8), EXAMS.builders.gb2(9, GB2_M9), EXAMS.builders.gb2(10, GB2_M10), EXAMS.builders.gb2(11, GB2_M11), EXAMS.builders.gb2(12, GB2_M12));
 })();
 
-/* 시험 데이터 확장: telc Deutsch B1 Modelltest 3, 4, 5 (접근 키 'telc-B1')
-   - 과제지 원문은 SODA-TELC의 telc B1 Modelltest 3·4·5 PDF(Mündlicher Ausdruck)에서 옮겼습니다.
-     Modelltest 3·4는 그림 PDF를 눈으로 읽었고, Modelltest 5는 PDF의 텍스트 층에서 옮겼습니다.
+/* 시험 데이터 확장: telc Deutsch B1 Modelltest 3~10 (접근 키 'telc-B1')
+   - 과제지 원문은 SODA-TELC의 telc B1 Modelltest 3~10 PDF(Mündlicher Ausdruck)에서 옮겼습니다.
+     Modelltest 3·4는 그림 PDF를 눈으로 읽었고, Modelltest 5부터는 PDF의 텍스트 층에서 옮겼습니다.
    - 틀(tb1 빌더)은 exams3.js의 EXAMS.builders.tb1을 그대로 씁니다. 채점 기준과 진행 방식은 Modelltest 1·2와 같습니다. */
 (function () {
   /* Teil 3 안내문에서 시험관 안내(intro)를 만듭니다: 두 사람 호칭을 {n}으로 바꾸고 마지막 문장(목록 안내)은 뺍니다. */
@@ -3718,7 +3934,68 @@ const EXAMS = [
     }
   };
 
-  EXAMS.push(EXAMS.builders.tb1(3, TB1_M3), EXAMS.builders.tb1(4, TB1_M4), EXAMS.builders.tb1(5, TB1_M5), EXAMS.builders.tb1(6, TB1_M6), EXAMS.builders.tb1(7, TB1_M7), EXAMS.builders.tb1(8, TB1_M8));
+  /* ---------------- Modelltest 9 ---------------- */
+  const I9 = 'Ihr Deutschkurs und der Kurs von nebenan möchten im Juni einen Nachmittag lang zusammen Sport machen. Sie und Ihre Gesprächspartnerin/Ihr Gesprächspartner sollen diesen Nachmittag organisieren. Überlegen Sie sich, was alles zu tun ist und wer welche Aufgaben übernimmt. Sie haben sich schon diese Liste gemacht.';
+  const TB1_M9 = {
+    extraQs: ['Welche Jahreszeit mögen Sie am liebsten?', 'Was haben Sie in Deutschland zum ersten Mal gegessen?'],
+    t2: {
+      topic: 'Urlaub: genau planen oder spontan losfahren?',
+      byA: 'Roswitha Emmerich, 63 Jahre, Buchhalterin',
+      quoteA: '„Hotel, Zug und Ausflüge buche ich schon ein halbes Jahr vorher. Das ist billiger, und unterwegs muss ich mich um nichts mehr kümmern. Wer einfach losfährt, sucht am Ende müde und hungrig ein Zimmer.“',
+      textB: 'Enno Plate, 27 Jahre, Koch: „Meine schönsten Reisen haben ohne Plan begonnen, nur mit einem Rucksack. So bleibe ich dort, wo es mir gefällt, und lerne viel mehr Leute kennen. Wenn jeder Tag schon feststeht, fühlt sich Urlaub wie Arbeit an.“',
+      opinion: 'Du liegst in der Mitte: Die Fahrt und das Zimmer für die erste Nacht buchst du vorher, weil das billiger ist und du dann ruhig ankommst. Was du an den einzelnen Tagen machst, möchtest du aber erst dort entscheiden, denn das hängt vom Wetter und von den Leuten ab. Ganz ohne Plan würdest du nur außerhalb der Ferienzeit losfahren.',
+      experience: 'Vor zwei Jahren bist du mit deiner Schwester im August ohne Reservierung an die Ostsee gefahren. Alle Zimmer waren voll, und ihr habt die erste Nacht im Auto geschlafen. Am nächsten Tag habt ihr zum Glück ein kleines Zimmer bei einer alten Dame gefunden, und dort war es sehr schön. Seitdem buchst du die erste Nacht immer vorher.'
+    },
+    t3: {
+      title: 'Sportnachmittag mit dem Nachbarkurs',
+      items: ['Wann? (Wochentag? Uhrzeit?)', 'Wo? (Park? Sporthalle?)', 'Welche Spiele? (auch für Unsportliche)', 'Essen und Getränke', 'Was tun bei Regen?', '…'],
+      instruction: I9,
+      summary_ko: '우리 독일어 반과 옆 반이 6월 어느 오후에 함께 운동하는 행사를 파트너와 함께 계획합니다. 이유를 들어 제안하고, 파트너의 제안에 반응하고, 공동 제안에 합의합니다.',
+      intro: intro3(I9),
+      ideas: 'Du würdest gern an einem Freitag im Juni ab fünfzehn Uhr Sport machen, weil beide Kurse freitags früher fertig sind. Als Ort schlägst du die große Wiese im Stadtpark vor, weil sie nichts kostet und alle mit dem Bus hinkommen. Du möchtest gemischte Mannschaften aus beiden Kursen und leichte Spiele, bei denen auch Unsportliche Spaß haben, zum Beispiel Federball, Volleyball mit einem weichen Ball und einen lustigen Staffellauf; wer nicht mitspielen will, zählt die Punkte oder macht Fotos. Jeder bringt etwas Kleines zu essen mit, und du kaufst Wasser und Äpfel. Bei Regen möchtest du in die Turnhalle einer Schule gehen; du fragst dort rechtzeitig nach. Den anderen Kurs könnte A einladen, zum Beispiel mit einem Zettel an der Tür.',
+      topicLabel: '시간, 장소, 종목, 음식·음료, 비가 올 때',
+      groups: [
+        /(\bwann\b|freitag|samstag|sonntag|donnerstag|mittwoch|\bjuni\b|\buhr\b|nachmittag|wochentag|uhrzeit)/,
+        /(\bpark\b|stadtpark|sporthalle|turnhalle|\bwiese|sportplatz|\bhalle\b|stadion|\bam see\b|wo treffen|wo machen)/,
+        /(\bspiele\b|\bspiel\b|fußball|volleyball|federball|badminton|basketball|tischtennis|mannschaft|staffellauf|eierlaufen|unsportlich|frisbee|\bteams?\b)/,
+        /(\bessen\b|getränke|trinken|wasser|\bobst|salat|kuchen|brötchen|\bgrill|mitbring|picknick|äpfel)/,
+        /(\bregen|regnet|schlechtes wetter|schlechtem wetter|drinnen|verschieb)/
+      ]
+    }
+  };
+
+  /* ---------------- Modelltest 10 ---------------- */
+  const I10 = 'Am Ufer der Donau liegt nach dem Sommer viel Müll. Ihr Deutschkurs möchte dort an einem Samstag aufräumen. Sie und Ihre Gesprächspartnerin/Ihr Gesprächspartner sollen diese Aktion organisieren. Überlegen Sie sich, was alles zu tun ist und wer welche Aufgaben übernimmt. Sie haben sich schon diese Liste gemacht.';
+  const TB1_M10 = {
+    extraQs: ['Welches Gericht können Sie besonders gut kochen?', 'Was hat Sie in Deutschland am Anfang überrascht?'],
+    t2: {
+      topic: 'Nach der Schule erst einmal ins Ausland?',
+      byA: 'Annemarie Reisinger, 55 Jahre, Berufsberaterin',
+      quoteA: '„Ein Jahr in einem fremden Land macht junge Leute selbstständig. Sie lernen eine Sprache, verdienen ihr erstes Geld und wissen danach viel besser, welcher Beruf zu ihnen passt. Das kann keine Schule ersetzen.“',
+      textB: 'Xaver Schmalz, 22 Jahre, Elektriker: „Ich habe gleich nach der Schule meine Ausbildung begonnen und das nie bereut. Ein Jahr im Ausland ist teuer, und viele machen dort einfach nur Urlaub. Reisen kann man auch später, wenn man genug verdient.“',
+      opinion: 'Du findest ein Jahr im Ausland gut, wenn man dort arbeitet oder einen Sprachkurs macht und nicht nur Urlaub. Es passt aber nicht für jeden: Manche wissen nach der Schule schon genau, was sie werden möchten, und manche Familien können so ein Jahr nicht bezahlen. Eltern sollten ihre Kinder deshalb nicht dazu zwingen.',
+      experience: 'Nach der Schule hast du in Krakau gleich deine Ausbildung in der Apotheke angefangen. Erst mit fünfundzwanzig bist du nach Deutschland gekommen. Die ersten Monate waren schwer, weil du niemanden gekannt hast, aber du bist viel selbstständiger geworden. Deine Schwester war mit neunzehn ein Jahr als Au-pair in Hamburg, und danach ist sie dort geblieben.'
+    },
+    t3: {
+      title: 'Saubere Donau: Aufräumen am Ufer',
+      items: ['Datum und Treffpunkt', 'Wer hilft mit? (nur der Kurs? Nachbarn?)', 'Handschuhe, Müllsäcke …', 'Wohin mit dem Müll?', 'Ein Dankeschön für alle Helfer', '…'],
+      instruction: I10,
+      summary_ko: '여름이 지나 쓰레기가 많이 쌓인 도나우 강변을 독일어 반이 어느 토요일에 함께 치우는 행사를 파트너와 함께 계획합니다. 이유를 들어 제안하고, 파트너의 제안에 반응하고, 공동 제안에 합의합니다.',
+      intro: intro3(I10),
+      ideas: 'Du schlägst einen Samstag Ende September um zehn Uhr vor, weil es dann noch warm ist und viele aus den Ferien zurück sind. Treffen könnt ihr euch an der alten Brücke, die kennt jeder. Du möchtest auch Nachbarn und Freunde einladen, denn allein schafft der Kurs das nicht; du hängst Zettel im Supermarkt und in der Sprachschule auf. Handschuhe und Müllsäcke bekommt ihr vielleicht von der Stadt; A könnte im Rathaus anrufen, sonst bringt jeder eigene Handschuhe mit, und ihr kauft die Säcke zusammen. Du möchtest den Müll trennen (Glas, Plastik, Rest), und die Stadt soll die vollen Säcke am Montag abholen. Als Dankeschön kochst du eine große Suppe, und wer die seltsamste Sache findet, bekommt einen kleinen Preis.',
+      topicLabel: '날짜·만날 곳, 도울 사람, 장갑·쓰레기봉투, 쓰레기 처리, 감사 인사',
+      groups: [
+        /(samstag|september|oktober|\buhr\b|\bdatum|treffpunkt|treffen|brücke|\btermin)/,
+        /(\bwer\b|\bhilft|helfen|mithelf|nachbar|freunde|ganze kurs|einlad|\bleute\b|familie)/,
+        /(handschuh|müllsack|müllsäcke|\bsäcke|\bbeutel|\btüten|\bzange|\bbesen|\beimer)/,
+        /(\bwohin\b|die stadt|der stadt|rathaus|abhol|\btrennen|wertstoffhof|container|recycling|\bplastik|\bglas\b|mülltonne)/,
+        /(dankeschön|\bdanke\b|\bsuppe|\bgrill|\bkuchen|getränke|\bessen\b|\bkaffee|geschenk|urkunde|\bpreis\b|\beis\b)/
+      ]
+    }
+  };
+
+  EXAMS.push(EXAMS.builders.tb1(3, TB1_M3), EXAMS.builders.tb1(4, TB1_M4), EXAMS.builders.tb1(5, TB1_M5), EXAMS.builders.tb1(6, TB1_M6), EXAMS.builders.tb1(7, TB1_M7), EXAMS.builders.tb1(8, TB1_M8),
+    EXAMS.builders.tb1(9, TB1_M9), EXAMS.builders.tb1(10, TB1_M10));
 })();
 
 /* 시험 데이터 확장: telc B2 Modelltest 3–12
@@ -6481,9 +6758,589 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   })));
 })();
 
+/* 시험 데이터 확장(2026-12-27): telc Deutsch A2(Start Deutsch 2) Modelltest 1~5, Deutsch-Test für Zuwanderer(DTZ) Modelltest 1~5
+   - 과제지 원문은 SODA-TELC telc-a2/의 telc A2 Modelltest 1~5 PDF 13~16쪽과 이 저장소 dtz/의 DTZ Modelltest 1~5 PDF 15~18쪽에서 옮겼습니다.
+     DTZ의 추가 질문과 대화 질문은 PDF 21쪽(Fragen der Prüfenden)의 질문입니다. 사진(sprechen/dtz/N-a.webp, N-b.webp)도 DTZ PDF 16·17쪽의 사진입니다.
+   - 파트너의 카드 질문, 생각, 경험, 진행 문구, 점검용 정규식은 직접 썼습니다.
+   - 두 시험 모두 준비 시간이 없습니다(prepNote). telc A2의 배점과 시간은 telc-a2/sprechen-guide.html과 같습니다.
+   - 접근 키: telc A2는 'A2', DTZ는 'A2' 또는 'B1'(배열이면 하나만 있어도 열림). 서버(SODA-SPRECHEN-WORKER)의 EXAM_MAP에도 같은 값을 넣습니다. */
+(function () {
+  const PREP_NOTE = '실제 시험에는 준비 시간이 없습니다. 여기서는 과제를 읽을 시간만 둡니다.';
+  const NO_REDE = '(keine – du schweigst in diesem Teil)';
+  const MILA = 'Deine erfundenen Angaben (bleibe dabei): Du heißt Mila, bist achtundzwanzig und kommst aus Krakau in Polen, lebst seit drei Jahren in Deutschland. ';
+
+  /* ====================================================================== telc A2 */
+  /* ---------------- 채점 기준: 15점. 기준마다 배점(max)이 달라서 점수는 앱이 등급 × 배점으로 냅니다(factor). ---------------- */
+  const TA2_G = ['만점', '절반', '0점'], TA2_F = { '만점': 1, '절반': .5, '0점': 0 };
+  const TA2_NOTE = 'telc A2 말하기는 15점입니다(Teil 1 3점, Teil 2 6점, Teil 3 6점). 등급은 만점, 절반, 0점 셋뿐입니다. 과제를 다 했고 알아들을 수 있으면 만점, 일부만 했거나 알아듣기 어려우면 절반, 하지 않았거나 알아들을 수 없으면 0점입니다. 뜻이 통하면 문법이 조금 틀려도 만점을 줍니다. points는 null로 둡니다.';
+  const rubTa2 = (criteria, note, note_ko) => ({ grades: TA2_G, points: null, factor: TA2_F, criteria: criteria.concat([NOT_ASSESSED]), notes: [TA2_NOTE, note], note_ko });
+  const c = (key, de, ko, max, desc_ko) => ({ key, de, ko, assess: true, max, desc_ko });
+  const RUB_TA2_T1 = rubTa2([
+    c('vorstellung', 'Sich vorstellen', '자기소개', 1, '카드의 단어로 자기를 소개했는가, 단어만 늘어놓지 않고 문장으로 말했는가'),
+    c('nachfragen', 'Antworten auf zwei Fragen', '추가 질문 두 개', 2, '철자나 숫자를 말했는가, 두 번째 질문에 맞게 대답했는가')
+  ], '음성 인식은 철자(K, I, M)와 전화번호·우편번호를 자주 틀리게 적습니다. 학생이 글자나 숫자를 말한 흔적이 있으면 대답한 것으로 봅니다.', '배점은 자기소개 1점, 추가 질문 두 개 2점입니다.');
+  const RUB_TA2_T2 = rubTa2([
+    c('frage1', 'Frage 1', '내 질문 1', 1, '첫 번째 카드로 주제에 맞는 질문을 했는가'),
+    c('frage2', 'Frage 2', '내 질문 2', 1, '두 번째 카드로 주제에 맞는 질문을 했는가'),
+    c('frage3', 'Frage 3', '내 질문 3', 1, '세 번째 카드로 주제에 맞는 질문을 했는가'),
+    c('antwort1', 'Antwort 1', '내 대답 1', 1, '파트너의 첫 번째 질문에 맞게 대답했는가'),
+    c('antwort2', 'Antwort 2', '내 대답 2', 1, '파트너의 두 번째 질문에 맞게 대답했는가'),
+    c('antwort3', 'Antwort 3', '내 대답 3', 1, '파트너의 세 번째 질문에 맞게 대답했는가')
+  ], '학생이 한 질문을 앞에서부터 세 개, 파트너의 질문에 한 대답을 앞에서부터 세 개까지 봅니다. 카드를 쓴 순서는 상관없습니다. 단어 하나로만 물었으면 절반입니다. 하지 않은 질문과 대답은 0점입니다.', '배점은 질문 하나와 대답 하나에 1점씩입니다.');
+  const RUB_TA2_T3 = rubTa2([
+    c('aufgabe', 'Aufgabenbewältigung', '과제 수행', 3, '제안하고, 파트너의 제안에 의견을 말하고, 두 가지를 정했는가'),
+    c('sprache', 'Sprache', '언어', 3, '파트너가 알아들을 수 있게 말했는가')
+  ], '정한 것이 하나뿐이거나 학생이 제안을 한 번도 하지 않았으면 과제 수행은 절반입니다.', '배점은 과제 수행 3점, 언어 3점입니다.');
+
+  /* ---------------- Teil 1: 자기소개 + 추가 질문 두 개(철자·숫자 하나, 내용 하나) ---------------- */
+  const ta2T1 = (spell, more) => ({
+    n: 1, no: 'Teil 1', name: 'Sich vorstellen', ko: '자기소개',
+    summary_ko: '카드의 단어 일곱 개로 자기소개를 합니다. 그다음 시험관이 질문 두 개를 더 합니다. 첫 질문은 철자나 숫자를 묻습니다.',
+    kind: 'monolog', askStarter: false, timing: { official: 60, extra: 30, prep: 20 }, minFinish: 15, prepLabel: '카드 읽기', prepNote: PREP_NOTE,
+    rubric: RUB_TA2_T1,
+    instruction: 'Erzählen Sie etwas über sich. Die Stichwörter helfen Ihnen. Sprechen Sie in ganzen Sätzen.',
+    sheet: [
+      { t: 'cards', items: ['Name?', 'Alter?', 'Land?', 'Wohnort?', 'Sprachen?', 'Beruf?', 'Hobby?'] },
+      { t: 'p', s: 'Danach stellen Ihnen die Prüfenden noch zwei Fragen. Vielleicht sollen Sie zum Beispiel Ihren Namen buchstabieren oder Ihre Telefonnummer sagen.' },
+      { t: 'p', x: true, s: '연습 방식: 단어 하나를 한 문장으로 말하고, 끝나면 「여기서 끝내기」를 누르십시오. 그다음 시험관이 묻습니다. 전화번호, 우편번호, 거리 이름은 지어낸 것으로 말해도 됩니다.' }
+    ],
+    choice: null,
+    intro: 'Guten Tag. Wir beginnen mit Teil 1: Sich vorstellen. Erzählen Sie etwas über sich. Die Stichwörter auf Ihrem Blatt helfen Ihnen. Sprechen Sie bitte in ganzen Sätzen. Danach stelle ich Ihnen noch zwei Fragen. Bitte beginnen Sie.',
+    procedure: 'Die teilnehmende Person stellt sich vor. Danach stellt die Prüferin zwei Fragen.',
+    flow: { student: SILENT, partner: SILENT },
+    redemittel: NO_REDE,
+    followup: { lead: 'Ich habe noch zwei Fragen. ', sets: [spell, more] },
+    phrases: [
+      ['Ich heiße … / Mein Name ist …', /\b(ich heiße|mein name ist)\b/],
+      ['Ich bin … Jahre alt.', /\bjahre alt\b/],
+      ['Ich komme aus …', /\bkomme (ich )?aus\b/],
+      ['Seit … wohne ich in … / Ich wohne in …', /\b(ich wohne|wohne ich|ich lebe|lebe ich)\b/],
+      ['Ich spreche … und ein bisschen …', /\b(ich spreche|spreche ich)\b/],
+      ['Ich arbeite als … / Ich studiere …', /\b(ich arbeite|arbeite ich|von beruf|ich studiere|studiere ich)\b/],
+      ['In meiner Freizeit … ich gern …', /\b(in meiner freizeit|mein hobby|meine hobbys|am wochenende)\b/]
+    ],
+    checks: [
+      { ko: '카드의 일곱 단어(이름, 나이, 나라, 사는 곳, 언어, 직업, 취미)를 모두 말했다', kind: 'topics', groups: [/(ich heiße|mein name|\bich bin\b)/, /(\bjahre\b|\balt\b|geboren)/, /(komme (ich )?aus|\baus (süd)?korea|heimat)/, /(wohne|\blebe\b)/, /(spreche|sprache|englisch|koreanisch)/, /(beruf|arbeite|studier|student|schüler|\bfirma|\bbüro|hausfrau|hausmann|\bschule\b|\bjob\b)/, /(hobby|freizeit|\bgern|am wochenende|\bmag\b|\bliebe\b)/] },
+      { ko: '단어만 말하지 않고 문장으로 말했다', kind: 'avgsent', yes: 5, maybe: 3 },
+      { ko: '자기소개를 50단어 안팎으로 했다', kind: 'words', yes: 35, maybe: 20, note: '내 단어 수 {v}(모의고사의 예시는 50단어 안팎)' },
+      { ko: '시험관의 두 질문에 대답했다', kind: 'followans', yes: 5, maybe: 2 }
+    ]
+  });
+
+  /* ---------------- Teil 2: 카드로 묻고 답하기 ----------------
+     sets: 시험지의 카드 8장에서 학생이 고르는 두 묶음(mine)과 그때 파트너가 갖는 카드·질문(hers) */
+  function ta2T2(d) {
+    const line = a => a.join(' · ');
+    const items = d.sets.map((s, i) => ({ id: String(i + 1), de: line(s.mine), hint: '', ko: '카드 묶음 ' + (i + 1) }));
+    const partnerFor = {};
+    d.sets.forEach((s, i) => { partnerFor[i + 1] = { id: 'p' + (i + 1), de: line(s.hers.map(h => h[0])), hint: '', ko: '', desc: s.hers.map(h => h[0] + ' „' + h[1] + '“').join(' · ') }; });
+    const head = 'Ihr fragt und antwortet abwechselnd zum Thema „' + d.theme + '“. Jede Person hat drei Karten und stellt zu jeder Karte eine Frage. Karten von A: {C}. Bei der Karte „…?“ ohne Fragewort fragt A frei. Deine Karten und deine Fragen: {OD}\n' + (d.who || MILA) + d.persona;
+    const tail = '\n4. Sagt A nur das Fragewort oder ein einzelnes Wort, frage freundlich „Wie ist deine ganze Frage?“ und warte. Passt eine Frage nicht zum Thema, antworte kurz und bitte A um eine Frage zum Thema.\n5. Stelle nie zwei Fragen auf einmal und lies deine Karten nicht vor. Haben beide drei Fragen gestellt, sage „Das waren alle Karten.“ Danach darfst du noch eine leichte freie Frage zum Thema stellen.';
+    const answer = 'Antworte in einem oder zwei kurzen ganzen Sätzen mit einem kleinen Detail';
+    return {
+      n: 2, no: 'Teil 2', name: 'Fragen und antworten', ko: '묻고 답하기',
+      summary_ko: '주제 „' + d.theme + '“(' + d.ko + ')에 대해 파트너와 번갈아 묻고 답합니다. 카드 세 장으로 질문 세 개를 하고, 파트너의 질문 세 개에 대답합니다.',
+      kind: 'dialog', askStarter: true, timing: { official: 240, extra: 60, prep: 20 }, minFinish: 30, prepLabel: '카드 읽기', prepNote: PREP_NOTE,
+      rubric: RUB_TA2_T2,
+      instruction: 'Nehmen Sie drei Karten. Stellen Sie Ihrer Partnerin/Ihrem Partner zu jeder Karte eine Frage zum Thema „' + d.theme + '“, und beantworten Sie die Fragen Ihrer Partnerin/Ihres Partners.',
+      sheet: [
+        { t: 'h', s: 'Thema: ' + d.theme },
+        { t: 'cards', items: d.cards },
+        { t: 'p', x: true, s: '연습 방식: 카드의 의문사로 주제에 맞는 질문을 만들어 파트너에게 묻고, 파트너의 질문에 대답합니다. 한 번씩 번갈아 합니다. 의문사가 없는 카드(…?)로는 주제에 맞는 질문을 자유롭게 하십시오. 대답에는 정보를 하나 더 붙이십시오.' }
+      ],
+      choice: { label_ko: '카드 세 장을 고르십시오. 실제 시험에서는 책상 위에 놓인 카드에서 세 장을 직접 고릅니다. 파트너는 다른 카드 세 장을 가집니다.', other: null, partnerFor, items },
+      intro: 'Wir kommen zu Teil 2: Fragen und antworten. Unser Thema ist „' + d.theme + '“. Sie haben drei Karten, und {n} hat auch drei Karten. Fragen und antworten Sie abwechselnd. Ein Beispiel: ' + d.example + ' Wer möchte anfangen?',
+      procedure: 'Das Thema ist „' + d.theme + '“. Jede Person stellt zu ihren drei Karten drei Fragen zum Thema und beantwortet die Fragen der anderen Person, immer abwechselnd. Ich sage Bescheid, wenn die Zeit um ist.',
+      flow: {
+        student: head + '\n1. A stellt die erste Frage. ' + answer + ' und stelle im selben Beitrag deine erste Frage.\n2. Höre die Antwort von A an, reagiere ganz kurz („Ach so.“, „Das ist ja schön.“) und warte auf die nächste Frage von A. Kommt keine, sage „Jetzt fragst du wieder.“\n3. So geht es weiter: A fragt, du antwortest und fragst, A antwortet.' + tail,
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ stelle sofort deine erste Frage, sonst sagst du nichts.\n2. Höre die Antwort von A an, reagiere ganz kurz („Ach so.“, „Das ist ja schön.“) und sage „Jetzt fragst du.“\n3. ' + answer + ' und stelle im selben Beitrag deine nächste Frage. So geht es weiter: A antwortet und fragt, du antwortest und fragst.' + tail
+      },
+      redemittel: '„Ach so.“ · „Das ist ja schön.“ · „Wirklich?“ · „Und du?“ · „Jetzt fragst du.“ · „Meine nächste Frage: …“ · „Wie bitte?“ · „Kannst du das bitte noch einmal sagen?“ · „Das waren alle Karten.“',
+      phrases: [
+        ['Was …? / Wo …? / Wann …? / Wer …?', /\b(was|wo|wohin|wann|wer|wem|warum|welche[rsn]?)\b/],
+        ['Wie oft …? / Wie lange …? / Wie viele …?', /\bwie (oft|lange|viele?)\b/],
+        ['Haben Sie / Hast du …? / Sind Sie / Bist du …?', /\b(haben sie|hast du|hatten sie|hattest du|sind sie|bist du|mussten sie|musstest du|gehen sie|gehst du|mögen sie|magst du)\b/],
+        ['Und Sie? / Und du?', /\bund (sie|du)\b/],
+        ['Wie bitte? / Noch einmal, bitte.', /(wie bitte|noch einmal|noch mal)/],
+        ['meistens / manchmal / oft / nie', /\b(meistens|manchmal|oft|immer|selten|nie)\b/],
+        ['weil … / denn …', /\b(weil|denn)\b/]
+      ],
+      checks: [
+        { ko: '카드 세 장으로 질문 세 개를 했다', kind: 'questions', yes: 3, maybe: 2 },
+        { ko: '의문사만 말하지 않고 완전한 질문 문장으로 물었다', kind: 'has', re: /\b(was|wo|wohin|wann|wer|wem|wen|warum|welche[rsn]?|wie)\b( [a-zäöüß]+){1,4} (sie|du|ihr|ihre|ihren|ihrem|dein|deine|deinen|deinem|dir|dich|ihnen|man)\b/, yesNote: '완전한 질문 문장이 있습니다.', noNote: '"' + d.fullQ + '" 같은 완전한 질문 문장이 없습니다.' },
+        { ko: '파트너의 질문에 문장으로 대답했다', kind: 'answers', yes: 6, maybe: 3 },
+        { ko: '대답에 정보를 하나 더 붙였다', kind: 'count', re: /\b(weil|denn|aber|dann|dort|meistens|manchmal|oft|immer|zum beispiel|am liebsten|sehr|früher)\b/, yes: 3, maybe: 1, note: '덧붙이는 표현 {v}회' }
+      ]
+    };
+  }
+
+  /* ---------------- Teil 3: 함께 계획하기(두 가지 정하기) ---------------- */
+  function ta2T3(d) {
+    const head = d.du + ' Ihr überlegt, was ihr macht, und einigt euch auf zwei Dinge. Ihr duzt euch.\nDeine vier Karten: ' + d.cardsB.join(', ') + '. A hat vier andere Karten, die du nicht kennst; beide dürfen auch eigene Ideen nennen.\nDeine Gedanken zu deinen Karten: ' + d.think;
+    const tail = '\n3. Lehne genau einen Vorschlag von A freundlich mit einem Grund ab (zum Beispiel ' + d.no + ') und nimm einen anderen gern an. Nennt A keinen Grund, frage „Warum?“ oder „Warum nicht?“.\n4. Habt ihr euch auf eine Sache geeinigt, frage „Und was machen wir danach?“' + (d.second ? ' ' + d.second : '') + ' und sucht zusammen die zweite. Klärt auch kurz, wann ihr das macht.\n5. Stehen beide Dinge fest, sage sie noch einmal in einem Satz („Gut, dann … und danach …“). Ist danach noch Zeit, stelle eine kleine praktische Frage (' + d.small + ').';
+    return {
+      n: 3, no: 'Teil 3', name: 'Gemeinsam etwas planen', ko: '함께 계획하기',
+      summary_ko: d.summary_ko + ' 카드의 제안을 하나씩 말하고, 파트너의 제안에 반응하고, 마지막에 두 가지를 정합니다.',
+      kind: 'dialog', askStarter: true, timing: { official: 240, extra: 60, prep: 30 }, minFinish: 40, prepLabel: '카드 읽기', prepNote: PREP_NOTE,
+      rubric: RUB_TA2_T3,
+      instruction: d.situation + ' ' + d.question + ' Machen Sie Vorschläge, reagieren Sie, und einigen Sie sich auf zwei Dinge.',
+      sheet: [
+        { t: 'h', s: 'Meine Karte (Teilnehmer/in A)' },
+        { t: 'cards', items: d.cardsA.concat(['?']) },
+        { t: 'p', s: 'Was? Wann? Warum? Warum nicht?' },
+        { t: 'redemittel', items: ['Wollen wir …?', 'Wie wäre es mit …?', 'Das ist eine gute Idee.', 'Lieber nicht, denn …', 'Das ist mir zu …', 'Einverstanden, dann …', 'Und was machen wir danach?'] },
+        { t: 'p', x: true, s: '연습 방식: 파트너의 카드에는 다른 제안 네 개가 있습니다. 물음표 칸에는 내 생각을 넣어도 됩니다.' }
+      ],
+      choice: null,
+      intro: 'Wir kommen zu Teil 3: Gemeinsam etwas planen. ' + d.introSit + ' ' + d.question + ' Machen Sie Vorschläge, reagieren Sie, und einigen Sie sich mit {dat} auf zwei Dinge. Wer möchte anfangen?',
+      procedure: 'Beide machen Vorschläge, reagieren auf die Vorschläge der anderen Person und einigen sich am Ende auf zwei Dinge. Ich sage Bescheid, wenn die Zeit um ist.',
+      flow: {
+        student: head + '\n1. A macht den ersten Vorschlag. Sage kurz, wie du ihn findest, und nenne einen einfachen Grund.\n2. Mach danach selbst einen Vorschlag von deinen Karten („Wie wäre es mit …?“), immer nur einen pro Beitrag. Frage zwischendurch auch A nach einer Idee („Was möchtest du gern machen?“).' + tail,
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage nur „' + d.opener + '“ und höre zu.\n2. Sage zu jedem Vorschlag von A kurz, wie du ihn findest, mit einem einfachen Grund. Mach danach selbst einen Vorschlag von deinen Karten („Wie wäre es mit …?“), immer nur einen pro Beitrag.' + tail
+      },
+      redemittel: '„Wollen wir …?“ · „Wie wäre es mit …?“ · „Das ist eine gute Idee.“ · „Lieber nicht, denn …“ · „Das ist mir zu …“ · „Einverstanden, dann …“ · „Und was machen wir danach?“ · „Was möchtest du gern machen?“ · „Gut, dann … und danach …“',
+      evalNotes: ['Karten von A: ' + d.cardsA.join(', ') + '. Karten der Partnerin: ' + d.cardsB.join(', ') + '. Eigene Ideen sind erlaubt.'],
+      phrases: [
+        ['Wollen wir …?', /\bwollen wir\b/],
+        ['Wie wäre es mit …?', /wie wäre es/],
+        ['Wir können … / Ich möchte …', /\b(wir können|können wir|wir könnten|könnten wir|ich möchte|möchte ich|ich würde gern)\b/],
+        ['Das ist eine gute Idee. / Ja, gern.', /(gute idee|tolle idee|schöne idee|\bja gern|sehr gern|\bprima|\bsuper)/],
+        ['Lieber nicht, denn …', /lieber nicht/],
+        ['Das ist mir zu …', /\bzu (teuer|weit|laut|kalt|warm|langweilig|voll|spät|früh|lang|gefährlich|anstrengend)\b/],
+        ['Einverstanden, dann …', /(einverstanden|abgemacht)/],
+        ['Und was machen wir danach?', /(was machen wir (danach|dann|noch)|und danach|und dann)/]
+      ],
+      checks: [
+        { ko: '제안을 두 번 이상 했다(Wollen wir …? Wie wäre es mit …?)', kind: 'count', re: /(\bwollen wir\b|wie wäre es|\bwir können\b|\bkönnen wir\b|\bwir könnten\b|\bkönnten wir\b|\bich möchte\b|ich schlage|\bsollen wir\b|\blass uns\b|möchtest du|hast du lust|wie findest du)/, yes: 2, maybe: 1, note: '제안 표현 {v}회' },
+        { ko: '파트너의 제안에 찬성도 하고 거절도 했다', kind: 'all', parts: [{ re: /(gute idee|gern|einverstanden|\bprima|\bsuper|\btoll|\bschön|\bgut\b)/, min: 1, label: '찬성' }, { re: /(lieber nicht|\bnicht so|\bkeine lust|mir zu |\bzu (teuer|weit|laut|kalt|langweilig|voll|spät|lang)|\bleider|\baber\b)/, min: 1, label: '거절·이의' }] },
+        { ko: '이유를 말했다', kind: 'count', re: /(\bweil\b|\bdenn\b|\bdeshalb\b|mir zu |\bzu (teuer|weit|laut|kalt|langweilig|voll|spät|lang)|\bsonst\b)/, yes: 1, maybe: 0, note: '이유를 나타내는 표현 {v}회' },
+        { ko: '언제 할지 말했다', kind: 'has', re: d.whenRe, yesNote: '때를 말한 표현이 있습니다.', noNote: '언제 할지 말한 표현이 없습니다.' },
+        { ko: '마지막에 두 가지를 정했다', kind: 'has', re: /(einverstanden|abgemacht|dann (machen|gehen|essen|fahren|kaufen|spielen|sehen|treffen|erzählen) wir|machen wir (es )?so|zuerst .{0,80}(dann|danach)|\bund danach\b)/, yesNote: '정한 것을 말하는 표현이 있습니다.', noNote: '정한 것을 말하는 표현이 없습니다.' }
+      ]
+    };
+  }
+
+  const ta2 = (n, d) => ({
+    id: n === 1 ? 'telc-a2' : 'telc-a2-' + n, org: 'telc', level: 'A2', mdt: n,
+    name: 'telc Deutsch A2', short: 'telc A2', label: 'telc Deutsch A2, Modelltest ' + n,
+    ko: 'telc A2 · Sprechen', lead_ko: '자기소개를 하고, 카드로 묻고 답하고, 함께 할 일을 정합니다.',
+    teile: [ta2T1(d.spell, d.more), ta2T2(d.t2), ta2T3(d.t3)]
+  });
+
+  EXAMS.push(
+    ta2(1, {
+      spell: ['Buchstabieren Sie bitte Ihren Familiennamen.', 'Wie ist Ihre Telefonnummer?'],
+      more: ['Seit wann lernen Sie Deutsch?', 'Wann stehen Sie normalerweise auf?', 'Was machen Sie am Wochenende?'],
+      t2: {
+        theme: 'Als Kind', ko: '어린 시절', cards: ['Was …?', 'Wo …?', 'Wann …?', 'Wohin …?', 'Wer …?', '…?', 'Wie oft …?', 'Wie lange …?'],
+        example: 'Mit wem haben Sie als Kind gespielt?', fullQ: 'Wo haben Sie als Kind gespielt?',
+        sets: [
+          { mine: ['Was …?', 'Wann …?', '…?'], hers: [['Wo …?', 'Wo hast du als Kind gewohnt?'], ['Wer …?', 'Wer hat dir als Kind Geschichten erzählt?'], ['Wie lange …?', 'Wie lange durftest du am Abend draußen bleiben?']] },
+          { mine: ['Wohin …?', 'Wie oft …?', '…?'], hers: [['Was …?', 'Was hast du als Kind gern gespielt?'], ['Wann …?', 'Wann musstest du als Kind ins Bett gehen?'], ['Wo …?', 'Wo warst du in den Ferien?']] }
+        ],
+        persona: 'Als Kind hast du mit deinen Eltern und deiner Schwester in einem großen Haus mit vielen Nachbarn gewohnt. Ihr habt jeden Tag im Hof gespielt, am liebsten Verstecken. Dein Lieblingsessen waren Pfannkuchen mit Marmelade. Um acht Uhr musstest du ins Bett, vorher hat dir dein Vater eine Geschichte erzählt. In den Ferien wart ihr bei der Oma auf dem Land. Du hattest ein weißes Kaninchen. Fernsehen durftest du nur am Sonntag.'
+      },
+      t3: {
+        situation: 'Am Samstag haben Sie beide frei. Eigentlich wollten Sie zusammen zum Baden an den See fahren, aber nun soll es den ganzen Tag regnen.',
+        introSit: 'Am Samstag haben Sie beide frei. Eigentlich wollten Sie zusammen zum Baden an den See fahren, aber nun soll es den ganzen Tag regnen.',
+        question: 'Was möchten Sie stattdessen zusammen machen?',
+        summary_ko: '둘 다 쉬는 토요일에 비가 와서 호수에 갈 수 없습니다. 대신 함께 할 일을 정합니다.',
+        cardsA: ['Museum', 'Pizza backen', 'Hallenbad', 'Karten spielen'], cardsB: ['Kino', 'Fotos sortieren', 'Flohmarkt in der Halle', 'Bowling'],
+        du: 'Am Samstag habt ihr beide frei. Ihr wolltet zusammen zum Baden an den See fahren, aber es soll den ganzen Tag regnen.',
+        opener: 'Schade, am Samstag regnet es. Was machen wir?',
+        think: 'Ins Kino möchtest du gern gehen, am Nachmittag um drei läuft ein lustiger Film. Fotos sortieren kann man gut zu Hause, du hast viele Fotos vom letzten Urlaub. Der Flohmarkt in der Halle ist von zehn bis vierzehn Uhr. Bowling macht Spaß, kostet aber zwanzig Euro.',
+        no: 'zum Hallenbad: „Lieber nicht, denn am Samstag ist es dort immer so voll.“', small: '„Wann treffen wir uns?“ oder „Wer kauft die Karten?“',
+        whenRe: /(\buhr\b|\bum (zehn|elf|zwölf|eins|zwei|drei|vier|fünf|sechs|sieben|acht|halb)\b|samstag|vormittag|mittag|nachmittag|\babend|\bzuerst|danach)/
+      }
+    }),
+    ta2(2, {
+      spell: ['Wie ist Ihre Telefonnummer?', 'Buchstabieren Sie bitte Ihren Vornamen.'],
+      more: ['Wie kommen Sie zum Deutschkurs?', 'Welche Musik hören Sie gern?', 'Wohnen Sie allein?'],
+      t2: {
+        theme: 'Pakete', ko: '소포·택배', cards: ['Was …?', 'Wo …?', 'Wann …?', 'Wohin …?', 'Wem …?', '…?', 'Wie oft …?', 'Wie lange …?'],
+        example: 'Von wem bekommen Sie manchmal ein Paket?', fullQ: 'Wem schicken Sie manchmal ein Paket?',
+        sets: [
+          { mine: ['Wem …?', 'Wie oft …?', '…?'], hers: [['Was …?', 'Was war in deinem letzten Paket?'], ['Wo …?', 'Wo holst du deine Pakete ab?'], ['Wie lange …?', 'Wie lange wartest du normalerweise auf ein Paket?']] },
+          { mine: ['Was …?', 'Wann …?', '…?'], hers: [['Wohin …?', 'Wohin schickst du manchmal Pakete?'], ['Wem …?', 'Wem schickst du zum Geburtstag ein Paket?'], ['Wie oft …?', 'Wie oft bestellst du etwas im Internet?']] }
+        ],
+        persona: 'Ungefähr einmal im Monat bekommst du ein Paket von deiner Mutter aus Krakau, meistens mit Wurst und Süßigkeiten. Zu Weihnachten schickst du ihr auch eins. Am Tag bist du nicht zu Hause, deshalb holst du deine Pakete in einem Kiosk an der Bushaltestelle ab. Ein Paket nach Polen braucht vier Tage. Im Internet bestellst du selten etwas. Im November hast du Winterstiefel bestellt; sie waren zu groß, und du hast sie zurückgeschickt.'
+      },
+      t3: {
+        situation: 'Sie sind zusammen auf dem Weg nach Hamburg und müssen in Schwerin umsteigen. Dort haben Sie Ihren Zug verpasst, und der nächste fährt erst in drei Stunden.',
+        introSit: 'Sie sind zusammen auf dem Weg nach Hamburg und müssen in Schwerin umsteigen. Dort haben Sie Ihren Zug verpasst, und der nächste fährt erst in drei Stunden.',
+        question: 'Was möchten Sie in dieser Zeit zusammen machen?',
+        summary_ko: '함부르크로 가는 길에 갈아타는 역 슈베린에서 기차를 놓쳤습니다. 다음 기차까지 세 시간 동안 할 일을 정합니다.',
+        cardsA: ['Schloss ansehen', 'Mittag essen', 'im Park sitzen', 'Souvenirs kaufen'], cardsB: ['Museum', 'Eis essen', 'am Bahnhof warten', 'mit dem Boot fahren'],
+        du: 'Ihr seid zusammen auf dem Weg nach Hamburg und müsst in Schwerin umsteigen. Ihr habt den Zug verpasst, und der nächste fährt erst in drei Stunden.',
+        opener: 'So ein Pech! Jetzt haben wir drei Stunden Zeit. Was machen wir?',
+        think: 'Mit dem Boot möchtest du gern fahren, eine Fahrt auf dem See dauert eine Stunde. Eis isst du immer gern, am liebsten Erdbeere. Das Museum ist klein und liegt neben dem Schloss. Am Bahnhof warten findest du langweilig, aber dann verpasst ihr den nächsten Zug nicht.',
+        no: 'zum Souvenirkaufen: „Lieber nicht, denn mein Koffer ist schon voll.“', small: '„Wann müssen wir wieder am Bahnhof sein?“ oder „Wo lassen wir die Koffer?“',
+        whenRe: /(\buhr\b|\bum (zehn|elf|zwölf|eins|zwei|drei|vier|fünf|sechs|sieben|acht|halb)\b|\bjetzt\b|\bstunde|minuten|mittag|nachmittag|\bzuerst|danach|vorher)/
+      }
+    }),
+    ta2(3, {
+      spell: ['Wie schreibt man Ihren Vornamen?', 'Wie ist Ihre Postleitzahl?'],
+      more: ['Mit wem wohnen Sie zusammen?', 'Was kochen Sie gern?', 'Was machen Sie am Abend?'],
+      t2: {
+        theme: 'Schuhe', ko: '신발', cards: ['Was …?', 'Wo …?', 'Wann …?', 'Wie viele …?', 'Welche …?', '…?', 'Wie oft …?', 'Wer …?'],
+        example: 'Wie teuer waren Ihre letzten Schuhe?', fullQ: 'Wo kaufen Sie Ihre Schuhe?',
+        sets: [
+          { mine: ['Wie viele …?', 'Wo …?', '…?'], hers: [['Was …?', 'Was machst du mit alten Schuhen?'], ['Welche …?', 'Welche Schuhe trägst du am liebsten?'], ['Wie oft …?', 'Wie oft putzt du deine Schuhe?']] },
+          { mine: ['Welche …?', 'Wann …?', '…?'], hers: [['Wie viele …?', 'Wie viele Paar Schuhe hast du?'], ['Wo …?', 'Wo kaufst du deine Schuhe?'], ['Wer …?', 'Wer hat dir als Kind deine Schuhe gekauft?']] }
+        ],
+        persona: 'Du hast acht Paar Schuhe, aber meistens trägst du deine weißen Turnschuhe, weil sie bequem sind. In der Apotheke stehst du viel, deshalb brauchst du dort weiche Schuhe. Du kaufst Schuhe in einem kleinen Geschäft in der Altstadt, weil du sie anprobieren möchtest. Im Oktober hast du schwarze Stiefel für den Winter gekauft. Zu Hause trägst du Hausschuhe. Deine Schuhe putzt du jeden Sonntag. Alte Schuhe gibst du zu einer Sammelstelle.'
+      },
+      t3: {
+        situation: 'Sie sitzen am Abend zusammen in Ihrer Wohnung. Plötzlich gibt es im ganzen Haus keinen Strom mehr, und das bleibt so bis morgen früh.',
+        introSit: 'Sie sitzen am Abend zusammen in Ihrer Wohnung. Plötzlich gibt es im ganzen Haus keinen Strom mehr, und das bleibt so bis morgen früh.',
+        question: 'Was möchten Sie an diesem Abend zusammen machen?',
+        summary_ko: '저녁에 건물 전체가 정전되었고 내일 아침까지 전기가 들어오지 않습니다. 오늘 저녁에 함께 할 일을 정합니다.',
+        cardsA: ['Kerzen anmachen', 'Eis aufessen', 'ins Restaurant gehen', 'spazieren gehen'], cardsB: ['Geschichten erzählen', 'Musik machen', 'Nachbarn einladen', 'früh schlafen'],
+        du: 'Ihr sitzt am Abend zusammen in eurer Wohnung. Plötzlich gibt es im ganzen Haus keinen Strom mehr, und das bleibt so bis morgen früh.',
+        opener: 'Oh nein, der Strom ist weg! Was machen wir jetzt den ganzen Abend?',
+        think: 'Geschichten erzählen findest du im Dunkeln besonders schön. Musik machen geht auch ohne Strom, du hast eine Gitarre. Die Nachbarn sitzen jetzt auch im Dunkeln und freuen sich bestimmt über eine Einladung. Früh schlafen möchtest du eigentlich nicht, denn es ist erst acht Uhr.',
+        no: 'zum Restaurant: „Lieber nicht, das ist mir zu teuer.“', small: '„Hast du genug Kerzen?“ oder „Wer holt die Löffel?“',
+        whenRe: /(\buhr\b|\bjetzt\b|\bzuerst|danach|vorher|\bspäter|\bheute|\babend|\bstunde|\bbald\b)/
+      }
+    }),
+    ta2(4, {
+      spell: ['In welcher Straße wohnen Sie? Buchstabieren Sie bitte den Namen der Straße.', 'Buchstabieren Sie bitte Ihren Familiennamen.'],
+      more: ['Wie kommen Sie zur Arbeit oder zum Deutschkurs?', 'Was gefällt Ihnen an Ihrer Stadt?', 'Wann haben Sie Zeit für Ihr Hobby?'],
+      t2: {
+        theme: 'Namen', ko: '이름', cards: ['Wer …?', 'Wie …?', 'Was …?', 'Wie oft …?', 'Warum …?', '…?', 'Welcher …?', 'Wo …?'],
+        example: 'Wie viele Vornamen haben Sie?', fullQ: 'Wer hat Ihren Namen ausgesucht?',
+        sets: [
+          { mine: ['Wer …?', 'Wie oft …?', '…?'], hers: [['Was …?', 'Was bedeutet dein Name?'], ['Warum …?', 'Warum hast du diesen Namen bekommen?'], ['Wie …?', 'Wie nennen dich deine Freunde?']] },
+          { mine: ['Was …?', 'Welcher …?', '…?'], hers: [['Wer …?', 'Wer hat deinen Namen ausgesucht?'], ['Wo …?', 'Wo musst du deinen Namen oft buchstabieren?'], ['Wie oft …?', 'Wie oft vergisst du die Namen von anderen Leuten?']] }
+        ],
+        who: 'Deine erfundenen Angaben (bleibe dabei): Du heißt Mila Nowak, bist achtundzwanzig und kommst aus Krakau in Polen, lebst seit drei Jahren in Deutschland. ',
+        persona: 'Dein Vorname ist kurz und leicht, das findest du praktisch. Deine Oma hat ihn ausgesucht. Was er bedeutet, weißt du leider nicht. Dein Familienname ist in Polen sehr häufig. Buchstabieren musst du ihn oft am Telefon. In der Apotheke trägst du ein kleines Schild mit deinem Namen. Einen Spitznamen hast du nicht. Namen von neuen Leuten vergisst du sehr schnell, Gesichter aber nie. Der deutsche Name Emil gefällt dir gut.'
+      },
+      t3: {
+        situation: 'Sie haben zusammen bei einem Preisrätsel mitgemacht und 80 Euro gewonnen. Das Geld möchten Sie auch gemeinsam ausgeben.',
+        introSit: 'Sie haben zusammen bei einem Preisrätsel mitgemacht und achtzig Euro gewonnen. Das Geld möchten Sie auch gemeinsam ausgeben.',
+        question: 'Was möchten Sie mit dem Geld machen?',
+        summary_ko: '함께 응모한 퀴즈에서 80유로를 받았습니다. 이 돈을 함께 어떻게 쓸지 정합니다.',
+        cardsA: ['Ausflug ans Meer', 'ein Spiel kaufen', 'Freunde einladen', 'spenden'], cardsB: ['essen gehen', 'Konzertkarten', 'für den Urlaub sparen', 'Geschenk für die Lehrerin'],
+        du: 'Ihr habt zusammen bei einem Preisrätsel mitgemacht und achtzig Euro gewonnen. Das Geld möchtet ihr auch gemeinsam ausgeben.',
+        opener: 'Achtzig Euro, das ist toll! Was machen wir mit dem Geld?',
+        think: 'Essen gehen möchtest du gern, beim Italiener kostet es für zwei Personen ungefähr vierzig Euro. Ein Geschenk für die Lehrerin findest du schön, zum Beispiel Blumen für fünfzehn Euro. Konzertkarten sind teuer, eine kostet fünfunddreißig Euro. Für den Urlaub sparen ist gut, aber nicht so lustig.',
+        second: 'Beide Dinge zusammen dürfen nicht mehr als achtzig Euro kosten.',
+        no: 'zum Spiel: „Lieber nicht, denn ich habe schon so viele Spiele.“', small: '„Wann haben wir beide Zeit?“ oder „Wer kauft das?“',
+        whenRe: /(\buhr\b|\bam (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende)|samstag|sonntag|wochenende|nächste|\bsommer|\bzuerst|danach|\bmorgen\b|\bheute|letzten kurstag)/
+      }
+    }),
+    ta2(5, {
+      spell: ['Wie ist Ihre Postleitzahl?', 'Wie schreibt man Ihren Familiennamen?'],
+      more: ['Haben Sie Geschwister?', 'Was lesen Sie gern?', 'Welche Sprache möchten Sie noch lernen?'],
+      t2: {
+        theme: 'Schlüssel', ko: '열쇠', cards: ['Wie viele …?', 'Wo …?', 'Wem …?', 'Wann …?', 'Was …?', '…?', 'Welche …?', 'Wie oft …?'],
+        example: 'Wer hat noch einen Schlüssel für Ihre Wohnung?', fullQ: 'Wo liegen Ihre Schlüssel?',
+        sets: [
+          { mine: ['Wie viele …?', 'Wo …?', '…?'], hers: [['Wem …?', 'Wem gibst du deinen Schlüssel, wenn du im Urlaub bist?'], ['Wann …?', 'Wann hast du zuletzt deinen Schlüssel gesucht?'], ['Was …?', 'Was machst du, wenn dein Schlüssel weg ist?']] },
+          { mine: ['Wem …?', 'Wie oft …?', '…?'], hers: [['Wie viele …?', 'Wie viele Schlüssel hast du?'], ['Wo …?', 'Wo liegen deine Schlüssel zu Hause?'], ['Welche …?', 'Welche Schlüssel nimmst du jeden Tag mit?']] }
+        ],
+        persona: 'Du hast vier Schlüssel: für die Haustür, die Wohnung, den Briefkasten und das Fahrrad. Zu Hause liegen sie in einer kleinen Schale neben der Tür. Deine Nachbarin Frau Kaiser hat auch einen Schlüssel für deine Wohnung, sie gießt im Urlaub deine Blumen. Im letzten Winter hast du deinen Schlüssel im Bus verloren; zum Glück war er am nächsten Tag im Fundbüro. An den Schlüsseln hängt ein kleiner Bär von deiner Schwester. Du suchst deine Schlüssel fast jede Woche.'
+      },
+      t3: {
+        situation: 'Im Erdgeschoss von Ihrem Haus steht ein großer Raum leer. Alle Bewohner dürfen ihn benutzen. Sie beide sollen vorschlagen, was man dort machen kann.',
+        introSit: 'Im Erdgeschoss von Ihrem Haus steht ein großer Raum leer. Alle Bewohner dürfen ihn benutzen. Sie beide sollen vorschlagen, was man dort machen kann.',
+        question: 'Was soll in dem Raum passieren?',
+        summary_ko: '우리 건물 1층(Erdgeschoss)에 주민 모두가 쓸 수 있는 큰 빈방이 있습니다. 이 방을 어떻게 쓸지 정합니다.',
+        cardsA: ['Spielzimmer für Kinder', 'Bücher tauschen', 'Sport machen', 'Fahrräder abstellen'], cardsB: ['Werkstatt', 'Kaffee trinken', 'Feste feiern', 'Filme ansehen'],
+        du: 'Im Erdgeschoss von eurem Haus steht ein großer Raum leer. Alle Bewohner dürfen ihn benutzen. Ihr beide sollt vorschlagen, was man dort machen kann.',
+        opener: 'Der Raum ist wirklich groß. Was wollen wir dort machen?',
+        think: 'Zusammen Kaffee trinken findest du schön, weil sich viele Nachbarn noch nicht kennen. Filme ansehen geht gut am Freitagabend, ein Nachbar hat eine große Leinwand. Feste feiern ist praktisch, weil eure Wohnungen klein sind. Eine Werkstatt ist nützlich, aber vielleicht zu laut.',
+        no: 'zu den Fahrrädern: „Lieber nicht, dann haben wir keinen Platz mehr für andere Dinge.“', small: '„Wer fragt die anderen Nachbarn?“ oder „Was brauchen wir für den Raum?“',
+        second: 'Beide Dinge müssen zusammen in den Raum passen.',
+        whenRe: /(\buhr\b|\bam (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|wochenende|abend|nachmittag|vormittag)|freitag|samstag|sonntag|wochenende|nachmittag|vormittag|\babend|jede woche|einmal|\bimmer\b|\bwinter)/
+      }
+    })
+  );
+
+  /* ====================================================================== DTZ (A2–B1) */
+  /* ---------------- 채점 기준: 기준마다 도달한 수준(B1 · A2 · A1 이하)만 봅니다. ---------------- */
+  const DTZ_NOTE = 'DTZ(Deutsch-Test für Zuwanderer)는 A2와 B1을 함께 보는 시험입니다. 등급 칸에는 목표가 아니라 학생의 말이 이 기준에서 실제로 도달한 수준을 적습니다. 기준 설명은 B1 수준입니다. B1을 채우지 못했지만 짧고 단순하게 과제를 해냈으면 A2, 그보다 낮으면 A1 이하입니다.';
+  const lv = (key, de, ko, desc_ko) => ({ key, de, ko, assess: true, max: null, desc_ko });
+  const rubDtz = (criteria, note) => ({
+    grades: ['B1', 'A2', 'A1 이하'], points: null,
+    criteria: criteria.concat([
+      lv('fluessigkeit', 'Flüssigkeit', '유창성', '많이 막히지 않고 말한다. 쉬면서 생각하거나 고쳐 말하는 것은 괜찮다(전사에 보이는 멈춤과 되풀이로만 추정)'),
+      lv('korrektheit', 'Korrektheit', '정확성', '익숙한 상황에서 쓰는 문장 구조가 대체로 정확하다'),
+      lv('wortschatz', 'Wortschatz', '어휘', '대부분의 일상 주제를 말하기에 어휘가 충분하다'),
+      NOT_ASSESSED
+    ]),
+    notes: [DTZ_NOTE, note, '언어 세 기준은 실제 시험에서 말하기 전체에 대해 한 번 봅니다. 여기서는 이 과제의 말하기만 보고 추정합니다.'],
+    note_ko: '기준마다 도달한 수준만 추정하며 점수 합계는 내지 않습니다.'
+  });
+  const RUB_DTZ_1 = rubDtz([
+    lv('vorstellen', 'Sich vorstellen (1a)', '자기소개', '구체적인 내용까지 넣어 자세하게 자기를 소개한다'),
+    lv('nachfragen', 'Auf Nachfragen antworten (1b)', '추가 질문에 답하기', '바로, 꽤 자세하게 대답한다')
+  ], '여섯 항목(이름, 태어난 곳, 사는 곳, 일, 가족, 언어)을 이름만 대지 않고 한두 문장으로 말하는지 봅니다.');
+  const RUB_DTZ_2 = rubDtz([
+    lv('foto', 'Über das Foto berichten (2a)', '사진 설명', '사진의 주요 내용과 세부를 말하고 어떤 상황인지 말한다'),
+    lv('erfahrung', 'Von Erfahrungen erzählen (2b)', '경험 말하기', '자기 경험을 부분적으로 자세하게 이야기한다')
+  ], '사진에 있는 사람, 행동, 장소를 말하는지, 그다음 자기 경험을 예와 함께 말하는지 봅니다.');
+  const RUB_DTZ_3 = rubDtz([
+    lv('planen', 'Gemeinsam planen (3)', '함께 계획하기', '대화를 시작하고 이어 가며, 제안하고 파트너의 제안에 반응한다')
+  ], '메모의 항목을 모두 다루지 않아도 됩니다. 대화가 충분히 자세하고 두 사람이 정한 것이 있으면 됩니다.');
+
+  const dtzT1 = pool => ({
+    n: 1, no: 'Aufgabe 1', name: 'Sich vorstellen', ko: '자기소개',
+    summary_ko: '종이에 있는 여섯 항목(이름, 태어난 곳, 사는 곳, 일, 가족, 언어)으로 자기소개를 합니다. 그다음 시험관이 한두 가지를 더 묻습니다.',
+    kind: 'monolog', askStarter: false, timing: { official: 90, extra: 30, prep: 20 }, minFinish: 20, prepLabel: '과제 읽기', prepNote: PREP_NOTE,
+    rubric: RUB_DTZ_1,
+    instruction: 'Stellen Sie sich bitte vor.',
+    sheet: [
+      { t: 'ul', items: ['Name', 'Geburtsort', 'Wohnort', 'Arbeit / Beruf', 'Familie', 'Sprachen'] },
+      { t: 'p', s: 'Sie stellen sich nacheinander kurz vor. Beide bekommen dieselben Stichpunkte. Danach stellt Ihnen die prüfende Person noch eine oder zwei Fragen, zum Beispiel zu Ihrer Arbeit oder zu Ihrer Familie.' },
+      { t: 'p', x: true, s: '연습 방식: 여기서는 내 소개만 합니다. 항목마다 한두 문장으로 말하고, 끝나면 「여기서 끝내기」를 누르십시오. 그다음 시험관이 묻습니다.' }
+    ],
+    choice: null,
+    intro: 'Guten Tag. Wir beginnen mit Aufgabe 1: Sich vorstellen. Stellen Sie sich bitte vor. Die Stichpunkte auf Ihrem Blatt helfen Ihnen. Danach stelle ich Ihnen noch eine oder zwei Fragen. Bitte beginnen Sie.',
+    procedure: 'Die teilnehmende Person stellt sich vor. Danach stellt die Prüferin eine oder zwei Fragen.',
+    flow: { student: SILENT, partner: SILENT },
+    redemittel: NO_REDE,
+    followup: { lead: 'Ich habe noch eine Frage: ', pool: { x: pool } },
+    phrases: [
+      ['Ich heiße … / Mein Name ist …', /\b(ich heiße|mein name ist)\b/],
+      ['Ich bin in … geboren.', /\bgeboren\b/],
+      ['Seit … wohne ich in … / Ich lebe in …', /\b(ich wohne|wohne ich|ich lebe|lebe ich)\b/],
+      ['Von Beruf bin ich … / Ich arbeite als …', /\b(von beruf|ich arbeite|arbeite ich|ich studiere|studiere ich)\b/],
+      ['Meine Familie … / Ich habe … Geschwister.', /\b(meine familie|geschwister|meine eltern|mein mann|meine frau|meine kinder|verheiratet)\b/],
+      ['Meine Muttersprache ist … / Ich spreche …', /\b(muttersprache|ich spreche|spreche ich)\b/],
+      ['weil … / denn …', /\b(weil|denn)\b/]
+    ],
+    checks: [
+      { ko: '여섯 항목(이름, 태어난 곳, 사는 곳, 일, 가족, 언어)을 모두 말했다', kind: 'topics', groups: [/(ich heiße|mein name|\bich bin\b)/, /(geboren|komme (ich )?aus|geburtsort|heimatstadt|aufgewachsen)/, /(wohne|\blebe\b|wohnort)/, /(beruf|arbeite|studier|student|\bfirma|\bbüro|hausfrau|hausmann|\bschule\b|\bjob\b|\bstelle\b)/, /(familie|eltern|mutter|vater|bruder|schwester|geschwister|verheiratet|\bmann\b|\bfrau\b|kinder|\bsohn|tochter|ledig)/, /(spreche|sprache|englisch|koreanisch)/] },
+      { ko: '이름만 대지 않고 문장으로 자세히 말했다', kind: 'avgsent', yes: 6, maybe: 4 },
+      { ko: '1분 안팎으로 말했다', kind: 'words', yes: 60, maybe: 35, note: '내 단어 수 {v}(1분은 60~90단어 안팎)' },
+      { ko: '시험관의 질문에 문장으로 자세히 대답했다', kind: 'followans', yes: 12, maybe: 5 }
+    ]
+  });
+
+  function dtzT2(n, d) {
+    const foto = (id, f) => ({ id, de: 'Foto ' + id, hint: '', ko: '사진 ' + id, img: 'dtz/' + n + '-' + id.toLowerCase() + '.webp', w: f.w, h: f.h, alt: f.alt, desc: f.de });
+    const head = 'Jede Person hat ein anderes Foto zum Thema „' + d.theme + '“ und beschreibt es zuerst der anderen Person. Danach sprecht ihr über eure Erfahrungen mit dem Thema. Ihr duzt euch.\nDein Foto ({O}), nur du siehst es: {OD}\nDas Foto von A siehst du nicht. Du weißt darüber nur, was A erzählt.\n' + MILA + 'Deine Erfahrungen: ' + d.exp;
+    const describe = 'beschreibe dein Foto in drei bis vier kurzen Sätzen („Auf meinem Foto sehe ich …“, „Im Hintergrund …“, „Ich glaube, …“)';
+    const more = 'Beschreibt A das Foto nur ganz kurz, frage einmal nach („Was siehst du noch auf dem Foto?“, „Was machen die Leute?“).';
+    const talk = '\n3. Sprecht danach über eure Erfahrungen. Frage A, immer nur eine Frage pro Beitrag, zum Beispiel: ' + d.qs.map(q => '„' + q + '“').join(' · ') + (d.alt ? ' ' + d.alt : '') + '\n4. Gehe auf die Antwort ein und erzähle zwischendurch selbst in zwei Sätzen, wie es bei dir ist („Bei mir ist das so: …“). Bitte A um ein Beispiel, wenn die Antwort sehr kurz ist.\n5. Die Frage, was im Heimatland und in Deutschland anders ist, stellt am Ende die Prüferin. Diese Frage stellst du nicht.';
+    return {
+      n: 2, no: 'Aufgabe 2', name: 'Über ein Foto sprechen', ko: '사진 보고 이야기하기',
+      summary_ko: '주제 „' + d.theme + '“(' + d.ko + ')의 사진 한 장을 파트너에게 설명하고, 파트너의 사진 이야기를 듣습니다. 그다음 자기 경험을 서로 이야기합니다.',
+      kind: 'dialog', askStarter: true, timing: { official: 300, extra: 60, prep: 30 }, minFinish: 45, prepLabel: '사진 보기', prepNote: PREP_NOTE,
+      longHint: [70000, '[Hinweis: A spricht schon lange. Reagiere beim nächsten Satzende kurz auf A. Beschreibe dann dein Foto oder stelle eine Frage.]'],
+      rubric: RUB_DTZ_2,
+      instruction: 'Teil A: Sie haben in einer Zeitschrift ein Foto gefunden. Berichten Sie Ihrer Gesprächspartnerin/Ihrem Gesprächspartner kurz:',
+      sheet: [
+        { t: 'ul', items: ['Was sehen Sie auf dem Foto?', 'Was für eine Situation zeigt dieses Bild?'] },
+        { t: 'foto' },
+        { t: 'p', s: 'Teil B: Erzählen Sie: Welche Erfahrungen haben Sie damit?' }
+      ],
+      choice: { label_ko: '사진 A 또는 B를 고르십시오. 파트너는 다른 사진을 가집니다. 두 사람은 서로의 사진을 보지 못합니다.', other: 'other', items: [foto('A', d.a), foto('B', d.b)] },
+      intro: 'Wir kommen zu Aufgabe 2: Über ein Foto sprechen. Das Thema ist „' + d.theme + '“. Jede Person hat ein anderes Foto. Berichten Sie zuerst nacheinander: Was sehen Sie auf dem Foto? Was für eine Situation zeigt es? Danach sprechen Sie zusammen über Ihre Erfahrungen. Wer möchte anfangen?',
+      procedure: 'Jede Person beschreibt zuerst ihr Foto. Danach erzählen beide von ihren Erfahrungen mit dem Thema und reagieren aufeinander. Ich sage Bescheid, wenn die Zeit um ist.',
+      flow: {
+        student: head + '\n1. A beschreibt zuerst das eigene Foto. Höre zu (skip_turn), bis A fertig ist. ' + more + '\n2. Reagiere dann mit einem kurzen Satz auf etwas, was A gesagt hat, und ' + describe + '.' + talk,
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ ' + describe + '. Frage dann „Und was siehst du auf deinem Foto?“ und höre zu (skip_turn), bis A fertig ist.\n2. ' + more + ' Reagiere mit einem kurzen Satz auf etwas, was A gesagt hat.' + talk
+      },
+      redemittel: '„Auf meinem Foto sehe ich …“ · „Im Vordergrund … / Im Hintergrund …“ · „Ich glaube, …“ · „Vielleicht …“ · „Das Foto zeigt, dass …“ · „Und was siehst du auf deinem Foto?“ · „Bei mir ist das so: …“ · „Und wie ist das bei dir?“ · „Das kenne ich auch.“ · „Bei uns in Polen …“',
+      evalNotes: ['Foto A zeigt: ' + d.a.de, 'Foto B zeigt: ' + d.b.de],
+      followup: { lead: 'Ich habe noch eine Frage: ', pool: { x: d.exam } },
+      phrases: [
+        ['Auf meinem Foto sehe ich … / Auf dem Foto sieht man …', /\b(auf (meinem|dem|diesem) (foto|bild)|sehe ich|ich sehe|sieht man)\b/],
+        ['Im Hintergrund … / Im Vordergrund … / Links … / Rechts …', /\b(im hintergrund|im vordergrund|links|rechts|vorne|hinten|in der mitte|daneben)\b/],
+        ['Ich glaube, … / Vielleicht … / wahrscheinlich', /\b(ich glaube|ich denke|vielleicht|wahrscheinlich)\b/],
+        ['Das Foto zeigt, dass …', /\b(foto|bild) zeigt\b/],
+        ['Bei mir … / Bei uns …', /\bbei (mir|uns)\b/],
+        ['In meinem Heimatland … / In Korea …', /\b(heimatland|in korea|in meinem land|in meiner heimat)\b/],
+        ['Früher … / Als Kind …', /\b(früher|als kind|als ich)\b/],
+        ['Und wie ist das bei dir? / Und du?', /\b(bei dir|und du|bei ihnen|und sie)\b/],
+        ['weil … / denn …', /\b(weil|denn)\b/]
+      ],
+      checks: [
+        { ko: '사진에 보이는 것을 여러 문장으로 설명했다', kind: 'all', parts: [{ re: /\b(foto|bild|sehe|sieht man|hintergrund|links|rechts|im vordergrund|es gibt)\b/, min: 2, label: '사진 설명 표현' }, { re: d.fotoRe, min: 2, label: '사진 속 낱말' }] },
+        { ko: '어떤 상황인지 짐작해 말했다(Ich glaube, … Vielleicht …)', kind: 'has', re: /\b(ich glaube|ich denke|vielleicht|wahrscheinlich|zeigt|sieht .{0,20} aus|sehen .{0,30} aus|situation)\b/, yesNote: '상황을 짐작하는 표현이 있습니다.', noNote: '상황을 짐작하는 표현이 없습니다.' },
+        { ko: '자기 경험을 이야기했다', kind: 'count', re: /\b(bei mir|bei uns|ich habe|ich war|früher|als kind|meine familie|zum beispiel|manchmal|meistens|jeden tag)\b/, yes: 3, maybe: 1, note: '경험을 말하는 표현 {v}회' },
+        { ko: '파트너의 질문에 예·아니요보다 길게 대답했다', kind: 'answers', yes: 10, maybe: 5 },
+        { ko: '파트너에게 되물었다', kind: 'questions', yes: 1, maybe: 0 },
+        { ko: '시험관의 추가 질문에 문장으로 대답했다', kind: 'followans', yes: 10, maybe: 5 }
+      ]
+    };
+  }
+
+  function dtzT3(d) {
+    const head = 'Ihr plant gemeinsam: ' + d.plan + ' Eure Notizen: ' + d.items.join(' ') + ' Ihr duzt euch.\n' + (d.role ? 'Deine Rolle in dieser Aufgabe (bleibe dabei): ' + d.role + '\n' : '') + 'Deine eigenen Ideen: ' + d.ideas;
+    const body = '\n2. Sprecht nacheinander über die Notizen und entscheidet gemeinsam („Gut, dann machen wir das so.“).' + PLAN_TURN + '\n3. Lehne einmal einen Vorschlag höflich ab und biete etwas anderes an („Das passt mir leider nicht, weil … Wie wäre es, wenn …?“).\n4. Verteilt die Aufgaben („Das mache ich. Kannst du …?“) und sage am Ende kurz, wer was macht.';
+    return {
+      n: 3, no: 'Aufgabe 3', name: 'Gemeinsam etwas planen', ko: '함께 계획하기',
+      summary_ko: d.summary_ko + ' 메모를 보며 제안하고, 파트너의 제안에 반응하고, 함께 정합니다.',
+      kind: 'dialog', askStarter: true, timing: { official: 240, extra: 60, prep: 30 }, minFinish: 45, prepLabel: '과제 읽기', prepNote: PREP_NOTE,
+      rubric: RUB_DTZ_3,
+      instruction: d.situation + ' Hier haben Sie einige Notizen:',
+      sheet: [{ t: 'h', s: d.title }, { t: 'ul', items: d.items }],
+      choice: null,
+      intro: 'Wir kommen zu Aufgabe 3: Gemeinsam etwas planen. ' + d.introSit + ' Die Notizen auf Ihrem Blatt helfen Ihnen. Wer möchte anfangen?',
+      procedure: 'Beide planen zusammen mit den Notizen: Vorschläge machen, reagieren und entscheiden, wer was macht. Nicht alle Punkte müssen besprochen werden. Ich sage Bescheid, wenn die Zeit um ist.',
+      flow: {
+        student: head + '\n1. A beginnt. Reagiere auf den ersten Vorschlag: Stimme zu oder nenne einen kleinen Einwand mit Grund.' + body,
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage nur „' + d.opener + ' Was schlägst du vor?“' + FIRST_ASK + body
+      },
+      redemittel: '„' + d.opener + '“ · „Ich schlage vor, dass …“ · „Wir könnten …“ · „Wie wäre es, wenn wir …?“ · „Das ist eine gute Idee.“ · „Das passt mir leider nicht, weil …“ · „Was meinst du?“ · „Das kann ich machen.“ · „Kannst du …? Dann mache ich …“ · „Einverstanden.“ · „Gut, dann schreiben wir auf, wer was macht.“',
+      phrases: [
+        ['Womit fangen wir an? / Sollen wir zuerst …?', /(womit fangen wir|sollen wir|wollen wir)/],
+        ['Ich schlage vor, … / Wir könnten …', /(ich schlage|wir könnten|könnten wir|wir können|können wir)/],
+        ['Wie wäre es, wenn wir …?', /wie wäre es/],
+        ['Das ist eine gute Idee. / Einverstanden.', /(gute idee|einverstanden|finde ich gut|\bprima|das passt)/],
+        ['Das passt mir leider nicht, weil …', /(leider|passt mir nicht|geht nicht|kann ich nicht)/],
+        ['Was meinst du?', /(was meinst du|was denkst du|was meinen sie|was sagst du)/],
+        ['Das kann ich machen. / Ich übernehme …', /(kann ich machen|ich übernehme|übernehme ich|ich mache|mache ich|ich kümmere)/],
+        ['Kannst du …?', /\b(kannst du|könntest du|können sie|könnten sie)\b/]
+      ],
+      checks: [
+        { ko: '제안을 두 번 이상 했다', kind: 'count', re: /(ich schlage|wir könnten|könnten wir|wir können|können wir|wie wäre es|sollen wir|wollen wir|ich würde|vorschlag)/, yes: 2, maybe: 1, note: '제안 표현 {v}회' },
+        { ko: '메모의 항목을 다뤘다(' + d.topicLabel + ')', kind: 'topics', groups: d.groups },
+        { ko: '파트너의 제안에 동의와 이의로 반응했다', kind: 'all', parts: [{ re: RE.agree, min: 1, label: '동의' }, { re: RE.doubt, min: 1, label: '의문·이의' }] },
+        { ko: '이유를 말했다', kind: 'count', re: /\b(weil|denn|deshalb|damit|nämlich)\b/, yes: 1, maybe: 0, note: '이유를 나타내는 표현 {v}회' },
+        { ko: '누가 무엇을 할지 나눴다', kind: 'count', re: /(übernehme|übernimmst|kümmere|\bich mache|mache ich|machst du|ich kann|kann ich|kannst du|könntest du|\bbringe|bringst du|ich frage|fragst du|ich rufe|ich kaufe|ich hole|ich fahre|fährst du)/, yes: 2, maybe: 1, note: '역할을 나누는 표현 {v}회' }
+      ]
+    };
+  }
+
+  const dtz = (n, d) => ({
+    id: n === 1 ? 'dtz' : 'dtz-' + n, access: ['A2', 'B1'], org: 'DTZ', level: 'B1', lvl: 'A2–B1', mdt: n,
+    name: 'Deutsch-Test für Zuwanderer (DTZ)', short: 'DTZ', label: 'Deutsch-Test für Zuwanderer (DTZ), Modelltest ' + n,
+    ko: 'DTZ · Sprechen', lead_ko: '자기소개를 하고, 사진을 보며 경험을 이야기하고, 함께 계획합니다.',
+    teile: [dtzT1(d.qs1), dtzT2(n, d.t2), dtzT3(d.t3)]
+  });
+
+  EXAMS.push(
+    dtz(1, {
+      qs1: ['Hat Ihr Name eine besondere Bedeutung?', 'Was vermissen Sie aus Ihrer Heimatstadt?', 'Was gefällt Ihnen an Ihrem Stadtteil, und was gefällt Ihnen nicht?', 'Was möchten Sie beruflich später machen?', 'Wo leben Ihre Verwandten?', 'Wo und wie haben Sie Deutsch gelernt?'],
+      t2: {
+        theme: 'Essen und Kochen', ko: '음식과 요리',
+        a: { w: 1000, h: 704, alt: '가족 네 명이 부엌에서 함께 요리하는 그림', de: 'Eine Familie kocht zusammen in der Küche. Die Mutter schneidet Gemüse, der Vater steht am Herd und rührt in einem Topf. Der Sohn wäscht Tomaten, und die Tochter stellt Teller auf den Tisch. Alle haben etwas zu tun und sehen zufrieden aus.' },
+        b: { w: 1000, h: 724, alt: '직장 동료 네 명이 구내식당의 긴 식탁에 앉아 이야기하는 그림', de: 'Vier Kolleginnen und Kollegen sitzen nebeneinander an einem langen Tisch in einer Kantine. Vor ihnen stehen Teller und Gläser, das Essen ist noch nicht da. Zwei von ihnen unterhalten sich lebhaft. Im Hintergrund steht eine Köchin mit einer weißen Schürze.' },
+        exp: 'Zu Hause kochst du selbst, meistens abends und schnell, zum Beispiel Nudeln mit Gemüse. Am Sonntag machst du manchmal Pierogi nach dem Rezept deiner Oma, das dauert zwei Stunden. In der Mittagspause isst du in der Apotheke ein belegtes Brot, denn eine Kantine gibt es dort nicht. Als Kind hast du oft mit deiner Oma gekocht.',
+        qs: ['Wer kocht bei dir zu Hause?', 'Was kochst oder isst du gern?', 'Wo isst du in der Mittagspause?'],
+        exam: ['Wie ist das mit dem Essen in Ihrem Heimatland, und was ist beim Essen in Deutschland anders?', 'Was ist beim Essen in Deutschland anders als in Ihrem Heimatland, und wie finden Sie das?'],
+        fotoRe: /(familie|küche|mutter|vater|\bsohn|tochter|kinder|gemüse|\btopf|tomate|teller|\bherd|\btisch|kochen|kocht|schneidet|kollegen|kantine|\bgläser|\bgläsern|köchin|\bkoch\b|unterhalten|mittagspause|\bessen\b)/
+      },
+      t3: {
+        situation: 'Ihre Nachbarin, Frau Lange, ist 82 Jahre alt und hat sich das Bein gebrochen. Sie kann drei Wochen lang ihre Wohnung nicht verlassen. Sie möchten ihr zusammen helfen. Planen Sie, was Sie tun können.',
+        introSit: 'Ihre Nachbarin, Frau Lange, ist zweiundachtzig Jahre alt und hat sich das Bein gebrochen. Sie kann drei Wochen lang ihre Wohnung nicht verlassen. Sie und {n} möchten Frau Lange helfen. Planen Sie zusammen, was Sie tun können.',
+        title: 'Hilfe für Frau Lange', items: ['Einkäufe?', 'Hund?', 'Termine beim Arzt?', 'Besuche?', 'Wer macht was?'],
+        summary_ko: '다리가 부러져 3주 동안 집에서 나갈 수 없는 82세 이웃 Lange 씨를 어떻게 도울지 파트너와 함께 계획합니다.',
+        plan: 'Hilfe für eure Nachbarin Frau Lange. Sie ist zweiundachtzig, hat sich das Bein gebrochen und kann drei Wochen lang ihre Wohnung nicht verlassen.',
+        opener: 'Sollen wir zuerst über die Einkäufe sprechen?',
+        ideas: 'Du fährst jeden Samstag mit dem Auto zum Supermarkt und kannst für Frau Lange mit einkaufen; Brot und Milch braucht sie aber öfter. Mit dem Hund kannst du morgens um sieben spazieren gehen, abends hast du oft keine Zeit. Zum Arzt kannst du sie dienstags oder donnerstags fahren, wenn sie einen Termin hat. Besuche findest du wichtig, weil sie sonst den ganzen Tag allein ist: Jemand könnte nachmittags mit ihr Kaffee trinken.',
+        topicLabel: '장보기, 개, 병원 예약, 방문, 역할 나누기',
+        groups: [/(einkauf|einkäufe|supermarkt|\bbrot|\bmilch|lebensmittel)/, /(\bhund|gassi|\bfutter)/, /(\barzt|ärztin|\btermin|praxis|\btaxi)/, /(\bbesuch|kaffee trinken|unterhalten|vorlesen|\ballein)/, /(wer macht|übernehm|kümmer|ich mache|mache ich|machst du|kannst du|könntest du)/]
+      }
+    }),
+    dtz(2, {
+      qs1: ['Haben Sie auch einen Spitznamen?', 'Ist Ihr Geburtsort eine große Stadt oder ein Dorf, und was kann man dort machen?', 'Was fehlt Ihnen in Ihrem Stadtteil?', 'Was gefällt Ihnen an Ihrer Arbeit oder an Ihrem Kurs?', 'Wie oft sehen oder sprechen Sie Ihre Familie?', 'Was finden Sie am Deutschen schwierig?'],
+      t2: {
+        theme: 'Hausarbeit', ko: '집안일',
+        a: { w: 1000, h: 587, alt: '가족 네 명이 거실을 함께 청소하는 그림', de: 'Eine Familie macht zusammen das Wohnzimmer sauber. Der Vater putzt mit einem Tuch das Fenster, die Mutter fegt den Boden mit einem Besen. Die beiden Kinder räumen Spielsachen in eine Holzkiste. Im Hintergrund sieht man ein langes Regal mit Büchern und zwei Sessel.' },
+        b: { w: 1000, h: 694, alt: '젊은 남자가 헤드폰을 쓰고 혼자 다림질하는 그림', de: 'Ein junger Mann ist allein zu Hause und bügelt ein Hemd. Er trägt große Kopfhörer und hört wahrscheinlich Musik. Links steht ein voller Wäschekorb, rechts hängen fertige Hemden an einer Stange. Im Hintergrund sieht man ein Sofa und ein Fenster mit einer Vase.' },
+        exp: 'Die Hausarbeit machst du meistens am Samstagvormittag mit Musik. Dein Sohn Janek ist acht; er räumt sein Zimmer auf und deckt den Tisch, aber nicht immer gern. Fenster putzen magst du gar nicht, Bügeln findest du ganz angenehm. Als Kind musstest du jeden Samstag mit deiner Schwester das Bad putzen, und ihr habt oft gestritten, wer was macht.',
+        qs: ['Wer macht bei dir zu Hause die Hausarbeit?', 'Was machst du gern im Haushalt, was nicht so gern?', 'Was musstest du als Kind zu Hause machen?'],
+        exam: ['Wie ist das mit der Hausarbeit in Ihrem Heimatland, und was ist in Deutschland anders?', 'Sollten Kinder bei der Hausarbeit mithelfen? Wie ist das in Ihrem Heimatland?'],
+        fotoRe: /(familie|wohnzimmer|mutter|vater|kinder|fenster|\bbesen|\bboden|putz|fegt|\bkiste|spielsachen|spielzeug|\bregal|bücher|\bmann\b|bügel|kopfhörer|\bmusik|\bhemd|wäsche|\bkorb|\bsofa|aufräum|räumen|sauber)/
+      },
+      t3: {
+        situation: 'Ihre Kinder gehen in dieselbe Klasse der Grundschule. In den Herbstferien ist die Schule zwei Wochen lang geschlossen, aber Sie müssen beide arbeiten. Planen Sie zusammen, wie Sie die Betreuung Ihrer Kinder organisieren.',
+        introSit: 'Ihre Kinder gehen in dieselbe Klasse der Grundschule. In den Herbstferien ist die Schule zwei Wochen lang geschlossen, aber Sie müssen beide arbeiten. Planen Sie mit {dat} zusammen, wie Sie die Betreuung Ihrer Kinder organisieren.',
+        title: 'Betreuung in den Herbstferien', items: ['Ferienprogramm der Stadt?', 'Urlaub nehmen?', 'Großeltern, Nachbarn?', 'Mittagessen?', 'Wer macht was?'],
+        summary_ko: '두 사람의 아이들은 초등학교 같은 반입니다. 가을 방학 2주 동안 둘 다 일해야 하므로 아이들을 어떻게 돌볼지 파트너와 함께 계획합니다(아이가 없으면 있다고 생각하고 말합니다).',
+        plan: 'die Betreuung eurer Kinder in den Herbstferien. Eure Kinder gehen in dieselbe Klasse der Grundschule. Die Schule ist zwei Wochen lang geschlossen, aber ihr müsst beide arbeiten.',
+        role: 'Dein Sohn Janek ist acht und geht mit dem Kind von A in die dritte Klasse.',
+        opener: 'Sollen wir zuerst über das Ferienprogramm der Stadt sprechen?',
+        ideas: 'In der ersten Woche gibt es ein Ferienprogramm der Stadt im Jugendzentrum, von acht bis sechzehn Uhr. Man muss die Kinder bis Ende September anmelden, das kannst du für beide machen. In der zweiten Woche kannst du zwei Tage Urlaub nehmen, mehr geht leider nicht. Deine Eltern wohnen in Polen und können nicht kommen; vielleicht hilft deine Nachbarin Frau Kaiser an einem Nachmittag. Ob es beim Ferienprogramm Mittagessen gibt, weißt du nicht; sonst gebt ihr den Kindern Brote und Obst mit.',
+        topicLabel: '시의 방학 프로그램, 휴가, 조부모·이웃, 점심, 역할 나누기',
+        groups: [/(ferienprogramm|\bprogramm|jugendzentrum|anmeld)/, /(\burlaub|\bfrei nehmen|\bfrei\b|homeoffice|\bchef)/, /(großeltern|\boma\b|\bopa\b|nachbar|\beltern|schwiegereltern|babysitter|\btante|\bonkel)/, /(mittagessen|\bessen\b|\bbrot|\bobst|kochen|mitgeben)/, /(wer macht|übernehm|kümmer|ich mache|mache ich|machst du|kannst du|könntest du)/]
+      }
+    }),
+    dtz(3, {
+      qs1: ['Wer hat Ihren Namen für Sie ausgesucht?', 'Wie lange haben Sie an Ihrem Geburtsort gelebt?', 'Wohnen Sie lieber in der Stadt oder auf dem Land, und warum?', 'Was machen Sie am Wochenende mit Ihrer Familie?', 'Wo sprechen Sie im Alltag Deutsch?', 'Wie lernen Sie neue Wörter?'],
+      t2: {
+        theme: 'Arbeit', ko: '일',
+        a: { w: 848, h: 747, alt: '제빵사가 빵 반죽을 빚는 그림', de: 'Eine Bäckerin steht an einem Tisch und formt Teig für Brötchen. Sie trägt eine weiße Schürze und eine weiße Mütze. Neben ihr steht ein Blech mit vielen Brötchen. Hinter ihr sieht man einen Ofen und ein Regal mit Brot. Draußen ist es noch dunkel.' },
+        b: { w: 1000, h: 528, alt: '정원사가 공원에서 꽃을 심는 그림', de: 'Ein Gärtner kniet in einem Park und pflanzt Blumen. Er trägt eine Mütze, eine Jacke und Handschuhe und hat eine kleine Schaufel in der Hand. Links steht eine Schubkarre mit Erde, rechts eine Gießkanne. Im Hintergrund sieht man eine Bank und hohe Bäume.' },
+        exp: 'Du arbeitest in einer Apotheke, von halb neun bis siebzehn Uhr. Du musst viel stehen, aber du sprichst gern mit den Kunden, und dein Deutsch wird dabei besser. Dein erster Job war in einer Bäckerei; du musstest um vier Uhr aufstehen, das war sehr hart. Draußen arbeiten möchtest du nicht, weil dir schnell kalt wird.',
+        qs: ['Wann beginnt dein Arbeitstag?', 'Arbeitest du lieber drinnen oder draußen?', 'Was gefällt dir an deiner Arbeit?'],
+        alt: 'Arbeitet A nicht, frage: „Was für eine Arbeit möchtest du später gern machen?“ oder „Was war dein erster Job?“',
+        exam: ['Wie sind die Arbeitszeiten in Ihrem Heimatland, und was ist in Deutschland anders?', 'Was ist bei der Arbeit in Deutschland anders als in Ihrem Heimatland, und wie finden Sie das?'],
+        fotoRe: /(bäcker|\bteig|brötchen|\bbrot|schürze|mütze|\bofen|\bblech|\bregal|backt|bäckt|gärtner|\bpark\b|blumen|pflanz|\berde\b|schaufel|gießkanne|\bbank\b|bäume|\bbaum|handschuh|arbeitet)/
+      },
+      t3: {
+        situation: 'Sie und Ihre Gesprächspartnerin / Ihr Gesprächspartner machen in drei Monaten die Deutschprüfung. Sie möchten zusammen eine Lerngruppe gründen. Planen Sie, wie Sie gemeinsam lernen.',
+        introSit: 'Sie und {n} machen in drei Monaten die Deutschprüfung. Sie möchten zusammen eine Lerngruppe gründen. Planen Sie, wie Sie gemeinsam lernen.',
+        title: 'Lerngruppe für die Prüfung', items: ['Wann und wie oft?', 'Wo?', 'Was üben?', 'Wer macht noch mit?', 'Wer macht was?'],
+        summary_ko: '3개월 뒤 독일어 시험을 함께 준비할 스터디 그룹을 어떻게 만들지 파트너와 함께 계획합니다.',
+        plan: 'eine Lerngruppe für die Deutschprüfung, die ihr beide in drei Monaten macht.',
+        opener: 'Sollen wir zuerst überlegen, wann und wie oft wir uns treffen?',
+        ideas: 'Du möchtest zweimal pro Woche lernen, am liebsten dienstags um achtzehn Uhr und samstags am Vormittag; freitags arbeitest du bis sechs. In der Stadtbibliothek gibt es kleine Räume für Gruppen, die man kostenlos reservieren kann. Sprechen findest du am schwierigsten, deshalb möchtest du mit Fotos üben. Außerdem könnt ihr jede Woche einen Brief schreiben und ihn gegenseitig korrigieren. Zu dritt oder zu viert macht das Lernen mehr Spaß; du kannst deine Nachbarin Sara fragen und den Raum reservieren.',
+        topicLabel: '시간과 횟수, 장소, 연습 내용, 함께할 사람, 역할 나누기',
+        groups: [/(\bwann\b|wie oft|pro woche|dienstag|samstag|montag|mittwoch|donnerstag|freitag|sonntag|\buhr\b)/, /(bibliothek|zu hause|bei mir|bei dir|\bcafé|\braum\b|sprachschule|\bonline|\bwo\b)/, /(üben|sprechen|schreiben|hören|\blesen|\bbrief|grammatik|wörter|modelltest)/, /(noch jemand|nachbarin|freund|kollegin|kollege|zu dritt|zu viert|\bmitmach|macht noch mit|aus dem kurs|andere fragen)/, /(wer macht|übernehm|kümmer|ich mache|mache ich|machst du|kannst du|könntest du|reservier)/]
+      }
+    }),
+    dtz(4, {
+      qs1: ['Gibt es Ihren Namen auch in anderen Sprachen?', 'Wo liegt Ihr Geburtsort genau, und wie ist dort das Wetter?', 'Was gefällt Ihnen an Ihrem Wohnort?', 'Wie kommen Sie zur Arbeit oder zum Kurs?', 'Wo wohnt Ihre Familie, und wie oft sehen Sie sich?', 'Welche Sprache sprechen Sie mit Ihren Freunden, und warum?'],
+      t2: {
+        theme: 'Freizeit mit Kindern', ko: '아이들과 보내는 여가',
+        a: { w: 1000, h: 359, alt: '가족 네 명이 호숫가에서 자전거를 타는 그림', de: 'Eine Familie macht einen Ausflug mit dem Fahrrad. Vier Personen fahren hintereinander an einem See entlang, der Vater fährt vorn. Alle tragen einen Helm. Hinten auf dem Rad des Vaters steht ein Korb, vielleicht für ein Picknick. Im Hintergrund sieht man Bäume und Hügel.' },
+        b: { w: 829, h: 692, alt: '아버지와 딸이 식탁에서 종이 등을 만드는 그림', de: 'Ein Vater und seine Tochter sitzen am Küchentisch und basteln eine Laterne aus Papier. Die Tochter schneidet mit einer Schere, der Vater klebt Papier an die Laterne. Auf dem Tisch liegen Papierreste, Stifte und ein Klebestift. Beide lächeln.' },
+        exp: 'Du hast eine Tochter, Zosia, sechs Jahre alt. Am Wochenende geht ihr auf den Spielplatz oder in den Zoo, und bei Regen bastelt ihr oder backt Kekse. Seit dem Sommer kann sie Rad fahren, und ihr macht kleine Ausflüge. Fernsehen darf sie nur am Samstag. Als Kind warst du selbst im Sommer jeden Tag draußen, ein Handy hattest du nicht.',
+        qs: ['Was machst du in deiner Freizeit mit Kindern?', 'Was machen Kinder gern, wenn das Wetter schlecht ist?', 'Wie viel Zeit sollten Kinder vor dem Bildschirm verbringen?'],
+        alt: 'Hat A keine Kinder in der Familie, frage: „Was hast du als Kind in deiner Freizeit gemacht?“',
+        exam: ['Was machen Familien in Ihrem Heimatland in ihrer Freizeit, und was ist in Deutschland anders?', 'Haben Kinder in Ihrem Heimatland viel Freizeit? Wie finden Sie das?'],
+        fotoRe: /(familie|fahrrad|fahrräder|\brad\b|\bsee\b|\bhelm|\bkorb|\bvater|tochter|kinder|eltern|\bbäume|ausflug|picknick|basteln|bastelt|laterne|lampe|\bpapier|\bschere|\bkleb|\btisch|küche|schneidet|\bfahren|lächeln)/
+      },
+      t3: {
+        situation: 'Ihre Bekannte / Ihr Bekannter möchte das Kinderzimmer neu streichen. Sie haben versprochen zu helfen. Planen Sie zusammen, was Sie dafür tun müssen.',
+        introSit: 'Sie kennen {n} gut. {n} möchte das Kinderzimmer neu streichen, und Sie haben versprochen zu helfen. Planen Sie zusammen, was Sie dafür tun müssen.',
+        title: 'Kinderzimmer streichen', items: ['Wann?', 'Farbe kaufen – wo?', 'Möbel – wohin?', 'Werkzeug?', 'Wer macht was?'],
+        summary_ko: '아는 사람(파트너)이 아이 방을 새로 칠하려고 하고, 나는 돕겠다고 약속했습니다. 무엇을 해야 할지 파트너와 함께 계획합니다.',
+        plan: 'wie ihr das Kinderzimmer in deiner Wohnung neu streicht. A hat versprochen, dir zu helfen.',
+        role: 'Du möchtest das Zimmer für deine Tochter Zosia streichen. Sie ist sechs und wünscht sich eine hellgrüne Wand.',
+        opener: 'Sollen wir zuerst überlegen, wann wir anfangen?',
+        ideas: 'Am Samstag passt es dir am besten, weil Zosia dann bei einer Freundin ist; ihr könntet um neun Uhr anfangen. Die Farbe möchtest du am Freitag nach der Arbeit im Baumarkt kaufen. Der Schrank ist groß und schwer, den stellt ihr am besten zusammen ins Wohnzimmer; das Bett schiebt ihr in die Mitte und legt eine Folie darüber. Du hast nur einen alten Pinsel, ihr braucht also noch Farbrollen, Klebeband und eine Leiter. Als Dankeschön kochst du mittags etwas für euch.',
+        topicLabel: '날짜, 페인트 사기, 가구 옮기기, 도구, 역할 나누기',
+        groups: [/(\bwann\b|samstag|sonntag|freitag|wochenende|\buhr\b|nächste woche|vormittag)/, /(\bfarbe|baumarkt|\bgrün|\bgelb|\bblau|\bliter)/, /(\bmöbel|schrank|\bbett\b|wohnzimmer|\bflur|\bkeller|\bfolie|\btragen|schieben)/, /(werkzeug|pinsel|\brolle|farbrolle|\bleiter|klebeband|\bleihen)/, /(wer macht|übernehm|kümmer|ich mache|mache ich|machst du|kannst du|könntest du|mitbringen|ich bringe|bringe ich)/]
+      }
+    }),
+    dtz(5, {
+      qs1: ['Gibt es in Ihrer Familie noch jemanden mit Ihrem Namen?', 'Was sollte man an Ihrem Geburtsort unbedingt besuchen?', 'Was möchten Sie in Ihrem Stadtteil ändern?', 'Was haben Sie gelernt, und arbeiten Sie heute in diesem Beruf?', 'Mit wem aus Ihrer Familie haben Sie am meisten Kontakt, und warum?', 'Was hilft Ihnen beim Deutschlernen?'],
+      t2: {
+        theme: 'Feste und Feiern', ko: '축제와 잔치',
+        a: { w: 919, h: 773, alt: '가족과 친구들이 아이의 생일을 축하하는 그림', de: 'Eine Familie feiert den Geburtstag von einem Kind. Auf dem Tisch steht eine Torte mit Kerzen, und das Kind möchte die Kerzen ausblasen. Zwei Erwachsene und zwei andere Kinder stehen um den Tisch und klatschen. Oben hängen Lampions, und rechts neben dem Tisch liegen Geschenke.' },
+        b: { w: 1000, h: 529, alt: '사무실에서 동료들이 나이 많은 남자의 퇴직을 축하하는 그림', de: 'In einem Büro feiern Kolleginnen und Kollegen den Abschied von einem älteren Mann mit weißen Haaren. Eine Kollegin gibt ihm Blumen und ein Geschenk. Drei andere stoßen mit Gläsern an. Auf dem Tisch steht eine Torte, dahinter sieht man Computer und Pflanzen. Vielleicht geht der Mann in Rente.' },
+        exp: 'Dein Lieblingsfest ist Weihnachten: In Polen isst man am Heiligen Abend zwölf Gerichte ohne Fleisch. Deinen Geburtstag feierst du klein, mit drei oder vier Freunden und einem Schokoladenkuchen. In der Apotheke habt ihr im Sommer den Abschied von einer Kollegin gefeiert; alle haben Geld für einen Gutschein gegeben. Silvester findest du in Deutschland zu laut.',
+        qs: ['Welche Feste feierst du gern?', 'Wie feierst du deinen Geburtstag?', 'Was isst man bei euch an Festtagen?'],
+        exam: ['Welche Feste feiert man in Ihrem Heimatland, und was ist in Deutschland anders?', 'Wie feiert man in Ihrem Heimatland Geburtstag, und wie finden Sie Geburtstage in Deutschland?'],
+        fotoRe: /(geburtstag|\btorte|\bkuchen|\bkerzen|\bkind\b|kinder|familie|\beltern|klatschen|lampion|geschenk|\bfeier|\bfest\b|\bparty|\bbüro|kollegen|kollegin|\bmann\b|blumen|\bgläser|\bgläsern|anstoßen|abschied|\brente|computer)/
+      },
+      t3: {
+        situation: 'Sie und Ihre Gesprächspartnerin / Ihr Gesprächspartner arbeiten in derselben Firma am Stadtrand. Die Busverbindung dorthin ist schlecht. Planen Sie, wie Sie zusammen mit dem Auto zur Arbeit fahren.',
+        introSit: 'Sie und {n} arbeiten in derselben Firma am Stadtrand. Die Busverbindung dorthin ist schlecht. Planen Sie, wie Sie zusammen mit dem Auto zur Arbeit fahren.',
+        title: 'Fahrgemeinschaft zur Arbeit', items: ['Wer fährt wann?', 'Treffpunkt?', 'Benzinkosten?', 'Was tun bei Krankheit?', 'Noch jemand mitnehmen?'],
+        summary_ko: '두 사람은 버스가 잘 다니지 않는 도시 변두리의 같은 회사에 다닙니다. 자동차로 함께 출근하는 방법을 파트너와 계획합니다.',
+        plan: 'eine Fahrgemeinschaft zur Arbeit. Ihr arbeitet in derselben Firma am Stadtrand, und die Busverbindung dorthin ist schlecht.',
+        role: 'Du arbeitest mit A in derselben Firma, im Büro. Die Arbeit beginnt um acht Uhr. Du wohnst in der Nähe vom Bahnhof und hast ein kleines rotes Auto.',
+        opener: 'Sollen wir zuerst überlegen, wer wann fährt?',
+        ideas: 'Du schlägst vor, dass ihr euch jede Woche abwechselt: In einer Woche fährst du, in der nächsten A. Hat A kein Auto, fährst du immer, und A bezahlt einen Teil vom Benzin. Treffen könnt ihr euch um halb acht am Bahnhof, dort kann man kurz parken. Wenn jeder gleich oft fährt, muss niemand etwas bezahlen. Ist jemand krank, schreibt er am besten schon am Abend vorher eine Nachricht. Herr Wagner aus der Nachbarabteilung wohnt auch in der Nähe; zu dritt wird es billiger, aber dein Auto ist klein.',
+        topicLabel: '운전 순서, 만날 곳, 기름값, 아플 때, 더 태울 사람',
+        groups: [/(wer fährt|ich fahre|fahre ich|du fährst|fährst du|abwechs|jede woche|\beine woche|\bgeraden|ungeraden)/, /(treffpunkt|\btreffen|bahnhof|abholen|hole dich|\bhole ich|parkplatz|haltestelle)/, /(benzin|\bkosten|\beuro\b|bezahl|\bteilen|\bgeld\b)/, /(\bkrank|nachricht|anrufen|\brufe|absagen|bescheid)/, /(noch jemand|mitnehmen|mitfahren|\bkollege|\bkollegin|herr wagner|herrn wagner|zu dritt|\bplatz\b)/]
+      }
+    })
+  );
+})();
+
 /* 마지막에 실행: 표시 순서(A2 → B1 → B2, 같은 레벨은 Goethe → telc, 각 시험 안에서 Modelltest 번호순) */
 (function () {
-  const ORDER = { 'goethe-a2': 0, 'goethe-b1': 1, 'telc-b1': 2, 'goethe-b2': 3, 'telc-b2': 4, 'telc-c1-hs': 4.2, 'ueb-a1': 4.5, 'ueb-a2': 5, 'ueb-b1': 6, 'ueb-b2': 7, 'ueb-c1': 8 };
+  const ORDER = { 'goethe-a2': 0, 'telc-a2': 0.4, 'dtz': 0.7, 'goethe-b1': 1, 'telc-b1': 2, 'goethe-b2': 3, 'telc-b2': 4, 'telc-c1-hs': 4.2, 'ueb-a1': 4.5, 'ueb-a2': 5, 'ueb-b1': 6, 'ueb-b2': 7, 'ueb-c1': 8 };
   const fam = e => e.id.replace(/-\d+$/, '');
   EXAMS.sort((a, b) => ORDER[fam(a)] - ORDER[fam(b)] || a.mdt - b.mdt);
 })();
@@ -7264,14 +8121,15 @@ function sheetHtml(ex, T, chosenId) {
     else if (b.t === 'i') h += '<p class="sub">' + pair(b.s, b.ko, 'gl') + '</p>';
     else if (b.t === 'p') h += hasKo(b.s) ? '<p class="kb">' + esc(b.s) + '</p>' : '<p class="de' + (b.s.length > 160 ? ' read' : '') + '">' + esc(b.s) + '</p>';
     else if (b.t === 'ul') h += '<ul>' + b.items.map((x, n) => '<li class="' + (hasKo(x) ? 'kb' : 'de') + '">' + pair(x, b.ko && b.ko[n], 'gl') + '</li>').join('') + '</ul>';
-    else if (b.t === 'cards') h += '<div class="cards4">' + b.items.map((x, n) => '<div' + (x.length > 26 ? ' class="wide"' : '') + '>' + esc(x) + (b.ko && b.ko[n] ? '<small>' + esc(b.ko[n]) + '</small>' : '') + '</div>').join('') + '</div>';
+    else if (b.t === 'cards') h += '<div class="cards4' + (b.items.length > 5 && b.items.every(x => x.length < 15) ? ' kurz' : '') + '">' + b.items.map((x, n) => '<div' + (x.length > 26 ? ' class="wide"' : '') + '>' + esc(x) + (b.ko && b.ko[n] ? '<small>' + esc(b.ko[n]) + '</small>' : '') + '</div>').join('') + '</div>';
     else if (b.t === 'sched') h += '<p class="tt">' + esc(b.title) + '</p><table class="sched"><tr><th>Uhrzeit</th><th>Termin</th></tr>' + b.rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>' + (b.note ? '<p class="kb">' + esc(b.note) + '</p>' : '');
     else if (b.t === 'redemittel' && a1) continue;
     else if (b.t === 'redemittel' && b.ko) h += '<p class="kb">참고 표현</p><ul>' + b.items.map((x, n) => '<li class="de">' + esc(x) + (b.ko[n] ? '<span class="gl">' + esc(b.ko[n]) + '</span>' : '') + '</li>').join('') + '</ul>';
     else if (b.t === 'redemittel') h += '<p class="kb">참고 표현</p><div class="chip-list">' + b.items.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>';
+    else if (b.t === 'foto') { const f = T.choice && (T.choice.items.find(i => i.id === chosenId) || T.choice.items[0]); if (f && f.img) h += '<figure class="foto"><img src="' + esc(f.img) + '" width="' + f.w + '" height="' + f.h + '" alt="' + esc(f.alt) + '"></figure>'; }   // 내가 고른 사진(DTZ Aufgabe 2)
     else if (b.t === 'folien') h += b.items.map(f => '<div class="folie"><b>' + esc(f[0]) + '</b> <span class="de">' + esc(f[1]) + '</span><small>→ ' + esc(f[2]) + '</small></div>').join('');
   }
-  if (T.choice) {
+  if (T.choice && !T.choice.items[0].img) {
     h += '<p class="lab">Zur Auswahl</p><ul class="pick">' + T.choice.items.map(i =>
       '<li class="de' + (i.id === chosenId ? ' sel' : '') + '">' + (i.id === chosenId ? '<b>' : '') + esc(i.de) + (i.id === chosenId ? '</b>' : '') +
       (i.hint ? ' <span class="hint">(' + esc(i.hint) + ')</span>' : '') + (i.id === chosenId ? ' <span class="kb">← 내가 고른 것</span>' : '') + '</li>').join('') + '</ul>';
@@ -7295,7 +8153,9 @@ function taskTextDe(ex, T, chosenId) {
 }
 
 /* ------------------------------------------------------------------ 목차 */
-const myExams = () => EXAMS.filter(e => S.user && S.user.levels.includes(e.access || e.level) && (!e.hidden || e.id === S.target));
+/* access가 배열이면 그 가운데 하나만 있어도 열립니다(DTZ: A2 또는 B1). 서버의 EXAM_MAP도 같은 규칙입니다. */
+const opens = (levels, e) => [].concat(e.access || e.level).some(k => levels.includes(k));
+const myExams = () => EXAMS.filter(e => S.user && opens(S.user.levels, e) && (!e.hidden || e.id === S.target));
 function summaryOf(ex) {
   const done = ex.teile.filter(T => recOf(ex, T.n).attempts.some(a => a.turns.length));
   return done;
@@ -7303,7 +8163,7 @@ function summaryOf(ex) {
 function examCard(ex) {
     const card = document.createElement('div'); card.className = 'card exam-card';
     const lv = ex.level.toLowerCase();
-    let html = '<div class="eh"><div><div class="num">' + (ex.eyebrow || 'MODELLTEST ' + ex.mdt) + '</div><h2>' + esc(ex.name) + '</h2><p>' + esc(ex.lead_ko) + '</p></div><span class="lvl ' + lv + '"><i></i>' + esc(ex.level) + '</span></div>';
+    let html = '<div class="eh"><div><div class="num">' + (ex.eyebrow || 'MODELLTEST ' + ex.mdt) + '</div><h2>' + esc(ex.name) + '</h2><p>' + esc(ex.lead_ko) + '</p></div><span class="lvl ' + lv + '"><i></i>' + esc(ex.lvl || ex.level) + '</span></div>';
     html += ex.teile.map(T => '<div class="teil" data-t="' + T.n + '"></div>').join('');
     html += '<div class="ef"><span class="muted small" data-sum></span><button class="secondary" type="button" data-res>이 시험 결과 파일 저장</button></div>';
     card.innerHTML = html;
@@ -7336,7 +8196,7 @@ function examCard(ex) {
 }
 function groupsOf(list) {
   const groups = [];
-  list.forEach(e => { const k = e.org + '|' + e.level; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, name: e.name, level: e.level, ko: e.ko, list: [] }); g.list.push(e); });
+  list.forEach(e => { const k = e.org + '|' + e.level; let g = groups.find(x => x.k === k); if (!g) groups.push(g = { k, name: e.name, level: e.level, lvl: e.lvl || e.level, ko: e.ko, list: [] }); g.list.push(e); });
   return groups;
 }
 /* 목차: 시험을 고르는 목록(시험 종류별 묶음, 안에 Modelltest 1·2). 시험을 고르면 그 시험의 Teil 화면만 보입니다. */
@@ -7360,7 +8220,7 @@ function renderToc() {
   if (noAccess) { const n = document.createElement('div'); n.className = 'card'; n.innerHTML = '<p><b>' + esc(noAccess.label) + '</b> 연습은 이 아이디로 아직 열려 있지 않습니다. 선생님께 문의해 주십시오.</p>'; box.appendChild(n); }
   groupsOf(mine).forEach(g => {
     const card = document.createElement('div'); card.className = 'card exam-card pick';
-    card.innerHTML = '<div class="eh"><div><h2>' + esc(g.name) + '</h2><p>' + esc(g.ko) + '</p></div><span class="lvl ' + g.level.toLowerCase() + '"><i></i>' + esc(g.level) + '</span></div>';
+    card.innerHTML = '<div class="eh"><div><h2>' + esc(g.name) + '</h2><p>' + esc(g.ko) + '</p></div><span class="lvl ' + g.level.toLowerCase() + '"><i></i>' + esc(g.lvl) + '</span></div>';
     g.list.forEach(ex => {
       const done = summaryOf(ex), evald = done.filter(T => recOf(ex, T.n).evaluation).length;
       const row = document.createElement('div'); row.className = 'mrow';
@@ -7625,10 +8485,11 @@ function startPrep(ex, tn) {
       const prev = ex.org === 'Goethe' && ex.level === 'B1' && tn === 3 ? S.choice[ckey(ex, 2)] : null;
       S.choice[k] = prev || T.choice.items[0].id;
     }
-    $('#choiceTitle').textContent = (ex.level === 'A2' || ex.level === 'A1') ? '카드 선택' : '주제 선택';
+    $('#choiceTitle').textContent = T.choice.items[0].img ? '사진 선택' : (ex.level === 'A2' || ex.level === 'A1') ? '카드 선택' : '주제 선택';
     $('#choiceLabel').textContent = T.choice.label_ko;
+    $('#choiceList').classList.toggle('fotos', !!T.choice.items[0].img);
     $('#choiceList').innerHTML = T.choice.items.map(x =>
-      '<label class="choice' + (x.id === S.choice[k] ? ' on' : '') + '"><input type="radio" name="choice" value="' + esc(x.id) + '"' + (x.id === S.choice[k] ? ' checked' : '') + '><b>' + esc(x.de) + '</b><small>' + esc((x.hint ? x.hint + ' · ' : '') + x.ko) + '</small></label>').join('');
+      '<label class="choice' + (x.id === S.choice[k] ? ' on' : '') + '"><input type="radio" name="choice" value="' + esc(x.id) + '"' + (x.id === S.choice[k] ? ' checked' : '') + '><b>' + esc(x.img ? x.de + ' · ' + x.ko : x.de) + '</b>' + (x.img ? '' : '<small>' + esc((x.hint ? x.hint + ' · ' : '') + x.ko) + '</small>') + (x.img ? '<img src="' + esc(x.img) + '" width="' + x.w + '" height="' + x.h + '" alt="' + esc(x.alt) + '">' : '') + '</label>').join('');
     $$('input[name=choice]').forEach(r => r.onchange = () => {
       S.choice[k] = r.value;
       $$('#choiceList .choice').forEach(l => l.classList.toggle('on', $('input', l).checked));
@@ -7645,7 +8506,7 @@ function startPrep(ex, tn) {
   $('#micMsg2').textContent = '';
   $('#notes').value = S.notes[k] || '';
   $('#prepClock').textContent = '';
-  $('#prepTimerNote').textContent = (T.prepLabel || '준비 시간') + ': ' + fmt(tm.prep) + (ex.hidden ? '. 카드를 읽고 먼저 생각해 보는 시간입니다.' : '. 실제 시험의 준비 시간을 따릅니다.');
+  $('#prepTimerNote').textContent = (T.prepLabel || '준비 시간') + ': ' + fmt(tm.prep) + (T.prepNote ? '. ' + T.prepNote : ex.hidden ? '. 카드를 읽고 먼저 생각해 보는 시간입니다.' : '. 실제 시험의 준비 시간을 따릅니다.');
   clearInterval(S.prepTimer); $('#btnPrepTimer').disabled = false;
   const who = (ex.hidden ? '시작하면 파트너가 먼저 인사하며 대화를 이끌어 갑니다. 진행자는 없습니다. ' + SLOW_HINT : T.askStarter ? '시작하면 시험관이 먼저 누가 시작할지 묻습니다.' : (T.kind === 'monolog' ? '시작하면 시험관의 안내 뒤에 바로 이야기를 시작합니다.' : '시작하면 시험관의 안내 뒤에 파트너가 먼저 발표합니다.')) + (ex.hidden ? '' : ' ' + SLOW_HINT_EX);
   $('#timeInfo').innerHTML = '시험 시간 <b>' + fmt(tm.official) + '</b>에 연장 시간 <b>' + fmt(tm.extra) + '</b>이 더해져 최대 <b>' + fmt(tm.official + tm.extra) + '</b>입니다. ' + (ex.hidden ? '시간이 되면 대화가 끝납니다. ' : '시간이 되면 시험관이 안내합니다. ') +
@@ -7764,7 +8625,7 @@ function pickStance(ex, T) {
 function fill(str, A) {
   const f = A.partner.gender === 'f';
   const out = str.replace(/\{dat\}/g, f ? 'Ihrer Partnerin' : 'Ihrem Partner').replace(/\{akk\}/g, f ? 'Ihre Partnerin' : 'Ihren Partner').replace(/\{n\}/g, A.partner.name)
-    .replace(/\{C\}/g, itemText(A.studentItem)).replace(/\{O\}/g, itemText(A.partnerItem) || '(keins)').replace(/\{STANCE\}/g, A.stance || 'gemischt');
+    .replace(/\{C\}/g, itemText(A.studentItem)).replace(/\{OD\}/g, () => (A.partnerItem && A.partnerItem.desc) || '').replace(/\{O\}/g, itemText(A.partnerItem) || '(keins)').replace(/\{STANCE\}/g, A.stance || 'gemischt');
   /* 남성 파트너(Ben)일 때: Mila로 적힌 인물 설정을 파트너 이름과 남성형으로 바꿉니다(인사와 설정의 이름이 어긋나지 않게). */
   return f ? out : out.replace(/Du heißt Mila\b/g, 'Du heißt ' + A.partner.name).replace(/ich bin Mila\b/g, 'ich bin ' + A.partner.name)
     .replace(/Apothekenhelferin/g, 'Apothekenhelfer').replace(/Du bist Zuhörerin/g, 'Du bist Zuhörer');
@@ -7969,13 +8830,15 @@ function runDialog() {
 }
 
 function followupLines(A, reason) {
-  const f = A.T.followup;
+  const f = A.T.followup, thx = reason === 'time' ? 'Vielen Dank, die Zeit ist um. ' : 'Vielen Dank. ';
+  /* sets: 질문을 늘 두 개 하는 Teil(telc A2 Teil 1). 묶음마다 하나씩 고릅니다. */
+  if (f.sets) { A.followQs = f.sets.map(pick); return { first: thx + f.lead + A.followQs[0], question2: A.followQs[1] || '' }; }
   const id = A.studentItem ? A.studentItem.id : null;
   const pool = (f.pool[id] || Object.values(f.pool)[0]).slice();
   const q1 = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
   const q2 = A.T.kind === 'monolog' && pool.length && Math.random() < 0.5 ? pool[0] : '';
   A.followQs = [q1].concat(q2 ? [q2] : []);
-  return { first: (reason === 'time' ? 'Vielen Dank, die Zeit ist um. ' : 'Vielen Dank. ') + f.lead + q1, question2: q2 };
+  return { first: thx + f.lead + q1, question2: q2 };
 }
 
 async function startExam() {
@@ -8003,6 +8866,7 @@ async function startExam() {
   const chosen = chosenItem(ex, T);
   let other = null;
   if (T.choice && T.choice.partnerItems) other = pick(T.choice.partnerItems);
+  else if (T.choice && T.choice.partnerFor) other = T.choice.partnerFor[chosen.id];   // 내가 고른 카드에 맞춰 정해진 파트너의 카드(telc A2 Teil 2)
   else if (T.choice && T.choice.other) other = pick(T.choice.items.filter(i => i.id !== chosen.id));
   const A = S.A = {
     no: rs.no, ticket: rs.ticket, ex, T, t, partner: PARTNERS[Pref.voice], skill: Pref.skill, heard: false, timing: T.timing,
@@ -8403,22 +9267,26 @@ async function runEvaluation(ex, t) {
 function localSummaryHtml(attempts) {
   return attempts.map(a => '<h3>' + a.no + '번째 시도 · 자동 점검</h3>' + checksHtml(a.metrics.checks)).join('');
 }
+/* 기준의 점수. rubric.factor가 있으면(telc A2: 만점·절반·0점) 등급에 배점을 곱하고, 아니면 평가가 적은 점수를 씁니다. 점수를 내지 않는 시험은 null입니다. */
+const hasPts = rb => !!(rb.points || rb.factor);
+const ptsOf = (rb, c, s) => rb.factor ? (s.grade in rb.factor ? rb.factor[s.grade] * c.max : null) : rb.points && s.points != null ? s.points : null;
 function evalHtml(T, e, attempts) {
   const rb = T.rubric, sc = Array.isArray(e.scores) ? e.scores : Object.keys(e.scores || {}).map(k => Object.assign({ key: k }, e.scores[k]));
   let pts = 0, max = 0;
   const rows = rb.criteria.map(c => {
     const s = sc.find(x => x.key === c.key) || {};
     if (!c.assess) return '<tr><td><b>' + esc(c.de) + '</b><br><span class="muted small">' + esc(c.ko) + '</span></td><td><span class="muted">평가 안 함</span></td><td>' + esc(s.reason_ko || '전사만으로는 평가할 수 없습니다. 실제 발음과 억양은 선생님과 함께 확인하십시오.') + '</td></tr>';
-    if (rb.points && s.points != null) { pts += +s.points; max += c.max || 0; }
-    const val = s.grade ? '<span class="grade">' + esc(s.grade) + '</span>' + (rb.points && s.points != null ? ' ' + esc(s.points) + '/' + c.max : '') : '<span class="muted">—</span>';
+    const pt = ptsOf(rb, c, s);
+    if (pt != null) { pts += +pt; max += c.max || 0; }
+    const val = s.grade ? '<span class="grade">' + esc(s.grade) + '</span>' + (pt != null ? ' ' + esc(pt) + '/' + c.max : '') : '<span class="muted">—</span>';
     return '<tr><td><b>' + esc(c.de) + '</b><br><span class="muted small">' + esc(c.ko) + '</span></td><td>' + val + '</td><td>' + esc(s.reason_ko || '') + '</td></tr>';
   }).join('');
   const list = a => '<ul class="plain">' + (a || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
   const errs = (e.errors || []).map(x => '<div class="err-item"><div class="o">✗ ' + esc(x.original_de) + '</div><div class="c">✓ ' + esc(x.corrected_de) + '</div><div class="small"><b>' + esc(x.type_ko) + '</b> · ' + esc(x.why_ko) + '</div></div>').join('');
   const red = e.redemittel || {};
-  const note = rb.points ? '기준 합계 ' + pts + '/' + max + '점. ' + rb.note_ko : rb.note_ko;
+  const note = hasPts(rb) ? '기준 합계 ' + pts + '/' + max + '점. ' + rb.note_ko : rb.note_ko;
   return '<div class="card"><h2>총평</h2><p>' + esc(e.overall_ko) + '</p></div>' + timeHtml(T, attempts) +
-    '<div class="card"><h2>등급(SODA 추정)</h2><table class="sc"><tr><th>기준</th><th>등급' + (rb.points ? '·점수' : '') + '</th><th>근거</th></tr>' + rows + '</table><p class="muted small" style="margin-top:8px">' + esc(note) + ' 발음·억양은 전사로 평가할 수 없어 제외했습니다. 공식 채점이 아닙니다.</p></div>' +
+    '<div class="card"><h2>등급(SODA 추정)</h2><table class="sc"><tr><th>기준</th><th>등급' + (hasPts(rb) ? '·점수' : '') + '</th><th>근거</th></tr>' + rows + '</table><p class="muted small" style="margin-top:8px">' + esc(note) + ' 발음·억양은 전사로 평가할 수 없어 제외했습니다. 공식 채점이 아닙니다.</p></div>' +
     '<div class="card"><h2>과제 수행 점검</h2>' + (e.task_checks || []).map(c => '<div class="chk"><div class="mk ' + (c.done ? 'yes' : 'no') + '">' + (c.done ? '✓' : '✗') + '</div><div>' + esc(c.item_ko) + '<small>' + esc(c.evidence_ko) + '</small></div></div>').join('') + '</div>' +
     '<div class="card"><h2>잘한 점</h2>' + list(e.strengths_ko) + '</div>' +
     '<div class="card"><h2>고칠 문장</h2>' + (errs || '<p class="muted">지적할 문장이 없습니다.</p>') + '</div>' +
@@ -8511,8 +9379,9 @@ function evaluationSummary(T, e) {
   let pts = 0, max = 0;
   const grades = rb.criteria.filter(c => c.assess).map(c => {
     const s = sc.find(x => x.key === c.key) || {};
-    if (rb.points && s.points != null) { pts += +s.points; max += c.max || 0; }
-    return { name: c.de + ' (' + c.ko + ')', grade: s.grade || '', points: s.points, max: rb.points ? c.max : 0, reason: s.reason_ko || '' };
+    const pt = ptsOf(rb, c, s);
+    if (pt != null) { pts += +pt; max += c.max || 0; }
+    return { name: c.de + ' (' + c.ko + ')', grade: s.grade || '', points: rb.factor ? pt : s.points, max: hasPts(rb) ? c.max : 0, reason: s.reason_ko || '' };
   });
   return {
     overall: e.overall_ko || '', grades, points: pts, pointsMax: max, strengths: e.strengths_ko || [],
@@ -8570,23 +9439,31 @@ function setUebNote(sel) {
 }
 
 /* ------------------------------------------------------------------ Modelltest: 필기 결과와 함께 제출할 말하기 기록 */
-/* Modelltest(SODA-Goethe · SODA-TELC)의 「선생님께 제출하기」와 「풀이 PDF 제출」은 같은 주소(github.io)의 localStorage에서 이 글을 읽어 함께 보냅니다.
-   연습이 끝날 때, 평가를 받았을 때, 로그인했을 때 적습니다. 읽는 쪽은 text · teile · user · updated(앞 열 자를 날짜로 보여 줌) · label을 씁니다.
+/* Modelltest(SODA-Goethe · SODA-TELC · dtz/)의 「선생님께 제출하기」와 「풀이 PDF 제출」은 같은 주소(github.io)의 localStorage에서 이 글을 읽어 함께 보냅니다(assets/sprechen-mdt.js).
+   연습이 끝날 때, 평가를 받았을 때, 로그인했을 때 적습니다. 그 전에 한 연습은 시험 페이지가 이 앱을 보이지 않는 창(?mdt=1)으로 열어 sodaMdt를 부르면 적습니다(로그인 필요 없음).
+   parts는 Teil마다 [Teil, 마지막 연습·평가 시각, 글의 시작, 끝]입니다. 시험 페이지는 이것으로 앞서 보낸 Teil을 빼고 보냅니다.
    받는 스크립트가 보내는 메일의 본문은 200KB까지라, 글이 MDT_MAX(바이트)를 넘으면 앞 회차의 대화 전사부터 뺍니다. */
 const MDT_KEY = id => 'soda-sprechen:mdt:' + id, MDT_MAX = 60000;
 const mdtTeile = ex => ex.teile.filter(T => recOf(ex, T.n).attempts.some(hasSpeech));
+/* 마지막 연습이 끝난 때와 평가 받은 때 가운데 늦은 것(밀리초) */
+const mdtAt = rs => Math.max(...rs.flatMap(r => r.attempts.filter(hasSpeech).map(a => Date.parse(a.startedAt) + (a.durationSec || 0) * 1000).concat(r.evaluatedAt ? Date.parse(r.evaluatedAt) : [])).filter(x => x > 0), 0);
 function mdtText(ex) {
   const Ts = mdtTeile(ex), size = s => new TextEncoder().encode(s).length;
+  let parts;
   const make = tx => {
-    const L = ['시험: ' + ex.label + ' (' + ex.id + ')', '연습한 Teil: ' + Ts.map(T => T.n).join(', ')];
-    Ts.forEach(T => { L.push('', '==== ' + T.no + ' · ' + T.name + ' (' + T.ko + ') ===='); teilText(ex, T, L, tx); });
-    return L.join('\n');
+    let s = '시험: ' + ex.label + ' (' + ex.id + ')\n연습한 Teil: ' + Ts.map(T => T.n).join(', '); parts = [];
+    Ts.forEach(T => {
+      const L = ['', '==== ' + T.no + ' · ' + T.name + ' (' + T.ko + ') ====']; teilText(ex, T, L, tx);
+      const a = s.length; s += '\n' + L.join('\n');
+      parts.push([T.n, new Date(Math.floor(mdtAt([recOf(ex, T.n)]) / 1000) * 1000).toISOString(), a, s.length]);
+    });
+    return s;
   };
   let s = make();
   if (size(s) > MDT_MAX) s = make((i, n) => i === n - 1);
   if (size(s) > MDT_MAX) s = make(() => false);
   if (size(s) > MDT_MAX) { while (size(s) > MDT_MAX - 100) s = s.slice(0, Math.floor(s.length * .95)); s += '\n(뒤는 길어서 뺐습니다.)'; }
-  return s;
+  return { text: s, parts };
 }
 function saveMdt(ex) {
   const Ts = mdtTeile(ex), key = MDT_KEY(ex.id), rs = Ts.map(T => recOf(ex, T.n));
@@ -8596,13 +9473,21 @@ function saveMdt(ex) {
       if (o && o.user !== S.rec.name) localStorage.removeItem(key);
       return;
     }
-    const at = new Date(Math.max(...rs.flatMap(r => r.attempts.filter(hasSpeech).map(a => Date.parse(a.startedAt) + (a.durationSec || 0) * 1000).concat(r.evaluatedAt ? Date.parse(r.evaluatedAt) : [])).filter(x => x > 0), 0) || Date.now());
+    const at = new Date(mdtAt(rs) || Date.now()), M = mdtText(ex);
     const p = n => String(n).padStart(2, '0');
     localStorage.setItem(key, JSON.stringify({
-      v: 1, user: S.rec.name, exam: ex.id, label: ex.label, teile: Ts.map(T => T.n), attempts: rs.reduce((n, r) => n + r.attempts.filter(hasSpeech).length, 0), evaluated: rs.filter(r => r.evaluation).length,
-      updated: at.getFullYear() + '-' + p(at.getMonth() + 1) + '-' + p(at.getDate()) + 'T' + p(at.getHours()) + ':' + p(at.getMinutes()), text: mdtText(ex)
+      v: 2, user: S.rec.name, exam: ex.id, label: ex.label, teile: Ts.map(T => T.n), attempts: rs.reduce((n, r) => n + r.attempts.filter(hasSpeech).length, 0), evaluated: rs.filter(r => r.evaluation).length,
+      updated: at.getFullYear() + '-' + p(at.getMonth() + 1) + '-' + p(at.getDate()) + 'T' + p(at.getHours()) + ':' + p(at.getMinutes()), text: M.text, parts: M.parts
     }));
   } catch (e) { }
+}
+/* 시험 페이지의 보이지 않는 창(?mdt=1)에서만 씁니다. 로그인하지 않고, 이 기기에 저장된 user의 연습 기록으로 그 시험의 제출용 글을 적습니다. */
+const MDT_FRAME = window.parent !== window && /[?&]mdt=1(&|$)/.test(location.search);
+function sodaMdt(user, id) {
+  const ex = exOf(id);
+  if (!MDT_FRAME || !ex || ex.hidden || !user) return false;
+  S.rec = Store.read(user); saveMdt(ex); S.rec = null;
+  return true;
 }
 
 const MAIL_TEXT = {
@@ -8694,7 +9579,7 @@ function renderAdmin(d) {
   }
   d.accounts.forEach(a => {
     const card = document.createElement('div'); card.className = 'card adm';
-    const exs = EXAMS.filter(e => a.levels.includes(e.access || e.level));
+    const exs = EXAMS.filter(e => opens(a.levels, e));
     let total = 0;
     exs.forEach(e => e.teile.forEach(T => { total += (a.usage[e.id + '|' + T.n] || {}).n || 0; }));
     const open = S.admOpen.has(a.name);
@@ -8832,7 +9717,7 @@ function applyLogin(u, pw) {
 }
 /* force: 로그인 정보가 그대로여도 다시 살핍니다(처음 열 때, 기다리는 시간이 끝났을 때, 이 탭으로 돌아왔을 때) */
 async function portalLogin(force) {
-  if (S.user || S.A || PT.busy) return;
+  if (S.user || S.A || PT.busy || MDT_FRAME) return;
   const s = portalSession(), c = portalCreds();
   const key = s ? [s.sid, s.t ? 't' : 's', s.spc || '', c ? portalSig(c) : ''].join('\u0001') : '';
   if (!force && key === PT.key) return;

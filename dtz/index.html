@@ -48,6 +48,7 @@
 <link rel="stylesheet" href="../assets/pretendard.css">
 <link rel="stylesheet" href="../assets/schrift/deutsch.css">
 <script id="soda-portal-login" src="../assets/portal-login.js?v=20261130a"></script>
+<script id="soda-sprechen-mdt" src="../assets/sprechen-mdt.js?v=20261227a"></script>
 <style>
 :root{--navy:#2E3A55;--navy-2:#3B4863;--ivory:#FBF8F1;--mist:#F5F2E9;--line:#E4DFD3;--ochre:#B87830;--ochre-ink:#85571F;--red:#AA483C;--ink:#2E3A55;--ink-2:#4A5570;--ink-3:#626C80;
 --sans:"SODA Deutsch","Pretendard Variable","Pretendard SODA",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--serif:var(--sans)}
@@ -240,6 +241,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Aufgabe B</span><span class="d" lang="de">Antwort an Frau Becker<span>Karte einer Kollegin beantworten · 4 Leitpunkte</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=14" target="_blank" rel="noopener">S. 14</a></div>
 </div>
 <div class="mod"><h3 lang="de">Sprechen<small>ca. 20 Min. · zu zweit</small></h3>
+<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span><a class="go" href="../sprechen/#dtz" target="_blank" rel="noopener">연습</a></div>
 <div class="it"><span class="t">Aufgabe 1</span><span class="d" lang="de">Sich vorstellen<span>Stichpunkte · Fragen der Prüfenden</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=15" target="_blank" rel="noopener">S. 15</a></div>
 <div class="it"><span class="t">Aufgabe 2</span><span class="d" lang="de">Über ein Foto sprechen<span>Foto A: Eine Familie kocht zusammen · Foto B: Essen in der Kantine · eigene Erfahrungen</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=16" target="_blank" rel="noopener">S. 16–17</a></div>
 <div class="it"><span class="t">Aufgabe 3</span><span class="d" lang="de">Hilfe für Frau Lange<span>Gemeinsam etwas planen · Notizen · Vorschläge machen und reagieren</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=18" target="_blank" rel="noopener">S. 18</a></div>
@@ -251,10 +253,12 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Hörtexte</span><span class="d" lang="de">Transkripte<span>Hören Aufgabe 1–4 · Hinweise zur Wiedergabe · Seite 22–24</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=22" target="_blank" rel="noopener">S. 22–24</a></div>
 <div class="it"><span class="t">Lehrende</span><span class="d" lang="de">Kommentar<span>Lösungen mit Belegstellen · Umfang und Lesbarkeit · Seite 25</span></span><a class="p" href="DTZ%20Modelltest%201.pdf#page=25" target="_blank" rel="noopener">S. 25</a></div>
 </div>
-<div class="psub" id="m1-psub" data-exam="DTZ" data-mt="1" data-sp="">
+<div class="psub" id="m1-psub" data-exam="DTZ" data-mt="1" data-sp="dtz">
 <h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>
 <p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>
 <p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), 점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>
+<p class="psp">말하기 기록: 확인 중</p>
+<p>말하기는 <a href="../sprechen/#dtz" target="_blank" rel="noopener">말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. 같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>
 <label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>
 <label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>
 <div class="plist"></div>
@@ -287,6 +291,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Aufgabe B</span><span class="d" lang="de">Antwort an Herrn Krüger<span>Nachricht des Fußballtrainers beantworten · 4 Leitpunkte</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=14" target="_blank" rel="noopener">S. 14</a></div>
 </div>
 <div class="mod"><h3 lang="de">Sprechen<small>ca. 20 Min. · zu zweit</small></h3>
+<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span><a class="go" href="../sprechen/#dtz-2" target="_blank" rel="noopener">연습</a></div>
 <div class="it"><span class="t">Aufgabe 1</span><span class="d" lang="de">Sich vorstellen<span>Stichpunkte · Fragen der Prüfenden</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=15" target="_blank" rel="noopener">S. 15</a></div>
 <div class="it"><span class="t">Aufgabe 2</span><span class="d" lang="de">Über ein Foto sprechen<span>Foto A: Eine Familie putzt zusammen · Foto B: Bügeln zu Hause · eigene Erfahrungen</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=16" target="_blank" rel="noopener">S. 16–17</a></div>
 <div class="it"><span class="t">Aufgabe 3</span><span class="d" lang="de">Betreuung in den Herbstferien<span>Gemeinsam etwas planen · Notizen · Vorschläge machen und reagieren</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=18" target="_blank" rel="noopener">S. 18</a></div>
@@ -298,10 +303,12 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Hörtexte</span><span class="d" lang="de">Transkripte<span>Hören Aufgabe 1–4 · Hinweise zur Wiedergabe · Seite 22–24</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=22" target="_blank" rel="noopener">S. 22–24</a></div>
 <div class="it"><span class="t">Lehrende</span><span class="d" lang="de">Kommentar<span>Lösungen mit Belegstellen · Umfang und Lesbarkeit · Seite 25</span></span><a class="p" href="DTZ%20Modelltest%202.pdf#page=25" target="_blank" rel="noopener">S. 25</a></div>
 </div>
-<div class="psub" id="m2-psub" data-exam="DTZ" data-mt="2" data-sp="">
+<div class="psub" id="m2-psub" data-exam="DTZ" data-mt="2" data-sp="dtz-2">
 <h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>
 <p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>
 <p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), 점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>
+<p class="psp">말하기 기록: 확인 중</p>
+<p>말하기는 <a href="../sprechen/#dtz-2" target="_blank" rel="noopener">말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. 같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>
 <label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>
 <label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>
 <div class="plist"></div>
@@ -334,6 +341,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Aufgabe B</span><span class="d" lang="de">Antwort an Frau Hofmann<span>Nachricht der früheren Deutschlehrerin beantworten · 4 Leitpunkte</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=14" target="_blank" rel="noopener">S. 14</a></div>
 </div>
 <div class="mod"><h3 lang="de">Sprechen<small>ca. 20 Min. · zu zweit</small></h3>
+<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span><a class="go" href="../sprechen/#dtz-3" target="_blank" rel="noopener">연습</a></div>
 <div class="it"><span class="t">Aufgabe 1</span><span class="d" lang="de">Sich vorstellen<span>Stichpunkte · Fragen der Prüfenden</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=15" target="_blank" rel="noopener">S. 15</a></div>
 <div class="it"><span class="t">Aufgabe 2</span><span class="d" lang="de">Über ein Foto sprechen<span>Foto A: Eine Bäckerin in der Backstube · Foto B: Ein Gärtner im Park · eigene Erfahrungen</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=16" target="_blank" rel="noopener">S. 16–17</a></div>
 <div class="it"><span class="t">Aufgabe 3</span><span class="d" lang="de">Lerngruppe für die Prüfung<span>Gemeinsam etwas planen · Notizen · Vorschläge machen und reagieren</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=18" target="_blank" rel="noopener">S. 18</a></div>
@@ -345,10 +353,12 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Hörtexte</span><span class="d" lang="de">Transkripte<span>Hören Aufgabe 1–4 · Hinweise zur Wiedergabe · Seite 22–24</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=22" target="_blank" rel="noopener">S. 22–24</a></div>
 <div class="it"><span class="t">Lehrende</span><span class="d" lang="de">Kommentar<span>Lösungen mit Belegstellen · Umfang und Lesbarkeit · Seite 25</span></span><a class="p" href="DTZ%20Modelltest%203.pdf#page=25" target="_blank" rel="noopener">S. 25</a></div>
 </div>
-<div class="psub" id="m3-psub" data-exam="DTZ" data-mt="3" data-sp="">
+<div class="psub" id="m3-psub" data-exam="DTZ" data-mt="3" data-sp="dtz-3">
 <h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>
 <p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>
 <p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), 점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>
+<p class="psp">말하기 기록: 확인 중</p>
+<p>말하기는 <a href="../sprechen/#dtz-3" target="_blank" rel="noopener">말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. 같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>
 <label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>
 <label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>
 <div class="plist"></div>
@@ -381,6 +391,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Aufgabe B</span><span class="d" lang="de">Antwort an Frau Winkler<span>Einladung zu einer Café-Eröffnung beantworten · 4 Leitpunkte</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=14" target="_blank" rel="noopener">S. 14</a></div>
 </div>
 <div class="mod"><h3 lang="de">Sprechen<small>ca. 20 Min. · zu zweit</small></h3>
+<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span><a class="go" href="../sprechen/#dtz-4" target="_blank" rel="noopener">연습</a></div>
 <div class="it"><span class="t">Aufgabe 1</span><span class="d" lang="de">Sich vorstellen<span>Stichpunkte · Fragen der Prüfenden</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=15" target="_blank" rel="noopener">S. 15</a></div>
 <div class="it"><span class="t">Aufgabe 2</span><span class="d" lang="de">Über ein Foto sprechen<span>Foto A: Ein Fahrradausflug am See · Foto B: Basteln am Küchentisch · eigene Erfahrungen</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=16" target="_blank" rel="noopener">S. 16–17</a></div>
 <div class="it"><span class="t">Aufgabe 3</span><span class="d" lang="de">Kinderzimmer streichen<span>Gemeinsam etwas planen · Notizen · Vorschläge machen und reagieren</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=18" target="_blank" rel="noopener">S. 18</a></div>
@@ -392,10 +403,12 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Hörtexte</span><span class="d" lang="de">Transkripte<span>Hören Aufgabe 1–4 · Hinweise zur Wiedergabe · Seite 22–24</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=22" target="_blank" rel="noopener">S. 22–24</a></div>
 <div class="it"><span class="t">Lehrende</span><span class="d" lang="de">Kommentar<span>Lösungen mit Belegstellen · Umfang und Lesbarkeit · Seite 25</span></span><a class="p" href="DTZ%20Modelltest%204.pdf#page=25" target="_blank" rel="noopener">S. 25</a></div>
 </div>
-<div class="psub" id="m4-psub" data-exam="DTZ" data-mt="4" data-sp="">
+<div class="psub" id="m4-psub" data-exam="DTZ" data-mt="4" data-sp="dtz-4">
 <h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>
 <p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>
 <p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), 점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>
+<p class="psp">말하기 기록: 확인 중</p>
+<p>말하기는 <a href="../sprechen/#dtz-4" target="_blank" rel="noopener">말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. 같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>
 <label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>
 <label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>
 <div class="plist"></div>
@@ -428,6 +441,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Aufgabe B</span><span class="d" lang="de">Antwort an Frau Schulz<span>Einladung einer Nachbarin beantworten · 4 Leitpunkte</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=14" target="_blank" rel="noopener">S. 14</a></div>
 </div>
 <div class="mod"><h3 lang="de">Sprechen<small>ca. 20 Min. · zu zweit</small></h3>
+<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span><a class="go" href="../sprechen/#dtz-5" target="_blank" rel="noopener">연습</a></div>
 <div class="it"><span class="t">Aufgabe 1</span><span class="d" lang="de">Sich vorstellen<span>Stichpunkte · Fragen der Prüfenden</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=15" target="_blank" rel="noopener">S. 15</a></div>
 <div class="it"><span class="t">Aufgabe 2</span><span class="d" lang="de">Über ein Foto sprechen<span>Foto A: Ein Kindergeburtstag · Foto B: Eine Abschiedsfeier im Büro · eigene Erfahrungen</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=16" target="_blank" rel="noopener">S. 16–17</a></div>
 <div class="it"><span class="t">Aufgabe 3</span><span class="d" lang="de">Fahrgemeinschaft zur Arbeit<span>Gemeinsam etwas planen · Notizen · Vorschläge machen und reagieren</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=18" target="_blank" rel="noopener">S. 18</a></div>
@@ -439,10 +453,12 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="it"><span class="t">Hörtexte</span><span class="d" lang="de">Transkripte<span>Hören Aufgabe 1–4 · Hinweise zur Wiedergabe · Seite 22–24</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=22" target="_blank" rel="noopener">S. 22–24</a></div>
 <div class="it"><span class="t">Lehrende</span><span class="d" lang="de">Kommentar<span>Lösungen mit Belegstellen · Umfang und Lesbarkeit · Seite 25</span></span><a class="p" href="DTZ%20Modelltest%205.pdf#page=25" target="_blank" rel="noopener">S. 25</a></div>
 </div>
-<div class="psub" id="m5-psub" data-exam="DTZ" data-mt="5" data-sp="">
+<div class="psub" id="m5-psub" data-exam="DTZ" data-mt="5" data-sp="dtz-5">
 <h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>
 <p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>
 <p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), 점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>
+<p class="psp">말하기 기록: 확인 중</p>
+<p>말하기는 <a href="../sprechen/#dtz-5" target="_blank" rel="noopener">말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. 같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>
 <label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>
 <label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>
 <div class="plist"></div>
@@ -466,10 +482,16 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
   function nowStr() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function speaking(box) {
     var id = box.getAttribute('data-sp'); if (!id) return null;
+    if (window.SodaSp) return window.SodaSp.rec(id);   /* /SODA-Lehrwerk/assets/sprechen-mdt.js: 앞서 보낸 기록은 뺍니다 */
     try { var v = window.localStorage.getItem('soda-sprechen:mdt:' + id), o = v ? JSON.parse(v) : null; return o && o.text ? o : null; } catch (e) { return null; }
   }
   function showSp(box) {
-    var el = $('.psp', box); if (!el) return;
+    var el = $('.psp', box), id = box.getAttribute('data-sp'); if (!el) return;
+    if (window.SodaSp) {
+      var put = function () { el.textContent = window.SodaSp.line(id); };
+      put(); if (box.offsetParent) window.SodaSp.ready(id, put);   /* 전에 한 연습은 말하기 앱에 로그인하지 않아도 넣습니다 */
+      return;
+    }
     var sp = speaking(box);
     el.textContent = sp ? '말하기 기록 포함: Teil ' + (sp.teile || []).join(', ') + ' (' + (sp.user || '') + ' · ' + String(sp.updated || '').slice(0, 10) + ')' : '말하기 기록: 이 브라우저에는 이 Modelltest의 말하기 연습 기록이 없습니다.';
   }
@@ -502,6 +524,8 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
     var done = false, timer = setTimeout(function () { fail('응답이 없습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.'); }, 180000);
     function fail(msg) { if (done) return; done = true; clearTimeout(timer); btn.disabled = false; status(box, 'no', msg); }
     Promise.all(c.files.map(read)).then(function (files) {
+      return new Promise(function (ok) { var go = function () { ok(files); }; if (window.SodaSp) window.SodaSp.ready(box.getAttribute('data-sp'), go); else go(); });
+    }).then(function (files) {
       if (done) return;
       var sp = speaking(box);
       var payload = {
@@ -515,7 +539,8 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
         if (!j || !j.ok) { fail((j && j.message) || '제출하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.'); return; }
         done = true; clearTimeout(timer); btn.disabled = false;
         $('.pfile', box).value = ''; $('.plist', box).textContent = '';
-        status(box, 'ok', nowStr() + ' 제출했습니다.' + (sp ? ' 말하기 기록도 함께 제출되었습니다.' : ''));
+        if (window.SodaSp) { window.SodaSp.sent(box.getAttribute('data-sp'), sp, '풀이 PDF'); showSp(box); }
+        status(box, 'ok', nowStr() + ' 제출했습니다.' + (sp && (!sp._neu || sp._neu.length) ? ' 말하기 기록도 함께 제출되었습니다.' : ''));
       });
     }).catch(function () { fail('제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오. 파일이 크면 용량을 줄여 다시 시도하십시오.'); });
   }

@@ -22,6 +22,9 @@ TOC = "../#inhalt"   # Lehrwerk 목차 (같은 저장소)
 EXAM = "DTZ"         # 제출 메일 제목: [SODA Modelltest 답안 PDF] DTZ Modelltest N · 아이디
 SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxMAWjrhVgLqgKBYa3tZBIxbfnQ7Y1DYzmKO9fOonJbSdHE6_g1TDEXeykziZo1ujTt7g/exec'  # SODA-Goethe tools/제출 받기/Code.gs
 PORTAL_V = '20261130a'   # ../assets/portal-login.js?v= (Lehrwerk의 다른 제출 앱과 같은 값)
+SPRECHEN = '../sprechen/#'   # 말하기 실전 연습(같은 저장소). 시험 id는 dtz, dtz-2, dtz-3 …
+SPRECHEN_BIS = 5             # 말하기 실전 연습이 있는 마지막 회차. 그 뒤 회차에는 연습 줄과 말하기 기록 줄을 넣지 않습니다
+SPRECHEN_V = '20261227a'     # ../assets/sprechen-mdt.js?v= (제출에 넣을 말하기 기록)
 ARROW = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" '
          'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ARROW_R = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" '
@@ -62,13 +65,28 @@ def row(n, d, z, mod):
     return out + '</div>'
 
 
+def sprechen_id(n):
+    return '' if n > SPRECHEN_BIS else 'dtz' if n == 1 else f'dtz-{n}'
+
+
+def sprechen_row(n):
+    """Zeile „말하기 실전 연습“ im Bereich Sprechen – wie SODA-TELC tools/add-sprechen-links.py"""
+    if not sprechen_id(n):
+        return []
+    return ['<div class="it sp-live"><span class="t">Üben</span><span class="d">말하기 실전 연습<span>시험관·파트너와 과제별로 연습 · 소피아 독일어학원 수강생 전용 · 아이디와 비밀번호 필요</span></span>'
+            f'<a class="go" href="{SPRECHEN}{sprechen_id(n)}"{NEW}>연습</a></div>']
+
+
 def psub(n):
-    """「풀이 PDF 제출하기」 – wie SODA-TELC tools/add-paper-submit.py (ohne Sprechen-Übung, die es für den DTZ nicht gibt)"""
-    return (f'<div class="psub" id="m{n}-psub" data-exam="{EXAM}" data-mt="{n}" data-sp="">\n'
+    """「풀이 PDF 제출하기」 – wie SODA-TELC tools/add-paper-submit.py"""
+    sp = sprechen_id(n)
+    return (f'<div class="psub" id="m{n}-psub" data-exam="{EXAM}" data-mt="{n}" data-sp="{sp}">\n'
             '<h3>풀이 PDF 제출하기<em>소피아 독일어학원 수강생 전용</em></h3>\n'
             '<p>이 제출하기는 <b>소피아 독일어학원 수강생 전용</b>입니다. 학습 포탈에 로그인해야 제출할 수 있고, 이름은 학습 포탈 아이디로 갑니다.</p>\n'
             '<p>종이 시험지에 푼 답안을 스캔하거나 사진으로 찍어 PDF로 만든 뒤 올리면 선생님 메일로 전송됩니다. PDF만 올릴 수 있고(최대 5개, 합계 15MB 이하), '
             '점수는 자동으로 계산되지 않습니다. 선생님이 확인한 뒤 알려 드립니다.</p>\n'
+            + (f'<p class="psp">말하기 기록: 확인 중</p>\n<p>말하기는 <a href="{SPRECHEN}{sp}"{NEW}>말하기 실전 연습</a>(수강생 로그인)에서 연습합니다. '
+               '같은 브라우저에서 연습한 기록은 제출할 때 자동으로 함께 전송됩니다.</p>\n' if sp else '') +
             '<label>이름 <input class="pname" type="text" maxlength="60" autocomplete="name"></label>\n'
             '<label>PDF 파일 <input class="pfile" type="file" accept="application/pdf,.pdf" multiple></label>\n'
             '<div class="plist"></div>\n'
@@ -92,7 +110,7 @@ def paper_page(n, d):
     for t in d['teile']:
         small = f'<small>{e(t["zeit"])}</small>' if t['zeit'] else ''
         out.append(f'<div class="mod"><h3 lang="de">{e(t["h"])}{small}</h3>')
-        out += [row(n, d, z, t['h']) for z in t['zeilen']]
+        out += (sprechen_row(n) if t['h'] == 'Sprechen' else []) + [row(n, d, z, t['h']) for z in t['zeilen']]
         out.append('</div>')
     out.append(psub(n) + '</div>')
     out.append(f'<div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest {n}</span></div></section>')
@@ -118,10 +136,16 @@ JS_PSUB = r"""<script id="soda-psub">
   function nowStr() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function speaking(box) {
     var id = box.getAttribute('data-sp'); if (!id) return null;
+    if (window.SodaSp) return window.SodaSp.rec(id);   /* /SODA-Lehrwerk/assets/sprechen-mdt.js: 앞서 보낸 기록은 뺍니다 */
     try { var v = window.localStorage.getItem('soda-sprechen:mdt:' + id), o = v ? JSON.parse(v) : null; return o && o.text ? o : null; } catch (e) { return null; }
   }
   function showSp(box) {
-    var el = $('.psp', box); if (!el) return;
+    var el = $('.psp', box), id = box.getAttribute('data-sp'); if (!el) return;
+    if (window.SodaSp) {
+      var put = function () { el.textContent = window.SodaSp.line(id); };
+      put(); if (box.offsetParent) window.SodaSp.ready(id, put);   /* 전에 한 연습은 말하기 앱에 로그인하지 않아도 넣습니다 */
+      return;
+    }
     var sp = speaking(box);
     el.textContent = sp ? '말하기 기록 포함: Teil ' + (sp.teile || []).join(', ') + ' (' + (sp.user || '') + ' · ' + String(sp.updated || '').slice(0, 10) + ')' : '말하기 기록: 이 브라우저에는 이 Modelltest의 말하기 연습 기록이 없습니다.';
   }
@@ -154,6 +178,8 @@ JS_PSUB = r"""<script id="soda-psub">
     var done = false, timer = setTimeout(function () { fail('응답이 없습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오.'); }, 180000);
     function fail(msg) { if (done) return; done = true; clearTimeout(timer); btn.disabled = false; status(box, 'no', msg); }
     Promise.all(c.files.map(read)).then(function (files) {
+      return new Promise(function (ok) { var go = function () { ok(files); }; if (window.SodaSp) window.SodaSp.ready(box.getAttribute('data-sp'), go); else go(); });
+    }).then(function (files) {
       if (done) return;
       var sp = speaking(box);
       var payload = {
@@ -167,7 +193,8 @@ JS_PSUB = r"""<script id="soda-psub">
         if (!j || !j.ok) { fail((j && j.message) || '제출하지 못했습니다. 잠시 뒤 다시 눌러 주십시오.'); return; }
         done = true; clearTimeout(timer); btn.disabled = false;
         $('.pfile', box).value = ''; $('.plist', box).textContent = '';
-        status(box, 'ok', nowStr() + ' 제출했습니다.' + (sp ? ' 말하기 기록도 함께 제출되었습니다.' : ''));
+        if (window.SodaSp) { window.SodaSp.sent(box.getAttribute('data-sp'), sp, '풀이 PDF'); showSp(box); }
+        status(box, 'ok', nowStr() + ' 제출했습니다.' + (sp && (!sp._neu || sp._neu.length) ? ' 말하기 기록도 함께 제출되었습니다.' : ''));
       });
     }).catch(function () { fail('제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주십시오. 파일이 크면 용량을 줄여 다시 시도하십시오.'); });
   }
@@ -222,6 +249,7 @@ def main():
            '<link rel="stylesheet" href="../assets/pretendard.css">\n'
            '<link rel="stylesheet" href="../assets/schrift/deutsch.css">\n'
            f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>\n'
+           f'<script id="soda-sprechen-mdt" src="../assets/sprechen-mdt.js?v={SPRECHEN_V}"></script>\n'
            f'<style>\n{css}</style>\n</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'
     toc = []
