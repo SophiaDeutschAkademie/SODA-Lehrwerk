@@ -36,7 +36,7 @@ SRC = os.path.join(HERE, 'src')
 # 탭 제목을 링크 이름(og:title)으로 바꾸는 줄: 앱 페이지와 같은 것을 tools/seo.py 에서 가져온다
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools'))
-from seo import TITLE_JS  # noqa: E402
+from seo import ORG, TITLE_JS  # noqa: E402  (ORG: 학원과 학원 채널의 구조화 데이터)
 SHARED = os.path.join(SRC, 'shared')
 OUT = os.path.join(HERE, 'index.html')
 # 글마다 따로 만드는 검색용 페이지(lernmethoden/a/<id>.html)와 그 공통 스타일
@@ -508,6 +508,7 @@ STATIC_CSS = r"""
 .more ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .more a{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:1px solid var(--bd);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--accent);transition:border-color .15s}
 .more a:hover{border-color:var(--accent)}
+.more ul+p{margin-top:20px}
 """
 
 # 글 페이지 아래 「다른 무료 학습 자료」에 보여 줄 앱 (폴더, 이름)
@@ -515,6 +516,10 @@ MORE_APPS = [
     ('grammatik/', '문법 교재'), ('lesetraining/', '독해 훈련'), ('hoertraining/', '듣기 훈련'),
     ('schreibtraining/', '쓰기 훈련'), ('sprechtraining/', '말하기 훈련'), ('vokalab/', '단어장 A1–C1'),
 ]
+
+# 글 페이지 아래의 학원 인스타그램 · 스레드(2026.12.27). 누른 수는 GoatCounter 에 sns/…/lernmethoden 으로 남습니다
+SNS = ''.join('<li><a href="%s" target="_blank" rel="noopener" data-goatcounter-click="sns/%s/lernmethoden" data-goatcounter-title="%s · 공부법 글">%s</a></li>' % (u, k, n, n) for u, k, n in (
+    ('https://www.instagram.com/soda.sophiadeutsch/', 'instagram', '인스타그램'), ('https://www.threads.com/@soda.sophiadeutsch', 'threads', '스레드')))
 
 
 def static_pages(series, catname, theme, chrome):
@@ -554,9 +559,7 @@ def static_pages(series, catname, theme, chrome):
                 'datePublished': a['date'], 'mainEntityOfPage': url,
                 'image': SITE + 'lernmethoden/icons/icon-512.png',
                 'articleSection': '%s (%s)' % (ko, de),
-                'author': {'@type': 'Organization', 'name': 'Sophia Deutsch Akademie (소피아 독일어학원)', 'url': SITE},
-                'publisher': {'@type': 'Organization', 'name': 'Sophia Deutsch Akademie (소피아 독일어학원)',
-                              'logo': {'@type': 'ImageObject', 'url': SITE + 'assets/icons/icon-512.png'}},
+                'author': ORG, 'publisher': ORG,
             }
             import json
             ld_txt = json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')
@@ -600,7 +603,7 @@ def static_pages(series, catname, theme, chrome):
 %(body)s
 </div>
 %(pn)s
-<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 %(total)d편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul>%(more)s<li><a href="../../#inhalt">전체 목차</a></li></ul></aside>
+<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 %(total)d편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul>%(more)s<li><a href="../../#inhalt">전체 목차</a></li></ul><p>인스타그램과 스레드에 독일어 표현과 독일 생활 이야기를 매일 한 편씩 올립니다.</p><ul>%(sns)s</ul></aside>
 <p class="a-end"><a class="pill" href="../#inhalt">%(back)s독일어 공부법 목록</a></p>
 <p class="a-note">소피아 독일어학원 · 독일어 공부법</p>
 </article>
@@ -609,7 +612,7 @@ def static_pages(series, catname, theme, chrome):
 </html>
 """ % dict(theme=th, title=esc(title), h=esc(a['title']), sum=esc(a['sum']), url=url, site=SITE, date=a['date'],
                 cv=cv, ld=ld_txt, back=BACK, de=de, ko=ko, i=idx + 1, n=len(lst), mins=mins, body=body, pn=pn_html,
-                total=sum(len(v) for v in series.values()), more=more, js=STATIC_JS, tjs=TITLE_JS)
+                total=sum(len(v) for v in series.values()), more=more, sns=SNS, js=STATIC_JS, tjs=TITLE_JS)
             fn = '%s.html' % a['id']
             keep.add(fn)
             with open(os.path.join(ADIR, fn), 'w', encoding='utf-8') as f:

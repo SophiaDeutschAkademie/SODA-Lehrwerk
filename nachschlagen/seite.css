@@ -200,6 +200,9 @@ html[data-theme="dark"] .ns .ns-btn{color:#14181E}
 .ns-rel b{font-size:16px;font-weight:700;line-height:1.45;color:var(--accent)}
 .ns-rel span{font-size:14.5px;line-height:1.5;color:var(--text-m)}
 @media (max-width:560px){.ns-rel ul{grid-template-columns:1fr}.ns-act .ns-btn{flex:1 1 100%}}
+/* 글 끝의 학원 인스타그램 · 스레드(build.py 의 sns). is-all 은 같은 내용을 다룬 게시물 */
+.ns-sns .is-all{grid-column:1/-1}
+.ns-sns small{font-size:.875em;font-weight:500;color:var(--text-m)}
 .ns-ft{margin-top:56px;border-top:1px solid var(--bd);font-size:15px;color:var(--text-m)}
 .ns-ft>div{max-width:824px;margin:0 auto;padding:26px clamp(18px,5vw,32px) max(36px,env(safe-area-inset-bottom))}
 .ns .ns-ft p{margin:0 0 10px;color:var(--text-m);text-align:left}
