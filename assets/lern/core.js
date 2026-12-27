@@ -86,6 +86,7 @@
     ['diktat', 'diktattraining/', 'Diktattraining', '받아쓰기 훈련', 'ho'],
     ['schreib', 'schreibtraining/', 'Schreibtraining', '쓰기 훈련', 'sc'],
     ['sprechtraining', 'sprechtraining/', 'Sprechtraining', '말하기 훈련', 'sp'],
+    ['aussprache', 'aussprachetraining/', 'Aussprachetraining', '발음 훈련', 'sp'],
     ['sprechen', 'sprechen/', 'SODA Sprechen', '말하기 실전 연습', 'sp'],
     ['nuance', 'nuancentraining/', 'Nuancentraining', '뉘앙스 훈련', 'wo'],
     ['vokalab', 'vokalab/', 'Vokalab', '독일어 단어장', 'wo'],
@@ -489,6 +490,8 @@
       put('formen', x.t, /^[a-z0-9]+$/.test(String(x.d)) ? 'formentrainer/#/d/' + x.d : '', '');
       log = arr(obj(jget('soda-diktat-v1')).hist); x = obj(log[log.length - 1]);
       put('diktat', x.ts, '', x.name || '');
+      log = arr(obj(jget('soda-aussprache-v1')).log); x = obj(log[log.length - 1]);
+      put('aussprache', x.t, /^[a-z]+$/.test(String(x.u)) ? 'aussprachetraining/#/' + x.u : '', '');
       x = obj(jget('voka-heute'));
       put('vokalab', x.t, '', x.label ? x.label + (x.x ? ' 시험용' : '') : '');
     } catch (e) {}
@@ -508,7 +511,7 @@
     return out;
   }
   /* 오늘 권하는 훈련 하나: 지난 2주 동안 가장 적게 한 영역(기록이 아직 없으면 날마다 돌아가며). 오늘 그 영역을 했으면 done */
-  var PICK = [['le', 'lese'], ['ho', 'hoer'], ['gr', 'fehler'], ['sc', 'schreib'], ['sp', 'sprechtraining'], ['ho', 'diktat'], ['gr', 'formen']];
+  var PICK = [['le', 'lese'], ['ho', 'hoer'], ['gr', 'fehler'], ['sc', 'schreib'], ['sp', 'sprechtraining'], ['ho', 'diktat'], ['gr', 'formen'], ['sp', 'aussprache']];
   function pickTraining() {
     var A = areasLite(14), lv = level(), T = today(), any = false, i, best = -1, bm = Infinity;
     for (i = 0; i < PICK.length; i++) if (A[PICK[i][0]][0] > 0) any = true;

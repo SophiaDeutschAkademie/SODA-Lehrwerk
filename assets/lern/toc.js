@@ -51,7 +51,7 @@
       ['praefixe/', '전철의 모든 것', 'Präfixe'], ['ausdruecke/#/liste', '표현 카드', 'Ausdrücke A1–C2']]],
     ['문법을 정리해요', '읽고, 풀고, 고치기', [['grammatik/', '문법 교재', 'Syntalab'], ['grammatik/#/uebungen', '문법 연습', 'Grammatikübungen'],
       ['formentrainer/', '변화 훈련', 'Formentrainer'], ['fehlerklinik/', '오류 클리닉', 'Fehlerklinik']]],
-    ['듣고 말하고 싶어요', '소리와 대화 중심', [['hoertraining/', '듣기 훈련', 'Hörtraining'], ['diktattraining/', '받아쓰기 훈련', 'Diktattraining'],
+    ['듣고 말하고 싶어요', '소리와 대화 중심', [['aussprachetraining/', '발음 훈련', 'Aussprachetraining'], ['hoertraining/', '듣기 훈련', 'Hörtraining'], ['diktattraining/', '받아쓰기 훈련', 'Diktattraining'],
       ['sprechtraining/', '말하기 훈련', 'Sprechtraining'], ['ausdruecke/#/redemittel', '회화 패턴과 반응', '표현 카드 A1–B2']]],
     ['독일에서 살아요', '생활과 일에 쓰는 표현', [['ausdruecke/#/redemittel', '회화 패턴과 반응', '표현 카드 A1–B2'], ['ausdruecke/#/msg', '일상을 위한 MSG', '표현 카드 A2–C1'],
       ['ausdruecke/#/business', '비즈니스 표현', '표현 카드 A2–C1'], ['dtz/', 'DTZ 모의고사', 'Deutsch-Test für Zuwanderer']]]

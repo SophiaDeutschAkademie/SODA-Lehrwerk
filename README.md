@@ -1,6 +1,6 @@
 # SODA Lehrwerk
 
-Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물다섯 가지 학습 자료를 골라 열 수 있어요.
+Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를 한곳에 모은 웹앱입니다. 표지 다음 페이지의 목차에서 스물여섯 가지 학습 자료를 골라 열 수 있어요.
 
 ## 학습 자료
 
@@ -14,6 +14,7 @@ Sophia Deutsch Akademie(소피아 독일어학원)의 독일어 학습 자료를
 | `hoertraining/` | Lehrwerk Hörtraining | 듣기 훈련, A1–C1, 119세트 |
 | `schreibtraining/` | SODA Schreibtraining | 쓰기 훈련, A1–C1 레벨별 20챕터(총 100개), 챕터마다 구성·표현·연습·쓰기·모범답안, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `sprechtraining/` | SODA Sprechtraining | 말하기 훈련, A1–C1과 MZ 구어체, 대화 60개, 독일어 음성 721줄 |
+| `aussprachetraining/` | SODA Aussprachetraining | 발음 훈련(레벨 구분 없음, 2026.12.27). 소리 23가지(모음 5 · 자음 12 · 단어의 소리 4 · 문장의 소리 2)를 소리 알기(입 안 그림, 소리 내는 법, 한국어와 다른 점) → 듣고 구별하기(문제 231개) → 따라 말하기(낱말 220개) → 문장 말하기(문장 98개)로 연습. 여자 · 남자 음성 1,294개, 녹음해서 모범 발음과 비교하고 발음 점수를 받음(Azure Speech), 다시 말해 볼 것, 내 기록, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `diktattraining/` | SODA Diktattraining | 받아쓰기 훈련, A1–C1, 문장 953개(95세트), 문장마다 음성, 틀린 곳을 종류별로 표시(어미·관사·철자·빠진 단어 등), 다시 쓸 문장, 나의 기록, 「선생님께 기록 보내기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `nuancentraining/` | SODA Nuancentraining | 뉘앙스 훈련, A1–C1, 세트 135개(동사·명사·형용사 45개씩), 단어 2,354개, 문제 3,287개, 바꿔 쓰기 1,080문장. 기본 단어 하나에서 출발해 레벨마다 더해지는 비슷한 단어의 차이를 단어 카드·문제·바꿔 쓰기·세트 복습으로 익힘, 풀던 단계 이어 풀기, 「선생님께 제출하기」(소피아 독일어학원 수강생 전용 안내 팝업) |
 | `vokalab/` | SODA Vokalab | 독일어 단어장, A1–C1 13,672단어와 분야별 단어(레벨 구분 없음) Business 330단어·Pflege 363단어·Musik 236단어·Philosophie 607단어·Kunst 289단어·Technik 314단어·Medizin 287단어·Geschichte 648단어, 모두 16,746단어, 주차별 목표와 테스트, 간격을 둔 복습(오늘 복습), 학습·복습 단어를 목록이나 플래시카드로 보기(아래 「VOKALAB 플래시카드 보기」), 명사의 관사·복수 훈련(아래 「VOKALAB 관사·복수 훈련」), 레벨별 농장 키우기와 크레딧 SODA(아래 「VOKALAB 농장」). 파일 구성과 단어를 고치는 방법은 아래 「VOKALAB 파일 구성과 단어 번호」. 학습 포탈에 로그인한 브라우저에서는 기록이 서버에 자동 저장되어 다른 기기에서 이어서 학습(아래 「VOKALAB 학습 기록 자동 저장」) |
@@ -79,6 +80,7 @@ grammatik-pdf/    Syntalab 문법 교재와 문법 연습의 인쇄용 PDF — �
 lesetraining/     SODA-Lehrwerk-Lesetraining 저장소의 내용
 hoertraining/     SODA-Lehrwerk-Hoertraining 저장소의 내용. 89번째 세트부터는 hoertraining/tools/(원고 src/, sets.py)로 만들어 덧붙임
 sprechtraining/   SODA-SPRECHTRAINING 저장소의 내용 (대화 앱, 음성 mp3 포함)
+aussprachetraining/ 발음 훈련 (소리 23가지의 자료는 data/laute.js, 음성은 audio/, 입 안 그림은 assets/mund.js, 녹음과 소리 계산은 assets/ton.js, 화면은 assets/app.js, 음성 도구는 tools/ton.py, 아래 「발음 훈련 고치기」. 채점 서버는 tools/counter-worker/aus.js)
 schreibtraining/  쓰기 훈련 (챕터 데이터는 data/chapters.js, 화면은 assets/app.js)
 diktattraining/   받아쓰기 훈련 (문장은 data/saetze.js, 문장별 음성은 audio/, 채점은 assets/grade.js, 만드는 스크립트는 tools/build.py)
 formentrainer/    변화 훈련 (낱말 · 문장 틀 · 동사 변화는 tools/build.py, 미리 만드는 문항은 tools/a1b1.py(A1–B1) · tools/b2c1.py(B2 · C1)가 assets/data.js로 만듦, 문항 고르기는 assets/engine.js, 화면은 assets/app.js, 아래 「변화 훈련 고치기」)
@@ -113,7 +115,7 @@ Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SO
 |---|---|---|
 | 홈 | `#inhalt` | 단어 암기 랭킹(2026.12.26, 전에는 검색 칸), PDF 교재(2026.12.24)와 학원 홈페이지 배너(핸드폰과 컴퓨터 화면에서는 반 칸씩 나란히, 폭 901~1239px에서는 PDF 교재 아래), 오늘 할 것, 이번 주에 공부한 날, 이어서 하기, 내 단어 · 나의 학습 · 공부법, 전체 자료(폭 901~1239px에서만), 접속자 수. 처음 온 사람에게는 오늘 할 것 대신 목표 여섯 가지와 시작 순서 |
 | 교재·문법 | `#grammatik` | Lehrbuch(어린이 · 청소년 · 성인 · 대학생 · 직장인), Grammatik(문법 교재 · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 찾아보기), Lernmethoden(독일어 공부법). 컴퓨터 화면에서는 교재 탭(Lehrbuch) · 문법 탭(Grammatik) · 연구 탭(Lernmethoden)으로 나눠 보임 |
-| 훈련 | `#training` | 독해 · 듣기 · 말하기 · 쓰기 · 받아쓰기 · 뉘앙스 훈련 |
+| 훈련 | `#training` | 독해 · 듣기 · 말하기 · 발음 · 쓰기 · 받아쓰기 · 뉘앙스 훈련 |
 | 단어 | `#wortschatz` | Vokalab, 전치사, 전철, 표현 카드 |
 | 시험 | `#modelltest` | SODA Modelltest: Goethe-Zertifikat, telc Deutsch, TestDaF, DTZ, SODA Sprechen(말하기 실전 연습) |
 
@@ -126,7 +128,7 @@ Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SO
   - 자료 칸의 모양: 폭 901~1239px의 카드와 목록을 조금 낮고 촘촘하게 놓은 것입니다. 화살표는 없고 NEW는 칸의 오른쪽 위입니다.
     - 교재: 다섯 칸. 위에 그림(64px), 아래에 이름과 설명입니다. 분류(SODA Kinder …)와 단계는 숨깁니다.
     - 문법: 세 칸씩 두 줄. 분류, 이름, 설명입니다. 문법 교재와 문법 연습은 진한 남색이 아니라 옅은 남색 바탕(`--accent-bg`)입니다. 진한 남색은 왼쪽 열의 「지금 할 것」 하나만 남겼습니다(아래 「목차의 강조 색」).
-    - 훈련: 세 칸씩 두 줄. 위에 아이콘(44px), 아래에 분류와 이름입니다.
+    - 훈련: 네 칸씩 두 줄(일곱 자료가 네 칸과 세 칸. 2026.12.27에 발음 훈련을 더하면서 세 칸씩에서 바꿈). 위에 아이콘(44px), 아래에 분류와 이름입니다.
     - 연구: Lernmethoden 아래에 「독일어 공부법」 낮은 칸 하나입니다. 처음에는 교재 탭의 Lehrbuch 아래에 두었다가 그날 따로 뺐습니다.
     - 단어: 맨 위에 Vokalab(청록, 설명 한 줄), 그 아래 상자 하나에 나머지 세 자료를 한 줄에 하나씩 놓습니다(핸드폰과 같은 차례). 표현 카드에는 든 묶음 다섯 가지를 적은 설명 한 줄을 모든 폭에서 보입니다(예전 이름을 찾는 사람이 알아보게).
     - 시험: 기관마다 상자 하나이고 두 개씩 나란히 놓습니다(폭 901px부터와 같음).
@@ -141,7 +143,7 @@ Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SO
 - **뒤로 가기.** 방문 기록은 홈에서 다른 탭으로 갈 때만 하나 남깁니다. 어느 탭에서든 뒤로 가기를 누르면 홈으로 오고, 홈에서 한 번 더 누르면 목차에 들어오기 전 화면으로 갑니다. 컴퓨터 화면의 자료 탭은 방문 기록을 남기지 않으므로 뒤로 가기가 바로 목차에 들어오기 전 화면으로 갑니다. 코드는 `index.html`의 「표지와 목차의 다섯 탭」 스크립트입니다. 다섯 이름이 아닌 주소에서는 표지가 열립니다.
 - **칸(`.tile`).** 안쪽 순서는 그림(`.tic`)이나 아이콘(`.ic`), 분류(`.lab`, 독일어), 제목(`.ttl`, 한국어), 설명(`.dsc`), 개수와 표시(`.metas`), 화살표(`.go`)이고, 없는 것은 뺍니다. 문법에서 남색으로 채우는 칸은 문법 교재(`<li class="dk o">`)와 문법 연습(`<li class="dk u">`) 둘뿐이고, 새 칸에는 붙이지 않습니다(컴퓨터 화면에서는 이 두 칸이 옅은 남색 바탕). NEW(`.new`)는 스크립트가 화살표 앞에 넣으므로 적지 않습니다.
   - 핸드폰에서는 분류와 제목이 왼쪽, NEW가 오른쪽 가운데입니다. 설명과 화살표는 숨기고 칸 전체가 링크입니다. 교재만 두 칸씩 놓고(폭 360px 미만은 한 줄에 하나), 칸이 좁아 NEW는 오른쪽 위 모서리에 걸칩니다.
-  - 폭 901~1239px에서는 교재와 문법을 다섯 칸, 훈련을 세 칸씩 카드로 놓고(`karten` 클래스) 설명과 화살표를 모두 보입니다. NEW는 카드 왼쪽 아래입니다. 단어는 왼쪽에 Vokalab, 오른쪽에 세 자료를 한 줄에 하나씩, 시험은 기관마다 상자 하나에 한 줄에 하나씩 넣고 상자를 두 개씩 나란히 놓습니다(`liste` 클래스). 1240px 이상은 위 「컴퓨터 화면」을 봅니다.
+  - 폭 901~1239px에서는 교재와 문법을 다섯 칸, 훈련을 네 칸씩 카드로 놓고(`karten` 클래스) 설명과 화살표를 모두 보입니다. NEW는 카드 왼쪽 아래입니다. 단어는 왼쪽에 Vokalab, 오른쪽에 세 자료를 한 줄에 하나씩, 시험은 기관마다 상자 하나에 한 줄에 하나씩 넣고 상자를 두 개씩 나란히 놓습니다(`liste` 클래스). 1240px 이상은 위 「컴퓨터 화면」을 봅니다.
 - **NEW 표시(2026.12.24).** 칸마다 적던 업데이트 날짜를 화면에서 없애고, 바뀐 지 3일이 안 된 자료에만 NEW를 붙입니다. 손으로 지울 필요가 없습니다. 크기는 10px 글씨에 34×15px쯤이라 자료 이름보다 눈에 띄지 않습니다.
   - 자료를 고치면 그 칸의 `data-upd="2026.12.24"`를 고친 날로 바꿉니다. 날짜는 화면에 나오지 않습니다. 새 칸에도 꼭 적습니다.
   - 그날 0시(한국 시간)부터 72시간 동안 보입니다. 24일에 바꾼 자료는 26일까지 보이고 27일 0시에 없어집니다. 어느 나라에서 열어도 같은 순간입니다. 열어 둔 채 날이 바뀐 화면은 다시 돌아왔을 때 다시 셉니다.
@@ -156,7 +158,7 @@ Goethe(A2·B1·B2)와 telc(A2·B1·B2·C1 Hochschule) 모의고사는 각각 `SO
   - 확인(2026.12.24): Chromium에서 폭 320~2560px 스물여덟 가지 크기를 처음 온 사람 · 공부하던 사람, 밝은 화면 · 어두운 화면으로 열어(112가지) 가로 넘침, 겹침, 두 줄로 밀린 글자, 명암비 4.5:1에 못 미치는 글자가 없는지 봤습니다. 폭 1240 · 1366 · 1440 · 1920px에서는 다른 칸의 자리와 크기가 고치기 전과 같습니다. Safari와 Firefox에서는 확인하지 못했습니다.
 - **학습 앱의 하단 탭(`assets/lern/tabs.js`).** 폭 900px 이하에서 학습 앱의 표지와 목록 화면 아래에 같은 탭이 나와, 목차로 돌아가지 않고 다른 자료로 갈 수 있습니다. 글 읽기 · 문제 풀이 · 카드 · 음성 연습 화면에서는 숨기고, 글자를 쓰는 칸에 초점이 있을 때도 숨깁니다. 홈 화면에 앱 하나만 추가해 연 창(예: Vokalab 아이콘)에서도 숨깁니다. 다른 자료로 가면 그 앱의 창을 벗어나고 아이폰에서는 기록이 따로 저장될 수 있기 때문입니다. Lehrwerk를 홈 화면에 추가해 연 창에서는 보입니다. 어느 화면에서 보일지는 이 파일의 `SHOW`에 앱마다 적습니다(적지 않은 화면에서는 탭이 나오지 않을 뿐 다른 것은 그대로). 컴퓨터에서는 나오지 않습니다. 앱마다 위쪽에 자기 메뉴가 있어 두 줄이 되기 때문이고, 목차로는 집 모양 버튼으로 갑니다.
   - 앱 페이지는 `<script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>`로 부릅니다. `python3 tools/lern_build.py tabs`가 `TABS_PAGES`의 페이지와 빌드 틀에 넣습니다(`?v=`를 붙이지 않는 까닭은 `track.js`와 같음).
-  - 넣은 곳: 문법 앱 넷, 교재 목차(과 화면은 아래에 이전 · 다음 띠가 있어 넣지 않음), 훈련 여섯, 단어 넷, 오늘 복습 · 내 단어 · 나의 학습 · 검색, 공부법. 모의고사(별도 저장소의 Goethe · telc, `testdaf/`, `dtz/`)와 말하기 실전 연습에는 넣지 않았습니다.
+  - 넣은 곳: 문법 앱 넷, 교재 목차(과 화면은 아래에 이전 · 다음 띠가 있어 넣지 않음), 훈련 일곱, 단어 넷, 오늘 복습 · 내 단어 · 나의 학습 · 검색, 공부법. 모의고사(별도 저장소의 Goethe · telc, `testdaf/`, `dtz/`)와 말하기 실전 연습에는 넣지 않았습니다.
   - 탭의 이름 · 순서 · 아이콘은 `index.html`의 `#soda-tabs`와 `tabs.js`의 `TABS` 두 곳에 있습니다. 바꿀 때는 같게 고칩니다.
   - 하단 탭이 보이는 화면에서 `body`의 높이를 화면 높이로 고정하면(`html,body{height:100%}`) 탭 높이만큼 둔 아래 여백이 목록 중간에 놓여 마지막 단추가 탭에 가려집니다. 높이를 고정해야 하는 앱에는 `html.soda-tabs-on body{height:auto;min-height:100%}`를 함께 넣습니다(2026.12.26에 카드 앱 네 개에서 고친 문제).
 - **자료를 새로 올리면.** 맞는 탭에 칸을 더하고, `tabs.js`의 `SHOW`와 `tools/lern_build.py`의 `TABS_PAGES`에 앱을 더한 뒤 `python3 tools/lern_build.py tabs`를 실행합니다.
@@ -337,6 +339,30 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 처음 88세트의 글을 고칠 때는 `routine-data`를 직접 고친 뒤 `python3 hoertraining/tools/sets.py merge`를 실행합니다. `sw.js`의 `VERSION`이 바뀌어 학생 기기가 새 내용을 받습니다.
 - 말 빠르기는 레벨마다 목표가 있습니다(말하는 시간 1초에 읽는 음절 수: A1 3.2, A2 3.8, B1 4.2, B2 4.4, C1 4.4). 받은 음성이 이보다 빠르면 `mix`가 높낮이는 그대로 두고 느리게 늘입니다.
 - 받아쓰기 훈련은 듣기 훈련의 줄에서 문장을 골라 옵니다. 세트를 더해도 받아쓰기 문장은 그대로이고, `diktattraining/tools/build.py`를 다시 실행할 때 새 세트의 문장이 그 레벨의 새 받아쓰기 세트로 붙습니다.
+
+## 발음 훈련(`aussprachetraining/`) 고치기
+
+2026.12.27에 만들었습니다. 소리 23가지를 하나씩 골라 네 단계로 연습합니다: ① 소리 알기(입 안 그림, 소리 내는 법, 한국어와 다른 점, 글자와 소리) ② 듣고 구별하기(비슷한 두 낱말 가운데 고르기 10문제. 이어지는 자음은 음절 세기, 단어의 강세는 센 음절 고르기, 문장의 멜로디는 말하는 문장과 묻는 문장 고르기) ③ 따라 말하기(낱말 10개) ④ 문장 말하기(문장 4개, 멜로디는 10개). 구별해서 들을 수 있어야 고쳐 말할 수 있으므로 듣기를 말하기 앞에 두었습니다. 주소는 `#/laute`(소리 목록), `#/<소리 id>`(1단계) · `/2` · `/3` · `/4`, `#/wieder`(다시 말해 볼 것), `#/record`(내 기록), `#/guide`(공부하는 법)입니다.
+
+- **자료(`data/laute.js`).** 소리마다 이름, 발음 기호, 설명, 그림 이름, 듣기 문제, 낱말, 문장이 있습니다. 항목의 뜻과 낱말 적는 법(`T|*ü|r`: 소리마다 `|`로 나누고 연습하는 소리 앞에 `*`)은 파일 맨 위에 있습니다. 소리의 `id`와 낱말 · 문장의 차례는 학습 기록이 가리키므로 바꾸지 않고, 더할 때는 끝에 더합니다.
+- **음성(`audio/`).** 낱말과 문장마다 여자(Mila) · 남자(Felix) 음성이 하나씩, 모두 1,294개(10.8 MB)입니다. ElevenLabs `eleven_v4`로 만들었고, 이름은 글을 소문자로 바꾼 것(`tuer-f.mp3`, 묻는 문장은 `-q-f.mp3`)입니다. 낱말이나 문장을 더하면 `python3 aussprachetraining/tools/ton.py fehlt`가 만들 글을 목소리마다 묶어 주고, 내려받은 음성을 `schneiden`으로 나눕니다(순서는 파일 맨 위). `pruefen`은 빠지거나 남은 음성을 찾습니다. 이미 있던 음성을 바꿨으면 `assets/app.js`의 `AUDIO_V`를 올립니다. 만든 음성은 긴 모음과 짧은 모음, 짝이 되는 낱말의 차이를 꼭 귀로 들어 봅니다.
+- **입 안 그림(`assets/mund.js`).** 그림 파일이 아니라 옆에서 자른 입을 SVG로 그리는 코드입니다. 모양 21가지에 혀 · 입술 · 목젖의 자리를 숫자로 적습니다.
+- **녹음.** 마이크를 누르면 녹음하고, 말이 끝나면 저절로 멈춥니다. 앞뒤의 조용한 곳을 자르고 크기를 맞춰 16kHz 모노 WAV로 만듭니다(`assets/ton.js`). 녹음은 화면이 떠 있는 동안 메모리에만 있고 어디에도 저장하지 않습니다. 내 소리와 모범 발음의 세기를 같은 시간 길이로 나란히 그리고, 강세와 멜로디에서는 높낮이를 선으로 함께 그립니다.
+- **채점.** 녹음을 `soda-counter` Worker의 `/aus/score`(`tools/counter-worker/aus.js`)로 보내면, 서버가 Microsoft Azure Speech의 발음 평가(de-DE)에 넘겨 점수를 받아 옵니다. 처음 녹음할 때 한 번 채점할지 묻고, 「채점 받기」를 고른 사람의 소리만 보냅니다. 서버는 녹음을 저장하지 않고, Azure도 발음 평가로 받은 것을 남기지 않는다고 밝힙니다([Data and Privacy for Speech to text](https://learn.microsoft.com/legal/cognitive-services/speech-service/speech-to-text/data-privacy-security)의 「No data trace」).
+  - 화면의 점수는 정확도(0~100)입니다. 80점부터 좋음(초록), 60점부터 주황, 그 아래는 빨강이고, 이 기준은 이 앱이 정한 것입니다(`app.js`의 `GOOD` · `NEAR`). 낱말은 글자마다, 문장은 낱말마다 색을 칠하고, 연습하는 소리의 점수를 따로 보여 줍니다.
+  - Azure는 독일어에서 소리의 이름 없이 차례대로 점수만 줍니다. 그래서 낱말 표기의 소리 수와 같을 때(ei · z · pf · er처럼 둘로 셀 수 있는 글자는 둘로 센 경우까지)만 글자마다 나누고, 다르면 낱말 전체의 점수만 보여 줍니다(`ton.js`의 `align`).
+  - Azure가 재지 않는 것: 단어의 강세, 모음 앞의 끊어 읽기(화면에 그렇게 적음). 문장의 멜로디는 채점 서버 대신 이 화면이 끝이 올라갔는지 내려갔는지 스스로 잽니다(`ton.js`의 `pitch` · `ende`).
+  - 채점이 꺼져 있거나, 한 달 양을 다 썼거나, 인터넷이 끊기면 두 소리를 번갈아 듣고 「비슷해요」 · 「다시 할래요」를 스스로 고르는 방식으로 바뀝니다. 다른 기능은 그대로입니다.
+- **채점 켜기(처음 한 번).** 두 값을 넣기 전에는 채점이 꺼져 있습니다. 열쇠는 코드나 이 저장소에 적지 않습니다.
+  1. [Azure 포털](https://portal.azure.com) → 「리소스 만들기」에서 Speech를 찾아 만듭니다(지역 Korea Central, 가격 책정 계층 Free F0). Foundry 자원으로 만들면 무료 등급이 없습니다. 무료 Speech 자원은 구독 하나에 하나이고, 그 지역에서 F0를 고를 수 없으면 Japan East 같은 다른 지역을 고릅니다. 만든 자원의 「키 및 엔드포인트」에서 키 1을 복사합니다.
+  2. Cloudflare → Workers & Pages → `soda-counter` → Settings → Variables and Secrets에 `AZURE_SPEECH_KEY`(Secret, 키 1)와 `AZURE_SPEECH_REGION`(Text, 고른 지역. 예: `koreacentral`)을 넣고 Deploy를 누릅니다.
+  3. https://soda-counter.windschlaf.workers.dev/aus/check 를 엽니다. 짧은 보기 음성(`audio/probe.wav`)을 실제로 채점해 보고, `"ok":true`이면 켜진 것입니다. 안 되면 까닭(`msg`)이 나옵니다.
+- **채점하는 양.** 무료 등급(F0)은 한 달 5시간이고 한 번에 하나씩 채점합니다. 녹음마다 1초 단위로 올려 세므로 낱말로 8,000번쯤입니다. 서버는 4.8시간까지만 보내고, 그 뒤로는 다음 달까지 채점 없이 연습합니다. 여럿이 같이 말하면 조금씩 기다렸다가 다섯 번까지 다시 보냅니다(모두 7초쯤). 유료 등급(S0)으로 바꾸면 Worker의 텍스트 변수 `AZURE_SPEECH_HOURS`에 한 달에 쓸 시간을 적습니다. 한 사람은 하루 300번, 한 인터넷 주소에서는 하루 3,000번까지입니다. 이번 달에 쓴 양은 접속 통계 페이지의 「이번 달 발음 채점」에 나옵니다.
+- **학습 기록.** localStorage `soda-aussprache-v1`(소리마다 듣기 결과, 낱말 · 문장마다 마지막 점수와 가장 높은 점수, 연습 기록 300개)와 `soda-aussprache:set`(목소리, 천천히, 채점할지). 자세한 꼴은 `assets/app.js` 맨 위에 있습니다. 「선생님께 제출하기」는 다른 훈련과 같은 Apps Script 주소로 보내고 앱 이름은 `Aussprachetraining`입니다. 녹음한 소리는 가지 않습니다.
+- **고친 뒤.** `python3 tools/lern_build.py stamp`(js · css의 `?v=`), 소리의 이름이나 `k`를 고쳤으면 `suche`도 실행합니다.
+- **시험.** `node aussprachetraining/tools/ton.test.js`(자료의 꼴, 빠진 음성, 소리 계산, ffmpeg가 있으면 멜로디 음성 52개의 방향), `cd tools/counter-worker/test && node aus.test.mjs ../worker.js`(채점 서버. Azure는 흉내 냄). 화면 안은 주소에 `?autest=1`을 붙이면 `window.__aus`로 볼 수 있습니다.
+- **확인(2026.12.27).** Chromium에 녹음을 마이크 소리로 넣어 듣기 문제, 낱말과 문장 채점, 멜로디의 맞음 · 틀림, 채점 없이 하기, 소리가 없을 때, 서버가 붐빌 때를 폭 320 · 360 · 390 · 1280px, 밝은 화면 · 어두운 화면으로 열어 봤습니다. 음성은 음성 인식으로 모두 받아 적어 글과 비교했습니다. 실제 Azure의 점수(열쇠를 넣기 전), 실제 휴대폰, Safari에서는 확인하지 못했습니다.
+- 한국어 설명은 해요체로 씁니다.
 
 ## 받아쓰기 훈련(`diktattraining/`) 고치기
 
@@ -555,6 +581,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - ä · ö · ü · ß는 a · o · u · ss로 넣어도 찾고, 움라우트까지 같은 표제어를 앞에 둡니다. 명사의 복수형(Häuser → das Haus), 동사의 변화형(ging → gehen, Formentrainer 동사표와 Syntalab 부록의 불규칙 동사표에서 모음), 꼬리가 붙은 꼴(gehst → gehen)도 표제어로 이어 줍니다.
   - 문법 묶음에는 문장 강화의 문형 116가지(이름, 이름에 나온 독일어 낱말, 보기 문장)도 들어 있습니다(2026.12.19). 오류 클리닉의 틀린 문장은 색인에 넣지 않습니다(검색 결과에 틀린 독일어가 나오면 안 됨).
   - 표현 카드의 표현을 누르면 그 표현을 찾은 화면(`ausdruecke/#q=<표현>`)이 열려 예문과 설명을 바로 봅니다(2026.12.26. 1,860장 모두 그 카드가 넷째 안에 나옴).
+  - 자료 묶음에는 발음 훈련의 소리 23가지도 들어 있습니다(2026.12.27). 「움라우트」 · 「억양」 · 「ch 발음」 · 「Auslaut」처럼 찾습니다. 찾을 말은 `aussprachetraining/data/laute.js`의 `k`에 적고 `suche`를 다시 만듭니다.
   - 색인은 `suche/data/`에 있고 한 번에 다 받지 않습니다: 화면을 열면 `w.json`(단어) · `k.json`(문법 · 표현), 첫 검색 뒤 `s-lese.json` · `s-hoer.json`(문장), 결과에 나온 단어의 레벨만 `wx-<레벨>.json`(예문). `data/version.js`의 값이 주소 뒤 `?v=`로 붙어, 색인을 다시 만들면 브라우저가 새로 받습니다.
 - **자료 사이 연결.** Syntalab 과 끝의 「이 과 연습하기」(그 과의 문법 연습 `#/U05`, 변화 훈련 `../formentrainer/#/d/<연습>`, 오류 클리닉 `../fehlerklinik/#/L/05`, 문장 강화 `../satzwerkstatt/#/L/06`(그 과에 이어진 문형이 있는 서른여섯 과, 2026.12.24). 표는 `grammatik/index.html`의 `sx-links` 블록), Lesetraining 문법 탭의 설명마다 그 문법을 다루는 Syntalab 과 링크(표는 `lesetraining/data/syntalab.js`, 독일어 문법 이름 → 과의 규칙은 `tools/lern_build.py`의 `GRAMMAR_RULES`. 글의 종류나 표현처럼 맞는 과가 없는 항목에는 링크를 내지 않음. 2026.12.18에 486항목 가운데 391항목에 연결). 쓰기 훈련의 쓰기 탭에는 그 글에 도움이 되는 문장 강화 문형이, 문장 강화의 동사와 전치사 문형에는 표현 카드의 동사와 전치사(`ausdruecke/#q=<말>`이면 그 말을 찾아 엶)가 이어집니다(2026.12.24). 변화 훈련과 문장 강화는 서로 이어집니다(2026.12.27): 변화 훈련 결과 화면의 「이 꼴로 문장 만들기」 → 문형, 문장 강화 문형 화면의 「꼴부터 연습하기」 → 연습. 두 앱의 목록은 합치지 않았습니다(묻는 것이 낱말의 꼴과 문장 전체로 다르고 기록 모양도 다름).
 - **학습 시각 칸(`assets/lern/track.js`).** 학습 앱 페이지가 `<script id="soda-track" src="../assets/lern/track.js" async></script>`로 부릅니다(`?v=` 없이: 서비스워커가 저장하지 않아 늘 새 파일이 옴). 화면이 보이고 최근 5분 안에 누르기 · 쓰기 · 넘기기가 있었을 때 그 5분 칸을 `soda-act:<YYYY-MM>`에 적고, 마지막으로 본 주소와 제목을 `soda-act:last`에 적습니다. 페이지를 열어만 둔 시간은 세지 않고, 무엇을 풀었는지와 쓴 글은 적지 않습니다. 열두 달이 지난 달은 지웁니다(회원 안내문의 보관 기간 1년과 같게). 「나의 학습」의 학습 시간과 목차의 「이어서 하기」 · 추천 훈련이 이 기록을 씁니다. 부르는 페이지: Grammatik, Formentrainer, Fehlerklinik, Satzwerkstatt, Lesetraining, Hörtraining, Diktattraining, Schreibtraining, Sprechtraining, Sprechen, Nuancentraining, Vokalab, Präpositionen, Präfixe, 표현 카드, 오늘 복습, 내 단어. 교재(Kinder · Jugendliche · Basis · Studium)와 Modelltest, Lernmethoden은 아직 부르지 않습니다(그 자료들의 학습은 앱이 남긴 기록의 날짜로만 「나의 학습」에 나옴).
@@ -571,7 +598,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - `suche`: `suche/data/*`. 단어 · 카드 · 텍스트 · 과를 고치거나 더한 뒤(실행하지 않으면 검색 결과만 예전 것이고 다른 기능은 그대로).
   - `track`: 학습 시각 칸 태그가 없는 학습 앱 페이지에 태그를 넣고(`TRACK_PAGES`), Grammatik · Hörtraining의 `sw.js` VERSION을 맞춥니다. Präfixe는 `src/shell.html`에 넣고 `praefixe/build.py`로 다시 만듭니다.
   - `tabs`: 학습 앱의 하단 탭 태그가 없는 페이지와 빌드 틀에 태그를 넣습니다(`TABS_PAGES`, 위 「목차의 다섯 탭」).
-  - `stamp`: 네 화면 · 목차 · Lesetraining · 표현 카드 페이지가 부르는 js · css 주소 뒤 `?v=`를 파일 내용에 맞춥니다. `assets/lern/`이나 네 화면, `ausdruecke/`의 js · css를 고친 뒤.
+  - `stamp`: 네 화면 · 목차 · Lesetraining · 표현 카드 · 발음 훈련 페이지가 부르는 js · css 주소 뒤 `?v=`를 파일 내용에 맞춥니다. `assets/lern/`이나 네 화면, `ausdruecke/` · `aussprachetraining/`의 js · css를 고친 뒤.
 - **학습 앱을 새로 만들면.** 하단 탭은 위 「목차의 다섯 탭」대로 더합니다. `assets/lern/core.js`의 `APPS`(이름 · 주소 · 영역), `assets/lern/track.js`의 `IDS`(폴더 → 자료 id), `tools/lern_build.py`의 `TRACK_PAGES`에 더하고 `track`을 실행합니다. 앱을 합치거나 이름을 바꾸면 학습자의 `soda-act:`에 남은 예전 자료 id를 새 id로 읽도록 `core.js`의 `OLD`, `mine.js`의 `OLD`, 회원 서버 `recLib`의 `OLD`에 적습니다(2026.12.26 표현 카드). SODA 캐기 탭의 「오늘 공부한 곳」에 보일 이름은 `assets/lern/mine.js`의 `NAMES`에 더합니다. 기록을 남기는 앱이면 회원 서버의 `APP_LIST` · `recLib`에도 더한 뒤 `rec`을 실행합니다. 검색에 넣을 내용이 있으면 `build_suche`에 더합니다.
 - **시험.** `node tools/lern-test/core.test.js`(복습 일정, 틀린 문항 찾기, 내 단어, 이어서 하기, 추천 훈련, 학습 기록 요약, 문장 강화의 자료 목록 · 이어서 하기 · 요약, 문장 강화의 틀린 문장 모으기와 다시 볼 문형, 과정 과제의 틀린 문항 모으기, 링크 이름 읽기, 표현 카드로 합친 기록 85가지). `node tools/lern-test/ausdruecke.test.js`는 표현 카드의 카드 자료와 문제 · 찾기 · 주소 · 학습 기록, 옛 주소를 봅니다. 화면 점검용 주소: `wiederholung/?wdtest=1`(`window.__wd`), `suche/?sutest=1`(`window.__su`).
 - **확인(2026.12.19, 오늘 복습에 문장 강화를 더한 뒤).** 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 문장 강화 문항을 조각 배열과 직접 쓰기로 풀어 맞힘 · 틀림 · 문형이 아닌 답의 풀이, 한 번 더 내기, 일정(처음에 맞히면 1단계, 틀리면 0단계), 없어진 문항 지우기, 문장 강화의 기록이 그대로인지, 가로 넘침과 스크립트 오류를 봤습니다. 문장 강화에서 실제로 틀린 문장이 다음 날 오늘 복습에 나오는지, 키보드(Backspace로 마지막 조각 빼기, Enter로 확인 · 다음), 목차의 복습 수와 나의 학습의 요약도 확인했습니다.
@@ -579,7 +606,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 
-학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Satzwerkstatt, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Nuancentraining, 표현 카드, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면, Mein Lernen의 네 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
+학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Satzwerkstatt, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Aussprachetraining, Nuancentraining, 표현 카드, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면, Mein Lernen의 네 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
 
 - 새 앱을 만들거나 답을 저장하게 바꾸면 같은 줄을 넣습니다. 기기마다 달라야 하는 화면 설정(글씨 크기, 보기 방식 등)의 저장 이름은 SODA-LERNPORTAL의 `sync.js` `SKIP_EXACT`에 더합니다.
 - `grammatik/`과 `hoertraining/`은 서비스워커가 `index.html`을 저장해 두므로, 이 줄을 넣은 뒤 `sw.js`의 VERSION을 바꿨습니다(Grammatik은 `python3 grammatik/tools/pager-build.py`). `sync.js`는 `?v=` 없이 불러와 서비스워커가 저장하지 않으므로 늘 새 파일이 옵니다.
@@ -591,7 +618,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 
 2026.11.30부터 이 저장소의 모든 제출 버튼은 학습 포탈(`SODA-LERNPORTAL`)에 로그인한 브라우저에서만 눌리고, 보내는 이름은 학습 포탈 아이디입니다. 이름 칸은 없앴습니다.
 
-- **대상.** Lesetraining(「학습 결과 내보내기」 창의 「메일로 보내기」), Hörtraining(「선생님께 기록 보내기」 칸의 「메일로 보내기」), Schreibtraining(쓰기 탭의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Diktattraining(결과·나의 기록 화면의 「선생님께 기록 보내기」와 창의 「메일로 보내기」), Nuancentraining(결과 화면의 「선생님께 제출하기」, 세트 화면의 「선생님께 기록 보내기」와 창의 「메일로 제출하기」), Vokalab(주차 「기록」 탭의 「선생님께 제출하기」), Satzwerkstatt(문형 화면 「내 문장 쓰기」의 「선생님께 제출하기」, 2026.12.24). 「복사」·「파일로 저장」은 로그인 없이 그대로 씁니다.
+- **대상.** Lesetraining(「학습 결과 내보내기」 창의 「메일로 보내기」), Hörtraining(「선생님께 기록 보내기」 칸의 「메일로 보내기」), Schreibtraining(쓰기 탭의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Diktattraining(결과·나의 기록 화면의 「선생님께 기록 보내기」와 창의 「메일로 보내기」), Aussprachetraining(내 기록 화면의 「선생님께 제출하기」와 창의 「메일로 제출하기」), Nuancentraining(결과 화면의 「선생님께 제출하기」, 세트 화면의 「선생님께 기록 보내기」와 창의 「메일로 제출하기」), Vokalab(주차 「기록」 탭의 「선생님께 제출하기」), Satzwerkstatt(문형 화면 「내 문장 쓰기」의 「선생님께 제출하기」, 2026.12.24). 「복사」·「파일로 저장」은 로그인 없이 그대로 씁니다.
 - **확인 방법.** `assets/portal-login.js`가 같은 주소의 localStorage `soda-portal:session`(포탈이 12시간 남기는 로그인 정보)을 읽어 `v`·`sid`·`k`가 있고 유효 시각(`exp`)이 지나지 않았으면 로그인으로 봅니다. 보내는 이름은 그 값의 `id`(학생이 포탈에서 입력한 아이디)이고, 관리자 화면에서 남긴 선생님 통과 로그인(`t:1`)이면 「관리자」입니다. 값을 읽기만 하고 서버에 확인하지 않습니다.
 - **화면.** 로그인하지 않았으면 버튼이 꺼지고 아래에 「학습 포탈에 로그인해야 제출할 수 있어요. 학습 포탈에서 로그인」이 나옵니다. 링크는 `/SODA-LERNPORTAL/?next=지금 주소`이고, 로그인하면 보던 화면으로 돌아옵니다. 로그인했으면 「제출 이름 ○○ · 학습 포탈 아이디로 제출돼요.」가 나옵니다(Hörtraining은 합니다체). Vokalab은 사이드바와 휴대폰 위쪽의 이름 칸에 포탈 아이디가 들어가고 고칠 수 없습니다.
 - **바로 반영.** 다른 탭에서 로그인·로그아웃하거나 화면으로 돌아오면(1분마다도 확인) 이미 그려진 안내 줄(`data-portal-line`)과 버튼(`data-portal-gate`)을 바로 바꿉니다. 보낼 내용이 있는 버튼에만 `data-portal-gate`를 붙입니다.
@@ -873,7 +900,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 모든 표지의 제목 아래에 그 자료가 무엇인지 한국어 한 문장을 둡니다(2026.12.18). 처음 온 사람이 독일어 제목만 보고 나가지 않게 하려는 것입니다. 앱 설명은 합니다체, 교재(Kinder · Jugendliche · Basis · Studium)는 그 교재의 말투(해요체)로 씁니다. 숫자(단어 수, 세트 수)는 바뀌므로 넣지 않습니다(숫자는 표지 아래 줄에 있음).
 
 - 공통 표지(`.uc`, Grammatik · Grammatikübungen · Hörtraining · Vokalab): `<p class="uc-desc">`. Hörtraining은 표지를 스크립트(`vCover`)가 그리므로 그 안에 있습니다.
-- 스크립트로 그리는 표지(Lese · Schreib · Sprech · Diktat · Nuancen · Formen · Fehler · Satz): 각 앱 `assets/app.js`의 `renderCover`에 `<p class="hero-desc">`(표현 카드는 `ausdruecke/index.html`에 적힌 표지를 그대로 씀), 모양은 그 앱의 CSS(`.hero` 바로 뒤).
+- 스크립트로 그리는 표지(Lese · Schreib · Sprech · Diktat · Nuancen · Formen · Fehler · Satz): 각 앱 `assets/app.js`의 `renderCover`에 `<p class="hero-desc">`(표현 카드와 발음 훈련은 `index.html`에 적힌 표지를 그대로 씀), 모양은 그 앱의 CSS(`.hero` 바로 뒤).
 - 목차 표지 · Präpositionen · Präfixe: `<p class="cv-desc">`(Präfixe는 `src/shell.html`, `src/style.css`).
 - Kinder: `<p class="cover-desc">`(`kinder/tools/shell.html`).
 - 모의고사(SODA-Goethe 세 레벨, SODA-TELC 세 레벨, TestDaF, DTZ): `#cover .desc`(TestDaF · DTZ는 `build-index.py`, `index-style.css`).
@@ -924,8 +951,8 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - 로봇으로 보이는 접속 따로 두기(2026.12.27): User-Agent를 보통 크롬처럼 꾸민 로봇은 위 방법으로 가려지지 않습니다. 2026.12.20~21에 싱가포르에서 들어온 접속 245건이 교재 목차 세 곳을 링크 없이 열고 모두 1분 안에 나갔으며 하나도 다시 오지 않았습니다. 그래서 일반 브라우저(`web`) 가운데 서버를 빌려 주는 회사의 망에서 왔거나(`DOUBT_NET`. 망 이름은 Cloudflare가 알려 주는 `request.cf.asOrganization`), 이런 로봇이 몰리는 나라(`DOUBT_CC`: 싱가포르·홍콩·중국)에서 링크 없이 연 접속은 처음 신호를 `visitors` 대신 `doubt`에 적습니다. 누적 접속자·지금 공부 중·통계의 모든 표에 들어가지 않습니다. 같은 브라우저가 40초 넘게 지나 다시 신호를 보내면(1분 넘게 머물렀거나 나중에 다시 옴) 사람으로 보고 처음 온 시각과 들어온 곳을 그대로 가지고 `visitors`로 옮기므로, 싱가포르나 회사 VPN에서 공부하는 사람도 세어집니다. 아이폰의 비공개 릴레이가 쓰는 망(Cloudflare·Akamai·Fastly)은 사람이 쓰므로 `DOUBT_NET`에 넣지 않습니다. 이미 섞여 있던 싱가포르 접속은 배포 뒤 첫 요청 때 한 번 `doubt`로 옮깁니다(지우지 않음). 통계 페이지의 브라우저 종류 표 아래에 고른 기간에 따로 둔 수가 나라와 함께 나옵니다. `doubt`의 줄은 180일이 지나면 지웁니다. 재방문율은 1분 안에 나간 브라우저를 원래 빼고 세므로 이 일로 바뀌지 않습니다.
 - 들어온 페이지·들어온 경로·나라(2026.12.18): 처음 온 브라우저가 어느 페이지로, 어디서 들어와서 1분 안에 나가는지 통계 페이지에서 보려고 적습니다. 화면은 번호를 새로 만든 때에만 `/ping` 본문에 번호 다음 줄부터 들어온 묶음(첫 폴더 이름, 목차는 `inhalt`), 들어온 경로(`document.referrer`에서 `?` 뒤를 뺀 주소), 표시를 붙여 보냅니다(번호만 보내는 예전 화면의 신호도 그대로 받음). 전에 온 브라우저는 번호만 보내고, 표시가 있을 때만 번호 뒤에 빈 줄 둘과 표시를 붙입니다. 신호를 만드는 코드는 `tools/presence.py`의 `SRC`입니다. 서버는 그 브라우저를 처음 적을 때만 `land`와 `src`를 적고 그 뒤로는 고치지 않습니다. `src`에는 주소 전체가 아니라 줄인 값만 적습니다(`srcOf`): 다른 사이트는 호스트 이름(`search.naver.com`), 같은 주소 안의 다른 저장소·폴더는 `self/SODA-LERNPORTAL`·`self/SODA-Lehrwerk/lernmethoden`, 안드로이드 앱은 `app/com.kakao.talk`, 들어온 경로가 없으면 빈 글자. 통계 페이지는 이 값을 이름으로 묶어 보여 줍니다(`srcLabel`: 구글 검색·네이버 검색·네이버 블로그·카페·인스타그램·스레드·학습 포탈·공부법 글·링크 없음 등, 모르는 사이트는 호스트 이름 그대로. 묶음 이름은 `LANDS`). `cc`는 Cloudflare가 요청마다 알려 주는 나라 코드(`request.cf.country`)이고, 그 전에 온 브라우저는 다시 오면 그때 적힙니다. 쿠키를 저장하지 못하는 브라우저는 페이지를 열 때마다 번호가 새로 만들어져 처음 온 사람으로 다시 세어집니다. 화면이 표시 `c`를 붙여 보내면 서버는 들어온 경로 대신 `x/nocookie`라고 적고, 통계 페이지의 들어온 경로 표에 「쿠키를 저장하지 않는 브라우저」 줄로 따로 나옵니다. 번호만 보내는 예전 화면(기기에 남아 있던 화면)으로 처음 온 브라우저와 2026.12.18 전에 온 브라우저는 표에 「기록 없음」으로 나옵니다. 새 학습 앱 폴더를 만들면 `LANDS`에 이름을 더합니다(없으면 폴더 이름 그대로 나옴).
 - 학원 홈페이지 배너를 누른 수(2026.12.24): 홈 탭의 배너를 누르면 `assets/lern/toc.js`의 `onHp()`가 `POST /click`으로 번호(쿠키 `soda_vid`)와 버튼 이름 `homepage/banner`를 보냅니다. 통계 페이지에는 고른 기간에 누른 사람 수, 모두 몇 회 눌렀는지, 방문한 사람 가운데 비율이 나오고, 「날짜별」 표의 「배너 누름」은 그날 누른 사람 수입니다. 같은 사람이 여러 번 눌러도 누른 사람은 1명입니다. 세기 시작한 날(`clicks_since`) 전 날짜는 「—」로 나오고, 비율은 그날부터 방문한 사람으로 나눕니다. 쿠키를 막은 브라우저는 번호가 없어 하루에 한 사람으로 모입니다. 로봇과 자동화 브라우저가 누른 것은 적지 않습니다. 다른 버튼도 세려면 서버의 `CLICK_KEYS`에 이름을 더합니다.
-- 서버 코드: `tools/counter-worker/worker.js`(복습 알림은 `push.js`), 배포 설정 `tools/counter-worker/wrangler.jsonc`(이름 `soda-counter`, D1 바인딩 `DB`, `keep_vars`로 대시보드의 `BASE_TOTAL` 유지, Observability 로그 켬 · 추적 끔). 주소는 `https://soda-counter.windschlaf.workers.dev`이고, 목차 카운터(`index.html` 「접속자 카운터」 스크립트)와 각 페이지의 `#soda-presence`가 이 주소를 씁니다.
-- 서버 시험: `cd tools/counter-worker/test && node visitors.test.mjs ../worker.js`(브라우저 종류·로봇 빼기·재방문율·들어온 페이지·들어온 경로·나라·통계 페이지·예전 표에 칸 더하기·홈페이지 배너를 누른 수·로봇으로 보이는 접속 따로 두기), `node ans.test.mjs ../worker.js`(학습 앱 답 모으기), `node push.test.mjs ../worker.js`(복습 알림). Node 22.5 이상.
+- 서버 코드: `tools/counter-worker/worker.js`(복습 알림은 `push.js`, 발음 채점은 `aus.js`), 배포 설정 `tools/counter-worker/wrangler.jsonc`(이름 `soda-counter`, D1 바인딩 `DB`, `keep_vars`로 대시보드의 `BASE_TOTAL` 유지, Observability 로그 켬 · 추적 끔). 주소는 `https://soda-counter.windschlaf.workers.dev`이고, 목차 카운터(`index.html` 「접속자 카운터」 스크립트)와 각 페이지의 `#soda-presence`가 이 주소를 씁니다.
+- 서버 시험: `cd tools/counter-worker/test && node visitors.test.mjs ../worker.js`(브라우저 종류·로봇 빼기·재방문율·들어온 페이지·들어온 경로·나라·통계 페이지·예전 표에 칸 더하기·홈페이지 배너를 누른 수·로봇으로 보이는 접속 따로 두기), `node ans.test.mjs ../worker.js`(학습 앱 답 모으기), `node push.test.mjs ../worker.js`(복습 알림), `node aus.test.mjs ../worker.js`(발음 채점). Node 22.5 이상.
 - D1 읽기 한도: 계정은 2026.12.17부터 Workers Paid(월 최소 5달러)입니다. D1 읽기는 한 달 250억 행까지 요금에 들어 있고, 넘으면 100만 행당 0.001달러입니다. 평소 사용량은 하루 수십만 행 이하입니다. 그 전 무료 요금제에서는 이 계정의 D1 네 개(soda-counter·soda-members·soda-sync·sprechen)를 합쳐 하루 500만 행까지만 읽을 수 있었고, 넘으면 한국 시간 다음 날 오전 9시까지 네 서버의 D1 쿼리가 모두 실패했습니다. 2026.12.17에 날짜별 재방문율을 구하는 분석 쿼리 하나(날짜마다 상관 서브쿼리를 되풀이)가 631만 행을 읽어 한도를 넘겼고, 낮 12시 무렵부터 유료로 바꾼 1시 15분 무렵까지 회원 로그인·학습 포탈·말하기·카운터가 함께 멈췄습니다(이 사이의 접속 기록은 없음). 분석할 때는 D1에서 무거운 쿼리를 돌리지 않고, `SELECT vid, first, last, days FROM visitors`, `SELECT day, vid FROM visits`처럼 표를 그대로 내려받아(각각 수천 줄) 로컬에서 계산합니다.
 - Cloudflare 설정(처음 한 번): Workers & Pages → Create → Hello World로 Worker `soda-counter`를 만들고 Edit code에서 `worker.js` 내용을 붙여 넣어 Deploy → Settings → Bindings → Add → D1 database, 변수 이름 `DB`, 데이터베이스 `soda-counter` → Deploy. 표는 첫 요청 때 자동으로 만들어집니다.
 - 서버 코드를 고친 뒤(자동 배포, 2026.12.17 연결): Cloudflare Workers Builds가 이 폴더에 연결되어 있어, main에 `tools/counter-worker/`의 파일을 고쳐 올리면 Cloudflare가 `npx wrangler deploy`로 바로 배포합니다(말하기 서버 SODA-SPRECHEN-WORKER와 같은 방식). 설정은 Workers & Pages → `soda-counter` → Settings → Builds에 있습니다: 저장소 SophiaDeutschAkademie/SODA-Lehrwerk, 브랜치 main, 루트 디렉터리 `tools/counter-worker`, 빌드 명령 없음, 배포 명령 `npx wrangler deploy`, Build watch paths의 Include `tools/counter-worker/*`(다른 앱을 고칠 때는 빌드하지 않음). 빌드 결과는 GitHub 커밋 옆 체크 표시와 Worker의 Deployments에서 봅니다.
@@ -1056,7 +1083,7 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
 - **자바스크립트를 쓰지 않는 검색엔진**: 화면을 자바스크립트로만 그리는 앱에는 `<noscript>` 안에 앱의 이름 · 설명과 찾아보기로 가는 링크를 넣습니다(`tools/seo.py`의 `OHNE_JS`). 보통 화면에는 나오지 않습니다. `grammatik/`과 `hoertraining/`의 `index.html`이 바뀌면 `seo.py`가 `sw.js`의 VERSION도 맞춥니다.
 - **링크 미리보기 그림**: `assets/og/<폴더>.jpg`(1200×630)가 있으면 카카오톡 · 스레드 · Teams에서 크게 나옵니다. `python3 tools/og.py`로 만듭니다(Playwright와 Chrome 필요). 모의고사 저장소의 페이지도 이 그림의 주소를 씁니다. 개수는 자주 바뀌므로 그림에 적지 않습니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 23개, 청소년·성인·대학생·직장인 교재의 과 화면 186개, 공부법 글 51편, 찾아보기 957장의 주소입니다. 맨 위 저장소 `sophiadeutschakademie.github.io`가 이 파일과 모의고사 두 저장소의 사이트맵을 모아 `https://sophiadeutschakademie.github.io/sitemap.xml` 하나로 만듭니다. 네이버 서치어드바이저와 구글 서치 콘솔에는 그 파일을 제출해 두었습니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 24개, 청소년·성인·대학생·직장인 교재의 과 화면 186개, 공부법 글 51편, 찾아보기 957장의 주소입니다. 맨 위 저장소 `sophiadeutschakademie.github.io`가 이 파일과 모의고사 두 저장소의 사이트맵을 모아 `https://sophiadeutschakademie.github.io/sitemap.xml` 하나로 만듭니다. 네이버 서치어드바이저와 구글 서치 콘솔에는 그 파일을 제출해 두었습니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인은 네이버와 구글 모두 맨 위 저장소 `sophiadeutschakademie.github.io`의 첫 화면에서 합니다(구글 서치 콘솔은 2026.12.25에 `https://sophiadeutschakademie.github.io/`로 등록). 이 저장소에서 따로 확인해야 할 때만 `tools/seo.py`의 `VERIFY`에 코드를 적고 스크립트를 실행합니다.
 

@@ -142,6 +142,13 @@
       ['business', 'Business-Deutsch', '비즈니스', '비즈니스 독일어;회사;이메일']].forEach(function (b) {
       add({ g: 'app', src: '', de: b[1], ko: '표현 카드 · ' + b[2], kt: b[2], kx: '표현 카드;' + b[3], lv: '', url: 'ausdruecke/#/' + b[0], keys: wk(b[1]), rank: 0 });
     });
+    /* 발음 훈련의 소리: 「움라우트」 · 「억양」 · 「ch 발음」처럼 찾게. 찾을 말은 aussprachetraining/data/laute.js 의 k */
+    (raw.au || []).forEach(function (r) {
+      var de = [], ko = [];
+      r[3].split(';').forEach(function (x) { (isKo(x) ? ko : de).push(x); });
+      add({ g: 'app', src: '', de: r[2], ko: '발음 훈련 · ' + r[1], kt: r[1], kx: ko.join(';'), lv: '', url: 'aussprachetraining/#/' + r[0], keys: de.map(fold), rank: 0 });
+      out[out.length - 1].f = '';           /* 독일어는 찾을 말로만(「er」 · 「das」를 찾을 때 나오지 않게) */
+    });
     add({ g: 'app', src: '', de: 'PDF', ko: 'PDF 교재', lv: '', url: 'pdf/', more: '', kx: '인쇄;프린트;내려받기;다운로드;문법책;단어장 PDF', keys: ['pdf', 'drucken'], rank: 0 });
     return out;
   }

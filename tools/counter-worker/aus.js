@@ -1,0 +1,170 @@
+/* SODA 발음 채점 — 접속자 카운터 Worker(soda-counter) 안에 있는 채점 서버. worker.js 가 불러 씁니다.
+   설명은 저장소 README 의 「발음 훈련」에 있습니다. 화면은 aussprachetraining/.
+
+   하는 일: 학습자가 따라 말한 짧은 녹음을 받아 Microsoft Azure Speech 의 발음 평가에 넘기고, 돌아온 점수를 추려서 돌려줍니다.
+   녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이뿐입니다.
+
+   열쇠     Cloudflare 대시보드 → Workers & Pages → soda-counter → Settings → Variables and Secrets
+              AZURE_SPEECH_KEY     Secret. Azure Speech 자원의 KEY 1. 코드나 저장소에 적지 않습니다
+              AZURE_SPEECH_REGION  Text.   그 자원의 지역(예: koreacentral)
+              AZURE_SPEECH_HOURS   Text.   한 달에 채점할 음성의 길이(시간). 적지 않으면 4.8. 무료 등급(F0)은 한 달 5시간까지입니다
+            두 값이 없으면 채점은 꺼져 있고, 화면은 모범 발음과 번갈아 들으며 스스로 확인하는 방식으로 움직입니다.
+
+   주소     GET  /aus/state   { on }            채점할 수 있는지. 열쇠가 있고 이번 달 양이 남았으면 true
+            GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 열쇠를 넣은 뒤 이 주소를 열어 보면 됩니다
+            POST /aus/score   multipart/form-data  t 읽은 글, v 접속자 번호(쿠키 soda_vid), a 녹음(WAV, 16kHz 모노 16비트, 14초까지)
+                              → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수]]] }
+                              표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음
+                              → { ok: false, e: 'silent' 소리가 없음 · 'off' 꺼져 있음 · 'full' 이번 달 양을 다 씀 · 'day' 오늘 양을 다 씀 · 'busy' 붐빔 · 'azure' 그 밖의 오류 }
+
+   막아 둔 것: 사이트에서 보낸 요청만 받고(Origin), 읽은 글은 사이트의 낱말 · 문장 길이까지만, 한 사람이 하루 300번 · 한 인터넷 주소에서 하루 3,000번까지입니다.
+   접속자 번호와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다. */
+
+const SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/';
+const HOURS = 4.8, MAX_S = 14, MIN_S = 0.2, PER_VID = 300, PER_IP = 3000;
+const WAITS = [350, 700, 1200, 1800, 2600];   /* 붐빌 때 다시 보내기까지 기다리는 시간. 무료 등급은 한 번에 하나만 채점하므로 여럿이 같이 말하면 차례를 기다림 */
+const TEXT = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß ,.?!'-]{0,89}$/;
+
+export const AUS_TABLES = [
+  /* 달마다 채점한 수 · 음성 길이(1000분의 1초, 하나마다 1초 단위로 올림) · 실패한 수 */
+  'CREATE TABLE IF NOT EXISTS aus_use (ym TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, ms INTEGER NOT NULL DEFAULT 0, err INTEGER NOT NULL DEFAULT 0)',
+  /* 오늘 쓴 횟수: who = 날짜를 섞은 해시. 지난 날의 줄은 지움 */
+  'CREATE TABLE IF NOT EXISTS aus_who (day INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who)) WITHOUT ROWID'
+];
+
+const num = x => { x = Number(x); return Number.isFinite(x) ? x : 0; };
+const r1 = x => Math.max(0, Math.min(100, Math.round(num(x))));
+const ymOf = t => new Date(t).toISOString().slice(0, 7);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const bill = s => Math.ceil(s) * 1000;      /* Azure 는 1초 단위로 셈. 짧은 낱말도 1초나 2초로 올려 적음 */
+function conf(env) {
+  const key = String(env.AZURE_SPEECH_KEY || '').trim(), region = String(env.AZURE_SPEECH_REGION || '').toLowerCase().replace(/[^a-z0-9]/g, '');   /* 「Korea Central」로 적어도 koreacentral 로 읽음 */
+  const h = Number(env.AZURE_SPEECH_HOURS);
+  return { key, region, on: !!key && region.length >= 4 && region.length <= 30, max: (h > 0 ? h : HOURS) * 3600000 };
+}
+async function hash(s) {
+  return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+/* ───────── WAV ─────────
+   화면이 만든 파일만 받습니다: RIFF/WAVE, PCM 16비트, 모노, 16kHz. 길이(초)를 돌려주고, 아니면 0 */
+export function wavSecs(u) {
+  if (!(u instanceof Uint8Array) || u.length < 44) return 0;
+  const d = new DataView(u.buffer, u.byteOffset, u.length), tag = i => String.fromCharCode(u[i], u[i + 1], u[i + 2], u[i + 3]);
+  if (tag(0) !== 'RIFF' || tag(8) !== 'WAVE') return 0;
+  let i = 12, ok = false;
+  while (i + 8 <= u.length) {
+    const id = tag(i), n = d.getUint32(i + 4, true);
+    if (id === 'fmt ' && i + 24 <= u.length) ok = d.getUint16(i + 8, true) === 1 && d.getUint16(i + 10, true) === 1 && d.getUint32(i + 12, true) === 16000 && d.getUint16(i + 22, true) === 16;
+    if (id === 'data') return ok ? Math.min(n, u.length - i - 8) / 32000 : 0;
+    i += 8 + n + (n & 1);
+  }
+  return 0;
+}
+
+/* ───────── Azure ─────────
+   답: { st: 상태 번호, j: 내용(JSON) }. 붐빔(429)과 서버의 잠깐 오류(5xx)는 조금씩 더 기다렸다가 다시 보냅니다 */
+function b64(s) { let o = ''; for (const c of new TextEncoder().encode(s)) o += String.fromCharCode(c); return btoa(o); }
+async function assess(env, c, text, wav, waits) {
+  const url = 'https://' + c.region + '.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=de-DE&format=detailed';
+  const head = { 'Ocp-Apim-Subscription-Key': c.key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json',
+    'Pronunciation-Assessment': b64(JSON.stringify({ ReferenceText: text, GradingSystem: 'HundredMark', Granularity: 'Phoneme', Dimension: 'Comprehensive', EnableMiscue: 'True' })) };
+  let st = 0, j = null;
+  for (let k = 0; ; k++) {
+    try {
+      const r = await (env.AUS_FETCH || fetch)(url, { method: 'POST', headers: head, body: wav });
+      st = r.status;
+      const t = await r.text();
+      try { j = JSON.parse(t); } catch (e) { j = null; }
+    } catch (e) { st = 0; j = null; }
+    if (!(st === 0 || st === 429 || st >= 500) || k >= waits.length) return { st, j };
+    await wait(waits[k] * (0.7 + Math.random() * 0.6));
+  }
+}
+/* 돌아온 것 추리기. 점수가 NBest 바로 아래에 있는 꼴(REST)과 PronunciationAssessment 안에 든 꼴(SDK)을 모두 읽습니다 */
+const FLAG = { None: '', Omission: 'o', Insertion: 'i', Mispronunciation: 'm' };
+export function pick(j) {
+  const b = j && Array.isArray(j.NBest) && j.NBest[0];
+  if (!b) return null;
+  const pa = x => (x && x.PronunciationAssessment) || x || {}, a = pa(b);
+  if (a.AccuracyScore === undefined) return null;
+  const w = (Array.isArray(b.Words) ? b.Words : []).slice(0, 40).map(x => {
+    const p = pa(x);
+    return [String(x.Word || '').slice(0, 40), r1(p.AccuracyScore), FLAG[p.ErrorType] || '', (Array.isArray(x.Phonemes) ? x.Phonemes : []).slice(0, 40).map(y => r1(pa(y).AccuracyScore))];
+  });
+  return { s: [r1(a.AccuracyScore), r1(a.FluencyScore), r1(a.CompletenessScore), r1(a.PronScore)], w };
+}
+
+/* ───────── 쓴 양 ───────── */
+async function used(env, now) { return num((await env.DB.prepare('SELECT ms FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {}).ms); }
+function add(env, now, ms, err) {
+  return env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : 1, Math.round(ms), err ? 1 : 0).run();
+}
+/* 오늘 쓴 횟수를 하나 올리고, 넘었으면 false */
+async function room(env, day, vid, ip) {
+  const a = 'v' + await hash(day + '|' + vid), b = 'i' + await hash(day + '|' + ip);
+  const up = 'INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), ?2, 1) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + 1 RETURNING n';
+  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), env.DB.prepare(up).bind(day, a), env.DB.prepare(up).bind(day, b)]);
+  return num((r[1].results[0] || {}).n) <= PER_VID && num((r[2].results[0] || {}).n) <= PER_IP;
+}
+
+/* ───────── 주소 ───────── */
+export async function ausState(env, now) {
+  const c = conf(env);
+  return { on: c.on && await used(env, now) + bill(3) <= c.max };      /* 문장 하나를 채점할 만큼은 남아 있을 때 */
+}
+export async function ausScore(env, request, now, day) {
+  const c = conf(env);
+  if (!c.on) return [200, { ok: false, e: 'off' }];
+  if (num(request.headers.get('Content-Length')) > 520000) return [413, { ok: false, e: 'input' }];
+  let f;
+  try { f = await request.formData(); } catch (e) { return [400, { ok: false, e: 'input' }]; }
+  const text = String(f.get('t') || '').trim(), vid = String(f.get('v') || ''), a = f.get('a');
+  if (!TEXT.test(text) || !/^[0-9a-f]{32}$/.test(vid) || !a || typeof a.arrayBuffer !== 'function') return [400, { ok: false, e: 'input' }];
+  const wav = new Uint8Array(await a.arrayBuffer()), secs = wavSecs(wav);
+  if (!secs || secs > MAX_S) return [400, { ok: false, e: 'input' }];
+  if (secs < MIN_S) return [200, { ok: false, e: 'silent' }];
+  if (await used(env, now) + bill(secs) > c.max) return [200, { ok: false, e: 'full' }];
+  if (!await room(env, day, vid, request.headers.get('CF-Connecting-IP') || '')) return [200, { ok: false, e: 'day' }];
+  const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || WAITS);
+  if (st !== 200) {
+    await add(env, now, 0, true);
+    return [200, { ok: false, e: st === 429 ? 'busy' : 'azure', st }];
+  }
+  await add(env, now, bill(secs), false);
+  const o = pick(j);
+  if (!o || (j.RecognitionStatus && j.RecognitionStatus !== 'Success')) return [200, { ok: false, e: 'silent' }];
+  return [200, { ok: true, ...o }];
+}
+
+/* 점검. 스무 초에 한 번만 실제로 보냅니다 */
+let lastCheck = 0;
+export async function ausCheck(env, now) {
+  const c = conf(env), key = String(env.AZURE_SPEECH_KEY || '').trim();
+  if (!key) return { ok: false, step: 'key', msg: 'AZURE_SPEECH_KEY 가 없습니다. Cloudflare 의 soda-counter → Settings → Variables and Secrets 에 Secret 으로 넣으세요.' };
+  if (!c.on) return { ok: false, step: 'region', msg: 'AZURE_SPEECH_REGION 이 없습니다. Azure Speech 자원의 지역 이름(예: koreacentral)을 Text 로 넣으세요.' };
+  const ms = await used(env, now), out = { ok: false, step: 'site', region: c.region, usedMinutes: Math.round(ms / 6000) / 10, monthMinutes: Math.round(c.max / 60000) };
+  if (now - lastCheck < 20000) return { ...out, step: 'wait', msg: '20초 뒤에 다시 열어 주세요.' };
+  lastCheck = now;
+  let wav;
+  try {
+    const r = await (env.AUS_FETCH || fetch)(SITE + 'aussprachetraining/audio/probe.wav');
+    if (!r.ok) return { ...out, status: r.status, msg: '사이트의 보기 음성을 읽지 못했습니다.' };
+    wav = new Uint8Array(await r.arrayBuffer());
+  } catch (e) { return { ...out, msg: '사이트의 보기 음성을 읽지 못했습니다.' }; }
+  const secs = wavSecs(wav);
+  if (!secs) return { ...out, msg: '보기 음성의 형식이 맞지 않습니다.' };
+  const t0 = Date.now(), { st, j } = await assess(env, c, 'Guten Abend', wav, [500, 1200]), o = st === 200 ? pick(j) : null;
+  await add(env, now, st === 200 ? bill(secs) : 0, st !== 200);
+  if (!o) {
+    const msg = st === 401 ? '열쇠가 맞지 않거나 지역이 다릅니다. KEY 1 과 지역 이름을 다시 확인하세요.' : st === 403 ? '이 자원으로 채점할 수 없습니다. 이번 달 무료 양을 다 썼거나 자원이 꺼져 있습니다.'
+      : st === 429 ? '채점 서버가 붐빕니다. 잠시 뒤에 다시 열어 주세요.' : st === 0 ? '채점 서버에 연결하지 못했습니다. 지역 이름을 확인하세요.' : '채점 서버가 점수를 돌려주지 않았습니다.';
+    return { ...out, step: 'azure', status: st, msg };
+  }
+  return { ...out, ok: true, step: 'done', status: st, ms: Date.now() - t0, score: o.s, words: o.w, msg: '발음 채점이 켜져 있습니다.' };
+}
+/* 통계 페이지(/report)에 쓸 이번 달 양 */
+export async function ausReport(env, now) {
+  const c = conf(env), u = await env.DB.prepare('SELECT n, ms, err FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {};
+  return { on: c.on, n: num(u.n), min: num(u.ms) / 60000, err: num(u.err), max: c.max / 60000 };
+}

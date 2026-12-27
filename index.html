@@ -284,7 +284,7 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 .karten .tile>.tic{width:88px;height:88px;margin-bottom:14px;border-radius:16px}
 .karten .tile>.ic{width:58px;height:58px;margin-bottom:16px;border-radius:16px}
 .karten .ic svg{width:29px;height:29px}
-.karten.mit-icon .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.karten.mit-icon .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dk>.tile:hover{border-color:var(--accent-d);background:var(--accent-d)}
 .dk>.tile:hover>.go{background:#fff;color:var(--accent)}
 .breit .grid{grid-template-columns:minmax(0,1fr)}
@@ -368,7 +368,7 @@ html[data-theme="dark"] .dt a[aria-current]{background:#2B3550;box-shadow:none}
 @keyframes tpHin{0%,45%{opacity:1}100%{opacity:0}}
 #inhalt .tp.hin::before{content:'';position:absolute;z-index:-1;inset:8px -14px 30px;border-radius:22px;background:var(--accent-bg);pointer-events:none;animation:tpHin 1.8s ease-out both}
 
-/* 카드(교재 · 문법 · 훈련 · 연구의 공부법): 세 칸씩(교재는 다섯 칸). 화살표 없이, NEW 는 오른쪽 위 */
+/* 카드(교재 · 문법 · 훈련 · 연구의 공부법): 세 칸씩(교재는 다섯 칸, 훈련은 네 칸). 화살표 없이, NEW 는 오른쪽 위 */
 #inhalt .tile>.go{display:none}
 #inhalt .karten .grid,#inhalt .breit .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #inhalt .buecher .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -390,6 +390,7 @@ html[data-theme="dark"] .dt a[aria-current]{background:#2B3550;box-shadow:none}
 html[data-theme="dark"] #inhalt .dk>.tile>.new{color:#14181E}
 html[data-theme="dark"] #inhalt .dk>.tile:hover{border-color:#44506A}
 /* 훈련: 위에 아이콘, 아래에 이름 */
+#inhalt .mit-icon .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 #inhalt .mit-icon .tile{grid-template-areas:"p u" "l l" "t t"}
 #inhalt .mit-icon .tile>.ic{width:44px;height:44px;margin:0 0 12px;border-radius:13px}
 #inhalt .mit-icon .ic svg{width:23px;height:23px}
@@ -565,6 +566,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
         <li><a class="tile" href="lesetraining/" data-upd="2026.12.23"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16M4 10h16M4 14.5h16M4 19h9"/></svg></span><span class="lab">Lesetraining</span><b class="ttl">독해 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="hoertraining/" data-upd="2026.12.25"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7zM16.2 15.2c0-1 .7-1.7 1.6-1.7h.6c.9 0 1.6.7 1.6 1.7v3.1c0 1-.7 1.7-1.6 1.7h-.6c-.9 0-1.6-.7-1.6-1.7z"/></svg></span><span class="lab">Hörtraining</span><b class="ttl">듣기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="sprechtraining/" data-upd="2026.12.01"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7a2.5 2.5 0 0 1-2.5 2.5H12l-4.5 3.8V17h-2A2.5 2.5 0 0 1 3 14.5v-7A2.5 2.5 0 0 1 5.5 5z"/></svg></span><span class="lab">Sprechtraining</span><b class="ttl">말하기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+        <li><a class="tile" href="aussprachetraining/" data-upd="2026.12.27"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.7a3 3 0 0 1 6 0v5.3a3 3 0 0 1-6 0zM5.5 10.7a6.5 6.5 0 0 0 13 0M12 17.2V20.5M8.5 20.5h7"/></svg></span><span class="lab">Aussprachetraining</span><b class="ttl">발음 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="schreibtraining/" data-upd="2026.12.23"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L16.3 4.3a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8zM14.5 6.2l3.3 3.3"/></svg></span><span class="lab">Schreibtraining</span><b class="ttl">쓰기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="diktattraining/" data-upd="2026.12.25"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7v4M8 4v10M12 6v6M16 4.5v9M20 7v4M4 19.5h16"/></svg></span><span class="lab">Diktattraining</span><b class="ttl">받아쓰기 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
         <li><a class="tile" href="nuancentraining/" data-upd="2026.12.25"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6a6 6 0 1 0 0 12A6 6 0 0 0 9 6zM15 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z"/></svg></span><span class="lab">Nuancentraining</span><b class="ttl">뉘앙스 훈련</b><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
@@ -740,10 +742,10 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
 </script>
 <!-- ===== 목차의 홈 탭 (검색 · 오늘 할 것 · 이어서 하기 · 처음 온 사람의 시작 순서, README 「Mein Lernen」) ===== -->
 <link rel="stylesheet" href="assets/lern/toc.css?v=10b8daf564">
-<script src="assets/lern/core.js?v=0f9549ad62" data-base=""></script>
-<script src="assets/lern/mine.js?v=e6f3d6914b"></script>
+<script src="assets/lern/core.js?v=ca9ffee770" data-base=""></script>
+<script src="assets/lern/mine.js?v=c15f2c3763"></script>
 <script src="assets/lern/erinnerung.js?v=6eca8db3d1"></script>
-<script src="assets/lern/toc.js?v=0f2097ef1c"></script>
+<script src="assets/lern/toc.js?v=2c7c0d49e6"></script>
 <!-- ===== /목차의 홈 탭 ===== -->
 <!-- ===== 목차 공지사항 (공지는 notices.json, README 「공지사항」) ===== -->
 <style id="ntc-css">

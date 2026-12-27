@@ -17,7 +17,7 @@
   if (!/^https?:$/.test(location.protocol)) return;
 
   var IDS = { grammatik: 'syntalab', formentrainer: 'formen', fehlerklinik: 'fehler', satzwerkstatt: 'satz', lesetraining: 'lese', hoertraining: 'hoer',
-    diktattraining: 'diktat', schreibtraining: 'schreib', sprechtraining: 'sprechtraining', sprechen: 'sprechen', nuancentraining: 'nuance',
+    diktattraining: 'diktat', schreibtraining: 'schreib', sprechtraining: 'sprechtraining', aussprachetraining: 'aussprache', sprechen: 'sprechen', nuancentraining: 'nuance',
     vokalab: 'vokalab', 'meine-woerter': 'woerter', praepositionen: 'praepositionen', praefixe: 'praefixe',
     ausdruecke: 'ausdruecke', kinder: 'kinder', jugend: 'jugend', basis: 'basis', studium: 'studium', beruf: 'beruf',
     testdaf: 'testdaf', dtz: 'dtz', wiederholung: 'wdh', lernmethoden: 'lernmethoden' };

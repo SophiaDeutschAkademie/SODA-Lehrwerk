@@ -1,0 +1,162 @@
+// 발음 채점 서버 시험(녹음 검사 · Azure 로 보내는 것 · 점수 추리기 · 하루와 한 달의 한도): cd tools/counter-worker/test && node aus.test.mjs ../worker.js   (Node 22.5 이상)
+// Azure 로 나가는 요청은 env.AUS_FETCH 로 가로채므로 실제 채점은 하지 않습니다.
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { makeD1 } from '../../members-worker/test/d1.mjs';
+
+const file = path.resolve(process.argv[2] || '../worker.js');
+/* 표를 만들었는지는 모듈마다 한 번만 봅니다. 새 DB 로 시험할 때마다 서버를 새로 불러옵니다 */
+let W = null, turn = 0;
+const fresh = async () => { W = (await import(pathToFileURL(file).href + '?t=' + (++turn))).default; };
+const A = await import(pathToFileURL(path.join(path.dirname(file), 'aus.js')).href);
+let n = 0;
+const ok = (c, m) => { assert.ok(c, m); n++; };
+const eq = (a, b, m) => { assert.deepEqual(a, b, m); n++; };
+const HOST = 'https://soda-counter.windschlaf.workers.dev', SITE = 'https://sophiadeutschakademie.github.io';
+const UA = 'Mozilla/5.0 (Linux; Android 15; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36';
+
+function wav(secs, { rate = 16000, ch = 1, bits = 16, fmt = 1, extra = false } = {}) {
+  const data = Buffer.alloc(Math.round(secs * rate) * ch * bits / 8, 7), h = Buffer.alloc(36);
+  h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(fmt, 20); h.writeUInt16LE(ch, 22);
+  h.writeUInt32LE(rate, 24); h.writeUInt32LE(rate * ch * bits / 8, 28); h.writeUInt16LE(ch * bits / 8, 32); h.writeUInt16LE(bits, 34);
+  const d = Buffer.alloc(8); d.write('data', 0); d.writeUInt32LE(data.length, 4);
+  const x = extra ? Buffer.concat([Buffer.from('LIST'), Buffer.from([5, 0, 0, 0]), Buffer.from('abcde\0')]) : Buffer.alloc(0);
+  return new Uint8Array(Buffer.concat([h, x, d, data]));
+}
+/* ── 녹음 검사 ── */
+eq(A.wavSecs(wav(1.5)), 1.5, '길이');
+eq(A.wavSecs(wav(1.5, { extra: true })), 1.5, '중간에 다른 칸이 있어도(홀수 길이) 읽음');
+eq([A.wavSecs(wav(1, { rate: 44100 })), A.wavSecs(wav(1, { ch: 2 })), A.wavSecs(wav(1, { bits: 8 })), A.wavSecs(wav(1, { fmt: 3 })), A.wavSecs(new Uint8Array(10)), A.wavSecs(new Uint8Array(100)), A.wavSecs('x')], [0, 0, 0, 0, 0, 0, 0], '다른 형식은 받지 않음');
+{ const w = wav(1); w[w.length - 32000 - 4] = 255; w[w.length - 32000 - 3] = 255; w[w.length - 32000 - 2] = 255; eq(A.wavSecs(w), 1, '머리글의 길이가 실제보다 길면 실제 길이로'); }
+
+/* ── 점수 추리기 ── */
+const REST = { RecognitionStatus: 'Success', NBest: [{ Lexical: 'müde', AccuracyScore: 81.4, FluencyScore: 100, CompletenessScore: 100, PronScore: 88.6,
+  Words: [{ Word: 'müde', AccuracyScore: 81.4, ErrorType: 'None', Phonemes: [{ Phoneme: '', AccuracyScore: 99.6 }, { AccuracyScore: 44.2 }, { AccuracyScore: 90 }, { AccuracyScore: 91 }] }] }] };
+const SDK = { RecognitionStatus: 'Success', NBest: [{ PronunciationAssessment: { AccuracyScore: 70, FluencyScore: 60, CompletenessScore: 50, PronScore: 61 },
+  Words: [{ Word: 'Tür', PronunciationAssessment: { AccuracyScore: 70, ErrorType: 'Mispronunciation' }, Phonemes: [{ PronunciationAssessment: { AccuracyScore: 12 } }] }, { Word: 'ist', PronunciationAssessment: { AccuracyScore: 0, ErrorType: 'Omission' } }, { Word: 'äh', PronunciationAssessment: { AccuracyScore: 9, ErrorType: 'Insertion' } }] }] };
+eq(A.pick(REST), { s: [81, 100, 100, 89], w: [['müde', 81, '', [100, 44, 90, 91]]] }, 'REST 꼴');
+eq(A.pick(SDK), { s: [70, 60, 50, 61], w: [['Tür', 70, 'm', [12]], ['ist', 0, 'o', []], ['äh', 9, 'i', []]] }, 'SDK 꼴');
+eq([A.pick(null), A.pick({}), A.pick({ NBest: [] }), A.pick({ NBest: [{ Lexical: 'x' }] })], [null, null, null, null], '점수가 없으면 없음');
+
+/* ── 서버 ── */
+async function make(vars = {}) {
+  await fresh();
+  const env = { DB: makeD1(), AUS_WAITS: [1, 1], ...vars }, log = [];
+  env.answers = [];
+  env.AUS_FETCH = async (url, o) => {
+    log.push({ url: String(url), ...(o || {}) });
+    const a = env.answers.length ? env.answers.shift() : { status: 200, j: REST };
+    if (a.throw) throw new Error('net');
+    return new Response(a.raw !== undefined ? a.raw : JSON.stringify(a.j || {}), { status: a.status });
+  };
+  return { env, log };
+}
+const KEY = { AZURE_SPEECH_KEY: 'geheim123', AZURE_SPEECH_REGION: 'Korea Central' };
+const VID = 'a'.repeat(32);
+async function get(env, p, h = {}) { const r = await W.fetch(new Request(HOST + p, { headers: h }), env); return { st: r.status, h: r.headers, j: await r.json().catch(() => null) }; }
+async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, ua = UA, ip = '1.2.3.4', raw } = {}) {
+  const f = new FormData();
+  if (t !== null) f.append('t', t); if (v !== null) f.append('v', v); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
+  const h = { 'User-Agent': ua, 'CF-Connecting-IP': ip }; if (origin) h.Origin = origin;
+  const r = await W.fetch(new Request(HOST + '/aus/score', { method: 'POST', headers: h, body: raw === undefined ? f : raw }), env);
+  return { st: r.status, h: r.headers, j: await r.json() };
+}
+{
+  const { env, log } = await make();
+  eq((await get(env, '/aus/state')).j, { on: false }, '열쇠가 없으면 꺼짐');
+  eq((await score(env)).j, { ok: false, e: 'off' }, '꺼져 있을 때 채점 요청');
+  eq((await get(env, '/aus/check')).j.step, 'key', '점검: 열쇠 없음');
+  env.AZURE_SPEECH_KEY = 'x';
+  eq([(await get(env, '/aus/state')).j.on, (await get(env, '/aus/check')).j.step], [false, 'region'], '지역 이름 없음');
+  eq(log.length, 0, 'Azure 로 보내지 않음');
+}
+{
+  const { env, log } = await make(KEY);
+  const s = await get(env, '/aus/state', { Origin: SITE });
+  eq([s.j, s.h.get('access-control-allow-origin')], [{ on: true }, SITE], '켜짐');
+  const r = await score(env, { t: 'müde' });
+  eq([r.st, r.j, r.h.get('access-control-allow-origin')], [200, { ok: true, s: [81, 100, 100, 89], w: [['müde', 81, '', [100, 44, 90, 91]]] }, SITE], '채점');
+  const q = log[0], pa = JSON.parse(Buffer.from(q.headers['Pronunciation-Assessment'], 'base64').toString('utf8'));
+  eq(q.url, 'https://koreacentral.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=de-DE&format=detailed', '지역 이름을 다듬어 주소를 만듦');
+  eq([pa.ReferenceText, pa.GradingSystem, pa.Granularity, pa.Dimension, pa.EnableMiscue], ['müde', 'HundredMark', 'Phoneme', 'Comprehensive', 'True'], '읽을 글(움라우트 그대로)과 평가 방법');
+  eq([q.method, q.headers['Ocp-Apim-Subscription-Key'], q.body.length], ['POST', 'geheim123', 44 + 38400], '열쇠와 녹음');
+  ok(!JSON.stringify(r.j).includes('geheim'), '열쇠는 돌려주지 않음');
+  const u = await env.DB.prepare('SELECT * FROM aus_use').first();
+  eq([u.n, u.ms, u.err, u.ym], [1, 2000, 0, new Date().toISOString().slice(0, 7)], '이번 달 쓴 양(1초 단위로 올림)');
+  const who = (await env.DB.prepare('SELECT * FROM aus_who').all()).results;
+  ok(who.length === 2 && who.every(x => /^[vi][0-9a-f]{24}$/.test(x.who)) && !JSON.stringify(who).includes(VID) && !JSON.stringify(who).includes('1.2.3.4'), '접속자 번호와 인터넷 주소는 해시로만');
+}
+{ /* 받지 않는 요청 */
+  const { env, log } = await make(KEY);
+  eq([(await score(env, { origin: null })).st, (await score(env, { origin: 'https://evil.example' })).st, (await score(env, { ua: 'curl/8' })).st], [403, 403, 403], '다른 사이트 · 주소 없음 · 로봇');
+  for (const t of ['', 'x'.repeat(91), '안녕', '<b>x', '{"a":1}', null, '1234', ' ']) eq((await score(env, { t })).st, 400, '읽을 글: ' + t);
+  for (const v of ['', 'zz', null, 'A'.repeat(32)]) eq((await score(env, { v })).st, 400, '접속자 번호: ' + v);
+  eq([(await score(env, { a: null })).st, (await score(env, { a: wav(15) })).st, (await score(env, { a: wav(1, { rate: 44100 }) })).st, (await score(env, { a: new Uint8Array(600000) })).st, (await score(env, { raw: 'hallo' })).st], [400, 400, 400, 400, 400], '녹음이 없거나 길거나 다른 형식');
+  eq((await score(env, { a: wav(0.1) })).j, { ok: false, e: 'silent' }, '너무 짧은 녹음');
+  eq(log.length, 0, '모두 Azure 로 보내지 않음');
+  eq((await get(env, '/aus/score')).st, 404, 'GET 은 없음');
+  ok((await score(env, { t: "Guten Tag, eine Karte nach Dresden, bitte." })).j.ok && (await score(env, { t: 'Gute Nacht und bis nächste Woche!' })).j.ok && (await score(env, { t: 'Du kommst morgen?' })).j.ok, '문장 부호');
+}
+{ /* Azure 의 여러 답 */
+  const { env, log } = await make(KEY);
+  env.answers = [{ status: 429 }, { status: 503 }, { status: 200, j: REST }];
+  eq([(await score(env)).j.ok, log.length], [true, 3], '붐비면 기다렸다가 다시');
+  env.answers = [{ status: 429 }, { status: 429 }, { status: 429 }];
+  eq((await score(env)).j, { ok: false, e: 'busy', st: 429 }, '계속 붐빔');
+  env.answers = [{ status: 401, raw: '' }];
+  eq([(await score(env)).j, log.length], [{ ok: false, e: 'azure', st: 401 }, 7], '열쇠가 틀리면 다시 보내지 않음');
+  env.answers = [{ throw: 1 }, { throw: 1 }, { throw: 1 }];
+  eq((await score(env)).j, { ok: false, e: 'azure', st: 0 }, '연결 오류');
+  env.answers = [{ status: 200, j: { RecognitionStatus: 'InitialSilenceTimeout' } }];
+  eq((await score(env)).j, { ok: false, e: 'silent' }, '소리가 없음');
+  env.answers = [{ status: 200, j: { RecognitionStatus: 'NoMatch', NBest: REST.NBest } }];
+  eq((await score(env)).j, { ok: false, e: 'silent' }, '알아듣지 못함');
+  const u = await env.DB.prepare('SELECT n, err FROM aus_use').first();
+  eq([u.n, u.err], [3, 3], '채점한 수와 실패한 수');
+}
+{ /* 한 달의 한도 */
+  const { env, log } = await make({ ...KEY, AZURE_SPEECH_HOURS: '0.0017' });   /* 6.12초. 녹음 하나(1.2초)는 2초로 셈 */
+  ok((await score(env)).j.ok && (await score(env)).j.ok && (await score(env)).j.ok, '세 번까지(6초)');
+  eq([(await score(env)).j, (await get(env, '/aus/state')).j, log.length], [{ ok: false, e: 'full' }, { on: false }, 3], '한 달 양을 다 씀');
+  await env.DB.prepare("UPDATE aus_use SET ym = '2020-01'").run();
+  ok((await score(env)).j.ok, '다음 달에는 다시');
+}
+{ /* 하루의 한도 */
+  const { env } = await make(KEY);
+  await score(env);
+  await env.DB.prepare("UPDATE aus_who SET n = 299 WHERE who LIKE 'v%'").run();
+  eq([(await score(env)).j.ok, (await score(env)).j], [true, { ok: false, e: 'day' }], '한 사람 300번');
+  ok((await score(env, { v: 'b'.repeat(32) })).j.ok, '다른 사람은 됨');
+  await env.DB.prepare("UPDATE aus_who SET n = 3000 WHERE who LIKE 'i%'").run();
+  eq((await score(env, { v: 'c'.repeat(32) })).j, { ok: false, e: 'day' }, '한 주소 3,000번');
+  await env.DB.prepare('UPDATE aus_who SET day = day - 1').run();
+  ok((await score(env)).j.ok, '다음 날에는 다시');
+  eq((await env.DB.prepare('SELECT COUNT(*) AS n FROM aus_who').first()).n, 2, '지난 날의 줄은 지움');
+}
+{ /* 점검 주소. 20초에 한 번만 보내므로 시각을 앞으로 옮겨 가며 봄 */
+  const { env, log } = await make(KEY), T = Date.now(), probe = Buffer.from(wav(1));
+  const C = async k => A.ausCheck(env, T + k * 60000);
+  const bin = env.AUS_FETCH;
+  env.AUS_FETCH = async (u, o) => String(u).endsWith('probe.wav') ? (log.push({ url: String(u) }), new Response(probe, { status: 200 })) : bin(u, o);
+  await get(env, '/');   /* 표 만들기는 /aus/state 가 */
+  await get(env, '/aus/state');
+  let r = await C(1);
+  eq([r.ok, r.step, r.region, r.score, r.words], [true, 'done', 'koreacentral', [81, 100, 100, 89], [['müde', 81, '', [100, 44, 90, 91]]]], '점검 성공');
+  eq(JSON.parse(Buffer.from(log[1].headers['Pronunciation-Assessment'], 'base64').toString('utf8')).ReferenceText, 'Guten Abend', '보기 음성의 글');
+  eq((await A.ausCheck(env, T + 60000 + 5000)).step, 'wait', '20초 안에는 다시 보내지 않음');
+  env.answers = [{ status: 401 }]; r = await C(2); ok(!r.ok && r.status === 401 && /열쇠/.test(r.msg), '열쇠가 틀림');
+  env.answers = [{ status: 403 }]; r = await C(3); ok(!r.ok && /무료 양/.test(r.msg), '양을 다 씀');
+  env.answers = [{ status: 429 }, { status: 429 }, { status: 429 }]; r = await C(4); ok(!r.ok && /붐빕/.test(r.msg), '붐빔');
+  ok(!JSON.stringify(r).includes('geheim'), '점검에도 열쇠는 나오지 않음');
+  env.AUS_FETCH = async () => new Response('', { status: 404 });
+  r = await C(5); eq([r.ok, r.step, r.status], [false, 'site', 404], '보기 음성을 읽지 못함');
+}
+{ /* 통계 페이지 */
+  const { env } = await make(KEY);
+  await score(env);
+  const h = async e => (await (await W.fetch(new Request(HOST + '/report'), e)).text());
+  let t = await h(env); ok(/이번 달 발음 채점<\/div><div class="v">1<small>번/.test(t) && /한 달 288분까지/.test(t), '통계: 채점한 수와 한 달 양');
+  const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /AZURE_SPEECH_KEY/.test(t), '통계: 꺼져 있을 때 안내');
+}
+console.log('aus.test: ' + n + '개 통과');

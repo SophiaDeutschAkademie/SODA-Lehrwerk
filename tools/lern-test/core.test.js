@@ -161,6 +161,8 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
     ['', 'A2', '03 Eine Einladung · A2'], '링크 이름: 표지는 빈 글, 레벨 목록은 레벨, 챕터는 제목 · 레벨');
   eq([T('sprechtraining', '독일어 말하기 훈련 | SODA Sprechtraining MZ'), T('vokalab', '3주차 단어장 | SODA Vokalab A1·A2'), T('vokalab', '독일어 단어장 | SODA Vokalab Business'), T('nuance', 'sagen | SODA Nuancentraining')],
     ['MZ', '3주차 단어장 · A1·A2', '', 'sagen'], '링크 이름: 레벨이 아닌 묶음');
+  eq([T('aussprache', '독일어 발음 훈련 | SODA Aussprachetraining'), T('aussprache', 'ü 따라 말하기 | SODA Aussprachetraining')], ['', 'ü 따라 말하기'], '링크 이름: 발음 훈련');
+  eq(makeEnv({ 'soda-aussprache-v1': { v: 1, u: {}, log: [{ t: T0 - DAY, u: 'ue', k: 'h', n: 10, s: 8, sec: 60 }, { t: T0 - 5000, u: 'sch', k: 'w', n: 4, s: 80, sec: 60 }] } }, T0).L.resume().map(p => [p.id, p.url]), [['aussprache', 'aussprachetraining/#/sch']], '발음 훈련: 마지막으로 연습한 소리');
   eq([T('syntalab', '독일어 문법 교재 | SODA Syntalab A1–C1'), T('uebungen', '독일어 문법 연습 | SODA Grammatikübungen A1–C1'), T('basis', '성인 독일어 교재 | SODA Basis A1–B1'), T('basis', 'Lektion 1 Guten Tag! · 인사와 소개 | SODA Basis A1.1')],
     ['', '', '', 'Lektion 1 Guten Tag! · 인사와 소개'], '링크 이름: 교재');
 }

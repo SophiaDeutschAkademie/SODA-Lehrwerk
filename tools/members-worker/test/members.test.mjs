@@ -506,6 +506,9 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
     R('soda-schreib-ueb', { 'b1-02': { r: 4, n: 5 } }, 'schreib'),
     R('soda-schreib-sent', { 'b1-02': { at: '2026-12-11 19:30' } }, 'schreib'),
     R('soda-diktat-v1', { v: 1, sets: { 'a1-01': { n: 2, ts: at(0, 7), best: 92 } }, hist: [{ ts: at(0, 7), name: 'A1 · Set 01', n: 15, a1: 88.4, secs: 600 }], prog: {}, rev: {} }, 'diktat'),
+    R('soda-aussprache-v1', { v: 1, u: { ue: { a: 1, h: { s: 8, t: 10, ts: at(0, 5) }, w: { 0: [86, 90, at(0, 5), null, 72], 1: [64, 64, at(0, 5), null], 2: [null, null, at(0, 5), 1], x: 'bad' } }, melodie: { s: { 0: [90, 90, at(-2, 5), null] } }, neu: { a: 1 } },
+      log: [{ t: at(0, 5), u: 'ue', k: 'h', n: 10, s: 8, sec: 90 }, { t: at(0, 5, 4), u: 'ue', k: 'w', n: 3, s: 75, sec: 180 }, { t: at(-2, 5), u: 'melodie', k: 's', n: 1, s: 0, sec: 60 }] }, 'aussprache'),
+    R('soda-aussprache:set', { v: 'm', ok: 1 }, ''), R('soda-erin:v1', { g: 'x' }, ''),
     R('soda-nuance:teil', { a: { s: 7, t: 8, d: at(0, 6) }, b1: { s: 5, t: 8, d: at(-3, 6) } }, 'nuance'),
     R('soda-fehler:v1', { v: 1, it: { rwo01: [2, 1, 2, at(0, 10)], s011: [1, 0, 0, at(0, 10)], x: 'bad' }, log: [{ t: at(0, 10), m: 'p', ty: '', n: 3, s: 1, sec: 300 }, { t: at(-1, 20), m: 'w', ty: 'wo', n: 2, s: 2, sec: 120 }] }, 'fehler'),
     R('soda-satz:v1', { v: 1, it: { 'dk01.datakk': [2, 1, 1, at(0, 12)], 'dk02.datakk': [1, 0, 0, at(0, 12)], 'su01.sub': [1, 1, 1, at(-1, 21)], 'nu01.null': [1, 1, 1, at(-1, 21)], 'zz01.neu': [1, 0, 0, at(-1, 21)], x: 'bad' },
@@ -547,6 +550,9 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
   assert.equal(A.hoer.amount, '지문 1개 · 1번 · 약 12분');
   assert.equal(A.schreib.amount, '글 1편 · 단어 7개 · 연습 1개 · 제출 1편');
   assert.equal(A.diktat.amount, '세트 1개 · 연습 1번 · 문장 15개 · 약 10분');
+  assert.equal(A.aussprache.amount, '소리 2개 · 듣기 정답률 80% · 말하기 4개 · 평균 80점'); assert.equal(A.aussprache.name, 'Aussprachetraining'); assert.equal(A.aussprache.sub, '발음 훈련');
+  assert.deepEqual(A.aussprache.items, ['ü · 듣기 8/10 · 말하기 3개 · 평균 75점', '문장의 멜로디 · 말하기 1개 · 평균 90점']);
+  assert.deepEqual(S.days.reduce((l, d) => l.concat(d.apps.filter(x => x.id === 'aussprache').map(x => x.notes)), []), [['ü · 듣고 구별하기 8/10', 'ü · 낱말 3개 말하기 · 평균 75점'], ['문장의 멜로디 · 문장 1개 말하기']]);
   assert.equal(A.nuance.amount, '세트 1개 · 단계 2개 · 정답 12/16'); assert.deepEqual(A.nuance.items, ['Teil · A1·A2 7/8, B1 5/8']);
   assert.equal(A.fehler.amount, '푼 문장 2개 · 맞힌 문장 1개 · 정답률 33%'); assert.equal(A.fehler.name, 'Fehlerklinik'); assert.equal(A.fehler.sub, '오류 클리닉');
   assert.deepEqual(A.fehler.items, ['모든 유형 · 1/3 · 정답률 33%', '어순 · 2/2 · 정답률 100%']);

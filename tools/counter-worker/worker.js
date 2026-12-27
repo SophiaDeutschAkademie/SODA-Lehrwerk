@@ -77,12 +77,16 @@
    복습 알림(2026.12.27)
    - 알림 서버도 이 Worker 안에 있습니다. 코드는 push.js, 주소는 /push/…, 15분마다 보내는 일은 아래 scheduled(). 설명은 README 「복습 알림」.
 
+   발음 채점(2026.12.27)
+   - 발음 훈련(aussprachetraining/)의 녹음을 채점하는 서버도 이 Worker 안에 있습니다. 코드는 aus.js, 주소는 /aus/…. 녹음은 저장하지 않습니다. 설명은 README 「발음 훈련」.
+
    저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 네 가지 중 하나),
    들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수, 학원 홈페이지 배너를 누른 학습일과 횟수.
    이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
 import { PUSH_TABLES, pushCheck, pushKey, pushPost, pushRun } from './push.js';
+import { AUS_TABLES, ausCheck, ausReport, ausScore, ausState } from './aus.js';
 
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -140,7 +144,7 @@ const LANDS = {
   inhalt: '목차', grammatik: 'Syntalab(문법 교재)', formentrainer: 'Formentrainer(변화 훈련)', fehlerklinik: 'Fehlerklinik(오류 클리닉)',
   kinder: '어린이 독일어', jugend: '청소년 독일어', basis: '성인 독일어', studium: '대학생 독일어', beruf: '직장인 독일어',
   lesetraining: '독해 훈련', hoertraining: '듣기 훈련', sprechtraining: '말하기 훈련', schreibtraining: '쓰기 훈련',
-  diktattraining: '받아쓰기 훈련', nuancentraining: '뉘앙스 훈련', vokalab: 'Vokalab(단어장)', praepositionen: '전치사', praefixe: '전철', ausdruecke: '표현 카드',
+  diktattraining: '받아쓰기 훈련', aussprachetraining: '발음 훈련', nuancentraining: '뉘앙스 훈련', vokalab: 'Vokalab(단어장)', praepositionen: '전치사', praefixe: '전철', ausdruecke: '표현 카드',
   /* 아래 다섯은 2026.12.26에 표현 카드로 합친 앱(그 전의 기록에 남은 이름) */
   'verben-mit-praepositionen': '동사와 전치사 결합', 'nomen-verb-verbindungen': '명사와 동사 연어', redemittel: '회화 표현',
   'kuerze-wuerze': '일상을 위한 MSG', 'business-deutsch': '비즈니스 독일어', testdaf: 'TestDaF 모의고사', dtz: 'DTZ 모의고사',
@@ -272,6 +276,17 @@ export default {
         const now = Date.now(), [status, o] = await pushPost(env, path, await request.text(), now, dayOf(now));
         return json(o, status, cors);
       }
+      if (path.startsWith('/aus/')) {
+        /* 발음 채점(aus.js) */
+        const now = Date.now();
+        if (request.method === 'GET' && path === '/aus/state') return json(await ausState(env, now), 200, { ...cors, 'Cache-Control': 'public, max-age=60' });
+        if (request.method === 'GET' && path === '/aus/check') return json(await ausCheck(env, now), 200, { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        if (request.method !== 'POST' || path !== '/aus/score') return json({ error: 'notfound' }, 404, cors);
+        if (!allowed) return json({ error: 'origin' }, 403, cors);
+        if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
+        const [status, o] = await ausScore(env, request, now, dayOf(now));
+        return json(o, status, cors);
+      }
       if (request.method === 'POST' && path === '/click') {
         /* 본문: id 줄바꿈 버튼 이름 [줄바꿈 표시] */
         const body = await request.text();
@@ -315,7 +330,9 @@ function schema(env) {
         /* 버튼을 누른 수(/click, 2026.12.24): 버튼 · 학습일 · 브라우저마다 한 줄, n은 그날 누른 횟수 */
         'CREATE TABLE IF NOT EXISTS clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID',
         /* 복습 알림(push.js, 2026.12.27) */
-        ...PUSH_TABLES
+        ...PUSH_TABLES,
+        /* 발음 채점(aus.js, 2026.12.27) */
+        ...AUS_TABLES
       ];
       /* 이미 있는 표는 건너뜁니다(새 isolate가 뜰 때마다 표를 만드는 문장을 다 보내지 않게) */
       const have = {};
@@ -644,6 +661,9 @@ async function report(env, q) {
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
   const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
+  const au = await ausReport(env, now);
+  const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
+    : '꺼져 있습니다. Cloudflare의 soda-counter 설정에 AZURE_SPEECH_KEY 와 AZURE_SPEECH_REGION 을 넣으면 켜집니다(README 「발음 훈련」).';
   const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
   const doubtCc = r[17].results.slice(0, 4).map(x => `${x.k === '?' ? '나라 모름' : esc(COUNTRIES[x.k] || x.k)} ${fmt(x.n)}건`).join(', ');
   kindNotes.push(`서버를 빌려 주는 회사의 망이나 로봇이 몰리는 나라에서 들어와 1분 안에 나간 일반 브라우저도 로봇으로 보고 세지 않습니다(2026.12.27부터). 1분 넘게 머물면 그때 접속자로 셉니다. 이 기간에 따로 둔 접속은 ${fmt(doubtN)}건${doubtN ? `(${doubtCc}${r[17].results.length > 4 ? ' 등' : ''})` : ''}입니다.`);
@@ -832,6 +852,7 @@ tr.none td{color:var(--faint)}
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
   <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
   <div class="card full"><div class="k">복습 알림을 켜 둔 기기</div><div class="v">${fmt(one(18).n)}<small>대</small></div><div class="s">${erNote}</div></div>
+  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote}</div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 

@@ -43,6 +43,7 @@
     lesetraining: ['training', hash(LEVELS)],
     schreibtraining: ['training', hash(LEVELS)],
     sprechtraining: ['training', hash(/^(levels|guide|a1|a2|b1|b2|c1|mz)?$/)],
+    aussprachetraining: ['training', hash(/^(laute|guide|record)?$/)],
     diktattraining: ['training', hash(/^(levels|guide|record|a1|a2|b1|b2|c1)?$/)],
     nuancentraining: ['training', hash(/^([a-z0-9-]+|sets\/[a-z]+)?$/)],
     hoertraining: ['training', seen('#app[data-screen="cover"],#app[data-screen="levels"],#app[data-screen="home"],#app[data-screen="texts"]')],

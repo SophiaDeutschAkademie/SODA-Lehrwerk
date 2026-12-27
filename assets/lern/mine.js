@@ -24,7 +24,7 @@
   var NAMES = {
     syntalab: 'Syntalab', uebungen: 'Grammatikübungen', formen: 'Formentrainer', fehler: 'Fehlerklinik', satz: 'Satzwerkstatt',
     lese: 'Lesetraining', hoer: 'Hörtraining', diktat: 'Diktattraining', schreib: 'Schreibtraining', sprechtraining: 'Sprechtraining',
-    sprechen: 'SODA Sprechen', nuance: 'Nuancentraining', woerter: 'Meine Wörter', praepositionen: 'Präpositionen', praefixe: 'Präfixe',
+    aussprache: 'Aussprachetraining', sprechen: 'SODA Sprechen', nuance: 'Nuancentraining', woerter: 'Meine Wörter', praepositionen: 'Präpositionen', praefixe: 'Präfixe',
     ausdruecke: 'Ausdrücke', kinder: 'SODA Kinder', jugend: 'SODA Jugendliche', basis: 'SODA Basis', studium: 'SODA Studium',
     beruf: 'SODA Beruf', testdaf: 'TestDaF', dtz: 'DTZ', wdh: 'Wiederholung', lernmethoden: 'Lernmethoden'
   };

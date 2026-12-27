@@ -45,6 +45,7 @@ APPS = {
     'hoertraining': ('독일어 듣기 훈련', 'A1–C1 음원과 스크립트', ['Hören Sie zu!', 'Teil 1', 'Teil 2', 'Noch einmal,', 'bitte.']),
     'schreibtraining': ('독일어 쓰기 훈련', '구성 · 표현 · 모범답안', ['Liebe Lena,', 'es tut mir leid,', 'aber ich kann', 'am Samstag', 'nicht kommen.']),
     'sprechtraining': ('독일어 말하기 훈련', '상황별 대화문과 원어민 음성', ['Guten Morgen!', 'Was darf es sein?', 'Sonst noch etwas?', 'Mit Karte, bitte.', 'Schönen Tag noch!']),
+    'aussprachetraining': ('독일어 발음 훈련', '듣고 구별하고 따라 말하기', ['ü · ö', 'ich · ach', 'Rose · Hose', 'Staat · Stadt', 'Musik ↗']),
     'diktattraining': ('독일어 받아쓰기 훈련', '듣고 쓰고 바로 채점', ['Ich ha_e Zeit.', 'Ich habe Zeit.', 'Er ko__t.', 'Er kommt.', 'Noch einmal!']),
     'nuancentraining': ('독일어 뉘앙스 훈련', '비슷한 단어의 차이', ['sagen', 'erzählen', 'behaupten', 'erwähnen', 'betonen']),
     'vokalab': ('독일어 단어장', 'A1–C1과 분야별 단어', ['der Alltag', 'die Reise', 'das Ziel', 'entscheiden', 'zuverlässig']),
