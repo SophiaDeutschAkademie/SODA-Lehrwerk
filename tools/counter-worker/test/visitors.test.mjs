@@ -262,5 +262,84 @@ db.prepare('INSERT INTO clicks (k, day, vid, n) VALUES (?, ?, ?, 5)').run(BN, to
 const hTwo = await (await req('GET', '/report?range=all')).text(), two2 = (sect(hTwo, '날짜별').match(/<tr[^>]*><td>\d\d\.\d\d.*?<\/tr>/g) || []).map(lastTd);
 ok(/누른 사람 3 명 모두 9회 누름/.test(cardOf(hTwo)) && two2[0] === '3' && two2[1] === '1', '이틀에 걸쳐 누른 사람은 한 명: ' + cardOf(hTwo) + ' ' + JSON.stringify(two2));
 
+/* ───── 로봇으로 보이는 접속 따로 두기(2026.12.27) ───── */
+{
+  const sendCf = (body, ua, cf) => {
+    const r = new Request('https://soda-counter.example/ping', { method: 'POST', body, headers: { Origin: O, 'User-Agent': ua } });
+    Object.defineProperty(r, 'cf', { value: cf });
+    return W.fetch(r, env);
+  };
+  const inV = v => db.prepare('SELECT first, last, days, kind, land, src, cc FROM visitors WHERE vid = ?').get(v);
+  const inD = v => db.prepare('SELECT first, kind, land, src, cc, net FROM doubt WHERE vid = ?').get(v);
+  const botN = () => db.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM bots').get().n;
+  const total = async () => (await (await req('GET', '/stats', undefined, UA.chrome)).json()).total;
+  const SG = { country: 'SG', asOrganization: 'Alibaba Cloud' }, t0 = await total(), b0 = botN();
+  ok(db.prepare("SELECT v FROM meta WHERE k = 'doubt_since'").get(), 'doubt_since 적음');
+
+  const S1 = vid();
+  await sendCf(S1 + '\njugend\n\n', UA.chrome, SG);
+  ok(!inV(S1) && inD(S1) && inD(S1).land === 'jugend' && inD(S1).src === '' && inD(S1).net === 'Alibaba Cloud', '싱가포르 로봇은 따로 둠 ' + JSON.stringify(inD(S1)));
+  ok(!db.prepare('SELECT 1 FROM visits WHERE vid = ?').get(S1) && await total() === t0 && botN() === b0 + 1, '누적 접속자 · 온 학습일에 들어가지 않음');
+  await sendCf(S1, UA.chrome, SG);
+  ok(!inV(S1), '40초 안에 다시 온 신호로는 옮기지 않음');
+  db.prepare('UPDATE doubt SET first = first - 61000 WHERE vid = ?').run(S1);
+  const f1 = inD(S1).first;
+  await sendCf(S1, UA.chrome, SG);
+  const v1 = inV(S1);
+  ok(v1 && !inD(S1) && v1.first === f1 && v1.last > v1.first && v1.land === 'jugend' && v1.src === '' && v1.cc === 'SG' && v1.days === 1, '1분 넘게 머물면 처음 것 그대로 접속자로 ' + JSON.stringify(v1));
+  ok(await total() === t0 + 1 && db.prepare('SELECT COUNT(*) AS n FROM visits WHERE vid = ?').get(S1).n === 1, '접속자 한 명, 온 학습일 하루');
+  await sendCf(S1, UA.chrome, SG);
+  ok(!inD(S1) && inV(S1).days === 1, '접속자로 적힌 뒤에는 보통 신호');
+
+  const S2 = vid();
+  await sendCf(S2 + '\nbasis\n\n', UA.chrome, SG);
+  db.prepare('UPDATE doubt SET first = first - ? WHERE vid = ?').run(DAY, S2);
+  await sendCf(S2, UA.chrome, SG);
+  ok(inV(S2) && inV(S2).days === 2 && db.prepare('SELECT COUNT(*) AS n FROM visits WHERE vid = ?').get(S2).n === 2, '다른 날 다시 오면 방문 2일 ' + JSON.stringify(inV(S2)));
+
+  const cases = [
+    ['독일 가정용 회선', UA.chrome, 'inhalt', '', { country: 'DE', asOrganization: 'Deutsche Telekom AG' }, true],
+    ['한국 통신사', UA.chrome, 'vokalab', '', { country: 'KR', asOrganization: 'Korea Telecom' }, true],
+    ['클라우드 망(독일)', UA.chrome, 'inhalt', '', { country: 'DE', asOrganization: 'Hetzner Online GmbH' }, false],
+    ['페이스북 확인 로봇(미국)', UA.chrome, 'basis', 'https://facebook.com/', { country: 'US', asOrganization: 'Facebook, Inc.' }, false],
+    ['비공개 릴레이(Akamai)', UA.safari, 'inhalt', '', { country: 'DE', asOrganization: 'Akamai Technologies' }, true],
+    ['비공개 릴레이(Cloudflare)', UA.safari, 'inhalt', '', { country: 'KR', asOrganization: 'Cloudflare, Inc.' }, true],
+    ['싱가포르 사람이 스레드에서', UA.chrome, 'basis', 'https://l.threads.com/', { country: 'SG', asOrganization: 'Singtel' }, true],
+    ['싱가포르 카카오톡', UA.kakao, 'inhalt', '', { country: 'SG', asOrganization: 'StarHub' }, true],
+    ['망 이름을 모름(한국)', UA.chrome, 'inhalt', '', { country: 'KR' }, true]
+  ];
+  for (const [name, ua, land, ref, cf, human] of cases) {
+    const v = vid();
+    await sendCf(v + '\n' + land + '\n' + ref + '\n', ua, cf);
+    ok(human ? inV(v) && !inD(v) : !inV(v) && inD(v), name + (human ? ' → 접속자' : ' → 따로 둠'));
+  }
+  const P1 = vid();
+  await sendCf(P1 + '\ninhalt\n\ns', UA.safari, SG);
+  ok(inV(P1) && inV(P1).kind === 'pwa', '홈 화면 앱은 어디서나 접속자');
+  const pg = await (await req('GET', '/report?range=today')).text();
+  const dn = db.prepare('SELECT COUNT(*) AS n FROM doubt').get().n;
+  ok(dn === 2 && pg.includes('이 기간에 따로 둔 접속은 2건(독일 1건, 미국 1건)입니다.'), '통계 페이지에 따로 둔 수 ' + dn);
+
+  /* 이미 섞여 있던 싱가포르 로봇을 한 번만 옮김 */
+  const W3 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?doubt')).default;
+  const env3 = { DB: makeD1() }, d3 = env3.DB._db, T = Date.now() - 3 * DAY;
+  d3.exec('CREATE TABLE visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT, land TEXT, src TEXT, cc TEXT)');
+  d3.exec('CREATE TABLE visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID');
+  d3.exec('CREATE TABLE meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)');
+  d3.prepare("INSERT INTO meta VALUES ('visits_since', ?)").run(T);
+  const put = (v, last, days, kind, land, src, cc) => { d3.prepare('INSERT INTO visitors VALUES (?, ?, ?, ?, ?, ?, ?, ?)').run(v, T, last, days, kind, land, src, cc); d3.prepare('INSERT INTO visits VALUES (?, ?)').run(Math.floor((T + SHIFT) / DAY), v); };
+  put('b1', T, 1, 'web', 'jugend', '', 'SG'); put('b2', T, 1, 'web', 'basis', '', 'SG');
+  put('h1', T + 120000, 1, 'web', 'basis', '', 'SG'); put('h2', T, 1, 'web', 'basis', 'l.threads.com', 'SG'); put('h3', T, 1, 'app', 'basis', '', 'SG');
+  put('h4', T, 1, 'web', 'jugend', '', 'KR'); put('h5', T, 2, 'web', 'jugend', '', 'SG'); put('h6', T, 1, 'web', null, null, 'SG');
+  const st3 = await (await W3.fetch(new Request('https://soda-counter.example/stats', { headers: { Origin: O, 'User-Agent': UA.chrome } }), env3)).json();
+  const left = d3.prepare('SELECT vid FROM visitors ORDER BY vid').all().map(x => x.vid).join(), moved = d3.prepare('SELECT vid FROM doubt ORDER BY vid').all().map(x => x.vid).join();
+  ok(st3.total === 6 && left === 'h1,h2,h3,h4,h5,h6' && moved === 'b1,b2', '싱가포르 로봇만 옮김: 남음 ' + left + ' / 옮김 ' + moved);
+  ok(d3.prepare('SELECT COUNT(*) AS n FROM visits').get().n === 6, '옮긴 브라우저의 온 학습일도 뺌');
+  put('b3', T, 1, 'web', 'jugend', '', 'SG');
+  const W4 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?doubt2')).default;
+  await W4.fetch(new Request('https://soda-counter.example/stats', { headers: { Origin: O, 'User-Agent': UA.chrome } }), env3);
+  ok(d3.prepare("SELECT 1 AS x FROM visitors WHERE vid = 'b3'").get(), '한 번만 옮김');
+}
+
 console.log('접속자 시험 %d개 통과', n);
 

@@ -51,6 +51,16 @@
    - 아이폰의 홈 화면 앱은 User-Agent만으로는 「다른 앱」과 구분되지 않습니다. 화면이 넷째 줄에 s를 보내면 pwa로 적고,
      전에 app · web으로 적힌 브라우저도 pwa로 고칩니다.
 
+   로봇으로 보이는 접속은 따로 둡니다(2026.12.27)
+   - User-Agent를 보통 크롬처럼 꾸민 로봇은 위 방법으로 가려지지 않습니다. 2026.12.20~21에 싱가포르에서 들어온 접속 200여 건이
+     교재 목차 세 곳을 링크 없이 열고 모두 1분 안에 나갔고, 하나도 다시 오지 않았습니다.
+   - 서버를 빌려 주는 회사(클라우드 · 데이터센터)의 망에서 왔거나(DOUBT_NET), 이런 로봇이 몰리는 나라에서 링크 없이 연
+     일반 브라우저(DOUBT_CC)는 처음 신호를 visitors 가 아니라 doubt 표에 적습니다. 누적 접속자 · 지금 공부 중 · 통계에 들어가지 않습니다.
+   - 같은 브라우저가 40초 넘게 지나 다시 신호를 보내면(1분 넘게 머물렀거나 나중에 다시 옴) 사람으로 보고, 처음 온 시각과 들어온 곳을
+     그대로 가지고 visitors 로 옮깁니다. 그래서 싱가포르나 VPN에서 공부하는 사람도 세어집니다.
+   - 이미 섞여 있던 싱가포르 접속(1분 안에 나가고 다시 오지 않은 것)은 처음 요청 때 한 번 doubt 로 옮깁니다. 지우지 않습니다.
+   - doubt 에는 망 이름(예: Alibaba Cloud)도 적습니다. IP는 적지 않습니다. 180일이 지난 줄은 지웁니다.
+
    들어온 페이지 · 들어온 경로 · 나라(2026.12.18)
    - 처음 온 브라우저가 어느 페이지로, 어디서 들어와서 1분 안에 나가는지 통계 페이지에서 보려고 적습니다.
    - 화면은 id를 새로 만든 때에만 들어온 묶음과 들어온 경로를 함께 보냅니다. 서버는 그 브라우저를 처음 적을 때만
@@ -100,6 +110,19 @@ function kindOf(ua) {
   if (/kakaotalk/i.test(ua)) return 'kakao';
   if (APP_UA.test(ua) || (/\b(iPhone|iPad|iPod)\b/.test(ua) && !/Safari\//.test(ua))) return 'app';   // 아이폰 앱 안의 화면은 Safari/가 없음
   return 'web';
+}
+
+/* 로봇으로 보이는 접속(위 설명). 망 이름은 Cloudflare가 알려 주는 request.cf.asOrganization 입니다.
+   아이폰 비공개 릴레이(Cloudflare · Akamai · Fastly)는 사람이 쓰므로 넣지 않습니다 */
+const DOUBT_CC = ['SG', 'HK', 'CN'];
+const DOUBT_NET = /\b(amazon|aws|microsoft|azure|google llc|google cloud|alibaba|aliyun|tencent|huawei|byteplus|bytedance|volcengine|ucloud|oracle|digitalocean|linode|vultr|choopa|constant company|ovh|hetzner|contabo|leaseweb|scaleway|ionos|hostinger|hostwinds|colocrossing|datacamp|m247|psychz|quadranet|zenlayer|naver cloud|facebook|meta platforms|hosting|vps|data ?cent(?:er|re)s?)\b/i;
+const DOUBT_KEEP_MS = 180 * DAY_MS;
+function netOf(request) {
+  const n = request.cf && request.cf.asOrganization;
+  return typeof n === 'string' ? n.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 60) : '';
+}
+function doubtful(kind, src, cc, net) {
+  return kind === 'web' && (DOUBT_NET.test(net) || (DOUBT_CC.indexOf(cc) >= 0 && !src));
 }
 
 /* ───── 들어온 페이지 · 들어온 경로 · 나라 ───── */
@@ -222,7 +245,9 @@ export default {
           if (flags.indexOf('s') >= 0) kind = 'pwa';
           const land = landOf(f[1]);
           const src = !land ? null : (flags.indexOf('c') >= 0 ? NOCOOKIE : srcOf(f[2]));
-          await ping(env, vid, Date.now(), kind, land, src, ccOf(request));
+          const cc = ccOf(request), net = netOf(request);
+          if (doubtful(kind, src, cc, net)) await doubtPing(env, vid, Date.now(), kind, land, src, cc, net);
+          else await ping(env, vid, Date.now(), kind, land, src, cc);
         }
         return json({ ok: true }, 200, cors);
       }
@@ -263,6 +288,9 @@ function schema(env) {
         env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID'),
         /* 학습일별 로봇 신호 수(접속자로 세지 않음, 2026.12.17) */
         env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'),
+        /* 로봇으로 보여 접속자로 세지 않고 따로 둔 접속(2026.12.27) */
+        env.DB.prepare("CREATE TABLE IF NOT EXISTS doubt (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, kind TEXT, land TEXT, src TEXT, cc TEXT, net TEXT NOT NULL DEFAULT '')"),
+        env.DB.prepare('CREATE INDEX IF NOT EXISTS doubt_first ON doubt (first)'),
         /* 버튼을 누른 수(/click, 2026.12.24): 버튼 · 학습일 · 브라우저마다 한 줄, n은 그날 누른 횟수 */
         env.DB.prepare('CREATE TABLE IF NOT EXISTS clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID')
       ]);
@@ -298,6 +326,17 @@ function schema(env) {
           env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('visits_since', ?1)").bind(Date.now())
         ]);
       }
+      /* 2026.12.27: 이미 섞여 있던 싱가포르 로봇을 doubt 로 한 번 옮깁니다. 링크 없이 와서 1분 안에 나가고 다시 오지 않은 일반 브라우저만입니다.
+         한 트랜잭션 안에서 meta의 doubt_since가 없을 때만 하므로 여러 곳에서 동시에 시작해도 한 번만 옮겨집니다 */
+      if (!(await env.DB.prepare("SELECT 1 AS x FROM meta WHERE k = 'doubt_since'").first())) {
+        const once = "NOT EXISTS (SELECT 1 FROM meta WHERE k = 'doubt_since')";
+        await env.DB.batch([
+          env.DB.prepare(`INSERT OR IGNORE INTO doubt (vid, first, kind, land, src, cc) SELECT vid, first, kind, land, src, cc FROM visitors WHERE cc = 'SG' AND kind = 'web' AND src = '' AND ${QUICK} AND ${once}`),
+          env.DB.prepare(`DELETE FROM visits WHERE vid IN (SELECT vid FROM doubt) AND ${once}`),
+          env.DB.prepare(`DELETE FROM visitors WHERE vid IN (SELECT vid FROM doubt) AND ${once}`),
+          env.DB.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('doubt_since', ?1)").bind(Date.now())
+        ]);
+      }
     })().catch(e => { schemaReady = null; throw e; });
   }
   return schemaReady;
@@ -317,6 +356,30 @@ async function ping(env, vid, now, kind, land, src, cc) {
        들어온 묶음 · 들어온 경로는 처음 적을 때만 적고 그 뒤로는 고치지 않습니다 */
     env.DB.prepare("INSERT INTO visitors (vid, first, last, days, kind, land, src, cc) VALUES (?1, ?2, ?2, 1, ?5, ?6, ?7, ?8) ON CONFLICT (vid) DO UPDATE SET days = visitors.days + (visitors.last < ?3), last = excluded.last, kind = CASE WHEN excluded.kind = 'pwa' THEN 'pwa' ELSE COALESCE(visitors.kind, excluded.kind) END, cc = COALESCE(visitors.cc, excluded.cc) WHERE visitors.last < ?4 OR visitors.last < ?3").bind(vid, now, start, now - THROTTLE_MS, kind, land == null ? null : land, src == null ? null : src, cc == null ? null : cc)
   ]);
+}
+
+/* 로봇으로 보이는 접속의 신호. 이미 접속자로 적힌 브라우저면 그대로 세고, 처음이면 doubt 에 적어 둡니다.
+   40초 넘게 지나 다시 온 신호이면 사람으로 보고 접속자로 옮깁니다(처음 온 시각 · 들어온 곳은 처음 것) */
+async function doubtPing(env, vid, now, kind, land, src, cc, net) {
+  const r = await env.DB.batch([
+    env.DB.prepare('SELECT 1 AS x FROM visitors WHERE vid = ?1').bind(vid),
+    env.DB.prepare('SELECT first FROM doubt WHERE vid = ?1').bind(vid)
+  ]);
+  if (r[0].results.length) return ping(env, vid, now, kind, land, src, cc);
+  const d = r[1].results[0];
+  if (d && now - Number(d.first) >= THROTTLE_MS) {
+    await env.DB.batch([
+      env.DB.prepare(`INSERT OR IGNORE INTO visits (day, vid) SELECT ${DAY_SQL('first')}, vid FROM doubt WHERE vid = ?1`).bind(vid),
+      env.DB.prepare('INSERT OR IGNORE INTO visitors (vid, first, last, days, kind, land, src, cc) SELECT vid, first, first, 1, kind, land, src, cc FROM doubt WHERE vid = ?1').bind(vid),
+      env.DB.prepare('DELETE FROM doubt WHERE vid = ?1').bind(vid)
+    ]);
+    return ping(env, vid, now, kind, null, null, cc);
+  }
+  const q = [env.DB.prepare('INSERT INTO bots (day, n) VALUES (CAST(?1 AS INTEGER), 1) ON CONFLICT (day) DO UPDATE SET n = bots.n + 1').bind(dayOf(now))];
+  if (!d) q.push(
+    env.DB.prepare('INSERT OR IGNORE INTO doubt (vid, first, kind, land, src, cc, net) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(vid, now, kind, land == null ? null : land, src == null ? null : src, cc == null ? null : cc, net),
+    env.DB.prepare('DELETE FROM doubt WHERE first < ?1').bind(now - DOUBT_KEEP_MS));
+  await env.DB.batch(q);
 }
 
 /* 로봇의 신호: 접속자로 세지 않고 학습일별 신호 수만 셉니다 */
@@ -511,7 +574,9 @@ async function report(env, q) {
     /* 14 학원 홈페이지 배너를 누른 사람 · 누른 횟수, 15 날짜별 누른 사람, 16 세기 시작한 날부터 방문한 사람(비율의 분모) */
     env.DB.prepare('SELECT COUNT(DISTINCT vid) AS p, COALESCE(SUM(n), 0) AS n FROM clicks WHERE k = ?1 AND day BETWEEN ?2 AND ?3').bind(BANNER, from, to),
     env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM clicks WHERE k = ?1 AND day BETWEEN ?2 AND ?3 GROUP BY day').bind(BANNER, from, to),
-    env.DB.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day BETWEEN ?1 AND ?2').bind(Math.max(from, clickDay), to)
+    env.DB.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day BETWEEN ?1 AND ?2').bind(Math.max(from, clickDay), to),
+    /* 17 로봇으로 보여 따로 둔 접속: 나라마다 */
+    env.DB.prepare("SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n FROM doubt WHERE first >= ?1 AND first < ?2 GROUP BY k ORDER BY n DESC, k").bind(fs, te)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
@@ -547,6 +612,9 @@ async function report(env, q) {
   const kindRows = KINDS.filter(([k]) => k || (byKind[''] && byKind[''].n)).map(([k, label]) => row3(label, byKind[k] || { n: 0, quick: 0, back: 0 })).join('');
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
+  const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
+  const doubtCc = r[17].results.slice(0, 4).map(x => `${x.k === '?' ? '나라 모름' : esc(COUNTRIES[x.k] || x.k)} ${fmt(x.n)}건`).join(', ');
+  kindNotes.push(`서버를 빌려 주는 회사의 망이나 로봇이 몰리는 나라에서 들어와 1분 안에 나간 일반 브라우저도 로봇으로 보고 세지 않습니다(2026.12.27부터). 1분 넘게 머물면 그때 접속자로 셉니다. 이 기간에 따로 둔 접속은 ${fmt(doubtN)}건${doubtN ? `(${doubtCc}${r[17].results.length > 4 ? ' 등' : ''})` : ''}입니다.`);
   if (byKind[''] && byKind[''].n) kindNotes.push(`종류 기록 전은 ${kindsLabel} 전에 처음 온 브라우저입니다. 다시 오면 그때 종류가 적힙니다. 이 가운데에는 로봇도 섞여 있을 수 있습니다.`);
 
   /* 들어온 페이지 · 들어온 경로 · 나라 표. 이름이 같은 값은 한 줄로 묶고, 많은 순으로 max 줄까지 보여 주고 나머지는 「그 밖」으로 묶습니다.
