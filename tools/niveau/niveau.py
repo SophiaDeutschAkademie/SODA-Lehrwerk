@@ -155,6 +155,9 @@ def wortstufe(w):
     return 6
 
 
+ZAHLWORT = re.compile(r'(?:ein|eins|zwei|drei|vier|fünf|sechs?|sieben|sieb|acht|neun|zehn|elf|zwölf|zwan|und|zig|ßig|hundert|tausend)+(?:e|er|te[nr]?|ste[nr]?)?')
+
+
 def wortstufen(t):
     namen = set()
     for m in re.finditer(r'\b(?:Herrn?|Frau|Dr\.|Prof\.|Familie)\s+((?:Dr\.\s+)?[A-ZÄÖÜ][\wäöüß\-]+(?:\s[A-ZÄÖÜ][\wäöüß\-]+)?)', t):
@@ -166,7 +169,7 @@ def wortstufen(t):
         s = wortstufe(w)
         if s:
             c[s] += 1
-            if s > 3:
+            if s > 3 and not ZAHLWORT.fullmatch(w.lower()):
                 ueber[w] += 1
     n = max(1, sum(c.values()))
     return dict(V2=100 * sum(c[k] for k in (3, 4, 5, 6)) / n, V3=100 * sum(c[k] for k in (4, 5, 6)) / n, schwer=ueber)
@@ -206,6 +209,7 @@ def urteil(w, stufe, mod, g, pruef='', teil=''):
     D = sum(sum(kap(z[k]) for k in kk) / len(kk) for kk in DIM) / len(DIM)
     s = R['skala']
     E = (D / s['ta'] + kap(z['IX']) / s['tb']) / 2 / s['te']
+    z['D'] = D
     W = (kap(z['LW']) + (kap(z['V2']) + kap(z['V3'])) / 2) / 2 / s['tw']
     return E, W, z, r, n1, n2
 
