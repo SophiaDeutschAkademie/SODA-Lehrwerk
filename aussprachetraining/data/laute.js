@@ -14,7 +14,7 @@
      w    따라 말하기: [낱말, 뜻]
      s    문장 말하기: [문장, 뜻, 그 소리가 든 낱말들]
    낱말 적는 법: 소리 하나마다 | 로 나누고, 연습하는 소리 앞에 * 를 붙입니다. 「T|*ü|r」 = 소리 셋, 가운데가 연습할 소리.
-     소리가 나지 않는 글자는 앞 모음에 붙입니다(g|*eh|e|n). st · sp 의 s 와 t · p 는 나눕니다. ei · au · eu, z, pf, 끝의 er 은 하나로 둡니다(채점 서버가 둘로 세어도 맞춰 봅니다). 소리가 둘로 세어질 수 있는 다른 글자에는 뒤에 + 를 붙입니다(Computer 의 u+).
+     소리가 나지 않는 글자는 앞 모음에 붙입니다(g|*eh|e|n). st · sp 의 s 와 t · p 는 나눕니다. ei · au · eu, z, pf, 끝의 er 은 하나로 둡니다(채점 서버가 둘로 세어도 맞춰 봅니다). 늘 둘로 세는 다른 글자에는 뒤에 + 를 붙입니다(Computer 의 u+). tsch 는 채점 서버가 하나로 세므로 나누지 않습니다(D|*eu|tsch).
      채점 서버가 돌려주는 소리 수와 이 수가 같을 때만 글자마다 점수를 칠합니다(다르면 낱말 전체 점수만).
    설명 글의 {…} 는 독일어 낱말 · 글자입니다.
    낱말이나 문장을 더하면 음성도 만들어야 합니다: python3 aussprachetraining/tools/ton.py (README 「발음 훈련」) */
@@ -74,7 +74,7 @@ window.AUS_DATA = {
       rule: [['ei · ai → 「아이」', ['n|*ei|n', 'Z|*ei|t', 'M|*ai']], ['ie → 긴 「이」', ['v|*ie|l', 'l|*ie|b|e|n', 'B|r|*ie|f']], ['eu · äu → 「오이」', ['h|*eu|t|e', 'n|*eu', 'H|*äu|s|er']], ['au → 「아우」', ['H|*au|s', 'k|*au|f|e|n', 'B|*au|m']]],
       p: [['W|*ei|n', '와인', 'W|*ie|n', '빈(도시)'], ['L|*ei|d', '고통', 'L|*ie|d', '노래'], ['r|*ei|s|e|n', '여행하다', 'R|*ie|s|e|n', '거인들'], ['b|l|*ei|b|e|n', '머무르다', 'b|l|*ie|b|e|n', '머물렀다'], ['sch|r|*ei|b|e|n', '쓰다', 'sch|r|*ie|b|e|n', '썼다'],
         ['Z|*ei|l|e', '줄', 'Z|*ie|l|e', '목표들'], ['n|*ei|n', '아니요', 'n|*eu|n', '아홉'], ['F|*ei|er', '파티, 잔치', 'F|*eu|er', '불'], ['*Ei|l|e', '서두름', '*Eu|l|e', '부엉이'], ['h|*ei|l|e|n', '낫다', 'h|*eu|l|e|n', '엉엉 울다']],
-      w: [['h|*eu|t|e', '오늘'], ['L|*eu|t|e', '사람들'], ['D|*eu|t|sch', '독일어'], ['*Eu|r|o', '유로'], ['Z|*ei|t', '시간'], ['a|r|b|*ei|t|e|n', '일하다'], ['v|*ie|l', '많은'], ['B|r|*ie|f', '편지'], ['k|*au|f|e|n', '사다'], ['B|*äu|m|e', '나무들']],
+      w: [['h|*eu|t|e', '오늘'], ['L|*eu|t|e', '사람들'], ['D|*eu|tsch', '독일어'], ['*Eu|r|o', '유로'], ['Z|*ei|t', '시간'], ['a|r|b|*ei|t|e|n', '일하다'], ['v|*ie|l', '많은'], ['B|r|*ie|f', '편지'], ['k|*au|f|e|n', '사다'], ['B|*äu|m|e', '나무들']],
       s: [['Heute habe ich viel Zeit.', '오늘은 시간이 많아요.', 'Heute viel Zeit'], ['Neun Leute bleiben heute zu Hause.', '아홉 명이 오늘 집에 있어요.', 'Neun Leute bleiben heute Hause'], ['Wir schreiben vier Briefe auf Deutsch.', '우리는 독일어로 편지 네 통을 써요.', 'schreiben vier Briefe auf Deutsch'], ['Wie viele Häuser siehst du?', '집이 몇 채 보여?', 'Wie viele Häuser siehst']] },
 
     /* ───────── 자음 ───────── */

@@ -490,7 +490,9 @@
     });
   }
   /* 점수 읽기: 낱말은 글자마다(소리 수가 맞을 때), 문장은 낱말마다 색 */
+  var MASS = T.mass(W.AUS_MASS);
   function readScore(c, j) {
+    j = T.fair(c.de, j, MASS);      /* 모범 발음도 낮게 나오는 자리는 그 기준으로 */
     var out = { score: j.s[0] }, sg, a, g, z = [], ws;
     if (c.seg) {
       sg = T.segs(c.seg); g = T.match([c.de], j.w)[0]; a = g && T.align(sg, g[3]);

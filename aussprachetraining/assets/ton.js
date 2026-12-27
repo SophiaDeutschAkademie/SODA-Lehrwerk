@@ -15,26 +15,27 @@
   }
 
   /* ───────── 낱말 표기(data/laute.js) ─────────
-     'T|*ü|r' → [{ t: 'T', z: 0, d: 0 }, { t: 'ü', z: 1, d: 0 }, …]   z 연습하는 소리, d 채점 서버가 소리 둘로 셀 수 있는 글자 */
+     'T|*ü|r' → [{ t: 'T', z: 0, d: 0 }, { t: 'ü', z: 1, d: 0 }, …]   z 연습하는 소리, d 채점 서버가 소리 둘로 셀 수 있는 글자(1), 늘 둘로 세는 글자(2, 뒤에 + 를 붙인 것) */
   var DOUBLE = /^(ei|ai|au|eu|äu|z|tz|pf|er|x|ng|nk)$/i;
   function segs(w) {
     return String(w).split('|').map(function (s) {
       var z = s.charAt(0) === '*', p;
       if (z) s = s.slice(1);
       p = /\+$/.test(s); if (p) s = s.slice(0, -1);
-      return { t: s, z: z ? 1 : 0, d: p || DOUBLE.test(s.trim()) ? 1 : 0 };
+      return { t: s, z: z ? 1 : 0, d: p ? 2 : DOUBLE.test(s.trim()) ? 1 : 0 };
     });
   }
   function plain(w) { return String(w).replace(/[|*+]/g, ''); }
   /* 글자마다의 점수. 채점 서버는 소리의 이름 없이 차례로 점수만 주므로 수가 맞을 때만 나눠 줍니다.
-     소리 수가 글자 묶음 수와 같으면 하나씩, 둘로 셀 수 있는 글자를 모두 둘로 세어 맞으면 그 둘의 낮은 쪽. 그 밖에는 null(낱말 전체 점수만 씀) */
+     소리 수가 글자 묶음 수와 같으면 하나씩. 아니면 늘 둘로 세는 글자(+)만 둘로, 그다음 둘로 셀 수 있는 글자를 모두 둘로 세어 보고, 맞으면 그 둘의 낮은 쪽. 그 밖에는 null(낱말 전체 점수만 씀) */
   function align(sg, ph) {
-    var i, k = 0, two = 0, out = [];
+    var i, k, min, n, out;
     if (!ph || !ph.length) return null;
-    sg.forEach(function (s) { two += s.d; });
     if (ph.length === sg.length) return ph.slice();
-    if (two && ph.length === sg.length + two) {
-      for (i = 0; i < sg.length; i++) { if (sg[i].d) { out.push(Math.min(ph[k], ph[k + 1])); k += 2; } else out.push(ph[k++]); }
+    for (min = 2; min > 0; min--) {
+      n = sg.length; sg.forEach(function (s) { if (s.d >= min) n++; });
+      if (n === sg.length || n !== ph.length) continue;
+      for (i = 0, k = 0, out = []; i < sg.length; i++) { if (sg[i].d >= min) { out.push(Math.min(ph[k], ph[k + 1])); k += 2; } else out.push(ph[k++]); }
       return out;
     }
     return null;
@@ -50,6 +51,38 @@
       if (j < g.length) { out.push(g[j]); k = j + 1; } else out.push(null);
     }
     return out;
+  }
+
+  /* ───────── 원어민 기준(data/mass.js) ─────────
+     모범 발음을 채점해도 낮게 나오는 자리가 있습니다(kommen 의 마지막 n 은 67점, 문장 속에서 약하게 읽는 낱말). 그 자리는 모범 발음이 받은 점수를 100으로 놓고 다시 셉니다.
+     기준표 한 줄: 「글|개수|차례=점수,차례=점수」. 낱말이면 소리의 수와 차례, 문장(빈칸이 있는 글)이면 낱말의 수와 차례(0부터) */
+  function mass(t) {
+    var o = {};
+    String(t || '').split('\n').forEach(function (l) {
+      var p = l.split('|'), b = {};
+      if (p.length !== 3) return;
+      p[2].split(',').forEach(function (x) { var q = x.split('='); b[+q[0]] = +q[1]; });
+      o[p[0]] = { n: +p[1], b: b };
+    });
+    return o;
+  }
+  /* 서버의 답 j 를 기준에 맞춘 새 답. 기준이 없거나 수가 다르면 그대로. 전체 점수도 고친 만큼(평균으로) 올림 */
+  function fair(text, j, m) {
+    var r = m && m[text], ws, g, d = 0, w, s;
+    function up(x, i) { return r.b[i] ? Math.min(100, Math.round(x * 100 / Math.max(50, r.b[i]))) : x; }
+    if (!r || !j || !j.w) return j;
+    ws = /\s/.test(text) ? text.split(' ') : [text]; g = match(ws, j.w);
+    if (ws.length > 1 ? ws.length !== r.n : !g[0] || !g[0][3] || g[0][3].length !== r.n) return j;
+    w = j.w.map(function (x) {
+      var i = g.indexOf(x), y = x.slice();
+      if (i < 0) return y;
+      if (ws.length > 1) { y[1] = up(x[1], i); d += y[1] - x[1]; }
+      else { y[3] = x[3].map(up); x[3].forEach(function (q, k) { d += y[3][k] - q; }); }
+      return y;
+    });
+    s = Math.min(100, Math.round(j.s[0] + d / r.n));
+    if (ws.length === 1) w[j.w.indexOf(g[0])][1] = s;
+    return { ok: j.ok, s: [s].concat(j.s.slice(1)), w: w };
   }
 
   /* ───────── 소리 계산 ───────── */
@@ -308,7 +341,7 @@
     return W.fetch(url).then(function (r) { if (!r.ok) throw new Error('http'); return r.arrayBuffer(); }).then(decode).then(function (b) { return to16(mono(b), b.sampleRate); }).then(function (x) { return trim(x, SR).x; });
   }
 
-  var api = { SR: SR, slug: slug, segs: segs, plain: plain, align: align, match: match, resample: resample, speech: speech, trim: trim, wav: wav, pitch: pitch, ende: ende, shape: shape, st: st,
+  var api = { SR: SR, slug: slug, segs: segs, plain: plain, align: align, match: match, mass: mass, fair: fair, resample: resample, speech: speech, trim: trim, wav: wav, pitch: pitch, ende: ende, shape: shape, st: st,
     can: can, audio: audio, rec: rec, file: file };
   if (typeof module === 'object' && module.exports) module.exports = api;
   W.AusTon = api;

@@ -7,7 +7,9 @@
 <title>발음 채점 점검 | SODA Aussprachetraining</title>
 <!-- 채점 서버가 돌려주는 실제 점수를 이 사이트의 모범 발음으로 재 보는 점검 페이지입니다(목차에는 연결하지 않음). README 「발음 훈련」의 「점검」.
      모범 발음은 높은 점수가, 비슷한 다른 낱말의 소리는 낮은 점수가 나와야 합니다. 「소리 수」가 다르면 화면에서 글자마다 색을 칠하지 못하니 data/laute.js 의 표기를 고칩니다.
-     누를 때마다 이번 달 채점하는 양을 씁니다(낱말 220개에 7분쯤). 주소의 #w · #x · #s 는 처음 고를 것, 뒤의 숫자는 개수(#w20), m 은 남자 목소리(#w20m) -->
+     점수는 화면과 같이 원어민 기준(data/mass.js)에 맞춘 것이고, 괄호 안은 서버가 준 그대로의 점수입니다.
+     「기준 재기」는 모든 낱말과 문장을 두 목소리로 채점해 data/mass.js 에 넣을 줄을 적어 줍니다(630번쯤, 채점하는 양 20분쯤, 걸리는 시간 12분쯤). 낱말 · 문장 · 음성을 더하거나 바꿨을 때만 합니다.
+     누를 때마다 이번 달 채점하는 양을 씁니다(낱말 220개에 7분쯤). 주소의 #w · #x · #s · #k 는 처음 고를 것, 뒤의 숫자는 개수(#w20), m 은 남자 목소리(#w20m) -->
 <style>
 body{max-width:900px;margin:0 auto;padding:24px 18px 80px;font:15px/1.6 system-ui,sans-serif;color:#1E1E1E;background:#FAFAF8}
 h1{font-size:21px}button{margin:4px 6px 4px 0;padding:10px 16px;border:1px solid #C9CDDB;border-radius:10px;background:#fff;font:inherit;font-weight:700;color:#384568}
@@ -18,15 +20,16 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 8px
 <body>
 <h1>발음 채점 점검</h1>
 <p>이 사이트의 모범 발음을 채점 서버에 보내 실제 점수를 봅니다. 채점하는 양(한 달 5시간)을 씁니다.</p>
-<p><button data-k="w">낱말</button><button data-k="x">다른 낱말로 바꿔 보기</button><button data-k="s">문장</button> <label><input type="checkbox" id="m"> 남자</label> <label>개수 <input id="n" type="number" value="20" min="1" max="300" style="width:70px;font:inherit"></label></p>
+<p><button data-k="w">낱말</button><button data-k="x">다른 낱말로 바꿔 보기</button><button data-k="s">문장</button><button data-k="k">기준 재기</button> <label><input type="checkbox" id="m"> 남자</label> <label>개수 <input id="n" type="number" value="20" min="1" max="300" style="width:70px;font:inherit"></label></p>
 <p id="st" aria-live="polite">누르면 시작합니다.</p>
 <pre id="sum" hidden></pre>
 <table id="tb" hidden><thead><tr><th>소리</th><th>읽은 글</th><th>들려준 소리</th><th>점수</th><th>연습 소리</th><th>소리 수</th><th>소리마다</th></tr></thead><tbody></tbody></table>
 <script src="../data/laute.js"></script>
+<script src="../data/mass.js"></script>
 <script src="../assets/ton.js"></script>
 <script>
 (function () {
-  var T = window.AusTon, U = window.AUS_DATA.units, D = document, $ = function (i) { return D.getElementById(i); }, SRV = 'https://soda-counter.windschlaf.workers.dev/aus/', busy = false;
+  var T = window.AusTon, U = window.AUS_DATA.units, MASS = T.mass(window.AUS_MASS), D = document, $ = function (i) { return D.getElementById(i); }, SRV = 'https://soda-counter.windschlaf.workers.dev/aus/', busy = false;
   function vid() { var a = new Uint8Array(16), s = ''; crypto.getRandomValues(a); a.forEach(function (b) { s += ('0' + b.toString(16)).slice(-2); }); return s; }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function lv(n) { return n >= 80 ? 'ok' : n >= 60 ? 'mid' : 'no'; }
@@ -41,28 +44,63 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 8px
     return o;
   }
   function avg(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : 0; }
+  async function ask(text, say, m, v) {
+    var f = new FormData(), pcm;
+    try {
+      pcm = await T.file('../audio/' + T.slug(say) + '-' + (m ? 'm' : 'f') + '.mp3');
+      f.append('t', text); f.append('v', v); f.append('a', new Blob([T.wav(pcm, T.SR)], { type: 'audio/wav' }), 'a.wav');
+      return await (await fetch(SRV + 'score', { method: 'POST', body: f, credentials: 'omit' })).json();
+    } catch (e) { return { ok: false, e: String(e.message || e) }; }
+  }
+  /* 기준 재기: 두 목소리 가운데 높은 점수가 90 미만인 자리를 data/mass.js 의 꼴로. 끝의 확인 값은 옮겨 적은 것이 맞는지 볼 때 씀(tools/ton.test.js 가 같은 값을 계산) */
+  function fnv(s) { var h = 2166136261, i, b = new TextEncoder().encode(s); for (i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; } return h.toString(16); }
+  async function norm(n) {
+    if (busy) return; busy = true;
+    var l = [], has = {}, out = [], odd = [], err = [], i, k, q, v = vid(), cnt = 0, r, t, j, a;
+    function add(t, w) { if (!has[t]) { has[t] = 1; l.push([t, w]); } }
+    U.forEach(function (u) { u.w.forEach(function (x) { add(T.plain(x[0]), x[0]); }); }); U.forEach(function (u) { u.s.forEach(function (x) { add(x[0]); }); });
+    l = l.slice(0, n); $('tb').hidden = true; $('sum').hidden = true;
+    for (i = 0; i < l.length; i++) {
+      t = l[i][0]; r = [];
+      for (q = 0; q < 2; q++) {
+        if (++cnt % 200 === 0) v = vid();
+        $('st').textContent = '기준을 재는 중 ' + (i + 1) + ' / ' + l.length + (err.length ? ' · 오류 ' + err.length : '');
+        for (k = 0; k < 3; k++) { j = await ask(t, t, q, v); if (j.ok || j.e === 'full' || j.e === 'off') break; await new Promise(function (z) { setTimeout(z, 1500); }); }
+        if (!j.ok) { err.push(t + ' ' + j.e); continue; }
+        a = /\s/.test(t) ? T.match(t.split(' '), j.w).map(function (g) { return g ? g[1] : 0; }) : (T.match([t], j.w)[0] || [])[3];
+        if (a && a.length) r.push(a);
+      }
+      if (j.e === 'full' || j.e === 'off') break;
+      if (l[i][1] && r[0] && !/\s/.test(t) && !T.align(T.segs(l[i][1]), r[0])) odd.push(l[i][1] + ' ' + T.segs(l[i][1]).length + '≠' + r[0].length);
+      if (r[1] && r[1].length !== r[0].length) { odd.push(t + ' 두 목소리의 수가 다름 ' + r[0].length + '/' + r[1].length); continue; }
+      a = r[0] ? r[0].map(function (x, p) { return r[1] ? Math.max(x, r[1][p]) : x; }) : [];
+      k = a.map(function (x, p) { return x < 90 ? p + '=' + x : ''; }).filter(Boolean);
+      if (k.length) out.push(t + '|' + a.length + '|' + k.join(','));
+    }
+    $('sum').hidden = false;
+    $('sum').textContent = out.join('\n') + '\n\n줄 ' + out.length + ' · 확인 ' + fnv(out.join('\n')) + ' · 잰 글 ' + i + '\n소리 수가 다름 ' + odd.length + ': ' + odd.join(', ') + '\n오류 ' + err.length + ': ' + err.join(', ');
+    $('st').textContent = '끝났습니다.'; busy = false;
+  }
   async function run(k, n, m) {
+    if (k === 'k') return norm(n >= 300 || n === 20 ? 1e4 : n);
     if (busy) return; busy = true;
     var l = list(k), step = Math.max(1, l.length / n), pick = [], i, v = vid(), rows = [], tb = $('tb').tBodies[0], bad = [], low = [], sc = [], zs = [], err = 0;
     for (i = 0; i < l.length && pick.length < n; i += step) pick.push(l[Math.floor(i)]);
     tb.innerHTML = ''; $('tb').hidden = false; $('sum').hidden = true;
     for (i = 0; i < pick.length; i++) {
-      var x = pick[i], text = T.plain(x[1]), say = T.plain(x[2]), j, f = new FormData(), h, z = [], sg, g, a;
+      var x = pick[i], text = T.plain(x[1]), say = T.plain(x[2]), j, h, z = [], sg, g, a, raw;
       $('st').textContent = '채점하는 중 ' + (i + 1) + ' / ' + pick.length;
-      try {
-        var pcm = await T.file('../audio/' + T.slug(say) + '-' + (m ? 'm' : 'f') + '.mp3');
-        f.append('t', text); f.append('v', v); f.append('a', new Blob([T.wav(pcm, T.SR)], { type: 'audio/wav' }), 'a.wav');
-        j = await (await fetch(SRV + 'score', { method: 'POST', body: f, credentials: 'omit' })).json();
-      } catch (e) { j = { ok: false, e: String(e.message || e) }; }
+      j = await ask(text, say, m, v);
+      if (j.ok) { raw = j.s[0]; j = T.fair(text, j, MASS); }
       h = '<td>' + x[0] + '</td><td lang="de">' + esc(text) + '</td><td lang="de">' + esc(say) + '</td>';
       if (!j.ok) { err++; rows.push(text + '←' + say + ' ' + j.e); h += '<td class="no" colspan="4">' + esc(j.e + (j.st !== undefined ? ' ' + j.st : '')) + '</td>'; }
       else {
         sc.push(j.s[0]); if (j.s[0] < 80) low.push(text + (say !== text ? '←' + say : '') + ' ' + j.s[0]);
-        h += '<td class="' + lv(j.s[0]) + '">' + j.s[0] + '</td>';
+        h += '<td class="' + lv(j.s[0]) + '">' + j.s[0] + (raw !== j.s[0] ? ' (' + raw + ')' : '') + '</td>';
         if (k === 's') h += '<td></td><td></td><td>' + j.w.map(function (w) { return '<span class="' + lv(w[1]) + '">' + esc(w[0]) + ' ' + w[1] + (w[2] ? '(' + w[2] + ')' : '') + '</span>'; }).join(' · ') + '</td>';
         else {
           sg = T.segs(x[1]); g = T.match([text], j.w)[0]; a = g && T.align(sg, g[3]);
-          if (a) { sg.forEach(function (s, q) { if (s.z) z.push(a[q]); }); zs.push(avg(z)); } else bad.push(x[1] + ' ' + sg.length + '≠' + (g ? g[3].length : 0));
+          if (a) { sg.forEach(function (s, q) { if (s.z) z.push(a[q]); }); zs.push(avg(z)); } else if (!/\s/.test(text)) bad.push(x[1] + ' ' + sg.length + '≠' + (g ? g[3].length : 0));
           h += '<td class="' + (a ? lv(avg(z)) : '') + '">' + (a ? avg(z) : '') + '</td><td class="' + (a ? '' : 'no') + '">' + sg.length + (g ? ' / ' + g[3].length : ' / –') + '</td><td>' + (a ? sg.map(function (s, q) { return '<span class="' + lv(a[q]) + '">' + esc(s.t) + ' ' + a[q] + '</span>'; }).join(' · ') : esc(JSON.stringify(j.w))) + '</td>';
         }
       }
@@ -76,7 +114,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{padding:5px 8px
     $('st').textContent = '끝났습니다.'; busy = false;
   }
   D.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (b) run(b.getAttribute('data-k'), Math.max(1, Math.min(300, +$('n').value || 20)), $('m').checked); });
-  var h = /^#([wxs])(\d*)(m?)$/.exec(location.hash); if (h) { $('n').value = h[2] || 20; $('m').checked = !!h[3]; D.querySelector('[data-k="' + h[1] + '"]').focus(); }
+  var h = /^#([wxsk])(\d*)(m?)$/.exec(location.hash); if (h) { $('n').value = h[2] || 20; $('m').checked = !!h[3]; D.querySelector('[data-k="' + h[1] + '"]').focus(); }
 })();
 </script>
 </body>

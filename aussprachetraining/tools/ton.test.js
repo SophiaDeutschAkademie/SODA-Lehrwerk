@@ -6,6 +6,7 @@ const APP = path.dirname(__dirname), AUDIO = path.join(APP, 'audio');
 const T = require('../assets/ton.js');
 global.window = {};
 require('../data/laute.js');
+require('../data/mass.js');
 require('../assets/mund.js');
 const D = window.AUS_DATA, M = window.AusMund || require('../assets/mund.js');
 let n = 0, bad = 0;
@@ -15,15 +16,33 @@ function eq(a, b, m) { const x = JSON.stringify(a), y = JSON.stringify(b); ok(x 
 /* ── 글자와 이름 ── */
 eq([T.slug('Tür'), T.slug('Kommst du aus Korea?'), T.slug('Straße'), T.slug('Um acht Uhr abends esse ich ein Eis.'), T.slug('24 Öl!')], ['tuer', 'kommst-du-aus-korea-q', 'strasse', 'um-acht-uhr-abends-esse-ich-ein-eis', '24-oel'], '음성 파일 이름');
 eq(T.segs('F|r|*üh'), [{ t: 'F', z: 0, d: 0 }, { t: 'r', z: 0, d: 0 }, { t: 'üh', z: 1, d: 0 }], '낱말 표기 나누기');
-eq(T.segs('C|*u+|t|er').map(s => [s.t, s.z, s.d]), [['C', 0, 0], ['u', 1, 1], ['t', 0, 0], ['er', 0, 1]], '소리가 둘로 세어질 수 있는 글자');
+eq(T.segs('C|*u+|t|er').map(s => [s.t, s.z, s.d]), [['C', 0, 0], ['u', 1, 2], ['t', 0, 0], ['er', 0, 1]], '소리가 둘로 세어질 수 있는 글자');
 eq(T.plain('Sch|l|*ü|ss|e|l'), 'Schlüssel', '표기를 뺀 낱말');
 eq(T.align(T.segs('T|*ü|r'), [90, 40, 80]), [90, 40, 80], '소리 수가 같으면 하나씩');
 eq(T.align(T.segs('Z|*ei|t'), [90, 70, 60, 50, 80]), [70, 50, 80], '둘로 센 글자는 낮은 쪽');
+eq(T.align(T.segs('C|o|m|p|*u+|t|er'), [100, 97, 100, 100, 100, 60, 100, 96]), [100, 97, 100, 100, 60, 100, 96], '늘 둘로 세는 글자(+)만 둘로');
+eq(T.align(T.segs('C|o|m|p|*u+|t|er'), [100, 97, 100, 100, 100, 60, 100, 96, 80]), [100, 97, 100, 100, 60, 100, 80], '나머지도 둘로 세었을 때');
 eq([T.align(T.segs('Z|*ei|t'), [90, 70, 60, 50]), T.align(T.segs('T|*ü|r'), [90, 40]), T.align(T.segs('T|*ü|r'), [])], [null, null, null], '수가 맞지 않으면 나누지 않음');
 {
   const g = [['die', 90, '', []], ['ähm', 0, 'i', []], ['tür', 50, '', []], ['ist', 80, '', []], ['grün', 0, 'o', []]];
   eq(T.match(['Die', 'Tür', 'ist', 'grün.'], g).map(x => x && x[0]), ['die', 'tür', 'ist', 'grün'], '글에 없는 말은 건너뜀');
   eq(T.match(['Die', 'Tür', 'ist', 'grün.'], [['Die', 90, '', []], ['ist', 80, '', []], ['Grün', 70, '', []]]).map(x => x && x[0]), ['Die', null, 'ist', 'Grün'], '수가 다르면 글자가 같은 것끼리');
+}
+
+/* ── 원어민 기준 ── */
+{
+  const m = T.mass('kommen|5|4=67\nIn der Stadt.|3|2=40,1=80\nkaputt\n'), J = (s, w) => ({ ok: true, s: [s, 100, 100, 90], w });
+  eq(m, { kommen: { n: 5, b: { 4: 67 } }, 'In der Stadt.': { n: 3, b: { 1: 80, 2: 40 } } }, '기준표 읽기');
+  const a = J(92, [['kommen', 92, '', [100, 100, 100, 100, 67]]]), b = T.fair('kommen', a, m);
+  eq(b, J(99, [['kommen', 99, '', [100, 100, 100, 100, 100]]]), '모범 발음과 같으면 100');
+  eq(a.w[0][3][4], 67, '받은 답은 그대로 둠');
+  eq(T.fair('kommen', J(60, [['kommen', 60, '', [100, 20, 90, 60, 30]]]), m).w[0].slice(1), [63, '', [100, 20, 90, 60, 45]], '낮은 점수는 그만큼만 올림. 기준이 없는 자리는 그대로');
+  eq(T.fair('kommen', J(80, [['äh', 0, 'i', [5]], ['kommen', 80, '', [100, 100, 100, 100, 0]]]), m).w, [['äh', 0, 'i', [5]], ['kommen', 80, '', [100, 100, 100, 100, 0]]], '글에 없는 말은 건너뜀, 내지 않은 소리는 0 그대로');
+  eq(T.fair('kommen', J(80, [['kommen', 80, '', [100, 100, 60]]]), m), J(80, [['kommen', 80, '', [100, 100, 60]]]), '소리 수가 다르면 그대로');
+  eq(T.fair('In der Stadt.', J(73, [['In', 100, '', []], ['der', 80, '', []], ['Stadt', 40, 'm', []]]), m), J(93, [['In', 100, '', []], ['der', 100, '', []], ['Stadt', 80, 'm', []]]), '문장: 낱말마다, 기준은 50점까지만 낮춰 봄');
+  eq(T.fair('In der Stadt.', J(50, [['In', 100, '', []], ['Stadt', 0, 'o', []]]), m).w, [['In', 100, '', []], ['Stadt', 0, 'o', []]], '빠진 말은 0 그대로');
+  eq([T.fair('Tür', a, m) === a, T.fair('kommen', a, null) === a, T.fair('kommen', null, m)], [true, true, null], '기준이 없으면 그대로');
+  eq(T.fair('In der Stadt.', J(0, [['In', 0, '', []], ['der', 0, '', []], ['Stadt', 0, '', []]]), m).s[0], 0, '0점');
 }
 
 /* ── 소리 ── */
@@ -45,6 +64,22 @@ const still = s => new Float32Array(Math.round(s * SR)), near = (a, b, d) => Mat
   const glide = (a, b) => { const x = new Float32Array(SR * .8); let p = 0; for (let i = 0; i < x.length; i++) { const u = Math.max(0, (i / x.length - .5) * 2); p += 2 * Math.PI * (a + (b - a) * u) / SR; x[i] = .3 * (Math.sin(p) + .5 * Math.sin(2 * p) + .3 * Math.sin(3 * p)); } return x; };
   eq([T.ende(T.pitch(glide(120, 190), SR)).d, T.ende(T.pitch(glide(150, 90), SR)).d, T.ende(T.pitch(glide(220, 340), SR)).d, T.ende([]).d], ['up', 'down', 'up', ''], '끝의 방향');
   eq([T.resample(tone(1, 200, .3), 48000, 16000).length, T.resample(tone(1, 200, .3), 16000, 16000).length], [Math.floor(SR / 3), SR], '표본 수 바꾸기');
+}
+
+/* ── 원어민 기준표(data/mass.js) ── */
+{
+  const L = window.AUS_MASS ? window.AUS_MASS.split('\n') : [], m = T.mass(window.AUS_MASS), W = {}, S = {};
+  D.units.forEach(u => { u.w.forEach(x => { W[T.plain(x[0])] = x[0]; }); u.s.forEach(x => { S[x[0]] = 1; }); });
+  eq(Object.keys(m).length, L.length, '한 줄에 글 하나');
+  Object.keys(m).forEach(t => {
+    const many = /\s/.test(t), k = Object.keys(m[t].b).map(Number);
+    ok(W[t] || S[t], '기준표의 글이 자료에 있음: ' + t);
+    ok(!many || m[t].n === t.split(' ').length, '낱말 수: ' + t);
+    ok(k.length && k.every(i => i >= 0 && i < m[t].n && m[t].b[i] >= 0 && m[t].b[i] < 90), '차례와 점수: ' + t);
+    ok(many || !W[t] || W[t].indexOf('|') < 0 || !!T.align(T.segs(W[t]), Array(m[t].n).fill(1)), '소리 수가 표기와 맞음: ' + W[t] + ' ' + m[t].n);
+  });
+  let h = 2166136261; for (const b of Buffer.from(L.join('\n'))) { h ^= b; h = Math.imul(h, 16777619) >>> 0; }
+  if (process.argv.includes('mass')) console.log('기준표 ' + L.length + '줄 · 확인 ' + h.toString(16) + ' (tools/probe.html 의 「확인」과 같아야 함)');
 }
 
 /* ── 자료 ── */
