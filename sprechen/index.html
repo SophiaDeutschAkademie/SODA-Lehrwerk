@@ -9646,8 +9646,9 @@ function renderAdmin(d) {
     /* 줄은 한 번이라도 연습한 시험만(초기화할 것이 있는 것). 무엇이 열려 있는지는 위에 한 줄로 적습니다 */
     const exs = EXAMS.filter(e => e.teile.some(T => (a.usage[e.id + '|' + T.n] || {}).n));
     const z = a.zert || {}, kap = {}; (a.kapitel || []).forEach(id => { const L = id.slice(4, 6).toUpperCase(); (kap[L] = kap[L] || []).push(id.slice(-2)); });
-    const own = a.levels.filter(k => /^(Goethe|telc)-|^DTZ$|^A1$/.test(k)), zk = z.keys || [];
-    const openTx = a.admin ? '모두 열려 있음' : [zk.length ? '자격증 대비반(' + z.lv + '): ' + zk.join(', ') : '', a.zert ? '' : '반 확인 전', own.length ? '따로 연 것: ' + own.join(', ') : '',
+    /* 손으로 더한 모의고사는 대비반 학생에게만 열립니다(서버의 keysOf). 대비반이 아니면 닫혀 있다고 적습니다 */
+    const zk = z.keys || [], mk = a.levels.filter(k => /^(Goethe|telc)-|^DTZ$/.test(k)), own = (zk.length ? mk : []).concat(a.levels.includes('A1') ? ['A1'] : []);
+    const openTx = a.admin ? '모두 열려 있음' : [zk.length ? '자격증 대비반(' + z.lv + '): ' + zk.join(', ') : '', a.zert ? '' : '반 확인 전', own.length ? '따로 연 것: ' + own.join(', ') : '', !zk.length && mk.length ? '따로 더한 ' + mk.join(', ') + ' 닫힘(대비반일 때만 열림)' : '',
       Object.keys(kap).length ? '연 챕터: ' + Object.keys(kap).sort().map(L => L + ' ' + kap[L].join(' ')).join(', ') : ''].filter(Boolean).join(' · ') || '열린 연습 없음';
     let total = 0;
     exs.forEach(e => e.teile.forEach(T => { total += (a.usage[e.id + '|' + T.n] || {}).n || 0; }));
