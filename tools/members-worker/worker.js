@@ -45,7 +45,7 @@
    - GET  /admin            선생님용 회원관리 화면(복구 신청·명단·검색·가입 통계·CSV 내려받기·회원별 학습 기록). ADMIN_PASSWORD로 들어갑니다
                             복구 신청 메일의 링크는 /admin#r=신청번호, 회원별 학습 기록은 /admin#m=아이디 로 바로 보여 줍니다
    - POST /admin/api        회원관리 화면이 씁니다(이 서버 주소에서 연 화면만)
-                            op view · viewok 는 접속 통계 페이지(soda-counter 의 /report)가 「회원별 발음 채점」의 아이디를 보여 줄 때 Cloudflare 안에서 부릅니다
+                            op view · viewok 는 접속 통계 페이지(soda-counter 의 /report)에 들어갈 때 그 서버가 Cloudflare 안에서 부릅니다
 
    저장하는 것: 아이디, 비밀번호 키의 해시, 복구 코드의 해시, 가입·마지막 로그인·마지막 학습 시각, 학습 앱이 브라우저에 저장하던 학습 기록,
    날짜별 가입·탈퇴 수, 앱별 학습 날짜·시각(1년이 지나면 지움). 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
@@ -842,7 +842,7 @@ async function adminOk(env, atok) {
   try { return await crypto.subtle.verify('HMAC', await signKey(env), b64uDec(m[2]), enc.encode('a1.' + m[1] + '.' + await pwPrint(env))); }
   catch (e) { return false; }
 }
-/* 보기 전용 표시(2026.12.27): 접속 통계 페이지에서 비밀번호를 넣은 기기가 30일 동안 「회원별 발음 채점」의 아이디를 볼 때 씁니다.
+/* 보기 전용 표시(2026.12.27): 접속 통계 페이지에서 비밀번호를 넣은 브라우저가 30일 동안 그 페이지를 볼 때 씁니다.
    관리자 토큰(a1)과 꼴이 달라 회원관리에는 쓸 수 없고, ADMIN_PASSWORD를 바꾸면 함께 무효가 됩니다 */
 async function viewToken(env, exp) {
   const p = 'v1.' + exp.toString(36), sig = new Uint8Array(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(p + '.' + await pwPrint(env))));

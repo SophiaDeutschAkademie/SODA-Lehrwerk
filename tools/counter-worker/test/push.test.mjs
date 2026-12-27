@@ -255,7 +255,7 @@ eq((await call('POST', '/push/key'))[0], 404, '없는 주소');
 
 /* 눌러서 들어온 수 · 통계 페이지 */
 await call('POST', '/push/hit', {});
-const html = await (await W.fetch(new Request('https://soda-counter.example/report?range=all'), env)).text();
+const html = await (await W.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { Cookie: 'soda_view=v1.zzzzzzz.' + 'V'.repeat(43) } }), { ...env, MEMBERS: { fetch: async () => new Response('{"ok":true}') } })).text();
 ok(/복습 알림을 켜 둔 기기/.test(html) && /보낸 알림 \d/.test(html) && /눌러서 들어온 것 1건/.test(html), '통계 페이지');
 ok(!JSON.stringify(db.prepare('SELECT * FROM push_day').all()).includes('null'), '날짜별 수');
 Date.now = realNow;

@@ -43,6 +43,7 @@ eq(A.pick(SDK), { s: [70, 60, 50, 61], w: [['Tür', 70, 'm', [12]], ['ist', 0, '
 eq([A.pick(null), A.pick({}), A.pick({ NBest: [] }), A.pick({ NBest: [{ Lexical: 'x' }] })], [null, null, null, null], '점수가 없으면 없음');
 
 /* ── 서버 ── */
+const VT = 'v1.zzzzzzz.' + 'V'.repeat(43), OPEN = { headers: { Cookie: 'soda_view=' + VT } };      /* 통계 페이지에 들어간 브라우저(zugang.js) */
 async function make(vars = {}) {
   await fresh();
   const env = { DB: makeD1(), AUS_WAITS: [1, 1], ...vars }, log = [];
@@ -50,7 +51,7 @@ async function make(vars = {}) {
   const srv = (name, answer) => ({ fetch: async (u, o) => { const b = JSON.parse(o.body); env.asked.push([name, String(u), o.method, b]); if (env.down) { if (env.down === 'net') throw new Error('net'); return new Response('<html>', { status: 500 }); }
     return env.gone.has(b.tok) ? new Response('{"error":"token"}', { status: 401 }) : new Response(JSON.stringify(answer(b)), { status: 200 }); } });
   env.gone.add('x'.repeat(43)); env.gone.add('v1.' + '0'.repeat(20) + '.zzzzzzzz.' + 'x'.repeat(43));      /* 점검이 물어보는 있을 수 없는 토큰 */
-  if (!('MEMBERS' in env)) env.MEMBERS = srv('MEMBERS', b => ({ ok: true, uid: Buffer.from(b.tok[0]).toString('hex').repeat(10), login: 'x', recs: 0 }));
+  if (!('MEMBERS' in env)) env.MEMBERS = srv('MEMBERS', b => b.op === 'viewok' ? { ok: b.vtok === VT } : { ok: true, uid: Buffer.from(b.tok[0]).toString('hex').repeat(10), login: 'x', recs: 0 });
   if (!('PORTAL' in env)) env.PORTAL = srv('PORTAL', () => ({ ok: true, now: 1, rev: 0, more: false, items: [] }));
   env.answers = []; env.knocks = []; env.home = '';   /* home: 열쇠가 통하는 지역 */
   env.AUS_FETCH = async (url, o) => {
@@ -327,7 +328,7 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   c = await CK({ ...env, AZURE_ID: undefined }); eq([c.ok, c.step, c.bound], [false, 'key', false], '점검: 바인딩이 없음');
   await put(env, { ...AZ, client: C.replace('6', '5') }); c = await CK(); ok(!c.ok && c.step === 'token' && /AADSTS70021/.test(c.msg), '점검: 로그인 서버가 거절');
   /* 증명서와 토큰은 어느 주소에서도 나오지 않음 */
-  for (const q of ['/aus/state', '/aus/check', '/aus/id', '/report', '/stats']) { const t = await (await W.fetch(new Request(HOST + q), env)).text(); ok(!/jwt\d|tok\d|gut|subscriptions\//.test(t), '비밀이 나오지 않음: ' + q); }
+  for (const q of ['/aus/state', '/aus/check', '/aus/id', '/report', '/stats']) { const t = await (await W.fetch(new Request(HOST + q, OPEN), env)).text(); ok(!/jwt\d|tok\d|gut|subscriptions\//.test(t), '비밀이 나오지 않음: ' + q); }
   /* 열쇠가 있으면 열쇠로 */
   const two = await make({ ...KEY, AZURE_ID: env.AZURE_ID }); await get(two.env, '/aus/state'); await put(two.env, AZ); await score(two.env);
   ok(/koreacentral\.stt/.test(two.log[0].url) && two.log[0].headers['Ocp-Apim-Subscription-Key'] === 'geheim123' && !two.log[0].headers.Authorization, '둘 다 있으면 열쇠');
@@ -335,17 +336,12 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
 { /* 통계 페이지 */
   const { env } = await make(KEY);
   await score(env);
-  const h = async e => (await (await W.fetch(new Request(HOST + '/report'), e)).text());
+  const h = async e => (await (await W.fetch(new Request(HOST + '/report', OPEN), e)).text());
   let t = await h(env); ok(/이번 달 발음 채점<\/div><div class="v">1<small>번/.test(t) && /한 달 288분까지/.test(t), '통계: 채점한 수와 한 달 양');
   const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /Azure 와 연결하면 켜집니다/.test(t), '통계: 꺼져 있을 때 안내');
 }
 { /* 어떤 회원이 얼마나 썼는지(aus-log.js) */
   const G = await import(pathToFileURL(path.join(path.dirname(file), 'aus-log.js')).href), { env } = await make(KEY), M1 = 'm' + '61'.repeat(10), S1 = 's' + 'c'.repeat(20);
-  const members = env.MEMBERS, vt = 'v1.zzzzzzz.' + 'V'.repeat(43), seen = []; let pwAns = null;
-  env.MEMBERS = { fetch: async (u, o) => { const b = JSON.parse(o.body); if (!String(u).endsWith('/admin/api')) return members.fetch(u, o); seen.push(b);
-    if (b.op === 'viewok') return new Response(JSON.stringify({ ok: b.vtok === vt }), { status: 200 });
-    if (pwAns) return new Response(JSON.stringify(pwAns[1]), { status: pwAns[0] });
-    return b.pw === 'richtig' ? new Response(JSON.stringify({ ok: true, vtok: vt, exp: Date.now() + 30 * 864e5 })) : new Response('{"error":"pw","left":4}', { status: 401 }); } };
   const post = async (to, o, { k = TOK, origin = SITE, ctx, a } = {}) => { const f = new FormData(); if (k) f.append('k', k); for (const x in o) f.append(x, String(o[x])); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
     const r = await W.fetch(new Request(HOST + to, { method: 'POST', headers: { 'User-Agent': UA, 'CF-Connecting-IP': '1.2.3.4', ...(origin ? { Origin: origin } : {}) }, body: f }), env, ctx); return { st: r.status, j: await r.json() }; };
   const say = (o, x = {}) => post('/aus/score', { t: 'müde', z: 0, ...o }, { a: wav(1.5), ...x }), all = async q => (await env.DB.prepare(q).all()).results.map(x => Object.values(x));
@@ -370,35 +366,48 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   /* 답을 먼저 보내고 적음 */
   { const jobs = [], a = await say({ t: 'schön' }, { ctx: { waitUntil: p => jobs.push(p) } }); eq([a.j.ok, jobs.length], [true, 1], '적는 일은 뒤로 미룸'); await Promise.all(jobs); eq((await rows())[0][1], 4, '적힘'); }
 
-  /* ── 통계 페이지 ── */
-  const page = async (q = '?range=all', cookie) => { const x = await W.fetch(new Request(HOST + '/report' + q, { headers: cookie ? { Cookie: cookie } : {} }), env); return { h: x.headers, t: await x.text() }; };
-  const part = t => t.slice(t.indexOf('<h2 id="aus">'), t.indexOf('<h2 id="trend">')), day = Math.floor((Date.now() + 5 * 36e5) / 864e5);
+  /* ── 통계 페이지의 표 ── */
+  const part = async (q = '?range=all') => { const t = await (await W.fetch(new Request(HOST + '/report' + q, OPEN), env)).text(); return t.slice(t.indexOf('<h2 id="aus">'), t.indexOf('<h2 id="trend">')); }, day = Math.floor((Date.now() + 5 * 36e5) / 864e5);
   await env.DB.prepare('INSERT INTO aus_nutz (day, who, n, ms, z) VALUES (?1, ?2, 0, 0, 900)').bind(day, 'mnur').run();
-  let p = await page(), q = part(p.t);
-  ok(/회원별 발음 채점<\/h2>/.test(q) && /<b>2명<\/b>이 모두 <b>5번<\/b> 채점받았습니다/.test(q) && /type="password"/.test(q), '비밀번호를 넣기 전: 사람 수와 횟수만');
-  ok(!/홍길동|>x <|<table/.test(q) && !/홍길동/.test(p.t), '비밀번호를 넣기 전에는 아이디가 나오지 않음'); eq(p.h.get('cache-control'), 'no-store', '저장하지 않음');
-  p = await page('?range=all', 'soda_view=v1.zzzzzzz.' + 'W'.repeat(43)); ok(!/홍길동/.test(p.t), '틀린 쿠키');
-  { const k = seen.length; await page('?range=all', 'soda_view=x'); await page('?range=all', 'other=1'); eq(seen.length, k, '꼴이 다른 쿠키는 묻지도 않음'); }
-  p = await page('?range=all', 'a=1; soda_view=' + vt); q = part(p.t);
+  let q = await part(); ok(/회원별 발음 채점<\/h2>/.test(q) && !/평균|점수/.test(q), '점수는 나오지 않음');
   eq([...q.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(x => x.slice(1)), [['x <span class="tag">회원</span>', '4', '1분'], ['홍길동&lt;b&gt; <span class="tag">수강생</span>', '1', '1분 미만']], '아이디 · 채점 횟수 · 연습 시간. 많이 쓴 사람부터, 채점받지 않은 사람은 빼고, 글자는 안전하게');
-  ok(/아이디 가리기/.test(q) && !/type="password"|평균|점수/.test(q), '가리기 단추. 점수는 나오지 않음');
-  { const iso = d => new Date(d * 864e5).toISOString().slice(0, 10); q = part((await page(`?from=${iso(day - 3)}&to=${iso(day - 2)}`, 'soda_view=' + vt)).t); ok(/이 기간에 발음 채점을 받은 회원이 없습니다/.test(q) && !/홍길동/.test(q), '다른 기간에는 없음'); }
-  { const z = async s => { await env.DB.prepare('UPDATE aus_nutz SET z = ?1 WHERE who = ?2').bind(s, M1).run(); return />4<\/td><td>(.*?)<\/td>/.exec(part((await page('?range=today', 'soda_view=' + vt)).t))[1]; }, o = []; for (const s of [0, 29, 30, 89, 1799, 3599, 3660, 7200, 90061]) o.push(await z(s)); eq(o, ['1분 미만', '1분 미만', '1분', '1분', '30분', '1시간', '1시간 1분', '2시간', '25시간 1분'], '연습 시간의 꼴'); }
-  await env.DB.prepare("UPDATE aus_name SET name = 'teacher' WHERE who = ?1").bind(S1).run(); ok(/선생님 <span class="tag">관리자 로그인/.test(part((await page('?range=today', 'soda_view=' + vt)).t)), '관리자 화면에서 연 로그인');
-  await env.DB.prepare('DELETE FROM aus_name WHERE who = ?1').bind(S1).run(); ok(/이름 기록 전 <span class="tag">수강생/.test(part((await page('?range=today', 'soda_view=' + vt)).t)), '아이디를 모르는 수강생');
-  /* 비밀번호 넣기 */
-  const form = async (o, origin = HOST) => { const x = await W.fetch(new Request(HOST + '/report', { method: 'POST', headers: { ...(origin ? { Origin: origin } : {}), 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() }), env); return [x.status, x.headers.get('location'), x.headers.get('set-cookie')]; };
-  let f = await form({ pw: 'richtig', q: 'range=7&trange=30' }); eq(f.slice(0, 2), [303, '/report?range=7&trange=30#aus'], '맞으면 보던 기간으로');
-  ok(new RegExp('^soda_view=' + vt.replace(/\./g, '\\.') + '; Max-Age=(259\\d{4}); Path=/report; Secure; HttpOnly; SameSite=Lax$').test(f[2]), '쿠키: 30일, 스크립트가 읽지 못함');
-  f = await form({ pw: 'falsch', q: 'range=all' }); eq(f, [303, '/report?range=all&x=pw&left=4#aus', null], '틀림'); ok(/비밀번호가 맞지 않습니다\. 4번 더 틀리면/.test(part((await page('?range=all&x=pw&left=4')).t)), '틀렸다는 안내');
-  pwAns = [429, { error: 'locked', wait: 1 }]; eq((await form({ pw: 'x' }))[1], '/report?x=locked#aus', '잠김'); pwAns = [503, { error: 'noadmin' }]; eq((await form({ pw: 'x' }))[1], '/report?x=noadmin#aus', '비밀번호가 없음'); pwAns = [500, {}]; eq((await form({ pw: 'x' }))[1], '/report?x=net#aus', '회원 서버 오류'); pwAns = null;
-  eq((await form({ pw: 'richtig', q: 'range=all&next=https://boese.example&x=pw' }))[1], '/report?range=all#aus', '아는 칸만 돌려줌');
-  eq([(await form({ pw: 'richtig' }, 'https://boese.example'))[0], (await form({ pw: 'richtig' }, SITE))[0], (await form({ pw: 'richtig' }, ''))[0]], [403, 403, 403], '다른 곳에서 보낸 것은 받지 않음');
-  eq(await form({ out: 1, q: 'range=all' }), [303, '/report?range=all#aus', 'soda_view=; Max-Age=0; Path=/report; Secure; HttpOnly; SameSite=Lax'], '이 기기에서 가리기');
-  ok(!/<script/i.test(part((await page('?range=all&x=<script>&left=<script>')).t)), '주소에 넣은 글은 나오지 않음');
+  { const iso = d => new Date(d * 864e5).toISOString().slice(0, 10); q = await part(`?from=${iso(day - 3)}&to=${iso(day - 2)}`); ok(/<td colspan="3" class="empty">이 기간에 발음 채점을 받은 회원이 없습니다/.test(q) && !/홍길동/.test(q), '다른 기간에는 없음'); }
+  { const z = async s => { await env.DB.prepare('UPDATE aus_nutz SET z = ?1 WHERE who = ?2').bind(s, M1).run(); return />4<\/td><td>(.*?)<\/td>/.exec(await part('?range=today'))[1]; }, o = []; for (const s of [0, 29, 30, 89, 1799, 3599, 3660, 7200, 90061]) o.push(await z(s)); eq(o, ['1분 미만', '1분 미만', '1분', '1분', '30분', '1시간', '1시간 1분', '2시간', '25시간 1분'], '연습 시간의 꼴'); }
+  await env.DB.prepare("UPDATE aus_name SET name = 'teacher' WHERE who = ?1").bind(S1).run(); ok(/선생님 <span class="tag">관리자 로그인/.test(await part('?range=today')), '관리자 화면에서 연 로그인');
+  await env.DB.prepare('DELETE FROM aus_name WHERE who = ?1').bind(S1).run(); ok(/이름 기록 전 <span class="tag">수강생/.test(await part('?range=today')), '아이디를 모르는 수강생');
   /* 1년이 지나면 지움 */
   await env.DB.prepare("INSERT INTO aus_nutz (day, who, n) VALUES (?1, 'malt', 1), (?2, 'mneu', 1)").bind(day - 367, day - 366).run();
   await env.DB.prepare("INSERT INTO aus_name (who, name, t) VALUES ('malt', 'alt', 1), ('mneu', 'neu', 1)").run(); await G.logClean(env, day);
   eq([await all("SELECT who FROM aus_nutz WHERE who IN ('malt', 'mneu')"), await all("SELECT who FROM aus_name WHERE who IN ('malt', 'mneu')")], [[['mneu']], [['mneu']]], '366일까지 남김');
 }
-console.log('aus.test: ' + n + '개 통과');
+{ /* 통계 페이지는 관리자만(zugang.js) */
+  const { env } = await make(KEY); await score(env, { t: 'Tür' }); let seen = [], pwAns = null, down = '';
+  env.MEMBERS = { fetch: async (u, o) => { const b = JSON.parse(o.body); seen.push([String(u), o.method, b]); if (down === 'net') throw new Error('net'); if (down) return new Response('<html>', { status: 500 });
+    if (b.op === 'viewok') return new Response(JSON.stringify({ ok: b.vtok === VT }));
+    if (pwAns) return new Response(JSON.stringify(pwAns[1]), { status: pwAns[0] });
+    return b.pw === 'richtig' ? new Response(JSON.stringify({ ok: true, vtok: VT, exp: Date.now() + 30 * 864e5 })) : new Response('{"error":"pw","left":4}', { status: 401 }); } };
+  const get = async (q = '?range=all', cookie, m = 'GET') => { const x = await W.fetch(new Request(HOST + '/report' + q, { method: m, headers: cookie ? { Cookie: cookie } : {} }), env); return { st: x.status, h: x.headers, t: await x.text() }; };
+  const q0 = env.DB._stats.queries; let p = await get();
+  eq([p.st, /type="password"/.test(p.t), /관리자 전용 화면/.test(p.t), /role="alert"/.test(p.t)], [200, true, true, false], '비밀번호 화면'); eq(env.DB._stats.queries, q0, '통계를 읽지도 않음');
+  ok(!/<table|class="card|방문한 사람|누적 접속자|발음 채점|<svg|\d+명|\d+번/.test(p.t.slice(p.t.indexOf('<main>'))), '숫자도 표도 나오지 않음'); eq([p.h.get('cache-control'), p.h.get('x-robots-tag')], ['no-store', 'noindex, nofollow'], '저장하지 않고 검색에도 나오지 않음');
+  eq(seen, [['https://soda.internal/admin/api', 'POST', { op: 'viewok', vtok: '' }]], '회원 서버에 물음'); ok(p.t.includes('<input type="hidden" name="q" value="range=all">'), '보던 기간');
+  for (const c of ['soda_view=v1.zzzzzzz.' + 'W'.repeat(43), 'soda_view=x', 'soda_view=', 'xsoda_view=' + VT, 'other=1']) ok(/type="password"/.test((await get('?range=all', c)).t), '맞지 않는 쿠키: ' + c.slice(0, 20));
+  eq((await get('', '', 'DELETE')).st, 404, '다른 방법');
+  p = await get('?range=7&trange=30', 'a=1; soda_view=' + VT + '; b=2'); ok(/방문한 사람/.test(p.t) && /<h2 id="aus">/.test(p.t) && !/type="password"/.test(p.t), '들어간 브라우저'); ok(p.t.includes('<form method="post" action="/report"><input type="hidden" name="q" value="range=7&amp;trange=30"><button type="submit" name="out" value="1">나가기'), '나가기');
+  eq(p.h.get('cache-control'), 'no-store', '저장하지 않음');
+  for (const d of ['net', '500']) { down = d; p = await get('?range=all', 'soda_view=' + VT); ok(/type="password"/.test(p.t) && /회원 서버가 답하지 않습니다/.test(p.t) && !/방문한 사람/.test(p.t), '회원 서버가 답하지 않으면 열지 않고 알림: ' + d); } down = '';
+  { const m = env.MEMBERS; env.MEMBERS = undefined; p = await get('?range=all', 'soda_view=' + VT); ok(/회원 서버가 답하지 않습니다/.test(p.t) && !/방문한 사람/.test(p.t), '바인딩이 없어도 열지 않음'); env.MEMBERS = m; }
+  /* 비밀번호 넣기 */
+  const form = async (o, origin = HOST) => { const x = await W.fetch(new Request(HOST + '/report', { method: 'POST', headers: { ...(origin ? { Origin: origin } : {}), 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() }), env); return [x.status, x.headers.get('location'), x.headers.get('set-cookie')]; };
+  let f = await form({ pw: 'richtig', q: 'range=7&trange=30' }); eq(f.slice(0, 2), [303, '/report?range=7&trange=30'], '맞으면 보던 기간으로');
+  ok(new RegExp('^soda_view=' + VT.replace(/\./g, '\\.') + '; Max-Age=(259\\d{4}); Path=/report; Secure; HttpOnly; SameSite=Lax$').test(f[2]), '쿠키: 30일, 스크립트가 읽지 못함');
+  f = await form({ pw: 'falsch', q: 'range=all' }); eq(f, [303, '/report?range=all&x=pw&left=4', null], '틀림'); ok(/비밀번호가 맞지 않습니다\. 4번 더 틀리면/.test((await get('?range=all&x=pw&left=4')).t), '틀렸다는 안내'); ok(!/번 더 틀리면/.test((await get('?x=pw&left=9')).t), '많이 남았으면 수는 말하지 않음');
+  pwAns = [429, { error: 'locked', wait: 1 }]; eq((await form({ pw: 'x' }))[1], '/report?x=locked', '잠김'); pwAns = [503, { error: 'noadmin' }]; eq((await form({ pw: 'x' }))[1], '/report?x=noadmin', '비밀번호가 없음'); pwAns = [500, {}]; eq((await form({ pw: 'x' }))[1], '/report?x=net', '회원 서버 오류'); pwAns = null;
+  eq((await form({ pw: 'richtig', q: 'range=all&next=https://boese.example&x=pw' }))[1], '/report?range=all', '아는 칸만 돌려줌');
+  eq([(await form({ pw: 'richtig' }, 'https://boese.example'))[0], (await form({ pw: 'richtig' }, SITE))[0], (await form({ pw: 'richtig' }, ''))[0], (await form({ pw: 'richtig' }, 'null'))[0]], [403, 403, 303, 303], '다른 사이트에서 보낸 것은 받지 않음. 보낸 곳을 알려 주지 않는 브라우저는 받음');
+  eq(await form({ out: 1, q: 'range=all' }), [303, '/report?range=all', 'soda_view=; Max-Age=0; Path=/report; Secure; HttpOnly; SameSite=Lax'], '나가기');
+  for (const x of ['<script>', 'constructor', '__proto__']) { const t = (await get('?range=' + encodeURIComponent('"><script>') + '&x=' + encodeURIComponent(x) + '&left=' + encodeURIComponent('<script>'))).t; ok(!/<script|native code|role="alert"/i.test(t), '주소에 넣은 글은 나오지 않음: ' + x); }
+  /* 목차가 쓰는 수는 그대로 누구나 */
+  { const x = await W.fetch(new Request(HOST + '/stats', { headers: { Origin: SITE } }), env); eq([x.status, Object.keys(await x.json()).slice(0, 3)], [200, ['total', 'live', 'rate']], '목차의 접속자 수는 그대로'); }
+}
+console.log('aus.test: '  + n + '개 통과');

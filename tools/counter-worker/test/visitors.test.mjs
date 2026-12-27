@@ -6,10 +6,12 @@ import { pathToFileURL } from 'node:url';
 import { makeD1 } from '../../members-worker/test/d1.mjs';
 
 const W = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href)).default;
-const env = { DB: makeD1() };
+/* 통계 페이지는 관리자만 볼 수 있으므로(zugang.js) 들어간 브라우저의 쿠키를 붙이고, 그것을 확인하는 회원 서버는 흉내 냄. 잠그는 일은 aus.test.mjs 가 시험함 */
+const MEMBERS = { fetch: async () => new Response('{"ok":true}') }, OPEN = 'soda_view=v1.zzzzzzz.' + 'V'.repeat(43);
+const env = { DB: makeD1(), MEMBERS };
 const db = env.DB._db;
 const O = 'https://sophiadeutschakademie.github.io';
-const req = (m, p, body, ua) => W.fetch(new Request('https://soda-counter.example' + p, { method: m, body, headers: ua == null ? { Origin: O } : { Origin: O, 'User-Agent': ua } }), env);
+const req = (m, p, body, ua) => W.fetch(new Request('https://soda-counter.example' + p, { method: m, body, headers: { Origin: O, Cookie: OPEN, ...(ua == null ? {} : { 'User-Agent': ua }) } }), env);
 let n = 0;
 const ok = (c, m) => { assert.ok(c, m); n++; };
 let seq = 0;
@@ -24,7 +26,7 @@ ok(env.DB._stats.queries - q0 <= 100, '표를 처음 만드는 요청의 쿼리 
 {
   const W2 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?isolate=2')).default;
   q0 = env.DB._stats.queries;
-  res = await W2.fetch(new Request('https://soda-counter.example/report?range=all'), env);
+  res = await W2.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { Cookie: OPEN } }), env);
   ok(res.status === 200 && env.DB._stats.queries - q0 <= 50, '새 isolate의 첫 통계 페이지 쿼리 수 ' + (env.DB._stats.queries - q0));
 }
 ok(db.prepare("SELECT v FROM meta WHERE k = 'kinds_since'").get(), 'kinds_since 적음');
@@ -210,14 +212,14 @@ ok(!/<script/i.test(page2), '통계 페이지에 스크립트 없음');
 
 /* 예전 표(칸이 없는 표)로 시작해도 칸을 더하고 기록은 그대로 */
 const W2 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?old')).default;
-const env2 = { DB: makeD1() };
+const env2 = { DB: makeD1(), MEMBERS };
 env2.DB._db.exec('CREATE TABLE visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL)');
 env2.DB._db.prepare('INSERT INTO visitors VALUES (?, ?, ?)').run('a'.repeat(32), start(today - 2) + H, start(today - 1) + H);
 const r2 = await W2.fetch(new Request('https://soda-counter.example/stats', { headers: { Origin: O, 'User-Agent': UA.chrome } }), env2);
 const cols2 = env2.DB._db.prepare("SELECT name FROM pragma_table_info('visitors')").all().map(x => x.name).join(',');
 ok(r2.status === 200 && cols2 === 'vid,first,last,kind,land,src,cc,days', '예전 표에 칸을 더함: ' + cols2);
 ok(env2.DB._db.prepare('SELECT days FROM visitors').get().days === 2, '예전 기록의 방문 일수 채움');
-const r3 = await W2.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { 'User-Agent': UA.chrome } }), env2);
+const r3 = await W2.fetch(new Request('https://soda-counter.example/report?range=all', { headers: { 'User-Agent': UA.chrome, Cookie: OPEN } }), env2);
 ok(r3.status === 200 && (await r3.text()).includes('<h2>들어온 경로</h2>'), '예전 기록만 있어도 통계 페이지가 나옴');
 
 /* 접속자 추이 그래프: 오늘까지 여러 날이면 막대, 하루만 고르면 안내 문구. 막대 수 = 기록이 있는 날짜 수(최근 7일 안) */

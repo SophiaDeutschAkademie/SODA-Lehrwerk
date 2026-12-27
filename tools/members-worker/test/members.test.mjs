@@ -634,7 +634,7 @@ await t('/kv: 날짜별 학습 시각을 모아도 더 나중에 고친 값(rej)
   assert.equal(db.prepare("SELECT n FROM act WHERE uid = ? AND app = 'diktat'").get(C.uid).n, 2, '받아들이지 않은 값도 그 시각에 공부한 것');
 });
 let vtok;
-await t('보기 전용 표시(접속 통계의 「회원별 발음 채점」): 비밀번호로 받고, 회원관리에는 쓸 수 없음', async () => {
+await t('보기 전용 표시(접속 통계 페이지): 비밀번호로 받고, 회원관리에는 쓸 수 없음', async () => {
   const api = (b, o = '') => call(w, '/admin/api', b, { origin: o });
   let r = await api({ op: 'view', pw: 'nope' }); assert.deepEqual([r.st, r.j.error, r.j.left], [401, 'pw', 9]);
   r = await api({ op: 'view', pw: env.ADMIN_PASSWORD }); vtok = r.j.vtok;

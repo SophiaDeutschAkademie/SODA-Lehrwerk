@@ -19,9 +19,9 @@
    - GET  /stats   {total, live, rate}  total: 누적 접속자(기기·브라우저 기준), live: 최근 2분 안에 신호를 보낸 사람 수,
                    rate: 재방문율(%, 소수 한 자리). 어제까지 처음 온 사람 가운데 다른 날 다시 온 사람의 비율.
                    한 번 와서 1분이 안 되어 나간 브라우저는 빼고 셉니다(아래 「재방문을 세는 법」)
-   - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
+   - GET  /report  관리자용 접속 통계 페이지. 관리자 비밀번호를 넣은 브라우저에서만 열리고 그 밖에는 비밀번호 칸만 나옵니다(zugang.js). 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
-   - POST /report  통계 페이지의 「회원별 발음 채점」에서 회원관리 비밀번호를 넣거나(pw) 이 기기에서 가릴 때(out). 아이디는 비밀번호를 넣은 기기에서만 보입니다(aus-log.js)
+   - POST /report  통계 페이지의 비밀번호 화면에서 들어올 때(pw)와 나갈 때(out). zugang.js
    - POST /click   버튼을 누른 신호(2026.12.24). 본문: id, 둘째 줄 버튼 이름(CLICK_KEYS 에 있는 것만), 셋째 줄 표시(w 자동화 브라우저).
                    id는 /ping 과 같은 번호이고, 쿠키가 없는 브라우저이면 빈 줄입니다. 응답은 쓰지 않습니다.
                    지금은 목차 홈 탭의 학원 홈페이지 배너(homepage/banner)만 셉니다. 로봇의 신호는 적지 않습니다.
@@ -89,7 +89,8 @@
    누가 보냈는지(id · IP)는 적지 않습니다. */
 import { PUSH_TABLES, pushCheck, pushKey, pushPost, pushRun } from './push.js';
 import { AUS_TABLES, ausCheck, ausReport, ausScore, ausState, ausZeit } from './aus.js';
-import { LOG_CSS, logClean, logHtml, viewer, viewPost } from './aus-log.js';
+import { logClean, logHtml } from './aus-log.js';
+import { lockMain, outForm, viewer, viewPost } from './zugang.js';
 
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -242,11 +243,17 @@ export default {
     try {
       if (request.method === 'GET' && path === '/') return json({ ok: !!env.DB, service: 'soda-counter' }, 200, cors);
       if (!env.DB) return json({ error: 'nodb' }, 500, cors);
-      if (request.method === 'POST' && path === '/report') return await viewPost(env, request, url);      /* 통계 페이지 자신이 보내는 것만 받음 */
+      if (path === '/report') {      /* 접속 통계: 관리자만(zugang.js) */
+        if (request.method === 'POST') return await viewPost(env, request, url);
+        if (request.method !== 'GET') return json({ error: 'notfound' }, 404, cors);
+        const v = await viewer(env, request);
+        if (!v) return html(page(lockMain(url.searchParams, v === null)));
+        await schema(env);
+        return html(await report(env, url.searchParams));
+      }
       if (origin && !allowed) return json({ error: 'origin' }, 403, cors);
       await schema(env);
       if (request.method === 'GET' && path === '/stats') return json(await stats(env), 200, { ...cors, 'Cache-Control': 'public, max-age=15' });
-      if (request.method === 'GET' && path === '/report') return html(await report(env, url.searchParams, await viewer(env, request)));
       if (request.method === 'POST' && path === '/ans') {
         const st = await ansPost(env, await request.text());
         return json({ ok: st === 200 }, st, cors);
@@ -575,8 +582,7 @@ function pickTrendRange(q, today, firstDay, from, to) {
   return { from: Math.max(Math.min(r[0], e), e - TREND_MAX + 1), to: e };
 }
 
-/* me: 회원관리 비밀번호를 넣은 기기인지. 「회원별 발음 채점」에 아이디를 보여 줄 때만 씀(aus-log.js) */
-async function report(env, q, me) {
+async function report(env, q) {
   const now = Date.now(), today = dayOf(now);
   const h = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
@@ -669,7 +675,7 @@ async function report(env, q, me) {
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
   const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
-  const au = await ausReport(env, now), auLog = await logHtml(env, from, to, q, me);
+  const au = await ausReport(env, now), auLog = await logHtml(env, from, to);
   const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
     : '꺼져 있습니다. Cloudflare의 soda-counter Azure 와 연결하면 켜집니다(README 「발음 훈련」의 「채점을 켜는 방법」).';
   /* 2026년 12월의 수에는 켤 때 기준을 재고 점검한 것이 거의 다라서, 그달에만 알려 줌 */
@@ -747,99 +753,10 @@ async function report(env, q, me) {
   const sameYear = ymd(from).y === ymd(to).y;
   const periodLabel = from === to ? fullDay(from) : `${fullDay(from)} – ${sameYear ? dayLabel(to) : fullDay(to)}`;
 
-  return `<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>SODA Lehrwerk 접속 통계</title>
-<style>
-:root{color-scheme:light dark;--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--accent2:#7E8DBE;--onAccent:#fff;--track:#ECEDF3}
-@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--accent2:#5F6FA0;--onAccent:#14181E;--track:#232A3D}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
-main{max-width:760px;margin:0 auto;padding:44px 20px 60px}
-.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
-h1{margin:4px 0 6px;font-size:30px;line-height:1.25;letter-spacing:-.02em}
-.meta{margin:0 0 22px;font-size:13.5px;color:var(--sub)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 14px}
-.period{display:flex;align-items:center;gap:10px}
-.plabel{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
-.plabel strong{font-size:17px;letter-spacing:-.01em}
-.plabel span{margin-left:8px;font-size:13px;color:var(--sub);white-space:nowrap}
-.step{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:20px;line-height:1}
-a.step:hover{border-color:var(--accent);color:var(--accent)}
-.step.off{opacity:.28}
-.pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.f{display:flex;flex-direction:column;gap:3px;flex:1 1 140px;min-width:0;font-size:12px;font-weight:600;color:var(--sub)}
-.f input{width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
-.f input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.sep{padding-bottom:8px;color:var(--sub)}
-.pick button{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--onAccent);background:var(--accent);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5}
-a.chip:hover{border-color:var(--accent)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.card.full{grid-column:1/-1}
-.k{font-size:13px;font-weight:600;color:var(--sub)}
-.v{margin-top:2px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
-.v small{margin-left:2px;font-size:15px;font-weight:700}
-.mk{margin-left:2px;font-size:15px;font-weight:700;color:var(--sub)}
-.s{margin-top:4px;font-size:12.5px;color:var(--sub)}
-.total{margin:10px 2px 0;font-size:13px;color:var(--sub)}
-h2{margin:36px 0 10px;font-size:17px;letter-spacing:-.01em;scroll-margin-top:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
-th,td{padding:9px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-size:12.5px;font-weight:600;color:var(--sub)}
-tr:last-child td{border-bottom:0}
-tr.today td{font-weight:700}
-td.empty{text-align:center;color:var(--sub);padding:22px 16px}
-.tag{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:var(--track);color:var(--accent);font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
-.na{color:var(--faint)}
-.bars{padding:12px 16px}
-.bar{display:grid;grid-template-columns:64px 1fr 108px;align-items:center;gap:12px;padding:7px 0;font-size:14px}
-.bk{color:var(--sub);font-weight:600}
-.bt{height:10px;border-radius:999px;background:var(--track);overflow:hidden}
-.bt i{display:block;height:100%;border-radius:999px;background:var(--accent)}
-.bv{text-align:right;font-variant-numeric:tabular-nums}
-.bv em{font-style:normal;color:var(--sub);font-size:12.5px;margin-left:2px}
-.trend{padding:14px 12px 10px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 4px 6px;font-size:12.5px;color:var(--sub)}
-.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
-.legend .ln{background:var(--accent2)}
-.legend .lb{background:var(--accent)}
-.trend svg{display:block;width:100%;height:auto;font-family:inherit;font-variant-numeric:tabular-nums}
-.trend .tc{margin:0 4px 10px}
-.trend .tp{margin:0 4px 12px;padding-top:12px}
-.trend .emp{margin:14px 6px 8px}
-.trend .gl{stroke:var(--line);stroke-width:1}
-.trend .gt{font-size:12px;fill:var(--sub)}
-.trend .cn{fill:var(--accent2)}
-.trend .cb{fill:var(--accent)}
-.trend .hit{fill:transparent}
-.trend g:hover .hit{fill:var(--track);opacity:.55}
-.trend .tdy{opacity:.6}
-em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
-table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
-tr.none td{color:var(--faint)}
-.s a{color:inherit;font-weight:700}
-${LOG_CSS}.note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
-.notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
-.notes li{position:relative;margin:0 0 6px;padding-left:12px}
-.notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.days th,.days td{padding-left:5px;padding-right:5px}.days th:first-child,.days td:first-child{padding-left:10px}.days th:last-child,.days td:last-child{padding-right:10px}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
-</style>
-</head>
-<body>
-<main>
-<p class="eyebrow">SODA LEHRWERK</p>
+  return page(`<div class="top"><div><p class="eyebrow">SODA LEHRWERK</p>
 <h1>접속 통계</h1>
-<p class="meta">${timeLabel(now)} 기준 · 기기·브라우저 기준</p>
+<p class="meta">${timeLabel(now)} 기준 · 기기·브라우저 기준</p></div>
+${outForm(q)}</div>
 
 <section class="panel" aria-label="기간">
   <div class="period">
@@ -932,7 +849,107 @@ ${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장�
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
   <li>배너는 Lehrwerk 홈의 「PDF 교재」 아래에 있는 「소피아 독일어학원 홈페이지 바로가기」입니다. 한 사람이 여러 번 눌러도 누른 사람은 1명입니다. 표지의 학원 이름에 건 링크는 세지 않습니다.</li>
   <li>접속자 통계에는 이름·IP·학습 기록·들어온 주소 전체를 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다. 발음 채점만 아이디와 채점 횟수, 연습 시간을 적습니다.</li>
-</ul>
+</ul>`);
+}
+/* 통계 페이지와 비밀번호 화면(zugang.js 의 lockMain)의 틀 */
+function page(main) {
+  return `<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SODA Lehrwerk 접속 통계</title>
+<style>
+:root{color-scheme:light dark;--ink:#1E1E1E;--sub:#666;--faint:#8A8A86;--line:#E0E0DB;--card:#fff;--bg:#FAFAF8;--accent:#384568;--accent2:#7E8DBE;--onAccent:#fff;--track:#ECEDF3}
+@media (prefers-color-scheme:dark){:root{--ink:#ECEAE4;--sub:#A9B0BA;--faint:#7C8591;--line:#2A313B;--card:#1B2028;--bg:#14181E;--accent:#AEB9DD;--accent2:#5F6FA0;--onAccent:#14181E;--track:#232A3D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:44px 20px 60px}
+.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--sub)}
+h1{margin:4px 0 6px;font-size:30px;line-height:1.25;letter-spacing:-.02em}
+.meta{margin:0 0 22px;font-size:13.5px;color:var(--sub)}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.top button{margin-top:14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer}
+.lock{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;max-width:440px;padding:18px}
+.lock .f input{font-size:16px;padding:9px 12px}
+.er{flex:1 1 100%;margin:0;font-size:13.5px;font-weight:600;color:#C44B3A}
+@media (prefers-color-scheme:dark){.er{color:#F0907F}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;margin:0 0 14px}
+.period{display:flex;align-items:center;gap:10px}
+.plabel{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.plabel strong{font-size:17px;letter-spacing:-.01em}
+.plabel span{margin-left:8px;font-size:13px;color:var(--sub);white-space:nowrap}
+.step{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:20px;line-height:1}
+a.step:hover{border-color:var(--accent);color:var(--accent)}
+.step.off{opacity:.28}
+.pick{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.f{display:flex;flex-direction:column;gap:3px;flex:1 1 140px;min-width:0;font-size:12px;font-weight:600;color:var(--sub)}
+.f input{width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.f input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sep{padding-bottom:8px;color:var(--sub)}
+.pick button,.lock button{flex:none;font:inherit;font-size:14px;font-weight:700;color:var(--onAccent);background:var(--accent);border:0;border-radius:10px;padding:9px 18px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;line-height:1.5}
+a.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card.full{grid-column:1/-1}
+.k{font-size:13px;font-weight:600;color:var(--sub)}
+.v{margin-top:2px;font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.v small{margin-left:2px;font-size:15px;font-weight:700}
+.mk{margin-left:2px;font-size:15px;font-weight:700;color:var(--sub)}
+.s{margin-top:4px;font-size:12.5px;color:var(--sub)}
+.total{margin:10px 2px 0;font-size:13px;color:var(--sub)}
+h2{margin:36px 0 10px;font-size:17px;letter-spacing:-.01em;scroll-margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12.5px;font-weight:600;color:var(--sub)}
+tr:last-child td{border-bottom:0}
+tr.today td{font-weight:700}
+td.empty{text-align:center;color:var(--sub);padding:22px 16px}
+.tag{display:inline-block;margin-left:4px;padding:0 7px;border-radius:999px;background:var(--track);color:var(--accent);font-size:11.5px;font-weight:700;line-height:1.7;vertical-align:1px}
+.na{color:var(--faint)}
+.bars{padding:12px 16px}
+.bar{display:grid;grid-template-columns:64px 1fr 108px;align-items:center;gap:12px;padding:7px 0;font-size:14px}
+.bk{color:var(--sub);font-weight:600}
+.bt{height:10px;border-radius:999px;background:var(--track);overflow:hidden}
+.bt i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bv{text-align:right;font-variant-numeric:tabular-nums}
+.bv em{font-style:normal;color:var(--sub);font-size:12.5px;margin-left:2px}
+.trend{padding:14px 12px 10px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 4px 6px;font-size:12.5px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+.legend .ln{background:var(--accent2)}
+.legend .lb{background:var(--accent)}
+.trend svg{display:block;width:100%;height:auto;font-family:inherit;font-variant-numeric:tabular-nums}
+.trend .tc{margin:0 4px 10px}
+.trend .tp{margin:0 4px 12px;padding-top:12px}
+.trend .emp{margin:14px 6px 8px}
+.trend .gl{stroke:var(--line);stroke-width:1}
+.trend .gt{font-size:12px;fill:var(--sub)}
+.trend .cn{fill:var(--accent2)}
+.trend .cb{fill:var(--accent)}
+.trend .hit{fill:transparent}
+.trend g:hover .hit{fill:var(--track);opacity:.55}
+.trend .tdy{opacity:.6}
+em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
+table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
+tr.none td{color:var(--faint)}
+.s a{color:inherit;font-weight:700}
+.note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
+.notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
+.notes li{position:relative;margin:0 0 6px;padding-left:12px}
+.notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
+@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button,.lock button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.days th,.days td{padding-left:5px;padding-right:5px}.days th:first-child,.days td:first-child{padding-left:10px}.days th:last-child,.days td:last-child{padding-right:10px}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
+</style>
+</head>
+<body>
+<main>
+${main}
 </main>
 </body>
 </html>`;
