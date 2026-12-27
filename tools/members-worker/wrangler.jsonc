@@ -18,7 +18,9 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "soda-members", "database_id": "57aadfc0-f6e0-470b-b03e-a0ece9286fac" },
     // 학습 포탈 저장 서버(soda-sync)의 D1. 단어 암기 랭킹(/rang)에서 수강생의 VOKALAB 기록을 셀 때 읽기만 합니다
-    { "binding": "SYNC", "database_name": "soda-sync", "database_id": "3ca210f3-d8f6-45c7-953a-7560766f2859" }
+    { "binding": "SYNC", "database_name": "soda-sync", "database_id": "3ca210f3-d8f6-45c7-953a-7560766f2859" },
+    // 접속자 카운터(soda-counter)의 D1. 회원이 탈퇴할 때 그 회원의 발음 채점 기록을 지우는 데만 씁니다(2026.12.27)
+    { "binding": "COUNT", "database_name": "soda-counter", "database_id": "7c852f98-27bc-4b30-839e-740b3d2781ba" }
   ],
   // 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔 — 접속자 카운터와 같게
   "observability": {

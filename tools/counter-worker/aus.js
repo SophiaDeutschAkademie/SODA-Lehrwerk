@@ -2,7 +2,7 @@
    설명은 저장소 README 의 「발음 훈련」에 있습니다. 화면은 aussprachetraining/.
 
    하는 일: 학습자가 따라 말한 짧은 녹음을 받아 Microsoft Azure Speech 의 발음 평가에 넘기고, 돌아온 점수를 추려서 돌려줍니다.
-   녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이뿐입니다.
+   녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이, 그리고 누가 무엇을 몇 번 말해 몇 점을 받았는지입니다(aus-log.js. 선생님이 접속 통계 페이지에서 봄).
 
    Azure 에 들어가는 방법 두 가지. 둘 다 있으면 열쇠를 씁니다
      열쇠 없이   aus-id.js 의 설명대로 Azure 의 관리 ID 와 연결합니다(지금 쓰는 방법). 적어 둘 비밀이 없습니다
@@ -15,9 +15,11 @@
    주소     GET  /aus/state   { on }            채점할 수 있는지. Azure 와 연결되어 있고 이번 달 양이 남았으면 true
             GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 연결을 고친 뒤 이 주소를 열어 보면 됩니다
             POST /aus/score   multipart/form-data  t 읽은 글(낱말부터 한 문단까지), k 로그인 토큰(aus-wer.js), a 녹음(WAV, 16kHz 모노 16비트, 30초까지)
+                              u 소리 · 글의 id, m 종류(w 낱말 · s 문장 · r 이어서 읽기), o 이어서 읽기의 몇 번째 토막, n 학습 포탈 아이디: 누가 무엇을 채점받았는지 적을 때 씀(aus-log.js)
                               → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수], 시작, 길이]] }
                               표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음. 시작 · 길이는 100분의 1초(읽지 않은 낱말에는 없음)
                               30초는 Microsoft 가 발음 평가에 정한 끝이라, 더 긴 글은 화면이 쉬는 자리에서 나눠 보냅니다
+            POST /aus/note    { k, u, m, t, s 화면에 나온 점수 } 방금 채점한 것의 점수를 적음(aus-log.js)
                               → { ok: false, e: 'login' 로그인하지 않았거나 끝남 · 'silent' 소리가 없음 · 'off' 꺼져 있음 · 'full' 이번 달 양을 다 씀 · 'day' 오늘 양을 다 씀 · 'zeit' 오늘 연습 시간 30분을 다 씀 · 'busy' 붐빔 · 'azure' 그 밖의 오류 }
 
    하루 연습 시간(2026.12.27): 한 사람이 말하기를 연습하는 시간은 하루 30분까지입니다(ZEIT). 말하기 화면에 있던 시간은 화면이 재어서 새로 늘어난 만큼(초)을 z 로 알리고,
@@ -28,12 +30,13 @@
 
    누가 쓰나: Lehrwerk 회원과 학습 포탈 학생만 채점받습니다(2026.12.27). 화면이 보낸 로그인 토큰을 aus-wer.js 가 회원 서버 · 학습 저장 서버에 물어 확인합니다.
    막아 둔 것: 사이트에서 보낸 요청만 받고(Origin), 읽은 글은 사이트의 문단 길이까지만, 한 사람이 하루 300번 · 소리 10분 · 한 인터넷 주소에서 하루 3,000번까지입니다.
-   누구인지와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다.
+   하루의 끝을 셀 때 쓰는 표(aus_who)에는 누구인지와 인터넷 주소를 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다.
    기준 재기: 모범 음성을 재는 일(tools/probe.html)에만 쓰는 표 aus_pass 가 있습니다. 여기에 적어 둔 글은 로그인 없이 적어 둔 수만큼 채점하고 결과를 그 줄에 적습니다.
    평소에는 비어 있고, 잴 때 D1 에 줄을 넣었다가 끝나면 지웁니다. */
 
 import { idBound, idPlace, idToken } from './aus-id.js';
 import { who, whoCheck } from './aus-wer.js';
+import { LOG_TABLES, logScore, logZeit } from './aus-log.js';
 
 const SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/';
 const HOURS = 4.8, MAX_S = 30, MIN_S = 0.2, PER_WHO = 300, WHO_S = 600, PER_IP = 3000, PER_CHECK = 60;
@@ -52,7 +55,9 @@ export const AUS_TABLES = [
   /* region = 「열쇠의 해시 앞 16자|찾은 지역(없으면 빈 글자)|찾아본 때」. azure 는 aus-id.js */
   'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
   /* 기준 재기: t 글, v 목소리(f · m), n 남은 횟수, r 마지막 결과(정확도 · 유창성 · 완성도 · 종합|낱말마다 「낱말:정확도:표시:시작:길이」) */
-  "CREATE TABLE IF NOT EXISTS aus_pass (t TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, r TEXT NOT NULL DEFAULT '', PRIMARY KEY (t, v))"
+  "CREATE TABLE IF NOT EXISTS aus_pass (t TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, r TEXT NOT NULL DEFAULT '', PRIMARY KEY (t, v))",
+  /* 누가 무엇을 얼마나 채점받았는지 */
+  ...LOG_TABLES
 ];
 /* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */
 const REGIONS = ('koreacentral japaneast southeastasia eastasia japanwest australiaeast centralindia eastus eastus2 westus westus2 westus3 centralus northcentralus southcentralus westcentralus ' +
@@ -170,15 +175,22 @@ export function pick(j) {
 
 /* ───────── 쓴 양 ───────── */
 async function used(env, now) { return num((await env.DB.prepare('SELECT ms FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {}).ms); }
-async function add(env, now, day, ms, err) {
-  if (!err) await env.DB.prepare('INSERT INTO aus_tag (day, n, ms) VALUES (CAST(?1 AS INTEGER), 1, ?2) ON CONFLICT (day) DO UPDATE SET n = aus_tag.n + 1, ms = aus_tag.ms + excluded.ms').bind(day, Math.round(ms)).run();
-  return env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : 1, Math.round(ms), err ? 1 : 0).run();
+/* more: 함께 적을 문장들(aus-log.js) */
+function add(env, now, day, ms, err, more) {
+  const st = [env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : 1, Math.round(ms), err ? 1 : 0)];
+  if (!err) st.push(env.DB.prepare('INSERT INTO aus_tag (day, n, ms) VALUES (CAST(?1 AS INTEGER), 1, ?2) ON CONFLICT (day) DO UPDATE SET n = aus_tag.n + 1, ms = aus_tag.ms + excluded.ms').bind(day, Math.round(ms)));
+  return env.DB.batch(st.concat(more || []));
+}
+/* 답을 보낸 뒤에 적기(데이터베이스가 멀어 적는 동안 학습자가 기다리지 않게). 시험처럼 ctx 가 없으면 다 적고 답함 */
+async function later(ctx, p) {
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p.catch(e => console.error('발음 채점 기록: ' + (e && e.message))));
+  else await p;
 }
 /* 오늘 쓴 횟수를 하나 올림(소리 길이는 secs 초, 연습 시간은 z 초만큼) → { ok: 아직 넘지 않음, z: 오늘 연습한 시간(초) } */
 const UP = 'INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), ?2, CAST(?3 AS INTEGER)) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + excluded.n RETURNING n';
-async function room(env, day, id, ip, secs, z) {
+async function room(env, now, day, id, ip, secs, z) {
   const a = await hash(day + '|' + id), b = 'i' + await hash(day + '|' + ip), up = (k, n) => env.DB.prepare(UP).bind(day, k, n);
-  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), up('v' + a, 1), up('s' + a, secs), up(b, 1), up('z' + a, z)]);
+  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), up('v' + a, 1), up('s' + a, secs), up(b, 1), up('z' + a, z), ...logZeit(env, day, now, id, z)]);
   const n = r.map(x => num((x.results && x.results[0] || {}).n));
   return { ok: n[1] <= PER_WHO && n[2] <= WHO_S && n[3] <= PER_IP, z: n[4] };
 }
@@ -206,10 +218,10 @@ export async function ausZeit(env, request, now, day) {
   try { f = await request.formData(); } catch (e) { return [400, { ok: false, e: 'input' }]; }
   const w = await who(env, f.get('k'), now);
   if (!w.id) return [200, { ok: false, e: w.e }];
-  const r = await env.DB.prepare(UP).bind(day, 'z' + await hash(day + '|' + w.id), secsOf(f.get('z'))).first();
-  return [200, { ok: true, z: [num((r || {}).n), ZEIT] }];
+  const z = secsOf(f.get('z')), r = await env.DB.batch([env.DB.prepare(UP).bind(day, 'z' + await hash(day + '|' + w.id), z), ...logZeit(env, day, now, w.id, z)]);
+  return [200, { ok: true, z: [num((r[0].results[0] || {}).n), ZEIT] }];
 }
-export async function ausScore(env, request, now, day) {
+export async function ausScore(env, request, now, day, ctx) {
   const c = await conf(env, now);
   if (!c.on) return [200, { ok: false, e: 'off' }];
   if (num(request.headers.get('Content-Length')) > 1000000) return [413, { ok: false, e: 'input' }];
@@ -225,7 +237,7 @@ export async function ausScore(env, request, now, day) {
   if (await used(env, now) + bill(secs) > c.max) return [200, { ok: false, e: 'full' }];
   let z = {};
   if (!free) {
-    const r = await room(env, day, w.id, request.headers.get('CF-Connecting-IP') || '', Math.ceil(secs), secsOf(f.get('z')));
+    const r = await room(env, now, day, w.id, request.headers.get('CF-Connecting-IP') || '', Math.ceil(secs), secsOf(f.get('z')));
     z = { z: [r.z, ZEIT] };
     if (r.z > ZEIT + ZEIT_MORE) return [200, { ok: false, e: 'zeit', ...z }];
     if (!r.ok) return [200, { ok: false, e: 'day', ...z }];
@@ -235,9 +247,9 @@ export async function ausScore(env, request, now, day) {
     await add(env, now, day, 0, true);
     return [200, { ok: false, e: st === 429 ? 'busy' : 'azure', st, ...z }];
   }
-  await add(env, now, day, bill(secs), false);
-  const o = pick(j);
-  if (!o || (j.RecognitionStatus && j.RecognitionStatus !== 'Success')) return [200, { ok: false, e: 'silent', ...z }];
+  const o = pick(j), good = !!o && (!j.RecognitionStatus || j.RecognitionStatus === 'Success');
+  await later(ctx, add(env, now, day, bill(secs), false, good && !free ? logScore(env, day, now, w, f, text, secs) : []));
+  if (!good) return [200, { ok: false, e: 'silent', ...z }];
   if (free) await env.DB.prepare('UPDATE aus_pass SET r = ?3 WHERE t = ?1 AND v = ?2').bind(text, v, o.s.join(' ') + '|' + o.w.map(x => [x[0], x[1], x[2], x[4] || 0, x[5] || 0].join(':')).join(' ')).run();
   return [200, { ok: true, ...o, ...z }];
 }

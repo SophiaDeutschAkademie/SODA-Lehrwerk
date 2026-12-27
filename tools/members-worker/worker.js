@@ -9,6 +9,7 @@
    Cloudflare 설정
    - D1 데이터베이스 soda-members를 이 Worker에 바인딩합니다. 변수 이름은 DB입니다. 표는 첫 요청 때 자동으로 만듭니다.
    - 학습 포탈 저장 서버의 D1 soda-sync를 변수 이름 SYNC로 함께 바인딩합니다. 단어 암기 랭킹에서 읽기만 하고, 없으면 회원만으로 셉니다.
+   - 접속자 카운터의 D1 soda-counter를 변수 이름 COUNT로 바인딩합니다. 회원이 탈퇴할 때 그 회원의 발음 채점 기록(aus_log · aus_name)을 지우는 데만 씁니다.
    - 비밀 변수 ADMIN_PASSWORD: 선생님용 회원관리 화면(/admin)의 비밀번호. 넣지 않으면 회원관리 화면에 들어갈 수 없습니다.
 
    회원 정보
@@ -35,7 +36,7 @@
    - POST /password         {tok, pk, npk}  비밀번호 바꾸기. 이 기기 말고 다른 기기의 로그인은 끝납니다
    - POST /recover          {login, rc, npk} → {ok, uid, login, tok, exp, rc}       복구 코드로 새 비밀번호. 새 복구 코드를 줍니다
    - POST /recovery-code    {tok, pk} → {ok, rc}  복구 코드 새로 만들기
-   - POST /withdraw         {tok, pk}  회원 탈퇴. 계정과 학습 기록을 바로 지웁니다
+   - POST /withdraw         {tok, pk}  회원 탈퇴. 계정과 학습 기록, 접속자 카운터에 적힌 발음 채점 기록을 바로 지웁니다
    - POST /recovery-request {login, contact, note, dev:{tok, uids}, hp} → {ok, mailed[, again][, notice]}  복구 신청
                             서버가 메일을 보내지 못하면 notice(계정 정보를 뺀 알림)를 주어 신청 화면이 대신 보냅니다
    - POST /kv, /sync        학습 기록 저장. 학습 포탈 저장 서버(soda-sync)와 같은 형식이고 tok만 회원 로그인 토큰입니다.
@@ -44,6 +45,7 @@
    - GET  /admin            선생님용 회원관리 화면(복구 신청·명단·검색·가입 통계·CSV 내려받기·회원별 학습 기록). ADMIN_PASSWORD로 들어갑니다
                             복구 신청 메일의 링크는 /admin#r=신청번호, 회원별 학습 기록은 /admin#m=아이디 로 바로 보여 줍니다
    - POST /admin/api        회원관리 화면이 씁니다(이 서버 주소에서 연 화면만)
+                            op view · viewok 는 접속 통계 페이지(soda-counter 의 /report)가 「발음 채점」의 아이디를 보여 줄 때 Cloudflare 안에서 부릅니다
 
    저장하는 것: 아이디, 비밀번호 키의 해시, 복구 코드의 해시, 가입·마지막 로그인·마지막 학습 시각, 학습 앱이 브라우저에 저장하던 학습 기록,
    날짜별 가입·탈퇴 수, 앱별 학습 날짜·시각(1년이 지나면 지움). 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
@@ -74,6 +76,7 @@ const REQ_MAX_MS = 90 * DAY;           // 처리하지 않은 복구 신청도 �
 const MAIL_URL = 'https://script.google.com/macros/s/AKfycbxMAWjrhVgLqgKBYa3tZBIxbfnQ7Y1DYzmKO9fOonJbSdHE6_g1TDEXeykziZo1ujTt7g/exec';
 const SYNC_TOUCH_MS = 10 * 60000;      // 마지막 학습 시각은 10분에 한 번만 고침
 const ADMIN_TTL = 12 * 3600000;
+const VIEW_TTL = 30 * DAY;             // 접속 통계 페이지의 보기 전용 표시를 쓰는 기간
 const LIST_PAGE = 50;
 const LOGIN_RE = /^[a-z0-9][a-z0-9._-]{3,19}$/;
 const PK_RE = /^[A-Za-z0-9+/]{43}=$/;
@@ -520,6 +523,7 @@ async function withdraw(b, env, cors) {
   const bad = await confirmPk(env, u, pkBytes(b.pk), cors);
   if (bad) return bad;
   const DB = env.DB, now = Date.now();
+  await forgetAus(env, 'm' + u.uid);
   await DB.batch([
     DB.prepare('DELETE FROM kv WHERE sid = ?1').bind(u.uid),
     DB.prepare('DELETE FROM kvrev WHERE sid = ?1').bind(u.uid),
@@ -532,6 +536,14 @@ async function withdraw(b, env, cors) {
     DB.prepare('INSERT INTO daily (day, signups, withdrawals) VALUES (CAST(?1 AS INTEGER), 0, 1) ON CONFLICT (day) DO UPDATE SET withdrawals = withdrawals + 1').bind(kstDay(now))
   ]);
   return json({ ok: true }, 200, cors);
+}
+/* 접속자 카운터에 적힌 이 회원의 발음 채점 기록 지우기. 그쪽 데이터베이스가 답하지 않아도 탈퇴는 막지 않음(한 번 더 해 보고 넘어감) */
+async function forgetAus(env, who) {
+  if (!env.COUNT) return;
+  for (let i = 0; i < 2; i++) {
+    try { await env.COUNT.batch(['aus_log', 'aus_name'].map(t => env.COUNT.prepare(`DELETE FROM ${t} WHERE who = ?1`).bind(who))); return; }
+    catch (e) { if (i) console.error('탈퇴: 발음 채점 기록을 지우지 못함 ' + who + ' ' + (e && e.message)); }
+  }
 }
 
 /* ---------- 복구 신청: 복구 코드도 잃어버린 회원이 선생님께 ---------- */
@@ -830,6 +842,18 @@ async function adminOk(env, atok) {
   try { return await crypto.subtle.verify('HMAC', await signKey(env), b64uDec(m[2]), enc.encode('a1.' + m[1] + '.' + await pwPrint(env))); }
   catch (e) { return false; }
 }
+/* 보기 전용 표시(2026.12.27): 접속 통계 페이지에서 비밀번호를 넣은 기기가 30일 동안 「발음 채점」의 아이디를 볼 때 씁니다.
+   관리자 토큰(a1)과 꼴이 달라 회원관리에는 쓸 수 없고, ADMIN_PASSWORD를 바꾸면 함께 무효가 됩니다 */
+async function viewToken(env, exp) {
+  const p = 'v1.' + exp.toString(36), sig = new Uint8Array(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(p + '.' + await pwPrint(env))));
+  return p + '.' + b64u(sig);
+}
+async function viewOk(env, tok) {
+  const m = env.ADMIN_PASSWORD && /^v1\.([0-9a-z]{1,12})\.([A-Za-z0-9_-]{43})$/.exec(String(tok || ''));
+  if (!m || !(parseInt(m[1], 36) > Date.now())) return false;
+  try { return await crypto.subtle.verify('HMAC', await signKey(env), b64uDec(m[2]), enc.encode('v1.' + m[1] + '.' + await pwPrint(env))); }
+  catch (e) { return false; }
+}
 
 async function admin(request, env, url, path, origin) {
   try {
@@ -841,6 +865,8 @@ async function admin(request, env, url, path, origin) {
     await schema(env);
     const op = String(b.op || '');
     if (op === 'login') return await adminLogin(b, env);
+    if (op === 'view') return await adminView(b, env);
+    if (op === 'viewok') return json({ ok: await viewOk(env, b.vtok) }, 200, {});
     if (!(await adminOk(env, b.atok))) return json({ error: 'auth' }, 401, {});
     if (op === 'stats') return json(await adminStats(env), 200, {});
     if (op === 'list') return json(await adminList(env, b), 200, {});
@@ -857,7 +883,8 @@ async function admin(request, env, url, path, origin) {
   }
 }
 
-async function adminLogin(b, env) {
+/* 관리자 비밀번호 확인. 맞으면 null, 아니면 돌려줄 답 */
+async function adminPw(b, env) {
   if (!env.ADMIN_PASSWORD) return json({ error: 'noadmin' }, 503, {});
   const DB = env.DB, now = Date.now();
   let f = { n: 0, at: 0 };
@@ -870,8 +897,19 @@ async function adminLogin(b, env) {
     return json({ error: 'pw', left: Math.max(0, LOCK_FAILS - n) }, 401, {});
   }
   await DB.prepare("DELETE FROM sys WHERE k = 'admin-fails'").run();
-  const exp = now + ADMIN_TTL;
+  return null;
+}
+async function adminLogin(b, env) {
+  const bad = await adminPw(b, env);
+  if (bad) return bad;
+  const exp = Date.now() + ADMIN_TTL;
   return json({ ok: true, atok: await adminToken(env, exp), exp }, 200, {});
+}
+async function adminView(b, env) {
+  const bad = await adminPw(b, env);
+  if (bad) return bad;
+  const exp = Date.now() + VIEW_TTL;
+  return json({ ok: true, vtok: await viewToken(env, exp), exp }, 200, {});
 }
 
 const ACTIVE = 'MAX(COALESCE(m.last_login, 0), COALESCE(m.last_sync, 0))';

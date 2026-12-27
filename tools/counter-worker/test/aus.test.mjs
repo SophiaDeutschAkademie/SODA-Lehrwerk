@@ -2,6 +2,7 @@
 // Azure 로 나가는 요청은 env.AUS_FETCH 로 가로채므로 실제 채점은 하지 않습니다.
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { makeD1 } from '../../members-worker/test/d1.mjs';
 
@@ -157,7 +158,7 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   env.gone.add(b); eq([(await score(env, { k: b })).j, log.length], [NO, 3], '끝난 로그인은 채점하지 않음');
   env.gone.delete(b); ok((await score(env, { k: b })).j.ok, '틀린 답은 기억하지 않음');
   env.gone.add(a); const T = Date.now();
-  eq([await w.who(env, a, T + 500000), await w.who(env, a, T + 700000)], [{ id: 'm' + '64'.repeat(10) }, { e: 'login' }], '10분이 지나면 다시 물어봄');
+  eq([await w.who(env, a, T + 500000), await w.who(env, a, T + 700000)], [{ id: 'm' + '64'.repeat(10), name: 'x' }, { e: 'login' }], '10분이 지나면 다시 물어봄');
   for (const d of ['net', '500']) { env.down = d; eq((await score(env, { k: 'f'.repeat(43) })).j, { ok: false, e: 'azure' }, '확인하는 서버가 답하지 않으면 채점하지 않음: ' + d); }
   env.down = '';
   eq([await w.who({ ...env, MEMBERS: undefined }, 'g'.repeat(43), T), await w.who({ ...env, PORTAL: undefined }, PTOK.replace('S', 'T'), T)], [{ e: 'azure' }, { e: 'azure' }], '바인딩이 없으면 채점하지 않음');
@@ -338,5 +339,88 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   const h = async e => (await (await W.fetch(new Request(HOST + '/report'), e)).text());
   let t = await h(env); ok(/이번 달 발음 채점<\/div><div class="v">1<small>번/.test(t) && /한 달 288분까지/.test(t), '통계: 채점한 수와 한 달 양');
   const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /Azure 와 연결하면 켜집니다/.test(t), '통계: 꺼져 있을 때 안내');
+}
+{ /* 누가 무엇을 얼마나 채점받았는지(aus-log.js) */
+  const G = await import(pathToFileURL(path.join(path.dirname(file), 'aus-log.js')).href), rq = createRequire(import.meta.url), site = path.resolve(path.dirname(file), '../../aussprachetraining/data');
+  globalThis.window = {}; rq(path.join(site, 'laute.js')); rq(path.join(site, 'texte.js'));
+  eq(globalThis.window.AUS_DATA.units.filter(u => G.unitName(u.id) !== u.t).map(u => u.id), [], '소리 이름이 자료와 같음');
+  eq(globalThis.window.AUS_TEXTE.texte.filter(u => G.unitName(u.id) !== u.id.slice(0, 2).toUpperCase() + ' ' + u.t).map(u => u.id), [], '글 이름이 자료와 같음');
+  eq([G.unitName('x'), G.unitName('constructor'), G.unitName('a1-7'), G.unitName('')], ['', '', '', ''], '없는 이름');
+  const { env } = await make(KEY), M1 = 'm' + '61'.repeat(10), S1 = 's' + 'c'.repeat(20);
+  const members = env.MEMBERS, vt = 'v1.zzzzzzz.' + 'V'.repeat(43), seen = []; let pwAns = null;
+  env.MEMBERS = { fetch: async (u, o) => { const b = JSON.parse(o.body); if (!String(u).endsWith('/admin/api')) return members.fetch(u, o); seen.push(b);
+    if (b.op === 'viewok') return new Response(JSON.stringify({ ok: b.vtok === vt }), { status: 200 });
+    if (pwAns) return new Response(JSON.stringify(pwAns[1]), { status: pwAns[0] });
+    return b.pw === 'richtig' ? new Response(JSON.stringify({ ok: true, vtok: vt, exp: Date.now() + 30 * 864e5 })) : new Response('{"error":"pw","left":4}', { status: 401 }); } };
+  const post = async (to, o, { k = TOK, origin = SITE, ctx, a } = {}) => { const f = new FormData(); if (k) f.append('k', k); for (const x in o) f.append(x, String(o[x])); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
+    const r = await W.fetch(new Request(HOST + to, { method: 'POST', headers: { 'User-Agent': UA, 'CF-Connecting-IP': '1.2.3.4', ...(origin ? { Origin: origin } : {}) }, body: f }), env, ctx); return { st: r.status, j: await r.json() }; };
+  const say = (o, x = {}) => post('/aus/score', { t: 'müde', z: 0, ...o }, { a: wav(1.5), ...x }), rows = async (w = '1=1') => (await env.DB.prepare('SELECT * FROM aus_log WHERE ' + w + ' ORDER BY who, u, k, i').all()).results.map(x => ({ ...x }));
+  /* 회원: 아이디는 회원 서버가 알려 준 것만 */
+  ok((await say({ t: 'Tür', u: 'ue', m: 'w', n: 'falsch', z: 20 })).j.ok, '채점');
+  let r = await rows(); eq(r.map(x => [x.who, x.u, x.k, x.i, x.n, x.ms, x.c]), [[M1, '', 'z', '', 0, 20000, 0], [M1, 'ue', 'w', 'Tür', 1, 1500, 0]], '낱말 하나와 연습 시간');
+  eq((await env.DB.prepare('SELECT who, name FROM aus_name').all()).results.map(x => [x.who, x.name]), [[M1, 'x']], '회원의 아이디');
+  /* 점수는 화면에 나온 것 */
+  eq((await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 48 })).j, { ok: true }, '점수');
+  eq((await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 99 })).j, { ok: false }, '채점한 수보다 많이 적지 않음');
+  eq((await post('/aus/note', { u: 'ue', m: 'w', t: 'müde', s: 99 })).j, { ok: false }, '채점한 적이 없는 낱말');
+  await say({ t: 'Tür', u: 'ue', m: 'w', z: 5 }); await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 83 });
+  r = (await rows("k = 'w'"))[0]; eq([r.n, r.ms, r.c, r.p, r.b, r.l], [2, 3000, 2, 131, 83, 83], '두 번째: 횟수 · 길이 · 점수의 합 · 가장 높은 점수 · 마지막 점수');
+  await say({ t: 'Tür', u: 'ue', m: 'w' }); await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 60 }); r = (await rows("k = 'w'"))[0]; eq([r.b, r.l], [83, 60], '가장 높은 점수는 그대로');
+  for (const [o, m] of [[{ s: '' }, '빈 점수'], [{ s: 101 }, '100 넘음'], [{ s: -1 }, '0 아래'], [{ s: 'x' }, '글자'], [{ s: 50, t: '' }, '글이 없음']]) eq((await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', ...o })).st, 400, '받지 않는 점수: ' + m);
+  eq([(await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 5 }, { k: '' })).j.e, (await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 5 }, { origin: 'https://boese.example' })).st, (await post('/aus/note', { u: 'ue', m: 'w', t: 'Tür', s: 5 }, { origin: '' })).st], ['login', 403, 403], '로그인하지 않았거나 다른 사이트');
+  /* 학습 포탈 학생: 화면이 알려 준 아이디. 토막을 나눠 읽은 글은 한 번 */
+  const T1 = 'Hallo, ich heiße Mina und komme aus Korea. Ich wohne in Bonn.';
+  await say({ t: T1, u: 'a1-1', m: 'r', o: 0, n: '  홍길동<b>\n' }, { k: PTOK }); await say({ t: 'Ich wohne in Bonn.', u: 'a1-1', m: 'r', o: 1, n: '홍길동<b>' }, { k: PTOK });
+  eq((await post('/aus/note', { u: 'a1-1', m: 'r', t: '', s: 77 }, { k: PTOK })).j.ok, true, '이어서 읽기의 점수');
+  r = await rows("who = '" + S1 + "'"); eq(r.map(x => [x.u, x.k, x.i, x.n, x.ms, x.c, x.p]), [['a1-1', 'r', '', 1, 3000, 1, 77]], '나눠 보낸 낭독은 한 번');
+  eq((await env.DB.prepare('SELECT name FROM aus_name WHERE who = ?1').bind(S1).first()).name, '홍길동<b>', '포탈 아이디(앞뒤 빈칸과 줄바꿈은 뺌)');
+  /* 예전 화면(id 와 종류를 보내지 않음) · 모르는 id */
+  await say({ t: 'gut' }); await say({ t: 'Ich bin müde.' }); await say({ t: T1 }); await say({ t: 'gut', u: '../x', m: 'q' });
+  eq((await rows("u = '' AND k <> 'z'")).map(x => [x.k, x.i, x.n]), [['r', '', 1], ['s', 'Ich bin müde.', 1], ['w', 'gut', 2]], '글을 보고 종류를 가림');
+  /* 알아듣지 못함 · 오류 · 기준 재기는 적지 않음 */
+  const before = (await rows()).reduce((a, x) => a + x.n, 0);
+  env.answers = [{ status: 200, j: { RecognitionStatus: 'InitialSilenceTimeout' } }]; eq((await say({ t: 'Öl', u: 'oe', m: 'w' })).j.e, 'silent', '알아듣지 못함');
+  env.answers = [{ status: 400 }]; eq((await say({ t: 'Öl', u: 'oe', m: 'w' })).j.e, 'azure', '오류');
+  await env.DB.prepare("INSERT INTO aus_pass (t, v, n) VALUES ('Öl', 'f', 1)").run(); ok((await say({ t: 'Öl', v: 'f' }, { k: '' })).j.ok, '기준 재기');
+  eq((await rows()).reduce((a, x) => a + x.n, 0), before, '적지 않음');
+  /* 연습 시간만 */
+  await post('/aus/zeit', { z: 35 }); await post('/aus/zeit', { z: 0 }); eq((await rows("k = 'z' AND who = '" + M1 + "'")).map(x => x.ms), [60000], '연습 시간을 더함');
+  /* 답을 먼저 보내고 적음. 아직 적히는 중이면 점수는 기다렸다가 다시 봄 */
+  { const jobs = [], a = await say({ t: 'schön', u: 'oe', m: 'w' }, { ctx: { waitUntil: p => jobs.push(p) } });
+    eq([a.j.ok, jobs.length], [true, 1], '적는 일은 뒤로 미룸'); await Promise.all(jobs); eq((await rows("i = 'schön'")).length, 1, '적힘'); }
+  { const real = env.DB, day = Math.floor((Date.now() + 5 * 36e5) / 864e5); let k = 0;
+    env.DB = { batch: l => real.batch(l), prepare: q => { if (/^UPDATE aus_log/.test(q) && ++k === 2) real.prepare("INSERT INTO aus_log (day, who, u, k, i, n) VALUES (?1, ?2, 'oe', 'w', 'Öl', 1)").bind(day, M1).run(); return real.prepare(q); } };
+    const a = await post('/aus/note', { u: 'oe', m: 'w', t: 'Öl', s: 90 }); env.DB = real; eq([a.j.ok, k], [true, 2], '두 번째에 찾음'); }
+
+  /* ── 통계 페이지 ── */
+  const page = async (q = '?range=all', cookie) => { const x = await W.fetch(new Request(HOST + '/report' + q, { headers: cookie ? { Cookie: cookie } : {} }), env); return { h: x.headers, t: await x.text() }; };
+  const part = t => t.slice(t.indexOf('<h2 id="aus">'), t.indexOf('<h2 id="trend">'));
+  let p = await page(), q = part(p.t);
+  ok(/<b>2명<\/b>이 모두 <b>\d+번<\/b> 채점받았습니다/.test(q) && /type="password"/.test(q), '비밀번호를 넣기 전: 사람 수와 횟수만');
+  ok(!/홍길동|Tür|schön|자기소개|>x </.test(p.t), '비밀번호를 넣기 전에는 아이디도 낱말도 나오지 않음'); eq(p.h.get('cache-control'), 'no-store', '저장하지 않음');
+  p = await page('?range=all', 'soda_view=v1.zzzzzzz.' + 'W'.repeat(43)); ok(!/홍길동|Tür/.test(p.t), '틀린 쿠키');
+  { const k = seen.length; await page('?range=all', 'soda_view=x'); await page('?range=all', 'other=1'); eq(seen.length, k, '꼴이 다른 쿠키는 묻지도 않음'); }
+  p = await page('?range=all', 'a=1; soda_view=' + vt); q = part(p.t);
+  ok(/홍길동&lt;b&gt; <span class="tag">수강생/.test(q) && !q.includes('<b>\n') && !q.includes('홍길동<b>'), '수강생(글자는 안전하게)');
+  ok(/>x <span class="tag">회원/.test(q) && /<h3>ü<span><em>낱말 3번<\/em> · 평균 <b class="mid">64<\/b>점/.test(q) && /<span lang="de">Tür<\/span><b class="mid">60<\/b><i>3번<\/i>/.test(q), '회원 · 소리 · 낱말 · 점수 · 횟수');
+  ok(/<h3>A1 자기소개<span><em>이어서 읽기 1번<\/em> · 평균 <b class="mid">77/.test(q) && /연습 시간 1분/.test(q) && /<h3>그 밖</.test(q), '글 · 연습 시간 · 소리를 모르는 것');
+  ok(/아이디 가리기/.test(q) && !/type="password"/.test(q), '가리기 단추');
+  { const iso = d => new Date(d * 864e5).toISOString().slice(0, 10), day = Math.floor((Date.now() + 5 * 36e5) / 864e5); q = part((await page(`?from=${iso(day - 3)}&to=${iso(day - 2)}`, 'soda_view=' + vt)).t); ok(/이 기간에 채점받은 사람이 없습니다/.test(q) && !/홍길동/.test(q), '다른 기간에는 없음'); }
+  await env.DB.prepare("UPDATE aus_name SET name = 'teacher' WHERE who = ?1").bind(S1).run(); ok(/선생님 <span class="tag">관리자 로그인/.test(part((await page('?range=today', 'soda_view=' + vt)).t)), '관리자 화면에서 연 로그인');
+  await env.DB.prepare('DELETE FROM aus_name WHERE who = ?1').bind(S1).run(); ok(/이름 기록 전 <span class="tag">수강생/.test(part((await page('?range=today', 'soda_view=' + vt)).t)), '아이디를 모르는 수강생');
+  /* 비밀번호 넣기 */
+  const form = async (o, origin = HOST) => { const x = await W.fetch(new Request(HOST + '/report', { method: 'POST', headers: { ...(origin ? { Origin: origin } : {}), 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(o).toString() }), env); return [x.status, x.headers.get('location'), x.headers.get('set-cookie')]; };
+  let f = await form({ pw: 'richtig', q: 'range=7&trange=30' }); eq(f.slice(0, 2), [303, '/report?range=7&trange=30#aus'], '맞으면 보던 기간으로');
+  ok(new RegExp('^soda_view=' + vt.replace(/\./g, '\\.') + '; Max-Age=(259\\d{4}); Path=/report; Secure; HttpOnly; SameSite=Lax$').test(f[2]), '쿠키: 30일, 스크립트가 읽지 못함');
+  f = await form({ pw: 'falsch', q: 'range=all' }); eq(f, [303, '/report?range=all&x=pw&left=4#aus', null], '틀림'); ok(/비밀번호가 맞지 않습니다\. 4번 더 틀리면/.test(part((await page('?range=all&x=pw&left=4')).t)), '틀렸다는 안내');
+  pwAns = [429, { error: 'locked', wait: 1 }]; eq((await form({ pw: 'x' }))[1], '/report?x=locked#aus', '잠김'); pwAns = [503, { error: 'noadmin' }]; eq((await form({ pw: 'x' }))[1], '/report?x=noadmin#aus', '비밀번호가 없음'); pwAns = [500, {}]; eq((await form({ pw: 'x' }))[1], '/report?x=net#aus', '회원 서버 오류'); pwAns = null;
+  eq((await form({ pw: 'richtig', q: 'range=all&next=https://boese.example&x=pw' }))[1], '/report?range=all#aus', '아는 칸만 돌려줌');
+  eq([(await form({ pw: 'richtig' }, 'https://boese.example'))[0], (await form({ pw: 'richtig' }, SITE))[0], (await form({ pw: 'richtig' }, ''))[0]], [403, 403, 403], '다른 곳에서 보낸 것은 받지 않음');
+  eq(await form({ out: 1, q: 'range=all' }), [303, '/report?range=all#aus', 'soda_view=; Max-Age=0; Path=/report; Secure; HttpOnly; SameSite=Lax'], '이 기기에서 가리기');
+  ok(!/<script/i.test(part((await page('?range=all&x=<script>&left=<script>')).t)), '주소에 넣은 글은 나오지 않음');
+  /* 1년이 지나면 지움 */
+  const day = Math.floor((Date.now() + 5 * 36e5) / 864e5); await env.DB.prepare("INSERT INTO aus_log (day, who, k, i, n) VALUES (?1, 'malt', 'w', 'alt', 1), (?2, 'mneu', 'w', 'neu', 1)").bind(day - 367, day - 366).run();
+  await env.DB.prepare("INSERT INTO aus_name (who, name, t) VALUES ('malt', 'alt', 1), ('mneu', 'neu', 1)").run(); await G.logClean(env, day);
+  eq([(await rows("who IN ('malt', 'mneu')")).map(x => x.who), (await env.DB.prepare("SELECT who FROM aus_name WHERE who IN ('malt', 'mneu')").all()).results.map(x => x.who)], [['mneu'], ['mneu']], '366일까지 남김');
 }
 console.log('aus.test: ' + n + '개 통과');

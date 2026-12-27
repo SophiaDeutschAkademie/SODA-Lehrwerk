@@ -633,8 +633,38 @@ await t('/kv: 날짜별 학습 시각을 모아도 더 나중에 고친 값(rej)
   assert.deepEqual(db.prepare('SELECT app FROM act WHERE uid = ? ORDER BY app').all(C.uid).map(x => x.app), ['diktat', 'lese']);
   assert.equal(db.prepare("SELECT n FROM act WHERE uid = ? AND app = 'diktat'").get(C.uid).n, 2, '받아들이지 않은 값도 그 시각에 공부한 것');
 });
+let vtok;
+await t('보기 전용 표시(접속 통계의 「발음 채점」): 비밀번호로 받고, 회원관리에는 쓸 수 없음', async () => {
+  const api = (b, o = '') => call(w, '/admin/api', b, { origin: o });
+  let r = await api({ op: 'view', pw: 'nope' }); assert.deepEqual([r.st, r.j.error, r.j.left], [401, 'pw', 9]);
+  r = await api({ op: 'view', pw: env.ADMIN_PASSWORD }); vtok = r.j.vtok;
+  assert.equal(r.st, 200); assert.match(vtok, /^v1\.[0-9a-z]{1,12}\.[A-Za-z0-9_-]{43}$/); assert.equal(r.j.exp, NOW + 30 * 86400000);
+  assert.equal(r.j.atok, undefined);
+  assert.deepEqual((await api({ op: 'viewok', vtok })).j, { ok: true });
+  for (const x of ['', 'v1.zzzzzzzz.' + 'A'.repeat(43), vtok.slice(0, -1) + (vtok.endsWith('A') ? 'B' : 'A'), vtok.replace('v1.', 'a1.'), atok]) assert.deepEqual((await api({ op: 'viewok', vtok: x })).j, { ok: false }, '맞지 않는 표시');
+  assert.equal((await api({ op: 'stats', atok: vtok })).st, 401, '회원관리에는 쓸 수 없음');
+  assert.equal((await api({ op: 'stats', atok: vtok.replace('v1.', 'a1.') })).st, 401, '앞 글자를 바꿔도 안 됨');
+  assert.equal((await api({ op: 'view', pw: env.ADMIN_PASSWORD }, ORIGIN)).st, 403, '다른 사이트에서 부르면 거절');
+  const save = NOW; NOW += 30 * 86400000 + 1000; assert.deepEqual((await api({ op: 'viewok', vtok })).j, { ok: false }, '30일이 지나면 끝'); NOW = save;
+  /* 틀린 횟수는 회원관리와 함께 셈 */
+  for (let i = 0; i < 10; i++) await api({ op: i % 2 ? 'view' : 'login', pw: 'nope' }, i % 2 ? '' : SELF);
+  assert.equal((await api({ op: 'view', pw: env.ADMIN_PASSWORD })).st, 429); NOW += 16 * 60000;
+  assert.equal((await api({ op: 'view', pw: env.ADMIN_PASSWORD })).st, 200);
+});
+await t('탈퇴하면 접속자 카운터에 적힌 발음 채점 기록도 지움', async () => {
+  const count = makeD1(); count._db.exec('CREATE TABLE aus_log (who TEXT, i TEXT); CREATE TABLE aus_name (who TEXT, name TEXT)');
+  const X = (await call(w, '/signup', { login: 'aus.weg', pk: pk(1) })).j, Y = (await call(w, '/signup', { login: 'aus.bleibt', pk: pk(1) })).j;
+  for (const u of [X.uid, Y.uid]) { count._db.prepare('INSERT INTO aus_log VALUES (?, ?)').run('m' + u, 'Tür'); count._db.prepare('INSERT INTO aus_name VALUES (?, ?)').run('m' + u, 'x'); }
+  env.COUNT = count; assert.equal((await call(w, '/withdraw', { tok: X.tok, pk: pk(1) })).st, 200);
+  assert.deepEqual(['aus_log', 'aus_name'].map(t => count._db.prepare('SELECT who FROM ' + t).all().map(x => x.who)), [['m' + Y.uid], ['m' + Y.uid]]);
+  /* 그쪽이 답하지 않아도 탈퇴는 됨 */
+  const err = console.error; console.error = () => {}; env.COUNT = { prepare: () => ({ bind: () => ({}) }), batch: async () => { throw new Error('down'); } };
+  assert.equal((await call(w, '/withdraw', { tok: Y.tok, pk: pk(1) })).st, 200); console.error = err; delete env.COUNT;
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM members WHERE login LIKE 'aus.%'").get().n, 0);
+});
 await t('관리자 비밀번호를 바꾸면 전에 준 토큰은 무효', async () => {
   env.ADMIN_PASSWORD = 'another-secret-9';
+  assert.deepEqual((await call(w, '/admin/api', { op: 'viewok', vtok }, { origin: '' })).j, { ok: false }, '보기 전용 표시도');
   assert.equal((await call(w, '/admin/api', { op: 'stats', atok }, { origin: SELF })).st, 401);
 });
 

@@ -21,6 +21,7 @@
                    한 번 와서 1분이 안 되어 나간 브라우저는 빼고 셉니다(아래 「재방문을 세는 법」)
    - GET  /report  선생님용 접속 통계 페이지. 기간은 ?from=2026-12-07&to=2026-12-13 처럼 날짜로 고르거나
                    ?range=today|7|14|30|month|lastmonth|all 로 고릅니다. 고르지 않으면 최근 14일입니다.
+   - POST /report  통계 페이지의 「발음 채점」에서 회원관리 비밀번호를 넣거나(pw) 이 기기에서 가릴 때(out). 누가 무엇을 채점받았는지는 비밀번호를 넣은 기기에서만 보입니다(aus-log.js)
    - POST /click   버튼을 누른 신호(2026.12.24). 본문: id, 둘째 줄 버튼 이름(CLICK_KEYS 에 있는 것만), 셋째 줄 표시(w 자동화 브라우저).
                    id는 /ping 과 같은 번호이고, 쿠키가 없는 브라우저이면 빈 줄입니다. 응답은 쓰지 않습니다.
                    지금은 목차 홈 탭의 학원 홈페이지 배너(homepage/banner)만 셉니다. 로봇의 신호는 적지 않습니다.
@@ -79,14 +80,16 @@
 
    발음 채점(2026.12.27)
    - 발음 훈련(aussprachetraining/)의 녹음을 채점하는 서버도 이 Worker 안에 있습니다. 코드는 aus.js, 주소는 /aus/…. 녹음은 저장하지 않습니다. 설명은 README 「발음 훈련」.
+   - 누가 무엇을 얼마나 채점받았는지는 aus-log.js 가 적고 통계 페이지에 보여 줍니다. 이것만은 아이디를 적습니다.
 
    저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 네 가지 중 하나),
    들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수, 학원 홈페이지 배너를 누른 학습일과 횟수.
-   이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
+   접속자 기록에는 이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체를 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
 import { PUSH_TABLES, pushCheck, pushKey, pushPost, pushRun } from './push.js';
 import { AUS_TABLES, ausCheck, ausReport, ausScore, ausState, ausZeit } from './aus.js';
+import { ausNote, LOG_CSS, logClean, logHtml, viewer, viewPost } from './aus-log.js';
 
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -224,8 +227,10 @@ export default {
     await schema(env);
     const now = Date.now(), r = await pushRun(env, now, dayOf(now));
     if (r.seen) console.log(`복습 알림: 본 기기 ${r.seen} · 보냄 ${r.sent} · 없어진 기기 ${r.gone} · 실패 ${r.fail}`);
+    /* 하루에 한 번(한국 시간 새벽 4시 무렵) 1년이 지난 발음 채점 기록 지우기 */
+    if (now - dayStart(dayOf(now)) < 900000) await logClean(env, dayOf(now));
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
     const allowed = ORIGINS.indexOf(origin) >= 0;
     const cors = allowed ? { 'Access-Control-Allow-Origin': origin, 'Vary': 'Origin' } : {};
@@ -237,10 +242,11 @@ export default {
     try {
       if (request.method === 'GET' && path === '/') return json({ ok: !!env.DB, service: 'soda-counter' }, 200, cors);
       if (!env.DB) return json({ error: 'nodb' }, 500, cors);
+      if (request.method === 'POST' && path === '/report') return await viewPost(env, request, url);      /* 통계 페이지 자신이 보내는 것만 받음 */
       if (origin && !allowed) return json({ error: 'origin' }, 403, cors);
       await schema(env);
       if (request.method === 'GET' && path === '/stats') return json(await stats(env), 200, { ...cors, 'Cache-Control': 'public, max-age=15' });
-      if (request.method === 'GET' && path === '/report') return html(await report(env, url.searchParams));
+      if (request.method === 'GET' && path === '/report') return html(await report(env, url.searchParams, await viewer(env, request)));
       if (request.method === 'POST' && path === '/ans') {
         const st = await ansPost(env, await request.text());
         return json({ ok: st === 200 }, st, cors);
@@ -281,11 +287,11 @@ export default {
         const now = Date.now();
         if (request.method === 'GET' && path === '/aus/state') return json(await ausState(env, now), 200, { ...cors, 'Cache-Control': 'public, max-age=60' });
         if (request.method === 'GET' && path === '/aus/check') return json(await ausCheck(env, now, dayOf(now)), 200, { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
-        const run = { '/aus/score': ausScore, '/aus/zeit': ausZeit }[path];
+        const run = { '/aus/score': ausScore, '/aus/zeit': ausZeit, '/aus/note': ausNote }[path];
         if (request.method !== 'POST' || !run) return json({ error: 'notfound' }, 404, cors);
         if (!allowed) return json({ error: 'origin' }, 403, cors);
         if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
-        const [status, o] = await run(env, request, now, dayOf(now));
+        const [status, o] = await run(env, request, now, dayOf(now), ctx);
         return json(o, status, cors);
       }
       if (request.method === 'POST' && path === '/click') {
@@ -569,7 +575,8 @@ function pickTrendRange(q, today, firstDay, from, to) {
   return { from: Math.max(Math.min(r[0], e), e - TREND_MAX + 1), to: e };
 }
 
-async function report(env, q) {
+/* me: 회원관리 비밀번호를 넣은 기기인지. 「발음 채점」에 아이디와 내용을 보여 줄 때만 씀(aus-log.js) */
+async function report(env, q, me) {
   const now = Date.now(), today = dayOf(now);
   const h = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS total, MIN(first) AS since FROM visitors'),
@@ -662,7 +669,7 @@ async function report(env, q) {
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
   const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
-  const au = await ausReport(env, now);
+  const au = await ausReport(env, now), auLog = await logHtml(env, from, to, q, me);
   const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
     : '꺼져 있습니다. Cloudflare의 soda-counter Azure 와 연결하면 켜집니다(README 「발음 훈련」의 「채점을 켜는 방법」).';
   const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
@@ -818,7 +825,9 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
 table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
 tr.none td{color:var(--faint)}
-.note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
+.s a,.am b{color:inherit;font-weight:700}
+.am{margin:-4px 2px 10px}
+${LOG_CSS}.note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
 .notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
 .notes li{position:relative;margin:0 0 6px;padding-left:12px}
 .notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
@@ -853,9 +862,11 @@ tr.none td{color:var(--faint)}
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
   <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
   <div class="card full"><div class="k">복습 알림을 켜 둔 기기</div><div class="v">${fmt(one(18).n)}<small>대</small></div><div class="s">${erNote}</div></div>
-  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote}</div></div>
+  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote} · <a href="#aus">누가 받았는지 보기</a></div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
+
+${auLog}
 
 <h2 id="trend">접속자 추이</h2>
 <div class="box trend">
@@ -919,7 +930,7 @@ ${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장�
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
   <li>배너는 Lehrwerk 홈의 「PDF 교재」 아래에 있는 「소피아 독일어학원 홈페이지 바로가기」입니다. 한 사람이 여러 번 눌러도 누른 사람은 1명입니다. 표지의 학원 이름에 건 링크는 세지 않습니다.</li>
-  <li>이름·IP·학습 기록·들어온 주소 전체는 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다.</li>
+  <li>접속자 통계에는 이름·IP·학습 기록·들어온 주소 전체를 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다. 발음 채점만 아이디와 말한 낱말·문장, 점수를 적습니다.</li>
 </ul>
 </main>
 </body>
