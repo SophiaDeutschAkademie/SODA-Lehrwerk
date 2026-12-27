@@ -35,6 +35,19 @@ u.z{border-bottom:.11em solid var(--accent);color:var(--accent);padding-bottom:.
 html[data-theme="dark"] .cta{color:#14181E}
 .cta svg{width:18px;height:18px}
 .cta:hover{background:var(--accent-d);gap:20px}
+/* 회원만 받는 것 한 줄과 버튼 줄(Lehrwerk 표지와 같은 모양). 로그인하면 회원 가입 버튼은 숨김 */
+.memo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:clamp(16px,2.6vh,24px);font-size:clamp(15.5px,1.5vw,18px);font-weight:600;line-height:1.5}
+.memo .chip{height:27px;padding:0 11px;font-size:13px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(32px,6vh,56px)}
+.cta-row .cta{margin-top:0}
+.cta.sub{gap:10px;padding:0 24px 0 20px;border:1px solid var(--bd);background:transparent;color:var(--text)}
+.cta.sub svg{width:19px;height:19px}
+.cta.sub:hover{gap:10px;border-color:var(--accent);background:transparent;color:var(--accent)}
+html[data-theme="dark"] .cta.sub{color:var(--text)}
+html[data-theme="dark"] .cta.sub:hover{color:var(--accent)}
+.au-in .cta.sub{display:none}
+@media (max-width:560px){html:not(.au-in) .cta-row{flex-wrap:nowrap;gap:10px}html:not(.au-in) .cta-row .cta{flex:1 1 auto;min-width:0;justify-content:center;gap:10px;height:52px;padding:0 14px;font-size:15px;white-space:nowrap}html:not(.au-in) .cta-row .cta.sub{gap:8px}}
+@media (max-width:340px){html:not(.au-in) .cta-row{flex-direction:column;align-items:stretch}html:not(.au-in) .cta-row .cta{align-self:stretch}}
 .cover-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--bd);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-m);font-weight:600}
 @media (max-width:700px){.brand{padding-right:96px}.brand-t b{font-size:17px}.brand-t span{font-size:14px}}
 

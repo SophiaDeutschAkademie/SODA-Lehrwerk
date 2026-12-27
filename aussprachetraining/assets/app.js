@@ -178,7 +178,9 @@
 
   /* ── 표지(같은 글이 index.html 에도 있음) ── */
   var COVER = app.innerHTML;
-  function vCover() { title('독일어 발음 훈련'); if (!app.querySelector('.cover')) app.innerHTML = COVER; }
+  function vCover() { title('독일어 발음 훈련'); if (!app.querySelector('.cover')) app.innerHTML = COVER; seenIn(); }
+  /* 로그인했으면 표지의 회원 가입 버튼을 숨김 */
+  function seenIn() { D.documentElement.classList.toggle('au-in', K.on()); }
 
   /* ── 소리 목록 ── */
   function dots(u) { return '<span class="dts" aria-hidden="true">' + u.steps.map(function (n) { return '<i' + (stepDone(u, n) ? ' class="on"' : '') + '></i>'; }).join('') + '</span>'; }
@@ -804,7 +806,7 @@
   if (W.SODAPortal && W.SODAPortal.onChange) W.SODAPortal.onChange(function () { load(); });
   /* 다른 창에서 로그인하거나 로그아웃했을 때: 점수 안내를 새로 */
   var was = K.on();
-  function login() { var o = K.on(); if (o === was) return; was = o; if (P && (P.st === 'idle' || P.st === 'res')) drawSay(); else if (view && view.v === 'guide') vGuide(); }
+  function login() { var o = K.on(); if (o === was) return; was = o; seenIn(); if (P && (P.st === 'idle' || P.st === 'res')) drawSay(); else if (view && view.v === 'guide') vGuide(); }
   W.addEventListener('storage', login); W.addEventListener('focus', login);
   D.addEventListener('visibilitychange', function () {
     if (D.visibilityState === 'hidden') { hush(); if (R) R.stop(); endLog(); }
