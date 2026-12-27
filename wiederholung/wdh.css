@@ -3,6 +3,10 @@
    q(grammatik/index.html 의 sx-lesson-css · sx-ux-css).
    그 앱들의 문항 모양을 고치면 여기도 같이 봅니다. */
 
+/* 복습 알림 칸(모양은 assets/lern/erinnerung.js) */
+.wd-er{margin-top:12px}
+.actions + .wd-er{margin-top:24px}
+
 /* ───────── 변화 훈련의 문항 모양(formen.css 에서) ───────── */
 .q{background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;padding:20px clamp(16px,3.5vw,28px)}
 .fb-res{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:8px}

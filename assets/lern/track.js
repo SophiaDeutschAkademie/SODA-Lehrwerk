@@ -103,6 +103,16 @@
     } catch (e) {}
   }
 
+  /* 복습 알림을 켠 사람에게만: 남은 복습 수를 알림 서버에 보내는 파일을 부릅니다(assets/lern/erinnerung.js, README 「복습 알림」).
+     주소의 ?alarm=1 은 알림을 눌러 들어온 표시이고, 그 파일이 세고 지웁니다 */
+  setTimeout(function () {
+    if (W.SodaErin || !(get('soda-erin:v1') || /[?&]alarm=1(&|$)/.test(location.search))) return;
+    var s = D.createElement('script');
+    s.src = me.slice(0, cut) + 'assets/lern/erinnerung.js';
+    s.async = true;
+    D.head.appendChild(s);
+  }, 1500);
+
   /* 페이지를 연 직후 3초 동안 쓴 값은 sync.js 가 서버의 새 값에 양보하므로, 그 뒤에 처음 적습니다 */
   setTimeout(function () { prune(); place(); }, 4000);
   setInterval(mark, TICK);

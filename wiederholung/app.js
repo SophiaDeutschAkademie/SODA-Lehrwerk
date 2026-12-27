@@ -972,11 +972,14 @@
     app.innerHTML = '<main id="main" class="page view" tabindex="-1">' + U.top('SODA WIEDERHOLUNG', L.base + '#inhalt') + U.nav('wdh') +
       '<header class="sec-h"><span class="kicker">WIEDERHOLUNG</span><h1>오늘 복습</h1>' +
       '<p>틀린 문항을 1일 · 3일 · 7일 뒤에 다시 풀어요. 세 번 모두 맞히면 익힌 문항으로 옮겨요.</p></header>' +
-      main + '<p class="note wd-sx" role="status">' + (scanning ? '문법 연습의 틀린 문항을 확인하고 있어요…' : esc(sxNote)) + '</p>' + voka + upHTML + stats +
+      main + '<p class="note wd-sx" role="status">' + (scanning ? '문법 연습의 틀린 문항을 확인하고 있어요…' : esc(sxNote)) + '</p>' + voka + '<section class="card wd-er" id="alarm"></section>' + upHTML + stats +
       '<p class="foot-note">과정 과제(수강생 챕터의 문법 · 어휘) · 문법 연습 · 변화 훈련 · 오류 클리닉 · 문장 강화 · 받아쓰기 · 뉘앙스 훈련에서 틀린 문항과 내 단어가 모여요. 틀린 다음 날 처음 나오고, 맞히면 3일 뒤, 또 맞히면 7일 뒤에 나와요. 틀리면 다음 날부터 다시 시작해요. ' +
       '변화 훈련은 틀린 칸의 문항을 새로 만들어 내요. 기록은 이 브라우저에 저장되고, 학습 포탈이나 회원으로 로그인하면 다른 기기에서도 이어져요.</p></main>';
     hubSig = sigNow();
+    alarmCard();
   }
+  /* 복습 알림 칸(assets/lern/erinnerung.js). offer 는 복습을 마친 화면: 켤 수 있는데 아직 켜지 않은 사람에게만 */
+  function alarmCard(o) { var h = $('#alarm'); if (h && window.SodaErin) window.SodaErin.card(h, o); else if (h) h.hidden = true; }
   /* 다른 탭 · 다른 기기에서 기록이 바뀌었을 때만 다시 그립니다(읽고 있는 화면이 깜빡이지 않게) */
   var hubSig = '';
   function sigNow() { var o = Q.load(), d = Q.due(o), c = Q.counts(o); return [d.n, c.wait, c.done, o.log.length, L.satzDue().due, L.cardsDue().due, scanning ? 1 : 0, sxNote].join('|'); }
@@ -1116,8 +1119,9 @@
       (n - s ? '<li>' + ICON.redo + '<span>틀린 ' + (n - s) + '문항은 내일 다시 나와요.</span></li>' : '') +
       (up.length ? '<li>' + ICON.clock + '<span>다음 복습은 ' + L.inDays(up[0].day) + ' ' + up[0].n + '문항이에요.</span></li>' : '') + '</ul></div>' +
       '<div class="actions">' + (d.n ? '<button type="button" class="btn pri" data-act="start">' + ICON.redo + '이어서 복습 · 남은 ' + d.n + '문항</button>' : '') +
-      '<a class="btn sec" href="#/" data-act="hub">오늘 복습으로</a><a class="btn sec" href="' + L.base + '#inhalt">목차로</a></div></main>';
+      '<a class="btn sec" href="#/" data-act="hub">오늘 복습으로</a><a class="btn sec" href="' + L.base + '#inhalt">목차로</a></div><section class="card wd-er" id="alarm" hidden></section></main>';
     var m = $('#main'); if (m) m.focus({ preventScroll: true });
+    alarmCard({ offer: true });
   }
 
   /* ═════════ 주소와 누르기 ═════════ */

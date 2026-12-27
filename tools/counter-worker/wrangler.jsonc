@@ -13,6 +13,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "soda-counter", "database_id": "7c852f98-27bc-4b30-839e-740b3d2781ba" }
   ],
+  // 15분마다 복습 알림 보내기(worker.js 의 scheduled(), push.js. 2026.12.27). 여기서 지우면 다음 배포 때 알림이 멈춥니다.
+  "triggers": { "crons": ["*/15 * * * *"] },
   // 대시보드 Observability와 같게 둡니다: 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔
   "observability": {
     "enabled": true,

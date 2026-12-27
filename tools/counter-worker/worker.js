@@ -74,11 +74,16 @@
      그 전에 온 브라우저는 다시 오면 그때 적힙니다.
    - id만 보내는 예전 화면(기기에 남아 있던 화면)으로 처음 온 브라우저는 land · src 가 비어 통계 페이지에 「기록 없음」으로 나옵니다.
 
+   복습 알림(2026.12.27)
+   - 알림 서버도 이 Worker 안에 있습니다. 코드는 push.js, 주소는 /push/…, 15분마다 보내는 일은 아래 scheduled(). 설명은 README 「복습 알림」.
+
    저장하는 것: 무작위 id, 처음 온 시각, 마지막 신호 시각, 방문 일수, 온 학습일, 브라우저 종류(위 네 가지 중 하나),
    들어온 묶음, 들어온 경로를 줄인 값, 나라 코드, 학습일별 로봇 신호 수, 학원 홈페이지 배너를 누른 학습일과 횟수.
    이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
+import { PUSH_TABLES, pushKey, pushPost, pushRun } from './push.js';
+
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
 const LIVE_MS = 150 * 1000;   // 마지막 신호가 이 시간 안이면 접속 중
@@ -209,6 +214,13 @@ function ccOf(request) {
 let schemaReady = null;
 
 export default {
+  /* 15분마다(wrangler.jsonc 의 triggers.crons): 알림 시각이 된 기기에 복습 알림 보내기 */
+  async scheduled(event, env) {
+    if (!env.DB) return;
+    await schema(env);
+    const now = Date.now(), r = await pushRun(env, now, dayOf(now));
+    if (r.seen) console.log(`복습 알림: 본 기기 ${r.seen} · 보냄 ${r.sent} · 없어진 기기 ${r.gone} · 실패 ${r.fail}`);
+  },
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const allowed = ORIGINS.indexOf(origin) >= 0;
@@ -251,6 +263,14 @@ export default {
         }
         return json({ ok: true }, 200, cors);
       }
+      if (path.startsWith('/push/')) {
+        /* 복습 알림(push.js) */
+        if (request.method === 'GET' && path === '/push/key') return json({ key: await pushKey(env) }, 200, { ...cors, 'Cache-Control': 'public, max-age=3600' });
+        if (request.method !== 'POST') return json({ error: 'notfound' }, 404, cors);
+        if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
+        const now = Date.now(), [status, o] = await pushPost(env, path, await request.text(), now, dayOf(now));
+        return json(o, status, cors);
+      }
       if (request.method === 'POST' && path === '/click') {
         /* 본문: id 줄바꿈 버튼 이름 [줄바꿈 표시] */
         const body = await request.text();
@@ -277,23 +297,30 @@ function html(body) {
 function schema(env) {
   if (!schemaReady) {
     schemaReady = (async () => {
-      await env.DB.batch([
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT, land TEXT, src TEXT, cc TEXT)'),
-        env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)'),
-        env.DB.prepare('CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)'),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID'),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)'),
+      const DDL = [
+        'CREATE TABLE IF NOT EXISTS visitors (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, last INTEGER NOT NULL, days INTEGER NOT NULL DEFAULT 1, kind TEXT, land TEXT, src TEXT, cc TEXT)',
+        'CREATE INDEX IF NOT EXISTS visitors_last ON visitors (last)',
+        'CREATE INDEX IF NOT EXISTS visitors_first ON visitors (first)',
+        'CREATE TABLE IF NOT EXISTS visits (day INTEGER NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (day, vid)) WITHOUT ROWID',
+        'CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)',
         /* 학습 앱의 답(/ans): 문항마다 푼 수 · 틀린 수, 서로 다른 틀린 답과 그 수 */
-        env.DB.prepare("CREATE TABLE IF NOT EXISTS ans_q (a TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 0, x TEXT NOT NULL DEFAULT '', s TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q)) WITHOUT ROWID"),
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID'),
+        "CREATE TABLE IF NOT EXISTS ans_q (a TEXT NOT NULL, q TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, w INTEGER NOT NULL DEFAULT 0, x TEXT NOT NULL DEFAULT '', s TEXT NOT NULL DEFAULT '', t INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q)) WITHOUT ROWID",
+        'CREATE TABLE IF NOT EXISTS ans_g (a TEXT NOT NULL, q TEXT NOT NULL, g TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (a, q, g)) WITHOUT ROWID',
         /* 학습일별 로봇 신호 수(접속자로 세지 않음, 2026.12.17) */
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)'),
+        'CREATE TABLE IF NOT EXISTS bots (day INTEGER PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)',
         /* 로봇으로 보여 접속자로 세지 않고 따로 둔 접속(2026.12.27) */
-        env.DB.prepare("CREATE TABLE IF NOT EXISTS doubt (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, kind TEXT, land TEXT, src TEXT, cc TEXT, net TEXT NOT NULL DEFAULT '')"),
-        env.DB.prepare('CREATE INDEX IF NOT EXISTS doubt_first ON doubt (first)'),
+        "CREATE TABLE IF NOT EXISTS doubt (vid TEXT PRIMARY KEY, first INTEGER NOT NULL, kind TEXT, land TEXT, src TEXT, cc TEXT, net TEXT NOT NULL DEFAULT '')",
+        'CREATE INDEX IF NOT EXISTS doubt_first ON doubt (first)',
         /* 버튼을 누른 수(/click, 2026.12.24): 버튼 · 학습일 · 브라우저마다 한 줄, n은 그날 누른 횟수 */
-        env.DB.prepare('CREATE TABLE IF NOT EXISTS clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID')
-      ]);
+        'CREATE TABLE IF NOT EXISTS clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID',
+        /* 복습 알림(push.js, 2026.12.27) */
+        ...PUSH_TABLES
+      ];
+      /* 이미 있는 표는 건너뜁니다(새 isolate가 뜰 때마다 표를 만드는 문장을 다 보내지 않게) */
+      const have = {};
+      for (const x of (await env.DB.prepare('SELECT name FROM sqlite_master').all()).results) have[x.name] = 1;
+      const need = DDL.filter(q => !have[/IF NOT EXISTS (\w+)/.exec(q)[1]]);
+      if (need.length) await env.DB.batch(need.map(q => env.DB.prepare(q)));
       /* 예전에 만든 visitors 표에 없는 칸을 더합니다. 있는 칸을 먼저 읽어 없는 것만 더하고,
          여러 곳에서 동시에 더하다 「이미 있음」 오류가 나면 그냥 넘어갑니다 */
       const cols = {};
@@ -576,7 +603,10 @@ async function report(env, q) {
     env.DB.prepare('SELECT day AS d, COUNT(*) AS n FROM clicks WHERE k = ?1 AND day BETWEEN ?2 AND ?3 GROUP BY day').bind(BANNER, from, to),
     env.DB.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day BETWEEN ?1 AND ?2').bind(Math.max(from, clickDay), to),
     /* 17 로봇으로 보여 따로 둔 접속: 나라마다 */
-    env.DB.prepare("SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n FROM doubt WHERE first >= ?1 AND first < ?2 GROUP BY k ORDER BY n DESC, k").bind(fs, te)
+    env.DB.prepare("SELECT COALESCE(cc, '?') AS k, COUNT(*) AS n FROM doubt WHERE first >= ?1 AND first < ?2 GROUP BY k ORDER BY n DESC, k").bind(fs, te),
+    /* 18 복습 알림: 지금 켜 둔 기기, 19 이 기간에 보낸 알림 · 눌러서 들어온 수 · 켠 수 · 끈 수 */
+    env.DB.prepare('SELECT COUNT(*) AS n, COALESCE(SUM(nx IS NULL), 0) AS rest FROM push_sub'),
+    env.DB.prepare('SELECT COALESCE(SUM(sent), 0) AS sent, COALESCE(SUM(hit), 0) AS hit, COALESCE(SUM(turn_on), 0) AS on_, COALESCE(SUM(turn_off), 0) AS off_ FROM push_day WHERE day BETWEEN ?1 AND ?2').bind(from, to)
   ]);
   const one = i => r[i].results[0] || {};
   const visited = num(one(0).n), newcomers = num(one(1).n), back = num(one(2).n);
@@ -612,6 +642,7 @@ async function report(env, q) {
   const kindRows = KINDS.filter(([k]) => k || (byKind[''] && byKind[''].n)).map(([k, label]) => row3(label, byKind[k] || { n: 0, quick: 0, back: 0 })).join('');
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
+  const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
   const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
   const doubtCc = r[17].results.slice(0, 4).map(x => `${x.k === '?' ? '나라 모름' : esc(COUNTRIES[x.k] || x.k)} ${fmt(x.n)}건`).join(', ');
   kindNotes.push(`서버를 빌려 주는 회사의 망이나 로봇이 몰리는 나라에서 들어와 1분 안에 나간 일반 브라우저도 로봇으로 보고 세지 않습니다(2026.12.27부터). 1분 넘게 머물면 그때 접속자로 셉니다. 이 기간에 따로 둔 접속은 ${fmt(doubtN)}건${doubtN ? `(${doubtCc}${r[17].results.length > 4 ? ' 등' : ''})` : ''}입니다.`);
@@ -799,6 +830,7 @@ tr.none td{color:var(--faint)}
   <div class="card"><div class="k">다시 온 사람</div><div class="v">${fmt(back)}<small>명</small>${mk}</div><div class="s">처음 온 날 뒤에 이 기간 안에 다시 온 사람</div></div>
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
   <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
+  <div class="card full"><div class="k">복습 알림을 켜 둔 기기</div><div class="v">${fmt(one(18).n)}<small>대</small></div><div class="s">${erNote}</div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 

@@ -534,39 +534,54 @@
      문장 강화(satzwerkstatt/)는 문형을 1 · 3 · 7일 뒤에 새 문장으로 다시 봅니다: soda-satz:v1 의 sch { 문형: [단계 0–3(3 = 익힘), 다시 볼 날, 시각] }.
      일정이 없는 예전 기록은 세 문장 이상 푼 문형이면 마지막으로 푼 다음 날부터(그 앱의 planOf 와 같은 셈).
      { due: 오늘까지 다시 볼 문형 수, next: 그다음으로 다시 볼 날(없으면 0) } */
-  function satzDue() {
-    var S = obj(jget('soda-satz:v1')), sch = obj(S.sch), I = obj(S.it), by = {}, T = today(), n = 0, next = 0;
+  function satzDays() {   /* 문형마다 다시 볼 날 하나 */
+    var S = obj(jget('soda-satz:v1')), sch = obj(S.sch), I = obj(S.it), by = {}, out = [];
     Object.keys(I).forEach(function (id) {
       var x = I[id], k = id.slice(id.indexOf('.') + 1), b;
       if (!Array.isArray(x) || !k) return;
       b = by[k] || (by[k] = [0, 0]); b[0]++; b[1] = Math.max(b[1], num(x[3]));
     });
     Object.keys(by).forEach(function (k) {
-      var p = sch[k], d;
-      if (Array.isArray(p) && p.length >= 2) { if (num(p[0]) >= 3) return; d = num(p[1]); }
-      else if (by[k][0] >= 3) d = dnum(by[k][1]) + GAP[0];
-      else return;
-      if (d <= T) n++; else if (!next || d < next) next = d;
+      var p = sch[k];
+      if (Array.isArray(p) && p.length >= 2) { if (num(p[0]) < 3) out.push(num(p[1])); }
+      else if (by[k][0] >= 3) out.push(dnum(by[k][1]) + GAP[0]);
     });
+    return out;
+  }
+  function tally(days) {
+    var T = today(), n = 0, next = 0;
+    days.forEach(function (d) { if (d <= T) n++; else if (!next || d < next) next = d; });
     return { due: n, next: next };
   }
+  function satzDue() { return tally(satzDays()); }
 
   /* ───────── 표현 카드의 오늘 복습 ─────────
      표현 카드(ausdruecke/)의 묶음마다 { 카드: { b: 상자, due: 다음 복습 날 } }. 저장 이름은 ausdruecke/assets/engine.js 의 DECKS 와 같게 둡니다.
      { due: 오늘까지 복습할 카드 수, next: 그다음으로 복습할 날(없으면 0) } */
   var CARD_KEYS = ['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'];
-  function cardsDue() {
-    var T = today(), n = 0, next = 0;
+  function cardDays() {   /* 카드마다 다음 복습 날 하나 */
+    var out = [];
     CARD_KEYS.forEach(function (k) {
       var o = obj(jget(k));
-      Object.keys(o).forEach(function (c) {
-        var x = o[c], d;
-        if (!x || typeof x !== 'object' || !isFinite(+x.due)) return;
-        d = +x.due;
-        if (d <= T) n++; else if (!next || d < next) next = d;
-      });
+      Object.keys(o).forEach(function (c) { var x = o[c]; if (x && typeof x === 'object' && isFinite(+x.due)) out.push(+x.due); });
     });
-    return { due: n, next: next };
+    return out;
+  }
+  function cardsDue() { return tally(cardDays()); }
+
+  /* ───────── 앞으로 n일 동안 날마다 복습할 수(복습 알림 assets/lern/erinnerung.js 가 서버에 보냄) ─────────
+     그동안 아무것도 하지 않았을 때 그날까지 밀린 것을 더한 수. { d0: 오늘, r: [틀린 문항 · 내 단어], s: [문형], k: [표현 카드], v: Vokalab [하루 목표, 센 날, 그날 학습한 수, 시각] | null } */
+  function ahead(n) {
+    var T = today(), o = qLoad(), h = obj(jget('voka-heute')), r = [];
+    scan(o);
+    Object.keys(o.q).forEach(function (key) { var e = o.q[key]; if (Array.isArray(e) && num(e[0]) < DONE) r.push(num(e[1])); });
+    function line(days) {
+      var a = [], i, j;
+      for (i = 0; i < n; i++) a.push(0);
+      for (j = 0; j < days.length; j++) for (i = Math.max(0, days[j] - T); i < n; i++) a[i]++;
+      return a;
+    }
+    return { d0: T, r: line(r), s: line(satzDays()), k: line(cardDays()), v: h.id && num(h.q) > 0 && num(h.t) > 0 ? [num(h.q), dnum(num(h.t)), num(h.n), num(h.t)] : null };
   }
 
   /* 주소: 이 페이지에서 목차(저장소 루트)까지의 경로. 새 페이지는 한 폴더 아래에 있으므로 '../', 목차는 '' */
@@ -584,7 +599,7 @@
     summary: summary, areas: areas, lastPlaces: lastPlaces, actRows: actRows,
     q: { load: qLoad, save: qSave, put: qPut, scan: scan, scanSave: scanSave, due: due, dueNow: dueNow, upcoming: upcoming, counts: counts, answer: answer, drop: drop, log: logSession, src: srcOf },
     mw: { load: mwLoad, add: mwAdd, has: mwHas, remove: mwRemove, removeDe: mwRemoveDe, update: mwUpdate, list: mwList, mark: mwMark, marked: mwMarked, norm: mwNorm },
-    vokaToday: vokaToday, satzDue: satzDue, cardsDue: cardsDue, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
+    vokaToday: vokaToday, satzDue: satzDue, cardsDue: cardsDue, ahead: ahead, resume: resume, areasLite: areasLite, pickTraining: pickTraining,
     busy: function () { return writing; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

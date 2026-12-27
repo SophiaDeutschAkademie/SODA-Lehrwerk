@@ -3,6 +3,7 @@
 <meta charset="UTF-8">
 <script id="soda-track" src="../assets/lern/track.js" async></script><script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>
 <script id="soda-mine" src="../assets/lern/mine.js?v=e6f3d6914b"></script>
+<script id="soda-erin-js" src="../assets/lern/erinnerung.js?v=6eca8db3d1"></script>
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
@@ -11534,6 +11535,7 @@ function makeLevel(L, shell) {
       '<div class="hd-a"><button class="btn" id="btn-levels">← 레벨 선택</button> <button class="btn" id="btn-goal">목표 수정</button></div></header>' + modeBar() + hint +
       todayCard(cw, cs) +
       srsCard() +
+      '<section class="card" id="voka-er" hidden></section>' +
       (fi ? '<section class="card" id="fm-card"></section>' : '') +
       '<section class="cards">' +
       '<div class="stat"><span>전체 학습됨</span><b>' + fmtN(S.learnedNow) + '<small>/' + fmtN(REAL) + '</small></b>' + bar(learnedPct) + '<em>' + learnedPct + '%</em></div>' +
@@ -11556,6 +11558,7 @@ function makeLevel(L, shell) {
   }
 
   function bindDash() {
+    if (window.SodaErin) window.SodaErin.card(document.getElementById('voka-er'));   // 복습 알림(../assets/lern/erinnerung.js)
     hub.querySelectorAll('[data-open]').forEach(function (b) { b.onclick = function () { launch(parseInt(b.dataset.open)); }; });
     var bs = document.getElementById('btn-srs'); if (bs) bs.onclick = openSrs;
     [].forEach.call(hub.querySelectorAll('.srs-dir button'), function (b) {

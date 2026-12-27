@@ -15,11 +15,18 @@ const ok = (c, m) => { assert.ok(c, m); n++; };
 let seq = 0;
 const vid = () => (++seq).toString(16).padStart(32, '0');
 
-/* 처음 요청(새 isolate)이 통계 페이지여도 쿼리가 D1 무료 요금제 제한(요청당 50개) 안인지 */
+/* 요청당 D1 쿼리 수. 표가 이미 있으면(평소) 새 isolate의 첫 요청이 통계 페이지여도 무료 요금제 제한(50개) 안이어야 합니다.
+   표를 처음 만드는 요청만 조금 넘습니다(계정은 2026.12.17부터 Workers Paid라 제한은 1,000개) */
 let q0 = env.DB._stats.queries;
 let res = await req('GET', '/report?range=all');
 ok(res.status === 200, '빈 표로 통계 페이지');
-ok(env.DB._stats.queries - q0 <= 50, '처음 요청의 쿼리 수 ' + (env.DB._stats.queries - q0));
+ok(env.DB._stats.queries - q0 <= 100, '표를 처음 만드는 요청의 쿼리 수 ' + (env.DB._stats.queries - q0));
+{
+  const W2 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?isolate=2')).default;
+  q0 = env.DB._stats.queries;
+  res = await W2.fetch(new Request('https://soda-counter.example/report?range=all'), env);
+  ok(res.status === 200 && env.DB._stats.queries - q0 <= 50, '새 isolate의 첫 통계 페이지 쿼리 수 ' + (env.DB._stats.queries - q0));
+}
 ok(db.prepare("SELECT v FROM meta WHERE k = 'kinds_since'").get(), 'kinds_since 적음');
 
 /* 브라우저 종류 가리기 */

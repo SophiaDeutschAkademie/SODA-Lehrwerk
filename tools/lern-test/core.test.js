@@ -255,5 +255,21 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   ok(['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-nvv-known-v1', 'soda-redemittel-leitner-v1', 'soda-chunking-known', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'].every(k => R.appOf(k) === 'ausdruecke') && R.appOf('soda-ausdruecke:set') === '', '키 → 자료(화면 설정은 세지 않음)');
 }
 
+/* ── 앞으로 날마다 복습할 수(복습 알림이 서버에 보내는 값) ── */
+{
+  const TD = Math.floor(Date.UTC(2026, 11, 18) / DAY);
+  eq(makeEnv({}, T0).L.ahead(4), { d0: TD, r: [0, 0, 0, 0], s: [0, 0, 0, 0], k: [0, 0, 0, 0], v: null }, '날마다 복습할 수: 기록이 없으면 모두 0');
+  const E = makeEnv({
+    'soda-wdh:v1': { v: 1, q: { 'fk:1': [0, TD - 3, T0 - 4 * DAY], 'fk:2': [1, TD + 2, T0], 'fk:3': [3, TD, T0] }, s: {}, log: [] },
+    'soda-fehler:v1': { it: { 9: [1, 0, 0, T0 - 3600000] } },                                     /* 오늘 틀린 문장: 아직 일정에 없어도 내일부터 */
+    'soda-satz:v1': { v: 1, it: { 'a1.sub': [1, 1, 1, T0] }, sch: { sub: [0, TD + 1, T0] }, log: [] },
+    'soda-nvv-leitner-v2': { 'A1|Hunger haben': { b: 2, due: TD + 3 }, 'A1|Angst haben': { b: 0, due: TD } },
+    'voka-heute': { v: 1, id: 'all', label: 'A2', q: 20, n: 7, r: 4, t: T0 - 60000 }
+  }, T0), a = E.L.ahead(5);
+  eq(a, { d0: TD, r: [1, 2, 3, 3, 3], s: [0, 1, 1, 1, 1], k: [1, 1, 1, 2, 2], v: [20, TD, 7, T0 - 60000] }, '그날까지 밀린 것을 더함 · 익힌 문항은 뺌 · 새로 틀린 것도 셈');
+  eq([a.r[0], a.s[0], a.k[0]], [E.L.q.dueNow().n, E.L.satzDue().due, E.L.cardsDue().due], '첫날 수는 목차가 보여 주는 수와 같음');
+  eq(E.get('soda-wdh:v1').q['fk:9'], undefined, '세기만 하고 저장하지 않음');
+}
+
 console.log('\n' + (fails ? fails + '개 실패 / ' : '') + n + '개 ' + (fails ? '가운데' : '통과'));
 process.exit(fails ? 1 : 0);

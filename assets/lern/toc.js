@@ -11,6 +11,7 @@
      오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만) · 표현(표현 카드에서 오늘 복습할 카드가 있을 때만)
                       · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
                       · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
+                      · 알림(복습 알림 켜기, assets/lern/erinnerung.js. 켤 수 있고 아직 켜지 않은 사람에게 처음 2주 동안만. 누르면 그 자리에서 켬)
      이어서 하기      마지막으로 공부한 자리 두 곳. 핸드폰에서는 제목 옆에 자료 이름만 한 줄로(두 이름이 다 들어가지 않으면 하나만)
                       (학습 시각 칸 soda-act:last, 없으면 앱 기록의 마지막 시각). 큰 칸에 나온 자리와 단어 줄에 있는 Vokalab 은 빼고
      내 단어 · 나의 학습 · 공부법 으로 가는 버튼
@@ -33,7 +34,8 @@
     go: '<svg ' + S + '><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     out: '<svg ' + S + '><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>',
     ok: '<svg ' + S + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    plus: '<svg ' + S + '><path d="M12 6v12M6 12h12"/></svg>'
+    plus: '<svg ' + S + '><path d="M12 6v12M6 12h12"/></svg>',
+    bell: '<svg ' + S + '><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9"/><path d="M10 20.5a2.3 2.3 0 0 0 4 0"/></svg>'
   };
   var MAX_AGE = 45 * 86400000;      /* 이보다 오래된 자리는 「이어서 하기」에 내지 않음 */
   var REST = 14 * 86400000;         /* Vokalab 을 이보다 오래 열지 않았으면 단어를 큰 칸에 먼저 내지 않음 */
@@ -88,6 +90,8 @@
     if (m) out.push(m);
     /* 하루 목표를 정하지 않은 사람: 맨 아래에 권하는 줄. 할 일로 세지 않음 */
     if (!v) out.push({ id: 'vokalab', ko: '단어', de: 'Vokalab', url: 'vokalab/', soft: true, right: '하루 목표 정하기' });
+    /* 복습 알림: 알릴 것이 생긴 사람(하루 목표 · 복습 · 문형 · 표현 카드 가운데 하나라도 있음)에게만 권함. 할 일로 세지 않음 */
+    if (window.SodaErin && (v || n || up.length || sz || ka)) { var er = null; try { er = window.SodaErin.offer(); } catch (e) {} if (er) out.push(er); }
     return out;
   }
   /* SODA 캐기: 학습 앱에서 공부한 5분마다 쌓인 광석. Vokalab 농장을 켜 둔 사람에게만 보입니다 */
@@ -140,7 +144,7 @@
     var rest = T.filter(function (t) { return t !== h; });
     if (!rest.length) return '';
     return '<section class="ml-rest" aria-labelledby="ml-rest-h"><h2 id="ml-rest-h">오늘 할 것</h2><ul>' + rest.map(function (t) {
-      return '<li><a class="' + (t.done ? 'done' : t.soft ? 'soft' : '') + '" href="' + esc(t.url) + '"><i aria-hidden="true">' + (t.done ? IC.ok : t.soft ? IC.plus : '') + '</i><b>' + esc(t.ko) + '</b><span>' + esc(t.de) + '</span>' +
+      return '<li><a class="' + (t.done ? 'done' : t.soft ? 'soft' : '') + '" href="' + esc(t.url) + '"' + (t.act ? ' role="button" data-er' : '') + '><i aria-hidden="true">' + (t.done || t.on ? IC.ok : t.id === 'alarm' ? IC.bell : t.soft ? IC.plus : '') + '</i><b>' + esc(t.ko) + '</b><span>' + esc(t.de) + '</span>' +
         (t.right ? '<em>' + esc(t.right) + '</em>' : '') + (t.done ? '<span class="vh">마침</span>' : '') + '</a></li>';
     }).join('') + '</ul></section>';
   }
@@ -285,6 +289,18 @@
   setInterval(rangLoad, 60000);
   /* 창 폭이 1240px 을 넘나들 때: 랭킹과 링크의 자리, 그리는 차례가 달라지므로 다시 그림 */
   if (mq) { var onMq = function () { try { render(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
+  /* 복습 알림 줄: 누르면 그 자리에서 켭니다(허락 창은 누른 순간에만 뜨므로 다른 화면으로 보내지 않음). 켜지거나 막히면 줄의 글이 바뀝니다 */
+  box.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-er]') : null;
+    if (!a || !window.SodaErin || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    window.SodaErin.turnOn();
+  });
+  window.addEventListener('soda-erin', function () {
+    var had = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-er');
+    try { render(); } catch (e) {}
+    if (had) { var r = box.querySelector('[data-er],[href="wiederholung/#alarm"]'); if (r) r.focus({ preventScroll: true }); }
+  });
   /* 다른 기기의 기록을 받았거나, 학습 앱에서 돌아왔을 때 다시 셈 */
   window.addEventListener('soda-sync', soon);
   window.addEventListener('pageshow', function (e) { if (e.persisted) soon(); });
