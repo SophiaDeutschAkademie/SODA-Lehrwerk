@@ -254,6 +254,25 @@
   }
   /* 아이폰: 녹음하는 동안과 듣는 동안의 소리 길을 나눕니다(그대로 두면 모범 발음이 전화기 귀 쪽에서 작게 나옴) */
   function route(t) { try { if (W.navigator.audioSession) W.navigator.audioSession.type = t; } catch (e) {} }
+  function gum() { return W.navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true } }); }
+  function errName(e) { return e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'denied' : e && (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError') ? 'nomic' : 'fail'; }
+  /* 이 사이트가 마이크를 써도 되는지: 'granted' 허용 · 'prompt' 아직 묻지 않음 · 'denied' 막힘 · '' 알려 주지 않는 브라우저. 설정에서 바뀌면 fn(새 값)을 부름 */
+  var ps = null, psFn = null;
+  function perm(fn) {
+    if (fn) psFn = fn;
+    if (ps) return Promise.resolve(ps.state);
+    try {
+      return W.navigator.permissions.query({ name: 'microphone' }).then(function (s) {
+        if (!ps) { ps = s; s.onchange = function () { if (psFn) psFn(s.state); }; }
+        return s.state;
+      }, function () { return ''; });
+    } catch (e) { return Promise.resolve(''); }
+  }
+  /* 마이크를 써도 되는지 묻기만 함(브라우저의 허용 창이 뜸). 허용하면 켜진 마이크는 바로 끔. 'ok' · 'denied' · 'nomic' · 'fail' */
+  function allow() {
+    route('play-and-record');
+    return gum().then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); route('playback'); return 'ok'; }, function (e) { route('playback'); return errName(e); });
+  }
   /* 녹음 하나. o: { max 최대 초, quiet 말이 끝나고 이만큼 조용하면 멈춤(초), on(단계 이름), level(0–1) }
      돌려주는 것: { stop(), kill(), done: Promise<{ x: 16kHz 소리, secs: 말한 길이, ok: 소리가 있었나 }> }   실패하면 done 이 Error(name: 'denied' · 'nomic' · 'fail')로 끝남 */
   function rec(o) {
@@ -270,7 +289,7 @@
     function kill() { dead = true; over = true; free(); try { if (mr && mr.state !== 'inactive') mr.stop(); } catch (e) {} }
     var c = audio();
     route('play-and-record');
-    W.navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
+    gum().then(function (s) {
       stream = s;
       if (dead) { if (!over) { over = true; free(); rej(Object.assign(new Error('kill'), { name: 'kill' })); } else free(); return; }
       try {
@@ -291,7 +310,7 @@
         mr.start();
         setTimeout(function () { if (!t0 && !over) begin(); }, 400);
       } catch (e) { fail('fail'); }
-    }, function (e) { fail(e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') ? 'denied' : e && (e.name === 'NotFoundError' || e.name === 'DevicesNotFoundError') ? 'nomic' : 'fail'); });
+    }, function (e) { fail(errName(e)); });
     /* 녹음이 시작되면: 0.05초마다 세기를 재서 화면에 알리고, 말이 끝나면 스스로 멈춤 */
     function begin() {
       if (t0 || over) return;
@@ -342,7 +361,7 @@
   }
 
   var api = { SR: SR, slug: slug, segs: segs, plain: plain, align: align, match: match, mass: mass, fair: fair, resample: resample, speech: speech, trim: trim, wav: wav, pitch: pitch, ende: ende, shape: shape, st: st,
-    can: can, audio: audio, rec: rec, file: file };
+    can: can, audio: audio, perm: perm, allow: allow, rec: rec, file: file };
   if (typeof module === 'object' && module.exports) module.exports = api;
   W.AusTon = api;
 })(typeof window === 'undefined' ? {} : window);

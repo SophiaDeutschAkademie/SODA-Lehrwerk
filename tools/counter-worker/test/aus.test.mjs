@@ -43,6 +43,12 @@ eq([A.pick(null), A.pick({}), A.pick({ NBest: [] }), A.pick({ NBest: [{ Lexical:
 async function make(vars = {}) {
   await fresh();
   const env = { DB: makeD1(), AUS_WAITS: [1, 1], ...vars }, log = [];
+  env.asked = []; env.gone = new Set();   /* asked: 두 서버에 물어본 것, gone: 끝난 로그인 */
+  const srv = (name, answer) => ({ fetch: async (u, o) => { const b = JSON.parse(o.body); env.asked.push([name, String(u), o.method, b]); if (env.down) { if (env.down === 'net') throw new Error('net'); return new Response('<html>', { status: 500 }); }
+    return env.gone.has(b.tok) ? new Response('{"error":"token"}', { status: 401 }) : new Response(JSON.stringify(answer(b)), { status: 200 }); } });
+  env.gone.add('x'.repeat(43)); env.gone.add('v1.' + '0'.repeat(20) + '.zzzzzzzz.' + 'x'.repeat(43));      /* 점검이 물어보는 있을 수 없는 토큰 */
+  if (!('MEMBERS' in env)) env.MEMBERS = srv('MEMBERS', b => ({ ok: true, uid: Buffer.from(b.tok[0]).toString('hex').repeat(10), login: 'x', recs: 0 }));
+  if (!('PORTAL' in env)) env.PORTAL = srv('PORTAL', () => ({ ok: true, now: 1, rev: 0, more: false, items: [] }));
   env.answers = []; env.knocks = []; env.home = '';   /* home: 열쇠가 통하는 지역 */
   env.AUS_FETCH = async (url, o) => {
     const k = /^https:\/\/([a-z0-9]+)\.api\.cognitive\.microsoft\.com\/sts\/v1\.0\/issueToken$/.exec(String(url));
@@ -55,11 +61,12 @@ async function make(vars = {}) {
   return { env, log };
 }
 const KEY = { AZURE_SPEECH_KEY: 'geheim123', AZURE_SPEECH_REGION: 'Korea Central' };
-const VID = 'a'.repeat(32);
+/* 로그인 토큰(aus-wer.js): 회원 서버와 학습 저장 서버는 흉내 냄. 토큰의 첫 글자가 회원을 가림 */
+const TOK = 'a'.repeat(43), PTOK = 'v1.' + 'c'.repeat(20) + '.mabc12.' + 'S'.repeat(43);
 async function get(env, p, h = {}) { const r = await W.fetch(new Request(HOST + p, { headers: h }), env); return { st: r.status, h: r.headers, j: await r.json().catch(() => null) }; }
-async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, ua = UA, ip = '1.2.3.4', raw } = {}) {
+async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, ua = UA, ip = '1.2.3.4', raw } = {}) {
   const f = new FormData();
-  if (t !== null) f.append('t', t); if (v !== null) f.append('v', v); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
+  if (t !== null) f.append('t', t); if (k !== null) f.append('k', k); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
   const h = { 'User-Agent': ua, 'CF-Connecting-IP': ip }; if (origin) h.Origin = origin;
   const r = await W.fetch(new Request(HOST + '/aus/score', { method: 'POST', headers: h, body: raw === undefined ? f : raw }), env);
   return { st: r.status, h: r.headers, j: await r.json() };
@@ -116,18 +123,39 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   const u = await env.DB.prepare('SELECT * FROM aus_use').first();
   eq([u.n, u.ms, u.err, u.ym], [1, 2000, 0, new Date().toISOString().slice(0, 7)], '이번 달 쓴 양(1초 단위로 올림)');
   const who = (await env.DB.prepare('SELECT * FROM aus_who').all()).results;
-  ok(who.length === 2 && who.every(x => /^[vi][0-9a-f]{24}$/.test(x.who)) && !JSON.stringify(who).includes(VID) && !JSON.stringify(who).includes('1.2.3.4'), '접속자 번호와 인터넷 주소는 해시로만');
+  ok(who.length === 2 && who.every(x => /^[vi][0-9a-f]{24}$/.test(x.who)) && !JSON.stringify(who).includes('61616161') && !JSON.stringify(who).includes(TOK) && !JSON.stringify(who).includes('1.2.3.4'), '누구인지와 인터넷 주소는 해시로만');
 }
 { /* 받지 않는 요청 */
   const { env, log } = await make(KEY);
   eq([(await score(env, { origin: null })).st, (await score(env, { origin: 'https://evil.example' })).st, (await score(env, { ua: 'curl/8' })).st], [403, 403, 403], '다른 사이트 · 주소 없음 · 로봇');
   for (const t of ['', 'x'.repeat(91), '안녕', '<b>x', '{"a":1}', null, '1234', ' ']) eq((await score(env, { t })).st, 400, '읽을 글: ' + t);
-  for (const v of ['', 'zz', null, 'A'.repeat(32)]) eq((await score(env, { v })).st, 400, '접속자 번호: ' + v);
   eq([(await score(env, { a: null })).st, (await score(env, { a: wav(15) })).st, (await score(env, { a: wav(1, { rate: 44100 }) })).st, (await score(env, { a: new Uint8Array(600000) })).st, (await score(env, { raw: 'hallo' })).st], [400, 400, 400, 400, 400], '녹음이 없거나 길거나 다른 형식');
   eq((await score(env, { a: wav(0.1) })).j, { ok: false, e: 'silent' }, '너무 짧은 녹음');
   eq(log.length, 0, '모두 Azure 로 보내지 않음');
   eq((await get(env, '/aus/score')).st, 404, 'GET 은 없음');
   ok((await score(env, { t: "Guten Tag, eine Karte nach Dresden, bitte." })).j.ok && (await score(env, { t: 'Gute Nacht und bis nächste Woche!' })).j.ok && (await score(env, { t: 'Du kommst morgen?' })).j.ok, '문장 부호');
+}
+{ /* 로그인한 사람만 */
+  const { env, log } = await make(KEY), w = await import(pathToFileURL(path.join(path.dirname(file), 'aus-wer.js')).href), NO = { ok: false, e: 'login' };
+  const no = [null, '', 'zz', 'a'.repeat(42), 'a'.repeat(44), 'a'.repeat(42) + '!', 'v1.' + 'c'.repeat(19) + '.m.' + 'S'.repeat(43), 'v2.' + 'c'.repeat(20) + '.m.' + 'S'.repeat(43), PTOK + 'x', '{"tok":1}'];
+  for (const k of no) eq((await score(env, { k })).j, NO, '토큰이 아니면 채점하지 않음: ' + k);
+  eq([env.asked.length, log.length], [0, 0], '모양이 다른 토큰은 서버에 묻지도 않음');
+  const a = 'd'.repeat(43), b = 'e'.repeat(43);
+  ok((await score(env, { k: a })).j.ok, '회원');
+  eq(env.asked, [['MEMBERS', 'https://soda.internal/me', 'POST', { tok: a }]], '회원 서버에 물음');
+  ok((await score(env, { k: a })).j.ok && env.asked.length === 1, '10분 동안은 다시 묻지 않음');
+  ok((await score(env, { k: PTOK })).j.ok, '학습 포탈 학생');
+  eq([env.asked[1][0], env.asked[1][1], env.asked[1][3].tok, env.asked[1][3].items, env.asked[1][3].since > 1e14], ['PORTAL', 'https://soda.internal/kv', PTOK, undefined, true], '학습 저장 서버에 물음(기록은 보내지 않음)');
+  eq((await env.DB.prepare("SELECT COUNT(*) AS n FROM aus_who WHERE who LIKE 'v%'").first()).n, 2, '사람마다 따로 셈');
+  env.gone.add(b); eq([(await score(env, { k: b })).j, log.length], [NO, 3], '끝난 로그인은 채점하지 않음');
+  env.gone.delete(b); ok((await score(env, { k: b })).j.ok, '틀린 답은 기억하지 않음');
+  env.gone.add(a); const T = Date.now();
+  eq([await w.who(env, a, T + 500000), await w.who(env, a, T + 700000)], [{ id: 'm' + '64'.repeat(10) }, { e: 'login' }], '10분이 지나면 다시 물어봄');
+  for (const d of ['net', '500']) { env.down = d; eq((await score(env, { k: 'f'.repeat(43) })).j, { ok: false, e: 'azure' }, '확인하는 서버가 답하지 않으면 채점하지 않음: ' + d); }
+  env.down = '';
+  eq([await w.who({ ...env, MEMBERS: undefined }, 'g'.repeat(43), T), await w.who({ ...env, PORTAL: undefined }, PTOK.replace('S', 'T'), T)], [{ e: 'azure' }, { e: 'azure' }], '바인딩이 없으면 채점하지 않음');
+  eq(await w.who({ MEMBERS: { fetch: async () => new Response('{"ok":true,"uid":"../x"}') } }, 'h'.repeat(43), T), { e: 'azure' }, '이상한 답');
+  { let c = 0; const E = { MEMBERS: { fetch: async () => { c++; return new Response(JSON.stringify({ ok: true, uid: 'ab'.repeat(10) })); } } }; for (let i = 0; i < 420; i++) await w.who(E, String(i).padStart(43, 'q'), T); await w.who(E, String(419).padStart(43, 'q'), T); eq(c, 420, '기억하는 수에 끝이 있음'); await w.who(E, String(0).padStart(43, 'q'), T); eq(c, 421, '오래된 것부터 잊음'); }
 }
 { /* Azure 의 여러 답 */
   const { env, log } = await make(KEY);
@@ -158,9 +186,9 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   await score(env);
   await env.DB.prepare("UPDATE aus_who SET n = 299 WHERE who LIKE 'v%'").run();
   eq([(await score(env)).j.ok, (await score(env)).j], [true, { ok: false, e: 'day' }], '한 사람 300번');
-  ok((await score(env, { v: 'b'.repeat(32) })).j.ok, '다른 사람은 됨');
+  ok((await score(env, { k: 'b'.repeat(43) })).j.ok, '다른 사람은 됨');
   await env.DB.prepare("UPDATE aus_who SET n = 3000 WHERE who LIKE 'i%'").run();
-  eq((await score(env, { v: 'c'.repeat(32) })).j, { ok: false, e: 'day' }, '한 주소 3,000번');
+  eq((await score(env, { k: 'c'.repeat(43) })).j, { ok: false, e: 'day' }, '한 주소 3,000번');
   await env.DB.prepare('UPDATE aus_who SET day = day - 1').run();
   ok((await score(env)).j.ok, '다음 날에는 다시');
   eq((await env.DB.prepare('SELECT COUNT(*) AS n FROM aus_who').first()).n, 2, '지난 날의 줄은 지움');
@@ -173,10 +201,12 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   await get(env, '/');   /* 표 만들기는 /aus/state 가 */
   await get(env, '/aus/state');
   let r = await C(1);
-  eq([r.ok, r.step, r.region, r.score, r.words], [true, 'done', 'koreacentral', [81, 100, 100, 89], [['müde', 81, '', [100, 44, 90, 91]]]], '점검 성공');
+  eq([r.ok, r.step, r.region, r.score, r.words, r.login], [true, 'done', 'koreacentral', [81, 100, 100, 89], [['müde', 81, '', [100, 44, 90, 91]]], { member: true, portal: true }], '점검 성공');
   eq(JSON.parse(Buffer.from(log[1].headers['Pronunciation-Assessment'], 'base64').toString('utf8')).ReferenceText, 'Guten Abend', '보기 음성의 글');
   eq((await A.ausCheck(env, T + 60000 + 5000, 5)).step, 'wait', '20초 안에는 다시 보내지 않음');
-  env.answers = [{ status: 401 }]; r = await C(2); ok(!r.ok && r.status === 401 && /열쇠/.test(r.msg), '열쇠가 틀림');
+  env.down = 'net'; r = await C(1.5); eq([r.ok, r.step, r.login], [false, 'login', { member: false, portal: false }], '점검: 로그인을 확인하는 서버가 답하지 않음'); ok(/soda-members/.test(r.msg), '어느 서버인지'); env.down = '';
+  { const old = env.PORTAL; env.PORTAL = undefined; r = await C(1.9); eq([r.ok, r.login], [false, { member: true, portal: false }], '점검: 학습 저장 서버만 없음'); ok(/soda-sync/.test(r.msg), '어느 서버인지'); env.PORTAL = old; }
+  env.answers = [{ status: 401 }]; r = await C(2.3); ok(!r.ok && r.status === 401 && /열쇠/.test(r.msg), '열쇠가 틀림');
   env.answers = [{ status: 403 }]; r = await C(3); ok(!r.ok && /무료 양/.test(r.msg), '양을 다 씀');
   env.answers = [{ status: 429 }, { status: 429 }, { status: 429 }]; r = await C(4); ok(!r.ok && /붐빕/.test(r.msg), '붐빔');
   ok(!JSON.stringify(r).includes('geheim'), '점검에도 열쇠는 나오지 않음');

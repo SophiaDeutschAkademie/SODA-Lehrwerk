@@ -18,6 +18,12 @@
   "oidc_tokens": [
     { "binding": "AZURE_ID", "audience": "api://AzureADTokenExchange", "alg": "RS256" }
   ],
+  // 발음 점수를 받는 사람이 로그인했는지 물어볼 서버 둘(aus-wer.js. 2026.12.27): 회원 서버와 학습 포탈의 학습 저장 서버. Cloudflare 안에서 바로 부르고 요금이 들지 않습니다.
+  // 여기서 지우면 다음 배포 때 아무도 채점받지 못합니다. 두 Worker 의 이름을 바꾸면 여기도 바꿉니다.
+  "services": [
+    { "binding": "MEMBERS", "service": "soda-members" },
+    { "binding": "PORTAL", "service": "soda-sync" }
+  ],
   // 15분마다 복습 알림 보내기(worker.js 의 scheduled(), push.js. 2026.12.27). 여기서 지우면 다음 배포 때 알림이 멈춥니다.
   "triggers": { "crons": ["*/15 * * * *"] },
   // 대시보드 Observability와 같게 둡니다: 로그 켬(호출 로그 포함, 100%), 추적(Traces) 끔

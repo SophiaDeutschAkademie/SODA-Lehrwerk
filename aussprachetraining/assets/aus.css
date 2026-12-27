@@ -119,10 +119,10 @@ html[data-theme="dark"] .due:hover{background:#3C4C7A}
 .bx h2{font-size:14.5px;font-weight:800}
 .bx p{margin-top:6px;font-size:15px;line-height:1.7;color:var(--text-s)}
 .bx p.note{margin-top:2px;font-size:13px;color:var(--text-m)}
-.bx ol,.tip ol{margin-top:8px;list-style:none;counter-reset:n}
-.bx ol li,.tip ol li{position:relative;padding-left:31px;font-size:15px;line-height:1.65;color:var(--text-s);counter-increment:n}
-.bx ol li + li,.tip ol li + li{margin-top:8px}
-.bx ol li::before,.tip ol li::before{content:counter(n);position:absolute;left:0;top:2px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:700}
+.bx ol,.tip ol,.mn ol{margin-top:8px;list-style:none;counter-reset:n}
+.bx ol li,.tip ol li,.mn ol li{position:relative;padding-left:31px;font-size:15px;line-height:1.65;color:var(--text-s);counter-increment:n}
+.bx ol li + li,.tip ol li + li,.mn ol li + li{margin-top:8px}
+.bx ol li::before,.tip ol li::before,.mn ol li::before{content:counter(n);position:absolute;left:0;top:2px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-size:12px;font-weight:700}
 .bx ol li b:not(.dl){color:var(--text)}
 .bx.dif{border-color:transparent;background:var(--bg-s)}
 .rl > div{padding-top:13px}
@@ -208,6 +208,23 @@ html[data-theme="dark"] .mic.rec .mb span{color:#14181E}
 .mic.send .mb i{animation:pulse 1s ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.22)}}
 .mic p{min-height:22px;font-size:14.5px;font-weight:600;color:var(--text-s)}
+/* 마이크가 막혀 있을 때(app.js 의 micNo). microphone 은 브라우저가 그리는 단추라 글은 정할 수 없고, 글자와 바탕의 색이 비슷하거나 투명하면 눌리지 않음 */
+.mn{margin-top:28px}
+.mn .mt{font-size:16px;font-weight:700}
+.mn microphone{margin-top:14px;padding:13px 24px;border:0;border-radius:99px;background-color:#384568;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+html[data-theme="dark"] .mn microphone{background-color:#AEB9DD;color:#14181E}
+.mn > ol{max-width:26em;margin:12px auto 0;text-align:left}
+.mn > .btn{margin-top:16px}
+.mn .tip{margin-top:24px}
+.mn .tip .btn{margin:12px 0 4px}
+/* 점수를 받는 길(app.js 의 joinBox) */
+.jn{margin-top:22px;padding-top:15px;border-top:1px solid var(--bd-l)}
+.jn p{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14.5px;line-height:1.5;color:var(--text-s)}
+.jn p svg{flex:none;width:17px;height:17px;color:var(--text-m)}
+.jb{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:11px}
+.jb .btn{height:44px;padding:0 18px;font-size:14.5px}
+.jb .lnk{padding:10px 0;font-size:14px}
+.bx .jb{justify-content:flex-start;margin-top:13px}
 /* 결과 */
 .l{border-radius:4px}
 .l.ok{color:var(--ok)}.l.mid{color:var(--mid)}.l.no{color:var(--no)}
