@@ -65,6 +65,7 @@ sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 �
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
 tools/og.py       링크 미리보기 그림(assets/og/, nachschlagen/og/)을 만드는 스크립트
 tools/lern_build.py  Mein Lernen이 쓰는 파일을 다른 자료에서 만드는 스크립트 (아래 「Mein Lernen」)
+tools/niveau/     교재 지문 난도 기준(README.md)과 재는 도구. 공식 시험 지문의 값을 레벨과 글 종류별로 정리한 것으로, 교재와 모의고사의 글을 쓸 때 참고
 tools/schrift.py  독일어 글씨체를 만들고 모든 화면이 그 글씨체를 쓰는지 검사하는 스크립트 (아래 「독일어 글씨체」)
 tools/lern-test/  Mein Lernen 공통 모듈 시험 (node tools/lern-test/core.test.js)과 다섯 탭 시험 (tabs.test.js)
 assets/lern/      Mein Lernen 공통 모듈: 복습 일정·내 단어·이어서 하기(core.js), 학습 기록 요약(rec-lib.js), 학습 시각 칸(track.js), 목차의 홈 탭(toc.js·toc.css), 학습 앱의 하단 탭(tabs.js), 네 화면의 공통 모양(base.css·ui.js), 복습 알림(erinnerung.js·erinnerung-sw.js, 아래 「복습 알림」)
