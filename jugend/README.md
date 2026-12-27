@@ -74,7 +74,7 @@ tools/blocks/           다크 모드 스위치, 목차 버튼, 글자 크기 �
 과 내용을 고칠 때
 
 1. `tools/src/<단계>/<과>.txt`를 고칩니다.
-2. `python3 jugend/tools/lektion.py check`로 원고를 검사합니다.
+2. `python3 jugend/tools/lektion.py check`로 원고를 검사합니다. 글을 새로 쓰거나 크게 바꿨으면 [교재 지문 난도 기준](../tools/niveau/README.md)대로 `python3 tools/niveau/niveau.py jugend/tools/src/<단계>/<과>.txt`로 난도도 잽니다.
 3. 독일어 문장을 바꾸거나 더했으면 그 줄의 음성을 새로 만들어야 합니다. `python3 jugend/tools/lektion.py tts 이름`이 음성이 없는 줄만 모아 대본(`tools/tts/이름_*.json`)을 만듭니다. 대본으로 만든 음성과 낱말 시각 파일을 한 폴더에 받아 `python3 jugend/tools/lektion.py cut 폴더`로 자릅니다. 자른 음성은 이 저장소 옆에 받아 둔 음성 저장소(SODA-Lehrwerk-AUDIO)에 들어가고, 그 저장소를 먼저 올린 뒤 과 화면을 올립니다. 낱말과 예문 사이에 쉼 없이 읽힌 줄은 알려 준 경계 가까이의 가장 조용한 곳에서 나누고 `short pause inside a word line (0.0)`으로 알려 주므로, 그 줄은 한 번 확인합니다.
 4. `python3 jugend/tools/lektion.py site`로 과 화면을 다시 만들고, `python3 jugend/tools/build.py`로 목차를 다시 만듭니다. 음성이나 그림이 하나라도 빠진 과는 열리지 않고 목차에도 링크가 생기지 않습니다. `tools/status.json` 의 `ohne_audio` 에 적힌 단계만 음성 없이 열립니다.
 

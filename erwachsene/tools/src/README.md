@@ -4,6 +4,7 @@
 
 ```
 python3 erwachsene/tools/lektion.py check     원고 검사 (문제 0이어야 합니다)
+python3 tools/niveau/niveau.py erwachsene/tools/src/b1-2/3.txt     지문 난도 재기 (폴더를 적으면 단계 전체)
 python3 erwachsene/tools/lektion.py site      과 화면 만들기
 ERWACHSENE_DATE=2026.11.24 python3 erwachsene/tools/build.py     목차 다시 만들기
 ```
@@ -193,6 +194,7 @@ p: 문단
 
 - 학습자에게 보이는 한국어는 해요체로 씁니다. du로 나눈 어른들의 대화도 '해요'로 옮깁니다.
 - 그 과까지 배운 낱말과 문법만으로 독일어 문장을 씁니다. 아직 배우지 않은 것이 꼭 필요하면 통째로 익히는 표현으로 두고 `merke`에 적습니다.
+- 읽기 글, 대화, 듣기 글의 문장과 단어는 [교재 지문 난도 기준](../../../tools/niveau/README.md)에 맞춥니다. 쓰기 전에 그 단계와 글 종류의 기준값을 보고, 쓴 뒤에 `niveau.py`로 잽니다. B2와 C1의 강연, 인터뷰, 토론, 규정문은 짧은 주절로만 쓰지 않습니다(2026.12.27).
 - 「Was machst du von Beruf?」는 쓰지 않습니다. 직업은 Was sind Sie von Beruf? / Was bist du von Beruf? / Was machen Sie beruflich?로 묻습니다. 밑줄 문자도 쓰지 않습니다. `check`가 걸러 냅니다.
 - 시험 형식 연습과 시험 안내는 넣지 않습니다.
 - 전화번호는 드라마용 번호(0176 040690xx, 069 90009-xxx), 이메일은 example.com과 example.org, 주소는 Musterstraße 12, 60487 Frankfurt am Main을 씁니다. 실제 번호나 주소를 쓰지 않습니다.

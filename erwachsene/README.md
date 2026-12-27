@@ -267,7 +267,7 @@ C1.1과 C1.2는 2026.12.24 새벽에 음성 없이 잠깐 공개됐다가 같은
 
 ### 과를 더 만들 때
 
-1. `tools/src/단계/번호.txt` 를 씁니다. `python3 erwachsene/tools/lektion.py check` 가 문제 0이어야 합니다.
+1. `tools/src/단계/번호.txt` 를 씁니다. 글의 문장과 단어는 [교재 지문 난도 기준](../tools/niveau/README.md)에 맞추고 `python3 tools/niveau/niveau.py erwachsene/tools/src/단계/번호.txt` 로 잽니다. `python3 erwachsene/tools/lektion.py check` 가 문제 0이어야 합니다.
 2. 그림: `python3 erwachsene/tools/lektion.py prompts 이름 단계` 가 그림 설명 묶음(`tools/tts/이름.prompts.json`)을 만듭니다. ElevenLabs flow(Recraft 4.1 Flash, 비율은 묶음의 `ratio`)에서 그려 `단계_번호_szene.webp`, `단계_번호_karten1.webp` 같은 이름으로 한 폴더에 내려받고 `python3 erwachsene/tools/lektion.py img 폴더` 로 잘라 넣습니다. 2026.11.28까지는 flow `IvbXhqxUBYBb6uxNB2VD` 를 썼습니다(한 장 48.48크레딧). 2026.12.03부터 연결된 ElevenLabs 계정은 다른 워크스페이스여서 그 flow가 열리지 않습니다. 그래서 `6r2GYN9HYFCTKZhtLQvy`(「SODA Lehrwerk Bild (Recraft 4.1 Flash)」, 그림 노드 9개)를 새로 만들었습니다(한 장 48크레딧이 청구됐습니다). 인물 얼굴은 `cast_1`, `cast_2`, `cast_3` 세 장에서 잘랐습니다. 고른 화면에 나오는 사람의 얼굴 그림(`img/c/이름.webp`)이 없으면 `prompts` 가 그 인물 묶음의 설명(`cast_N`: 머리와 어깨를 한 줄로)도 함께 적습니다(2026.12.03). 한 그림 설명(`bild:`)에 같은 이름이 두 번 나오면 두 번째부터는 생김새 전체가 아니라 짧은 말(`WHO_KURZ`. 예: the man in the hooded jacket)이 들어갑니다. 생김새를 두 번 적으면 같은 사람이 둘 그려지기 때문입니다(2026.12.03).
 3. `python3 erwachsene/tools/lektion.py site` 가 과 화면을 만들고 `tools/open.json` 을 고칩니다. 그림이 하나라도 빠지면 그 과는 열리지 않습니다. 다만 그 단계 id가 `status.json` 의 `ohne_bild` 에 있으면 그림 없이 열립니다(Ziel의 장면 그림 자리가 비고, 목차의 그 단계에 「음성과 그림은 준비 중이에요. 지금은 글로 공부할 수 있어요.」가 나옵니다. 2026.12.03).
 4. `ERWACHSENE_DATE=그날 날짜 python3 erwachsene/tools/build.py` 로 목차를 다시 만듭니다. 본문이 있는 과에 링크와 「시작하기」 단추가 생깁니다. 표지 아래의 안내는 열린 화면에 따라 바뀝니다. 교재의 모든 단계가 다 열리면 「본문은 A1.1부터 B1.2까지 과 40개가 모두 올라와 있어요.」가 됩니다(2026.11.28).
