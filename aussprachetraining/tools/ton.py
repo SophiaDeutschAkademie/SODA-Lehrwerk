@@ -9,6 +9,8 @@ data/laute.js 에 낱말이나 문장을 더했으면:
   2) python3 aussprachetraining/tools/ton.py schneiden f 내려받은.mp3 "글 하나" "글 둘" …
      (글은 1)에서 나온 차례대로. 글이 많으면 한 줄에 하나씩 적은 파일을 @liste.txt 로)
      나눈 수가 글의 수와 다르면 아무것도 쓰지 않습니다.
+     레벨별 문단(data/texte.js)은 글 대신 문단의 id 를 적습니다: … schneiden f 내려받은.mp3 a1-1 a1-2 a1-3
+     문장마다 audio/t/<문단 id>-<문장 번호>-<f · m>.mp3 가 됩니다.
   3) python3 aussprachetraining/tools/ton.py pruefen   빠진 음성 · 쓰지 않는 음성 · 너무 짧거나 긴 음성 · 이름이 겹치는 글을 봅니다.
   그다음 assets/app.js 의 AUDIO_V 를 올리고(이미 있던 음성을 바꿨을 때만) 새 음성을 꼭 들어 봅니다: 긴 모음과 짧은 모음, 짝이 되는 낱말의 차이.
 
@@ -53,7 +55,14 @@ def texte():
     return out
 
 
-def datei(t, v): return os.path.join(AUDIO, slug(t) + '-' + v + '.mp3')
+def absaetze():
+    """레벨별 문단: [(문장의 음성 이름 't/a1-1-1', 문장)] 을 문단마다"""
+    js = "global.window={};require(%s);console.log(JSON.stringify(window.AUS_TEXTE.texte))" % json.dumps(os.path.join(APP, 'data', 'texte.js'))
+    l = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    return {t['id']: [('t/%s-%d' % (t['id'], i + 1), x[0]) for i, x in enumerate(t['s'])] for t in l}
+
+
+def datei(t, v): return os.path.join(AUDIO, (t if t.startswith('t/') else slug(t)) + '-' + v + '.mp3')
 
 
 def fehlt():
@@ -64,6 +73,10 @@ def fehlt():
         for i in range(0, len(no), 90):
             part = no[i:i + 90]
             print('\n--- 묶음 %d (%d개)\n' % (i // 90 + 1, len(part)) + ' [long pause] '.join(t if re.search(r'[.?!]$', t) else t + '.' for t in part))
+        ab = absaetze(); no = [k for k in ab if any(not os.path.exists(datei(n, v)) for n, _ in ab[k])]
+        for i in range(0, len(no), 3):
+            part = no[i:i + 3]
+            print('\n--- 문단 %s\n' % ' '.join(part) + ' [long pause] '.join(x for k in part for _, x in ab[k]))
 
 
 def laden(p, sr):
@@ -91,13 +104,14 @@ def teile(x, sr, luecke):
 
 def schneiden(v, src, liste):
     import numpy as np
-    x = laden(src, SR)
-    for g in (.6, .5, .45, .4, .35, .3, .25, .2):
+    x = laden(src, SR); ab = absaetze()
+    if all(t in ab for t in liste): liste = [n for t in liste for n, _ in ab[t]]
+    os.makedirs(os.path.join(AUDIO, 't'), exist_ok=True)
+    for g in (.9, .75, .6, .5, .45, .4, .35, .3, .25, .2):
         t = teile(x, SR, g)
         if len(t) == len(liste): break
     else:
         sys.exit('%s: 나눈 수가 글의 수(%d)와 맞지 않습니다. 틈이 짧아졌으면 묶음을 나눠 다시 만드세요.' % (src, len(liste)))
-    os.makedirs(AUDIO, exist_ok=True)
     for (a, b), text in zip(t, liste):
         y = x[int(max(0, a - .09) * SR):int((b + .16) * SR)].copy()
         fr = SR // 100; n = len(y) // fr; e = np.sqrt((y[:n * fr].reshape(n, fr) ** 2).mean(1) + 1e-12)
@@ -109,12 +123,13 @@ def schneiden(v, src, liste):
 
 
 def pruefen():
-    al = texte(); want = {os.path.basename(datei(t, v)) for t in al for v in 'fm'}
-    have = {f for f in os.listdir(AUDIO) if f.endswith('.mp3')}
+    al = texte(); ab = absaetze(); al += [n for k in ab for n, _ in ab[k]]
+    want = {os.path.relpath(datei(t, v), AUDIO) for t in al for v in 'fm'}
+    have = {f for f in os.listdir(AUDIO) if f.endswith('.mp3')} | {'t/' + f for f in os.listdir(os.path.join(AUDIO, 't')) if f.endswith('.mp3')}
     print('글 %d개 · 음성 %d개 · 모두 %.1fMB' % (len(al), len(have), sum(os.path.getsize(os.path.join(AUDIO, f)) for f in have) / 1e6))
     for k, s in (('빠진 음성', want - have), ('쓰지 않는 음성', have - want)):
         if s: print(k, len(s), sorted(s)[:20])
-    kurz = [f for f in have if not 3000 < os.path.getsize(os.path.join(AUDIO, f)) < 45000]
+    kurz = [f for f in have if not 3000 < os.path.getsize(os.path.join(AUDIO, f)) < (120000 if f[:2] == 't/' else 45000)]
     if kurz: print('길이가 이상한 음성', kurz)
     return not (want - have or have - want or kurz)
 

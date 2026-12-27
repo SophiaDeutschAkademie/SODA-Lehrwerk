@@ -14,30 +14,36 @@
 
    주소     GET  /aus/state   { on }            채점할 수 있는지. Azure 와 연결되어 있고 이번 달 양이 남았으면 true
             GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 연결을 고친 뒤 이 주소를 열어 보면 됩니다
-            POST /aus/score   multipart/form-data  t 읽은 글, k 로그인 토큰(aus-wer.js), a 녹음(WAV, 16kHz 모노 16비트, 14초까지)
-                              → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수]]] }
-                              표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음
+            POST /aus/score   multipart/form-data  t 읽은 글(낱말부터 한 문단까지), k 로그인 토큰(aus-wer.js), a 녹음(WAV, 16kHz 모노 16비트, 30초까지)
+                              → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수], 시작, 길이]] }
+                              표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음. 시작 · 길이는 100분의 1초(읽지 않은 낱말에는 없음)
+                              30초는 Microsoft 가 발음 평가에 정한 끝이라, 더 긴 글은 화면이 쉬는 자리에서 나눠 보냅니다
                               → { ok: false, e: 'login' 로그인하지 않았거나 끝남 · 'silent' 소리가 없음 · 'off' 꺼져 있음 · 'full' 이번 달 양을 다 씀 · 'day' 오늘 양을 다 씀 · 'busy' 붐빔 · 'azure' 그 밖의 오류 }
 
    누가 쓰나: Lehrwerk 회원과 학습 포탈 학생만 채점받습니다(2026.12.27). 화면이 보낸 로그인 토큰을 aus-wer.js 가 회원 서버 · 학습 저장 서버에 물어 확인합니다.
-   막아 둔 것: 사이트에서 보낸 요청만 받고(Origin), 읽은 글은 사이트의 낱말 · 문장 길이까지만, 한 사람이 하루 300번 · 한 인터넷 주소에서 하루 3,000번까지입니다.
-   누구인지와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다. */
+   막아 둔 것: 사이트에서 보낸 요청만 받고(Origin), 읽은 글은 사이트의 문단 길이까지만, 한 사람이 하루 300번 · 소리 10분 · 한 인터넷 주소에서 하루 3,000번까지입니다.
+   누구인지와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다.
+   기준 재기: 모범 음성을 재는 일(tools/probe.html)에만 쓰는 표 aus_pass 가 있습니다. 여기에 적어 둔 글은 로그인 없이 적어 둔 수만큼 채점하고 결과를 그 줄에 적습니다.
+   평소에는 비어 있고, 잴 때 D1 에 줄을 넣었다가 끝나면 지웁니다. */
 
 import { idBound, idPlace, idToken } from './aus-id.js';
 import { who, whoCheck } from './aus-wer.js';
 
 const SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/';
-const HOURS = 4.8, MAX_S = 14, MIN_S = 0.2, PER_WHO = 300, PER_IP = 3000, PER_CHECK = 60;
+const HOURS = 4.8, MAX_S = 30, MIN_S = 0.2, PER_WHO = 300, WHO_S = 600, PER_IP = 3000, PER_CHECK = 60;
 const WAITS = [350, 700, 1200, 1800, 2600];   /* 붐빌 때 다시 보내기까지 기다리는 시간. 무료 등급은 한 번에 하나만 채점하므로 여럿이 같이 말하면 차례를 기다림 */
-const TEXT = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß ,.?!'-]{0,89}$/;
+const LONG = [...WAITS, 3500, 4500];                /* 문단은 채점도 오래 걸리므로 조금 더 */
+const TEXT = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüßé ,.?!'-]{0,599}$/;
 
 export const AUS_TABLES = [
   /* 달마다 채점한 수 · 음성 길이(1000분의 1초, 하나마다 1초 단위로 올림) · 실패한 수 */
   'CREATE TABLE IF NOT EXISTS aus_use (ym TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, ms INTEGER NOT NULL DEFAULT 0, err INTEGER NOT NULL DEFAULT 0)',
-  /* 오늘 쓴 횟수: who = 날짜를 섞은 해시. 지난 날의 줄은 지움 */
+  /* 오늘 쓴 횟수: who = 날짜를 섞은 해시(v 사람의 횟수, s 사람의 소리 길이(초), i 인터넷 주소의 횟수). 지난 날의 줄은 지움 */
   'CREATE TABLE IF NOT EXISTS aus_who (day INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who)) WITHOUT ROWID',
   /* region = 「열쇠의 해시 앞 16자|찾은 지역(없으면 빈 글자)|찾아본 때」. azure 는 aus-id.js */
-  'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
+  /* 기준 재기: t 글, v 목소리(f · m), n 남은 횟수, r 마지막 결과(정확도 · 유창성 · 완성도 · 종합|낱말마다 「낱말:정확도:표시:시작:길이」) */
+  "CREATE TABLE IF NOT EXISTS aus_pass (t TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, r TEXT NOT NULL DEFAULT '', PRIMARY KEY (t, v))"
 ];
 /* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */
 const REGIONS = ('koreacentral japaneast southeastasia eastasia japanwest australiaeast centralindia eastus eastus2 westus westus2 westus3 centralus northcentralus southcentralus westcentralus ' +
@@ -145,9 +151,10 @@ export function pick(j) {
   if (!b) return null;
   const pa = x => (x && x.PronunciationAssessment) || x || {}, a = pa(b);
   if (a.AccuracyScore === undefined) return null;
-  const w = (Array.isArray(b.Words) ? b.Words : []).slice(0, 40).map(x => {
-    const p = pa(x);
-    return [String(x.Word || '').slice(0, 40), r1(p.AccuracyScore), FLAG[p.ErrorType] || '', (Array.isArray(x.Phonemes) ? x.Phonemes : []).slice(0, 40).map(y => r1(pa(y).AccuracyScore))];
+  const w = (Array.isArray(b.Words) ? b.Words : []).slice(0, 200).map(x => {
+    const p = pa(x), o = [String(x.Word || '').slice(0, 40), r1(p.AccuracyScore), FLAG[p.ErrorType] || '', (Array.isArray(x.Phonemes) ? x.Phonemes : []).slice(0, 40).map(y => r1(pa(y).AccuracyScore))];
+    if (num(x.Duration) > 0) o.push(Math.round(num(x.Offset) / 1e5), Math.round(num(x.Duration) / 1e5));      /* 1000만분의 1초 → 100분의 1초 */
+    return o;
   });
   return { s: [r1(a.AccuracyScore), r1(a.FluencyScore), r1(a.CompletenessScore), r1(a.PronScore)], w };
 }
@@ -157,12 +164,17 @@ async function used(env, now) { return num((await env.DB.prepare('SELECT ms FROM
 function add(env, now, ms, err) {
   return env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : 1, Math.round(ms), err ? 1 : 0).run();
 }
-/* 오늘 쓴 횟수를 하나 올리고, 넘었으면 false */
-async function room(env, day, id, ip) {
-  const a = 'v' + await hash(day + '|' + id), b = 'i' + await hash(day + '|' + ip);
-  const up = 'INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), ?2, 1) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + 1 RETURNING n';
-  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), env.DB.prepare(up).bind(day, a), env.DB.prepare(up).bind(day, b)]);
-  return num((r[1].results[0] || {}).n) <= PER_WHO && num((r[2].results[0] || {}).n) <= PER_IP;
+/* 오늘 쓴 횟수를 하나 올리고(소리 길이는 secs 초만큼), 넘었으면 false */
+async function room(env, day, id, ip, secs) {
+  const a = await hash(day + '|' + id), b = 'i' + await hash(day + '|' + ip);
+  const up = 'INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), ?2, CAST(?3 AS INTEGER)) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + excluded.n RETURNING n';
+  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), env.DB.prepare(up).bind(day, 'v' + a, 1), env.DB.prepare(up).bind(day, 's' + a, secs), env.DB.prepare(up).bind(day, b, 1)]);
+  const n = r.map(x => num((x.results && x.results[0] || {}).n));
+  return n[1] <= PER_WHO && n[2] <= WHO_S && n[3] <= PER_IP;
+}
+/* 기준 재기: aus_pass 에 적어 둔 글이면 남은 횟수를 하나 줄이고 true */
+async function pass(env, text, v) {
+  return /^[fm]$/.test(v) && !!await env.DB.prepare('UPDATE aus_pass SET n = n - 1 WHERE t = ?1 AND v = ?2 AND n > 0 RETURNING n').bind(text, v).first();
 }
 /* 점검은 하루 PER_CHECK 번까지 */
 async function checkRoom(env, day) {
@@ -178,19 +190,19 @@ export async function ausState(env, now) {
 export async function ausScore(env, request, now, day) {
   const c = await conf(env, now);
   if (!c.on) return [200, { ok: false, e: 'off' }];
-  if (num(request.headers.get('Content-Length')) > 520000) return [413, { ok: false, e: 'input' }];
+  if (num(request.headers.get('Content-Length')) > 1000000) return [413, { ok: false, e: 'input' }];
   let f;
   try { f = await request.formData(); } catch (e) { return [400, { ok: false, e: 'input' }]; }
   const text = String(f.get('t') || '').trim(), a = f.get('a');
   if (!TEXT.test(text) || !a || typeof a.arrayBuffer !== 'function') return [400, { ok: false, e: 'input' }];
   const wav = new Uint8Array(await a.arrayBuffer()), secs = wavSecs(wav);
   if (!secs || secs > MAX_S) return [400, { ok: false, e: 'input' }];
-  const w = await who(env, f.get('k'), now);
+  const v = String(f.get('v') || ''), free = v ? await pass(env, text, v) : false, w = free ? { id: 'pass' } : await who(env, f.get('k'), now);
   if (!w.id) return [200, { ok: false, e: w.e }];
   if (secs < MIN_S) return [200, { ok: false, e: 'silent' }];
   if (await used(env, now) + bill(secs) > c.max) return [200, { ok: false, e: 'full' }];
-  if (!await room(env, day, w.id, request.headers.get('CF-Connecting-IP') || '')) return [200, { ok: false, e: 'day' }];
-  const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || WAITS, now);
+  if (!free && !await room(env, day, w.id, request.headers.get('CF-Connecting-IP') || '', Math.ceil(secs))) return [200, { ok: false, e: 'day' }];
+  const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || (text.length > 90 ? LONG : WAITS), now);
   if (st !== 200) {
     await add(env, now, 0, true);
     return [200, { ok: false, e: st === 429 ? 'busy' : 'azure', st }];
@@ -198,6 +210,7 @@ export async function ausScore(env, request, now, day) {
   await add(env, now, bill(secs), false);
   const o = pick(j);
   if (!o || (j.RecognitionStatus && j.RecognitionStatus !== 'Success')) return [200, { ok: false, e: 'silent' }];
+  if (free) await env.DB.prepare('UPDATE aus_pass SET r = ?3 WHERE t = ?1 AND v = ?2').bind(text, v, o.s.join(' ') + '|' + o.w.map(x => [x[0], x[1], x[2], x[4] || 0, x[5] || 0].join(':')).join(' ')).run();
   return [200, { ok: true, ...o }];
 }
 
