@@ -368,7 +368,7 @@ table.sc th{font-weight:600;color:var(--ink-2);border-top:0;background:var(--pan
   .spk span{min-height:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stuck .orb,.unstuck .orb{animation:none}
   .top .id span{display:none}
-  .exam-card .eh,.teil,.exam-card .ef{padding-left:14px;padding-right:14px}
+  .exam-card .eh,.teil,.exam-card .ef,.exam-card .exnote{padding-left:14px;padding-right:14px}
 }
 @media (min-width:900px){.cover{width:min(1120px,calc(100vw - 48px));left:50%;transform:translateX(-50%)}}
 @media (max-width:860px){
@@ -390,7 +390,9 @@ table.sc th{font-weight:600;color:var(--ink-2);border-top:0;background:var(--pan
 .members{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;line-height:1.6;color:var(--ink-2);max-width:34em}
 .members b{color:var(--ink)}
 
-.exam-card.pick{margin-bottom:14px}
+.exam-card .exnote{margin:0;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+#examCards>*+*{margin-top:14px}
+#examCards:empty{display:none}
 .exam-card.pick .mrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
 .exam-card.pick .mrow+.mrow{border-top:1px solid var(--line-2)}
 .exam-card.pick .mi b{display:block;font-size:16px}
@@ -671,6 +673,8 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
       <p class="sub">시험관과 파트너를 상대로 독일어 말하기 시험을 연습합니다. Teil마다 최대 2회 연습할 수 있고(추가 연습은 선생님께 문의), 말한 내용을 분석한 평가를 받을 수 있고, 연습 기록과 평가 결과는 자동으로 선생님께 전송됩니다.</p>
       <ul class="exams" aria-label="연습할 수 있는 시험">
         <li><i class="a2"></i>Goethe A2</li>
+        <li><i class="a2"></i>telc A2</li>
+        <li><i class="b1"></i>DTZ A2–B1</li>
         <li><i class="b1"></i>Goethe B1</li>
         <li><i class="b1"></i>telc B1</li>
         <li><i class="b2"></i>Goethe B2</li>
@@ -681,7 +685,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
         <button class="primary go" id="btnGo" type="button">시작하기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         <span class="lockhint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockText">수강생 전용 · 로그인 필요</span></span>
       </div>
-      <p class="members"><b>소피아 독일어학원 수강생을 위한 페이지입니다.</b> 학원에서 받은 아이디와 비밀번호로 로그인해야 이용할 수 있습니다. 학습 포탈에 로그인한 상태라면 여기서 다시 로그인하지 않습니다.</p>
+      <p class="members"><b>소피아 독일어학원 수강생을 위한 페이지입니다.</b> 학원에서 받은 아이디와 비밀번호로 로그인해야 이용할 수 있습니다. 학습 포탈에 로그인한 상태라면 여기서 다시 로그인하지 않습니다. 모의고사 말하기는 자격증 대비반 수강생만, 챕터 말하기는 비밀번호로 연 챕터만 할 수 있습니다.</p>
     </div>
     <aside class="demo" aria-hidden="true">
       <div class="dh"><span class="live"><i></i>연습 화면 예시</span><span class="clk">03:00</span></div>
@@ -712,7 +716,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
     <button class="primary" id="btnLogin" type="submit">로그인</button>
     <p class="err" id="loginErr" role="alert"></p>
     <p class="muted small" id="loginVia" hidden>학습 포탈 아이디로 들어가려면 <a id="lnkPortal" href="/SODA-LERNPORTAL/">학습 포탈에서 로그인</a>을 누르십시오. 로그인하면 이 화면으로 돌아와 바로 열리고, 12시간 동안 다시 묻지 않습니다.</p>
-    <p class="muted small">로그인하면 내 레벨의 시험이 열립니다. 연습 횟수는 아이디별로 Teil마다 최대 2회이고, 서버에 기록되어 새로고침, 창 닫기, 다른 기기에서도 다시 얻을 수 없습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.</p>
+    <p class="muted small">로그인하면 나에게 열린 연습이 나옵니다. 모의고사 말하기는 자격증 대비반 수강생만, 챕터 말하기는 비밀번호로 연 챕터만 할 수 있습니다. 연습 횟수는 아이디별로 Teil마다 최대 2회이고, 서버에 기록되어 새로고침, 창 닫기, 다른 기기에서도 다시 얻을 수 없습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.</p>
     <p class="muted small" id="loginState"></p>
   </form>
 </section>
@@ -925,7 +929,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
 <section id="v-admin" class="view" hidden>
   <div class="card">
     <h1>사용 현황</h1>
-    <p class="muted">서버에 기록된 학생별 연습 횟수입니다. 초기화하면 그 횟수가 0으로 돌아갑니다.</p>
+    <p class="muted">서버에 기록된 학생별 연습 횟수입니다. 초기화하면 그 횟수가 0으로 돌아갑니다. 모의고사는 자격증 대비반 학생이 학습 포탈에 로그인할 때 열리고(「반 확인 전」은 아직 로그인하지 않은 학생), 챕터 연습은 학생이 비밀번호로 연 챕터만 열립니다.</p>
   </div>
   <div id="admBody"></div>
 </section>
@@ -1687,7 +1691,6 @@ const EXAMS = [
 
 /* 시험 데이터 3: telc B1 · Goethe B2 (각각 Modelltest 1, 2)
    - 과제지 원문은 SODA-TELC(telc B1: 그림 PDF를 눈으로 읽어 옮김), SODA-Goethe(B2)의 Modelltest 1·2 PDF에서 옮겼습니다.
-   - 로그인 계정의 levels에 'telc-B1', 'Goethe-B2'를 넣어야 열립니다(기존 B1·B2 계정에는 열리지 않습니다).
    - telc B1 채점: Teil 1은 표현력·과제 수행·형식적 정확성 각 4점(발음 3점), Teil 2·3은 각 8점(발음 6점). 발음·억양은 전사로 평가할 수 없어 제외합니다.
    - Goethe B2 채점: 등급 A~E. Teil 1은 Erfüllung·Kohärenz·Wortschatz·Strukturen·Fragen/Antworten, Teil 2는 Erfüllung·Interaktion·Wortschatz·Strukturen. */
 (function () {
@@ -1885,7 +1888,7 @@ const EXAMS = [
 
   function tb1(mdt, d) {
     return {
-      id: mdt === 1 ? 'telc-b1' : 'telc-b1-' + mdt, access: 'telc-B1', org: 'telc', level: 'B1', mdt,
+      id: mdt === 1 ? 'telc-b1' : 'telc-b1-' + mdt, org: 'telc', level: 'B1', mdt,
       name: 'telc Deutsch B1', short: 'telc B1', label: 'telc Deutsch B1, Modelltest ' + mdt,
       ko: 'telc B1 · Mündlicher Ausdruck', lead_ko: '서로 알아가기, 글 내용을 전하고 이야기하기, 함께 계획하기를 연습합니다.',
       teile: [tb1T1(d.extraQs), tb1T2(d.t2), tb1T3(d.t3)]
@@ -1998,7 +2001,7 @@ const EXAMS = [
 
   function gb2(mdt, d) {
     return {
-      id: mdt === 1 ? 'goethe-b2' : 'goethe-b2-' + mdt, access: 'Goethe-B2', org: 'Goethe', level: 'B2', mdt,
+      id: mdt === 1 ? 'goethe-b2' : 'goethe-b2-' + mdt, org: 'Goethe', level: 'B2', mdt,
       name: 'Goethe-Zertifikat B2', short: 'Goethe B2', label: 'Goethe-Zertifikat B2, Modelltest ' + mdt,
       ko: 'Goethe B2 · Sprechen', lead_ko: '4분 발표(Vortrag)와 질문, 찬반 토론을 연습합니다.',
       teile: [gb2T1(d.t1), gb2T2(d.t2)]
@@ -3739,7 +3742,7 @@ const EXAMS = [
     EXAMS.builders.gb2(8, GB2_M8), EXAMS.builders.gb2(9, GB2_M9), EXAMS.builders.gb2(10, GB2_M10), EXAMS.builders.gb2(11, GB2_M11), EXAMS.builders.gb2(12, GB2_M12));
 })();
 
-/* 시험 데이터 확장: telc Deutsch B1 Modelltest 3~10 (접근 키 'telc-B1')
+/* 시험 데이터 확장: telc Deutsch B1 Modelltest 3~10
    - 과제지 원문은 SODA-TELC의 telc B1 Modelltest 3~10 PDF(Mündlicher Ausdruck)에서 옮겼습니다.
      Modelltest 3·4는 그림 PDF를 눈으로 읽었고, Modelltest 5부터는 PDF의 텍스트 층에서 옮겼습니다.
    - 틀(tb1 빌더)은 exams3.js의 EXAMS.builders.tb1을 그대로 씁니다. 채점 기준과 진행 방식은 Modelltest 1·2와 같습니다. */
@@ -4288,7 +4291,6 @@ const EXAMS = [
    - 시간: 시험 시간(official)은 시험 그대로 Teil 1 10분(3 + 2분씩 두 사람), Teil 2 6분입니다. 말하는 도중에 시간이 끝나는 일이 있어 2026-12-24에 추가 시간(extra)을
      1분씩 늘렸습니다(Teil 1 2:00 → 3:00, Teil 2 1:30 → 2:30). 추가 시간의 마지막 1분(last)에는 남은 시간을 보이고, 파트너는 새 질문 없이 학생의 말을 듣습니다.
    - 채점(전사로 추정): 내용 Teil 1A 6/4/2/0, Teil 1B 4/2/1/0, Teil 2 6/4/2/0점. 언어는 전체 말하기에 한 번 매기며 Flüssigkeit·Repertoire·Grammatische Richtigkeit·Aussprache 각 8/5/2/0점(최대 32). 발음·억양은 전사로 평가할 수 없어 제외합니다. 합격은 48점 중 29점입니다.
-   - 접근 키: 'telc-C1-HS' (로그인 계정의 levels에 넣어야 열립니다. telc B1의 'telc-B1'과 같은 방식).
    - 이 블록은 전역 EXAMS만 씁니다. 도우미(채점 기준, 정규식, 틀)는 모두 이 블록 안에 있습니다. */
 (function () {
   const NOT_ASSESSED = { key: 'aussprache', de: 'Aussprache und Intonation', ko: '발음·억양', assess: false, max: null, desc_ko: '전사만으로는 평가할 수 없습니다.' };
@@ -4463,7 +4465,7 @@ const EXAMS = [
 
   function mk(n, d) {
     return {
-      id: n === 1 ? 'telc-c1-hs' : 'telc-c1-hs-' + n, access: 'telc-C1-HS', org: 'telc', level: 'C1', mdt: n,
+      id: n === 1 ? 'telc-c1-hs' : 'telc-c1-hs-' + n, org: 'telc', level: 'C1', mdt: n,
       name: 'telc Deutsch C1 Hochschule', short: 'telc C1 HS', label: 'telc Deutsch C1 Hochschule, Modelltest ' + n,
       ko: 'telc C1 Hochschule · Mündlicher Ausdruck', lead_ko: '약 3분 발표(Präsentation)와 후속 질문, 인용문 토론을 연습합니다.',
       teile: [teil1({ setA: d.setA, items: topics(d.topics) }), teil2({ quotes: quotes(d.quotes) })]
@@ -5158,7 +5160,7 @@ const EXAMS = [
   }
 
   EXAMS.push(...CH.map(c => ({
-    id: 'ueb-a1-' + c.no, org: 'Übung', level: 'A1', access: 'A1', hidden: true, mdt: parseInt(c.no, 10),
+    id: 'ueb-a1-' + c.no, org: 'Übung', level: 'A1', hidden: true, mdt: parseInt(c.no, 10),
     name: 'Übung · Lektion ' + c.no, short: 'A1 Übung', label: 'A1 Übung Lektion ' + c.no + ' · ' + c.title,
     ko: 'A1 · 단계별 말하기 연습', lead_ko: '파트너의 질문 네 개에 대답하고 마지막에 질문 하나를 합니다. 이 과의 문법: ' + c.gramKo.split(' — ')[0] + '.',
     eyebrow: 'ÜBUNG · LEKTION ' + c.no, rowLabel: 'Lektion ' + c.no, tag: 'A1 Lektion ' + c.no,
@@ -5584,7 +5586,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   ];
 
   EXAMS.push(...CH.map(c => ({
-    id: 'ueb-a2-' + c.no, org: 'Übung', level: 'A2', access: 'A2', hidden: true, mdt: parseInt(c.no, 10),
+    id: 'ueb-a2-' + c.no, org: 'Übung', level: 'A2', hidden: true, mdt: parseInt(c.no, 10),
     name: 'Übung · Kapitel ' + c.no, short: 'A2 Übung', label: 'A2 Übung Kapitel ' + c.no + ' · ' + c.title,
     ko: 'A2 · 챕터 말하기 연습', lead_ko: c.lead_ko,
     eyebrow: 'ÜBUNG · KAPITEL ' + c.no, rowLabel: 'Kapitel ' + c.no, tag: 'A2 Kapitel ' + c.no,
@@ -6119,7 +6121,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   ];
 
   EXAMS.push(...CH.map(c => ({
-    id: 'ueb-b1-' + c.no, org: 'Übung', level: 'B1', access: 'B1', hidden: true, mdt: parseInt(c.no, 10),
+    id: 'ueb-b1-' + c.no, org: 'Übung', level: 'B1', hidden: true, mdt: parseInt(c.no, 10),
     name: 'Übung · Kapitel ' + c.no, short: 'B1 Übung', label: 'B1 Übung Kapitel ' + c.no + ' · ' + c.title,
     ko: 'B1 · 챕터 말하기 연습', lead_ko: c.lead_ko,
     eyebrow: 'ÜBUNG · KAPITEL ' + c.no, rowLabel: 'Kapitel ' + c.no, tag: 'B1 Kapitel ' + c.no,
@@ -6606,7 +6608,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   ];
 
   EXAMS.push(...CH.map(c => ({
-    id: 'ueb-b2-' + c.no, org: 'Übung', level: 'B2', access: 'B2', hidden: true, mdt: parseInt(c.no, 10),
+    id: 'ueb-b2-' + c.no, org: 'Übung', level: 'B2', hidden: true, mdt: parseInt(c.no, 10),
     name: 'Übung · Kapitel ' + c.no, short: 'B2 Übung', label: 'B2 Übung Kapitel ' + c.no + ' · ' + c.title,
     ko: 'B2 · 챕터 말하기 연습', lead_ko: c.ko1,
     eyebrow: 'ÜBUNG · KAPITEL ' + c.no, rowLabel: 'Kapitel ' + c.no, tag: 'B2 Kapitel ' + c.no,
@@ -6750,7 +6752,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   ];
 
   EXAMS.push(...CH.map(c => ({
-    id: 'ueb-c1-' + c.no, org: 'Übung', level: 'C1', access: 'C1', hidden: true, mdt: parseInt(c.no, 10),
+    id: 'ueb-c1-' + c.no, org: 'Übung', level: 'C1', hidden: true, mdt: parseInt(c.no, 10),
     name: 'Übung · Kapitel ' + c.no, short: 'C1 Übung', label: 'C1 Übung Kapitel ' + c.no + ' · ' + c.title,
     ko: 'C1 · 챕터 말하기 연습', lead_ko: c.ko1,
     eyebrow: 'ÜBUNG · KAPITEL ' + c.no, rowLabel: 'Kapitel ' + c.no, tag: 'C1 Kapitel ' + c.no,
@@ -6763,7 +6765,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
      DTZ의 추가 질문과 대화 질문은 PDF 21쪽(Fragen der Prüfenden)의 질문입니다. 사진(sprechen/dtz/N-a.webp, N-b.webp)도 DTZ PDF 16·17쪽의 사진입니다.
    - 파트너의 카드 질문, 생각, 경험, 진행 문구, 점검용 정규식은 직접 썼습니다.
    - 두 시험 모두 준비 시간이 없습니다(prepNote). telc A2의 배점과 시간은 telc-a2/sprechen-guide.html과 같습니다.
-   - 접근 키: telc A2는 'A2', DTZ는 'A2' 또는 'B1'(배열이면 하나만 있어도 열림). 서버(SODA-SPRECHEN-WORKER)의 EXAM_MAP에도 같은 값을 넣습니다. */
+   - 여는 키는 telc A2가 'telc-A2', DTZ가 'DTZ'입니다(아래 keyOf). 서버(SODA-SPRECHEN-WORKER)의 EXAM_MAP에도 같은 값을 넣습니다. */
 (function () {
   const PREP_NOTE = '실제 시험에는 준비 시간이 없습니다. 여기서는 과제를 읽을 시간만 둡니다.';
   const NO_REDE = '(keine – du schweigst in diesem Teil)';
@@ -7208,7 +7210,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   }
 
   const dtz = (n, d) => ({
-    id: n === 1 ? 'dtz' : 'dtz-' + n, access: ['A2', 'B1'], org: 'DTZ', level: 'B1', lvl: 'A2–B1', mdt: n,
+    id: n === 1 ? 'dtz' : 'dtz-' + n, org: 'DTZ', level: 'B1', lvl: 'A2–B1', mdt: n,
     name: 'Deutsch-Test für Zuwanderer (DTZ)', short: 'DTZ', label: 'Deutsch-Test für Zuwanderer (DTZ), Modelltest ' + n,
     ko: 'DTZ · Sprechen', lead_ko: '자기소개를 하고, 사진을 보며 경험을 이야기하고, 함께 계획합니다.',
     teile: [dtzT1(d.qs1), dtzT2(n, d.t2), dtzT3(d.t3)]
@@ -8027,7 +8029,7 @@ const Store = {
 const S = {
   user: null, pw: '', name: '', rec: null, cur: null, choice: {}, notes: {},
   A: null, session: null, V: { lastVoiceAt: 0, voicedMs: 0, voice: false }, abort: false, finishReq: false,
-  tick: null, prepTimer: null, lastStance: {}, openEx: null
+  tick: null, prepTimer: null, lastStance: {}, openEx: null, auf: null, kap: ''
 };
 /* 학습 저장(sync.js)에게 "지금 연습 중"이라고 알립니다. 연습 중에는 다른 기기의 새 내용이 있어도 페이지를 새로 불러오지 않습니다(새로 불러오면 연결이 끊기고 횟수가 사라짐, 2026-11-20). */
 window.SODA_SYNC_BUSY = () => !!(S.A || (S.session && !S.session.isClosed) || (S.starting && Date.now() - S.starting < 30000));
@@ -8153,9 +8155,47 @@ function taskTextDe(ex, T, chosenId) {
 }
 
 /* ------------------------------------------------------------------ 목차 */
-/* access가 배열이면 그 가운데 하나만 있어도 열립니다(DTZ: A2 또는 B1). 서버의 EXAM_MAP도 같은 규칙입니다. */
-const opens = (levels, e) => [].concat(e.access || e.level).some(k => levels.includes(k));
-const myExams = () => EXAMS.filter(e => S.user && opens(S.user.levels, e) && (!e.hidden || e.id === S.target));
+/* 여는 규칙(2026-12-27). 서버(SODA-SPRECHEN-WORKER)의 EXAM_MAP과 checkOpen이 같은 규칙이고, 시작할 때는 서버가 다시 확인합니다.
+   - 모의고사: 자격증 대비반(학습 포탈의 레벨·반이 ZERTIFIKAT)에 그 시험의 키가 있을 때(Goethe-B1, telc-B2, telc-C1-HS, DTZ …). 서버가 로그인 응답의 levels에 넣어 줍니다.
+   - 챕터 연습(A2 · B1 · B2 · C1): 비밀번호로 연 챕터(응답의 kapitel). 챕터 화면이 넘긴 열쇠(S.auf)를 로그인할 때 보내면 서버가 확인하고 엽니다.
+   - 문법 과제(A1): A1 키. 관리자: 모두 */
+const keyOf = e => e.hidden ? (e.level === 'A1' ? 'A1' : 'Kapitel') : e.org === 'DTZ' ? 'DTZ' : e.id.startsWith('telc-c1-hs') ? 'telc-C1-HS' : e.org + '-' + e.level;
+const opens = (u, e) => !!u && (u.admin || (keyOf(e) === 'Kapitel' ? (u.kapitel || []).includes(e.id) : u.levels.includes(keyOf(e))));
+const leftOf = (ex, used) => !opens(S.user, ex) ? 0 : unlimited() ? Infinity : Math.max(0, maxA() - used);
+/* 목록에 나오는 시험: 열린 모의고사, 지금은 닫혔지만 이 기기에 연습 기록이 있는 모의고사(기록과 평가만 봄), 링크로 들어왔거나 목록에서 고른 챕터 연습 */
+const myExams = () => EXAMS.filter(e => S.user && (e.hidden ? opens(S.user, e) && (e.id === S.target || e.id === S.openEx) : opens(S.user, e) || summaryOf(e).length > 0));
+/* 챕터 화면(SODA A2 · B1 · B2 · C1)의 「말하기 연습 열기」가 잠깐 둔 열쇠를 꺼냅니다(SODA-LERNPORTAL kurs/shell.js). 꺼내면 바로 지웁니다.
+   로그인하러 포탈에 다녀오는 동안에는 이 탭의 sessionStorage에 두고, 서버가 답하면 지웁니다. */
+const AUF_LS = 'soda-kurs:auf', AUF_SS = 'soda-sprechen:auf';
+function aufTake() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(AUF_LS) || 'null'); if (o) localStorage.removeItem(AUF_LS); } catch (e) { }
+  if (o && o.k && o.e === S.target && Date.now() - o.t < 120000) { S.auf = { e: o.e, k: o.k }; try { sessionStorage.setItem(AUF_SS, JSON.stringify(S.auf)); } catch (e) { } return; }
+  try { o = JSON.parse(sessionStorage.getItem(AUF_SS) || 'null'); if (o && o.e === S.target) S.auf = o; } catch (e) { }
+}
+function aufDone() { S.auf = null; try { sessionStorage.removeItem(AUF_SS); } catch (e) { } }
+const aufBody = () => S.auf ? { kap: S.auf } : {};
+/* 로그인 응답에서 챕터 확인 결과를 받습니다: ok 열렸음, no 열쇠가 맞지 않음, net 서버가 챕터 파일을 받지 못함(열쇠를 두고 다시 확인할 수 있음) */
+function aufResult(u) { S.kap = S.auf ? u.kap || '' : ''; if (S.kap !== 'net') aufDone(); }
+const kapName = e => e.label.split(' · ').slice(1).join(' · ');
+/* 링크로 들어왔지만 열려 있지 않은 연습의 안내 */
+function closedNote(e) {
+  const n = document.createElement('div'); n.className = 'card';
+  if (keyOf(e) === 'Kapitel') {
+    const no = e.id.slice(-2), why = S.kap === 'net' ? ' 챕터를 확인하는 중에 서버 연결이 끊겼습니다. 「다시 확인」을 눌러 주십시오.' : S.kap === 'no' ? ' 이 챕터가 열린 것을 확인하지 못했습니다.' : '';
+    n.innerHTML = '<p><b>' + esc(e.level + ' ' + e.rowLabel + ' · ' + kapName(e)) + '</b> 말하기는 챕터를 비밀번호로 연 뒤에 할 수 있습니다.' + why + '</p>' +
+      (S.kap === 'net' ? '' : '<p class="muted">SODA ' + e.level + '에서 이 챕터를 비밀번호로 열고, Übungen의 「말하기 연습 열기」를 눌러 주십시오. 챕터가 이미 열려 있으면 그 화면을 새로고침한 뒤 눌러 주십시오.</p>') +
+      '<div class="row">' + (S.kap === 'net' ? '<button class="primary" type="button">다시 확인</button>' : '<a class="ghost" href="/SODA-' + e.level + '/#kapitel-' + no + '">SODA ' + e.level + '에서 이 챕터 열기</a>') + '</div>';
+    const b = $('button', n);
+    if (b) b.onclick = async () => {
+      b.disabled = true;
+      try { const u = await api('/login', { ...cred(), ...portalProof(S.user.id), ...aufBody() }); S.user.levels = u.levels; S.user.kapitel = u.kapitel; aufResult(u); if (opens(S.user, e)) S.openEx = e.id; renderToc(); }
+      catch (x) { b.disabled = false; alert(x.message); }
+    };
+  } else if (keyOf(e) === 'A1') n.innerHTML = '<p><b>' + esc(e.label) + '</b> 연습은 이 아이디로 아직 열려 있지 않습니다. 선생님께 문의해 주십시오.</p>';
+  else n.innerHTML = '<p><b>' + esc(e.label) + '</b> 말하기는 자격증 대비반 수강생만 할 수 있습니다.</p><p class="muted">자격증 대비반 수강생이면 학습 포탈에서 로그아웃한 뒤 다시 로그인해 주십시오. 그래도 열리지 않으면 선생님께 말씀해 주십시오.</p>';
+  return n;
+}
 function summaryOf(ex) {
   const done = ex.teile.filter(T => recOf(ex, T.n).attempts.some(a => a.turns.length));
   return done;
@@ -8164,23 +8204,25 @@ function examCard(ex) {
     const card = document.createElement('div'); card.className = 'card exam-card';
     const lv = ex.level.toLowerCase();
     let html = '<div class="eh"><div><div class="num">' + (ex.eyebrow || 'MODELLTEST ' + ex.mdt) + '</div><h2>' + esc(ex.name) + '</h2><p>' + esc(ex.lead_ko) + '</p></div><span class="lvl ' + lv + '"><i></i>' + esc(ex.lvl || ex.level) + '</span></div>';
+    const ok = opens(S.user, ex);
+    if (!ok) html += '<p class="exnote">모의고사 말하기는 자격증 대비반 수강생만 할 수 있습니다. 전에 한 연습의 기록과 평가는 볼 수 있습니다.</p>';
     html += ex.teile.map(T => '<div class="teil" data-t="' + T.n + '"></div>').join('');
     html += '<div class="ef"><span class="muted small" data-sum></span><button class="secondary" type="button" data-res>이 시험 결과 파일 저장</button></div>';
     card.innerHTML = html;
     ex.teile.forEach(T => {
       const tm = T.timing;
       const r = recOf(ex, T.n);
-      const used = usedOf(r, ex, T.n), left = unlimited() ? Infinity : Math.max(0, maxA() - used);
+      const used = usedOf(r, ex, T.n), left = leftOf(ex, used);
       const div = $('.teil[data-t="' + T.n + '"]', card);
       div.innerHTML = '<div class="head"><div class="name"><b>' + esc(T.no) + ' · ' + esc(T.ko) + '</b><span>' + esc(T.name) + '</span></div>' +
-        '<div class="dots" title="사용한 시도">' + (maxA() <= 3 ? Array.from({ length: maxA() }, (_, i) => '<i class="' + (i < used ? 'used' : '') + '"></i>').join('') + ' ' + used + '/' + maxA() : used + '회') + '</div></div>' +
+        (ok ? '<div class="dots" title="사용한 시도">' + (maxA() <= 3 ? Array.from({ length: maxA() }, (_, i) => '<i class="' + (i < used ? 'used' : '') + '"></i>').join('') + ' ' + used + '/' + maxA() : used + '회') + '</div>' : '') + '</div>' +
         '<div class="desc">' + esc(T.summary_ko) + '</div>' +
         (T.guided ? '<div class="times">질문 네 개와 마지막 내 질문 하나 · 보통 2~3분, 길어도 ' + fmt(tm.official + tm.extra) + '</div>' : '<div class="times">시험 시간 ' + fmt(tm.official) + ' + 추가 ' + fmt(tm.extra) + ' = 최대 ' + fmt(tm.official + tm.extra) + '</div>') +
         (r.evaluation ? '<div><span class="tag ok">' + (evalOld(r) ? seenNo(r) + '회차까지 평가 완료' : '평가 완료') + '</span></div>' : '') + '<div class="row"></div>';
       const row = $('.row', div);
       const mk = (txt, cls, fn, dis) => { const b = document.createElement('button'); b.className = cls; b.type = 'button'; b.textContent = txt; b.onclick = fn; b.disabled = !!dis; row.appendChild(b); };
-      mk(left > 0 ? (used ? '다시 연습' + (unlimited() ? '' : '(' + left + '회 남음)') : '연습 시작') : '연습 횟수를 모두 썼습니다', 'primary', () => startPrep(ex, T.n), left === 0);
-      if (left === 0 && !unlimited()) { const n = document.createElement('div'); n.className = 'muted small'; n.textContent = '추가 연습이 필요하면 선생님께 말씀해 주십시오.'; div.appendChild(n); }
+      if (ok) mk(left > 0 ? (used ? '다시 연습' + (unlimited() ? '' : '(' + left + '회 남음)') : '연습 시작') : '연습 횟수를 모두 썼습니다', 'primary', () => startPrep(ex, T.n), left === 0);
+      if (ok && left === 0 && !unlimited()) { const n = document.createElement('div'); n.className = 'muted small'; n.textContent = '추가 연습이 필요하면 선생님께 말씀해 주십시오.'; div.appendChild(n); }
       if (r.attempts.length > 0) {
         const old = evalOld(r);
         if (!r.evaluation || old) mk(old ? lastNo(r) + '회차까지 평가 받기' : '평가 받기', 'secondary', () => askEvaluate(ex, T.n));
@@ -8208,16 +8250,20 @@ function renderToc() {
   const open = S.openEx ? exOf(S.openEx) : null;
   const box = $('#examCards'); box.innerHTML = '';
   $('#tocHead').hidden = !!open; $('#detailHead').hidden = !open; $('#submitCard').hidden = !!open;
-  $('#btnAdmin').hidden = !S.user.admin;
+  $('#btnAdmin').hidden = !S.user.admin; $('#prepCard').hidden = false;
   if (open) {
+    $('#btnBackList').textContent = open.hidden ? '← 목록' : '← 시험 목록';
     $('#dhEyebrow').textContent = (open.hidden ? open.name : open.name + ' · ' + mdtName(open));
     box.appendChild(examCard(open));
     return;
   }
-  $('#tocWho').textContent = S.user.id + ' 님, 연습할 시험을 고르십시오. ' + (unlimited() ? '이 계정은 연습 횟수 제한이 없습니다.' : 'Teil마다 최대 ' + maxA() + '회 연습할 수 있습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.');
+  const kaps = S.user.admin ? [] : EXAMS.filter(e => keyOf(e) === 'Kapitel' && opens(S.user, e));   // 비밀번호로 연 챕터
+  const exam = mine.some(e => !e.hidden), exOpen = mine.some(e => !e.hidden && opens(S.user, e));
+  $('#tocWho').textContent = S.user.id + ' 님, ' + (exOpen ? '연습할 시험을 고르십시오. ' : kaps.length ? '연습할 챕터를 고르십시오. ' : '') + (unlimited() ? '이 계정은 연습 횟수 제한이 없습니다.' : 'Teil마다 최대 ' + maxA() + '회 연습할 수 있습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.');
+  if (!exam && !kaps.length) $('#prepCard').hidden = $('#submitCard').hidden = true;
   const noAccess = S.target && !mine.some(e => e.id === S.target) ? EXAMS.find(e => e.id === S.target) : null;
   if (S.targetMiss) { const n = document.createElement('div'); n.className = 'card'; n.innerHTML = '<p><b>' + esc(S.targetMiss.replace(/^ueb-(\w\d)-(\d\d)$/, (m, l, k) => l.toUpperCase() + ' Kapitel ' + k)) + '</b> 말하기 연습은 아직 준비 중입니다. 준비되면 같은 링크로 열 수 있습니다.</p>'; box.appendChild(n); }
-  if (noAccess) { const n = document.createElement('div'); n.className = 'card'; n.innerHTML = '<p><b>' + esc(noAccess.label) + '</b> 연습은 이 아이디로 아직 열려 있지 않습니다. 선생님께 문의해 주십시오.</p>'; box.appendChild(n); }
+  if (noAccess) box.appendChild(closedNote(noAccess));
   groupsOf(mine).forEach(g => {
     const card = document.createElement('div'); card.className = 'card exam-card pick';
     card.innerHTML = '<div class="eh"><div><h2>' + esc(g.name) + '</h2><p>' + esc(g.ko) + '</p></div><span class="lvl ' + g.level.toLowerCase() + '"><i></i>' + esc(g.lvl) + '</span></div>';
@@ -8231,11 +8277,29 @@ function renderToc() {
     });
     box.appendChild(card);
   });
+  ['A2', 'B1', 'B2', 'C1'].forEach(lv => {
+    const list = kaps.filter(e => e.level === lv); if (!list.length) return;
+    const card = document.createElement('div'); card.className = 'card exam-card pick';
+    card.innerHTML = '<div class="eh"><div><h2>SODA ' + lv + '</h2><p>비밀번호로 연 챕터의 말하기 연습</p></div><span class="lvl ' + lv.toLowerCase() + '"><i></i>' + lv + '</span></div>';
+    list.forEach(ex => {
+      const done = summaryOf(ex), row = document.createElement('div'); row.className = 'mrow';
+      row.innerHTML = '<div class="mi"><b>' + esc(ex.rowLabel) + '</b><span>' + esc(kapName(ex)) + (done.length ? recOf(ex, 1).evaluation ? ' · 평가 완료' : ' · 연습함' : '') + '</span></div>';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'primary'; b.textContent = '열기'; b.setAttribute('aria-label', 'SODA ' + lv + ' ' + ex.rowLabel + ' 말하기 열기');
+      b.onclick = () => { S.openEx = ex.id; renderToc(); };
+      row.appendChild(b); card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+  if (!exOpen && !S.user.admin && !noAccess) {
+    const n = document.createElement('div'); n.className = 'card';
+    n.innerHTML = (S.user.levels.includes('A1') ? '<p>SODA GRAMMATIK 과제의 말하기는 과제 화면에서 들어옵니다.</p>' : '') + '<p>챕터의 말하기는 SODA A2 · B1 · B2 · C1에서 챕터를 비밀번호로 연 다음 Übungen의 「말하기 연습 열기」로 들어옵니다. 한 번 연 챕터는 이 목록에도 나옵니다.</p><p class="muted">모의고사 말하기는 자격증 대비반 수강생만 할 수 있습니다.</p>';
+    box.appendChild(n);
+  }
   const anyEx = mine.filter(ex => summaryOf(ex).length);
   $('#btnResultAll').disabled = !anyEx.length;
   $('#btnResultAll').hidden = mine.length < 2; $('#submitNote').hidden = mine.length < 2;
-  const uebOnly = mine.length && mine.every(e => e.hidden);
-  if (uebOnly) { $('#submitInfo').textContent = anyEx.length ? '연습 기록과 평가 결과는 챕터의 「제출하기」를 누를 때 다른 과제와 함께 선생님께 제출됩니다.' : '연습을 한 뒤 챕터로 돌아가 「제출하기」를 누르면 기록이 함께 제출됩니다.'; $('#submitNote').hidden = true; }
+  const uebOnly = !exam;
+  if (uebOnly) { $('#submitInfo').textContent = anyEx.length || kaps.some(ex => summaryOf(ex).length) ? '연습 기록과 평가 결과는 챕터의 「제출하기」를 누를 때 다른 과제와 함께 선생님께 제출됩니다.' : '연습을 한 뒤 챕터로 돌아가 「제출하기」를 누르면 기록이 함께 제출됩니다.'; $('#submitNote').hidden = true; }
   else $('#submitInfo').textContent = anyEx.length ? '연습한 시험: ' + anyEx.map(exTag).join(', ') + '. 평가를 받은 Teil은 평가 결과가 파일에 들어갑니다. 연습 기록과 평가 결과는 선생님께 자동으로 전송됩니다.' : '연습을 한 Teil이 있으면 결과 파일을 저장할 수 있습니다.';
 }
 
@@ -9165,7 +9229,7 @@ function showAfter(ex, t, idx) {
   if (!(a.guided && gdHelpText(a.guided.helps)) && helpText(a.help)) $('#afInfo').textContent += ' 도움 사용: ' + helpText(a.help) + '.';
   else if (helpText(a.help)) $('#afInfo').textContent = $('#afInfo').textContent.replace(/\.$/, ', ' + helpText(a.help) + '.');
   $('#afMetrics').innerHTML = '<div class="metrics">' + tiles.map(x => '<div class="metric"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>';
-  const used = usedOf(r, ex, t), left = unlimited() ? Infinity : Math.max(0, maxA() - used);
+  const used = usedOf(r, ex, t), left = leftOf(ex, used);
   const row = $('#afButtons'); row.innerHTML = '';
   const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.onclick = fn; row.appendChild(b); };
   const old = evalOld(r), need = (!r.evaluation || old) && r.attempts.some(hasSpeech);
@@ -9298,7 +9362,7 @@ function evalHtml(T, e, attempts) {
 function showEval(ex, t, prev) {
   S.openEx = ex.id;
   const r = recOf(ex, t), T = ex.teile[t - 1], P = prev && r.evalPrev || null, old = evalOld(r);
-  const left = unlimited() ? Infinity : Math.max(0, maxA() - usedOf(r, ex, t));
+  const left = leftOf(ex, usedOf(r, ex, t));
   S.cur = { ex, t };
   $('#evEyebrow').textContent = ex.label + ' · ' + T.no;
   $('#evTitle').textContent = '평가 결과' + (P ? ' · ' + P.no + '회차까지' : r.evalPrev || old ? ' · ' + seenNo(r) + '회차까지' : '');
@@ -9579,7 +9643,12 @@ function renderAdmin(d) {
   }
   d.accounts.forEach(a => {
     const card = document.createElement('div'); card.className = 'card adm';
-    const exs = EXAMS.filter(e => opens(a.levels, e));
+    /* 줄은 한 번이라도 연습한 시험만(초기화할 것이 있는 것). 무엇이 열려 있는지는 위에 한 줄로 적습니다 */
+    const exs = EXAMS.filter(e => e.teile.some(T => (a.usage[e.id + '|' + T.n] || {}).n));
+    const z = a.zert || {}, kap = {}; (a.kapitel || []).forEach(id => { const L = id.slice(4, 6).toUpperCase(); (kap[L] = kap[L] || []).push(id.slice(-2)); });
+    const own = a.levels.filter(k => /^(Goethe|telc)-|^DTZ$|^A1$/.test(k)), zk = z.keys || [];
+    const openTx = a.admin ? '모두 열려 있음' : [zk.length ? '자격증 대비반(' + z.lv + '): ' + zk.join(', ') : '', a.zert ? '' : '반 확인 전', own.length ? '따로 연 것: ' + own.join(', ') : '',
+      Object.keys(kap).length ? '연 챕터: ' + Object.keys(kap).sort().map(L => L + ' ' + kap[L].join(' ')).join(', ') : ''].filter(Boolean).join(' · ') || '열린 연습 없음';
     let total = 0;
     exs.forEach(e => e.teile.forEach(T => { total += (a.usage[e.id + '|' + T.n] || {}).n || 0; }));
     const open = S.admOpen.has(a.name);
@@ -9587,7 +9656,7 @@ function renderAdmin(d) {
     let html = '<button class="adm-t" type="button" aria-expanded="' + open + '"><span class="nm"><b>' + esc(a.name) + '</b>' + (a.admin ? '<span class="tag">관리자</span>' : '') + '</span>' +
       '<span class="sum">연습 ' + total + '회</span>' +
       '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
-      '<div class="adm-b"' + (open ? '' : ' hidden') + '><div class="adm-h"><div class="muted small">열린 시험 키: ' + esc(a.levels.join(', ')) + ' · ' + (a.max >= 999 ? '횟수 제한 없음' : 'Teil당 ' + a.max + '회') + '</div>' +
+      '<div class="adm-b"' + (open ? '' : ' hidden') + '><div class="adm-h"><div class="muted small">' + esc(openTx) + ' · ' + (a.max >= 999 ? '횟수 제한 없음' : 'Teil당 ' + a.max + '회') + '</div>' +
       '<button class="ghost" type="button" data-all>전체 초기화</button></div>';
     exs.forEach(e => {
       const cells = e.teile.map(T => { const u = (a.usage[e.id + '|' + T.n] || {}).n || 0; return 'T' + T.n + ' ' + u + (a.admin || a.max >= 999 ? '' : '/' + a.max); }).join(' · ');
@@ -9622,7 +9691,7 @@ $('#btnAdmin').onclick = showAdmin;
    - 서버가 받지 않은 계정은 다시 보내지 않습니다. 포탈이 확인해 적은 계정(src 'same')이나 여기서 직접 로그인해 적은 계정(src 'manual')이면 로그인 정보에서도 지웁니다.
    - 이 브라우저에 학생의 포탈 로그인이 없으면 로그인 화면에 「학습 포탈에서 로그인」 링크를 보입니다. 포탈에서 로그인하면 이 페이지로 돌아와 바로 열립니다.
    - 로그인 화면 맨 아래의 상태 줄(portalState)은 이 창에서 보이는 포탈 로그인을 그대로 적습니다. 이 부분을 고치면 PORTAL_BUILD도 올립니다. */
-const PORTAL_KEY = 'soda-portal:session', PORTAL_URL = '/SODA-LERNPORTAL/', PORTAL_WAIT = 10000, PORTAL_BUILD = '11-12 c';
+const PORTAL_KEY = 'soda-portal:session', PORTAL_URL = '/SODA-LERNPORTAL/', PORTAL_WAIT = 10000, PORTAL_BUILD = '12-27';
 /* busy: 로그인 요청 중, done: 이미 시도한 계정(성공했거나 서버가 받지 않음), last: 마지막 요청 시각, from: 기다리기 시작한 시각, key: 마지막으로 살핀 로그인 정보 */
 const PT = { busy: false, done: '', last: 0, timer: 0, from: 0, key: null };
 function portalSession() {
@@ -9710,6 +9779,9 @@ function portalIdle() {
 }
 function applyLogin(u, pw) {
   S.pw = pw; S.user = u; S.name = u.id; S.rec = Store.load(u.id);
+  aufResult(u);
+  /* 열린 모의고사를 적어 둡니다. 챕터의 「시험 말하기」 카드(SODA-LERNPORTAL kurs/uebungen.js)는 그 시험이 열린 학생에게만 나옵니다 */
+  try { localStorage.setItem('soda-sprechen:zert', JSON.stringify([...new Set(EXAMS.filter(e => !e.hidden && opens(u, e)).map(keyOf))])); } catch (e) { }
   $('#inPw').value = '';
   setTimeout(refundCut, 800);
   setTimeout(() => { if (S.user === u) EXAMS.forEach(ex => { if (!ex.hidden) saveMdt(ex); }); }, 300);   // 전에 한 연습도 Modelltest 제출에 들어가게
@@ -9749,7 +9821,7 @@ async function portalLogin(force) {
   loginBusy(true);
   portalNote('busy', '학습 포탈 로그인으로 들어가는 중입니다.');
   try {
-    const u = await api('/login', { id: c.id, pw: c.pw, ...portalProof(c.id) });
+    const u = await api('/login', { id: c.id, pw: c.pw, ...portalProof(c.id), ...aufBody() });
     PT.done = sig;
     if (S.user) return;
     applyLogin(u, c.pw);
@@ -9785,7 +9857,7 @@ async function onLogin(ev) {
   PT.busy = true;   // 직접 로그인하는 동안에는 포탈 로그인으로 들어가는 처리를 하지 않습니다
   try {
     const idv = $('#inId').value.trim(), pw = $('#inPw').value.trim();   // 붙여 넣을 때 딸려 온 앞뒤 공백은 뺍니다
-    const u = await api('/login', { id: idv, pw, ...portalProof(idv) });
+    const u = await api('/login', { id: idv, pw, ...portalProof(idv), ...aufBody() });
     applyLogin(u, pw);
     /* 서버가 돌려준 이름이 입력한 아이디와 띄어쓰기·대소문자만 다르면 서버의 표기로 적어 둡니다(다음에 그대로 통하는 표기) */
     portalRemember(u && u.id && flatId(u.id) === flatId(idv) ? String(u.id) : idv, pw);
@@ -9799,7 +9871,7 @@ async function onLogin(ev) {
 function logout() {
   if (S.A) return;
   clearInterval(S.prepTimer);
-  S.user = null; S.pw = ''; S.rec = null; S.name = ''; S.cur = null; S.openEx = null;
+  S.user = null; S.pw = ''; S.rec = null; S.name = ''; S.cur = null; S.openEx = null; S.kap = '';
   $('#inPw').value = '';
   $('#lockText').textContent = '수강생 전용 · 로그인 필요';
   portalNote('', portalForget() ? '' : (portalCreds() ? '로그아웃했습니다. 학습 포탈에는 계속 로그인되어 있어서, 이 페이지를 새로 열면 말하기 연습에 다시 자동으로 로그인됩니다. 완전히 로그아웃하려면 학습 포탈에서 로그아웃하십시오.' : ''));
@@ -9830,6 +9902,7 @@ $('#exNotes').addEventListener('input', () => { if (S.cur) S.notes[ckey(S.cur.ex
 S.target = (() => { const h = decodeURIComponent((location.hash || '').replace(/^#(exam=)?/, '')); return EXAMS.some(e => e.id === h) ? h : null; })();
 /* 챕터에서 아직 만들지 않은 말하기 연습(#ueb-…)으로 들어온 경우: 목록 위에 「준비 중」 안내를 보입니다. */
 S.targetMiss = (() => { const h = decodeURIComponent((location.hash || '').replace(/^#(exam=)?/, '')); return /^ueb-[a-c][12]-\d\d$/.test(h) && !EXAMS.some(e => e.id === h) ? h : null; })();
+if (!MDT_FRAME) aufTake();
 show(S.target ? 'v-login' : 'v-cover');
 /* 학습 포탈에 로그인되어 있으면 로그인 화면을 거치지 않습니다. */
 portalLogin(true);

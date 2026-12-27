@@ -2,11 +2,20 @@
  "v": 1,
  "notices": [
   {
+   "id": "2026-12-27-sprechen-oeffnen",
+   "date": "2026-12-27",
+   "title": "말하기 연습이 열리는 방법이 바뀌었습니다",
+   "body": "모의고사 말하기는 자격증 대비반 수강생만 할 수 있습니다.\nSODA A2 · B1 · B2 · C1의 말하기는 비밀번호로 연 챕터에서 할 수 있습니다. 챕터를 연 뒤 「말하기 연습 열기」를 누르십시오. 전에 말하기를 한 챕터는 그대로 열려 있고, 전에 한 모의고사 말하기의 기록과 평가도 그대로 볼 수 있습니다.",
+   "tag": "수강생 전용",
+   "href": "sprechen/",
+   "go": "말하기 연습 열기"
+  },
+  {
    "id": "2026-12-27-sprechen-neu",
    "date": "2026-12-27",
    "title": "말하기 연습에 모의고사 22회분을 더했습니다",
    "body": "telc A2와 DTZ Modelltest 1~5, Goethe B1 Modelltest 11~20, telc B1 Modelltest 9~10의 말하기를 시험관, 파트너와 연습할 수 있습니다.\n모의고사의 Sprechen 영역에서 「말하기 실전 연습」을 누르면 그 회차가 바로 열립니다.",
-   "tag": "수강생 전용",
+   "tag": "자격증 대비반 전용",
    "href": "sprechen/",
    "go": "말하기 연습 열기"
   },
@@ -23,7 +32,7 @@
    "date": "2026-12-27",
    "title": "모의고사를 제출하면 말하기 연습 기록도 함께 갑니다",
    "body": "Goethe, telc, DTZ Modelltest를 선생님께 제출하면, 같은 Modelltest로 한 말하기 연습의 기록과 평가가 함께 들어갑니다. 전에 한 연습도 들어가고, 한 번 보낸 기록은 다시 보내지 않습니다.\ntelc C1 Hochschule 말하기 Teil 1이 10분에서 끊기던 문제도 고쳤습니다. 이제 추가 시간까지 13분 동안 말할 수 있습니다.",
-   "tag": "수강생 전용",
+   "tag": "자격증 대비반 전용",
    "href": "sprechen/",
    "go": "말하기 연습 열기"
   },
@@ -170,7 +179,7 @@
    "id": "2026-12-25-goethe-b2-8-12",
    "date": "2026-12-25",
    "title": "Goethe B2 모의고사 8–12회를 더했습니다",
-   "body": "페이퍼 시험(문제지 PDF와 듣기 음원)이나 디지털 시험으로 풀 수 있고, 이제 Modelltest가 모두 12회입니다.\n듣기 음원은 Teil 1과 Teil 3이 한 번, Teil 2와 Teil 4가 두 번 나오고, 문항을 읽는 시간도 음원 안에 들어 있습니다.\n수강생은 말하기 실전 연습에서도 8–12회 과제를 연습할 수 있습니다.",
+   "body": "페이퍼 시험(문제지 PDF와 듣기 음원)이나 디지털 시험으로 풀 수 있고, 이제 Modelltest가 모두 12회입니다.\n듣기 음원은 Teil 1과 Teil 3이 한 번, Teil 2와 Teil 4가 두 번 나오고, 문항을 읽는 시간도 음원 안에 들어 있습니다.\n자격증 대비반 수강생은 말하기 실전 연습에서도 8–12회 과제를 연습할 수 있습니다.",
    "href": "https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/",
    "go": "Goethe B2 열기"
   },
@@ -178,7 +187,7 @@
    "id": "2026-12-25-telc-b2-erklaerung-8-12",
    "date": "2026-12-25",
    "title": "telc B2 모의고사 8–12회에 해설을 더했습니다",
-   "body": "이제 Modelltest 1–12 모두에 「해설」 버튼이 있습니다. Lesen·Sprachbausteine·Hören은 문항마다 정답의 근거와 함정을 설명하고, Schreiben 모범 답안 번역과 Sprechen 진행 요령도 담았습니다.\n수강생은 말하기 실전 연습에서도 8–12회 과제를 연습할 수 있습니다.",
+   "body": "이제 Modelltest 1–12 모두에 「해설」 버튼이 있습니다. Lesen·Sprachbausteine·Hören은 문항마다 정답의 근거와 함정을 설명하고, Schreiben 모범 답안 번역과 Sprechen 진행 요령도 담았습니다.\n자격증 대비반 수강생은 말하기 실전 연습에서도 8–12회 과제를 연습할 수 있습니다.",
    "href": "https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/",
    "go": "telc B2 열기"
   },
@@ -226,7 +235,7 @@
    "id": "2026-12-25-telc-c1-hs-erklaerung-9-20",
    "date": "2026-12-25",
    "title": "telc C1 Hochschule 모의고사 9–20회에 해설을 더했습니다",
-   "body": "이제 Modelltest 1–20 모두에 「해설」 버튼이 있습니다. Lesen·Sprachbausteine·Hören은 문항마다 정답의 근거와 함정을 설명하고, Schreiben 모범 답안 번역과 Sprechen 발표·요약·토론 준비 내용도 담았습니다.\n수강생은 말하기 실전 연습에서도 9–20회 과제를 연습할 수 있습니다.",
+   "body": "이제 Modelltest 1–20 모두에 「해설」 버튼이 있습니다. Lesen·Sprachbausteine·Hören은 문항마다 정답의 근거와 함정을 설명하고, Schreiben 모범 답안 번역과 Sprechen 발표·요약·토론 준비 내용도 담았습니다.\n자격증 대비반 수강생은 말하기 실전 연습에서도 9–20회 과제를 연습할 수 있습니다.",
    "href": "https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/",
    "go": "telc C1 Hochschule 열기"
   },
@@ -353,7 +362,7 @@
   {
    "id": "2026-12-24-sprechen-telc-c1-zeit",
    "date": "2026-12-24",
-   "tag": "수강생 전용",
+   "tag": "자격증 대비반 전용",
    "title": "telc C1 Hochschule 말하기 실전 연습에서 1분 더 말할 수 있습니다",
    "body": "시험 시간(Teil 1 10분, Teil 2 6분)은 그대로이고, 그 뒤의 추가 시간이 1분씩 늘어 Teil 1은 3분, Teil 2는 2분 30초입니다. 마지막 1분에는 남은 시간이 보입니다.\n추가 시간을 얼마나 썼는지는 연습 기록과 평가 결과에 나옵니다.",
    "href": "sprechen/",
