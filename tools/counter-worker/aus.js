@@ -287,5 +287,5 @@ export async function ausCheck(env, now, day) {
 /* 통계 페이지(/report)에 쓸 이번 달 양 */
 export async function ausReport(env, now) {
   const c = await conf(env, now), u = await env.DB.prepare('SELECT n, ms, err FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {};
-  return { on: c.on, n: num(u.n), min: num(u.ms) / 60000, err: num(u.err), max: c.max / 60000 };
+  return { on: c.on, ym: ymOf(now), n: num(u.n), min: num(u.ms) / 60000, err: num(u.err), max: c.max / 60000 };
 }

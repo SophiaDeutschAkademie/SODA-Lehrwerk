@@ -189,7 +189,7 @@ export async function logHtml(env, from, to, q, me) {
   const all = [...by.values()].filter(o => o.n > 0).sort((a, b) => b.t - a.t || (a.who < b.who ? -1 : 1)), sum = all.reduce((a, o) => a + o.n, 0);
   const head = '<h2 id="aus">발음 채점</h2>\n', hid = `<input type="hidden" name="q" value="${esc(KEYS.filter(k => q.get(k)).map(k => k + '=' + encodeURIComponent(q.get(k))).join('&'))}">`;
   const out = me ? `\n<form method="post" action="/report">${hid}<button class="lk" type="submit" name="out" value="1">이 기기에서 아이디 가리기</button></form>` : '';
-  if (!all.length) return head + `<div class="box al"><p class="emp">이 기간에 채점받은 사람이 없습니다.</p></div>\n<p class="note">누가 무엇을 채점받았는지는 ${SINCE}부터 적습니다.</p>` + out;
+  if (!all.length) return head + `<div class="box al"><p class="emp">이 기간에 채점받은 사람이 없습니다.</p></div>\n<p class="note">${SINCE} 저녁부터 적습니다. 학습자가 점수를 받으면 바로 여기에 나옵니다.</p>` + out;
   if (!me) {
     const x = MSG[q.get('x')] ? q.get('x') : '', left = Math.floor(num(q.get('left')));
     return head + `<div class="box al"><p><b>${fmt(all.length)}명</b>이 모두 <b>${fmt(sum)}번</b> 채점받았습니다.</p>

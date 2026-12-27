@@ -672,6 +672,8 @@ async function report(env, q, me) {
   const au = await ausReport(env, now), auLog = await logHtml(env, from, to, q, me);
   const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
     : '꺼져 있습니다. Cloudflare의 soda-counter Azure 와 연결하면 켜집니다(README 「발음 훈련」의 「채점을 켜는 방법」).';
+  /* 2026년 12월의 수에는 켤 때 기준을 재고 점검한 것이 거의 다라서, 그달에만 알려 줌 */
+  const auFirst = au.ym === '2026-12' ? ' · 이 가운데 1,160번쯤(47분)은 12월 27일에 채점을 켜면서 모범 발음으로 기준을 재고 점검한 것입니다' : '';
   const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
   const doubtCc = r[17].results.slice(0, 4).map(x => `${x.k === '?' ? '나라 모름' : esc(COUNTRIES[x.k] || x.k)} ${fmt(x.n)}건`).join(', ');
   kindNotes.push(`서버를 빌려 주는 회사의 망이나 로봇이 몰리는 나라에서 들어와 1분 안에 나간 일반 브라우저도 로봇으로 보고 세지 않습니다(2026.12.27부터). 1분 넘게 머물면 그때 접속자로 셉니다. 이 기간에 따로 둔 접속은 ${fmt(doubtN)}건${doubtN ? `(${doubtCc}${r[17].results.length > 4 ? ' 등' : ''})` : ''}입니다.`);
@@ -788,7 +790,7 @@ a.chip:hover{border-color:var(--accent)}
 .mk{margin-left:2px;font-size:15px;font-weight:700;color:var(--sub)}
 .s{margin-top:4px;font-size:12.5px;color:var(--sub)}
 .total{margin:10px 2px 0;font-size:13px;color:var(--sub)}
-h2{margin:36px 0 10px;font-size:17px;letter-spacing:-.01em}
+h2{margin:36px 0 10px;font-size:17px;letter-spacing:-.01em;scroll-margin-top:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 16px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -862,7 +864,7 @@ ${LOG_CSS}.note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
   <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
   <div class="card full"><div class="k">복습 알림을 켜 둔 기기</div><div class="v">${fmt(one(18).n)}<small>대</small></div><div class="s">${erNote}</div></div>
-  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote} · <a href="#aus">누가 받았는지 보기</a></div></div>
+  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote}${auFirst} · <a href="#aus">누가 받았는지 보기</a></div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 
