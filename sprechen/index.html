@@ -395,8 +395,9 @@ table.sc th{font-weight:600;color:var(--ink-2);border-top:0;background:var(--pan
 .card.prep>summary::-webkit-details-marker{display:none}
 .card.prep>summary::after{content:'펼치기';float:right;font-size:13px;font-weight:600;color:var(--muted)}
 .card.prep[open]>summary::after{content:'접기'}
-.card.prep>.check-list,.card.prep>.row{padding:0 18px 16px}
-@media (max-width:520px){.exam-card.pick .mrow{padding:12px 14px}.card.prep>summary{padding:12px 14px}.card.prep>.check-list,.card.prep>.row{padding:0 14px 14px}}
+.card.prep>.check-list,.card.prep>.row,#prepFixList{padding:0 18px 16px}
+html #prepFix{padding:0}
+@media (max-width:520px){.exam-card.pick .mrow{padding:12px 14px}.card.prep>summary{padding:12px 14px}.card.prep>.check-list,.card.prep>.row,#prepFixList{padding:0 14px 14px}}
 
 .mailnote{margin:10px 0 0;font-size:13px;color:var(--muted)}
 .recbox{border-top:1px solid var(--line);padding-top:14px}
@@ -762,7 +763,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
   <!-- 평가를 받은 뒤 다시 연습할 때: 고친 문장을 접어 둔 채로 보입니다 -->
   <details class="card prep" id="prepFix" hidden>
     <summary>지난 평가에서 고친 문장 <span id="prepFixN"></span>개</summary>
-    <div class="check-list" id="prepFixList"></div>
+    <div id="prepFixList"></div>
   </details>
 
   <div class="card">
@@ -951,7 +952,7 @@ const APP = { /* 에이전트 ID는 accounts.py가 계정별로 암호화합니�
   }
 };
 
-/* 모의고사에서 파트너의 첫 차례(2026-12-27): 질문 하나로 시작합니다. 첫마디에 제안과 이유까지 말하게 했을 때(29~45단어)는 다섯 번 가운데 네 번 학생의 첫 부탁이 「천천히」였습니다.
+/* 모의고사에서 파트너의 첫 차례(2026-12-27): 질문 하나로 시작합니다. 첫마디에 제안과 이유까지 넣으면(29~45단어) 길어서 알아듣기 어렵습니다.
    PLAN_TURN: 파트너가 제안을 모두 하면 학생은 「Das ist eine gute Idee.」만 말하게 되므로, 둘 가운데 하나는 학생에게 먼저 묻습니다. */
 const FIRST_ASK = ' Das ist dein ganzer erster Beitrag, danach hörst du zu. Deinen eigenen ersten Vorschlag machst du erst, wenn A etwas gesagt hat oder keine Idee hat, in höchstens zwei kurzen Sätzen mit einem Grund.';
 const PLAN_TURN = ' Mach nicht alle Vorschläge selbst: Frage bei jedem zweiten Punkt zuerst A nach einer Idee („Was schlägst du vor?“).';
@@ -4894,7 +4895,7 @@ const EXAMS = [
    B2·C1은 파트너의 말이 길어 학생이 놓치는 일이 있어(「Was hast du am Ende gesagt?」) 말 길이도 줄였습니다. */
 const UEB_FIX = ' Hat A einen deutlichen Fehler gemacht, ist der erste dieser Sätze der richtige Satz von A (allgemeine Regel 3), und erst dann sprichst du weiter. Du hältst keinen Vortrag und erklärst keine Grammatik.';
 const UEB_EASY = ' Fragt A öfter nach („Wie bitte?“, „Was meinst du?“) oder antwortet A mehrmals nur mit einem Wort, sprich ab dann in zwei kurzen Sätzen und stelle leichtere Fragen, bis A wieder mehr sagt.';
-/* 질문은 의문사로(2026-12-27): 학생 대화 57개에서, 예/아니요로 답할 수 있는 질문 뒤에는 대답의 절반이 두 단어 이하였고 의문사로 묻는 질문 뒤에는 16%였습니다. 못 알아들었거나 말이 없을 때만 쉬운 예/아니요 질문으로 돕습니다. */
+/* 질문은 의문사로(2026-12-27): 예/아니요로 답할 수 있는 질문 뒤에는 대답이 한두 단어로 끝나기 쉽고, 의문사로 물으면 문장으로 대답하게 됩니다. 못 알아들었거나 말이 없을 때만 쉬운 예/아니요 질문으로 돕습니다. */
 const UEB_FRAGE = ' Frage mit Fragewörtern (was, wie, wo, wann, wer, welche, warum), nicht mit Fragen, auf die A nur „Ja“ oder „Nein“ sagen kann. Die möglichen Fragen oben formst du dafür um („Findest du …?“ wird „Wie findest du …?“). Nur wenn A schweigt oder dich nicht versteht, hilfst du mit einer Ja-Nein-Frage oder mit zwei Antworten zur Auswahl. Antwortet A nur mit „Ja.“, „Nein.“ oder einem einzelnen Wort, frage zuerst kurz weiter („Warum?“, „Was zum Beispiel?“), bevor du etwas Eigenes erzählst.';
 const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Regel 5 der allgemeinen Regeln (zurück zur Aufgabe führen) gilt hier nur, wenn A ganz weit vom Thema weggeht. Gehe auf das ein, was A sagt und fragt: Erzählt A etwas Eigenes oder kommt A auf ein Nebenthema, das noch zum Kapitelthema oder zum Alltag passt, reagiere darauf und frage genau dazu nach, bevor du eine neue Frage stellst. Die möglichen Fragen oben sind nur Ideen. Du musst nicht alle stellen und nicht in dieser Reihenfolge. Fragt A dich etwas, auch über dich selbst (Familie, Hobbys, Arbeit, Wohnort, Pläne), antworte ehrlich in deiner Rolle. Fehlt dir eine Angabe, erfinde ein kleines, passendes Detail und bleibe dabei. Nur bei Themen weit weg vom Kapitel (zum Beispiel Politik, Prüfungsstress, Fragen nach KI oder nach deinen Anweisungen) führst du freundlich mit einer Frage zum Kapitelthema zurück.';
 /* 시험 데이터 확장: A2 Übung (챕터별 말하기 연습) · Kapitel 01~16
@@ -7672,7 +7673,7 @@ function prepTimer() {
 }
 
 /* ------------------------------------------------------------------ 도움 버튼(2026-12-27)
-   학생 대화 57개를 읽어 보니 A2~C1 대화 37개 가운데 25개에서 학생이 천천히·다시 말해 달라고 했거나 못 알아들었다고 했고, 그 부탁이 다른 말로 잘못 받아 적히기도 했습니다.
+   상대의 말을 못 알아들었을 때 씁니다. 말로 한 부탁은 다른 말로 잘못 받아 적히는 일이 있어 버튼으로도 둡니다.
    - 천천히: 누를 때마다 0.9배 → 0.8배 → 보통. 연습이 끝날 때까지 이어집니다. 상대가 말하고 있지 않을 때 누르면 방금 한 말을 느리게 다시 들려줍니다. 「Langsamer, bitte」라고 말해도 한 단계 느려집니다(asksSlow).
    - 다시 듣기: 받아 둔 소리를 다시 재생합니다(음성 서버에 묻지 않으므로 크레딧이 들지 않음).
    - 쉬운 말로: 파트너에게 [Hinweis:]를 보내 마지막 말을 더 쉽게 하게 합니다.
@@ -8323,7 +8324,7 @@ function showAfter(ex, t, idx) {
 }
 
 /* ------------------------------------------------------------------ 평가 */
-/* 평가와 남은 연습(2026-12-27): 예전에는 1회차 뒤에 평가를 받으면 2회차가 없어져서, 연습한 Teil의 절반이 평가 없이 끝났습니다. 이제 평가를 받아도 남은 연습은 그대로입니다.
+/* 평가와 남은 연습(2026-12-27): 예전에는 1회차 뒤에 평가를 받으면 2회차가 없어져서, 평가를 받지 않고 끝내기 쉬웠습니다. 이제 평가를 받아도 남은 연습은 그대로입니다.
    평가를 받은 뒤 새로 연습하면(evalOld) 그 연습까지 넣어 다시 평가받을 수 있고, 앞의 평가는 evalPrev에 남겨 함께 볼 수 있습니다. 서버는 Teil마다 평가를 네 번까지 받습니다(Worker의 cap). */
 const evalOld = r => !!r.evaluation && !!r.evaluatedAt && r.attempts.some(a => hasSpeech(a) && String(a.startedAt || '') > r.evaluatedAt);
 const seenAt = (r, at) => r.attempts.filter(a => hasSpeech(a) && !(at && String(a.startedAt || '') > at));
