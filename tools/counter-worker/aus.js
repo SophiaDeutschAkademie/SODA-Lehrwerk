@@ -2,7 +2,7 @@
    설명은 저장소 README 의 「발음 훈련」에 있습니다. 화면은 aussprachetraining/.
 
    하는 일: 학습자가 따라 말한 짧은 녹음을 받아 Microsoft Azure Speech 의 발음 평가에 넘기고, 돌아온 점수를 추려서 돌려줍니다.
-   녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이, 그리고 누가 무엇을 몇 번 말해 몇 점을 받았는지입니다(aus-log.js. 선생님이 접속 통계 페이지에서 봄).
+   녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이, 그리고 어떤 회원이 몇 번 채점받고 얼마나 연습했는지입니다(aus-log.js. 접속 통계 페이지에 나옴). 말한 글과 점수는 적지 않습니다.
 
    Azure 에 들어가는 방법 두 가지. 둘 다 있으면 열쇠를 씁니다
      열쇠 없이   aus-id.js 의 설명대로 Azure 의 관리 ID 와 연결합니다(지금 쓰는 방법). 적어 둘 비밀이 없습니다
@@ -15,11 +15,10 @@
    주소     GET  /aus/state   { on }            채점할 수 있는지. Azure 와 연결되어 있고 이번 달 양이 남았으면 true
             GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 연결을 고친 뒤 이 주소를 열어 보면 됩니다
             POST /aus/score   multipart/form-data  t 읽은 글(낱말부터 한 문단까지), k 로그인 토큰(aus-wer.js), a 녹음(WAV, 16kHz 모노 16비트, 30초까지)
-                              u 소리 · 글의 id, m 종류(w 낱말 · s 문장 · r 이어서 읽기), o 이어서 읽기의 몇 번째 토막, n 학습 포탈 아이디: 누가 무엇을 채점받았는지 적을 때 씀(aus-log.js)
+                              n 학습 포탈 아이디(회원별 사용량에 씀, aus-log.js), o 긴 글을 나눠 보낼 때 몇 번째 토막인지(0부터. 둘째 토막부터는 횟수에 넣지 않음)
                               → { ok: true, s: [정확도, 유창성, 빠짐없이 읽은 정도, 종합], w: [[낱말, 정확도, 표시, [소리마다 점수], 시작, 길이]] }
                               표시: '' 정상, 'o' 읽지 않음, 'i' 글에 없는 말, 'm' 잘못 읽음. 시작 · 길이는 100분의 1초(읽지 않은 낱말에는 없음)
                               30초는 Microsoft 가 발음 평가에 정한 끝이라, 더 긴 글은 화면이 쉬는 자리에서 나눠 보냅니다
-            POST /aus/note    { k, u, m, t, s 화면에 나온 점수 } 방금 채점한 것의 점수를 적음(aus-log.js)
                               → { ok: false, e: 'login' 로그인하지 않았거나 끝남 · 'silent' 소리가 없음 · 'off' 꺼져 있음 · 'full' 이번 달 양을 다 씀 · 'day' 오늘 양을 다 씀 · 'zeit' 오늘 연습 시간 30분을 다 씀 · 'busy' 붐빔 · 'azure' 그 밖의 오류 }
 
    하루 연습 시간(2026.12.27): 한 사람이 말하기를 연습하는 시간은 하루 30분까지입니다(ZEIT). 말하기 화면에 있던 시간은 화면이 재어서 새로 늘어난 만큼(초)을 z 로 알리고,
@@ -56,7 +55,7 @@ export const AUS_TABLES = [
   'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
   /* 기준 재기: t 글, v 목소리(f · m), n 남은 횟수, r 마지막 결과(정확도 · 유창성 · 완성도 · 종합|낱말마다 「낱말:정확도:표시:시작:길이」) */
   "CREATE TABLE IF NOT EXISTS aus_pass (t TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, r TEXT NOT NULL DEFAULT '', PRIMARY KEY (t, v))",
-  /* 누가 무엇을 얼마나 채점받았는지 */
+  /* 어떤 회원이 얼마나 썼는지 */
   ...LOG_TABLES
 ];
 /* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */
@@ -175,10 +174,10 @@ export function pick(j) {
 
 /* ───────── 쓴 양 ───────── */
 async function used(env, now) { return num((await env.DB.prepare('SELECT ms FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {}).ms); }
-/* more: 함께 적을 문장들(aus-log.js) */
-function add(env, now, day, ms, err, more) {
-  const st = [env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : 1, Math.round(ms), err ? 1 : 0)];
-  if (!err) st.push(env.DB.prepare('INSERT INTO aus_tag (day, n, ms) VALUES (CAST(?1 AS INTEGER), 1, ?2) ON CONFLICT (day) DO UPDATE SET n = aus_tag.n + 1, ms = aus_tag.ms + excluded.ms').bind(day, Math.round(ms)));
+/* n: 횟수에 더할 수, more: 함께 적을 문장들(aus-log.js) */
+function add(env, now, day, ms, err, n, more) {
+  const st = [env.DB.prepare('INSERT INTO aus_use (ym, n, ms, err) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (ym) DO UPDATE SET n = aus_use.n + excluded.n, ms = aus_use.ms + excluded.ms, err = aus_use.err + excluded.err').bind(ymOf(now), err ? 0 : n, Math.round(ms), err ? 1 : 0)];
+  if (!err) st.push(env.DB.prepare('INSERT INTO aus_tag (day, n, ms) VALUES (CAST(?1 AS INTEGER), ?2, ?3) ON CONFLICT (day) DO UPDATE SET n = aus_tag.n + excluded.n, ms = aus_tag.ms + excluded.ms').bind(day, n, Math.round(ms)));
   return env.DB.batch(st.concat(more || []));
 }
 /* 답을 보낸 뒤에 적기(데이터베이스가 멀어 적는 동안 학습자가 기다리지 않게). 시험처럼 ctx 가 없으면 다 적고 답함 */
@@ -188,9 +187,9 @@ async function later(ctx, p) {
 }
 /* 오늘 쓴 횟수를 하나 올림(소리 길이는 secs 초, 연습 시간은 z 초만큼) → { ok: 아직 넘지 않음, z: 오늘 연습한 시간(초) } */
 const UP = 'INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), ?2, CAST(?3 AS INTEGER)) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + excluded.n RETURNING n';
-async function room(env, now, day, id, ip, secs, z) {
+async function room(env, day, id, ip, secs, z) {
   const a = await hash(day + '|' + id), b = 'i' + await hash(day + '|' + ip), up = (k, n) => env.DB.prepare(UP).bind(day, k, n);
-  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), up('v' + a, 1), up('s' + a, secs), up(b, 1), up('z' + a, z), ...logZeit(env, day, now, id, z)]);
+  const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), up('v' + a, 1), up('s' + a, secs), up(b, 1), up('z' + a, z), ...logZeit(env, day, id, z)]);
   const n = r.map(x => num((x.results && x.results[0] || {}).n));
   return { ok: n[1] <= PER_WHO && n[2] <= WHO_S && n[3] <= PER_IP, z: n[4] };
 }
@@ -218,7 +217,7 @@ export async function ausZeit(env, request, now, day) {
   try { f = await request.formData(); } catch (e) { return [400, { ok: false, e: 'input' }]; }
   const w = await who(env, f.get('k'), now);
   if (!w.id) return [200, { ok: false, e: w.e }];
-  const z = secsOf(f.get('z')), r = await env.DB.batch([env.DB.prepare(UP).bind(day, 'z' + await hash(day + '|' + w.id), z), ...logZeit(env, day, now, w.id, z)]);
+  const z = secsOf(f.get('z')), r = await env.DB.batch([env.DB.prepare(UP).bind(day, 'z' + await hash(day + '|' + w.id), z), ...logZeit(env, day, w.id, z)]);
   return [200, { ok: true, z: [num((r[0].results[0] || {}).n), ZEIT] }];
 }
 export async function ausScore(env, request, now, day, ctx) {
@@ -237,19 +236,19 @@ export async function ausScore(env, request, now, day, ctx) {
   if (await used(env, now) + bill(secs) > c.max) return [200, { ok: false, e: 'full' }];
   let z = {};
   if (!free) {
-    const r = await room(env, now, day, w.id, request.headers.get('CF-Connecting-IP') || '', Math.ceil(secs), secsOf(f.get('z')));
+    const r = await room(env, day, w.id, request.headers.get('CF-Connecting-IP') || '', Math.ceil(secs), secsOf(f.get('z')));
     z = { z: [r.z, ZEIT] };
     if (r.z > ZEIT + ZEIT_MORE) return [200, { ok: false, e: 'zeit', ...z }];
     if (!r.ok) return [200, { ok: false, e: 'day', ...z }];
   }
   const { st, j } = await assess(env, c, text, wav, env.AUS_WAITS || (text.length > 90 ? LONG : WAITS), now);
   if (st !== 200) {
-    await add(env, now, day, 0, true);
+    await add(env, now, day, 0, true, 0);
     return [200, { ok: false, e: st === 429 ? 'busy' : 'azure', st, ...z }];
   }
-  const o = pick(j), good = !!o && (!j.RecognitionStatus || j.RecognitionStatus === 'Success');
-  await later(ctx, add(env, now, day, bill(secs), false, good && !free ? logScore(env, day, now, w, f, text, secs) : []));
-  if (!good) return [200, { ok: false, e: 'silent', ...z }];
+  const o = pick(j), n = num(f.get('o')) > 0 ? 0 : 1, ms = bill(secs);
+  await later(ctx, add(env, now, day, ms, false, n, free ? [] : logScore(env, day, now, w, f, n, ms)));
+  if (!o || (j.RecognitionStatus && j.RecognitionStatus !== 'Success')) return [200, { ok: false, e: 'silent', ...z }];
   if (free) await env.DB.prepare('UPDATE aus_pass SET r = ?3 WHERE t = ?1 AND v = ?2').bind(text, v, o.s.join(' ') + '|' + o.w.map(x => [x[0], x[1], x[2], x[4] || 0, x[5] || 0].join(':')).join(' ')).run();
   return [200, { ok: true, ...o, ...z }];
 }
@@ -273,7 +272,7 @@ export async function ausCheck(env, now, day) {
   const secs = wavSecs(wav);
   if (!secs) return { ...out, msg: '보기 음성의 형식이 맞지 않습니다.' };
   const t0 = Date.now(), { st, j, why } = await assess(env, c, 'Guten Abend', wav, [500, 1200], now), o = st === 200 ? pick(j) : null;
-  await add(env, now, day, st === 200 ? bill(secs) : 0, st !== 200);
+  await add(env, now, day, st === 200 ? bill(secs) : 0, st !== 200, 1);
   if (!o) {
     const msg = why === 'sign' ? 'Cloudflare 가 증명서를 만들지 못했습니다. 잠시 뒤에 다시 열어 주세요.' : why ? 'Microsoft 로그인 서버가 토큰을 주지 않았습니다(' + why + '). 관리 ID 의 연결(federated credential)과 aus_meta 의 azure 줄을 확인하세요.'
       : !c.key && (st === 401 || st === 403) ? '토큰은 받았지만 Speech 자원이 받아 주지 않습니다. 관리 ID 의 역할(Cognitive Services Speech User)을 확인하세요. 역할은 준 뒤 몇 분이 걸립니다. 이번 달 무료 양을 다 썼을 때도 이렇게 나올 수 있습니다.'

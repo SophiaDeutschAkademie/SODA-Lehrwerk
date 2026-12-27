@@ -9,7 +9,7 @@
    Cloudflare 설정
    - D1 데이터베이스 soda-members를 이 Worker에 바인딩합니다. 변수 이름은 DB입니다. 표는 첫 요청 때 자동으로 만듭니다.
    - 학습 포탈 저장 서버의 D1 soda-sync를 변수 이름 SYNC로 함께 바인딩합니다. 단어 암기 랭킹에서 읽기만 하고, 없으면 회원만으로 셉니다.
-   - 접속자 카운터의 D1 soda-counter를 변수 이름 COUNT로 바인딩합니다. 회원이 탈퇴할 때 그 회원의 발음 채점 기록(aus_log · aus_name)을 지우는 데만 씁니다.
+   - 접속자 카운터의 D1 soda-counter를 변수 이름 COUNT로 바인딩합니다. 회원이 탈퇴할 때 그 회원의 발음 채점 사용량(aus_nutz · aus_name)을 지우는 데만 씁니다.
    - 비밀 변수 ADMIN_PASSWORD: 선생님용 회원관리 화면(/admin)의 비밀번호. 넣지 않으면 회원관리 화면에 들어갈 수 없습니다.
 
    회원 정보
@@ -36,7 +36,7 @@
    - POST /password         {tok, pk, npk}  비밀번호 바꾸기. 이 기기 말고 다른 기기의 로그인은 끝납니다
    - POST /recover          {login, rc, npk} → {ok, uid, login, tok, exp, rc}       복구 코드로 새 비밀번호. 새 복구 코드를 줍니다
    - POST /recovery-code    {tok, pk} → {ok, rc}  복구 코드 새로 만들기
-   - POST /withdraw         {tok, pk}  회원 탈퇴. 계정과 학습 기록, 접속자 카운터에 적힌 발음 채점 기록을 바로 지웁니다
+   - POST /withdraw         {tok, pk}  회원 탈퇴. 계정과 학습 기록, 접속자 카운터에 적힌 발음 채점 사용량을 바로 지웁니다
    - POST /recovery-request {login, contact, note, dev:{tok, uids}, hp} → {ok, mailed[, again][, notice]}  복구 신청
                             서버가 메일을 보내지 못하면 notice(계정 정보를 뺀 알림)를 주어 신청 화면이 대신 보냅니다
    - POST /kv, /sync        학습 기록 저장. 학습 포탈 저장 서버(soda-sync)와 같은 형식이고 tok만 회원 로그인 토큰입니다.
@@ -45,7 +45,7 @@
    - GET  /admin            선생님용 회원관리 화면(복구 신청·명단·검색·가입 통계·CSV 내려받기·회원별 학습 기록). ADMIN_PASSWORD로 들어갑니다
                             복구 신청 메일의 링크는 /admin#r=신청번호, 회원별 학습 기록은 /admin#m=아이디 로 바로 보여 줍니다
    - POST /admin/api        회원관리 화면이 씁니다(이 서버 주소에서 연 화면만)
-                            op view · viewok 는 접속 통계 페이지(soda-counter 의 /report)가 「발음 채점」의 아이디를 보여 줄 때 Cloudflare 안에서 부릅니다
+                            op view · viewok 는 접속 통계 페이지(soda-counter 의 /report)가 「회원별 발음 채점」의 아이디를 보여 줄 때 Cloudflare 안에서 부릅니다
 
    저장하는 것: 아이디, 비밀번호 키의 해시, 복구 코드의 해시, 가입·마지막 로그인·마지막 학습 시각, 학습 앱이 브라우저에 저장하던 학습 기록,
    날짜별 가입·탈퇴 수, 앱별 학습 날짜·시각(1년이 지나면 지움). 회원 정보로 이름·이메일·전화번호·IP는 받지 않습니다.
@@ -537,12 +537,12 @@ async function withdraw(b, env, cors) {
   ]);
   return json({ ok: true }, 200, cors);
 }
-/* 접속자 카운터에 적힌 이 회원의 발음 채점 기록 지우기. 그쪽 데이터베이스가 답하지 않아도 탈퇴는 막지 않음(한 번 더 해 보고 넘어감) */
+/* 접속자 카운터에 적힌 이 회원의 발음 채점 사용량 지우기. 그쪽 데이터베이스가 답하지 않아도 탈퇴는 막지 않음(한 번 더 해 보고 넘어감) */
 async function forgetAus(env, who) {
   if (!env.COUNT) return;
   for (let i = 0; i < 2; i++) {
-    try { await env.COUNT.batch(['aus_log', 'aus_name'].map(t => env.COUNT.prepare(`DELETE FROM ${t} WHERE who = ?1`).bind(who))); return; }
-    catch (e) { if (i) console.error('탈퇴: 발음 채점 기록을 지우지 못함 ' + who + ' ' + (e && e.message)); }
+    try { await env.COUNT.batch(['aus_nutz', 'aus_name'].map(t => env.COUNT.prepare(`DELETE FROM ${t} WHERE who = ?1`).bind(who))); return; }
+    catch (e) { if (i) console.error('탈퇴: 발음 채점 사용량을 지우지 못함 ' + who + ' ' + (e && e.message)); }
   }
 }
 
@@ -842,7 +842,7 @@ async function adminOk(env, atok) {
   try { return await crypto.subtle.verify('HMAC', await signKey(env), b64uDec(m[2]), enc.encode('a1.' + m[1] + '.' + await pwPrint(env))); }
   catch (e) { return false; }
 }
-/* 보기 전용 표시(2026.12.27): 접속 통계 페이지에서 비밀번호를 넣은 기기가 30일 동안 「발음 채점」의 아이디를 볼 때 씁니다.
+/* 보기 전용 표시(2026.12.27): 접속 통계 페이지에서 비밀번호를 넣은 기기가 30일 동안 「회원별 발음 채점」의 아이디를 볼 때 씁니다.
    관리자 토큰(a1)과 꼴이 달라 회원관리에는 쓸 수 없고, ADMIN_PASSWORD를 바꾸면 함께 무효가 됩니다 */
 async function viewToken(env, exp) {
   const p = 'v1.' + exp.toString(36), sig = new Uint8Array(await crypto.subtle.sign('HMAC', await signKey(env), enc.encode(p + '.' + await pwPrint(env))));

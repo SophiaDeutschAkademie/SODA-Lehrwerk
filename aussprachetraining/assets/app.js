@@ -12,7 +12,6 @@
             soda-aussprache:zeit(sessionStorage) 오늘 말하기를 연습한 시간 가운데 서버에 아직 알리지 않은 것. 아래 「하루 연습 시간」
             소리 · 글의 id 와 낱말 · 문장의 차례(번호)를 바꾸면 기록이 다른 것을 가리킵니다. 더할 때는 끝에 더합니다
    채점     녹음을 채점 서버(tools/counter-worker/aus.js)에 보내 점수를 받습니다. 로그인한 회원과 학습 포탈 학생만 받고, 그 밖에는 모범 발음과 번갈아 들으며 스스로 확인합니다
-            누가 무엇을 채점받았는지 선생님이 접속 통계 페이지에서 볼 수 있게, 녹음과 함께 소리 · 글의 id 와 종류를, 점수가 나오면 그 점수를 알립니다(tell)
    하루 30분  로그인한 사람은 말하기를 하루 30분까지 연습합니다(zFull). 다 쓰면 마이크 자리에 안내가 나옵니다(zBox)
    마이크    말하기 단계를 열면 허용 창이 먼저 뜹니다(askMic). 막혀 있으면 마이크 단추 자리에 푸는 방법이 나옵니다(micNo)
    점검     ?autest=1 이면 window.__aus 로 안을 볼 수 있습니다 */
@@ -698,8 +697,8 @@
   var WHY = { full: '이번 달에 채점할 수 있는 양을 다 썼어요. 다음 달까지는 모범 발음과 비교하며 연습해 주세요.', day: '오늘 받을 수 있는 채점을 다 받았어요. 점수는 내일 다시 나와요. 비교하며 듣기는 계속할 수 있어요.', zeit: '오늘 말하기 연습 시간을 다 썼어요. 점수는 새벽 4시부터 다시 나와요.', off: '', login: '',
     silent: '무슨 말인지 알아듣지 못했어요. 조금 더 크고 또렷하게 다시 말해 보세요.', busy: '지금 채점하는 사람이 많아요. 잠시 뒤에 다시 말해 보세요.', time: '채점이 오래 걸려서 멈췄어요. 모범 발음과 비교해 보거나 다시 말해 보세요.',
     net: '인터넷 연결이 끊겨 채점하지 못했어요. 모범 발음과 비교해 보세요.', who: '지금은 로그인을 확인할 수 없어요. 모범 발음과 비교해 보세요.', azure: '지금은 채점할 수 없어요. 모범 발음과 비교해 보세요.' };
-  /* 채점 서버에 묻기. 서버의 답 { ok: true, s, w } 이나 { e: 까닭 }: 위의 이름 가운데 하나. m: [소리 · 글의 id, 종류 w · s · r, 이어서 읽기의 몇 번째 토막] */
-  function ask1(text, blob, ms, m) {
+  /* 채점 서버에 묻기. 서버의 답 { ok: true, s, w } 이나 { e: 까닭 }: 위의 이름 가운데 하나. o: 긴 글을 나눠 보낼 때 몇 번째 토막인지(0부터) */
+  function ask1(text, blob, ms, o) {
     return new Promise(function (res) {
       var over = false, tm = setTimeout(function () { end({ e: 'time' }); }, ms);
       function end(x) { if (over) return; over = true; clearTimeout(tm); res(x); }
@@ -707,8 +706,7 @@
       function go(no) { K.token(no).then(function (t) { if (t) send(t, no); else end({ e: K.on() ? 'who' : 'login' }); }); }
       function send(tok, second) {
         var f = new FormData(), z = zTake();
-        f.append('t', text); f.append('k', tok); f.append('a', blob, 'a.wav'); f.append('z', z[0]);
-        f.append('u', m[0]); f.append('m', m[1]); f.append('o', m[2] || 0); f.append('n', K.name());
+        f.append('t', text); f.append('k', tok); f.append('a', blob, 'a.wav'); f.append('z', z[0]); f.append('n', K.name()); f.append('o', o || 0);
         try {
           W.fetch(SRV + 'score', { method: 'POST', body: f, credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
             var e = j && j.e;
@@ -723,29 +721,13 @@
       go();
     });
   }
-  /* 화면에 나온 점수를 채점 기록에 적기(tools/counter-worker/aus-log.js). 답은 기다리지 않음 */
-  function tell(id, k, text, s) {
-    if (typeof s !== 'number') return;
-    K.token().then(function (tok) {
-      var f = new FormData();
-      if (!tok) return;
-      f.append('k', tok); f.append('u', id); f.append('m', k); f.append('t', text); f.append('s', s);
-      return W.fetch(SRV + 'note', { method: 'POST', body: f, credentials: 'omit', keepalive: true });
-    }).catch(function () {});
-  }
   /* 채점하지 못했을 때 보여 줄 것. 이번 달 · 오늘 양을 다 썼으면 그다음부터는 보내지 않음 */
   function fehl(e) {
     if (e === 'full' || e === 'day') srv.why = WHY[e];
     if (e === 'off') { srv.on = false; srv.why = ''; }
     return e === 'silent' ? { msg: WHY.silent } : { self: true, msg: WHY[e] };
   }
-  function score(c, blob) {
-    return ask1(c.de, blob, c.de.length > 90 ? 35000 : 20000, [c.u.id, c.k]).then(function (j) {
-      var x = j.ok ? readScore(c, j) : fehl(j.e);
-      if (j.ok) tell(c.u.id, c.k, c.de, x.score);
-      return x;
-    });
-  }
+  function score(c, blob) { return ask1(c.de, blob, c.de.length > 90 ? 35000 : 20000).then(function (j) { return j.ok ? readScore(c, j) : fehl(j.e); }); }
   /* 점수 읽기: 낱말은 글자마다(소리 수가 맞을 때), 문장은 낱말마다 색 */
   var MASS = T.mass(W.AUS_MASS);
   function readScore(c, j) {
@@ -946,7 +928,7 @@
       var k = L.got.length, pos = k ? L.got[k - 1].to : 0, ref = u.ws.slice(pos), w = D.getElementById('wt');
       if (k >= ps.length || !ref.length) { readDone(); return; }
       if (w && ps.length > 1) w.textContent = '채점하고 있어요 ' + (k + 1) + ' / ' + ps.length;
-      ask1(ref.join(' '), new Blob([T.wav(ps[k].x, T.SR)], { type: 'audio/wav' }), 60000, [u.id, 'r', k]).then(function (j) {
+      ask1(ref.join(' '), new Blob([T.wav(ps[k].x, T.SR)], { type: 'audio/wav' }), 60000, k).then(function (j) {
         if (L !== my || L.st !== 'send') return;
         if (!j.ok && j.e !== 'silent') { readFail(j.e); return; }
         var g = T.match(ref, j.ok ? j.w : []), n = k === ps.length - 1 ? ref.length : T.reach(g);
@@ -976,7 +958,7 @@
     r.miss = out.filter(function (x) { return !x || x[2] === 'o'; }).length;
     r.stop = T.stops(u.ws, out, L.l.rest, ok);
     r.sent = u.s.map(function (x, q) { return T.score(out.slice(u.so[q], u.so[q] + x[0].split(' ').length)); });
-    L.out = out; tell(u.id, 'r', '', r.score); readShow(r);
+    L.out = out; readShow(r);
   }
   function readShow(r) {
     L.res = r; L.st = 'res';
