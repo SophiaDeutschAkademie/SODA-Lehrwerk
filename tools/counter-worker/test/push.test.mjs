@@ -236,6 +236,23 @@ eq((await call('POST', '/push/key'))[0], 404, '없는 주소');
   eq(await run(clockNow + 1000), 230, '230대 모두');
 }
 
+{ /* 점검(/push/check): 파이어폭스 알림 서버를 흉내 낸 것에 접속해 스스로에게 보내고 받음 */
+  let on = null, reg = null; const sent = [];
+  const back = m => queueMicrotask(() => on({ data: JSON.stringify(m) }));
+  env.PUSH_WS = async () => ({ status: 101, webSocket: { accept() {}, close() {}, addEventListener: (k, f) => { on = f; }, send: t => {
+    const m = JSON.parse(t); sent.push(m.messageType);
+    if (m.messageType === 'hello') back({ messageType: 'hello', status: 200, uaid: 'u' });
+    if (m.messageType === 'register') { reg = m; back({ messageType: 'register', status: 200, channelID: m.channelID, pushEndpoint: 'https://updates.push.services.mozilla.com/wpush/v2/test' }); }
+  } } });
+  const keep = env.PUSH_FETCH;
+  env.PUSH_FETCH = async (url, o) => { back({ messageType: 'notification', channelID: reg.channelID, version: 'v', data: Buffer.from(o.body).toString('base64url'), headers: { encoding: 'aes128gcm' } }); return new Response(null, { status: 201 }); };
+  const [cs, cj] = await call('GET', '/push/check');
+  eq([cs, cj.ok, cj.step, cj.host], [200, true, 'done', 'updates.push.services.mozilla.com'], '점검 ' + JSON.stringify(cj));
+  eq([sent, reg.key], [['hello', 'register', 'ack', 'unregister'], KEY], '접속 순서와 열쇠');
+  eq((await call('GET', '/push/check'))[1].cached, true, '10분 동안 다시 씀');
+  env.PUSH_FETCH = keep;
+}
+
 /* 눌러서 들어온 수 · 통계 페이지 */
 await call('POST', '/push/hit', {});
 const html = await (await W.fetch(new Request('https://soda-counter.example/report?range=all'), env)).text();

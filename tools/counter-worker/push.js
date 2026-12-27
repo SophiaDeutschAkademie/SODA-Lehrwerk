@@ -9,6 +9,7 @@
 
    주소(모두 POST 이고 본문은 JSON 글자. 화면이 닫히는 순간에도 보낼 수 있게 Content-Type 은 text/plain)
      GET  /push/key  { key }                                  알림을 켤 때 브라우저에 주는 공개 열쇠(VAPID)
+     GET  /push/check { ok, … }                               점검: 파이어폭스의 알림 서버에 시험용 기기를 하나 만들어 실제로 보내고 받아 풀어 봄
      POST /push/on   { g, sub, tz, at?, due?, hi?, was? }     켜기 · 시각 바꾸기. hi 가 있으면 확인 알림을 바로 하나 보냄
      POST /push/due  { g, due }                               남은 수 알리기(학습 화면이 보냄)
      POST /push/get  { ep }                                   이 기기의 설정 읽기
@@ -331,4 +332,53 @@ async function one(env, r, now, day, out) {
     if (fail >= 10) await env.DB.prepare('DELETE FROM push_sub WHERE id = ?1').bind(r.id).run();
     else await env.DB.prepare('UPDATE push_sub SET fail = ?2, nx = ?3 WHERE id = ?1').bind(r.id, fail, fail % 3 ? now + 14 * 60000 : nextAt(r.tz, num(r.at), now)).run();
   }
+}
+
+/* ───────── 점검 ─────────
+   파이어폭스 알림 서버(Mozilla autopush)에 이 Worker가 시험용 기기로 접속해, 스스로에게 알림을 하나 보내고 받아서 풀어 봅니다.
+   서명(VAPID)과 본문 암호가 실제 알림 회사에서 받아들여지는지 휴대폰 없이 알 수 있습니다. 결과는 10분 동안 다시 씁니다 */
+let checked = null;
+export async function pushCheck(env, now) {
+  if (checked && now - checked.t < 600000) return { ...checked.r, cached: true };
+  const r = await runCheck(env, now).catch(e => ({ ok: false, step: 'error', error: String(e && e.message || e).slice(0, 200) }));
+  checked = { t: now, r };
+  return r;
+}
+async function runCheck(env, now) {
+  const res = await (env.PUSH_WS || fetch)('https://push.services.mozilla.com/', { headers: { Upgrade: 'websocket', 'Sec-WebSocket-Protocol': 'push-notification' } });
+  const ws = res.webSocket;
+  if (!ws) return { ok: false, step: 'connect', status: res.status };
+  ws.accept();
+  const box = [], wait = [];
+  ws.addEventListener('message', e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } const i = wait.findIndex(w => w.type === m.messageType); if (i >= 0) wait.splice(i, 1)[0].res(m); else box.push(m); });
+  const next = type => { const i = box.findIndex(m => m.messageType === type); if (i >= 0) return Promise.resolve(box.splice(i, 1)[0]);
+    return new Promise((res2, rej) => { wait.push({ type, res: res2 }); setTimeout(() => rej(new Error('timeout ' + type)), 10000); }); };
+  try {
+    ws.send(JSON.stringify({ messageType: 'hello', uaid: '', use_webpush: true, broadcasts: {} }));
+    const hello = await next('hello');
+    if (hello.status !== 200) return { ok: false, step: 'hello', status: hello.status };
+    const id = crypto.randomUUID();
+    ws.send(JSON.stringify({ messageType: 'register', channelID: id, key: await pushKey(env) }));
+    const reg = await next('register');
+    if (reg.status !== 200 || !reg.pushEndpoint) return { ok: false, step: 'register', status: reg.status };
+    const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+    const ua = new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey)), auth = crypto.getRandomValues(new Uint8Array(16)), msg = note('복습 알림 점검', '독일어 äöüß ' + now, '');
+    const status = await send(env, { ep: reg.pushEndpoint, p256: b64(ua), auth: b64(auth) }, msg, now);
+    if (!okStatus(status)) return { ok: false, step: 'send', status };
+    const got = await next('notification'), text = await decrypt(unb64(got.data), kp.privateKey, ua, auth);
+    ws.send(JSON.stringify({ messageType: 'ack', updates: [{ channelID: got.channelID, version: got.version }] }));
+    ws.send(JSON.stringify({ messageType: 'unregister', channelID: id }));
+    return { ok: text === JSON.stringify(msg), step: 'done', status, host: new URL(reg.pushEndpoint).hostname };
+  } finally { try { ws.close(1000, 'done'); } catch (e) {} }
+}
+async function decrypt(b, priv, ua, auth) {
+  const salt = b.slice(0, 16), n = b[20], as = b.slice(21, 21 + n), one = Uint8Array.of(1), z = Uint8Array.of(0);
+  const asKey = await crypto.subtle.importKey('raw', as, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: asKey }, priv, 256));
+  const prk = await hmac(salt, await hmac(await hmac(auth, shared), cat(enc.encode('WebPush: info'), z, ua, as, one)));
+  const cek = (await hmac(prk, cat(enc.encode('Content-Encoding: aes128gcm'), z, one))).slice(0, 16), iv = (await hmac(prk, cat(enc.encode('Content-Encoding: nonce'), z, one))).slice(0, 12);
+  const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, await crypto.subtle.importKey('raw', cek, 'AES-GCM', false, ['decrypt']), b.slice(21 + n)));
+  let e = pt.length - 1;
+  while (e > 0 && pt[e] === 0) e--;
+  return new TextDecoder().decode(pt.slice(0, e));
 }

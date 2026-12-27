@@ -82,7 +82,7 @@
    이름·IP·학습 기록·User-Agent 원문·들어온 주소 전체는 저장하지 않습니다.
    학습 앱의 답(/ans)은 문항마다 푼 수 · 틀린 수 · 마지막 정답 · 마지막 문장과, 서로 다른 틀린 답(문항마다 40개까지)과 그 수만 적습니다.
    누가 보냈는지(id · IP)는 적지 않습니다. */
-import { PUSH_TABLES, pushKey, pushPost, pushRun } from './push.js';
+import { PUSH_TABLES, pushCheck, pushKey, pushPost, pushRun } from './push.js';
 
 
 const ORIGINS = ['https://sophiadeutschakademie.github.io'];
@@ -266,6 +266,7 @@ export default {
       if (path.startsWith('/push/')) {
         /* 복습 알림(push.js) */
         if (request.method === 'GET' && path === '/push/key') return json({ key: await pushKey(env) }, 200, { ...cors, 'Cache-Control': 'public, max-age=3600' });
+        if (request.method === 'GET' && path === '/push/check') return json(await pushCheck(env, Date.now()), 200, { ...cors, 'Cache-Control': 'no-store' });
         if (request.method !== 'POST') return json({ error: 'notfound' }, 404, cors);
         if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
         const now = Date.now(), [status, o] = await pushPost(env, path, await request.text(), now, dayOf(now));
