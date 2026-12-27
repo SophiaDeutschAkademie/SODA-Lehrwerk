@@ -5,10 +5,10 @@
    녹음은 이 서버에도 Azure 에도 저장하지 않습니다(Azure 는 실시간 음성 인식 · 발음 평가의 자료를 남기지 않는다고 밝힘). 적는 것은 달마다 채점한 수와 길이뿐입니다.
 
    열쇠     Cloudflare 대시보드 → Workers & Pages → soda-counter → Settings → Variables and Secrets
-              AZURE_SPEECH_KEY     Secret. Azure Speech 자원의 KEY 1. 코드나 저장소에 적지 않습니다
-              AZURE_SPEECH_REGION  Text.   그 자원의 지역(예: koreacentral)
+              AZURE_SPEECH_KEY     Secret. Azure Speech 자원의 KEY 1. 코드나 저장소에 적지 않습니다. 이것 하나만 넣으면 켜집니다
+              AZURE_SPEECH_REGION  Text.   그 자원의 지역(예: koreacentral). 적지 않으면 열쇠가 통하는 지역을 스스로 찾아 적어 둡니다(아래 where)
               AZURE_SPEECH_HOURS   Text.   한 달에 채점할 음성의 길이(시간). 적지 않으면 4.8. 무료 등급(F0)은 한 달 5시간까지입니다
-            두 값이 없으면 채점은 꺼져 있고, 화면은 모범 발음과 번갈아 들으며 스스로 확인하는 방식으로 움직입니다.
+            열쇠가 없으면 채점은 꺼져 있고, 화면은 모범 발음과 번갈아 들으며 스스로 확인하는 방식으로 움직입니다.
 
    주소     GET  /aus/state   { on }            채점할 수 있는지. 열쇠가 있고 이번 달 양이 남았으면 true
             GET  /aus/check   { ok, … }         점검: 사이트의 짧은 보기 음성(aussprachetraining/audio/probe.wav, 「Guten Abend」)을 실제로 채점해 봄. 열쇠를 넣은 뒤 이 주소를 열어 보면 됩니다
@@ -21,7 +21,7 @@
    접속자 번호와 인터넷 주소는 그날의 날짜를 섞은 해시로만 적고 다음 날 지웁니다. */
 
 const SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/';
-const HOURS = 4.8, MAX_S = 14, MIN_S = 0.2, PER_VID = 300, PER_IP = 3000;
+const HOURS = 4.8, MAX_S = 14, MIN_S = 0.2, PER_VID = 300, PER_IP = 3000, PER_CHECK = 60;
 const WAITS = [350, 700, 1200, 1800, 2600];   /* 붐빌 때 다시 보내기까지 기다리는 시간. 무료 등급은 한 번에 하나만 채점하므로 여럿이 같이 말하면 차례를 기다림 */
 const TEXT = /^[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß ,.?!'-]{0,89}$/;
 
@@ -29,21 +29,53 @@ export const AUS_TABLES = [
   /* 달마다 채점한 수 · 음성 길이(1000분의 1초, 하나마다 1초 단위로 올림) · 실패한 수 */
   'CREATE TABLE IF NOT EXISTS aus_use (ym TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0, ms INTEGER NOT NULL DEFAULT 0, err INTEGER NOT NULL DEFAULT 0)',
   /* 오늘 쓴 횟수: who = 날짜를 섞은 해시. 지난 날의 줄은 지움 */
-  'CREATE TABLE IF NOT EXISTS aus_who (day INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who)) WITHOUT ROWID'
+  'CREATE TABLE IF NOT EXISTS aus_who (day INTEGER NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who)) WITHOUT ROWID',
+  /* region = 「열쇠의 해시 앞 16자|찾은 지역(없으면 빈 글자)|찾아본 때」 */
+  'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)'
 ];
+/* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */
+const REGIONS = ('koreacentral japaneast southeastasia eastasia japanwest australiaeast centralindia eastus eastus2 westus westus2 westus3 centralus northcentralus southcentralus westcentralus ' +
+  'westeurope northeurope germanywestcentral swedencentral switzerlandnorth switzerlandwest francecentral italynorth norwayeast uksouth canadacentral canadaeast brazilsouth uaenorth qatarcentral southafricanorth').split(' ');
 
 const num = x => { x = Number(x); return Number.isFinite(x) ? x : 0; };
 const r1 = x => Math.max(0, Math.min(100, Math.round(num(x))));
 const ymOf = t => new Date(t).toISOString().slice(0, 7);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const bill = s => Math.ceil(s) * 1000;      /* Azure 는 1초 단위로 셈. 짧은 낱말도 1초나 2초로 올려 적음 */
-function conf(env) {
-  const key = String(env.AZURE_SPEECH_KEY || '').trim(), region = String(env.AZURE_SPEECH_REGION || '').toLowerCase().replace(/[^a-z0-9]/g, '');   /* 「Korea Central」로 적어도 koreacentral 로 읽음 */
-  const h = Number(env.AZURE_SPEECH_HOURS);
-  return { key, region, on: !!key && region.length >= 4 && region.length <= 30, max: (h > 0 ? h : HOURS) * 3600000 };
+async function conf(env, now, again) {
+  const key = String(env.AZURE_SPEECH_KEY || '').trim(), h = Number(env.AZURE_SPEECH_HOURS);
+  let region = String(env.AZURE_SPEECH_REGION || '').toLowerCase().replace(/[^a-z0-9]/g, '');   /* 「Korea Central」로 적어도 koreacentral 로 읽음 */
+  if (region.length < 4 || region.length > 30) region = '';
+  if (key && !region) region = await where(env, key, now, again);
+  return { key, region, on: !!key && !!region, max: (h > 0 ? h : HOURS) * 3600000 };
 }
 async function hash(s) {
   return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+/* 열쇠가 통하는 지역: 지역마다 토큰을 청해 보고(소리를 보내지 않아 쓴 양에 들지 않음) 받아 주는 곳을 aus_meta 에 적어 둡니다.
+   열쇠가 바뀌면 다시 찾고, 찾지 못했으면 5분 뒤에 다시 찾아봅니다(again: 점검할 때는 바로) */
+let seen = { fp: '', region: '', at: 0 };
+async function where(env, key, now, again) {
+  const fp = (await hash('aus|' + key)).slice(0, 16), fresh = (r, t) => !!r || (!again && now - t < 300000);
+  if (seen.fp === fp && fresh(seen.region, seen.at)) return seen.region;
+  const row = await env.DB.prepare("SELECT v FROM aus_meta WHERE k = 'region'").first(), [f, r, t] = String((row && row.v) || '').split('|');
+  if (f === fp && fresh(r, num(t))) { seen = { fp, region: r, at: num(t) }; return r; }
+  let region = '';
+  for (let i = 0; i < REGIONS.length && !region; i += 5) {
+    const part = REGIONS.slice(i, i + 5), got = await Promise.all(part.map(x => knock(env, x, key)));
+    region = part[got.indexOf(true)] || '';
+  }
+  seen = { fp, region, at: now };
+  await env.DB.prepare("INSERT INTO aus_meta (k, v) VALUES ('region', ?1) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(fp + '|' + region + '|' + now).run();
+  return region;
+}
+async function knock(env, region, key) {
+  try {
+    const r = await (env.AUS_FETCH || fetch)('https://' + region + '.api.cognitive.microsoft.com/sts/v1.0/issueToken', { method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key }, body: '' });
+    await r.text();
+    return r.status === 200;
+  } catch (e) { return false; }
 }
 
 /* ───────── WAV ─────────
@@ -107,14 +139,19 @@ async function room(env, day, vid, ip) {
   const r = await env.DB.batch([env.DB.prepare('DELETE FROM aus_who WHERE day < CAST(?1 AS INTEGER)').bind(day), env.DB.prepare(up).bind(day, a), env.DB.prepare(up).bind(day, b)]);
   return num((r[1].results[0] || {}).n) <= PER_VID && num((r[2].results[0] || {}).n) <= PER_IP;
 }
+/* 점검은 하루 PER_CHECK 번까지 */
+async function checkRoom(env, day) {
+  const r = await env.DB.prepare("INSERT INTO aus_who (day, who, n) VALUES (CAST(?1 AS INTEGER), 'check', 1) ON CONFLICT (day, who) DO UPDATE SET n = aus_who.n + 1 RETURNING n").bind(day).first();
+  return num((r || {}).n) <= PER_CHECK;
+}
 
 /* ───────── 주소 ───────── */
 export async function ausState(env, now) {
-  const c = conf(env);
+  const c = await conf(env, now);
   return { on: c.on && await used(env, now) + bill(3) <= c.max };      /* 문장 하나를 채점할 만큼은 남아 있을 때 */
 }
 export async function ausScore(env, request, now, day) {
-  const c = conf(env);
+  const c = await conf(env, now);
   if (!c.on) return [200, { ok: false, e: 'off' }];
   if (num(request.headers.get('Content-Length')) > 520000) return [413, { ok: false, e: 'input' }];
   let f;
@@ -137,15 +174,16 @@ export async function ausScore(env, request, now, day) {
   return [200, { ok: true, ...o }];
 }
 
-/* 점검. 스무 초에 한 번만 실제로 보냅니다 */
+/* 점검. 스무 초에 한 번, 하루 60번까지만 실제로 보냅니다 */
 let lastCheck = 0;
-export async function ausCheck(env, now) {
-  const c = conf(env), key = String(env.AZURE_SPEECH_KEY || '').trim();
-  if (!key) return { ok: false, step: 'key', msg: 'AZURE_SPEECH_KEY 가 없습니다. Cloudflare 의 soda-counter → Settings → Variables and Secrets 에 Secret 으로 넣으세요.' };
-  if (!c.on) return { ok: false, step: 'region', msg: 'AZURE_SPEECH_REGION 이 없습니다. Azure Speech 자원의 지역 이름(예: koreacentral)을 Text 로 넣으세요.' };
-  const ms = await used(env, now), out = { ok: false, step: 'site', region: c.region, usedMinutes: Math.round(ms / 6000) / 10, monthMinutes: Math.round(c.max / 60000) };
-  if (now - lastCheck < 20000) return { ...out, step: 'wait', msg: '20초 뒤에 다시 열어 주세요.' };
+export async function ausCheck(env, now, day) {
+  if (!String(env.AZURE_SPEECH_KEY || '').trim()) return { ok: false, step: 'key', msg: 'AZURE_SPEECH_KEY 가 없습니다. Cloudflare 의 soda-counter → Settings → Variables and Secrets 에 Secret 으로 넣으세요.' };
+  if (now - lastCheck < 20000) return { ok: false, step: 'wait', msg: '20초 뒤에 다시 열어 주세요.' };
   lastCheck = now;
+  if (!await checkRoom(env, day)) return { ok: false, step: 'wait', msg: '오늘 할 수 있는 점검을 다 했습니다. 내일 다시 열어 주세요.' };
+  const c = await conf(env, now, true);
+  if (!c.on) return { ok: false, step: 'region', msg: '넣은 열쇠를 받아 주는 지역이 없습니다. Azure 의 「키 및 엔드포인트」에서 키 1 을 다시 복사해 넣으세요.' };
+  const ms = await used(env, now), out = { ok: false, step: 'site', region: c.region, usedMinutes: Math.round(ms / 6000) / 10, monthMinutes: Math.round(c.max / 60000) };
   let wav;
   try {
     const r = await (env.AUS_FETCH || fetch)(SITE + 'aussprachetraining/audio/probe.wav');
@@ -165,6 +203,6 @@ export async function ausCheck(env, now) {
 }
 /* 통계 페이지(/report)에 쓸 이번 달 양 */
 export async function ausReport(env, now) {
-  const c = conf(env), u = await env.DB.prepare('SELECT n, ms, err FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {};
+  const c = await conf(env, now), u = await env.DB.prepare('SELECT n, ms, err FROM aus_use WHERE ym = ?1').bind(ymOf(now)).first() || {};
   return { on: c.on, n: num(u.n), min: num(u.ms) / 60000, err: num(u.err), max: c.max / 60000 };
 }

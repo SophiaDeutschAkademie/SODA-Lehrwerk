@@ -353,9 +353,9 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
   - Azure는 독일어에서 소리의 이름 없이 차례대로 점수만 줍니다. 그래서 낱말 표기의 소리 수와 같을 때(ei · z · pf · er처럼 둘로 셀 수 있는 글자는 둘로 센 경우까지)만 글자마다 나누고, 다르면 낱말 전체의 점수만 보여 줍니다(`ton.js`의 `align`).
   - Azure가 재지 않는 것: 단어의 강세, 모음 앞의 끊어 읽기(화면에 그렇게 적음). 문장의 멜로디는 채점 서버 대신 이 화면이 끝이 올라갔는지 내려갔는지 스스로 잽니다(`ton.js`의 `pitch` · `ende`).
   - 채점이 꺼져 있거나, 한 달 양을 다 썼거나, 인터넷이 끊기면 두 소리를 번갈아 듣고 「비슷해요」 · 「다시 할래요」를 스스로 고르는 방식으로 바뀝니다. 다른 기능은 그대로입니다.
-- **채점 켜기(처음 한 번).** 두 값을 넣기 전에는 채점이 꺼져 있습니다. 열쇠는 코드나 이 저장소에 적지 않습니다.
+- **채점 켜기(처음 한 번).** 열쇠를 넣기 전에는 채점이 꺼져 있습니다. 넣을 값은 열쇠 하나이고, 코드나 이 저장소에는 적지 않습니다.
   1. [Azure 포털](https://portal.azure.com) → 「리소스 만들기」에서 Speech를 찾아 만듭니다(지역 Korea Central, 가격 책정 계층 Free F0). Foundry 자원으로 만들면 무료 등급이 없습니다. 무료 Speech 자원은 구독 하나에 하나이고, 그 지역에서 F0를 고를 수 없으면 Japan East 같은 다른 지역을 고릅니다. 만든 자원의 「키 및 엔드포인트」에서 키 1을 복사합니다.
-  2. Cloudflare → Workers & Pages → `soda-counter` → Settings → Variables and Secrets에 `AZURE_SPEECH_KEY`(Secret, 키 1)와 `AZURE_SPEECH_REGION`(Text, 고른 지역. 예: `koreacentral`)을 넣고 Deploy를 누릅니다.
+  2. Cloudflare → Workers & Pages → `soda-counter` → Settings → Variables and Secrets에 `AZURE_SPEECH_KEY`(Secret, 키 1)를 넣고 Deploy를 누릅니다. 지역은 서버가 그 열쇠가 통하는 곳을 스스로 찾아 D1 `aus_meta`에 적어 두고, 열쇠를 바꾸면 다시 찾습니다. 직접 정하려면 `AZURE_SPEECH_REGION`(Text, 예: `koreacentral`)을 넣습니다.
   3. https://soda-counter.windschlaf.workers.dev/aus/check 를 엽니다. 짧은 보기 음성(`audio/probe.wav`)을 실제로 채점해 보고, `"ok":true`이면 켜진 것입니다. 안 되면 까닭(`msg`)이 나옵니다.
 - **채점하는 양.** 무료 등급(F0)은 한 달 5시간이고 한 번에 하나씩 채점합니다. 녹음마다 1초 단위로 올려 세므로 낱말로 8,000번쯤입니다. 서버는 4.8시간까지만 보내고, 그 뒤로는 다음 달까지 채점 없이 연습합니다. 여럿이 같이 말하면 조금씩 기다렸다가 다섯 번까지 다시 보냅니다(모두 7초쯤). 유료 등급(S0)으로 바꾸면 Worker의 텍스트 변수 `AZURE_SPEECH_HOURS`에 한 달에 쓸 시간을 적습니다. 한 사람은 하루 300번, 한 인터넷 주소에서는 하루 3,000번까지입니다. 이번 달에 쓴 양은 접속 통계 페이지의 「이번 달 발음 채점」에 나옵니다.
 - **학습 기록.** localStorage `soda-aussprache-v1`(소리마다 듣기 결과, 낱말 · 문장마다 마지막 점수와 가장 높은 점수, 연습 기록 300개)와 `soda-aussprache:set`(목소리, 천천히, 채점할지). 자세한 꼴은 `assets/app.js` 맨 위에 있습니다. 「선생님께 제출하기」는 다른 훈련과 같은 Apps Script 주소로 보내고 앱 이름은 `Aussprachetraining`입니다. 녹음한 소리는 가지 않습니다.

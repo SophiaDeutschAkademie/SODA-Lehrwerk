@@ -43,8 +43,10 @@ eq([A.pick(null), A.pick({}), A.pick({ NBest: [] }), A.pick({ NBest: [{ Lexical:
 async function make(vars = {}) {
   await fresh();
   const env = { DB: makeD1(), AUS_WAITS: [1, 1], ...vars }, log = [];
-  env.answers = [];
+  env.answers = []; env.knocks = []; env.home = '';   /* home: 열쇠가 통하는 지역 */
   env.AUS_FETCH = async (url, o) => {
+    const k = /^https:\/\/([a-z0-9]+)\.api\.cognitive\.microsoft\.com\/sts\/v1\.0\/issueToken$/.exec(String(url));
+    if (k) { env.knocks.push([k[1], o.method, o.headers['Ocp-Apim-Subscription-Key']]); if (env.home === 'net') throw new Error('net'); return new Response(k[1] === env.home ? 'token' : '', { status: k[1] === env.home ? 200 : 401 }); }
     log.push({ url: String(url), ...(o || {}) });
     const a = env.answers.length ? env.answers.shift() : { status: 200, j: REST };
     if (a.throw) throw new Error('net');
@@ -67,9 +69,38 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   eq((await get(env, '/aus/state')).j, { on: false }, '열쇠가 없으면 꺼짐');
   eq((await score(env)).j, { ok: false, e: 'off' }, '꺼져 있을 때 채점 요청');
   eq((await get(env, '/aus/check')).j.step, 'key', '점검: 열쇠 없음');
-  env.AZURE_SPEECH_KEY = 'x';
-  eq([(await get(env, '/aus/state')).j.on, (await get(env, '/aus/check')).j.step], [false, 'region'], '지역 이름 없음');
-  eq(log.length, 0, 'Azure 로 보내지 않음');
+  eq([log.length, env.knocks.length], [0, 0], 'Azure 로 보내지 않음');
+}
+{ /* 열쇠만 넣었을 때: 통하는 지역을 스스로 찾음 */
+  const { env, log } = await make({ AZURE_SPEECH_KEY: ' key-korea\n' });
+  env.home = 'koreacentral';
+  eq((await get(env, '/aus/state')).j, { on: true }, '한국 지역: 켜짐');
+  ok(env.knocks.length === 5 && env.knocks.every(x => x[1] === 'POST' && x[2] === 'key-korea'), '가까운 지역 다섯 곳만 물어봄(열쇠 앞뒤의 빈칸은 뺌)');
+  ok((await score(env)).j.ok && log[0].url.startsWith('https://koreacentral.stt.speech.microsoft.com/'), '찾은 지역으로 채점');
+  eq(env.knocks.length, 5, '한 번 찾으면 다시 묻지 않음');
+  const m = await env.DB.prepare("SELECT v FROM aus_meta WHERE k = 'region'").first();
+  ok(/^[0-9a-f]{16}\|koreacentral\|\d+$/.test(m.v) && !m.v.includes('key'), '찾은 지역은 적어 두고, 열쇠는 해시로만');
+  /* 다른 열쇠로 바꾸면 다시 찾음 */
+  env.AZURE_SPEECH_KEY = 'key-europa'; env.home = 'westeurope';
+  eq((await get(env, '/aus/state')).j, { on: true }, '열쇠를 바꾸면 다시 찾음');
+  ok((await score(env)).j.ok && log[1].url.startsWith('https://westeurope.stt.speech.microsoft.com/'), '유럽 지역');
+  const k = env.knocks.length;
+  env.AZURE_SPEECH_KEY = 'key-korea'; env.home = 'koreacentral'; await get(env, '/aus/state');
+  env.AZURE_SPEECH_KEY = 'key-europa'; env.home = 'westeurope'; await get(env, '/aus/state');
+  ok(env.knocks.length > k, '적어 둔 것은 마지막 열쇠 하나');
+  /* 다른 서버(isolate)에서는 적어 둔 것을 읽음: 모듈 안의 기억을 다른 열쇠로 지운 다음 */
+  const o = await make({ AZURE_SPEECH_KEY: 'key-ander' }); o.env.home = 'japaneast'; await get(o.env, '/aus/state');
+  const k2 = env.knocks.length; eq([(await get(env, '/aus/state')).j.on, env.knocks.length], [true, k2], '적어 둔 지역을 읽음');
+}
+{ /* 틀린 열쇠 */
+  const { env, log } = await make({ AZURE_SPEECH_KEY: 'key-falsch' }), T = Date.now();
+  eq((await get(env, '/aus/state')).j, { on: false }, '받아 주는 지역이 없으면 꺼짐');
+  const all = env.knocks.length; ok(all >= 30 && new Set(env.knocks.map(x => x[0])).size === all, '모든 지역에 한 번씩');
+  eq([(await score(env)).j.e, env.knocks.length, log.length], ['off', all, 0], '5분 안에는 다시 찾지 않음');
+  let r = await A.ausCheck(env, T + 30000, 1); eq([r.ok, r.step, env.knocks.length], [false, 'region', all * 2], '점검하면 바로 다시 찾아봄'); ok(/키 1/.test(r.msg) && !JSON.stringify(r).includes('falsch'), '안내');
+  eq((await A.ausState(env, T + 60000)).on, false, '아직 5분이 안 됨'); eq(env.knocks.length, all * 2, '다시 찾지 않음');
+  env.home = 'eastus'; eq((await A.ausState(env, T + 30000 + 301000)).on, true, '5분 뒤에는 다시 찾음');
+  const n2 = await make({ AZURE_SPEECH_KEY: 'key-netz' }); n2.env.home = 'net'; eq((await get(n2.env, '/aus/state')).j, { on: false }, '연결 오류에도 멈추지 않음');
 }
 {
   const { env, log } = await make(KEY);
@@ -136,7 +167,7 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
 }
 { /* 점검 주소. 20초에 한 번만 보내므로 시각을 앞으로 옮겨 가며 봄 */
   const { env, log } = await make(KEY), T = Date.now(), probe = Buffer.from(wav(1));
-  const C = async k => A.ausCheck(env, T + k * 60000);
+  const C = async k => A.ausCheck(env, T + k * 60000, 5);
   const bin = env.AUS_FETCH;
   env.AUS_FETCH = async (u, o) => String(u).endsWith('probe.wav') ? (log.push({ url: String(u) }), new Response(probe, { status: 200 })) : bin(u, o);
   await get(env, '/');   /* 표 만들기는 /aus/state 가 */
@@ -144,13 +175,15 @@ async function score(env, { t = 'müde', v = VID, a = wav(1.2), origin = SITE, u
   let r = await C(1);
   eq([r.ok, r.step, r.region, r.score, r.words], [true, 'done', 'koreacentral', [81, 100, 100, 89], [['müde', 81, '', [100, 44, 90, 91]]]], '점검 성공');
   eq(JSON.parse(Buffer.from(log[1].headers['Pronunciation-Assessment'], 'base64').toString('utf8')).ReferenceText, 'Guten Abend', '보기 음성의 글');
-  eq((await A.ausCheck(env, T + 60000 + 5000)).step, 'wait', '20초 안에는 다시 보내지 않음');
+  eq((await A.ausCheck(env, T + 60000 + 5000, 5)).step, 'wait', '20초 안에는 다시 보내지 않음');
   env.answers = [{ status: 401 }]; r = await C(2); ok(!r.ok && r.status === 401 && /열쇠/.test(r.msg), '열쇠가 틀림');
   env.answers = [{ status: 403 }]; r = await C(3); ok(!r.ok && /무료 양/.test(r.msg), '양을 다 씀');
   env.answers = [{ status: 429 }, { status: 429 }, { status: 429 }]; r = await C(4); ok(!r.ok && /붐빕/.test(r.msg), '붐빔');
   ok(!JSON.stringify(r).includes('geheim'), '점검에도 열쇠는 나오지 않음');
   env.AUS_FETCH = async () => new Response('', { status: 404 });
   r = await C(5); eq([r.ok, r.step, r.status], [false, 'site', 404], '보기 음성을 읽지 못함');
+  await env.DB.prepare("UPDATE aus_who SET n = 60 WHERE who = 'check'").run();
+  r = await C(6); eq([r.ok, r.step], [false, 'wait'], '점검은 하루 60번까지'); ok(/내일/.test(r.msg), '내일 다시');
 }
 { /* 통계 페이지 */
   const { env } = await make(KEY);

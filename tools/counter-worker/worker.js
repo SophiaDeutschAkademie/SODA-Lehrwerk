@@ -280,7 +280,7 @@ export default {
         /* 발음 채점(aus.js) */
         const now = Date.now();
         if (request.method === 'GET' && path === '/aus/state') return json(await ausState(env, now), 200, { ...cors, 'Cache-Control': 'public, max-age=60' });
-        if (request.method === 'GET' && path === '/aus/check') return json(await ausCheck(env, now), 200, { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        if (request.method === 'GET' && path === '/aus/check') return json(await ausCheck(env, now, dayOf(now)), 200, { ...cors, 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
         if (request.method !== 'POST' || path !== '/aus/score') return json({ error: 'notfound' }, 404, cors);
         if (!allowed) return json({ error: 'origin' }, 403, cors);
         if (kindOf(request.headers.get('User-Agent')) === 'bot') return json({ error: 'bot' }, 403, cors);
@@ -663,7 +663,7 @@ async function report(env, q) {
   const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
   const au = await ausReport(env, now);
   const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
-    : '꺼져 있습니다. Cloudflare의 soda-counter 설정에 AZURE_SPEECH_KEY 와 AZURE_SPEECH_REGION 을 넣으면 켜집니다(README 「발음 훈련」).';
+    : '꺼져 있습니다. Cloudflare의 soda-counter 설정에 AZURE_SPEECH_KEY 를 넣으면 켜집니다(README 「발음 훈련」).';
   const doubtN = r[17].results.reduce((a, x) => a + num(x.n), 0);
   const doubtCc = r[17].results.slice(0, 4).map(x => `${x.k === '?' ? '나라 모름' : esc(COUNTRIES[x.k] || x.k)} ${fmt(x.n)}건`).join(', ');
   kindNotes.push(`서버를 빌려 주는 회사의 망이나 로봇이 몰리는 나라에서 들어와 1분 안에 나간 일반 브라우저도 로봇으로 보고 세지 않습니다(2026.12.27부터). 1분 넘게 머물면 그때 접속자로 셉니다. 이 기간에 따로 둔 접속은 ${fmt(doubtN)}건${doubtN ? `(${doubtCc}${r[17].results.length > 4 ? ' 등' : ''})` : ''}입니다.`);
