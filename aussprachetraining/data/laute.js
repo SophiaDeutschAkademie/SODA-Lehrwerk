@@ -141,7 +141,7 @@ window.AUS_DATA = {
       rule: [['f · v · ph → f 소리', ['*V|a|t|er', '*v|ie|r', '*F|o|t|o']], ['w → 목소리를 넣은 소리', ['*W|a|ss|er', '*w|oh|n|e|n', 'e|t|*w|a|s']], ['외래어의 v → w 소리', ['*V|a|s|e', 'K|l|a|*v|ie|r']]],
       p: [['*W|ei|n', '와인', '*B|ei|n', '다리'], ['*W|i|l|d', '야생 동물', '*B|i|l|d', '그림'], ['*W|a|l|d', '숲', '*b|a|l|d', '곧'], ['*w|i|r', '우리', '*B|ie|r', '맥주'], ['*W|e|l|t', '세계', '*b|e|ll|t', '짖는다'],
         ['*v|ie|r', '넷', '*w|i|r', '우리'], ['*f|ei|n', '고운', '*W|ei|n', '와인'], ['*F|e|l|d', '들판', '*W|e|l|t', '세계'], ['*f|a|n|d', '찾았다', '*W|a|n|d', '벽'], ['*F|a|ll', '경우', '*B|a|ll', '공']],
-      w: [['*W|a|ss|er', '물'], ['*w|oh|n|e|n', '살다'], ['*w|ie', '어떻게'], ['e|t|*w|a|s', '무엇인가'], ['*V|a|t|er', '아버지'], ['*v|ie|l', '많은'], ['*F|e|n|s|t|er', '창문'], ['*f|ü|n|*f', '다섯'], ['*v|er|k|au|*f|e|n', '팔다'], ['K|l|a|*v|ie|r', '피아노']],
+      w: [['*W|a|ss|er', '물'], ['*w|oh|n|e|n', '살다'], ['*w|ie', '어떻게'], ['e|t|*w|a|s', '무엇인가'], ['*V|a|t|er', '아버지'], ['*v|ie|l', '많은'], ['*F|e|n|s|t|er', '창문'], ['*f|ü|n|*f', '다섯'], ['*v|er+|k|au|*f|e|n', '팔다'], ['K|l|a|*v|ie|r', '피아노']],
       s: [['Wo wohnt Ihr Vater?', '아버지는 어디 사세요?', 'Wo wohnt Vater'], ['Wir fahren vier Wochen weg.', '우리는 사 주 동안 떠나 있어요.', 'Wir fahren vier Wochen weg'], ['Was wollen wir am Wochenende machen?', '주말에 뭐 할까요?', 'Was wollen wir Wochenende'], ['Vorgestern war das Wetter besser.', '그저께는 날씨가 더 좋았어요.', 'Vorgestern war Wetter besser']] },
 
     { id: 'pf', g: 'k', zg: 'pf', t: 'p · pf · f', de: 'P, Pf und F', k: 'pf 발음;p 발음;f 발음', ipa: ['p͡f', 'p', 'f'],
@@ -149,10 +149,10 @@ window.AUS_DATA = {
       dif: '「프」로 내면 {p}인지 {f}인지 알 수 없어요. 한국어에는 {f} 소리가 없어서 {p} · {pf} · {f}를 같은 소리로 듣기 쉬워요.',
       how: ['두 입술을 붙여 {p}를 준비해요.', '떼는 순간 윗니를 아랫입술에 대고 {f}로 이어요.', '사이에 「으」를 넣지 않아요.'],
       mund: [['b', 'p: 두 입술을 붙여요'], ['f', 'f: 떼자마자 윗니를 아랫입술에']],
-      rule: [['pf → p와 f를 이어서', ['A|*pf|e|l', 'K|o|*pf', '*Pf|er|d']], ['ph → f 소리', ['*Ph|y|s|i|k', 'A|l|*ph|a|b|e|t']], ['p · pp → 숨을 세게', ['*P|a|p|ie|r', 'S|u|*pp|e']]],
+      rule: [['pf → p와 f를 이어서', ['A|*pf|e|l', 'K|o|*pf', '*Pf|er+|d']], ['ph → f 소리', ['*Ph|y|s|i|k', 'A|l|*ph|a|b|e|t']], ['p · pp → 숨을 세게', ['*P|a|p|ie|r', 'S|u|*pp|e']]],
       p: [['*P|a|ss', '여권', '*F|a|ss', '통'], ['*P|e|s|t', '페스트', '*f|e|s|t', '단단한'], ['*P|au|l', '파울(이름)', '*f|au|l', '게으른'], ['*Pf|u|n|d', '파운드, 500그램', '*F|u|n|d', '발견한 것'], ['*Pf|l|u|g', '쟁기', '*F|l|u|g', '비행'],
         ['*Pf|a|n|d', '보증금', '*f|a|n|d', '찾았다'], ['*Pf|ei|l|e', '화살들', '*F|ei|l|e', '줄(연장)'], ['H|o|*pf|e|n', '홉', 'h|o|*ff|e|n', '바라다'], ['s|t|o|*pf|e|n', '채워 넣다', 's|t|o|*pp|e|n', '멈추다']],
-      w: [['A|*pf|e|l', '사과'], ['K|o|*pf', '머리'], ['*Pf|er|d', '말'], ['*Pf|a|nn|e', '프라이팬'], ['T|o|*pf', '냄비'], ['e|m|*pf|eh|l|e|n', '추천하다'], ['*Pf|l|a|n|z|e', '식물'], ['*Pf|e|ff|er', '후추'], ['Sch|n|u|*pf|e|n', '코감기'], ['k|l|o|*pf|e|n', '두드리다']],
+      w: [['A|*pf|e|l', '사과'], ['K|o|*pf', '머리'], ['*Pf|er+|d', '말'], ['*Pf|a|nn|e', '프라이팬'], ['T|o|*pf', '냄비'], ['e|m|*pf|eh|l|e|n', '추천하다'], ['*Pf|l|a|n|z|e', '식물'], ['*Pf|e|ff|er', '후추'], ['Sch|n|u|*pf|e|n', '코감기'], ['k|l|o|*pf|e|n', '두드리다']],
       s: [['Ich habe Kopfschmerzen und Schnupfen.', '머리가 아프고 코감기에 걸렸어요.', 'Kopfschmerzen Schnupfen'], ['Ein Pfund Äpfel, bitte.', '사과 500그램 주세요.', 'Pfund Äpfel'], ['Können Sie mir etwas empfehlen?', '추천해 주실 만한 것이 있나요?', 'empfehlen'], ['Das Pferd frisst einen Apfel.', '말이 사과를 먹어요.', 'Pferd Apfel']] },
 
     { id: 's', g: 'k', zg: 's · z', t: 's · ß · z', de: 'S, ß und Z', k: 's 발음;z 발음;ß 발음;에스체트', ipa: ['z', 's', 't͡s'],
