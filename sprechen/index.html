@@ -298,6 +298,21 @@ table.sched td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;
 .spk.on.ex{border-color:var(--exam);background:var(--exam-w)}
 .spk.on.pa{border-color:var(--part);background:var(--part-w)}
 .spk.on.st{border-color:var(--acc);background:var(--acc-w)}
+/* 도움 버튼(천천히 · 다시 듣기 · 쉬운 말로 · 글자로 보기): 말하는 사람들 줄 아래에 붙고, 내리면 그 줄과 함께 따라옵니다. .one은 「천천히」 하나와 설명(모의고사) */
+.hp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px;position:sticky;top:158px;z-index:3;padding:8px 0;background:var(--bg)}
+.exhead>.hp{margin-top:8px}
+.hp[hidden],.hpsay[hidden]{display:none}
+.hp button,.gd-say button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:5px 4px;font-size:14.5px;line-height:1.25;word-break:keep-all}
+.hp button[hidden]{display:none}
+[data-hp] small{font-size:11.5px;font-weight:600;line-height:1.2}
+[data-hp] small:empty{display:none}
+[data-hp][aria-pressed=true],[data-hp][aria-pressed=true]:hover:not(:disabled){background:var(--acc);color:var(--on-acc)}
+.hpn{grid-column:1/-1;margin:0;font-size:13px;line-height:1.5;color:var(--muted)}
+.hp.one{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+.hp.one button{min-width:104px}
+.hp.one .hpn{grid-column:auto}
+.hpsay{border:1px solid var(--part);background:var(--part-w);border-radius:10px;padding:10px 14px;font-family:var(--serif);font-size:17px;line-height:1.55}
+.hpsay b{margin-right:8px;font-family:var(--font);font-size:12px;font-weight:700;color:var(--part)}
 .time-info{font-size:14px;color:var(--ink-2)}
 .time-info b{color:var(--ink)}
 .prep-timer{display:flex;gap:12px;align-items:center;margin-top:10px}
@@ -472,14 +487,20 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
   .sensrow+p.muted{margin:2px 0 10px}
   /* 연습 화면: 시간·단계·말하는 사람을 위에 고정, 끝내기 버튼을 아래에 고정 */
   html.ueb .exhead{display:block;position:sticky;top:52px;z-index:4;margin:-10px -10px 0;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
-  html.ueb .statusbar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:10px 12px}
-  html.ueb .statusbar .eyebrow{font-size:11px;line-height:1.35}
+  html.ueb .statusbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 12px}
+  html.ueb .statusbar .eyebrow{display:flex;align-items:center;font-size:11px;line-height:1.35}
+  html.ueb #exTeil{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html.ueb .statusbar .recdot{flex:none;white-space:nowrap}
   html.ueb .stage{font-size:16px}
   html.ueb .timer-box{min-width:0;width:auto;text-align:right}
   html.ueb .clock{font-size:24px}
   html.ueb .timer-box .bar{width:96px;margin-left:auto}
   html.ueb .timer-box .small{font-size:11px;white-space:nowrap}
   html.ueb .exhead>.speakers{--orb:78px;position:static;margin-top:6px;gap:6px 14px;padding:0;background:none;box-shadow:none}
+  html.ueb .exhead>.hp{position:static;margin-top:6px;padding:0;gap:6px}
+  html.ueb .hp button{font-size:13px;padding:5px 2px}
+  html.ueb .hpn{display:none}
+  html.ueb .hpsay{padding:8px 12px;font-size:16px}
   html.ueb .spk{padding:6px 8px;display:flex;justify-content:center;align-items:baseline;gap:6px;border-width:2px}
   html.ueb .spk b{display:inline;font-size:14px}
   html.ueb .spk span{display:inline;min-height:0;font-size:12px}
@@ -496,8 +517,15 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
   html.ueb .metric span{font-size:11.5px;line-height:1.35}
   html.ueb #afButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   html.ueb #afButtons button{width:100%;padding:10px 8px}
-  html.ueb #afButtons button.ghost{grid-column:1/-1}
+  html.ueb #afButtons button.ghost,html.ueb #afButtons button.wide{grid-column:1/-1}
   html.ueb .recbox a.primary{display:block;text-align:center}
+}
+
+/* 낮은 핸드폰 화면: 위에 붙은 칸을 줄여 과제지가 보일 자리를 남깁니다 */
+@media (max-width:640px) and (max-height:680px){
+  html.ueb .exhead>.speakers{--orb:54px;margin-top:4px}
+  html.ueb .statusbar{padding:5px 12px}
+  html.ueb .timer-box .small{display:none}
 }
 
 /* 과제지 양쪽 정렬 */
@@ -550,6 +578,9 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
 .gd-ex small{display:block;font-size:13px;color:var(--muted)}
 .gd-live{display:grid;gap:6px}
 .gd-say{border:1px solid var(--part);background:var(--part-w);border-radius:10px;padding:8px 12px;font-family:var(--serif);font-size:16.5px;line-height:1.5}
+.gd-say{display:flex;align-items:center;gap:0 8px}
+.gd-say #gdSay{flex:1;min-width:0}
+.gd-say button{flex:none;min-width:66px;margin:-3px -6px -3px 0;font-size:13px}
 .gd-say b,.gd-me b{display:inline-block;font-family:var(--font);font-size:12px;font-weight:700;margin-right:8px}
 .gd-say b{color:var(--part)}
 .gd-me{font-size:14px;color:var(--ink-2);padding:0 2px}
@@ -728,6 +759,12 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
     <div id="choiceList" class="choices"></div>
   </div>
 
+  <!-- 평가를 받은 뒤 다시 연습할 때: 고친 문장을 접어 둔 채로 보입니다 -->
+  <details class="card prep" id="prepFix" hidden>
+    <summary>지난 평가에서 고친 문장 <span id="prepFixN"></span>개</summary>
+    <div class="check-list" id="prepFixList"></div>
+  </details>
+
   <div class="card">
     <h2 id="prepTaskTitle">과제지</h2>
     <div id="prepTask" class="sheet"></div>
@@ -804,7 +841,16 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
     <div class="orb" id="orb" aria-hidden="true"><canvas></canvas></div>
     <div class="spk" id="spkStudent"><b>나</b><span id="spkStudentName"></span></div>
   </div>
+  <!-- 도움 버튼: A2~C1 챕터 연습은 네 개, 모의고사는 「천천히」만. A1 단계 대화는 아래 단계 카드 안에 「천천히」가 있습니다. -->
+  <div class="hp" id="hp" role="group" aria-label="상대의 말 도움 버튼" data-keep hidden>
+    <button class="secondary" type="button" data-hp="slow" aria-pressed="false"><span>천천히</span><small></small></button>
+    <button class="secondary" type="button" data-hp="rep">다시 듣기</button>
+    <button class="secondary" type="button" data-hp="easy">쉬운 말로</button>
+    <button class="secondary" type="button" data-hp="text" aria-pressed="false">글자로 보기</button>
+    <p class="hpn" id="hpNote"></p>
   </div>
+  </div>
+  <div class="hpsay" id="hpSay" aria-live="polite" data-keep hidden><b id="hpWho"></b><span id="hpTx" lang="de"></span></div>
   <!-- A1 단계 대화(guided): 지금 질문, 대답 틀, 넣을 단어, 예시 대답, 파트너의 마지막 말과 내 말, 도움 버튼, 대화 순서 -->
   <div class="card gd" id="gdCard" data-keep hidden>
     <div class="gd-top"><span class="gd-step" id="gdStep">질문 1 / 4</span><span class="gd-dots" id="gdDots" aria-hidden="true"></span></div>
@@ -812,7 +858,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
     <div><div class="gd-q" id="gdQ" lang="de"></div><div class="gd-qk" id="gdQk"></div></div>
     <div class="gd-frame"><div class="lab" id="gdLab">이렇게 대답하십시오</div><div class="fr" id="gdFr" lang="de"></div><div class="frk" id="gdFrk"></div><div class="gd-tip" id="gdTip"></div><div class="gd-words" id="gdW" lang="de"></div></div>
     <details class="gd-ex" id="gdEx"><summary>예시 대답 보기</summary><p id="gdExDe" lang="de"></p><small id="gdExKo"></small></details>
-    <div class="gd-live" aria-live="polite"><div class="gd-say"><b id="gdWho">Mila</b><span id="gdSay" lang="de">…</span></div><div class="gd-me"><b>내 말</b><span id="gdMe" lang="de">—</span></div></div>
+    <div class="gd-live" aria-live="polite"><div class="gd-say"><b id="gdWho">Mila</b><span id="gdSay" lang="de">…</span><button class="secondary" type="button" data-hp="slow" aria-pressed="false"><span>천천히</span><small></small></button></div><div class="gd-me"><b>내 말</b><span id="gdMe" lang="de">—</span></div></div>
     <div class="gd-help"><button class="secondary" type="button" data-gd="rep">질문 다시 듣기</button><button class="secondary" type="button" data-gd="ex">예시 대답 듣기</button><button class="ghost" type="button" data-gd="skip" id="gdSkip">다음 질문으로</button></div>
     <p class="gd-sayhint">말로 부탁해도 됩니다: <span class="de" lang="de">Wie bitte?</span> · <span class="de" lang="de">Noch einmal, bitte.</span> · <span class="de" lang="de">Langsam, bitte.</span></p>
     <details class="gd-plan" id="gdPlanBox" open><summary>대화 순서</summary><ol id="gdPlan"></ol></details>
@@ -904,6 +950,11 @@ const APP = { /* 에이전트 ID는 accounts.py가 계정별로 암호화합니�
     C1: 'Du sprichst auf C1-Niveau, aber ruhig und gut verständlich: gegliederte, vollständige Sätze mit Nebensätzen, gelegentlich Konjunktiv I und II, Nominalisierungen und Konnektoren (zwar … aber, dennoch, folglich, sofern, hinzu kommt). Du wägst ab und differenzierst. Pro Beitrag drei bis vier Sätze, in einer Präsentation etwas länger.'
   }
 };
+
+/* 모의고사에서 파트너의 첫 차례(2026-12-27): 질문 하나로 시작합니다. 첫마디에 제안과 이유까지 말하게 했을 때(29~45단어)는 다섯 번 가운데 네 번 학생의 첫 부탁이 「천천히」였습니다.
+   PLAN_TURN: 파트너가 제안을 모두 하면 학생은 「Das ist eine gute Idee.」만 말하게 되므로, 둘 가운데 하나는 학생에게 먼저 묻습니다. */
+const FIRST_ASK = ' Das ist dein ganzer erster Beitrag, danach hörst du zu. Deinen eigenen ersten Vorschlag machst du erst, wenn A etwas gesagt hat oder keine Idee hat, in höchstens zwei kurzen Sätzen mit einem Grund.';
+const PLAN_TURN = ' Mach nicht alle Vorschläge selbst: Frage bei jedem zweiten Punkt zuerst A nach einer Idee („Was schlägst du vor?“).';
 
 /* ---------- 채점 기준 ---------- */
 const NOT_ASSESSED = { key: 'aussprache', de: 'Aussprache und Intonation', ko: '발음·억양', assess: false, max: null, desc_ko: '전사만으로는 평가할 수 없습니다.' };
@@ -1051,7 +1102,7 @@ const EXAMS = [
         procedure: 'Den Text in höchstens einer Minute wiedergeben, dann diskutieren, Erfahrungen und Meinungen mit Begründung einbringen und über Lösungen sprechen. Ich sage Bescheid, wenn die Zeit um ist.',
         flow: {
           student: 'Ihr habt denselben Text gelesen (Aufgabenblatt). Ihr diskutiert den Inhalt, bringt Erfahrungen ein, äußert Meinungen mit Begründung und sprecht über mögliche Lösungen.\nDeine Haltung: {STANCE} („pro“ = eher dafür, „contra“ = eher dagegen, „gemischt“ = du siehst Vor- und Nachteile).\n1. A gibt zuerst die Einführung in den Text (höchstens eine Minute). Du hörst zu (skip_turn).\n2. Reagiere danach mit deiner Meinung, einem Grund und einer kurzen persönlichen Erfahrung (erfinde eine glaubwürdige).\n3. Reagiere in jedem Beitrag direkt auf das, was A zuletzt gesagt hat, und frage zurück („Wie siehst du das?“). Hat A eine andere Meinung, widersprich höflich. Hat A dieselbe Meinung, nenne einen weiteren Gesichtspunkt. Stimme nur teilweise zu.\n4. Schlage gegen Ende eine Lösung vor („Eine Lösung könnte sein, …“) und fasse zusammen („Wir sind uns also einig, dass …“ oder „Wir sehen das teilweise unterschiedlich, aber …“). Lies den Text nicht ab.',
-          partner: 'Ihr habt denselben Text gelesen (Aufgabenblatt). Ihr diskutiert den Inhalt, bringt Erfahrungen ein, äußert Meinungen mit Begründung und sprecht über mögliche Lösungen.\nDeine Haltung: {STANCE} („pro“ = eher dafür, „contra“ = eher dagegen, „gemischt“ = du siehst Vor- und Nachteile).\n1. Auf „Bitte beginnen Sie.“ gib die Einführung (höchstens eine Minute): Titel, Thema, Haltung des Autors. Gib dann an A ab („Wie siehst du das?“).\n2. Reagiere in jedem Beitrag direkt auf das, was A zuletzt gesagt hat, und frage zurück. Hat A eine andere Meinung, widersprich höflich. Hat A dieselbe Meinung, nenne einen weiteren Gesichtspunkt. Stimme nur teilweise zu. Bring mindestens eine kurze persönliche Erfahrung ein (erfinde eine glaubwürdige).\n3. Schlage gegen Ende eine Lösung vor und fasse zusammen. Lies den Text nicht ab.'
+          partner: 'Ihr habt denselben Text gelesen (Aufgabenblatt). Ihr diskutiert den Inhalt, bringt Erfahrungen ein, äußert Meinungen mit Begründung und sprecht über mögliche Lösungen.\nDeine Haltung: {STANCE} („pro“ = eher dafür, „contra“ = eher dagegen, „gemischt“ = du siehst Vor- und Nachteile).\n1. Auf „Bitte beginnen Sie.“ nenne in höchstens zwei kurzen Sätzen das Thema des Textes und die Haltung des Autors und frage dann A: „Wie siehst du das, und warum?“\n2. Reagiere in jedem Beitrag direkt auf das, was A zuletzt gesagt hat, und frage zurück. Hat A eine andere Meinung, widersprich höflich. Hat A dieselbe Meinung, nenne einen weiteren Gesichtspunkt. Stimme nur teilweise zu. Bring mindestens eine kurze persönliche Erfahrung ein (erfinde eine glaubwürdige).\n3. Schlage gegen Ende eine Lösung vor und fasse zusammen. Lies den Text nicht ab.'
         },
         redemittel: '„In dem Text geht es um die Frage, ob …“ · „Der Autor vertritt die Ansicht, dass …“ · „Ich bin der Meinung, dass …“ · „Meiner Ansicht nach …“ · „Da stimme ich dir zu.“ · „Das sehe ich genauso.“ · „Da hast du zwar recht, aber man darf nicht vergessen, dass …“ · „Da muss ich dir widersprechen: …“ · „Das sehe ich anders, denn …“ · „Ich habe die Erfahrung gemacht, dass …“ · „Ein gutes Beispiel dafür ist …“ · „Eine Lösung könnte sein, …“ · „Wie siehst du das?“ · „Zusammenfassend kann man sagen, dass …“ · „Auf der einen Seite …, auf der anderen Seite …“',
         phrases: [
@@ -1089,8 +1140,8 @@ const EXAMS = [
         intro: 'Wir kommen zu Teil 3: Gemeinsam etwas planen. Überlegen Sie zusammen mit {dat}, was alles geplant werden muss. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge und entwickeln Sie gemeinsam einen Plan. Wer möchte anfangen?',
         procedure: 'Ihr plant gemeinsam: Vorschläge machen, auf Vorschläge reagieren und gemeinsam einen Plan entwickeln. Ich sage Bescheid, wenn die Zeit um ist.',
         flow: {
-          student: 'Ihr plant gemeinsam (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. A beginnt. Reagiere auf den Vorschlag von A und mach dann eigene Vorschläge mit Begründung („Ich schlage vor, dass …, weil …“).\n2. Stimme A zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Ziel, Termin, Ort oder Strecke, Genehmigung, Geld, Helfer, Werbung, Verpflegung, Ausweichplan, soweit sie passen). Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.',
-          partner: 'Ihr plant gemeinsam (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. Auf „Bitte beginnen Sie.“ beginne mit der Frage, womit ihr anfangen sollt („Sollen wir zuerst über … sprechen?“), und mach den ersten Vorschlag mit Begründung.\n2. Reagiere auf die Vorschläge von A: stimme zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Ziel, Termin, Ort oder Strecke, Genehmigung, Geld, Helfer, Werbung, Verpflegung, Ausweichplan, soweit sie passen). Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.'
+          student: 'Ihr plant gemeinsam (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. A beginnt. Reagiere auf den Vorschlag von A und mach dann eigene Vorschläge mit Begründung („Ich schlage vor, dass …, weil …“).\n2. Stimme A zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Ziel, Termin, Ort oder Strecke, Genehmigung, Geld, Helfer, Werbung, Verpflegung, Ausweichplan, soweit sie passen).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.',
+          partner: 'Ihr plant gemeinsam (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. Auf „Bitte beginnen Sie.“ frage nur, womit ihr anfangen sollt („Sollen wir zuerst über … sprechen? Was schlägst du vor?“).' + FIRST_ASK + '\n2. Reagiere auf die Vorschläge von A: stimme zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Ziel, Termin, Ort oder Strecke, Genehmigung, Geld, Helfer, Werbung, Verpflegung, Ausweichplan, soweit sie passen).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.'
         },
         redemittel: '„Sollen wir zuerst über … sprechen?“ · „Ich schlage vor, dass …“ · „Wie wäre es, wenn wir …?“ · „Was hältst du davon, wenn …?“ · „Eine andere Möglichkeit wäre, …“ · „Das halte ich für eine gute Idee.“ · „Einverstanden, so machen wir es.“ · „Da bin ich etwas skeptisch, weil …“ · „Ich weiß nicht, ob das die beste Lösung ist.“ · „Damit wäre ich einverstanden, vorausgesetzt, dass …“ · „Ich könnte mich um … kümmern.“ · „Wärst du bereit, … zu übernehmen?“ · „Dann halten wir fest: …“',
         phrases: [
@@ -1278,8 +1329,8 @@ const EXAMS = [
         intro: 'Wir beginnen mit Teil 1: Gemeinsam etwas planen. Ihr Deutschkurs möchte am Samstag auf dem Flohmarkt einen Stand haben. Planen Sie mit {dat} den Stand. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge und entscheiden Sie gemeinsam. Wer möchte anfangen?',
         procedure: 'Ihr plant gemeinsam den Flohmarktstand anhand der vier Punkte: Vorschläge machen, reagieren und gemeinsam entscheiden. Ich sage Bescheid, wenn die Zeit um ist.',
         flow: {
-          student: 'Ihr plant gemeinsam einen Stand auf dem Stadtflohmarkt (Aufgabenblatt). Leitpunkte: Was verkaufen? Wann aufbauen und wie hinkommen? Wer macht was? Was passiert mit dem Geld, das übrig bleibt? Der vierte Punkt ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern Kuchen und gebrauchte Bücher verkaufen, früh aufbauen (um sieben Uhr), mit dem Bus und einem Handwagen kommen und das übrige Geld für eine Spende oder für das Abschlussfest nutzen.\n1. A beginnt. Reagiere auf den ersten Vorschlag, stimme zu oder äußere einen kleinen Einwand mit Grund und mach dann einen eigenen Vorschlag.\n2. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Frage A einmal nach der Meinung („Was hältst du davon?“). Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).',
-          partner: 'Ihr plant gemeinsam einen Stand auf dem Stadtflohmarkt (Aufgabenblatt). Leitpunkte: Was verkaufen? Wann aufbauen und wie hinkommen? Wer macht was? Was passiert mit dem Geld, das übrig bleibt? Der vierte Punkt ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern Kuchen und gebrauchte Bücher verkaufen, früh aufbauen (um sieben Uhr), mit dem Bus und einem Handwagen kommen und das übrige Geld für eine Spende oder für das Abschlussfest nutzen.\n1. Auf „Bitte beginnen Sie.“ beginne mit „Sollen wir zuerst überlegen, was wir verkaufen?“ und mach einen ersten Vorschlag mit Begründung.\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).'
+          student: 'Ihr plant gemeinsam einen Stand auf dem Stadtflohmarkt (Aufgabenblatt). Leitpunkte: Was verkaufen? Wann aufbauen und wie hinkommen? Wer macht was? Was passiert mit dem Geld, das übrig bleibt? Der vierte Punkt ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern Kuchen und gebrauchte Bücher verkaufen, früh aufbauen (um sieben Uhr), mit dem Bus und einem Handwagen kommen und das übrige Geld für eine Spende oder für das Abschlussfest nutzen.\n1. A beginnt. Reagiere auf den ersten Vorschlag, stimme zu oder äußere einen kleinen Einwand mit Grund und mach dann einen eigenen Vorschlag.\n2. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Frage A einmal nach der Meinung („Was hältst du davon?“). Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).',
+          partner: 'Ihr plant gemeinsam einen Stand auf dem Stadtflohmarkt (Aufgabenblatt). Leitpunkte: Was verkaufen? Wann aufbauen und wie hinkommen? Wer macht was? Was passiert mit dem Geld, das übrig bleibt? Der vierte Punkt ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern Kuchen und gebrauchte Bücher verkaufen, früh aufbauen (um sieben Uhr), mit dem Bus und einem Handwagen kommen und das übrige Geld für eine Spende oder für das Abschlussfest nutzen.\n1. Auf „Bitte beginnen Sie.“ sage nur „Sollen wir zuerst überlegen, was wir verkaufen? Was schlägst du vor?“' + FIRST_ASK + '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).'
         },
         redemittel: '„Sollen wir zuerst überlegen, was wir verkaufen?“ · „Ich schlage vor, dass …“ · „Wie wäre es, wenn wir …?“ · „Was hältst du davon, wenn …?“ · „Das finde ich eine gute Idee, aber …“ · „Da hast du recht.“ · „Ich bin damit einverstanden.“ · „Wer macht was?“ · „Ich könnte … übernehmen.“ · „Dann machen wir es so: …“ · „Dann halten wir fest: …“',
         phrases: [
@@ -1442,8 +1493,8 @@ const EXAMS = [
           instruction: 'Ihre Kursleiterin, Frau Petersen, geht nach vielen Jahren an der Sprachschule in den Ruhestand. Ihr Kurs möchte ihr zum Abschied eine Überraschung bereiten. Sie sollen zusammen mit Ihrer Partnerin bzw. Ihrem Partner die Abschiedsfeier organisieren.',
           intro: 'Wir kommen zu Teil 3: Gemeinsam etwas planen. Ihre Kursleiterin, Frau Petersen, geht nach vielen Jahren in den Ruhestand. Überlegen Sie zusammen mit {dat}, was für die Abschiedsfeier alles geplant werden muss. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge und entwickeln Sie gemeinsam einen Plan. Wer möchte anfangen?',
           flow: {
-            student: 'Ihr plant gemeinsam eine Überraschungs-Abschiedsfeier für eure Kursleiterin Frau Petersen, die nach vielen Jahren in den Ruhestand geht (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. A beginnt. Reagiere auf den Vorschlag von A und mach dann eigene Vorschläge mit Begründung („Ich schlage vor, dass …, weil …“).\n2. Stimme A zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Termin, Ort, Gäste und Einladung, wie die Überraschung geheim bleibt, Programm mit Rede, Video oder Liedern, Geschenk und Geld sammeln, Essen und Getränke, Dekoration, Aufgabenverteilung, soweit sie passen). Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.',
-            partner: 'Ihr plant gemeinsam eine Überraschungs-Abschiedsfeier für eure Kursleiterin Frau Petersen, die nach vielen Jahren in den Ruhestand geht (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. Auf „Bitte beginnen Sie.“ beginne mit der Frage, womit ihr anfangen sollt („Sollen wir zuerst über den Termin sprechen?“), und mach den ersten Vorschlag mit Begründung.\n2. Reagiere auf die Vorschläge von A: stimme zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Termin, Ort, Gäste und Einladung, wie die Überraschung geheim bleibt, Programm mit Rede, Video oder Liedern, Geschenk und Geld sammeln, Essen und Getränke, Dekoration, Aufgabenverteilung, soweit sie passen). Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.'
+            student: 'Ihr plant gemeinsam eine Überraschungs-Abschiedsfeier für eure Kursleiterin Frau Petersen, die nach vielen Jahren in den Ruhestand geht (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. A beginnt. Reagiere auf den Vorschlag von A und mach dann eigene Vorschläge mit Begründung („Ich schlage vor, dass …, weil …“).\n2. Stimme A zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Termin, Ort, Gäste und Einladung, wie die Überraschung geheim bleibt, Programm mit Rede, Video oder Liedern, Geschenk und Geld sammeln, Essen und Getränke, Dekoration, Aufgabenverteilung, soweit sie passen).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.',
+            partner: 'Ihr plant gemeinsam eine Überraschungs-Abschiedsfeier für eure Kursleiterin Frau Petersen, die nach vielen Jahren in den Ruhestand geht (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n1. Auf „Bitte beginnen Sie.“ frage nur, womit ihr anfangen sollt („Sollen wir zuerst über den Termin sprechen? Was schlägst du vor?“).' + FIRST_ASK + '\n2. Reagiere auf die Vorschläge von A: stimme zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n3. Sprecht über die wichtigen Punkte (Termin, Ort, Gäste und Einladung, wie die Überraschung geheim bleibt, Programm mit Rede, Video oder Liedern, Geschenk und Geld sammeln, Essen und Getränke, Dekoration, Aufgabenverteilung, soweit sie passen).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.'
           }
         })
       ]
@@ -1577,8 +1628,8 @@ const EXAMS = [
           intro: 'Wir beginnen mit Teil 1: Gemeinsam etwas planen. Eine Kollegin verlässt Ende des Monats die Firma. Planen Sie mit {dat} ein Abschiedsfest für sie. Machen Sie Vorschläge, reagieren Sie auf die Vorschläge und entscheiden Sie gemeinsam. Wer möchte anfangen?',
           procedure: 'Ihr plant gemeinsam das Abschiedsfest anhand der vier Punkte: Vorschläge machen, reagieren und gemeinsam entscheiden. Ich sage Bescheid, wenn die Zeit um ist.',
           flow: {
-            student: 'Ihr plant gemeinsam ein Abschiedsfest für eine Kollegin, die Ende des Monats die Firma verlässt (Aufgabenblatt). Leitpunkte: Wo feiern (Büro, Restaurant, Park)? Wann (nach der Arbeit oder am Wochenende)? Essen und Getränke: selbst mitbringen oder bestellen? Geschenk: was schenken, wer bezahlt? Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern im Garten hinter dem Firmengebäude feiern (bei schlechtem Wetter in der Kantine), am Freitag um siebzehn Uhr, das Essen soll jeder selbst mitbringen (Salate, Kuchen, Getränke), als Geschenk einen Gutschein für ein Restaurant, jede Person gibt fünf Euro, und du schreibst die Einladung per E-Mail.\n1. A beginnt. Reagiere auf den ersten Vorschlag, stimme zu oder äußere einen kleinen Einwand mit Grund und mach dann einen eigenen Vorschlag.\n2. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Frage A einmal nach der Meinung („Was hältst du davon?“). Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).',
-            partner: 'Ihr plant gemeinsam ein Abschiedsfest für eine Kollegin, die Ende des Monats die Firma verlässt (Aufgabenblatt). Leitpunkte: Wo feiern (Büro, Restaurant, Park)? Wann (nach der Arbeit oder am Wochenende)? Essen und Getränke: selbst mitbringen oder bestellen? Geschenk: was schenken, wer bezahlt? Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern im Garten hinter dem Firmengebäude feiern (bei schlechtem Wetter in der Kantine), am Freitag um siebzehn Uhr, das Essen soll jeder selbst mitbringen (Salate, Kuchen, Getränke), als Geschenk einen Gutschein für ein Restaurant, jede Person gibt fünf Euro, und du schreibst die Einladung per E-Mail.\n1. Auf „Bitte beginnen Sie.“ beginne mit „Sollen wir zuerst überlegen, wo wir feiern?“ und mach einen ersten Vorschlag mit Begründung.\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).'
+            student: 'Ihr plant gemeinsam ein Abschiedsfest für eine Kollegin, die Ende des Monats die Firma verlässt (Aufgabenblatt). Leitpunkte: Wo feiern (Büro, Restaurant, Park)? Wann (nach der Arbeit oder am Wochenende)? Essen und Getränke: selbst mitbringen oder bestellen? Geschenk: was schenken, wer bezahlt? Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern im Garten hinter dem Firmengebäude feiern (bei schlechtem Wetter in der Kantine), am Freitag um siebzehn Uhr, das Essen soll jeder selbst mitbringen (Salate, Kuchen, Getränke), als Geschenk einen Gutschein für ein Restaurant, jede Person gibt fünf Euro, und du schreibst die Einladung per E-Mail.\n1. A beginnt. Reagiere auf den ersten Vorschlag, stimme zu oder äußere einen kleinen Einwand mit Grund und mach dann einen eigenen Vorschlag.\n2. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Frage A einmal nach der Meinung („Was hältst du davon?“). Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).',
+            partner: 'Ihr plant gemeinsam ein Abschiedsfest für eine Kollegin, die Ende des Monats die Firma verlässt (Aufgabenblatt). Leitpunkte: Wo feiern (Büro, Restaurant, Park)? Wann (nach der Arbeit oder am Wochenende)? Essen und Getränke: selbst mitbringen oder bestellen? Geschenk: was schenken, wer bezahlt? Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\nDeine eigenen Ideen: Du würdest gern im Garten hinter dem Firmengebäude feiern (bei schlechtem Wetter in der Kantine), am Freitag um siebzehn Uhr, das Essen soll jeder selbst mitbringen (Salate, Kuchen, Getränke), als Geschenk einen Gutschein für ein Restaurant, jede Person gibt fünf Euro, und du schreibst die Einladung per E-Mail.\n1. Auf „Bitte beginnen Sie.“ sage nur „Sollen wir zuerst überlegen, wo wir feiern? Was schlägst du vor?“' + FIRST_ASK + '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).'
           },
           redemittel: '„Sollen wir zuerst überlegen, wo wir feiern?“ · „Ich schlage vor, dass …“ · „Wie wäre es, wenn wir …?“ · „Was hältst du davon, wenn …?“ · „Das finde ich eine gute Idee, aber …“ · „Da hast du recht.“ · „Ich bin damit einverstanden.“ · „Wer macht was?“ · „Ich könnte … übernehmen.“ · „Dann machen wir es so: …“ · „Dann halten wir fest: …“',
           checks: [
@@ -1702,7 +1753,7 @@ const EXAMS = [
       procedure: 'Ihr unterhaltet euch über die sieben Themen auf dem Blatt: abwechselnd fragen und antworten. Am Ende kann ich noch eine Frage stellen. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: 'Ihr lernt euch kennen (Aufgabenblatt): Name; woher man kommt; wie man wohnt (Wohnung, Haus, Garten); Familie; wo man Deutsch gelernt hat; was man macht (Schule, Studium, Beruf); Sprachen (welche, wie lange, warum). Ihr fragt und antwortet abwechselnd, wie bei einem ersten Treffen, und duzt euch.\n' + MILA_BIO + '\n1. A beginnt, stellt sich vor und stellt Fragen. Antworte auf jede Frage in zwei bis drei kurzen Sätzen mit einem Detail oder einem Grund und frage dann zurück („Und du?“, „Wie ist das bei dir?“).\n2. Stelle selbst Fragen zu den Themen, die A noch nicht von sich aus erzählt hat, jede einzeln und passend zur letzten Antwort („Du hast gesagt, dass du in … wohnst. Wie gefällt dir das?“). Reagiere nach jeder Antwort kurz („Das ist ja interessant.“, „Da geht es mir genauso.“, nur wenn es stimmt).\n3. Frage nicht wie in einem Interview alle Themen der Reihe nach ab. Lass das Gespräch natürlich laufen. Die Zusatzfragen am Ende stellt die Prüferin an A, nicht an dich.',
-        partner: 'Ihr lernt euch kennen (Aufgabenblatt): Name; woher man kommt; wie man wohnt (Wohnung, Haus, Garten); Familie; wo man Deutsch gelernt hat; was man macht (Schule, Studium, Beruf); Sprachen (welche, wie lange, warum). Ihr fragt und antwortet abwechselnd, wie bei einem ersten Treffen, und duzt euch.\n' + MILA_BIO + '\n1. Auf „Bitte beginnen Sie.“ begrüße A: „Hallo, ich bin Mila. Freut mich, dich kennenzulernen.“ und frage nach dem Namen und woher A kommt. Stelle dann nacheinander Fragen zu den übrigen Themen, jede einzeln und passend zur letzten Antwort. Reagiere nach jeder Antwort kurz („Das ist ja interessant.“).\n2. Beantworte die Fragen von A in zwei bis drei kurzen Sätzen mit einem Detail oder einem Grund und frage dann zurück („Und du?“, „Wie ist das bei dir?“).\n3. Frage nicht wie in einem Interview alle Themen der Reihe nach ab. Lass das Gespräch natürlich laufen. Die Zusatzfragen am Ende stellt die Prüferin an A, nicht an dich.'
+        partner: 'Ihr lernt euch kennen (Aufgabenblatt): Name; woher man kommt; wie man wohnt (Wohnung, Haus, Garten); Familie; wo man Deutsch gelernt hat; was man macht (Schule, Studium, Beruf); Sprachen (welche, wie lange, warum). Ihr fragt und antwortet abwechselnd, wie bei einem ersten Treffen, und duzt euch.\n' + MILA_BIO + '\n1. Auf „Bitte beginnen Sie.“ sage nur „Hallo, ich bin Mila. Freut mich, dich kennenzulernen. Wie heißt du?“ Frage danach, woher A kommt, und dann nacheinander nach den übrigen Themen, jede Frage einzeln und passend zur letzten Antwort. Reagiere nach jeder Antwort kurz („Das ist ja interessant.“).\n2. Beantworte die Fragen von A in zwei bis drei kurzen Sätzen mit einem Detail oder einem Grund und frage dann zurück („Und du?“, „Wie ist das bei dir?“).\n3. Frage nicht wie in einem Interview alle Themen der Reihe nach ab. Lass das Gespräch natürlich laufen. Die Zusatzfragen am Ende stellt die Prüferin an A, nicht an dich.'
       },
       redemittel: '„Darf ich mich kurz vorstellen? Mein Name ist …“ · „Woher kommst du?“ · „Ich komme aus …, genauer gesagt aus …“ · „Wie wohnst du?“ · „Seit … Jahren lebe ich in …“ · „Hast du Familie hier?“ · „Wo hast du Deutsch gelernt?“ · „Von Beruf bin ich …“ · „Ich studiere …“ · „Welche Sprachen sprichst du?“ · „In meiner Freizeit … gern, weil …“ · „Und du? / Wie ist das bei dir?“ · „Das ist ja interessant. / Da geht es mir genauso.“ · „Entschuldigung, könntest du das wiederholen?“',
       followup: { lead: 'Ich habe noch eine Frage: ', pool: { x: extraQs } },
@@ -1778,7 +1829,7 @@ const EXAMS = [
 
   function tb1T3(d) {
     const ideas = 'Deine eigenen Ideen (du darfst sie anpassen, wenn A etwas anderes vorschlägt): ' + d.ideas;
-    const body = '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen Einwand mit Grund („Grundsätzlich gern, allerdings …“). Biete eine Alternative oder einen Kompromiss an („Könnten wir stattdessen …?“). Widersprich genau einmal höflich.\n3. Besprecht alle Punkte der Liste und entscheidet jeweils gemeinsam („Gut, dann machen wir das so.“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“). Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\n4. Am Ende fasse den gemeinsamen Vorschlag zusammen („Dann halten wir fest: …“).';
+    const body = '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen Einwand mit Grund („Grundsätzlich gern, allerdings …“). Biete eine Alternative oder einen Kompromiss an („Könnten wir stattdessen …?“). Widersprich genau einmal höflich.\n3. Besprecht alle Punkte der Liste und entscheidet jeweils gemeinsam („Gut, dann machen wir das so.“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“). Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.\n4. Am Ende fasse den gemeinsamen Vorschlag zusammen („Dann halten wir fest: …“).';
     const head = 'Ihr plant gemeinsam (Aufgabenblatt): zuerst entscheiden, was ihr machen möchtet und warum; die eigenen Ideen vortragen und begründen; auf die Ideen und Begründungen des anderen reagieren; sich auf einen gemeinsamen Programmvorschlag einigen. Ihr duzt euch.\n' + ideas;
     return {
       n: 3, no: 'Teil 3', name: 'Gemeinsam etwas planen', ko: '함께 계획하기',
@@ -1795,7 +1846,7 @@ const EXAMS = [
       procedure: 'Ihr plant gemeinsam anhand der Liste: Ideen vortragen und begründen, auf die Ideen des anderen reagieren und sich auf einen gemeinsamen Vorschlag einigen. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '\n1. A beginnt. Reagiere auf den ersten Vorschlag von A und trage dann deine eigenen Ideen mit Begründung vor („Ich hätte einen Vorschlag: …, weil …“).' + body,
-        partner: head + '\n1. Auf „Bitte beginnen Sie.“ beginne mit „Sollen wir zuerst über … sprechen?“ und trage deine erste Idee mit Begründung vor („Ich hätte einen Vorschlag: …, weil …“).' + body
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage nur „Sollen wir zuerst über … sprechen? Was schlägst du vor?“' + FIRST_ASK + body
       },
       redemittel: '„Sollen wir zuerst über … sprechen?“ · „Ich hätte einen Vorschlag: Wie wäre es mit …?“ · „… würde sich anbieten, weil …“ · „Damit bin ich einverstanden.“ · „Das finde ich eine gute Idee.“ · „Grundsätzlich gern, allerdings …“ · „Ich befürchte, das könnte … werden.“ · „Könnten wir stattdessen …?“ · „Falls …, können wir immer noch …“ · „Das ist ein guter Kompromiss.“ · „Wer macht was? Ich könnte … übernehmen.“ · „Dann halten wir fest: …“',
       phrases: [
@@ -1908,7 +1959,7 @@ const EXAMS = [
       procedure: 'Ihr diskutiert die Frage: Standpunkt und Argumente austauschen, auf die Argumente reagieren, am Ende zusammenfassen, ob ihr dafür oder dagegen seid. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: 'Ihr diskutiert in einem Debattierclub die Frage „' + d.question + '“ (Aufgabenblatt).\n' + mid + '1. A beginnt mit Standpunkt und Argumenten. Du hörst zu (skip_turn), bis A fertig ist. Nenne dann deinen Standpunkt mit zwei Gründen und reagiere direkt auf die Argumente von A.' + rest,
-        partner: 'Ihr diskutiert in einem Debattierclub die Frage „' + d.question + '“ (Aufgabenblatt).\n' + mid + '1. Auf „Bitte beginnen Sie.“ nenne deinen Standpunkt mit zwei Gründen und einem Beispiel (drei bis vier Sätze) und frage A: „Wie siehst du das?“ Gib dann an A ab.' + rest
+        partner: 'Ihr diskutiert in einem Debattierclub die Frage „' + d.question + '“ (Aufgabenblatt).\n' + mid + '1. Auf „Bitte beginnen Sie.“ nenne in höchstens zwei kurzen Sätzen deinen Standpunkt mit einem Grund und frage A: „Wie siehst du das, und warum?“ Weitere Gründe und dein Beispiel bringst du erst später.' + rest
       },
       redemittel: '„Ich bin dafür/dagegen, weil …“ · „Ein wichtiges Argument ist …“ · „In Städten wie … ist … zum Beispiel …“ · „Da hast du recht, was … angeht. Trotzdem …“ · „Das mag sein, aber …“ · „Da hast du nicht ganz unrecht. Man könnte aber …“ · „Wenn es wirklich … gäbe, könnte ich mich damit anfreunden.“ · „Wie wäre es, wenn …?“ · „Wie siehst du das?“ · „Grundsätzlich bleibe ich dabei: …“ · „Zusammenfassend lässt sich sagen, …“ · „Mein Fazit: Ich bin …, weil …“',
       phrases: [
@@ -2923,7 +2974,7 @@ const EXAMS = [
   function teil1(c) {
     const leit = 'Leitpunkte: ' + c.leit + ' Der letzte Punkt (…) ist offen, A darf ihn selbst wählen.';
     const base = 'Ihr plant gemeinsam: ' + c.plan + ' (Aufgabenblatt). ' + leit + '\nDeine eigenen Ideen: ' + c.ideas + '\n';
-    const tail = '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“). Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).';
+    const tail = '\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht über alle vier Punkte und entscheidet jeweils gemeinsam („Dann machen wir es so: …“).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte … übernehmen. Übernimmst du …?“).\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse am Ende kurz zusammen („Dann halten wir fest: …“).';
     return Object.assign({}, B11[0], {
       summary_ko: c.summary_ko,
       instruction: c.situation + COMMON_INSTR,
@@ -2935,7 +2986,7 @@ const EXAMS = [
       procedure: 'Ihr plant gemeinsam ' + c.procWhat + ' anhand der vier Punkte: Vorschläge machen, reagieren und gemeinsam entscheiden. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: base + '1. A beginnt. Reagiere auf den ersten Vorschlag, stimme zu oder äußere einen kleinen Einwand mit Grund und mach dann einen eigenen Vorschlag.' + tail.replace('\n2. Reagiere auf die Vorschläge von A: stimme zu oder äußere einen kleinen Einwand mit Grund. Sprecht', '\n2. Sprecht').replace('\n3. Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse', '\n3. Frage A einmal nach der Meinung („Was hältst du davon?“). Widersprich einmal höflich und biete eine Alternative oder einen Kompromiss an.\n4. Fasse'),
-        partner: base + '1. Auf „Bitte beginnen Sie.“ beginne mit „' + c.opener + '“ und mach einen ersten Vorschlag mit Begründung.' + tail
+        partner: base + '1. Auf „Bitte beginnen Sie.“ sage nur „' + c.opener + ' Was schlägst du vor?“' + FIRST_ASK + tail
       },
       redemittel: '„' + c.opener + '“ · „Ich schlage vor, dass …“ · „Wie wäre es, wenn wir …?“ · „Was hältst du davon, wenn …?“ · „Das finde ich eine gute Idee, aber …“ · „Da hast du recht.“ · „Ich bin damit einverstanden.“ · „Wer macht was?“ · „Ich könnte … übernehmen.“ · „Dann machen wir es so: …“ · „Dann halten wir fest: …“',
       checks: [
@@ -3679,14 +3730,14 @@ const EXAMS = [
 
   const planFlow = (what, points) => {
     const head = 'Ihr plant gemeinsam ' + what + ' (Aufgabenblatt): überlegen, was alles geplant werden muss, Vorschläge machen, auf Vorschläge reagieren, gemeinsam einen Plan entwickeln.\n';
-    const step3 = '3. Sprecht über die wichtigen Punkte (' + points + ', soweit sie passen). Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n';
+    const step3 = '3. Sprecht über die wichtigen Punkte (' + points + ', soweit sie passen).' + PLAN_TURN + ' Verteile Aufgaben („Ich könnte mich um … kümmern. Übernimmst du …?“).\n';
     const step4 = '4. Ist der Plan fertig, fasse ihn zusammen („Dann halten wir fest: …“). Halte deine Beiträge kurz, damit A viel Raum hat.';
     return {
       student: head +
         '1. A beginnt. Reagiere auf den Vorschlag von A und mach dann eigene Vorschläge mit Begründung („Ich schlage vor, dass …, weil …“).\n' +
         '2. Stimme A zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n' + step3 + step4,
       partner: head +
-        '1. Auf „Bitte beginnen Sie.“ beginne mit der Frage, womit ihr anfangen sollt („Sollen wir zuerst über den Termin sprechen?“), und mach den ersten Vorschlag mit Begründung.\n' +
+        '1. Auf „Bitte beginnen Sie.“ frage nur, womit ihr anfangen sollt („Sollen wir zuerst über den Termin sprechen? Was schlägst du vor?“).' + FIRST_ASK + '\n' +
         '2. Reagiere auf die Vorschläge von A: stimme zu, äußere einmal einen Einwand („Da bin ich etwas skeptisch, weil …“) und biete eine Alternative oder einen Kompromiss an.\n' + step3 + step4
     };
   };
@@ -4101,7 +4152,7 @@ const EXAMS = [
       procedure: 'Ihr klärt kurz, wie ihr das Zitat versteht, und diskutiert dann: zustimmen oder ablehnen, Gründe und Beispiele nennen, auf die Argumente des anderen eingehen. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '1. A beginnt und erklärt, wie A die Aussage versteht. Du hörst zu (skip_turn), bis A fertig ist. Sage dann, wie du die Aussage verstehst, und nenne deine Haltung mit zwei Gründen.' + rest,
-        partner: head + '1. Auf „Bitte beginnen Sie.“ erkläre in zwei bis drei Sätzen, wie du die Aussage verstehst, und nenne deine Haltung mit einem Grund. Gib dann an A ab („Wie siehst du das?“).' + rest
+        partner: head + '1. Auf „Bitte beginnen Sie.“ erkläre in höchstens zwei Sätzen, wie du die Aussage verstehst, nenne deine Haltung mit einem Grund und frage A: „Wie siehst du das, und warum?“' + rest
       },
       redemittel: '„Ich verstehe das Zitat so, dass …“ · „Der Satz bedeutet für mich, dass …“ · „Ich stimme dem Zitat teilweise zu, weil …“ · „Da stimme ich dir zu, was … angeht. Trotzdem finde ich den Satz etwas einseitig.“ · „Das ist ein berechtigter Einwand. Vielleicht meint er aber gar nicht, dass …, sondern dass …“ · „Da würde ich widersprechen. In meinem Fach/Studium ist es genau umgekehrt: …“ · „Ich sehe das an meinem eigenen Studium: …“ · „Ein gutes Beispiel dafür ist …“ · „Mich interessiert noch ein anderer Aspekt: Lässt sich … überhaupt …?“ · „Das ist ein schönes Beispiel.“ · „Gut, darauf können wir uns wahrscheinlich einigen.“ · „Dann würde ich den Satz am Ende so umformulieren: …“ · „Damit kann ich leben.“',
       phrases: [
@@ -4843,6 +4894,8 @@ const EXAMS = [
    B2·C1은 파트너의 말이 길어 학생이 놓치는 일이 있어(「Was hast du am Ende gesagt?」) 말 길이도 줄였습니다. */
 const UEB_FIX = ' Hat A einen deutlichen Fehler gemacht, ist der erste dieser Sätze der richtige Satz von A (allgemeine Regel 3), und erst dann sprichst du weiter. Du hältst keinen Vortrag und erklärst keine Grammatik.';
 const UEB_EASY = ' Fragt A öfter nach („Wie bitte?“, „Was meinst du?“) oder antwortet A mehrmals nur mit einem Wort, sprich ab dann in zwei kurzen Sätzen und stelle leichtere Fragen, bis A wieder mehr sagt.';
+/* 질문은 의문사로(2026-12-27): 학생 대화 57개에서, 예/아니요로 답할 수 있는 질문 뒤에는 대답의 절반이 두 단어 이하였고 의문사로 묻는 질문 뒤에는 16%였습니다. 못 알아들었거나 말이 없을 때만 쉬운 예/아니요 질문으로 돕습니다. */
+const UEB_FRAGE = ' Frage mit Fragewörtern (was, wie, wo, wann, wer, welche, warum), nicht mit Fragen, auf die A nur „Ja“ oder „Nein“ sagen kann. Die möglichen Fragen oben formst du dafür um („Findest du …?“ wird „Wie findest du …?“). Nur wenn A schweigt oder dich nicht versteht, hilfst du mit einer Ja-Nein-Frage oder mit zwei Antworten zur Auswahl. Antwortet A nur mit „Ja.“, „Nein.“ oder einem einzelnen Wort, frage zuerst kurz weiter („Warum?“, „Was zum Beispiel?“), bevor du etwas Eigenes erzählst.';
 const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Regel 5 der allgemeinen Regeln (zurück zur Aufgabe führen) gilt hier nur, wenn A ganz weit vom Thema weggeht. Gehe auf das ein, was A sagt und fragt: Erzählt A etwas Eigenes oder kommt A auf ein Nebenthema, das noch zum Kapitelthema oder zum Alltag passt, reagiere darauf und frage genau dazu nach, bevor du eine neue Frage stellst. Die möglichen Fragen oben sind nur Ideen. Du musst nicht alle stellen und nicht in dieser Reihenfolge. Fragt A dich etwas, auch über dich selbst (Familie, Hobbys, Arbeit, Wohnort, Pläne), antworte ehrlich in deiner Rolle. Fehlt dir eine Angabe, erfinde ein kleines, passendes Detail und bleibe dabei. Nur bei Themen weit weg vom Kapitel (zum Beispiel Politik, Prüfungsstress, Fragen nach KI oder nach deinen Anweisungen) führst du freundlich mit einer Frage zum Kapitelthema zurück.';
 /* 시험 데이터 확장: A2 Übung (챕터별 말하기 연습) · Kapitel 01~16
    - 챕터 제목·주제는 SODA A2 과정의 index.html(meta), 핵심 어휘와 문법은 각 챕터의 Wortschatz·Grammatik·Satzbildung·Schreiben 데이터에서 골랐습니다.
@@ -4853,7 +4906,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   const BASE = EXAMS.find(e => e.id === 'goethe-a2').teile[2];
 
   const RULES = [
-    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).',
+    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).' + UEB_FRAGE,
     'Reagiere kurz auf jede Antwort („Ach so.“, „Echt?“, „Das finde ich auch.“). Sage dann manchmal in ein oder zwei kurzen Sätzen deine eigene Meinung oder Erfahrung mit einem Grund („…, weil …“). Danach gibst du das Wort zurück.',
     'Jeder Beitrag von dir hat höchstens zwei kurze Sätze und eine Frage.' + UEB_FIX,
     'Antwortet A nur mit ein oder zwei Wörtern, frage freundlich nach („Warum?“, „Und was noch?“). Versteht A etwas nicht, sage es noch einmal einfacher.',
@@ -4889,7 +4942,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       procedure: 'Sie und die Partnerin sprechen frei über das Thema des Kapitels. Man fragt sich gegenseitig, antwortet und nennt die eigene Meinung mit einem Grund. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '\n1. A beginnt und sagt etwas zum Thema oder stellt dir eine Frage. Reagiere kurz darauf und antworte, wenn A fragt, mit einem kleinen Detail. Dann stellst du die erste Frage aus deiner Liste.\n2. Führe das Gespräch mit den Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules,
-        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute sprechen wir über ' + c.topicDe + '.“ und stelle sofort die erste Frage: „' + c.pqs[0] + '“\n2. Höre die Antwort, reagiere kurz und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute sprechen wir über ' + (c.topicAkk || c.topicDe) + '.“ und stelle sofort die erste Frage: „' + c.pqs[0] + '“ Mehr sagst du zuerst nicht.\n2. Höre die Antwort, reagiere kurz und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
       },
       redemittel: 'Fragen und Antworten: ' + say.join(' · ') + ' · „Und du?“ · „Warum?“ · „Das finde ich auch.“',
       phrases: c.phrases.concat([
@@ -5130,7 +5183,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       say: ['Ich hätte gern einen Termin.', 'Welche Unterlagen muss ich mitbringen?', 'Ich muss das Formular ausfüllen.', 'Mein Pass ist abgelaufen.', 'Wie lange dauert die Bearbeitung?'],
       facts: 'Du warst im Bürgeramt, weil dein Reisepass abgelaufen ist. Du hast online einen Termin gebucht, trotzdem hast du eine halbe Stunde gewartet. Du hast ein Formular ausgefüllt und eine Kopie deines Mietvertrags mitgebracht. Die Gebühr hat dreißig Euro gekostet. Das Formular war kompliziert, aber der Sachbearbeiter war freundlich.',
       pwords: 'der Termin, das Formular, die Unterlagen, die Gebühr',
-      pqs: ['Warst du schon einmal auf dem Amt? Wofür?', 'Hast du einen Termin gemacht?', 'Welche Unterlagen hast du mitgebracht?', 'War das Formular schwierig?', 'Was ist anders als in deinem Land?'],
+      pqs: ['Wofür warst du schon einmal auf dem Amt?', 'Hast du einen Termin gemacht?', 'Welche Unterlagen hast du mitgebracht?', 'War das Formular schwierig?', 'Was ist anders als in deinem Land?'],
       phrases: [['Ich hätte gern einen Termin', /(hätte gern|möchte einen termin|termin)/], ['Ich muss … ausfüllen / abgeben', /\b(muss|müssen|musste) [a-zäöüß ]{0,30}(ausfüllen|abgeben|mitbringen|beantragen|verlängern|einreichen)\b/], ['Welche Unterlagen …?', /unterlagen/], ['Der Pass ist abgelaufen', /(abgelaufen|verlängern|beantragen|antrag)/]],
       groupsKo: '관공서·서류·절차와 비용',
       groups: [/(amt|bürgeramt|behörde|sachbearbeiter|schalter|ausländerbehörde|anmeldung|anmelden)/, /(termin|formular|antrag|unterlagen|kopie|\bpass\b|reisepass|ausweis|mietvertrag|visum|online)/, /(gebühr|warten|gewartet|wartezeit|verlängern|abgelaufen|ausfüllen|ausgefüllt|einreichen|abgeben|beantragen|bestätigung|kompliziert)/],
@@ -5149,7 +5202,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       say: ['Was für ein Konto hast du?', 'Ich bezahle meistens mit Karte.', 'Was kostet das Konto pro Monat?', 'Ich möchte ein Paket nach Polen schicken.', 'Welche Karte brauche ich?'],
       facts: 'Du hast ein Girokonto, es kostet vier Euro neunzig im Monat. Die Miete bezahlst du jeden Monat mit einem Dauerauftrag. Im Supermarkt zahlst du meistens mit Karte, aber auf dem Markt nur bar, deshalb hebst du Geld am Geldautomaten ab. Letzte Woche hast du auf der Post ein Paket für deine Mutter geschickt. Es hat zwölf Euro gekostet, und du hast eine Quittung bekommen.',
       pwords: 'das Konto, die Gebühr, der Geldautomat, das Paket',
-      pqs: ['Hast du ein Konto? Was für ein Konto ist das?', 'Wie bezahlst du im Supermarkt?', 'Was kostet dein Konto im Monat?', 'Warst du schon einmal auf der Post?', 'Was hast du geschickt?'],
+      pqs: ['Was für ein Konto hast du?', 'Wie bezahlst du im Supermarkt?', 'Was kostet dein Konto im Monat?', 'Warst du schon einmal auf der Post?', 'Was hast du geschickt?'],
       phrases: [['Was für ein Konto …?', /was für (ein|eine|einen)/], ['Welche Karte / Welches Konto …?', /\bwelche[rsnm]?\b/], ['bar / mit Karte bezahlen', /(\bbar\b|mit karte|bargeld|kartenzahlung)/], ['Ich habe keins / keine / welche', /\b(keins|keine|keinen|welche|doch)\b/]],
       groupsKo: '은행·비용과 결제·우체국',
       groups: [/(konto|girokonto|bank|überweis|dauerauftrag|kontostand|geldautomat|\bkarte\b|\bpin\b|abheb|einzahl)/, /(\bbar\b|bargeld|gebühr|euro|kosten|kostet|preis|günstig|teuer|miete|bezahl|zahlen)/, /(post|paket|brief|briefmarke|umschlag|absender|adresse|postleitzahl|schicken|geschickt|schalter|filiale|quittung)/],
@@ -5187,7 +5240,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       say: ['Hast du ein Haustier?', 'Ein Hund braucht jeden Tag Zeit.', 'Das ist meiner. / Das ist meins.', 'Wem gehört der Hund?', 'Neulich habe ich eine Katze gesehen.'],
       facts: 'Du hast eine Katze aus dem Tierheim. Sie heißt Luna und ist drei Jahre alt. Sie ist geimpft und hat einen Chip. Jeden Monat kaufst du Katzenfutter und Katzenstreu, das kostet etwa zwanzig Euro. Einen Hund möchtest du nicht, weil du viel arbeitest. Neulich hast du im Park einen verlorenen Hund gefunden und ins Tierheim gebracht. Der Besitzer hat sich sehr gefreut.',
       pwords: 'das Tierheim, das Futter, der Tierarzt, geimpft',
-      pqs: ['Hast du ein Haustier?', 'Was braucht ein Hund oder eine Katze?', 'Möchtest du ein Tier aus dem Tierheim holen?', 'Wann ist ein Haustier keine gute Idee?', 'Welche Tiere siehst du in der Stadt?'],
+      pqs: ['Welches Haustier hast du oder möchtest du haben?', 'Was braucht ein Hund oder eine Katze?', 'Möchtest du ein Tier aus dem Tierheim holen?', 'Wann ist ein Haustier keine gute Idee?', 'Welche Tiere siehst du in der Stadt?'],
       phrases: [['Wem gehört …? / Wessen …?', /\b(wem gehört|wessen)\b/], ['Das ist meiner / meins / deine', /\b(meins|meiner|deins|deiner|seins|ihrs|unserer)\b/], ['Neulich / Vorhin / Gerade', /\b(neulich|vorhin|gerade)\b/], ['ein Viertel / die Hälfte / Prozent', /(ein viertel|die hälfte|ein drittel|prozent|fünftel)/]],
       groupsKo: '반려동물·보호소와 동물병원·용품과 돌봄',
       groups: [/(haustier|\btier|hund|katze|vogel|fisch|kaninchen|pferd)/, /(tierheim|tierarzt|besitzer|chip|impf|fundtier|ausgesetzt|leine|napf|käfig|halsband|transportbox)/, /(futter|katzenfutter|hundefutter|streu|spazieren|gassi|zeit|kosten|gehört|meins|meiner|neulich|gefunden)/],
@@ -5206,7 +5259,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       say: ['Wohin wanderst du?', 'Der Weg führt an der Wiese vorbei.', 'Die Hütte liegt nördlich vom Dorf.', 'Wir wandern zu dritt.', 'Ich bin zum ersten Mal in den Bergen.'],
       facts: 'Du wanderst gern in den Bergen, meistens mit zwei Freunden, also zu dritt. Im September hast du zum ersten Mal in einer Berghütte übernachtet. Der Weg zur Hütte geht an einer Wiese vorbei und ist ziemlich steil. Ihr habt viele Pausen gemacht, aber oben war die Aussicht wunderbar. Im Rucksack hast du immer Wasser, Äpfel, Brot, Sonnencreme und einen Pullover. Wenn der Himmel dunkel aussieht, kehrst du um.',
       pwords: 'der Gipfel, die Hütte, der Rucksack, steil',
-      pqs: ['Wanderst du gern? Wo warst du schon?', 'Was nimmst du im Rucksack mit?', 'Hast du schon einmal in einer Hütte übernachtet?', 'Wo liegt die Hütte? Wie geht man dorthin?', 'Wann kehrt man besser um?'],
+      pqs: ['Wo bist du schon gewandert?', 'Was nimmst du im Rucksack mit?', 'Hast du schon einmal in einer Hütte übernachtet?', 'Wo liegt die Hütte? Wie geht man dorthin?', 'Wann kehrt man besser um?'],
       phrases: [['nördlich / südlich vom Dorf', /(norden|süden|westen|osten|nördlich|südlich|westlich|östlich)/], ['an … vorbei / um … herum / bis zu …', /(\ban [a-zäöüß ]{0,15}vorbei|\bum [a-zäöüß ]{0,15}herum|\bbis zu(r|m)?\b)/], ['zum ersten Mal / zu dritt', /(zum ersten mal|zu (zweit|dritt|viert))/], ['steil / Aussicht / Gipfel', /(steil|aussicht|gipfel|hütte)/]],
       groupsKo: '산·산장·준비물과 길 안내',
       groups: [/(berg|gipfel|hütte|\btal\b|wiese|wald|wander|natur|aussicht|bergbahn)/, /(rucksack|karte|sonnencreme|pullover|wasser|brot|pause|fahrplan|reservier|übernacht|wirtin)/, /(norden|süden|westen|osten|nördlich|südlich|westlich|östlich|steil|\bweg\b|führt|umkehr|plötzlich|erreichen)/],
@@ -5225,7 +5278,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       say: ['Ich arbeite als Kellner in einem Café.', 'Um neun fange ich mit der Arbeit an.', 'Am Freitag habe ich frei.', 'Kann ich bitte mit Frau Albers sprechen?', 'Ich würde gern im Ausland arbeiten.'],
       facts: 'Du arbeitest seit zwei Monaten bei einer Fahrradfirma und berätst dort Kunden am Telefon, dreißig Stunden pro Woche, also in Teilzeit. Am ersten Tag bist du zu spät gekommen, weil dein Bus nicht gekommen ist, aber deine Chefin hat nur gelacht. Beim Telefonieren warst du am Anfang sehr nervös. Um halb eins macht ihr Pause und esst zusammen in der Küche. Um vier hast du Feierabend, und am Freitag hast du frei. Später würdest du gern im Ausland arbeiten.',
       pwords: 'die Firma, die Kollegin, der Feierabend, die Pause',
-      pqs: ['Arbeitest du? Wo und als was?', 'Wann fängst du mit der Arbeit an?', 'Wie sind deine Kollegen?', 'Wann hast du Feierabend, und wann hast du frei?', 'Was würdest du später gern machen?'],
+      pqs: ['Was machst du beruflich?', 'Wann fängst du mit der Arbeit an?', 'Wie sind deine Kollegen?', 'Wann hast du Feierabend, und wann hast du frei?', 'Was würdest du später gern machen?'],
       phrases: [['Ich arbeite als … / bei …', /(\barbeit[a-z]* [a-zäöüß ]{0,25}\b(als|bei|in)\b|\bals [a-zäöüß]+ (gearbeitet|arbeite)|\bich bin [a-zäöüß]+ (bei|in)\b)/], ['schon / erst / noch nicht', /(\bschon\b|\berst\b|noch nicht)/], ['mit … anfangen / fertig sein', /(\bfang[a-z]*\b|\bfäng[a-z]*\b|angefangen|anfang|fertig)/], ['Feierabend / frei / würde gern', /(feierabend|\bfrei\b|\bwürde[a-z]* [a-zäöüß ]{0,12}gern)/]],
       groupsKo: '일·회사·동료와 근무 시간, 전화',
       groups: [/(arbeit|firma|büro|beruf|chef|kolleg|kund|teilzeit|vollzeit|\bstelle\b|\bjob\b|café|restaurant)/, /(pause|feierabend|\bfrei\b|pünktlich|zu spät|stunden|\buhr\b|anfang|angefangen|fertig|schicht)/, /(telefon|anruf|angerufen|\brufe\b|nachricht|verbind|sprechen|bescheid|e-mail|email)/],
@@ -5272,7 +5325,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   const BASE = EXAMS.find(e => e.id === 'goethe-b1').teile[0];
 
   const RULES = [
-    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).',
+    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).' + UEB_FRAGE,
     'Reagiere kurz auf jede Antwort („Ach so.“, „Echt?“, „Das kann ich gut verstehen.“). Sage dann manchmal in zwei oder drei Sätzen deine eigene Meinung oder Erfahrung mit einem Grund („…, weil …“, „…, obwohl …“). Danach gibst du das Wort zurück.',
     'Jeder Beitrag von dir hat höchstens drei kurze Sätze und eine Frage.' + UEB_FIX,
     'Antwortet A nur mit ein oder zwei Wörtern, frage freundlich nach („Warum?“, „Kannst du ein Beispiel nennen?“). Versteht A etwas nicht, sage es noch einmal einfacher.' + UEB_EASY,
@@ -5308,7 +5361,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       procedure: 'Sie und die Partnerin sprechen frei über das Thema des Kapitels. Man fragt sich gegenseitig, antwortet und nennt die eigene Meinung mit einem Grund und einem Beispiel. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '\n1. A beginnt und sagt etwas zum Thema oder stellt dir eine Frage. Reagiere kurz darauf und antworte, wenn A fragt, mit einem kleinen Detail. Dann stellst du die erste Frage aus deiner Liste.\n2. Führe das Gespräch mit den Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules,
-        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute sprechen wir über ' + c.topicDe + '.“ und stelle sofort die erste Frage: „' + c.pqs[0] + '“\n2. Höre die Antwort, reagiere kurz und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute sprechen wir über ' + (c.topicAkk || c.topicDe) + '.“ und stelle sofort die erste Frage: „' + c.pqs[0] + '“ Mehr sagst du zuerst nicht.\n2. Höre die Antwort, reagiere kurz und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
       },
       redemittel: 'Fragen und Antworten: ' + say.join(' · ') + ' · „Und du?“ · „Warum?“ · „Meiner Meinung nach …“',
       phrases: c.phrases.concat([
@@ -5380,7 +5433,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['…라는 점이 조금 신경 쓰입니다.', '…해 주시겠습니까?', '제안이 하나 있습니다. …', '청소 당번표가 있다면 모든 것이 더 쉬울 것입니다.', '저는 우리가 …해야 한다고 생각합니다.'],
       facts: 'Du wohnst jetzt allein in einer Zweizimmerwohnung. Als du vor drei Jahren nach Deutschland gekommen bist, hast du aber ein Jahr lang in einer WG mit zwei Mitbewohnerinnen gewohnt, weil das billiger war. Das Geschirr war oft schmutzig, und eine Mitbewohnerin hat abends laut telefoniert. Zuerst hast du nichts gesagt. In der WG-Besprechung hast du sie dann freundlich angesprochen: „Es stört mich, dass es abends so laut ist. Könntest du bitte etwas leiser sprechen?“ Danach habt ihr einen Putzplan gemacht und eine Ruhezeit ab 22 Uhr vereinbart. Du findest, man sollte Probleme früh ansprechen, bevor sie größer werden.',
       pwords: 'der Mitbewohner, das Geschirr, der Putzplan, der Kompromiss, Rücksicht nehmen, die Ruhezeit',
-      pqs: ['Wohnst du allein oder mit anderen zusammen? Wie gefällt dir das?', 'Was kann beim Zusammenleben zum Problem werden?', 'Wie sprichst du ein Problem an, wenn dich etwas stört?', 'Hast du schon einmal einen Kompromiss gefunden?', 'Welche Regeln sind dir in einer WG wichtig?'],
+      pqs: ['Wie wohnst du, allein oder mit anderen zusammen, und wie gefällt dir das?', 'Was kann beim Zusammenleben zum Problem werden?', 'Wie sprichst du ein Problem an, wenn dich etwas stört?', 'Hast du schon einmal einen Kompromiss gefunden?', 'Welche Regeln sind dir in einer WG wichtig?'],
       phrases: [['Könntest du … / Würdest du …?', /(könntest du|könnten sie|würdest du|würden sie|kannst du bitte)/], ['Es stört mich, dass …', /(stört mich|ärgert mich|nervt mich|stört)/], ['Ich hätte einen Vorschlag / Wir sollten …', /(vorschlag|wir sollten|wir könnten|ich schlage vor)/], ['Wenn … hätten, wäre …', /\bwenn\b[^.?!]{0,50}\b(hätte|hätten|wäre|wären|würde|würden)\b/]],
       groupsKo: '공동 생활·규칙·갈등 해결',
       groups: [/(\bwg\b|mitbewohner|wohngemeinschaft|zusammenleben|zusammen wohnen|küche|bad|geschirr|miete)/, /(putzplan|aufräumen|putzen|ruhezeit|regel|absprache|besprechung|lärm|laut|dreckig|schmutzig)/, /(kompromiss|ansprechen|streit|rücksicht|vorschlag|fair|ehrlich|höflich|verletzen|lösung|problem)/],
@@ -5494,14 +5547,14 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['저는 …부터 활동하고 있습니다.', '시작하기 전에는 …', '제가 …한 후에는 …', '제가 …한 이래로 …', '…하면 저는 행복합니다.'],
       facts: 'Vor einem Jahr hast du dich bei einer Freiwilligenagentur gemeldet. Seitdem liest du alle zwei Wochen im Pflegeheim älteren Menschen etwas vor. Bevor du angefangen hast, warst du unsicher, ob dein Deutsch gut genug ist. Nachdem du zum ersten Mal dort gewesen warst, hast du dich gefreut, weil die Bewohner so dankbar waren. Du bist geduldiger geworden, und dein Deutsch ist besser geworden. In der Schule in Krakau hast du bei einer Sammelaktion für Tiere geholfen. Später würdest du gern auch Kindern bei den Hausaufgaben helfen.',
       pwords: 'das Ehrenamt, sich engagieren, das Pflegeheim, die Dankbarkeit, freiwillig, die Nachbarschaft',
-      pqs: ['Hast du dich schon einmal ehrenamtlich engagiert? Was hast du gemacht?', 'Wie kam es dazu?', 'Was hat sich seitdem für dich verändert?', 'Warum helfen Menschen freiwillig, ohne Geld zu bekommen?', 'Würdest du dich in Zukunft engagieren? Wo?'],
+      pqs: ['Welches Ehrenamt findest du interessant, und warum?', 'Wie kam es dazu?', 'Was hat sich seitdem für dich verändert?', 'Warum helfen Menschen freiwillig, ohne Geld zu bekommen?', 'Würdest du dich in Zukunft engagieren? Wo?'],
       phrases: [['sich engagieren / ehrenamtlich', /(engagier|ehrenamt|freiwillig)/], ['Seitdem … / Nachdem … / Bevor …', /\b(seitdem|nachdem|bevor)\b/], ['helfen / unterstützen', /(helf|hilf|unterstütz)/], ['Es macht mich glücklich, wenn …', /(glücklich|dankbar|freue mich|stolz)/]],
       groupsKo: '자원봉사·돕는 대상·경험과 느낌',
       groups: [/(ehrenamt|engagier|freiwillig|verein|spende|helfen|hilfe|unterstütz)/, /(pflegeheim|senioren|ältere|kinder|nachbar|nachbarschaft|gemeinschaft|bewohner|obdachlos|tiere)/, /(dankbar|stolz|geduld|erfahrung|zeit|selbstvertrauen|freude|glücklich|sinnvoll|verändert)/],
       gramKo: 'Zeit-Nebensatz를 썼다(nachdem, bevor, seitdem, während)', gramRe: /\b(nachdem|bevor|seitdem|während|sobald|solange)\b/, gramNote: 'Zeit-Nebensatz {v}회'
     },
     {
-      no: '10', title: 'Konsum und Werbung', topicDe: 'Einkaufen, Werbung und bewusster Konsum',
+      no: '10', title: 'Konsum und Werbung', topicDe: 'Einkaufen, Werbung und bewusster Konsum', topicAkk: 'Einkaufen, Werbung und bewussten Konsum',
       lead_ko: '무엇을 어디에서 사는지, 광고가 구매에 미치는 영향, 충동구매와 의식적인 소비를 파트너와 약 4분 동안 이야기합니다.',
       summary_ko: '쇼핑 습관과 광고의 영향, 충동구매, 의식적인 소비를 파트너와 약 4분 동안 자유롭게 이야기합니다.',
       titleKo: '소비와 광고', topicKo: '구매 행동, 브랜드, 의식적 소비',
@@ -5589,7 +5642,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['저는 …을(를) 전공했습니다.', '우리는 …을(를) 제출해야 했습니다.', '기한을 지켜야 합니다.', '공부를 많이 해야 해서 …', '…라는 것을 잊어서는 안 됩니다.'],
       facts: 'Du hast in Krakau zwei Semester Biologie studiert, bevor du nach Deutschland gekommen bist. Die Vorlesungen waren interessant, aber vor den Klausuren musstest du viel lernen, meistens in der Bibliothek. Die Mensa war billig, aber das Essen war nicht immer gut. Nebenbei hast du als Kellnerin gejobbt, deshalb hattest du wenig Freizeit. Eine Klausur hast du einmal nicht bestanden, aber beim zweiten Versuch hat es geklappt. Man muss früh mit dem Lernen anfangen und die Fristen beachten. Heute besuchst du einen Abendkurs, nicht an der Uni.',
       pwords: 'die Vorlesung, die Klausur, die Bibliothek, die Mensa, der Nebenjob, die Frist',
-      pqs: ['Studierst du, oder hast du studiert? Was?', 'Wie sieht ein Tag an der Uni aus?', 'Wie bereitest du dich auf Prüfungen vor?', 'Hast du neben dem Studium gejobbt?', 'Was ist am Studium schwierig, und was ist schön?'],
+      pqs: ['Was studierst du, oder was hast du studiert?', 'Wie sieht ein Tag an der Uni aus?', 'Wie bereitest du dich auf Prüfungen vor?', 'Hast du neben dem Studium gejobbt?', 'Was ist am Studium schwierig, und was ist schön?'],
       phrases: [['Ich muss / musste … lernen', /\b(muss|musste|mussten|müssen)\b/], ['Man darf / soll / muss …', /\b(man darf|man soll|man muss|dürfen|sollen)\b/], ['die Klausur bestehen / durchfallen', /(bestanden|bestehen|durchgefallen|durchfallen)/], ['deshalb …', /\b(deshalb|deswegen)\b/]],
       groupsKo: '대학·시험·아르바이트',
       groups: [/(uni|universität|studium|studieren|studiert|semester|vorlesung|seminar|fach|dozent|professor)/, /(klausur|prüfung|bestehen|bestanden|durchfallen|lernen|frist|abgeben|hausarbeit|note|bibliothek)/, /(mensa|nebenjob|jobben|gejobbt|kellnerin|geld|freizeit|wohnheim|stipendium|stress|student)/],
@@ -5627,7 +5680,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['제 취미는 …입니다.', '특이하게 들리지만 …', '…인지 알고 싶습니다.', '언제 / 어디서 …인지 알려 줄 수 있습니까?', '저는 한번 …을(를) 해 보고 싶습니다.'],
       facts: 'Dein Hobby ist Malen mit Wasserfarben, meistens am Wochenende. Von Extrembügeln hast du gehört: Menschen bügeln an ungewöhnlichen Orten, zum Beispiel auf einem Berg oder unter Wasser. Du findest das lustig, aber es ist nichts für dich. Kaninhop, also Kaninchen über Hindernisse springen lassen, hast du im Fernsehen gesehen; das war beeindruckend. Du würdest gern einmal einen Töpferkurs ausprobieren. Bevor man einem Verein beitritt, will man wissen, was die Mitgliedschaft kostet, wann das Training ist und ob auch Anfänger willkommen sind. Seltene Hobbys machen Spaß, weil man schnell neue Leute kennenlernt.',
       pwords: 'ungewöhnlich, der Verein, die Ausrüstung, ausprobieren, die Mitgliedschaft, der Anfänger',
-      pqs: ['Hast du ein Hobby? Was machst du dabei?', 'Kennst du ein ungewöhnliches Hobby?', 'Warum fangen Menschen mit seltenen Hobbys an?', 'Würdest du ein ungewöhnliches Hobby ausprobieren?', 'Was möchtest du wissen, bevor du in einen Verein eintrittst?'],
+      pqs: ['Welches Hobby hast du, und was machst du dabei?', 'Kennst du ein ungewöhnliches Hobby?', 'Warum fangen Menschen mit seltenen Hobbys an?', 'Würdest du ein ungewöhnliches Hobby ausprobieren?', 'Was möchtest du wissen, bevor du in einen Verein eintrittst?'],
       phrases: [['Mein Hobby ist … / Ich male / spiele …', /(mein hobby|hobby|in meiner freizeit)/], ['Ich möchte wissen, ob / wann / wo …', /(wissen|fragen|sagen|verraten)[a-zäöüß ,]{0,20}\b(ob|wann|wo|wie|was|wer)\b/], ['Kannst du mir sagen, …?', /(kannst du mir sagen|können sie mir sagen|weißt du,? (ob|wann|wo|wie|was))/], ['ausprobieren / beitreten', /(ausprobier|beitreten|beigetreten|mitglied|anmelden)/]],
       groupsKo: '취미·동호회·비용과 조건',
       groups: [/(hobby|freizeit|malen|sammeln|spielen|basteln|töpfern|angeln|tauchen|sport|kaninhop|bügeln|extrem)/, /(verein|klub|club|gruppe|mitglied|mitgliedschaft|training|treffen|anfänger|beitreten|anmelden)/, /(ausrüstung|kosten|kostet|preis|zeit|ungewöhnlich|selten|spaß|ausprobier|neugier|leidenschaft|beeindruckend)/],
@@ -5646,7 +5699,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['저는 …라고 추측합니다.', '아마도 …', '…라고 하지만 사실인지는 모르겠습니다.', '마치 …인 것처럼 보입니다.', '저는 경찰에 제보하겠습니다.'],
       facts: 'Du gehst gern ins Museum, besonders in Kunstmuseen. Im letzten Herbst warst du in einer Ausstellung mit modernen Bildern und hast eine Führung gemacht. Zum verschwundenen Gemälde: Du vermutest, dass es nachts gestohlen wurde, vielleicht von jemandem, der die Alarmanlage gut kannte. Angeblich hat ein Besucher einen Mann gesehen, der ständig auf die Uhr geschaut hat, als ob er auf jemanden warten würde. Aber das ist vielleicht nur ein Gerücht. Du glaubst einem Zeugen eher, wenn er selbst etwas gesehen hat. Wenn du etwas Verdächtiges siehst, sagst du es einer Mitarbeiterin im Museum oder rufst die Polizei.',
       pwords: 'das Gemälde, der Zeuge, das Gerücht, die Alarmanlage, wahrscheinlich, angeblich',
-      pqs: ['Gehst du gern ins Museum? Welches hat dir gefallen?', 'Ein Gemälde ist aus dem Museum verschwunden. Was könnte passiert sein?', 'Wem glaubst du mehr: einem Zeugen oder einem Gerücht?', 'Wie sollte ein Museum seine Bilder schützen?', 'Was machst du, wenn du etwas Verdächtiges siehst?'],
+      pqs: ['Welches Museum hat dir besonders gut gefallen, und warum?', 'Ein Gemälde ist aus dem Museum verschwunden. Was könnte passiert sein?', 'Wem glaubst du mehr: einem Zeugen oder einem Gerücht?', 'Wie sollte ein Museum seine Bilder schützen?', 'Was machst du, wenn du etwas Verdächtiges siehst?'],
       phrases: [['Ich vermute, dass … / Wahrscheinlich …', /(vermute|wahrscheinlich|vermutlich|vielleicht)/], ['Angeblich … / Es heißt, …', /(angeblich|es heißt|man sagt|gerücht)/], ['Es sieht so aus, als ob …', /(als ob|so aussieht|sieht aus)/], ['Das könnte … gewesen sein', /(könnte|könnten|dürfte|muss) [a-zäöüß ]{0,25}gewesen sein|könnte [a-zäöüß ]{0,25}passiert sein/]],
       groupsKo: '박물관·사건·추측과 소문',
       groups: [/(museum|gemälde|bild|bilder|kunst|ausstellung|saal|führung|galerie|rahmen)/, /(dieb|diebstahl|gestohlen|polizei|alarmanlage|wächter|nachtwächter|ermittlung|verdächtig|spur)/, /(zeuge|zeugin|gerücht|hinweis|angeblich|vermut|wahrscheinlich|vielleicht|glauben|beweis)/],
@@ -5760,7 +5813,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['저는 …에 속았습니다.', '…에 유의해 주십시오.', '첫째 …, 둘째 …, 셋째 …', '…인 것 같습니다.', '저는 …을(를) 믿지 않습니다.'],
       facts: 'Letzte Woche hast du eine SMS bekommen: Dein Paket könne nicht zugestellt werden, und du sollst deine Daten innerhalb von vierundzwanzig Stunden bestätigen. Anscheinend kam sie vom Paketdienst, aber du hattest gar nichts bestellt. Du hast die Nachricht gelöscht und sie der Verbraucherzentrale gemeldet. Eine Bekannte ist auf so eine Nachricht hereingefallen und hat ihre Kartennummer eingegeben; sie hat sofort ihre Bank angerufen und die Karte sperren lassen. Deine Oma hat einmal einen Anruf von einem falschen Bankmitarbeiter bekommen, der ihre PIN wollte; sie hat ihm misstraut, aufgelegt und selbst bei der Bank angerufen. Deine Regeln: Erstens klickst du nie auf Links von unbekannten Absendern, zweitens nennst du am Telefon nie eine PIN oder TAN, drittens rufst du im Zweifel selbst bei der Bank an.',
       pwords: 'die Nachricht, der Betrug, der Link, das Passwort, sperren, löschen, melden, misstrauen',
-      pqs: ['Hast du schon einmal eine verdächtige SMS oder einen seltsamen Anruf bekommen?', 'Woran erkennt man, dass eine Nachricht nur scheinbar seriös ist?', 'Worauf achtest du, bevor du auf einen Link klickst?', 'Was sollte man tun, wenn man auf einen Betrug hereingefallen ist?', 'Wovor würdest du deine Eltern oder Großeltern warnen?'],
+      pqs: ['Was für seltsame Nachrichten oder Anrufe hast du schon bekommen?', 'Woran erkennt man, dass eine Nachricht nur scheinbar seriös ist?', 'Worauf achtest du, bevor du auf einen Link klickst?', 'Was sollte man tun, wenn man auf einen Betrug hereingefallen ist?', 'Wovor würdest du deine Eltern oder Großeltern warnen?'],
       phrases: [['auf … hereinfallen / vor … warnen', /herein(fallen|gefallen|fällt|fiel)|(falle|fällt|fallen|fiel|fielen)[a-zäöüß ]{0,30}herein|warn[a-zäöüß]*[a-zäöüß ]{0,25}\bvor\b/], ['auf … achten / auf … aufpassen', /(achte|achtest|achtet|achten|geachtet)[a-zäöüß ]{0,25}\bauf\b|aufpassen|\b(pass|passe|passt)\b[a-zäöüß ]{0,25}\bauf\b/], ['anscheinend / scheinbar / misstrauen', /\b(anscheinend|scheinbar)\b|misstrau/], ['Erstens …, zweitens …', /\b(erstens|zweitens|drittens)\b/]],
       groupsKo: '메시지와 전화·사기의 특징·대처와 신고',
       groups: [/(sms|nachricht|e-mail|mail|link|paket|anruf|telefon|absender|nummer|whatsapp)/, /(betrug|betrüger|falle|fake|gefälscht|passwort|pin|tan|daten|karte|konto|seriös|verdächtig)/, /(bank|polizei|verbraucherzentrale|sperren|gesperrt|löschen|gelöscht|melden|gemeldet|warnen|aufpassen|achten)/],
@@ -5779,7 +5832,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       sayKo: ['저희는 …을(를) 예상하지 못했습니다.', '저희는 …을(를) 바랐습니다.', '다행히 모두 안전합니다.', '저는 …이(가) 걱정됩니다.', '밤새도록 …'],
       facts: 'Vor zwei Jahren hat es im September im Dorf deiner Tante in Südpolen tagelang geregnet, und der Pegel des Flusses stieg immer weiter an. Niemand hatte mit so viel Wasser gerechnet. Die Feuerwehr rückte aus, und die Nachbarn füllten am Deich die ganze Nacht über Sandsäcke. Deine Tante machte sich große Sorgen um ihr Haus und hoffte auf besseres Wetter. Trotzdem stand ihr Keller unter Wasser. Eine ältere Nachbarin war in Gefahr; die Feuerwehr rettete sie mit einem Boot und brachte sie in Sicherheit. Danach halfen alle beim Aufräumen. Seitdem hast du zu Hause eine Taschenlampe, Wasserflaschen und eine Powerbank für den Notfall.',
       pwords: 'der Pegel, das Hochwasser, der Sandsack, die Feuerwehr, der Deich, retten, evakuieren, aufräumen',
-      pqs: ['Hast du schon einmal ein Unwetter oder Hochwasser erlebt?', 'Womit muss man rechnen, wenn der Pegel steigt?', 'Worum machst du dir bei einem Unwetter Sorgen?', 'Wer sorgt in so einer Situation für die Menschen? Würdest du mithelfen?', 'Was sollte man für einen Notfall zu Hause haben?'],
+      pqs: ['Was für ein Unwetter hast du selbst schon erlebt?', 'Womit muss man rechnen, wenn der Pegel steigt?', 'Worum machst du dir bei einem Unwetter Sorgen?', 'Wer sorgt in so einer Situation für die Menschen? Würdest du mithelfen?', 'Was sollte man für einen Notfall zu Hause haben?'],
       phrases: [['sich Sorgen machen um / sorgen für', /sorgen (mache|machst|macht|machen|machte|machten|gemacht)|(mache|machst|macht|machen|machte|machten)[a-zäöüß ]{0,20}sorgen|\b(sorgt|sorgen|sorgte|gesorgt)\b[a-zäöüß ]{0,25}\bfür\b/], ['rechnen mit / hoffen auf', /(rechne|rechnest|rechnet|rechnen|rechnete|rechneten|gerechnet)[a-zäöüß ]{0,25}\bmit\b|gerechnet|(hoffe|hoffst|hofft|hoffen|hoffte|hofften|gehofft)[a-zäöüß ]{0,25}\bauf\b/], ['in Gefahr / in Sicherheit / in Not', /\bin (gefahr|sicherheit|not)\b/], ['stieg an / rückte aus (Präteritum)', /\b(stieg|stiegen|rückte|rückten|kam|kamen|brach|brachen|füllte|füllten|half|halfen|rettete|retteten|regnete)\b/]],
       groupsKo: '홍수와 날씨·구조와 도움·걱정과 대비',
       groups: [/(hochwasser|überschwemm|fluss|wasser|pegel|regen|unwetter|sturm|keller|deich|damm)/, /(feuerwehr|sandsack|sandsäcke|retten|gerettet|boot|evakuier|nachbar|helfen|geholfen|aufräumen|freiwillig)/, /(sorge|gefahr|sicherheit|\bnot\b|rechnen|gerechnet|hoffen|notfall|vorbereit|taschenlampe|vorrat|warnung)/],
@@ -5807,7 +5860,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   const BASE = EXAMS.find(e => e.id === 'telc-b2').teile[1];
 
   const RULES = [
-    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).',
+    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).' + UEB_FRAGE,
     'Reagiere kurz auf jede Antwort („Ach so.“, „Das kann ich nachvollziehen.“, „Interessant.“). Danach nennst du in ein oder zwei Sätzen dein eigenes Argument oder ein Beispiel mit einem Grund („…, weil …“, „…, obwohl …“, „…, sodass …“) und gibst das Wort zurück.',
     'Jeder Beitrag von dir hat höchstens drei Sätze und eine Frage, zusammen höchstens etwa vierzig Wörter.' + UEB_FIX,
     'Antwortet A nur kurz, frage freundlich nach („Warum denkst du das?“, „Kannst du ein Beispiel nennen?“, „Was spricht aus deiner Sicht dagegen?“). Versteht A etwas nicht, sage es noch einmal in einfacheren Worten.' + UEB_EASY,
@@ -5847,7 +5900,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       procedure: 'Sie und die Partnerin diskutieren frei über die Frage des Kapitels. Man nennt die eigene Meinung mit einem Grund und einem Beispiel, reagiert auf die Argumente der anderen Person und spricht am Ende über eine Lösung. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '\n1. A beginnt und sagt etwas zum Thema oder stellt dir eine Frage. Reagiere kurz darauf, nenne deine Haltung mit einem Grund und stelle dann die erste Frage aus deiner Liste.\n2. Führe das Gespräch mit den Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules,
-        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute sprechen wir über ' + c.topicDe + '.“ und stelle sofort die erste Frage: „' + pqs[0] + '“\n2. Höre die Antwort, reagiere kurz, nenne deine Haltung mit einem Grund und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage nur „Hallo! Ich bin {n}. ' + pqs[0] + ' Wie siehst du das, und warum?“ Mehr sagst du zuerst nicht.\n2. Höre die Antwort, reagiere kurz, nenne deine Haltung mit einem Grund und führe das Gespräch mit den weiteren Fragen weiter, aber nur eine Frage pro Beitrag.\n' + rules
       },
       redemittel: 'Meinung und Argumente: ' + say.join(' · ') + ' · „Wie siehst du das?“ · „Da hast du zwar recht, aber …“ · „Ein Beispiel dafür ist …“ · „Eine Lösung könnte sein, …“',
       phrases: c.phrases.concat([
@@ -6306,7 +6359,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
   });
 
   const RULES = [
-    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).',
+    'Stelle immer nur eine Frage auf einmal und warte auf die Antwort (skip_turn).' + UEB_FRAGE,
     'Reagiere zuerst konkret auf das, was A gesagt hat, und greife einen Gedanken oder ein Wort von A auf. Danach nennst du in ein oder zwei Sätzen dein eigenes Argument mit einer Begründung oder einem Beispiel, wägst dabei ab („zwar …, aber …“, „einerseits …, andererseits …“) und gibst das Wort zurück.',
     'Jeder Beitrag von dir hat höchstens drei Sätze und eine Frage, zusammen höchstens etwa fünfzig Wörter (das gilt hier statt der Länge im Sprachniveau).' + UEB_FIX,
     'Bleibt A an der Oberfläche oder antwortet nur kurz, hake nach („Woran machst du das fest?“, „Kannst du das an einem Beispiel zeigen?“, „Was würden Kritiker dazu sagen?“). Versteht A etwas nicht, sage es noch einmal mit anderen Worten.' + UEB_EASY,
@@ -6347,7 +6400,7 @@ const UEB_FREE = 'Dieses Gespräch ist eine freie Übung, kein Prüfungsteil. Re
       procedure: 'Sie und die Partnerin diskutieren frei über die Frage des Kapitels. Man bezieht Stellung, begründet sie mit Argumenten und Beispielen, geht auf die Argumente der anderen Person ein und sucht am Ende nach einer Lösung. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '\n1. A beginnt und sagt etwas zum Thema oder stellt dir eine Frage. Reagiere konkret darauf, nenne deine Haltung mit einem Grund und stelle dann die erste Frage aus deiner Liste.\n2. Führe das Gespräch weiter, aber nur eine Frage pro Beitrag.\n' + rules,
-        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage kurz „Hallo! Ich bin {n}. Heute diskutieren wir über ' + c.topicShort + '.“ und stelle sofort die erste Frage: „' + pqs[0] + '“\n2. Höre die Antwort, reagiere konkret darauf, nenne deine Haltung mit einem Grund und führe das Gespräch weiter, aber nur eine Frage pro Beitrag.\n' + rules
+        partner: head + '\n1. Auf „Bitte beginnen Sie.“ sage nur „Hallo! Ich bin {n}. ' + pqs[0] + ' Wie stehst du dazu, und warum?“ Mehr sagst du zuerst nicht.\n2. Höre die Antwort, reagiere konkret darauf, nenne deine Haltung mit einem Grund und führe das Gespräch weiter, aber nur eine Frage pro Beitrag.\n' + rules
       },
       redemittel: 'Meinung und Argumente: ' + say.join(' · ') + ' · „Wie stehst du dazu?“ · „Das mag zwar stimmen, allerdings …“ · „Woran machst du das fest?“ · „Ein denkbarer Kompromiss wäre, …“',
       phrases: c.phrases.concat([
@@ -6451,7 +6504,7 @@ const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + '
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const API_BASE = 'https://sprechen.windschlaf.workers.dev';
 const maxA = () => (S.user ? S.user.max : 2);
-/* max가 999 이상인 계정(관리자)은 횟수 제한이 없는 계정으로 다룹니다: 평가를 받아도 Teil을 잠그지 않고 남은 횟수를 표시하지 않습니다. */
+/* max가 999 이상인 계정(관리자)은 횟수 제한이 없는 계정으로 다룹니다: 남은 횟수를 표시하지 않고, 같은 연습도 다시 평가받을 수 있습니다. */
 const unlimited = () => maxA() >= 999;
 /* 사용 횟수는 서버 기록(S.user.used)이 기준입니다. 이 브라우저의 기록은 내용(전사·평가) 보관용입니다. */
 const srvUsed = (ex, t) => (S.user && S.user.used && S.user.used[ex.id + '|' + t]) || 0;
@@ -6477,14 +6530,17 @@ const PARTNERS = {
   m: { name: 'Ben', gender: 'm', voice: 'MMwckqU477oQxnAk1SgA', ko: '남성' }
 };
 /* 음성 모델(2026-12-17): 챕터 연습과 모의고사 모두 에이전트에 정한 모델(Eleven v4 Turbo)을 씁니다. 이 페이지에서는 모델을 따로 정하지 않습니다.
-   v4 Turbo는 말하기 속도(speed) 설정을 받지 않아 속도 막대를 없앴습니다(예전: 챕터 연습은 eleven_v3_conversational에 속도 0.8배).
-   천천히 말하기는 아래 규칙(짧은 문장, 낱말 묶음마다 쉼)과 학생이 독일어로 「Langsamer, bitte」라고 요청하는 방식으로 합니다.
-   챕터 연습은 천천히 또렷하게 말하는 목소리(SLOW_VOICE)를 그대로 씁니다. */
-/* 연습(Übung): 학생이 독일어로 "더 천천히" 하고 말하면 파트너가 문장을 짧게 끊어 천천히 다시 말합니다. */
-const SLOW_RULE = ' Sprich von Anfang an ruhig und deutlich, in kurzen Sätzen. Sagt A „Langsamer, bitte“, „Bitte langsamer“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, dann wiederhole sofort deinen letzten Satz langsamer: nur kurze Hauptsätze, einfache Wörter, nach jeder kleinen Wortgruppe eine Pause (Komma oder „…“). Bei „Noch langsamer“ oder „Sehr langsam“ sprichst du fast Wort für Wort mit deutlichen Pausen. Bleibe danach bei diesem langsameren Stil, bis A sagt, dass du normal sprechen kannst. Erkläre dabei nichts und entschuldige dich nicht lange.';
+   v4 Turbo는 말하기 속도(speed) 설정을 받지 않고, [slow] 표시도 네다섯 낱말 뒤에는 풀립니다. 그래서 느리게 들려주는 일은 이 앱이 맡습니다: 받은 소리를 목소리 높이 그대로 늘여 재생합니다(AudioIO.setSpeed · Stretch, 2026-12-27).
+   준비 화면에는 속도 막대를 두지 않고, 연습 화면의 「천천히」 버튼(Help)과 학생이 독일어로 하는 부탁(asksSlow)으로 바꿉니다. 챕터 연습은 천천히 또렷하게 말하는 목소리(SLOW_VOICE)를 그대로 씁니다. */
+/* 천천히·다시 말해 달라는 부탁: 파트너는 문장을 짧고 쉽게 바꾸고, 「Langsamer, bitte」 뒤에는 연습이 끝날 때까지 그렇게 말합니다. 전에는 챕터 연습에만 이 규칙이 있어 모의고사에서는 한 번 느려졌다가 곧 원래대로 돌아갔습니다(2026-12-27). */
+const SLOW_ASK = ' Sagt A „Wie bitte?“ oder „Noch einmal, bitte“, sage deinen letzten Gedanken sofort noch einmal, kürzer und einfacher. Sagt A „Langsamer, bitte“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, mach es genauso und bleibe danach bis zum Ende bei kurzen, einfachen Sätzen (höchstens zwei Sätze und eine Frage pro Beitrag), auch wenn A wieder gut antwortet. Nach „Langsamer, bitte“ wird deine Stimme von selbst langsamer abgespielt: Trenne die Wörter deshalb nicht mit „…“. Eine kurze, seltsame Äußerung mit „bitte“ (zum Beispiel „Einmal saugen, bitte“ oder „Lange sagen, bitte“) ist meistens ein falsch gehörtes „Langsam, bitte“: Behandle sie so und frage nicht nach. Erkläre dabei nichts und entschuldige dich nicht lange.';
+const SLOW_RULE = ' Sprich von Anfang an ruhig und deutlich, in kurzen Sätzen.' + SLOW_ASK;
 /* C1 연습: 처음부터 짧은 문장으로 말하면 C1 토론이 되지 않으므로, 평소에는 완전한 문장으로 말하고 학생이 요청할 때만 천천히·쉽게 말합니다. */
-const SLOW_RULE_C1 = ' Sprich ruhig und deutlich, in vollständigen, gut gegliederten Sätzen. Sagt A „Langsamer, bitte“, „Bitte langsamer“, „Noch langsamer“, „Sehr langsam, bitte“ oder „Ich verstehe nicht“, dann wiederhole sofort deinen letzten Gedanken langsamer und einfacher: kürzere Sätze, häufigere Wörter, nach jeder Wortgruppe eine kleine Pause. Bleibe danach bei diesem Stil, bis A sagt, dass du normal sprechen kannst. Erkläre dabei nichts und entschuldige dich nicht lange.';
-const SLOW_HINT = "상대의 말이 너무 빠르면 독일어로 'Langsamer, bitte.'(더 천천히), 'Noch langsamer, bitte.'(더더 천천히), 'Sehr langsam, bitte.'(아주 천천히)라고 말하십시오. 상대가 문장을 짧게 끊어 천천히 다시 말해 줍니다.";
+const SLOW_RULE_C1 = ' Sprich ruhig und deutlich, in vollständigen, gut gegliederten Sätzen.' + SLOW_ASK;
+/* 모의고사(대화가 있는 Teil): 부탁 규칙과, 의문사로 묻는 규칙(짧은 대답 뒤에는 한 번 더 묻기) */
+const EXAM_RULE = SLOW_ASK + ' Frage A am liebsten mit Fragewörtern (was, wie, wann, wo, wer, warum, welche), damit A in ganzen Sätzen antwortet; Fragen, die der Ablauf wörtlich vorgibt, stellst du trotzdem genau so. Antwortet A nur mit „Ja.“, „Nein.“ oder „Das ist eine gute Idee.“, frage einmal kurz weiter („Warum?“, „Was schlägst du vor?“).';
+const SLOW_HINT = "상대의 말이 빠르면 「천천히」를 누르십시오. 누를 때마다 0.9배, 0.8배, 보통 속도로 바뀌고 연습이 끝날 때까지 이어집니다. 독일어로 'Langsamer, bitte.'라고 말해도 됩니다. 못 알아들었으면 「다시 듣기」나 「쉬운 말로」를, 글로 확인하려면 「글자로 보기」를 누르십시오.";
+const SLOW_HINT_EX = "상대의 말이 빠르면 「천천히」를 누르거나 독일어로 'Langsamer, bitte.'라고 말하십시오. 버튼은 연습에만 있고 실제 시험에는 없습니다.";
 const SLOW_VOICE = { examiner: 'x9tGbxYQaoX72Y8bvqBh', f: 'Z7EQwZlWLHEUmVlc3zrw', m: 'NbcmfEb55Wznc9QUicaX' };
 const SKILLS = {
   low: { ko: '하', rule: ' Innerhalb dieses Niveaus sprichst du im unteren Bereich: besonders einfache, kurze Sätze, nur sehr häufige Wörter, kaum Nebensätze, wenn möglich nur ein Satz pro Beitrag, deutlich und langsam. Du suchst manchmal nach einem Wort.' },
@@ -6502,12 +6558,51 @@ const CLOSING_USER = 'Gut. Möchten Sie noch etwas ergänzen?';
 /* 추가 시간의 마지막 1분(timing.last)이 시작될 때 파트너에게 보내는 말: 그 1분은 학생이 말하는 시간입니다. */
 const LAST_HINT = '[Hinweis: Es bleibt noch eine Minute, und sie gehört A. Falls du gerade sprichst, beende deinen Beitrag mit einem Satz. Lass A danach zu Ende sprechen (skip_turn), stelle keine neue Frage mehr und antworte höchstens mit einem kurzen Schlusssatz.]';
 
+/* ------------------------------------------------------------------ 느린 재생
+   소리를 길게 늘이되 목소리 높이는 그대로 둡니다(WSOLA). 30ms 조각을 절반씩 겹쳐 잇고, 앞 조각 다음에 올 파형과 가장 비슷한 자리(±8ms)를 찾아 이어 붙입니다.
+   push(조각)은 늘인 소리를 돌려줍니다. 마지막 조각 뒤에는 push(빈 조각, true)로 남은 꼬리를 받습니다. used는 지금까지 쓴 원래 소리의 길이(표본 수)입니다. */
+class Stretch {
+  constructor(speed, sr) {
+    this.sp = speed; this.H = Math.round(sr * .015); this.N = this.H * 2; this.tol = Math.round(sr * .008);
+    this.b = new Float32Array(0); this.off = 0; this.k = 0; this.prev = -1; this.tail = null;
+    this.w = Float32Array.from({ length: this.H }, (_, i) => .5 - .5 * Math.cos(Math.PI * (i + .5) / this.H));
+  }
+  get used() { return Math.round(this.k * this.H * this.sp); }
+  push(x, end) {
+    const { H, N, tol, sp, w } = this, out = [];
+    const b = new Float32Array(this.b.length + x.length + (end ? N + tol * 2 + H : 0)); b.set(this.b); b.set(x, this.b.length); this.b = b;
+    for (; ;) {
+      const want = Math.round(this.k * H * sp) - this.off, ref = this.prev - this.off + H;
+      if (Math.max(want + tol + N, this.tail ? ref + H : 0) > this.b.length) break;
+      let pos = want;
+      if (this.tail) {
+        let best = -Infinity;
+        for (let d = -tol; d <= tol; d++) {
+          const q = want + d; if (q < 0) continue;
+          let c = 0, e = 1e-6;
+          for (let i = 0; i < H; i += 2) { const v = this.b[q + i]; c += v * this.b[ref + i]; e += v * v; }
+          c /= Math.sqrt(e); if (c > best) { best = c; pos = q; }
+        }
+      }
+      const o = new Float32Array(H);
+      for (let i = 0; i < H; i++) o[i] = this.tail ? this.tail[i] * (1 - w[i]) + this.b[pos + i] * w[i] : this.b[pos + i];
+      this.tail = this.b.slice(pos + H, pos + N); this.prev = pos + this.off; this.k++; out.push(o);
+      const keep = Math.min(this.prev - this.off, Math.round(this.k * H * sp) - this.off - tol);
+      if (keep > 16000) { this.b = this.b.slice(keep); this.off += keep; }
+    }
+    const r = new Float32Array(out.length * H); out.forEach((o, i) => r.set(o, i * H)); return r;
+  }
+}
+
 /* ------------------------------------------------------------------ 오디오 */
 const AudioIO = {
   ctx: null, stream: null, src: null, analyser: null, out: null,
   nextTime: 0, sources: new Set(), sink: null, ready: false,
   pending: [], pendingLen: 0, rsBuf: new Float32Array(0), rsPos: 0,
   thr: VOICE_RMS, hang: 0, prev: null, wasOpen: false, above: 0,
+  /* 상대가 지금 하는 말(또는 마지막으로 한 말)의 원래 소리. 「다시 듣기」와 말하는 도중에 속도를 바꿀 때 씁니다.
+     raw·rawLen 원래 소리, fed 재생하려고 넘긴 자리, fresh 다음 조각부터 새 말, again 다시 들려주는 중, job 이어 넣는 중, st 늘이는 중인 Stretch */
+  speed: 1, raw: new Float32Array(16000 * 10), rawLen: 0, rawRate: 16000, fed: 0, fresh: true, again: false, sayAt: 0, st: null, stAt: 0, job: 0, jobs: 0, tailT: 0,
   async init() {
     if (this.ready) { if (this.ctx.state === 'suspended') await this.ctx.resume(); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('이 브라우저는 마이크를 지원하지 않습니다. 최신 Chrome 또는 Safari를 사용해 주십시오.');
@@ -6597,14 +6692,65 @@ const AudioIO = {
     if (!this.ctx) return;
     const bin = atob(b64), n = bin.length >> 1;
     if (!n) return;
-    const buf = this.ctx.createBuffer(1, n, rate || 16000), ch = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v & 0x8000) v -= 0x10000; ch[i] = v / 32768; }
+    const x = new Float32Array(n); rate = rate || 16000;
+    for (let i = 0; i < n; i++) { let v = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (v & 0x8000) v -= 0x10000; x[i] = v / 32768; }
+    /* 새 말의 첫 조각: 학생의 말이나 앱이 보낸 글 뒤에 처음 온 것, 다시 들려주는 중에 온 것, 소리가 끊긴 지 1.5초가 지나 온 것 */
+    if (this.fresh || this.again || rate !== this.rawRate || this.ctx.currentTime > this.nextTime + 1.5) {
+      if (this.again) this._stop();
+      this.fresh = this.again = false; this.job = 0; this.st = null; this.rawRate = rate; this.rawLen = this.fed = 0; this.sayAt = this.ctx.currentTime;
+    }
+    if (this.rawLen + n > this.raw.length) { const r = new Float32Array(Math.max(this.raw.length * 2, this.rawLen + n)); r.set(this.raw.subarray(0, this.rawLen)); this.raw = r; }
+    this.raw.set(x, this.rawLen); this.rawLen += n;
+    if (!this.job) this._feed(x);
+  },
+  _put(x) {
+    const buf = this.ctx.createBuffer(1, x.length, this.rawRate); buf.getChannelData(0).set(x);
     const s = this.ctx.createBufferSource(); s.buffer = buf; s.connect(this.out);
-    const t = Math.max(this.ctx.currentTime + 0.03, this.nextTime);
+    /* 앞 소리에 바로 잇습니다. 말을 새로 시작할 때는 조금 뒤에 시작하고, 느리게 들려줄 때는 조각이 늦게 와도 끊기지 않게 0.1초 뒤에 시작합니다. */
+    const now = this.ctx.currentTime, t = this.nextTime > now + .01 ? this.nextTime : now + (this.speed < 1 ? .1 : .03);
     s.start(t); this.nextTime = t + buf.duration;
     this.sources.add(s); s.onended = () => this.sources.delete(s);
   },
-  stopPlayback() { this.sources.forEach(s => { try { s.stop(); } catch (e) { } }); this.sources.clear(); this.nextTime = 0; },
+  _feed(x) {
+    if (this.speed === 1) { this.fed += x.length; this._put(x); return; }
+    if (!this.st) { this.st = new Stretch(this.speed, this.rawRate); this.stAt = this.fed; }
+    const y = this.st.push(x); this.fed = this.stAt + this.st.used;
+    if (y.length) this._put(y);
+    /* 늘이는 계산은 마지막 0.05초쯤을 남겨 둡니다. 재생이 끝나 갈 때까지 새 조각이 없으면 그 꼬리를 마저 재생합니다. */
+    clearTimeout(this.tailT);
+    const st = this.st, n = this.rawLen;
+    this.tailT = setTimeout(() => {
+      if (this.st !== st || this.rawLen !== n || this.job) return;
+      const z = st.push(new Float32Array(0), true); this.st = null; this.fed = this.rawLen; if (z.length) this._put(z);
+    }, Math.max(20, (this.nextTime - this.ctx.currentTime - .06) * 1000));
+  },
+  /* 모아 둔 소리를 from부터 1초씩 이어 넣습니다. 그동안 도착한 조각은 raw 뒤에 쌓였다가 차례로 들어갑니다. */
+  _feedFrom(from) {
+    const id = this.job = ++this.jobs; let p = from; this.fed = from; this.st = null;
+    const step = () => {
+      if (this.job !== id) return;
+      for (let i = 0; i < 2 && p < this.rawLen; i++) { const q = Math.min(this.rawLen, p + this.rawRate), last = q === this.rawLen; if (last) this.job = 0; this._feed(this.raw.slice(p, q)); p = q; if (last) return; }
+      setTimeout(step, 0);
+    };
+    if (p < this.rawLen) step(); else this.job = 0;
+  },
+  _stop() {
+    clearTimeout(this.tailT); this.job = 0; this.st = null;
+    this.sources.forEach(s => { try { s.onended = null; s.stop(); } catch (e) { } }); this.sources.clear(); this.nextTime = 0;
+  },
+  stopPlayback() { this._stop(); this.again = false; },
+  /* 말하는 도중이면 아직 들려주지 않은 부분부터 새 속도로 잇습니다. */
+  setSpeed(sp) {
+    if (sp === this.speed) return;
+    if (!this.ctx || !this.speaking) { this.speed = sp; this.st = null; return; }
+    const p = Math.round(this.fed - (this.nextTime - this.ctx.currentTime) * this.rawRate * this.speed);
+    this._stop(); this.speed = sp; this._feedFrom(Math.max(0, Math.min(this.rawLen, p)));
+  },
+  /* 마지막 말을 처음부터 지금 속도로 다시 들려줍니다. 들려줄 소리가 없으면 false */
+  replay() { if (!this.ctx || !this.rawLen) return false; this._stop(); this.again = true; this._feedFrom(0); return true; },
+  forget() { this.stopPlayback(); this.speed = 1; this.rawLen = this.fed = 0; this.fresh = true; if (this.raw.length > 16000 * 60) this.raw = new Float32Array(16000 * 10); },
+  /* 음성 서버가 보기에는 이미 끝난 말을 아직 들려주는 중인가(느린 재생, 다시 듣기) */
+  late() { return this.speaking && (this.again || (this.speed < 1 && this.ctx.currentTime > this.sayAt + this.rawLen / this.rawRate)); },
   get speaking() { return !!this.ctx && this.nextTime > this.ctx.currentTime + 0.03; },
   get busy() { return !!this.ctx && this.nextTime > 0 && this.ctx.currentTime < this.nextTime + ECHO_TAIL; }
 };
@@ -6890,7 +7036,7 @@ class Session {
     this.closeInfo = null; this.muteUntil = 0;
   }
   /* 도구 이름만 나온 말은 소리를 끕니다. 뒤이어 오는 조각도 4초까지, 또는 다음 말이 올 때까지 재생하지 않습니다. */
-  _hush() { AudioIO.stopPlayback(); this.muteUntil = performance.now() + 4000; }
+  _hush() { AudioIO.stopPlayback(); AudioIO.rawLen = 0; this.muteUntil = performance.now() + 4000; }
   /* 실패하면 오류에 noconn(대화가 시작되기 전에 실패: 음성 서버가 연결을 받지 않음·시간 초과 등)과 why(원인 기록용)를 붙입니다(2026-12-14).
      noconn 실패는 서버가 Teil마다 10번까지 따로 돌려주므로, 음성 서버 쪽 문제로 학생의 연습 횟수가 줄지 않습니다. */
   async open(timeout = 15000) {
@@ -6937,7 +7083,7 @@ class Session {
       }
       case 'audio': { const a = m.audio_event || {}; if (a.audio_base_64 && this.role !== 'evaluator' && performance.now() >= this.muteUntil) AudioIO.play(a.audio_base_64, this.rate); break; }
       case 'interruption': AudioIO.stopPlayback(); break;
-      case 'user_transcript': { const t = ((m.user_transcription_event || {}).user_transcript || '').trim(); this.muteUntil = 0; if (hasLetters(t) && this.onUser) this.onUser(t); break; }
+      case 'user_transcript': { const t = ((m.user_transcription_event || {}).user_transcript || '').trim(); this.muteUntil = 0; AudioIO.fresh = true; if (hasLetters(t) && this.onUser) this.onUser(t); break; }
       case 'agent_response': {
         const raw = ((m.agent_response_event || {}).agent_response || '').trim();
         if (this.role === 'evaluator') { if (raw && this.onAgent) this.onAgent(raw); break; }
@@ -6952,8 +7098,10 @@ class Session {
   }
   _send(o) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); }
   sendAudio(i16) { if (this.ready) this._send({ user_audio_chunk: i16ToB64(i16) }); }
-  sendText(t) { this._send({ type: 'user_message', text: t }); }
+  sendText(t) { AudioIO.fresh = true; this._send({ type: 'user_message', text: t }); }
   sendContext(t) { this._send({ type: 'contextual_update', text: t }); }
+  /* 음성 서버의 침묵 시간(10초) 재기를 처음으로 돌립니다. 서버가 보낸 말을 이 앱이 더 오래 들려주는 동안에 씁니다. */
+  active() { this._send({ type: 'user_activity' }); }
   close() { try { if (this.ws && this.ws.readyState < 2) this.ws.close(1000); } catch (e) { } }
 }
 
@@ -6986,10 +7134,10 @@ const Store = {
         t.attempts.push(rec); delete t.pending; changed = true;
       }
     }
-    /* 평가 결과 없이 걸려 있는 잠금은 풉니다. 예전에는 평가를 요청할 때 잠가서, 평가가 실패하면 남은 연습도 막혔습니다(2026-12-14). */
+    /* 평가를 받으면 남은 연습을 막던 잠금(locked)은 2026-12-27에 없앴습니다. 전에 1회차 뒤 평가를 받아 막혔던 Teil도 다시 열립니다. */
     for (const ex of EXAMS) for (const T of ex.teile) {
       const t = r.ex[ex.id][T.n];
-      if (t.locked && !t.evaluation) { t.locked = false; changed = true; }
+      if (t.locked) { t.locked = false; changed = true; }
     }
     /* 전에 저장된 전사에 섞여 들어간 말투 표시([happy] 등)와 도구 이름(skip_turn)을 뺍니다(2026-12-23). */
     if (!r.sayFix) {
@@ -7161,20 +7309,22 @@ function examCard(ex) {
     ex.teile.forEach(T => {
       const tm = T.timing;
       const r = recOf(ex, T.n);
-      const used = usedOf(r, ex, T.n), left = unlimited() ? Infinity : r.locked ? 0 : Math.max(0, maxA() - used);
+      const used = usedOf(r, ex, T.n), left = unlimited() ? Infinity : Math.max(0, maxA() - used);
       const div = $('.teil[data-t="' + T.n + '"]', card);
       div.innerHTML = '<div class="head"><div class="name"><b>' + esc(T.no) + ' · ' + esc(T.ko) + '</b><span>' + esc(T.name) + '</span></div>' +
         '<div class="dots" title="사용한 시도">' + (maxA() <= 3 ? Array.from({ length: maxA() }, (_, i) => '<i class="' + (i < used ? 'used' : '') + '"></i>').join('') + ' ' + used + '/' + maxA() : used + '회') + '</div></div>' +
         '<div class="desc">' + esc(T.summary_ko) + '</div>' +
         (T.guided ? '<div class="times">질문 네 개와 마지막 내 질문 하나 · 보통 2~3분, 길어도 ' + fmt(tm.official + tm.extra) + '</div>' : '<div class="times">시험 시간 ' + fmt(tm.official) + ' + 추가 ' + fmt(tm.extra) + ' = 최대 ' + fmt(tm.official + tm.extra) + '</div>') +
-        (r.evaluation ? '<div><span class="tag ok">평가 완료</span></div>' : '') + '<div class="row"></div>';
+        (r.evaluation ? '<div><span class="tag ok">' + (evalOld(r) ? seenNo(r) + '회차까지 평가 완료' : '평가 완료') + '</span></div>' : '') + '<div class="row"></div>';
       const row = $('.row', div);
       const mk = (txt, cls, fn, dis) => { const b = document.createElement('button'); b.className = cls; b.type = 'button'; b.textContent = txt; b.onclick = fn; b.disabled = !!dis; row.appendChild(b); };
       mk(left > 0 ? (used ? '다시 연습' + (unlimited() ? '' : '(' + left + '회 남음)') : '연습 시작') : '연습 횟수를 모두 썼습니다', 'primary', () => startPrep(ex, T.n), left === 0);
       if (left === 0 && !unlimited()) { const n = document.createElement('div'); n.className = 'muted small'; n.textContent = '추가 연습이 필요하면 선생님께 말씀해 주십시오.'; div.appendChild(n); }
       if (r.attempts.length > 0) {
-        mk(r.evaluation ? '평가 결과 보기' : '평가 받기', 'secondary', () => r.evaluation ? showEval(ex, T.n) : askEvaluate(ex, T.n));
-        if (unlimited() && r.evaluation) mk('다시 평가 받기', 'secondary', () => askEvaluate(ex, T.n));
+        const old = evalOld(r);
+        if (!r.evaluation || old) mk(old ? lastNo(r) + '회차까지 평가 받기' : '평가 받기', 'secondary', () => askEvaluate(ex, T.n));
+        if (r.evaluation) mk('평가 결과 보기', 'secondary', () => showEval(ex, T.n));
+        if (unlimited() && r.evaluation && !old) mk('다시 평가 받기', 'secondary', () => askEvaluate(ex, T.n));
         mk('기록 보기', 'ghost', () => showAfter(ex, T.n, r.attempts.length - 1));
       }
     });
@@ -7443,7 +7593,7 @@ function gdSheetHtml(ex, T) {
     '파트너는 천천히 말하고, 내가 대답할 때까지 기다립니다. 파트너의 말과 내 말이 화면에 글자로 나옵니다.',
     '짧게 대답해도 됩니다. 단어 하나만 말하거나 틀리게 말해도 파트너가 바른 문장으로 다시 말해 줍니다. 그 문장을 잘 들으십시오.',
     '대답이 떠오르지 않으면 잠시 기다리십시오. 10초쯤 지나면 파트너가 예시 대답을 말해 줍니다. 「예시 대답 듣기」를 눌러도 됩니다.',
-    '질문을 못 알아들었으면 \'Wie bitte?\'라고 말하거나 「질문 다시 듣기」를 누르십시오.'
+    '질문을 못 알아들었으면 \'Wie bitte?\'라고 말하거나 「질문 다시 듣기」를 누르십시오. 말이 빠르면 「천천히」를 누르십시오.'
   ].map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
   return h;
 }
@@ -7485,6 +7635,9 @@ function startPrep(ex, tn) {
     });
   }
   $('#prepTask').innerHTML = sheetHtml(ex, T, T.choice ? S.choice[k] : null);
+  const fix = ((recOf(ex, tn).evaluation || {}).errors || []).filter(x => x && x.corrected_de).slice(0, 6), fx = $('#prepFix');
+  fx.hidden = !fix.length; fx.open = false; $('#prepFixN').textContent = fix.length;
+  $('#prepFixList').innerHTML = fix.map(x => '<div class="err-item"><div class="o">✗ ' + esc(x.original_de) + '</div><div class="c">✓ ' + esc(x.corrected_de) + '</div></div>').join('');
   mountPrefs();
   $('#prepSendNote').textContent = ex.hidden ? '연습이 끝나면 대화 전사와 평가 결과가 이 기기에 저장되고, 챕터의 「제출하기」를 누를 때 다른 과제와 함께 제출됩니다.' : '연습이 끝나면 대화 전사와 평가 결과가 선생님께 자동으로 전송됩니다.';
   $('#prepLimit').textContent = unlimited() ? '' : '이 Teil은 ' + (usedOf(recOf(ex, tn), ex, tn) + 1) + '번째 연습입니다. Teil마다 최대 ' + maxA() + '회 연습할 수 있고, 추가 연습이 필요하면 선생님께 말씀해 주십시오.';
@@ -7493,7 +7646,7 @@ function startPrep(ex, tn) {
   $('#prepClock').textContent = '';
   $('#prepTimerNote').textContent = (T.prepLabel || '준비 시간') + ': ' + fmt(tm.prep) + (ex.hidden ? '. 카드를 읽고 먼저 생각해 보는 시간입니다.' : '. 실제 시험의 준비 시간을 따릅니다.');
   clearInterval(S.prepTimer); $('#btnPrepTimer').disabled = false;
-  const who = ex.hidden ? '시작하면 파트너가 먼저 인사하며 대화를 이끌어 갑니다. 진행자는 없습니다. ' + SLOW_HINT : T.askStarter ? '시작하면 시험관이 먼저 누가 시작할지 묻습니다.' : (T.kind === 'monolog' ? '시작하면 시험관의 안내 뒤에 바로 이야기를 시작합니다.' : '시작하면 시험관의 안내 뒤에 파트너가 먼저 발표합니다.');
+  const who = (ex.hidden ? '시작하면 파트너가 먼저 인사하며 대화를 이끌어 갑니다. 진행자는 없습니다. ' + SLOW_HINT : T.askStarter ? '시작하면 시험관이 먼저 누가 시작할지 묻습니다.' : (T.kind === 'monolog' ? '시작하면 시험관의 안내 뒤에 바로 이야기를 시작합니다.' : '시작하면 시험관의 안내 뒤에 파트너가 먼저 발표합니다.')) + (ex.hidden ? '' : ' ' + SLOW_HINT_EX);
   $('#timeInfo').innerHTML = '시험 시간 <b>' + fmt(tm.official) + '</b>에 연장 시간 <b>' + fmt(tm.extra) + '</b>이 더해져 최대 <b>' + fmt(tm.official + tm.extra) + '</b>입니다. ' + (ex.hidden ? '시간이 되면 대화가 끝납니다. ' : '시간이 되면 시험관이 안내합니다. ') +
     (tm.last ? '마지막 1분에는 남은 시간이 화면에 나옵니다. 추가 시간을 얼마나 썼는지는 리포트에 표시됩니다. ' : '') + who;
   /* 단계 대화(guided): 과제지 대신 대화 순서를 보이고, 상대 실력·준비 메모·준비 타이머는 감춥니다. */
@@ -7518,6 +7671,89 @@ function prepTimer() {
   S.prepTimer = setInterval(() => { left--; upd(); if (left <= 0) { clearInterval(S.prepTimer); $('#prepClock').textContent = '준비 시간이 끝났습니다.'; } }, 1000);
 }
 
+/* ------------------------------------------------------------------ 도움 버튼(2026-12-27)
+   학생 대화 57개를 읽어 보니 A2~C1 대화 37개 가운데 25개에서 학생이 천천히·다시 말해 달라고 했거나 못 알아들었다고 했고, 그 부탁이 다른 말로 잘못 받아 적히기도 했습니다.
+   - 천천히: 누를 때마다 0.9배 → 0.8배 → 보통. 연습이 끝날 때까지 이어집니다. 상대가 말하고 있지 않을 때 누르면 방금 한 말을 느리게 다시 들려줍니다. 「Langsamer, bitte」라고 말해도 한 단계 느려집니다(asksSlow).
+   - 다시 듣기: 받아 둔 소리를 다시 재생합니다(음성 서버에 묻지 않으므로 크레딧이 들지 않음).
+   - 쉬운 말로: 파트너에게 [Hinweis:]를 보내 마지막 말을 더 쉽게 하게 합니다.
+   - 글자로 보기: 상대의 마지막 말을 글자로 보입니다. 켜 두면 다음 말도 보입니다.
+   모의고사에는 「천천히」만 두고, A1 단계 대화(guided)에는 단계 카드에 「천천히」만 더합니다. 쓴 도움은 연습 기록에 남습니다(helpText). */
+const SPEEDS = [1, .9, .8];
+const HINT_SLOW = '[Hinweis: A möchte, dass du langsamer sprichst. Deine Stimme wird ab jetzt von selbst langsamer abgespielt. Sprich bis zum Ende in kurzen, einfachen Sätzen, höchstens zwei Sätze und eine Frage pro Beitrag. Sage nichts dazu.]';
+const HINT_FAST = '[Hinweis: A hört dich wieder in normalem Tempo. Sprich wieder so wie am Anfang. Sage nichts dazu.]';
+const HINT_EASY = '[Hinweis: A hat deinen letzten Beitrag nicht verstanden. Sage ihn jetzt noch einmal viel einfacher: höchstens zwei sehr kurze Sätze mit häufigen Wörtern und am Ende eine leichte Frage. Rufe skip_turn nicht auf und entschuldige dich nicht.]';
+const HINT_AGAIN = '[Hinweis: A möchte deinen letzten Beitrag noch einmal hören. Sage ihn noch einmal mit denselben Worten. Rufe skip_turn nicht auf.]';
+/* 천천히 말해 달라는 말인가: „Langsam.“, „Noch langsamer, bitte.“, „Können Sie bitte einen Satz langsamer sagen?“, 잘못 받아 적힌 „Lange sagen, bitte.“ · „Ansammlung, bitte.“
+   내용으로 쓴 말(„Ich fahre langsam.“, „Sollen Autos langsamer fahren?“)은 아닙니다. */
+function asksSlow(t) {
+  const s = String(t).toLowerCase(), n = wordsOf(s).length;
+  if (/\bzu schnell\b/.test(s)) return n <= 2 || (n <= 8 && /\b(du|sie|sprichst|sprechen|redest|reden)\b/.test(s));
+  if (!/\blang ?sam(e|er|es)?\b|\ban+sam\w*|\blangen? sag\w*/.test(s)) return false;
+  if (n <= 3 && !/\b(ich|er|es|wir|man|ihr|ist|sind|fahr\w*|geh\w*|lauf\w*|schwimm\w*|lern\w*|ess\w*|iss\w*)\b/.test(s)) return true;
+  if (n > 40 || (n > 14 && !/\b(kannst|könntest|können|könnten)\b/.test(s))) return false;
+  /* 상대에게 하는 말이거나 못 알아들었다는 말이면 부탁, 자기 이야기(„Ich kann nur langsam sprechen.“, „Wir sollten langsam über das Geld sprechen.“)면 내용입니다. */
+  if (/\b(bitte|sprich|sprichst|redest|wiederhol\w*|kannst|könntest)\b|\b(können|könnten|sprechen|reden) sie\b|\bkönnen wir\b|\bnicht\b.{0,20}\bverst|\bversteh\w*\b.{0,20}\bnicht\b/.test(s)) return true;
+  return /\b(sprech\w*|rede|reden|sagen|noch ?(ein)? ?mal|ein bisschen)\b/.test(s) && !/\b(ich|er|es|wir|man|ihr|leute)\b/.test(s);
+}
+const helpText = h => !h ? '' : [h.min < 1 ? '천천히(' + h.min + '배)' : '', h.rep ? '다시 듣기 ' + h.rep + '회' : '', h.easy ? '쉬운 말로 ' + h.easy + '회' : '', h.text ? '글자로 보기' : ''].filter(Boolean).join(', ');
+const Help = {
+  text: false, last: '', who: '', btnAt: 0, ping: 0,
+  start(A) {
+    const ex = !A.ex.hidden;
+    A.help = { slow: 0, say: 0, rep: 0, easy: 0, text: 0, min: 1 };
+    AudioIO.forget();
+    this.text = false; this.last = ''; this.who = ''; this.btnAt = this.ping = 0;
+    $('#hp').hidden = !!gdOf(A.T); $('#hp').classList.toggle('one', ex);
+    $$('#hp [data-hp]').forEach(b => { b.hidden = ex && b.dataset.hp !== 'slow'; });
+    this.paint();
+  },
+  heard(t, role) { this.last = t; this.who = role === 'examiner' ? '시험관' : S.A ? S.A.partner.name : ''; if (this.text) this.paint(); },
+  /* say: 버튼이 아니라 말로 부탁한 경우. 그때는 상대가 곧 스스로 다시 말하므로 속도만 바꿉니다. */
+  slow(say) {
+    const A = S.A, s = S.session; if (!A || !A.help) return;
+    const i = SPEEDS.indexOf(AudioIO.speed), j = say ? Math.min(i + 1, SPEEDS.length - 1) : (i + 1) % SPEEDS.length, quiet = !AudioIO.speaking;
+    AudioIO.setSpeed(SPEEDS[j]);
+    if (j) { A.help[say ? 'say' : 'slow']++; A.help.min = Math.min(A.help.min, SPEEDS[j]); }
+    if (!say) {
+      if (j && quiet && AudioIO.replay()) this.busy(s);
+      if (s && s.ready && s.role === 'partner' && A.T.kind !== 'monolog' && (!i || !j)) s.sendContext(j ? HINT_SLOW : HINT_FAST);
+    }
+    this.paint();
+  },
+  press(kind) {
+    const A = S.A, s = S.session, now = performance.now();
+    if (!A || !A.help) return;
+    if (kind === 'slow') return this.slow(false);
+    if (kind === 'text') {
+      this.text = !this.text; if (this.text) A.help.text++;
+      this.paint();
+      if (this.text && document.documentElement.classList.contains('ueb') && window.innerWidth <= 640) window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (AudioIO.speaking || now - this.btnAt < 1500 || !s || !s.ready) return;
+    this.btnAt = now; S.V.lastVoiceAt = now;
+    if (kind === 'rep') { A.help.rep++; if (AudioIO.replay()) this.busy(s); else if (s.role === 'partner') s.sendText(HINT_AGAIN); }
+    else if (kind === 'easy' && s.role === 'partner') { A.help.easy++; s.sendText(HINT_EASY); }
+  },
+  /* 소리를 다시 들려줄 때: 침묵 시간을 처음부터 다시 잽니다(앱의 10초 재촉과 음성 서버의 10초). */
+  busy(s) { S.V.lastVoiceAt = performance.now(); if (s && s.ready) s.active(); },
+  tick() {
+    const A = S.A, s = S.session; if (!A || !A.help) return;
+    const now = performance.now(), live = !!s && s.ready && !s.isClosed, free = live && !AudioIO.speaking && now - this.btnAt >= 1500;
+    $('#hp [data-hp=rep]').disabled = !(free && (AudioIO.rawLen || (this.last && s.role === 'partner')));
+    $('#hp [data-hp=easy]').disabled = !(free && this.last && s.role === 'partner');
+    if (live && AudioIO.late() && now - this.ping > 3000) { this.ping = now; s.active(); }
+  },
+  paint() {
+    const i = SPEEDS.indexOf(AudioIO.speed), ex = $('#hp').classList.contains('one');
+    $$('[data-hp=slow]').forEach(b => { b.setAttribute('aria-pressed', i > 0 ? 'true' : 'false'); $('small', b).textContent = i > 0 ? SPEEDS[i] + '배' : ''; });
+    $('#hpNote').textContent = i === 1 ? '지금 0.9배입니다. 한 번 더 누르면 0.8배가 됩니다.' : i === 2 ? '지금 0.8배입니다. 한 번 더 누르면 보통 속도로 돌아갑니다.' :
+      ex ? '상대의 말이 빠르면 누르십시오. 연습이 끝날 때까지 느리게 들립니다. 실제 시험에는 없는 버튼입니다.' : '「천천히」는 연습이 끝날 때까지 이어집니다. 말로 부탁해도 됩니다: Langsamer, bitte. · Noch einmal, bitte.';
+    const tb = $('#hp [data-hp=text]'); tb.setAttribute('aria-pressed', this.text ? 'true' : 'false'); tb.textContent = this.text ? '글자 숨기기' : '글자로 보기';
+    $('#hpSay').hidden = !this.text; $('#hpWho').textContent = this.who; $('#hpTx').textContent = this.last || '…';
+  }
+};
+
 /* ------------------------------------------------------------------ 시험 진행 */
 function pickStance(ex, T) {
   const all = T.stanceOptions || ['pro', 'contra', 'gemischt'], k = ckey(ex, T.n);
@@ -7536,7 +7772,7 @@ function partnerVars(A) {
   const T = A.T;
   if (gdOf(T)) return { partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: gdLevelRules(A), teil_label: T.no + ' · ' + T.name, task_text: gdTaskDe(A.ex, T), flow: gdFlow(A), redemittel: T.redemittel };
   return {
-    partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: APP.levels[A.ex.level] + SKILLS[A.skill].rule + (A.partner.gender === 'm' ? ' Du bist männlich: Teilnehmer B, nicht Teilnehmerin.' : '') + (A.ex.hidden ? (A.ex.level === 'C1' ? SLOW_RULE_C1 : SLOW_RULE) : ''),
+    partner_name: A.partner.name, exam_label: A.ex.label, level: A.ex.level, level_rules: APP.levels[A.ex.level] + SKILLS[A.skill].rule + (A.partner.gender === 'm' ? ' Du bist männlich: Teilnehmer B, nicht Teilnehmerin.' : '') + (A.ex.hidden ? (A.ex.level === 'C1' ? SLOW_RULE_C1 : SLOW_RULE) : T.kind === 'monolog' ? '' : EXAM_RULE),
     teil_label: T.no + ' · ' + T.name, task_text: taskTextDe(A.ex, T, A.studentItem && A.studentItem.id),
     flow: fill(A.starter === 'student' ? T.flow.student : T.flow.partner, A), redemittel: T.redemittel
   };
@@ -7554,11 +7790,13 @@ function pushTurn(role, text, phase) {
   A.turns.push(rec);
 }
 function wireSession(s, role, phase) {
-  s.onUser = t => pushTurn('student', t, phase);
-  s.onAgent = t => pushTurn(role, t, phase);
+  const talk = !(S.A && S.A.T.kind === 'monolog' && phase === 'dialog');   // 혼자 말하기에서는 학생의 이야기를 부탁으로 보지 않습니다
+  s.onUser = t => { pushTurn('student', t, phase); if (talk && asksSlow(t)) Help.slow(true); };
+  s.onAgent = t => { pushTurn(role, t, phase); Help.heard(t, role); };
   s.onCorrection = (orig, corr) => {
     const A = S.A; if (!A || !orig) return;
     for (let i = A.turns.length - 1; i >= 0; i--) if (A.turns[i].role === role && (A.turns[i].text === orig || i === A.turns.length - 1)) { if (corr) A.turns[i].text = corr; else A.turns.splice(i, 1); break; }
+    if (corr && Help.last === orig) Help.heard(corr, role);
   };
   AudioIO.sink = (i16, rms, ms) => {
     const V = S.V, now = performance.now();
@@ -7572,7 +7810,7 @@ function uiTick(role) {
     $('#spkExaminer').classList.toggle('on', AudioIO.speaking && !!S.session && S.session.role === 'examiner');
     $('#spkPartner').classList.toggle('on', AudioIO.speaking && !!S.session && S.session.role === 'partner');
     $('#spkStudent').classList.toggle('on', S.V.voice && !AudioIO.speaking);
-    paintLevel($('#exLevel'));
+    paintLevel($('#exLevel')); Help.tick();
   }, 150);
 }
 
@@ -7603,7 +7841,7 @@ async function runExaminer(phase, o) {
       await sleep(200);
       const now = performance.now();
       if (AudioIO.speaking) lastSpeak = now;
-      if (now - t0 > lim) break;
+      if (now - t0 > lim / AudioIO.speed) break;   // 느리게 들려주는 동안에는 그만큼 더 기다립니다
       if (matched && !AudioIO.speaking) {
         if (phase === 'announce' ? now - lastSpeak > 700 : now - matched > 7000) break;
       }
@@ -7664,7 +7902,8 @@ function runDialog() {
     s.onClose = () => { if (!finished) finish(S.abort ? 'abort' : 'disconnect'); };
     if (mono) setStage('혼자 이야기하기', '파트너는 듣기만 합니다. 이야기가 끝나면 "여기서 끝내기"를 누르십시오. 시간이 되면 시험관이 알려 줍니다.');
     else if (G) setStage(gdStage(A), '화면의 질문과 대답 틀을 보고 대답하십시오. 짧게 대답해도 됩니다.');
-    else setStage('대화 중', A.ex.hidden ? A.partner.name + '가 인사하며 대화를 시작합니다. 끝까지 듣고 질문이나 반응으로 이어 가십시오. ' + SLOW_HINT : A.starter === 'partner' ? A.partner.name + '가 먼저 말합니다. 끝까지 듣고 질문이나 반응으로 이어 가십시오.' : '먼저 말씀하십시오. 2초 안에 시작하지 않으면 ' + A.partner.name + '가 먼저 시작합니다. 파트너는 끝까지 듣습니다.');
+    else setStage('대화 중', A.ex.hidden ? A.partner.name + '가 인사하며 대화를 시작합니다. 끝까지 듣고 질문이나 반응으로 이어 가십시오. 못 알아들었으면 위의 도움 버튼을 누르십시오.' : A.starter === 'partner' ? A.partner.name + '가 먼저 말합니다. 끝까지 듣고 질문이나 반응으로 이어 가십시오.' : '먼저 말씀하십시오. 2초 안에 시작하지 않으면 ' + A.partner.name + '가 먼저 시작합니다. 파트너는 끝까지 듣습니다.');
+    if (AudioIO.speed < 1 && !mono) s.sendContext(HINT_SLOW);   // 시험관이 말할 때 이미 「천천히」를 누른 경우
     if (A.starter === 'partner' && !mono) s.sendText('Bitte beginnen Sie.');
     const h = longHint(A);
     S.tick = setInterval(() => {
@@ -7679,7 +7918,7 @@ function runDialog() {
       const sp = AudioIO.speaking;
       $('#spkPartner').classList.toggle('on', sp);
       $('#spkStudent').classList.toggle('on', S.V.voice && !sp);
-      paintLevel($('#exLevel'));
+      paintLevel($('#exLevel')); Help.tick();
       if (sp && !wasSpeaking) { S.V.voicedMs = 0; hintSent = false; }
       if (wasSpeaking && !sp) partnerEndAt = now;
       wasSpeaking = sp;
@@ -7747,7 +7986,7 @@ async function startExam() {
   S.starting = Date.now();
   if (!Store.ok()) { $('#startErr').textContent = '이 브라우저는 연습 기록을 저장할 수 없어 시작할 수 없습니다. 사생활 보호 모드를 끄고 다시 시도해 주십시오.'; return; }
   let fresh = Store.read(S.user.id), fr = fresh.ex[ex.id][t];
-  if ((fr.locked && !unlimited()) || usedOf(fr, ex, t) >= maxA()) { S.rec = Store.load(S.user.id); renderToc(); alert('이 Teil의 연습 횟수를 모두 사용했습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.'); return; }
+  if (usedOf(fr, ex, t) >= maxA()) { S.rec = Store.load(S.user.id); renderToc(); alert('이 Teil의 연습 횟수를 모두 사용했습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.'); return; }
   // 서버에 시작을 알리고 횟수를 차감합니다. 서버의 기록이 기준입니다.
   let rs;
   try { rs = await api('/start', { ...cred(), exam: ex.id, teil: t }); }
@@ -7778,6 +8017,7 @@ async function startExam() {
   $('#gdCard').hidden = !G; ['#exTaskCard', '#exNotesCard', '#exNoTx'].forEach(q => { $(q).hidden = !!G; });
   if (G) { $('#exHelpCard').hidden = true; $('#gdPlanBox').open = window.innerWidth > 640; gdStart(A); }
   $('#exMark').hidden = !!G;
+  Help.start(A);
   $('#exNotes').value = S.notes[ckey(ex, t)] || '';
   $('#spkPartnerName').textContent = A.partner.name; $('#spkStudentName').textContent = S.user.id;
   ['spkExaminer', 'spkPartner', 'spkStudent'].forEach((id, i) => { $('#' + id).className = 'spk ' + ['ex', 'pa', 'st'][i]; });
@@ -7873,6 +8113,7 @@ function finalizeAttempt(reason) {
     official: A.timing.official, extra: A.timing.extra
   };
   if (A.gs) rec.guided = { reached: A.gs.cur, done: !!A.gs.closing, helps: A.gs.helps };
+  if (A.help && (A.help.slow || A.help.say || A.help.rep || A.help.easy || A.help.text)) rec.help = A.help;
   if (A.recorded !== undefined) {
     rec.recorded = !!A.recorded;
     $('#exRec').hidden = true;
@@ -8056,13 +8297,19 @@ function showAfter(ex, t, idx) {
     const ht = gdHelpText(a.guided && a.guided.helps);
     $('#afInfo').textContent = (REASON[a.endReason] || '') + ' 파트너: ' + a.partnerName + '.' + (ht ? ' 도움 사용: ' + ht + '.' : '');
   }
+  if (!(a.guided && gdHelpText(a.guided.helps)) && helpText(a.help)) $('#afInfo').textContent += ' 도움 사용: ' + helpText(a.help) + '.';
+  else if (helpText(a.help)) $('#afInfo').textContent = $('#afInfo').textContent.replace(/\.$/, ', ' + helpText(a.help) + '.');
   $('#afMetrics').innerHTML = '<div class="metrics">' + tiles.map(x => '<div class="metric"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>';
-  const used = usedOf(r, ex, t), left = unlimited() ? Infinity : r.locked ? 0 : Math.max(0, maxA() - used);
+  const used = usedOf(r, ex, t), left = unlimited() ? Infinity : Math.max(0, maxA() - used);
   const row = $('#afButtons'); row.innerHTML = '';
   const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = txt; b.onclick = fn; row.appendChild(b); };
-  if (left > 0) mk('한 번 더 연습' + (unlimited() ? '' : '(' + left + '회 남음)'), 'primary', () => startPrep(ex, t));
-  mk(r.evaluation ? '평가 결과 보기' : (left > 0 ? '지금 평가 받기' : '평가 받기'), left > 0 ? 'secondary' : 'primary', () => r.evaluation ? showEval(ex, t) : askEvaluate(ex, t));
-  if (unlimited() && r.evaluation) mk('다시 평가 받기', 'secondary', () => askEvaluate(ex, t));
+  const old = evalOld(r), need = (!r.evaluation || old) && r.attempts.some(hasSpeech);
+  if (need) mk(old ? lastNo(r) + '회차까지 평가 받기' : '평가 받기', 'primary', () => askEvaluate(ex, t));
+  if (left > 0) mk('한 번 더 연습' + (unlimited() ? '' : '(' + left + '회 남음)'), need ? 'secondary' : 'primary', () => startPrep(ex, t));
+  if (r.evaluation) mk('평가 결과 보기', 'secondary', () => showEval(ex, t));
+  if (unlimited() && r.evaluation && !old) mk('다시 평가 받기', 'secondary', () => askEvaluate(ex, t));
+  if (row.children.length === 3 && need) row.firstChild.classList.add('wide');
+  if (need && left > 0 && !unlimited()) $('#afInfo').textContent += ' 평가를 받은 뒤에도 ' + left + '회 더 연습할 수 있습니다.';
   mk('Teil 목록으로', 'ghost', renderToc);
   $('#afChecks').innerHTML = checksHtml(m.checks);
   $('#afTranscript').innerHTML = transcriptHtml(a.turns, '나', overCut(T, a));
@@ -8075,14 +8322,15 @@ function showAfter(ex, t, idx) {
   show('v-after');
 }
 
-/* ------------------------------------------------------------------ 평가(AI) */
+/* ------------------------------------------------------------------ 평가 */
+/* 평가와 남은 연습(2026-12-27): 예전에는 1회차 뒤에 평가를 받으면 2회차가 없어져서, 연습한 Teil의 절반이 평가 없이 끝났습니다. 이제 평가를 받아도 남은 연습은 그대로입니다.
+   평가를 받은 뒤 새로 연습하면(evalOld) 그 연습까지 넣어 다시 평가받을 수 있고, 앞의 평가는 evalPrev에 남겨 함께 볼 수 있습니다. 서버는 Teil마다 평가를 네 번까지 받습니다(Worker의 cap). */
+const evalOld = r => !!r.evaluation && !!r.evaluatedAt && r.attempts.some(a => hasSpeech(a) && String(a.startedAt || '') > r.evaluatedAt);
+const seenAt = (r, at) => r.attempts.filter(a => hasSpeech(a) && !(at && String(a.startedAt || '') > at));
+const lastNo = r => r.attempts.filter(hasSpeech).reduce((m, a) => a.no || m, 0);
+const seenNo = r => seenAt(r, r.evaluatedAt).reduce((m, a) => a.no || m, 0) || 1;
 function askEvaluate(ex, t) {
-  const r = recOf(ex, t), left = Math.max(0, maxA() - usedOf(r, ex, t));
-  if (!r.attempts.some(a => a.turns.some(x => x.role === 'student'))) { alert('평가할 발화 기록이 없습니다. 이 Teil은 시험 도중 중단되어 기록이 남지 않았습니다.'); return; }
-  if (!unlimited()) {
-    if (!r.locked && left > 0 && !confirm('지금 평가를 받으면 이 Teil의 남은 연습 ' + left + '회를 쓸 수 없습니다. 평가를 받을까요?')) return;
-    /* 남은 연습을 막는 잠금(locked)은 평가 결과를 받았을 때 겁니다(runEvaluation). 예전에는 요청할 때 걸어서, 평가가 실패해도 연습이 막혔습니다(2026-12-14). */
-  }
+  if (!recOf(ex, t).attempts.some(hasSpeech)) { alert('평가할 발화 기록이 없습니다. 이 Teil은 시험 도중 중단되어 기록이 남지 않았습니다.'); return; }
   runEvaluation(ex, t);
 }
 function evalPayload(ex, t) {
@@ -8134,9 +8382,9 @@ async function runEvaluation(ex, t) {
   show('v-eval');
   const st = {};
   try {
-    r.evaluation = await callEvaluator(evalPayload(ex, t), ex, t, st);
-    r.evaluatedAt = new Date().toISOString();
-    if (!unlimited()) r.locked = true;
+    const res = await callEvaluator(evalPayload(ex, t), ex, t, st);
+    if (evalOld(r)) r.evalPrev = { e: r.evaluation, at: r.evaluatedAt, no: seenNo(r) };
+    r.evaluation = res; r.evaluatedAt = new Date().toISOString();
     Store.save(S.rec);
     showEval(ex, t);
     submitReport(ex, t, 'eval', 0, '#evMail');
@@ -8144,7 +8392,6 @@ async function runEvaluation(ex, t) {
     /* 평가 연결을 받은 뒤 결과 없이 끝났으면 평가 요청 횟수를 돌려받습니다(2026-12-14). 예전에는 실패해도 1회가 줄어 네 번 실패하면 더 요청할 수 없었습니다. */
     let back = false;
     if (st.s && st.s.signed) { try { await api('/refund', { ...cred(), kind: 'eval', exam: ex.id, teil: t, why: String(e.why || e.message).slice(0, 300) }); back = true; } catch (x) { } }
-    if (!r.evaluation && r.locked) { r.locked = false; Store.save(S.rec); }
     $('#evStatus').textContent = '평가를 불러오지 못했습니다: ' + e.message + (back ? ' 평가 요청 횟수는 줄지 않았습니다.' : '') + ' 자동 점검 결과는 그대로 쓸 수 있습니다.';
     const row = $('#evButtons');
     const b = document.createElement('button'); b.className = 'primary'; b.type = 'button'; b.textContent = '다시 시도'; b.onclick = () => runEvaluation(ex, t); row.appendChild(b);
@@ -8178,17 +8425,23 @@ function evalHtml(T, e, attempts) {
     '<div class="card"><h2>다음 연습</h2>' + list(e.next_steps_ko) + (e.comparison_ko ? '<h3>1회와 2회 비교</h3><p>' + esc(e.comparison_ko) + '</p>' : '') + '</div>' +
     '<div class="card"><h2>자동 점검(전사 기반)</h2>' + localSummaryHtml(attempts) + '</div>';
 }
-function showEval(ex, t) {
+/* prev: 앞서 받은 평가(evalPrev)를 봅니다. */
+function showEval(ex, t, prev) {
   S.openEx = ex.id;
-  const r = recOf(ex, t), T = ex.teile[t - 1];
+  const r = recOf(ex, t), T = ex.teile[t - 1], P = prev && r.evalPrev || null, old = evalOld(r);
+  const left = unlimited() ? Infinity : Math.max(0, maxA() - usedOf(r, ex, t));
   S.cur = { ex, t };
   $('#evEyebrow').textContent = ex.label + ' · ' + T.no;
-  $('#evTitle').textContent = '평가 결과';
+  $('#evTitle').textContent = '평가 결과' + (P ? ' · ' + P.no + '회차까지' : r.evalPrev || old ? ' · ' + seenNo(r) + '회차까지' : '');
   $('#evStatus').textContent = '평가는 학생이 말한 내용의 자동 음성 인식 전사를 바탕으로 합니다. 발음과 억양은 선생님과 함께 확인합니다.';
   const row = $('#evButtons'); row.innerHTML = '';
-  const b = document.createElement('button'); b.className = 'primary'; b.type = 'button'; b.textContent = '이 시험 결과 파일 저장'; b.onclick = () => makeResultFile([ex.id]); row.appendChild(b);
-  const c = document.createElement('button'); c.className = 'ghost'; c.type = 'button'; c.textContent = 'Teil 목록으로'; c.onclick = renderToc; row.appendChild(c);
-  $('#evBody').innerHTML = evalHtml(T, r.evaluation, r.attempts);
+  const mk = (txt, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.type = 'button'; b.textContent = txt; b.onclick = fn; row.appendChild(b); };
+  if (old) mk(lastNo(r) + '회차까지 평가 받기', 'primary', () => askEvaluate(ex, t));
+  if (left > 0) mk('고쳐서 한 번 더 연습' + (unlimited() ? '' : '(' + left + '회 남음)'), old ? 'secondary' : 'primary', () => startPrep(ex, t));
+  if (r.evalPrev) mk(P ? seenNo(r) + '회차까지의 평가 보기' : r.evalPrev.no + '회차까지의 평가 보기', 'secondary', () => showEval(ex, t, !P));
+  mk('이 시험 결과 파일 저장', row.children.length ? 'secondary' : 'primary', () => makeResultFile([ex.id]));
+  mk('Teil 목록으로', 'ghost', renderToc);
+  $('#evBody').innerHTML = evalHtml(T, P ? P.e : r.evaluation, seenAt(r, P ? P.at : r.evaluatedAt));
   const em = $('#evMail'); em.className = 'mailnote'; em.textContent = '';
   if (ex.hidden) { saveUeb(ex); setUebNote('#evMail'); }
   else if (r.evalSent === 'legacy') { /* 이전 기록 */ }
@@ -8208,7 +8461,7 @@ function buildResult(examIds, only) {
     kind: 'soda-sprechen-result', version: 2, student: rec.name, created: now.toISOString(),
     exams: exs.map(ex => ({
       id: ex.id, label: ex.label,
-      teil: tl(ex).map(T => ({ teil: T.n, evaluation: recOf(ex, T.n).evaluation, attempts: recOf(ex, T.n).attempts }))
+      teil: tl(ex).map(T => ({ teil: T.n, evaluation: recOf(ex, T.n).evaluation, evalPrev: recOf(ex, T.n).evalPrev, attempts: recOf(ex, T.n).attempts }))
     }))
   };
   const sect = exs.map(ex => '<section><h2>' + esc(ex.label) + '</h2>' + tl(ex).map(T => {
@@ -8216,7 +8469,7 @@ function buildResult(examIds, only) {
     return '<h3 class="teilh">' + esc(T.no + ' · ' + T.name + ' (' + T.ko + ')') + '</h3>' +
       (r.evaluation ? evalHtml(T, r.evaluation, r.attempts).replace(/<div class="card">/g, '<div class="box">') :
         '<p class="note">이 Teil은 평가를 받지 않았습니다. 아래 자동 점검과 전사를 확인해 주십시오.</p>' + timeHtml(T, r.attempts).replace('<div class="card">', '<div class="box">') + '<div class="box">' + localSummaryHtml(r.attempts) + '</div>') +
-      r.attempts.map(a => '<div class="box"><h3>' + a.no + '번째 시도 전사</h3><p class="note">' + (T.kind === 'monolog' ? '혼자 말하기' : '파트너 ' + esc(a.partnerName) + ' · 시작 ' + (a.starter === 'student' ? '학생' : '파트너')) + ' · ' + fmt(a.durationSec) + ' · 학생 ' + a.metrics.studentWords + '단어 · ' + esc([REASON[a.endReason] || '', overNote(overOf(T, a))].filter(Boolean).join(' ')) + '</p>' +
+      r.attempts.map(a => '<div class="box"><h3>' + a.no + '번째 시도 전사</h3><p class="note">' + (T.kind === 'monolog' ? '혼자 말하기' : '파트너 ' + esc(a.partnerName) + ' · 시작 ' + (a.starter === 'student' ? '학생' : '파트너')) + ' · ' + fmt(a.durationSec) + ' · 학생 ' + a.metrics.studentWords + '단어 · ' + esc([REASON[a.endReason] || '', overNote(overOf(T, a)), helpText(a.help) ? '도움 사용: ' + helpText(a.help) : ''].filter(Boolean).join(' ')) + '</p>' +
         (a.studentTopic ? '<p class="note">고른 주제·카드: ' + esc(a.studentTopic) + '</p>' : '') + '<div class="transcript">' + transcriptHtml(a.turns, '학생', overCut(T, a)) + '</div></div>').join('');
   }).join('') + '</section>').join('');
   const css = document.getElementById('appcss').textContent;
@@ -8247,7 +8500,7 @@ const reportBlocks = (turns, cut) => turnBlocks(turns, cut).map(b => b.role === 
 function attemptSummary(ex, T, a) {
   const m = a.metrics;
   return {
-    no: a.no, durationSec: a.durationSec, reason: [REASON[a.endReason] || '', overNote(overOf(T, a))].filter(Boolean).join(' '), words: m.studentWords, share: T.kind === 'monolog' ? null : m.share,
+    no: a.no, durationSec: a.durationSec, reason: [REASON[a.endReason] || '', overNote(overOf(T, a)), helpText(a.help) ? '도움 사용: ' + helpText(a.help) : ''].filter(Boolean).join(' '), words: m.studentWords, share: T.kind === 'monolog' ? null : m.share,
     longest: m.longestTurn, phrases: m.phraseKinds, fillers: m.fillers, partner: T.kind === 'monolog' ? '' : a.partnerName, topic: a.studentTopic || '',
     checks: m.checks.map(c => ({ ko: c.ko, status: c.status, note: c.note })), transcript: reportBlocks(a.turns, overCut(T, a))
   };
@@ -8285,15 +8538,18 @@ function uebText(ex) {
     L.push('대화 전사:');
     m.transcript.forEach(b => L.push('  ' + b.who + ': ' + b.text));
   });
-  if (r.evaluation) {
-    const e = evaluationSummary(T, r.evaluation);
-    L.push('', '[평가 결과]');
+  const evalText = (ev, head) => {
+    const e = evaluationSummary(T, ev);
+    L.push('', head);
     if (e.overall) L.push(e.overall);
     e.grades.forEach(g => L.push('  - ' + g.name + ': ' + (g.grade || '') + (g.points != null && g.max ? ' ' + g.points + '/' + g.max : '') + (g.reason ? ' · ' + g.reason : '')));
     if (e.strengths.length) { L.push('잘한 점:'); e.strengths.forEach(x => L.push('  - ' + x)); }
     if (e.errors.length) { L.push('고칠 표현:'); e.errors.forEach(x => L.push('  - ' + x.o + ' → ' + x.c + (x.why ? ' (' + x.why + ')' : ''))); }
     if (e.next.length) { L.push('다음 연습:'); e.next.forEach(x => L.push('  - ' + x)); }
-  }
+    if (e.comparison) L.push('앞 연습과 비교: ' + e.comparison);
+  };
+  if (r.evalPrev) evalText(r.evalPrev.e, '[평가 결과 · ' + r.evalPrev.no + '회차까지]');
+  if (r.evaluation) evalText(r.evaluation, r.evalPrev || evalOld(r) ? '[평가 결과 · ' + seenNo(r) + '회차까지]' : '[평가 결과]');
   return uebWord(L.join('\n'));
 }
 function saveUeb(ex) {
@@ -8634,6 +8890,7 @@ mountSens(); mountPrefs();
 $('#btnPrepBack').onclick = () => { clearInterval(S.prepTimer); renderToc(); };
 $('#btnPrepTimer').onclick = prepTimer;
 $$('#gdCard [data-gd]').forEach(b => { b.onclick = () => gdSend(b.dataset.gd); });
+$$('[data-hp]').forEach(b => { b.onclick = () => Help.press(b.dataset.hp); });
 $('#btnStart').onclick = () => { $('#btnStart').disabled = true; clearInterval(S.prepTimer); startExam().finally(() => { $('#btnStart').disabled = false; }); };
 $('#mStart button').onclick = () => $('#btnStart').click();
 if (window.IntersectionObserver) new IntersectionObserver(es => es.forEach(e => { $('#mStart').hidden = e.isIntersecting; })).observe($('#btnStart'));
