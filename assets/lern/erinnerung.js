@@ -173,7 +173,7 @@
     if (!g || !W.SodaLern || !W.SodaLern.ahead) return;
     if (W.__VOKA_TODAY) { try { W.__VOKA_TODAY(); } catch (e) {} }   /* Vokalab: 오늘 학습한 단어 수(voka-heute)를 지금 것으로 */
     try { due = W.SodaLern.ahead(DAYS); } catch (e) { return; }
-    sig = JSON.stringify([g, due.d0, due.r, due.s, due.k, due.v && due.v.slice(0, 3)]);
+    sig = JSON.stringify([g, due.d0, due.r, due.s, due.k, due.v && due.v.slice(0, 3)].concat(due.q ? [due.q] : []));
     if (sig === lastSig) return;
     lastSig = sig;
     try { W.sessionStorage.setItem('soda-erin-sig', sig); } catch (e) {}

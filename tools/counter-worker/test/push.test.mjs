@@ -144,6 +144,25 @@ await call('POST', '/push/due', { g: gB, due: { d0: D0, r: [], s: [], k: [], v: 
 eq(await run(T('2027-03-10T20:00:02Z')), 0, '베를린 21시: 컴퓨터에서 목표를 채웠으면 휴대폰에도 보내지 않음');
 eq(P.dueOn({ d0: 10, r: [1], s: [], k: [], v: [20, 10, 0, 0] }, 40, 15 * DAY), { r: 1, s: 0, k: 0, w: 0 }, 'Vokalab 을 2주 넘게 열지 않으면 단어는 뺌');
 
+/* Vokalab 쉬는 날: 날마다의 하루 목표(q). 쉬는 날(0)에는 단어를 알리지 않음 */
+{
+  const v = [10, 10, 4, 10 * DAY], b = { d0: 20, r: [], s: [], k: [], v: [10, 20, 0, 20 * DAY] }, now = 20 * DAY + 5;
+  eq([10, 11, 12, 13].map(d => P.dueOn({ d0: 10, r: [], s: [], k: [], v, q: [10, 12, 0, 14] }, d, 11 * DAY).w), [8, 0, 14, 10], '그날의 하루 목표 − 그날 학습한 수, 적힌 날이 지나면 v 의 하루 목표');
+  eq(P.cleanDue({ ...b, q: [20, 12, 0] }, now).q, [20, 12, 0], '하루 목표 받기');
+  ok([[20], [20, -1], [20, 5000], [30, 1], 'x', { 0: 20 }].every(q => !('q' in P.cleanDue({ ...b, q }, now))) && !('q' in P.cleanDue({ ...b, v: null, q: [20, 1] }, now)), '꼴이 틀린 것은 버림');
+  const A = { v: [10, 20, 0, 5], q: [20, 12, 0] }, B = { v: [10, 20, 0, 9] };
+  eq([P.mergeDue(A, { ...B }).q, P.mergeDue(B, { ...A }).q, P.mergeDue({ ...A, v: B.v }, { v: A.v }).q], [undefined, undefined, A.q], '두 기기: 나중에 연 쪽의 하루 목표와 쉬는 날을 함께');
+  const R = device(), gR = G(8);
+  clockNow = T('2027-03-11T03:00:00Z');
+  const d = P.localDay('Asia/Seoul', clockNow), got = () => { const x = log.find(y => y.url === R.ep); return x ? JSON.parse(decrypt(x.body, R.e, R.auth)).notification.body : ''; };
+  await call('POST', '/push/on', { g: gR, sub: R.sub, tz: 'Asia/Seoul', at: 1260, due: { d0: d, r: [], s: [], k: [], v: [10, d, 0, clockNow], q: [d, 0, 12] } });
+  await run(T('2027-03-11T12:00:02Z'));
+  eq(got(), '', '쉬는 날에는 알림 없음');
+  await run(T('2027-03-12T12:00:02Z'));
+  eq(got(), '단어 12개', '이튿날은 그 주의 하루 목표');
+  await call('POST', '/push/off', { ep: R.ep });
+}
+
 /* 시각 바꾸기 · 읽기 · 끄기 */
 [s, j] = await call('POST', '/push/on', { g: gA, sub: A.sub, tz: 'Asia/Seoul', at: 450 });
 eq([j.at, new Date(row(A).nx).toISOString().slice(11, 16)], [450, '22:30'], '오전 7시 30분으로 바꿈');

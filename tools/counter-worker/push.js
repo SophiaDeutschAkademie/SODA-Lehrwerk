@@ -95,7 +95,8 @@ export function nextAt(tz, at, now) {
 
 /* ───────── 복습할 수 ─────────
    { d0: 첫날의 날짜 번호, r: [틀린 문항 · 내 단어], s: [다시 볼 문형], k: [표현 카드], v: [하루 목표 단어, 센 날, 그날 학습한 수, Vokalab 을 연 시각] | null }
-   r · s · k 는 첫날부터 하루에 하나씩, 그날까지 밀린 것을 더한 수입니다(그동안 아무것도 하지 않았을 때) */
+   r · s · k 는 첫날부터 하루에 하나씩, 그날까지 밀린 것을 더한 수입니다(그동안 아무것도 하지 않았을 때).
+   q: [첫날의 날짜 번호, 그날의 하루 목표, 다음 날의 하루 목표, …] Vokalab 쉬는 날을 정한 사람만. 쉬는 날은 0 이고, 없거나 그 밖의 날은 v 의 하루 목표 */
 export function cleanDue(x, now) {
   x = x && typeof x === 'object' ? x : {};
   const list = a => (Array.isArray(a) ? a : []).slice(0, 31).map(n => Math.max(0, Math.min(9999, Math.round(num(n)))));
@@ -106,17 +107,24 @@ export function cleanDue(x, now) {
     const v = x.v.map(num);
     if (v[0] > 0 && v[0] < 2000 && v[3] > 0 && v[3] < now + DAY) o.v = [Math.round(v[0]), Math.round(v[1]), Math.max(0, Math.round(v[2])), v[3]];
   }
+  if (o.v && Array.isArray(x.q) && x.q.length > 1) {
+    const q = x.q.slice(0, 32).map(n => Math.round(num(n)));
+    if (Math.abs(q[0] - o.d0) <= 2 && q.slice(1).every(n => n >= 0 && n < 2000)) o.q = q;
+  }
   return o;
 }
 /* 두 기기가 같은 묶음이면 단어(Vokalab 의 오늘 값은 기기마다 따로 있음)는 더 나중에 연 쪽을 남깁니다 */
 export function mergeDue(old, neu) {
-  if (old && old.v && (!neu.v || old.v[3] > neu.v[3])) neu.v = old.v;
+  if (old && old.v && (!neu.v || old.v[3] > neu.v[3])) { neu.v = old.v; if (old.q) neu.q = old.q; else delete neu.q; }
   return neu;
 }
 export function dueOn(due, day, now) {
   const at = a => a.length ? a[Math.max(0, Math.min(a.length - 1, day - due.d0))] : 0;
   let w = 0;
-  if (due.v && now - due.v[3] < WORDS_REST) w = due.v[1] === day ? Math.max(0, due.v[0] - due.v[2]) : due.v[0];
+  if (due.v && now - due.v[3] < WORDS_REST) {
+    const i = due.q ? day - due.q[0] + 1 : 0, goal = i > 0 && i < due.q.length ? due.q[i] : due.v[0];
+    w = due.v[1] === day ? Math.max(0, goal - due.v[2]) : goal;
+  }
   return { r: at(due.r), s: at(due.s), k: at(due.k), w };
 }
 /* 알림 글. 한 가지만 남았으면 그 자료로, 여러 가지면 목차의 홈(오늘 할 것)으로 갑니다.

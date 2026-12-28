@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <script id="soda-track" src="../assets/lern/track.js" async></script><script id="soda-tabs-js" src="../assets/lern/tabs.js" async></script>
 <script id="soda-mine" src="../assets/lern/mine.js?v=c15f2c3763"></script>
-<script id="soda-erin-js" src="../assets/lern/erinnerung.js?v=6eca8db3d1"></script>
+<script id="soda-erin-js" src="../assets/lern/erinnerung.js?v=b43869c3d3"></script>
 <script id="soda-theme-js">
 (function(){
   var KEY='soda-theme', d=document.documentElement, t='dark';
@@ -1397,6 +1397,82 @@ html[data-theme="dark"] #hub .bar i.b3{background:#5FA58E}
   #hub input[type=number]{min-height:44px}
   #root .tts-body select{min-height:44px}
 }
+</style>
+<style id="voka-rest-css">
+/* ===== 2026.12.28: 쉬는 날 — 달력 창(.rc), 주차 학습 화면의 Day 목록, 허브의 주차별 진행 =====
+   학습 화면(#root)은 다크 모드에서 색을 통째로 뒤집으므로 #root 안의 규칙에는 라이트 모드 색만 적는다. */
+.day-btn.rest{color:rgba(255,255,255,.7)}
+.day-btn.rest .day-btn-d{font-weight:500}
+.day-btn.rest .day-btn-n{color:rgba(255,255,255,.7)}
+.day-btn-r{margin:-3px 0 -3px auto;flex:none;padding:0 8px;border:1px solid rgba(255,255,255,.34);border-radius:999px;font-size:11px;font-weight:600;line-height:18px;color:#D2D9EE;white-space:nowrap}
+.day-btn-r+.day-btn-p{margin-left:0}
+.side-rest{width:100%;display:flex;align-items:center;gap:8px;margin-top:6px;padding:9px 12px;border:1px dashed rgba(255,255,255,.34);border-radius:10px;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;transition:.15s}
+.side-rest:hover{background:rgba(255,255,255,.07)}
+.side-rest svg,.mnav-cal svg{width:16px;height:16px;flex:none}
+.day-btn:focus-visible,.side-rest:focus-visible{outline:2px solid #AEB9DD;outline-offset:1px}
+.mnav-btn.rest{border-style:dashed;border-color:#b9b2a2;background:#F4F1EA;color:#6b665b;font-weight:500}
+.mnav-cal{display:none}
+/* 「← 목표·기록 허브」 단추가 Day 목록의 끝을 덮지 않게 그만큼 비운다(낮은 화면에서는 끝까지 스크롤하면 모두 보임) */
+@media(min-width:861px) and (min-height:620px){.side-nav{padding-bottom:52px}}
+@media(max-width:860px){.mnav-cal{position:relative;flex:0 0 38px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:1px solid #ddd;border-radius:10px;background:#fff;color:#384568;cursor:pointer}.mnav-cal::after{content:'';position:absolute;inset:-4px -2px}}
+.log-day-rest{flex:1;font-size:12px;color:#5f6b65}
+
+#hub .today .td-rest{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:10px;background:#EEF0F7}
+#hub .today .td-rest b{font-size:15px;color:#384568}
+#hub .today .td-rest span{font-size:13px;line-height:1.5;color:#4c6078}
+html[data-theme="dark"] #hub .today .td-rest{background:#242B35}
+html[data-theme="dark"] #hub .today .td-rest b{color:#AEB9DD}
+html[data-theme="dark"] #hub .today .td-rest span{color:#C9CCD3}
+#hub .wk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#hub .wk-top h2{margin:0}
+#hub .btn svg{width:16px;height:16px;flex:none}
+#hub .wk-cal{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:3px;font-size:12px;line-height:1.5;color:#4c6078}
+#hub .wk-cal b{margin:0;font-weight:700;color:#384568}
+#hub .wk-off{display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px dashed #ddd5c4;border-radius:11px;font-size:12.5px;color:#4c6078}
+#hub .wk-off b{color:#384568}
+html[data-theme="dark"] #hub .wk-cal,html[data-theme="dark"] #hub .wk-off{color:#A9B0BA}
+html[data-theme="dark"] #hub .wk-cal b,html[data-theme="dark"] #hub .wk-off b{color:#C8D0EA}
+html[data-theme="dark"] #hub .wk-off{border-color:#3A4350}
+
+.rc{outline:none}
+.rc h2{margin-bottom:6px}
+.rc .muted{word-break:keep-all}
+.rc-nav{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 8px}
+.rc-nav b{min-width:112px;text-align:center;font-size:15px;color:#384568}
+.rc-nav button{width:40px;height:36px;padding:0;border:1px solid #ddd5c4;border-radius:9px;background:#fff;color:#384568;font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rc-nav button svg{width:18px;height:18px}
+.rc-nav button:disabled{opacity:.35;cursor:default}
+.rc-r{display:grid;grid-template-columns:46px repeat(7,minmax(0,1fr));gap:3px;padding:2px 3px 2px 0;border-radius:12px}
+.rc-r.cur{background:#EEF0F7}
+.rc-r button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.rc-k{display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:10px;background:transparent;color:#384568;white-space:nowrap}
+.rc-r .rc-k{font-size:12px;font-weight:700}
+.rc-r span.rc-k{font-weight:600;color:#6b665b}
+.rc-w{height:34px;padding:0;border:1px solid #ddd5c4;border-radius:999px;background:#fff;color:#384568}
+.rc-r .rc-w{font-size:13px;font-weight:700}
+.rc-d{height:42px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px solid transparent;border-radius:10px;background:transparent;color:#1f2f4a;line-height:1.15}
+.rc-r .rc-d{font-size:14px;font-weight:600}
+.rc-d i{font-style:normal;font-size:10.5px;font-weight:700}
+.rc-d .md{font-size:12px;letter-spacing:-.02em}
+.rc-d.today{border-color:#8A95B5}
+.rc-w.on,.rc-d.on,.rc-k.on{background:#384568;border-color:#384568;color:#fff}
+.rc-r.past .rc-d{opacity:.4;cursor:default}
+@media (hover:hover){.rc-d:not(.on):not(:disabled):hover,.rc-k:not(.on):not(span):hover,.rc-w:not(.on):hover{background:#E1E5F0}}
+.rc-r button:focus-visible,.rc-nav button:focus-visible{outline:3px solid #9DA6C6;outline-offset:1px}
+.dlg .rc-info{min-height:62px;margin-top:8px;word-break:keep-all}
+.dlg .rc-act{justify-content:flex-end}
+.dlg .rc-act .rc-x{margin-right:auto;border-color:transparent;color:#4c6078;padding-left:4px;padding-right:4px}
+@media(max-width:480px){.rc-ov{padding:8px}.rc-ov .dlg{padding:16px 12px 14px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}}
+@media(max-height:700px){.rc-d{height:36px}.rc-w{height:32px}}
+html[data-theme="dark"] .rc-nav b,html[data-theme="dark"] .rc-k{color:#AEB9DD}
+html[data-theme="dark"] .rc-r span.rc-k{color:#A9B0BA}
+html[data-theme="dark"] .rc-nav button,html[data-theme="dark"] .rc-w{background:#1B2028;border-color:#3A4350;color:#AEB9DD}
+html[data-theme="dark"] .rc-r.cur{background:#242B35}
+html[data-theme="dark"] .rc-d{color:#ECEAE4}
+html[data-theme="dark"] .rc-d.today{border-color:#7E89AB}
+html[data-theme="dark"] .rc-w.on,html[data-theme="dark"] .rc-d.on,html[data-theme="dark"] .rc-k.on{background:#AEB9DD;border-color:#AEB9DD;color:#14181E}
+html[data-theme="dark"] .dlg .rc-act .rc-x{border-color:transparent;color:#A9B0BA}
+@media (hover:hover){html[data-theme="dark"] .rc-d:not(.on):not(:disabled):hover,html[data-theme="dark"] .rc-k:not(.on):not(span):hover,html[data-theme="dark"] .rc-w:not(.on):hover{background:#2F3846}}
 </style>
 <style id="voka-farm-css">
 /* ===== VOKALAB 농장 (voka-farm-js) ===== */
@@ -4202,14 +4278,29 @@ const WORDS_BASE = window.WORDS_DATA;
 const SIZES = window.DAY_SIZES;
 const NAMES = window.DAY_NAMES;
 const TOTAL = WORDS_BASE.length;
+// 쉬는 날(2026.12.28): 허브의 launch 가 그 주의 쉬는 날(DAY_REST)과, 공부하는 날에만 나눈 Day 별 단어 수(DAY_SIZES)를 넣는다.
+// 단어가 없는 쉬는 날(isOff)은 Day 목록에 「쉬는 날」로 보이고, 누르면 쉬는 날 달력이 열린다. 이미 공부했거나 옮길 날이 없어 단어가 남은 쉬는 날은 표시만 붙고 그대로 공부할 수 있다
+const REST = Array.isArray(window.DAY_REST) ? window.DAY_REST : [];
+const isOff = (d) => !!REST[d] && !SIZES[d];
+const openRest = () => {if (window.__VOKA_REST_OPEN) window.__VOKA_REST_OPEN();};
+const studyDay = (d) => {   // 쉬는 날이 된 Day 를 열어 두었으면 그다음 공부하는 날(없으면 그 앞)로
+  if (!isOff(d)) return d;
+  for (let k = d + 1; k < SIZES.length; k++) if (SIZES[k]) return k;
+  for (let k = d - 1; k >= 0; k--) if (SIZES[k]) return k;
+  return d;
+};
+const CAL_ICON = React.createElement("svg", { viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
+  React.createElement("rect", { x: "3", y: "4.5", width: "14", height: "12.5", rx: "2.5" }), React.createElement("path", { d: "M3 8.5h14M7 2.8v3.4M13 2.8v3.4M8 12.8h4" }));
 
 // ===== 저장 번호 ↔ 화면 번호 =====
 // 저장되는 기록의 단어 번호는 「이 주차의 몇 번째 자리」다(주차 = 레벨 단어 순서의 한 구간). 단어 목록에서 뺀 단어(중복 정리)가 있던
 // 주차는 그 자리가 비어 있고(DISK.holes), 화면은 빈 자리를 뺀 촘촘한 번호(0..TOTAL-1)를 쓴다.
 // 읽을 때 fromDisk, 저장할 때 toDisk 로 번호만 바꾼다. 저장 형식과 키 이름은 예전과 같아서 예전 화면·자동 저장 서버의 기록과 그대로 맞는다.
-// 빈 자리가 없는 주차(대부분)에서는 두 함수가 받은 것을 그대로 돌려준다.
-const DISK = window.__DISK && window.__DISK.holes && window.__DISK.holes.length ? window.__DISK : null;
+// 쉬는 날로 단어를 다시 나눈 주차는 화면의 Day 와 순서가 처음 배정과 다르다(DISK.order: 화면 순서대로 늘어놓은 자리). 그때도 저장은 처음 배정의 번호로 한다.
+// 빈 자리도 없고 다시 나누지도 않은 주차(대부분)에서는 두 함수가 받은 것을 그대로 돌려준다.
+const DISK = window.__DISK && (window.__DISK.order || window.__DISK.holes && window.__DISK.holes.length) ? window.__DISK : null;
 const D2M = [], M2D = [];   // 저장 자리 → 화면 번호(-1: 빈 자리) / 화면 번호 → 저장 자리
+if (DISK && DISK.order) {for (let g = 0; g < DISK.size; g++) D2M[g] = -1;DISK.order.forEach((g, m) => {D2M[g] = m;M2D[m] = g;});} else
 if (DISK) {const hs = new Set(DISK.holes);let m = 0;for (let g = 0; g < DISK.size; g++) {if (hs.has(g)) D2M[g] = -1;else {D2M[g] = m;M2D[m] = g;m++;}}}
 // 빈 자리에 남아 있던 기록(예전 화면에서 그 단어를 공부한 기록)은 화면에는 쓰지 않지만 저장할 때 그대로 되돌려 놓는다.
 // 같은 레벨에서 합친 단어는 허브가 이 기록을 남은 단어의 기록으로 이어 준다.
@@ -4632,15 +4723,24 @@ function Sidebar({ day, setDay, mode, dir, results, name, setName, locked, study
 
     React.createElement("nav", { className: "side-nav" },
     SIZES.map((_, d) => {
+      if (isOff(d)) return (
+        React.createElement("button", { key: d, className: "day-btn rest", onClick: openRest, title: "쉬는 날입니다. 누르면 달력에서 바꿀 수 있습니다" },
+        React.createElement("span", { className: "day-btn-d" }, "Day ", d + 1),
+        React.createElement("span", { className: "day-btn-n" }, NAMES[d]),
+        React.createElement("span", { className: "day-btn-r" }, "쉬는 날")
+        ));
+
       const pct = calcDayTestPct(results, d, mode, dir);
       return (
         React.createElement("button", { key: d, className: `day-btn ${d === day ? 'on' : ''}`, onClick: () => setDay(d) },
         React.createElement("span", { className: "day-btn-d" }, "Day ", d + 1),
         React.createElement("span", { className: "day-btn-n" }, NAMES[d]),
+        REST[d] ? React.createElement("span", { className: "day-btn-r" }, "쉬는 날") : null,
         pct > 0 && React.createElement("span", { className: "day-btn-p" }, pct, "%")
         ));
 
-    })
+    }),
+    React.createElement("button", { type: "button", className: "side-rest", onClick: openRest }, CAL_ICON, "쉬는 날 설정")
     ),
 
     React.createElement("div", { className: "side-ft" },
@@ -4676,8 +4776,11 @@ function MobileDays({ day, setDay }) {
   return (
     React.createElement("div", { className: "mnav-days" },
     SIZES.map((_, d) =>
-    React.createElement("button", { key: d, className: `mnav-btn ${d === day ? 'on' : ''}`, onClick: () => setDay(d), "aria-label": `Day ${d + 1}` }, "D", d + 1)
-    )
+    isOff(d) ?
+    React.createElement("button", { key: d, className: "mnav-btn rest", onClick: openRest, "aria-label": `Day ${d + 1} ${NAMES[d]}, 쉬는 날` }, "쉼") :
+    React.createElement("button", { key: d, className: `mnav-btn ${d === day ? 'on' : ''}`, onClick: () => setDay(d), "aria-label": `Day ${d + 1}${REST[d] ? ', 쉬는 날' : ''}` }, "D", d + 1)
+    ),
+    React.createElement("button", { type: "button", className: "mnav-cal", onClick: openRest, "aria-label": "쉬는 날 설정", title: "쉬는 날 설정" }, CAL_ICON)
     ));
 
 }
@@ -4735,7 +4838,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, tally, revie
       }
       if (found) passed++;
     }
-    return { day: d + 1, total: SIZES[d], correct: passed };
+    return { day: d + 1, total: SIZES[d], correct: passed, off: isOff(d) };
   });
 
   const acc = calcAccuracy(results, tally);
@@ -4817,6 +4920,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, tally, revie
     L.push('');
     L.push('── 일자별 성취도 (한→독 주관식 통과) ─');
     dayScores.forEach((ds) => {
+      if (ds.off) {L.push(`Day ${String(ds.day).padStart(2)}  쉬는 날`);return;}
       const p = ds.total > 0 ? Math.round(ds.correct / ds.total * 100) : 0;
       const da = achievementOf(p);
       L.push(`Day ${String(ds.day).padStart(2)}  ${txtBar(p)}  ${ds.correct}/${ds.total}  (${String(p).padStart(3)}%)  [${da.letter}] ${da.grade}`);
@@ -4975,6 +5079,7 @@ function LogView({ log, name, portal, studyProg, testProg, results, tally, revie
     React.createElement("div", { style: { fontSize: '11px', color: '#5f6b65', margin: '0 0 8px' } }, "일자별: 한→독 주관식으로 맞힌 새 단어"),
     React.createElement("div", { className: "log-day-grid" },
     dayScores.map((ds) => {
+      if (ds.off) return React.createElement("div", { key: ds.day, className: "log-day-item" }, React.createElement("span", { className: "log-day-label" }, "Day ", ds.day), React.createElement("span", { className: "log-day-rest" }, "쉬는 날"));
       const p = ds.total > 0 ? Math.round(ds.correct / ds.total * 100) : 0;
       const da = achievementOf(p);
       return (
@@ -5245,7 +5350,7 @@ const dropCarryRev = (o) => {const n = {};Object.entries(o || {}).forEach(([k, v
 function App() {
   const saved = SAVED;
 
-  const [day, setDay] = useState(saved.day || 0);
+  const [day, setDay] = useState(() => studyDay(saved.day || 0));
   const [tab, setTab] = useState(saved.tab || 'study');
   const [mode, setMode] = useState(saved.mode || 'mc');
   const [dir, setDir] = useState(saved.dir || 'dk');
@@ -5609,7 +5714,7 @@ function App() {
     React.createElement("div", { className: "mhd" },
     React.createElement("div", { className: "mhd-left" },
     React.createElement("h1", { className: "mhd-day" }, "Day ", day + 1),
-    React.createElement("span", { className: "mhd-name" }, NAMES[day], " · 새 단어 ", SIZES[day], "개 · 누적 ", off + SIZES[day], "개")
+    React.createElement("span", { className: "mhd-name" }, NAMES[day], REST[day] ? "(쉬는 날)" : "", " · 새 단어 ", SIZES[day], "개 · 누적 ", off + SIZES[day], "개")
     ),
     React.createElement(MobileDays, { day: day, setDay: setDay }),
     React.createElement("div", { className: "tabs" },
@@ -5658,19 +5763,117 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
 
 </script>
 
+<script id="voka-rest-js">
+/* ===== VOKALAB 쉬는 날 (2026.12.28) =====
+   학생이 달력에서 고른 쉬는 날을 읽고 쓰고, 한 주의 단어를 쉬는 날을 뺀 날에 다시 나눕니다. 달력 화면은 허브 스크립트의 openRest 에 있습니다.
+   - 저장: localStorage 'voka-rest' 한 칸. 모든 레벨에 함께 적용되고, 자동 저장(voka-sync-js)과 「전체 백업」에 함께 들어갑니다.
+       { v: 1, w: { 요일: '쉬기 시작한 날' }, d: { '2026-12-30': 1 } }
+       w: 매주 쉬는 요일(0 월 … 6 일). 시작한 날보다 앞선 날은 쉬는 날이 아닙니다.
+       d: 날짜 하나씩. 1 쉬는 날, 0 매주 쉬는 요일이지만 그날은 공부하는 날.
+   - 날짜 번호 n 은 VokaSrs.dnum 과 같습니다. mask 는 월요일부터 일요일까지 쉬는 날을 적은 수(월 1, 화 2, 수 4, 목 8, 금 16, 토 32, 일 64)이고, 127 이면 한 주를 모두 쉽니다.
+   - 목차의 「오늘 할 것」과 복습 알림(../assets/lern/core.js 의 vokaOff · vokaGoal)도 이 칸을 읽고 같은 셈을 합니다. 형식이나 셈을 바꾸면 그쪽도 고칩니다.
+   자세한 것은 README 「VOKALAB 쉬는 날」 */
+(function () {
+  'use strict';
+  var KEY = 'voka-rest', DAYMS = 86400000, KEEP = 400, ISO = /^\d{4}-\d{2}-\d{2}$/;
+  var raw = null, conf = null;
+  function p2(x) { return (x < 10 ? '0' : '') + x; }
+  function dnum(ts) { var d = new Date(ts); return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / DAYMS); }
+  function dateOf(n) { return new Date(n * DAYMS + DAYMS / 2); }
+  function iso(n) { var d = dateOf(n); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function wd(n) { return (dateOf(n).getDay() + 6) % 7; }                       // 0 월 … 6 일
+  function mon(n) { return n - wd(n); }                                         // 그 주의 월요일
+  function clean(o) {
+    var R = { v: 1, w: {}, d: {} }, k;
+    if (!o || typeof o !== 'object') return R;
+    for (k in (o.w || {})) if (/^[0-6]$/.test(k) && ISO.test(o.w[k])) R.w[k] = o.w[k];
+    for (k in (o.d || {})) if (ISO.test(k) && (o.d[k] === 1 || o.d[k] === 0)) R.d[k] = o.d[k];
+    return R;
+  }
+  function load() {
+    var s = null; try { s = localStorage.getItem(KEY); } catch (e) {}
+    if (!conf || s !== raw) { var o = null; try { o = JSON.parse(s || 'null'); } catch (e) {} raw = s; conf = clean(o); }
+    return conf;
+  }
+  function copy(R) { return clean(R); }
+  /* 오래된 날짜(400일 전)는 지우고 적는다 */
+  function save(R) {
+    var c = clean(R), old = iso(dnum(Date.now()) - KEEP), k;
+    for (k in c.d) if (k < old) delete c.d[k];
+    try { localStorage.setItem(KEY, JSON.stringify(c)); return true; } catch (e) { return false; }
+  }
+  function weekly(n, R) { var s = R.w[wd(n)]; return !!s && s <= iso(n); }
+  function is(n, R) { R = R || load(); var x = R.d[iso(n)]; return x === 1 || (x !== 0 && weekly(n, R)); }
+  function mask(m, R) { R = R || load(); var b = 0; for (var i = 0; i < 7; i++) if (is(m + i, R)) b |= 1 << i; return b; }
+  function left(b) { var c = 7; for (var i = 0; i < 7; i++) if (b & (1 << i)) c--; return c; }     // 공부하는 날 수
+  /* 그날(n)이 든 주부터 앞으로 쉬는 날이 하나라도 있는지 */
+  function used(n, R) {
+    R = R || load();
+    var from = iso(mon(n)), k;
+    for (k in R.w) return true;
+    for (k in R.d) if (R.d[k] === 1 && k >= from) return true;
+    return false;
+  }
+  /* 하루 목표: 주차별 목표 ÷ 그 주에 공부하는 날 수(올림). 한 주를 모두 쉬는 주는 7로 나눈다 */
+  function days(n, R) { return left(mask(mon(n), R)) || 7; }
+  function quota(target, n, R) { return target > 0 ? Math.ceil(target / days(n, R)) : 0; }
+
+  /* ---------- 고치기(R 의 내용을 바꾼다) ---------- */
+  function setDay(R, n, rest) {
+    var k = iso(n), w = weekly(n, R);
+    if (rest) { if (w) delete R.d[k]; else R.d[k] = 1; }
+    else if (w) R.d[k] = 0; else delete R.d[k];
+  }
+  /* 매주 쉬는 요일: 이번 주(T 가 든 주)부터 쉰다. 그만 쉴 때는 지난주까지 쉰 날을 날짜로 옮겨 적어 지난 기록(연속 학습일 등)이 바뀌지 않게 한다 */
+  function setWeekly(R, d, on, T) {
+    var m0 = mon(T), k;
+    if (on) { R.w[d] = iso(m0); return; }
+    var s = R.w[d]; if (!s) return;
+    delete R.w[d];
+    for (var n = m0 - 7 + d, i = 0; i < 80 && (k = iso(n)) >= s; n -= 7, i++) if (R.d[k] === undefined) R.d[k] = 1;
+    for (k in R.d) if (R.d[k] === 0 && k >= iso(m0) && wd(dnum(new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8)).getTime())) === d) delete R.d[k];
+  }
+  /* 이번 주부터 앞으로 정한 쉬는 날을 모두 지운다 */
+  function clear(R, T) {
+    var from = iso(mon(T)), k;
+    for (var d = 0; d < 7; d++) setWeekly(R, d, false, T);
+    for (k in R.d) if (k >= from) delete R.d[k];
+  }
+
+  /* ---------- 단어 다시 나누기 ----------
+     A: 자리(주차 안 번호) → Day(0–6), real: 단어가 있는 자리, b: 쉬는 날 mask, done(자리): 이 주차에서 공부한 단어인지. 새 배정을 돌려준다.
+     · 단어의 절반 넘게 공부한 Day 는 그대로 둔다(닫힌 Day). 이미 공부한 단어가 다른 Day 에 섞여 나오지 않는다.
+     · 마지막 닫힌 Day 뒤의 공부하는 날에, 그 날들의 단어와 쉬는 날의 단어를 순서대로 고르게 나눈다.
+     · 나눌 날이 하나도 남지 않았으면 그대로 둔다(단어가 쉬는 날에 남아 있고, 다음 주에 다시 나눈다). */
+  function fit(A, real, b, done) {
+    var size = [0, 0, 0, 0, 0, 0, 0], did = [0, 0, 0, 0, 0, 0, 0], last = -1, to = [], d;
+    real.forEach(function (g) { size[A[g]]++; if (done(g)) did[A[g]]++; });
+    var rest = function (x) { return !!(b & (1 << x)); }, closed = function (x) { return size[x] > 0 && did[x] * 2 >= size[x]; };
+    for (d = 0; d < 7; d++) if (closed(d)) last = d;
+    for (d = last + 1; d < 7; d++) if (!rest(d)) to.push(d);
+    if (!to.length) return A.slice();
+    var P = real.filter(function (g) { var x = A[g]; return to.indexOf(x) >= 0 || (rest(x) && !closed(x)); });
+    var out = A.slice(), q = Math.floor(P.length / to.length), r = P.length % to.length, k = 0;
+    to.forEach(function (x, i) { for (var c = q + (i < r ? 1 : 0); c > 0; c--) out[P[k++]] = x; });
+    return out;
+  }
+  window.VokaRest = { KEY: KEY, load: load, save: save, copy: copy, is: is, mask: mask, left: left, used: used, days: days, quota: quota, setDay: setDay, setWeekly: setWeekly, clear: clear, fit: fit,
+    mon: mon, wd: wd, dateOf: dateOf, iso: iso };
+})();
+</script>
 <script id="voka-sync-js">
 /* ===== VOKALAB 학습 기록 자동 저장 (학습 포탈 로그인 연동) =====
    학습 포탈에 학생으로 로그인한 브라우저(localStorage soda-portal:session)에서는 VOKALAB 기록을 저장 서버(soda-sync Worker)에 올리고,
    같은 학생이 다른 기기에서 올린 기록을 받아 이 브라우저의 기록과 맞춥니다. 로그인이 없으면 예전처럼 이 브라우저에만 저장합니다.
 
-   - 저장하는 기록: 레벨별 목표(…plan), 주차 상태(…wN-state), 주차 학습 기록(…wN-log), 이름(voka-name). 시험용 학습(voka-ex-…)도 같습니다.
+   - 저장하는 기록: 레벨별 목표(…plan), 주차 상태(…wN-state), 주차 학습 기록(…wN-log), 이름(voka-name), 쉬는 날(voka-rest). 시험용 학습(voka-ex-…)도 같습니다.
      관사·복수 훈련 기록(…art)과 농장(…farm, voka-farm-js)도 레벨 접두어로 시작하므로 함께 올립니다.
      발음 설정(voka-tts-*)은 기기마다 다르므로 올리지 않습니다.
    - 바뀐 기록만 보냅니다. 마지막 변경 4초 뒤(계속 바뀌면 20초마다), 화면을 떠나거나 다른 앱으로 넘어갈 때 바로 보냅니다.
    - 다른 기기의 기록은 앱을 열 때, 화면으로 다시 돌아올 때, 1분 30초마다 받습니다. 열어 둔 주차의 기록이 바뀌었으면 그 주차 화면을 다시 엽니다.
    - 같은 기록을 두 기기에서 따로 바꾼 경우(인터넷이 끊긴 채 공부한 경우 등)
      학습 기록(log): 두 쪽을 합칩니다. 주차 상태(state): 나중에 바꾼 쪽을 바탕으로, 단어별 학습 상태는 단어마다 나중 것을 쓰고 빈 칸은 다른 쪽에서 채웁니다.
-     목표·이름: 나중에 바꾼 쪽을 씁니다. 관사·복수 훈련(art): 명사마다 더 많이 답한 쪽(같으면 나중에 답한 쪽)을 쓰고, 횟수는 큰 값을 씁니다.
+     목표·이름·쉬는 날: 나중에 바꾼 쪽을 씁니다. 관사·복수 훈련(art): 명사마다 더 많이 답한 쪽(같으면 나중에 답한 쪽)을 쓰고, 횟수는 큰 값을 씁니다.
    - 이 기기에서 처음 연결할 때 서버와 이 기기에 같은 레벨의 서로 다른 기록이 있으면 레벨마다 이어서 쓸 쪽을 고르게 합니다.
      고르지 않은 쪽은 지우지 않고 서버에 보관합니다(키 ~bak:시각:l|s:원래 키, 앱으로는 내려오지 않음).
    - 다른 학생이 이 브라우저에서 로그인하면, 앞 학생의 기록(서버에 저장된 것)은 이 브라우저에서 지우고 지금 학생의 기록을 받습니다.
@@ -5706,12 +5909,12 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   var PRE = LEVELS.map(function (L) { return L.prefix; });
   function own(k) {
     if (typeof k !== 'string') return false;
-    if (k === 'voka-name' || k === 'voka-all-name' || k.indexOf('voka-ex-') === 0) return true;
+    if (k === 'voka-name' || k === 'voka-all-name' || k === 'voka-rest' || k.indexOf('voka-ex-') === 0) return true;
     for (var i = 0; i < PRE.length; i++) if (k.indexOf(PRE[i]) === 0) return true;
     return false;
   }
   function group(k) {
-    if (k === 'voka-name' || k === 'voka-all-name') return 'name';
+    if (k === 'voka-name' || k === 'voka-all-name' || k === 'voka-rest') return 'name';
     var m = /^(voka-ex-[a-z0-9]+-)/.exec(k);
     if (m) return m[1];
     for (var i = 0; i < PRE.length; i++) if (k.indexOf(PRE[i]) === 0) return PRE[i];
@@ -5890,6 +6093,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     S.on = true;
     var m = refreshMeta();
     if (!m || m.sid !== s.sid || !m.init) return first(s, opt);
+    if (!m.rest) { m.rest = 1; m.rev = 0; saveMeta(); }   // 쉬는 날(voka-rest)을 모르던 예전 화면이 지나친 것을 받도록 한 번만 처음부터 다시 받습니다. 같은 기록은 그대로 둡니다
     if (opt.urgent) saveMeta(); // 응답을 받기 전에 페이지가 닫혀도 바꾼 시각이 남도록
     return step(s, opt);
   }
@@ -6278,7 +6482,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
         }).then(function () {
           var quota = false;
           writes.forEach(function (w) { if (!lset(w[0], w[1])) quota = true; });
-          meta = { v: 1, sid: s.sid, rev: all.rev, base: base, mt: mt, init: quota ? 0 : 1, at: Date.now() };
+          meta = { v: 1, sid: s.sid, rev: all.rev, base: base, mt: mt, init: quota ? 0 : 1, at: Date.now(), rest: 1 };
           for (k in touched) if (!(k in mt) && (shared || hash(lget(k)) !== (base[k] === undefined ? '-' : base[k]))) mt[k] = touched[k];
           touched = {};
           if (shared) restoreStash(s.sid, srv);
@@ -7458,7 +7662,8 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
    - 그림: 설계 192×96 칸을 두 배(S) 캔버스에 그립니다. 동물은 글자 그림을 Scale2x 로 늘리고 명암·눈빛을 넣고, 땅·나무·건물·시설은 두 배 칸으로 결을 그립니다.
    - 자동 모드(au: [켜짐 1/0, 바꾼 시각], 농장마다 따로): 켠 뒤로 흐른 시간 동안 배부름이 35 아래로 내려간 동물에게 가진 먹이를 하나씩 줍니다.
      아무것도 사지 않고(상점 물건은 학생이 직접 삼), 수확·약 먹이기도 하지 않습니다. 먹인 수는 「자동 모드: …」 소식(세 번째 칸 {f})에 남깁니다.
-   - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
+   - 오늘의 목표: 그 레벨의 주차별 목표 ÷ 7(올림. 쉬는 날이 있는 주에는 공부하는 날 수로 나눔)만큼 오늘 알아요·몰라요로 단어를 학습하면 SODA +30(레벨마다 하루 한 번).
+     쉬는 날(voka-rest-js)에는 채우지 않아도 연속 목표가 끊기지 않고, 채우면 똑같이 받는다.
    - 농장 끄기: 농장마다 off = [1 꺼짐 / 0 켜짐, 바꾼 시각](합칠 때 나중 쪽). 꺼 둔 동안 sim은 아무것도 하지 않고(시간 멈춤),
      목표 SODA·퀴즈도 멈춤. 다시 켜면 동물마다 st 를 켠 시각으로 옮김. 허브 카드·레벨 칸은 한 줄로 접히고 「농장 켜기」.
    - 꾸미기(DECO: 꽃밭·등불·나무 전구·풍차·눈사람, own에 산 시각)와 특별한 동물(RARE, 외운 단어 RARE_W개부터 농장마다 한 마리, an.vr, 수확물 RARE_X배)(2026.12.20).
@@ -7920,7 +8125,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   }
 
   /* ---------- 오늘의 목표 ----------
-     info: 허브가 만든 레벨 정보 { id, quota(하루 목표 단어 수), today(오늘 알아요·몰라요로 학습한 단어 수) }.
+     info: 허브가 만든 레벨 정보 { id, quota(하루 목표 단어 수), today(오늘 알아요·몰라요로 학습한 단어 수), days(이번 주에 공부하는 날 수), rest(오늘이 쉬는 날) }.
      달성했으면 그날 처음 한 번 SODA를 넣고 'new', 이미 받았으면 'done', 아직이면 'todo' */
   function goal(info) {
     if (!info || !FM[info.id] || !(info.quota > 0)) return null;
@@ -7961,17 +8166,19 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   var AWAY = 3 * DAYMS, CARE_GAP = 7 * DAYMS;
   function streakBonus(n) { return STREAK_B[n] || (n > 30 && n % 30 === 0 ? 100 : 0); }
   function nextStreak(n) { for (var i = 0; i < STREAK_AT.length; i++) if (STREAK_AT[i] > n) return STREAK_AT[i]; return (Math.floor(n / 30) + 1) * 30; }
-  /* 그날까지 이어진 연속 목표 일수. 그날 아직 못 채웠으면 전날까지 센 값(아직 끊기지 않음) */
+  /* 그날까지 이어진 연속 목표 일수. 그날 아직 못 채웠으면 전날까지 센 값(아직 끊기지 않음). 쉬는 날(voka-rest-js)은 세지 않고 건너뛴다 */
+  function dayOff(d) { return !!(window.VokaRest && window.VokaRest.is(d)); }
   function streakOf(F, T) {
     if (!F || !F.cl) return 0;
-    var d = F.cl['g' + T] ? T : F.cl['g' + (T - 1)] ? T - 1 : null, n = 0;
-    if (d === null) return 0;
-    while (F.cl['g' + d]) { n++; d--; }
+    var d = T, n = 0, end = T - 3000;
+    if (!F.cl['g' + d]) { d--; while (d > end && !F.cl['g' + d] && dayOff(d)) d--; if (!F.cl['g' + d]) return 0; }
+    for (; d > end; d--) { if (F.cl['g' + d]) n++; else if (!dayOff(d)) break; }
     return n;
   }
   function bestStreak(F) {
     var ds = Object.keys(F.cl).filter(function (k) { return /^g\d+$/.test(k); }).map(function (k) { return +k.slice(1); }).sort(function (a, b) { return a - b; }), best = 0, run = 0, prev = null;
-    ds.forEach(function (d) { run = prev !== null && d === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+    var next = function (a, b) { for (a++; a < b && dayOff(a); a++); return a === b; };
+    ds.forEach(function (d) { run = prev !== null && next(prev, d) ? run + 1 : 1; best = Math.max(best, run); prev = d; });
     return best;
   }
   function mileSoda(m) { return Math.max(10, Math.min(200, Math.round(m / 10))); }
@@ -9898,7 +10105,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     if (!info || !(info.quota > 0)) return '';
     var F = load(info.id), T = dnum(now()), got = !!(F && F.cl['g' + T]), sk = streakOf(F, T);
     return '<div class="fm-goal fm-streak' + (got ? ' done' : '') + '"><div class="fm-g-h"><span>연속 목표</span><b>' + (sk ? sk + '일째' : '오늘부터 시작') + '</b></div>' +
-      '<p>' + (got ? '오늘 목표를 채워 동물들이 배불리 먹었어요. ' : '오늘의 목표를 채우면 동물들이 배불리 먹습니다. ') + streakTxt(F, T, got) + '</p>' + mileRow(info) + '</div>';
+      '<p>' + (got ? '오늘 목표를 채워 동물들이 배불리 먹었어요. ' : info.rest ? '오늘은 쉬는 날이라 목표를 채우지 않아도 연속 목표가 이어집니다. ' : '오늘의 목표를 채우면 동물들이 배불리 먹습니다. ') + streakTxt(F, T, got) + '</p>' + mileRow(info) + '</div>';
   }
   function goalBox(info) {
     if (!info || !(info.quota > 0)) return '<div class="fm-goal"><div class="fm-g-h"><span>오늘의 목표</span><b>목표 설정 전</b></div><p>주차별 목표를 정하면 하루 목표가 생깁니다.</p></div>';
@@ -9906,7 +10113,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     var sk = streakOf(F, T), stk = sk ? '<span class="fm-stk">연속 ' + sk + '일</span>' : '';
     var nextTxt = streakTxt(F, T, got), mile = mileRow(info);
     return '<div class="fm-goal' + (got ? ' done' : '') + '"><div class="fm-g-h"><span>오늘의 목표' + stk + '</span><b>' + (got ? '달성 · SODA +' + GOAL_SODA : n + ' / ' + info.quota + ' 단어') + '</b></div>' + bar(n / info.quota * 100) +
-      '<p>' + (got ? '오늘 ' + fmtN(info.today) + '단어를 학습해 동물들이 배불리 먹었어요.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(info.target) + '개 ÷ 7). 채우면 SODA +' + GOAL_SODA + ', 동물들이 배불리 먹습니다.') + (nextTxt ? ' ' + nextTxt : '') + '</p>' + mile + '</div>';
+      '<p>' + (got ? '오늘 ' + fmtN(info.today) + '단어를 학습해 동물들이 배불리 먹었어요.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(info.target) + '개 ÷ ' + (info.days || 7) + '). 채우면 SODA +' + GOAL_SODA + ', 동물들이 배불리 먹습니다.') + (nextTxt ? ' ' + nextTxt : '') + '</p>' + mile + '</div>';
   }
   function quizBox(info) {
     var z = quizToday(info ? info.id : '', info), off = !info || z.pool < QUIZ_MIN;
@@ -10008,7 +10215,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
     var line2 = '';
     if (live && ctx.info && ctx.info.quota > 0) {
       var T = dnum(t), got = !!F.cl['g' + T], z = quizToday(ctx.id, ctx.info);
-      line2 = (got ? '오늘의 목표 달성' : '오늘의 목표 ' + Math.min(ctx.info.today, ctx.info.quota) + '/' + ctx.info.quota) + ' · 퀴즈 SODA +' + fmtN(z.soda);
+      line2 = (got ? '오늘의 목표 달성' : ctx.info.rest ? '오늘은 쉬는 날' : '오늘의 목표 ' + Math.min(ctx.info.today, ctx.info.quota) + '/' + ctx.info.quota) + ' · 퀴즈 SODA +' + fmtN(z.soda);
       var ms = mineState(); if (ms && ms.left) line2 += ' · 광석 ' + ms.left + '개';
     } else if (!live) line2 = '이 레벨의 목표를 정하면 ' + jo(FM[ctx.id].name, '이', '가') + ' 열립니다.';
     var warn = a.sick ? '아픈 동물이 있습니다' : a.cold ? '추워요 · 난방 장치가 필요합니다' : a.hungry ? '배고픈 동물 ' + a.hungry + '마리' : a.prodN ? '수확물 ' + a.prodN + '개' : '';
@@ -10215,8 +10422,8 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   function helpHtml() {
     var r = region();
     return '<section class="card fm-help"><h2>농장 안내</h2>' +
-      '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받고, 그 레벨 농장의 동물이 모두 배불리 먹습니다(아프지 않은 동물은 건강도 +' + GOAL_HP + '). 레벨마다 하루 한 번입니다.</li>' +
-      '<li><b>연속 목표</b>: 오늘의 목표를 이어서 채우면 3일째 SODA +10, 7일째 +30, 14일째 +50, 30일째 +100을 더 받습니다. 그 뒤로는 30일마다 +100입니다. 하루를 건너뛰면 다시 1일부터 셉니다.</li>' +
+      '<h3>SODA 받기</h3><ul><li><b>오늘의 목표</b>: 주차별 목표를 7(쉬는 날이 있는 주에는 공부하는 날 수)로 나눈 수만큼 오늘 단어를 알아요·몰라요로 학습하면 SODA ' + GOAL_SODA + '을 받고, 그 레벨 농장의 동물이 모두 배불리 먹습니다(아프지 않은 동물은 건강도 +' + GOAL_HP + '). 레벨마다 하루 한 번입니다.</li>' +
+      '<li><b>연속 목표</b>: 오늘의 목표를 이어서 채우면 3일째 SODA +10, 7일째 +30, 14일째 +50, 30일째 +100을 더 받습니다. 그 뒤로는 30일마다 +100입니다. 하루를 건너뛰면 다시 1일부터 셉니다. 쉬는 날로 정한 날은 건너뛰어도 이어집니다.</li>' +
       '<li><b>학습 이정표</b>: 그 레벨에서 외운 단어(학습됨·테스트 통과)가 ' + MILES.slice(0, 4).join('·') + '개… 를 넘을 때마다 SODA를 받습니다. 단어 10개마다 1(10~200)입니다.</li>' +
       '<li><b>처음 할 일</b>: 오늘의 목표 채우기, 먹이 주기, 단어 퀴즈 풀기, 상점에서 물건 사기, SODA 광석 캐기는 처음 할 때 SODA +10, 3일 연속 목표 채우기는 +20을 받습니다. 다 하면 칸이 사라집니다.</li>' +
       '<li><b>단어 퀴즈</b>: 횟수 제한 없이 풀 수 있습니다. 외운 단어(학습됨이거나 한→독 주관식 테스트를 통과한 단어)에서 한 번에 ' + QUIZ_N + '문제가 나오고, 오늘 아직 안 나온 단어부터 냅니다. 몇 주차에서 외웠든 모두 나오고, 단어를 외울 때마다 늘어납니다. 테스트를 통과했어도 나중에 「몰라요」로 표시한 단어는 다시 외울 때까지 나오지 않습니다. 그날 처음 나온 단어를 맞히면 1개마다 SODA ' + jo(String(QUIZ_WORD), '을', '를') + ' 받습니다. 같은 단어는 하루에 한 번만 셉니다. 틀린 단어와 이미 나온 단어는 연습으로 풀고, 다음 날 다시 SODA를 받을 수 있습니다.</li>' +
@@ -10480,6 +10687,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   var TOTAL_WORDS = 0; LEVELS.forEach(function (L) { TOTAL_WORDS += L.words.length; });
   var PAGE_TITLE = document.title;   // 링크 이름(tools/seo.py 의 NAMES, README 「링크 이름」)
   var DAYMS = 86400000;
+  var VR = window.VokaRest;           // 쉬는 날(voka-rest-js)
   var ls = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
@@ -10505,7 +10713,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
 
   /* ---------- 백업 (모든 레벨 + 이름) ---------- */
   function ownKey(k) {
-    if (k === 'voka-name' || k === 'voka-all-name') return true;
+    if (k === 'voka-name' || k === 'voka-all-name' || k === 'voka-rest') return true;
     for (var i = 0; i < LEVELS.length; i++) if (k.indexOf(LEVELS[i].prefix) === 0) return true;
     for (var j = 0; j < XLEVELS.length; j++) if (XLEVELS[j] && k.indexOf(XLEVELS[j].prefix) === 0) return true;
     return false;
@@ -11226,6 +11434,114 @@ function makeLevel(L, shell) {
   function dnumLabel(n) { var d = new Date(n * DAYMS + 12 * 3600000); return (d.getMonth() + 1) + '/' + d.getDate(); }
   function dateFull(ts) { var d = new Date(ts); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
 
+  /* ---------- 쉬는 날(2026.12.28): 주차와 달력, Day 배정 ----------
+     학생이 고른 쉬는 날(voka-rest-js 의 VokaRest)을 주차에 맞춘다. 주차는 달력의 한 주(월–일)에 하나씩 놓는다.
+     · 지금 공부하는 주차(activeWeek)를 이번 주에 놓고 그다음 주차를 다음 주부터 하나씩 놓는다. 금·토·일에 시작한 주차는 다음 주의 주차로 본다. 한 주를 모두 쉬면 그 주는 건너뛴다(calOf).
+     · 주차를 열 때 그 주의 쉬는 날이 배정할 때와 다르면 단어를 공부하는 날에 다시 나눈다(fitWeek → VokaRest.fit). 이미 공부한 Day 는 그대로 둔다. 주 목표(그 주차의 단어)는 바뀌지 않는다.
+     · 배정은 목표(plan)의 주차에 적는다: rest = 배정할 때의 쉬는 날(mask), lay = 자리마다 몇 번째 Day 인지 적은 글자열(처음 배정과 같으면 없음). 쉬는 날을 정한 적이 없는 주차에는 둘 다 없다.
+     · 학습 기록(wN-state)의 저장 형식은 그대로다. 테스트 결과의 「Day-순서」 번호는 늘 처음 배정(spread)의 번호로 저장하고, 주차 학습 화면이 읽고 쓸 때만 화면의 Day 로 바꾼다(eng-2 의 remapState, __DISK.order).
+       그래서 쉬는 날을 바꿔도 기록이 옮겨지거나 지워지지 않고, 예전 화면을 열어 둔 기기의 기록과도 맞는다. */
+  function realOf(w) { var a = []; for (var g = 0; g < w.size; g++) if (SEQ[w.start + g]) a.push(g); return a; }
+  function layOf(w) { return typeof w.lay === 'string' && w.lay.length === w.size && /^[0-6]+$/.test(w.lay) ? w.lay.split('').map(Number) : null; }
+  function firstLay(w, real) {
+    var A = [], s = spread(real.length), d = 0, c = 0, k = 0;
+    for (var g = 0; g < w.size; g++) {
+      if (real[k] === g) { while (d < 6 && c >= s[d]) { d++; c = 0; } c++; k++; }
+      A.push(d);                                                        // 빈 자리(목록에서 뺀 단어)는 앞 단어의 Day
+    }
+    return A;
+  }
+  function sizesOf(A, real) { var s = [0, 0, 0, 0, 0, 0, 0]; real.forEach(function (g) { s[A[g]]++; }); return s; }
+  /* 화면에 보일 Day 구성. order: 화면 순서대로 늘어놓은 자리(빈 자리 제외), sizes: Day 마다 단어 수, lay: 처음 배정과 다른지 */
+  function dayView(w) {
+    var real = realOf(w), A = layOf(w), order = [];
+    if (!A) return { order: real, sizes: spread(real.length), lay: false };
+    for (var d = 0; d < 7; d++) real.forEach(function (g) { if (A[g] === d) order.push(g); });
+    return { order: order, sizes: sizesOf(A, real), lay: true };
+  }
+  /* 활동 기록에서 단어를 공부한 줄(알아요·몰라요, 오답, 전체 확인). 화면을 열기만 한 줄은 세지 않는다 */
+  var STUDY_RE = / · (?:알아요|몰라요)(?: 2회| \(오늘 복습[^)]*\))?$|^(?:복습 )?오답 — |^복습 통과 — |— \d+\/\d+ 정답$/;
+  function studySpan(i) {
+    var l = ls.get(lk(i + 1), null), o = null; if (!Array.isArray(l)) return null;
+    l.forEach(function (e) {
+      if (!e || !(e.ts > 0) || !(e.type === 'sum' || STUDY_RE.test(String(e.msg || '')))) return;
+      if (!o) o = { first: e.ts, last: e.ts, n: 0 };
+      o.first = Math.min(o.first, e.ts); o.last = Math.max(o.last, e.ts); o.n++;
+    });
+    return o;
+  }
+  /* 지금 공부하는 주차 { k: 주차 번호(0부터), first: 그 주차에서 처음 공부한 시각(없으면 null) }.
+     현재 주차부터 뒤에서 가장 나중에 공부한 주차를 고르고(「현재 주차로」를 누르지 않고 다음 주차를 공부하는 학생이 있다), 그 주차의 Day 를 모두 마쳤으면 다음 주차로 본다 */
+  var ACT = null;
+  function activeWeek() {
+    if (ACT && ACT.tick === shell.tick && ACT.plan === plan) return ACT;
+    var N0 = plan.weeks.length, k = Math.min(plan.cur || 0, N0 - 1), s = studySpan(k), last = s ? s.last : 0, i, x;
+    for (i = k + 1; i < N0; i++) { x = studySpan(i); if (x && x.n >= 5 && x.last > last) { k = i; s = x; last = x.last; } }
+    while (k < N0 - 1 && weekCut(k).day >= 7) { k++; s = studySpan(k); }
+    return ACT = { tick: shell.tick, plan: plan, k: k, first: s ? s.first : null };
+  }
+  /* 주차 ↔ 달력. mon[주차] = 그 주차를 공부하는 주의 월요일, by[월요일] = 주차, off = 모두 쉬어서 건너뛴 주. 지난 주차는 없다 */
+  function calOf(R) {
+    var a = activeWeek(), T = VSRS.today(), t = a.first === null ? T : Math.min(T, VSRS.dnum(a.first)), m = Math.max(VR.mon(T), VR.mon(t) + (VR.wd(t) >= 4 ? 7 : 0));
+    var c = { k: a.k, mon: {}, by: {}, off: [] };
+    for (var i = a.k; i < plan.weeks.length; i++) {
+      for (var g = 0; g < 60 && VR.mask(m, R) === 127; g++) { c.off.push(m); m += 7; }
+      c.mon[i] = m; c.by[m] = i; m += 7;
+    }
+    return c;
+  }
+  /* 이 주차 화면에서 실제로 공부한 자리. 학습 기록에는 다른 곳(전체↔시험용 학습, 다른 주차)에서 공부한 것이 옮겨 적혀 있을 수 있으므로,
+     알아요·몰라요는 이 주차의 활동 기록에 같은 때(0.03초 안)의 줄이 있는 것만 센다. 활동 기록이 줄어든 날(요약 줄)과 길어서 잘린 앞쪽(1,500줄)은 줄이 없어도 공부한 것으로 본다 */
+  function doneHere(i, st) {
+    var w = plan.weeks[i], log = ls.get(lk(i + 1), null), out = {}, m = st.mastery || {}, disk = spread(w.size), sums = {}; if (!Array.isArray(log)) log = [];
+    log.forEach(function (e) { if (e && e.type === 'sum' && e.s) sums[e.s.d] = 1; });
+    var ts = VSRS.rates(log).map(function (x) { return x[0]; }).sort(function (a, b) { return a - b; }), cut = log.length >= 1400 && ts.length ? ts[0] : 0;
+    var hit = function (t) { var lo = 0, hi = ts.length; while (lo < hi) { var q = (lo + hi) >> 1; if (ts[q] < t - 30) lo = q + 1; else hi = q; } return lo < ts.length && ts[lo] <= t + 30; };
+    var blank = function (v) { return v == null || v === '' || (typeof v === 'object' && !v.b && !(v.p || []).length); };
+    Object.keys(m).forEach(function (g) { var r = m[g], t = r && +r.ts || 0; if (r && r.rated && +g < w.size && (hit(t) || t < cut || sums[VSRS.dnum(t)])) out[g] = 1; });
+    Object.keys(st.wrongMap || {}).forEach(function (g) { if (+g < w.size) out[g] = 1; });
+    ['answers', 'results'].forEach(function (f) {
+      var o = st[f] || {};
+      Object.keys(o).forEach(function (key) {
+        var x = /^([mf])(dk|kd)-(\d+)-n-(\d+)$/.exec(key); if (!x || blank(o[key]) || (f === 'results' && x[1] + x[2] === 'fkd' && o[key] === true)) return;   // 한→독 주관식 통과는 다른 곳에서 옮겨 온 것일 수 있다
+        var g = offOf(disk, +x[3]) + (+x[4]); if (g < w.size) out[g] = 1;
+      });
+    });
+    return out;
+  }
+  /* 주차 i 를 쉬는 날 R 에 맞춰 나눈 결과. st: 그 주차의 학습 기록. 지난 주차면 null.
+     { mask, real, was: 지금 배정, lay: 새 배정, sizes, open: 앞으로 공부할 Day 번호, stuck: 옮길 날이 없어 쉬는 날에 남은 단어 수 } */
+  function fitWeek(i, R, cal, st) {
+    var w = plan.weeks[i], m = cal.mon[i]; if (m === undefined) return null;
+    var mask = VR.mask(m, R), real = realOf(w), was = layOf(w) || firstLay(w, real), done = null, lay = was;
+    var did = function (g) { if (!done) done = doneHere(i, st || {}); return !!done[g]; };
+    if (mask !== (+w.rest || 0) || (w.lay !== undefined && !layOf(w))) lay = VR.fit(was, real, mask, did);
+    var sizes = sizesOf(lay, real), dn = [0, 0, 0, 0, 0, 0, 0], open = [], stuck = 0;
+    real.forEach(function (g) { if (did(g)) dn[lay[g]]++; });
+    sizes.forEach(function (n, d) {
+      if (!n || dn[d] * 2 >= n) return;
+      if (mask & (1 << d)) stuck += n; else open.push(d);
+    });
+    return { mask: mask, real: real, was: was, lay: lay, sizes: sizes, open: open, stuck: stuck };
+  }
+  /* 새 배정을 주차(plan)에 적는다. 객관식에서 고른 보기 번호는 화면의 단어 번호로 섞은 보기의 순서라서, 화면 번호나 Day 가 바뀐 단어는 그 번호만 지운다(판정은 남긴다) */
+  function applyFit(i, F, st) {
+    var w = plan.weeks[i], A0 = firstLay(w, F.real), same = F.real.every(function (g) { return F.lay[g] === A0[g]; });
+    var at = function (A) { var o = {}, k = 0; for (var d = 0; d < 7; d++) F.real.forEach(function (g) { if (A[g] === d) o[g] = k++; }); return o; };
+    var p0 = at(F.was), p1 = at(F.lay), disk = spread(w.size), ans = st.answers;
+    if (ans && typeof ans === 'object') Object.keys(ans).forEach(function (key) {
+      var x = /^m(?:dk|kd)-(\d+)-(n|r)-(\d+)$/.exec(key); if (!x) return;
+      var g = x[2] === 'n' ? offOf(disk, +x[1]) + (+x[3]) : +x[3];
+      if (p0[g] !== p1[g] || (x[2] === 'n' && F.was[g] !== F.lay[g])) delete ans[key];
+    });
+    if (F.mask) w.rest = F.mask; else delete w.rest;
+    if (same) delete w.lay; else w.lay = F.lay.join('');
+  }
+  var WDN = ['월', '화', '수', '목', '금', '토', '일'];
+  function weekRange(m) { return dnumLabel(m) + '–' + dnumLabel(m + 6); }
+  function restNames(b) { return WDN.filter(function (_, d) { return b & (1 << d); }).join('·'); }
+  function perDay(F) { var a = F.open.map(function (d) { return F.sizes[d]; }), lo = Math.min.apply(null, a), hi = Math.max.apply(null, a); return lo === hi ? String(hi) : lo + '~' + hi; }
+
   function weekStats(i) {
     var w = plan.weeks[i], st = ls.get(sk(i + 1), {}) || {};
     var C = canon(), learned = 0, test = 0, rated = 0;
@@ -11271,7 +11587,8 @@ function makeLevel(L, shell) {
   }
 
   /* ---------- 농장(voka-farm-js)에 넘길 레벨 정보 ----------
-     quota: 하루 목표 = 주차별 목표 ÷ 7(올림). today: 오늘 알아요·몰라요로 학습한 단어 수(전체·시험용 학습과 오늘 복습을 합쳐 단어마다 한 번).
+     quota: 하루 목표 = 주차별 목표 ÷ 7(올림). 쉬는 날이 있는 주에는 공부하는 날 수(days)로 나눈다(VokaRest.quota). rest: 오늘이 쉬는 날.
+     today: 오늘 알아요·몰라요로 학습한 단어 수(전체·시험용 학습과 오늘 복습을 합쳐 단어마다 한 번).
      pool: 외운 단어(학습됨이거나 한→독 주관식 테스트 통과. 학습 이정표가 세는 단어).
      quiz: 단어 퀴즈에 낼 단어 = pool 에서, 테스트를 통과한 뒤 「몰라요」로 표시하고 아직 다시 외우지 않은 단어를 뺀 것(VSRS.lapsed, 2026.12.23).
      words: 객관식 오답 보기를 뽑을 그 레벨의 모든 단어 */
@@ -11284,18 +11601,19 @@ function makeLevel(L, shell) {
       if (c.m && c.m.ts && VSRS.dnum(c.m.ts) === T) today++;
       if ((c.m && c.m.learned) || c.t) { pool.push(w); if (!VSRS.lapsed(c, logOf)) quiz.push(w); }
     });
-    return { id: BASE.id, label: BASE.label, quota: p && p.target ? Math.ceil(p.target / 7) : 0, target: p && p.target ? p.target : 0, today: today, pool: pool, quiz: quiz, words: BASE.words, exam: !!L.exam };
+    return { id: BASE.id, label: BASE.label, quota: p && p.target ? VR.quota(p.target, T) : 0, days: VR.days(T), rest: VR.is(T), target: p && p.target ? p.target : 0, today: today, pool: pool, quiz: quiz, words: BASE.words, exam: !!L.exam };
   }
 
   /* ---------- 목차의 「오늘 할 것」에 넘길 값(voka-heute) ----------
      목차(../index.html)와 「오늘 복습」(../wiederholung/)이 읽는다. 이 기기에만 둔다(레벨 접두어로 시작하지 않아 동기화에 들어가지 않는다).
-     q: 하루 목표(주차별 목표 ÷ 7, 올림) · n: 오늘 학습한 단어 수(farmInfo의 today와 같은 셈) · r: 오늘 복습할 단어 수 */
+     q: 하루 목표(farmInfo의 quota와 같은 셈) · n: 오늘 학습한 단어 수(farmInfo의 today와 같은 셈) · r: 오늘 복습할 단어 수
+     g: 주차별 목표. Vokalab을 열지 않은 다른 날의 하루 목표를 목차가 쉬는 날(voka-rest)에 맞춰 셀 때 쓴다 */
   function noteToday() {
     try {
       var p = ls.get(PK, null); if (!p || !p.target) return;
       var C = canon(), T = VSRS.today(), n = 0, seq = BASE.seq || BASE.words;
       Object.keys(C).forEach(function (id) { var c = C[id]; if (seq[id] && c.m && c.m.ts && VSRS.dnum(c.m.ts) === T) n++; });
-      localStorage.setItem('voka-heute', JSON.stringify({ v: 1, id: BASE.id, label: BASE.label, x: L.exam ? 1 : 0, q: Math.ceil(p.target / 7), n: n, r: srsList().due.length, t: Date.now() }));
+      localStorage.setItem('voka-heute', JSON.stringify({ v: 1, id: BASE.id, label: BASE.label, x: L.exam ? 1 : 0, q: VR.quota(p.target, T), g: p.target, n: n, r: srsList().due.length, t: Date.now() }));
     } catch (e) {}
   }
 
@@ -11334,8 +11652,9 @@ function makeLevel(L, shell) {
     // 연속 학습일
     var today = dnum(Date.now()), streak = 0, cursor = today;
     var act = {}; keys.forEach(function (d) { if (days[d].ms >= 60000 || days[d].rated > 0) act[d] = 1; });
-    if (!act[cursor]) cursor--;
-    while (act[cursor]) { streak++; cursor--; }
+    /* 쉬는 날은 세지 않고 건너뛴다(쉬어도 끊기지 않음) */
+    if (!act[cursor]) { cursor--; while (!act[cursor] && VR.is(cursor) && cursor > today - 3000) cursor--; }
+    for (; cursor > today - 3000; cursor--) { if (act[cursor]) streak++; else if (!VR.is(cursor)) break; }
     return { days: days, keys: keys, cum: cum, learnedNow: learnedNow, testNow: testNow, totalMs: totalMs, active: active, streak: streak, tc: tc, tn: tn };
   }
 
@@ -11343,7 +11662,7 @@ function makeLevel(L, shell) {
     // 목표 변경 이력을 반영한 계획선: 구간별로 주당 목표 / 7 단어씩 증가
     var hist = (plan.history || []).slice().sort(function (a, b) { return a.ts - b.ts; });
     if (!hist.length) return [];
-    var pts = [], val = 0, lastD = dnum(hist[0].ts);
+    var pts = [], val = 0, lastD = dnum(hist[0].ts), R = VR.load(), rest = VR.used(lastD, R);
     var today = dnum(Date.now());
     var endD = Math.max(today, stats.keys.length ? stats.keys[stats.keys.length - 1] : today) + 7;
     pts.push([lastD, 0]);
@@ -11352,6 +11671,11 @@ function makeLevel(L, shell) {
       var slope = hist[i].target / 7;
       if (i > 0) { /* 변경 시점의 계획값을 이어 붙인다 */ }
       var v0 = val;
+      if (rest) {                                                       // 쉬는 날이 있으면: 쉬는 날에는 늘지 않고, 그 주의 공부하는 날에 나누어 는다
+        pts.push([from, v0]);
+        for (var q = from + 1; q <= to; q++) { if (!VR.is(q, R)) val = Math.min(REAL, val + hist[i].target / VR.days(q, R)); pts.push([q, val]); }
+        continue;
+      }
       for (var d = from; d <= to; d++) { val = Math.min(REAL, v0 + (d - from) * slope); }
       pts.push([from, v0]); pts.push([to, val]);
     }
@@ -11428,7 +11752,7 @@ function makeLevel(L, shell) {
       modeBar() +
       (L.exam ? '<section class="card xnote"><h2>시험용 단어를 고른 기준</h2><p class="muted">' + esc(L.examNote) + '</p><p class="muted">목표와 주차는 전체 학습과 따로 정합니다. 단어의 학습됨·테스트 통과 기록은 전체 학습과 함께 씁니다.</p></section>' : '') +
       '<section class="card"><h2>1. 이름</h2><input id="in-name" class="txt" placeholder="이름을 입력하세요" value="' + esc(name()) + '"></section>' +
-      '<section class="card"><h2>2. 주차별 목표 단어 수</h2><p class="muted">한 주(7일)에 외울 단어 수를 정하면 전체 ' + fmtN(REAL) + '개가 주차와 Day로 자동 배정됩니다. 학습 중에도 언제든 바꿀 수 있습니다.</p>' +
+      '<section class="card"><h2>2. 주차별 목표 단어 수</h2><p class="muted">한 주(7일)에 외울 단어 수를 정하면 전체 ' + fmtN(REAL) + '개가 주차와 Day로 자동 배정됩니다. 학습 중에도 언제든 바꿀 수 있고, 쉬는 날은 학습을 시작한 뒤 달력에서 정합니다.</p>' +
       goalPicker(t) + '</section>' +
       '<button class="btn primary big" id="btn-start">학습 시작</button></div>';
     bindGoal(t, function (val) { return val; });
@@ -11464,9 +11788,13 @@ function makeLevel(L, shell) {
   function goalInfo(v) {
     var pc = plan ? planCut() : null, cut = pc ? pc.cut : null;
     var s = !pc ? 0 : cut.day >= 7 ? plan.weeks[pc.k].start + plan.weeks[pc.k].size : cut.at, rem = realFrom(s);
-    var wk = layout(s, v).length, perDay = spread(v);
-    var days = Math.ceil(rem / (v / 7)), end = new Date(Date.now() + days * DAYMS);
-    var head = '<b>' + (plan ? '남은 단어 ' + fmtN(rem) : '전체 ' + fmtN(REAL)) + '개 → ' + wk + '주</b> · 하루 ' + perDay[0] + (perDay[0] !== perDay[6] ? '~' + perDay[6] : '') + '개';
+    var R = VR.load(), offs = Object.keys(R.w).map(Number).sort(), n = 7 - offs.length || 7;                   // 매주 쉬는 요일을 뺀 날에 나눈다
+    var wk = layout(s, v).length, hi = Math.ceil(v / n), lo = Math.floor(v / n);
+    var days = Math.ceil(rem / (v / 7)), T = VSRS.today(), last = T + days;
+    for (var m = VR.mon(T); m <= last; m += 7) if (VR.mask(m, R) === 127) last += 7;                            // 모두 쉬는 주만큼 늦어진다
+    var end = VR.dateOf(last);
+    var head = '<b>' + (plan ? '남은 단어 ' + fmtN(rem) : '전체 ' + fmtN(REAL)) + '개 → ' + wk + '주</b> · 하루 ' + (hi !== lo ? lo + '~' : '') + hi + '개' +
+      (offs.length ? '(매주 쉬는 ' + offs.map(function (d) { return WDN[d]; }).join('·') + '요일 제외)' : '');
     var note = '';
     if (pc) {
       var nc = cut.day === 0 ? pc.k : pc.k + 1;                          // 바꾼 뒤 현재 주차(0부터)
@@ -11478,7 +11806,7 @@ function makeLevel(L, shell) {
   }
 
   /* ---------- 오늘의 학습(허브 맨 위, 2026.12.18) ----------
-     오늘의 목표(주차별 목표 ÷ 7, 올림)와 이번 주차 학습 버튼을 허브 첫 화면에 둔다. 농장 카드는 이 카드와 「오늘 복습」 아래로 내렸고,
+     오늘의 목표(주차별 목표 ÷ 7, 올림. 쉬는 날이 있는 주에는 공부하는 날 수로 나눔)와 이번 주차 학습 버튼을 허브 첫 화면에 둔다. 쉬는 날에는 목표 대신 쉬는 날이라고 보인다. 농장 카드는 이 카드와 「오늘 복습」 아래로 내렸고,
      농장 카드에서는 오늘의 목표 칸을 빼고(noGoal) 단어 퀴즈와 돌보기 버튼만 둔다.
      오늘 학습한 수는 농장의 오늘의 목표(farmInfo)·목차의 오늘 할 것(noteToday)과 같은 셈이다(오늘 알아요·몰라요를 누른 단어). */
   function todayCount() {
@@ -11488,11 +11816,12 @@ function makeLevel(L, shell) {
   }
   function farmOn() { var VF = window.VokaFarm; return !!(VF && VF.has(BASE.id) && !(VF.off && VF.off(BASE.id))); }
   function todayCard(cw, cs) {
-    var q = plan.target ? Math.ceil(plan.target / 7) : 0, n = todayCount(), done = q > 0 && n >= q, soda = farmOn() ? (window.VokaFarm.goalSoda || 30) : 0;
-    var goal = !q ? '' :
+    var T = VSRS.today(), days = VR.days(T), q = VR.quota(plan.target, T), n = todayCount(), done = q > 0 && n >= q, soda = farmOn() ? (window.VokaFarm.goalSoda || 30) : 0;
+    var goal = !q ? '' : VR.is(T) && !done ?
+      '<div class="td-rest"><b>오늘은 쉬는 날입니다</b><span>쉬어도 ' + (soda ? '연속 학습일과 연속 목표는' : '연속 학습일은') + ' 끊기지 않습니다.' + (n ? ' 오늘 ' + fmtN(n) + '단어를 학습했습니다.' : '') + '</span></div>' :
       '<div class="m td-goal' + (done ? ' done' : '') + '"><span>오늘의 목표 <b>' + (done ? '달성' + (soda ? ' · SODA&nbsp;+' + soda : '') : Math.min(n, q) + ' / ' + q + ' 단어') + '</b></span>' +
       bar(Math.round(Math.min(n, q) / q * 100), done ? 'b3' : '') + '</div>' +
-      '<p class="muted td-note">' + (done ? '오늘 ' + fmtN(n) + '단어를 학습했습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(plan.target) + '개 ÷ 7).' + (soda ? ' 채우면 SODA&nbsp;+' + soda + ', 농장 동물들이 배불리 먹습니다.' : '')) + '</p>';
+      '<p class="muted td-note">' + (done ? '오늘 ' + fmtN(n) + '단어를 학습했습니다.' : '오늘 알아요·몰라요로 학습한 단어(주 ' + fmtN(plan.target) + '개 ÷ ' + (days < 7 ? '이번 주에 공부하는 ' + days + '일' : 7) + ').' + (soda ? ' 채우면 SODA&nbsp;+' + soda + ', 농장 동물들이 배불리 먹습니다.' : '')) + '</p>';
     return '<section class="card today"><h2>오늘의 학습</h2>' + goal +
       '<button class="btn primary big" data-open="' + plan.cur + '">' + (plan.cur + 1) + '주차 학습하기</button>' +
       '<p class="muted td-wk">' + (plan.cur + 1) + '주차 · 단어 ' + rangeOf(cw) + ' · 학습됨 ' + cs.learned + '/' + cs.size + ' · 테스트 통과 ' + cs.test + '/' + cs.size + '</p></section>';
@@ -11502,10 +11831,10 @@ function makeLevel(L, shell) {
   function todayNow() {
     try {
       shell.tick++;
-      var q = plan && plan.target ? Math.ceil(plan.target / 7) : 0, n = todayCount(), soda = 0, fi = farmInfo();
+      var T = VSRS.today(), q = plan ? VR.quota(plan.target, T) : 0, n = todayCount(), soda = 0, fi = farmInfo();
       if (fi) { var r = window.VokaFarm.goal(fi, true); if (r === 'new' || r === 'done') soda = window.VokaFarm.goalSoda || 30; }
       noteToday();
-      return { quota: q, today: n, soda: soda };
+      return { quota: VR.is(T) && n < q ? 0 : q, today: n, soda: soda };      // 쉬는 날에는 남은 수를 재촉하지 않는다(채웠으면 보인다)
     } catch (e) { return null; }
   }
 
@@ -11521,11 +11850,21 @@ function makeLevel(L, shell) {
     var minPts = S.keys.map(function (d) { return [d, Math.round(S.days[d].ms / 60000)]; }).filter(function (p) { return p[1] > 0; });
     var ratePts = S.keys.map(function (d) { return [d, S.days[d].rated]; }).filter(function (p) { return p[1] > 0; });
     var accPts = S.keys.filter(function (d) { return S.days[d].tn > 0; }).map(function (d) { return [d, Math.round(S.days[d].tc / S.days[d].tn * 100)]; });
+    /* 쉬는 날을 정한 학생에게는 지금 주차부터 공부하는 주(월–일)와 쉬는 날, 하루 단어 수를 함께 보인다. 모두 쉬는 주는 한 줄로 끼운다 */
+    var RC = VR.load(), cal = null, offs = [];
+    try { if (VR.used(VSRS.today(), RC)) { cal = calOf(RC); offs = cal.off.slice(); } } catch (e) { cal = null; }
+    var calLine = function (i) {
+      if (!cal || cal.mon[i] === undefined) return '';
+      var m = cal.mon[i], b = VR.mask(m, RC), F = i === cal.k ? fitWeek(i, RC, cal, ls.get(sk(i + 1), null) || {}) : null, c = cnt(plan.weeks[i]) / VR.left(b), lo = Math.floor(c), hi = Math.ceil(c);
+      return '<span class="wk-cal"><b>' + weekRange(m) + '</b>' + (b ? '<span>' + restNames(b) + '요일 쉼</span>' : '') +
+        (F && !F.open.length ? '' : '<span>하루 ' + (F ? perDay(F) : lo === hi ? hi : lo + '~' + hi) + '개</span>') + '</span>';
+    };
     var weekRows = plan.weeks.map(function (w, i) {
+      var skip = ''; while (cal && offs.length && cal.mon[i] > offs[0]) skip += '<div class="wk-off"><b>' + weekRange(offs.shift()) + '</b><span>쉬는 주</span></div>';
       var s = weekStats(i), lp = Math.round(s.learned / (s.size || 1) * 100), tp = Math.round(s.test / (s.size || 1) * 100);
       var isCur = i === plan.cur, past = i < plan.cur;
-      return '<div class="wk ' + (isCur ? 'cur' : '') + '"><div class="wk-h"><b>' + (i + 1) + '주차</b>' + (isCur ? '<span class="tag">진행 중</span>' : past ? '<span class="tag g">지난 주차</span>' : '') +
-        '<span class="muted">단어 ' + rangeOf(w) + ' · ' + s.size + '개</span></div>' +
+      return skip + '<div class="wk ' + (isCur ? 'cur' : '') + '"><div class="wk-h"><b>' + (i + 1) + '주차</b>' + (isCur ? '<span class="tag">진행 중</span>' : past ? '<span class="tag g">지난 주차</span>' : '') +
+        '<span class="muted">단어 ' + rangeOf(w) + ' · ' + s.size + '개</span>' + calLine(i) + '</div>' +
         '<div class="wk-b"><div class="m"><span>학습됨 ' + s.learned + '/' + s.size + '</span>' + bar(lp) + '</div><div class="m"><span>테스트 통과 ' + s.test + '/' + s.size + '</span>' + bar(tp, 'b2') + '</div></div>' +
         '<div class="wk-a"><button class="btn ' + (isCur ? 'primary' : '') + '" data-open="' + i + '">학습하기</button>' + (isCur ? '' : '<button class="btn ghost" data-cur="' + i + '">현재 주차로</button>') + '</div></div>';
     }).join('');
@@ -11533,7 +11872,7 @@ function makeLevel(L, shell) {
     if (cs.learned >= cs.size && plan.cur < plan.weeks.length - 1) hint = '<div class="banner">이번 주차 단어를 모두 학습했어요. <button class="btn primary" data-cur="' + (plan.cur + 1) + '">' + (plan.cur + 2) + '주차로 넘어가기</button></div>';
     hub.innerHTML =
       '<div class="wrap"><header class="hd"><img class="logo" src="' + window.__LOGO + '" alt=""><div><h1>' + TITLE + '</h1><p class="sub">' + (name() ? esc(name()) + ' · ' : '') + '주 ' + plan.target + '개 목표 · 총 ' + plan.weeks.length + '주 (' + fmtN(REAL) + '단어)</p>' + syncBadge() + '</div>' +
-      '<div class="hd-a"><button class="btn" id="btn-levels">← 레벨 선택</button> <button class="btn" id="btn-goal">목표 수정</button></div></header>' + modeBar() + hint +
+      '<div class="hd-a"><button class="btn" id="btn-levels">← 레벨 선택</button> <button class="btn" id="btn-goal">목표 수정</button> <button class="btn" id="btn-rest">쉬는 날</button></div></header>' + modeBar() + hint +
       todayCard(cw, cs) +
       srsCard() +
       '<section class="card" id="voka-er" hidden></section>' +
@@ -11550,7 +11889,7 @@ function makeLevel(L, shell) {
       '<div><h3>일별 학습한 단어 수 (알아요·몰라요 체크)</h3>' + barChart({ label: '일별 학습 단어', pts: ratePts, color: '#173E7D', tfmt: function (v) { return v + '개'; } }) + '</div></div>' +
       '<h3>일별 테스트 정답률 (%) <small>한 번에 전체 확인한 테스트 기준</small></h3>' + lineChart({ label: '일별 정답률', series: [{ pts: accPts, color: '#2B7A4B' }], ymax: 100, yfmt: function (v) { return Math.round(v); } }) +
       '</section>' +
-      '<section class="card"><h2>주차별 진행</h2><div class="wks">' + weekRows + '</div></section>' +
+      '<section class="card"><div class="wk-top"><h2>주차별 진행</h2><button class="btn" id="btn-rest2">' + CAL_ICON + '쉬는 날 설정</button></div><div class="wks">' + weekRows + '</div></section>' +
       '<section class="card"><h2>데이터 관리</h2>' + syncNote('dash', '<p class="muted">모든 기록은 이 브라우저에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요. 전체 백업에는 농장(SODA·동물)도 들어 있습니다. 학습 기록 제출은 각 주차의 「기록」 탭에서 하던 그대로 사용합니다.</p>') +
       '<div class="row"><button class="btn" id="btn-bk">전체 백업 저장</button><label class="btn">전체 백업 불러오기<input type="file" id="file-bk" accept=".json,application/json" hidden></label><button class="btn danger" id="btn-reset">전체 초기화</button></div></section>' +
       '<footer class="ft">Sophia Deutsch Akademie</footer></div>';
@@ -11568,11 +11907,12 @@ function makeLevel(L, shell) {
     bindMode();
     hub.querySelectorAll('[data-cur]').forEach(function (b) { b.onclick = function () { plan.cur = parseInt(b.dataset.cur); ls.set(PK, plan); render(); }; });
     document.getElementById('btn-goal').onclick = openGoalModal;
+    document.getElementById('btn-rest').onclick = document.getElementById('btn-rest2').onclick = openRest;
     document.getElementById('btn-levels').onclick = function () { shell.levels(); };
     document.getElementById('btn-bk').onclick = backupAll;
     document.getElementById('file-bk').onchange = function (e) { restoreAll(e.target.files[0]); };
     document.getElementById('btn-reset').onclick = function () {
-      modal('<h2>전체 초기화</h2><p>모든 주차의 학습 기록과 목표 설정이 삭제됩니다. 관사·복수 훈련 기록과 농장은 그대로 남습니다.' + (window.VokaSync ? window.VokaSync.resetNote() : '') + ' 먼저 「전체 백업 저장」을 해 두세요.</p><div class="row"><button class="btn" id="m-no">취소</button><button class="btn danger" id="m-yes">삭제</button></div>', function () {
+      modal('<h2>전체 초기화</h2><p>모든 주차의 학습 기록과 목표 설정이 삭제됩니다. 관사·복수 훈련 기록, 농장, 쉬는 날은 그대로 남습니다.' + (window.VokaSync ? window.VokaSync.resetNote() : '') + ' 먼저 「전체 백업 저장」을 해 두세요.</p><div class="row"><button class="btn" id="m-no">취소</button><button class="btn danger" id="m-yes">삭제</button></div>', function () {
         document.getElementById('m-no').onclick = closeModal;
         document.getElementById('m-yes').onclick = function () {
           var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i));
@@ -11594,7 +11934,8 @@ function makeLevel(L, shell) {
        이미 복습 테스트를 통과한 이월 단어가 다시 나왔다. 새로 나눈 다음 주차부터는 열 때 이월 단어를 뽑는다(carryInit 을 그 주차부터 지움).
      · 다시 나눈 주차의 기록은 단어 자리를 따라 옮긴다: 학습됨·오답·복습 완료·한→독 주관식 통과. 객관식·독→한 답과 Day 안 누적 복습 결과는 Day 구성이 바뀌므로 옮기지 않는다. */
   /* 이번 주차(i)를 어디서 나눌지. 반환 { at: 나눌 자리(레벨 자리 번호), day: 공부를 마친 Day 수(0 = 처음부터, 7 = 모두 마침), kept: 이번 주차에 남는 실제 단어 수 }.
-     Day 는 화면의 Day(빈 자리를 뺀 실제 단어를 7일에 나눈 것). 공부했는지는 이 주차 기록으로 본다 */
+     Day 는 화면의 Day(빈 자리를 뺀 실제 단어를 7일에, 쉬는 날이 있으면 공부하는 날에 나눈 것. dayView). 공부했는지는 이 주차 기록으로 본다.
+     지나간 쉬는 날의 단어를 뒤 Day 로 보내 단어 순서와 Day 순서가 다른 주차는 처음 배정의 Day 로 센다(나눌 자리는 단어 순서의 한 점이어야 하므로) */
   function weekCut(i) {
     var w = plan && plan.weeks[i]; if (!w) return { at: 0, day: 0, kept: 0 };
     var st = ls.get(sk(i + 1), null) || {};
@@ -11606,15 +11947,14 @@ function makeLevel(L, shell) {
       var x = k.match(/^fkd-(\d+)-(n|r)-(\d+)$/); if (!x) return;
       var g = x[2] === 'n' ? offOf(disk, +x[1]) + (+x[3]) : +x[3]; if (g < w.size) seen[g] = 1;
     });
-    var real = []; for (var g = 0; g < w.size; g++) if (SEQ[w.start + g]) real.push(g);
-    var ds = spread(real.length), o = 0, d = 0;
+    var real = realOf(w), V = dayView(w), ds = V.order.every(function (g, q) { return g === real[q]; }) ? V.sizes : spread(real.length), o = 0, d = 0;
     for (; d < 7; d++) {
       var miss = 0; for (var q = o; q < o + ds[d]; q++) if (!seen[real[q]]) miss++;
       if (miss > Math.floor(ds[d] / 10)) break;                          // 90% 넘게 공부하지 않은 첫 Day
       o += ds[d];
     }
-    if (d === 0) return { at: w.start, day: 0, kept: 0 };
     if (d >= 7) return { at: w.start + w.size, day: 7, kept: real.length };
+    if (!o) return { at: w.start, day: 0, kept: 0 };                       // 마친 Day 가 없음(그 앞은 쉬는 날뿐)
     var k = o; while (k < o + ds[d] && seen[real[k]]) k++;                 // 그 Day 앞부분에서 이어 공부한 단어까지 남긴다
     return { at: w.start + real[k], day: d, kept: k };
   }
@@ -11711,6 +12051,111 @@ function makeLevel(L, shell) {
     ls.set(PK, plan);
   }
 
+  /* ---------- 쉬는 날 달력 ----------
+     허브(머리말의 「쉬는 날」, 주차별 진행의 「쉬는 날 설정」)와 주차 학습 화면(Day 목록 아래의 「쉬는 날 설정」)에서 연다.
+     날짜를 누르면 그날, 요일을 누르면 매주, 왼쪽의 주차를 누르면 한 주를 모두 쉰다. 지난주까지는 고칠 수 없다. 「저장」을 눌러야 적힌다.
+     저장하면 허브는 다시 그리고, 주차 학습 화면은 지금 기록을 저장한 뒤 새 배정으로 다시 연다(relaunch) */
+  var CAL_ICON = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5"/><path d="M3 8.5h14M7 2.8v3.4M13 2.8v3.4M8 12.8h4"/></svg>';
+  function openRest() {
+    if (!plan) return;
+    shell.tick++;                                                       // 방금 공부한 기록까지 새로 읽는다
+    var R = VR.copy(VR.load()), was = JSON.stringify(R), T = VSRS.today(), m0 = VR.mon(T), cal = calOf(R);
+    var here = curWeek !== null && cal.mon[curWeek] !== undefined ? curWeek : cal.k, focus = cal.mon[here], warn = '';
+    var b0 = VR.dateOf(focus + 6), y = b0.getFullYear(), mo = b0.getMonth(), ym0 = VR.dateOf(m0 + 6), max = ym0.getFullYear() * 12 + ym0.getMonth() + 12;
+    var el = function (id) { return document.getElementById(id); };
+    var arrow = function (p) { return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + p + '"/></svg>'; };
+    function gridStart() { return VR.mon(VSRS.dnum(new Date(y, mo, 1).getTime())); }
+    function cell(n, i) {
+      var d = VR.dateOf(n), on = VR.is(n, R), day = d.getDate(), past = n < m0;
+      return '<button type="button" class="rc-d' + (on ? ' on' : '') + (n === T ? ' today' : '') + '" data-d="' + n + '"' + (past ? ' disabled' : '') + ' aria-pressed="' + on + '" aria-label="' + (d.getMonth() + 1) + '월 ' + day + '일 ' + WDN[i % 7] + '요일' + (n === T ? ', 오늘' : '') + (on ? ', 쉬는 날' : '') + '">' +
+        (day === 1 || i === 0 ? '<span class="md">' + (d.getMonth() + 1) + '/' + day : '<span>' + day) + '</span>' + (on ? '<i>쉼</i>' : '') + '</button>';
+    }
+    function info() {
+      if (warn) return warn;
+      var b = VR.mask(focus, R), i = cal.by[focus], head = '<b>' + (i === undefined ? '' : (i + 1) + '주차 · ') + weekRange(focus) + '</b><br>', nx, F;
+      if (i === undefined) {
+        for (nx = cal.k; nx < plan.weeks.length && cal.mon[nx] < focus; nx++);
+        return head + (b === 127 ? '한 주를 모두 쉽니다.' : '이 주에는 배정된 주차가 없습니다.') + (nx < plan.weeks.length ? ' ' + (nx + 1) + '주차는 ' + weekRange(cal.mon[nx]) + '에 공부합니다.' : '');
+      }
+      F = fitWeek(i, R, cal, ls.get(sk(i + 1), null) || {});
+      if (F.stuck) return head + '이 주에는 공부할 날이 더 없어서, 남은 단어 ' + F.stuck + '개는 그대로 두었다가 다음 주에 이어서 나눕니다.';
+      if (!F.open.length) return head + '이 주차의 단어를 모두 공부했습니다.';
+      var all = VR.left(b), rem = F.open.length;
+      return head + (rem < all ? '남은 공부하는 날 ' + rem + '일' : '공부하는 날 ' + all + '일') + ', 하루 ' + perDay(F) + '개' +
+        (all <= 2 && rem === all ? '<br>한 주를 모두 쉬면 ' + (i + 1) + '주차가 다음 주로 넘어갑니다.' : '');
+    }
+    function draw(keep) {
+      cal = calOf(R);
+      var g0 = gridStart(), h = '<div class="rc-r"><span class="rc-k">매주</span>', r, d;
+      for (d = 0; d < 7; d++) h += '<button type="button" class="rc-w' + (R.w[d] ? ' on' : '') + '" data-w="' + d + '" aria-pressed="' + !!R.w[d] + '" aria-label="매주 ' + WDN[d] + '요일 쉬기">' + WDN[d] + '</button>';
+      h += '</div>';
+      for (r = 0; r < 6; r++) {
+        var m = g0 + r * 7, i = cal.by[m], off = VR.mask(m, R) === 127, past = m < m0;
+        h += '<div class="rc-r' + (past ? ' past' : '') + (cal.mon[here] === m ? ' cur' : '') + '">' + (past ? '<span class="rc-k"></span>' :
+          '<button type="button" class="rc-k' + (off ? ' on' : '') + '" data-m="' + m + '" aria-pressed="' + off + '" aria-label="' + weekRange(m) + (i === undefined ? '' : ' ' + (i + 1) + '주차') + ' 한 주 모두 쉬기">' + (off ? '쉬는 주' : i === undefined ? '–' : (i + 1) + '주차') + '</button>');
+        for (d = 0; d < 7; d++) h += cell(m + d, r * 7 + d);
+        h += '</div>';
+      }
+      el('rc-g').innerHTML = h;
+      el('rc-m').textContent = y + '년 ' + (mo + 1) + '월';
+      el('rc-prev').disabled = g0 <= m0; el('rc-next').disabled = y * 12 + mo >= max;
+      el('rc-info').innerHTML = info(); warn = '';
+      el('rc-clear').hidden = !VR.used(T, R);
+      if (keep) { var k = el('rc-g').querySelector(keep); if (k) k.focus({ preventScroll: true }); }
+    }
+    function move(x) { mo += x; if (mo < 0) { mo = 11; y--; } else if (mo > 11) { mo = 0; y++; } draw(); }
+    modal('<div class="rc" id="rc" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="rc-t"><h2 id="rc-t">쉬는 날</h2>' +
+      '<p class="muted">날짜를 누르면 그날, 요일을 누르면 매주, 왼쪽의 주차를 누르면 한 주를 쉽니다. 쉬는 날의 단어는 그 주의 다른 날로 나뉩니다.</p>' +
+      '<div class="rc-nav"><button type="button" id="rc-prev" aria-label="이전 달">' + arrow('M12.5 4.5L7 10l5.5 5.5') + '</button><b id="rc-m" aria-live="polite"></b><button type="button" id="rc-next" aria-label="다음 달">' + arrow('M7.5 4.5L13 10l-5.5 5.5') + '</button></div>' +
+      '<div class="rc-g" id="rc-g"></div><div class="goalinfo rc-info" id="rc-info" role="status"></div>' +
+      '<div class="row rc-act"><button type="button" class="btn rc-x" id="rc-clear">모두 지우기</button><button type="button" class="btn" id="m-no">취소</button><button type="button" class="btn primary" id="m-yes">저장</button></div></div>', function () {
+      modalEl.classList.add('rc-ov');
+      modalEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeModal(); } });
+      el('rc-prev').onclick = function () { move(-1); };
+      el('rc-next').onclick = function () { move(1); };
+      el('rc-g').onclick = function (e) {
+        var b = e.target.closest('button'), a = b && !b.disabled ? b.dataset : null, i, on, m; if (!a) return;
+        if (a.d) { m = +a.d; VR.setDay(R, m, !VR.is(m, R)); focus = VR.mon(m); draw('[data-d="' + a.d + '"]'); }
+        else if (a.w) {
+          on = !R.w[a.w];
+          if (on && Object.keys(R.w).length >= 6) warn = '매주 하루는 공부하는 날로 두어야 합니다. 한 주만 모두 쉬려면 왼쪽의 주차를 누르세요.';
+          else VR.setWeekly(R, +a.w, on, T);
+          draw('[data-w="' + a.w + '"]');
+        } else if (a.m) {
+          m = +a.m; on = VR.mask(m, R) !== 127;
+          for (i = 0; i < 7; i++) VR.setDay(R, m + i, on);
+          focus = m; draw('[data-m="' + a.m + '"]');
+        }
+      };
+      el('rc-clear').onclick = function () { VR.clear(R, T); draw(); el('rc').focus({ preventScroll: true }); };
+      el('m-no').onclick = closeModal;
+      el('m-yes').onclick = function () {
+        var ch = JSON.stringify(R) !== was; closeModal(); if (!ch) return;
+        if (!VR.save(R)) { modal('<h2>저장하지 못했습니다</h2><p>이 브라우저의 저장 공간이 가득 찼습니다. 레벨 선택 화면의 「저장 공간」에서 지난 기록을 정리한 뒤 다시 정해 주세요.</p><div class="row"><button class="btn primary" id="m-no">확인</button></div>', function () { el('m-no').onclick = closeModal; }); return; }
+        shell.tick++;
+        if (curWeek !== null) relaunch(); else render();
+      };
+      draw(); el('rc').focus({ preventScroll: true });
+    });
+  }
+  /* 주차 학습 화면에서 쉬는 날을 바꾼 뒤: 허브로 나갈 때(backToHub)와 같은 방법으로 지금 기록을 저장하고, 같은 주차를 새 배정으로 다시 연다 */
+  function relaunch() {
+    if (curWeek === null) return;
+    var i = curWeek;
+    try { window.dispatchEvent(new Event('pagehide')); } catch (e) {}
+    fab.disabled = true;
+    modal('<p role="status" style="margin:0">쉬는 날을 반영하고 있습니다…</p>');
+    setTimeout(function () {
+      closeModal(); fab.disabled = false;
+      if (curWeek !== i) return;
+      window.__VOKA_NO_FLUSH = true;
+      try { if (window.__ENGINE_ROOT) window.__ENGINE_ROOT.unmount(); } catch (e) {}
+      window.__ENGINE_ROOT = null; rootEl.innerHTML = '';
+      plan = grow(ls.get(PK, null));
+      if (plan && plan.weeks[i]) launch(i); else { curWeek = null; rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine', 'voka-exam', 'voka-full'); document.title = LINK; hub.style.display = ''; render(); }
+    }, 900);
+  }
+
   /* ---------- 이월: 지난 주차 미해결 단어 자동 이월 ---------- */
   function unresolvedBefore(i) {
     var map = {}, find = byDe(L.allWords || L.words), C = canon();
@@ -11755,6 +12200,12 @@ function makeLevel(L, shell) {
     var sp = VokaSpan.of(st);
     if (sp && !VokaSpan.same(sp, w)) st = VokaSpan.convert(st, sp, w);
     VokaSpan.mark(st, w);
+    /* 그 주의 쉬는 날이 배정할 때와 다르면 공부하는 날에 단어를 다시 나눈다(fitWeek). 기록을 옮겨 적기(아래) 전에 해야 이 주차에서 공부한 단어를 가려낼 수 있다 */
+    var RR = VR.load(), F = null;
+    try {
+      F = fitWeek(i, RR, calOf(RR), st);
+      if (F && (F.lay !== F.was || F.mask !== (+w.rest || 0))) { applyFit(i, F, st); ls.set(PK, plan); }
+    } catch (e) { F = null; }                       // 셈이 되지 않으면 지금 배정 그대로 연다
     window.__SPAN = [w.start, w.size];
     window.__VOKA_FIRST_AT = VUNDO.at(L, shell.twin ? shell.twin(L) : null);   // 주차 학습 화면이 기록을 읽을 때 쓴다(허브가 되돌려 적지 못한 기록)
     if (!st.name && name()) st.name = name();
@@ -11786,10 +12237,14 @@ function makeLevel(L, shell) {
     window.__VOKA_SAY = sayMap(L.allWords || L.words);
     var slice = W.slice(w.start, w.start + w.size), holes = [];
     slice.forEach(function (x, g) { if (!x) holes.push(g); });
-    window.WORDS_DATA = slice.filter(function (x) { return !!x; });
-    window.DAY_SIZES = spread(window.WORDS_DATA.length);
-    /* 저장 형식: 자리 수 size, 날짜별 자리 수 sizes, 빈 자리 holes. 빈 자리가 없으면 화면 번호 = 저장 번호 */
-    window.__DISK = { size: w.size, sizes: spread(w.size), holes: holes };
+    /* 화면의 Day 구성: 쉬는 날을 정한 적이 없으면 단어를 순서대로 7일에 나눈 것(예전과 같음) */
+    var DV = dayView(w), off = F ? F.mask : (+w.rest || 0);
+    window.WORDS_DATA = DV.order.map(function (g) { return slice[g]; });
+    window.DAY_SIZES = DV.sizes;
+    window.DAY_REST = DV.sizes.map(function (n, d) { return off & (1 << d) || (DV.lay && !n) ? 1 : 0; });
+    window.__VOKA_REST_OPEN = openRest;
+    /* 저장 형식: 자리 수 size, 날짜별 자리 수 sizes, 빈 자리 holes. 빈 자리가 없고 다시 나누지 않았으면(order 없음) 화면 번호 = 저장 번호 */
+    window.__DISK = { size: w.size, sizes: spread(w.size), holes: holes, order: DV.lay ? DV.order : null };
     window.__WORD_BY_ID = function (id) { var b = L.base || L; return (b.seq || b.words)[id] || null; };
     window.DAY_NAMES = ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'];
     window.LAYOUT_VERSION = 6; window.INDEX_MAP = {};
