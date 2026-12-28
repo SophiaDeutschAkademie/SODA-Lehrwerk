@@ -1039,11 +1039,16 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
 <!-- ===== /접속자 카운터 ===== -->
 <!-- ===== 회원 버튼 (표지 「회원 가입 · 로그인」, 목차 「회원」) ===== -->
 <script>
-/* Lehrwerk 회원(konto/)으로 로그인하면 표지와 목차의 회원 버튼에 아이디를 보여 줍니다. 서버·화면 설명은 README 「회원」.
-   로그인 정보는 localStorage 'soda-member:session'에 있고, 이 스크립트는 읽기만 합니다. */
+/* 로그인하면 표지와 목차의 회원 버튼에 아이디를 보여 줍니다. 서버·화면 설명은 README 「회원」.
+   로그인 정보는 localStorage에 있고, 이 스크립트는 읽기만 합니다: 학습 포탈 'soda-portal:session'(학습 포탈이나 konto/에서 로그인), Lehrwerk 회원 'soda-member:session'(konto/).
+   둘 다 있으면 학습 기록을 저장하는 쪽(sync.js와 같은 순서: 학습 포탈 학생 → 회원)이고, 관리자 화면에서 남긴 선생님 로그인(t)만 있으면 「관리자」입니다. */
 (function(){
-  var KEY='soda-member:session';
-  function who(){ try{ var m=JSON.parse(localStorage.getItem(KEY)||'null'); return m&&m.v===1&&typeof m.login==='string'&&m.exp>Date.now()?m.login:''; }catch(e){ return ''; } }
+  var KEY='soda-member:session', PKEY='soda-portal:session';
+  function get(k){ try{ var o=JSON.parse(localStorage.getItem(k)||'null'); return o&&o.v===1&&o.exp>Date.now()?o:null; }catch(e){ return null; } }
+  function who(){
+    var p=get(PKEY), m=get(KEY), id=p&&p.sid&&!p.t?String(p.id||p.name||'').replace(/\s+/g,' ').trim():'';
+    return id||(m&&typeof m.login==='string'&&m.login)||(p&&p.t?'관리자':'');
+  }
   function paint(){
     var id=who(), els=document.querySelectorAll('[data-mem]');
     for(var i=0;i<els.length;i++){
@@ -1055,8 +1060,9 @@ html[data-theme="dark"] .ntc .nb,html[data-theme="dark"] .nt-tag.new,html[data-t
     }
   }
   paint();
-  window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===null) paint(); });
+  window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===PKEY||e.key===null) paint(); });
   window.addEventListener('pageshow',paint);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(); });   /* 학습 포탈 로그인은 12시간 뒤에 끝남 */
 })();
 </script>
 <!-- ===== /회원 버튼 ===== -->

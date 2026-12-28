@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""로그인 시험: python3 tools/lern-test/konto.test.py [SODA-LERNPORTAL 폴더]
+
+회원 화면(konto/)에서 회원 아이디와 학습 포탈 아이디로 로그인해 봅니다. 가장 중요한 것은 첫 묶음입니다: 같은 학생이 학습 포탈에서 로그인한 결과와
+회원 화면에서 로그인한 결과(브라우저에 남는 로그인 정보, 저장 서버 · 말하기 서버로 간 요청)가 같은지 견줍니다. 학습 포탈의 로그인을 고친 뒤에 실행하면
+회원 화면도 고쳐야 하는지 바로 드러납니다.
+학생은 이 시험이 만드는 가짜 학생이고, 회원 서버와 저장 서버는 실제 코드를 시험용 D1으로 돌립니다(konto-server.mjs). 말하기 서버만 흉내 내며, 바깥으로 나가는 요청은 모두 막습니다.
+준비: pip install playwright cryptography, Node 22.5 이상, 크롬(환경 변수 CHROME, 없으면 /usr/bin/google-chrome), SODA-LERNPORTAL 저장소(적지 않으면 이 저장소 옆 폴더)."""
+import atexit, base64, hashlib, json, mimetypes, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from playwright.sync_api import sync_playwright
+HERE = os.path.dirname(os.path.abspath(__file__)); LW = os.path.dirname(os.path.dirname(HERE)); UP = os.path.dirname(LW)
+PO = next((d for d in sys.argv[1:] + [UP + '/SODA-LERNPORTAL', UP + '/soda-lernportal'] if os.path.isfile(d + '/sync.js')), None) or sys.exit('SODA-LERNPORTAL 폴더를 적어 주세요')
+ORG = 'https://sophiadeutschakademie.github.io'; HOME = ORG + '/SODA-Lehrwerk/'; KONTO = HOME + 'konto/'; PORTAL = ORG + '/SODA-LERNPORTAL/'
+PORT = 8791; API = f'http://127.0.0.1:{PORT}'
+for t, e in (('text/javascript', '.js'), ('font/woff2', '.woff2')): mimetypes.add_type(t, e)
+
+# ── 가짜 학생 파일(형식은 SODA-LERNPORTAL tools/hareport.py 와 같음)
+TMP = tempfile.mkdtemp(); atexit.register(shutil.rmtree, TMP, True); DATA = TMP + '/data'; os.makedirs(DATA); W = {}
+def sid_of(s): return hashlib.pbkdf2_hmac('sha256', re.sub(r'\s+', '', unicodedata.normalize('NFKC', s)).lower().encode(), b'ha-report-id-v1', 200000, dklen=10).hex()
+def put(name, pw, obj):
+    sid, salt, iv = sid_of(name), os.urandom(16), os.urandom(12); key = hashlib.pbkdf2_hmac('sha256', pw.encode(), salt, 600000, dklen=32)
+    open(f'{DATA}/{sid}.bin', 'wb').write(salt + iv + AESGCM(key).encrypt(iv, json.dumps({'name': name, 'exams': [], 'reports': [], 'voka': [], **obj}).encode(), sid.encode()))
+    W[name] = {'name': name, 'pw': pw, 'sid': sid, 'k': base64.b64encode(key).decode()}
+put('홍길동', 'Abcde23456Fghij78kLm', {'level': 'A2', 'grammatik': []}); put('김두리', 'Zxcvb98765Qwert43pAs', {'level': 'B1', 'sprechen': {'id': 'sprech-duri', 'pw': 'nur-ein-test'}})
+put('Anna Weber', 'Mnbvc24680Lkjhg97qRs', {'level': 'B2'}); put('시험관리자', 'Nur-Ein-Test-2026', {'role': 'admin', 'level': '-', 'teacher': {'sid': '0' * 20, 'k': 'bnVyIGVpbiBUZXN0'}})
+put('새관리자', 'Nur-Ein-Test-2027', {'role': 'admin', 'level': '-'}); open(f'{DATA}/{sid_of("지운학생")}.bin', 'wb').write(os.urandom(4000))
+json.dump(W, open(TMP + '/info.json', 'w'))
+srv = subprocess.Popen(['node', HERE + '/konto-server.mjs', str(PORT), PO, DATA, TMP + '/info.json'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True); atexit.register(srv.kill)
+assert 'ready' in srv.stdout.readline()
+WEB = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+def api(p): return json.loads(WEB.open(API + p).read())
+def sql(db, q): return api(f'/__sql?db={db}&q=' + urllib.parse.quote(q))
+
+# ── 브라우저: 이 사이트의 파일은 두 저장소에서, 서버로 가는 요청은 시험 서버로
+SERVER = {'https://soda-members.windschlaf.workers.dev': '/m', 'https://soda-sync.windschlaf.workers.dev': '/s', 'https://sprechen.windschlaf.workers.dev': '/sp'}
+def new(br, w=390, h=844):
+    c = br.new_context(viewport={'width': w, 'height': h}, locale='ko-KR', timezone_id='Asia/Seoul', service_workers='block'); c.cut = False; c.errs = []
+    def handle(r):
+        q, u = r.request, r.request.url
+        for a, b in SERVER.items():
+            if not u.startswith(a): continue
+            try: x = WEB.open(urllib.request.Request(API + b + u[len(a):], data=q.post_data_buffer if q.method == 'POST' else None, method=q.method, headers={'Origin': ORG, 'Content-Type': q.headers.get('content-type', 'text/plain')}), timeout=30)
+            except urllib.error.HTTPError as e: x = e
+            except Exception: return r.abort()
+            return r.fulfill(status=x.status, body=x.read(), headers={k: v for k, v in x.headers.items() if k.lower().startswith(('content-type', 'access-control', 'cache'))})
+        p = urllib.parse.unquote(urllib.parse.urlparse(u).path)
+        if not u.startswith(ORG) or (c.cut and '/data/' in p): return r.abort()
+        for a, b in (('/SODA-LERNPORTAL/data/', DATA + '/'), ('/SODA-LERNPORTAL/', PO + '/'), ('/SODA-Lehrwerk/', LW + '/')):
+            if p.startswith(a):
+                f = b + p[len(a):]; f += 'index.html' if f.endswith('/') else ''
+                if os.path.isfile(f): return r.fulfill(status=200, body=open(f, 'rb').read(), content_type=mimetypes.guess_type(f)[0] or 'application/octet-stream')
+        return r.fulfill(status=404, body='404')
+    c.route('**/*', handle); c.on('weberror', lambda e: c.errs.append(str(e.error))); return c
+# sync.js가 지켜보지 않는 읽기(_get)로 봅니다. 보통의 getItem으로 읽으면 「이 페이지가 쓰는 값」이 되어 페이지가 새로 불러와집니다
+def ls(g, k): return g.evaluate("k=>{const v=window.SodaSync&&SodaSync._get?SodaSync._get(k):localStorage.getItem(k);try{return JSON.parse(v)}catch(e){return v}}", k)
+fails = []; n = 0
+def ok(c, m):
+    global n; n += 1; print(('ok   ' if c else 'FAIL ') + m)
+    if not c: fails.append(m)
+def login(g, id, pw):
+    g.fill('#liId', id); g.fill('#liPw', pw); g.click('#liBtn')
+    g.wait_for_function("!document.getElementById('liBtn').disabled && (/err/.test(document.getElementById('liMsg').className) || !document.getElementById('account').hidden)", timeout=30000)
+def out(g): g.click('#acOut'); g.wait_for_selector('#fLogin:not([hidden])')
+def none(g): return ls(g, 'soda-portal:session') is None and ls(g, 'soda-member:session') is None
+
+# ── 로그인한 뒤 브라우저에 남은 것과 서버로 간 요청. 시각과 토큰, 격언 번호(q)는 견주지 않음
+KEYS = ['session', 'sync', 'gk', 'gate', 'seen', 'spn']
+def result(g):
+    o = {k: ls(g, 'soda-portal:' + k) for k in KEYS}; o['zert'] = ls(g, 'soda-sprechen:zert'); o['owner'] = (ls(g, 'soda-sync:s') or {}).get('owner'); s = o['session'] or {}
+    o['12h'] = s.get('exp', 0) - s.get('at', 0) == 12 * 3600000
+    for k, drop in (('session', 'at exp q'), ('sync', 'at tok exp'), ('seen', 't')):
+        for d in drop.split(): (o[k] or {}).pop(d, None)
+    if o['gate']: o['gate'] = o['gate'].split('|')[::2]
+    if o['spn']: o['spn'] = list(o['spn'])
+    o['calls'] = sorted(json.dumps([x['w'], x['p'], x['b'], x['st']], ensure_ascii=False, sort_keys=True) for x in api('/__log') if x['m'] == 'POST' and (x['w'] == 'sp' or x['p'] == '/token'))
+    return o
+
+with sync_playwright() as pw:
+    br = pw.chromium.launch(executable_path=os.environ.get('CHROME', '/usr/bin/google-chrome'), args=['--no-sandbox', '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'])
+    print('— 학습 포탈에서 로그인한 것과 같은가')
+    for typed, who, sp in [('홍길동', '홍길동', 'ok'), (' 홍 길동 ', '홍길동', 'ok'), ('김두리', '김두리', 'ok'), ('Anna Weber', 'Anna Weber', 'ok'), ('annaweber', 'Anna Weber', 'ok'), ('홍길동', '홍길동', 'no'), ('홍길동', '홍길동', 'busy'), ('시험관리자', '시험관리자', 'ok')]:
+        api('/__ctl?sp=' + sp); api('/__log')
+        c = new(br); g = c.new_page(); g.goto(PORTAL + '?next=/SODA-Lehrwerk/konto/'); g.fill('#uid', typed); g.fill('#pwi', W[who]['pw']); g.click('#go'); g.wait_for_url('**/konto/', timeout=30000); a = result(g); e = c.errs; c.close()
+        c = new(br); g = c.new_page(); g.goto(KONTO + '#login'); login(g, typed, W[who]['pw']); b = result(g); e += c.errs; c.close()
+        ok(a == b and a['12h'] and not e, f'{typed!r} (말하기 서버 {sp}): ' + ('같음' if a == b else '다름 ' + str({k: (a[k], b[k]) for k in a if a[k] != b[k]})) + (' ' + str(e) if e else ''))
+    api('/__ctl?sp=ok')
+
+    print('— 틀린 로그인')
+    c = new(br); g = c.new_page(); g.goto(KONTO + '#login'); api('/__log'); P = W['홍길동']['pw']; msg = lambda: g.inner_text('#liMsg')
+    login(g, '홍길동', P[:-1] + 'x'); m = msg(); ok('맞지 않습니다' in m and none(g), '틀린 비밀번호: ' + m)
+    login(g, '없는이름', P); ok(msg() == m, '없는 이름도 같은 글'); login(g, '지운학생', P); ok(msg() == m, '지운 학생도 같은 글')
+    login(g, 'niemand', 'falsch-123'); ok(msg() == '아이디나 비밀번호가 맞지 않습니다.' and none(g), '없는 회원 아이디: ' + msg())
+    login(g, '새관리자', W['새관리자']['pw']); ok('학습 포탈에서 로그인' in msg() and none(g), '선생님 확인 파일이 없는 관리자: ' + msg())
+    ok([(x['w'], x['p']) for x in api('/__log') if x['m'] == 'POST'] == [('m', '/login')], '틀린 학습 포탈 로그인은 어느 서버로도 가지 않음')
+    c.cut = True; login(g, '홍길동', P); ok('연결하지 못했습니다' in msg() and none(g), '연결 실패: ' + msg()); c.cut = False
+    g.fill('#liId', '홍길동'); g.click('#toRecover'); ok('선생님께' in msg() and g.is_visible('#fLogin'), '한글 이름으로 「비밀번호를 잊었어요」: ' + msg())
+    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close()
+
+    print('— 회원 로그인은 그대로인가, 한 기기를 번갈아 쓰면')
+    KEY = 'soda-fehler:v1'; c = new(br); g = c.new_page(); g.goto(KONTO); ok(g.is_visible('#fSignup') and g.is_visible('#toLogin'), '처음 온 기기는 회원 가입 탭과 수강생 안내')
+    g.fill('#suId', 'mina.kim'); g.fill('#suPw', 'nur-ein-test'); g.fill('#suPw2', 'nur-ein-test'); g.check('#suAge'); g.check('#suAgree'); g.click('#suBtn'); g.wait_for_selector('#codeView:not([hidden])', timeout=30000); rc = g.inner_text('#codeBox')
+    q = c.new_page(); q.goto(PORTAL); q.fill('#uid', '김두리'); q.fill('#pwi', W['김두리']['pw']); q.click('#go'); q.wait_for_selector('#hgo', timeout=30000); q.wait_for_timeout(1000)
+    ok(g.is_visible('#codeView') and g.inner_text('#codeBox') == rc, '다른 탭에서 학습 포탈에 로그인해도 복구 코드 화면이 그대로')
+    g.check('#codeKept'); g.click('#codeDone'); ok(g.inner_text('#acId') == '김두리' and 'mina.kim' in g.inner_text('#portalNote') and g.is_hidden('#secOut'), '둘 다 로그인: 학습 포탈 계정이 먼저'); q.click('#out'); q.wait_for_selector('#lf')
+    g.wait_for_function("document.getElementById('acId').textContent==='mina.kim'"); ok(g.is_visible('#secOut') and g.is_hidden('#acKind'), '학습 포탈에서 로그아웃하면 회원 계정이 보임'); q.close()
+    g.goto(HOME + 'fehlerklinik/'); g.evaluate("k=>localStorage.setItem(k,JSON.stringify({v:1,it:{m1:[1,1,1,Date.now()]},log:[]}))", KEY); g.wait_for_timeout(4500); g.goto(KONTO); out(g)
+    login(g, '홍길동', P); ok(ls(g, KEY) is None and g.inner_text('#acId') == '홍길동', '회원 다음에 로그인한 수강생에게 회원의 기록이 보이지 않음'); out(g)
+    ok(all(ls(g, 'soda-portal:' + k) is None for k in ('session', 'sync', 'gk')), '로그아웃하면 로그인과 토큰이 지워짐')
+    login(g, 'Mina.Kim', 'nur-ein-test'); ok(bool((ls(g, KEY) or {}).get('it', {}).get('m1')) and ls(g, 'soda-portal:session') is None, '회원이 다시 로그인하면 자기 기록이 돌아옴'); ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close()
+
+    print('— 로그인한 뒤 다른 화면')
+    c = new(br); g = c.new_page(); g.goto(HOME); mem = lambda: g.get_attribute('[data-mem="pill"]', 'aria-label'); cta = lambda: g.inner_text('[data-mem="cta"] .mem-t')
+    g.evaluate("k=>localStorage.setItem(k,JSON.stringify({v:1,it:{h1:[1,1,1,Date.now()]},log:[]}))", KEY); ok(cta() == '회원 가입 · 로그인', '로그인 전 표지 버튼: ' + cta())
+    g.goto(KONTO + '?next=/SODA-Lehrwerk/vokalab/#login'); g.fill('#liId', '홍길동'); g.fill('#liPw', P); g.click('#liBtn'); g.wait_for_url('**/vokalab/', timeout=30000); g.wait_for_timeout(1200); g.click('text=시작하기')
+    g.wait_for_function("[...document.querySelectorAll('.vs-b[data-vs]')].some(e=>/자동 저장됨/.test(e.textContent))", timeout=15000); ok(True, 'VOKALAB으로 돌아가 자동 저장'); ok(g.evaluate('SODAPortal.user().id') == '홍길동', '선생님께 제출하는 이름: 홍길동')
+    ok([x['k'] for x in sql('s', f"SELECT k FROM kv WHERE sid='{W['홍길동']['sid']}'")] == [KEY], '로그인 전에 이 기기에서 공부한 기록이 학습 포탈 저장 서버로 감')
+    g.goto(HOME + 'aussprachetraining/'); g.wait_for_function('window.AusWer'); ok(g.evaluate('AusWer.id()') == 's' + W['홍길동']['sid'] and len(g.evaluate('AusWer.token()')) > 20, '발음 훈련: 채점 받을 수 있음')
+    g.goto(HOME + '#inhalt'); g.wait_for_timeout(400); ok(mem() == '내 계정 홍길동', '목차의 회원 버튼: ' + mem()); g.goto(PORTAL); g.wait_for_selector('#hgo'); ok('바로 열립니다' in g.inner_text('#spst'), '학습 포탈이 로그인 화면 없이 열림. ' + g.inner_text('#spst'))
+    g.evaluate("()=>{const k='soda-portal:session',s=JSON.parse(localStorage.getItem(k));s.exp=Date.now()-1;localStorage.setItem(k,JSON.stringify(s))}"); g.goto(HOME + '#inhalt'); g.wait_for_timeout(400); ok(mem() == '회원 가입 또는 로그인', '12시간이 지나면 로그인 전으로: ' + mem())
+    g.goto(KONTO); ok(g.is_visible('#fLogin') and g.is_hidden('#fSignup'), '로그인한 적이 있는 기기는 로그인 탭부터')
+    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close(); br.close()
+print(f'\n{n}개 가운데 {len(fails)}개 실패' + ''.join('\n  - ' + x for x in fails)); sys.exit(1 if fails else 0)

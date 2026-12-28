@@ -87,6 +87,10 @@ h1{margin:6px 0 8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-he
 .done b{color:var(--text)}
 .hint{font-size:12.5px;color:var(--text-l);margin-top:5px}
 .hint.bad{color:var(--warn)}
+.hint.m{color:var(--text-m)}
+.pwrow{position:relative}
+.field .pwrow input{padding-right:70px}
+.pwrow button{position:absolute;top:50%;right:3px;transform:translateY(-50%);height:44px;padding:0 13px;border:0;border-radius:10px;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text-s);margin:12px 0;cursor:pointer}
 .check input{width:19px;height:19px;margin-top:2px;flex:none;accent-color:var(--accent)}
 .check b{color:var(--text)}
@@ -113,6 +117,10 @@ details.terms[open] summary::after{content:' 접기'}
 .link{display:inline-block;background:none;border:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 0}
 .links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:8px}
 .notice{border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--text-s);background:var(--accent-bg);margin-bottom:16px}
+.notice.go{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;font:inherit;font-size:14px;line-height:1.6;text-align:left;cursor:pointer}
+.notice.go b{color:var(--accent)}
+.notice.go .l2{display:block}
+.notice.go svg{flex:none;width:18px;height:18px;color:var(--accent)}
 .code{font:700 23px/1.35 var(--f-mono);letter-spacing:.06em;text-align:center;padding:18px 10px;margin:16px 0 4px;border-radius:14px;background:var(--accent-bg);color:var(--accent);-webkit-user-select:all;user-select:all}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:15px;margin:10px 0 4px}
 .kv dt{color:var(--text-m)}
@@ -130,7 +138,6 @@ details.sec[open] summary::after{transform:rotate(-135deg)}
 details.sec .body{padding:2px 0 12px}
 details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 .danger-t{color:var(--warn)}
-.foot{margin-top:18px;font-size:13px;color:var(--text-l);text-align:center}
 .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
 @media (max-width:420px){.wrap{padding:68px 16px 56px}h1{font-size:27px}.card{padding:20px 16px}.code{font-size:20px}}
@@ -140,7 +147,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 <main class="wrap">
   <p class="eyebrow">SODA LEHRWERK</p>
   <h1 id="title">회원</h1>
-  <p class="lead" id="lead">회원으로 로그인하면 학습 기록이 서버에 자동으로 저장되어 다른 기기에서도 이어서 공부할 수 있고, 발음 훈련에서 발음 점수를 받을 수 있습니다. 회원이 아니어도 모든 학습 자료를 그대로 쓸 수 있습니다.</p>
+  <p class="lead" id="lead">로그인하면 학습 기록이 서버에 자동으로 저장되어 다른 기기에서도 이어서 공부할 수 있고, 발음 훈련에서 발음 점수를 받을 수 있습니다. 회원이 아니어도 모든 학습 자료를 그대로 쓸 수 있습니다.</p>
 
   <div class="notice" id="portalNote" hidden></div>
 
@@ -152,6 +159,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     </div>
 
     <form id="fSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate>
+      <button type="button" class="notice go" id="toLogin"><span>소피아 독일어학원 수강생은 가입하지 않고 <span class="l2"><b>학습 포탈 아이디로 로그인</b>합니다.</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="field">
         <label for="suId">아이디</label>
         <input id="suId" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" inputmode="email" required>
@@ -188,11 +196,13 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     <form id="fLogin" role="tabpanel" aria-labelledby="tabLogin" novalidate hidden>
       <div class="field">
         <label for="liId">아이디</label>
-        <input id="liId" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" inputmode="email" required>
+        <input id="liId" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="liIdHint" required>
+        <p class="hint m" id="liIdHint">회원 아이디 또는 학습 포탈 아이디(이름)</p>
       </div>
       <div class="field">
         <label for="liPw">비밀번호</label>
-        <input id="liPw" type="password" autocomplete="current-password" maxlength="100" required>
+        <div class="pwrow"><input id="liPw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="100" aria-describedby="liPwHint" required><button type="button" id="liSee" aria-controls="liPw" aria-label="비밀번호 보기">보기</button></div>
+        <p class="hint m" id="liPwHint">학습 포탈 비밀번호는 선생님께 받은 20자리입니다.</p>
       </div>
       <button class="btn" type="submit" id="liBtn">로그인</button>
       <p class="msg" id="liMsg" role="alert"></p>
@@ -201,7 +211,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 
     <form id="fRecover" novalidate hidden>
       <h2>복구 코드로 새 비밀번호 만들기</h2>
-      <p class="hint" style="margin-bottom:14px">가입할 때 받은 복구 코드나 선생님께 받은 임시 복구 코드(16자)를 넣으면 새 비밀번호를 만들 수 있습니다. 다른 기기의 로그인은 모두 끝납니다.</p>
+      <p class="hint" style="margin-bottom:14px">가입할 때 받은 복구 코드나 선생님께 받은 임시 복구 코드(16자)를 넣으면 새 비밀번호를 만들 수 있습니다. 다른 기기의 로그인은 모두 끝납니다. 학습 포탈 비밀번호를 잊은 수강생은 선생님께 알려 주십시오.</p>
       <div class="field">
         <label for="reId">아이디</label>
         <input id="reId" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" required>
@@ -285,22 +295,25 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     <p class="msg" id="codeMsg" role="status"></p>
   </section>
 
-  <!-- 로그인 뒤: 내 계정 -->
+  <!-- 로그인 뒤: 내 계정. data-m은 회원, data-p는 학습 포탈 아이디로 로그인했을 때만 보입니다 -->
   <section class="card" id="account" hidden>
     <dl class="kv" style="margin-top:0">
       <dt>아이디</dt><dd id="acId"></dd>
-      <dt>가입한 날</dt><dd id="acSince">—</dd>
-      <dt>서버에 저장된 학습 기록</dt><dd id="acRecs">—</dd>
+      <dt data-p>계정</dt><dd data-p id="acKind"></dd>
+      <dt data-p>로그인 유지</dt><dd data-p id="acExp"></dd>
+      <dt data-m>가입한 날</dt><dd data-m id="acSince">—</dd>
+      <dt data-m>서버에 저장된 학습 기록</dt><dd data-m id="acRecs">—</dd>
     </dl>
     <div class="sync" id="acSync"><i aria-hidden="true"></i><span id="acSyncT">학습 기록 자동 저장을 확인하고 있습니다.</span></div>
     <div class="row">
       <button type="button" class="btn ghost" id="acFlush">지금 저장하기</button>
       <button type="button" class="btn ghost" id="acOut">로그아웃</button>
     </div>
+    <a class="btn ghost" data-p href="/SODA-LERNPORTAL/" style="margin-top:8px">학습 포탈 열기</a>
     <p class="msg" id="acMsg" role="status"></p>
-    <p class="hint">로그아웃해도 이 기기의 학습 기록은 남습니다. 다른 사람이 이 기기에서 로그인하면 그 사람의 기록으로 바뀌고, 다시 로그인하면 내 기록이 돌아옵니다.</p>
+    <p class="hint"><span data-p>로그아웃하면 학습 포탈과 다른 학습 앱에서도 함께 로그아웃됩니다. </span><span id="acKeep">로그아웃해도 이 기기의 학습 기록은 남습니다. 다른 사람이 이 기기에서 로그인하면 그 사람의 기록으로 바뀌고, 다시 로그인하면 내 기록이 돌아옵니다.</span></p>
 
-    <details class="sec" id="secPw">
+    <details class="sec" id="secPw" data-m>
       <summary>비밀번호 바꾸기</summary>
       <form class="body" id="fPw" novalidate>
         <div class="field"><label for="pwOld">지금 비밀번호</label><input id="pwOld" type="password" autocomplete="current-password" maxlength="100" required></div>
@@ -310,7 +323,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
         <p class="msg" id="pwMsg" role="alert"></p>
       </form>
     </details>
-    <details class="sec" id="secCode">
+    <details class="sec" id="secCode" data-m>
       <summary>복구 코드 새로 만들기</summary>
       <form class="body" id="fCode" novalidate>
         <p>복구 코드를 잃어버렸거나 다른 사람이 봤다면 새로 만드십시오. 예전 코드는 바로 못 쓰게 됩니다.</p>
@@ -319,7 +332,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
         <p class="msg" id="rcMsg" role="alert"></p>
       </form>
     </details>
-    <details class="sec" id="secOut">
+    <details class="sec" id="secOut" data-m>
       <summary>회원 탈퇴</summary>
       <form class="body" id="fOut" novalidate>
         <p>탈퇴하면 계정과 <b class="danger-t">서버에 저장된 학습 기록이 바로 지워지고 되살릴 수 없습니다.</b> 이 기기에 있는 학습 기록은 남아서 회원이 아닐 때처럼 이 기기에서만 쓸 수 있습니다.</p>
@@ -330,8 +343,6 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
       </form>
     </details>
   </section>
-
-  <p class="foot" id="foot">소피아 독일어학원 수강생은 <a href="/SODA-LERNPORTAL/">학습 포탈</a> 계정으로 로그인합니다.</p>
 </main>
 
 <script id="konto-js">
@@ -340,6 +351,8 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
    - 비밀번호는 서버로 보내지 않고, 이 브라우저에서 아이디와 함께 PBKDF2-SHA256(150,000번)으로 만든 키(pk)만 보냅니다.
    - 학습 기록 저장은 학습 포탈의 sync.js가 합니다. 로그인할 때 이 기기의 주인을 바꾸고(SodaSync.prepare) 서버 기록을 받아 옵니다(SodaSync.login).
      학습 포탈에 수강생으로 로그인되어 있으면 포탈이 먼저라 회원 로그인은 저장해 두기만 합니다.
+   - 로그인 칸은 학습 포탈 아이디(이름)와 비밀번호도 받습니다(2026.12.28). 학습 포탈에서 로그인한 것과 똑같은 로그인을 남기므로
+     학습 포탈과 모든 학습 앱에서 바로 이어집니다(아래 「학습 포탈 아이디로 로그인」).
    - 주소에 ?next=상대 주소 를 붙여 오면 로그인한 뒤 그 페이지로 돌아갑니다(Vokalab의 「다시 로그인」 등).
    - 가입 안내(2026.12.13부터): 선생님이 회원별 학습 현황(어떤 학습을 언제 얼마나 했는지)을 회원관리 화면에서 봅니다.
      따로 동의를 묻지 않고 가입 화면의 「수집하는 정보와 쓰는 곳」에 적어 둡니다. */
@@ -356,22 +369,26 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
   function lsSet(k, o) { try { if (o == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
   function member() { var m = lsGet(MKEY); return m && m.v === 1 && /^[0-9a-f]{20}$/.test(m.uid || '') && typeof m.tok === 'string' && m.tok && m.exp > Date.now() ? m : null; }
   function portal() { var s = lsGet(PKEY); return s && s.v === 1 && s.sid && s.exp > Date.now() && !s.t ? s : null; }
+  function teacher() { var s = lsGet(PKEY); return s && s.v === 1 && s.sid && s.k && s.exp > Date.now() && s.t ? s : null; }
   function normId(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
   function normPw(x) { var s = String(x == null ? '' : x).trim(); try { s = s.normalize('NFKC'); } catch (e) {} return s; }
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function day(t) { var x = new Date(t); return x.getFullYear() + '.' + two(x.getMonth() + 1) + '.' + two(x.getDate()); }
   function time(t) { var x = new Date(t), d = new Date(); return (x.toDateString() === d.toDateString() ? '오늘 ' : day(t) + ' ') + two(x.getHours()) + ':' + two(x.getMinutes()); }
+  function until(t) { var x = new Date(t), d = new Date(); d.setDate(d.getDate() + 1); return (x.toDateString() === d.toDateString() ? '내일 ' + two(x.getHours()) + ':' + two(x.getMinutes()) : time(t)) + '까지'; }
   function msg(id, text, kind) { var el = $(id); el.textContent = text || ''; el.className = 'msg' + (kind ? ' ' + kind : ''); }
   function busy(btn, on, label) { btn.disabled = on; if (on) { btn.dataset.t = btn.textContent; btn.textContent = label || '확인하고 있습니다…'; } else if (btn.dataset.t) btn.textContent = btn.dataset.t; }
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
 
-  /* 비밀번호 키: 비밀번호 대신 서버로 보내는 값 */
-  function pkOf(login, pw) {
+  function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  function pbkdf(text, salt, iter, len) {
     if (!window.crypto || !crypto.subtle) return Promise.reject(new Error('crypto'));
-    return crypto.subtle.importKey('raw', enc.encode(normPw(pw)), 'PBKDF2', false, ['deriveBits']).then(function (k) {
-      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(SALT + login), iterations: ITER }, k, 256);
-    }).then(function (bits) { return b64(new Uint8Array(bits)); });
+    return crypto.subtle.importKey('raw', enc.encode(text), 'PBKDF2', false, ['deriveBits']).then(function (k) {
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: salt, iterations: iter }, k, len);
+    }).then(function (bits) { return new Uint8Array(bits); });
   }
+  /* 비밀번호 키: 비밀번호 대신 서버로 보내는 값 */
+  function pkOf(login, pw) { return pbkdf(normPw(pw), enc.encode(SALT + login), ITER, 256).then(b64); }
   function post(path, body) {
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
     var opt = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body), credentials: 'omit', cache: 'no-store' };
@@ -423,6 +440,111 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     });
   }
 
+  /* ───── 학습 포탈 아이디로 로그인 ─────
+     학습 포탈(SODA-LERNPORTAL index.html)의 로그인과 같은 일을 이 화면에서 합니다. 두 페이지는 주소가 같은 사이트(github.io)라 localStorage를 함께 씁니다.
+     1. 아이디로 학생 파일 이름을 계산해 받고, 비밀번호로 그 파일을 엽니다. 열리면 맞는 비밀번호입니다. 아이디와 비밀번호는 이때 어디로도 보내지 않습니다.
+     2. 로그인 정보 'soda-portal:session'을 포탈과 같은 꼴로 남깁니다(12시간). 학습 저장(sync.js), VOKALAB, 발음 채점, 선생님께 제출하기, 학습 포탈이 이 값을 읽습니다.
+     3. 마지막 로그인 시각을 알리고(/portal/seen), 같은 아이디 · 비밀번호로 말하기 계정이 열리는지 확인합니다(/login). 말하기 연습이 로그인 화면 없이 열리게 하려는 것입니다.
+     포탈의 로그인(deriveId · openBundle · saveSess · teacherSess · findSp · portalSeen · dropKeys)을 고치면 여기도 같게 고칩니다.
+     tools/lern-test/konto.test.py가 두 화면에서 로그인한 결과가 같은지 봅니다. */
+  var PDATA = '/SODA-LERNPORTAL/data/', PITER = 600000, PTTL = 12 * 3600000, SP_API = 'https://sprechen.windschlaf.workers.dev';
+  /* 아이디와 비밀번호가 맞으면 {sid, k, data}, 아니면 {error: 'login' 또는 'net'} */
+  function openPortal(id, pw) {
+    var flat = normPw(id).replace(/\s+/g, '').toLowerCase();
+    return pbkdf(flat, enc.encode('ha-report-id-v1'), 200000, 80).then(function (h) {
+      var sid = Array.prototype.map.call(h, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+      return fetch(PDATA + sid + '.bin', { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.ok ? r.arrayBuffer() : { error: r.status === 404 ? 'login' : 'net' }; }).catch(function () { return { error: 'net' }; }).then(function (ab) {
+        clearTimeout(to);
+        if (ab.error) return ab;
+        var b = new Uint8Array(ab), k;
+        return pbkdf(normPw(pw), b.slice(0, 16), PITER, 256).then(function (bits) { k = bits; return crypto.subtle.importKey('raw', bits, { name: 'AES-GCM' }, false, ['decrypt']); }).then(function (key) {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(16, 28), additionalData: enc.encode(sid) }, key, b.slice(28)).then(function (pt) {
+            return { sid: sid, k: b64(k), data: JSON.parse(new TextDecoder().decode(pt)) || {} };
+          }, function () { return { error: 'login' }; });
+        });
+      });
+    });
+  }
+  /* 포탈 로그인과, 그 로그인으로 받아 둔 것(저장 토큰, SODA GRAMMATIK 출입증)을 지웁니다 */
+  function dropPortal() { lsSet(PKEY, null); lsSet('soda-portal:sync', null); lsSet('soda-portal:gk', null); }
+  /* 로그인 정보를 남기고 학습 기록을 이 학생으로 맞춥니다. '' 되었음, 'admin' 선생님 확인 파일이 없는 관리자, 'store' 브라우저가 저장하지 못함 */
+  function startPortal(o, id, pw) {
+    var d = o.data, now = Date.now(), SY = window.SodaSync, prev = portal() || member(), p = Promise.resolve(), t = d.teacher, s;
+    if (d.role === 'admin') { /* 관리자 파일의 키는 남기지 않고, 포탈처럼 내용이 없는 선생님 확인 파일의 키만 남깁니다(선생님 통과 로그인) */
+      if (!t || !t.sid || !t.k) return Promise.resolve('admin');
+      dropPortal();
+      s = { v: 1, t: 1, sid: t.sid, id: 'teacher', name: '관리자', level: '', k: t.k, at: now, exp: now + PTTL };
+      if (!lsSet(PKEY, s)) return Promise.resolve('store');
+      try { localStorage.setItem('soda-portal:gate', s.sid + '|' + s.at + '|' + String(s.k).slice(0, 12)); } catch (e) {}
+      return Promise.resolve('');
+    }
+    if (SY && SY.prepare) {
+      if (prev && (prev.sid || 'm-' + prev.uid) !== o.sid && SY.flushFor) p = p.then(function () { return SY.flushFor(prev, 4000); }).catch(function () {});
+      p = p.then(function () { return SY.prepare(o.sid); }).catch(function () {});
+    }
+    return p.then(function () {
+      var sp = d.sprechen && d.sprechen.id && d.sprechen.pw ? { id: String(d.sprechen.id), pw: String(d.sprechen.pw) } : null;
+      now = Date.now();
+      s = { v: 1, sid: o.sid, id: id.trim(), name: d.name, level: d.level, k: o.k, sp: sp, at: now, exp: now + PTTL };
+      if (Array.isArray(d.grammatik)) s.gr = 1;
+      dropPortal();
+      if (!lsSet(PKEY, s)) return 'store';
+      seen(s);
+      var sync = SY && SY.login ? SY.login(8000).catch(function () {}) : null;
+      /* 말하기 계정 확인과 학습 기록 받기를 기다립니다(최대 4.5초). 바로 다른 페이지로 가면 도중에 끊깁니다 */
+      return Promise.race([Promise.all([sync, sp ? null : findSp(s, pw)]), wait(4500)]).then(function () { return ''; });
+    });
+  }
+  function seen(s) {
+    var kf = String(s.k).slice(0, 12);
+    function put(st) { lsSet('soda-portal:seen', { sid: s.sid, kf: kf, t: Date.now(), st: st }); }
+    put('send');
+    try {
+      fetch(SP_API + '/portal/seen', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ sid: s.sid, k: s.k }), credentials: 'omit', keepalive: true })
+        .then(function (r) { put(r.ok ? 'ok' : r.status === 400 || r.status === 403 ? 'bad' : 'net'); }, function () { put('net'); });
+    } catch (e) { put('net'); }
+  }
+  /* 말하기 계정 확인. 결과를 로그인 정보에 적습니다: sp 연결된 계정, spc 'wait' 확인 중 · 'no' 받지 않음 · 'net' 연결 못 함 · 'busy' 잠시 막음 */
+  var spRun = '';
+  function spMark(sid, state, sp) {
+    var s = lsGet(PKEY);
+    if (!s || s.t || s.sid !== sid || s.sp) return false;
+    if (sp) { s.sp = sp; delete s.spc; } else s.spc = state;
+    return lsSet(PKEY, s);
+  }
+  /* 확인이 끝나기 전에 이 페이지를 떠나면 「확인 중」으로 남기지 않습니다(말하기 연습이 오지 않을 결과를 기다리지 않게) */
+  window.addEventListener('pagehide', function () { var s = lsGet(PKEY), sid = spRun; spRun = ''; if (sid && s && s.sid === sid && s.spc === 'wait') spMark(sid, 'net'); });
+  function spPost(id, pw, s) {
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+    return fetch(SP_API + '/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, pw: pw, sid: s.sid, k: s.k }), signal: ctl ? ctl.signal : undefined }).then(function (r) {
+      clearTimeout(to);
+      if (!r.ok) return r.status === 429 ? 'busy' : r.status >= 400 && r.status < 500 ? 'no' : 'net';
+      return r.json().then(function (u) { lsSet('soda-sprechen:zert', ((u && u.levels) || []).filter(function (k) { return /^(Goethe|telc)-|^DTZ$/.test(k); })); }).catch(function () {}).then(function () { return 'ok'; });
+    }, function () { clearTimeout(to); return 'net'; });
+  }
+  function findSp(s, pw) {
+    var log = lsGet('soda-portal:spn') || {}, id = normPw(s.id), name = normPw(s.name), ids = [], i = 0, tries = 0;
+    function flat(v) { return v.replace(/\s+/g, '').toLowerCase(); }
+    function add(v) { if (v && ids.indexOf(v) < 0) ids.push(v); }
+    function note(t) { log = lsGet('soda-portal:spn') || {}; if (t) log[s.sid] = t; else delete log[s.sid]; lsSet('soda-portal:spn', log); }
+    if (Date.now() - (log[s.sid] || 0) < 60000) { spMark(s.sid, 'no'); return Promise.resolve(); } /* 방금 받지 않은 계정은 1분 동안 다시 보내지 않음 */
+    if (!spMark(s.sid, 'wait')) return Promise.resolve();
+    spRun = s.sid;
+    if (name && flat(name) === flat(id)) add(name);
+    add(id); add(flat(id));
+    function next() {
+      return spPost(ids[i], normPw(pw), s).then(function (r) {
+        if (r === 'ok') { spMark(s.sid, '', { id: ids[i], pw: normPw(pw), src: 'same' }); note(0); return; }
+        if (r === 'net' && tries < 2) return wait(++tries === 1 ? 1500 : 4000).then(function () { return spRun === s.sid ? next() : undefined; });
+        if (r === 'no' && ++i < ids.length) return next();
+        if (r === 'no') note(Date.now());
+        spMark(s.sid, r);
+      });
+    }
+    return next().catch(function () { spMark(s.sid, 'net'); }).then(function () { if (spRun === s.sid) spRun = ''; });
+  }
+
   /* ───── 화면 ───── */
   var pendingCode = null, afterCode = null;
   /* view: guest(가입·로그인 탭) · recover(비밀번호 찾기) · request(복구 신청) · requestDone · code(복구 코드) · account(내 계정) */
@@ -446,16 +568,26 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     $('fSignup').hidden = !su; $('fLogin').hidden = su;
     show('guest');
   }
-  function portalNote() {
-    var p = portal(), el = $('portalNote');
-    el.hidden = !p;
-    if (p) el.textContent = '지금 이 기기는 학습 포탈에 수강생으로 로그인되어 있어, 학습 기록이 학습 포탈 계정에 저장됩니다. 회원 계정으로 저장하려면 학습 포탈에서 로그아웃해 주십시오.';
+  function kind(p) {
+    var i, a = document.querySelectorAll('#account [data-m]'), b = document.querySelectorAll('#account [data-p]');
+    for (i = 0; i < a.length; i++) a[i].hidden = p;
+    for (i = 0; i < b.length; i++) b[i].hidden = !p;
   }
+  /* 무엇을 보일지는 학습 기록을 저장하는 계정(sync.js의 sess)과 같은 순서로 정합니다: 학습 포탈 학생 → 회원 → 선생님 통과 로그인(기록을 저장하지 않음) */
   function render(opt) {
-    portalNote();
-    var m = member();
-    if (!m) { tab(opt && opt.tab ? opt.tab : (location.hash === '#login' ? 'login' : 'signup')); return; }
-    show('account');
+    var p = portal(), m = member(), t = p || m ? null : teacher();
+    $('portalNote').hidden = !(p && m);
+    if (p && m) $('portalNote').textContent = '이 기기에는 회원 계정(' + m.login + ')도 로그인되어 있습니다. 지금은 학습 포탈 계정에 저장되고, 로그아웃하면 회원 계정에 저장됩니다.';
+    if (!p && !m && !t) { tab(opt && opt.tab ? opt.tab : location.hash === '#login' || (lsGet('soda-sync:s') || {}).owner ? 'login' : 'signup'); return; } /* 로그인한 적이 있는 기기(기기 주인이 적혀 있음)는 로그인 탭부터 */
+    show('account'); kind(!!(p || t));
+    $('acFlush').hidden = $('acKeep').hidden = !!t;
+    if (p || t) {
+      $('acId').textContent = t ? '관리자' : String(p.id || p.name || '').replace(/\s+/g, ' ').trim();
+      $('acKind').textContent = '학습 포탈 · ' + (t ? '선생님' : '수강생');
+      $('acExp').textContent = until((p || t).exp);
+      paintSync();
+      return;
+    }
     $('acId').textContent = m.login;
     paintSync();
     post('/me', { tok: m.tok }).then(function (j) {
@@ -466,9 +598,9 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     });
   }
   function paintSync() {
-    var el = $('acSync'), t = $('acSyncT'), SY = window.SodaSync, st = SY && SY.status ? SY.status() : null, p = portal();
+    var el = $('acSync'), t = $('acSyncT'), SY = window.SodaSync, st = SY && SY.status ? SY.status() : null;
     el.className = 'sync';
-    if (p) { t.textContent = '학습 포탈 로그인이 있어 지금은 학습 포탈 계정에 저장됩니다.'; return; }
+    if (!portal() && !member()) { t.textContent = '선생님 로그인은 학습 기록을 저장하지 않습니다.'; return; }
     if (!st) { t.textContent = '학습 기록 자동 저장을 이 페이지에서 확인하지 못했습니다. 학습 앱을 열면 저장됩니다.'; return; }
     if (st.auth) { el.className = 'sync warn'; t.textContent = '로그인을 다시 확인해야 저장됩니다. 로그아웃한 뒤 다시 로그인해 주십시오.'; return; }
     if (st.busy) { el.className = 'sync on'; t.textContent = '학습 기록을 맞추고 있습니다…'; return; }
@@ -476,7 +608,19 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     t.textContent = '학습 기록 자동 저장이 켜져 있습니다.' + (st.at ? ' 마지막 저장 ' + time(st.at) + '.' : '') + (st.pending ? ' 아직 올리지 않은 기록 ' + st.pending + '개.' : '');
   }
   window.addEventListener('soda-sync', function () { if (!$('account').hidden) paintSync(); });
-  window.addEventListener('storage', function (e) { if (e.key === MKEY || e.key === PKEY) render(); });
+  /* 학습 포탈에서 로그아웃해 회원 계정으로 돌아왔을 때: 이 기기의 주인을 바로 회원으로 맞춥니다(그 뒤에 공부한 것이 앞 학생의 기록에 섞이지 않게) */
+  function align() {
+    var SY = window.SodaSync, m = member();
+    if (SY && SY.login && m && !portal() && SY.status().owner !== 'm-' + m.uid) SY.login(8000).then(paintSync, paintSync);
+  }
+  /* 다른 탭에서 로그인·로그아웃함. 복구 코드를 보여 주는 중이거나(다시 볼 수 없는 코드) 여전히 로그인 전이면 쓰던 화면을 그대로 둡니다 */
+  window.addEventListener('storage', function (e) {
+    if ((e.key !== MKEY && e.key !== PKEY) || !$('codeView').hidden || (!$('guest').hidden && !portal() && !member() && !teacher())) return;
+    render({ tab: 'login' }); align();
+  });
+  /* 열어 둔 화면으로 돌아왔을 때: 그사이 로그인이 끝났으면(학습 포탈은 12시간) 로그인 탭으로, 뒤로 가기로 돌아왔는데 로그인되어 있으면 내 계정으로 */
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('account').hidden && !portal() && !member() && !teacher()) render({ tab: 'login' }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && $('codeView').hidden && (portal() || member() || teacher())) render(); });
 
   function showCode(rc, login, title, then) {
     pendingCode = { rc: rc, login: login }; afterCode = then;
@@ -515,6 +659,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
   /* ───── 회원 가입 ───── */
   $('tabSignup').addEventListener('click', function () { tab('signup'); });
   $('tabLogin').addEventListener('click', function () { tab('login'); });
+  $('toLogin').addEventListener('click', function () { tab('login'); $('liId').focus(); });
   $('suId').addEventListener('input', function () {
     var v = normId(this.value), h = $('suIdHint');
     var bad = v && !LOGIN_RE.test(v) && (v.length >= 4 || /[^a-z0-9._-]/.test(v) || /^[._-]/.test(v));
@@ -543,23 +688,41 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     }, function () { busy(btn, false); msg('suMsg', '이 브라우저에서는 회원 가입을 할 수 없습니다. 다른 브라우저로 해 주십시오.', 'err'); });
   });
 
-  /* ───── 로그인 ───── */
+  /* ───── 로그인 ─────
+     영문 아이디는 회원 서버에 먼저 묻고, 회원으로 로그인되지 않으면 학습 포탈 아이디로 봅니다(영문 이름을 쓰는 수강생).
+     한글 이름처럼 회원 아이디가 될 수 없는 글자는 바로 학습 포탈 아이디로 봅니다. */
+  function see(on) { var b = $('liSee'); $('liPw').type = on ? 'text' : 'password'; b.textContent = on ? '숨기기' : '보기'; b.setAttribute('aria-label', '비밀번호 ' + b.textContent); }
+  $('liSee').addEventListener('click', function () { see($('liPw').type === 'password'); });
+  function portalErr(o, id) {
+    if (o.error === 'net') return '학습 포탈에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 해 주십시오.';
+    if (o.error === 'admin') return '관리자 계정은 학습 포탈에서 로그인해 주십시오.';
+    if (o.error === 'store') return '이 브라우저가 로그인 정보를 저장하지 못했습니다. 사생활 보호 모드이면 끄고 다시 해 주십시오. 계속되면 선생님께 알려 주십시오.';
+    return '아이디나 비밀번호가 맞지 않습니다.' + (/[^\x00-\x7f]/.test(id) ? ' 학습 포탈 비밀번호는 대문자와 소문자를 구분하고, 숫자 0, 1과 영문 O, I, l은 쓰지 않습니다.' : '');
+  }
   $('fLogin').addEventListener('submit', function (e) {
     e.preventDefault();
-    var id = normId($('liId').value), pw = $('liPw').value, btn = $('liBtn');
+    var raw = $('liId').value, id = normId(raw), pw = $('liPw').value, btn = $('liBtn'), LOAD = '로그인했습니다. 학습 기록을 불러오고 있습니다…';
     msg('liMsg', '');
-    if (!id || !pw) { msg('liMsg', '아이디와 비밀번호를 넣어 주십시오.', 'err'); return; }
-    if (!LOGIN_RE.test(id)) { msg('liMsg', '아이디나 비밀번호가 맞지 않습니다.', 'err'); return; }
+    if (!id || !normPw(pw)) { msg('liMsg', '아이디와 비밀번호를 넣어 주십시오.', 'err'); return; }
     busy(btn, true, '로그인하고 있습니다…');
-    pkOf(id, pw).then(function (pk) { return post('/login', { login: id, pk: pk }); }).then(function (j) {
-      if (!j.ok) { busy(btn, false); msg('liMsg', errText(j, '로그인'), 'err'); return; }
-      msg('liMsg', '로그인했습니다. 학습 기록을 불러오고 있습니다…', 'ok');
-      return startSession(j).then(function () { busy(btn, false); $('liPw').value = ''; msg('liMsg', ''); goNextOr(render); });
-    }, function () { busy(btn, false); msg('liMsg', '이 브라우저에서는 로그인할 수 없습니다. 다른 브라우저로 해 주십시오.', 'err'); });
+    function done() { busy(btn, false); $('liPw').value = ''; see(false); msg('liMsg', ''); goNextOr(render); }
+    function fail(text) { busy(btn, false); msg('liMsg', text, 'err'); }
+    (LOGIN_RE.test(id) ? pkOf(id, pw).then(function (pk) { return post('/login', { login: id, pk: pk }); }) : Promise.resolve(null)).then(function (j) {
+      if (j && j.ok) { msg('liMsg', LOAD, 'ok'); return startSession(j).then(done); }
+      return openPortal(raw, pw).then(function (o) {
+        if (o.error) { fail(j ? errText(j, '로그인') : portalErr(o, id)); return; }
+        msg('liMsg', o.data.role === 'admin' ? '' : LOAD, 'ok');
+        return startPortal(o, raw, pw).then(function (err) { if (err) fail(portalErr({ error: err }, id)); else done(); });
+      });
+    }).catch(function (x) { fail(x && x.message === 'crypto' ? '이 브라우저에서는 로그인할 수 없습니다. 다른 브라우저로 해 주십시오.' : '로그인하지 못했습니다. 잠시 뒤에 다시 해 주십시오.'); });
   });
 
   /* ───── 복구 코드로 새 비밀번호 ───── */
-  $('toRecover').addEventListener('click', function () { $('reId').value = $('liId').value; show('recover'); msg('reMsg', ''); $('reId').focus(); });
+  $('toRecover').addEventListener('click', function () {
+    var id = normId($('liId').value);
+    if (/[^\x00-\x7f]/.test(id)) { msg('liMsg', '학습 포탈 비밀번호를 잊었으면 선생님께 알려 주십시오. 새 비밀번호를 만들어 드립니다.'); return; } /* 한글 이름: 학습 포탈 아이디 */
+    $('reId').value = id; show('recover'); msg('reMsg', ''); $('reId').focus();
+  });
   $('backLogin').addEventListener('click', function () { tab('login'); });
 
   /* ───── 복구 신청(복구 코드도 잃어버린 경우) ───── */
@@ -634,16 +797,21 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
   /* ───── 내 계정 ───── */
   $('acFlush').addEventListener('click', function () {
     var SY = window.SodaSync, btn = this;
-    if (!SY || !SY.flush || portal()) { msg('acMsg', '이 페이지에서는 저장할 수 없습니다. 학습 앱을 열면 저장됩니다.', 'err'); return; }
+    if (!SY || !SY.flush) { msg('acMsg', '이 페이지에서는 저장할 수 없습니다. 학습 앱을 열면 저장됩니다.', 'err'); return; }
     busy(btn, true, '저장하고 있습니다…');
     SY.flush(8000).then(function (st) { busy(btn, false); paintSync(); msg('acMsg', st && st.err ? '저장하지 못했습니다. 잠시 뒤에 다시 해 주십시오.' : '저장했습니다.', st && st.err ? 'err' : 'ok'); },
       function () { busy(btn, false); msg('acMsg', '저장하지 못했습니다.', 'err'); });
   });
   $('acOut').addEventListener('click', function () {
-    var m = member(), SY = window.SodaSync, btn = this;
+    var m = member(), s = portal(), SY = window.SodaSync, btn = this, viaPortal = !!(s || (!m && teacher()));
     busy(btn, true, '로그아웃하고 있습니다…');
-    var p = SY && SY.flush && m && !portal() ? SY.flush(4000).catch(function () {}) : Promise.resolve();
+    var p = SY && SY.flush && (m || s) ? SY.flush(4000).catch(function () {}) : Promise.resolve();
     p.then(function () {
+      if (viaPortal) {
+        dropPortal(); busy(btn, false); msg('acMsg', ''); render({ tab: 'login' }); align();
+        if (!m) { if (s) $('liId').value = s.id || ''; msg('liMsg', '로그아웃했습니다.', 'ok'); }
+        return;
+      }
       if (m) post('/logout', { tok: m.tok });
       lsSet(MKEY, null);
       busy(btn, false);
