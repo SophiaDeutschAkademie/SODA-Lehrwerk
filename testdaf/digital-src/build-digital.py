@@ -107,7 +107,7 @@ def build(nums, offline_out=None):
     if offline_out:
         # 내려받은 파일에서는 접속 집계와 학습 저장을 쓰지 않습니다
         s = open(out, encoding='utf-8').read()
-        s = re.sub(r'<script id="soda-analytics"[^>]*></script>\s*', '', s)
+        s = re.sub(r'<script id="soda-(?:analytics|metricool)"[^>]*></script>\s*', '', s)
         s = re.sub(r'<script id="soda-sync"[^>]*></script>\s*', '', s)
         open(out, 'w', encoding='utf-8').write(s)
     print(f'geschrieben: {out} ({os.path.getsize(out) / 1048576:.2f} MB), Modelltest {", ".join(map(str, nums))}, Audio {n_audio} Dateien')

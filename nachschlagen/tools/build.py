@@ -281,6 +281,7 @@ def shell(p, V, dates):
 <link rel="stylesheet" href="%(up)sassets/schrift/deutsch.css">
 %(css)s<script type="application/ld+json">%(ld)s</script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="soda-metricool" src="%(up)sassets/metricool.js" async></script>
 <script id="soda-tabs-js" src="%(up)sassets/lern/tabs.js" async></script>
 </head>
 ''' % dict(theme=THEME, title=att(p.title), desc=att(p.desc), url=p.url, ogt='website' if p.is_index else 'article', site=att(SITE_NAME), og=og, up=up, css=css, ld=ld)

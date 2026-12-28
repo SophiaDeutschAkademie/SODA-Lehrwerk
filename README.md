@@ -64,6 +64,7 @@ manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
 tools/og.py       링크 미리보기 그림(assets/og/, nachschlagen/og/)을 만드는 스크립트
+tools/metricool.py  모든 페이지에 Metricool 방문 통계 태그가 있는지 검사하고 넣는 스크립트 (코드는 assets/metricool.js, 아래 「Metricool 방문 통계」)
 tools/lern_build.py  Mein Lernen이 쓰는 파일을 다른 자료에서 만드는 스크립트 (아래 「Mein Lernen」)
 tools/niveau/     교재 지문 난도 기준(README.md)과 재는 도구. 공식 시험 지문의 값을 레벨과 글 종류별로 정리한 것으로, 교재와 모의고사의 글을 쓸 때 참고
 tools/schrift.py  독일어 글씨체를 만들고 모든 화면이 그 글씨체를 쓰는지 검사하는 스크립트 (아래 「독일어 글씨체」)
@@ -1035,7 +1036,18 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - 이 카운터를 켜기 전 접속자도 이어서 보여 주려면 Worker의 Settings → Variables and Secrets에 텍스트 변수 `BASE_TOTAL`(숫자)을 넣습니다. 누적 접속자에 그 수가 더해집니다.
 - 신호 코드의 원본은 `tools/presence.py`의 `SRC`입니다(읽기 쉬운 모양. 페이지에는 한 줄로 줄여 넣음). 코드를 고칠 때는 `SRC`만 고치고 `python3 tools/presence.py --write`를 실행합니다. 코드가 든 모든 `.html`(페이지, 교재 틀 `jugend/tools/`·`erwachsene/tools/`·`kinder/tools/`, `praefixe/src/blocks/`)의 그 줄을 바꿔 쓰고, 오프라인 캐시를 쓰는 `grammatik/`·`hoertraining/`의 `sw.js` `VERSION`도 맞춥니다. `python3 tools/presence.py`는 모든 파일의 코드가 같은지만 검사합니다. 페이지에 든 코드를 직접 고치지 않습니다.
 - 신호 코드 시험: `python3 tools/presence-test/test.py`. 실제 브라우저(크롬, playwright)로 페이지를 열어 처음 온 브라우저·다시 온 브라우저·쿠키를 막은 브라우저·보이지 않는 탭·1분 경과·다른 페이지로 이동·GoatCounter가 막힌 경우·자동화 브라우저·홈 화면에 추가한 앱·들어온 경로(학습 포탈·공부법 글·긴 주소)를 확인합니다. 신호 본문(번호·묶음·들어온 경로·표시)과 GoatCounter 이벤트를 함께 봅니다. 모든 요청을 가로채서 답하므로 접속자 수와 GoatCounter 기록은 늘지 않습니다. GoatCounter의 `count.js`는 같은 폴더의 사본을 씁니다.
-- 새 학습 앱 페이지를 만들 때는 `<head>`의 `#soda-analytics` 줄 바로 아래에 `#soda-presence` 스크립트를 같이 넣습니다(`tools/seo.py`가 쓰는 틀과 같은 자리). 넣을 줄은 `python3 tools/presence.py --print`로 봅니다.
+- 새 학습 앱 페이지를 만들 때는 `<head>`의 `#soda-analytics` 줄 바로 아래에 `#soda-presence` 스크립트를 같이 넣습니다(`tools/seo.py`가 쓰는 틀과 같은 자리). 넣을 줄은 `python3 tools/presence.py --print`로 봅니다. 이어서 `python3 tools/metricool.py --write`를 실행하면 Metricool 태그가 들어갑니다(아래 「Metricool 방문 통계」).
+
+## Metricool 방문 통계
+
+인스타그램 · 스레드의 게시물 통계와 Lehrwerk로 들어온 사람을 한곳에서 보려고, Metricool(app.metricool.com)의 브랜드 `soda.sophiadeutsch`에 이 사이트를 「웹」으로 연결했습니다(2026.12.28). Metricool의 분석 화면 「웹」에서 페이지 조회 · 방문 · 방문자, 들어온 경로, 많이 본 페이지, 나라를 봅니다. 연결한 날부터만 쌓입니다. 접속자 카운터와 GoatCounter는 그대로 씁니다.
+
+- **보내는 것.** 페이지를 열 때 한 번, 페이지 주소와 들어온 경로, 창 크기를 `https://tracker.metricool.com/c3po.jpg`로 보냅니다. 주소와 들어온 경로는 `?`와 `#` 뒤를 뺍니다. 쿠키를 주고받지 않고(`credentials: 'omit'`), 기기에 아무것도 저장하지 않습니다. 코드는 `assets/metricool.js` 한 파일입니다.
+- **공식 태그를 그대로 쓰지 않는 까닭.** 공식 태그(`be.js`)는 주소를 `#` 뒤까지 통째로 보냅니다. 그러면 검색 화면(`suche/#q=낱말`)에 넣은 낱말이 밖으로 나가고, 낱말마다 다른 페이지로 세어집니다. 로그인하는 사이트에서 바깥 스크립트를 실행하게 되는 점도 피하려고, 공식 태그가 보내는 것과 같은 신호를 직접 보냅니다. Metricool이 신호의 모양을 바꾸면 이 파일을 고칩니다(공식 태그는 Metricool의 연결 화면 → 웹에서 봄).
+- **넣은 곳.** GoatCounter 줄(`#soda-analytics`)이 있는 모든 페이지와 교재 틀입니다. `python3 tools/metricool.py`가 빠진 곳을 찾고, `--write`가 넣습니다. 새 페이지를 만들었을 때만 `--write`를 실행합니다. 페이지를 통째로 새로 쓰는 도구(찾아보기 · 공부법 · PDF 교재 · DTZ · TestDaF)는 태그를 스스로 넣습니다. 내려받아 쓰는 TestDaF 파일에는 넣지 않습니다.
+- **보내지 않는 때.** 실제 주소가 아닐 때(내 컴퓨터에서 열었을 때, 시험할 때)와 자동화 브라우저일 때입니다.
+- **끄려면.** `assets/metricool.js`의 `HASH`를 빈 글자로 바꿉니다. 페이지의 태그는 그대로 두어도 됩니다.
+- **이 저장소 밖.** 모의고사(SODA-Goethe · SODA-TELC)와 학습 포탈에는 넣지 않았습니다. 학원 홈페이지(sophiadeutsch.com)는 Metricool의 다른 브랜드 「소피아 독일어학원 홈페이지」에 연결되어 있습니다. Metricool은 브랜드 하나에 웹사이트를 하나만 연결할 수 있기 때문입니다. 홈페이지의 코드는 Wix의 맞춤 코드(Custom Code) 「Metricool 방문 통계」에 있습니다.
 
 ## 공지사항
 

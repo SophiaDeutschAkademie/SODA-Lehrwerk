@@ -150,14 +150,15 @@ def build_blocks(kind, toc_href):
 SYNC_TAG = '<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>'
 
 ANALYTICS_TAG = ('<script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" '
-                 'async src="https://gc.zgo.at/count.js"></script>\n')
+                 'async src="https://gc.zgo.at/count.js"></script>\n'
+                 '<script id="soda-metricool" src="../assets/metricool.js" async></script>\n')      # Metricool 방문 통계(README)
 
 
 def patch(html, kind, toc_href=LEHRWERK_TOC):
     # 이전 블록 제거
     html = re.sub(r'<script id="soda-theme-js">.*?</script>\s*', "", html, flags=re.S)
     html = re.sub(r'<style id="soda-dark">.*?</style>\s*', "", html, flags=re.S)
-    html = re.sub(r'<script id="soda-analytics"[^>]*></script>\s*', "", html)
+    html = re.sub(r'<script id="soda-(?:analytics|metricool)"[^>]*></script>\s*', "", html)
     html = re.sub(r'<script id="soda-sync"[^>]*></script>', "", html)
 
     js = build_blocks(kind, toc_href)

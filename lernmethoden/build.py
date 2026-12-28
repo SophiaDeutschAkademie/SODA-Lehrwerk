@@ -591,6 +591,7 @@ def static_pages(series, catname, theme, chrome):
 <link rel="stylesheet" href="article.css?v=%(cv)s">
 <script type="application/ld+json">%(ld)s</script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="soda-metricool" src="../../assets/metricool.js" async></script>
 </head>
 <body>
 <article class="reader">
@@ -734,6 +735,7 @@ def build():
 <style id="soda-dark">
 %(chrome)s</style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script id="soda-metricool" src="../assets/metricool.js" async></script>
 </head>
 <body>
 <main id="cover" class="cover view">
