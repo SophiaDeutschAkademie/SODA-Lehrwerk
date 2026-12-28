@@ -564,11 +564,13 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
       '배운 문형 · 다시 보기 3/4', '종속절 잇기 1 · 다시 보기 2/2', '이유 말하기 · 6/8', '자주 틀리는 곳: 격과 어미 · 4/6', '쓰기 과제 b1-07의 문형 · 7/9', '빨리 말하기 · 5문장'].sort());
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
   assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차', '명사와 동사 B1 · 공부한 단어 0개 · 학습됨 0개 · 1/2주차']);
-  /* 동사와 전치사는 Vokalab으로 옮겼지만, 옮기기 전에 표현 카드에서 공부한 기록은 그대로 보임(전체 = 지금의 949장 + 그 묶음 324장) */
-  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 1,273장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
+  /* 동사와 전치사는 Vokalab으로 옮겼지만, 옮기기 전에 표현 카드에서 공부한 기록은 그대로 보임(전체 = 지금의 2,030장 + 그 묶음 324장) */
+  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 2,354장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
   assert.deepEqual(A.ausdruecke.items, ['회화 패턴과 반응 · 공부한 카드 2/279장 · 익힌 카드 2장', '동사와 전치사(Vokalab으로 옮기기 전) · 공부한 카드 4/324장 · 익힌 카드 3장']);
   assert.equal(REC.summarize({ rows: [R('soda-chunking-known', { c1: true, c2: true }, 'ausdruecke'), R('soda-redemittel-leitner-v1', { c1: { b: 2, due: today + 3 }, c2: { b: 1, due: today + 1, m: 1 } }, 'ausdruecke')], act: [], names, now }).apps[0].amount,
-    '카드 2장 공부 · 익힌 카드 2장 (전체 949장)', '옮긴 뒤에는 새 기록만 셈');
+    '카드 2장 공부 · 익힌 카드 2장 (전체 2,030장)', '옮긴 뒤에는 새 기록만 셈');
+  assert.deepEqual(REC.summarize({ rows: [R('soda-adjektiv-leitner-v1', { 1: { b: 2, due: today + 3 }, 7: { b: 0, due: today } }, 'ausdruecke'), R('soda-redewendung-leitner-v1', { 12: { b: 1, due: today + 1 } }, 'ausdruecke')], act: [], names, now }).apps[0].items,
+    ['관용구 · 공부한 카드 1/556장 · 익힌 카드 1장', '형용사와 명사 · 공부한 카드 2/525장 · 익힌 카드 1장'], '관용구 · 형용사와 명사 묶음의 이름과 카드 수');
   assert.equal(REC.summarize({ rows: [], act: [[today, 'nvv', 1, 1, 2, 1]], names, now }).apps[0].amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
   assert.equal(A.goethe.amount, '마친 영역 1개 · 푸는 중 1개');
   assert.deepEqual(A.goethe.items, ['Goethe B1 Modelltest 3 Lesen · 22/30점 · 12.11', 'Goethe B1 Modelltest 4 Hören · 푸는 중']);
@@ -643,7 +645,7 @@ await t('보기 전용 표시(접속 통계 페이지): 비밀번호로 받고, 
   assert.equal(r.st, 200); assert.match(vtok, /^v1\.[0-9a-z]{1,12}\.[A-Za-z0-9_-]{43}$/); assert.equal(r.j.exp, NOW + 30 * 86400000);
   assert.equal(r.j.atok, undefined);
   assert.deepEqual((await api({ op: 'viewok', vtok })).j, { ok: true });
-  for (const x of ['', 'v1.zzzzzzzz.' + 'A'.repeat(43), vtok.slice(0, -1) + (vtok.endsWith('A') ? 'B' : 'A'), vtok.replace('v1.', 'a1.'), atok]) assert.deepEqual((await api({ op: 'viewok', vtok: x })).j, { ok: false }, '맞지 않는 표시');
+  for (const x of ['', 'v1.zzzzzzzz.' + 'A'.repeat(43), vtok.slice(0, -1) + (vtok.endsWith('A') ? 'E' : 'A'), vtok.replace('v1.', 'a1.'), atok]) assert.deepEqual((await api({ op: 'viewok', vtok: x })).j, { ok: false }, '맞지 않는 표시');
   assert.equal((await api({ op: 'stats', atok: vtok })).st, 401, '회원관리에는 쓸 수 없음');
   assert.equal((await api({ op: 'stats', atok: vtok.replace('v1.', 'a1.') })).st, 401, '앞 글자를 바꿔도 안 됨');
   assert.equal((await api({ op: 'view', pw: env.ADMIN_PASSWORD }, ORIGIN)).st, 403, '다른 사이트에서 부르면 거절');

@@ -272,6 +272,24 @@ BUSINESS = {
     'buero': ('beruf-bueroalltag', '독일어 회사 생활 표현', '동료와 나누는 말'), 'bew': ('beruf-bewerbung', '독일어 면접과 지원서 표현', '지원 동기 · 경력 · 강점'),
 }
 
+# 관용구(표현 카드의 관용구)의 주제 → (주소, 큰 제목, 검색 제목의 뒷부분)
+REDEWENDUNG = {
+    'kopf': ('redewendungen-kopf', '독일어 관용구: 머리와 얼굴', 'Kopf · Nase · Auge · Ohr · Mund'),
+    'hand': ('redewendungen-hand', '독일어 관용구: 손발과 몸', 'Hand · Finger · Fuß · Rücken'),
+    'herz': ('redewendungen-herz', '독일어 관용구: 마음과 몸속', 'Herz · Bauch · Nerven · Haut'),
+    'tier': ('redewendungen-tiere', '독일어 동물 관용구', 'Schwein · Hund · Katze · Hase'),
+    'essen': ('redewendungen-essen', '독일어 음식 관용구', 'Wurst · Suppe · Senf · Käse'),
+    'haus': ('redewendungen-haus', '독일어 관용구: 집과 물건', 'Nagel · Hut · Schuh · Tisch'),
+    'natur': ('redewendungen-natur', '독일어 자연 · 날씨 관용구', 'Wasser · Wind · Feuer · Himmel'),
+    'weg': ('redewendungen-weg', '독일어 관용구: 길과 탈것', 'Boot · Zug · Rad · Ruder'),
+    'farbe': ('redewendungen-farben', '독일어 색깔 관용구', 'blau · schwarz · rot · grün'),
+    'zahl': ('redewendungen-zahlen-geld-zeit', '독일어 관용구: 숫자와 돈, 시간', 'fünf vor zwölf · Pi mal Daumen'),
+    'spiel': ('redewendungen-spiel-musik', '독일어 관용구: 놀이와 음악', 'Karte · Geige · Ton · Ball'),
+    'gleich': ('zwillingsformeln-wiederholung', '독일어 쌍둥이 표현: 같은 말 되풀이', 'Schritt für Schritt · Tag für Tag'),
+    'gegen': ('zwillingsformeln-gegensatz', '독일어 쌍둥이 표현: 반대말 짝', 'hin und her · auf und ab'),
+    'klang': ('zwillingsformeln-klang', '독일어 쌍둥이 표현: 비슷한 말 짝', 'klipp und klar · voll und ganz'),
+}
+
 # 표로 된 동사 비교(praefixe 의 V 가운데 tab) → (큰 제목, 주소)
 TABELLE_V = {
     '늘다 · 줄다': ('독일어 늘다 · 줄다 동사 표', 'verben-zunehmen-abnehmen'),

@@ -9,7 +9,7 @@ function ok(c, msg) { n++; if (!c) { bad++; if (bad <= 40) console.log('✗ ' + 
 function eq(a, b, msg) { a = JSON.stringify(a); b = JSON.stringify(b); ok(a === b, msg + (a === b ? '' : '\n    나온 값 ' + a + '\n    맞는 값 ' + b)); }
 
 global.window = {};
-['redemittel', 'msg', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
+['redemittel', 'msg', 'redewendung', 'adjektiv', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
 const X = require(path.join(ROOT, 'ausdruecke/assets/engine.js')), E = X.init(window.AUSD), TON = window.AUSD_TON;
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -40,6 +40,30 @@ E.ALL.forEach(c => {
   }
 });
 
+/* 3-1. 형용사와 명사 · 관용구: 표시([ ] · { })를 옳게 읽고, 틀린 형용사는 정답과 어미가 같고, 비슷한 관용구는 보기에 함께 나오지 않음 */
+['adjektiv', 'redewendung'].forEach(b => {
+  const A = window.AUSD[b], gs = A.groups.map(g => g[0]);
+  A.cards.forEach((d, i) => {
+    const w = b + ' ' + d[0] + ' ' + d[3], ex = b === 'adjektiv' ? d[5] : d[6];
+    ok(d[0] === i + 1, '번호는 1부터 차례로: ' + w);
+    ok(gs.includes(d[1]), '없는 갈래: ' + w);
+    [d[3], ex].forEach(t => ok((t.match(/\[[^\]]+\]/g) || []).length === 1 && !/[\[\]{}]/.test(t.replace(/\[[^\]]+\]|\{[^}]+\}/g, '')), '외울 말의 표시는 하나: ' + w + ' · ' + t));
+  });
+  E.D[b].cards.forEach(c => { ok(E.parts(c).join('') + (c.cas ? ' + ' + c.cas : '') === c.de && !/[\[\]{}]/.test(c.de + c.ex[0][1]), '표제를 세 토막으로 나눔: ' + c.de); ok(!/\b(jdm|jdn|jds|etw)\./.test(E.say(c.de)), '줄임말을 풀어 읽음: ' + E.say(c.de)); 
+    const q = E.blank(c); ok(q.pre + q.word + q.post === c.ex[0][1] && E.right(c, q.word) && E.right(c, q.word.toUpperCase().replace('Ä', 'AE').replace('Ö', 'OE').replace('Ü', 'UE')) && !E.right(c, '') && !E.right(c, 'xyz'), '쓰기의 빈칸과 답: ' + c.de + ' · ' + q.word); });
+});
+E.D.adjektiv.cards.forEach(c => {
+  const end = s => (/(er|es|en|em|e)$/.exec(s) || [''])[0], o = E.options(c, null, rnd);
+  ok(c.wrong.length === 3 && o.every(x => end(x.t) === end(c.key) && /^[A-ZÄÖÜ]/.test(x.t) === /^[A-ZÄÖÜ]/.test(c.key)), '틀린 형용사의 어미: ' + c.de + ' · ' + o.map(x => x.t));
+});
+{
+  const seen = {}, S = window.AUSD.redewendung.syn, by = {};
+  E.D.redewendung.cards.forEach(c => { by[c.id] = c; });
+  S.forEach((g, i) => { ok(g[1].length > 1, '비슷한 관용구가 하나뿐인 묶음: ' + g[0]); g[1].forEach(n => { ok(by[n] && seen[n] === undefined, '없거나 두 묶음에 든 관용구: ' + g[0] + ' ' + n); seen[n] = i; }); });
+  E.D.redewendung.cards.forEach(c => { for (let i = 0; i < 5; i++) ok(E.options(c, null, rnd).every(o => o.ok || seen[c.id] === undefined || seen[o.c.id] !== seen[c.id]), '비슷한 관용구가 보기에 함께 나옴: ' + c.de); });
+  eq(E.find('jemandem auf den Keks gehen')[0].c.de, 'jdm. auf den Keks gehen', '줄임말을 풀어 써도 찾음');
+}
+
 /* 4. 주소: 만든 주소를 다시 읽으면 같은 화면 */
 E.DECKS.forEach(d => {
   eq(E.parse('#/' + d.k), { v: 'deck', b: d.k }, '묶음 주소 ' + d.k);
@@ -56,6 +80,7 @@ eq([E.parse(''), E.parse('#/liste'), E.parse('#/heute'), E.parse('#/heute/msg'),
 [['#/verben', 'verben'], ['#/verben/A2', 'verben'], ['#/verben/auf/2/rest', 'verben'], ['#/verben/%C3%BCber', 'verben'], ['#/heute/verben', 'verben'], ['#/verben/tabelle', 'verben/tabelle'],
   ['#/nomen', 'nomen'], ['#/nomen/B1/3', 'nomen'], ['#/heute/nomen', 'nomen'], ['#/nomen/tabelle', 'nomen/tabelle']].forEach(([a, b]) => eq(E.parse(a), { v: 'umzug', to: '../vokalab/#' + b }, '옮긴 묶음의 주소 ' + a));
 eq([E.parse('#q=warten%20auf%20%2B%20Akk.'), E.parse('#q=denken+an+%2B+Akk.')], [{ v: 'umzug', to: '../suche/#q=' + encodeURIComponent('warten auf + Akk.') }, { v: 'umzug', to: '../suche/#q=' + encodeURIComponent('denken an + Akk.') }], '옮긴 표제를 찾는 예전 링크');
+eq(E.parse('#q=den%20Hut%20ziehen%20vor%20%2B%20Dat.'), { v: 'suche', q: 'den Hut ziehen vor + Dat.' }, '격이 붙은 표제라도 여기 있는 카드면 이 앱에서 찾음');
 ok(E.DECKS.every(d => !/verben|nomen/.test(d.k)) && !E.D.verben && !E.D.nomen, '옮긴 묶음이 남아 있음');
 
 /* 5. 찾기: 검색(suche/)이 넘기는 표현(카드의 독일어, 회화는 첫 표현)으로 그 카드가 넷째 안에 나옴 */
@@ -101,8 +126,8 @@ function env(o, day) {
   const o = {}, T = 20000;
   E.DECKS.forEach(d => { o[d.key] = {}; d.cards.slice(0, 20).forEach((c, i) => { o[d.key][c.id] = { b: 1, due: T - i }; }); });
   const e = env(o, T), r = e.R.run('', null, rnd), u = new Set(r.map(c => c.uid));
-  eq([e.R.due().length, r.length, u.size], [60, X.RUN, X.RUN], '밀린 60장 가운데 30장');
-  ok(Math.min(...r.map(c => e.R.today() - e.R.rec(c).due)) >= 10, '오래 밀린 카드부터');
+  eq([e.R.due().length, r.length, u.size], [100, X.RUN, X.RUN], '밀린 100장 가운데 30장');
+  ok(Math.min(...r.map(c => e.R.today() - e.R.rec(c).due)) >= 14, '오래 밀린 카드부터');
   ok(r.slice(0, 20).every((c, i) => !i || r[i - 1].b !== c.b), '묶음이 번갈아 나옴');
   ok(e.R.run('', Object.fromEntries(r.map(c => [c.uid, 1])), rnd).every(c => !u.has(c.uid)), '이어서 할 때 방금 답한 카드는 나오지 않음');
 }

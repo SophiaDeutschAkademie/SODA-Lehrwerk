@@ -725,10 +725,11 @@ def karte(d, k, dia, notes, tag=''):
 
 
 def ausdruecke(D, files):
-    c = cat('ausdruecke', '표현', 'Redemittel', '독일어 회화 표현 모음', '상황별 · 구어 · 비즈니스', 'SODA Redemittel A1–C1',
-            '자기소개, 인사, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 짧은 구어 표현, 이메일 · 회의 · 면접에 쓰는 비즈니스 독일어 표현을 뜻과 예문으로 모았습니다.',
+    I = D['redewendung']
+    c = cat('ausdruecke', '표현', 'Redemittel', '독일어 회화 표현 모음', '상황별 · 구어 · 관용구 · 비즈니스', 'SODA Redemittel A1–C1',
+            '자기소개, 인사, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 짧은 구어 표현, 관용구와 속담 %d개, 이메일 · 회의 · 면접에 쓰는 비즈니스 독일어 표현을 뜻과 예문으로 모았습니다.' % len(I['cards']),
             '상황을 고르면 바로 쓸 수 있는 독일어 문장이 한국어 뜻과 함께 나옵니다.',
-            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'business', '비즈니스 표현 카드')])
+            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'redewendung', '관용구 카드'), (KA + 'business', '비즈니스 표현 카드')])
     R = D['redemittel']
     sets = {}
     for r in R['cards']:
@@ -760,6 +761,7 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '독일 사람들이 일상에서 자주 쓰는 짧은 표현 %d개를 플래시카드로 외웁니다.' % len(K['cards']), btn(UP + KA + 'msg/' + no, '이 표현들 카드로 보기') + btn(UP + KA + 'msg', '짧은 표현 카드 %d장' % len(K['cards']), True))
         desc = clip('독일 사람들이 일상에서 쓰는 짧은 구어 표현 가운데 %s 표현 %d개를 대화 예문으로 정리했습니다. %s' % (ko, len(cs), ', '.join(x[4] for x in cs[:5])), 158)
         page(c, 'kurz-' + texte.KUERZE[no], '독일어 구어 표현: %s' % ko, de_, 'SODA In der Kürze liegt die Würze', desc, body, eyebrow='짧은 구어 표현 · A2–C1', lead='<p>교과서에는 잘 나오지 않지만 독일 사람들이 날마다 쓰는 짧은 말입니다. 대화 속에서 어떻게 쓰는지 함께 봅니다.</p>', group='짧은 구어 표현', short=esc(ko), note='%d개' % len(cs))
+    redewendungen(c, I)
     Z = D['business']
     for i, (cid, no, ko, de_) in enumerate(Z['chapters']):
         sl, h1, sub = texte.BUSINESS[cid]
@@ -769,7 +771,54 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '이메일, 전화, 회의, 면접에서 쓰는 표현 %d개를 플래시카드로 외웁니다.' % len(Z['cards']), btn(UP + KA + 'business/' + cid, '이 표현들 카드로 보기') + btn(UP + KA + 'business', '비즈니스 표현 카드 %d장' % len(Z['cards']), True))
         desc = clip('%s에 쓰는 독일어 표현 %d개를 대화 예문과 함께 정리했습니다. 격식 있는 말과 편한 말도 구별합니다. %s' % (ko.replace('·', ' · '), len(cs), ' '.join(x[4] for x in cs[:3])), 158)
         FIND['biz', cid] = page(c, sl, h1, sub, 'SODA Business-Deutsch', desc, body, eyebrow='비즈니스 독일어 · A2–C1', lead='<p>%s</p>' % esc(desc.split('.')[0] + '.'), group='비즈니스 독일어', short=esc(h1.replace('비즈니스 독일어 ', '').replace('독일어 ', '')), note='%d개' % len(cs))
-    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['biz', 'mail1'], FIND['biz', 'bew']]
+    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['rdw', 'tier'], FIND['rdw', 'spruch'], FIND['biz', 'mail1'], FIND['biz', 'bew']]
+
+
+def ohne(t):
+    """형용사와 명사 · 관용구에서 외울 말의 표시([ ] · { })를 뺌"""
+    return re.sub(r'[\[\]{}]', '', t)
+
+
+def fett(t):
+    """외울 말 [ ] 을 굵게"""
+    return re.sub(r'[{}]', '', re.sub(r'\[([^\]]+)\]', r'<b>\1</b>', esc(t)))
+
+
+def redewendungen(c, I):
+    """관용구: 주제마다 한 페이지, 속담, 뜻으로 찾기"""
+    ton_ = {'구어': '구어체', '격식': '격식체'}
+    alle = I['cards']
+
+    def zeile(x):
+        return '<li><p class="d" lang="de">%s<span class="ns-lv">%s</span></p><p class="k">%s</p><p class="n"><b>직역</b>%s</p><div class="ns-dia">%s</div>%s</li>' % (
+            esc(ohne(x[3])), ' · '.join([x[2]] + ([ton_.get(x[8], x[8])] if x[8] else [])), esc(x[4]), esc(x[5]), ex(fett(x[6]), esc(x[7])), ''.join('<p class="n"><b>%s</b>%s</p>' % (NOTE.get(a, '참고'), esc(b)) for a, b in x[9]))
+
+    def seite(name, h1, sub, cs, desc, lead, gr, short, karte_):
+        body = sec('kurz', '한눈에 보기', words([(esc(ohne(x[3])), esc(x[4])) for x in cs]))
+        body += '<section id="beispiele"><h2>직역과 예문</h2><ul class="ns-ka">%s</ul></section>' % ''.join(zeile(x) for x in cs)
+        body += go('카드로 외우기', '독일어 관용구 %d개를 플래시카드로 외웁니다. 무료이고 가입하지 않아도 됩니다.' % len(alle), karte_ + btn(UP + KA + 'redewendung', '관용구 카드 %d장' % len(alle), True))
+        lv = sorted({x[2] for x in cs})
+        return page(c, name, h1, sub, 'SODA Redewendungen %s' % ('–'.join([lv[0], lv[-1]]) if len(lv) > 1 else lv[0]), clip(desc, 158), body, eyebrow='관용구 · %s' % ' · '.join(lv), lead='<p>%s</p>' % lead,
+                    toc=[('kurz', '한눈에 보기'), ('beispiele', '직역과 예문')], group=gr, short=esc(short), note='%d개' % len(cs))
+    for g in I['groups']:
+        name, h1, sub = texte.REDEWENDUNG[g[0]]
+        cs = [x for x in alle if x[1] == g[0]]
+        zw = g[2] == '쌍둥이 표현'
+        FIND['rdw', g[0]] = seite(name, h1, sub, cs, '%s %d개를 뜻과 직역, 예문으로 정리했습니다. %s' % (('독일어 쌍둥이 표현(Zwillingsformeln)' if zw else '독일어 관용구(Redewendungen)'), len(cs), ', '.join(ohne(x[3]) for x in cs[:5])), g[5],
+                                  '쌍둥이 표현' if zw else '관용구', g[1], btn(UP + KA + 'redewendung/' + g[0], '이 표현들 카드로 보기'))
+    sp = [x for x in alle if x[8] == '속담']
+    FIND['rdw', 'spruch'] = seite('sprichwoerter', '독일어 속담 모음', '뜻과 직역, 예문', sp, '독일 사람들이 자주 쓰는 속담 %d개를 뜻과 직역, 예문으로 정리했습니다. %s' % (len(sp), ' · '.join(ohne(x[3]) for x in sp[:3])),
+                                  '독일 사람들이 이야기 끝에 자주 덧붙이는 속담입니다. 한국 속담과 견주어 보면 쉽게 외울 수 있습니다.', '관용구', '속담', '')
+    nr = {x[0]: x for x in alle}
+    teile = []
+    for t, l, p in I['syn']:
+        if not teile or teile[-1][0] != p:
+            teile.append((p, []))
+        teile[-1][1].append((t, l))
+    body = ''.join('<section id="t%d"><h2>%s</h2>%s</section>' % (i, esc(p), ''.join('<h3>%s</h3>%s' % (esc(t), words([(esc(ohne(nr[n][3])), esc(nr[n][4])) for n in l], 1)) for t, l in g)) for i, (p, g) in enumerate(teile, 1))
+    body += go('카드로 외우기', '독일어 관용구 %d개를 플래시카드로 외웁니다.' % len(alle), btn(UP + KA + 'redewendung', '관용구 카드 %d장' % len(alle)))
+    FIND['rdw', 'syn'] = page(c, 'redewendungen-nach-bedeutung', '독일어 관용구 뜻으로 찾기', '화가 나다 · 포기하다 · 속이다', 'SODA Redewendungen B1–C1', clip('하고 싶은 말의 뜻으로 독일어 관용구를 찾습니다. 화가 나다, 놀리다, 속이다, 바쁘다, 포기하다처럼 뜻이 비슷한 관용구끼리 %d묶음으로 모았습니다.' % len(I['syn']), 158), body,
+                              eyebrow='관용구 · B1 · B2 · C1', lead='<p>한국어로 하고 싶은 말을 먼저 고르고, 그 뜻을 나타내는 독일어 관용구를 견주어 봅니다.</p>', toc=[('t%d' % i, p) for i, (p, g) in enumerate(teile, 1)], group='관용구', short='뜻으로 찾기', note='%d묶음' % len(I['syn']))
 
 
 # ───────────────────────── 함께 쓰는 말 ─────────────────────────
@@ -777,11 +826,11 @@ VMP_GO = '동사와 전치사 짝 324개를 단어장 앱에서 플래시카드�
 
 
 def verbindungen(D, files):
-    nvv = sum(len(v) for v in D['nvv'].values())
-    c = cat('verbindungen', '동사와 전치사', 'Verbindungen', '독일어 동사와 전치사 결합 목록', '동사 + 전치사, 명사 + 동사', 'SODA Verben mit Präpositionen',
-            'warten auf, sich freuen über처럼 전치사와 함께 외워야 하는 독일어 동사 324개를 전치사별로, eine Entscheidung treffen 같은 명사와 동사 결합 %d개를 레벨별로 모았습니다. 격과 뜻, 예문이 있습니다.' % nvv,
-            '동사와 전치사, 명사와 동사는 짝으로 외워야 합니다. 짝마다 격과 뜻, 예문을 적었습니다.',
-            [(VK + 'verben', '동사 + 전치사 외우기'), (VK + 'nomen', '명사 + 동사 외우기')])
+    nvv, AN = sum(len(v) for v in D['nvv'].values()), D['adjektiv']
+    c = cat('verbindungen', '동사와 전치사', 'Verbindungen', '독일어 동사와 전치사 결합 목록', '동사 + 전치사, 명사 + 동사, 형용사 + 명사', 'SODA Verben mit Präpositionen',
+            'warten auf처럼 전치사와 함께 외워야 하는 독일어 동사 324개를 전치사별로, eine Entscheidung treffen 같은 명사와 동사 결합 %d개와 starker Kaffee 같은 형용사와 명사 결합 %d개를 레벨별로 모았습니다. 뜻과 예문이 있습니다.' % (nvv, len(AN['cards'])),
+            '동사와 전치사, 명사와 동사, 형용사와 명사는 짝으로 외워야 합니다. 짝마다 뜻과 예문을 적었습니다.',
+            [(VK + 'verben', '동사 + 전치사 외우기'), (VK + 'nomen', '명사 + 동사 외우기'), (KA + 'adjektiv', '형용사 + 명사 카드')])
     V = vmp_nach(D)
     order = sorted(V, key=lambda k: -len(V[k]))
     big = [k for k in order if len(V[k]) >= 7 and k != 'andere']
@@ -814,7 +863,19 @@ def verbindungen(D, files):
         body += go('단어장에서 외우기', '명사와 동사 결합 %d개를 단어장 앱에서 플래시카드와 테스트로 외웁니다.' % nvv, btn(UP + VK + 'nomen', '명사 + 동사 외우기') + btn(UP + 'grammatik/#/L40', '기능동사 구문 배우기', True))
         FIND['nvv', lv] = page(c, 'nomen-verb-' + lv.lower(), '독일어 Nomen-Verb-Verbindungen %s 목록' % lv, '명사와 동사 결합 %d개' % len(rs), 'SODA Nomen-Verb-Verbindungen ' + lv, clip('독일어 %s 명사와 동사 결합(Nomen-Verb-Verbindungen) %d개를 뜻과 예문, 바꿔 쓸 수 있는 동사로 정리했습니다. %s' % (lv, len(rs), ', '.join(r[0] for r in rs[:5])), 158), body,
                                eyebrow='명사 + 동사 · ' + lv, lead='<p>명사가 정해진 동사와 짝을 이루는 표현입니다. 시험의 쓰기와 말하기에서 수준 높은 문장을 만들 때 씁니다.</p>', toc=[('kurz', '%s 목록' % lv), ('beispiele', '뜻과 예문')], group='명사 + 동사', lv=lv, short='명사 + 동사 ' + lv, note='%d개' % len(rs))
-    c['top'] = [FIND['vmp', k] for k in big[:8]] + [FIND['nvv', 'B1'], FIND['nvv', 'B2']]
+    for lv in ('A2', 'B1', 'B2', 'C1'):
+        rs = [x for x in AN['cards'] if x[2] == lv]
+        body = sec('kurz', '%s 목록' % lv, words([(esc(ohne(x[3])), esc(x[4])) for x in rs]))
+        body += sec('beispiele', '뜻과 예문', '<ul class="ns-vo">%s</ul>' % ''.join('<li><p class="w"><b lang="de">%s</b><span>%s</span></p><p class="e" lang="de">%s</p><p class="e">%s</p>%s</li>' % (
+            esc(ohne(x[3])), esc(x[4]), fett(x[5]), esc(x[6]), ''.join('<p class="e">%s: %s</p>' % (NOTE.get(a, '참고'), esc(b)) for a, b in x[9])) for x in rs))
+        body += go('카드로 외우기', '형용사와 명사 결합 %d개를 플래시카드로 외웁니다.' % len(AN['cards']), btn(UP + KA + 'adjektiv/' + lv, '%s 카드 열기' % lv) + btn(UP + 'grammatik/#/L23', '형용사 어미변화 배우기', True))
+        FIND['an', lv] = page(c, 'adjektiv-nomen-' + lv.lower(), '독일어 형용사와 명사 연어 %s 목록' % lv, '함께 쓰는 짝 %d개' % len(rs), 'SODA Adjektiv-Nomen-Verbindungen ' + lv, clip('독일어 %s 형용사와 명사의 짝(Kollokationen) %d개를 뜻과 예문으로 정리했습니다. %s' % (lv, len(rs), ', '.join(ohne(x[3]) for x in rs[:6])), 158), body,
+                              eyebrow='형용사 + 명사 · ' + lv, lead='<p>진한 커피는 starker Kaffee, 비싼 값은 hohe Preise처럼 명사마다 함께 쓰는 형용사가 정해져 있습니다. 한국어를 그대로 옮기지 않고 덩어리로 외웁니다.</p>', toc=[('kurz', '%s 목록' % lv), ('beispiele', '뜻과 예문')], group='형용사 + 명사', lv=lv, short='형용사 + 명사 ' + lv, note='%d개' % len(rs))
+    body = '<section id="liste"><h2>한국어로는 같은 형용사 %d묶음</h2>%s</section>' % (len(AN['pairs']), ''.join('<h3>%s</h3><ul class="ns-vo">%s</ul>' % (esc(t), ''.join('<li><p class="w"><b lang="de">%s</b><span>%s</span></p><p class="e">%s</p></li>' % (esc(a), esc(b), esc(d)) for a, b, d in l)) for t, l in AN['pairs']))
+    body += go('카드로 외우기', '형용사와 명사 결합 %d개를 플래시카드로 외웁니다.' % len(AN['cards']), btn(UP + KA + 'adjektiv', '형용사 + 명사 카드 열기'))
+    FIND['an', 'paare'] = page(c, 'adjektive-vergleich', '헷갈리는 독일어 형용사', '크다 · 낮다 · 넓다 · 심하다', 'SODA Adjektiv-Nomen-Verbindungen', clip('심하다는 stark, schwer, heftig 가운데 무엇일까요? 한국어로는 같은 말인데 독일어로는 다른 형용사를 쓰는 표현을 %d묶음으로 견줬습니다. hoch · groß, breit · weit, eng · nah의 차이도 있습니다.' % len(AN['pairs']), 158), body,
+                               eyebrow='형용사 + 명사', lead='<p>한국어로는 같은 말이지만 독일어로는 명사에 따라 다른 형용사를 씁니다.</p>', group='형용사 + 명사', short='헷갈리는 형용사', note='%d묶음' % len(AN['pairs']))
+    c['top'] = [FIND['vmp', k] for k in big[:8]] + [FIND['nvv', 'B1'], FIND['nvv', 'B2'], FIND['an', 'B1'], FIND['an', 'paare']]
 
 
 # ───────────────────────── 단어 ─────────────────────────

@@ -577,7 +577,7 @@
   /* ───────── 표현 카드의 오늘 복습 ─────────
      표현 카드(ausdruecke/)의 묶음마다 { 카드: { b: 상자, due: 다음 복습 날 } }. 저장 이름은 ausdruecke/assets/engine.js 의 DECKS 와 같게 둡니다.
      { due: 오늘까지 복습할 카드 수, next: 그다음으로 복습할 날(없으면 0) } */
-  var CARD_KEYS = ['soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'];   /* 동사와 전치사 · 명사와 동사의 기록은 Vokalab이 이어받음(2026.12.29) */
+  var CARD_KEYS = ['soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-redewendung-leitner-v1', 'soda-adjektiv-leitner-v1', 'soda-business-leitner-v1'];   /* 동사와 전치사 · 명사와 동사의 기록은 Vokalab이 이어받음(2026.12.29) */
   function cardDays() {   /* 카드마다 다음 복습 날 하나 */
     var out = [];
     CARD_KEYS.forEach(function (k) {
