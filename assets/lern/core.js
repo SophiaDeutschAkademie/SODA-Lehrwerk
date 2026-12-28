@@ -528,24 +528,19 @@
   /* ───────── Vokalab 쉬는 날(voka-rest) ─────────
      학생이 Vokalab 의 달력에서 고른 날입니다: { w: { 요일(0 월 … 6 일): 쉬기 시작한 날 }, d: { '2026-12-30': 1 쉬는 날 · 0 공부하는 날 } }.
      vokalab/index.html 의 voka-rest-js 와 같은 셈이므로 한쪽을 고치면 다른 쪽도 고칩니다.
-     vokaOff(d) 그날이 쉬는 날인지, vokaGoal(h, d) 그날의 하루 목표(주차별 목표 g ÷ 그 주에 공부하는 날 수. g 가 없는 예전 값이면 q) */
+     vokaOff(d) 그날이 쉬는 날인지, vokaGoal(h) 하루 목표(주차별 목표 g ÷ 7, 올림. 쉬는 날이 있는 주에도 같음. g 가 없는 예전 값이면 q) */
   function vokaOff(d) {
     var o = obj(jget('voka-rest')), t = new Date(d * DAY), k = t.toISOString().slice(0, 10), x = obj(o.d)[k], s = obj(o.w)[(t.getUTCDay() + 6) % 7];
     return x === 1 || (x !== 0 && typeof s === 'string' && s <= k);
   }
-  function vokaGoal(h, d) {
-    var m = d - (new Date(d * DAY).getUTCDay() + 6) % 7, n = 0, i;
-    if (!num(h.g)) return num(h.q);
-    for (i = 0; i < 7; i++) if (!vokaOff(m + i)) n++;
-    return Math.ceil(num(h.g) / (n || 7));
-  }
+  function vokaGoal(h) { return num(h.g) ? Math.ceil(num(h.g) / 7) : num(h.q); }
 
   /* ───────── Vokalab 오늘(Vokalab 허브가 적어 둔 값: voka-heute). 쉬는 날이면 rest: true ───────── */
   function vokaToday() {
     var h = obj(jget('voka-heute')), T = today(), same, v;
     if (!h.id || !num(h.q)) return null;
     same = dnum(num(h.t)) === T;
-    v = { id: h.id, label: String(h.label || ''), exam: !!h.x, quota: vokaGoal(h, T), n: same ? num(h.n) : 0, due: same ? num(h.r) : null, fresh: same, t: num(h.t) };
+    v = { id: h.id, label: String(h.label || ''), exam: !!h.x, quota: vokaGoal(h), n: same ? num(h.n) : 0, due: same ? num(h.r) : null, fresh: same, t: num(h.t) };
     if (vokaOff(T)) v.rest = true;
     return v;
   }
@@ -604,7 +599,7 @@
     }
     var out = { d0: T, r: line(r), s: line(satzDays()), k: line(cardDays()), v: h.id && num(h.q) > 0 && num(h.t) > 0 ? [num(h.q), dnum(num(h.t)), num(h.n), num(h.t)] : null }, q = [T], i;
     if (out.v) {
-      for (i = 0; i < n; i++) q.push(vokaOff(T + i) ? 0 : vokaGoal(h, T + i));
+      for (i = 0; i < n; i++) q.push(vokaOff(T + i) ? 0 : vokaGoal(h));
       if (q.slice(1).some(function (x) { return x !== out.v[0]; })) out.q = q;
     }
     return out;
