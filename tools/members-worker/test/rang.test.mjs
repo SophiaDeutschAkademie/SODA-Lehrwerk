@@ -65,6 +65,18 @@ await t('수강생은 이니셜(가운데는 별표): 두 글자 · 숫자가 �
   }
 });
 
+await t('표시를 따로 정한 사람(sys의 rang_as)만 그 글자로, 나머지는 그대로', async () => {
+  const { env } = await fresh();
+  put(env.SYNC, 's1', 'voka-all-w1-state', state(840)); put(env.SYNC, 's1', 'voka-name', '"홍길동b"');
+  put(env.SYNC, 's2', 'voka-all-w1-state', state(700)); put(env.SYNC, 's2', 'voka-name', '"한가득"');
+  const uid = await member(env, 'mina.kim', 560);
+  const as = v => env.DB._db.prepare("INSERT OR REPLACE INTO sys (k, v) VALUES ('rang_as', ?)").run(v), names = async () => (await again(env)).top.map(x => x.n);
+  assert.deepEqual(await names(), ['H*D', 'H*D', 'mi***'], '정하지 않으면 두 사람이 같은 이니셜');
+  as(JSON.stringify({ s1: 'HK*', s9: 'XY*' })); assert.deepEqual((await again(env)).top, [{ n: 'HK*', d: 120 }, { n: 'H*D', d: 100 }, { n: 'mi***', d: 80 }]);
+  as(JSON.stringify({ s1: 'HK*', [uid]: 'MK*' })); assert.deepEqual(await names(), ['HK*', 'H*D', 'MK*'], '회원도 같은 방법');
+  for (const v of ['{"s1":', 'null', '[]', '5', '{"s1":7}', '{"s1":" "}', '{"s1":null}']) { as(v); assert.deepEqual(await names(), ['H*D', 'H*D', 'mi***'], v); }
+});
+
 await t('최근 7일에 누른 단어만, 전체 학습과 시험용에 함께 적힌 단어는 한 번', async () => {
   const { env } = await fresh();
   const a = await member(env, 'anna99', 0), b = await member(env, 'boris1', 0), c = await member(env, 'carla1', 0);

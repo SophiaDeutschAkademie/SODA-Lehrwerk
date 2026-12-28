@@ -227,7 +227,7 @@ async function publicStats(env) {
    - 순위에는 실제 학습 기록만 넣습니다. n은 최근 7일에 한 단어라도 학습한 사람 수입니다.
    - 셈은 10분에 한 번만 하고 결과를 sys의 rang에 둡니다. 셈에 실패하면 지난 결과를 주고 1분 뒤에 다시 셉니다. */
 const RANG_DAYS = 7, RANG_TOP = 5, RANG_TTL = 10 * 60000, RANG_RETRY = 60000;
-const RANG_VER = 6; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
+const RANG_VER = 7; // 답의 내용(가리는 법, 넣는 사람)을 바꾸면 1 올립니다. 저장해 둔 예전 결과를 쓰지 않고 바로 다시 셉니다
 const RANG_SQL =
   "SELECT r.sid AS u, COUNT(DISTINCT json_extract(e.value, '$.ts')) AS n " +
   "FROM rec AS r, json_each(CASE WHEN json_valid(r.v) THEN r.v ELSE '{}' END, '$.mastery') AS e " +
@@ -266,7 +266,17 @@ async function rangCount(env, now) {
   const top = all.slice(0, RANG_TOP);
   await rangNames(env.DB, top, 'SELECT uid AS u, login AS s FROM members WHERE uid IN (SELECT value FROM json_each(?1))');
   if (env.SYNC) await rangNames(env.SYNC, top, "SELECT sid AS u, v AS s FROM rec WHERE app = 'vokalab' AND k = 'voka-name' AND sid IN (SELECT value FROM json_each(?1))");
-  return { ok: true, days: RANG_DAYS, n: all.length, top: top.map(x => ({ n: rangName(x.name), d: Math.max(1, Math.round(x.n / RANG_DAYS)) })) };
+  const as = await rangAs(env.DB);
+  return { ok: true, days: RANG_DAYS, n: all.length, top: top.map(x => ({ n: as[x.u] || rangName(x.name), d: Math.max(1, Math.round(x.n / RANG_DAYS)) })) };
+}
+/* 표시를 따로 정한 사람. sys의 rang_as에 {"번호": "보일 글자"}로 적습니다(번호는 학생의 sid나 회원의 uid).
+   누구의 표시인지 공개 저장소에 남지 않도록 이 파일에는 적지 않습니다. 없거나 읽을 수 없는 글이면 모두 rangName대로 냅니다. */
+async function rangAs(db) {
+  const v = await db.prepare("SELECT v FROM sys WHERE k = 'rang_as'").first('v'), out = {};
+  let o = null;
+  try { o = JSON.parse(v); } catch (e) { /* 없는 것으로 봄 */ }
+  if (o && typeof o === 'object') Object.keys(o).forEach(k => { if (typeof o[k] === 'string' && o[k].trim()) out[k] = o[k].trim(); });
+  return out;
 }
 async function rangNames(db, top, sql) {
   const mine = top.filter(x => x.db === db);
@@ -278,7 +288,7 @@ async function rangNames(db, top, sql) {
 /* 보이는 아이디
    - 회원: 앞 두 글자와 ***. 로그인에 쓰는 것이라 길이도 알 수 없게 별표 수를 늘 같게 둡니다.
    - 학습 포탈 학생: 아이디가 이름이라 이니셜로 바꾸고 가운데를 별표로 가립니다(홍길동 → HKD → H*D, 남궁민수 → N**S). 두 글자 이름은 가운데가 없어 이니셜 둘(이수 → LS).
-     이름이 같은 학생을 구별하려고 붙인 글자(홍길동2)는 내지 않습니다.
+     이름이 같은 학생을 구별하려고 붙인 글자(홍길동2)는 내지 않습니다. 같은 이니셜로 나오는 사람을 구별하려면 표시를 따로 정합니다(rangAs).
      이니셜은 음절의 첫소리, ㅇ이면 모음의 로마자 첫 글자입니다. 성은 흔히 쓰는 표기를 따라 이 · 임은 L, 박은 P입니다. */
 const INI_C = 'KKNDTRMBPSS-JJCKTPH', INI_V = 'AAYYEEYYOWWOYWWWWYEEI', INI_S = { 이: 'L', 임: 'L', 박: 'P' }; // 첫소리 19개, 모음 21개, 성
 function initial(ch, i) {
