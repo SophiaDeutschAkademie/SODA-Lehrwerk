@@ -323,7 +323,7 @@ def head_bits():
     """다른 화면과 같아야 하는 머리 부분은 suche/index.html 에서 그대로 옮깁니다(다크 모드 · 방문 통계 · 접속자 신호)."""
     s = rd('suche/index.html')
     out = {}
-    for id_ in ('soda-theme-js', 'soda-analytics', 'soda-presence'):
+    for id_ in ('soda-theme-js', 'soda-analytics', 'soda-presence', 'soda-metricool'):
         m = re.search(r'<script id="%s"[^>]*>.*?</script>' % id_, s, re.S)
         if not m:
             sys.exit('suche/index.html 에서 %s 를 찾지 못했습니다' % id_)
@@ -375,6 +375,7 @@ def page():
 <link rel="stylesheet" href="pdf.css?v=%s">
 %s
 %s
+%s
 </head>
 <body>
 %s
@@ -383,7 +384,7 @@ def page():
 <script src="wahl.js?v=%s"></script>
 </body>
 </html>
-''' % (h['soda-theme-js'], md5('assets/lern/base.css'), md5('pdf/pdf.css'), h['soda-analytics'], h['soda-presence'], body, md5('pdf/pdf.js'), md5('pdf/buch.js'), md5('pdf/wahl.js'))
+''' % (h['soda-theme-js'], md5('assets/lern/base.css'), md5('pdf/pdf.css'), h['soda-analytics'], h['soda-presence'], h['soda-metricool'], body, md5('pdf/pdf.js'), md5('pdf/buch.js'), md5('pdf/wahl.js'))
 
 
 def main():
