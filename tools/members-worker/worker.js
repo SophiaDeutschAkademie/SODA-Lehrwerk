@@ -1063,10 +1063,13 @@ function recLib() {
   var LT = { '01': '명사의 성과 관사', '02': '명사의 복수', '03': '격과 관사 변화', '04': '인칭대명사', '05': '현재형 동사변화와 명령형', '06': '어순과 의문문', '07': '수와 시간', '08': '소유관사', '09': '부정 — kein과 nicht', '10': '화법조동사', '11': '분리동사와 비분리동사', '12': '현재완료', '13': '과거형', '14': '전치사 1 — 4격 지배와 3격 지배', '15': '전치사 2 — 3·4격 지배와 장소 표현', '16': '2격과 n-변화 명사', '17': '재귀동사', '18': '동사의 목적어 — 3격 동사·전치사 동사·비인칭 es', '19': '등위접속사와 접속부사', '20': '종속절', '21': '화법 불변화사', '22': 'dieser·welcher와 부정대명사', '23': '형용사 어미 1 — 약변화', '24': '형용사 어미 2 — 혼합변화·강변화', '25': '비교급과 최상급', '26': '과거완료와 미래', '27': '시간의 종속절', '28': 'zu 부정형', '29': '관계문', '30': '접속법 II', '31': '수동태', '32': '분사', '33': '접속법 I과 간접화법', '34': '형용사·명사와 전치사', '35': '단어 만들기', '36': '화법조동사의 추측 용법', '37': '고급 연결어와 2격 전치사', '38': '명사체 1 — 부사절을 전치사구로', '39': '명사체 2 — dass 문장을 명사구로', '40': '기능동사 구문', '41': '분사 구문 심화 — zu + 현재분사와 분사구문', '42': '수동의 확장과 대체 표현', '43': '화법조동사 바꿔 쓰기', '44': '양보와 조건의 고급 구문', '45': '어순 심화 — 가운데 자리와 뒷자리', '46': '2격의 격식 표현과 동격', W1: '통합 복습 1', W2: '통합 복습 2', W3: '통합 복습 3', W4: '통합 복습 4', W5: '통합 복습 5' };
   var UQ = { '01': 38, '02': 36, '03': 36, '04': 36, '05': 36, '06': 36, '07': 36, '08': 36, '09': 36, '10': 36, '11': 36, '12': 36, '13': 36, '14': 36, '15': 36, '16': 36, '17': 36, '18': 38, '19': 37, '20': 38, '21': 37, '22': 36, '23': 36, '24': 36, '25': 36, '26': 37, '27': 37, '28': 36, '29': 36, '30': 36, '31': 36, '32': 36, '33': 36, '34': 36, '35': 37, '36': 36, '37': 36, '38': 36, '39': 36, '40': 36, '41': 36, '42': 36, '43': 36, '44': 36, '45': 36, '46': 36, W1: 16, W2: 16, W3: 16, W4: 16, W5: 27 };
   /* Vokalab 레벨: vokalab/data/words.js의 levels(prefix → label). 시험용은 voka-ex-레벨 id- */
-  var VL = { 'voka-all-': 'A1·A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-biz-': 'Business', 'voka-pfl-': 'Pflege', 'voka-mus-': 'Musik', 'voka-phi-': 'Philosophie', 'voka-kun-': 'Kunst', 'voka-tec-': 'Technik', 'voka-med-': 'Medizin', 'voka-ges-': 'Geschichte' };
+  var VL = { 'voka-all-': 'A1·A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-biz-': 'Business', 'voka-pfl-': 'Pflege', 'voka-mus-': 'Musik', 'voka-phi-': 'Philosophie', 'voka-kun-': 'Kunst', 'voka-tec-': 'Technik', 'voka-med-': 'Medizin', 'voka-ges-': 'Geschichte',
+    'voka-vpa-': '동사와 전치사 A1·A2', 'voka-vpb1-': '동사와 전치사 B1', 'voka-vpb2-': '동사와 전치사 B2', 'voka-vpc-': '동사와 전치사 C1·C2', 'voka-nva-': '명사와 동사 A1·A2', 'voka-nvb1-': '명사와 동사 B1', 'voka-nvb2-': '명사와 동사 B2', 'voka-nvc-': '명사와 동사 C1·C2' };
   var VX = { a12: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1' };
-  /* 표현 카드(ausdruecke/)의 묶음 이름과 전체 카드 수(저장 키의 가운데 이름 → [이름, 수]), 상자별 다음 복습까지 날 수(engine.js의 GAP) */
-  var CARDS = { vmp: ['동사와 전치사', 324], nvv: ['명사와 동사', 587], redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], business: ['비즈니스', 270] };
+  /* 표현 카드(ausdruecke/)의 묶음 이름과 전체 카드 수(저장 키의 가운데 이름 → [이름, 수]), 상자별 다음 복습까지 날 수(engine.js의 GAP).
+     WAS 는 2026.12.29에 Vokalab으로 옮긴 두 묶음: 표현 카드에서 공부한 기록이 남아 있을 때만 보임(옮긴 뒤의 기록은 Vokalab의 voka-vp… · voka-nv… 레벨에) */
+  var CARDS = { redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], business: ['비즈니스', 270] };
+  var WAS = { vmp: ['동사와 전치사', 324], nvv: ['명사와 동사', 587] };
   var GAP = [0, 1, 3, 7, 14, 30];
   /* 2026.12.26에 표현 카드 하나로 합친 카드 앱 다섯 개의 예전 이름(날짜별 학습 시각에 남아 있음) */
   var OLD = { vmp: 'ausdruecke', nvv: 'ausdruecke', redemittel: 'ausdruecke', kuerze: 'ausdruecke', business: 'ausdruecke' };
@@ -1428,7 +1431,7 @@ function recLib() {
   P.ausdruecke = function (R) {
     var by = {}, T = {}, n = 0, known = 0, all = 0;
     R.forEach(function (r) {
-      var m = /^soda-([a-z]+)-leitner/.exec(r.k); if (!m || !CARDS[m[1]]) return;
+      var m = /^soda-([a-z]+)-leitner/.exec(r.k); if (!m || !(CARDS[m[1]] || WAS[m[1]])) return;
       var o = obj(J(r.v)), t = T[m[1]] || (T[m[1]] = { n: 0, k: 0 });
       Object.keys(o).forEach(function (c) {
         var x = o[c]; if (!x || typeof x !== 'object') return;
@@ -1441,9 +1444,9 @@ function recLib() {
       var o = obj(first(R, 'soda-chunking-known')), k = Object.keys(o).filter(function (c) { return o[c]; }).length;
       if (k) T.redemittel = { n: k, k: k };
     }
-    var items = Object.keys(CARDS).filter(function (k) { all += CARDS[k][1]; return T[k] && T[k].n; }).map(function (k) {
-      n += T[k].n; known += T[k].k;
-      return CARDS[k][0] + ' · 공부한 카드 ' + n0(T[k].n) + '/' + n0(CARDS[k][1]) + '장 · 익힌 카드 ' + n0(T[k].k) + '장';
+    var items = Object.keys(CARDS).concat(Object.keys(WAS)).filter(function (k) { var on = !!(T[k] && T[k].n); if (on || CARDS[k]) all += (CARDS[k] || WAS[k])[1]; return on; }).map(function (k) {
+      var d = CARDS[k] || WAS[k]; n += T[k].n; known += T[k].k;
+      return d[0] + (CARDS[k] ? '' : '(Vokalab으로 옮기기 전)') + ' · 공부한 카드 ' + n0(T[k].n) + '/' + n0(d[1]) + '장 · 익힌 카드 ' + n0(T[k].k) + '장';
     });
     return {
       amount: '카드 ' + n0(n) + '장 공부 · 익힌 카드 ' + n0(known) + '장 (전체 ' + n0(all) + '장)', items: items,

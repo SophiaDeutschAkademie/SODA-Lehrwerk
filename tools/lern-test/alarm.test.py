@@ -61,7 +61,7 @@ now = int(time.time() * 1000)
 SEED = '''(() => { if (localStorage.getItem('__seed')) return; localStorage.setItem('__seed','1'); localStorage.setItem('soda-theme','%s');
  const D=86400000, off=new Date().getTimezoneOffset()*60000, T=Math.floor((Date.now()-off)/D);
  localStorage.setItem('soda-wdh:v1', JSON.stringify({v:1,q:{'fk:1':[0,T-1,Date.now()-2*D],'fk:2':[0,T,Date.now()-D],'fk:3':[1,T+2,Date.now()-D]},s:{},log:[]}));
- localStorage.setItem('soda-nvv-leitner-v2', JSON.stringify({'A1|Hunger haben':{b:1,due:T}}));
+ localStorage.setItem('soda-kuerze-leitner-v1', JSON.stringify({'1':{b:1,due:T}}));
  localStorage.setItem('voka-heute', JSON.stringify({v:1,id:'all',label:'A2',x:0,q:20,n:5,r:3,t:Date.now()-60000}));
  localStorage.setItem('soda-fehler:v1', JSON.stringify({v:1,it:{},log:[{t:Date.now()-3600000}]}));
 })();'''

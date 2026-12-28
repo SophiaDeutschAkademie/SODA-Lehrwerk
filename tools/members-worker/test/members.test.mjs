@@ -526,6 +526,7 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
       { ts: at(-5, 12), type: 'sum', msg: '평가 30회', s: { d: today - 5, r: 30, ld: 5, ms: 900000, tc: 0, tn: 0 } }
     ], 'vokalab'),
     R('voka-ex-b1-plan', { weeks: [{}], cur: 0 }, 'vokalab'),
+    R('voka-nvb1-plan', { weeks: [{}, {}], cur: 0 }, 'vokalab'),
     R('soda-vmp-leitner-v3', { 'auf|denken an': { b: 1, due: today + 1 }, 'an|glauben an': { b: 3, due: today + 7 }, 'für|sorgen für': { b: 0, due: today - 1 }, 'A2|옮긴 카드': { b: 1, due: today + 4, m: 1 } }, 'ausdruecke'),
     R('soda-chunking-known', { c1: true, c2: true, c3: false }, 'ausdruecke'),
     R('soda-ausdruecke:set', { m: { nomen: 'ko' }, a: 1 }, ''),
@@ -562,11 +563,12 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
     ['Lektion 20 · 3/4', '그대로 잇기 · 틀린 문장 다시 1/1', '모든 문형 · 2/3', '문장 키우기 · 5/5', '주어 + 동사 + 3격 + 4격 · 1/3',
       '배운 문형 · 다시 보기 3/4', '종속절 잇기 1 · 다시 보기 2/2', '이유 말하기 · 6/8', '자주 틀리는 곳: 격과 어미 · 4/6', '쓰기 과제 b1-07의 문형 · 7/9', '빨리 말하기 · 5문장'].sort());
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
-  assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차']);
-  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 1,860장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
-  assert.deepEqual(A.ausdruecke.items, ['동사와 전치사 · 공부한 카드 4/324장 · 익힌 카드 3장', '회화 패턴과 반응 · 공부한 카드 2/279장 · 익힌 카드 2장']);
+  assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차', '명사와 동사 B1 · 공부한 단어 0개 · 학습됨 0개 · 1/2주차']);
+  /* 동사와 전치사는 Vokalab으로 옮겼지만, 옮기기 전에 표현 카드에서 공부한 기록은 그대로 보임(전체 = 지금의 949장 + 그 묶음 324장) */
+  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 1,273장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
+  assert.deepEqual(A.ausdruecke.items, ['회화 패턴과 반응 · 공부한 카드 2/279장 · 익힌 카드 2장', '동사와 전치사(Vokalab으로 옮기기 전) · 공부한 카드 4/324장 · 익힌 카드 3장']);
   assert.equal(REC.summarize({ rows: [R('soda-chunking-known', { c1: true, c2: true }, 'ausdruecke'), R('soda-redemittel-leitner-v1', { c1: { b: 2, due: today + 3 }, c2: { b: 1, due: today + 1, m: 1 } }, 'ausdruecke')], act: [], names, now }).apps[0].amount,
-    '카드 2장 공부 · 익힌 카드 2장 (전체 1,860장)', '옮긴 뒤에는 새 기록만 셈');
+    '카드 2장 공부 · 익힌 카드 2장 (전체 949장)', '옮긴 뒤에는 새 기록만 셈');
   assert.equal(REC.summarize({ rows: [], act: [[today, 'nvv', 1, 1, 2, 1]], names, now }).apps[0].amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
   assert.equal(A.goethe.amount, '마친 영역 1개 · 푸는 중 1개');
   assert.deepEqual(A.goethe.items, ['Goethe B1 Modelltest 3 Lesen · 22/30점 · 12.11', 'Goethe B1 Modelltest 4 Hören · 푸는 중']);

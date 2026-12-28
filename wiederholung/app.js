@@ -956,7 +956,7 @@
     var sz = L.satzDue().due, satz = '';
     if (sz) satz = '<a class="card wd-voka" href="' + L.base + 'satzwerkstatt/#/heute"><div><b>문장 강화 · 다시 볼 문형 ' + sz + '개</b><span>배운 문형을 새 문장 두 개씩으로 다시 봐요</span></div>' + ICON.right + '</a>';
     var ka = L.cardsDue().due;
-    if (ka) satz += '<a class="card wd-voka" href="' + L.base + 'ausdruecke/#/heute"><div><b>표현 카드 · 오늘 복습 ' + ka + '장</b><span>동사와 전치사, 명사와 동사, 회화 · 일상 · 비즈니스 표현을 카드로 다시 봐요</span></div>' + ICON.right + '</a>';
+    if (ka) satz += '<a class="card wd-voka" href="' + L.base + 'ausdruecke/#/heute"><div><b>표현 카드 · 오늘 복습 ' + ka + '장</b><span>회화 · 일상 · 비즈니스 표현을 카드로 다시 봐요</span></div>' + ICON.right + '</a>';
     if (d.n) voka = satz + voka; else main = satz + main;   /* 틀린 문항이 없는 날에는 문형 칸을 맨 앞에 */
     var upHTML = '';
     if (up.length) {

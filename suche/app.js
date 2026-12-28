@@ -1,7 +1,7 @@
 /* SODA SUCHE · 검색 — Sophia Deutsch Akademie
    낱말이나 문법 용어를 넣으면 Lehrwerk 의 자료를 한 번에 찾습니다.
      단어            Vokalab(모든 레벨 · 분야별 단어)
-     표현            전치사 · 전철(전철 동사) · 전치사와 쓰는 동사 · 명사-동사 연어 · 회화 표현 · 짧은 표현 · Business · 뉘앙스
+     표현            전치사 · 전철(전철 동사) · Vokalab 의 결합 표현(동사와 전치사 · 명사와 동사) · 표현 카드(회화 · MSG · 비즈니스) · 뉘앙스
      문법            Syntalab 과 · 변화 훈련 · 오류 클리닉 유형 · Lesetraining 문법 설명
      문장            Lesetraining 본문 · Hörtraining 대본
      학습법          Lernmethoden 글
@@ -103,7 +103,7 @@
     var out = [];
     out.vf = raw.vf || {};                /* 변화형 → 원형 */
     function add(o) {
-      o.f = fold(o.de + (o.fx ? ' ' + o.fx : ''));
+      o.f = fold(o.de.replace(/\|/g, '') + (o.fx ? ' ' + o.fx : ''));   /* 분리 표시(an|fangen mit)는 떼고 견줌 */
       if (!o.keys) { o.keys = lemmaKeys(o.de); o.rk = lemmaKeys(o.de, true); }
       o.kk = koKeys(o.kt || o.ko);         /* 이름에서 찾을 말 */
       o.k2 = o.kx ? koKeys(o.kx) : [];     /* 설명 · 소제목에서 찾을 말(낮은 점수) */
@@ -122,10 +122,11 @@
     (raw.pp || []).forEach(function (r) { add({ g: 'ex', src: '전치사', de: r[0], ko: r[1], lv: r[3], url: 'praepositionen/#inhalt', ex: r[4], exko: r[5], tag: r[2], keys: [fold(r[0])], rank: 3 }); });
     (raw.px || []).forEach(function (r) { add({ g: 'ex', src: '전철', de: r[1], ko: r[2], lv: r[3], url: 'praefixe/#p/' + r[0], keys: [fold(r[0])], rank: 3 }); });
     (raw.pv || []).forEach(function (r) { add({ g: 'ex', src: '전철 동사', de: r[0], ko: r[1], lv: '', url: 'praefixe/#' + r[2], tag: r[3], save: 1, rank: 1 }); });
-    /* 표현 카드(ausdruecke/)의 다섯 묶음. 누르면 그 앱의 찾기에 이 표현을 넣어 엶(#q=) */
+    /* Vokalab 의 결합 표현(2026.12.29에 표현 카드에서 옮김). 단어가 아니라 표현 묶음에 보임 */
+    (raw.vp || []).forEach(function (r) { add({ g: 'ex', src: '동사와 전치사', de: r[0], ko: r[1], lv: r[4], url: 'vokalab/#verben', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
+    (raw.nv || []).forEach(function (r) { add({ g: 'ex', src: '명사와 동사', de: r[0], ko: r[1], lv: r[4], url: 'vokalab/#nomen', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
+    /* 표현 카드(ausdruecke/)의 세 묶음. 누르면 그 앱의 찾기에 이 표현을 넣어 엶(#q=) */
     function ka(de) { return 'ausdruecke/#q=' + encodeURIComponent(de); }
-    (raw.vp || []).forEach(function (r) { add({ g: 'ex', src: '동사와 전치사', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], save: 1, rank: 2 }); });
-    (raw.nv || []).forEach(function (r) { add({ g: 'ex', src: '명사와 동사', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], save: 1, rank: 2 }); });
     (raw.rm || []).forEach(function (r) { add({ g: 'ex', src: '회화 패턴과 반응', de: r[1], ko: r[0], lv: r[4], url: ka(r[1].split(' / ')[0]), ex: r[2], exko: r[3], tag: r[5], save: 1, keys: [], rank: 1 }); });
     (raw.kw || []).forEach(function (r) { add({ g: 'ex', src: '일상을 위한 MSG', de: r[0], ko: r[1], lv: r[2], url: ka(r[0]), ex: r[4], exko: r[5], tag: r[3], save: 1, rank: 1 }); });
     (raw.bd || []).forEach(function (r) { add({ g: 'ex', src: '비즈니스 표현', de: r[0], ko: r[1], lv: r[2], url: ka(r[0]), ex: r[4], exko: r[5], tag: r[3], save: 1, keys: [], rank: 1 }); });
@@ -136,9 +137,11 @@
       if (a[0] === 'suche') return;
       add({ g: 'app', src: '', de: a[2], ko: a[3], lv: '', url: a[1], keys: wk(a[2]), rank: 0 });
     });
-    /* 표현 카드의 묶음: 이름으로도 찾게 */
-    [['verben', 'Verben mit Präpositionen', '동사와 전치사', '전치사 결합;동사 전치사'], ['nomen', 'Nomen-Verb-Verbindungen', '명사와 동사', '연어;명사 동사;기능동사'],
-      ['redemittel', 'Alltagsredemittel', '회화 패턴과 반응', '회화;반응;말하기 표현'], ['msg', 'In der Kürze liegt die Würze', '일상을 위한 MSG', 'MSG;짧은 표현;일상 표현'],
+    /* Vokalab 의 결합 표현과 표현 카드의 묶음: 이름으로도 찾게 */
+    [['verben', 'Verben mit Präpositionen', '동사와 전치사', '전치사 결합;동사 전치사'], ['nomen', 'Nomen-Verb-Verbindungen', '명사와 동사', '연어;명사 동사;기능동사']].forEach(function (b) {
+      add({ g: 'app', src: '', de: b[1], ko: 'Vokalab · ' + b[2], kt: b[2], kx: '결합 표현;' + b[3], lv: '', url: 'vokalab/#' + b[0], keys: wk(b[1]), rank: 0 });
+    });
+    [['redemittel', 'Alltagsredemittel', '회화 패턴과 반응', '회화;반응;말하기 표현'], ['msg', 'In der Kürze liegt die Würze', '일상을 위한 MSG', 'MSG;짧은 표현;일상 표현'],
       ['business', 'Business-Deutsch', '비즈니스', '비즈니스 독일어;회사;이메일']].forEach(function (b) {
       add({ g: 'app', src: '', de: b[1], ko: '표현 카드 · ' + b[2], kt: b[2], kx: '표현 카드;' + b[3], lv: '', url: 'ausdruecke/#/' + b[0], keys: wk(b[1]), rank: 0 });
     });
@@ -224,7 +227,8 @@
     return out;
   }
   function search(q) {
-    var ko = isKo(q), fq = fold(q), fk = fq.replace(/^(der|die|das|sich)\s+(?=\S)/, ''), rq = lower(q).replace(/^(der|die|das|sich)\s+(?=\S)/, '');
+    var ko = isKo(q), fq = fold(q).replace(/ \+ (akk|dat)\.?$/, function (m, c) { return ' + ' + c.charAt(0); }),   /* 예전 카드의 격 표시(+ Akk.)로 찾아도 지금 표제어(+ A)와 맞게 */
+      fk = fq.replace(/^(der|die|das|sich)\s+(?=\S)/, ''), rq = lower(q).replace(/^(der|die|das|sich)\s+(?=\S)/, '');
     var res = { q: q, ko: ko, w: [], ex: [], gr: [], lm: [], app: [], s: null, stem: false, form: '', rx: ko ? null : rxOf(fq) };
     var wb = ko ? null : new RegExp('(^|[^a-z])' + fq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
     function sc(o) { return ko ? scoreKo(o, q) : scoreDe(o, fq, wb, fk, rq); }
@@ -307,7 +311,7 @@
   }
 
   /* ───────── 화면 ───────── */
-  var GROUPS = [['app', '자료', 'Lehrwerk'], ['w', '단어', 'Vokalab'], ['ex', '표현', '전치사 · 전철 · 표현 카드'], ['gr', '문법', 'Syntalab · 연습'], ['s', '문장', '독해 · 듣기'], ['lm', '학습법', 'Lernmethoden']];
+  var GROUPS = [['app', '자료', 'Lehrwerk'], ['w', '단어', 'Vokalab'], ['ex', '표현', '전치사 · 전철 · 결합 표현 · 표현 카드'], ['gr', '문법', 'Syntalab · 연습'], ['s', '문장', '독해 · 듣기'], ['lm', '학습법', 'Lernmethoden']];
   var TIPS = ['weil', 'sich freuen', 'Termin', '약속', '수동태', 'Konjunktiv II', 'ab-'];
 
   function shell() {

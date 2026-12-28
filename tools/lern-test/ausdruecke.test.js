@@ -1,5 +1,6 @@
 /* SODA Lehrwerk · 표현 카드(ausdruecke/) 시험 — node tools/lern-test/ausdruecke.test.js
-   카드 자료(ausdruecke/data)와 engine.js(세트 · 문제 · 찾기 · 주소 · 학습 기록), 다른 화면이 같은 저장 이름을 읽는지, 옛 주소 다섯 곳을 브라우저 없이 봅니다. 화면은 실제 브라우저에서 확인합니다. */
+   카드 자료(ausdruecke/data)와 engine.js(세트 · 문제 · 찾기 · 주소 · 학습 기록), 다른 화면이 같은 저장 이름을 읽는지, 옛 주소 다섯 곳을 브라우저 없이 봅니다. 화면은 실제 브라우저에서 확인합니다.
+   동사와 전치사 · 명사와 동사는 2026.12.29에 Vokalab으로 옮겨서 kombi.test.js 가 봅니다. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..'), rd = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -8,7 +9,7 @@ function ok(c, msg) { n++; if (!c) { bad++; if (bad <= 40) console.log('✗ ' + 
 function eq(a, b, msg) { a = JSON.stringify(a); b = JSON.stringify(b); ok(a === b, msg + (a === b ? '' : '\n    나온 값 ' + a + '\n    맞는 값 ' + b)); }
 
 global.window = {};
-['verben', 'nomen', 'redemittel', 'msg', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
+['redemittel', 'msg', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
 const X = require(path.join(ROOT, 'ausdruecke/assets/engine.js')), E = X.init(window.AUSD), TON = window.AUSD_TON;
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -28,16 +29,12 @@ E.DECKS.forEach(d => { const k = /^soda-([a-z]+)-/.exec(d.key)[1]; ok(cards[k] &
 const all = E.ALL.length.toLocaleString('en-US');
 ok(rd('tools/seo.py').includes('독일어 표현 카드 ' + all + '장'), 'tools/seo.py 의 표현 카드 제목에 적힌 카드 수가 ' + all + '장이 아님');
 
-/* 3. 문제: 보기는 서로 다른 네 개이고 맞는 것이 하나, 빈칸은 예문 안에 있음 */
+/* 3. 문제: 보기는 서로 다른 네 개이고 맞는 것이 하나 */
 E.ALL.forEach(c => {
   const D = E.D[c.b];
-  if (D.modes.includes('gap')) {
-    const b = E.blank(c);
-    ok(b.pre + b.word + b.post === c.ex[0][1] && b.ok.every(x => E.right(c, x)) && !E.right(c, 'xyz'), '예문에서 빈칸 자리를 찾지 못함: ' + c.b + ' ' + c.id + ' ' + JSON.stringify(b));
-  }
   if (!D.modes.includes('quiz')) return;
   for (let i = 0; i < 3; i++) {
-    const o = E.options(c, D.cards, rnd), t = o.map(x => x.t + (x.s ? ' + ' + x.s : ''));
+    const o = E.options(c, D.cards, rnd), t = o.map(x => x.t);
     ok(o.length === 4 && new Set(t).size === 4, '보기가 서로 다른 네 개가 아님: ' + c.b + ' ' + c.id + ' ' + JSON.stringify(t));
     ok(o.filter(x => x.ok).length === 1, '맞는 보기가 하나가 아님: ' + c.b + ' ' + c.id + ' ' + JSON.stringify(t));
   }
@@ -53,8 +50,13 @@ E.DECKS.forEach(d => {
     ok(E.sets(d.groups[g].cards).reduce((a, s) => a + s.cards.length, 0) === d.groups[g].cards.length, '세트를 모으면 갈래의 카드 수와 같아야 함: ' + d.k + '/' + g);
   });
 });
-eq([E.parse(''), E.parse('#/liste'), E.parse('#/heute'), E.parse('#/heute/msg'), E.parse('#q=warten%20auf%20%2B%20Akk.')],
-  [{ v: 'cover' }, { v: 'liste' }, { v: 'heute', b: '' }, { v: 'heute', b: 'msg' }, { v: 'suche', q: 'warten auf + Akk.' }], '표지 · 목록 · 오늘 복습 · 찾기 주소');
+eq([E.parse(''), E.parse('#/liste'), E.parse('#/heute'), E.parse('#/heute/msg'), E.parse('#q=Bis%20gleich!'), E.parse('#/xyz'), E.parse('#/msg/9.9')],
+  [{ v: 'cover' }, { v: 'liste' }, { v: 'heute', b: '' }, { v: 'heute', b: 'msg' }, { v: 'suche', q: 'Bis gleich!' }, { v: 'liste' }, { v: 'deck', b: 'msg' }], '표지 · 목록 · 오늘 복습 · 찾기 주소');
+/* 옮긴 두 묶음의 주소는 Vokalab으로, 옮긴 표제를 찾는 주소는 Lehrwerk 검색으로 */
+[['#/verben', 'verben'], ['#/verben/A2', 'verben'], ['#/verben/auf/2/rest', 'verben'], ['#/verben/%C3%BCber', 'verben'], ['#/heute/verben', 'verben'], ['#/verben/tabelle', 'verben/tabelle'],
+  ['#/nomen', 'nomen'], ['#/nomen/B1/3', 'nomen'], ['#/heute/nomen', 'nomen'], ['#/nomen/tabelle', 'nomen/tabelle']].forEach(([a, b]) => eq(E.parse(a), { v: 'umzug', to: '../vokalab/#' + b }, '옮긴 묶음의 주소 ' + a));
+eq([E.parse('#q=warten%20auf%20%2B%20Akk.'), E.parse('#q=denken+an+%2B+Akk.')], [{ v: 'umzug', to: '../suche/#q=' + encodeURIComponent('warten auf + Akk.') }, { v: 'umzug', to: '../suche/#q=' + encodeURIComponent('denken an + Akk.') }], '옮긴 표제를 찾는 예전 링크');
+ok(E.DECKS.every(d => !/verben|nomen/.test(d.k)) && !E.D.verben && !E.D.nomen, '옮긴 묶음이 남아 있음');
 
 /* 5. 찾기: 검색(suche/)이 넘기는 표현(카드의 독일어, 회화는 첫 표현)으로 그 카드가 넷째 안에 나옴 */
 E.ALL.forEach(c => {
@@ -71,7 +73,7 @@ function env(o, day) {
   return { R, st, raw: s, go: d => { t += d; } };
 }
 {
-  const c = E.D.verben.cards[0], k = E.D.verben.key, e = env();
+  const c = E.D.msg.cards[0], k = E.D.msg.key, e = env();
   const at = () => { const r = e.st.get(k)[c.id]; return [r.b, r.due - e.R.today()]; };
   e.R.answer(c, true); eq(at(), [1, 1], '처음 맞히면 1번 상자, 내일');
   e.R.answer(c, true); eq(at(), [1, 1], '같은 날 다시 맞혀도 그대로(하루에 한 번만 올라감)');
@@ -82,25 +84,25 @@ function env(o, day) {
   [2, 3, 4, 5, 5].forEach(b => { e.go(at()[1]); e.R.answer(c, true); eq(at(), [b, X.GAP[b]], '날이 되어 맞히면 ' + b + '번 상자'); });
 }
 {
-  /* 옛 앱의 기록: 명사와 동사의 예전 목록 → 상자, 회화의 「외웠어요」 → 하루 20장씩 */
-  const nv = E.D.nomen.cards.slice(0, 3), rm = E.D.redemittel.cards.slice(0, 45), old = {};
-  nv.forEach(c => { const i = c.id.indexOf('|'); (old[c.id.slice(0, i)] = old[c.id.slice(0, i)] || []).push(c.id.slice(i + 1)); });
-  const e = env({ 'soda-nvv-known-v1': old, 'soda-chunking-known': Object.fromEntries(rm.map(c => [c.id, true])) });
-  ok(nv.every(c => e.R.known(c)), '명사와 동사의 예전 기록을 익힌 카드로 옮김');
+  /* 옛 앱의 기록: 회화의 「외웠어요」 → 하루 20장씩. 옮긴 두 묶음의 기록은 읽지도 고치지도 지우지도 않음(Vokalab이 읽음) */
+  const rm = E.D.redemittel.cards.slice(0, 45), old = { 'soda-nvv-known-v1': { A1: ['Hunger haben'] }, 'soda-nvv-leitner-v2': { 'A1|Hunger haben': { b: 2, due: 20000 } }, 'soda-vmp-leitner-v3': { 'A1|warten auf + Akk.': { b: 1, due: 19999 } } };
+  const e = env(Object.assign({ 'soda-chunking-known': Object.fromEntries(rm.map(c => [c.id, true])) }, old));
+  eq(e.R.due().length, 0, '옮긴 두 묶음의 카드는 표현 카드의 오늘 복습에 나오지 않음');
   ok(rm.every(c => e.R.known(c)), '회화의 「외웠어요」를 익힌 카드로 옮김');
   const by = {}; rm.forEach(c => { const d = e.R.rec(c).due - e.R.today(); by[d] = (by[d] || 0) + 1; });
   eq(by, { 1: 20, 2: 20, 3: 5 }, '옮긴 회화 카드는 하루 20장씩 복습에 나옴');
   const was = e.raw[E.D.redemittel.key]; e.R.load(); eq(e.raw[E.D.redemittel.key], was, '다시 열어도 한 번만 옮김');
-  ok(e.raw['soda-chunking-known'] && e.raw['soda-nvv-known-v1'], '옛 값은 지우지 않음');
-  e.R.reset('redemittel'); e.R.load(); ok(!rm.some(c => e.R.known(c)), '회화의 기록을 지우면 옛 기록에서 다시 살아나지 않음');
+  ok(e.raw['soda-chunking-known'], '옛 값은 지우지 않음');
+  E.DECKS.forEach(d => e.R.reset(d.k)); e.R.load(); ok(!rm.some(c => e.R.known(c)), '회화의 기록을 지우면 옛 기록에서 다시 살아나지 않음');
+  Object.keys(old).forEach(x => eq(e.raw[x], JSON.stringify(old[x]), '묶음마다 기록을 모두 지워도 옮긴 묶음의 기록은 그대로: ' + x));
 }
 {
   /* 오늘 복습: 30장까지, 오래 밀린 것부터 골라 묶음을 번갈아 */
   const o = {}, T = 20000;
-  E.DECKS.forEach(d => { o[d.key] = {}; d.cards.slice(0, 12).forEach((c, i) => { o[d.key][c.id] = { b: 1, due: T - i }; }); });
+  E.DECKS.forEach(d => { o[d.key] = {}; d.cards.slice(0, 20).forEach((c, i) => { o[d.key][c.id] = { b: 1, due: T - i }; }); });
   const e = env(o, T), r = e.R.run('', null, rnd), u = new Set(r.map(c => c.uid));
   eq([e.R.due().length, r.length, u.size], [60, X.RUN, X.RUN], '밀린 60장 가운데 30장');
-  ok(Math.min(...r.map(c => e.R.today() - e.R.rec(c).due)) >= 6, '오래 밀린 카드부터');
+  ok(Math.min(...r.map(c => e.R.today() - e.R.rec(c).due)) >= 10, '오래 밀린 카드부터');
   ok(r.slice(0, 20).every((c, i) => !i || r[i - 1].b !== c.b), '묶음이 번갈아 나옴');
   ok(e.R.run('', Object.fromEntries(r.map(c => [c.uid, 1])), rnd).every(c => !u.has(c.uid)), '이어서 할 때 방금 답한 카드는 나오지 않음');
 }
@@ -110,11 +112,11 @@ const mp3 = new Set(fs.readdirSync(path.join(ROOT, 'ausdruecke/audio')).filter(f
 Object.keys(TON).forEach(t => ok(mp3.has(TON[t]), '녹음 파일이 없음: ' + t));
 const used = new Set(Object.values(TON)); mp3.forEach(f => ok(used.has(f), '쓰지 않는 녹음 파일: ' + f + '.mp3'));
 
-/* 8. 옛 주소: 폴더마다 넘기는 페이지 하나만 있고 알맞은 묶음으로 감(ausdruecke/tools/umzug.py) */
-[['verben-mit-praepositionen', 'verben'], ['nomen-verb-verbindungen', 'nomen'], ['redemittel', 'redemittel'], ['kuerze-wuerze', 'msg'], ['business-deutsch', 'business']].forEach(([f, k]) => {
+/* 8. 옛 주소: 폴더마다 넘기는 페이지 하나만 있고 알맞은 묶음으로 감(ausdruecke/tools/umzug.py). 앞의 둘은 Vokalab으로 */
+[['verben-mit-praepositionen', 'vokalab', '#verben'], ['nomen-verb-verbindungen', 'vokalab', '#nomen'], ['redemittel', 'ausdruecke', '#/redemittel'], ['kuerze-wuerze', 'ausdruecke', '#/msg'], ['business-deutsch', 'ausdruecke', '#/business']].forEach(([f, app, k]) => {
   eq(fs.readdirSync(path.join(ROOT, f)), ['index.html'], f + '/ 에는 넘기는 페이지만 있어야 함');
   const s = rd(f + '/index.html');
-  ok(s.includes("'#/" + k + "'") && s.includes('href="../ausdruecke/#/' + k + '"') && s.includes('<link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/ausdruecke/">'), f + '/ 가 ausdruecke/#/' + k + ' 로 가지 않음');
+  ok(s.includes("'" + k + "'") && s.includes('href="../' + app + '/' + k + '"') && s.includes('<link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/' + app + '/">'), f + '/ 가 ' + app + '/' + k + ' 로 가지 않음');
   ok(rd('assets/lern/track.js').includes(f), 'track.js 가 옛 폴더를 모름: ' + f);
 });
 

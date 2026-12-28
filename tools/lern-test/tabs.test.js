@@ -65,7 +65,7 @@ const R = {
   nuancentraining: [['', '#/sets/verb', '#/sagen'], ['#/sagen/a1', '#/sagen/review']],
   wiederholung: [['', '#/'], ['#/run']],
   lernmethoden: [['', '#inhalt'], ['#a/allgemein-1']],
-  ausdruecke: [['', '#/', '#/liste', '#/nomen', '#/nomen/A2', '#/verben/%C3%BCber', '#/msg/1.4', '#/verben/tabelle', '#/msg/paare', '#q=warten%20auf', '#q='], ['#/heute', '#/heute/nomen', '#/nomen/A2/1', '#/nomen/A2/3/rest', '#/msg/1.4/alle']],
+  ausdruecke: [['', '#/', '#/liste', '#/business', '#/business/B1', '#/redemittel/t12', '#/msg/1.4', '#/msg/paare', '#q=warten%20auf', '#q='], ['#/heute', '#/heute/msg', '#/business/B1/1', '#/business/B1/3/rest', '#/msg/1.4/alle']],
   suche: [['', '#q=weil'], []]
 };
 Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {

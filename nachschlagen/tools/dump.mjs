@@ -49,11 +49,9 @@ const out = {};
   const g = grab(src, ['P', 'F', 'V', 'IL'], 'const P=[],F=[],V=[],Q=[],IL={};');
   out.praefixe = g;
 }
-/* 표현 카드의 다섯 묶음 */
+/* 표현 카드의 세 묶음 */
 {
-  const A = loadWindow(['verben', 'nomen', 'redemittel', 'msg', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
-  out.vmp = A.verben.cards;
-  out.nvv = A.nomen.cards;
+  const A = loadWindow(['redemittel', 'msg', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
   out.redemittel = { cards: A.redemittel.cards, reaction: A.redemittel.reaction };
   out.kuerze = { chapters: A.msg.chapters, cards: A.msg.cards };
   out.business = { chapters: A.business.chapters, cards: A.business.cards };
@@ -65,6 +63,12 @@ out.schreib = loadWindow(['schreibtraining/data/chapters.js']).SCHREIB_DATA;
 out.lese = loadWindow(['a1', 'a2', 'b1', 'b2', 'c1'].map(l => 'lesetraining/data/' + l + '.js')).LESE_DATA;
 out.nuance = loadWindow(ls('nuancentraining/data').filter(f => f.endsWith('.js')).map(f => 'nuancentraining/data/' + f)).NU_SETS;
 out.voka = loadWindow(['vokalab/data/words.js']).VOKA_DATA;
+/* Vokalab 의 결합 표현(cat 이 kombi 인 레벨): 동사와 전치사 vmp · 명사와 동사 nvv 를 { 레벨: [[표제, 뜻, 예문, 해석, 의문사 | 바꿔 쓰는 말]] } 로. 표제의 격은 + A 를 + Akk. 로 풀어 적음 */
+for (const [k, g] of [['vmp', 'verben'], ['nvv', 'nomen']]) {
+  out[k] = {};
+  for (const L of out.voka.levels) if (L.cat === 'kombi' && L.grp === g) for (const w of L.words)
+    (out[k][w.lv] = out[k][w.lv] || []).push([w.de.replace(/\|/g, '').replace(/ \+ ([ADG])$/, (m, c) => ' + ' + { A: 'Akk.', D: 'Dat.', G: 'Gen.' }[c]), w.ko.replace(/ · \[[^\]]+\]$/, ''), w.ex, w.exKo, w.wo || (w.syn || []).join(' / ').replace(/\|/g, '')]);
+}
 out.verben = loadWindow(['formentrainer/assets/data.js']).FTD.verbs;
 
 /* 발음 훈련의 소리 23가지와 입 안 그림 */

@@ -30,8 +30,9 @@
   try { root = new URL(me.slice(0, cut)).pathname; } catch (e) { return; }
   if (location.pathname.lastIndexOf(root, 0) !== 0) return;
   var rel = location.pathname.slice(root.length), folder = rel.split('/')[0];
-  /* 표현 카드로 합친 예전 폴더: 홈 화면에 추가해 둔 옛 아이콘으로 열면 옛 주소 그대로 표현 카드가 나옴(ausdruecke/tools/umzug.py) */
-  if (/^(verben-mit-praepositionen|nomen-verb-verbindungen|redemittel|kuerze-wuerze|business-deutsch)$/.test(folder)) { rel = 'ausdruecke/'; folder = 'ausdruecke'; }
+  /* 표현 카드 · Vokalab으로 옮긴 예전 폴더: 홈 화면에 추가해 둔 옛 아이콘으로 열면 옛 주소 그대로 새 앱이 나옴(ausdruecke/tools/umzug.py) */
+  if (/^(redemittel|kuerze-wuerze|business-deutsch)$/.test(folder)) { rel = 'ausdruecke/'; folder = 'ausdruecke'; }
+  else if (/^(verben-mit-praepositionen|nomen-verb-verbindungen)$/.test(folder)) { rel = 'vokalab/'; folder = 'vokalab'; }
   if (!IDS[folder]) return;
 
   function appId() {

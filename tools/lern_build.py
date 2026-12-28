@@ -579,10 +579,10 @@ def build_suche():
       }
       const out = {};
       require('./vokalab/data/words.js');
-      out.voka = window.VOKA_DATA.levels.map(L => ({ id: L.id, label: L.label, words: L.words.map(w => [w.de, w.ko, w.ex || '', w.exKo || '', (w.deAlt || []).concat(w.koAlt || [])]) }));
-      ['verben', 'nomen', 'redemittel', 'msg', 'business'].forEach(k => require('./ausdruecke/data/' + k + '.js'));   // 표현 카드의 다섯 묶음
-      out.vmp = window.AUSD.verben.cards;
-      out.nvv = window.AUSD.nomen.cards;
+      const kombi = g => [].concat.apply([], window.VOKA_DATA.levels.filter(L => L.cat === 'kombi' && L.grp === g).map(L => L.words.map(w => [w.de, w.ko.replace(/ · \[[^\]]+\]$/, ''), w.ex, w.exKo, w.lv])));
+      out.vp = kombi('verben'); out.nv = kombi('nomen');   // Vokalab 의 결합 표현은 단어가 아니라 표현으로 찾음
+      out.voka = window.VOKA_DATA.levels.filter(L => L.cat !== 'kombi').map(L => ({ id: L.id, label: L.label, words: L.words.map(w => [w.de, w.ko, w.ex || '', w.exKo || '', (w.deAlt || []).concat(w.koAlt || [])]) }));
+      ['redemittel', 'msg', 'business'].forEach(k => require('./ausdruecke/data/' + k + '.js'));   // 표현 카드의 세 묶음
       out.rm = window.AUSD.redemittel.cards;
       out.kw = { chapters: window.AUSD.msg.chapters, cards: window.AUSD.msg.cards };
       out.bd = { chapters: window.AUSD.business.chapters, cards: window.AUSD.business.cards };
@@ -685,8 +685,8 @@ def build_suche():
                 seen.add((w, g))
                 pv.append([w, g, 'f/' + f['v'], ty])
     K['pv'] = pv
-    K['vp'] = [[c[0], c[1], c[2], c[3], lv] for lv in raw['vmp'] for c in raw['vmp'][lv]]
-    K['nv'] = [[c[0], c[1], c[2], c[3], lv] for lv in raw['nvv'] for c in raw['nvv'][lv]]
+    K['vp'] = raw['vp']
+    K['nv'] = raw['nv']
     K['rm'] = [[c[2], ' / '.join(c[3]), c[5], c[6], c[1], c[0]] for c in raw['rm']]
     kw_lv = ['', 'A2 · B1', 'B1 · B2', 'B2 · C1']
 

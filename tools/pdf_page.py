@@ -12,7 +12,7 @@
   grammatik/tools/pdf-build.py 나 tools/vokalab_pdf.py 를 실행한 뒤에 한 번 실행합니다.
   화면의 모양은 pdf/pdf.css, 본문 보기 창은 pdf/pdf.js, 과를 골라 한 권으로 받는 부분은 pdf/wahl.js(화면)와 pdf/buch.js(PDF 묶기)입니다. 고친 뒤에는 python3 tools/lern_build.py stamp 를 실행합니다.
   책은 모두 같은 모양의 칸입니다(왼쪽에 이름과 받기, 오른쪽 한 줄에 첫 쪽과 본문 두 쪽, card()). 모의고사는 커버 그림만 놓고 본문은 보여 주지 않습니다(exams()).
-  글과 순서는 아래 BOOKS · WORDS · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
+  글과 순서는 아래 BOOKS · WORDS · KOMBI · FIELDS · EXAMS 에서 고칩니다. pdf/index.html 과 pdf/lektionen.json 은 손으로 고치지 않습니다.
   pdf/lektionen.json(과마다의 이름 · 레벨 · 파일 · 쪽수)은 레벨 테스트(저장소 test)도 읽습니다. 키 이름을 바꾸면 test/index.html 도 함께 고칩니다.
 """
 import hashlib
@@ -38,6 +38,9 @@ BOOKS = [
 ]
 # 단어장: (Vokalab 레벨 id, 이름)
 WORDS = [('a12', 'A1·A2'), ('b1', 'B1'), ('b2', 'B2'), ('c1', 'C1')]
+# 결합 표현: (그림으로 보여 줄 레벨 id, 한국어 이름, 독일어 이름, [(Vokalab 레벨 id, 레벨 이름)])
+KOMBI = [('vpb1', '동사와 전치사', 'Verben mit Präpositionen', [('vpa', 'A1·A2'), ('vpb1', 'B1'), ('vpb2', 'B2'), ('vpc', 'C1·C2')]),
+         ('nvb1', '명사와 동사', 'Nomen-Verb-Verbindungen', [('nva', 'A1·A2'), ('nvb1', 'B1'), ('nvb2', 'B2'), ('nvc', 'C1·C2')])]
 # 분야별 단어장: (Vokalab 분야 id, 독일어 이름, 한국어 이름)
 FIELDS = [('biz', 'Business', '비즈니스'), ('pfl', 'Pflege', '간호 · 돌봄'), ('med', 'Medizin', '의학'), ('tec', 'Technik', '공학'),
           ('mus', 'Musik', '음악'), ('kun', 'Kunst', '미술 · 디자인'), ('phi', 'Philosophie', '철학'), ('ges', 'Geschichte', '역사학')]
@@ -120,7 +123,7 @@ def side(p):
 def shots():
     """(그림 이름, PDF, 쪽) — 문법책은 <id>-<쪽>, 단어장은 전체판에서 voka-<id> · -wort · -check"""
     out = [('%s-%s' % (bid, str(p).lower()), GP + MAN[key]['file'], p) for bid, key, _, _, ps in BOOKS for p in ps]
-    for x in [w[0] for w in WORDS] + [f[0] for f in FIELDS]:
+    for x in [w[0] for w in WORDS] + [k[0] for k in KOMBI] + [f[0] for f in FIELDS]:
         pdf = VP + 'vokalab-%s-all.pdf' % x
         out += [('voka-' + x + end, pdf, p) for (end, _, _), p in zip(VOKA, voka_pages(pdf))]
     return out
@@ -190,12 +193,12 @@ def pic(name):
     return '<img src="img/%s-s.webp?v=%s" width="264" height="373" alt="" loading="lazy" decoding="async">' % (name, md5('pdf/img/%s-s.webp' % name))
 
 
-def card(view, ko, title, buttons, pics):
+def card(view, ko, title, buttons, pics, cls=''):
     """책 한 권: 이름과 받기, 그리고 첫 쪽과 본문 두 쪽을 한 줄로. 그림은 한쪽에만, 모두 세 장이고, 앱 이름 · 레벨 · 쪽수 · 크기는 적지 않습니다(2026.12.24에 정함. 쪽수와 크기는 받기 단추의 aria-label 에만).
     pics 는 [(그림 이름, 쪽 이름)] 셋. 누르면 본문 보기 창이 그 쪽부터 열립니다. 셋이 같은 창을 열므로 Tab 으로는 첫 쪽에만 멈춥니다."""
     def b(k):
         return '<button type="button" class="pd-c" data-view="%s" data-k="%d" aria-label="%s %s 크게 보기"%s>%s</button>' % (view, k, esc(ko), esc(pics[k][1]), ' tabindex="-1"' if k else '', pic(pics[k][0]))
-    return '<li class="pd-b"><div class="pd-t"><h3>%s</h3><div class="pd-a">%s</div></div><div class="pd-in">%s</div></li>' % (title, buttons, ''.join(b(k) for k in range(len(pics))))
+    return '<li class="pd-b"><div class="pd-t"><h3>%s</h3><div class="pd-a%s">%s</div></div><div class="pd-in">%s</div></li>' % (title, cls, buttons, ''.join(b(k) for k in range(len(pics))))
 
 
 def view_btn(view, label):
@@ -230,8 +233,8 @@ def lektion():
 
 
 def nav():
-    """책이 많아 화면이 길어졌으므로, 맨 위에서 네 묶음으로 바로 갑니다"""
-    return '<nav class="pd-nav" aria-label="바로 가기">' + ''.join('<a href="#%s">%s</a>' % x for x in (('g', '문법'), ('w', '단어장'), ('f', '분야별 단어장'), ('e', '모의고사'))) + '</nav>'
+    """책이 많아 화면이 길어졌으므로, 맨 위에서 다섯 묶음으로 바로 갑니다"""
+    return '<nav class="pd-nav" aria-label="바로 가기">' + ''.join('<a href="#%s">%s</a>' % x for x in (('g', '문법'), ('w', '단어장'), ('k', '결합 표현'), ('f', '분야별 단어장'), ('e', '모의고사'))) + '</nav>'
 
 
 def fit():
@@ -290,6 +293,18 @@ def words():
     return '<ul class="pd-books">' + ''.join(out) + '</ul>'
 
 
+def kombi():
+    """결합 표현: 묶음마다 칸 하나, 레벨 넷의 받기 단추. 그림은 B1의 것"""
+    out = []
+    for x, ko, de, levels in KOMBI:
+        btn = ''
+        for lv, name in levels:
+            p = VP + 'vokalab-%s-all.pdf' % lv
+            btn += a_pdf('../' + p, 'Vokalab 단어장 %s %s' % (ko, name), DOWN + name, 'pd-v', '%s %s PDF 받기, %d쪽, %s' % (ko, name, pages_of(p), mb(os.path.getsize(os.path.join(ROOT, p)))), 'voka-' + lv)
+        out.append(card('voka-' + x, ko, '%s <small lang="de">%s</small>' % (esc(ko), esc(de)), btn, voka_pics(x), ' pd-4'))
+    return '<ul class="pd-books">' + ''.join(out) + '</ul>'
+
+
 def fields():
     out = []
     for fid, de, ko in FIELDS:
@@ -315,6 +330,7 @@ def views():
     """본문 보기 창이 읽는 목록: 이름 → [제목, [그림, 쪽, v]…]"""
     v = {bid: [ko, book_pics(bid, ps)] for bid, _, ko, _, ps in BOOKS}
     v.update({'voka-' + lv: [name + ' 단어장', voka_pics(lv)] for lv, name in WORDS})
+    v.update({'voka-' + x: [ko + ' B1', voka_pics(x)] for x, ko, _, _ in KOMBI})
     v.update({'voka-' + fid: [de + ' 단어장', voka_pics(fid)] for fid, de, _ in FIELDS})
     return {k: [t, [[n, cap, md5('pdf/img/%s.webp' % n)] for n, cap in L]] for k, (t, L) in v.items()}
 
@@ -346,6 +362,9 @@ def page():
 <section aria-labelledby="w"><h2 class="pd-h" id="w">단어장</h2><p class="pd-p">하루 한 쪽, 10단어씩 익힙니다. 종이를 반으로 접어 한쪽만 보고 떠올리고, 뜻 쪽에는 독일어를 써 봅니다. 70단어마다 확인 쪽이 있고, 맨 뒤에 ABC순 찾아보기가 있습니다.</p>
 %s
 </section>
+<section aria-labelledby="k"><h2 class="pd-h" id="k">결합 표현</h2><p class="pd-p">함께 외워야 하는 동사와 전치사, 명사와 동사입니다. 단어장과 같은 방법으로 접어서 익힙니다.</p>
+%s
+</section>
 <section aria-labelledby="f"><h2 class="pd-h" id="f">분야별 단어장</h2>
 %s
 </section>
@@ -356,7 +375,7 @@ def page():
 </div>
 <dialog class="pv" id="pv" aria-labelledby="pv-t"><div class="pv-h"><b id="pv-t"></b><span id="pv-n" aria-live="polite"></span><button type="button" class="pv-x" id="pv-x" aria-label="닫기">%s</button></div><div class="pv-s" id="pv-s" tabindex="0"></div></dialog>
 <dialog class="pd-ask" id="ask" aria-labelledby="ask-t"><h2 id="ask-t">브라우저에서 열어 주세요</h2><p>카카오톡, 스레드, 인스타그램 안에서 연 화면에서는 PDF가 저장되지 않을 수 있습니다.</p><ol><li>화면 위나 아래의 <b>⋮</b> 또는 <b>⋯</b> 메뉴를 누르세요.</li><li><b>다른 브라우저로 열기</b>나 <b>외부 브라우저에서 열기</b>를 누르세요. 고른 과가 그대로 열립니다.</li></ol><div class="pd-ask-a"><a class="pd-dl" id="ask-k" hidden>다른 브라우저로 열기</a><button type="button" class="pd-dl" id="ask-c">주소 복사</button><button type="button" class="pd-v" id="ask-go">여기서 받기</button><button type="button" class="pd-0" id="ask-x">닫기</button></div></dialog>
-<script type="application/json" id="pd-views">%s</script>''' % (nav(), fit(), books(), lessons(), words(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+<script type="application/json" id="pd-views">%s</script>''' % (nav(), fit(), books(), lessons(), words(), kombi(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>

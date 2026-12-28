@@ -14,7 +14,7 @@
   var DAYS = 30, SHOW_APPS = 6, SHOW_DAYS = 5;
   var state = { allApps: false, allDays: false };
   /* 영역이 비어 있을 때 권하는 자료(목차의 순서) */
-  var START = { wo: ['vokalab', 'nuance', 'vmp'], gr: ['syntalab', 'formen', 'fehler'], le: ['lese'], ho: ['hoer', 'diktat'], sc: ['schreib'], sp: ['sprechtraining', 'aussprache', 'sprechen'] };
+  var START = { wo: ['vokalab', 'nuance', 'ausdruecke'], gr: ['syntalab', 'formen', 'fehler'], le: ['lese'], ho: ['hoer', 'diktat'], sc: ['schreib'], sp: ['sprechtraining', 'aussprache', 'sprechen'] };
 
   window.SODA_SYNC_BUSY = function () { return L.busy(); };
   window.SODA_SYNC_RELOAD = function () { render(true); return true; };

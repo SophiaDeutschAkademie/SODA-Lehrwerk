@@ -49,7 +49,7 @@
     ['시험을 준비해요', 'Goethe · telc · TestDaF', [['vokalab/', '시험에 꼭 필요한 단어', 'Vokalab 시험용'], ['lesetraining/', '독해 훈련', 'Lesetraining'],
       ['hoertraining/', '듣기 훈련', 'Hörtraining'], ['#modelltest', '모의고사 풀기', 'SODA Modelltest']]],
     ['단어를 외워요', '하루 목표를 정해서', [['vokalab/', '레벨별 단어장', 'Vokalab A1–C1'], ['praepositionen/', '전치사의 모든 것', 'Präpositionen'],
-      ['praefixe/', '전철의 모든 것', 'Präfixe'], ['ausdruecke/#/liste', '표현 카드', 'Ausdrücke A1–C2']]],
+      ['praefixe/', '전철의 모든 것', 'Präfixe'], ['ausdruecke/#/liste', '표현 카드', 'Ausdrücke A1–C1']]],
     ['문법을 정리해요', '읽고, 풀고, 고치기', [['grammatik/', '문법 교재', 'Syntalab'], ['grammatik/#/uebungen', '문법 연습', 'Grammatikübungen'],
       ['formentrainer/', '변화 훈련', 'Formentrainer'], ['fehlerklinik/', '오류 클리닉', 'Fehlerklinik']]],
     ['듣고 말하고 싶어요', '소리와 대화 중심', [['aussprachetraining/', '발음 훈련', 'Aussprachetraining'], ['hoertraining/', '듣기 훈련', 'Hörtraining'], ['diktattraining/', '받아쓰기 훈련', 'Diktattraining'],
