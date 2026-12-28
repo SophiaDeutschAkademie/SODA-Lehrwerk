@@ -1,0 +1,78 @@
+titel: 독일어 월 이름
+zusatz: 1월부터 12월까지, 계절과 날짜 읽기
+kurz: 월 · 계절 · 날짜
+notiz: Januar bis Dezember
+zeile: 기초 · A1
+app: SODA Vokalab A1
+lv: A1
+lead: 독일어 월 이름과 계절은 모두 남성 명사이고, 「3월에」는 [[im März]]입니다. 날짜는 일, 월, 연도 차례로 쓰고 서수로 읽습니다.
+desc: 독일어 월 이름 12개와 계절 4개를 음성으로 듣습니다. im März, Anfang Mai처럼 때를 말하는 법, 5월 3일을 읽는 법과 쓰는 순서, 생일을 묻고 답하는 문장, 자주 틀리는 표현을 정리했습니다.
+---
+# 1월부터 12월까지 {monate}
+!kachel 4
+Januar | 1월 | 1
+Februar | 2월 | 2
+März | 3월 | 3
+April | 4월 | 4
+Mai | 5월 | 5
+Juni | 6월 | 6
+Juli | 7월 | 7
+August | 8월 | 8
+September | 9월 | 9
+Oktober | 10월 | 10
+November | 11월 | 11
+Dezember | 12월 | 12
+
+[[Januar]]의 [[J]]는 「야」, [[Juni]]와 [[Juli]]의 [[Ju]]는 「유」로 읽습니다. 전화에서는 두 달을 헷갈리지 않게 [[Juno]], [[Julei]]라고 말하기도 합니다. 오스트리아에서는 1월을 [[Jänner]]라고 합니다.
+
+# 계절 {jahreszeiten}
+!kachel 4
+der Frühling | 봄
+der Sommer | 여름
+der Herbst | 가을
+der Winter | 겨울
+
+# 「3월에」 말하기 {im}
+!tab 말하고 싶은 것 | 독일어 | 뜻
+월 | ~~im März | 3월에
+계절 | ~~im Sommer | 여름에
+달의 처음 | ~~Anfang Mai | 5월 초에
+달의 가운데 | ~~Mitte Mai | 5월 중순에
+달의 끝 | ~~Ende Mai | 5월 말에
+기간 | ~~von März bis Juni | 3월부터 6월까지
+
+[[Anfang]], [[Mitte]], [[Ende]] 앞에는 전치사도 관사도 붙이지 않습니다.
+
+# 날짜 쓰고 읽기 {datum}
+독일은 일, 월, 연도 차례로 씁니다. 2027년 5월 3일은 [[03.05.2027]] 또는 [[3. Mai 2027]]입니다. 숫자 뒤의 점은 「~번째」라는 뜻이어서 서수로 읽습니다.
+
+!tab 상황 | 쓰기 | 읽기
+오늘은 5월 3일이에요 | ~Heute ist der 3. Mai. | ~~Heute ist der dritte Mai.
+5월 3일에 | ~am 3. Mai | ~~am dritten Mai
+12월 24일에 | ~am 24. Dezember | ~~am vierund{-}zwanzigsten Dezember
+
+19일까지는 [[-te]], 20일부터는 [[-ste]]를 붙입니다. [[am]] 뒤에서는 [[-ten]], [[-sten]]이 됩니다. 1일은 [[erste]], 3일은 [[dritte]], 7일은 [[siebte]]입니다.
+
+# 생일 묻고 답하기 {geburtstag}
+!ton1
+Wann hast du Geburtstag? | 생일이 언제야?
+Ich habe im Oktober Geburtstag. | 내 생일은 10월이야
+Ich habe am dritten Mai Geburtstag. | 내 생일은 5월 3일이야
+Ich bin im Mai geboren. | 나는 5월에 태어났어
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+am März | im März | 월과 계절에는 [[im]], 날짜와 요일에는 [[am]]을 씁니다.
+am drei Mai | am dritten Mai | 날짜는 기수가 아니라 서수로 읽습니다.
+in Anfang Mai | Anfang Mai | [[Anfang]], [[Mitte]], [[Ende]] 앞에는 전치사를 쓰지 않습니다.
+Mai 3, 2027 | 3. Mai 2027 | 일을 먼저 쓰고 점을 찍습니다.
+
+!go 날짜와 시간 문제 풀기 | 서수 만드는 법과 시각 읽는 법까지 이어서 배웁니다.
+숫자 · 날짜 · 시간 읽는 법 -> grammatik/zahlen-datum-uhrzeit.html
+시간과 날짜 말하는 표현 -> ausdruecke/uhrzeit-datum.html
+
+!rel
+grundlagen/wochentage.html
+grundlagen/zahlen.html
+auf-deutsch/geburtstag.html
+ausdruecke/wetter.html

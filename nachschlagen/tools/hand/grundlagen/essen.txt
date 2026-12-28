@@ -1,0 +1,117 @@
+titel: 독일어 음식 이름
+zusatz: 과일 · 채소 · 고기 · 음료 단어와 맛 표현
+kurz: 음식 · 과일 · 채소
+notiz: Apfel, Brot, Käse …
+zeile: 기초 단어 · A1
+app: SODA Vokalab A1
+lv: A1
+lead: 장을 보거나 식당에서 주문할 때 필요한 음식 이름을 관사와 복수형까지 음성으로 듣습니다.
+desc: 독일어 음식 이름 51개를 과일, 채소, 빵과 유제품, 고기, 음료로 나눠 관사, 복수형과 함께 음성으로 듣습니다. 맛을 나타내는 말, 장 볼 때 수량을 말하는 법, 못 먹는 음식을 말하는 문장도 있습니다.
+---
+# 과일 {obst}
+과일은 [[das Obst]]입니다. 복수형 없이 씁니다.
+
+!kachel 4
+der Apfel / Äpfel | 사과
+die Birne / Birnen | 배
+die Banane / Bananen | 바나나
+die Orange / Orangen | 오렌지
+die Mandarine / Mandarinen | 귤
+die Traube / Trauben | 포도
+die Erdbeere / Erdbeeren | 딸기
+die Kirsche / Kirschen | 체리
+der Pfirsich / Pfirsiche | 복숭아
+die Pflaume / Pflaumen | 자두
+die Zitrone / Zitronen | 레몬
+die Wassermelone / Wassermelonen | 수박
+die Heidelbeere / Heidelbeeren | 블루베리
+die Kaki / Kakis | 감
+
+# 채소 {gemuese}
+채소는 [[das Gemüse]]입니다.
+
+!kachel 4
+die Kartoffel / Kartoffeln | 감자
+die Tomate / Tomaten | 토마토
+die Gurke / Gurken | 오이
+die Karotte / Karotten | 당근. [[die Möhre]]라고도 함
+die Zwiebel / Zwiebeln | 양파
+der Knoblauch | 마늘
+die Paprika / Paprikas | 파프리카
+der Pilz / Pilze | 버섯
+der Kohl | 양배추
+der Spinat | 시금치
+der Kürbis / Kürbisse | 호박
+der Salat / Salate | 상추, 샐러드
+
+# 빵, 달걀, 유제품 {brot}
+!kachel 4
+das Brot / Brote | 빵
+das Brötchen / Brötchen | 작은 빵
+der Reis | 쌀, 밥
+die Nudel / Nudeln | 국수, 파스타
+das Ei / Eier | 달걀
+die Milch | 우유
+der Käse | 치즈
+die Butter | 버터
+der Joghurt / Joghurts | 요구르트
+der Kuchen / Kuchen | 케이크
+
+# 고기와 생선 {fleisch}
+!kachel 4
+das Fleisch | 고기
+das Hähnchen / Hähnchen | 닭고기
+das Rindfleisch | 소고기
+das Schweine{-}fleisch | 돼지고기
+die Wurst / Würste | 소시지
+der Schinken / Schinken | 햄
+der Fisch / Fische | 생선
+
+# 음료와 양념 {getraenke}
+!kachel 4
+das Wasser | 물
+der Kaffee | 커피
+der Tee | 차
+der Saft / Säfte | 주스
+das Bier / Biere | 맥주
+der Wein / Weine | 와인
+das Salz | 소금
+der Zucker | 설탕
+
+# 맛 말하기 {geschmack}
+!kachel 5
+süß | 달다
+sauer | 시다
+salzig | 짜다
+scharf | 맵다
+bitter | 쓰다
+
+!ton
+Das schmeckt sehr gut! | 정말 맛있어요
+Das ist mir zu scharf. | 저한테는 너무 매워요
+
+# 장 볼 때와 주문할 때 {saetze}
+!ton1
+Ein Kilo Äpfel, bitte. | 사과 1킬로그램 주세요
+Ich hätte gern zwei Brötchen. | 작은 빵 두 개 주세요
+Haben Sie auch vegetarische Gerichte? | 채식 요리도 있어요?
+Ich esse kein Fleisch. | 저는 고기를 안 먹어요
+Ich bin gegen Nüsse allergisch. | 저는 견과류 알레르기가 있어요
+
+[[ein Kilo Äpfel]]처럼 양을 말하는 단어 뒤에는 관사도 [[von]]도 넣지 않습니다.
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Ich mag Apfel. | Ich mag Äpfel. | 셀 수 있는 음식을 좋아한다고 할 때는 복수형을 씁니다.
+ein Kilo von Äpfel | ein Kilo Äpfel | 수량 뒤에 바로 명사를 붙입니다.
+Ich trinke Suppe. | Ich esse Suppe. | 숟가락으로 먹는 수프는 독일어로 「먹다」([[essen]])라고 합니다.
+
+!go 식당과 가게에서 쓰는 말 배우기 | 주문하고 값을 묻는 문장을 상황별로 봅니다.
+식당 회화 읽기 -> ausdruecke/restaurant.html
+쇼핑 회화 읽기 -> ausdruecke/einkaufen.html
+
+!rel
+ausdruecke/restaurant.html
+ausdruecke/einkaufen.html
+auf-deutsch/prost.html
+hoertexte/a1-auf-dem-wochenmarkt.html

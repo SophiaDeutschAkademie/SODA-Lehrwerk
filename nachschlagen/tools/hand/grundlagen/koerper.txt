@@ -1,0 +1,91 @@
+titel: 독일어 신체 부위
+zusatz: 몸 단어와 아픈 곳 말하는 법
+kurz: 신체 부위
+notiz: Kopf, Hand, Bauch …
+zeile: 기초 단어 · A1–A2
+app: SODA Vokalab A1–A2
+lv: A1
+lead: 몸의 각 부분을 관사와 복수형까지 듣고, 병원에서 어디가 아픈지 말하는 두 가지 방법을 배웁니다.
+desc: 독일어 신체 부위 단어 31개를 관사, 복수형과 함께 음성으로 듣습니다. 머리가 아파요를 Kopfschmerzen과 wehtun으로 말하는 법, 병원에서 쓰는 문장, 자주 틀리는 표현을 정리했습니다.
+---
+# 머리와 얼굴 {kopf}
+!kachel 4
+der Kopf / Köpfe | 머리
+das Gesicht / Gesichter | 얼굴
+das Haar / Haare | 머리카락
+das Auge / Augen | 눈
+das Ohr / Ohren | 귀
+die Nase / Nasen | 코
+der Mund / Münder | 입
+die Lippe / Lippen | 입술
+der Zahn / Zähne | 이
+die Zunge / Zungen | 혀
+der Hals / Hälse | 목, 목구멍
+das Kinn / Kinne | 턱
+
+# 몸통과 팔다리 {koerper}
+!kachel 4
+die Schulter / Schultern | 어깨
+der Arm / Arme | 팔
+der Ellbogen / Ellbogen | 팔꿈치
+die Hand / Hände | 손
+der Finger / Finger | 손가락
+die Brust | 가슴
+der Bauch / Bäuche | 배
+der Rücken / Rücken | 등, 허리
+das Bein / Beine | 다리
+das Knie / Knie | 무릎
+der Fuß / Füße | 발
+der Zeh / Zehen | 발가락
+
+# 몸속 {innen}
+!kachel 4
+das Herz / Herzen | 심장
+der Magen / Mägen | 위
+die Lunge / Lungen | 폐
+die Leber / Lebern | 간
+der Knochen / Knochen | 뼈
+die Haut | 피부
+das Blut | 피
+
+# 아픈 곳 말하기 {schmerzen}
+방법은 두 가지입니다. 첫째, 신체 부위 뒤에 [[-schmerzen]]을 붙이고 [[haben]]과 함께 씁니다. 관사는 붙이지 않습니다.
+
+!ton1
+Ich habe Kopfschmerzen. | 머리가 아파요
+Ich habe Bauchschmerzen. | 배가 아파요
+Ich habe Halsschmerzen. | 목이 아파요
+Ich habe Rückenschmerzen. | 허리가 아파요
+Ich habe Zahnschmerzen. | 이가 아파요
+
+둘째, 신체 부위를 주어로 쓰고 [[wehtun]](아프다)을 붙입니다. 한 군데면 [[tut]], 여러 군데면 [[tun]]입니다.
+
+!ton1
+Mein Knie tut weh. | 무릎이 아파요
+Meine Füße tun weh. | 발이 아파요
+Wo tut es weh? | 어디가 아프세요?
+Es tut hier weh. | 여기가 아파요
+
+# 병원에서 함께 쓰는 말 {arzt}
+!ton1
+Mir ist schlecht. | 속이 안 좋아요, 토할 것 같아요
+Mir ist schwindelig. | 어지러워요
+Ich habe Fieber. | 열이 있어요
+Ich bin erkältet. | 감기에 걸렸어요
+Seit wann haben Sie die Schmerzen? | 언제부터 아프셨어요?
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Ich habe eine Kopfschmerzen. | Ich habe Kopfschmerzen. | [[Kopfschmerzen]]은 복수형이라 [[eine]]를 붙이지 않습니다.
+Mein Kopf ist krank. | Ich habe Kopfschmerzen. | [[krank]]는 사람이 병들었다는 말입니다. 부위에는 쓰지 않습니다.
+Ich putze meine Zähne mir. | Ich putze mir die Zähne. | 몸에 하는 동작은 3격 대명사와 정관사로 말합니다. [재귀대명사 표](grammatik/reflexive-verben.html)
+
+!go 병원 회화 이어서 배우기 | 진료를 예약하고 증상을 말하는 문장을 상황별로 봅니다.
+병원 회화 읽기 -> ausdruecke/arzt-gesundheit.html
+A1 병원 듣기 자료 -> hoertexte/a1-in-der-arztpraxis.html
+
+!rel
+ausdruecke/arzt-gesundheit.html
+hoertexte/a1-in-der-arztpraxis.html
+grammatik/reflexive-verben.html
+grundlagen/familie.html

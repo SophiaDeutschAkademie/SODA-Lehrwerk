@@ -1,0 +1,62 @@
+titel: 독일어 A1
+zusatz: 수준과 공부 기간, 시험과 교재 PDF
+kurz: A1 수준과 시험
+notiz: 기간 · 시험 · 교재 PDF
+zeile: 레벨별 준비 · A1
+app: SODA Lehrwerk A1
+lv: A1
+lead: A1은 독일어의 첫 단계입니다. 자기를 소개하고, 물건을 사고, 시간과 약속을 말할 수 있으면 A1입니다.
+desc: 독일어 A1 수준에서 할 수 있는 것, 공부 기간, 문법과 단어 범위, 괴테 A1 시험 구성과 2027년 일정, 응시료를 정리했습니다. 무료 A1 교재와 문법 · 단어 PDF, 듣기 자료로 바로 시작할 수 있습니다.
+---
+# A1에서 할 수 있는 것 {niveau}
+- 인사하고 이름, 나라, 사는 곳, 직업을 말합니다.
+- 상대가 천천히 또박또박 말하면 간단한 질문을 알아듣습니다.
+- 가격, 시각, 날짜, 전화번호를 듣고 적습니다.
+- 표지판, 메뉴, 짧은 문자 메시지를 읽습니다.
+- 양식에 이름과 주소를 적고 서너 문장짜리 메시지를 씁니다.
+
+# 공부 기간 {dauer}
+%%dauer A1
+
+# A1 문법 {grammatik}
+어순, 격과 관사, 현재형, 화법조동사, 분리동사까지가 A1입니다. 누르면 설명과 문제가 나옵니다.
+
+%%grammatik A1
+
+# 바로 시작할 자료 {material}
+%%material A1
+
+- [성인 독일어 교재 A1.1 · A1.2](^basis/): 12과. 대화와 단어, 문법, 연습을 음성과 함께 배웁니다.
+- [문법 교재 PDF](^grammatik-pdf/syntalab.pdf): 앞의 11과가 A1 범위입니다.
+- 아직 글자를 읽기 어렵다면 [알파벳](grundlagen/alphabet.html)부터 시작하세요.
+
+# 괴테 A1 시험 {pruefung}
+시험 이름은 [[Goethe-Zertifikat A1: Start Deutsch 1]]입니다. 100점 가운데 60점을 받으면 합격합니다.
+
+!tab 영역 | 시간 | 하는 일
+듣기 | 20분 | 짧은 대화, 안내 방송, 전화 음성
+읽기 | 25분 | 쪽지, 광고, 표지판
+쓰기 | 20분 | 양식 채우기, 짧은 메시지 쓰기
+말하기 | 15분 | 자기소개, 주제 카드로 묻고 답하기, 부탁하기
+
+말하기는 여러 명이 함께 봅니다.
+
+## 2027년 시험일
+%%tage A1
+
+접수 시작일과 응시료는 [괴테 시험 일정 2027](pruefungen/goethe-termine.html)에 있습니다.
+
+# 시험 준비 순서 {plan}
+1. A1 문법 11과를 끝내고 과마다 문제를 풉니다.
+2. [숫자](grundlagen/zahlen.html), [요일](grundlagen/wochentage.html), [날짜](grundlagen/monate.html)를 들으면 바로 적을 수 있게 연습합니다. 듣기 시험에 자주 나옵니다.
+3. [자기소개](ausdruecke/selbstvorstellung.html)를 외우지 말고 순서를 바꿔 가며 말해 봅니다.
+4. [쓰기 예시](schreiben/)를 보고 초대, 사과, 약속 변경 메시지를 하나씩 써 봅니다.
+
+# 다음 단계 {weiter}
+A1을 마치면 [A2](pruefungen/a2.html)로 갑니다. 내 수준이 A1을 지났는지 모르겠다면 [레벨 테스트](https://sophiadeutschakademie.github.io/test/)로 확인하세요.
+
+!rel
+pruefungen/a2.html
+grundlagen/selbststudium.html
+wortschatz/a1-a2.html
+pruefungen/goethe-termine.html

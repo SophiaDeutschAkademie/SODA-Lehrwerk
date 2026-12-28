@@ -517,9 +517,10 @@ MORE_APPS = [
     ('schreibtraining/', '쓰기 훈련'), ('sprechtraining/', '말하기 훈련'), ('vokalab/', '단어장 A1–C1'),
 ]
 
-# 글 페이지 아래의 학원 인스타그램 · 스레드(2026.12.27). 누른 수는 GoatCounter 에 sns/…/lernmethoden 으로 남습니다
+# 글 페이지 아래의 학원 인스타그램 · 스레드(2026.12.27)와 네이버 블로그(2026.12.28). 누른 수는 GoatCounter 에 sns/…/lernmethoden 으로 남습니다
 SNS = ''.join('<li><a href="%s" target="_blank" rel="noopener" data-goatcounter-click="sns/%s/lernmethoden" data-goatcounter-title="%s · 공부법 글">%s</a></li>' % (u, k, n, n) for u, k, n in (
-    ('https://www.instagram.com/soda.sophiadeutsch/', 'instagram', '인스타그램'), ('https://www.threads.com/@soda.sophiadeutsch', 'threads', '스레드')))
+    ('https://www.instagram.com/soda.sophiadeutsch/', 'instagram', '인스타그램'), ('https://www.threads.com/@soda.sophiadeutsch', 'threads', '스레드'),
+    ('https://blog.naver.com/sophiadeutsch', 'blog', '네이버 블로그')))
 
 
 def static_pages(series, catname, theme, chrome):
@@ -604,7 +605,7 @@ def static_pages(series, catname, theme, chrome):
 %(body)s
 </div>
 %(pn)s
-<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 %(total)d편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul>%(more)s<li><a href="../../#inhalt">전체 목차</a></li></ul><p>인스타그램과 스레드에 독일어 표현과 독일 생활 이야기를 매일 한 편씩 올립니다.</p><ul>%(sns)s</ul></aside>
+<aside class="more" aria-label="다른 학습 자료"><b>SODA Lehrwerk</b><p>소피아 독일어학원은 독일어 공부법 글 %(total)d편과 함께 문법 교재, 독해·듣기·쓰기·말하기 훈련, 단어장, Goethe·telc 모의고사를 무료로 공개합니다.</p><ul>%(more)s<li><a href="../../#inhalt">전체 목차</a></li></ul><p>인스타그램과 스레드에는 독일어 표현과 독일 생활 이야기를 매일 한 편씩, 네이버 블로그에는 시험 일정과 공부법을 올립니다.</p><ul>%(sns)s</ul></aside>
 <p class="a-end"><a class="pill" href="../#inhalt">%(back)s독일어 공부법 목록</a></p>
 <p class="a-note">소피아 독일어학원 · 독일어 공부법</p>
 </article>

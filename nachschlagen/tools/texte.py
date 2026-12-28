@@ -293,3 +293,33 @@ KARTEN = {
     'grammatik/perfekt.html': ('https://www.instagram.com/p/DhZV3PuCM86/', 'gehen은 왜 haben이 아니라 sein을 쓸까?'),
     'verben/gehen.html': ('https://www.instagram.com/p/DhZV3PuCM86/', 'gehen은 왜 haben이 아니라 sein을 쓸까?'),
 }
+
+# 발음(aussprachetraining/data/laute.js 의 소리): id → (주소, 제목, 제목에 덧붙이는 말, 목록에 적는 말)
+LAUTE = {
+    'laenge': ('lange-kurze-vokale', '독일어 장모음과 단모음 발음', '긴 모음과 짧은 모음 구별하기', 'Staat · Stadt'),
+    'ue': ('ue', '독일어 ü 발음', '움라우트 ü 소리 내는 법과 연습 단어', 'Tür · fünf'),
+    'oe': ('oe', '독일어 ö 발음', '움라우트 ö 소리 내는 법과 연습 단어', 'schön · zwölf'),
+    'e': ('e', '독일어 e 발음', '긴 e와 짧은 e, ä 구별하기', 'gehen · essen'),
+    'ei': ('ei-ie-eu-au', '독일어 ei · ie · eu · au 발음', '이중모음 읽는 법', 'nein · viel · neun · Haus'),
+    'ich': ('ch-ich', '독일어 ch 발음: ich', '「이히」도 「이쉬」도 아닌 소리', 'ich · Milch'),
+    'ach': ('ch-ach', '독일어 ch 발음: ach', 'a · o · u · au 뒤에서 나는 소리', 'Buch · Nacht'),
+    'r': ('r', '독일어 r 발음', '목 안쪽에서 내는 법과 연습 단어', 'rot · Straße'),
+    'er': ('er', '독일어 -er 발음', '낱말 끝과 모음 뒤의 r 읽는 법', 'Vater · Uhr'),
+    'l': ('l-r', '독일어 l과 r 발음 차이', '혀끝의 위치로 구별하기', 'leise · Reise'),
+    'w': ('f-v-w', '독일어 w · v · f 발음', 'b와 구별하기', 'Wasser · Vater'),
+    'pf': ('pf', '독일어 pf 발음', 'p · f와 구별하기', 'Apfel · Kopf'),
+    's': ('s-z', '독일어 s · ß · z 발음', '에스체트와 z 읽는 법', 'Sonne · groß · Zeit'),
+    'sch': ('sch-sp-st', '독일어 sch · sp · st 발음', '낱말 첫머리의 sp · st 읽는 법', 'Schule · Stadt'),
+    'h': ('h', '독일어 h 발음', '소리 나는 h와 소리 없는 h', 'Haus · gehen'),
+    'ptk': ('p-t-k-b-d-g', '독일어 p · t · k와 b · d · g 발음', '숨의 세기로 구별하기', 'packen · backen'),
+    'ng': ('ng-nk', '독일어 ng · nk 발음', 'singen과 Bank 읽는 법', 'singen · Bank'),
+    'aus': ('auslaut-b-d-g', '독일어 단어 끝의 b · d · g 발음', '끝소리 규칙과 -ig 읽는 법', 'Tag · Kind · wichtig'),
+    'cluster': ('konsonantengruppen', '독일어 겹자음 발음', '「으」를 넣지 않고 이어 읽기', 'Strumpf · Herbst'),
+    'en': ('endung-e-en', '독일어 -e와 -en 발음', '약한 끝소리 읽는 법', 'Tage · haben'),
+    'akzent': ('wortakzent', '독일어 단어 강세', '강세 자리 규칙과 연습 단어', 'arbeiten · studieren'),
+    'bindung': ('knacklaut', '독일어 끊어 읽기', '모음으로 시작하는 낱말을 새로 시작하기', 'am Abend'),
+    'melodie': ('satzmelodie', '독일어 억양', '평서문과 의문문의 문장 멜로디', '↘ ↗'),
+}
+
+# 듣기 자료의 주소: 같은 레벨에 독일어 제목이 같은 세트가 있을 때만 따로 적음(세트 id → 주소)
+HOER_SL = {'A2_13': 'im-fitnessstudio-anmelden', 'B2_01': 'bezahlen-ohne-bargeld'}

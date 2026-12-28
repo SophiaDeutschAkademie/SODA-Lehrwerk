@@ -281,6 +281,8 @@ def version():
 def adresse(f, vor):
     """화면 f 가 부를 주소. vor 는 그 화면이 pretendard.css 를 부르는 주소의 앞부분."""
     v = '?v=' + version() if f.split('/')[0] in OFFLINE else ''
+    if vor.startswith('/'):                                  # 404.html: 어느 깊이의 주소에서도 열리므로 맨 위부터 적음
+        return vor[:-len('assets/')] + CSS + v
     if '/' not in f:
         return CSS + v
     if vor.endswith('assets/') and vor != 'assets/':         # ../assets/ · ../../../assets/ (공통 글꼴을 부르는 화면)
