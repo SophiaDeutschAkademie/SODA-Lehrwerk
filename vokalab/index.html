@@ -32,21 +32,21 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vokalab">
-<link rel="preload" as="script" href="data/words.js?v=de51c7f507">
+<link rel="preload" as="script" href="data/words.js?v=5ad5a4cda4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/pretendard.css">
 <link rel="stylesheet" href="../assets/schrift/deutsch.css">
-<title>독일어 단어장 A1–C1 · 16,746단어 | SODA Vokalab</title>
+<title>독일어 단어장 A1–C1 · 17,657단어 | SODA Vokalab</title>
 <!-- seo:begin (tools/seo.py에서 만듦, 직접 고치지 마세요) -->
-<meta name="description" content="A1부터 C1까지의 독일어 단어와 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어 16,746개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.">
+<meta name="description" content="A1부터 C1까지의 독일어 단어, 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어, 동사와 전치사 · 명사와 동사 결합 표현까지 17,657개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.">
 <link rel="canonical" href="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SODA Lehrwerk · 소피아 독일어학원">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="독일어 단어장 | SODA Vokalab A1–C1">
-<meta property="og:description" content="A1부터 C1까지의 독일어 단어와 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어 16,746개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.">
+<meta property="og:description" content="A1부터 C1까지의 독일어 단어, 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어, 동사와 전치사 · 명사와 동사 결합 표현까지 17,657개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.">
 <meta property="og:url" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/vokalab/">
 <meta property="og:image" content="https://sophiadeutschakademie.github.io/SODA-Lehrwerk/assets/og/vokalab.jpg">
 <meta property="og:image:width" content="1200">
@@ -1341,6 +1341,127 @@ html[data-theme="dark"] .wz-seg button.on{background:#8FB0E0;color:#17202E}
   .fc-actions{padding-top:6px}
 }
 </style>
+<style id="voka-kombi-css">
+/* ===== 결합 표현: 카드에 붙는 것 · 레벨 선택의 묶음 화면 · 요약표 (voka-kombi-js) =====
+   전치사와 동사의 색은 자료(data/kombi.js 의 col)에 있고 요소의 --kc 로 받는다. 밝은 화면에서는 어둡게, 어두운 화면에서는 밝게 섞어 읽히게 한다.
+   주차 학습 화면(#root)은 다크 모드에서 통째로 색을 뒤집으므로 밝은 색만 쓴다 */
+:root{--kmix:78%;--kmixc:#000;--kt:#1f2f4a;--ks:#4c5670;--kl:#5f6b65;--kbg:#F7F4ED;--kbd:#E4DCCB;--kcard:#fff}
+html[data-theme="dark"] #hub,html[data-theme="dark"] .hint-pop{--kmix:52%;--kmixc:#fff;--kt:#ECEAE4;--ks:#C6CBD3;--kl:#A9B0BA;--kbg:#232A34;--kbd:#2F3744;--kcard:#1B2028}
+.kb-w{width:100%}
+.kb{width:100%;max-width:560px;margin:0 auto;padding-top:12px;border-top:1px dashed var(--kbd);text-align:left;font-size:13.5px;line-height:1.6;color:var(--ks);word-break:keep-all;overflow-wrap:anywhere}
+.kb b{font-weight:700;color:var(--kt)}
+.kb-f{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0}
+.kb-r{margin-top:8px}
+.kb-f+.kb-r{margin-top:7px}
+.kb-l{display:block;font-size:12px;font-weight:700;color:var(--kl)}
+.kb-r ul{margin:0;padding:0;list-style:none}
+.kb-r li>span{font-weight:600;color:var(--kt);margin-right:4px}
+.kb-c{font-weight:500;color:var(--kl);white-space:nowrap}
+.kb-ic{flex:none;width:20px;height:20px;color:color-mix(in srgb,var(--kc) var(--kmix),var(--kmixc))}
+.kb-t{margin-top:8px;border-radius:10px;background:var(--kbg)}
+.kb-t summary{display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 12px;font-size:13px;font-weight:700;color:var(--kt);cursor:pointer;list-style:none}
+.kb-t summary::-webkit-details-marker{display:none}
+.kb-t summary::after{content:'';flex:none;width:7px;height:7px;margin:-3px 3px 0 auto;border:solid var(--kl);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+.kb-t[open] summary::after{margin-top:4px;transform:rotate(225deg)}
+.kb-t summary:focus-visible{outline:2px solid #9DA6C6;outline-offset:1px;border-radius:10px}
+.kb-t>div{padding:0 12px 10px;font-size:13px;line-height:1.65}
+.kb-hk{margin:6px 0 0;padding-top:6px;border-top:1px solid var(--kbd)}
+.kb-k{font-weight:700;color:color-mix(in srgb,var(--kc) var(--kmix),var(--kmixc));border-bottom:2px solid currentColor}
+.kb-n{padding:0 2px;border-radius:3px;font-weight:600;background:color-mix(in srgb,var(--kc) 14%,transparent)}
+.kb-lv{color:#384568;background:#E6E9F3}
+.kb-h{display:flex;flex-direction:column;gap:5px;font-size:13.5px;line-height:1.6;color:var(--ks);word-break:keep-all}
+.kb-h b{color:var(--kt)}
+.kb-hi{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.kb-hi .kb-ic{width:26px;height:26px}
+.wcard .kb{max-width:none;margin-top:12px;font-size:13px}
+#hub .srs-a .kb{margin-top:8px}
+#hub .kb-old{margin:-6px 0 14px;font-size:13px;line-height:1.55;color:#4c6078;word-break:keep-all}
+html[data-theme="dark"] #hub .kb-old{color:#A9B0BA}
+/* 레벨 선택 */
+#hub .l4-ni.l4-k .l4-ni-l{font-size:16px;font-weight:500;letter-spacing:-.02em}
+#hub .l4-big.l4-kb{font-size:27px;font-weight:500;letter-spacing:-.03em}
+#hub .l4-kl{margin:-5px 0 13px;font-size:13.5px;line-height:1.6;color:var(--sub);word-break:keep-all}
+#hub .l4-acts.l4-kg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hub .l4-kg .l4-act-h{flex-direction:row;align-items:baseline;justify-content:space-between}
+#hub .l4-kg .l4-act-t{font-size:20px;font-weight:600;letter-spacing:-.02em}
+#hub .l4-kg .l4-act-n{font-size:20px;font-weight:500;min-height:0}
+#hub .l4-kg .l4-act-d{font-size:13px;line-height:1.7}
+#hub .l4-kg .l4-act-d i{font-style:normal;white-space:nowrap}
+#hub .l4-kg .l4-act-d i:not(:last-child)::after{content:' ·'}
+#hub .l4-kt{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:11px 12px 11px 14px;border:1px solid var(--m-bd);border-radius:12px;background:var(--m-bg);color:var(--m-k);font:inherit;text-align:left;cursor:pointer}
+#hub .l4-kt:hover{border-color:var(--m-go)}
+#hub .l4-kt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#hub .l4-kt span{flex:1;min-width:0}
+#hub .l4-kt b{display:block;font-size:14.5px;font-weight:700}
+#hub .l4-kt small{display:block;margin-top:1px;font-size:12.5px;line-height:1.5;color:var(--m-s);word-break:keep-all}
+#hub .l4-kt svg{flex:none;width:18px;height:18px}
+@media(max-width:880px){
+  #hub .l4-ni.l4-k{grid-column:span 2}
+  #hub .l4-ni.l4-k .l4-ni-l{font-size:15px;font-weight:600}
+  #hub .l4-big.l4-kb{font-size:24px}
+  #hub .l4-kl{margin:-3px 0 11px;font-size:13px}
+  #hub .l4-acts.l4-kg{grid-template-columns:minmax(0,1fr)}
+  #hub .l4-kg .l4-act-h{justify-content:flex-start}
+  #hub .l4-kg .l4-act-t{font-size:16px}
+  #hub .l4-kg .l4-act-n{font-size:13.5px;font-weight:700}
+  #hub .l4-kg .l4-act-d{font-size:12.5px;line-height:1.5}
+  #hub .l4-kg .l4-egx{display:none}
+  #hub .l4-kg .l4-act-d i:nth-child(3)::after{content:none}
+  #hub .l4-kb~.l4-pn-d{margin-left:0}
+  #hub .l4-kt{margin-top:8px}
+}
+/* 요약표 */
+#hub .kt-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#hub .kt-bar .srs-dir{margin:0}
+#hub .kt-tip{margin:-4px 0 12px;font-size:12.5px;color:var(--kl)}
+#hub .kt[data-hide=""] .kt-tip{display:none}
+#hub .kt-lead{margin-bottom:12px;font-size:14px;line-height:1.65;color:var(--ks);word-break:keep-all}
+#hub .kt h3,#hub .kt h4{margin:0;color:var(--kt)}
+#hub .kt-ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+#hub .kt-ov section{padding:12px 14px 14px;border:1px solid var(--kbd);border-radius:14px;background:var(--kcard)}
+#hub .kt-ov h3{font-size:14px}
+#hub .kt-ov p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#hub .kt-ov button{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 10px 2px 7px;border:0;border-radius:99px;background:var(--kbg);font:inherit;font-size:13.5px;font-weight:700;color:color-mix(in srgb,var(--kc) var(--kmix),var(--kmixc));cursor:pointer}
+#hub .kt-ov button:focus-visible{outline:2px solid #9DA6C6;outline-offset:1px}
+#hub .kt-ov small{font-size:12px;font-weight:500;color:var(--kl)}
+#hub .kt-sh{column-count:2;column-gap:14px;margin-top:14px}
+#hub .kt-sh section{break-inside:avoid;margin-bottom:14px;border:1px solid var(--kbd);border-radius:14px;background:var(--kcard);overflow:hidden;scroll-margin-top:10px}
+#hub .kt-sh header{display:flex;align-items:center;gap:9px;padding:9px 14px;background:color-mix(in srgb,var(--kc) 80%,#000);color:#fff}
+#hub .kt-sh header .kb-ic{width:25px;height:25px;color:#fff}
+#hub .kt-sh header h3{flex:1;font-size:18px;font-weight:800;line-height:1.3;color:#fff}
+#hub .kt-sh header span{padding:2px 9px;border-radius:99px;background:rgba(0,0,0,.2);font-size:12px;font-weight:700}
+#hub .kt-sh header em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.9}
+#hub .kt-sh .kb-hk{margin:0;padding:10px 14px 0;border:0;font-size:13px;line-height:1.6;color:var(--ks);word-break:keep-all}
+#hub .kt-sh .kb-hk b{color:var(--kt)}
+#hub .kt-sh h4{margin:10px 14px 0;font-size:12.5px;color:var(--kl)}
+#hub .kt-sh table{width:calc(100% - 28px);margin:6px 14px 10px;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+#hub .kt-sh th,#hub .kt-sh td{padding:5px 0;border-bottom:1px solid var(--kbd);text-align:left;vertical-align:top;font-weight:400}
+#hub .kt-sh tr:last-child th,#hub .kt-sh tr:last-child td{border-bottom:0}
+#hub .kt-sh th{width:54%;padding-right:10px;font-weight:600;color:var(--kt);overflow-wrap:anywhere}
+#hub .kt-sh th b{color:color-mix(in srgb,var(--kc) var(--kmix),var(--kmixc))}
+#hub .kt-sh td{color:var(--ks);word-break:keep-all}
+#hub .kt-sh td.kt-l{width:1%;padding-left:8px;font-size:12px;color:var(--kl);white-space:nowrap}
+#hub .kt:not([data-hide=""]) tr{cursor:pointer}
+#hub .kt[data-hide="ko"] tr:not(.on) td:nth-child(2),#hub .kt[data-hide="de"] tr:not(.on) .kt-q{filter:blur(.42em);user-select:none}
+@media(max-width:760px){#hub .kt-sh{column-count:1}#hub .kt-bar .srs-dir{width:100%}#hub .kt-bar .srs-dir button{flex:1;padding-left:6px;padding-right:6px;word-break:keep-all}#hub .kt-bar .srs-dir~.btn{margin-left:auto}}
+@media print{
+  html:has(#hub .kt),html:has(#hub .kt) body{height:auto!important;overflow:visible!important;background:#fff!important;color-scheme:light!important}   /* 화면은 #hub 안에서만 스크롤되므로, 요약표를 인쇄할 때만 페이지 전체로 편다 */
+  #hub:has(.kt){position:static!important;overflow:visible!important;background:#fff!important}
+  :root,html[data-theme="dark"] #hub{--kmix:78%;--kmixc:#000;--kt:#1f1f1f;--ks:#3a3a37;--kl:#666;--kbg:#f2f0ea;--kbd:#c9c4b8;--kcard:#fff;color-scheme:light}
+  #hub .kt{max-width:none;padding:0}
+  #hub .kt .hd-a,#hub .kt-bar,#hub .kt-tip,#hub .kt .ft{display:none!important}
+  #hub .kt .hd{margin-bottom:8px;padding:0}
+  html[data-theme="dark"] #hub .kt h1,html[data-theme="dark"] #hub .kt .sub,html[data-theme="dark"] #hub .kt-ov h3{color:#1f1f1f}
+  #hub .kt-ov{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #hub .kt-ov section{break-inside:avoid;padding:9px 10px 11px}
+  #hub .kt-ov button{background:none;border:1px solid #ccc;min-height:0}
+  #hub .kt-sh{column-count:2;column-gap:10px}
+  #hub .kt-sh section{break-inside:auto;overflow:visible}      /* 긴 표는 단과 쪽을 넘어 이어진다(빈 자리가 생기지 않게) */
+  #hub .kt-sh header{border-radius:13px 13px 0 0;break-inside:avoid;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #hub .kt-sh .kb-hk,#hub .kt-sh h4{break-inside:avoid;break-after:avoid}
+  #hub .kt-sh tr{break-inside:avoid}
+}
+</style>
 <style id="voka-today-css">
 /* ===== 2026.12.18: 허브 「오늘의 학습」 · 플래시카드 마친 화면 · 휴대폰 학습 탭 설정 접기 · 누르는 자리 44px =====
    학습 화면(#root)은 다크 모드에서 색을 통째로 뒤집으므로 #root 안의 규칙에는 라이트 모드 색만 적는다. */
@@ -1803,8 +1924,8 @@ html[data-theme="dark"] .fm-toast{background:#D3EEE6;color:#0F241F}
 </style>
 </head>
 <body>
-<!-- seo-text:begin (tools/seo.py에서 만듦) --><noscript><div style="max-width:680px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.7"><h1 style="font-size:26px">독일어 단어장 A1–C1 · 16,746단어</h1><p>A1부터 C1까지의 독일어 단어와 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어 16,746개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.</p><p>이 앱은 자바스크립트를 켜야 움직입니다. 아래 페이지는 자바스크립트 없이도 볼 수 있습니다.</p><ul><li><a href="../nachschlagen/wortschatz/">독일어 단어 목록 A1–C1과 분야별 용어</a></li><li><a href="../nachschlagen/grundlagen/">독일어 기초: 숫자 · 요일 · 색깔 · 가족 · 음식</a></li><li><a href="../pdf/">독일어 단어장 PDF</a></li><li><a href="../">무료 독일어 학습 자료 전체 목차</a></li></ul></div></noscript><!-- seo-text:end -->
-<div id="hub"><section class="uc" id="v-cover"><header class="uc-brand"><svg class="uc-logo" viewBox="0 0 1157 1333" aria-hidden="true" focusable="false"><path fill="#57585A" d="M0 348.6 686 0v678.2L0 1026.8z"/><path fill="#ED1C24" d="M235.4 501.5 921.4 153v678.2l-686 348.6z"/><path fill="#F3C811" d="M470.8 654.3 1156.8 305.7v678.2l-686 348.6z"/></svg><div class="uc-brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header><div class="uc-hero"><h1 class="uc-title"><span class="t1">SODA</span><span class="t2">VOKALAB</span></h1><p class="uc-desc">A1부터 C1까지 독일어 단어를 예문, 발음과 함께 외우는 단어장입니다.</p><button class="uc-cta loading" id="cv-go" type="button" disabled>단어를 불러오는 중</button><p class="uc-msg" id="cv-msg" role="status"></p><button class="uc-more" id="cv-more" type="button" hidden></button></div><footer class="uc-foot"><span>Innovative Learning Beyond the Traditional</span><span id="cv-count">16,746 Wörter</span></footer></section></div><button id="hub-fab" type="button" style="display:none">← 목표·기록 허브</button>
+<!-- seo-text:begin (tools/seo.py에서 만듦) --><noscript><div style="max-width:680px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.7"><h1 style="font-size:26px">독일어 단어장 A1–C1 · 17,657단어</h1><p>A1부터 C1까지의 독일어 단어, 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어, 동사와 전치사 · 명사와 동사 결합 표현까지 17,657개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.</p><p>이 앱은 자바스크립트를 켜야 움직입니다. 아래 페이지는 자바스크립트 없이도 볼 수 있습니다.</p><ul><li><a href="../nachschlagen/wortschatz/">독일어 단어 목록 A1–C1과 분야별 용어</a></li><li><a href="../nachschlagen/verbindungen/">독일어 동사와 전치사, 명사와 동사 결합 목록</a></li><li><a href="../nachschlagen/grundlagen/">독일어 기초: 숫자 · 요일 · 색깔 · 가족 · 음식</a></li><li><a href="../pdf/">독일어 단어장 PDF</a></li><li><a href="../">무료 독일어 학습 자료 전체 목차</a></li></ul></div></noscript><!-- seo-text:end -->
+<div id="hub"><section class="uc" id="v-cover"><header class="uc-brand"><svg class="uc-logo" viewBox="0 0 1157 1333" aria-hidden="true" focusable="false"><path fill="#57585A" d="M0 348.6 686 0v678.2L0 1026.8z"/><path fill="#ED1C24" d="M235.4 501.5 921.4 153v678.2l-686 348.6z"/><path fill="#F3C811" d="M470.8 654.3 1156.8 305.7v678.2l-686 348.6z"/></svg><div class="uc-brand-t"><b>Sophia Deutsch Akademie</b><span>소피아 독일어학원</span></div></header><div class="uc-hero"><h1 class="uc-title"><span class="t1">SODA</span><span class="t2">VOKALAB</span></h1><p class="uc-desc">A1부터 C1까지 독일어 단어를 예문, 발음과 함께 외우는 단어장입니다.</p><button class="uc-cta loading" id="cv-go" type="button" disabled>단어를 불러오는 중</button><p class="uc-msg" id="cv-msg" role="status"></p><button class="uc-more" id="cv-more" type="button" hidden></button></div><footer class="uc-foot"><span>Innovative Learning Beyond the Traditional</span><span id="cv-count">17,657 Wörter</span></footer></section></div><button id="hub-fab" type="button" style="display:none">← 목표·기록 허브</button>
 <div id="root" style="display:none"></div>
 <script>window.__LOGO="data:image/png;base64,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r5z/H/8pBgEAUP/tagIAKGdh5bkgBABAL4hCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUAgAAAGiQKAQAAADQIFEIAAAAoEGiEAAAAECDRCEAAACABolCAAAAAA0ShQAAAAAaJAoBAAAANEgUgp74P58/n1oBAACAUkQhqN8oyb/+3//53V9MAQAAQCnnTQDVGie59sXnn02S5P+7fMUiAAAAFCMKQX3GSW598flnY1MAAADQFVEI6jGOGAQAAMCMiEIwf+OIQQAAAMyYKATzM44YBAAAwJyIQjB744hBAAAAzJkoBLMzjhgEAABAJUQh6N44YhAAAACVEYWgO5MkN774/LMvTQEAAEBtRCEob5L9l0EjUwAAAFArUQjKmUQMAgAAoCdEITi7ScQgAAAAekYUgtObRAwCAACgp0QhOLlJxCAAAAB6ThSC45tEDAIAAGAgRCF4u0nEIAAAAAZGFII3mya5m+TOF59/NjUHAAAAQyIKwW9NIwYBAAAwcKIQ/GIaMQgAAIBGiEIgBgEAANAgUYiWTSMGAQAA0ChRiBZNIwYBAADQOFGIlkwjBgEAAEASUYh23IoYBAAAAD8ThRi6UZJbX3z+2cQUAAAA8AtRiKEaRQwCAACANxKFGJpRxCAAAAB4K1GIoRhFDAIAAIBjE4Xou1HEIAAAADgxUYi+GkUMAgAAgFMTheibUcQgAAAAODNRiL4YJ7kmBgEAAEAZohC1G2f/ZdDYFAAAAFCOKEStxhGDAAAAoDOiELUZRwwCAACAzolC1GIcMQgAAABmRhRi3sYRgwAAAGDmRCHmZRwxCAAAAOZGFGLWxhGDAAAAYO5EIWZlkuTGF59/9qUpAAAAYP5EIbo2yf7LoJEpAAAAoB6iEF2ZRAwCAACAaolClDaJGAQAAADVE4UoZRIxCAAAAHpDFOKsJhGDAAAAoHdEIU5rEjEIAAAAeksU4qQmEYMAAACg90Qhjmua5O4Xn3/2iSkAAACg/0Qh3maa5G6SO198/tnUHAAAADAMohBvMo0YBAAAAIMlCvGqacQgAAAAGDxRiEPTiEEAAADQDFGIacQgAAAAaI4o1K5pxCAAAABolijUnmnEIAAAAGieKNSWUZJbX3z+2cQUAAAA0DZRqA2jiEEAAADAS0ShYRtFDAIAAABeQxQaplHEIAAAAOAIotCwjCIGAQAAAMcgCg3DKGIQAAAAcAKiUL+NIgYBAAAApyAK9dOXSW6IQQAAAMBpiUL9Ms7+y6CxKQAAAICzEIX6YRwxCAAAAChIFKrbOGIQAAAA0AFRqE7jiEEAAABAh0ShuowjBgEAAAAzIArVYRwxCAAAAJghUWi+xhGDAAAAgDkQheZjkuSaGAQAAADMiyg0W5PsvwwamQIAAACYJ1FoNiYRgwAAAICKiELdmkQMAgAAACokCnVjEjEIAAAAqJgoVNYkYhAAAABQv5EoVMYkYhAAAABQv3GSaxdXdyei0NlMIgYBAAAA9RsnuXVxdXd8+Aui0OlMk9z94vPPPjEFAAAAULFxXolBh0Shk5kmuZvkzheffzY1BwAAAFCpcd4Qgw6JQsczjRgEAAAA1G+ct8SgQ6LQ0aYRgwAAAID6jXPMGHRIFHq9acQgAAAAoH7jnDAGHRKFfm0aMQgAAACo3zinjEGHRKF904hBAAAAQP0mSW5cXN398qy/UetRaBoxCAAAAKjfJPsvg0alfsOWo9Aoya0vPv9s4nMFAAAAVGqSwjHoUItRaBQxCAAAAKjbJB3FoEMtRaFRxCAAAACgbpN0HIMOtRCFRhGDAAAAgLpNMqMYdGjIUWgUMQgAAACo2yQzjkGHhhiFRhGDAAAAgLpNMqcYdGhIUWgUMQgAAACo2zTJ3Yuru5/M+wcZQhT6MskNMQgAAACo2DTJ3SR3Lq7uTmv4gfochcbZfxk09rkCAAAAKjVNZTHoUB+j0DhiEAAAAFC3aSqNQYf6FIXGEYMAAACAuk1TeQw61IcoNI4YBAAAANRtmp7EoEM1R6FxxCAAAACgbtP0LAYdqjEKjSMGAQAAAHWbpqcx6FBNUWgcMQgAAACo3yjJrYuru5M+/yFqiEJ/SXJDDAIAAAAqN8oAYtCheUahSfZfBo18pgAAAICKjTKgGHRoHlFoEjEIAAAAqN8oA4xBh2YZhSYRgwAAAID6jTLgGHRoFlFoEjEIAAAAqN8oDcSgQ11GoUnEIAAAAKB+ozQUgw51EYUmEYMAAACA+n2Z5EZrMehQySg0iRgEAAAA1G+c/ZdB45ZHKBGFptmPQXd8pgAAAICKjSMG/ewsUWia5G6SO198/tnUlAAAAEClxhGDfuM0UWgaMQgAAACo3zhi0BudJApNIwYBAAAA9RtHDHqr40ShacQgAAAAoH7jiEHHdlQUmkYMAgAAAOo3jhh0Yq+LQtOIQQAAAED9JkmuiUGn83IUmkYMAgAAAOo3yf7LoJEpTu8wCo2S3BCDAAAAgIpNIgYVcz7Jv37x+WcTUwAAAACVmkQMKu68IAQAAABUahIxqDPnTQAAAABUZhIxqHOiEAAAAFCLScSgmRGFAAAAgHmbRAyaOVEIAAAAmJdpkrsXV3c/McXsiUIAAADArE2T3E1y5+Lq7tQc8yEKAQAAALMyjRhUDVEIAAAA6No0YlB1RCEAAACgK9OIQdUShQAAAIDSphGDqicKAQAAAKVMIwb1higEAAAAnNU0YlDvnH/x4oUVoAf+4//6vREAAIAajZLc+Jd//49pksgM/eGlEAAAAHAaoyS3Lq7uThIxqI9EIQAAAOAkRnkpBtFfohAAAABwHKOIQYMiCgEAAABHGUUMGiRRCAAAAHidUcSgQROFAAAAgJeNIgY1QRQCAAAAEjGoOaIQAAAAtG2c/Rg0NkVbRCEAAABo0zhiUNNEIQAAAGjLOGIQEYUAAACgFeOIQbxEFAIAAIBhGye59S///h/jJHnxwiDsE4UAAABgmMZ56WWQGMSrRCEAAAAYlnH8MzGOQRQCAACAYfhLkhtiEMclCgEAAEC/TbL/MmhkCk5CFAIAAIB+mkQM4gxEIQAAAOiXScQgChCFAAAAoB8mEYMoSBQCgJL+jxfTJEuGAAAKmkQMogPnTAAARYyTfLj4x+/vmgIAKGSS5NrF1d1/FYTogpdCAHD2Y+3G8oP7XybJk1xaMwkAUOC+8DKIzolCAHCGY235wX3HGgBQyjT7MeiOKZgFUQgATmYSMQgAKGua5G6SOxdXd6fmYFZEIQA4nknEIACgrGnEIOZIFAKAo00iBgEAZU0jBlEBUQgAXm8SMQgAKGsaMYiKiEIA8GuTiEEAQFnTiEFUSBQCgH2TiEEAQFnTiEFUTBQCwLF2cKwtP7jvWAMAit4XYhA1E4UAaP5YE4MAgIJGSW6IQfSBKARAa6YRgwCA8kZJbl1c3Z2Ygr4QhQBoxTRiEABQ3ihiED0lCgEwdNOIQQBAeaOIQfScKATAUE0jBgEA5Y0iBjEQohAAQzONGAQAlDeKGMTAiEIADMmtiEEAQFmjiEEMlCgEwGCOteUH9x1rAEDR+0IMYshEIQB6f6yJQQBAQeMkNy6u7v7FFAydKARAH40iBgEAZY2z/zJobApaIQoB0CejiEEAQFnjiEE0ShQCoA9GEYMAgLLGEYNonCgEQM1GEYMAgLLGEYMgiSgEQJ1GEYMAgLLGEYPgV0QhAGo71q6JQQBA4ftCDILXEIUAqOZYW35w37EGABS9L8QgeDNRCIC5H2tiEABQ0CT7MWhkCjiaKATAPIwjBgEAZU0iBsGJiEIAzNI4YhAAUNYkYhCciigEwCyMIwYBAGVNIgbBmYhCAHRpHDEIAChrEjEIihCFAOjCOGIQAFDWJGIQFCUKAVD6WLsmBgEAhe8LMQg6IAoBUOxYW35w37EGAJQyTXJDDILuiEIAnMUkYhAAUNY0yd0kdy6u7k7NAd0RhQA4jUnEIACgrGnEIJgpUQiAk5hEDAIAyppGDIK5EIUAOI5JxCAAoKxpxCCYK1EIgKNMIgYBAGVNIwZBFUQhAF5nEjEIAChrGjEIqiIKAfCbY235wf1PTAEAlLwvIgZBdUQhAH51rC0/uO9YAwBKuZPklhgEdRKFANo2jRgEAJQ3yn4MmpgC6iUKAbRpGjEIAChvFDEIekMUAmjLNGIQAFDeKGIQ9I4oBNCGacQgAKC8UcQg6C1RCGDYphGDAIDyRhGDoPdEIYBhmkYMAgDKG0UMgsEQhQAGeqwtP7jvWAMAit4XYhAMiygEMLBjTQwCAAoaJ7lxcXX3L6aA4RGFAPpvFDEIAChrnP2XQWNTwHCJQgD9NYoYBACUNY4YBM0QhQD6ZxQxCAAoaxwxCJojCgH0xyhiEABQ1jhiEDRLFAKo3yhiEABQ1jhiEDRPFAKo15dJbohBAEBB44hBwAFRCKDSY235wX3HGgBQ9L4Qg4CXiUIAlR1rYhAAUNAkyY2Lq7tfmgJ4lSgEMH/jiEEAQFmT7L8MGpkCeBNRCGB+xhGDAICyJhGDgGMShQBmbxwxCAAoaxIxCDghUQhgdsYRgwCAsiYRg4BTEoUAujeOGAQAlDWJGASckSgE0O2xdk0MAgAK3xdiEFCEKATQ0bG2/OC+Yw0AKHpfiEFASaIQQOFjTQwCAAqaJrmb5M7F1d2pOYCSRCGAs5tEDAIAyppGDAI6JgoBnN4kYhAAUNY0YhAwI6IQwMlNIgYBAGVNIwYBMyYKARzfJGIQAFDWNGIQMCeiEMDbTSIGAQBlTSMGAXMmCgG85VhbfnD/E1MAACXvi4hBQAVEIYAjjrXlB/cdawBAKbciBgEVEYUAfjGNGAQAlDdKcuvi6u7EFEBNRCEAMQgA6MYoYhBQMVEIaNk0YhAAUN4oYhDQA6IQ0KJpxCAAoLxRxCCgR0QhoCXTiEEAQHmjiEFAD4lCQAumEYMAgPJGEYOAHhOFgCaOteUH9x1rAEDR+0IMAvpOFAIGfayJQQBAQeMk18QgYChEIWBoRhGDAICyxtl/GTQ2BTAkohAwFKOIQQBAWeOIQcCAiUJA340iBgEAZY0jBgENEIWAvhpFDAIAyhpHDAIaIgoBfTOKGAQAlDWOGAQ0SBQC+mIUMQgAKGscMQhomCgE9OJYW35w37EGABS9L8QgoHWiEFD1sSYGAQAFTZLcuLi6+6UpAEQhoD7jiEEAQFmT7L8MGpkC4BeiEFCLccQgAKCsScQggDcShYB5G0cMAgDKmkQMAngrUQiYl3HEIACgrEnEIIBjE4WAWRtHDAIAyppEDAI4MVEImJW/JLkhBgEABU0iBgGcmigEzORYW35w37EGABS9L8QggLMRhYBOjzUxCAAoaJrk7sXV3U9MAXB2ohBQ2iRiEABQ1jTJ3SR3Lq7uTs0BUIYoBJQyiRgEAJQ1jRgE0BlRCDirScQgAKCsacQggM6JQsBpTSIGAQBlTSMGAcyMKASc1CRiEABQ1jRiEMDMiULASY61W8sP7t8xBQBQ8L4QgwDmRBQCjn2sLT+471gDAIreF2IQwPyIQsBbjzUxCAAoaJTk1sXV3YkpAOZLFAJeNY0YBACUN4oYBFAVUQg4NI0YBACUN4oYBFAlUQiYRgwCAMobRQwCqJooBO2aRgwCAMobRQwC6AVRCNozjRgEAJQ3ihgE0CuiELR3rN0QgwCAwveFGATQQ6IQNHSsLT+471gDAEr5MskNMQigv0QhGLZRxCAAoKxx9l8GjU0B0G+iEAzTKGIQAFDWOGIQwKCIQjAso4hBAEBZ44hBAIMkCsEwjCIGAQBljSMGAQyaKAT9NooYBACUNY4YBNAEUQj6aRQxCAAoaxwxCKApohD08FhbfnDfsQYAFL0vxCCA9ohC0B/XvAwCAAqaJLkmBgG0SxSCnhCEAIBCJtl/GTQyBUDbRCEAAGjDJGIQAC8RhQAAYNgmEYMAeA1RCAAAhmkSMQiAI4hCAAAwLJOIQQAcgygEAADDMIkYBMAJiEIAANBvk4hBAJyCKAQAAP00TXL34uruJ6YA4DREIQAA6JdpkrtJ7lxc3Z2aA4DTEoUAAKAfphGDAChIFAIAgLpNIwYB0AFRCAAA6jSNGARAh0QhAACoyzRiEAAzIAoBAEAdphGDAJghUQgAAOZrGjEIgDkQhQAAYH5GSW6IQQDMgygEAACzN0py6+Lq7sQUAMyLKAQAALMzihgEQCVEIQAA6N4oYhAAlRGFAACgO6OIQQBUShQCAIDyRhGDAKicKAQAAOWMIgYB0BOiEAAAnN0oYhAAPSMKAQDA6Y2zH4PGpgCgb0QhAAA4uXHEIAB6ThQCAIDjG0cMAmAgRCEAAHi7ccQgAAZGFAIAgDcbRwwCYKBEIQAA+K1xxCAABk4UAgCAX4wjBgHQCFEIAACSvyS5IQYB0BJRCACAlk2y/zJoZAoAWiMKAQDQoknEIAAaJwoBANCSScQgAEgiCgEA0IZJxCAA+BVRCACAIZtEDAKA1xKFAAAYoknEIAA4kigEAMCQTCIGAcCxiEIAAAzBNPsx6I4pAOB4RCEAAPpsmuRukjsXV3en5gCA4xOFAADoo2nEIAA4E1EIAIA+mUYMAoAiRCEAAPpgGjEIAIoShQAAqNk0YhAAdEIUAgCgRtOIQQDQKVEIAICaTCMGAcBMiEIAANTiTpJbYhAAzIYoBADAvI2yH4MmpgCA2RGFAACYl1HEIACYG1EIAIBZG0UMAoC5E4UAAJiVUcQgAKiGKAQAQNdGEYMAoDqiEAAAXRlFDAKAaolCAACUNooYBADVE4UAAChlnOTGxdXdv5gCAOonCgEAcFbj7L8MGpsCAPpDFAIA4LTGEYMAoLdEIQAATmocMQgAek8UAgDguMYRgwBgMEQhAADeZhwxCAAGRxQCAOBNxhGDAGCwRCEAAF41jhgEAIMnCgEAcGiS/Rg0MgUADJ8oBADAJGIQADRHFAIAaNckYhAANEsUAgBozyRiEAA0TxQCAGjHJGIQAHBAFAIAGL5JxCAA4BWiEADAcE0iBgEAbyAKAQAMzzTJDTEIADiKKAQAMBzTJHeT3Lm4ujs1BwBwFFEIAKD/phGDAIATEoUAAPprGjEIADglUQgAoH+mEYMAgDMShQAA+mMaMQgAKEQUAgCo3zRiEABQmCgEAFCvacQgAKAjohAAQJ3uJLklBgEAXRGFAADqMsp+DJqYAgDokigEAFCHUcQgAGCGRCEAgPkaRQwCAOZAFAIAmI9RxCAAYI5EIQCA2RpFDAIAKiAKAQDMxihiEABQEVEIAKBbo4hBAECFRCEAgG6Mk1wTgwCAWolCAABljbP/MmhsCgCgZqIQAEAZ44hBAECPiEIAAGczjhgEAPSQKAQAcDrjiEEAQI+JQgAAJzOOGAQADIAoBABwPOOIQQDAgIhCAABHG0cMAgAGSBQCAHi9SZIbF1d3vzQFADBEohAAwK9Nsv8yaGQKAGDIRCEAgH2TiEEAQENEIQCgdZOIQQBAg0QhAKBVk4hBAEDDRCEAoDWTiEEAAKIQANCMScQgAICfiUIAwNBNIgYBAPyGKAQADNU0yd0kdy6u7k7NAQDwa6IQADA004hBAABvJQoBAEMxjRgEAHBsohAA0HfTiEEAACcmCgEAfTWNGAQAcGqiEADQN9OIQQAAZyYKAQB9MY0YBABQjCgEAPTBrYhBAABFiUIAQM1GSW5dXN2dmAIAoCxRCACo0ShiEABAp0QhAKAmo4hBAAAzIQoBADUYRQwCAJgpUQgAmKdRxCAAgLkQhQCAeRhFDAIAmCtRCACYpVHEIACAKohCAMAsjJNcE4MAAOohCgEAXRpn/2XQ2BQAAHURhQCALowjBgEAVE0UAgBKGkcMAgDoBVEIAChhHDEIAKBXRCEA4CzGEYMAAHpJFAIATmMcMQgAoNdEIQDgJMYRgwAABkEUAgCOY5LkmhgEADAcohAAcJRJ9l8GjUwBADAsohAA8DqTiEEAAIMmCgEAL5tEDAIAaIIoBAAkYhAAQHNEIQBo2yRiEABAk0QhAGjTJGIQAEDTRCEAaMskya1/+ff/GCXJixcGAQBolSgEAG2YJrl7cXX3k0QMAgBAFAKAoZsmuZvkzsXV3ak5AAA4JAoBwDBNIwYBAHAEUQgAhmUaMQgAgGMQhQBgGKYRgwAAOAFRCAD6bRoxCACAUxCFAKCfphGDAAA4A1EIAPplGjEIAIACRCEA6I9RklsXV3cnpgAA4KxEIQCo3yhiEAAAhYlCAFCvUcQgAAA6IgoBQH1GEYMAAOiYKAQA9RhFDAIAYEZEIQCYv1HEIAAAZkwUAoD5GUUMAgBgTkQhAJi9L5PcEIMAAJgnUQgAZmec/ZdBY1MAADBvohAAdG8cMQgAgMqIQgDQnXHEIAAAKiUKAUB544hBAABU7v8fAPedPRhGRkSZAAAAAElFTkSuQmCC";
 /*VOKA_TTS_V1*/
@@ -2358,7 +2479,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 })();
 </script>
 <script id="soda-portal-login" src="../assets/portal-login.js?v=20261130a"></script>
-<script src="data/words.js?v=de51c7f507"></script>
+<script src="data/words.js?v=5ad5a4cda4"></script>
+<script src="data/kombi.js?v=3752d076cc"></script>
 <script id="voka-data-js">
 /* 단어 데이터(data/words.js 의 window.VOKA_DATA) → 다른 코드가 쓰는 window.LEVELS · window.EXAM_SETS
    L.words  : 실제 단어 목록(번호 순)
@@ -2906,6 +3028,8 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
         else if (!r.reason && /^\s*(?:der|die|das)\s/.test(p) && !/(?:^|[^A-Za-z])(?:der|die|das)(?![A-Za-z])/i.test(inp) && /^(?:동사|숙어)$/.test(posOf(w.ko)) && phraseOk(p.trim().slice(0, 3) + ' ' + inp, p)) r = { ok: false, reason: 'phrart' };
       }
     }
+    /* 명사와 동사(결합 표현): 뜻이 같은 한 낱말(fragen)로 쓴 답. 이 묶음에서 외울 것은 eine Frage stellen 이므로 정답은 아니고 까닭을 말해 준다 */
+    if (!r.ok && !r.reason && Array.isArray(w.syn) && w.syn.some(function (x) { return phraseOk(inp, x); })) r = { ok: false, reason: 'syn' };
     return K.memo[inp] = r;
   }
 
@@ -3128,10 +3252,11 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     fem: 'die가 붙는 여성형은 형태가 다릅니다. 정답의 남성형이나 여성형 가운데 하나만 써도 됩니다.',
     adjend: '형용사에서 온 명사라 어미가 바뀝니다. der·die 뒤에서는 -e(der Tote), ein 뒤에서는 -er(ein Toter)로 씁니다.',
     free: '이 명사는 관사 없이 외웁니다. 관사를 빼고 써 주세요.',
-    phrart: '표현에 들어 있는 관사가 빠졌습니다.'
+    phrart: '표현에 들어 있는 관사가 빠졌습니다.',
+    syn: '뜻은 같지만, 이 단어장에서는 명사와 동사로 된 표현을 씁니다.'
   };
   /* 틀린 것이 확실한 이유. 이때만 「정답으로 인정」 버튼을 감춘다 */
-  function sure(r) { return !!WHY[r] && r !== 'phrart' && r !== 'free'; }
+  function sure(r) { return !!WHY[r] && r !== 'phrart' && r !== 'free' && r !== 'syn'; }
 
   /* 채점 기준의 번호. 기준을 고쳐 정답으로 받는 답이 늘면 1을 더한다. 그러면 학생 기록의 오답을 새 기준으로 다시 채점해 바로잡는다(허브 스크립트의 VFIX) */
   var VER = 2;
@@ -3144,6 +3269,260 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     clean: clean, cleanDE: cleanDE, fold: fold, key: key, readNoun: readNoun, plForms: plForms, keyOf: function (w) { return keyOf(wordOf(w)); }, meaning: meaning, posOf: posOf
   };
   root.VokaGrade = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script id="voka-kombi-js">
+/* ===== 결합 표현: 동사와 전치사 · 명사와 동사 (2026.12.29) =====
+   낱말은 words.js 에서 cat 이 'kombi' 인 레벨 여덟 개(grp: verben · nomen, lv: 묶음 안의 레벨 이름)이고, 색 · 그림 · 암기 요령은 data/kombi.js(window.VOKA_KOMBI)에 있다.
+   표현 카드(../ausdruecke/)에 있던 두 묶음을 옮긴 것이다. 여기에는 화면에 붙는 글을 만드는 함수와 예전 기록을 읽는 함수만 둔다.
+     html(낱말)          카드 뒷면 · 목록 · 오늘 복습에 붙는 것: 의문사 · da-형 · 바꿔 쓰는 말, 같은 동사의 다른 전치사(같은 명사를 쓰는 표현), 암기 요령
+     hint(낱말)          힌트 창에 붙는 것: 전치사(동사)의 그림과 연상 고리
+     marks(낱말)         예문을 [글, 'k' 외울 말 · 'n' 명사 · ''] 로 나눈 것. example(낱말)은 그것을 HTML 로 만든 것
+     wrong(낱말, 난수)   한→독 객관식의 틀린 보기: 같은 동사에 다른 전치사, 같은 명사에 다른 동사
+     table(묶음)         요약표
+     old(레벨)           표현 카드에서 공부한 기록(상자 0–5)을 이 앱의 기록으로 바꾼 것 { 낱말 번호: 기록 }. 허브의 canon() 이 겹쳐 본다. forget(레벨)은 그 기록을 지운다
+   화면이 없는 함수라 node 로도 부른다(tools/lern-test/kombi.test.js) */
+(function (root) {
+  'use strict';
+  var CAS = { A: '4격', D: '3격', G: '2격' }, LONG = { A: 'Akk.', D: 'Dat.', G: 'Gen.' };
+  var GRP = {
+    verben: { ko: '동사와 전치사', de: 'Verben mit Präpositionen', what: '전치사', lead: '같은 동사라도 전치사가 바뀌면 뜻이 달라집니다. 동사와 전치사, 격을 한 덩어리로 외웁니다.' },
+    nomen: { ko: '명사와 동사', de: 'Nomen-Verb-Verbindungen', what: '동사', lead: '명사마다 함께 쓰는 동사가 정해져 있습니다. A1 · A2는 일상 표현이고, 기능동사 결합은 B1부터 늘어납니다.' }
+  };
+  var PREP = list('vor auf an um über für zu mit bei nach von in gegen aus durch unter zwischen hinter');
+  var PPS = /^(?:sich\s+)?(in|im|ins|an|am|ans|auf|aufs|aus|bei|beim|zu|zum|zur|unter|außer|um|ums|für|mit|von|vor|nach|durch|gegen|zwischen|hinter)\s/;
+  var FORMS = { zu: ['zu', 'zum', 'zur'], von: ['von', 'vom'], an: ['an', 'am', 'ans'], 'in': ['in', 'im', 'ins'], bei: ['bei', 'beim'], auf: ['auf', 'aufs'] };
+  /* 격마다 틀린 보기에 쓰는 전치사. 문제에 격이 보이므로(동사+4격) 같은 격을 쓰는 것끼리만 섞는다 */
+  var SAME = { A: ['auf', 'über', 'an', 'in', 'für', 'um', 'gegen', 'durch'], D: ['mit', 'nach', 'von', 'bei', 'zu', 'aus', 'an', 'auf', 'in', 'vor', 'unter'] };
+
+  function list(s) { var o = {}; s.split(' ').forEach(function (x) { o[x] = 1; }); return o; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bare(s) { return String(s || '').replace(/\|/g, ''); }
+  function meaning(ko) { return String(ko || '').replace(/\s*·?\s*\[[^\]]*\]\s*$/, '').trim(); }
+  function data() { return root.VOKA_KOMBI || null; }
+  function levels() { return (root.LEVELS || []).filter(function (L) { return L.cat === 'kombi'; }); }
+
+  /* ---------- 묶음 읽기 ---------- */
+  var BOOK = null;
+  /* { verben: { items, by, order }, nomen: … }. 항목: w 낱말, L 레벨, lead 앞말, key 외울 말(전치사 · 동사), kd 그 말의 표기(auf|nehmen), tail 명사 표현 뒤의 전치사, cas 격, g 묶는 말 */
+  function book() {
+    if (BOOK) return BOOK;
+    var K = data(), out = { verben: { items: [], by: {} }, nomen: { items: [], by: {} } }, n = {};
+    if (!K || !levels().length) return null;
+    levels().forEach(function (L) {
+      L.words.forEach(function (w) {
+        var B = out[L.grp], s = w.de.split(' + '), t = s[0].split(' '), o = { w: w, L: L, cas: s[1] || '', tail: '' }, x;
+        if (L.grp === 'verben') { o.kd = o.key = t.pop(); o.lead = bare(t.join(' ')); o.ld = t.join(' '); o.g = o.key; }
+        else {
+          if (o.cas && has(PREP, t[t.length - 1])) o.tail = t.pop();
+          o.kd = t.pop(); o.key = bare(o.kd); o.ld = t.join(' '); o.lead = bare(o.ld);
+          o.g = K.nomen.family[o.key] || o.key; n[o.g] = (n[o.g] || 0) + 1;
+          x = t.filter(function (y) { return /^[A-ZÄÖÜ]/.test(y); }); x = (x.length ? x[x.length - 1] : '').toLowerCase();
+          if (x.length >= 9 && /en$/.test(x)) x = x.slice(0, -2);                 // Schwierigkeiten → schwierigkeit
+          o.nk = K.nomen.noun1[x] || x; o.pp = PPS.test(bare(w.de));
+        }
+        B.items.push(o); B.by[w.lv + '|' + w.de] = o;
+      });
+    });
+    out.verben.order = K.verben.order.filter(function (p) { return out.verben.items.some(function (o) { return o.g === p; }); });
+    /* 표현이 셋 넘는 동사는 제 이름으로, 나머지는 「그 밖의 동사」(etc)로 묶는다 */
+    out.nomen.order = Object.keys(n).filter(function (v) { return n[v] >= 3 && K.nomen.col[v]; }).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); });
+    out.nomen.items.forEach(function (o) { if (out.nomen.order.indexOf(o.g) < 0) o.g = 'etc'; });
+    out.nomen.order.push('etc');
+    return BOOK = out;
+  }
+  /* 화면이 넘긴 낱말 → 항목. 이월 단어처럼 일부만 베낀 사본은 번호로 그 레벨의 낱말을 찾는다 */
+  function item(w) {
+    var B, x;
+    if (!w || !data()) return null;
+    if (!w.lv && w.i !== undefined && root.__WORD_BY_ID) w = root.__WORD_BY_ID(w.i) || w;
+    if (!w.lv || (w.wo === undefined && !w.hl)) return null;
+    B = book(); x = B && B[w.wo !== undefined ? 'verben' : 'nomen'].by[w.lv + '|' + w.de];
+    return x || null;
+  }
+  function grpOf(o) { return o.L.grp; }
+  function col(g, k) { return data()[g].col[k] || '#6b7280'; }
+  function pic(g, k) { var p = data()[g].icon[k]; return p ? '<svg class="kb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>' : ''; }
+  function gname(g, k) { return k === 'etc' ? '그 밖의 동사' : k; }
+  function vowel(p) { return /^[aeiouäöü]/.test(p); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* 같은 동사의 다른 전치사 · 같은 명사를 쓰는 다른 표현 */
+  function related(o) {
+    var g = grpOf(o);
+    return book()[g].items.filter(function (x) { return x !== o && (g === 'verben' ? x.lead === o.lead : !!o.nk && x.nk === o.nk); });
+  }
+  /* 표제: 외울 말을 굵게 */
+  function phrase(o) { return (o.ld ? esc(o.ld) + ' ' : '') + '<b>' + esc(o.kd) + '</b>' + (o.tail ? ' ' + esc(o.tail) : '') + (o.cas ? ' <span class="kb-c">+ ' + o.cas + '</span>' : ''); }
+
+  /* ---------- 카드에 붙는 것 ---------- */
+  function facts(o) {
+    var a = [], w = o.w, p = o.tail, m;
+    if (grpOf(o) === 'verben') {
+      m = /^(Wo\S+)\?/.exec(w.wo || ''); m = m && !/^Wo(her|hin)$/.test(m[1]) ? m[1].toLowerCase().replace(/^wor/, 'dar').replace(/^wo/, 'da') : '';
+      if (w.wo) a.push(['의문사', w.wo]);
+      if (m) a.push(['da-형', m]);
+    } else {
+      if (w.syn && w.syn.length) a.push(['바꿔 쓰면', w.syn.join(' / ')]);
+      if (p) { a.push(['의문사', (vowel(p) ? 'Wor' : 'Wo') + p + '? / ' + cap(p) + (o.cas === 'A' ? ' wen?' : ' wem?')]); a.push(['da-형', (vowel(p) ? 'dar' : 'da') + p]); }
+    }
+    return a;
+  }
+  function tip(o) {
+    var K = data(), g = grpOf(o), t;
+    if (g === 'nomen') { t = K.nomen.tips[o.g]; return t || ''; }
+    t = K.verben.tips[o.key + '|' + o.cas] || '';
+    return t + (K.verben.hook[o.key] ? '<p class="kb-hk">' + K.verben.hook[o.key] + '</p>' : '');
+  }
+  function html(w) {
+    var o = item(w), g, h = '', f, r, t;
+    if (!o) return '';
+    g = grpOf(o); f = facts(o); r = related(o).slice(0, 5); t = tip(o);
+    if (f.length) h += '<p class="kb-f">' + f.map(function (x) { return '<span>' + x[0] + ' <b lang="de">' + esc(x[1]) + '</b></span>'; }).join('') + '</p>';
+    if (r.length) h += '<div class="kb-r"><span class="kb-l">' + (g === 'verben' ? '같은 동사, 다른 전치사' : '같은 명사를 쓰는 표현') + '</span><ul>' + r.map(function (x) { return '<li><span lang="de">' + phrase(x) + '</span> ' + esc(meaning(x.w.ko)) + '</li>'; }).join('') + '</ul></div>';
+    if (t) h += '<details class="kb-t"><summary>' + pic(g, o.g) + '<span>암기 요령 · <span lang="de">' + esc(gname(g, o.g)) + '</span>' + (g === 'verben' ? ' + ' + CAS[o.cas] : '') + '</span></summary><div>' + t + '</div></details>';
+    return h ? '<div class="kb" style="--kc:' + col(g, o.g) + '">' + h + '</div>' : '';
+  }
+  /* 힌트 창: 뜻은 보이지 않게 그림과 연상 고리만. 연상 고리에 이 낱말이 보기로 나오면 그 보기의 뜻은 없으므로 그대로 둔다 */
+  function hint(w) {
+    var o = item(w), K = data(), g, t;
+    if (!o) return null;
+    g = grpOf(o); t = K[g].hook[o.g];
+    return t ? { lab: GRP[g].what, col: col(g, o.g), html: '<span class="kb-hi">' + pic(g, o.g) + '<b lang="de">' + esc(o.g) + '</b></span><span>' + t + '</span>' } : null;
+  }
+
+  /* ---------- 예문에서 외울 말 ---------- */
+  function core(t) { return t.replace(/[.,!?:;"„“]/g, ''); }
+  function marks(w) {
+    var o = item(w), out = [], hit = false, vs, ns, fs;
+    if (!o || !o.w.ex) return null;
+    fs = grpOf(o) === 'verben' ? FORMS[o.key] || [o.key] : null;
+    vs = o.w.hl ? o.w.hl[0].slice() : []; ns = o.w.hl ? o.w.hl[1].slice() : [];
+    o.w.ex.split(/(\s+)/).forEach(function (t) {
+      var x = core(t), f = '', i, m;
+      if (x && fs) { if (!hit && fs.indexOf(x.toLowerCase()) >= 0) { f = 'k'; hit = true; } }
+      else if (x && (i = vs.indexOf(x)) >= 0) { vs.splice(i, 1); f = 'k'; }
+      else if (x && (i = ns.indexOf(x)) >= 0) { ns.splice(i, 1); f = 'n'; }
+      if (!f) { if (out.length && !out[out.length - 1][1]) out[out.length - 1][0] += t; else out.push([t, '']); return; }
+      m = /[.,!?:;"„“]+$/.exec(t); m = m ? m[0] : '';
+      out.push([t.slice(0, t.length - m.length), f]); if (m) out.push([m, '']);
+    });
+    return out;
+  }
+
+  /* ---------- 한→독 객관식의 틀린 보기 ---------- */
+  function wrong(w, rng) {
+    var o = item(w), K = data(), V = root.VokaGrade, g, no = {}, near, l, out = [], seen = {};
+    if (!o) return null;
+    function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function add(de) { if (out.length < 3 && !seen[de] && de !== o.w.de && !(V && okay(V, de, o.w))) { seen[de] = 1; out.push(de); } }
+    g = grpOf(o); no[o.key] = 1;
+    if (g === 'verben') {
+      var al = K.verben.alt[o.lead] || [], kin = related(o);
+      al.forEach(function (p) { no[p] = 1; });
+      /* 같은 동사가 다른 뜻으로 쓰는 전치사(sich freuen auf · über)는 하나 꼭 넣고, 뜻이 통하는 전치사(alt)는 뺀다 */
+      near = mix(kin.filter(function (x) { return x.key !== o.key && x.cas === o.cas && al.indexOf(x.key) < 0; }))[0];
+      kin.forEach(function (x) { no[x.key] = 1; });
+      if (near) add(o.ld + ' ' + near.key + ' + ' + near.cas);
+      l = mix((SAME[o.cas] || []).filter(function (p) { return !no[p]; }));
+      l.forEach(function (p) { add(o.ld + ' ' + p + ' + ' + o.cas); });
+    } else {
+      no[K.nomen.family[o.key] || o.key] = 1;
+      related(o).forEach(function (x) { no[x.key] = 1; no[K.nomen.family[x.key] || x.key] = 1; });
+      (K.nomen.alt[o.nk] || []).forEach(function (v) { no[v] = 1; });
+      if (K.nomen.basic.indexOf(o.key) >= 0) l = K.nomen.basic.filter(function (v) { return !no[v]; });
+      else { near = {}; l = []; book().nomen.items.forEach(function (x) { if (K.nomen.basic.indexOf(x.key) < 0 && !no[x.key] && !near[x.key]) { near[x.key] = 1; l.push(x.kd); } }); }
+      mix(l).forEach(function (v) { add((o.ld ? o.ld + ' ' : '') + v + (o.tail ? ' ' + o.tail : '') + (o.cas ? ' + ' + o.cas : '')); });
+    }
+    return out.length === 3 ? out : null;
+  }
+  /* 틀린 보기로 만든 말이 정답으로 받는 말(더 받는 답)이면 쓰지 않는다. 채점기는 격 표시를 떼고 보므로 전치사가 붙은 말은 글자로 견준다 */
+  function okay(V, de, w) {
+    var f = function (s) { return bare(s).replace(/^(?:ein|eine|einen|einem|einer|der|die|das|den) /, '').toLowerCase(); }, x = f(de);
+    return (w.deAlt || []).some(function (y) { return f(y) === x; });
+  }
+
+  /* ---------- 요약표 ---------- */
+  function table(g) {
+    var B = book(), K = data(), D = B && B[g], v = g === 'verben', over, lead, n = 0;
+    if (!D) return '';
+    function of(k) { return D.items.filter(function (o) { return o.g === k; }); }
+    function rows(l) { return '<table><tbody>' + l.map(function (o) { return '<tr><th scope="row" lang="de"><span class="kt-q">' + phrase(o) + '</span></th><td>' + esc(meaning(o.w.ko)) + '</td><td class="kt-l">' + esc(o.w.lv) + '</td></tr>'; }).join('') + '</tbody></table>'; }
+    function part(t, l) { return l.length ? '<h4>' + t + ' · ' + l.length + '</h4>' + rows(l) : ''; }
+    function cas(l) { var a = l.some(function (o) { return o.cas === 'A'; }), d = l.some(function (o) { return o.cas === 'D'; }); return a && d ? 2 : a ? 0 : 1; }
+    if (v) {
+      lead = '격이 정해진 전치사부터 외우고, 동사에 따라 격이 갈리는 전치사만 따로 익히면 됩니다.';
+      over = [['늘 4격 (Akkusativ)', []], ['늘 3격 (Dativ)', []], ['동사에 따라 4격 · 3격', []]];
+      D.order.forEach(function (k) { over[cas(of(k))][1].push(k); });
+    } else {
+      D.order.slice(0, 6).forEach(function (k) { n += of(k).length; });
+      lead = '표현 ' + D.items.length + '개 가운데 ' + Math.round(n / D.items.length * 100) + '%가 ' + D.order.slice(0, 6).join(', ') + ' 여섯 동사로 만들어집니다. 이 동사부터 익히고, 나머지는 동사마다 어떤 명사와 쓰는지 묶어서 외웁니다.';
+      over = [['전치사구 + 동사', []], ['명사 + 동사', []], ['두 꼴을 모두 쓰는 동사', []]];
+      D.order.forEach(function (k) { if (k === 'etc') return; var l = of(k), p = l.filter(function (o) { return o.pp; }).length / l.length; over[p >= .7 ? 0 : p <= .3 ? 1 : 2][1].push(k); });
+    }
+    return '<p class="kt-lead">' + esc(lead) + '</p>' +
+      '<div class="kt-ov">' + over.map(function (x) { return '<section><h3>' + x[0] + ' · ' + x[1].length + '</h3><p>' + x[1].map(function (k) { return '<button type="button" data-go="kt-' + g + '-' + D.order.indexOf(k) + '" style="--kc:' + col(g, k) + '" lang="de">' + pic(g, k) + esc(k) + ' <small>' + of(k).length + '</small></button>'; }).join('') + '</p></section>'; }).join('') + '</div>' +
+      '<div class="kt-sh">' + D.order.map(function (k, i) {
+        var l = of(k), a, b, body, c = v ? cas(l) : 0;
+        if (k === 'etc') { l = l.slice().sort(function (x, y) { return x.key < y.key ? -1 : x.key > y.key ? 1 : 0; }); body = rows(l); }
+        else if (v) body = c === 2 ? part('+ A 4격', l.filter(function (o) { return o.cas === 'A'; })) + part('+ D 3격', l.filter(function (o) { return o.cas === 'D'; })) : rows(l);
+        else { a = l.filter(function (o) { return !o.pp; }); b = l.filter(function (o) { return o.pp; }); body = a.length && b.length ? part('명사 + 동사', a) + part('전치사구 + 동사', b) : rows(l); }
+        return '<section id="kt-' + g + '-' + i + '" style="--kc:' + col(g, k) + '"><header>' + pic(g, k) + '<h3' + (k === 'etc' ? '' : ' lang="de"') + '>' + esc(gname(g, k)) + '</h3>' + (v ? '<span>' + ['늘 4격', '늘 3격', '4격 · 3격'][c] + '</span>' : '') + '<em>' + l.length + '</em></header>' +
+          (k === 'etc' ? '<p class="kb-hk">표현이 한두 개뿐인 동사를 알파벳순으로 모았습니다.</p>' : K[g].hook[k] ? '<p class="kb-hk">' + K[g].hook[k] + '</p>' : '') + body + '</section>';
+      }).join('') + '</div>';
+  }
+
+  /* ---------- 표현 카드에서 공부한 기록 ----------
+     표현 카드는 카드마다 상자(b 0–5)와 다음 복습 날(due, 날짜 번호)을 「레벨|표제」로 적었다: soda-vmp-leitner-v3(동사와 전치사) · soda-nvv-leitner-v2(명사와 동사).
+     더 옛 soda-nvv-known-v1 { 레벨: [표제 …] } 은 leitner-v2 가 없을 때만 본다(표현 카드가 처음 열 때 옮기던 것과 같음).
+     due 는 마지막으로 답한 날 + GAP[b] 이므로 답한 날을 되짚을 수 있다. 상자 2–5(간격 3 · 7 · 14 · 30일)는 이 앱의 복습 간격(3 · 7 · 14 · 30일)과 같아 학습됨 · 복습 0–3단계로,
+     상자 1(한 번 앎)은 확인 대기, 상자 0(다시 볼 카드)은 학습 필요로 옮긴다. 복습할 날은 그대로 둔다. 확인 대기와 학습 필요도 sr 을 붙여 그날 「오늘 복습」에 나오게 한다.
+     기록의 때(ts)는 답한 날의 첫 1분이다. 그날 이 앱에서 누른 기록이 언제나 더 새것이 되게 하고, 같은 날의 카드가 같은 때를 갖게 한다.
+     예전 기록은 읽기만 한다. 그 낱말을 이 앱에서 공부하거나 그 주차를 열면 이 앱의 기록이 생기고, 그 뒤로는 그 기록을 쓴다 */
+  var GAP = [0, 1, 3, 7, 14, 30], KEY = { verben: 'soda-vmp-leitner-v3', nomen: 'soda-nvv-leitner-v2' }, KNOWN = 'soda-nvv-known-v1';
+  function get(k) { try { var v = root.localStorage.getItem(k); v = v ? JSON.parse(v) : null; return v && typeof v === 'object' && !Array.isArray(v) ? v : null; } catch (e) { return null; } }
+  function put(k, o) { try { root.localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
+  function dayNo(t) { var d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 60000) / 86400000); }
+  function dayStart(n) { return new Date(1970, 0, 1 + n, 0, 1).getTime(); }
+  function name(w) { return w.lv + '|' + bare(w.de).replace(/ \+ ([ADG])$/, function (m, c) { return ' + ' + LONG[c]; }); }
+  function conv(r) {
+    if (!r || typeof r !== 'object' || !isFinite(+r.b) || !isFinite(+r.due) || r.due === null || r.b === null) return null;
+    var b = Math.max(0, Math.min(5, Math.round(+r.b))), due = Math.round(+r.due), ts = Math.min(dayStart(due - GAP[b]), Date.now() - 1);
+    if (!(ts > 0)) return null;
+    return b >= 2 ? { streak: 2, learned: true, rated: true, ts: ts, rv: b - 2, due: due } : b ? { streak: 1, learned: false, rated: true, ts: ts, sr: 1, due: due } : { streak: 0, learned: false, rated: true, ts: ts, no: ts, sr: 1, due: due };
+  }
+  function store(g) {
+    var o = get(KEY[g]), k, t;
+    if (o || g !== 'nomen') return o;
+    k = get(KNOWN); if (!k) return null;
+    o = {}; t = dayNo(Date.now());
+    Object.keys(k).forEach(function (L) { [].concat(k[L] || []).forEach(function (p) { o[L + '|' + p] = { b: 1, due: t + 1 }; }); });
+    return o;
+  }
+  function old(L) {
+    var out = {}, o = L && L.cat === 'kombi' ? store(L.grp) : null, m;
+    if (o) L.words.forEach(function (w) { var k = name(w); if (has(o, k) && (m = conv(o[k]))) out[w.i] = m; });
+    return out;
+  }
+  function forget(L) {
+    var n = {}, o, k, hit = false;
+    if (!L || L.cat !== 'kombi') return;
+    L.words.forEach(function (w) { n[name(w)] = 1; });
+    o = get(KEY[L.grp]); if (o) { for (k in n) if (has(o, k)) { delete o[k]; hit = true; } if (hit) put(KEY[L.grp], o); }
+    if (L.grp !== 'nomen' || !(o = get(KNOWN))) return;
+    for (k in o) if (has(o, k) && Array.isArray(o[k])) o[k] = o[k].filter(function (p) { return !n[k + '|' + p]; });
+    put(KNOWN, o);
+  }
+
+  /* 예문(HTML): 허브처럼 글로 화면을 만드는 곳에서 쓴다 */
+  function example(w) { var m = marks(w), c = colour(w); return m ? m.map(function (x) { return x[1] ? '<b class="kb-' + x[1] + '" style="--kc:' + c + '">' + esc(x[0]) + '</b>' : esc(x[0]); }).join('') : esc(w && w.ex); }
+  function colour(w) { var o = item(w); return o ? col(grpOf(o), o.g) : ''; }
+  /* 두 레벨을 함께 담은 단어장(A1·A2, C1·C2)에서 카드에 적을 그 낱말의 레벨 */
+  function lv(w) { var o = item(w); return o && o.L.lv.indexOf('·') > 0 ? o.w.lv : ''; }
+
+  var API = { GRP: GRP, colour: colour, lv: lv, levels: levels, item: item, related: related, html: html, hint: hint, marks: marks, example: example, wrong: wrong, table: table, old: old, forget: forget, name: name, conv: conv, meaning: meaning, reset: function () { BOOK = null; } };
+  root.VokaKombi = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
 </script>
@@ -3280,7 +3659,7 @@ function hintData(word) {
   return { chips, emoji: src.emoji, img: src.img, maskParts: parts, maskLen: best.length, hasEx: !!parts };
 }
 function HintPopup({ word, level, onMore, onReveal, onClose }) {
-  const h = hintData(word);
+  const h = hintData(word), kh = window.VokaKombi ? window.VokaKombi.hint(word) : null;   // 결합 표현: 전치사(동사)의 그림과 연상 고리
   const [imgBad, setImgBad] = useState(false);   // 그림을 받지 못하면(연결 끊김) 이모지로 대신한다
   const dw = dwPrep(word.de);
   const max = h.hasEx ? 2 : 1;
@@ -3304,6 +3683,9 @@ function HintPopup({ word, level, onMore, onReveal, onClose }) {
     React.createElement("div", { className: "hint-row" },
     React.createElement("span", { className: "hint-lab" }, "그림"),
     h.img && !imgBad ? React.createElement("img", { className: "hint-img", src: h.img, alt: "", width: 200, height: 200, decoding: "async", onError: () => setImgBad(true) }) : React.createElement("span", { className: "hint-emoji" }, h.emoji)),
+    kh && React.createElement("div", { className: "hint-row" },
+    React.createElement("span", { className: "hint-lab" }, kh.lab),
+    React.createElement("div", { className: "kb-h", style: { '--kc': kh.col }, dangerouslySetInnerHTML: { __html: kh.html } })),
     h.chips.length > 0 &&
     React.createElement("div", { className: "hint-row" },
     React.createElement("span", { className: "hint-lab" }, "구조"),
@@ -3337,6 +3719,19 @@ function WzSeg() {
   React.createElement("span", null, "글자"),
   WZ_LIST.map(([k, t]) => React.createElement("button", { key: k, "data-z": k, className: z === k ? 'on' : '', "aria-pressed": z === k, title: { xs: '아주 작게', s: '작게', m: '보통', l: '크게' }[k],
     onClick: () => {setZ(k);wzApply(k);try {k === 'm' ? localStorage.removeItem(WZ_KEY) : localStorage.setItem(WZ_KEY, k);} catch (e) {}} }, t)));
+}
+// ===== 결합 표현(동사와 전치사 · 명사와 동사): 카드에 붙는 글은 voka-kombi-js(window.VokaKombi)가 만든다. 다른 단어에서는 아무것도 나오지 않는다 =====
+const KB = window.VokaKombi;
+function KombiInfo({ word }) {
+  const h = React.useMemo(() => KB ? KB.html(word) : '', [word]);
+  if (!h) return null;
+  // 「암기 요령」을 펴고 접을 때 플래시카드가 뒤집히지 않게 한다
+  return React.createElement("div", { className: "kb-w", onClick: (e) => {if (e.target.closest && e.target.closest('summary')) e.stopPropagation();}, dangerouslySetInnerHTML: { __html: h } });
+}
+// 예문: 외울 말(전치사 · 동사)과 명사를 표시한다
+function exText(word) {
+  const m = KB && KB.marks(word);
+  return m ? m.map(([t, f], i) => f ? React.createElement("b", { key: i, className: 'kb-' + f, style: { '--kc': KB.colour(word) } }, t) : t) : word.ex;
 }
 function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, showAllKO, hideAllDE, playing }) {
   const [hintLv, setHintLv] = useState(0);
@@ -3390,7 +3785,7 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
     React.createElement(TtsBtn, { text: word.ex, small: true, title: "예문 듣기" }),
     React.createElement("div", { className: "wcard-ex-de" + (blurDE ? " blur-de" : "") + (hideAllDE ? " de-tap" : ""),
       onClick: hideAllDE ? () => setDeOpen(!deOpen) : undefined,
-      title: hideAllDE ? deOpen ? '클릭하여 숨기기' : '클릭하여 보기' : undefined }, word.ex)
+      title: hideAllDE ? deOpen ? '클릭하여 숨기기' : '클릭하여 보기' : undefined }, exText(word))
     ),
     React.createElement("div", {
       className: `wcard-ex-ko ${showKO ? 'show' : 'hide'}`,
@@ -3399,6 +3794,7 @@ function WordCard({ globalIndex, word, isRevealed, onToggle, mastery, onRate, sh
     word.exKo
     )
     ),
+    showKO && !blurDE && React.createElement(KombiInfo, { word: word }),
 
     React.createElement("div", { className: "wcard-rate" },
     React.createElement("span", { className: "wcard-rate-label" }, waitMsg(mastery) || "스스로 점검 — 이 단어를 외웠나요?"),
@@ -3869,9 +4265,10 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
     const tts = React.createElement(TtsBtn, { text: w.de, word: true, title: "단어 발음 듣기" });
     const ex = w.ex || w.exKo ?
     React.createElement("div", { className: "fc-ex" },
-    w.ex && React.createElement("div", { className: "fc-ex-de" }, React.createElement(TtsBtn, { text: w.ex, small: true, title: "예문 듣기" }), React.createElement("span", { lang: "de" }, w.ex)),
+    w.ex && React.createElement("div", { className: "fc-ex-de" }, React.createElement(TtsBtn, { text: w.ex, small: true, title: "예문 듣기" }), React.createElement("span", { lang: "de" }, exText(w))),
     w.exKo && React.createElement("div", { className: "fc-ex-ko" }, w.exKo)) :
     null;
+    const kb = KB ? React.createElement(KombiInfo, { word: w }) : null, klv = KB ? KB.lv(w) : '';
     const hint =
     React.createElement("button", { type: "button", className: 'hint-btn' + (hintLv > 0 ? ' on' : ''), onClick: (e) => {e.stopPropagation();setHintLv(1);}, title: "뜻 힌트 보기" },
     React.createElement("svg", { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.6", strokeLinecap: "round" },
@@ -3883,14 +4280,15 @@ function FlashDeck({ scope, decks, mastery, onRate, next, note }) {
     React.createElement("div", { className: "fc-face" }, word(''), React.createElement("div", { className: "fc-ctl" }, tts, vc, hint)) :
     React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-a" }, mean(' lg'), pos)) :
     frontDe ?
-    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, word(' sm'), tts, vc), React.createElement("div", { className: "fc-a" }, mean(''), pos), ex) :
-    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, mean(' sm'), pos), word(''), React.createElement("div", { className: "fc-ctl" }, tts, vc), ex);
+    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, word(' sm'), tts, vc), React.createElement("div", { className: "fc-a" }, mean(''), pos), ex, kb) :
+    React.createElement("div", { className: "fc-face" }, React.createElement("div", { className: "fc-q" }, mean(' sm'), pos), word(''), React.createElement("div", { className: "fc-ctl" }, tts, vc), ex, kb);
     inner =
     React.createElement("div", { ref: cardRef, className: 'fc-card' + (R.anim ? ' fc-a-' + R.anim + R.tick % 2 : ''), role: "button", tabIndex: 0,
       onClick: () => {if (Date.now() - swipedAt.current < 350) return;flip();},
       onTouchStart: onTS, onTouchMove: onTM, onTouchEnd: onTE, onTouchCancel: onTE },
     React.createElement("div", { className: "fc-card-top" },
     React.createElement("span", { className: "fc-side" }, R.flip ? '뒷면' : '앞면'),
+    klv && React.createElement("span", { className: "fc-tag kb-lv" }, klv),
     (cur.tags || []).map((t, i) => React.createElement("span", { key: i, className: 'fc-tag fc-tag-' + t.k }, t.t)),
     React.createElement("span", { className: "fc-badge", style: { color: st.color, background: st.bg } }, st.label)),
     face,
@@ -4037,7 +4435,10 @@ function genMC(idx, word, pool, seed, aF) {
     return true;
   };
   const take = (w) => {const d = disp(w);seen.add(d);picks.push(d);};
-  const by = mcBuckets();
+  // 결합 표현의 한→독: 같은 동사에 다른 전치사, 같은 명사에 다른 동사를 보기로 낸다. 다른 단어를 보기로 내면 전치사를 몰라도 맞힐 수 있다
+  const kw = aF === 'de' && window.VokaKombi ? window.VokaKombi.wrong(word, rng) : null;
+  if (kw) kw.forEach((d) => {seen.add(d);picks.push(d);});
+  const by = picks.length < 3 ? mcBuckets() : null;
   if (by) {
     const draw = (arr, tries) => {for (let t = 0; t < tries && picks.length < 3; t++) {const w = arr[Math.floor(rng() * arr.length)];if (fits(w)) take(w);}};
     if (by[cp] && by[cp].length > 8) draw(by[cp], 40);
@@ -4699,7 +5100,7 @@ function Sidebar({ day, setDay, mode, dir, results, name, setName, locked, study
     React.createElement("aside", { className: "side" },
     React.createElement("div", { className: "side-hd" },
     React.createElement("div", { className: "side-brand" },
-    React.createElement("div", { className: "side-title", style: { fontSize: '18px', letterSpacing: 0, whiteSpace: 'nowrap', color: '#9CC3FF' } }, (window.__CFG.label || 'VOKA') + " · " + WEEK_NO + "주차")
+    React.createElement("div", { className: "side-title", style: { fontSize: (window.__CFG.label || '').length > 13 ? '16px' : '18px', letterSpacing: 0, whiteSpace: (window.__CFG.label || '').length > 13 ? 'normal' : 'nowrap', wordBreak: 'keep-all', color: '#9CC3FF' } }, (window.__CFG.label || 'VOKA') + " · " + WEEK_NO + "주차")
     ),
     React.createElement("div", { className: "side-name-box" },
     React.createElement("input", { type: "text", className: "side-name-input", value: name, onChange: (e) => { if (!locked) setName(e.target.value); },
@@ -5932,7 +6333,7 @@ window.__ENGINE_ROOT = ReactDOM.createRoot(document.getElementById('root'));wind
   }
   function groupLabel(g) {
     for (var i = 0; i < LEVELS.length; i++) {
-      if (LEVELS[i].prefix === g) return LEVELS[i].label + ' 전체 학습';
+      if (LEVELS[i].prefix === g) return LEVELS[i].label + (LEVELS[i].cat === 'kombi' ? '' : ' 전체 학습');
       if ('voka-ex-' + LEVELS[i].id + '-' === g) return LEVELS[i].label + ' 시험용 학습';
     }
     return g;
@@ -11359,9 +11760,29 @@ function makeLevel(L, shell) {
     if (!c || c.tick !== shell.tick) {
       var tw = shell.twin ? shell.twin(L) : null, full = L.exam ? BASE : L, ex = L.exam ? L : tw;
       var views = [full, ex].filter(function (v) { return !!v; }).map(function (v) { return { prefix: v.prefix, seq: v.seq || v.words, ids: v.ids || null }; });
-      c = BASE.__canon = { tick: shell.tick, data: movedIn(VSRS.scan(BASE, views)) };
+      c = BASE.__canon = { tick: shell.tick, data: carried(movedIn(VSRS.scan(BASE, views))) };
     }
     return c.data;
+  }
+  /* 결합 표현(동사와 전치사 · 명사와 동사): 표현 카드에서 공부한 기록을 겹쳐 본다(voka-kombi-js 의 old). 같은 낱말에 이 앱의 기록이 있으면 나중 것을 쓴다.
+     old 는 이 앱에 아직 적히지 않은 예전 기록이라는 표시, loc 은 그 낱말이 놓인 주차의 자리(「오늘 복습」이 결과를 적을 곳) */
+  function carried(data) {
+    if (BASE.cat !== 'kombi' || !window.VokaKombi) return data;
+    var o = window.VokaKombi.old(BASE), ws = plan && Array.isArray(plan.weeks) ? plan.weeks : [];
+    Object.keys(o).forEach(function (id) {
+      var m = o[id], a = data[id] || (data[id] = { m: null, t: false, loc: null });
+      if (a.m && (a.m.ts || 0) >= m.ts) return;
+      a.m = m; a.loc = null; a.old = 1;
+      if (m.learned) a.ok = Math.max(a.ok || 0, m.ts); else if (m.no) a.no = Math.max(a.no || 0, m.no);
+      ws.some(function (w, k) { if (+id < w.start || +id >= endOf(w)) return false; a.loc = { px: BASE.prefix, k: k, g: +id - w.start }; return true; });
+    });
+    return data;
+  }
+  /* 아직 예전 기록으로 보는 낱말의 수 { n 모두, a 학습됨, b 확인 대기, c 학습 필요 } */
+  function carriedCount() {
+    var C = canon(), r = { n: 0, a: 0, b: 0, c: 0 };
+    if (BASE.cat === 'kombi') Object.keys(C).forEach(function (id) { var c = C[id]; if (!c.old) return; r.n++; if (c.m.learned) r.a++; else if (c.m.streak > 0) r.b++; else r.c++; });
+    return r;
   }
   /* 다른 레벨에서 옮겨 온 단어(단어 데이터의 mv = [예전 레벨, 예전 번호 …]): 예전 레벨에서 공부한 기록(전체·시험용 학습)을 그 단어의 기록으로 함께 본다(2026.12.23).
      예전 레벨의 주차 기록에는 그 자리의 기록이 그대로 남아 있다(뺀 단어의 자리). 이 레벨에 더 최근 기록이 있으면 그것을 쓴다 */
@@ -11919,13 +12340,25 @@ function makeLevel(L, shell) {
   function mins(ms) { var m = Math.round(ms / 60000); return m >= 60 ? Math.floor(m / 60) + '시간 ' + (m % 60) + '분' : m + '분'; }
   function name() { return ls.get('voka-name', ls.get('voka-all-name', '')); }
 
+  /* 결합 표현의 머리: 묶음 이름과 요약표, 표현 카드에서 이어받은 기록 안내 */
+  function kombiBar() {
+    var G = window.VokaKombi.GRP[BASE.grp], c = carriedCount();
+    return '<div class="mode mode-f mode-k"><span class="mode-tag">결합 표현</span><span class="mode-t">' + esc(BASE.sub) + ' · ' + fmtN(REAL) + '개</span>' +
+      '<button type="button" class="mode-sw" id="btn-kt">' + G.what + ' 요약표 →</button></div>' +
+      (c.n ? '<p class="kb-old">표현 카드에서 공부한 ' + fmtN(c.n) + '개의 기록을 이어받았습니다(' + [[c.a, '학습됨'], [c.b, '확인 대기'], [c.c, '학습 필요']].filter(function (x) { return x[0]; }).map(function (x) { return x[1] + ' ' + fmtN(x[0]); }).join(' · ') + ').</p>' : '');
+  }
   function modeBar() {
+    if (BASE.cat === 'kombi' && window.VokaKombi) return kombiBar();
     var tw = shell.twin(L);
     return '<div class="mode ' + (L.exam ? 'mode-x' : 'mode-f') + '"><span class="mode-tag">' + (L.exam ? '시험용 학습' : '전체 학습') + '</span>' +
       '<span class="mode-t">' + (L.exam ? esc(L.examName) + ' 필수 ' + fmtN(REAL) + '단어' : esc(L.short) + ' 전체 ' + fmtN(REAL) + '단어') + '</span>' +
       (tw ? '<button type="button" class="mode-sw" id="btn-sw">' + (L.exam ? '전체 학습으로 전환' : '시험용 학습으로 전환') + ' →</button>' : '') + '</div>';
   }
-  function bindMode() { var b = document.getElementById('btn-sw'); if (b) b.onclick = function () { shell.switchMode(L); }; }
+  function bindMode() {
+    var b = document.getElementById('btn-sw'), t = document.getElementById('btn-kt');
+    if (b) b.onclick = function () { shell.switchMode(L); };
+    if (t) t.onclick = function () { shell.table(BASE.grp, L); };
+  }
   function renderSetup() {
     var t = 70;
     hub.innerHTML =
@@ -12092,11 +12525,12 @@ function makeLevel(L, shell) {
     document.getElementById('btn-bk').onclick = backupAll;
     document.getElementById('file-bk').onchange = function (e) { restoreAll(e.target.files[0]); };
     document.getElementById('btn-reset').onclick = function () {
-      modal('<h2>전체 초기화</h2><p>모든 주차의 학습 기록과 목표 설정이 삭제됩니다. 관사·복수 훈련 기록, 농장, 쉬는 날은 그대로 남습니다.' + (window.VokaSync ? window.VokaSync.resetNote() : '') + ' 먼저 「전체 백업 저장」을 해 두세요.</p><div class="row"><button class="btn" id="m-no">취소</button><button class="btn danger" id="m-yes">삭제</button></div>', function () {
+      modal('<h2>전체 초기화</h2><p>모든 주차의 학습 기록과 목표 설정이 삭제됩니다. ' + (BASE.cat === 'kombi' ? '표현 카드에서 이어받은 기록도 함께 삭제되고, 쉬는 날은 그대로 남습니다.' : '관사·복수 훈련 기록, 농장, 쉬는 날은 그대로 남습니다.') + (window.VokaSync ? window.VokaSync.resetNote() : '') + ' 먼저 「전체 백업 저장」을 해 두세요.</p><div class="row"><button class="btn" id="m-no">취소</button><button class="btn danger" id="m-yes">삭제</button></div>', function () {
         document.getElementById('m-no').onclick = closeModal;
         document.getElementById('m-yes').onclick = function () {
           var ks = []; for (var i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i));
           ks.forEach(function (k) { if (k.indexOf(L.prefix) === 0 && k !== L.prefix + 'art' && k !== L.prefix + 'farm') ls.del(k); });
+          if (window.VokaKombi) window.VokaKombi.forget(BASE);               // 결합 표현: 표현 카드에서 이어받은 기록도 지운다
           plan = null; closeModal(); render();
         };
       });
@@ -12486,9 +12920,16 @@ function makeLevel(L, shell) {
   function srsWrite(item, ok) {
     var loc = item.c.loc; if (!loc) return;
     var key = loc.px + 'w' + (loc.k + 1) + '-state', lkey = loc.px + 'w' + (loc.k + 1) + '-log';
-    var st = ls.get(key, null); if (!st || typeof st !== 'object') return;
+    var st = ls.get(key, null);
+    if (item.c.old) {                                                       // 표현 카드에서 온 기록: 그 주차를 아직 열지 않았으면 주차 기록을 새로 만들고, 활동 기록은 지금 주차에 남긴다(열지 않은 주차를 공부한 것으로 세지 않게)
+      var ow = plan.weeks[loc.k], os = st && VokaSpan.of(st);
+      if (!st || typeof st !== 'object' || Array.isArray(st)) st = VokaSpan.mark({ layout: 6, mastery: {} }, ow);
+      else if (os && !VokaSpan.same(os, ow)) st = VokaSpan.convert(st, os, ow);
+      lkey = lk((plan.cur || 0) + 1);
+    }
+    if (!st || typeof st !== 'object') return;
     if (!st.mastery || typeof st.mastery !== 'object') st.mastery = {};
-    var was = st.mastery[loc.g] || item.c.m, rec = VSRS.after(was, ok);
+    var was = item.c.old ? item.c.m : st.mastery[loc.g] || item.c.m, rec = VSRS.after(was, ok);
     st.mastery[loc.g] = rec;
     ls.set(key, st);
     var log = ls.get(lkey, []); if (!Array.isArray(log)) log = [];
@@ -12497,13 +12938,13 @@ function makeLevel(L, shell) {
                 : { ts: rec.ts, type: 'review', msg: (was && was.learned ? '학습됨 → 학습 필요 — ' : '학습 필요 — ') + label + ' · 몰라요 (오늘 복습)' });
     if (log.length > 1500) log = log.slice(-1500);
     ls.set(lkey, log);
-    item.c.m = rec; shell.tick++;
+    item.c.m = rec; item.c.old = 0; shell.tick++;
   }
   function openSrs() {
     shell.tick++;
     var all = srsList().due, queue = all.slice(0, 20), idx = 0, okN = 0, noN = 0, shown = false, kd = srsDirGet() === 'kd';
     window.__VOKA_SAY = sayMap(L.allWords || L.words);
-    var T = window.VokaTTS, tts = !!(T && T.ok);
+    var T = window.VokaTTS, tts = !!(T && T.ok), kb = BASE.cat === 'kombi' ? window.VokaKombi : null;
     function draw() {
       if (idx >= queue.length) return done();
       var it = queue[idx], w = it.w, img = w.h ? 'img/' + (typeof w.h === 'string' ? w.h : BASE.id + '/' + w.i) + '.webp?v=' + (window.VOKA_IMG_V || 1) : '';
@@ -12514,7 +12955,7 @@ function makeLevel(L, shell) {
             '<div class="srs-a"' + (shown ? '' : ' hidden') + '><div class="srs-q"><div class="srs-de a" lang="de">' + esc(w.de) + '</div>' + (tts ? '<button class="srs-say" id="srs-say" type="button" aria-label="발음 듣기">발음</button>' : '') + '</div>'
           : '<div class="srs-card"><div class="srs-q"><div class="srs-de" lang="de">' + esc(w.de) + '</div>' + (tts ? '<button class="srs-say" id="srs-say" type="button" aria-label="발음 듣기">발음</button>' : '') + '</div>' +
             '<div class="srs-a"' + (shown ? '' : ' hidden') + '><div class="srs-ko">' + esc(w.ko) + '</div>') +
-        (w.ex ? '<div class="srs-ex" lang="de">' + esc(w.ex) + '</div><div class="srs-exko">' + esc(w.exKo || '') + '</div>' : '') +
+        (w.ex ? '<div class="srs-ex" lang="de">' + (kb ? kb.example(w) : esc(w.ex)) + '</div><div class="srs-exko">' + esc(w.exKo || '') + '</div>' : '') + (kb ? kb.html(w) : '') +
         (img ? '<img class="srs-img" src="' + img + '" alt="" width="160" height="160" onerror="this.remove()">' : '') + '</div></div>' +
         '<div class="srs-act">' + (shown ? '<button class="btn srs-no" id="srs-no" type="button">몰라요</button><button class="btn primary srs-ok" id="srs-ok" type="button">알아요</button>'
                                          : '<button class="btn primary srs-show" id="srs-show" type="button">' + (kd ? '독일어 보기' : '뜻 보기') + '</button>') + '</div></div>';
@@ -12571,7 +13012,7 @@ function makeLevel(L, shell) {
     window.__ENGINE_ROOT = null; curWeek = null; rootEl.innerHTML = ''; rootEl.style.display = 'none'; fab.style.display = 'none'; document.body.classList.remove('voka-engine', 'voka-exam', 'voka-full');
     document.title = LINK; hub.style.display = ''; render(); window.scrollTo(0, 0);
   }
-  var api = { render: render, back: backToHub, summary: summary, title: TITLE, link: LINK, total: REAL, reopen: reopen, close: closeEngine, farmInfo: farmInfo };
+  var api = { render: render, back: backToHub, summary: summary, title: TITLE, link: LINK, total: REAL, reopen: reopen, close: closeEngine, farmInfo: farmInfo, carried: function () { load(); return carriedCount(); } };
   return api;
 }
 
@@ -12615,7 +13056,7 @@ function makeLevel(L, shell) {
     /* 이어서 하기: 이 기기에서 마지막으로 연 레벨로 바로 간다 */
     var lp = lastPlace();
     if (more) {
-      if (lp) { more.hidden = false; more.textContent = '이어서 하기 · ' + LEVELS[lp.i].label + (lp.x ? ' 시험용' : ' 전체'); more.onclick = function () { if (lp.x) enterX(lp.i); else enter(lp.i); }; }
+      if (lp) { more.hidden = false; more.textContent = '이어서 하기 · ' + LEVELS[lp.i].label + (lp.x ? ' 시험용' : LEVELS[lp.i].cat === 'kombi' ? '' : ' 전체'); more.onclick = function () { if (lp.x) enterX(lp.i); else enter(lp.i); }; }
       else more.hidden = true;
     }
     if (!keepHistory) dropGuard();
@@ -12672,7 +13113,60 @@ function makeLevel(L, shell) {
       sm ? '학습됨 ' + fmtN(sm.learned) + ' / ' + fmtN(n) + ' (' + p + '%)' : '전체 ' + fmtN(n) + '단어',
       sm ? sm.cur + '주차 · ' + p + '%' : '시작 전', p, sm ? '이어서 학습' : '시작하기', !!sm);
   }
+  /* ---------- 결합 표현의 두 묶음(2026.12.29) ----------
+     동사와 전치사 · 명사와 동사는 레벨 넷(A1·A2, B1, B2, C1·C2)을 단추 하나로 묶어 보인다. 단추를 누르면 그 묶음의 레벨 넷과 요약표, PDF 가 나온다 */
+  function grpLevels(g) { var a = []; LEVELS.forEach(function (L, i) { if (L.cat === 'kombi' && L.grp === g) a.push(i); }); return a; }
+  function grpStat(g) {
+    var r = { n: 0, l: 0 };
+    grpLevels(g).forEach(function (i) { var sm = apis[i].summary(); r.n += LEVELS[i].words.length; r.l += sm ? sm.learned : apis[i].carried().a; });
+    r.p = lvPct({ learned: r.l }, r.n || 1); return r;
+  }
+  function kombiAct(i) {
+    var L = LEVELS[i], n = L.words.length, sm = apis[i].summary(), c = sm ? { n: 0 } : apis[i].carried(), p = lvPct(sm || { learned: c.a || 0 }, n), was = '표현 카드에서 ' + fmtN(c.n) + '개 공부함';
+    var eg = String(L.eg || '').split(' · ').map(function (x, k) { return '<i' + (k > 2 ? ' class="l4-egx"' : '') + '>' + esc(x) + '</i> '; }).join('');   // 휴대폰에서는 셋까지만 보인다
+    return l4Act('m', i, esc(L.lv), fmtN(n), '개', '<span lang="de">' + eg + '</span>',
+      sm ? sm.cur + '주차 진행 중 · 주 ' + fmtN(sm.target) + '개 목표' : c.n ? was : '아직 시작하지 않았습니다',
+      sm || c.n ? '학습됨 ' + fmtN(sm ? sm.learned : c.a) + ' / ' + fmtN(n) + ' (' + p + '%)' : '전체 ' + fmtN(n) + '개',
+      sm ? sm.cur + '주차 · ' + p + '%' : c.n ? was : '시작 전', p, sm ? '이어서 학습' : '시작하기', !!sm);
+  }
+  function groupPanel(g, i) {
+    var G = window.VokaKombi.GRP[g], ks = grpLevels(g);
+    return '<section class="l4-pn" id="l4-pn" data-i="' + i + '" aria-live="polite"><header class="l4-pn-h"><span class="l4-big l4-kb">' + G.ko + '</span><span class="l4-nm" lang="de">' + G.de + '</span><span class="l4-pn-d">A1–C2 · ' + fmtN(grpStat(g).n) + '개</span></header>' +
+      '<p class="l4-kl">' + G.lead + '</p>' +
+      '<div class="l4-acts l4-kg">' + ks.map(kombiAct).join('') + '</div>' +
+      '<button type="button" class="l4-kt" data-kt="' + g + '"><span><b>' + G.what + ' 요약표</b><small>' + G.what + '마다 표현을 모은 표입니다. 뜻을 가리고 외우거나 인쇄할 수 있습니다.</small></span>' + GO_ICON + '</button>' +
+      '<div class="l4-pdf"><span class="l4-pdf-t">암기용 PDF 내려받기</span><span class="l4-pdf-b">' + ks.map(function (k) { return pdfLink(LEVELS[k], 'all', esc(LEVELS[k].lv)); }).join('') + '</span></div></section>';
+  }
+  /* 요약표 화면. L: 들어온 레벨(그 허브로 돌아간다). 없으면 레벨 선택으로 돌아간다 */
+  var tableBack = null;
+  function openTable(g, L) {
+    var G = window.VokaKombi.GRP[g], ks = grpLevels(g), at = L ? LEVELS.indexOf(L) : -1; if (!ks.length) return;
+    guard(); closeModal(); screen = 'table'; current = null; hub.classList.remove('xmode');
+    tableBack = function () { if (at >= 0) enter(at); else { if (LEVELS[selGet()].grp !== g) selSet(ks[0]); showLevels(); } };
+    document.title = G.what + ' 요약표 | SODA Vokalab ' + G.ko;
+    hub.innerHTML = '<div class="wrap kt" data-hide=""><header class="hd"><img class="logo" src="' + window.__LOGO + '" alt=""><div><h1>' + G.what + ' 요약표</h1><p class="sub">' + G.ko + ' · A1–C2 · ' + fmtN(grpStat(g).n) + '개</p></div><div class="hd-a"><button class="btn" id="kt-back">← ' + (at >= 0 ? '목표·기록' : '레벨 선택') + '</button></div></header>' +
+      '<div class="kt-bar"><div class="srs-dir" role="group" aria-label="가리기"><button type="button" data-h="" class="on" aria-pressed="true">모두 보기</button><button type="button" data-h="ko" aria-pressed="false">뜻 가리기</button><button type="button" data-h="de" aria-pressed="false">독일어 가리기</button></div><button class="btn" id="kt-print" type="button">인쇄하기</button></div>' +
+      '<p class="kt-tip">가린 줄을 누르면 보이고, 다시 누르면 가려집니다.</p>' + window.VokaKombi.table(g) + '<footer class="ft">Sophia Deutsch Akademie</footer></div>';
+    var box = hub.querySelector('.kt');
+    document.getElementById('kt-back').onclick = function () { tableBack(); };
+    document.getElementById('kt-print').onclick = function () { window.print(); };
+    box.querySelectorAll('.kt-bar [data-h]').forEach(function (b) {
+      b.onclick = function () {
+        box.setAttribute('data-hide', b.dataset.h);
+        box.querySelectorAll('.kt-bar [data-h]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+        box.querySelectorAll('tr.on').forEach(function (r) { r.classList.remove('on'); });
+      };
+    });
+    box.onclick = function (e) {
+      var go = e.target.closest('[data-go]'), r = e.target.closest('tr');
+      if (go) { var t = document.getElementById(go.dataset.go); if (t) t.scrollIntoView({ block: 'start', behavior: Math.abs(t.getBoundingClientRect().top) > 3000 ? 'auto' : 'smooth' }); }
+      else if (r && box.getAttribute('data-hide')) r.classList.toggle('on');
+    };
+    window.scrollTo(0, 0); hub.scrollTop = 0;
+  }
+  shell.table = openTable;
   function levelPanel(i) {
+    if (LEVELS[i].cat === 'kombi' && window.VokaKombi) return groupPanel(LEVELS[i].grp, i);
     var L = LEVELS[i], X = XLEVELS[i];
     var art = window.VokaArt ? window.VokaArt.levelStat(i, function () { var pn = document.getElementById('l4-pn'); if (pn && +pn.dataset.i === i) { var b = pn.querySelector('.l4-act.l4-a'); if (b) { b.outerHTML = artAct(i, window.VokaArt.levelStat(i)); bindPanel(); } } }) : null;
     var acts = [wordAct('m', i, L, apis[i].summary(), L.words.length, '전체 단어', '레벨의 모든 단어를 주차별 목표로 학습합니다.')];
@@ -12694,6 +13188,7 @@ function makeLevel(L, shell) {
     hub.querySelectorAll('#l4-pn .l4-act').forEach(function (b) {
       b.onclick = function () { var i = +b.dataset.i, k = b.dataset.k; if (k === 'x') enterX(i); else if (k === 'a') artOpen(i); else enter(i); };
     });
+    var kt = hub.querySelector('#l4-pn [data-kt]'); if (kt) kt.onclick = function () { openTable(kt.dataset.kt); };
   }
   /* 레벨 선택 화면 머리의 「내 단어」: 다른 학습 앱(Lesetraining · Hörtraining · 검색)에서 담은 단어 목록(../meine-woerter/)으로 간다 */
   function mwLink() {
@@ -12706,15 +13201,21 @@ function makeLevel(L, shell) {
     shell.tick++;
     screen = 'levels'; current = null; closeModal(); guard();
     document.title = PAGE_TITLE;
-    var sel = selGet(), gen = [], fach = [];   // 레벨(A1–C1)과 분야별 단어(L.cat === 'fach', 레벨 구분 없음)를 따로 묶는다
+    var sel = selGet(), gen = [], fach = [], kombi = [], seen = {};   // 레벨(A1–C1), 결합 표현(L.cat === 'kombi', 묶음마다 단추 하나), 분야별 단어(L.cat === 'fach', 레벨 구분 없음)를 따로 묶는다
     LEVELS.forEach(function (L, i) {
+      if (L.cat === 'kombi') {
+        if (seen[L.grp] || !window.VokaKombi) return; seen[L.grp] = 1;
+        var on = LEVELS[sel].grp === L.grp;
+        kombi.push('<button type="button" class="l4-ni l4-k' + (on ? ' l4-on' : '') + '" data-sel="' + (on ? sel : i) + '" aria-pressed="' + on + '"><span class="l4-ni-l">' + window.VokaKombi.GRP[L.grp].ko + '</span><span class="l4-ni-s">A1–C2</span>' + l4Bar(grpStat(L.grp).p) + '</button>');
+        return;
+      }
       var p = lvPct(apis[i].summary(), L.words.length);
       (L.cat === 'fach' ? fach : gen).push('<button type="button" class="l4-ni' + (L.cat === 'fach' ? ' l4-f' : '') + (L.label.length > 11 ? ' l4-ln' : '') + (i === sel ? ' l4-on' : '') + '" data-sel="' + i + '" aria-pressed="' + (i === sel) + '">' +
         '<span class="l4-ni-l">' + esc(L.label) + '</span><span class="l4-ni-s">' + esc(L.sub || L.name.replace(/^[A-C][0-9](-[A-C][0-9])?\s*/, '')) + '</span>' + l4Bar(p) + '</button>');
     });
     hub.innerHTML =
       '<div class="wrap l4-wrap"><header class="hd"><img class="logo" src="' + window.__LOGO + '" alt=""><div><h1>VOKALAB</h1><p class="sub">레벨을 고르면 학습 종류가 나옵니다</p>' + syncBadge() + '</div><div class="hd-a"><button class="btn" id="btn-cover">표지</button></div></header>' +
-      '<div class="l4"><nav class="l4-nv" aria-label="레벨 선택">' + gen.join('') + (fach.length ? '<div class="l4-nv-c">분야별 단어</div>' + fach.join('') : '') + '</nav>' + levelPanel(sel) + '</div>' +
+      '<div class="l4"><nav class="l4-nv" aria-label="레벨 선택">' + gen.join('') + (kombi.length ? '<div class="l4-nv-c">결합 표현</div>' + kombi.join('') : '') + (fach.length ? '<div class="l4-nv-c">분야별 단어</div>' + fach.join('') : '') + '</nav>' + levelPanel(sel) + '</div>' +
       '<section class="card"><h2>데이터 관리</h2>' + syncNote('levels', '<p class="muted">모든 레벨의 기록은 이 브라우저에만 저장됩니다. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업하세요. 전체 백업에는 농장(SODA·동물)도 들어 있습니다.</p>') +
       '<div class="row"><button class="btn" id="btn-bk">전체 백업 저장</button><label class="btn">전체 백업 불러오기<input type="file" id="file-bk" accept=".json,application/json" hidden></label></div>' +
       spaceBlock() + '</section>' +
@@ -12764,6 +13265,7 @@ function makeLevel(L, shell) {
     if (window.VokaFarm && window.VokaFarm.isOpen()) { window.VokaFarm.back(); return true; }   // 농장 화면·단어 퀴즈 → 들어온 화면
     if (window.VokaArt && window.VokaArt.isOpen() && window.VokaArt.back) { window.VokaArt.back(); return screen !== 'cover'; }
     if (screen === 'level' && current && hub.querySelector('.srs-run')) { current.render(); return true; }   // 오늘 복습 → 허브
+    if (screen === 'table') { tableBack(); return true; }                     // 요약표 → 들어온 화면
     if (screen === 'level') { showLevels(); return true; }
     if (screen === 'levels') { showCover(true); return false; }
     return false;
@@ -12778,7 +13280,7 @@ function makeLevel(L, shell) {
   /* 관사·복수 훈련(voka-art-js): 레벨의 모든 명사로 엽니다. 기록은 <레벨 접두어>art */
   function artOpen(i) { gate(function () { guard(); var L = LEVELS[i]; window.VokaArt.open({ L: L, base: L, twin: XLEVELS[i] || null, back: showLevels, backLabel: '← 레벨 선택' }, 'a'); hub.scrollTop = 0; }); }
   function enterX(i) { gate(function () { guard(); remember(i, 1); screen = 'level'; current = xapis[i]; document.title = xapis[i].link; xapis[i].render(); hub.scrollTop = 0; }); }
-  function rerender() { if (screen === 'level' && current) current.render(); else if (screen === 'levels') showLevels(); else showCover(); }
+  function rerender() { if (screen === 'level' && current) current.render(); else if (screen === 'levels') showLevels(); else if (screen !== 'table') showCover(); }
 
   /* 학습 기록 자동 저장이 다른 기기의 기록을 받은 뒤 부릅니다 */
   window.VokaHub = {
@@ -12811,6 +13313,13 @@ function makeLevel(L, shell) {
     try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
     var mp = window.VokaFarm && window.VokaFarm.mineLevel ? window.VokaFarm.mineLevel(lastPlace()) : null;
     if (mp) { window.VokaFarm.want('mine'); if (mp.x) enterX(mp.i); else enter(mp.i); }
+  }
+  /* 다른 화면에서 온 주소: vokalab/#verben · #nomen 은 레벨 선택에서 그 묶음을, #verben/tabelle · #nomen/tabelle 은 요약표를 연다 */
+  var km = /^#\/?(verben|nomen)(\/tabelle)?\/?$/.exec(location.hash);
+  if (km && window.VokaKombi && grpLevels(km[1]).length) {
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+    if (LEVELS[selGet()].grp !== km[1]) selSet(grpLevels(km[1])[0]);
+    if (km[2]) openTable(km[1]); else showLevels();
   }
 })();
 </script>

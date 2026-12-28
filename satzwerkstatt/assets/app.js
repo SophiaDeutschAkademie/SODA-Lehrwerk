@@ -793,16 +793,16 @@
       return '<div><dt class="sw-t">' + mix(c) + '</dt><dd>' + esc(s.gl[c]) + '</dd></div>';
     }).join('') + '</dl></section>' : '';
   }
-  /* 이 문형과 이어진 곳: 헷갈리는 구조(쓰임 묶음) · 쓰기 과제 · 동사와 전치사 카드 */
+  /* 이 문형과 이어진 곳: 헷갈리는 구조(쓰임 묶음) · 쓰기 과제 · Vokalab 의 동사와 전치사 */
   function linksHTML(s) {
     var gs = groupsOn().filter(function (g) { return g.m.some(function (m) { return m.s === s.k; }); }), n = LV.indexOf(s.l), out = '';
     var ts = (D.texts || []).filter(function (t) { return t.s.indexOf(s.k) >= 0; }).sort(function (a, b) { return Math.abs(LV.indexOf(a.l) - n) - Math.abs(LV.indexOf(b.l) - n); });
     if (gs.length) out += '<h2>헷갈리는 구조와 견주기</h2><p class="sw-lk">' + gs.map(function (g) { return '<a href="#/g/' + g.k + '">' + esc(g.ko) + '</a>'; }).join('') + '</p>';
     if (ts.length) out += '<h2>이 문형으로 쓰는 글</h2><ul class="sw-lk-t">' + ts.slice(0, 3).map(function (t) { return '<li><a href="#/t/' + t.i + '"><span class="sw-lvb">' + t.l + '</span><span>' + mix(t.ko) + '</span>' + ICON.right + '</a></li>'; }).join('') + '</ul>';
-    if (VP[s.k]) out += '<h2>동사와 전치사 카드</h2><p class="sw-lk"><a href="../ausdruecke/#/verben" target="_blank" rel="noopener">동사 324개의 전치사 외우기</a></p>';
+    if (VP[s.k]) out += '<h2>동사와 전치사 외우기</h2><p class="sw-lk"><a href="../vokalab/#verben" target="_blank" rel="noopener">Vokalab · 동사와 전치사 324개</a></p>';
     return out ? '<section class="sw-lks" aria-label="이어서 볼 것">' + out + '</section>' : '';
   }
-  var VP = { prap: 1, pfrage: 1, dapro: 1, akkprap: 1, dadass: 1 };   /* 표현 카드의 「동사와 전치사」(../ausdruecke/#/verben)로 잇는 문형 */
+  var VP = { prap: 1, pfrage: 1, dapro: 1, akkprap: 1, dadass: 1 };   /* Vokalab 의 「동사와 전치사」(../vokalab/#verben)로 잇는 문형 */
   function renderStruct(k) {
     var s = ST[k];
     if (!s) { location.replace('#/liste'); return; }
@@ -1280,7 +1280,7 @@
     var r = given ? whyOf(it, given, reveal, choose) : { msg: [], code: '' };
     var v = reveal && r.code === 'p' && (it.s === 'prap' || it.s === 'akkprap') ? /<span lang="de">([^<]+)<\/span> \+ [34]격이에요/.exec((it.w || []).map(function (w) { return w[1]; }).join(' ')) : null;
     return (r.msg.length ? '<ul class="sw-rules">' + r.msg.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
-      (v ? '<p class="sw-rl"><a class="ft-les sm" href="../ausdruecke/#q=' + encodeURIComponent(v[1]) + '" target="_blank" rel="noopener">' + ICON.book + '<span>동사와 전치사 카드에서 ' + deHTML(v[1]) + ' 찾기</span></a></p>' : '');
+      (v ? '<p class="sw-rl"><a class="ft-les sm" href="../suche/#q=' + encodeURIComponent(v[1]) + '" target="_blank" rel="noopener">' + ICON.book + '<span>검색에서 ' + deHTML(v[1]) + ' 찾기</span></a></p>' : '');
   }
   function whyHTML(it) {   /* 풀이: 구조 그림 + 구조 설명 + 문항 풀이 */
     var s = ST[it.s];

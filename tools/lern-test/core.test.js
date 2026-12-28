@@ -238,22 +238,29 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
   eq(satz(Object.assign(it4('sub', T0 - DAY), it4('adv', T0 - DAY), it4('dat', T0 - DAY), it4('inv', T0 - DAY)), { sub: [0, TD, T0], adv: [1, TD + 2, T0], dat: [3, 0, T0], inv: [2, TD - 4, T0] }), { due: 2, next: TD + 2 }, '일정: 오늘 · 지난 날은 세고, 앞으로 올 날과 익힌 문형은 세지 않음');
 }
 
-/* ── 표현 카드(ausdruecke): 2026.12.26에 합친 카드 앱 다섯 개의 기록을 한 자료로 ── */
+/* ── 표현 카드(ausdruecke): 2026.12.26에 합친 카드 앱 다섯 개의 기록을 한 자료로. 동사와 전치사 · 명사와 동사는 2026.12.29에 Vokalab으로 옮김 ── */
 {
   const TD = Math.floor(Date.UTC(2026, 11, 18) / DAY), seed = {
     'soda-act:2026-12': { v: 1, d: { '17': { nvv: [100, 101], vmp: [101, 102], lese: [100] }, '18': { ausdruecke: [110], redemittel: [110] } } },
     'soda-act:last': { v: 1, a: { nvv: [T0 - DAY, 'nomen-verb-verbindungen/', '명사와 동사 연어 | SODA Nomen-Verb-Verbindungen A1–C2'], vmp: [T0 - DAY - 30000, 'verben-mit-praepositionen/', ''], lese: [T0 - 2 * DAY, 'lesetraining/#/a1/01', ''] } },
     'soda-vmp-leitner-v3': { 'A1|warten auf + Akk.': { b: 1, due: TD }, 'A1|denken an + Akk.': { b: 0, due: TD - 3 } },
     'soda-nvv-leitner-v2': { 'A1|Hunger haben': { b: 2, due: TD + 2 }, bad: 'x' },
-    'soda-kuerze-leitner-v1': { 1: { b: 3, due: TD + 5 } }, 'soda-business-leitner-v1': '{broken'
+    'soda-kuerze-leitner-v1': { 1: { b: 3, due: TD + 5 }, 2: { b: 1, due: TD }, 3: { b: 0, due: TD - 3 }, bad: 'x' }, 'soda-business-leitner-v1': '{broken'
   };
   const { L, R } = makeEnv(seed, T0), S = L.summary(true), a = S.apps.find(x => x.id === 'ausdruecke');
   eq([L.APP.ausdruecke.url, L.APP.ausdruecke.ko, L.APP.ausdruecke.area], ['ausdruecke/', '표현 카드', 'wo'], '자료 목록에 표현 카드');
   eq(L.actRows().map(x => [x[0] - TD, x[1], x[2]]).sort(), [[-1, 'ausdruecke', 3], [-1, 'lese', 1], [0, 'ausdruecke', 1]], '학습 시각: 예전 앱들의 칸을 합치고 같은 5분 칸은 한 번만');
-  eq(L.resume().map(x => [x.id, x.url]), [['ausdruecke', 'ausdruecke/#/nomen'], ['lese', 'lesetraining/#/a1/01']], '이어서 하기: 예전 앱에서 마지막으로 본 묶음으로');
-  eq(L.cardsDue(), { due: 2, next: TD + 2 }, '오늘 복습할 카드: 오늘과 지난 날은 세고 앞으로 올 날은 다음 날로');
+  eq(L.resume().map(x => [x.id, x.url]), [['vokalab', 'vokalab/#nomen'], ['lese', 'lesetraining/#/a1/01']], '이어서 하기: 예전 앱에서 마지막으로 본 묶음으로(명사와 동사는 Vokalab)');
+  const at = u => makeEnv({ 'soda-act:last': { v: 1, a: { ausdruecke: [T0, u, '표현 카드 | SODA Ausdrücke A2'] } } }, T0).L.resume().map(x => [x.id, x.url])[0];
+  eq([at('ausdruecke/#/verben/A2/1'), at('ausdruecke/#/heute/nomen'), at('ausdruecke/#/msg/1.4/1'), at('ausdruecke/')],
+    [['vokalab', 'vokalab/#verben'], ['vokalab', 'vokalab/#nomen'], ['ausdruecke', 'ausdruecke/#/msg/1.4/1'], ['ausdruecke', 'ausdruecke/']], '이어서 하기: 표현 카드에서 옮긴 두 묶음을 보던 자리는 Vokalab으로');
+  eq(L.cardsDue(), { due: 2, next: TD + 5 }, '오늘 복습할 카드: 오늘과 지난 날은 세고 앞으로 올 날은 다음 날로. 옮긴 두 묶음은 세지 않음(Vokalab의 오늘 복습이 맡음)');
   eq(makeEnv({}, T0).L.cardsDue(), { due: 0, next: 0 }, '카드 기록이 없으면 0');
-  eq([a.amount, a.area, a.url], ['카드 4장 공부 · 익힌 카드 3장 (전체 1,860장)', 'wo', 'ausdruecke/'], '표현 카드 요약');
+  eq([a.amount, a.area, a.url], ['카드 6장 공부 · 익힌 카드 4장 (전체 1,860장)', 'wo', 'ausdruecke/'], '표현 카드 요약: 옮기기 전에 공부한 기록도 함께');
+  eq(a.items, ['일상을 위한 MSG · 공부한 카드 3/400장 · 익힌 카드 2장', '동사와 전치사(Vokalab으로 옮기기 전) · 공부한 카드 2/324장 · 익힌 카드 1장', '명사와 동사(Vokalab으로 옮기기 전) · 공부한 카드 1/587장 · 익힌 카드 1장'], '표현 카드의 묶음별 기록');
+  eq(['vpa', 'vpb1', 'nvb2', 'nvc', 'b1', 'a12', 'biz'].map(id => makeEnv({ 'voka-heute': { v: 1, id, t: T0 } }, T0).L.guessLevel()), ['A2', 'B1', 'B2', 'C1', 'B1', 'A2', ''], '레벨 짐작: 결합 표현의 단어장도 그 레벨로');
+  eq(makeEnv({ 'voka-nvb1-plan': { weeks: [{}] } }, T0).L.guessLevel(), 'B1', '레벨 짐작: 결합 표현의 목표만 있을 때');
+  eq(['an|fangen mit + D', 'anfangen  mit + Dat.', 'Warten auf + Akk.'].map(L.mw.norm), ['anfangen mit + d', 'anfangen mit + d', 'warten auf + a'], '내 단어: 분리 표시와 격 표시가 달라도 같은 말로 봄');
   ok(['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-nvv-known-v1', 'soda-redemittel-leitner-v1', 'soda-chunking-known', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'].every(k => R.appOf(k) === 'ausdruecke') && R.appOf('soda-ausdruecke:set') === '', '키 → 자료(화면 설정은 세지 않음)');
 }
 
@@ -265,7 +272,7 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
     'soda-wdh:v1': { v: 1, q: { 'fk:1': [0, TD - 3, T0 - 4 * DAY], 'fk:2': [1, TD + 2, T0], 'fk:3': [3, TD, T0] }, s: {}, log: [] },
     'soda-fehler:v1': { it: { 9: [1, 0, 0, T0 - 3600000] } },                                     /* 오늘 틀린 문장: 아직 일정에 없어도 내일부터 */
     'soda-satz:v1': { v: 1, it: { 'a1.sub': [1, 1, 1, T0] }, sch: { sub: [0, TD + 1, T0] }, log: [] },
-    'soda-nvv-leitner-v2': { 'A1|Hunger haben': { b: 2, due: TD + 3 }, 'A1|Angst haben': { b: 0, due: TD } },
+    'soda-kuerze-leitner-v1': { 1: { b: 2, due: TD + 3 }, 2: { b: 0, due: TD } },
     'voka-heute': { v: 1, id: 'all', label: 'A2', q: 20, n: 7, r: 4, t: T0 - 60000 }
   }, T0), a = E.L.ahead(5);
   eq(a, { d0: TD, r: [1, 2, 3, 3, 3], s: [0, 1, 1, 1, 1], k: [1, 1, 1, 2, 2], v: [20, TD, 7, T0 - 60000] }, '그날까지 밀린 것을 더함 · 익힌 문항은 뺌 · 새로 틀린 것도 셈');

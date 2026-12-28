@@ -112,8 +112,9 @@
   APPS.forEach(function (a) { APP[a[0]] = { id: a[0], url: a[1], de: a[2], ko: a[3], area: a[4] }; });
   var AREA = {};
   AREAS.forEach(function (a) { AREA[a[0]] = { id: a[0], ko: a[1], de: a[2] }; });
-  /* 2026.12.26에 표현 카드(ausdruecke/)로 합친 카드 앱 다섯 개. 학습 시각 칸과 마지막으로 본 곳에 예전 id 로 남아 있는 것을 새 자료로 읽음: 예전 id → [새 id, 새 주소] */
-  var OLD = { vmp: ['ausdruecke', 'ausdruecke/#/verben'], nvv: ['ausdruecke', 'ausdruecke/#/nomen'], redemittel: ['ausdruecke', 'ausdruecke/#/redemittel'],
+  /* 2026.12.26에 표현 카드(ausdruecke/)로 합친 카드 앱 다섯 개. 학습 시각 칸과 마지막으로 본 곳에 예전 id 로 남아 있는 것을 새 자료로 읽음: 예전 id → [학습 시각을 합칠 자료, 새 주소].
+     동사와 전치사(vmp) · 명사와 동사(nvv)는 2026.12.29에 표현 카드에서 Vokalab으로 옮겼으므로 마지막으로 본 곳은 Vokalab으로 넘김(카드로 공부한 시간은 표현 카드에 그대로) */
+  var OLD = { vmp: ['ausdruecke', 'vokalab/#verben'], nvv: ['ausdruecke', 'vokalab/#nomen'], redemittel: ['ausdruecke', 'ausdruecke/#/redemittel'],
     kuerze: ['ausdruecke', 'ausdruecke/#/msg'], business: ['ausdruecke', 'ausdruecke/#/business'] };
   function idOf(id) { return OLD[id] ? OLD[id][0] : id; }
 
@@ -132,9 +133,10 @@
   }
   function guessLevel() {
     var best = '', bt = 0, m, log, i, x, t;
-    var VL = { 'voka-all-': 'A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-ex-a12-': 'A2', 'voka-ex-b1-': 'B1', 'voka-ex-b2-': 'B2', 'voka-ex-c1-': 'C1' };
+    var VL = { 'voka-all-': 'A2', 'voka-b1n-': 'B1', 'voka-b2n-': 'B2', 'voka-c1n-': 'C1', 'voka-ex-a12-': 'A2', 'voka-ex-b1-': 'B1', 'voka-ex-b2-': 'B2', 'voka-ex-c1-': 'C1',
+      'voka-vpa-': 'A2', 'voka-vpb1-': 'B1', 'voka-vpb2-': 'B2', 'voka-vpc-': 'C1', 'voka-nva-': 'A2', 'voka-nvb1-': 'B1', 'voka-nvb2-': 'B2', 'voka-nvc-': 'C1' };   /* 둘째 줄: 결합 표현(동사와 전치사 · 명사와 동사) */
     var h = obj(jget('voka-heute'));
-    if (h.id && num(h.t)) { m = /^(a12|all|b1|b2|c1)/.exec(String(h.id).toLowerCase()); if (m) { best = ({ a12: 'A2', all: 'A2', b1: 'B1', b2: 'B2', c1: 'C1' })[m[1]]; bt = num(h.t); } }
+    if (h.id && num(h.t)) { m = /^(?:vp|nv)?(a12|all|a$|b1|b2|c1|c$)/.exec(String(h.id).toLowerCase()); if (m) { best = ({ a12: 'A2', all: 'A2', a: 'A2', b1: 'B1', b2: 'B2', c1: 'C1', c: 'C1' })[m[1]]; bt = num(h.t); } }
     log = arr(jget('soda-lese-log'));
     for (i = log.length - 1; i >= 0 && i >= log.length - 5; i--) {
       x = obj(log[i]); t = Date.parse(x.ts);
@@ -190,9 +192,10 @@
   function lastPlaces() {
     var a = obj(obj(jget(K.actLast)).a), out = [];
     Object.keys(a).forEach(function (id) {
-      var x = arr(a[id]), o = OLD[id];
+      var x = arr(a[id]), o = OLD[id], u = o ? o[1] : String(x[1] || ''), m = /^ausdruecke\/[^#]*#\/(?:heute\/)?(verben|nomen)\b/.exec(u);   /* 표현 카드에 있던 두 묶음의 주소 */
       if (!num(x[0])) return;
-      if (o) out.push({ id: o[0], t: num(x[0]), url: o[1], title: '' });
+      if (m) u = 'vokalab/#' + m[1];
+      if (o || m) out.push({ id: u.split('/')[0], t: num(x[0]), url: u, title: '' });
       else if (APP[id]) out.push({ id: id, t: num(x[0]), url: String(x[1] || ''), title: String(x[2] || '') });
     });
     var had = {};
@@ -404,7 +407,8 @@
     o.v = 1;
     return o;
   }
-  function mwNorm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  /* 견주는 꼴. 분리 표시(an|fangen)와 격 표시는 자료마다 달라 맞춤(+ Akk. = + A) */
+  function mwNorm(s) { return String(s || '').toLowerCase().replace(/\|/g, '').replace(/\s+/g, ' ').trim().replace(/ \+ (akk|dat)\.?$/, function (m, c) { return ' + ' + c.charAt(0); }); }
   function mwFind(o, de) {
     var n = mwNorm(de), hit = null;
     if (!n) return null;
@@ -573,7 +577,7 @@
   /* ───────── 표현 카드의 오늘 복습 ─────────
      표현 카드(ausdruecke/)의 묶음마다 { 카드: { b: 상자, due: 다음 복습 날 } }. 저장 이름은 ausdruecke/assets/engine.js 의 DECKS 와 같게 둡니다.
      { due: 오늘까지 복습할 카드 수, next: 그다음으로 복습할 날(없으면 0) } */
-  var CARD_KEYS = ['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'];
+  var CARD_KEYS = ['soda-redemittel-leitner-v1', 'soda-kuerze-leitner-v1', 'soda-business-leitner-v1'];   /* 동사와 전치사 · 명사와 동사의 기록은 Vokalab이 이어받음(2026.12.29) */
   function cardDays() {   /* 카드마다 다음 복습 날 하나 */
     var out = [];
     CARD_KEYS.forEach(function (k) {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vokalab 암기용 PDF 만들기.
 
-    python3 tools/vokalab_pdf.py              # 모두 (vokalab/pdf/, 레벨 4개 × 2 + 분야 8개)
+    python3 tools/vokalab_pdf.py              # 모두 (vokalab/pdf/, 레벨 4개 × 2 + 분야 8개 + 결합 표현 8개)
     python3 tools/vokalab_pdf.py b1           # B1 전체·시험용
     python3 tools/vokalab_pdf.py b1 --exam    # B1 시험용만
     python3 tools/vokalab_pdf.py --stats      # 예문 굵은 글씨 표시 비율만 출력
@@ -10,6 +10,8 @@ vokalab/data/words.js 를 읽어 「하루 한 쪽」 모양의 A4 PDF를 만든
 첫 쪽(쓰는 법·기호·차례) → 단어 쪽(한 쪽에 10단어, 70단어마다 확인 쪽) → 찾아보기(ABC순) 순서다.
 단어 쪽은 가운데 접는 선을 기준으로 왼쪽이 독일어(단어·예문), 오른쪽이 뜻·해석과 독일어를 쓰는 자리다.
 모든 줄의 높이가 같고, 내용이 길면 그 칸의 글자만 줄여서 맞춘다.
+결합 표현(동사와 전치사 vpa·vpb1·vpb2·vpc, 명사와 동사 nva·nvb1·nvb2·nvc)도 같은 모양이다. 「= 비슷한 말」 자리에
+동사와 전치사는 의문사를, 명사와 동사는 바꿔 쓰는 말을 적고, 명사와 동사의 찾아보기는 명사로 줄을 세운다.
 
 필요한 것: Chrome 또는 Chromium(환경 변수 CHROME 으로 경로 지정 가능),
 글꼴 Inter·Lora(시스템에 설치), Pretendard(저장소 assets/).
@@ -47,6 +49,11 @@ def load():
 def split_ko(ko):
     m = re.search(r'\s*·\s*\[([^\]]+)\]\s*$', ko)
     return (ko[:m.start()].strip(), m.group(1)) if m else (ko.strip(), '')
+
+
+def kombi(w):
+    """결합 표현의 낱말이면 'v'(동사와 전치사)나 'n'(명사와 동사), 다른 단어장의 낱말이면 빈 글"""
+    return 'v' if 'wo' in w else 'n' if 'hl' in w else ''
 
 
 # ---------------------------------------------------------------- 제시 단어
@@ -518,6 +525,24 @@ def seams(word, prefix=''):
     return ps[:1]
 
 
+def spans_of(w):
+    """낱말 하나의 예문에서 굵게 할 구간. 명사와 동사(결합 표현)는 자료의 hl(동사, 명사)에 적힌 말을 그대로 쓴다."""
+    ex = w.get('ex', '')
+    if kombi(w) != 'n':
+        return spans(w['de'], split_ko(w['ko'])[1], ex)
+    out, left = [], [x for xs in w['hl'] for x in xs]
+    for m in re.finditer(r'\S+', ex):
+        t = re.sub(r'^[„“"]+|[.,!?:;"„“]+$', '', m.group(0))
+        if t in left:
+            left.remove(t)
+            a = m.start() + m.group(0).index(t)
+            if out and ex[out[-1][1]:a] == ' ':
+                out[-1] = (out[-1][0], a + len(t))
+            else:
+                out.append((a, a + len(t)))
+    return out
+
+
 def bold(text, de):
     """굵게 표시할 제시 단어. 열두 글자가 넘는 낱말에는 이음매에 보이지 않는 나눌 자리(U+00AD)를 넣어 둔다."""
     m = re.search(r'(\w+)\|', de)
@@ -530,10 +555,10 @@ def bold(text, de):
     return '<b>' + esc(WORD.sub(one, text)) + '</b>'
 
 
-def ex_html(de, pos, ex):
-    out, p = [], 0
-    for a, b in spans(de, pos, ex):
-        out.append(esc(ex[p:a]) + bold(ex[a:b], de))
+def ex_html(w):
+    out, p, ex = [], 0, w.get('ex', '')
+    for a, b in spans_of(w):
+        out.append(esc(ex[p:a]) + bold(ex[a:b], w['de']))
         p = b
     return ''.join(out) + esc(ex[p:])
 
@@ -709,6 +734,10 @@ u.gm{text-decoration-color:#2868b0}u.gf{text-decoration-color:#e0a018}u.gn{text-
 .ie b{flex:none;font-weight:400;color:#5e6e83;margin-left:4pt}
 .il{font-weight:700;font-size:10.4pt;line-height:1;color:#374567;padding:7.4pt 0 3pt 20pt}
 .ic .il:first-child{padding-top:0}
+'''
+
+# 명사와 동사의 찾아보기: 앞말(auf den, eine)의 자리를 넓힌다. 앞말이 자리보다 길면 왼쪽으로 넘친다
+CSS_N = r'''.ie i{width:31pt;display:flex;justify-content:flex-end}.ie i.m{font-size:5.6pt}.il{padding-left:31pt}
 '''
 
 # 인쇄하기 전에 Chrome 안에서 도는 코드: 줄바꿈과 간격 고르기 → 줄 높이에 맞추기 → 찾아보기 쪽 나누기.
@@ -948,6 +977,8 @@ def num(n):
 def meanings(w):
     """(뜻, 더 받는 답, 품사). 더 받는 답 가운데 뜻에 이미 적힌 말은 뺀다(띄어쓰기·괄호·물결표만 다른 것도 같은 말로 본다)."""
     mean, pos = split_ko(w['ko'])
+    if kombi(w) == 'n':                                   # 모두 「숙어」라 적지 않는다
+        pos = ''
 
     def key(s):
         return re.sub(r'[\s~()·…]', '', s)
@@ -957,6 +988,9 @@ def meanings(w):
         if key(a) not in have:
             have.add(key(a))
             alt.append(a)
+    if kombi(w):                                          # 결합 표현은 채점용으로 받는 뜻이 많아, 두 줄에 들어가는 것까지만 적는다
+        while alt and _wide(mean + ', ' + ', '.join(alt)) > 31:
+            alt.pop()
     return mean, alt, pos
 
 
@@ -967,6 +1001,8 @@ def synonyms(w):
 
     def toks(s):
         return {key(x) for x in re.split(r'[\s/]+', re.sub(r'\+ ?[ADGN]\b', '', s))}
+    if kombi(w):                                          # 결합 표현: 명사와 동사는 바꿔 쓰는 말, 동사와 전치사는 없음(그 자리에 의문사)
+        return list(w.get('syn') or [])
     de = w['de']
     same = {re.sub(r', .*$', '', p).lower().replace('-', '') for x in (de, re.sub(r'\([^)]*\)', '', de), re.sub(r'[()]', '', de)) for p in variants(x)}
     many = re.search(r'[/↔(]', re.sub(r', /(?= |$)', '', de))
@@ -989,7 +1025,8 @@ def row_html(no, w, star):
     mn = '<b>%s</b>' % esc(mean) + (', ' + esc(', '.join(ka)) if ka else '')
     if pos and pos != '명사':
         mn += '<span class="pos">%s</span>' % esc(pos)
-    head = head_html(w['de'])
+    k = kombi(w)
+    head = '<div class="l">%s</div>' % soften(esc(w['de'])) if k else head_html(w['de'])      # der Meinung sein 의 der 는 성을 나타내지 않으므로 밑줄을 긋지 않는다
     if w.get('vc'):                                       # 현재형에서 바뀌는 모음(a→ä)
         head = re.sub(r'</div>$', '<span class="vc">%s</span></div>' % esc(w['vc']), head)
     mark = num(no) + ('<i>★</i>' if star else '')
@@ -997,8 +1034,8 @@ def row_html(no, w, star):
     return ''.join([
         '<div class="r">', ck % 'a',
         '<div class="de"><div class="hw">', head, '</div>',
-        '<span class="al">= %s</span>' % esc(', '.join(alt)) if alt else '',
-        '<div class="ex" lang="de">', ex_html(w['de'], pos, w.get('ex', '')), '</div></div>',
+        '<span class="al">= %s</span>' % esc(', '.join(alt)) if alt else '<span class="al">%s</span>' % esc(w['wo']) if k == 'v' and w['wo'] else '',
+        '<div class="ex" lang="de">', ex_html(w), '</div></div>',
         '<span class="no a">', mark, '</span>',
         '<div class="ko"><div class="mn">', mn, '</div><div class="tr">', esc(w.get('exKo', '')), '</div><div class="wl"></div></div>',
         '<span class="no b">', mark, '</span>', ck % 'b', '</div>'])
@@ -1016,6 +1053,11 @@ LEAD = re.compile(r'^((?:der|die|das)(?:/(?:der|die|das))*|\(sich\)|sich|jd[mn]\
 
 def index_words(w):
     """표제어 하나 → 찾아보기에 놓을 [(앞말: 관사·sich·jdm., 낱말)]. 남녀 짝은 글자가 이어지면 하나로 적는다."""
+    if kombi(w) == 'n':                                   # 명사로 줄을 세운다: in | Frage kommen, eine | Entscheidung treffen, auf den | Weg machen (sich)
+        t = re.sub(r'\s*\+ [ADG]$', '', w['de']).replace('|', '').split()
+        k = next((i for i, x in enumerate(t) if x[0].isupper()), 0)
+        sich = k > 1 and t[0] == 'sich'
+        return [(' '.join(t[1 if sich else 0:k]), ' '.join(t[k:]) + (' (sich)' if sich else ''))]
     pos = split_ko(w['ko'])[1]
     parts = w['de'].split(' ↔ ')
     if any(' ' in re.sub(r'^(?:der|die|das) ', '', x) for x in parts):      # an Bedeutung gewinnen ↔ verlieren 은 나누지 않는다
@@ -1081,7 +1123,7 @@ def index_html(words):
             letter = a
             out.append('<div class="il">%s</div>' % a)
         out.append('<a class="ie" href="#p%d" data-w="%s"><i%s>%s</i><span>%s</span><b>%s</b></a>' % (
-            page_of(no), esc(x), ' class="m"' if '/' in lead else '', esc(lead), esc(soft(x)), num(no)))
+            page_of(no), esc(x), ' class="m"' if '/' in lead or len(lead) > 7 else '', esc(lead), esc(soft(x)), num(no)))
     return ''.join(out), len(es)
 
 
@@ -1123,7 +1165,7 @@ def _wide(s):
 def cloze(w):
     """예문에서 제시 단어 자리를 빈칸으로 바꾼 HTML. 제시 단어를 찾지 못했거나 예문이 길면 None"""
     ex = w.get('ex', '')
-    sp = spans(w['de'], split_ko(w['ko'])[1], ex)
+    sp = spans_of(w)
     if not sp or len(ex) > 92:
         return None
     out, p = [], 0
@@ -1131,6 +1173,10 @@ def cloze(w):
         out.append(esc(ex[p:a]) + '<span class="gap" style="width:%.1fpt"></span>' % max(36, (b - a) * 6.6 + 12))
         p = b
     return ''.join(out) + esc(ex[p:])
+
+
+# 뜻을 보고 독일어를 쓸 때 어디까지 쓰는지(확인 쪽과 첫 쪽의 쓰는 법)
+WIE = {'': '명사는 관사와 복수형까지 씁니다', 'v': '전치사와 격(+ A, + D)까지 씁니다', 'n': '관사와 전치사까지 빠짐없이 씁니다'}
 
 
 def check_page(L, exam, items, no):
@@ -1169,11 +1215,11 @@ def check_page(L, exam, items, no):
     return ('<div class="pg tp" id="p%d">%s<div class="sh">'
             '<div class="c c1">단어 쪽을 보지 않고 풉니다. 다 풀면 문항 옆 번호의 단어를 찾아 맞춰 봅니다.</div>'
             '<div class="sc"><b>맞힌 수</b><span></span>/ %d</div></div><div class="tb">'
-            '<section><h3><b>1</b>뜻을 보고 독일어로 쓰기<span>명사는 관사와 복수형까지 씁니다</span></h3><div class="ta">%s</div></section>'
+            '<section><h3><b>1</b>뜻을 보고 독일어로 쓰기<span>%s</span></h3><div class="ta">%s</div></section>'
             '<section><h3><b>2</b>문장 완성하기<span>해석을 보고 빈칸에 알맞은 꼴로 씁니다</span></h3><div class="tq">%s</div></section>'
             '<section><h3><b>3</b>틀린 단어 다시 쓰기</h3><div class="tc"><div></div><div></div><div></div><div></div></div></section>'
             '</div>%s</div>') % (
-        no, head, len(A) + len(B), ''.join(qa(n, w) for n, w in A), ''.join(qb(n, w) for n, w in B), foot_block(no))
+        no, head, len(A) + len(B), WIE[kombi(items[0][1])], ''.join(qa(n, w) for n, w in A), ''.join(qb(n, w) for n, w in B), foot_block(no))
 
 
 # ---------------------------------------------------------------- 쪽 번호
@@ -1194,11 +1240,15 @@ def units(n):
     return [(a + 1, min(n, a + step), page_of(a + 1)) for a in range(0, n, step)]
 
 
+GRP = {'verben': '동사와 전치사', 'nomen': '명사와 동사'}          # 결합 표현의 묶음(레벨의 grp)
+
+
 def front_page(D, L, exam, words, last):
     """첫 쪽: 제목, 쓰는 법, 기호, 차례. last 는 단어 쪽의 마지막 쪽 번호."""
     n = len(words)
     text = ' '.join(w['de'] for w in words)
-    sign = [('<u class="gm">der</u> <u class="gf">die</u> <u class="gn">das</u>',
+    k = kombi(words[0])
+    sign = [] if k else [('<u class="gm">der</u> <u class="gf">die</u> <u class="gn">das</u>',
              '파랑 남성, 노랑 여성, 초록 중성'),
             ('Baum<span class="s">, %s</span>' % soften('⸚e'), '복수형에서 모음이 바뀜 (Bäume)')]
     if re.search(r', /( |$)', text):
@@ -1208,9 +1258,11 @@ def front_page(D, L, exam, words, last):
     if '|' in text:
         sign.append((soften('an|rufen'), '분리 동사. | 앞이 떨어집니다'))
     if re.search(r'\+ [ADG]', text):
-        sign.append(('<span class="s">+ D, + A, + G</span>', '3격, 4격, 2격과 함께 씁니다'))
+        sign.append(('<span class="s">+ D, + A</span>', '3격, 4격과 함께 씁니다') if k else ('<span class="s">+ D, + A, + G</span>', '3격, 4격, 2격과 함께 씁니다'))
+    if k == 'v':
+        sign.append(('<span class="s">Worauf?</span>', '전치사 뒤를 묻는 의문사'))
     if any(synonyms(w) for w in words):
-        sign.append(('<span class="s">= unbedingt</span>', '뜻이 같거나 비슷한 말'))
+        sign.append(('<span class="s">= entscheiden</span>', '바꿔 쓸 수 있는 말') if k else ('<span class="s">= unbedingt</span>', '뜻이 같거나 비슷한 말'))
     if any(w.get('vc') for w in words):
         sign.append(('<span class="s">e→i</span>', 'du, er/sie/es에서 바뀌는 모음'))
     if not exam and any(w.get('x') for w in words):
@@ -1231,12 +1283,12 @@ def front_page(D, L, exam, words, last):
     qr = '<svg viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#1f2e4a" d="%s"/></svg>' % ''.join(d)
     return ('<div class="pg fp" id="p1"><div class="top"><img src="file://%s" alt=""><span class="br">SODA Vokalab</span>'
             '<span class="ac">Sophia Deutsch Akademie</span></div>'
-            '<h1>단어장%s</h1><div class="lv">%s</div><p class="ds">%s</p>'
+            '<h1>%s%s</h1><div class="lv">%s</div><p class="ds">%s</p>'
             '<a class="qr" href="%s">%s발음 듣기와 테스트는<br>Vokalab 앱에서</a>'
             '<section><h2>쓰는 법</h2><ol>'
             '<li>하루에 한 쪽, 10단어씩 익힙니다. 공부한 날과 복습할 날(1일, 3일, 7일 뒤)을 쪽 위에 적어 둡니다.</li>'
             '<li>가운데 점선을 따라 종이를 뒤로 접습니다. 독일어 쪽을 보고 뜻을 말한 뒤 종이를 뒤집어 확인합니다.</li>'
-            '<li>뜻 쪽을 보고 독일어를 빈 자리에 씁니다. 명사는 관사와 복수형까지 씁니다.</li>'
+            '<li>뜻 쪽을 보고 독일어를 빈 자리에 씁니다. %s.</li>'
             '<li>복습하는 날에는 다시 가리고 말해 봅니다. 맞힌 단어는 그날의 동그라미(1 · 3 · 7)에 표시합니다.</li>'
             '<li>70단어마다 있는 확인 쪽은 단어 쪽을 보지 않고 풉니다. 문항 옆 번호의 단어를 찾아 맞춰 봅니다.</li></ol></section>'
             '<section><h2>기호</h2><dl class="lg" style="margin:0">%s</dl></section>'
@@ -1244,8 +1296,8 @@ def front_page(D, L, exam, words, last):
             '<p class="more"><a href="#p%d"><b>찾아보기</b> ABC순 단어 목록 <b>%d</b>쪽</a><br>'
             '한 쪽에 10단어입니다. 주 70개 목표라면 한 쪽이 하루치이고, 70단어마다 확인 쪽이 있습니다. '
             '단어 번호는 Vokalab 앱과 같고, 쪽 번호는 인쇄 창에 넣는 쪽 번호와 같습니다.</p></div></section></div>') % (
-        os.path.join(ROOT, 'assets', 'logo.png'), '<span class="pill x">시험용</span>' if exam else '', esc(L['label']), desc,
-        APP, qr, ''.join('<dt>%s</dt><dd>%s</dd>' % x for x in sign), min(18, 236 / per_col), per_col, toc, last + 1, last + 1)
+        os.path.join(ROOT, 'assets', 'logo.png'), '단어장 · ' + esc(GRP[L['grp']]) if k else '단어장', '<span class="pill x">시험용</span>' if exam else '', esc(L['lv'] if k else L['label']), desc,
+        APP, qr, WIE[k], ''.join('<dt>%s</dt><dd>%s</dd>' % x for x in sign), min(18, 236 / per_col), per_col, toc, last + 1, last + 1)
 
 
 def pick(D, lv, exam, limit=None):
@@ -1278,7 +1330,7 @@ def build_html(D, lv, exam, limit=None):
     body = ''.join(pages) + tail
     return title, ('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title>'
                    '<style>%s%s</style></head><body>%s<script>%s</script>'
-                   '</body></html>') % (esc(title), fonts_css(set(re.sub(r'<[^>]+>', '', body)) | set('0123456789–¨-')), CSS,
+                   '</body></html>') % (esc(title), fonts_css(set(re.sub(r'<[^>]+>', '', body)) | set('0123456789–¨-')), CSS + (CSS_N if kombi(words[0]) == 'n' else ''),
                                         body, FIT), n
 
 
@@ -1535,9 +1587,8 @@ def stats(D):
         tot = miss = 0
         bad = []
         for w in L['words']:
-            pos = split_ko(w['ko'])[1]
             tot += 1
-            if not spans(w['de'], pos, w.get('ex', '')):
+            if not spans_of(w):
                 miss += 1
                 bad.append((w['de'], w.get('ex', '')))
         print('%s: %d개 중 예문에서 단어를 찾지 못한 것 %d개 (%.1f%%)' % (L['id'], tot, miss, 100.0 * miss / tot))
@@ -1547,7 +1598,7 @@ def stats(D):
 
 def main():
     ap = argparse.ArgumentParser(description='Vokalab 암기용 PDF 만들기')
-    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi kun tec med ges (비우면 전부)')
+    ap.add_argument('levels', nargs='*', help='a12 b1 b2 c1 biz pfl mus phi kun tec med ges vpa vpb1 vpb2 vpc nva nvb1 nvb2 nvc (비우면 전부)')
     ap.add_argument('--exam', action='store_true', help='시험용만')
     ap.add_argument('--all', action='store_true', help='전체 단어만')
     ap.add_argument('--out', default=OUT, help='PDF를 둘 폴더')

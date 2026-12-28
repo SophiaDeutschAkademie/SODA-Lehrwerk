@@ -47,10 +47,10 @@
     diktattraining: ['training', hash(/^(levels|guide|record|a1|a2|b1|b2|c1)?$/)],
     nuancentraining: ['training', hash(/^([a-z0-9-]+|sets\/[a-z]+)?$/)],
     hoertraining: ['training', seen('#app[data-screen="cover"],#app[data-screen="levels"],#app[data-screen="home"],#app[data-screen="texts"]')],
-    vokalab: ['wortschatz', seen('#v-cover,#hub .l4-wrap,#hub .wks,#hub #in-name')],
+    vokalab: ['wortschatz', seen('#v-cover,#hub .l4-wrap,#hub .wks,#hub #in-name,#hub .kt')],
     praepositionen: ['wortschatz', seen('#cover,#listWrap')],
     praefixe: ['wortschatz', seen('#cover,#listWrap')],
-    ausdruecke: ['wortschatz', hash(/^(liste|q=.*|(verben|nomen|redemittel|msg|business)(\/[^\/]+)?)?$/)],
+    ausdruecke: ['wortschatz', hash(/^(liste|q=.*|(redemittel|msg|business)(\/[^\/]+)?)?$/)],
     wiederholung: ['inhalt', hash(/^$/)], 'meine-woerter': ['inhalt', always], 'mein-lernen': ['inhalt', always], suche: ['inhalt', always],
     lernmethoden: ['grammatik', hash(/^(inhalt)?$/)]
   };
