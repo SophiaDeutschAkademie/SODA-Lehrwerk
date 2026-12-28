@@ -4,6 +4,7 @@
     python3 nachschlagen/tools/build.py            모두 만들고, 끝나면 tools/seo.py(사이트맵)를 부릅니다
     python3 nachschlagen/tools/build.py --check    만들지 않고, 지금 있는 파일이 자료와 같은지만 봅니다
     python3 nachschlagen/tools/build.py --only verben,dialoge    고른 묶음만(시험할 때)
+    python3 nachschlagen/tools/build.py --ohne-ton    손으로 쓴 글(hand/)에서 음성이 없는 독일어를 보여 줍니다
 
 왜 있나
     앱의 문법 · 전치사 · 단어는 자바스크립트가 화면에 그리고 주소가 #/L23 꼴입니다. 검색엔진은 # 뒤를 다른 페이지로
@@ -98,6 +99,7 @@ class Page:
         self.css, self.main_id, self.group, self.lv, self.og = css, main_id, group, lv, og
         self.short = short or h1                                  # 목록에 적는 이름
         self.note = note                                          # 목록에서 이름 옆에 적는 말
+        self.ld = {}                                              # 구조화 데이터에 더할 것(듣기 자료의 음원 등)
         self.is_index = path.endswith('index.html')
         self.up = '../' * (path.count('/') + 1)                    # 이 페이지에서 저장소 맨 위까지
         self.url = SITE + 'nachschlagen/' + (path[:-len('index.html')] if self.is_index else path)
@@ -243,6 +245,7 @@ def shell(p, V, dates):
                'about': {'@type': 'Thing', 'name': '독일어'}, 'teaches': p.h1}
         if p.lv:
             art['educationalLevel'] = 'CEFR ' + p.lv
+        art.update(p.ld)
         graph.append(art)
     else:
         graph.append({'@type': 'CollectionPage', '@id': p.url, 'name': p.h1, 'description': p.desc, 'inLanguage': 'ko', 'isPartOf': {'@type': 'WebSite', 'name': 'SODA Lehrwerk', 'url': SITE}, 'publisher': ORG})
@@ -343,9 +346,10 @@ def root_index():
         top = c.get('top') or c['pages'][:6]
         body += '<section id="%s" class="ns-cat"><h2><a href="%s/">%s</a></h2><p>%s</p><ul class="ns-chips">%s</ul><p class="ns-more"><a href="%s/">%s %s개 모두 보기</a></p></section>' % (
             c['id'], c['id'], c['ko'], c['lead'], ''.join('<li><a href="%s">%s</a></li>' % (att(p.path), p.short) for p in top), c['id'], c['ko'], num(n))
-    return Page('index.html', '독일어 찾아보기', '문법 · 전치사 · 동사 변화 · 표현 · 단어', 'SODA Nachschlagen A1–C1',
-                '독일어 문법 46과, 문법 총정리 표, 전치사 80개, 동사 변화표, 분리동사 전철, 비슷한 단어의 차이, 상황별 회화 표현, 레벨별 단어 목록, 대화문과 독해 지문, 쓰기 예시를 앱을 열지 않고 바로 찾아봅니다.',
-                body, eyebrow='Nachschlagen', lead='<p>앱을 열지 않고 필요한 내용만 바로 찾아보는 곳입니다. 문법과 표현을 읽고 나면 같은 내용을 앱에서 문제로 연습할 수 있습니다.</p>', og='index')
+    return Page('index.html', '독일어 찾아보기', '알파벳 · 발음 · 문법 · 표현 · 단어 · 시험', 'SODA Nachschlagen A1–C1',
+                '독일어 알파벳과 숫자, 발음, 문법 46과와 문법표, 전치사 80개, 동사 변화표, 상황별 회화 표현, 레벨별 단어, 듣기 · 독해 자료와 쓰기 예시, 시험 일정과 모의고사 PDF를 앱을 열지 않고 바로 찾아봅니다.',
+                body, eyebrow='Nachschlagen', lead='<p>앱을 열지 않고 필요한 내용만 바로 찾아보는 곳입니다. 문법과 표현을 읽고 나면 같은 내용을 앱에서 문제로 연습할 수 있습니다.</p>', og='index',
+                toc=[(c['id'], c['ko']) for c in CATS])
 
 
 # ───────────────────────── 실행 ─────────────────────────
@@ -382,6 +386,11 @@ def main():
     seiten.alle(D, files, only)
     allp = [root_index()] + [index_page(c, D) for c in CATS] + PAGES
     seiten.verlinken(D)                                          # 다른 묶음의 페이지로 가는 링크를 채움
+    if only is None:
+        seiten.hand.wege_pruefen()                               # 손으로 쓴 글의 링크가 맞는지
+    if '--ohne-ton' in sys.argv:                                 # 소리 단추가 나오지 않는 글(음성을 만들 때 씀)
+        print('\n'.join(seiten.hand.OHNE))
+        return
 
     reg = json.load(open(REG, encoding='utf-8')) if os.path.exists(REG) else {}
     new = {}

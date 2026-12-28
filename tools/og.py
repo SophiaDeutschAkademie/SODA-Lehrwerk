@@ -32,6 +32,11 @@ NACHSCHLAGEN = {
     'dialoge': ('독일어 회화 대화문', '상황별 대화와 해석', ['Guten Morgen!', 'Was darf es sein?', 'Sonst noch etwas?', 'Mit Karte, bitte.', 'Schönen Tag noch!']),
     'lesetexte': ('독일어 독해 지문', '해석과 단어 정리', ['Seit sechs', 'Monaten wohne', 'ich in Köln und', 'studiere hier', 'Architektur.']),
     'schreiben': ('독일어 쓰기 예시', '이메일 · 의견 글 · 지원서', ['Liebe Lena,', 'es tut mir leid,', 'aber ich kann', 'am Samstag', 'nicht kommen.']),
+    'grundlagen': ('독일어 기초', '알파벳 · 숫자 · 요일 · 기초 단어', ['A B C D E F G', 'Ä Ö Ü ß', 'eins, zwei, drei', 'Montag, Dienstag', 'rot, gelb, blau']),
+    'auf-deutsch': ('독일어로 어떻게 말할까', '인사 · 감사 · 사과 · 사랑 · 축하', ['Guten Tag!', 'Vielen Dank!', 'Ich liebe dich.', 'Viel Erfolg!', 'Zum Wohl!']),
+    'aussprache': ('독일어 발음 듣기', '소리 23가지 규칙과 연습 단어', ['ü · ö', 'ich · ach', 'r · l', 'sch · s', 'ei · ie']),
+    'hoertexte': ('독일어 듣기 연습', 'A1–C1 음원과 스크립트, 해석', ['Hören Sie zu!', 'Teil 1', 'Teil 2', 'Noch einmal,', 'bitte.']),
+    'pruefungen': ('독일어 시험', '일정 · 종류 · 레벨별 준비 · 모의고사', ['Goethe A1', 'Goethe B1', 'telc B2', 'TestDaF', 'telc C1 HS']),
 }
 MT = ['Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Lösungen']
 APPS = {

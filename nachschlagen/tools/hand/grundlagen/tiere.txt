@@ -1,0 +1,111 @@
+titel: 독일어 동물 이름
+zusatz: 반려동물 · 농장 · 숲 · 바다 동물과 울음소리
+kurz: 동물
+notiz: Hund, Katze, Pferd …
+zeile: 기초 단어 · A1–A2
+app: SODA Vokalab A1–A2
+lv: A1
+lead: 독일어 동물 이름을 관사와 복수형까지 음성으로 듣습니다. 동물이 먹는 것은 [[essen]]이 아니라 [[fressen]]이라고 합니다.
+desc: 독일어 동물 이름 40개를 관사, 복수형과 함께 음성으로 듣습니다. 개, 고양이, 말, 사슴, 곰, 고래와 새끼 동물, 울음소리, Schwein haben 같은 동물 관용구와 자주 틀리는 표현도 정리했습니다.
+---
+# 반려동물 {haustiere}
+!kachel 4
+der Hund / Hunde | 개
+die Katze / Katzen | 고양이
+das Kaninchen / Kaninchen | 집토끼
+der Hamster / Hamster | 햄스터
+der Vogel / Vögel | 새
+der Fisch / Fische | 물고기
+die Schildkröte / Schildkröten | 거북
+die Maus / Mäuse | 쥐
+
+# 농장 동물 {bauernhof}
+!kachel 4
+die Kuh / Kühe | 소(암소)
+das Schwein / Schweine | 돼지
+das Schaf / Schafe | 양
+die Ziege / Ziegen | 염소
+das Pferd / Pferde | 말
+das Huhn / Hühner | 닭
+die Ente / Enten | 오리
+der Esel / Esel | 당나귀
+
+# 숲과 초원의 동물 {wald}
+!kachel 4
+der Hase / Hasen | 산토끼
+der Fuchs / Füchse | 여우
+der Wolf / Wölfe | 늑대
+der Bär / Bären | 곰
+der Hirsch / Hirsche | 사슴
+das Reh / Rehe | 노루
+das Eichhörnchen / Eichhörnchen | 다람쥐, 청설모
+der Igel / Igel | 고슴도치
+der Löwe / Löwen | 사자
+der Tiger / Tiger | 호랑이
+der Elefant / Elefanten | 코끼리
+der Affe / Affen | 원숭이
+die Giraffe / Giraffen | 기린
+der Frosch / Frösche | 개구리
+die Schlange / Schlangen | 뱀
+
+# 바다 동물과 곤충 {meer}
+!kachel 4
+der Wal / Wale | 고래
+der Hai / Haie | 상어
+der Delfin / Delfine | 돌고래
+der Pinguin / Pinguine | 펭귄
+die Biene / Bienen | 벌
+der Schmetterling / Schmetterlinge | 나비
+die Ameise / Ameisen | 개미
+die Mücke / Mücken | 모기
+die Spinne / Spinnen | 거미
+
+# 새끼 동물 {jungtiere}
+!tab 어미 | 새끼
+[[der Hund]] 개 | ~der Welpe, das Hündchen
+[[die Katze]] 고양이 | ~das Kätzchen
+[[die Kuh]] 소 | ~das Kalb
+[[das Pferd]] 말 | ~das Fohlen
+[[das Schaf]] 양 | ~das Lamm
+[[das Huhn]] 닭 | ~das Küken
+
+# 울음소리 {laute}
+!tab 동물 | 독일어로 적은 소리 | 문장
+개 | ~wuff, wau wau | ~Der Hund bellt.
+고양이 | ~miau | ~Die Katze miaut.
+소 | ~muh | ~Die Kuh muht.
+양 | ~mäh | ~Das Schaf blökt.
+돼지 | ~oink, grunz | ~Das Schwein grunzt.
+수탉 | ~kikeriki | ~Der Hahn kräht.
+오리 | ~quak | ~Die Ente quakt.
+
+# 문장에서 쓰기 {saetze}
+!ton1
+Hast du ein Haustier? | 반려동물 있어?
+Ich habe eine Katze. | 고양이를 한 마리 키워
+Der Hund frisst Fleisch. | 개가 고기를 먹어요 | 동물에게는 [[fressen]]을 씁니다
+Mein Lieblingstier ist der Pinguin. | 내가 제일 좋아하는 동물은 펭귄이야
+
+# 동물이 들어간 말 {redewendungen}
+!tab 표현 | 뜻
+~Schwein haben | 운이 좋다
+~einen Kater haben | 술을 마신 다음 날 숙취가 있다. [[der Kater]]는 수고양이
+~einen Bärenhunger haben | 몹시 배고프다
+~Da steppt der Bär. | 거기는 분위기가 아주 신난다
+~wie Hund und Katze sein | 사이가 나쁘다
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Der Hund isst. | Der Hund frisst. | 사람이 먹으면 [[essen]], 동물이 먹으면 [[fressen]]입니다. 사람에게 [[fressen]]을 쓰면 욕처럼 들립니다.
+Ich sehe einen Löwe. | Ich sehe einen Löwen. | [[der Löwe]], [[der Hase]], [[der Affe]], [[der Bär]], [[der Elefant]]는 1격이 아니면 [[-(e)n]]이 붙습니다. [n-변화 명사](grammatik/genitiv-n-deklination.html)
+Ich mag Hund. | Ich mag Hunde. | 종류 전체를 좋아한다고 할 때는 복수형을 씁니다.
+
+!go 단어를 외우고 확인하기 | A1 · A2 필수 단어를 하루 10개씩 외우고 테스트로 확인합니다.
+단어장 앱에서 외우기 -> ^vokalab/
+A1 · A2 필수 단어 보기 -> wortschatz/a1-a2.html
+
+!rel
+grammatik/genitiv-n-deklination.html
+wortschatz/a1-a2.html
+grundlagen/essen.html
+grundlagen/koerper.html

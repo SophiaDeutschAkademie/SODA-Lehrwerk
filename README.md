@@ -60,6 +60,7 @@ GitHub Pages로 공개하는 사이트는 저장소마다 1 GB까지입니다. 2
 ```
 index.html        표지와 목차 (표지에 「홈 화면에 앱 추가」, 표지의 학원 이름은 학원 홈페이지 sophiadeutsch.com 링크, 목차에 다섯 탭과 「공지사항」. 아래 「목차의 다섯 탭」)
 notices.json      목차 「공지사항」에 나오는 공지 (아래 「공지사항」)
+404.html          이 저장소에 없는 주소로 들어왔을 때 나오는 안내 화면 (목차 · 찾아보기 · 검색 링크)
 manifest.webmanifest  목차를 홈 화면 앱으로 설치할 때 쓰는 정보
 sitemap.xml       검색엔진에 제출하는 주소 목록 (tools/seo.py가 만듦)
 tools/seo.py      페이지마다 검색용 태그를 넣고 sitemap.xml을 만드는 스크립트
@@ -1125,6 +1126,9 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 
 | 묶음 | 주소 | 자료 |
 |---|---|---|
+| 기초 · 독일어로 말하기 · 시험 | `grundlagen/`, `auf-deutsch/`, `pruefungen/` | 손으로 쓴 글 `nachschlagen/tools/hand/`(아래 「손으로 쓰는 묶음」) |
+| 발음 | `aussprache/` | 발음 훈련(`aussprachetraining/data/laute.js`)의 소리 23가지와 입 모양 그림, 녹음 |
+| 듣기 자료 | `hoertexte/` | 듣기 훈련(`hoertraining/index.html`)의 119편. 음원을 그 자리에서 듣고 한 문장씩 다시 들을 수 있음 |
 | 문법 · 문법표 | `grammatik/`, `tabellen/` | `grammatik/lessons/`의 과와 부록 「암기 노트」. 문제도 그 자리에서 풀 수 있음 |
 | 전치사 · 전철 | `praepositionen/`, `vorsilben/` | 전치사 앱, `praefixe/src/daten/` |
 | 동사변화 | `verben/` | `formentrainer/tools/build.py`의 동사와 변화 규칙, 전철 앱의 동사 가족 |
@@ -1134,6 +1138,9 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 | 대화문 · 지문 · 쓰기 | `dialoge/`, `lesetexte/`, `schreiben/` | `sprechtraining/data/`, `lesetraining/data/`, `schreibtraining/data/` |
 
 - **다시 만들기.** `python3 nachschlagen/tools/build.py`(node와 python3만 있으면 됩니다). 위의 자료를 고치거나 더한 뒤 실행합니다. 끝에 `tools/seo.py`가 실행되어 사이트맵도 바뀝니다. `--check`는 만들지 않고 지금 페이지가 자료와 같은지만 봅니다. **만든 html은 직접 고치지 않습니다.** 자료에서 없어진 페이지는 지워집니다.
+- **손으로 쓰는 묶음(2026.12.28).** 알파벳 · 숫자, 「독일어로 안녕하세요」, 괴테 시험 일정처럼 사람들이 많이 찾지만 앱의 자료에 없던 내용입니다. 글 하나가 `nachschlagen/tools/hand/<묶음>/<이름>.txt` 파일 하나이고 파일 이름이 주소가 됩니다. 적는 법은 `nachschlagen/tools/hand.py`의 맨 위에 있습니다. 새 글은 파일을 만들고 같은 파일의 `GRUPPEN`에 이름을 넣은 뒤 build.py를 실행합니다. 없는 페이지로 가는 링크나 칸 수가 맞지 않는 표가 있으면 build.py가 멈춥니다.
+- **시험 일정 고치기.** 괴테 시험의 접수 시작일 · 시험일 · 응시료는 `nachschlagen/tools/hand/termine.json`에만 있습니다. 새 일정이 나오면 그 파일과 확인한 날(`stand`)을 고치고 build.py를 실행합니다. 일정 페이지와 A1–C1 페이지의 표가 함께 바뀝니다. 해가 바뀌면 `goethe-termine.txt`의 제목과 첫 문단도 고칩니다.
+- **소리.** 독일어 글과 똑같은 녹음을 `nachschlagen/ton/`, 발음 훈련, 표현 카드, 말하기 훈련, 어린이 교재에서 찾아 씁니다. 녹음이 없는 말은 기기에 들어 있는 독일어 음성으로 읽고, 그 기능이 없는 브라우저에서는 단추를 숨깁니다. 녹음이 없는 말의 목록은 `python3 nachschlagen/tools/build.py --ohne-ton`, 녹음을 만들어 넣는 법은 `nachschlagen/tools/ton.py`의 맨 위에 있습니다. 지금은 글자 이름 30개, 숫자 0–20과 십 단위, 핵심 표현 29개를 녹음했습니다(ElevenLabs `eleven_v4`, 목소리 Mila).
 - **제목과 주소.** 손으로 쓰는 제목 · 설명 · 주소는 `nachschlagen/tools/texte.py`, 묶음마다 무엇을 보일지는 `nachschlagen/tools/seiten.py`에 있습니다. 제목은 학생이 검색 칸에 쓰는 말(「독일어 형용사 어미변화 표」, 「독일어 gehen 동사변화」)로 시작하고 링크 이름과 같은 형식(`… | SODA 앱 이름 레벨`)으로 끝납니다. **주소는 한번 올리면 바꾸지 않습니다.** 검색엔진이 주소로 페이지를 기억합니다.
 - **날짜.** `nachschlagen/tools/daten.json`에 페이지마다 처음 올린 날과 내용이 바뀐 날이 있습니다. 사이트맵과 구조화 데이터가 이 날짜를 씁니다. 모양(`seite.css`)만 바꾸면 날짜는 그대로입니다.
 - **모양.** `nachschlagen/seite.css`는 직접 고칩니다. `lektion.css`(교재 앱의 스타일 + `tools/lektion.zusatz.css`)와 `seite.js`(`tools/seite.src.js` + 접속자 신호 코드)는 build.py가 만듭니다. 그래서 `tools/presence.py`의 코드를 바꿨을 때도 build.py를 다시 실행합니다.
@@ -1171,8 +1178,8 @@ Lehrbuch 묶음의 교재(어린이, 청소년, 성인, 대학생, 직장인)에
 - **공부법 글 페이지**: `lernmethoden/build.py`가 앱(`lernmethoden/index.html`)과 함께 글마다 본문이 HTML에 그대로 들어 있는 페이지 `lernmethoden/a/<글 id>.html`을 만듭니다. 앱 안의 글은 주소가 `#a/…`라서 검색엔진이 글 하나하나를 따로 찾지 못하기 때문입니다. 원고를 고치면 `python3 lernmethoden/build.py`만 실행하면 되고, 끝날 때 `tools/seo.py`도 자동으로 실행됩니다.
 - **자바스크립트를 쓰지 않는 검색엔진**: 화면을 자바스크립트로만 그리는 앱에는 `<noscript>` 안에 앱의 이름 · 설명과 찾아보기로 가는 링크를 넣습니다(`tools/seo.py`의 `OHNE_JS`). 보통 화면에는 나오지 않습니다. `grammatik/`과 `hoertraining/`의 `index.html`이 바뀌면 `seo.py`가 `sw.js`의 VERSION도 맞춥니다.
 - **링크 미리보기 그림**: `assets/og/<폴더>.jpg`(1200×630)가 있으면 카카오톡 · 스레드 · Teams에서 크게 나옵니다. `python3 tools/og.py`로 만듭니다(Playwright와 Chrome 필요). 모의고사 저장소의 페이지도 이 그림의 주소를 씁니다. 개수는 자주 바뀌므로 그림에 적지 않습니다.
-- **학원과 학원 채널 잇기(2026.12.27)**: `tools/seo.py`의 `KANAL`에 학원 인스타그램 · 스레드 · 네이버 블로그 주소가 있습니다. 목차, 찾아보기, 공부법 글 페이지의 구조화 데이터에 학원 정보의 `sameAs`로 들어가서, 검색엔진이 이 계정들과 학원을 같은 곳으로 알아보게 합니다. 계정 주소가 바뀌면 `KANAL`을 고치고 `python3 nachschlagen/tools/build.py`와 `python3 lernmethoden/build.py`를 실행합니다(화면에 보이는 링크는 `nachschlagen/tools/build.py`의 `SNS`, `lernmethoden/build.py`의 `SNS`, `index.html`의 `.sns`). 공부법 글의 링크를 누른 수는 `sns/instagram/lernmethoden`, `sns/threads/lernmethoden`, 홈 맨 아래 링크는 `sns/instagram`, `sns/threads`로 남습니다.
-- **sitemap.xml**: 목차, 앱 첫 화면 24개, 청소년·성인·대학생·직장인 교재의 과 화면 186개, 공부법 글 51편, 찾아보기 957장의 주소입니다. 맨 위 저장소 `sophiadeutschakademie.github.io`가 이 파일과 모의고사 두 저장소의 사이트맵을 모아 `https://sophiadeutschakademie.github.io/sitemap.xml` 하나로 만듭니다. 네이버 서치어드바이저와 구글 서치 콘솔에는 그 파일을 제출해 두었습니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
+- **학원과 학원 채널 잇기(2026.12.27)**: `tools/seo.py`의 `KANAL`에 학원 인스타그램 · 스레드 · 네이버 블로그 주소가 있습니다. 목차, 찾아보기, 공부법 글 페이지의 구조화 데이터에 학원 정보의 `sameAs`로 들어가서, 검색엔진이 이 계정들과 학원을 같은 곳으로 알아보게 합니다. 계정 주소가 바뀌면 `KANAL`을 고치고 `python3 nachschlagen/tools/build.py`와 `python3 lernmethoden/build.py`를 실행합니다(화면에 보이는 링크는 `nachschlagen/tools/build.py`의 `SNS`, `lernmethoden/build.py`의 `SNS`, `index.html`의 `.sns`). 공부법 글의 링크를 누른 수는 `sns/instagram/lernmethoden`, `sns/threads/lernmethoden`, `sns/blog/lernmethoden`, 홈 맨 아래 링크는 `sns/instagram`, `sns/threads`, `sns/blog`로 남습니다. 네이버 블로그 링크는 2026.12.28에 홈과 공부법 글에 넣었습니다.
+- **sitemap.xml**: 목차, 앱 첫 화면 24개, 청소년·성인·대학생·직장인 교재의 과 화면 186개, 공부법 글 51편, 찾아보기 1,143장의 주소입니다. 맨 위 저장소 `sophiadeutschakademie.github.io`가 이 파일과 모의고사 두 저장소의 사이트맵을 모아 `https://sophiadeutschakademie.github.io/sitemap.xml` 하나로 만듭니다. 네이버 서치어드바이저와 구글 서치 콘솔에는 그 파일을 제출해 두었습니다. 날짜(lastmod)는 고친 파일만 오늘 날짜로 바뀝니다. 얕은 복제(`git clone --depth 1`)에서는 git 기록으로 파일별 날짜를 알 수 없어서, 바뀌지 않은 페이지는 이미 올라가 있는 sitemap.xml의 날짜를 그대로 둡니다.
 
 사이트 소유 확인은 네이버와 구글 모두 맨 위 저장소 `sophiadeutschakademie.github.io`의 첫 화면에서 합니다(구글 서치 콘솔은 2026.12.25에 `https://sophiadeutschakademie.github.io/`로 등록). 이 저장소에서 따로 확인해야 할 때만 `tools/seo.py`의 `VERIFY`에 코드를 적고 스크립트를 실행합니다.
 

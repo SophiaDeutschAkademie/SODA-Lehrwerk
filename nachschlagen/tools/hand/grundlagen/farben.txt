@@ -1,0 +1,82 @@
+titel: 독일어 색깔
+zusatz: 색 이름 16개와 발음, 문장에서 쓰는 법
+kurz: 색깔
+notiz: rot, blau, gelb …
+zeile: 기초 단어 · A1
+app: SODA Vokalab A1
+lv: A1
+lead: 색 이름은 형용사라서 소문자로 쓰고, 명사 앞에서는 어미가 붙습니다. [[rosa]]와 [[lila]]는 어미가 붙지 않습니다.
+desc: 독일어 색깔 이름 16개를 음성으로 듣습니다. 연한 색과 진한 색을 말하는 법, ein rotes Auto처럼 어미가 붙는 규칙, 색을 묻고 답하는 문장, blau sein 같은 색깔 관용구까지 정리했습니다.
+---
+# 색 이름 {farben}
+!kachel 4
+rot | 빨간색 | #D23A33
+orange | 주황색 | #EF8A2B
+gelb | 노란색 | #F6CF3A
+grün | 초록색 | #3F9A56
+blau | 파란색 | #2F66C4
+türkis | 청록색 | #2FB3B0
+lila | 보라색 | #9A62B8
+rosa | 연분홍색 | #F4B9C9
+pink | 진분홍색 | #E8448B
+braun | 갈색 | #85573A
+beige | 베이지색 | #E3D4B8
+schwarz | 검은색 | #1C1C1C
+grau | 회색 | #92969C
+weiß | 흰색 | #FFFFFF
+silbern | 은색 | #C3C8CE
+golden | 금색 | #CFA545
+
+연한 색에는 [[hell-]], 진한 색에는 [[dunkel-]]을 앞에 붙입니다.
+
+!ton
+hellblau | 하늘색, 연한 파란색
+dunkelblau | 남색, 진한 파란색
+hellgrün | 연두색
+dunkelrot | 진한 빨간색
+
+# 문장에서 쓰는 법 {satz}
+[[sein]] 뒤에서는 그대로 쓰고, 명사 앞에서는 어미를 붙입니다.
+
+!tab 자리 | 독일어 | 뜻
+[[sein]] 뒤 | ~~Das Auto ist rot. | 그 자동차는 빨간색이에요
+명사 앞 | ~~das rote Auto | 그 빨간 자동차
+부정관사와 함께 | ~~ein rotes Auto | 빨간 자동차 한 대
+
+어미는 [형용사 어미변화 표](grammatik/adjektivdeklination-schwach.html)를 따릅니다. [[rosa]], [[lila]]처럼 모음 [[-a]]로 끝나는 색은 어미가 붙지 않습니다: [[ein rosa Kleid]], [[eine lila Tasche]].
+
+# 색 묻고 답하기 {fragen}
+!ton1
+Welche Farbe hat dein Auto? | 네 자동차는 무슨 색이야?
+Es ist blau. | 파란색이야
+Was ist deine Lieblingsfarbe? | 무슨 색을 제일 좋아해?
+Meine Lieblingsfarbe ist Grün. | 나는 초록색을 제일 좋아해
+Haben Sie das auch in Schwarz? | 이거 검은색으로도 있어요?
+
+「초록색」이라는 색의 이름을 말할 때는 명사가 되어 대문자로 씁니다: [[Meine Lieblingsfarbe ist Grün]], [[in Schwarz]].
+
+# 색깔이 들어간 말 {redewendungen}
+!tab 표현 | 뜻
+~blau sein | 술에 취하다
+~blaumachen | 학교나 직장을 이유 없이 빠지다
+~schwarzfahren | 표 없이 버스나 기차를 타다
+~rot werden | 얼굴이 빨개지다
+~ins Schwarze treffen | 정확히 맞히다
+~grün hinter den Ohren sein | 아직 경험이 없다
+~Das ist im grünen Bereich. | 문제없어요, 괜찮아요
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Mein Auto ist Blau. | Mein Auto ist blau. | 형용사로 쓸 때는 소문자입니다.
+ein rosaes Kleid | ein rosa Kleid | [[rosa]]와 [[lila]]에는 어미가 붙지 않습니다.
+Was Farbe hat dein Auto? | Welche Farbe hat dein Auto? | 「어떤 색」은 [[welche Farbe]]입니다.
+
+!go 형용사 어미 연습하기 | 색 이름을 명사 앞에 넣어 어미를 바로 채점받습니다.
+변화 훈련에서 형용사 어미 연습 -> ^formentrainer/
+형용사 어미변화 표 보기 -> grammatik/adjektivdeklination-schwach.html
+
+!rel
+grammatik/adjektivdeklination-schwach.html
+grundlagen/essen.html
+ausdruecke/einkaufen.html
+wortschatz/a1-a2-adjektive.html

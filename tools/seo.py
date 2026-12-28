@@ -241,13 +241,13 @@ OHNE_JS = {
     'fehlerklinik/index.html': [('nachschlagen/grammatik/', '독일어 문법 총정리 A1–C1'), ('nachschlagen/praepositionen/', '독일어 전치사 정리'), ('nachschlagen/unterschiede/', '독일어 비슷한 단어 차이')],
     'satzwerkstatt/index.html': [('nachschlagen/grammatik/wortstellung-fragen.html', '독일어 어순과 의문문'), ('nachschlagen/grammatik/nebensaetze.html', '독일어 종속접속사와 종속절 어순'), ('nachschlagen/tabellen/konnektoren.html', '독일어 접속사 표 총정리')],
     'lesetraining/index.html': [('nachschlagen/lesetexte/', '독일어 독해 지문과 해석 A1–C1'), ('nachschlagen/wortschatz/', '독일어 단어 목록')],
-    'hoertraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석'), ('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
+    'hoertraining/index.html': [('nachschlagen/hoertexte/', '독일어 듣기 연습: 음원과 스크립트, 해석 A1–C1'), ('nachschlagen/dialoge/', '독일어 회화 대화문과 해석')],
     'schreibtraining/index.html': [('nachschlagen/schreiben/', '독일어 쓰기 예시와 해석 A1–C1'), ('nachschlagen/ausdruecke/beruf-mail-anrede-gruss.html', '독일어 이메일 인사말과 끝인사')],
-    'sprechtraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석 A1–C1'), ('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
-    'aussprachetraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석 A1–C1'), ('nachschlagen/wortschatz/', '독일어 단어 목록')],
-    'diktattraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석'), ('nachschlagen/wortschatz/', '독일어 단어 목록')],
+    'sprechtraining/index.html': [('nachschlagen/dialoge/', '독일어 회화 대화문과 해석 A1–C1'), ('nachschlagen/auf-deutsch/', '안녕하세요 · 감사합니다 · 사랑해를 독일어로'), ('nachschlagen/ausdruecke/', '독일어 회화 표현 모음')],
+    'aussprachetraining/index.html': [('nachschlagen/aussprache/', '독일어 발음 듣기: 소리 23가지 규칙과 연습 단어'), ('nachschlagen/grundlagen/alphabet.html', '독일어 알파벳 읽기와 발음')],
+    'diktattraining/index.html': [('nachschlagen/hoertexte/', '독일어 듣기 연습: 음원과 스크립트, 해석 A1–C1'), ('nachschlagen/grundlagen/zahlen.html', '독일어 숫자 읽기와 발음')],
     'nuancentraining/index.html': [('nachschlagen/unterschiede/', '독일어 비슷한 단어 차이 A1–C1')],
-    'vokalab/index.html': [('nachschlagen/wortschatz/', '독일어 단어 목록 A1–C1과 분야별 용어'), ('pdf/', '독일어 단어장 PDF')],
+    'vokalab/index.html': [('nachschlagen/wortschatz/', '독일어 단어 목록 A1–C1과 분야별 용어'), ('nachschlagen/grundlagen/', '독일어 기초: 숫자 · 요일 · 색깔 · 가족 · 음식'), ('pdf/', '독일어 단어장 PDF')],
     'praepositionen/index.html': [('nachschlagen/praepositionen/', '독일어 전치사 80개의 뜻과 격'), ('nachschlagen/tabellen/praepositionen.html', '독일어 전치사 표 총정리')],
     'praefixe/index.html': [('nachschlagen/vorsilben/', '독일어 전철(접두사) 정리'), ('nachschlagen/verben/', '독일어 동사변화표')],
     'ausdruecke/index.html': [('nachschlagen/verbindungen/', '독일어 동사와 전치사, 명사와 동사 결합 목록'), ('nachschlagen/ausdruecke/', '독일어 회화 · 구어 · 비즈니스 표현 모음')],
@@ -435,7 +435,7 @@ def main():
     if os.path.exists(reg):
         for p, (_, changed, _h) in json.load(open(reg, encoding='utf-8')).items():
             if os.path.exists(os.path.join(ROOT, 'nachschlagen', p)):
-                urls.append((url_of('nachschlagen/' + p), changed, '0.8' if p.endswith('index.html') else '0.7' if p.split('/')[0] in ('grammatik', 'tabellen', 'praepositionen', 'verben') else '0.6'))
+                urls.append((url_of('nachschlagen/' + p), changed, '0.8' if p.endswith('index.html') else '0.7' if p.split('/')[0] in ('grundlagen', 'auf-deutsch', 'aussprache', 'pruefungen', 'grammatik', 'tabellen', 'praepositionen', 'verben') else '0.6'))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, d, pr in urls:

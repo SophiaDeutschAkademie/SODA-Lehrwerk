@@ -1,0 +1,102 @@
+titel: 독일어 키보드
+zusatz: ä ö ü ß 입력 방법과 복사하기
+kurz: 독일어 키보드
+notiz: ä ö ü ß 입력 · 복사
+zeile: 기초
+app: SODA Lehrwerk
+lead: 독일어 글자를 바로 복사하거나 이 페이지에서 입력할 수 있습니다. 자주 쓴다면 휴대폰과 컴퓨터에 독일어 자판을 추가하세요.
+desc: 독일어 움라우트 ä ö ü와 에스체트 ß를 눌러서 바로 복사합니다. 아이폰 · 갤럭시 · 윈도우 · 맥에서 독일어 키보드를 추가하는 법, 자판 배열과 골뱅이 위치, 움라우트 없이 쓰는 법을 정리했습니다.
+---
+# 눌러서 복사하기 {kopieren}
+글자를 누르면 복사됩니다. 쓸 곳에 붙여 넣으세요.
+
+!kopie ä ö ü ß Ä Ö Ü ẞ „ “ €
+
+# 여기에서 입력하기 {schreiben}
+보통 자판으로 쓰다가 필요한 글자만 단추로 넣습니다. 쓴 글은 어디에도 저장하지 않습니다.
+
+!schreiben ä ö ü ß Ä Ö Ü
+
+# 휴대폰에서 쓰기 {handy}
+## 자판을 바꾸지 않고 쓰기
+영어 자판에서 글자를 길게 누르면 비슷한 글자가 나옵니다. [[a]]를 길게 누르면 [[ä]], [[o]]는 [[ö]], [[u]]는 [[ü]], [[s]]는 [[ß]]입니다.
+
+## 아이폰에 독일어 키보드 추가하기
+1. 설정에서 「일반」을 누릅니다.
+2. 「키보드」를 누르고, 다시 「키보드」를 누릅니다.
+3. 「새로운 키보드 추가」에서 「독일어(독일)」를 고릅니다.
+4. 자판의 지구본 단추를 눌러 바꿔 가며 씁니다.
+
+## 갤럭시에 독일어 키보드 추가하기
+1. 설정의 「일반」에서 「삼성 키보드 설정」을 엽니다.
+2. 「언어 및 키보드 형식」에서 「입력 언어 관리」를 누릅니다.
+3. [[Deutsch]]를 찾아 내려받고 켭니다.
+4. 스페이스 바를 옆으로 밀어 언어를 바꿉니다.
+
+메뉴 이름은 기종과 버전에 따라 조금 다를 수 있습니다. 찾기 어려우면 설정의 검색 칸에 「키보드」를 입력하세요.
+
+# 컴퓨터에서 쓰기 {computer}
+## 윈도우에 독일어 자판 추가하기
+1. 설정에서 「시간 및 언어」, 「언어 및 지역」을 차례로 엽니다.
+2. 「언어 추가」를 누르고 「독일어(독일)」를 설치합니다.
+3. <kbd>Windows</kbd> + <kbd>Space</kbd>를 눌러 자판을 바꿉니다.
+
+## 맥에서 쓰기
+!tab 글자 | 누르는 키
+[[ä]] · [[ö]] · [[ü]] | <kbd>Option</kbd> + <kbd>U</kbd>를 누르고 뗀 다음 <kbd>A</kbd> · <kbd>O</kbd> · <kbd>U</kbd>
+[[ß]] | <kbd>Option</kbd> + <kbd>S</kbd>
+
+영어 자판에서 글자를 길게 눌러도 됩니다. 독일어 자판은 「시스템 설정」의 「키보드」에서 「입력 소스」를 눌러 추가합니다.
+
+## 워드에서만 쓰기
+영어 입력 상태에서 씁니다.
+
+!tab 글자 | 누르는 키
+[[ä]] · [[ö]] · [[ü]] | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>:</kbd> 다음에 <kbd>A</kbd> · <kbd>O</kbd> · <kbd>U</kbd>
+[[ß]] | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>&</kbd> 다음에 <kbd>S</kbd>
+
+# 독일어 자판의 배열 {layout}
+독일어 자판은 [[Y]]와 [[Z]]의 자리가 서로 바뀌어 있습니다. 그래서 첫 줄의 글자를 따서 QWERTZ 자판이라고 부릅니다. 한국에서 쓰는 키보드에 독일어 자판을 설정하면 각 글자는 다음 키에 있습니다.
+
+!tab 넣을 글자 | 키보드에 적힌 키
+[[z]] | <kbd>Y</kbd>
+[[y]] | <kbd>Z</kbd>
+[[ü]] | <kbd>[</kbd>
+[[ö]] | <kbd>;</kbd>
+[[ä]] | <kbd>'</kbd>
+[[ß]] | <kbd>-</kbd>
+- (붙임표) | <kbd>/</kbd>
+? | <kbd>Shift</kbd> + <kbd>-</kbd>
+: | <kbd>Shift</kbd> + <kbd>.</kbd>
+; | <kbd>Shift</kbd> + <kbd>,</kbd>
+/ | <kbd>Shift</kbd> + <kbd>7</kbd>
+" | <kbd>Shift</kbd> + <kbd>2</kbd>
+( · ) | <kbd>Shift</kbd> + <kbd>8</kbd> · <kbd>Shift</kbd> + <kbd>9</kbd>
+@ (골뱅이) | 윈도우 <kbd>AltGr</kbd> + <kbd>Q</kbd>, 맥 <kbd>Option</kbd> + <kbd>L</kbd>
+€ | 윈도우 <kbd>AltGr</kbd> + <kbd>E</kbd>, 맥 <kbd>Option</kbd> + <kbd>E</kbd>
+
+<kbd>AltGr</kbd>는 스페이스 바 오른쪽의 <kbd>Alt</kbd>입니다. 듣지 않으면 <kbd>Ctrl</kbd> + <kbd>Alt</kbd>를 함께 누르세요.
+
+# 움라우트를 쓸 수 없을 때 {ersatz}
+이메일 주소나 예약 사이트처럼 독일어 글자를 넣을 수 없는 곳에서는 두 글자로 바꿔 씁니다.
+
+!tab 글자 | 바꿔 쓰기 | 보기
+[[ä]] | ae | ~Mädchen → Maedchen
+[[ö]] | oe | ~Köln → Koeln
+[[ü]] | ue | ~Müller → Mueller
+[[ß]] | ss | ~Straße → Strasse
+
+점만 빼고 [[Koln]], [[Muller]]라고 쓰면 다른 글자가 되므로 틀린 표기입니다. [[schon]](벌써)과 [[schön]](아름다운)처럼 점 하나로 뜻이 달라지는 낱말도 많습니다.
+
+# 노트북으로 보는 시험이라면 {pruefung}
+서울에서 보는 괴테 B1, B2, C1 시험은 노트북으로 봅니다. 쓰기 답안을 독일어 자판으로 입력하므로 시험 전에 [[Y]]와 [[Z]], 움라우트, 물음표의 자리에 익숙해져야 합니다. [종이 시험과 디지털 시험의 차이](^lernmethoden/a/pruefungen-4.html)와 [괴테 시험 일정](pruefungen/goethe-termine.html)을 함께 확인하세요.
+
+!go 독일어로 입력하는 연습하기 | 문장을 듣고 받아쓰면 철자와 자판을 함께 익힙니다. 움라우트 단추가 있어 독일어 자판이 없어도 됩니다.
+받아쓰기 훈련 열기 -> ^diktattraining/
+쓰기 훈련 열기 -> ^schreibtraining/
+
+!rel
+grundlagen/alphabet.html
+aussprache/ue.html
+pruefungen/goethe-termine.html
+schreiben/

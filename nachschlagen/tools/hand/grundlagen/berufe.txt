@@ -1,0 +1,93 @@
+titel: 독일어 직업
+zusatz: 직업 이름 40개와 직업 묻고 답하기
+kurz: 직업
+notiz: Lehrer, Ärztin, Koch …
+zeile: 기초 단어 · A1–A2
+app: SODA Vokalab A1–A2
+lv: A1
+lead: 독일어 직업 이름은 남자와 여자를 나눠 말합니다. 여자는 대개 뒤에 [[-in]]을 붙이고, 「저는 교사예요」처럼 말할 때는 관사를 쓰지 않습니다.
+desc: 독일어 직업 이름 40개를 남성형과 여성형으로 정리했습니다. 직업이 어떻게 되세요를 묻는 말, Ich bin Lehrerin처럼 관사 없이 답하는 법, 어디에서 일하는지 말하는 문장을 음성으로 배웁니다.
+---
+# 직업을 묻는 말 {fragen}
+!ton1
+Was sind Sie von Beruf? | 직업이 어떻게 되세요? | 존댓말
+Was machen Sie beruflich? | 어떤 일을 하세요? | 존댓말
+Was machst du beruflich? | 무슨 일 해? | 반말
+
+# 답하는 말 {antworten}
+!ton1
+Ich bin Lehrerin. | 저는 교사예요 | 관사를 쓰지 않습니다
+Ich arbeite als Koch. | 저는 요리사로 일해요
+Ich arbeite bei einer Bank. | 저는 은행에서 일해요 | 회사와 기관은 [[bei]]
+Ich arbeite in einem Krankenhaus. | 저는 병원에서 일해요 | 건물과 장소는 [[in]]
+Ich studiere Musik. | 저는 음악을 전공해요 | 대학생
+Ich gehe noch zur Schule. | 저는 아직 학교에 다녀요 | 초중고 학생
+Ich suche gerade Arbeit. | 저는 지금 일자리를 찾고 있어요
+
+!dia
+Frau Weber: Was sind Sie von Beruf? | 직업이 어떻게 되세요?
+Mina: Ich bin Krankenpflegerin. Und Sie? | 저는 간호사예요. 선생님은요?
+Frau Weber: Ich arbeite als Ingenieurin. | 저는 엔지니어로 일해요.
+
+# 직업 이름: 남성형과 여성형 {liste}
+!tab 뜻 | 남성형 | 여성형
+교사, 선생님 | ~der Lehrer | ~die Lehrerin
+의사 | ~der Arzt | ~die Ärztin
+치과 의사 | ~der Zahnarzt | ~die Zahnärztin
+간호사 | ~der Kranken{-}pfleger | ~die Kranken{-}pflegerin
+약사 | ~der Apotheker | ~die Apothekerin
+엔지니어 | ~der Ingenieur | ~die Ingenieurin
+프로그래머 | ~der Program{-}mierer | ~die Program{-}miererin
+건축가 | ~der Architekt | ~die Architek{-}tin
+변호사 | ~der Rechts{-}anwalt | ~die Rechts{-}anwältin
+요리사 | ~der Koch | ~die Köchin
+제빵사 | ~der Bäcker | ~die Bäckerin
+종업원 | ~der Kellner | ~die Kellnerin
+판매원 | ~der Verkäufer | ~die Verkäu{-}ferin
+미용사 | ~der Friseur | ~die Friseurin
+경찰관 | ~der Polizist | ~die Polizistin
+소방관 | ~der Feuerwehr{-}mann | ~die Feuerwehr{-}frau
+버스 기사 | ~der Busfahrer | ~die Busfahrerin
+조종사 | ~der Pilot | ~die Pilotin
+농부 | ~der Landwirt | ~die Landwirtin
+정비사 | ~der Mechaniker | ~die Mechanikerin
+전기 기사 | ~der Elektriker | ~die Elektrikerin
+음악가 | ~der Musiker | ~die Musikerin
+가수 | ~der Sänger | ~die Sängerin
+배우 | ~der Schau{-}spieler | ~die Schau{-}spielerin
+화가 | ~der Maler | ~die Malerin
+디자이너 | ~der Designer | ~die Designerin
+사진작가 | ~der Fotograf | ~die Fotografin
+기자 | ~der Journalist | ~die Journalistin
+번역가 | ~der Übersetzer | ~die Übersetzerin
+통역사 | ~der Dolmet{-}scher | ~die Dolmet{-}scherin
+작가 | ~der Schrift{-}steller | ~die Schrift{-}stellerin
+학자, 과학자 | ~der Wissen{-}schaftler | ~die Wissen{-}schaftlerin
+비서 | ~der Sekretär | ~die Sekretärin
+공무원 | ~der Beamte | ~die Beamtin
+회사원, 직원 | ~der Angestellte | ~die Angestellte
+관리자, 매니저 | ~der Manager | ~die Managerin
+운동선수 | ~der Sportler | ~die Sportlerin
+대학생 | ~der Student | ~die Studentin
+학생(초중고) | ~der Schüler | ~die Schülerin
+연금 생활자 | ~der Rentner | ~die Rentnerin
+
+[[Arzt]] → [[Ärztin]], [[Koch]] → [[Köchin]]처럼 모음이 바뀌는 낱말이 있습니다. [[Beamter]]와 [[Angestellter]]는 형용사처럼 어미가 바뀝니다: [[Ich bin Angestellter.]] / [[Ich bin Angestellte.]]
+
+요즘 간호사는 [[Pflegefachmann]], [[Pflegefachfrau]]라는 이름도 씁니다. 2020년에 시작한 새 직업 교육을 마치면 이 이름으로 자격을 받습니다.
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Ich bin ein Lehrer. | Ich bin Lehrer. | 직업을 말할 때는 관사를 쓰지 않습니다. 형용사가 있으면 씁니다: [[Ich bin ein guter Lehrer.]]
+Ich bin Student in Deutsch. | Ich studiere Deutsch. | 전공은 [[studieren]] 뒤에 바로 붙입니다.
+Ich arbeite als eine Köchin. | Ich arbeite als Köchin. | [[als]](~로서) 뒤에도 관사를 쓰지 않습니다.
+
+!go 일과 회사 표현 더 배우기 | 하는 일, 경력, 지원 동기를 말하는 문장을 봅니다.
+직장 표현 읽기 -> ausdruecke/arbeit-schule.html
+면접 표현 읽기 -> ausdruecke/beruf-bewerbung.html
+
+!rel
+ausdruecke/selbstvorstellung.html
+ausdruecke/arbeit-schule.html
+ausdruecke/beruf-bewerbung.html
+grundlagen/laender.html

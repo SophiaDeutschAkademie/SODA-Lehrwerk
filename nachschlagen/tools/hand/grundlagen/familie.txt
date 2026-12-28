@@ -1,0 +1,83 @@
+titel: 독일어 가족
+zusatz: 가족 관계 단어와 소개 문장
+kurz: 가족
+notiz: Vater, Mutter, Geschwister …
+zeile: 기초 단어 · A1
+app: SODA Vokalab A1
+lv: A1
+lead: 독일어에는 언니와 여동생, 이모와 고모를 나누는 단어가 없습니다. 나이를 말하려면 [[ältere]], [[jüngere]]를 앞에 붙입니다.
+desc: 독일어 가족 단어를 관사와 복수형까지 음성으로 듣습니다. 부모, 형제자매, 조부모, 친척, 배우자의 가족을 부르는 말과 우리는 네 식구예요, 외동이에요 같은 가족 소개 문장을 정리했습니다.
+---
+# 부모와 자녀 {eltern}
+!kachel 3
+die Familie / Familien | 가족
+die Eltern | 부모님(복수형만 씀)
+der Vater / Väter | 아버지. 부를 때는 [[Papa]]
+die Mutter / Mütter | 어머니. 부를 때는 [[Mama]]
+das Kind / Kinder | 아이, 자녀
+der Sohn / Söhne | 아들
+die Tochter / Töchter | 딸
+die Geschwister | 형제자매(복수형만 씀)
+der Bruder / Brüder | 형, 오빠, 남동생
+die Schwester / Schwestern | 누나, 언니, 여동생
+
+# 조부모와 친척 {verwandte}
+!kachel 3
+die Großeltern | 조부모(복수형만 씀)
+der Großvater / Großväter | 할아버지. 부를 때는 [[Opa]]
+die Großmutter / Großmütter | 할머니. 부를 때는 [[Oma]]
+der Enkel / Enkel | 손자
+die Enkelin / Enkelinnen | 손녀
+der Onkel / Onkel | 삼촌, 외삼촌, 고모부, 이모부
+die Tante / Tanten | 이모, 고모, 숙모
+der Cousin / Cousins | 사촌(남자)
+die Cousine / Cousinen | 사촌(여자)
+der Neffe / Neffen | 조카(남자)
+die Nichte / Nichten | 조카(여자)
+
+# 배우자와 배우자의 가족 {partner}
+!kachel 3
+der Mann / Männer | 남편, 남자
+die Frau / Frauen | 아내, 여자
+die Schwiegereltern | 시부모, 장인 장모(복수형만 씀)
+der Schwiegervater / Schwiegerväter | 시아버지, 장인
+die Schwiegermutter / Schwiegermütter | 시어머니, 장모
+der Schwager / Schwäger | 배우자의 남자 형제, 자매의 남편
+die Schwägerin / Schwägerinnen | 배우자의 여자 형제, 형제의 아내
+
+「내 남편」은 [[mein Mann]], 「내 아내」는 [[meine Frau]]입니다.
+
+# 언니와 여동생 구별하기 {alter}
+!ton1
+meine ältere Schwester | 우리 언니, 우리 누나
+meine jüngere Schwester | 내 여동생
+mein großer Bruder | 우리 형, 우리 오빠 | [[groß]](큰)를 써서 편하게 말할 때
+mein kleiner Bruder | 내 남동생 | [[klein]](작은)을 써서 편하게 말할 때
+
+# 가족을 소개하는 문장 {saetze}
+!ton1
+Haben Sie Geschwister? | 형제자매가 있으세요?
+Ich habe einen Bruder und eine Schwester. | 형 한 명과 누나 한 명이 있어요
+Ich habe keine Geschwister. | 형제자매가 없어요
+Ich bin Einzelkind. | 저는 외동이에요
+Wir sind zu viert. | 우리는 네 식구예요
+Meine Eltern wohnen in Busan. | 부모님은 부산에 사세요
+Ich bin verheiratet. | 저는 결혼했어요
+Ich bin ledig. | 저는 미혼이에요
+
+# 자주 틀리는 표현 {fehler}
+!falsch
+Ich habe zwei Schwester. | Ich habe zwei Schwestern. | 둘 이상이면 복수형을 씁니다.
+Ich habe ein Bruder. | Ich habe einen Bruder. | [[haben]] 뒤에는 4격이 옵니다. 남성 명사 앞에서는 [[einen]]입니다.
+Meine Familie ist vier. | Wir sind zu viert. | 식구 수는 [[zu zweit]], [[zu dritt]], [[zu viert]]로 말합니다.
+unsere Mutter (내 어머니) | meine Mutter | 한국어의 「우리 엄마」는 독일어로 「내 엄마」입니다.
+
+!go 소유관사와 함께 연습하기 | [[mein]]과 [[meine]]를 언제 쓰는지 표로 보고 문제를 풉니다.
+소유관사 표 보기 -> grammatik/possessivartikel.html
+자기소개 표현 -> ausdruecke/selbstvorstellung.html
+
+!rel
+grammatik/possessivartikel.html
+ausdruecke/selbstvorstellung.html
+grundlagen/berufe.html
+hoertexte/a1-familienfotos.html

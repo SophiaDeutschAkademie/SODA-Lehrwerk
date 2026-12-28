@@ -1,0 +1,61 @@
+titel: 독일어 C1
+zusatz: 수준과 공부 기간, 시험과 모의고사 PDF
+kurz: C1 수준과 시험
+notiz: 기간 · 시험 · 모의고사 PDF
+zeile: 레벨별 준비 · C1
+app: SODA Lehrwerk C1
+lv: C1
+lead: C1은 독일 대학에서 공부하거나 전문적인 일을 할 때 필요한 수준입니다. 드러나지 않은 뜻까지 읽고, 상황에 맞는 말투를 골라 씁니다.
+desc: 독일어 C1 수준과 공부 기간, 문법 범위를 정리했습니다. 괴테 C1과 telc C1 Hochschule의 시험 시간과 합격 기준 비교, 2027년 시험일, 무료 telc C1 Hochschule 모의고사 PDF 20회가 있습니다.
+---
+# C1에서 할 수 있는 것 {niveau}
+- 길고 어려운 글을 읽고 직접 쓰지 않은 뜻까지 파악합니다.
+- 표현을 찾느라 자주 멈추지 않고 말합니다.
+- 대학 강의와 전문적인 토론을 따라갑니다.
+- 복잡한 주제를 구성이 분명한 글로 씁니다.
+- 격식체와 구어체를 상황에 맞게 가려 씁니다.
+
+# 공부 기간 {dauer}
+%%dauer C1
+
+# C1 문법 {grammatik}
+%%grammatik C1
+
+C1 문법은 새 규칙보다 같은 내용을 다르게 말하는 연습입니다. 문장을 명사구로 줄이고, 조동사를 다른 표현으로 바꾸고, 수동태를 대신하는 말을 씁니다.
+
+# 바로 볼 자료 {material}
+%%material C1
+
+# 괴테 C1과 telc C1 Hochschule {pruefung}
+!tab 영역 | 괴테 C1 | telc C1 Hochschule
+읽기 | 65분 | 문법과 합쳐 90분
+듣기 | 40분 | 40분
+쓰기 | 75분, 글 2편 | 70분, 글 1편(두 주제 가운데 고름)
+말하기 | 20분 | 16분쯤, 준비 20분
+합격 | 네 영역 각각 60점 | 필기 60%와 말하기 60%
+많이 쓰는 곳 | 취업, 일부 대학 | 독일 대학
+
+독일 대학에 낼 증명서라면 telc C1 Hochschule, TestDaF, DSH, 괴테 C2 가운데 고르는 경우가 많습니다. 차이는 [독일 유학 독일어 시험](pruefungen/studium.html)에 정리했습니다.
+
+## 2027년 괴테 C1 시험일
+%%tage C1
+
+접수 시작일과 응시료는 [괴테 시험 일정 2027](pruefungen/goethe-termine.html)에 있습니다.
+
+# 무료 C1 모의고사 PDF {modelltest}
+%%modelltests C1
+
+TestDaF를 준비한다면 [TestDaF 모의고사 5회](^testdaf/)를 컴퓨터 시험 화면으로 풀 수 있습니다.
+
+# 시험 준비 순서 {plan}
+1. 낼 곳이 인정하는 시험부터 확인합니다. C1은 시험마다 쓰임이 다릅니다.
+2. [C1 필수 단어](wortschatz/c1.html)를 외울 때 함께 쓰는 동사와 전치사까지 적습니다.
+3. 긴 글은 문단마다 한 문장으로 요약하며 읽습니다. 읽기와 듣기, 쓰기에 모두 쓰이는 연습입니다.
+4. 쓰기는 [C1 예시 글](schreiben/)을 읽고 주장, 근거, 반론, 결론의 차례를 표시해 봅니다.
+5. 정체기가 오면 [긴 문장을 따라가지 못하는 이유](^lernmethoden/a/allgemein-1.html)를 읽어 보세요.
+
+!rel
+pruefungen/studium.html
+pruefungen/b2.html
+wortschatz/c1.html
+pruefungen/zertifikate.html

@@ -67,4 +67,34 @@ out.nuance = loadWindow(ls('nuancentraining/data').filter(f => f.endsWith('.js')
 out.voka = loadWindow(['vokalab/data/words.js']).VOKA_DATA;
 out.verben = loadWindow(['formentrainer/assets/data.js']).FTD.verbs;
 
+/* 발음 훈련의 소리 23가지와 입 안 그림 */
+{
+  const A = loadWindow(['aussprachetraining/data/laute.js']).AUS_DATA;
+  const M = loadWindow(['aussprachetraining/assets/mund.js']).AusMund;
+  out.laute = { units: A.units, svg: {} };
+  for (const u of A.units) for (const [n] of u.mund || []) out.laute.svg[n] = M.svg(n, '');
+}
+/* 듣기 훈련의 세트(자료는 앱 index.html 안의 routine-data) */
+{
+  const m = rd('hoertraining/index.html').match(/<script type="application\/json" id="routine-data">([\s\S]*?)<\/script>/);
+  const R = JSON.parse(m[1]);
+  out.hoer = R.sections.map(s => {
+    if (s.items.length !== 1) throw new Error('듣기 세트에 지문이 하나가 아닙니다: ' + s.id);
+    const i = R.items[s.items[0]];
+    return { id: s.id, kurz: s.description, meta: s.meta, audio: i.audio, dur: i.dur, de: i.topic, ko: i.topicKo, lage: i.situation, plays: i.plays,
+      lines: i.lines.map(l => ({ sp: l.sp, de: l.text, ko: l.ko, t: l.t })), voc: i.keyVocab, satz: i.keySentences,
+      q: i.questions.filter(q => !q.isExample).map(q => ({ de: q.de, ko: q.ko, o: (q.options || []).map(o => o.t), a: q.answer, e: q.explain })) };
+  });
+}
+
+/* 글 → 음성: 표현 카드, 말하기 훈련, 어린이 교재(부엉이 Sofi)의 음성을 글로 찾습니다(hand.py 의 pfad) */
+{
+  const M = {}, T = loadWindow(['ausdruecke/data/ton.js']).AUSD_TON;
+  for (const lv in out.sprech) for (const d of out.sprech[lv]) d.turns.forEach((t, i) => { M[t.de] = M[t.de] || `sprechtraining/assets/audio/${lv.toLowerCase()}-${String(d.no).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}.mp3`; });
+  for (const t in T) M[t] = `ausdruecke/audio/${T[t]}.mp3`;
+  const K = { put(n, d) { for (const k in d.aud || {}) { const [wer, ...r] = k.split('|'), t = r.join('|'); if (wer === 'sofi' && !M[t]) M[t] = `kinder/audio/k${String(n).padStart(2, '0')}/${d.aud[k]}.mp3`; } } };
+  for (const f of ls('kinder/data').filter(f => /^k\d+\.js$/.test(f))) vm.runInNewContext(rd('kinder/data/' + f), { KINDER: K });
+  out.ton = M;
+}
+
 process.stdout.write(JSON.stringify(out));

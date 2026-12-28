@@ -1,0 +1,85 @@
+titel: 독일어 숫자 발음
+zusatz: 0부터 100까지 듣고 읽기, 큰 수와 연도
+kurz: 숫자
+notiz: null, eins, zwei …
+zeile: 기초 · A1
+app: SODA Aussprachetraining A1
+lv: A1
+lead: 독일어 숫자를 0부터 100까지 음성으로 듣습니다. 21부터는 일의 자리를 먼저 읽습니다.
+desc: 독일어 숫자를 0부터 100까지 하나씩 듣고 읽습니다. 21을 einundzwanzig로 읽는 규칙, 철자가 바뀌는 숫자, 큰 수와 연도, 전화번호, 가격 읽는 법과 자주 틀리는 숫자를 정리했습니다.
+---
+# 0부터 20까지 {null}
+12까지는 따로 외우고, 13부터 19까지는 뒤에 [[-zehn]]을 붙입니다.
+
+%%zahlen 0 20
+
+철자가 바뀌는 숫자는 둘입니다. 16은 [[sechs]]에서 [[s]]가 빠져 [[sechzehn]], 17은 [[sieben]]에서 [[en]]이 빠져 [[siebzehn]]입니다.
+
+# 십 단위 {zehner}
+!kachel 4
+zwanzig |  | 20
+dreißig |  | 30
+vierzig |  | 40
+fünfzig |  | 50
+sechzig |  | 60
+siebzig |  | 70
+achtzig |  | 80
+neunzig |  | 90
+hundert |  | 100
+
+뒤에 [[-zig]]를 붙입니다. 30만 [[-ßig]]입니다. [[-ig]]의 [[g]]는 [[ich]]의 [[ch]]처럼 소리 냅니다.
+
+# 21부터 99까지 읽는 법 {regel}
+일의 자리, [[und]], 십의 자리 차례로 읽고 한 단어로 붙여 씁니다.
+
+!tab 숫자 | 풀어 보면 | 읽기
+21 | 1 + 20 | ~~einundzwanzig
+35 | 5 + 30 | ~~fünfunddreißig
+48 | 8 + 40 | ~~achtundvierzig
+99 | 9 + 90 | ~~neunundneunzig
+
+들을 때는 먼저 들린 숫자를 오른쪽에 적고, 뒤에 들린 숫자를 왼쪽에 적으면 덜 헷갈립니다.
+
+## 21부터 99까지 모두 듣기
+%%zahlen 21 99
+
+# 100보다 큰 수 {gross}
+!tab 숫자 | 읽기
+100 | ~~hundert
+101 | ~~hunderteins
+250 | ~~zweihundertfünfzig
+1.000 | ~~tausend
+2.500 | ~~zweitausend{-}fünfhundert
+10.000 | ~~zehntausend
+100.000 | ~~hunderttausend
+1.000.000 | ~~eine Million
+
+독일어는 천 단위에 점을, 소수에 쉼표를 씁니다. [[1.500]]은 천오백이고 [[1,5]]는 일 점 오입니다. 한국어와 반대입니다.
+
+한국어처럼 만(10.000) 단위로 끊지 않고 천 단위로 끊습니다. 10만은 「백 천」([[hunderttausend]])입니다.
+
+# 연도, 가격, 전화번호 {gebrauch}
+!tab 쓰는 곳 | 보기 | 읽기
+1999년까지의 연도 | 1998 | ~~neunzehn{-}hundert{-}achtund{-}neunzig
+2000년부터의 연도 | 2027 | ~~zweitausend{-}siebenund{-}zwanzig
+가격 | 3,50 € | ~~drei Euro fünfzig
+전화번호 | 0170 | ~~null eins sieben null
+
+연도에는 「~년에」라는 전치사를 붙이지 않습니다: [[Ich bin 1998 geboren.]] 전화번호는 한 자리씩 읽거나 두 자리씩 묶어 읽습니다. 전화에서는 [[drei]]와 헷갈리지 않게 [[zwei]]를 [[zwo]]라고도 합니다.
+
+# 자주 틀리는 숫자 {fehler}
+!falsch
+zwanzigeins (21) | einundzwanzig | 한국어처럼 십의 자리부터 읽으면 안 됩니다. [[eins]]의 [[s]]도 빠집니다.
+sechszehn (16) | sechzehn | [[s]]가 빠집니다. 60도 [[sechzig]]입니다.
+siebenzehn (17) | siebzehn | [[en]]이 빠집니다. 70도 [[siebzig]]입니다.
+dreizig (30) | dreißig | 30만 [[-ßig]]입니다.
+
+!go 숫자 규칙과 문제 풀기 | 서수, 날짜, 시간까지 문법 교재에서 이어서 배우고 문제를 풉니다.
+숫자 · 날짜 · 시간 읽는 법 -> grammatik/zahlen-datum-uhrzeit.html
+숫자 표 한눈에 보기 -> tabellen/zahlen-zeit.html
+
+!rel
+tabellen/zahlen-zeit.html
+grammatik/zahlen-datum-uhrzeit.html
+grundlagen/monate.html
+ausdruecke/uhrzeit-datum.html

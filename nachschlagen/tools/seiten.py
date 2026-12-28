@@ -10,6 +10,7 @@ import json
 import os
 import re
 import struct
+import subprocess
 from urllib.parse import quote
 
 import texte
@@ -53,6 +54,60 @@ def josa(w, a, b):
     x = re.sub(r'[^가-힣A-Za-zÄÖÜäöüß]', '', plain(w))[-1:]
     c = ord(x) - 0xAC00 if x else 0
     return a if (0 <= c < 11172 and c % 28) or x in 'nml' and x else b
+
+
+# ───────────────────────── 소리 ─────────────────────────
+LAUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>'
+_GIT = set()
+
+
+def gibt(path):
+    """저장소에 있는 파일인지. 음성과 그림을 내려받지 않은 복제(sparse)에서도 알 수 있게 git 의 목록을 함께 봅니다."""
+    if not _GIT:
+        _GIT.update(subprocess.run(['git', '-C', B.ROOT, 'ls-files', '-z'], capture_output=True).stdout.decode().split('\0'))
+    return path in _GIT or os.path.exists(os.path.join(B.ROOT, path))
+
+
+def inhalt(path):
+    """파일의 내용. 내려받지 않은 그림은 git 에서 읽습니다(그냥 건너뛰면 페이지에서 그림이 빠집니다)."""
+    voll = os.path.join(B.ROOT, path)
+    if os.path.exists(voll):
+        return open(voll, 'rb').read()
+    return subprocess.run(['git', '-C', B.ROOT, 'show', 'HEAD:' + path], capture_output=True, check=True).stdout
+
+
+def mp3(path):
+    if not gibt(path):
+        raise SystemExit('음성이 없습니다: ' + path)
+    return UP + quote(path)
+
+
+def ton(path, text):
+    """누르면 들려주는 동그란 단추"""
+    return '<button type="button" class="ns-ton" data-ton="%s" aria-label="%s 듣기">%s</button>' % (att(mp3(path)), att(plain(text)), LAUT)
+
+
+def sag(text):
+    """녹음이 없는 말에 붙이는 같은 모양의 단추. 기기에 들어 있는 독일어 음성으로 읽습니다(seite.src.js). 그런 음성을 쓸 수 없는 브라우저에서는 숨습니다."""
+    t = att(plain(text))
+    return '<button type="button" class="ns-ton" data-sag="%s" aria-label="%s 듣기">%s</button>' % (t, t, LAUT)
+
+
+def pdfliste(satz, *files):
+    """목록 페이지 맨 앞의 「PDF로 받기」. 이름 · 쪽수 · 누른 수의 이름은 PDF 페이지(pdf/index.html)에서 읽습니다."""
+    s, li = rd('pdf/index.html'), ''
+    for f in files:
+        m = re.search(r'<a class="pd-\w+" href="\.\./%s[^"]*" download="([^"]*)" aria-label="(.*?) PDF 받기, ([\d,]+)쪽, [^"]*" data-goatcounter-click="([^"]*)" data-goatcounter-title="([^"]*)"' % re.escape(f), s)
+        if not m:
+            raise SystemExit('pdf/index.html 에 없는 PDF: ' + f)
+        li += '<li><a href="%s" download="%s" data-goatcounter-click="%s" data-goatcounter-title="%s">%s <small>%s쪽</small></a></li>' % ((UP + f,) + tuple(m.group(i) for i in (1, 4, 5, 2, 3)))
+    return '<section id="pdf"><h2>PDF로 받기</h2><p>%s</p><ul class="ns-chips">%s</ul></section>' % (satz, li)
+
+
+def tonliste(rows, cls=''):
+    """소리가 붙은 낱말 · 문장 목록: [(음성 경로, 독일어 html, 뜻)]"""
+    return '<ul class="ns-tl%s">%s</ul>' % (' ' + cls if cls else '', ''.join(
+        '<li>%s<div><p lang="de">%s</p><p>%s</p></div></li>' % (ton(a, d), d, k) for a, d, k in rows))
 
 
 # ───────────────────────── html 다루기(문법 과) ─────────────────────────
@@ -170,10 +225,11 @@ def app_daten():
 
 def grammatik(D, files):
     L, U, lk, pdf = app_daten()
-    c = cat('grammatik', '문법', 'Grammatik', '독일어 문법 총정리', 'A1부터 C1까지 46과', 'SODA Syntalab A1–C1',
-            '독일어 문법을 A1부터 C1까지 46과로 정리했습니다. 관사와 격변화, 동사변화, 어순, 전치사, 접속사, 형용사 어미, 관계문, 접속법, 수동태, 명사체를 표와 예문, 확인 문제로 배웁니다.',
+    c = cat('grammatik', '문법', 'Grammatik', '독일어 문법 총정리', 'A1부터 C1까지 46과와 PDF', 'SODA Syntalab A1–C1',
+            '독일어 문법을 A1부터 C1까지 46과로 총정리했습니다. 관사와 격변화, 동사변화, 어순, 전치사, 접속사, 형용사 어미, 관계문, 접속법, 수동태를 표와 예문, 문제로 배우고 교재와 연습 PDF를 무료로 받습니다.',
             '독일어 문법을 처음부터 차례로 읽거나 필요한 과만 골라 봅니다. 과마다 표와 예문, 바로 푸는 문제가 있습니다.',
             [('grammatik/', '문법 교재 앱 열기'), ('pdf/', 'PDF로 내려받기')])
+    c['intro'] = pdfliste('아래 46과를 책으로 묶은 PDF입니다. 로그인하지 않아도 받을 수 있고, 한 과만 받으려면 그 과의 페이지에서 PDF 단추를 누르세요.', 'grammatik-pdf/syntalab.pdf', 'grammatik-pdf/uebungen.pdf', 'grammatik-pdf/syntalab-c1.pdf', 'grammatik-pdf/uebungen-c1.pdf')
     c['top'] = []
     for n in sorted(texte.GRAMMATIK):
         s, h1, sub, desc = texte.GRAMMATIK[n]
@@ -228,10 +284,11 @@ def wahl(m):
 
 
 def tabellen(D, files):
-    c = cat('tabellen', '문법표', 'Tabellen', '독일어 문법표 모음', '격변화 · 동사변화 · 형용사 어미', 'SODA Syntalab A1–C1',
-            '독일어 격변화 표, 동사변화표, 형용사 어미변화 표, 관사 표, 대명사 표, 전치사 표, 접속사 표를 주제별로 한 페이지씩 모았습니다. 외워야 할 표만 골라 볼 수 있습니다.',
+    c = cat('tabellen', '문법표', 'Tabellen', '독일어 문법표 모음', '격변화 · 동사변화 · 형용사 어미 PDF', 'SODA Syntalab A1–C1',
+            '독일어 격변화 표, 동사변화표, 형용사 어미변화 표, 관사 표, 대명사 표, 전치사 표, 접속사 표를 주제별로 한 페이지씩 모았습니다. 모든 표를 담은 암기 노트 PDF도 무료로 받을 수 있습니다.',
             '외워 두어야 할 변화표와 목록만 주제별로 모았습니다. 설명이 필요하면 표 아래의 링크로 그 과를 엽니다.',
             [('grammatik/#/anhang', '암기 노트 앱 열기'), ('pdf/', 'PDF로 내려받기')])
+    c['intro'] = pdfliste('아래 표를 모두 담은 인쇄용 PDF입니다. 로그인하지 않아도 받을 수 있습니다.', 'grammatik-pdf/syntalab-anhang.pdf')
     h = json.loads(rd('grammatik/lessons/anhang.json'))
     for i, (s, h1, sub, desc) in enumerate(texte.TABELLEN):
         a = h.index('<section id="ax-%d">' % (i + 1))
@@ -254,7 +311,7 @@ def tabellen(D, files):
             body += '<section id="%s"><h2>%s</h2>%s%s</section>' % (tid, name, t[m.end():], more)
             toc.append((tid, plain(name)))
         body += go('표를 외웠는지 확인하기', '변화 훈련에서 문장 속 빈칸을 채우며 외운 표를 확인합니다. 틀린 칸은 다시 나옵니다.',
-                   btn(UP + 'formentrainer/', '변화 훈련 시작하기') + btn(UP + 'grammatik-pdf/syntalab-anhang.pdf' if os.path.exists(os.path.join(B.ROOT, 'grammatik-pdf/syntalab-anhang.pdf')) else UP + 'pdf/', 'PDF로 저장하기', True))
+                   btn(UP + 'formentrainer/', '변화 훈련 시작하기') + btn(UP + 'grammatik-pdf/syntalab-anhang.pdf' if gibt('grammatik-pdf/syntalab-anhang.pdf') else UP + 'pdf/', 'PDF로 저장하기', True))
         FIND['tab', s] = page(c, s, h1, sub, 'SODA Syntalab', desc, body, eyebrow='Tabellen', lead='<p>%s</p>' % esc(desc), toc=toc, css=('lektion.css',), main_id='lx-main', lv='', short=esc(h1.replace(' 총정리', '').replace('독일어 ', '')), note=esc(sub))
 
 
@@ -344,8 +401,8 @@ def vorsilben(D, files):
         p, g = e['p'], e['g']
         img = 'praefixe/img/k/%s.webp' % e['k']
         pic = ''
-        if os.path.exists(os.path.join(B.ROOT, img)):
-            w, hh = webp_size(open(os.path.join(B.ROOT, img), 'rb').read())
+        if gibt(img):
+            w, hh = webp_size(inhalt(img))
             pic = '<img src="%s%s" alt="%s" width="%d" height="%d" decoding="async">' % (UP, img, att('전철 %s의 뜻을 나타낸 그림' % p), w, hh)
         body = '<section id="kern"><h2>%s의 기본 뜻</h2><div class="ns-key">%s<p>%s<small>%s</small></p></div></section>' % (esc(p), pic, esc(e['core']), esc(e['src']))
         if e.get('mv'):
@@ -785,10 +842,11 @@ def abc(rows, make, pre='b'):
 
 
 def wortschatz(D, files):
-    c = cat('wortschatz', '단어', 'Wortschatz', '독일어 단어 목록', 'A1 · A2 · B1 · B2 · C1과 분야별', 'SODA Vokalab A1–C1',
+    c = cat('wortschatz', '단어', 'Wortschatz', '독일어 단어 목록', 'A1 · A2 · B1 · B2 · C1 단어장 PDF', 'SODA Vokalab A1–C1',
             '독일어 A1 · A2 단어, B1 단어, B2 단어, C1 단어와 비즈니스 · 간호 · 의학 · 공학 · 음악 · 미술 · 철학 · 역사 용어를 뜻과 예문으로 모았습니다. 레벨별 단어장 PDF도 무료로 내려받습니다.',
             '레벨마다 시험에 자주 나오는 필수 단어를 품사별로 모았습니다. 모든 단어는 앱에서 퀴즈와 복습으로 외울 수 있습니다.',
             [('vokalab/', '단어장 앱 열기'), ('pdf/', '단어장 PDF 받기')])
+    c['intro'] = pdfliste('시험용은 시험에 자주 나오는 필수 단어만, 전체는 그 레벨의 모든 단어를 담았습니다. 로그인하지 않아도 받을 수 있습니다.', *['vokalab/pdf/vokalab-%s-%s.pdf' % (l, a) for l in ('a12', 'b1', 'b2', 'c1') for a in ('exam', 'all')])
     for l in D['voka']['levels']:
         W = [wort(x) + (x,) for x in l['words']]
         if l['id'] in FACH:
@@ -899,7 +957,96 @@ def schreiben(D, files):
     c['top'] = [FIND['schr', k] for k in ('a1-03', 'a1-01', 'a2-01', 'b1-01', 'b1-03', 'b2-01', 'b2-04', 'c1-05')]
 
 
-ALLE = [grammatik, tabellen, praepositionen, vorsilben, verben, unterschiede, ausdruecke, verbindungen, wortschatz, dialoge, lesetexte, schreiben]
+# ───────────────────────── 발음 · 듣기 ─────────────────────────
+def aussprache(D, files):
+    c = cat('aussprache', '발음', 'Aussprache', '독일어 발음 듣기', '소리 23가지 규칙과 연습 단어', 'SODA Aussprachetraining A1–C1',
+            '독일어 발음 규칙을 소리 23가지로 나눠 정리했습니다. ü · ö, ch, r, z, -er, 강세와 억양까지 입 안 그림과 독일어 음성으로 익히고, 비슷한 단어를 구별하고 문장으로 연습합니다.',
+            '소리마다 입 모양 그림, 소리 내는 순서, 연습 단어와 문장이 있습니다. 단추를 누르면 소리를 들을 수 있습니다.',
+            [('aussprachetraining/', '녹음하고 발음 점수 받기')])
+    L = D['laute']
+    de_ = lambda t: re.sub(r'\{([^}]*)\}', r'<b lang="de">\1</b>', esc(t))      # 설명 글의 {…} 는 독일어
+    klar = lambda w: re.sub(r'[|*+]', '', w)
+
+    def laut(w):
+        """「T|*ü|r」 → T<b>ü</b>r: 연습하는 소리만 굵게"""
+        return ''.join('<b>%s</b>' % esc(x[1:].rstrip('+')) if x.startswith('*') else esc(x.rstrip('+')) for x in w.split('|'))
+
+    def pfad(t, frage=False):
+        return 'aussprachetraining/audio/%s%s-f.mp3' % (slug(t), '-q' if frage or t.rstrip().endswith('?') else '')
+    grp = {'v': '모음', 'k': '자음', 'w': '단어의 소리', 's': '문장의 소리'}
+    for u in L['units']:
+        sl, h1, sub, note = texte.LAUTE[u['id']]
+        body = ''
+        if u.get('mund'):
+            bilder_ = ''.join('<li>%s<p>%s</p></li>' % (L['svg'][n].replace('aria-label=""', 'aria-label="입 안 그림: %s"' % att(plain(de_(t)))), de_(t)) for n, t in u['mund'])
+            body += sec('mund', '입 모양', '<ul class="ns-mu">%s</ul>' % bilder_)
+        body += sec('wie', '소리 내는 법', '<ol class="ns-st">%s</ol>' % ''.join('<li><b>%d</b><p>%s</p></li>' % (i, de_(t)) for i, t in enumerate(u['how'], 1)) + '<p class="ns-tip"><b>한국어와 다른 점</b> %s</p>' % de_(u['dif']))
+        if u.get('rule'):
+            body += sec('regel', '글자와 소리', table(['규칙', '보기'], [[de_(r), '<span class="ns-ws">%s</span>' % ''.join('<span class="ns-w">%s<span lang="de">%s</span></span>' % (ton(pfad(klar(w)), klar(w)), laut(w)) for w in ws) if ws else '–'] for r, ws in u['rule']], 'mt'))
+        art = u.get('q')
+        if art == 'silben':
+            body += sec('hoeren', '음절 세어 보기', '<p>모음이 있는 곳만 음절이 됩니다. 듣고 몇 음절인지 세어 보세요.</p>' + table(['낱말', '뜻', '음절 수'], [['<span class="ns-w">%s<span lang="de"><b>%s</b></span></span>' % (ton(pfad(klar(w)), klar(w)), esc(klar(w))), esc(k), str(n)] for w, k, n in u['p']], 'mt'))
+        elif art == 'akzent':
+            rows = []
+            for w, k, n in u['p']:
+                t = w.split('-')
+                rows.append(['<span class="ns-w">%s<span lang="de">%s</span></span>' % (ton(pfad(w.replace('-', '')), w.replace('-', '')), ' · '.join('<b>%s</b>' % esc(x) if i == n else esc(x) for i, x in enumerate(t))), esc(k), '%d번째 음절' % (n + 1)])
+            body += sec('hoeren', '강세 자리 듣기', '<p>굵은 글씨가 강세가 있는 음절입니다. 그 음절만 더 길고 세게 들립니다.</p>' + table(['낱말', '뜻', '강세'], rows, 'mt'))
+        elif art == 'melodie':
+            body += sec('hoeren', '같은 말, 다른 억양', '<p>글자는 비슷해도 끝이 내려가면 말을 마친 것이고, 올라가면 묻는 것입니다.</p>' + table(['말하기 ↘', '묻기 ↗'], [['<span class="ns-w">%s<span><span lang="de">%s</span><small>%s</small></span></span>' % (ton(pfad(a), a), esc(a), esc(b)), '<span class="ns-w">%s<span><span lang="de">%s</span><small>%s</small></span></span>' % (ton(pfad(x, True), x), esc(x), esc(y))] for a, b, x, y in u['p']], 'mt'))
+        else:
+            body += sec('hoeren', '비슷한 단어 구별하기', '<p>두 단어를 번갈아 듣고 어디가 다른지 확인하세요. 구별해서 들을 수 있어야 고쳐 말할 수 있습니다.</p>' + table(None, [['<span class="ns-w">%s<span><span lang="de">%s</span><small>%s</small></span></span>' % (ton(pfad(klar(a)), klar(a)), laut(a), esc(b)), '<span class="ns-w">%s<span><span lang="de">%s</span><small>%s</small></span></span>' % (ton(pfad(klar(x)), klar(x)), laut(x), esc(y))] for a, b, x, y in u['p']], 'mt'))
+        if u['w']:
+            body += sec('woerter', '연습 단어', tonliste([(pfad(klar(w)), laut(w), esc(k)) for w, k in u['w']]))
+        body += sec('saetze', '연습 문장', tonliste([(pfad(x[0]), esc(x[0]), esc(x[1])) for x in u['s']], 'c1'))
+        body += go('따라 말하고 확인하기', '앱에서 이 소리를 듣고 구별하는 문제를 풀고 녹음해서 모범 발음과 비교합니다. 회원은 발음 점수도 받습니다.', btn(UP + 'aussprachetraining/#/' + u['id'], '이 소리 연습하기'))
+        ipa = ' · '.join('[%s]' % x for x in u['ipa'])
+        beisp = ', '.join(klar(w) for w, _ in u['w'][:4]) or ' '.join(x[0] for x in u['s'][:2])
+        desc = clip('%s %s %s 등 연습 단어와 문장을 음성으로 듣고 비슷한 단어와 구별합니다.' % (h1 + '을 입 안 그림과 함께 설명합니다.', plain(de_(u['sum'])), beisp), 158)
+        FIND['laut', u['id']] = page(c, sl, h1, sub, 'SODA Aussprachetraining', desc, body, eyebrow='%s · %s · %s' % (grp[u['g']], '<span lang="de">%s</span>' % esc(u['de']), esc(ipa)), lead='<p>%s</p>' % de_(u['sum']), toc=toc_of(body),
+                                         group=grp[u['g']], short=esc(h1.replace('독일어 ', '')), note=note)
+    c['top'] = [FIND['laut', k] for k in ('ue', 'oe', 'ich', 'ach', 'r', 'er', 's', 'sch', 'akzent')]
+
+
+def hoertexte(D, files):
+    H = D['hoer']
+    c = cat('hoertexte', '듣기 자료', 'Hörtexte', '독일어 듣기 연습', '음원과 스크립트, 해석', 'SODA Hörtraining A1–C1',
+            '독일어 듣기 자료 %d편을 A1부터 C1까지 레벨별로 모았습니다. 음원을 바로 듣고, 한 문장씩 다시 들으며 스크립트와 한국어 해석을 확인합니다. 단어와 내용 확인 문제도 있습니다.' % len(H),
+            '대화, 안내 방송, 인터뷰, 뉴스, 강연을 레벨에 맞춰 듣습니다. 문장마다 단추가 있어 놓친 곳만 다시 들을 수 있습니다.',
+            [('hoertraining/', '듣기 훈련 앱 열기')])
+    for h in H:
+        lv, no = h['id'].split('_')
+        art = h['meta'].replace('\u00a0', ' ').split(' · ')[0]
+        zeit = '%d분 %02d초' % (int(h['dur'] + .5) // 60, int(h['dur'] + .5) % 60) if h['dur'] >= 60 else '%d초' % int(h['dur'] + .5)
+        lage = h['lage'].split(' · ')[0]
+        body = sec('ton', '음원', '<audio id="ns-au" class="ns-au" controls preload="none" src="%s"></audio><p lang="de">%s</p>' % (att(mp3('hoertraining/audio/%s.mp3' % h['audio'].lower().replace('_', '-'))), esc(lage)))
+        body += sec('woerter', '먼저 볼 단어', words([(esc(v['w']), esc(v['m'])) for v in h['voc']]))
+        zeilen = ''.join('<div><dt>%s</dt><dd><p lang="de">%s</p><p>%s</p></dd><button type="button" class="ns-ton" data-von="%.2f" data-bis="%.2f" aria-label="%d번째 줄 듣기">%s</button></div>' % (
+            esc(z['sp']), esc(z['de']), esc(z['ko']), max(0, z['t'][0] - .06), z['t'][1] + .08, i, LAUT) for i, z in enumerate(h['lines'], 1))
+        body += sec('text', '스크립트와 해석', '<dl class="ns-dia is-main mt">%s</dl>' % zeilen)
+        body += sec('saetze', '외워 둘 문장', ''.join('<div class="ns-box">%s</div>' % ''.join(ex(esc(x['de']), esc(x['ko'])) for x in h['satz']) for _ in [0]))
+        qs = ''
+        for i, q in enumerate(h['q'][:3], 1):
+            ans = q['o'][q['a']] if isinstance(q['a'], int) and q['a'] < len(q['o']) else ''
+            if not ans:
+                continue
+            qs += '<div class="ns-qa"><p lang="de"><b>%d. %s</b></p><ol>%s</ol><details><summary>답과 풀이</summary><p><b lang="de">%s</b><br>%s</p></details></div>' % (i, esc(q['de']), ''.join('<li lang="de">%s</li>' % esc(o) for o in q['o']), esc(ans), esc(q['e']))
+        if qs:
+            body += sec('fragen', '내용 확인 문제', qs)
+        body += go('문제까지 풀며 듣기', '앱에서는 문제 %d개를 풀고, 놓친 문장을 골라 듣고, 받아쓰고, 따라 말하는 순서로 이 자료를 훈련합니다.' % len(h['q']), btn(UP + 'hoertraining/#/%s/%s' % (lv.lower(), no), '이 자료로 듣기 훈련'))
+        desc = clip('독일어 듣기 %s 자료 「%s」(%s, %s). 음원과 스크립트, 한국어 해석, 단어 %d개가 있습니다. %s' % (lv, h['ko'], art, zeit, len(h['voc']), ' '.join(z['de'] for z in h['lines'][:2])), 158)
+        p = page(c, '%s-%s' % (lv.lower(), texte.HOER_SL.get(h['id']) or slug(h['de'])[:60].strip('-')), '독일어 듣기 %s: %s' % (lv, h['ko'].replace(' — ', ' – ').rstrip('.')), h['de'].replace(' — ', ' – '), 'SODA Hörtraining ' + lv, desc, body, eyebrow='%s · %s · %s' % (lv, esc(art), zeit),
+                 lead='<p>%s 분량의 듣기 자료입니다. 처음에는 스크립트를 보지 않고 듣고, 놓친 문장은 옆의 단추로 다시 들으세요.</p>' % zeit, toc=toc_of(body),
+                 group=lv + ' 듣기', lv=lv, short=esc(h['ko'].replace(' — ', ' – ')), note=esc(art) + ' · ' + zeit)
+        p.ld = {'audio': {'@type': 'AudioObject', 'name': h['de'], 'contentUrl': B.SITE + 'hoertraining/audio/%s.mp3' % h['audio'].lower().replace('_', '-'), 'encodingFormat': 'audio/mpeg', 'inLanguage': 'de',
+                          'duration': 'PT%dM%dS' % (int(h['dur'] + .5) // 60, int(h['dur'] + .5) % 60)}}
+        FIND['hoer', h['id']] = p
+    c['top'] = [FIND['hoer', k] for k in ('A1_01', 'A1_05', 'A1_08', 'A2_01', 'A2_05', 'B1_01', 'B1_04', 'B2_02', 'C1_03')]
+
+
+import hand                                                      # noqa: E402  (손으로 쓰는 묶음: tools/hand/)
+
+ALLE = [hand.grundlagen, hand.auf_deutsch, aussprache, grammatik, tabellen, praepositionen, vorsilben, verben, unterschiede, ausdruecke, verbindungen, wortschatz, dialoge, hoertexte, lesetexte, schreiben, hand.pruefungen]
 
 
 def alle(D, files, only=None):
@@ -918,6 +1065,7 @@ GRAM_REL = {  # 묶음의 페이지 → 관련 문법 과
 def verlinken(D):
     """페이지 끝에 앞뒤 페이지와 관련 페이지 링크를 답니다."""
     G = lambda n: FIND.get(('gram', n))
+    PFADE = {q.path: q for q in B.PAGES}
     for c in B.CATS:
         ps_ = c['pages']
         for i, p in enumerate(ps_):
@@ -928,7 +1076,20 @@ def verlinken(D):
                     seen.add(q.path)
                     r.append((rel(q), label or esc(q.h1), q.note if not label else ''))
             cid, key = c['id'], os.path.basename(p.path)[:-5]
-            if cid == 'grammatik':
+            for u in hand.RELS.get(p.path, []) + hand.DAZU.get(p.path, []):
+                if u.endswith('/'):                              # 묶음의 목록
+                    z = next((x for x in B.CATS if x['id'] == u[:-1]), None)
+                    if z and u not in seen:
+                        seen.add(u)
+                        r.append(('../' + u, esc(z['h1']), esc(z['sub'])))
+                else:
+                    add(PFADE.get(u))
+            if cid == 'aussprache':
+                add(FIND.get(('hand', 'alphabet')))
+            elif cid == 'hoertexte':
+                add(FIND.get(('hand', p.lv.lower())))
+                add(FIND.get(('laut', {'A1': 'laenge', 'A2': 'er', 'B1': 'akzent', 'B2': 'bindung', 'C1': 'melodie'}[p.lv])))
+            elif cid == 'grammatik':
                 n = next(k for k, v in texte.GRAMMATIK.items() if v[0] == key)
                 add(G('%02d' % (int(n) + 1)))
                 add(G('%02d' % (int(n) - 1)))
