@@ -145,5 +145,11 @@ const used = new Set(Object.values(TON)); mp3.forEach(f => ok(used.has(f), '쓰�
   ok(rd('assets/lern/track.js').includes(f), 'track.js 가 옛 폴더를 모름: ' + f);
 });
 
+/* 9. 자료 · 코드 파일의 주소에 ?v= 가 있고 파일 내용과 맞음(lern_build.py stamp 는 이미 붙어 있는 ?v= 만 고침) */
+{ const s = rd('ausdruecke/index.html'), md5 = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, 'ausdruecke', f))).digest('hex').slice(0, 10);
+  const L = s.match(/(?:src|href)="(?:data|assets)\/[^"]+\.(?:js|css)[^"]*"/g) || [];
+  ok(L.length >= 9, 'ausdruecke/index.html 이 부르는 파일이 너무 적음: ' + L.length);
+  L.forEach(t => { const m = /"([^"?]+)(?:\?v=([0-9a-f]+))?"/.exec(t); ok(m && m[2] === md5(m[1]), '?v= 가 없거나 파일과 다름: ' + t); }); }
+
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');
 process.exit(bad ? 1 : 0);
