@@ -173,7 +173,7 @@ html.toc .soda-theme-btn::after{content:none}
 
 /* 칸 하나(.tile): 왼쪽에 분류(.lab) · 제목(.ttl), 오른쪽 가운데에 NEW(.new). 칸 전체가 링크입니다.
    NEW 는 바뀐 지 3일이 안 된 자료에만 아래 스크립트가 붙입니다. 바뀐 날은 칸의 data-upd 에 적고 화면에는 보이지 않습니다.
-   설명(.dsc)은 폭 901px 부터(단어의 표현 카드는 핸드폰에서도), 화살표(.go)는 901~1239px 에서만 보입니다. */
+   설명(.dsc)은 폭 901px 부터, 화살표(.go)는 901~1239px 에서만 보입니다. */
 .grid{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .grid li{display:flex;min-width:0}
 .tile{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l u" "t u";align-content:center;column-gap:12px;min-height:58px;padding:8px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-c);transition:border-color .15s,background .15s,box-shadow .2s}
@@ -213,8 +213,6 @@ html.toc .soda-theme-btn::after{content:none}
 .liste .grid{gap:0;padding:2px 16px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c)}
 .liste .grid li+li{border-top:1px solid var(--bd-l)}
 .liste .tile{padding:8px 0;border:0;border-radius:0;background:none}
-.wort .grid .tile{grid-template-areas:"l u" "t u" "d u"}   /* 표현 카드에는 든 묶음을 적은 설명 한 줄이 있음 */
-.wort .grid .tile>.dsc{display:block;margin-top:1px;line-height:1.45}
 .liste .vk{min-height:92px;margin:0 0 8px;padding:14px 18px;border:1px solid var(--vk);border-radius:18px;background:var(--vk)}
 .liste .vk>.ttl{font-size:calc(var(--f-ttl) + 1.5px)}
 .vk>.lab,.vk>.ttl,.vk>.dsc{color:#fff}
@@ -587,7 +585,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
       <ul class="grid">
         <li><a class="tile" href="praepositionen/" data-upd="2026.11.05"><span class="lab">Präpositionen</span><b class="ttl">독일어 전치사의 모든 것</b></a></li>
         <li><a class="tile" href="praefixe/" data-upd="2026.12.10"><span class="lab">Präfixe</span><b class="ttl">독일어 전철의 모든 것</b></a></li>
-        <li><a class="tile" href="ausdruecke/" data-upd="2026.12.26"><span class="lab">Ausdrücke</span><b class="ttl">표현 카드</b><span class="dsc">동사와 전치사 · 명사와 동사 · 회화 · 일상 · 비즈니스</span></a></li>
+        <li><a class="tile" href="ausdruecke/" data-upd="2026.12.26"><span class="lab">Ausdrücke</span><b class="ttl">표현 카드</b></a></li>
       </ul>
       </div>
     </section>
