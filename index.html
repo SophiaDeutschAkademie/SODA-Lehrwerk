@@ -218,10 +218,16 @@ html.toc .soda-theme-btn::after{content:none}
 .vk>.lab,.vk>.ttl,.vk>.dsc{color:#fff}
 .vk>.new{background:#fff;color:var(--vk)}
 .vk>.go{background:rgba(255,255,255,.18);color:#fff}
-/* 시험: 단어와 같은 줄. 위에 시험 이름, 아래에 레벨과 그 옆에 개수 · 안내(.metas). 기관마다 상자 하나 */
+/* 시험: 단어와 같은 줄이고 기관마다 상자 하나. 레벨이 여럿인 기관(Goethe · telc)은 이름을 상자 머리(.gr>h3)에 한 번만 적고 줄에는 레벨과 그 옆의 개수 · 안내(.metas)만 적음(2026.12.28).
+   줄이 하나뿐인 상자(TestDaF · DTZ · SODA Sprechen)는 머리 없이 줄 위에 이름(.lab) */
 .mt .gruppen{display:grid;gap:8px}
 .mt .tile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"l l u" "t m u";column-gap:8px}
 .mt .tile>.ttl{align-self:baseline}
+.mt .gr{--r:18px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg-c)}
+.mt .gr>h3{padding:8px 16px;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;background:var(--accent-bg);font-size:var(--f-sub);font-weight:700;line-height:1.5;letter-spacing:-.01em;color:var(--accent)}
+.mt .gr>.grid{border:0;background:none}
+.mt .gr .tile{grid-template-areas:"t m u";column-gap:12px;min-height:46px}
+.mt .gr .ttl{min-width:1.35em}   /* A2 · B1 · B2 의 폭이 달라도 개수가 한 줄로 맞게 */
 .tile>.metas{grid-area:m;align-self:baseline;font-size:var(--f-xs);font-weight:500;line-height:1.35;color:var(--text-m)}
 .tile:focus-visible,.tb-b:focus-visible,.ib:focus-visible,.soda-tabs a:focus-visible{outline:3px solid #9DA6C6;outline-offset:2px}
 /* 교재(핸드폰): 이름과 단계는 그림 높이의 가운데. 칸이 좁아 NEW 는 오른쪽 위 모서리에 걸침 */
@@ -305,6 +311,9 @@ html.toc .soda-theme-btn,html.toc[data-theme="dark"] .soda-theme-btn{position:fi
 /* 시험: 기관의 상자를 두 개씩 나란히 */
 .mt .gruppen{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .mt .gruppen>:last-child:nth-child(odd){grid-column:1/-1}
+.mt .gr{--r:22px}
+.mt .gr>h3{padding:11px 24px}
+.mt .gr .tile{min-height:54px}
 }
 @media (min-width:901px) and (max-width:1120px){
 .karten .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -405,6 +414,9 @@ html[data-theme="dark"] #inhalt .dk>.tile:hover{border-color:#44506A}
 #inhalt .vk>.dsc{margin:3px 0 0;line-height:1.45}
 /* 시험: 기관의 상자를 두 개씩 나란히 */
 #inhalt .mt .gruppen{gap:12px}
+#inhalt .mt .gr{--r:18px}
+#inhalt .mt .gr>h3{padding:8px 16px}
+#inhalt .mt .gr .tile{min-height:46px}
 }
 @media (min-width:1400px){
 :root{--sm:40px;--cg:56px}
@@ -596,17 +608,23 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
     <section class="cat mt liste" aria-labelledby="cat-modelltest">
       <header class="cat-h"><h2 id="cat-modelltest">SODA Modelltest</h2><span class="cat-i"><span class="cat-note">페이퍼 시험과 디지털 시험</span><span class="tag">가이드·해설 포함</span></span></header>
       <div class="gruppen">
-        <ul class="grid" aria-label="Goethe-Zertifikat">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-upd="2026.12.24" data-n="Goethe A2"><span class="lab">Goethe-Zertifikat</span><b class="ttl">A2</b><span class="metas">10개</span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-upd="2026.12.27" data-n="Goethe B1"><span class="lab">Goethe-Zertifikat</span><b class="ttl">B1</b><span class="metas">20개</span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-upd="2026.12.27" data-n="Goethe B2"><span class="lab">Goethe-Zertifikat</span><b class="ttl">B2</b><span class="metas">12개</span></a></li>
-        </ul>
-        <ul class="grid" aria-label="telc Deutsch">
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-a2/" data-upd="2026.12.27" data-n="telc A2"><span class="lab">telc Deutsch</span><b class="ttl">A2</b><span class="metas">5개</span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-upd="2026.12.27" data-n="telc B1"><span class="lab">telc Deutsch</span><b class="ttl">B1</b><span class="metas">10개</span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-upd="2026.12.27" data-n="telc B2"><span class="lab">telc Deutsch</span><b class="ttl">B2</b><span class="metas">12개</span></a></li>
-          <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-upd="2026.12.27" data-n="telc C1 Hochschule"><span class="lab">telc Deutsch</span><b class="ttl">C1 Hochschule</b><span class="metas">20개</span></a></li>
-        </ul>
+        <div class="gr">
+          <h3 id="mt-goethe">Goethe-Zertifikat</h3>
+          <ul class="grid" aria-labelledby="mt-goethe">
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-a2/" data-upd="2026.12.24" data-n="Goethe A2"><b class="ttl">A2</b><span class="metas">10개</span></a></li>
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b1/" data-upd="2026.12.27" data-n="Goethe B1"><b class="ttl">B1</b><span class="metas">20개</span></a></li>
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-Goethe/goethe-b2/" data-upd="2026.12.27" data-n="Goethe B2"><b class="ttl">B2</b><span class="metas">12개</span></a></li>
+          </ul>
+        </div>
+        <div class="gr">
+          <h3 id="mt-telc">telc Deutsch</h3>
+          <ul class="grid" aria-labelledby="mt-telc">
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-a2/" data-upd="2026.12.27" data-n="telc A2"><b class="ttl">A2</b><span class="metas">5개</span></a></li>
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b1/" data-upd="2026.12.27" data-n="telc B1"><b class="ttl">B1</b><span class="metas">10개</span></a></li>
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-b2/" data-upd="2026.12.27" data-n="telc B2"><b class="ttl">B2</b><span class="metas">12개</span></a></li>
+            <li><a class="tile" href="https://sophiadeutschakademie.github.io/SODA-TELC/telc-c1-hs/" data-upd="2026.12.27" data-n="telc C1 Hochschule"><b class="ttl">C1 Hochschule</b><span class="metas">20개</span></a></li>
+          </ul>
+        </div>
         <ul class="grid" aria-label="TestDaF">
           <li><a class="tile" href="testdaf/" data-upd="2026.12.27" data-n="TestDaF"><span class="lab">TestDaF</span><b class="ttl">TDN 3–5</b><span class="metas">5개 · 디지털 전용 · 전체 시험</span></a></li>
         </ul>

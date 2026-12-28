@@ -6,7 +6,8 @@
    - 컴퓨터 화면의 자료 탭 여섯 개(#dt: 교재 · 문법 · 훈련 · 단어 · 시험 · 연구)가 칸(.tp) · 묶음(data-dt) · 탭 스크립트와 맞는지
    - 단어 암기 랭킹에 실제 학습자의 줄만 나오는지(v 가 붙은 줄은 내지 않음), 전체 평균을 내지 않는지
    - NEW 표시: 모든 칸에 바뀐 날(data-upd)이 있는지, 화면에 날짜가 나오지 않는지, 3일의 경계가 맞는지, 공부법 목록의 NEW 와 어긋나지 않는지
-   - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지 */
+   - 글씨와 줄 모양, 강조 칸의 색이 서로 맞는지
+   - 시험: 기관의 이름이 상자마다 한 번만 나오는지(레벨이 여럿이면 상자 머리, 하나뿐이면 그 줄) */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -152,7 +153,7 @@ lmZeilen.forEach(([id, d]) => ok(/^\d{4}\.\d\d\.\d\d$/.test(d), '공부법 목�
 const lmNeu = lmZeilen.map(z => z[1]).sort().pop() || '', lmKachel = (/ data-upd="([^"]*)"/.exec((kacheln.find(m => m[1] === 'lernmethoden/') || [])[2]) || [])[1] || '';
 ok(lmKachel >= lmNeu, '목차의 독일어 공부법 칸 날짜(' + lmKachel + ')가 가장 나중에 더한 글(' + lmNeu + ')보다 이름');
 
-/* 7. 글씨와 줄 모양(README 「목차의 글씨」 · 「시험 칸」): 글자 크기는 이름(--f-…)으로만 적고, 시험의 한 줄은 다른 목록과 같은 모양이고, 남색 칸은 문법 교재 · 문법 연습 둘뿐 */
+/* 7. 글씨와 줄 모양(README 「목차의 글씨」 · 「시험 칸」): 글자 크기는 이름(--f-…)으로만 적고, 시험의 한 줄은 다른 목록과 같은 모양이고 기관의 이름은 상자마다 한 번이고, 남색 칸은 문법 교재 · 문법 연습 둘뿐 */
 const FREI = { '.tb-b': '로고', '.soda-tabs span': '하단 탭(학습 앱의 하단 탭과 같게)', '.tile>.new': 'NEW', '.ml-s input': '검색 칸(16px 아래면 아이폰이 누를 때 화면을 키움)' };
 ok(style.includes('/* 글씨('), 'index.html 의 스타일에 「글씨」 블록이 없음');
 [...(style.slice(style.indexOf('/* 글씨(')) + tocCss).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].forEach(m => {
@@ -160,9 +161,18 @@ ok(style.includes('/* 글씨('), 'index.html 의 스타일에 「글씨」 블�
   if (px) ok(FREI[m[1].trim()], '글자 크기를 숫자로 적음(--f-… 를 씁니다): ' + m[1].trim() + ' ' + px[1]);
 });
 ['big', 'h2', 'ttl', 'sub', 'lab', 'xs'].forEach(k => ok(style.includes('--f-' + k + ':'), '글자 크기 --f-' + k + ' 가 없음'));
-const mt = inhalt.slice(inhalt.indexOf('aria-labelledby="cat-modelltest"')), zeilen = [...mt.slice(0, mt.indexOf('</section>')).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)];
-ok(zeilen.length >= 9, '시험 줄을 찾지 못함: ' + zeilen.length);
-zeilen.forEach(m => ok(/<a class="tile"[^>]*><span class="lab"[^>]*>[^<]+<\/span><b class="ttl"[^>]*>[^<]+<\/b>(?:<span class="metas">[^<]+<\/span>)?<\/a>/.test(m[1]), '시험 줄의 모양이 다른 목록과 다름(기관 .lab, 레벨 .ttl, 개수 .metas): ' + m[1].replace(/<[^>]+>/g, ' ').trim().slice(0, 40)));
+const mtAb = inhalt.slice(inhalt.indexOf('aria-labelledby="cat-modelltest"')), mt = mtAb.slice(0, mtAb.indexOf('</section>'));
+const kasten = [...mt.matchAll(/(?:<div class="gr">\s*<h3 id="([a-z-]+)">([^<]+)<\/h3>\s*)?<ul class="grid" (aria-label(?:ledby)?)="([^"]+)">([\s\S]*?)<\/ul>/g)]
+  .map(m => ({ id: m[1], kopf: m[2], attr: m[3], name: m[4], li: [...m[5].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(x => x[1]) }));
+ok(kasten.length >= 5 && kasten.reduce((s, k) => s + k.li.length, 0) === mt.split('<li').length - 1 && mt.split('<li').length > 9, '시험의 상자나 줄을 찾지 못함: ' + kasten.length + ' / ' + (mt.split('<li').length - 1));
+kasten.forEach(k => {
+  const name = k.kopf || k.name;
+  ok(k.kopf ? k.attr === 'aria-labelledby' && k.name === k.id && k.li.length > 1 : k.attr === 'aria-label' && k.li.length === 1, name + ': 줄이 여럿이면 상자 머리(.gr>h3)에 기관 이름을 적고 목록이 그 이름을 가리켜야(aria-labelledby) 하고, 하나뿐이면 머리 없이 aria-label 만 적음');
+  k.li.forEach(z => ok((k.kopf ? /^<a class="tile"[^>]*><b class="ttl"[^>]*>[^<]+<\/b>(?:<span class="metas">[^<]+<\/span>)?<\/a>$/ : /^<a class="tile"[^>]*><span class="lab"[^>]*>[^<]+<\/span><b class="ttl"[^>]*>[^<]+<\/b>(?:<span class="metas">[^<]+<\/span>)?<\/a>$/).test(z),
+    '시험 줄의 모양이 다름(' + (k.kopf ? '머리가 있는 상자: 레벨 .ttl, 개수 .metas' : '기관 .lab, 레벨 .ttl, 개수 .metas') + '): ' + name + ' ' + z.replace(/<[^>]+>/g, ' ').trim().slice(0, 40)));
+  ok(mt.replace(/<[^>]+>/g, '\n').split(name.split(' · ')[0] + '\n').length <= 2, name + ' 이(가) 화면에 한 번만 나와야 함');
+});
+ok(['Goethe-Zertifikat', 'telc Deutsch'].every(n => kasten.some(k => k.kopf === n)), 'Goethe 와 telc 는 카테고리 하나씩이어야 함(2026.12.28)');
 const dunkel = [...inhalt.matchAll(/<li class="dk[^"]*">[\s\S]*?<b class="ttl"[^>]*>([^<]+)/g)].map(m => m[1]);
 ok(dunkel.join(' · ') === '문법 교재 · 문법 연습', '남색 칸은 문법 교재와 문법 연습 둘뿐이어야 함: ' + dunkel.join(' · '));
 
