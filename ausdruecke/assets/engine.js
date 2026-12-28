@@ -1,11 +1,13 @@
 /* SODA Ausdrücke(표현 카드) · 자료와 셈 — 화면이 없는 부분. 화면은 app.js, 자료는 ../data/*.js, 시험은 tools/lern-test/ausdruecke.test.js
    2026.12.26에 카드 앱 다섯 개(verben-mit-praepositionen · nomen-verb-verbindungen · redemittel · kuerze-wuerze · business-deutsch)를 하나로 합쳤고,
-   2026.12.29에 동사와 전치사(verben) · 명사와 동사(nomen)를 Vokalab으로 옮겼습니다(vokalab/#verben · #nomen). 여기 있던 두 묶음의 주소는 parse() 가 그리로 넘깁니다.
+   2026.12.29에 동사와 전치사(verben) · 명사와 동사(nomen)를 Vokalab으로 옮긴 뒤(vokalab/#verben · #nomen. 여기 있던 두 묶음의 주소는 parse() 가 그리로 넘김) 관용구 · 형용사와 명사를 새로 만들어 더했습니다.
 
-   묶음(이름은 주소에도 씀)   redemittel 회화 패턴과 반응 · msg 일상을 위한 MSG · business 비즈니스
+   묶음(이름은 주소에도 씀)   redemittel 회화 패턴과 반응 · msg 일상을 위한 MSG · redewendung 관용구 · adjektiv 형용사와 명사 · business 비즈니스
    학습 기록(localStorage)     묶음마다 옛 앱이 쓰던 이름 그대로 { 카드 이름: { b: 상자 0–5, due: 다음 복습 날 } }. due 는 GAP[b] 를 더한 날
      redemittel  soda-redemittel-leitner-v1   카드의 마지막 칸 (옛 기록 soda-chunking-known { 이름: true } 은 열 때마다 빠진 것을 옮김. m:1 은 옮긴 표시)
      msg         soda-kuerze-leitner-v1       카드 번호
+     redewendung soda-redewendung-leitner-v1  카드 번호
+     adjektiv    soda-adjektiv-leitner-v1     카드 번호
      business    soda-business-leitner-v1     카드 id
    옮긴 두 묶음의 기록(soda-vmp-leitner-v3 · soda-nvv-leitner-v2 · soda-nvv-known-v1)은 여기서 읽지도 지우지도 않습니다. Vokalab이 읽어 이어받습니다(vokalab/index.html 의 voka-kombi-js).
    카드 이름 · 저장 이름 · 형식을 바꾸면 회원 서버의 recLib(tools/members-worker/worker.js)와 assets/lern/core.js 의 cardsDue 도 함께 고칩니다. */
@@ -28,13 +30,20 @@
       lead: '한국어로 적힌 상황을 보고 독일어로 먼저 말해 본 뒤 뒤집어요. 같은 상황에 쓰는 표현이 함께 나와요.' },
     { k: 'msg', ko: '일상을 위한 MSG', de: 'In der Kürze liegt die Würze', key: 'soda-kuerze-leitner-v1', modes: ['de', 'ko', 'quiz'], by: '장별', lv: '맛 단계별',
       lead: '대화에 바로 넣는 짧은 표현이에요. 상대의 말을 받아치는 표현과 내 문장에 끼워 넣는 표현으로 나눴어요.' },
+    { k: 'redewendung', ko: '관용구', de: 'Redewendungen', key: 'soda-redewendung-leitner-v1', modes: ['de', 'ko', 'gap', 'quiz', 'fill'], by: '주제별', what: '주제',
+      lead: '낱말 뜻만으로는 알 수 없는 표현이에요. 직역한 장면을 떠올리면 오래 기억나요.',
+      abk: [['jdm.', '누구에게'], ['jdn.', '누구를'], ['jds.', '누구의'], ['etw.', '무엇']] },
+    { k: 'adjektiv', ko: '형용사와 명사', de: 'Adjektiv-Nomen-Verbindungen', key: 'soda-adjektiv-leitner-v1', modes: ['de', 'ko', 'gap', 'quiz', 'fill'], by: '형용사별', what: '형용사',
+      lead: '진한 커피는 starker Kaffee, 비싼 값은 hohe Preise예요. 한국어를 그대로 옮기지 말고 명사와 함께 쓰는 형용사를 한 덩어리로 외워요.' },
     { k: 'business', ko: '비즈니스', de: 'Business-Deutsch', key: 'soda-business-leitner-v1', modes: ['de', 'ko', 'quiz'], by: '상황별',
       lead: '메일, 전화, 회의, 발표, 협상, 면접에서 쓰는 표현이에요. 격식체와 구어체를 카드에 표시했어요.' }
   ];
   var MODES = {
     de: ['독일어 → 한국어', '독일어를 보고 뜻을 떠올려요'],
     ko: ['한국어 → 독일어', '뜻을 보고 독일어로 말해 봐요'],
-    quiz: ['고르기', '보기 네 개에서 골라요']
+    gap: ['맞히기', '빈칸에 들어갈 말을 떠올려요'],
+    quiz: ['고르기', '보기 네 개에서 골라요'],
+    fill: ['쓰기', '예문의 빈칸에 직접 써요']
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -47,10 +56,37 @@
     return String(s == null ? '' : s).toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss')
       .replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim();
   }
+  /* 쓰기 문제의 답을 견주는 꼴: ä 는 ae 로 써도 맞음 */
+  function norm(s) { return String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[\s.,!?]+/g, ''); }
   function shuffled(a, rnd) {
     a = a.slice(); rnd = rnd || Math.random;
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
+  }
+
+  /* 형용사와 명사 · 관용구의 표시: [외울 말] {함께 쓰는 말} → [[글, 'k' | 'n' | ''], …] */
+  function mark(t) {
+    var out = [], re = /\[([^\]]+)\]|\{([^}]+)\}/g, i = 0, m;
+    while ((m = re.exec(t))) { if (m.index > i) out.push([t.slice(i, m.index), '']); out.push(m[1] !== undefined ? [m[1], 'k'] : [m[2], 'n']); i = re.lastIndex; }
+    if (i < t.length) out.push([t.slice(i), '']);
+    return out;
+  }
+  function bare(l) { return l.map(function (x) { return x[0]; }).join(''); }
+  /* 표제 → 외울 말의 앞(lead) · 외울 말(key) · 뒤(tail) · 격(cas)과 그 앞의 전치사(prep). 앞뒤의 빈칸은 그대로 둠 */
+  var PRE = { auf: 1, an: 1, 'für': 1, 'über': 1, um: 1, mit: 1, von: 1, zu: 1, bei: 1, 'in': 1, vor: 1, nach: 1, gegen: 1, aus: 1, wegen: 1 };
+  function head(t) {
+    var m = / \+ (Akk|Dat|Gen)\.$/.exec(t), l = mark(m ? t.slice(0, m.index) : t), i = 0, w;
+    while (l[i][1] !== 'k') i++;
+    w = bare(l).split(' ').pop();
+    return { de: bare(l) + (m ? m[0] : ''), lead: bare(l.slice(0, i)), key: l[i][0], tail: bare(l.slice(i + 1)), cas: m ? m[1] + '.' : '', prep: m && PRE[w] ? w : '' };
+  }
+  /* 줄여 적은 말을 풀어 씀: 소리 낼 글과 찾기에 씀 */
+  function full(t) { return String(t).replace(/\bjdm\./g, 'jemandem').replace(/\bjdn\./g, 'jemanden').replace(/\bjds\./g, 'jemandes').replace(/\betw\./g, 'etwas'); }
+  /* 고르기의 틀린 형용사: 기본형(또는 최상급 · 비교급의 어미 앞)에 정답과 같은 어미를 붙임 */
+  var STEM = { hoch: 'hoh', dunkel: 'dunkl', edel: 'edl', teuer: 'teur', sauer: 'saur', 'übel': 'übl' };
+  function bend(w, key) {
+    var e = (/(er|es|en|em|e)$/.exec(key) || [''])[0], s = (STEM[w] || w.replace(/e$/, '')) + e;
+    return /^[A-ZÄÖÜ]/.test(key) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
 
   function init(A) {
@@ -88,6 +124,31 @@
       put('msg', { id: String(d[0]), lv: TASTE[d[2]][2], taste: d[2], tag: d[3] || '', de: d[4], ko: d[5], ex: d[6], notes: d[7] || [] }, [TASTE[d[2]][0], M.chapters[d[1]][0]]);
     });
     D.msg.pairs = M.pairs;
+    /* 관용구 · 형용사와 명사: 레벨과, 색 · 그림이 있는 갈래 */
+    function themes(b, lv, src) {
+      lv.forEach(function (L) { group(b, 0, L, L, { sub: LVN[L], lv: L }); });
+      src.groups.forEach(function (g) { group(b, 1, g[0], g[1], { part: g[2], col: g[3], icon: g[4], hook: g[5], de: /[가-힣]/.test(g[1]) ? 0 : 1 }); });
+    }
+    function card(b, d, ko, ex, tr, more) {
+      var c = head(d[3]), g = D[b].groups[d[1]], m = mark(ex);
+      c.id = String(d[0]); c.lv = d[2]; c.ko = ko; c.ex = [['E', bare(m), tr]]; c.mk = m; c.col = g.col; c.icon = g.icon;
+      Object.keys(more).forEach(function (k) { c[k] = more[k]; });
+      put(b, c, [d[2], d[1]]);
+    }
+    /* ── 관용구 ── */
+    var I = A.redewendung, TAG = { '구어': '구어체', '격식': '격식체' }, byId = {}, kin = {};
+    themes('redewendung', ['B1', 'B2', 'C1'], I);
+    I.cards.forEach(function (d) { card('redewendung', d, d[4], d[6], d[7], { lit: d[5], tag: TAG[d[8]] || d[8], notes: d[9] || [] }); });
+    D.redewendung.cards.forEach(function (c) { byId[c.id] = c; });
+    D.redewendung.pairs = I.syn.map(function (g, i) { return [g[0], g[1].map(function (n) { var c = byId[n]; kin[n] = i; return [c.de, c.ko, '직역: ' + c.lit]; }), g[2]]; });
+    /* ── 형용사와 명사 ── */
+    var J = A.adjektiv;
+    themes('adjektiv', ['A2', 'B1', 'B2', 'C1'], J);
+    J.cards.forEach(function (d) {
+      var n = d[7].split(' ').pop();
+      card('adjektiv', d, d[4], d[5], d[6], { noun: d[7] + (d[10] ? ' (복수)' : ''), nk: J.noun1[n] || n, wrong: d[8], notes: d[9] || [] });
+    });
+    D.adjektiv.pairs = J.pairs;
     /* ── 비즈니스 ── */
     var B = A.business;
     ['A2', 'B1', 'B2', 'C1'].forEach(function (L) { group('business', 0, L, L, { sub: LVN[L], lv: L }); });
@@ -105,9 +166,9 @@
       d.groups.alle = { b: x.k, k: 'alle', ko: '전체', ax: -1, cards: d.cards };
     });
 
-    /* ── 같은 표현 ── */
+    /* ── 같은 표현 · 이웃한 표현 ── */
     function plain(s) {
-      return fold(s).replace(/\s*\+\s*(akk|dat)\.?.*$/, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+      return fold(s).replace(/\s*\+\s*(akk|dat|gen)\.?.*$/, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
     }
     var byText = {};
     ALL.forEach(function (c) { (c.all || [c.de]).forEach(function (t) { var p = plain(t); if (p) { var l = byText[p] || (byText[p] = []); if (l.indexOf(c) < 0) l.push(c); } }); });
@@ -118,6 +179,13 @@
       return out;
     }
 
+    /* 뜻이 비슷한 관용구 · 같은 명사의 다른 형용사 */
+    function related(c) {
+      if (c.b === 'redewendung' && has(kin, c.id)) return I.syn[kin[c.id]][1].map(function (n) { return byId[n]; }).filter(function (o) { return o !== c; });
+      if (c.b === 'adjektiv') return D.adjektiv.cards.filter(function (o) { return o !== c && o.nk === c.nk; });
+      return [];
+    }
+
     /* ── 세트 ── */
     function sets(list) {
       var a = [], n = list.length, i = 0, e;
@@ -126,14 +194,25 @@
       return a;
     }
 
-    /* ── 고르기 문제 ── 보기 [{ t 뜻, ok, c 카드 }]. 회화 카드는 문제로 내지 않음 */
-    function alike(a, b) { return M.syn.some(function (g) { return g.indexOf(+a.id) >= 0 && g.indexOf(+b.id) >= 0; }); }
+    /* ── 외울 말(key)이 있는 카드 ── 표제의 세 토막 [앞, 외울 말, 뒤]. 이어 붙이면 표제 그대로 */
+    function parts(c) { return [c.lead, c.key, c.tail]; }
+    /* 쓰기 문제: 예문에서 외울 말의 자리가 빈칸. 예문의 표시(c.mk)는 [글, 'k' 외울 말 | 'n' 함께 쓰는 말 | ''] */
+    function blank(c) {
+      var i = 0;
+      while (c.mk[i][1] !== 'k') i++;
+      return { pre: bare(c.mk.slice(0, i)), word: c.mk[i][0], post: bare(c.mk.slice(i + 1)) };
+    }
+    function right(c, v) { v = norm(v); return !!v && norm(blank(c).word) === v; }
+
+    /* ── 고르기 문제 ── 보기 [{ t 글, ok, c 카드 }]. 형용사와 명사는 형용사를, 나머지는 뜻을 고름. 회화 카드는 문제로 내지 않음 */
+    function alike(a, b) { return a.b === 'redewendung' ? has(kin, a.id) && kin[a.id] === kin[b.id] : a.b === 'msg' && M.syn.some(function (g) { return g.indexOf(+a.id) >= 0 && g.indexOf(+b.id) >= 0; }); }
     function options(c, pool, rnd) {
       rnd = rnd || Math.random;
       var out, seen, list;
       if (c.b === 'redemittel') return null;
+      if (c.b === 'adjektiv') return shuffled([{ t: c.key, ok: true }].concat(c.wrong.map(function (w) { return { t: bend(w, c.key), ok: false }; })), rnd);
       /* 뜻 고르기: 지금 보는 카드 가운데 같은 장에서, 모자라면 그 장 전체, 그래도 모자라면 묶음 전체에서 */
-      function cand(l) { seen = {}; seen[c.ko] = 1; return l.filter(function (o) { if (o.b !== c.b || o === c || seen[o.ko] || (c.b === 'msg' && alike(o, c)) || same2(o, c)) return false; seen[o.ko] = 1; return true; }); }
+      function cand(l) { seen = {}; seen[c.ko] = 1; return l.filter(function (o) { if (o.b !== c.b || o === c || seen[o.ko] || alike(o, c) || same2(o, c)) return false; seen[o.ko] = 1; return true; }); }
       var ch = c.g[1];
       list = cand((pool || []).filter(function (o) { return o.b === c.b && o.g[1] === ch; }));
       if (list.length < 3) list = cand(D[c.b].groups[ch].cards);
@@ -146,7 +225,10 @@
 
     /* ── 찾기 ── 표현이 꼭 맞음 > 그 말로 시작 > 표현 안 > 뜻 > 예문 · 노트 */
     function hay(c) {
-      if (!c._h) c._h = { d: fold((c.all || [c.de]).join(' / ')), p: (c.all || [c.de]).map(plain), k: fold(c.ko), x: fold(c.ex.map(function (l) { return l[1] + ' ' + l[2]; }).join(' ') + ' ' + (c.notes || []).map(function (n) { return n[1]; }).join(' ')) };
+      if (!c._h) {
+        var all = c.all || (full(c.de) === c.de ? [c.de] : [c.de, full(c.de)]);
+        c._h = { d: fold(all.join(' / ')), p: all.map(plain), k: fold(c.ko), x: fold(c.ex.map(function (l) { return l[1] + ' ' + l[2]; }).join(' ') + ' ' + (c.notes || []).map(function (n) { return n[1]; }).join(' ') + ' ' + [c.lit, c.noun].filter(Boolean).join(' ')) };
+      }
       return c._h;
     }
     function find(q) {
@@ -167,15 +249,15 @@
       return out.sort(function (a, b) { return b.s - a.s || a.c.de.length - b.c.de.length; });
     }
 
-    /* ── 소리 낼 글 ── 한국어 표시(+ 3격)와 격, 빗금, 줄임표는 빼고 LG 는 풀어 읽음 */
+    /* ── 소리 낼 글 ── 한국어 표시(+ 3격)와 격, 빗금, 줄임표는 빼고 LG 와 jdm. 같은 줄임말은 풀어 읽음 */
     function say(t) {
-      return String(t).replace(/([.,;:!?])\s*\n+/g, '$1 ').replace(/\n+/g, '. ').replace(/\s*\([^)]*[가-힣][^)]*\)/g, '').replace(/\s*\+\s*(?:Akk|Dat)\.?/g, '').replace(/\s*\+\s*(?:\d\s*)?[가-힣]+/g, '')
+      return full(t).replace(/([.,;:!?])\s*\n+/g, '$1 ').replace(/\n+/g, '. ').replace(/\s*\([^)]*[가-힣][^)]*\)/g, '').replace(/\s*\+\s*(?:Akk|Dat|Gen)\.?/g, '').replace(/\s*\+\s*(?:\d\s*)?[가-힣]+/g, '')
         .replace(/\bLG\b/g, 'Liebe Grüße').replace(/([!?])\s*\/\s*/g, '$1 ').replace(/\s*\/\s*/g, ', ').replace(/\s*…\s*([,?.!])/g, '$1').replace(/\s*…$/, '').replace(/\s*…\s*/g, ' ')
         .replace(/^[\s…,.]+/, '').replace(/\s+([,.!?:])/g, '$1').replace(/\s+/g, ' ').trim();
     }
 
     /* ── 주소 ──
-       ''  표지 · liste 목록 · heute(/묶음) 오늘 복습 · <묶음> · <묶음>/<갈래> · <묶음>/<갈래>/<세트 번호 | alle>(/rest) 풀기 · <묶음>/paare 헷갈리는 짝 · q=<말> 찾기.
+       ''  표지 · liste 목록 · heute(/묶음) 오늘 복습 · <묶음> · <묶음>/<갈래> · <묶음>/<갈래>/<세트 번호 | alle>(/rest) 풀기 · <묶음>/tabelle 형용사 요약표 · <묶음>/paare 헷갈리는 짝(관용구는 뜻으로 찾기) · q=<말> 찾기.
        옮긴 묶음의 주소(verben… · nomen… · heute/verben)는 { v: 'umzug', to: Vokalab 주소 }, 그 표제를 찾는 주소는 Lehrwerk 검색으로 */
     function parse(h) {
       h = String(h || '').replace(/^#/, '');
@@ -183,7 +265,8 @@
       function dec(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
       if (m) {
         m = dec(m[1].replace(/\+/g, ' '));
-        if (/ \+ (Akk|Dat)\.?$/.test(m)) return { v: 'umzug', to: '../suche/#q=' + encodeURIComponent(m) };   /* 옮긴 묶음의 표제(warten auf + Akk.)를 찾는 예전 링크 */
+        /* 옮긴 묶음의 표제(warten auf + Akk.)를 찾는 예전 링크. 지금 있는 카드의 표제(den Hut ziehen vor + Dat.)는 여기서 찾음 */
+        if (/ \+ (Akk|Dat)\.?$/.test(m) && !(byText[plain(m)] || []).length) return { v: 'umzug', to: '../suche/#q=' + encodeURIComponent(m) };
         return { v: 'suche', q: m };
       }
       p = h.replace(/^\/+|\/+$/g, '').split('/').map(dec);
@@ -194,6 +277,7 @@
       d = D[p[0]];
       if (!d) return { v: 'liste' };
       if (!p[1]) return { v: 'deck', b: d.k };
+      if (p[1] === 'tabelle' && d.k === 'adjektiv') return { v: 'tabelle', b: d.k };
       if (p[1] === 'paare' && d.pairs.length) return { v: 'paare', b: d.k };
       g = has(d.groups, p[1]) ? d.groups[p[1]] : null;
       if (!g) return { v: 'deck', b: d.k };
@@ -204,10 +288,10 @@
       return { v: 'run', b: d.k, g: g.k, s: s, rest: p[3] === 'rest' };
     }
     function url(b, g, s, rest) { return '#/' + [b, g, s === 0 ? 'alle' : s, rest ? 'rest' : ''].filter(function (x) { return x !== undefined && x !== ''; }).map(function (x) { return encodeURIComponent(x); }).join('/'); }
-    /* 갈래의 이름: 레벨은 「A2」, 상황 · 장은 한국어 이름 */
+    /* 갈래의 이름: 레벨은 「A2」, 형용사는 그 말, 상황 · 장 · 주제는 한국어 이름 */
     function gname(b, g) { var x = D[b].groups[g]; return x ? x.ko : ''; }
 
-    return { D: D, DECKS: DECKS.map(function (d) { return D[d.k]; }), ALL: ALL, same: same, sets: sets, options: options, find: find, say: say, parse: parse, url: url, gname: gname };
+    return { D: D, DECKS: DECKS.map(function (d) { return D[d.k]; }), ALL: ALL, same: same, related: related, sets: sets, parts: parts, blank: blank, right: right, options: options, find: find, say: say, parse: parse, url: url, gname: gname };
   }
 
   /* ───────── 학습 기록 ─────────
@@ -276,7 +360,7 @@
     return { load: load, rec: rec, box: box, known: known, isDue: isDue, answer: answer, stat: stat, due: due, next: next, run: run, reset: reset, today: T };
   }
 
-  var out = { init: init, records: records, DECKS: DECKS, MODES: MODES, GAP: GAP, GAPL: GAPL, LVN: LVN, SET: SET, SPLIT: SPLIT, RUN: RUN, TASTE: TASTE, MOVED: MOVED, esc: esc, fold: fold, shuffled: shuffled, dayOf: dayOf };
+  var out = { init: init, records: records, DECKS: DECKS, MODES: MODES, GAP: GAP, GAPL: GAPL, LVN: LVN, SET: SET, SPLIT: SPLIT, RUN: RUN, TASTE: TASTE, MOVED: MOVED, esc: esc, fold: fold, norm: norm, shuffled: shuffled, dayOf: dayOf };
   if (typeof module === 'object' && module.exports) module.exports = out;
   else W.AusdE = out;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -149,8 +149,8 @@ PAGES = [
      '독일어 분리전철과 비분리전철(접두사) 47항목을 그림과 예문으로 정리했습니다. ab-, auf-, be-, ver- 같은 전철의 뜻과 뉘앙스 차이, 동사 가족 40개, 헷갈리는 동사 비교, 퀴즈 205문제. 소피아 독일어학원의 무료 학습 자료.',
      'praefixe/icons/icon-512.png'),
     ('ausdruecke/index.html',
-     '독일어 표현 카드 949장 · 회화 · 일상 · 비즈니스 플래시카드 | SODA Ausdrücke',
-     '회화 패턴과 반응 279개, 짧은 일상 표현 400개, 비즈니스 표현 270개를 플래시카드로 외우는 무료 학습 앱. '
+     '독일어 표현 카드 2,030장 · 회화 · 관용구 · 연어 · 비즈니스 플래시카드 | SODA Ausdrücke',
+     '회화 패턴과 반응 279개, 짧은 일상 표현 400개, Schwein haben 같은 관용구 556개, starker Kaffee 같은 형용사와 명사 525개, 비즈니스 표현 270개를 플래시카드로 외우는 무료 학습 앱. '
      'A1부터 C1까지 레벨과 상황별로 고르고, 외운 카드는 1 · 3 · 7 · 14 · 30일 뒤에 다시 봅니다. 소피아 독일어학원.',
      'ausdruecke/icons/icon-512.png'),
     ('kinder/index.html',
@@ -250,7 +250,7 @@ OHNE_JS = {
     'vokalab/index.html': [('nachschlagen/wortschatz/', '독일어 단어 목록 A1–C1과 분야별 용어'), ('nachschlagen/verbindungen/', '독일어 동사와 전치사, 명사와 동사 결합 목록'), ('nachschlagen/grundlagen/', '독일어 기초: 숫자 · 요일 · 색깔 · 가족 · 음식'), ('pdf/', '독일어 단어장 PDF')],
     'praepositionen/index.html': [('nachschlagen/praepositionen/', '독일어 전치사 80개의 뜻과 격'), ('nachschlagen/tabellen/praepositionen.html', '독일어 전치사 표 총정리')],
     'praefixe/index.html': [('nachschlagen/vorsilben/', '독일어 전철(접두사) 정리'), ('nachschlagen/verben/', '독일어 동사변화표')],
-    'ausdruecke/index.html': [('nachschlagen/ausdruecke/', '독일어 회화 · 구어 · 비즈니스 표현 모음')],
+    'ausdruecke/index.html': [('nachschlagen/ausdruecke/', '독일어 회화 · 관용구 · 속담 · 비즈니스 표현 모음'), ('nachschlagen/verbindungen/', '독일어 형용사와 명사, 명사와 동사, 동사와 전치사 결합 목록')],
     'grammatik/index.html': [('nachschlagen/grammatik/', '독일어 문법 총정리 A1–C1'), ('nachschlagen/tabellen/', '독일어 문법표 모음'), ('pdf/', '독일어 문법 PDF')],
 }
 

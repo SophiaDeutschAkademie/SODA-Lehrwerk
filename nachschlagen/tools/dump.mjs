@@ -49,9 +49,11 @@ const out = {};
   const g = grab(src, ['P', 'F', 'V', 'IL'], 'const P=[],F=[],V=[],Q=[],IL={};');
   out.praefixe = g;
 }
-/* 표현 카드의 세 묶음 */
+/* 표현 카드의 다섯 묶음 */
 {
-  const A = loadWindow(['redemittel', 'msg', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
+  const A = loadWindow(['redemittel', 'msg', 'redewendung', 'adjektiv', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
+  out.redewendung = { groups: A.redewendung.groups, cards: A.redewendung.cards, syn: A.redewendung.syn };
+  out.adjektiv = { groups: A.adjektiv.groups, cards: A.adjektiv.cards, pairs: A.adjektiv.pairs };
   out.redemittel = { cards: A.redemittel.cards, reaction: A.redemittel.reaction };
   out.kuerze = { chapters: A.msg.chapters, cards: A.msg.cards };
   out.business = { chapters: A.business.chapters, cards: A.business.cards };
