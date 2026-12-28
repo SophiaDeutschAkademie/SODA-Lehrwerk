@@ -50,7 +50,7 @@
     'voka-vpa-': '동사와 전치사 A1·A2', 'voka-vpb1-': '동사와 전치사 B1', 'voka-vpb2-': '동사와 전치사 B2', 'voka-vpc-': '동사와 전치사 C1·C2', 'voka-nva-': '명사와 동사 A1·A2', 'voka-nvb1-': '명사와 동사 B1', 'voka-nvb2-': '명사와 동사 B2', 'voka-nvc-': '명사와 동사 C1·C2' };
   var VX = { a12: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1' };
   /* 표현 카드(ausdruecke/)의 묶음 이름과 전체 카드 수(저장 키의 가운데 이름 → [이름, 수]), 상자별 다음 복습까지 날 수(engine.js의 GAP).
-     WAS 는 2026.12.28에 Vokalab으로 옮긴 두 묶음: 표현 카드에서 공부한 기록이 남아 있을 때만 보임(옮긴 뒤의 기록은 Vokalab의 voka-vp… · voka-nv… 레벨에) */
+     WAS 는 2026.12.29에 Vokalab으로 옮긴 두 묶음: 표현 카드에서 공부한 기록이 남아 있을 때만 보임(옮긴 뒤의 기록은 Vokalab의 voka-vp… · voka-nv… 레벨에) */
   var CARDS = { redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], business: ['비즈니스', 270] };
   var WAS = { vmp: ['동사와 전치사', 324], nvv: ['명사와 동사', 587] };
   var GAP = [0, 1, 3, 7, 14, 30];
