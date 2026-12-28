@@ -525,12 +525,29 @@
     return { area: p[0], id: p[1], url: url, lv: lv, done: A[p[0]][1] > 0, known: any };
   }
 
-  /* ───────── Vokalab 오늘(Vokalab 허브가 적어 둔 값: voka-heute) ───────── */
+  /* ───────── Vokalab 쉬는 날(voka-rest) ─────────
+     학생이 Vokalab 의 달력에서 고른 날입니다: { w: { 요일(0 월 … 6 일): 쉬기 시작한 날 }, d: { '2026-12-30': 1 쉬는 날 · 0 공부하는 날 } }.
+     vokalab/index.html 의 voka-rest-js 와 같은 셈이므로 한쪽을 고치면 다른 쪽도 고칩니다.
+     vokaOff(d) 그날이 쉬는 날인지, vokaGoal(h, d) 그날의 하루 목표(주차별 목표 g ÷ 그 주에 공부하는 날 수. g 가 없는 예전 값이면 q) */
+  function vokaOff(d) {
+    var o = obj(jget('voka-rest')), t = new Date(d * DAY), k = t.toISOString().slice(0, 10), x = obj(o.d)[k], s = obj(o.w)[(t.getUTCDay() + 6) % 7];
+    return x === 1 || (x !== 0 && typeof s === 'string' && s <= k);
+  }
+  function vokaGoal(h, d) {
+    var m = d - (new Date(d * DAY).getUTCDay() + 6) % 7, n = 0, i;
+    if (!num(h.g)) return num(h.q);
+    for (i = 0; i < 7; i++) if (!vokaOff(m + i)) n++;
+    return Math.ceil(num(h.g) / (n || 7));
+  }
+
+  /* ───────── Vokalab 오늘(Vokalab 허브가 적어 둔 값: voka-heute). 쉬는 날이면 rest: true ───────── */
   function vokaToday() {
-    var h = obj(jget('voka-heute'));
+    var h = obj(jget('voka-heute')), T = today(), same, v;
     if (!h.id || !num(h.q)) return null;
-    var same = dnum(num(h.t)) === today();
-    return { id: h.id, label: String(h.label || ''), exam: !!h.x, quota: num(h.q), n: same ? num(h.n) : 0, due: same ? num(h.r) : null, fresh: same, t: num(h.t) };
+    same = dnum(num(h.t)) === T;
+    v = { id: h.id, label: String(h.label || ''), exam: !!h.x, quota: vokaGoal(h, T), n: same ? num(h.n) : 0, due: same ? num(h.r) : null, fresh: same, t: num(h.t) };
+    if (vokaOff(T)) v.rest = true;
+    return v;
   }
 
   /* ───────── 문장 강화의 다시 볼 문형 ─────────
@@ -573,7 +590,8 @@
   function cardsDue() { return tally(cardDays()); }
 
   /* ───────── 앞으로 n일 동안 날마다 복습할 수(복습 알림 assets/lern/erinnerung.js 가 서버에 보냄) ─────────
-     그동안 아무것도 하지 않았을 때 그날까지 밀린 것을 더한 수. { d0: 오늘, r: [틀린 문항 · 내 단어], s: [문형], k: [표현 카드], v: Vokalab [하루 목표, 센 날, 그날 학습한 수, 시각] | null } */
+     그동안 아무것도 하지 않았을 때 그날까지 밀린 것을 더한 수. { d0: 오늘, r: [틀린 문항 · 내 단어], s: [문형], k: [표현 카드], v: Vokalab [하루 목표, 센 날, 그날 학습한 수, 시각] | null }
+     Vokalab 쉬는 날을 정한 사람은 q: [첫날, 그날의 하루 목표, …](쉬는 날은 0)도 보냅니다 */
   function ahead(n) {
     var T = today(), o = qLoad(), h = obj(jget('voka-heute')), r = [];
     scan(o);
@@ -584,7 +602,12 @@
       for (j = 0; j < days.length; j++) for (i = Math.max(0, days[j] - T); i < n; i++) a[i]++;
       return a;
     }
-    return { d0: T, r: line(r), s: line(satzDays()), k: line(cardDays()), v: h.id && num(h.q) > 0 && num(h.t) > 0 ? [num(h.q), dnum(num(h.t)), num(h.n), num(h.t)] : null };
+    var out = { d0: T, r: line(r), s: line(satzDays()), k: line(cardDays()), v: h.id && num(h.q) > 0 && num(h.t) > 0 ? [num(h.q), dnum(num(h.t)), num(h.n), num(h.t)] : null }, q = [T], i;
+    if (out.v) {
+      for (i = 0; i < n; i++) q.push(vokaOff(T + i) ? 0 : vokaGoal(h, T + i));
+      if (q.slice(1).some(function (x) { return x !== out.v[0]; })) out.q = q;
+    }
+    return out;
   }
 
   /* 주소: 이 페이지에서 목차(저장소 루트)까지의 경로. 새 페이지는 한 폴더 아래에 있으므로 '../', 목차는 '' */

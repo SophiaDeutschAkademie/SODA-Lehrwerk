@@ -8,7 +8,7 @@
                       핸드폰과 컴퓨터의 왼쪽 열에서는 PDF 교재와 반 칸씩 나란히, 폭 901~1239px 에서는 PDF 교재 바로 아래의 낮은 배너
      날짜 · 제목      「오늘 할 것이 2가지 남았어요」, 이번 주에 공부한 날(누르면 나의 학습)
      지금 할 것       낮은 칸 하나(폭 901~1239px 에서는 큰 칸). 아래 순서에서 아직 안 한 첫째: 오늘의 단어(Vokalab 에 하루 목표가 있고 2주 안에 열었을 때) → 오늘 복습 → 문장 강화의 다시 볼 문형 → 표현 카드의 오늘 복습 → 이어서 하기(마지막으로 공부한 자리) → 추천 훈련
-     오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만) · 표현(표현 카드에서 오늘 복습할 카드가 있을 때만)
+     오늘 할 것       나머지 일. 단어(Vokalab 이 적어 둔 voka-heute. Vokalab 의 쉬는 날에는 「쉬는 날」로 보이고 할 일로 세지 않음) · 복습(오늘 복습할 수) · 문형(문장 강화에서 오늘 다시 볼 문형이 있을 때만) · 표현(표현 카드에서 오늘 복습할 카드가 있을 때만)
                       · 추천 훈련(지난 2주 동안 가장 적게 한 영역)
                       · SODA(학습 5분마다 쌓인 광석, assets/lern/mine.js. 켜 둔 Vokalab 농장이 있을 때만, vokalab/#mine 으로 바로 SODA 캐기)
                       · 알림(복습 알림 켜기, assets/lern/erinnerung.js. 켤 수 있고 아직 켜지 않은 사람에게 처음 2주 동안만. 누르면 그 자리에서 켬)
@@ -35,6 +35,7 @@
     out: '<svg ' + S + '><path d="M7 17L17 7M8.5 7H17v8.5"/></svg>',
     ok: '<svg ' + S + '><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     plus: '<svg ' + S + '><path d="M12 6v12M6 12h12"/></svg>',
+    off: '<svg ' + S + '><path d="M7 12h10"/></svg>',
     bell: '<svg ' + S + '><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9"/><path d="M10 20.5a2.3 2.3 0 0 0 4 0"/></svg>'
   };
   var MAX_AGE = 45 * 86400000;      /* 이보다 오래된 자리는 「이어서 하기」에 내지 않음 */
@@ -66,7 +67,8 @@
     /* 단어 */
     if (v) {
       var name = 'Vokalab ' + v.label + (v.exam ? ' 시험용' : ''), done = v.fresh && v.n >= v.quota, rest = Math.max(0, v.quota - v.n), due = v.fresh && v.due ? '복습 ' + v.due + '개' : '';
-      out.push({ id: 'vokalab', ko: '단어', de: name + (due ? ' · ' + due : ''), url: 'vokalab/', done: done, first: L.now() - v.t < REST,
+      if (v.rest && !done) out.push({ id: 'vokalab', ko: '단어', de: name, url: 'vokalab/', soft: true, off: true, right: '쉬는 날' });
+      else out.push({ id: 'vokalab', ko: '단어', de: name + (due ? ' · ' + due : ''), url: 'vokalab/', done: done, first: L.now() - v.t < REST,
         right: done ? v.quota + '단어 마침' : v.n ? rest + '단어 남음' : '하루 ' + v.quota + '단어',
         title: name, info: '오늘 ' + v.n + ' / ' + v.quota + '단어 · ' + (due || rest + '단어 남음'), pct: Math.min(1, v.n / v.quota), cta: v.n ? '이어서 하기' : '시작하기' });
     }
@@ -109,7 +111,7 @@
   function where(p) { var a = L.APP[p.id]; return p.title && p.title !== a.de && p.title !== a.ko ? p.title : a.ko; }
   /* 큰 칸에 낼 것 */
   function pick(T, P, v) {
-    var i, a, own = v && v.fresh && v.n >= v.quota ? 'vokalab' : '';   /* 오늘 목표를 채운 Vokalab 은 이어서 하기로 다시 권하지 않음 */
+    var i, a, own = v && (v.rest || v.fresh && v.n >= v.quota) ? 'vokalab' : '';   /* 오늘 목표를 채웠거나 쉬는 날인 Vokalab 은 이어서 하기로 다시 권하지 않음 */
     for (i = 0; i < T.length; i++) if (T[i].first && !T[i].done) return T[i];
     for (i = 0; i < P.length; i++) if (P[i].id !== own) {
       a = L.APP[P[i].id];
@@ -144,7 +146,7 @@
     var rest = T.filter(function (t) { return t !== h; });
     if (!rest.length) return '';
     return '<section class="ml-rest" aria-labelledby="ml-rest-h"><h2 id="ml-rest-h">오늘 할 것</h2><ul>' + rest.map(function (t) {
-      return '<li><a class="' + (t.done ? 'done' : t.soft ? 'soft' : '') + '" href="' + esc(t.url) + '"' + (t.act ? ' role="button" data-er' : '') + '><i aria-hidden="true">' + (t.done || t.on ? IC.ok : t.id === 'alarm' ? IC.bell : t.soft ? IC.plus : '') + '</i><b>' + esc(t.ko) + '</b><span>' + esc(t.de) + '</span>' +
+      return '<li><a class="' + (t.done ? 'done' : t.soft ? 'soft' : '') + '" href="' + esc(t.url) + '"' + (t.act ? ' role="button" data-er' : '') + '><i aria-hidden="true">' + (t.done || t.on ? IC.ok : t.id === 'alarm' ? IC.bell : t.off ? IC.off : t.soft ? IC.plus : '') + '</i><b>' + esc(t.ko) + '</b><span>' + esc(t.de) + '</span>' +
         (t.right ? '<em>' + esc(t.right) + '</em>' : '') + (t.done ? '<span class="vh">마침</span>' : '') + '</a></li>';
     }).join('') + '</ul></section>';
   }
