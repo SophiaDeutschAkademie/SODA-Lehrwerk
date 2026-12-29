@@ -727,9 +727,9 @@ def karte(d, k, dia, notes, tag=''):
 def ausdruecke(D, files):
     I = D['redewendung']
     c = cat('ausdruecke', '표현', 'Redemittel', '독일어 회화 표현 모음', '상황별 · 구어 · 관용구 · 비즈니스', 'SODA Redemittel A1–C1',
-            '자기소개, 인사, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 짧은 구어 표현, Mir ist kalt처럼 3격과 4격으로 말하는 표현 %d개, 관용구와 속담 %d개, 이메일 · 회의 · 면접에 쓰는 비즈니스 독일어 표현을 뜻과 예문으로 모았습니다.' % (len(D['mir']['cards']), len(I['cards'])),
+            '자기소개, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 구어 표현, ~할 뻔했다 같은 한국어 말끝을 옮기는 문장 틀 %d개, 3격 · 4격 표현 %d개, 2격 표현 %d개, 관용구와 속담 %d개, 비즈니스 독일어를 뜻과 예문으로 모았습니다.' % (len(D['muster']['cards']), len(D['mir']['cards']), len(D['genitiv']['cards']), len(I['cards'])),
             '상황을 고르면 바로 쓸 수 있는 독일어 문장이 한국어 뜻과 함께 나옵니다.',
-            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'mir', 'mir로 말하는 표현 카드'), (KA + 'redewendung', '관용구 카드'), (KA + 'business', '비즈니스 표현 카드')])
+            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'muster', '말끝으로 찾는 독일어 카드'), (KA + 'mir', 'mir로 말하는 표현 카드'), (KA + 'genitiv', '2격으로 굳은 말 카드'), (KA + 'redewendung', '관용구 카드'), (KA + 'business', '비즈니스 표현 카드')])
     R = D['redemittel']
     sets = {}
     for r in R['cards']:
@@ -761,7 +761,9 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '독일 사람들이 일상에서 자주 쓰는 짧은 표현 %d개를 플래시카드로 외웁니다.' % len(K['cards']), btn(UP + KA + 'msg/' + no, '이 표현들 카드로 보기') + btn(UP + KA + 'msg', '짧은 표현 카드 %d장' % len(K['cards']), True))
         desc = clip('독일 사람들이 일상에서 쓰는 짧은 구어 표현 가운데 %s 표현 %d개를 대화 예문으로 정리했습니다. %s' % (ko, len(cs), ', '.join(x[4] for x in cs[:5])), 158)
         page(c, 'kurz-' + texte.KUERZE[no], '독일어 구어 표현: %s' % ko, de_, 'SODA In der Kürze liegt die Würze', desc, body, eyebrow='짧은 구어 표현 · A2–C1', lead='<p>교과서에는 잘 나오지 않지만 독일 사람들이 날마다 쓰는 짧은 말입니다. 대화 속에서 어떻게 쓰는지 함께 봅니다.</p>', group='짧은 구어 표현', short=esc(ko), note='%d개' % len(cs))
+    muster_seiten(c, D['muster'])
     mir_seiten(c, D['mir'])
+    genitiv_seiten(c, D['genitiv'])
     redewendungen(c, I)
     Z = D['business']
     for i, (cid, no, ko, de_) in enumerate(Z['chapters']):
@@ -772,7 +774,7 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '이메일, 전화, 회의, 면접에서 쓰는 표현 %d개를 플래시카드로 외웁니다.' % len(Z['cards']), btn(UP + KA + 'business/' + cid, '이 표현들 카드로 보기') + btn(UP + KA + 'business', '비즈니스 표현 카드 %d장' % len(Z['cards']), True))
         desc = clip('%s에 쓰는 독일어 표현 %d개를 대화 예문과 함께 정리했습니다. 격식 있는 말과 편한 말도 구별합니다. %s' % (ko.replace('·', ' · '), len(cs), ' '.join(x[4] for x in cs[:3])), 158)
         FIND['biz', cid] = page(c, sl, h1, sub, 'SODA Business-Deutsch', desc, body, eyebrow='비즈니스 독일어 · A2–C1', lead='<p>%s</p>' % esc(desc.split('.')[0] + '.'), group='비즈니스 독일어', short=esc(h1.replace('비즈니스 독일어 ', '').replace('독일어 ', '')), note='%d개' % len(cs))
-    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['mir', 'ist'], FIND['mir', 'paare'], FIND['rdw', 'tier'], FIND['rdw', 'spruch'], FIND['biz', 'mail1'], FIND['biz', 'bew']]
+    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['mus', 'fast'], FIND['mus', 'grund'], FIND['mir', 'ist'], FIND['mir', 'paare'], FIND['gen', 'paare'], FIND['rdw', 'tier'], FIND['rdw', 'spruch'], FIND['biz', 'mail1'], FIND['biz', 'bew']]
 
 
 def ohne(t):
@@ -783,6 +785,89 @@ def ohne(t):
 def fett(t):
     """외울 말 [ ] 을 굵게"""
     return re.sub(r'[{}]', '', re.sub(r'\[([^\]]+)\]', r'<b>\1</b>', esc(t)))
+
+
+def de_(t):
+    """한글이 없으면 독일어로 표시"""
+    return esc(t) if re.search('[ㄱ-ㅎ가-힣]', t) else '<span lang="de">%s</span>' % esc(t)
+
+
+def notizen(l):
+    return ''.join('<p class="n"><b>%s</b>%s</p>' % (NOTE.get(a, '참고'), esc(b)) for a, b in (l or []))
+
+
+def paare_teile(M):
+    """견주기: 부분마다 h2, 묶음마다 h3. [(부분, 묶음 수)…] 와 본문"""
+    teile = []
+    for t, l, p in M['pairs']:
+        if not teile or teile[-1][0] != p:
+            teile.append((p, []))
+        teile[-1][1].append((t, l))
+    return teile, ''.join('<section id="t%d"><h2>%s</h2>%s</section>' % (i, esc(p), ''.join('<h3>%s</h3><ul class="ns-vo">%s</ul>' % (esc(t), ''.join('<li><p class="w"><b lang="de">%s</b><span>%s</span></p><p class="e">%s</p></li>' % (esc(a), esc(b), esc(d)) for a, b, d in l)) for t, l in g)) for i, (p, g) in enumerate(teile, 1))
+
+
+def muster_seiten(c, M):
+    """말끝으로 찾는 독일어: 갈래마다 한 페이지(말끝과 틀의 표, 말끝마다 예문), 헷갈리는 말끝"""
+    alle = M['cards']
+    karten = btn(UP + KA + 'muster', '말끝으로 찾는 독일어 카드 %d장' % len(alle), True)
+
+    def zeile(x):
+        alt = '<p class="n"><b>바꿔 쓸 말</b><span lang="de">%s</span></p>' % esc(' · '.join(x[11])) if len(x) > 11 else ''
+        return '<li><p class="d" lang="de">%s<span class="ns-lv">%s</span></p><p class="k">%s</p><p class="n"><b>틀</b>%s</p><div class="ns-dia">%s</div>%s%s</li>' % (
+            fett(x[4]), x[2], fett(x[5]), de_(x[6]), ex(fett(x[7]), fett(x[8])), alt, notizen(x[10] if len(x) > 10 else 0))
+    for g in M['groups']:
+        name, h1, sub, womit = texte.MUSTER[g[0]]
+        cs = [x for x in alle if x[1] == g[0]]
+        enden = {}
+        for x in cs:
+            enden.setdefault(x[3], []).append(x)
+        zz = ''
+        for e, l in enden.items():                                # 말끝 하나에 틀이 여럿이면 줄을 나누고 말끝 칸은 합침
+            f = list(dict.fromkeys(de_(x[6]) for x in l))
+            zz += ''.join('<tr>%s<td>%s</td></tr>' % ('<td%s>%s</td>' % (' rowspan="%d"' % len(f) if len(f) > 1 else '', esc(e)) if not i else '', y) for i, y in enumerate(f))
+        body = sec('kurz', '한국어 말끝과 독일어 틀', table(['한국어 말끝', '독일어 틀'], []).replace('<tbody></tbody>', '<tbody>%s</tbody>' % zz))
+        body += '<section id="beispiele"><h2>말끝마다 예문</h2>%s</section>' % ''.join('<h3>%s</h3><ul class="ns-ka">%s</ul>' % (esc(e), ''.join(zeile(x) for x in l)) for e, l in enden.items())
+        body += go('카드로 외우기', '한국어 문장을 보고 독일어로 먼저 말해 본 뒤 뒤집는 카드입니다. 빈칸에 들어갈 말을 고르고 쓰는 연습도 합니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'muster/' + g[0], '이 표현들 카드로 보기') + karten)
+        lv = [x for x in LEVELS if any(y[2] == x for y in cs)]
+        FIND['mus', g[0]] = page(c, name, h1, sub, 'SODA Ausdrücke %s' % '–'.join([lv[0], lv[-1]] if len(lv) > 1 else lv), clip('%s %d개를 예문과 함께 정리했습니다. %s' % (womit, len(cs), ' '.join('%s %s' % (ohne(x[5]), ohne(x[4])) for x in cs[:3])), 158), body,
+                                 eyebrow='말끝으로 찾는 독일어 · %s' % ' · '.join(lv), lead='<p>%s</p>' % esc(g[4]), toc=[('kurz', '한국어 말끝과 독일어 틀'), ('beispiele', '말끝마다 예문')], group='말끝으로 찾는 독일어', short=esc(g[1]), note='%d개' % len(cs))
+    name, h1, sub = texte.MUSTER['paare']
+    teile, body = paare_teile(M)
+    body += go('카드로 외우기', '한국어 말끝마다 독일어 틀을 카드로 외웁니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'muster', '말끝으로 찾는 독일어 카드 %d장' % len(alle)) + btn(UP + KA + 'muster/tabelle', '말끝 요약표 인쇄하기', True))
+    FIND['mus', 'paare'] = page(c, name, h1, sub, 'SODA Ausdrücke A1–C1', clip('wenn과 als, noch nicht와 nicht mehr, nicht müssen과 nicht dürfen, nur와 erst처럼 한국어로는 비슷하지만 독일어로는 다르게 말하는 문장을 %d묶음으로 견줬습니다.' % len(M['pairs']), 158), body,
+                                eyebrow='말끝으로 찾는 독일어 · A1–C1', lead='<p>한국어로는 말끝이 같거나 비슷해도 독일어로는 뜻에 따라 다른 말을 씁니다. 문장을 나란히 두고 언제 무엇을 쓰는지 견줍니다.</p>',
+                                toc=[('t%d' % i, p) for i, (p, g) in enumerate(teile, 1)], group='말끝으로 찾는 독일어', short='헷갈리는 말끝 견주기', note='%d묶음' % len(M['pairs']))
+
+
+def genitiv_seiten(c, M):
+    """2격으로 굳은 말: 갈래마다 한 페이지, 2격 표와 견주기"""
+    alle = M['cards']
+    karten = btn(UP + KA + 'genitiv', '2격으로 굳은 말 카드 %d장' % len(alle), True)
+    eins = {g[0] for g in M['groups'] if g[2] == '한 낱말이 된 2격'}
+
+    def zeile(x):
+        w = re.search(r'\[([^\]]+)\]', x[6]).group(1)
+        if x[6].startswith('['):
+            w = w[0].lower() + w[1:]
+        form = '<p class="n"><b>틀</b>%s</p>' % de_(x[5]) if x[5] else ''
+        return '<li><p class="d" lang="de">%s<span class="ns-lv">%s</span></p><p class="k">%s</p>%s<p class="n"><b>%s</b><span lang="de">%s</span> → <span lang="de">%s</span></p><div class="ns-dia">%s</div>%s</li>' % (
+            fett(x[3]), x[2], esc(x[4]), form, '본래 말' if x[1] in eins else '1격과 2격', esc(x[8]), esc(w), ex(fett(x[6]), esc(x[7])), notizen(x[10] if len(x) > 10 else 0))
+    for g in M['groups']:
+        name, h1, sub, womit = texte.GENITIV[g[0]]
+        cs = [x for x in alle if x[1] == g[0]]
+        body = sec('kurz', '한눈에 보기', words([(fett(x[3]), esc(x[4])) for x in cs]))
+        body += '<section id="beispiele"><h2>1격과 2격, 예문</h2><ul class="ns-ka">%s</ul></section>' % ''.join(zeile(x) for x in cs)
+        body += go('카드로 외우기', '이 표현들을 카드로 외우고, 빈칸에 맞는 2격을 고르고 쓰는 연습도 합니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'genitiv/' + g[0], '이 표현들 카드로 보기') + karten)
+        lv = [x for x in LEVELS if any(y[2] == x for y in cs)]
+        FIND['gen', g[0]] = page(c, name, h1, sub, 'SODA Ausdrücke %s' % '–'.join([lv[0], lv[-1]] if len(lv) > 1 else lv), clip('%s %d개를 뜻과 1격, 예문으로 정리했습니다. %s' % (womit, len(cs), ', '.join('%s(%s)' % (ohne(x[3]), x[4]) for x in cs[:4])), 158), body,
+                                 eyebrow='2격으로 굳은 말 · %s' % ' · '.join(lv), lead='<p>%s</p>' % esc(g[4]), toc=[('kurz', '한눈에 보기'), ('beispiele', '1격과 2격, 예문')], group='2격으로 굳은 말', short=esc(g[1]), note='%d개' % len(cs))
+    name, h1, sub = texte.GENITIV['paare']
+    body = sec('formen', '2격 표', ''.join('<h3>%s</h3>%s<p>%s</p>' % (esc(t), table(['1격 (누가)', '2격 (누구의)'], [[esc(a), esc(b)] for a, b in l], de_cols=(1,)), esc(n)) for t, l, n in M['forms']))
+    teile, h = paare_teile(M)
+    body += h + go('카드로 외우기', '2격이 그대로 굳은 표현을 카드로 외우고, 빈칸에 맞는 2격을 고르고 쓰는 연습을 합니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'genitiv', '2격으로 굳은 말 카드 %d장' % len(alle)) + btn(UP + KA + 'genitiv/tabelle', '2격 요약표 인쇄하기', True))
+    FIND['gen', 'paare'] = page(c, name, h1, sub, 'SODA Ausdrücke A2–C1', clip('독일어 2격의 관사와 형용사 어미를 표로 정리하고, wegen des Regens와 wegen dem Regen, das Auto meines Vaters와 das Auto von meinem Vater처럼 2격과 3격이 갈리는 문장을 %d묶음으로 견줬습니다.' % len(M['pairs']), 158), body,
+                                eyebrow='2격으로 굳은 말 · A2–C1', lead='<p>2격은 「누구의, 무엇의」를 나타냅니다. 말할 때는 von + 3격으로 바꾸는 일이 많지만, eines Tages나 meines Erachtens처럼 2격 그대로 굳은 말은 바꾸어 쓸 수 없습니다.</p>',
+                                toc=[('formen', '2격 표')] + [('t%d' % i, p) for i, (p, g) in enumerate(teile, 1)], group='2격으로 굳은 말', short='2격 표와 견주기', note='%d묶음' % len(M['pairs']))
 
 
 def mir_seiten(c, M):

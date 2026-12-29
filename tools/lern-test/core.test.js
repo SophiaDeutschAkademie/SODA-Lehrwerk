@@ -256,12 +256,12 @@ const T0 = new Date(2026, 11, 18, 10, 0, 0).getTime();    /* 2026-12-18 10:00 (�
     [['vokalab', 'vokalab/#verben'], ['vokalab', 'vokalab/#nomen'], ['ausdruecke', 'ausdruecke/#/msg/1.4/1'], ['ausdruecke', 'ausdruecke/']], '이어서 하기: 표현 카드에서 옮긴 두 묶음을 보던 자리는 Vokalab으로');
   eq(L.cardsDue(), { due: 2, next: TD + 5 }, '오늘 복습할 카드: 오늘과 지난 날은 세고 앞으로 올 날은 다음 날로. 옮긴 두 묶음은 세지 않음(Vokalab의 오늘 복습이 맡음)');
   eq(makeEnv({}, T0).L.cardsDue(), { due: 0, next: 0 }, '카드 기록이 없으면 0');
-  eq([a.amount, a.area, a.url], ['카드 6장 공부 · 익힌 카드 4장 (전체 3,357장)', 'wo', 'ausdruecke/'], '표현 카드 요약: 옮기기 전에 공부한 기록도 함께');
+  eq([a.amount, a.area, a.url], ['카드 6장 공부 · 익힌 카드 4장 (전체 4,071장)', 'wo', 'ausdruecke/'], '표현 카드 요약: 옮기기 전에 공부한 기록도 함께');
   eq(a.items, ['일상을 위한 MSG · 공부한 카드 3/400장 · 익힌 카드 2장', '동사와 전치사(Vokalab으로 옮기기 전) · 공부한 카드 2/324장 · 익힌 카드 1장', '명사와 동사(Vokalab으로 옮기기 전) · 공부한 카드 1/587장 · 익힌 카드 1장'], '표현 카드의 묶음별 기록');
   eq(['vpa', 'vpb1', 'nvb2', 'nvc', 'b1', 'a12', 'biz'].map(id => makeEnv({ 'voka-heute': { v: 1, id, t: T0 } }, T0).L.guessLevel()), ['A2', 'B1', 'B2', 'C1', 'B1', 'A2', ''], '레벨 짐작: 결합 표현의 단어장도 그 레벨로');
   eq(makeEnv({ 'voka-nvb1-plan': { weeks: [{}] } }, T0).L.guessLevel(), 'B1', '레벨 짐작: 결합 표현의 목표만 있을 때');
   eq(['an|fangen mit + D', 'anfangen  mit + Dat.', 'Warten auf + Akk.'].map(L.mw.norm), ['anfangen mit + d', 'anfangen mit + d', 'warten auf + a'], '내 단어: 분리 표시와 격 표시가 달라도 같은 말로 봄');
-  ok(['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-nvv-known-v1', 'soda-redemittel-leitner-v1', 'soda-chunking-known', 'soda-kuerze-leitner-v1', 'soda-mir-leitner-v1', 'soda-redewendung-leitner-v1', 'soda-adjektiv-leitner-v1', 'soda-business-leitner-v1'].every(k => R.appOf(k) === 'ausdruecke') && R.appOf('soda-ausdruecke:set') === '', '키 → 자료(화면 설정은 세지 않음)');
+  ok(['soda-vmp-leitner-v3', 'soda-nvv-leitner-v2', 'soda-nvv-known-v1', 'soda-redemittel-leitner-v1', 'soda-chunking-known', 'soda-kuerze-leitner-v1', 'soda-muster-leitner-v1', 'soda-mir-leitner-v1', 'soda-genitiv-leitner-v1', 'soda-redewendung-leitner-v1', 'soda-adjektiv-leitner-v1', 'soda-business-leitner-v1'].every(k => R.appOf(k) === 'ausdruecke') && R.appOf('soda-ausdruecke:set') === '', '키 → 자료(화면 설정은 세지 않음)');
 }
 
 /* ── 앞으로 날마다 복습할 수(복습 알림이 서버에 보내는 값) ── */

@@ -66,7 +66,7 @@ const R = {
   nuancentraining: [['', '#/sets/verb', '#/sagen'], ['#/sagen/a1', '#/sagen/review']],
   wiederholung: [['', '#/'], ['#/run']],
   lernmethoden: [['', '#inhalt'], ['#a/allgemein-1']],
-  ausdruecke: [['', '#/', '#/liste', '#/business', '#/business/B1', '#/redemittel/t12', '#/msg/1.4', '#/msg/paare', '#/mir', '#/mir/ist', '#/mir/paare', '#/mir/tabelle', '#/redewendung', '#/redewendung/paare', '#/adjektiv/stark', '#/adjektiv/tabelle', '#q=warten%20auf', '#q='], ['#/heute', '#/adjektiv/A2/1', '#/redewendung/tier/alle', '#/heute/msg', '#/heute/mir', '#/mir/A1/1', '#/business/B1/1', '#/business/B1/3/rest', '#/msg/1.4/alle']],
+  ausdruecke: [['', '#/', '#/liste', '#/business', '#/business/B1', '#/redemittel/t12', '#/msg/1.4', '#/msg/paare', '#/mir', '#/mir/ist', '#/mir/paare', '#/mir/tabelle', '#/muster', '#/muster/fast', '#/muster/tabelle', '#/genitiv', '#/genitiv/tag', '#/genitiv/paare', '#/redewendung', '#/redewendung/paare', '#/adjektiv/stark', '#/adjektiv/tabelle', '#q=warten%20auf', '#q='], ['#/heute', '#/adjektiv/A2/1', '#/redewendung/tier/alle', '#/heute/msg', '#/heute/mir', '#/mir/A1/1', '#/business/B1/1', '#/business/B1/3/rest', '#/msg/1.4/alle']],
   suche: [['', '#q=weil'], []]
 };
 Object.keys(R).forEach(f => [0, 1].forEach(k => R[f][k].forEach(h => {

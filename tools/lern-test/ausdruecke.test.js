@@ -9,7 +9,7 @@ function ok(c, msg) { n++; if (!c) { bad++; if (bad <= 40) console.log('✗ ' + 
 function eq(a, b, msg) { a = JSON.stringify(a); b = JSON.stringify(b); ok(a === b, msg + (a === b ? '' : '\n    나온 값 ' + a + '\n    맞는 값 ' + b)); }
 
 global.window = {};
-['redemittel', 'msg', 'mir', 'redewendung', 'adjektiv', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
+['redemittel', 'msg', 'muster', 'mir', 'genitiv', 'redewendung', 'adjektiv', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
 const X = require(path.join(ROOT, 'ausdruecke/assets/engine.js')), E = X.init(window.AUSD), TON = window.AUSD_TON;
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -88,6 +88,51 @@ E.D.adjektiv.cards.forEach(c => {
   eq(E.find('einfallen')[0].c.b, 'mir', '동사의 기본형으로 찾음'); eq(E.find('Mir ist kalt')[0].c.uid, 'mir:1', '표제로 찾음');
   eq(E.parse('#/mir/tabelle'), { v: 'tabelle', b: 'mir' }, 'mir · mich 요약표의 주소');
 }
+
+/* 3-3. 말끝으로 찾는 독일어: 표시(표제 · 예문의 틀, 뜻 · 해석의 말끝), 보기와 함께 맞는 말, 한국어 말끝으로 찾기 */
+{
+  const A = window.AUSD.muster, gs = A.groups.map(g => g[0]), one = t => (t.match(/\[[^\]]+\]/g) || []).length === 1 && !/[\[\]{}]/.test(t.replace(/\[[^\]]+\]|\{[^}]+\}/g, ''));
+  A.groups.forEach(g => ok(g.length === 5 && g[1] && g[2] && /^~/.test(g[3]) && /다\.$/.test(g[4]), '갈래의 본보기 말끝 · 요령: ' + g[0]));
+  A.cards.forEach((d, i) => {
+    const w = 'muster ' + d[0] + ' ' + d[4];
+    ok(d[0] === i + 1, '번호는 1부터 차례로: ' + w); ok(gs.includes(d[1]), '없는 갈래: ' + w); ok(/[~가-힣]/.test(d[3]) && d[6], '말끝과 틀: ' + w);
+    [d[4], d[7]].forEach(t => ok(one(t) && /[.!?“]$/.test(t), '틀의 표시는 하나이고 문장 부호로 끝남: ' + w + ' · ' + t));
+    [d[5], d[8]].forEach(t => ok(/\[[^\]]+\]/.test(t) && !/[{}A-Za-z]/.test(t) && /[.!?]$/.test(t), '말끝의 표시와 문장 부호: ' + w + ' · ' + t));
+    ok(d[9].length === 3 && (d[11] || []).every(x => !d[9].includes(x)), '틀린 말 셋, 함께 맞는 말은 보기에 없음: ' + w);
+  });
+  E.D.muster.cards.forEach(c => {
+    const q = E.blank(c), g = E.gaps(c);
+    ok(g.map(x => x[0]).join('') === c.de && g.some(x => x[1]) && c.km.map(x => x[0]).join('') === c.ko && c.xm.map(x => x[0]).join('') === c.ex[0][2] && !/[\[\]{}]/.test(c.de + c.ko + c.ex[0].join('')), '표시를 뺀 글: ' + c.de);
+    ok(q.pre + q.word + q.post === c.ex[0][1] && [q.word].concat(c.alt).every(x => E.right(c, x) && E.right(c, x.toUpperCase())) && !E.right(c, '') && !c.wrong.some(x => E.right(c, x)), '쓰기의 빈칸과 답: ' + c.de + ' · ' + q.word + ' · ' + c.wrong);
+    ok(E.related(c).every(o => o !== c && o.end === c.end && o.g[1] === c.g[1]), '같은 말끝의 다른 틀: ' + c.de);
+  });
+  [['할 뻔했다', '~ㄹ 뻔했다'], ['할까봐', '~ㄹ까 봐'], ['하는 김에', '~는 김에'], ['자꾸 하다', '자꾸 ~하다'], ['했어야 했다', '~했어야 했다'], ['~는 척하다', '~는 척하다'], ['해 버리다', '~아/어 버리다'], ['말고는', '~ 말고는']].forEach(([q, e]) => eq((E.find(q)[0] || { c: {} }).c.end, e, '한국어 말끝으로 찾음: ' + q));
+  ok(A.pairs.every(p => p.length === 3 && p[1].length > 1 && p[1].every(x => x.length === 3 && x.every(Boolean)) && A.groups.some(g => g[2] === p[2])), '헷갈리는 말끝의 부분 이름');
+}
+
+/* 3-4. 2격으로 굳은 말: 표시, 1격의 도움말, 틀린 꼴, -s와 -es를 함께 맞게 봄 */
+{
+  const A = window.AUSD.genitiv, gs = A.groups.map(g => g[0]), low = t => t.charAt(0).toLowerCase() + t.slice(1), key = t => (/\[([^\]]+)\]/.exec(t) || [])[1];
+  A.groups.forEach(g => ok(g.length === 5 && g.every(Boolean) && /다\.$/.test(g[4]), '갈래의 본보기 · 요령: ' + g[0]));
+  A.cards.forEach((d, i) => {
+    const w = 'genitiv ' + d[0] + ' ' + d[3];
+    ok(d[0] === i + 1, '번호는 1부터 차례로: ' + w); ok(gs.includes(d[1]), '없는 갈래: ' + w);
+    [d[3], d[6]].forEach(t => ok((t.match(/\[[^\]]+\]/g) || []).length === 1 && !/[\[\]{}]/.test(t.replace(/\[[^\]]+\]|\{[^}]+\}/g, '')), '2격의 표시는 하나: ' + w + ' · ' + t));
+    ok(d[4] && d[7] && d[8] && d[9].length === 3, '뜻 · 해석 · 1격 · 틀린 꼴 셋: ' + w);
+    ok((low(key(d[3])) === low(key(d[6]))) === !d[11], '표제와 예문의 2격이 다를 때만 표제의 1격을 적음: ' + w);
+  });
+  E.D.genitiv.cards.forEach(c => {
+    const q = E.blank(c), g = E.gaps(c);
+    ok(E.parts(c).join('') === c.de && g.filter(x => x[1]).length === 1 && c.hn && c.nom && c.kase === 'gen', '맞히기의 빈칸과 1격: ' + c.de);
+    ok(q.pre + q.word + q.post === c.ex[0][1] && [q.word].concat(c.alt).every(x => E.right(c, x)) && !E.right(c, '') && !c.wrong.some(x => E.right(c, x)), '쓰기의 빈칸과 답: ' + c.de + ' · ' + q.word + ' · ' + c.wrong);
+    ok(!/\b(jdm|jdn|jds)\./.test(E.say(c.de)) && c.gen && (!/^\[/.test(A.cards[+c.id - 1][6]) || c.gen === low(q.word)), '소리 낼 글과 문장 맨 앞의 2격: ' + c.de);
+  });
+  const by = t => E.D.genitiv.cards.find(c => c.de === t);
+  eq([E.right(by('in der Mitte des Raumes'), 'des Raums'), E.right(by('in der Nähe des Bahnhofs'), 'des Bahnhofes'), E.right(by('auf der anderen Seite des Flusses'), 'des Fluss'), E.right(by('zeit seines Lebens'), 'seines Lebenes'), E.right(by('am Ersten jedes Monats'), 'jeden Monats')], [true, true, false, false, true], '-s와 -es');
+  ok(A.forms.length === 2 && A.forms.every(f => f.length === 3 && f[1].every(x => x.length === 2 && x.every(Boolean))), '2격 표');
+  ok(A.pairs.every(p => p.length === 3 && p[1].length > 1 && p[1].every(x => x.length === 3 && x.every(Boolean)) && A.groups.some(g => g[2] === p[2])), '2격 견주기의 부분 이름');
+}
+eq(['muster', 'mir', 'genitiv', 'adjektiv', 'msg'].map(b => E.parse('#/' + b + '/tabelle').v), ['tabelle', 'tabelle', 'tabelle', 'tabelle', 'deck'], '요약표가 있는 묶음의 주소');
 
 /* 4. 주소: 만든 주소를 다시 읽으면 같은 화면 */
 E.DECKS.forEach(d => {
@@ -173,7 +218,7 @@ const used = new Set(Object.values(TON)); mp3.forEach(f => ok(used.has(f), '쓰�
 /* 9. 자료 · 코드 파일의 주소에 ?v= 가 있고 파일 내용과 맞음(lern_build.py stamp 는 이미 붙어 있는 ?v= 만 고침) */
 { const s = rd('ausdruecke/index.html'), md5 = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, 'ausdruecke', f))).digest('hex').slice(0, 10);
   const L = s.match(/(?:src|href)="(?:data|assets)\/[^"]+\.(?:js|css)[^"]*"/g) || [];
-  ok(L.length >= 9, 'ausdruecke/index.html 이 부르는 파일이 너무 적음: ' + L.length);
+  ok(L.length >= 11, 'ausdruecke/index.html 이 부르는 파일이 너무 적음: ' + L.length);
   L.forEach(t => { const m = /"([^"?]+)(?:\?v=([0-9a-f]+))?"/.exec(t); ok(m && m[2] === md5(m[1]), '?v= 가 없거나 파일과 다름: ' + t); }); }
 
 console.log((bad ? '실패 ' + bad + '개 / ' : '모두 통과 · ') + n + '가지');

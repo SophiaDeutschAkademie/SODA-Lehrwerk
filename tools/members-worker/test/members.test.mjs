@@ -564,13 +564,13 @@ await t('회원관리 화면: 학습 기록 읽기(recLib) — 앱별 요약과 
       '배운 문형 · 다시 보기 3/4', '종속절 잇기 1 · 다시 보기 2/2', '이유 말하기 · 6/8', '자주 틀리는 곳: 격과 어미 · 4/6', '쓰기 과제 b1-07의 문형 · 7/9', '빨리 말하기 · 5문장'].sort());
   assert.equal(A.vokalab.amount, '공부한 단어 2개 · 학습됨 1개');
   assert.deepEqual(A.vokalab.items, ['A1·A2 · 공부한 단어 2개 · 학습됨 1개 · 2/2주차', 'B1 시험용 · 공부한 단어 0개 · 학습됨 0개 · 1/1주차', '명사와 동사 B1 · 공부한 단어 0개 · 학습됨 0개 · 1/2주차']);
-  /* 동사와 전치사는 Vokalab으로 옮겼지만, 옮기기 전에 표현 카드에서 공부한 기록은 그대로 보임(전체 = 지금의 2,446장 + 그 묶음 324장) */
-  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 2,770장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
+  /* 동사와 전치사는 Vokalab으로 옮겼지만, 옮기기 전에 표현 카드에서 공부한 기록은 그대로 보임(전체 = 지금의 3,160장 + 그 묶음 324장) */
+  assert.equal(A.ausdruecke.amount, '카드 6장 공부 · 익힌 카드 5장 (전체 3,484장)'); assert.equal(A.ausdruecke.name, 'Ausdrücke'); assert.equal(A.ausdruecke.sub, '표현 카드');
   assert.deepEqual(A.ausdruecke.items, ['회화 패턴과 반응 · 공부한 카드 2/279장 · 익힌 카드 2장', '동사와 전치사(Vokalab으로 옮기기 전) · 공부한 카드 4/324장 · 익힌 카드 3장']);
   assert.equal(REC.summarize({ rows: [R('soda-chunking-known', { c1: true, c2: true }, 'ausdruecke'), R('soda-redemittel-leitner-v1', { c1: { b: 2, due: today + 3 }, c2: { b: 1, due: today + 1, m: 1 } }, 'ausdruecke')], act: [], names, now }).apps[0].amount,
-    '카드 2장 공부 · 익힌 카드 2장 (전체 2,446장)', '옮긴 뒤에는 새 기록만 셈');
-  assert.deepEqual(REC.summarize({ rows: [R('soda-adjektiv-leitner-v1', { 1: { b: 2, due: today + 3 }, 7: { b: 0, due: today } }, 'ausdruecke'), R('soda-redewendung-leitner-v1', { 12: { b: 1, due: today + 1 } }, 'ausdruecke'), R('soda-mir-leitner-v1', { 1: { b: 3, due: today + 7 }, 2: { b: 0, due: today } }, 'ausdruecke')], act: [], names, now }).apps[0].items,
-    ['mir로 말하는 표현 · 공부한 카드 2/416장 · 익힌 카드 1장', '관용구 · 공부한 카드 1/556장 · 익힌 카드 1장', '형용사와 명사 · 공부한 카드 2/525장 · 익힌 카드 1장'], '새 세 묶음의 이름과 카드 수');
+    '카드 2장 공부 · 익힌 카드 2장 (전체 3,160장)', '옮긴 뒤에는 새 기록만 셈');
+  assert.deepEqual(REC.summarize({ rows: [R('soda-adjektiv-leitner-v1', { 1: { b: 2, due: today + 3 }, 7: { b: 0, due: today } }, 'ausdruecke'), R('soda-redewendung-leitner-v1', { 12: { b: 1, due: today + 1 } }, 'ausdruecke'), R('soda-mir-leitner-v1', { 1: { b: 3, due: today + 7 }, 2: { b: 0, due: today } }, 'ausdruecke'), R('soda-muster-leitner-v1', { 5: { b: 1, due: today + 1 } }, 'ausdruecke'), R('soda-genitiv-leitner-v1', { 9: { b: 0, due: today } }, 'ausdruecke')], act: [], names, now }).apps[0].items,
+    ['말끝으로 찾는 독일어 · 공부한 카드 1/410장 · 익힌 카드 1장', 'mir로 말하는 표현 · 공부한 카드 2/416장 · 익힌 카드 1장', '2격으로 굳은 말 · 공부한 카드 1/304장 · 익힌 카드 0장', '관용구 · 공부한 카드 1/556장 · 익힌 카드 1장', '형용사와 명사 · 공부한 카드 2/525장 · 익힌 카드 1장'], '새 다섯 묶음의 이름과 카드 수');
   assert.equal(REC.summarize({ rows: [], act: [[today, 'nvv', 1, 1, 2, 1]], names, now }).apps[0].amount, '서버에 남은 기록 없음', '날짜별 학습 시각만 있는 앱');
   assert.equal(A.goethe.amount, '마친 영역 1개 · 푸는 중 1개');
   assert.deepEqual(A.goethe.items, ['Goethe B1 Modelltest 3 Lesen · 22/30점 · 12.11', 'Goethe B1 Modelltest 4 Hören · 푸는 중']);
