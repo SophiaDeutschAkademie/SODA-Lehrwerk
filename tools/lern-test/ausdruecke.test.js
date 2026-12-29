@@ -9,7 +9,7 @@ function ok(c, msg) { n++; if (!c) { bad++; if (bad <= 40) console.log('✗ ' + 
 function eq(a, b, msg) { a = JSON.stringify(a); b = JSON.stringify(b); ok(a === b, msg + (a === b ? '' : '\n    나온 값 ' + a + '\n    맞는 값 ' + b)); }
 
 global.window = {};
-['redemittel', 'msg', 'redewendung', 'adjektiv', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
+['redemittel', 'msg', 'mir', 'redewendung', 'adjektiv', 'business', 'ton'].forEach(k => require(path.join(ROOT, 'ausdruecke/data', k + '.js')));
 const X = require(path.join(ROOT, 'ausdruecke/assets/engine.js')), E = X.init(window.AUSD), TON = window.AUSD_TON;
 let seed = 7;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -62,6 +62,31 @@ E.D.adjektiv.cards.forEach(c => {
   S.forEach((g, i) => { ok(g[1].length > 1, '비슷한 관용구가 하나뿐인 묶음: ' + g[0]); g[1].forEach(n => { ok(by[n] && seen[n] === undefined, '없거나 두 묶음에 든 관용구: ' + g[0] + ' ' + n); seen[n] = i; }); });
   E.D.redewendung.cards.forEach(c => { for (let i = 0; i < 5; i++) ok(E.options(c, null, rnd).every(o => o.ok || seen[c.id] === undefined || seen[o.c.id] !== seen[c.id]), '비슷한 관용구가 보기에 함께 나옴: ' + c.de); });
   eq(E.find('jemandem auf den Keks gehen')[0].c.de, 'jdm. auf den Keks gehen', '줄임말을 풀어 써도 찾음');
+}
+
+/* 3-2. mir로 말하는 표현: 표시와 틀, 격(표제의 mir · mich 와 예문의 사람이 같은 격), 고르기의 보기와 쓰기의 도움말(1격) */
+{
+  const A = window.AUSD.mir, gs = A.groups.map(g => g[0]), DAT = ['mir', 'dir', 'ihm', 'ihr', 'euch', 'ihnen', 'Ihnen'], AKK = ['mich', 'dich', 'ihn', 'Sie', 'euch'], PRON = DAT.concat(AKK, ['ich']);
+  const low = t => (/^(Ihnen|Sie)$/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1)), key = t => (/\[([^\]]+)\]/.exec(t) || [])[1];
+  A.groups.forEach(g => ok(g.length === 6 && /^(dat|akk)$/.test(g[3]) && g[4] && /다\.$/.test(g[5].replace(/<[^>]+>/g, '')), '갈래의 격 · 본보기 · 요령: ' + g[0]));
+  A.cards.forEach((d, i) => {
+    const w = 'mir ' + d[0] + ' ' + d[3], k = low(key(d[3]) || ''), x = low(key(d[7]) || '');
+    ok(d[0] === i + 1, '번호는 1부터 차례로: ' + w); ok(gs.includes(d[1]), '없는 갈래: ' + w);
+    [d[3], d[7]].forEach(t => ok((t.match(/\[[^\]]+\]/g) || []).length === 1 && !/[\[\]{}]/.test(t.replace(/\[[^\]]+\]|\{[^}]+\}/g, '')), '사람을 나타내는 말의 표시는 하나: ' + w + ' · ' + t));
+    ok(d[5] && (!d[6] || /^[a-zäöüß][a-zäöüß ]*n( · [^·]+){1,2}$/.test(d[6])), '틀과 동사의 기본형: ' + w + ' · ' + d[6]);
+    if (PRON.includes(x)) ok(k === 'ich' ? x === 'ich' : (k === 'mich' ? AKK : DAT).includes(x), '예문의 격이 표제와 다름: ' + w + ' · ' + x);
+    else ok(Array.isArray(d[9]) && d[9].length >= 3 && d[9].every(y => low(y) === y), '명사는 [1격, 틀린 꼴…]을 소문자로 적음: ' + w);
+  });
+  E.D.mir.cards.forEach(c => {
+    const q = E.blank(c), g = E.gaps(c), o = E.options(c, null, rnd);
+    ok(E.parts(c).join('') === c.de && g.map(x => x[0]).join('') === c.de && g.some(x => x[1]) && g.some(x => !x[1]), '맞히기의 빈칸: ' + c.de);
+    ok(q.pre + q.word + q.post === c.ex[0][1] && E.right(c, q.word) && E.right(c, q.word.toUpperCase()) && !E.right(c, '') && !c.wrong.some(x => E.right(c, x)), '쓰기의 빈칸과 답: ' + c.de + ' · ' + q.word);
+    ok(c.nom && c.wrong.length === 3 && o.every(x => /^[A-ZÄÖÜ]/.test(x.t) === /^[A-ZÄÖÜ]/.test(q.word)), '1격의 도움말과 틀린 꼴: ' + c.de + ' · ' + c.nom + ' · ' + c.wrong);
+    ok(/^(dat|akk|nom)$/.test(c.kase) && (c.g[1] === 'auch' || A.groups.find(x => x[0] === c.g[1])[3] === c.kase), '갈래와 카드의 격: ' + c.de);
+  });
+  ok(A.forms.length === 15 && A.forms.every(f => f.length === 3 && f.every(Boolean)) && A.forms[10][0] === 'Wer?' && A.forms[11][0] === 'der Mann', '격 표: 대명사 열한 줄 뒤에 명사(app.js 의 formTable 이 열한 줄에서 나눔)');
+  eq(E.find('einfallen')[0].c.b, 'mir', '동사의 기본형으로 찾음'); eq(E.find('Mir ist kalt')[0].c.uid, 'mir:1', '표제로 찾음');
+  eq(E.parse('#/mir/tabelle'), { v: 'tabelle', b: 'mir' }, 'mir · mich 요약표의 주소');
 }
 
 /* 4. 주소: 만든 주소를 다시 읽으면 같은 화면 */
@@ -122,11 +147,11 @@ function env(o, day) {
   Object.keys(old).forEach(x => eq(e.raw[x], JSON.stringify(old[x]), '묶음마다 기록을 모두 지워도 옮긴 묶음의 기록은 그대로: ' + x));
 }
 {
-  /* 오늘 복습: 30장까지, 오래 밀린 것부터 골라 묶음을 번갈아 */
+  /* 오늘 복습: 30장까지, 오래 밀린 것부터 골라 묶음을 번갈아(묶음마다 20장씩 밀림) */
   const o = {}, T = 20000;
   E.DECKS.forEach(d => { o[d.key] = {}; d.cards.slice(0, 20).forEach((c, i) => { o[d.key][c.id] = { b: 1, due: T - i }; }); });
   const e = env(o, T), r = e.R.run('', null, rnd), u = new Set(r.map(c => c.uid));
-  eq([e.R.due().length, r.length, u.size], [100, X.RUN, X.RUN], '밀린 100장 가운데 30장');
+  eq([e.R.due().length, r.length, u.size], [E.DECKS.length * 20, X.RUN, X.RUN], '밀린 카드 가운데 30장');
   ok(Math.min(...r.map(c => e.R.today() - e.R.rec(c).due)) >= 14, '오래 밀린 카드부터');
   ok(r.slice(0, 20).every((c, i) => !i || r[i - 1].b !== c.b), '묶음이 번갈아 나옴');
   ok(e.R.run('', Object.fromEntries(r.map(c => [c.uid, 1])), rnd).every(c => !u.has(c.uid)), '이어서 할 때 방금 답한 카드는 나오지 않음');

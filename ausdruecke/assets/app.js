@@ -1,7 +1,7 @@
 /* SODA Ausdrücke(표현 카드) · 화면 — Sophia Deutsch Akademie
    자료는 ../data/*.js, 자료를 카드로 만드는 것 · 세트 · 문제 · 학습 기록은 engine.js, 모양은 ausd.css. 주소는 engine.js 의 parse() 설명에 있습니다.
-   화면     표지 → 목록(다섯 묶음과 레벨) → 묶음(레벨 · 상황 · 장 · 주제 · 형용사) → 갈래(세트와 카드 목록) → 카드 풀기 → 마침
-            오늘 복습(#/heute)은 다섯 묶음의 복습할 카드를 섞어 30장씩 냅니다
+   화면     표지 → 목록(여섯 묶음과 레벨) → 묶음(레벨 · 상황 · 장 · 주제 · 형용사) → 갈래(세트와 카드 목록) → 카드 풀기 → 마침
+            오늘 복습(#/heute)은 여섯 묶음의 복습할 카드를 섞어 30장씩 냅니다
    저장     학습 기록은 묶음마다 옛 카드 앱의 이름 그대로(engine.js 맨 위). soda-ausdruecke:set { m: { 묶음: 보기 방식 }, a: 자동 듣기, last: { r: 주소, t: 시각 } }
             풀던 자리는 그 창의 sessionStorage soda-ausd:run 에만 둡니다(핸드폰이 화면을 다시 읽어도 이어짐)
    소리     녹음이 있는 문장(data/ton.js)은 audio/ 의 mp3, 없는 문장은 기기의 독일어 음성
@@ -36,6 +36,7 @@
     adjektiv: svg('<circle cx="6.8" cy="12" r="3.6"/><rect x="12.5" y="7" width="8.5" height="10" rx="2"/>', 24),
     redemittel: svg('<path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.5V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z"/><path d="M8 9h8M8 12h5"/>', 24),
     msg: svg('<path d="M8.4 9.5h7.2l1.2 8.8a2 2 0 0 1-2 2.2H9.2a2 2 0 0 1-2-2.2z"/><path d="M8.7 9.5V7a3.3 3.3 0 0 1 6.6 0v2.5"/><path d="M10.8 6.6h.01M13.2 6.6h.01"/>', 24),
+    mir: svg('<circle cx="16" cy="7.5" r="3.2"/><path d="M10 20v-1a6 6 0 0 1 11 0v1"/><path d="M2.5 11.5h6.5M6.5 8.8l2.7 2.7-2.7 2.7"/>', 24),
     redewendung: svg('<path d="M10 7.5c-3.2 1-5 3.2-5 6.2V17h5.2v-5.2H7.2"/><path d="M19 7.5c-3.2 1-5 3.2-5 6.2V17h5.2v-5.2h-3"/>', 24),
     business: svg('<rect x="3.5" y="8" width="17" height="11.5" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3.5 13h17M12 12v2"/>', 24)
   };
@@ -49,10 +50,10 @@
   function pct(k, n) { return n ? Math.round(k / n * 100) : 0; }
   function meter(k, n) { return '<i class="mt" aria-hidden="true"><u style="width:' + pct(k, n) + '%"></u></i>'; }
   function cas(c) { return c === 'Akk.' ? '4격' : c === 'Gen.' ? '2격' : '3격'; }
-  /* 묶음마다 외울 말의 이름. 여기 있는 두 묶음은 표제에 외울 말(key)이 있어 맞히기와 쓰기를 할 수 있음 */
-  var KEYN = { redewendung: '낱말', adjektiv: '형용사' };
-  /* 고르기에서 뜻을 고르는 묶음(형용사와 명사만 형용사를 고름) */
-  function wideQ(b) { return b !== 'adjektiv'; }
+  /* 묶음마다 외울 말의 이름. 여기 있는 세 묶음은 표제에 외울 말(key)이 있어 맞히기와 쓰기를 할 수 있음. mir로 말하는 표현은 맞히기에서 낱말을, 고르기와 쓰기에서 격(mir · mich)을 물음 */
+  var KEYN = { mir: '낱말', redewendung: '낱말', adjektiv: '형용사' }, KASN = 'mir · mich';
+  /* 고르기에서 뜻을 고르는 묶음(형용사와 명사는 형용사를, mir로 말하는 표현은 격을 고름) */
+  function wideQ(b) { return b !== 'adjektiv' && b !== 'mir'; }
   var GAPH = '<span class="gp" role="img" aria-label="빈칸"></span>';
   /* 표제를 한 줄로: 외울 말에 색 */
   function phrase(c) {
@@ -67,11 +68,16 @@
   /* 갈래의 온 이름: 「비즈니스 · B1」 */
   function gFull(b, g) { return E.D[b].ko + ' · ' + gLabel(b, g); }
   function modeName(m, b) {
+    if (b === 'mir' && (m === 'quiz' || m === 'fill')) return KASN + ' ' + X.MODES[m][0];
     if (m === 'quiz') return !b ? '문제로 풀기' : wideQ(b) ? '뜻 고르기' : KEYN[b] + ' 고르기';
     if (m === 'gap' || m === 'fill') return KEYN[b] + ' ' + X.MODES[m][0];
     return X.MODES[m][0];
   }
-  function modeHint(m, b) { return m === 'quiz' && !b ? '뜻이나 형용사를 보기에서 골라요. 회화 카드는 뒤집기로 나와요' : X.MODES[m][1]; }
+  function modeHint(m, b) {
+    if (b === 'mir' && m === 'quiz') return '문장의 빈칸에 맞는 격을 골라요';
+    if (b === 'mir' && m === 'fill') return '괄호 안의 1격을 알맞은 격으로 바꿔 써요';
+    return m === 'quiz' && !b ? '뜻, 형용사, 격을 보기에서 골라요. 회화 카드는 뒤집기로 나와요' : X.MODES[m][1];
+  }
 
   /* ───────── 소리 ───────── */
   var au = null, qn = 0;
@@ -99,14 +105,16 @@
       W.speechSynthesis.speak(u);
     } catch (e) {}
   }
-  /* 카드의 「듣기」: 표현을 읽고, 예문이 한 문장인 두 묶음(관용구 · 형용사와 명사)은 예문까지 */
+  /* 카드의 「듣기」: 표현을 읽고, 예문이 하나인 세 묶음(mir로 말하는 표현 · 관용구 · 형용사와 명사)은 예문까지 */
   function sayOf(c) { return c.key ? [E.say(c.de), c.ex[0][1]] : c.all ? c.all.map(E.say) : [c.de]; }
   function sayBtn(list, label) { return '<button type="button" class="sy" data-say="' + esc(JSON.stringify(list)) + '" aria-label="' + esc(label || '듣기') + '">' + IC.say + '</button>'; }
 
   /* ───────── 카드 내용 ───────── */
   function sz(s) { var n = s.length; return n > 58 ? ' xs' : n > 32 ? ' sm' : ''; }
   function chip(t, k) { return '<span class="chp' + (k ? ' ' + k : '') + '">' + t + '</span>'; }
+  var KAS = { dat: 'Dat. 3격', akk: 'Akk. 4격', nom: 'Nom. 1격' };
   function chips(c) {
+    if (c.kase) return '<p class="cps">' + chip(KAS[c.kase], c.kase) + '</p>';
     var h = '', k = c.cas === 'Akk.' ? 'akk' : c.cas === 'Dat.' ? 'dat' : '';
     h = (c.cas ? chip('+ ' + (c.prep ? c.prep + ' + ' : '사람 ') + c.cas + ' ' + cas(c.cas), k) : '') + (c.tag ? chip(esc(c.tag)) : '');
     return h ? '<p class="cps">' + h + '</p>' : '';
@@ -115,8 +123,8 @@
   function big(c, gap, mute) {
     var t, h;
     if (c.key) {
-      t = E.parts(c); t = esc(t[0]) + (gap ? GAPH : '<b class="pp">' + esc(t[1]) + '</b>') + esc(t[2]);
-      return '<div class="bg' + (gap ? '' : ' w') + '">' + (gap ? '' : pic(c.icon)) + '<div><p class="bt' + sz(c.de) + '" lang="de">' + t + '</p>' + (gap ? '' : chips(c)) + '</div>' + (gap || mute ? '' : sayBtn(sayOf(c), '표현과 예문 듣기')) + '</div>';
+      t = gap ? E.gaps(c).map(function (x) { return x[1] ? GAPH : esc(x[0]); }).join('') : E.parts(c).map(function (x, i) { return i === 1 ? '<b class="pp">' + esc(x) + '</b>' : esc(x); }).join('');
+      return '<div class="bg' + (gap || !c.icon ? '' : ' w') + '">' + (gap || !c.icon ? '' : pic(c.icon)) + '<div><p class="bt' + sz(c.de) + '" lang="de">' + t + '</p>' + (gap ? '' : chips(c)) + '</div>' + (gap || mute ? '' : sayBtn(sayOf(c), '표현과 예문 듣기')) + '</div>';
     }
     if (c.all) {
       h = '<ul class="xp">' + c.all.map(function (x) { return '<li><button type="button" class="xl" data-say="' + esc(JSON.stringify([E.say(x)])) + '" aria-label="듣기: ' + esc(x) + '"><span lang="de">' + esc(x) + '</span>' + IC.say + '</button></li>'; }).join('') + '</ul>';
@@ -146,10 +154,13 @@
     var h = '', a = [], rel = E.related(c), o = E.same(c), on = [];
     if (c.noun) a.push('명사 <b lang="de">' + esc(c.noun) + '</b>');
     if (c.lit) a.push('직역 <b>' + esc(c.lit) + '</b>');
+    if (c.verb) a.push('동사 <b lang="de">' + esc(c.verb) + '</b>');
+    if (c.form) a.push('틀 <b' + (/[가-힣]/.test(c.form) ? '' : ' lang="de"') + '>' + esc(c.form) + '</b>');
     if (a.length) h += '<p class="fm">' + a.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</p>';
     if (!noEx) h += lines(c);
     if (rel.length) h += '<div class="rl2"><span class="lb">' + RELN[c.b] + '</span>' + rel.slice(0, 5).map(function (o) { return '<p><span lang="de">' + phrase(o) + '</span> ' + esc(o.ko) + '</p>'; }).join('') + '</div>';
     if (c.b === 'adjektiv') h += box('암기 요령', E.D.adjektiv.groups[c.g[1]].hook);
+    if (c.b === 'mir' && !(c.notes || []).some(function (n) { return n[0] === 'w' || n[0] === 'g'; })) h += box('요령', E.D.mir.groups[c.g[1]].hook);   /* 격을 설명한 노트가 없는 카드에만 갈래의 요령 */
     (c.notes || []).forEach(function (n) { h += box(NOTE[n[0]] || '노트', esc(n[1]), n[0]); });
     o.forEach(function (x) { if (on.indexOf(E.D[x.c.b].ko) < 0) on.push(E.D[x.c.b].ko); });
     if (on.length) h += '<p class="sm2"><a href="#q=' + encodeURIComponent(o[0].t) + '"><span lang="de">' + esc(o[0].t) + '</span> 카드가 「' + esc(on.join('」 · 「')) + '」에도 있어요</a></p>';
@@ -240,9 +251,11 @@
         return '<section class="dk" aria-label="' + esc(d.ko) + '"><a class="dh" href="#/' + d.k + '"><span class="ic">' + DI[d.k] + '</span><span class="tx"><b>' + esc(d.ko) + '</b><small lang="de">' + esc(d.de) + '</small></span><em>' + (s.known ? '<b>' + cnt(s.known) + '</b> / ' : '') + cnt(s.n) + '장</em>' + IC.right + '</a>' + lvBar(d) + '</section>';
       }).join('') +
       '<section class="dk see" aria-label="한눈에 보기"><h2>한눈에 보기</h2><ul>' +
+        '<li><a href="#/mir/paare"><b>' + PAARE.mir[0] + '</b><small>' + E.D.mir.pairs.length + '묶음</small>' + IC.right + '</a></li>' +
+        '<li><a href="#/mir/tabelle"><b>' + TABN.mir + '</b><small>격 표와 표현 ' + E.D.mir.cards.length + '개</small>' + IC.right + '</a></li>' +
         '<li><a href="#/redewendung/paare"><b>뜻으로 찾는 관용구</b><small>' + E.D.redewendung.pairs.length + '묶음</small>' + IC.right + '</a></li>' +
         '<li><a href="#/adjektiv/paare"><b>헷갈리는 형용사</b><small>' + E.D.adjektiv.pairs.length + '묶음</small>' + IC.right + '</a></li>' +
-        '<li><a href="#/adjektiv/tabelle"><b>형용사 요약표</b><small>형용사 묶음 ' + E.D.adjektiv.axes[1].length + '개</small>' + IC.right + '</a></li>' +
+        '<li><a href="#/adjektiv/tabelle"><b>' + TABN.adjektiv + '</b><small>형용사 묶음 ' + E.D.adjektiv.axes[1].length + '개</small>' + IC.right + '</a></li>' +
         '<li><a href="#/msg/paare"><b>헷갈리는 짝</b><small>' + E.D.msg.pairs.length + '묶음</small>' + IC.right + '</a></li>' +
         '<li><a href="#/business/paare"><b>헷갈리는 비즈니스 어휘</b><small>' + E.D.business.pairs.length + '묶음</small>' + IC.right + '</a></li></ul></section>' +
       '<section class="dk see umz" aria-label="Vokalab으로 옮긴 묶음"><h2>Vokalab으로 옮긴 묶음</h2><ul>' +
@@ -252,7 +265,9 @@
   }
 
   /* 짝을 모은 화면의 이름과 설명 */
+  var TABN = { mir: KASN + ' 요약표', adjektiv: '형용사 요약표' };
   var PAARE = {
+    mir: [KASN + ' 견주기', '비슷해 보이지만 뜻이나 격이 다른 문장'],
     adjektiv: ['헷갈리는 형용사', '한국어로는 같아도 독일어로는 다른 형용사'],
     msg: ['헷갈리는 짝', '비슷해 보이지만 쓰임이 다른 말'],
     redewendung: ['뜻으로 찾는 관용구', '뜻이 비슷한 관용구끼리 모은 것'],
@@ -261,7 +276,7 @@
 
   /* ── 묶음 ── */
   function vDeck(r) {
-    var d = E.D[r.b], s = R.stat(d.cards), parts = {}, names = [], tiles = !!KEYN[d.k], tab = tiles && d.k !== 'redewendung', pn = PAARE[d.k];
+    var d = E.D[r.b], s = R.stat(d.cards), parts = {}, names = [], tiles = !!KEYN[d.k] && d.k !== 'mir', tab = TABN[d.k], pn = PAARE[d.k];
     title(d.ko, deckLv(d.k));
     d.axes[1].forEach(function (k) { var p = d.groups[k].part || ''; if (!parts[p]) { parts[p] = []; names.push(p); } parts[p].push(d.groups[k]); });
     function tile(g) { var x = R.stat(g.cards); return '<li><a href="' + E.url(d.k, g.k) + '" style="--pc:' + g.col + '" aria-label="' + esc(g.ko) + ', ' + x.n + '장, 익힘 ' + x.known + '장">' + pic(g.icon) + '<b' + (g.de ? ' lang="de"' : '') + '>' + esc(g.ko) + '</b><small>' + x.n + '</small>' + meter(x.known, x.n) + '</a></li>'; }
@@ -271,7 +286,7 @@
       '<h2 class="h2">' + (d.lv || '레벨별') + '</h2>' + lvBar(d, ' lg') +
       names.map(function (p) { return '<h2 class="h2">' + (p ? esc(p) : d.by) + (p ? ' <small>' + parts[p].reduce(function (a, g) { return a + g.cards.length; }, 0) + '장</small>' : tiles ? ' <small>' + d.what + '마다 색과 그림을 정해 두었어요</small>' : '') + '</h2><ul class="' + (tiles ? 'gt' + (d.k === 'adjektiv' ? ' w' : '') : 'gl') + '">' + parts[p].map(tiles ? tile : row).join('') + '</ul>'; }).join('') +
       '<h2 class="h2">더 보기</h2><ul class="gl">' +
-        (tab ? '<li><a href="#/' + d.k + '/tabelle"><span class="tx"><b>' + d.what + ' 요약표</b><small>' + d.what + '마다 표현을 모은 표 · 인쇄할 수 있어요</small></span>' + IC.right + '</a></li>' : '') +
+        (tab ? '<li><a href="#/' + d.k + '/tabelle"><span class="tx"><b>' + tab + '</b><small>' + (d.k === 'mir' ? '격 표와 ' : '') + d.what + '마다 표현을 모은 표 · 인쇄할 수 있어요</small></span>' + IC.right + '</a></li>' : '') +
         (d.pairs.length ? '<li><a href="#/' + d.k + '/paare"><span class="tx"><b>' + pn[0] + '</b><small>' + pn[1] + ' ' + d.pairs.length + '묶음</small></span>' + IC.right + '</a></li>' : '') +
         '<li><a href="#/' + d.k + '/alle"><span class="tx"><b>전체 카드</b><small>' + cnt(s.n) + '장을 20장씩 차례로</small></span>' + IC.right + '</a></li></ul>' +
       (s.seen ? '<p class="ft"><button type="button" class="lk" data-act="reset" data-b="' + d.k + '">이 묶음의 학습 기록 지우기</button></p>' : ''));
@@ -340,15 +355,25 @@
     if (first && hit.length && hit[0].s === 100) { var f = el.querySelector('.cr[data-i="0"]'); if (f) toggleRow(f, RC[0]); }
   }
 
-  /* ── 형용사 요약표 ── */
+  /* ── 요약표: 형용사와 명사 · mir로 말하는 표현 ── */
+  /* 격 표: forms 의 앞 열한 줄은 대명사, 나머지는 명사 */
+  function formTable(f) {
+    function t(name, l) {
+      return '<section><h2>' + name + '</h2><table><thead><tr><th scope="col">1격 <small>누가</small></th><th scope="col" class="d">3격 <small>누구에게</small></th><th scope="col" class="a">4격 <small>누구를</small></th></tr></thead><tbody>' + l.map(function (x) {
+        var m = /^(.*) \((.*)\)$/.exec(x[0]);
+        return '<tr><th scope="row" lang="de">' + esc(m ? m[1] : x[0]) + (m ? ' <small lang="ko">' + esc(m[2]) + '</small>' : '') + '</th><td class="d" lang="de">' + esc(x[1]) + '</td><td class="a" lang="de">' + esc(x[2]) + '</td></tr>';
+      }).join('') + '</tbody></table></section>';
+    }
+    return '<div class="kt">' + t('대명사', f.slice(0, 11)) + t('명사', f.slice(11)) + '</div>';
+  }
   function vTabelle(r) {
-    var d = E.D[r.b], gs = d.axes[1].map(function (k) { return d.groups[k]; }), over = [];
-    title(d.what + ' 요약표', deckLv(r.b));
+    var d = E.D[r.b], gs = d.axes[1].map(function (k) { return d.groups[k]; }), over = [], mir = r.b === 'mir';
+    title(TABN[r.b], deckLv(r.b));
     gs.forEach(function (g) { var o = over[over.length - 1]; if (!o || o[0] !== g.part) over.push(o = [g.part, []]); o[1].push(g); });
-    page('<div class="np">' + backPill('#/' + r.b, d.ko) + '</div><div class="hh"><h1>' + d.what + ' 요약표</h1><p>형용사마다 함께 쓰는 명사를 모았어요. 형용사의 요령을 먼저 읽고 표현을 덩어리로 외워요.</p></div><p class="np"><button type="button" class="btn sec" data-act="print">' + IC.print + '인쇄하기</button></p>' +
-      '<div class="ov">' + over.map(function (o) { return '<section><h2>' + esc(o[0]) + ' · ' + o[1].length + '</h2><p>' + o[1].map(function (g) { return '<span style="--pc:' + g.col + '" lang="de">' + pic(g.icon) + esc(g.ko) + ' <small>' + g.cards.length + '</small></span>'; }).join('') + '</p></section>'; }).join('') + '</div>' +
+    page('<div class="np">' + backPill('#/' + r.b, d.ko) + '</div><div class="hh"><h1>' + TABN[r.b] + '</h1><p>' + (mir ? '격 표를 먼저 보고, 갈래마다 모은 표현을 덩어리로 외워요. 파란색은 3격, 빨간색은 4격이에요.' : '형용사마다 함께 쓰는 명사를 모았어요. 형용사의 요령을 먼저 읽고 표현을 덩어리로 외워요.') + '</p></div><p class="np"><button type="button" class="btn sec" data-act="print">' + IC.print + '인쇄하기</button></p>' + (mir ? formTable(d.forms) : '') +
+      '<div class="ov">' + over.map(function (o) { return '<section><h2>' + esc(o[0]) + ' · ' + o[1].length + '</h2><p>' + o[1].map(function (g) { return '<span style="--pc:' + g.col + '"' + (mir ? ' class="t"' : ' lang="de"') + '>' + (g.icon ? pic(g.icon) : '') + esc(g.ko) + ' <small>' + g.cards.length + '</small></span>'; }).join('') + '</p></section>'; }).join('') + '</div>' +
       '<div class="sh">' + gs.map(function (g) {
-        return '<section style="--pc:' + g.col + '"><header>' + pic(g.icon) + '<h2' + (g.de ? ' lang="de"' : '') + '>' + esc(g.ko) + '</h2><span>' + g.cards.length + '개</span></header><p class="hk">' + g.hook + '</p><table><tbody>' +
+        return '<section style="--pc:' + g.col + '"><header>' + (g.icon ? pic(g.icon) : '') + '<h2' + (g.de ? ' lang="de"' : '') + '>' + esc(g.ko) + (mir ? ' <small lang="de">' + esc(g.sub) + '</small>' : '') + '</h2><span>' + g.cards.length + '개</span></header><p class="hk">' + g.hook + '</p><table><tbody>' +
           g.cards.map(function (c) { return '<tr><th scope="row" lang="de">' + phrase(c) + '</th><td>' + esc(c.ko) + '</td><td class="l">' + c.lv + '</td></tr>'; }).join('') + '</tbody></table></section>';
       }).join('') + '</div>');
   }
@@ -358,7 +383,7 @@
     var d = E.D[r.b], t = PAARE[r.b][0], parts = [], n = d.pairs.reduce(function (a, g) { return a + g[1].length; }, 0);
     d.pairs.forEach(function (g) { var p = parts[parts.length - 1], k = g[2] || ''; if (!p || p[0] !== k) parts.push(p = [k, []]); p[1].push(g); });
     title(t, deckLv(r.b));
-    page(backPill('#/' + r.b, d.ko) + '<div class="hh"><h1>' + t + '</h1><p>' + (r.b === 'redewendung' ? '하고 싶은 말의 뜻으로 관용구를 찾아요. 뜻이 비슷한 관용구 ' + n + '개를 ' + d.pairs.length + '묶음으로 모았어요.' : r.b === 'adjektiv' ? '한국어로는 같은 말인데 독일어로는 다른 형용사를 쓰는 표현 ' + n + '개를 ' + d.pairs.length + '묶음으로 견줬어요.' : '비슷해 보이지만 쓰임이 다른 말 ' + n + '개를 ' + d.pairs.length + '묶음으로 견줬어요.') + ' 독일어를 누르면 소리가 나요.</p></div>' +
+    page(backPill('#/' + r.b, d.ko) + '<div class="hh"><h1>' + t + '</h1><p>' + (r.b === 'redewendung' ? '하고 싶은 말의 뜻으로 관용구를 찾아요. 뜻이 비슷한 관용구 ' + n + '개를 ' + d.pairs.length + '묶음으로 모았어요.' : r.b === 'adjektiv' ? '한국어로는 같은 말인데 독일어로는 다른 형용사를 쓰는 표현 ' + n + '개를 ' + d.pairs.length + '묶음으로 견줬어요.' : PAARE[r.b][1] + ' ' + n + '개를 ' + d.pairs.length + '묶음으로 견줬어요.') + ' 독일어를 누르면 소리가 나요.</p></div>' +
       (parts.length > 1 ? '<div class="jp">' + parts.map(function (p, i) { return '<button type="button" class="chp" data-act="jump" data-i="' + i + '">' + esc(p[0]) + '</button>'; }).join('') + '</div>' : '') +
       parts.map(function (p, i) {
         return (p[0] ? '<h2 class="h2" id="pt' + i + '" tabindex="-1">' + esc(p[0]) + '</h2>' : '') + '<div class="prs' + (p[0] ? ' l' : '') + '">' + p[1].map(function (g) {
@@ -437,18 +462,19 @@
     h = '<article class="cd' + (m === 'quiz' || m === 'fill' ? ' qz' : '') + (P.flip || P.ask && P.ask.done ? ' bk' : '') + '" style="--pc:' + (c.col || 'var(--accent)') + '"' + (m === 'quiz' || m === 'fill' ? '' : ' data-act="flip"') + '><p class="ch"><span>' + (P.b ? '' : esc(E.D[c.b].ko) + ' · ') + where(c) + '</span><span class="bx"' + (R.rec(c) ? ' title="' + boxTip(R.box(c)) + '">' + dots(R.box(c)) : '>새 카드') + '</span></p><div class="cf">';
     if (m === 'quiz') {
       if (!P.ask) P.ask = { o: E.options(c, P.all) };
-      var ask = P.ask, wide = wideQ(c.b);
-      h += (wide ? big(c) : big(c, !ask.done)) + (wide ? '' : '<p class="mn' + (ask.done ? '' : ' q') + '">' + esc(c.ko) + '</p>');
-      h += '<div class="op' + (wide ? ' w' : '') + '" role="group" aria-label="' + modeName('quiz', c.b) + '">' + ask.o.map(function (o, i) {
+      var ask = P.ask, wide = wideQ(c.b), kas = c.b === 'mir';
+      if (kas) h += cloze(c, ask) + '<p class="fk">' + esc(c.ex[0][2]) + '</p>';
+      else h += (wide ? big(c) : big(c, !ask.done)) + (wide ? '' : '<p class="mn' + (ask.done ? '' : ' q') + '">' + esc(c.ko) + '</p>');
+      h += '<div class="op' + (wide ? ' w' : kas && ask.o.some(function (o) { return o.t.length > 9; }) ? ' w l' : '') + '" role="group" aria-label="' + modeName('quiz', c.b) + '">' + ask.o.map(function (o, i) {
         var cl = ask.done ? (o.ok ? ' ok' : i === ask.pick ? ' no' : ' dim') : '';
         return '<button type="button" class="o' + cl + '" data-act="pick" data-i="' + i + '"' + (ask.done ? ' disabled' : '') + '><i>' + (ask.done && o.ok ? IC.ok : ask.done && i === ask.pick ? IC.no : i + 1) + '</i><span' + (wide ? '' : ' lang="de"') + '>' + esc(o.t) + '</span></button>';
       }).join('') + '</div>';
-      if (ask.done) h += verdict(ask, wide ? '' : c.key) + detail(c);
+      if (ask.done) h += kas ? verdict(ask, E.blank(c).word) + big(c) + '<p class="mn">' + esc(c.ko) + '</p>' + detail(c, true) : verdict(ask, wide ? '' : c.key) + detail(c);
       f = asked(ask);
     } else if (m === 'fill') {
       var b = E.blank(c), q = P.ask || (P.ask = {});
-      h += '<form class="fl" data-form="fill" autocomplete="off"><p class="fs" lang="de">' + esc(b.pre) + (q.done ? '<mark class="' + (q.ok ? 'ok' : 'no') + '">' + esc(b.word) + '</mark>' : '<input id="fi" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="30" size="' + Math.max(6, b.word.length + 2) + '" aria-label="빈칸에 들어갈 ' + KEYN[c.b] + '" lang="de">') + esc(b.post) + '</p><p class="fk">' + esc(c.ex[0][2]) + '</p></form>' +
-        (q.done ? verdict(q, b.word, q.v) + big(c) + '<p class="mn">' + esc(c.ko) + '</p>' + detail(c, true) : '<p class="mn q"><span lang="de">' + esc(E.parts(c)[0]) + GAPH + esc(E.parts(c)[2]) + '</span> ' + esc(c.ko) + '</p>');
+      h += '<form class="fl" data-form="fill" autocomplete="off">' + cloze(c, q, '<input id="fi" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="30" size="' + Math.max(6, b.word.length + 2) + '" aria-label="빈칸에 들어갈 ' + (c.nom ? c.nom + '의 격' : KEYN[c.b]) + '" lang="de">' + (c.nom ? ' <small class="nh">(' + esc(c.nom) + ')</small>' : '')) + '<p class="fk">' + esc(c.ex[0][2]) + '</p></form>' +
+        (q.done ? verdict(q, b.word, q.v) + big(c) + '<p class="mn">' + esc(c.ko) + '</p>' + detail(c, true) : c.nom ? '' : '<p class="mn q"><span lang="de">' + esc(E.parts(c)[0]) + GAPH + esc(E.parts(c)[2]) + '</span> ' + esc(c.ko) + '</p>');
       f = asked(q, true);
     } else {
       if (!P.flip) h += m === 'de' ? big(c) : m === 'gap' ? big(c, true) + '<p class="mn q">' + esc(c.ko) + '</p>' : (c.b === 'redemittel' ? '<p class="as">이럴 때 독일어로 어떻게 말할까요?</p>' : '') + koBig(c) + (c.lit ? '<p class="as">직역: ' + esc(c.lit) + '</p>' : '') + (c.b === 'business' ? chips(c) : '');
@@ -462,6 +488,11 @@
     if (!fresh) W.scrollTo(0, 0);
     if (m === 'fill' && !P.ask.done && !fresh && !sheet) { var fi = D.getElementById('fi'); if (fi) try { fi.focus({ preventScroll: true }); } catch (e) {} }
     if (pref().a) auto(c, m);
+  }
+  /* 예문의 빈칸: 답하기 전에는 slot(없으면 밑줄), 답한 뒤에는 정답 */
+  function cloze(c, q, slot) {
+    var b = E.blank(c);
+    return '<p class="fs" lang="de">' + esc(b.pre) + (q.done ? '<mark class="' + (q.ok ? 'ok' : 'no') + '">' + esc(b.word) + '</mark>' : slot || GAPH) + esc(b.post) + '</p>';
   }
   /* 카드 머리의 자리: 레벨과 상황 · 장(갈래 화면에서 왔으면 그 갈래가 아닌 쪽) */
   function where(c) {
@@ -530,7 +561,7 @@
   function weak() {
     var ks = Object.keys(P.st).filter(function (k) { return P.st[k].ok < P.st[k].n; }).sort(function (x, y) { return P.st[x].ok / P.st[x].n - P.st[y].ok / P.st[y].n || P.st[y].n - P.st[x].n; }).slice(0, 5);
     if (!ks.length) return '';
-    return '<div class="wk"><h3>더 볼 것</h3><ul>' + ks.map(function (k) { var b = k.split(':')[0], g = E.D[b].groups[k.slice(b.length + 1)], s = P.st[k]; return '<li><a href="' + E.url(b, g.k) + '" style="--pc:' + g.col + '">' + pic(g.icon) + '<b' + (g.de ? ' lang="de"' : '') + '>' + esc(g.ko) + '</b><span>' + s.n + '문제 가운데 ' + s.ok + '개 맞힘</span></a></li>'; }).join('') + '</ul></div>';
+    return '<div class="wk"><h3>더 볼 것</h3><ul>' + ks.map(function (k) { var b = k.split(':')[0], g = E.D[b].groups[k.slice(b.length + 1)], s = P.st[k]; return '<li><a href="' + E.url(b, g.k) + '" style="--pc:' + g.col + '">' + (g.icon ? pic(g.icon) : '') + '<b' + (g.de ? ' lang="de"' : '') + '>' + esc(g.ko) + '</b><span>' + s.n + '문제 가운데 ' + s.ok + '개 맞힘</span></a></li>'; }).join('') + '</ul></div>';
   }
   function doneToday(b, bk) {
     var up = R.next(b);

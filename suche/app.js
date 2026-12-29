@@ -125,9 +125,10 @@
     /* Vokalab 의 결합 표현(2026.12.29에 표현 카드에서 옮김). 단어가 아니라 표현 묶음에 보임 */
     (raw.vp || []).forEach(function (r) { add({ g: 'ex', src: '동사와 전치사', de: r[0], ko: r[1], lv: r[4], url: 'vokalab/#verben', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
     (raw.nv || []).forEach(function (r) { add({ g: 'ex', src: '명사와 동사', de: r[0], ko: r[1], lv: r[4], url: 'vokalab/#nomen', ex: r[2], exko: r[3], save: 1, rank: 2 }); });
-    /* 표현 카드(ausdruecke/)의 다섯 묶음. 누르면 그 앱의 찾기에 이 표현을 넣어 엶(#q=) */
+    /* 표현 카드(ausdruecke/)의 여섯 묶음. 누르면 그 앱의 찾기에 이 표현을 넣어 엶(#q=) */
     function ka(de) { return 'ausdruecke/#q=' + encodeURIComponent(de); }
     (raw.an || []).forEach(function (r) { add({ g: 'ex', src: '형용사와 명사', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], save: 1, rank: 2 }); });
+    (raw.mi || []).forEach(function (r) { add({ g: 'ex', src: 'mir로 말하는 표현', de: r[0], ko: r[1], kt: r[1].replace(/[.!?]/g, ''), lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], more: '틀: ' + r[5], save: 1, keys: lemmaKeys(r[0]).slice(0, 1).concat(r[6] ? [fold(r[6])] : []), rank: 2 }); });   /* 동사의 기본형(einfallen)으로도 찾게 */
     (raw.rw || []).forEach(function (r) { add({ g: 'ex', src: '관용구', de: r[0], ko: r[1], lv: r[4], url: ka(r[0]), ex: r[2], exko: r[3], more: '직역: ' + r[5], tag: r[6], save: 1, rank: 2 }); });
     (raw.rm || []).forEach(function (r) { add({ g: 'ex', src: '회화 패턴과 반응', de: r[1], ko: r[0], lv: r[4], url: ka(r[1].split(' / ')[0]), ex: r[2], exko: r[3], tag: r[5], save: 1, keys: [], rank: 1 }); });
     (raw.kw || []).forEach(function (r) { add({ g: 'ex', src: '일상을 위한 MSG', de: r[0], ko: r[1], lv: r[2], url: ka(r[0]), ex: r[4], exko: r[5], tag: r[3], save: 1, rank: 1 }); });
@@ -144,6 +145,7 @@
       add({ g: 'app', src: '', de: b[1], ko: 'Vokalab · ' + b[2], kt: b[2], kx: '결합 표현;' + b[3], lv: '', url: 'vokalab/#' + b[0], keys: wk(b[1]), rank: 0 });
     });
     [['redewendung', 'Redewendungen', '관용구', '숙어;속담;관용 표현;쌍둥이 표현'], ['adjektiv', 'Adjektiv-Nomen-Verbindungen', '형용사와 명사', '연어;형용사 명사;콜로케이션'],
+      ['mir', 'Mir ist kalt', 'mir로 말하는 표현', 'mir;mich;3격;여격;3격 동사;4격'],
       ['redemittel', 'Alltagsredemittel', '회화 패턴과 반응', '회화;반응;말하기 표현'], ['msg', 'In der Kürze liegt die Würze', '일상을 위한 MSG', 'MSG;짧은 표현;일상 표현'],
       ['business', 'Business-Deutsch', '비즈니스', '비즈니스 독일어;회사;이메일']].forEach(function (b) {
       add({ g: 'app', src: '', de: b[1], ko: '표현 카드 · ' + b[2], kt: b[2], kx: '표현 카드;' + b[3], lv: '', url: 'ausdruecke/#/' + b[0], keys: wk(b[1]), rank: 0 });
