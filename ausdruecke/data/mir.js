@@ -2,7 +2,7 @@
    카드 한 장: [번호, 갈래, 레벨, 표제, 뜻, 틀, 동사(기본형 · 바뀌는 현재형 · 완료형, 없으면 ""), 예문, 해석, 격의 꼴(0 또는 [1격, 나머지 틀린 꼴…]), 노트 [[종류, 글]…]]
    표제와 예문의 [ ]는 사람을 나타내는 말(mir · mich · dir …)로 하나씩, { }는 표현에 드는 나머지 말입니다. 예문의 [ ]가 고르기와 쓰기의 빈칸, 표제의 { }가 낱말 맞히기의 빈칸입니다.
    예문은 표제와 다른 사람으로 씁니다(mir → dir · ihm · meiner Mutter). 사람이 대명사면 틀린 꼴을 화면이 만들고(engine.js 의 KASUS), 명사면 여기에 [1격, …]으로 적습니다.
-   틀린 꼴은 그 자리에서 문장이 되지 않는 것만 적습니다: den Patienten은 복수 3격으로도 읽히므로 dem Patienten의 보기로 쓰지 않습니다.
+   틀린 꼴은 그 자리에서 문장이 되지 않거나 해석과 뜻이 뚜렷이 다른 것만 적습니다: den Patienten은 복수 3격으로도 읽히므로 dem Patienten의 보기로 쓰지 않습니다.
    틀의 jdm.은 jemandem(3격), jdn.은 jemanden(4격), etw.는 etwas입니다. 소리로 읽거나 찾을 때는 풀어 씁니다.
    학습 기록이 번호로 저장되므로 번호는 바꾸지 않습니다. 새 카드는 맨 끝에 다음 번호로 더합니다.
    groups [갈래, 이름, 부분, 격, 본보기, 요령] · forms 격 표 [1격, 3격, 4격] · pairs 견주기 [제목, [[독일어, 뜻, 설명]…], 부분] */
@@ -103,7 +103,7 @@ window.AUSD.mir = {
     [72,"selbst","A2","Ich {wünsche} [mir] ein Fahrrad.","저는 자전거를 받고 싶어요.","sich (3격) etw. wünschen","wünschen · hat gewünscht","Was {wünschst} du [dir] zum Geburtstag?","생일에 뭐 받고 싶어?",0,[["c","Ich wünsche dir viel Glück.은 「너에게 행운을 빈다」입니다."]]],
     [73,"ist","A2","[Mir] ist {nicht gut}.","몸이 안 좋아요.","jdm. ist nicht gut","","Du bist ja ganz blass. {Ist} [dir] {nicht gut}?","얼굴이 창백하네. 몸이 안 좋아?",0],
     [74,"geben","A2","Das {hat} [mir] meine Schwester {geschenkt}.","그건 언니가 선물해 준 거예요.","jdm. etw. schenken","schenken · hat geschenkt","Was {schenkst} du [deinem Vater] zu Weihnachten?","크리스마스에 아버지께 뭐 선물할 거야?",["dein Vater","deinen Vater","deines Vaters"]],
-    [75,"anruf","A2","{Nimmst} du [mich] {mit}?","나도 데려가 줄래?","jdn. mitnehmen","mitnehmen · nimmt mit · hat mitgenommen","Wir {nehmen} [euch] im Auto {mit}.","우리가 너희를 차로 태워 줄게.",0,[["n","자동차에 태워 달라고 부탁할 때도 씁니다."]]],
+    [75,"anruf","A2","{Nimmst} du [mich] {mit}?","나도 데려가 줄래?","jdn. mitnehmen","mitnehmen · nimmt mit · hat mitgenommen","Wir {nehmen} [euch] im Auto {mit}.","우리가 너희를 차로 태워 줄게.",["ihr","euer","eure","dir"],[["n","자동차에 태워 달라고 부탁할 때도 씁니다."]]],
     [76,"das","A2","Das ist [mir] {zu scharf}.","저한테는 너무 매워요.","etw. ist jdm. zu scharf","","{Ist} [Ihnen] das Kimchi {zu scharf}?","김치가 너무 매우세요?",0],
     [77,"gefallen","A2","Am Montag {passt} es [mir] gut.","저는 월요일이 괜찮아요.","es passt jdm. (시간)","passen · hat gepasst","{Passt} es [Ihnen] am Freitag um zehn?","금요일 10시 괜찮으세요?",0,[["n","약속 시간을 정할 때 씁니다."]]],
     [78,"auch","A2","Das stört mich nicht. – [Mich] {schon}.","저는 괜찮아요. – 저는 거슬려요.","반대로 답하기 (부정문 뒤)","","Die Musik stört mich nicht. – [Meinen Vater] {schon}.","저는 음악이 괜찮아요. – 저희 아버지는 거슬린대요.",["mein Vater","meinem Vater","meines Vaters"]],
@@ -203,9 +203,9 @@ window.AUSD.mir = {
     [172,"selbst","B1","Ich habe [mir] die Zunge {verbrannt}.","혀를 데었어요.","sich (3격) etw. verbrennen","verbrennen · hat verbrannt","Pass auf, dass du [dir] nicht {die Zunge verbrennst}!","혀 데지 않게 조심해!",0],
     [173,"mich","B1","Das {langweilt} [mich].","저는 그게 지루해요.","etw. langweilt jdn.","langweilen · hat gelangweilt","Der Vortrag {hat} [die Zuhörer] {gelangweilt}.","청중은 그 강연을 지루해했어요.",["die Zuhörer","der Zuhörer","den Zuhörern","dem Zuhörer"],[["c","Mir ist langweilig.는 할 일이 없어 심심한 것이고, Das langweilt mich.는 그것이 재미없는 것입니다."]]],
     [174,"das","B1","[Mir] wäre es {lieber}, wenn wir später essen würden.","저는 더 늦게 먹으면 좋겠어요.","jdm. wäre es lieber, wenn …","","{Wäre es} [Ihnen] {lieber, wenn} ich morgen kommen würde?","제가 내일 가는 편이 더 좋으시겠어요?",0],
-    [175,"geben","B1","{Lasst} [mir] noch ein Stück {übrig}!","나 먹을 것 한 조각은 남겨 둬!","jdm. etw. übrig lassen","übrig lassen · lässt übrig · hat übrig gelassen","Wir {haben} [euch] Kuchen {übrig gelassen}.","너희 먹으라고 케이크 남겨 뒀어.",0],
+    [175,"geben","B1","{Lasst} [mir] noch ein Stück {übrig}!","나 먹을 것 한 조각은 남겨 둬!","jdm. etw. übrig lassen","übrig lassen · lässt übrig · hat übrig gelassen","Wir {haben} [euch] noch Kuchen {übrig gelassen}.","너희 먹으라고 케이크 남겨 뒀어.",0],
     [176,"verb","B1","Sie sieht [mir] {ähnlich}.","그녀는 저를 닮았어요.","jdm. ähnlich sehen","ähnlich sehen · sieht ähnlich · hat ähnlich gesehen","Du {siehst} [deinem Vater] sehr {ähnlich}.","너는 아버지를 많이 닮았어.",["dein Vater","deinen Vater","deines Vaters"],[["c","성격이나 모습이 비슷하면 jdm. ähneln도 씁니다."]]],
-    [177,"fehlen","B1","[Mir] {bleibt} keine Zeit.","저한테는 남은 시간이 없어요.","jdm. bleibt etw.","bleiben · ist geblieben","Bis zur Prüfung {bleiben} [ihr] noch zwei Wochen.","그녀에게는 시험까지 아직 2주가 남아 있어요.",0],
+    [177,"fehlen","B1","[Mir] {bleibt} keine Zeit.","저한테는 남은 시간이 없어요.","jdm. bleibt etw.","bleiben · ist geblieben","Bis zur Prüfung {bleiben} [ihm] noch zwei Wochen.","그에게는 시험까지 아직 2주가 남아 있어요.",0],
     [178,"koerper","B1","[Mir] {schwitzen} die Hände.","손에 땀이 나요.","jdm. schwitzen die Hände","schwitzen · hat geschwitzt","Vor jedem Flug {schwitzen} [meinem Mann] {die Hände}.","남편은 비행기를 타기 전이면 늘 손에 땀이 나요.",["mein Mann","meinen Mann","meines Mannes"]],
     [179,"wirkung","B1","Das gibt [mir] {Kraft}.","힘이 나요.","etw. gibt jdm. Kraft","geben · hat gegeben","Die Familie {gibt} [ihm] {Kraft}.","가족이 그에게 힘이 돼요.",0],
     [180,"anruf","B1","Das {bringt} [mich] zum Lachen.","그걸 보면 웃음이 나요.","etw. / jd. bringt jdn. zum Lachen","bringen · hat gebracht","Der Clown {bringt} [die Kinder] {zum Lachen}.","광대가 아이들을 웃겨요.",["die Kinder","der Kinder","den Kindern","den Kinder"]],
@@ -344,7 +344,7 @@ window.AUSD.mir = {
     [313,"gelingen","B2","[Mir] ist ein Fehler {unterlaufen}.","제가 실수를 했습니다.","jdm. unterläuft ein Fehler","unterlaufen · ist unterlaufen","Bei der Rechnung {ist} [unserer Firma] {ein Fehler unterlaufen}.","계산서에 저희 회사의 실수가 있었습니다.",["unsere Firma","unserem Firma","unseren Firma"],[["n","업무 메일에서 실수를 사과할 때 쓰는 격식 있는 말입니다."]]],
     [314,"fehlen","B2","Es {steht} [Ihnen] {frei}, jederzeit zu gehen.","언제든지 가셔도 됩니다.","es steht jdm. frei, … zu + 부정형","freistehen · hat freigestanden","{Es steht} [jedem] {frei}, seine Meinung zu sagen.","누구나 자유롭게 의견을 말할 수 있어요.",["jeder","jeden","jedes"]],
     [315,"selbst","B2","Das lasse ich [mir] nicht {gefallen}.","저는 그걸 그냥 참지 않겠어요.","sich (3격) etw. gefallen lassen","gefallen lassen · lässt gefallen · hat gefallen lassen","{Lass} [dir] das nicht {gefallen}!","그런 일은 그냥 참고 넘기지 마!",0],
-    [316,"wirkung","B2","Das {erspart} [mir] viel Arbeit.","덕분에 일이 많이 줄어요.","etw. erspart jdm. etw.","ersparen · hat erspart","Die Reservierung {erspart} [Ihnen] langes Warten.","예약하시면 오래 기다리지 않으셔도 됩니다.",0],
+    [316,"wirkung","B2","Das {erspart} [mir] viel Arbeit.","덕분에 일이 많이 줄어요.","etw. erspart jdm. etw.","ersparen · hat erspart","Die Reservierung {erspart} [Ihnen] eine lange Wartezeit.","예약하시면 오래 기다리지 않으셔도 됩니다.",0],
     [317,"unfall","B2","Die Flasche ist [mir] {aus der Hand} gerutscht.","병이 손에서 미끄러졌어요.","etw. rutscht jdm. aus der Hand","rutschen · ist gerutscht","Das nasse Glas {ist} [ihr] {aus der Hand gerutscht}.","젖은 유리잔이 그녀의 손에서 미끄러졌어요.",0],
     [318,"passiv","B2","[Mir] wurde mehr Gehalt {versprochen}.","월급을 올려 주겠다는 약속을 받았어요.","jdm. wird etw. versprochen","versprechen · verspricht · hat versprochen","Letztes Jahr {wurde} [ihm] eine neue Stelle {versprochen}.","작년에 그는 새 자리를 주겠다는 약속을 받았어요.",0],
     [319,"das","B2","Es ist [mir] {ernst} damit.","저는 진심이에요.","jdm. ist es ernst (mit etw. / jdm.)","","Glaub mir, {es ist} [ihm] {ernst mit} dir.","정말이야, 그는 너한테 진심이야.",0,[["c","Er ist ernst.는 「그는 진지한 사람이다」입니다."]]],

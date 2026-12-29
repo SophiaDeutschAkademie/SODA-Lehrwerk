@@ -93,9 +93,9 @@
     return /^[A-ZÄÖÜ]/.test(key) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
 
-  /* 대명사의 꼴 [1격, 고르기의 틀린 꼴…]. 1격은 쓰기의 도움말로도 보여 줌. 틀린 꼴은 그 자리에서 문장이 되지 않는 것만(ihr 의 보기에 ihm 을 넣지 않음) */
+  /* 대명사의 꼴 [1격, 고르기의 틀린 꼴…]. 1격은 쓰기의 도움말로도 보여 줌. 틀린 꼴은 문장이 되지 않거나 해석과 뜻이 뚜렷이 다른 것만: ihr 의 보기에 ihm 을 넣지 않고, euch 의 보기에는 1격 ihr 도 넣지 않음(여성 3격으로 읽혀 Hat ihr der Film gefallen? 이 맞는 문장이 됨) */
   var KASUS = {
-    mir: ['ich', 'mich', 'mein'], dir: ['du', 'dich', 'dein'], ihm: ['er', 'ihn', 'sein'], ihr: ['sie', 'ihre', 'ihn'], euch: ['ihr', 'euer', 'eure'], ihnen: ['sie', 'ihre', 'ihren'], Ihnen: ['Sie', 'Ihr', 'Ihre'],
+    mir: ['ich', 'mich', 'mein'], dir: ['du', 'dich', 'dein'], ihm: ['er', 'ihn', 'sein'], ihr: ['sie', 'ihre', 'ihn'], euch: ['ihr', 'euer', 'eure', 'dich'], ihnen: ['sie', 'ihre', 'ihren'], Ihnen: ['Sie', 'Ihr', 'Ihre'],
     mich: ['ich', 'mir', 'mein'], dich: ['du', 'dir', 'dein'], ihn: ['er', 'ihm', 'sein'], Sie: ['Sie', 'Ihnen', 'Ihr', 'Ihre'], ich: ['ich', 'mir', 'mich', 'mein']
   };
   function low(t) { return t === 'Ihnen' || t === 'Sie' ? t : t.charAt(0).toLowerCase() + t.slice(1); }
@@ -155,7 +155,7 @@
       var c = head(d[3]), m = mark(d[7]), w = m.filter(function (x) { return x[1] === 'k'; })[0][0], f = d[9] || KASUS[low(w)], k = low(c.key);
       c.id = String(d[0]); c.lv = d[2]; c.ko = d[4]; c.form = d[5]; c.verb = d[6]; c.ex = [['E', bare(m), d[8]]]; c.mk = m; c.hm = mark(d[3]); c.notes = d[10] || [];
       c.kase = k === 'mich' ? 'akk' : k === 'ich' ? 'nom' : 'dat'; c.col = KCOL[c.kase];
-      c.nom = f[0]; c.wrong = f.filter(function (x) { return x !== low(w); }).slice(0, 3).map(function (x) { return cap(x, w); });
+      c.nom = f[0]; c.wrong = f.filter(function (x, i) { return x !== low(w) && !(w === 'euch' && !i); }).slice(0, 3).map(function (x) { return cap(x, w); });
       put('mir', c, [d[2], d[1]]);
     });
     D.mir.pairs = N.pairs; D.mir.forms = N.forms;
