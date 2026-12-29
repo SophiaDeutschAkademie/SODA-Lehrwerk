@@ -290,6 +290,29 @@ REDEWENDUNG = {
     'klang': ('zwillingsformeln-klang', '독일어 쌍둥이 표현: 비슷한 말 짝', 'klipp und klar · voll und ganz'),
 }
 
+# mir로 말하는 표현(표현 카드)의 갈래 → (주소, 큰 제목, 검색 제목의 뒷부분, 검색 설명의 첫머리). paare 는 견주기와 격 표
+MIR = {
+    'ist': ('mir-ist-kalt', '독일어 Mir ist kalt: 몸과 기분 말하기', '춥다 · 심심하다 · 어지럽다', 'Mir ist kalt처럼 몸과 기분을 말하는 독일어 3격 표현'),
+    'geht': ('mir-geht-es', '독일어 Mir geht es gut: 안부와 형편', '잘 지내다 · 나아지다 · 돈이 떨어지다', 'Mir geht es gut처럼 안부와 형편을 말하는 독일어 3격 표현'),
+    'koerper': ('mir-tut-der-kopf-weh', '독일어로 아프다고 말하기', 'Mir tut der Kopf weh와 몸의 반응', 'Mir tut der Kopf weh처럼 아픈 곳과 몸의 반응을 말하는 독일어 표현'),
+    'das': ('das-ist-mir-egal', '독일어 Das ist mir egal: 내 생각 말하기', '상관없다 · 중요하다 · 창피하다', 'Das ist mir egal처럼 내 생각과 느낌을 말하는 독일어 3격 표현'),
+    'gefallen': ('das-gefaellt-mir', '독일어로 마음에 든다고 말하기', 'gefallen · schmecken · passen · stehen', 'gefallen, schmecken, passen, stehen으로 마음에 든다고 말하는 독일어 표현'),
+    'einfallen': ('mir-faellt-ein', '독일어로 생각나다, 알아차리다', 'einfallen · auffallen · vorkommen', 'einfallen, auffallen, vorkommen으로 생각난 것과 알아차린 것을 말하는 독일어 표현'),
+    'wirkung': ('das-macht-mir-spass', '독일어 Das macht mir Spaß', '기쁨 · 걱정 · 도움을 말하는 표현', 'Das macht mir Spaß처럼 기쁨, 걱정, 도움을 말하는 독일어 3격 표현'),
+    'gelingen': ('das-ist-mir-gelungen', '독일어로 되다, 안 되다 말하기', 'gelingen · passieren · leichtfallen', 'gelingen, passieren, leichtfallen으로 되는 일과 안 되는 일을 말하는 독일어 표현'),
+    'unfall': ('mir-ist-runtergefallen', '독일어로 실수와 사고 말하기', 'Mir ist das Glas runtergefallen', 'Mir ist das Glas runtergefallen처럼 실수와 사고를 말하는 독일어 표현'),
+    'fehlen': ('mir-fehlt', '독일어 fehlen: 없다, 모자라다, 보고 싶다', 'Mir fehlt die Zeit · Du fehlst mir', 'fehlen, bleiben, reichen으로 없는 것과 남은 것을 말하는 독일어 3격 표현'),
+    'passiv': ('mir-wurde-geholfen', '독일어 3격 수동태', 'Mir wurde geholfen · Mir wurde gesagt', 'Mir wurde geholfen처럼 사람이 3격으로 남는 독일어 수동태 표현'),
+    'geben': ('geben-sie-mir', '독일어로 ~해 주세요 말하기', 'Geben Sie mir · Zeigen Sie mir', 'Geben Sie mir bitte처럼 ~해 달라고 부탁하는 독일어 3격 표현'),
+    'verb': ('glaub-mir', '독일어 3격 동사 예문', 'helfen · glauben · danken · folgen', 'helfen, glauben, danken, folgen처럼 3격을 쓰는 독일어 동사 표현'),
+    'selbst': ('ich-wasche-mir-die-haende', '독일어 재귀동사 3격', 'sich die Hände waschen · sich etwas merken', 'Ich wasche mir die Hände처럼 재귀대명사 3격을 쓰는 독일어 표현'),
+    'gefuehl': ('fall-mir-nicht-runter', '독일어 마음을 싣는 mir', '걱정과 당부를 나타내는 3격', 'Fall mir nicht runter처럼 걱정과 당부를 싣는 독일어 3격 표현'),
+    'mich': ('das-freut-mich', '독일어 Das freut mich: 감정 동사', 'freuen · stören · ärgern · überraschen', 'Das freut mich처럼 감정을 말하는 독일어 4격 표현'),
+    'anruf': ('ruf-mich-an', '독일어 4격 동사 표현', 'anrufen · fragen · bitten · einladen', 'anrufen, fragen, bitten처럼 4격을 쓰는 독일어 동사 표현'),
+    'auch': ('mir-auch', '독일어 Ich auch, Mir auch, Mich auch 차이', '나도 · 너는? 대답하기', 'Ich auch, Mir auch, Mich auch처럼 「나도」라고 답하는 독일어 표현'),
+    'paare': ('mir-mich-unterschied', '독일어 mir와 mich 차이', 'Mir ist kalt · Das freut mich · 격 표'),
+}
+
 # 표로 된 동사 비교(praefixe 의 V 가운데 tab) → (큰 제목, 주소)
 TABELLE_V = {
     '늘다 · 줄다': ('독일어 늘다 · 줄다 동사 표', 'verben-zunehmen-abnehmen'),

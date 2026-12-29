@@ -1,11 +1,12 @@
 /* SODA Ausdrücke(표현 카드) · 자료와 셈 — 화면이 없는 부분. 화면은 app.js, 자료는 ../data/*.js, 시험은 tools/lern-test/ausdruecke.test.js
    2026.12.26에 카드 앱 다섯 개(verben-mit-praepositionen · nomen-verb-verbindungen · redemittel · kuerze-wuerze · business-deutsch)를 하나로 합쳤고,
-   2026.12.29에 동사와 전치사(verben) · 명사와 동사(nomen)를 Vokalab으로 옮긴 뒤(vokalab/#verben · #nomen. 여기 있던 두 묶음의 주소는 parse() 가 그리로 넘김) 관용구 · 형용사와 명사를 새로 만들어 더했습니다.
+   2026.12.29에 동사와 전치사(verben) · 명사와 동사(nomen)를 Vokalab으로 옮긴 뒤(vokalab/#verben · #nomen. 여기 있던 두 묶음의 주소는 parse() 가 그리로 넘김) 관용구 · 형용사와 명사 · mir로 말하는 표현을 새로 만들어 더했습니다.
 
-   묶음(이름은 주소에도 씀)   redemittel 회화 패턴과 반응 · msg 일상을 위한 MSG · redewendung 관용구 · adjektiv 형용사와 명사 · business 비즈니스
+   묶음(이름은 주소에도 씀)   redemittel 회화 패턴과 반응 · msg 일상을 위한 MSG · mir mir로 말하는 표현 · redewendung 관용구 · adjektiv 형용사와 명사 · business 비즈니스
    학습 기록(localStorage)     묶음마다 옛 앱이 쓰던 이름 그대로 { 카드 이름: { b: 상자 0–5, due: 다음 복습 날 } }. due 는 GAP[b] 를 더한 날
      redemittel  soda-redemittel-leitner-v1   카드의 마지막 칸 (옛 기록 soda-chunking-known { 이름: true } 은 열 때마다 빠진 것을 옮김. m:1 은 옮긴 표시)
      msg         soda-kuerze-leitner-v1       카드 번호
+     mir         soda-mir-leitner-v1          카드 번호
      redewendung soda-redewendung-leitner-v1  카드 번호
      adjektiv    soda-adjektiv-leitner-v1     카드 번호
      business    soda-business-leitner-v1     카드 id
@@ -30,6 +31,9 @@
       lead: '한국어로 적힌 상황을 보고 독일어로 먼저 말해 본 뒤 뒤집어요. 같은 상황에 쓰는 표현이 함께 나와요.' },
     { k: 'msg', ko: '일상을 위한 MSG', de: 'In der Kürze liegt die Würze', key: 'soda-kuerze-leitner-v1', modes: ['de', 'ko', 'quiz'], by: '장별', lv: '맛 단계별',
       lead: '대화에 바로 넣는 짧은 표현이에요. 상대의 말을 받아치는 표현과 내 문장에 끼워 넣는 표현으로 나눴어요.' },
+    { k: 'mir', ko: 'mir로 말하는 표현', de: 'Mir ist kalt, das freut mich', key: 'soda-mir-leitner-v1', modes: ['de', 'ko', 'gap', 'quiz', 'fill'], by: '상황별', what: '갈래',
+      lead: '「나는 추워요」를 독일어로는 「나에게 춥다」처럼 Mir ist kalt.라고 말해요. 느끼거나 겪는 사람을 3격으로 나타내는 문장과 4격 mich를 쓰는 문장을 견주며 익혀요.',
+      abk: [['jdm.', '누구에게(3격)'], ['jdn.', '누구를(4격)'], ['etw.', '무엇']] },
     { k: 'redewendung', ko: '관용구', de: 'Redewendungen', key: 'soda-redewendung-leitner-v1', modes: ['de', 'ko', 'gap', 'quiz', 'fill'], by: '주제별', what: '주제',
       lead: '낱말 뜻만으로는 알 수 없는 표현이에요. 직역한 장면을 떠올리면 오래 기억나요.',
       abk: [['jdm.', '누구에게'], ['jdn.', '누구를'], ['jds.', '누구의'], ['etw.', '무엇']] },
@@ -64,7 +68,7 @@
     return a;
   }
 
-  /* 형용사와 명사 · 관용구의 표시: [외울 말] {함께 쓰는 말} → [[글, 'k' | 'n' | ''], …] */
+  /* 형용사와 명사 · 관용구 · mir로 말하는 표현의 표시: [외울 말] {함께 쓰는 말} → [[글, 'k' | 'n' | ''], …] */
   function mark(t) {
     var out = [], re = /\[([^\]]+)\]|\{([^}]+)\}/g, i = 0, m;
     while ((m = re.exec(t))) { if (m.index > i) out.push([t.slice(i, m.index), '']); out.push(m[1] !== undefined ? [m[1], 'k'] : [m[2], 'n']); i = re.lastIndex; }
@@ -88,6 +92,14 @@
     var e = (/(er|es|en|em|e)$/.exec(key) || [''])[0], s = (STEM[w] || w.replace(/e$/, '')) + e;
     return /^[A-ZÄÖÜ]/.test(key) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
   }
+
+  /* 대명사의 꼴 [1격, 고르기의 틀린 꼴…]. 1격은 쓰기의 도움말로도 보여 줌. 틀린 꼴은 그 자리에서 문장이 되지 않는 것만(ihr 의 보기에 ihm 을 넣지 않음) */
+  var KASUS = {
+    mir: ['ich', 'mich', 'mein'], dir: ['du', 'dich', 'dein'], ihm: ['er', 'ihn', 'sein'], ihr: ['sie', 'ihre', 'ihn'], euch: ['ihr', 'euer', 'eure'], ihnen: ['sie', 'ihre', 'ihren'], Ihnen: ['Sie', 'Ihr', 'Ihre'],
+    mich: ['ich', 'mir', 'mein'], dich: ['du', 'dir', 'dein'], ihn: ['er', 'ihm', 'sein'], Sie: ['Sie', 'Ihnen', 'Ihr', 'Ihre'], ich: ['ich', 'mir', 'mich', 'mein']
+  };
+  function low(t) { return t === 'Ihnen' || t === 'Sie' ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function cap(t, like) { return /^[A-ZÄÖÜ]/.test(like) ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 
   function init(A) {
     var D = {}, ALL = [];
@@ -135,6 +147,18 @@
       Object.keys(more).forEach(function (k) { c[k] = more[k]; });
       put(b, c, [d[2], d[1]]);
     }
+    /* ── mir로 말하는 표현 ── 카드의 색은 격을 나타냄(3격 파랑 · 4격 빨강). case 3격 'dat' · 4격 'akk' · 1격 'nom' */
+    var N = A.mir, KCOL = { dat: 'var(--dat)', akk: 'var(--akk)', nom: 'var(--text-m)' };
+    ['A1', 'A2', 'B1', 'B2', 'C1'].forEach(function (L) { group('mir', 0, L, L, { sub: LVN[L], lv: L }); });
+    N.groups.forEach(function (g) { group('mir', 1, g[0], g[1], { part: g[2], col: KCOL[g[3]], sub: g[4], hook: g[5] }); });
+    N.cards.forEach(function (d) {
+      var c = head(d[3]), m = mark(d[7]), w = m.filter(function (x) { return x[1] === 'k'; })[0][0], f = d[9] || KASUS[low(w)], k = low(c.key);
+      c.id = String(d[0]); c.lv = d[2]; c.ko = d[4]; c.form = d[5]; c.verb = d[6]; c.ex = [['E', bare(m), d[8]]]; c.mk = m; c.hm = mark(d[3]); c.notes = d[10] || [];
+      c.kase = k === 'mich' ? 'akk' : k === 'ich' ? 'nom' : 'dat'; c.col = KCOL[c.kase];
+      c.nom = f[0]; c.wrong = f.filter(function (x) { return x !== low(w); }).slice(0, 3).map(function (x) { return cap(x, w); });
+      put('mir', c, [d[2], d[1]]);
+    });
+    D.mir.pairs = N.pairs; D.mir.forms = N.forms;
     /* ── 관용구 ── */
     var I = A.redewendung, TAG = { '구어': '구어체', '격식': '격식체' }, byId = {}, kin = {};
     themes('redewendung', ['B1', 'B2', 'C1'], I);
@@ -196,6 +220,12 @@
 
     /* ── 외울 말(key)이 있는 카드 ── 표제의 세 토막 [앞, 외울 말, 뒤]. 이어 붙이면 표제 그대로 */
     function parts(c) { return [c.lead, c.key, c.tail]; }
+    /* 낱말 맞히기에서 비는 자리: [[글, 비나]…]. mir로 말하는 표현은 표제의 { }(없으면 사람을 나타내는 말), 나머지는 외울 말 */
+    function gaps(c) {
+      if (!c.hm) return parts(c).map(function (t, i) { return [t, i === 1]; });
+      var n = c.hm.some(function (x) { return x[1] === 'n'; });
+      return c.hm.map(function (x) { return [x[0], n ? x[1] === 'n' : x[1] === 'k']; });
+    }
     /* 쓰기 문제: 예문에서 외울 말의 자리가 빈칸. 예문의 표시(c.mk)는 [글, 'k' 외울 말 | 'n' 함께 쓰는 말 | ''] */
     function blank(c) {
       var i = 0;
@@ -204,12 +234,13 @@
     }
     function right(c, v) { v = norm(v); return !!v && norm(blank(c).word) === v; }
 
-    /* ── 고르기 문제 ── 보기 [{ t 글, ok, c 카드 }]. 형용사와 명사는 형용사를, 나머지는 뜻을 고름. 회화 카드는 문제로 내지 않음 */
+    /* ── 고르기 문제 ── 보기 [{ t 글, ok, c 카드 }]. 형용사와 명사는 형용사를, mir로 말하는 표현은 예문의 빈칸에 들어갈 격을, 나머지는 뜻을 고름. 회화 카드는 문제로 내지 않음 */
     function alike(a, b) { return a.b === 'redewendung' ? has(kin, a.id) && kin[a.id] === kin[b.id] : a.b === 'msg' && M.syn.some(function (g) { return g.indexOf(+a.id) >= 0 && g.indexOf(+b.id) >= 0; }); }
     function options(c, pool, rnd) {
       rnd = rnd || Math.random;
       var out, seen, list;
       if (c.b === 'redemittel') return null;
+      if (c.b === 'mir') return shuffled([{ t: blank(c).word, ok: true }].concat(c.wrong.map(function (w) { return { t: w, ok: false }; })), rnd);
       if (c.b === 'adjektiv') return shuffled([{ t: c.key, ok: true }].concat(c.wrong.map(function (w) { return { t: bend(w, c.key), ok: false }; })), rnd);
       /* 뜻 고르기: 지금 보는 카드 가운데 같은 장에서, 모자라면 그 장 전체, 그래도 모자라면 묶음 전체에서 */
       function cand(l) { seen = {}; seen[c.ko] = 1; return l.filter(function (o) { if (o.b !== c.b || o === c || seen[o.ko] || alike(o, c) || same2(o, c)) return false; seen[o.ko] = 1; return true; }); }
@@ -223,11 +254,11 @@
     }
     function same2(a, b) { return plain(a.de) === plain(b.de); }
 
-    /* ── 찾기 ── 표현이 꼭 맞음 > 그 말로 시작 > 표현 안 > 뜻 > 예문 · 노트 */
+    /* ── 찾기 ── 표현이 꼭 맞음 > 뜻이 꼭 맞음 > 동사의 기본형(mir로 말하는 표현) > 그 말로 시작 > 표현 안 > 뜻 > 예문 · 노트 */
     function hay(c) {
       if (!c._h) {
         var all = c.all || (full(c.de) === c.de ? [c.de] : [c.de, full(c.de)]);
-        c._h = { d: fold(all.join(' / ')), p: all.map(plain), k: fold(c.ko), x: fold(c.ex.map(function (l) { return l[1] + ' ' + l[2]; }).join(' ') + ' ' + (c.notes || []).map(function (n) { return n[1]; }).join(' ') + ' ' + [c.lit, c.noun].filter(Boolean).join(' ')) };
+        c._h = { d: fold(all.join(' / ')), p: all.map(plain), k: fold(c.ko), x: fold(c.ex.map(function (l) { return l[1] + ' ' + l[2]; }).join(' ') + ' ' + (c.notes || []).map(function (n) { return n[1]; }).join(' ') + ' ' + [c.lit, c.noun, c.form && full(c.form), c.verb].filter(Boolean).join(' ')) };
       }
       return c._h;
     }
@@ -239,6 +270,7 @@
         var h = hay(c), s = 0;
         if (p && h.p.indexOf(p) >= 0) s = 100;
         else if (h.k === f) s = 95;
+        else if (c.verb && fold(c.verb.split(' · ')[0]) === f) s = 90;   /* 동사의 기본형(einfallen) */
         else if (h.d.indexOf(f) === 0) s = 80;
         else if (wb.test(h.d)) s = 70;
         else if (h.d.indexOf(f) >= 0) s = 55;
@@ -257,7 +289,7 @@
     }
 
     /* ── 주소 ──
-       ''  표지 · liste 목록 · heute(/묶음) 오늘 복습 · <묶음> · <묶음>/<갈래> · <묶음>/<갈래>/<세트 번호 | alle>(/rest) 풀기 · <묶음>/tabelle 형용사 요약표 · <묶음>/paare 헷갈리는 짝(관용구는 뜻으로 찾기) · q=<말> 찾기.
+       ''  표지 · liste 목록 · heute(/묶음) 오늘 복습 · <묶음> · <묶음>/<갈래> · <묶음>/<갈래>/<세트 번호 | alle>(/rest) 풀기 · <묶음>/tabelle 요약표(형용사와 명사 · mir로 말하는 표현) · <묶음>/paare 헷갈리는 짝(관용구는 뜻으로 찾기) · q=<말> 찾기.
        옮긴 묶음의 주소(verben… · nomen… · heute/verben)는 { v: 'umzug', to: Vokalab 주소 }, 그 표제를 찾는 주소는 Lehrwerk 검색으로 */
     function parse(h) {
       h = String(h || '').replace(/^#/, '');
@@ -277,7 +309,7 @@
       d = D[p[0]];
       if (!d) return { v: 'liste' };
       if (!p[1]) return { v: 'deck', b: d.k };
-      if (p[1] === 'tabelle' && d.k === 'adjektiv') return { v: 'tabelle', b: d.k };
+      if (p[1] === 'tabelle' && (d.k === 'adjektiv' || d.k === 'mir')) return { v: 'tabelle', b: d.k };
       if (p[1] === 'paare' && d.pairs.length) return { v: 'paare', b: d.k };
       g = has(d.groups, p[1]) ? d.groups[p[1]] : null;
       if (!g) return { v: 'deck', b: d.k };
@@ -291,7 +323,7 @@
     /* 갈래의 이름: 레벨은 「A2」, 형용사는 그 말, 상황 · 장 · 주제는 한국어 이름 */
     function gname(b, g) { var x = D[b].groups[g]; return x ? x.ko : ''; }
 
-    return { D: D, DECKS: DECKS.map(function (d) { return D[d.k]; }), ALL: ALL, same: same, related: related, sets: sets, parts: parts, blank: blank, right: right, options: options, find: find, say: say, parse: parse, url: url, gname: gname };
+    return { D: D, DECKS: DECKS.map(function (d) { return D[d.k]; }), ALL: ALL, same: same, related: related, sets: sets, parts: parts, gaps: gaps, blank: blank, right: right, options: options, find: find, say: say, parse: parse, url: url, gname: gname };
   }
 
   /* ───────── 학습 기록 ─────────

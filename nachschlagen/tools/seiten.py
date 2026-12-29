@@ -727,9 +727,9 @@ def karte(d, k, dia, notes, tag=''):
 def ausdruecke(D, files):
     I = D['redewendung']
     c = cat('ausdruecke', '표현', 'Redemittel', '독일어 회화 표현 모음', '상황별 · 구어 · 관용구 · 비즈니스', 'SODA Redemittel A1–C1',
-            '자기소개, 인사, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 짧은 구어 표현, 관용구와 속담 %d개, 이메일 · 회의 · 면접에 쓰는 비즈니스 독일어 표현을 뜻과 예문으로 모았습니다.' % len(I['cards']),
+            '자기소개, 인사, 식당, 병원, 전화처럼 상황마다 쓰는 독일어 회화 표현과 짧은 구어 표현, Mir ist kalt처럼 3격과 4격으로 말하는 표현 %d개, 관용구와 속담 %d개, 이메일 · 회의 · 면접에 쓰는 비즈니스 독일어 표현을 뜻과 예문으로 모았습니다.' % (len(D['mir']['cards']), len(I['cards'])),
             '상황을 고르면 바로 쓸 수 있는 독일어 문장이 한국어 뜻과 함께 나옵니다.',
-            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'redewendung', '관용구 카드'), (KA + 'business', '비즈니스 표현 카드')])
+            [(KA + 'redemittel', '회화 표현 카드'), (KA + 'mir', 'mir로 말하는 표현 카드'), (KA + 'redewendung', '관용구 카드'), (KA + 'business', '비즈니스 표현 카드')])
     R = D['redemittel']
     sets = {}
     for r in R['cards']:
@@ -761,6 +761,7 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '독일 사람들이 일상에서 자주 쓰는 짧은 표현 %d개를 플래시카드로 외웁니다.' % len(K['cards']), btn(UP + KA + 'msg/' + no, '이 표현들 카드로 보기') + btn(UP + KA + 'msg', '짧은 표현 카드 %d장' % len(K['cards']), True))
         desc = clip('독일 사람들이 일상에서 쓰는 짧은 구어 표현 가운데 %s 표현 %d개를 대화 예문으로 정리했습니다. %s' % (ko, len(cs), ', '.join(x[4] for x in cs[:5])), 158)
         page(c, 'kurz-' + texte.KUERZE[no], '독일어 구어 표현: %s' % ko, de_, 'SODA In der Kürze liegt die Würze', desc, body, eyebrow='짧은 구어 표현 · A2–C1', lead='<p>교과서에는 잘 나오지 않지만 독일 사람들이 날마다 쓰는 짧은 말입니다. 대화 속에서 어떻게 쓰는지 함께 봅니다.</p>', group='짧은 구어 표현', short=esc(ko), note='%d개' % len(cs))
+    mir_seiten(c, D['mir'])
     redewendungen(c, I)
     Z = D['business']
     for i, (cid, no, ko, de_) in enumerate(Z['chapters']):
@@ -771,7 +772,7 @@ def ausdruecke(D, files):
         body += go('카드로 외우기', '이메일, 전화, 회의, 면접에서 쓰는 표현 %d개를 플래시카드로 외웁니다.' % len(Z['cards']), btn(UP + KA + 'business/' + cid, '이 표현들 카드로 보기') + btn(UP + KA + 'business', '비즈니스 표현 카드 %d장' % len(Z['cards']), True))
         desc = clip('%s에 쓰는 독일어 표현 %d개를 대화 예문과 함께 정리했습니다. 격식 있는 말과 편한 말도 구별합니다. %s' % (ko.replace('·', ' · '), len(cs), ' '.join(x[4] for x in cs[:3])), 158)
         FIND['biz', cid] = page(c, sl, h1, sub, 'SODA Business-Deutsch', desc, body, eyebrow='비즈니스 독일어 · A2–C1', lead='<p>%s</p>' % esc(desc.split('.')[0] + '.'), group='비즈니스 독일어', short=esc(h1.replace('비즈니스 독일어 ', '').replace('독일어 ', '')), note='%d개' % len(cs))
-    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['rdw', 'tier'], FIND['rdw', 'spruch'], FIND['biz', 'mail1'], FIND['biz', 'bew']]
+    c['top'] = [FIND['red', k] for k in ('자기소개·인사', '인사·감사·사과', '식당', '병원·건강', '전화', '의견 말하기')] + [FIND['mir', 'ist'], FIND['mir', 'paare'], FIND['rdw', 'tier'], FIND['rdw', 'spruch'], FIND['biz', 'mail1'], FIND['biz', 'bew']]
 
 
 def ohne(t):
@@ -782,6 +783,38 @@ def ohne(t):
 def fett(t):
     """외울 말 [ ] 을 굵게"""
     return re.sub(r'[{}]', '', re.sub(r'\[([^\]]+)\]', r'<b>\1</b>', esc(t)))
+
+
+def mir_seiten(c, M):
+    """mir로 말하는 표현: 갈래마다 한 페이지, 견주기와 격 표"""
+    alle = M['cards']
+    karten = btn(UP + KA + 'mir', 'mir로 말하는 표현 카드 %d장' % len(alle), True)
+
+    def zeile(x):
+        form = '<p class="n"><b>틀</b>%s%s</p>' % ('<span lang="de">%s</span>' % esc(x[5]) if not re.search('[가-힣]', x[5]) else esc(x[5]), ' · 동사 <span lang="de">%s</span>' % esc(x[6]) if x[6] else '')
+        return '<li><p class="d" lang="de">%s<span class="ns-lv">%s</span></p><p class="k">%s</p>%s<div class="ns-dia">%s</div>%s</li>' % (
+            fett(x[3]), x[2], esc(x[4]), form, ex(fett(x[7]), esc(x[8])), ''.join('<p class="n"><b>%s</b>%s</p>' % (NOTE.get(a, '참고'), esc(b)) for a, b in (x[10] if len(x) > 10 else [])))
+    for g in M['groups']:
+        name, h1, sub, womit = texte.MIR[g[0]]
+        cs = [x for x in alle if x[1] == g[0]]
+        body = sec('kurz', '한눈에 보기', words([(fett(x[3]), esc(x[4])) for x in cs]))
+        body += '<section id="beispiele"><h2>틀과 예문</h2><ul class="ns-ka">%s</ul></section>' % ''.join(zeile(x) for x in cs)
+        body += go('카드로 외우기', '이 표현들을 카드로 외우고, mir와 mich 가운데 맞는 격을 고르고 쓰는 연습도 합니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'mir/' + g[0], '이 표현들 카드로 보기') + karten)
+        lv = [x for x in LEVELS if any(y[2] == x for y in cs)]
+        FIND['mir', g[0]] = page(c, name, h1, sub, 'SODA Ausdrücke %s' % '–'.join([lv[0], lv[-1]] if len(lv) > 1 else lv), clip('%s %d개를 뜻과 틀, 예문으로 정리했습니다. %s' % (womit, len(cs), ' '.join(ohne(x[3]) for x in cs[:5])), 158), body,
+                                 eyebrow='mir로 말하는 표현 · %s' % ' · '.join(lv), lead='<p>%s</p>' % g[5], toc=[('kurz', '한눈에 보기'), ('beispiele', '틀과 예문')], group='mir로 말하는 표현', short=esc(g[1]), note='%d개' % len(cs))
+    name, h1, sub = texte.MIR['paare']
+    body = sec('formen', '1격 · 3격 · 4격 표', table(['1격 (누가)', '3격 (누구에게)', '4격 (누구를)'], [[esc(a), esc(b), esc(d)] for a, b, d in M['forms']], de_cols=(1, 2)))
+    teile = []
+    for t, l, p in M['pairs']:
+        if not teile or teile[-1][0] != p:
+            teile.append((p, []))
+        teile[-1][1].append((t, l))
+    body += ''.join('<section id="t%d"><h2>%s</h2>%s</section>' % (i, esc(p), ''.join('<h3>%s</h3><ul class="ns-vo">%s</ul>' % (esc(t), ''.join('<li><p class="w"><b lang="de">%s</b><span>%s</span></p><p class="e">%s</p></li>' % (esc(a), esc(b), esc(d)) for a, b, d in l)) for t, l in g)) for i, (p, g) in enumerate(teile, 1))
+    body += go('카드로 외우기', 'mir와 mich 가운데 맞는 격을 고르고 쓰는 연습을 카드로 합니다. 무료이고 가입하지 않아도 됩니다.', btn(UP + KA + 'mir', 'mir로 말하는 표현 카드 %d장' % len(alle)) + btn(UP + KA + 'mir/tabelle', '요약표 인쇄하기', True))
+    FIND['mir', 'paare'] = page(c, name, h1, sub, 'SODA Ausdrücke A1–C1', clip('Mir ist kalt와 Ich bin kalt, Das bringt mir nichts와 Das bringt mich nicht weiter처럼 비슷해 보이지만 뜻이나 격이 다른 독일어 문장을 %d묶음으로 견줬습니다. 인칭대명사의 3격과 4격 표도 있습니다.' % len(M['pairs']), 158), body,
+                                eyebrow='mir로 말하는 표현 · A1–C1', lead='<p>mir는 3격, mich는 4격입니다. 느끼거나 받는 사람은 mir, 직접 영향을 받는 사람은 mich로 나타내는 일이 많지만, 동사마다 정해져 있어서 문장으로 외우는 것이 가장 확실합니다.</p>',
+                                toc=[('formen', '격 표')] + [('t%d' % i, p) for i, (p, g) in enumerate(teile, 1)], group='mir로 말하는 표현', short='mir와 mich 견주기', note='%d묶음' % len(M['pairs']))
 
 
 def redewendungen(c, I):
