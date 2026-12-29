@@ -313,6 +313,58 @@ MIR = {
     'paare': ('mir-mich-unterschied', '독일어 mir와 mich 차이', 'Mir ist kalt · Das freut mich · 격 표'),
 }
 
+# 말끝으로 찾는 독일어(표현 카드)의 갈래 → (주소, 큰 제목, 검색 제목의 뒷부분, 검색 설명의 첫머리). paare 는 헷갈리는 말끝
+MUSTER = {
+    'zeit1': ('sobald-kaum-nachdem', '독일어로 ~하자마자, ~하려던 참이다', 'sobald · kaum · nachdem · gerade', '막 ~하려던 참이다, ~하자마자, ~하고 나서를 나타내는 독일어 문장 틀'),
+    'zeit2': ('waehrend-bis-seit', '독일어로 ~하는 동안, ~하다가', 'während · beim · bis · seit', '~하는 동안, ~하다가, ~할 때까지, ~한 지를 나타내는 독일어 문장 틀'),
+    'oft': ('jedes-mal-schon-mal', '독일어로 ~할 때마다, ~한 적이 있다', 'jedes Mal, wenn · schon mal · noch nie', '~할 때마다, 자꾸 ~하다, ~한 적이 있다를 나타내는 독일어 문장 틀'),
+    'fast': ('haette-fast-haette-sollen', '독일어로 ~할 뻔했다, ~할 걸 그랬다', 'hätte fast · hätte … sollen', '~할 뻔했다, ~할 걸 그랬다, ~하고 말았다를 나타내는 독일어 문장 틀'),
+    'wunsch': ('hoffentlich-haette-gern', '독일어로 ~하면 좋겠다, ~하고 싶다', 'hoffentlich · hätte gern · ich wünschte', '~하면 좋겠다, ~하기를 바라다, ~하고 싶다를 나타내는 독일어 문장 틀'),
+    'plan': ('vorhaben-beschliessen', '독일어로 ~하려고 하다, ~하기로 하다', 'vorhaben · beschließen · überlegen, ob', '~하려고 하다, ~하기로 하다, ~할까 말까를 나타내는 독일어 문장 틀'),
+    'rat': ('wollen-wir-lass-uns', '독일어로 ~할래요?, ~하는 게 어때요?', 'wollen wir · lass uns · wie wäre es', '~할래요?, ~하는 게 어때요?, ~하는 게 좋겠다를 나타내는 독일어 문장 틀'),
+    'bitte': ('koennten-sie-lassen', '독일어로 ~해 주세요, ~하게 하다', 'könnten Sie bitte · lassen · bitten', '~해 주세요, ~하지 마세요, ~하게 하다를 나타내는 독일어 문장 틀'),
+    'muss': ('nichts-anderes-uebrig', '독일어로 ~해야 하다, ~할 수밖에 없다', 'müssen · sollen · nichts anderes übrig', '~해야 하다, ~할 수밖에 없다, ~하면 되다를 나타내는 독일어 문장 틀'),
+    'darf': ('nicht-muessen-nicht-duerfen', '독일어로 ~해도 되다, ~하지 않아도 되다', 'dürfen · nicht müssen · nicht brauchen', '~해도 되다, ~하면 안 되다, ~하지 않아도 되다를 나타내는 독일어 문장 틀'),
+    'kann': ('sich-lohnen-sich-lassen', '독일어로 ~할 수 있다, ~할 만하다', 'können · sich lassen · sich lohnen', '~할 수 있다, ~할 줄 알다, ~할 만하다, ~하기 어렵다를 나타내는 독일어 문장 틀'),
+    'wohl': ('wohl-koennte-muss', '독일어로 ~하나 보다, ~할 리가 없다', 'wohl · könnte · dürfte · muss', '~하나 보다, ~할지도 모르다, ~할 리가 없다를 나타내는 독일어 문장 틀'),
+    'glaub': ('ich-dachte-nicht-dass', '독일어로 ~하는 줄 알았다, ~할까 봐', 'ich dachte · Angst, dass · nicht dass', '~하는 줄 알았다, ~할 줄 몰랐다, ~할까 봐를 나타내는 독일어 문장 틀'),
+    'sagt': ('soll-angeblich-doch-naemlich', '독일어로 ~대요, ~잖아요, ~거든요', 'sollen · angeblich · doch · nämlich', '~대요, ~냐고 묻다, ~잖아요, ~거든요를 나타내는 독일어 문장 틀'),
+    'grund': ('weil-dadurch-dass-dank', '독일어로 ~하느라고, ~하는 바람에', 'weil … musste · dadurch, dass · dank', '~해서, ~하느라고, ~하는 바람에, ~하는 덕분에를 나타내는 독일어 문장 틀'),
+    'zweck': ('um-zu-damit-wenn-schon', '독일어로 ~하려고, ~하는 김에', 'um … zu · damit · wenn … schon', '~하러 가다, ~하려고, ~하는 김에, ~하는 길에를 나타내는 독일어 문장 틀'),
+    'grad': ('so-dass-je-desto', '독일어로 ~할 정도로, ~할수록', 'so … dass · zu … um · je … desto', '~할 정도로, 너무 ~해서, ~할수록, ~해지다를 나타내는 독일어 문장 틀'),
+    'wenn': ('wenn-falls-auch-wenn', '독일어로 ~하면, ~하더라도', 'wenn · falls · sonst · auch wenn', '~하면, ~하려면, ~하지 않으면, ~하더라도를 나타내는 독일어 문장 틀'),
+    'trotz': ('obwohl-trotzdem-zwar', '독일어로 ~하는데도, ~하기는 하는데', 'obwohl · trotzdem · zwar … aber', '~하는데도, ~하기는 하는데, 아무리 ~해도를 나타내는 독일어 문장 틀'),
+    'statt': ('statt-geschweige-denn', '독일어로 ~하는 대신에, ~하기는커녕', 'statt … zu · nicht nur · geschweige denn', '~하는 대신에, ~할 뿐만 아니라, ~하기는커녕을 나타내는 독일어 문장 틀'),
+    'art': ('so-tun-als-ob', '독일어로 ~하는 척하다, ~한 채로', 'so tun, als ob · mit nassen Haaren', '~하는 척하다, ~한 채로, ~하면서, ~하는 편이다를 나타내는 독일어 문장 틀'),
+    'hilf': ('mal-schon-mal-einfach', '독일어로 ~해 보다, ~해 두다, ~해 버리다', 'mal · schon mal · einfach', '~해 보다, ~해 두다, ~해 버리다, ~하지 뭐를 나타내는 독일어 문장 틀'),
+    'zahl': ('nur-erst-sogar', '독일어로 ~밖에, ~이나, ~조차', 'nur · erst · ganze · nicht einmal', '~밖에 없다, ~이나, ~조차, ~마다를 나타내는 독일어 말'),
+    'paare': ('wenn-als-nur-erst-unterschied', '독일어 wenn과 als, nur와 erst 차이', '한국어로는 비슷한 문장 견주기'),
+}
+
+# 2격으로 굳은 말(표현 카드)의 갈래 → (주소, 큰 제목, 검색 제목의 뒷부분, 검색 설명의 첫머리). paare 는 견주기와 2격 표
+GENITIV = {
+    'tag': ('eines-tages', '독일어 eines Tages: 어느 날, 결국', 'eines Tages · letzten Endes · des Öfteren', 'eines Tages, letzten Endes처럼 전치사 없이 때를 나타내는 독일어 2격 표현'),
+    'spanne': ('anfang-des-monats', '독일어로 월초, 연말, 근처 말하기', 'Anfang des Monats · in der Nähe des Bahnhofs', 'Anfang des Monats, in der Nähe des Bahnhofs처럼 때와 곳을 나타내는 독일어 2격 표현'),
+    'ort': ('unweit-jenseits-oberhalb', '독일어 2격 전치사로 위치 말하기', 'unweit · jenseits · entlang · oberhalb', 'unweit des Zentrums, jenseits der Grenze처럼 위치를 나타내는 독일어 2격 표현'),
+    'meinung': ('meines-erachtens', '독일어로 제 생각에는, 제가 알기로는', 'meines Erachtens · meines Wissens · der Meinung sein', 'meines Erachtens, der Meinung sein처럼 의견을 말하는 독일어 2격 표현'),
+    'laune': ('schweren-herzens', '독일어 schweren Herzens, guter Laune', '기분과 마음가짐을 나타내는 2격', 'schweren Herzens, guter Laune sein처럼 기분을 나타내는 독일어 2격 표현'),
+    'gang': ('erhobenen-hauptes', '독일어 erhobenen Hauptes, schnellen Schrittes', '몸가짐과 움직임을 나타내는 2격', 'erhobenen Hauptes, schnellen Schrittes처럼 몸가짐을 나타내는 독일어 2격 표현'),
+    'verb': ('genitiv-verben', '독일어 2격 지배 동사', 'gedenken · bedürfen · harren · entbehren', 'der Opfer gedenken, keiner Erklärung bedürfen처럼 2격을 쓰는 독일어 동사 표현'),
+    'sichv': ('sich-der-stimme-enthalten', '독일어 재귀동사 + 2격', 'sich enthalten · sich erfreuen · sich bedienen', 'sich der Stimme enthalten, sich großer Beliebtheit erfreuen처럼 2격을 쓰는 독일어 재귀동사 표현'),
+    'jdnv': ('eines-besseren-belehren', '독일어 4격 + 2격 동사', 'verdächtigen · anklagen · belehren · berauben', 'jdn. des Diebstahls verdächtigen, eines Besseren belehren처럼 4격과 2격을 함께 쓰는 독일어 동사 표현'),
+    'adj': ('sich-des-risikos-bewusst-sein', '독일어 2격을 쓰는 형용사', 'bewusst · sicher · würdig · mächtig', 'sich des Risikos bewusst sein, der Mühe wert sein처럼 2격을 쓰는 독일어 형용사 표현'),
+    'ding': ('eine-frage-der-zeit', '독일어 명사 + 2격 표현', 'eine Frage der Zeit · die Macht der Gewohnheit', 'eine Frage der Zeit, die Macht der Gewohnheit처럼 명사 뒤에 2격이 굳은 독일어 표현'),
+    'rahmen': ('im-rahmen-im-namen', '독일어 im + 명사 + 2격', 'im Rahmen · im Namen · im Falle · im Auftrag', 'im Rahmen des Möglichen, im Namen der Firma처럼 메일과 뉴스에 쓰는 독일어 2격 표현'),
+    'kosten': ('auf-kosten-nach-angaben', '독일어 전치사 + 명사 + 2격', 'auf Kosten · nach Angaben · in Begleitung', 'auf Kosten der Gesundheit, nach Angaben der Polizei처럼 전치사와 명사 뒤에 2격이 오는 독일어 표현'),
+    'wegen': ('um-der-kinder-willen', '독일어 2격 전치사 표현', 'um … willen · halber · trotz · anhand', 'um der Kinder willen, der Einfachheit halber처럼 2격 전치사와 함께 굳은 독일어 표현'),
+    'art': ('aller-art-mittleren-alters', '독일어로 온갖 종류의, 중년의', 'aller Art · mittleren Alters · ersten Ranges', 'aller Art, mittleren Alters처럼 종류와 나이, 출신을 나타내는 독일어 2격 표현'),
+    'teil': ('einer-meiner-freunde', '독일어로 ~ 가운데 하나, ~의 절반', 'einer meiner Freunde · die Hälfte der Klasse', 'einer meiner Freunde, die Hälfte der Klasse처럼 전체 가운데 일부를 나타내는 독일어 2격 표현'),
+    'falls': ('jedenfalls-keinesfalls-andernfalls', '독일어 jedenfalls, keinesfalls, andernfalls', '2격이 한 낱말로 굳은 부사', 'jedenfalls, keineswegs, jederzeit처럼 2격이 한 낱말로 굳은 독일어 부사'),
+    'weise': ('gluecklicherweise-normalerweise', '독일어 -erweise로 끝나는 부사', 'glücklicherweise · normalerweise · möglicherweise', 'glücklicherweise, normalerweise처럼 말하는 사람의 생각을 나타내는 독일어 부사'),
+    'zeitw': ('morgens-abends-montags', '독일어 morgens, abends, montags', '-s로 끝나는 때의 부사', 'morgens, abends, montags, anfangs처럼 2격에서 온 독일어 때의 부사'),
+    'paare': ('genitiv-dativ-unterschied', '독일어 2격과 3격 차이', '2격 표 · wegen des Regens · wegen dem Regen'),
+}
+
 # 표로 된 동사 비교(praefixe 의 V 가운데 tab) → (큰 제목, 주소)
 TABELLE_V = {
     '늘다 · 줄다': ('독일어 늘다 · 줄다 동사 표', 'verben-zunehmen-abnehmen'),

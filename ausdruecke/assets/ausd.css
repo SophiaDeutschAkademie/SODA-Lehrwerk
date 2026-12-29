@@ -1,12 +1,13 @@
 /* SODA Ausdrücke(표현 카드) · Sophia Deutsch Akademie
    색 · 글꼴 · 상단 · 단추는 ../assets/lern/base.css(오늘 복습 · 내 단어와 같은 바탕)를 먼저 부르고, 이 파일은 그 위에 이 앱의 것만 더합니다. 표지는 문장 강화(satz.css)와 같은 모양입니다.
-   형용사와 관용구 주제의 색은 자료(data/adjektiv.js · redewendung.js 의 groups)에 있고 요소의 --pc 로 받습니다. mir로 말하는 표현의 --pc 는 격의 색(3격 --dat · 4격 --akk)입니다. 밝은 화면에서는 어둡게, 어두운 화면에서는 밝게 섞어 읽히게 합니다. */
-:root{--akk:#b8322a;--dat:#2d5fa8;--mix:78%;--mixc:#000;--pad:clamp(16px,4vw,32px)}
-html[data-theme="dark"]{--akk:#e26a60;--dat:#7fa6e6;--mix:55%;--mixc:#fff}
+   형용사와 관용구 주제의 색은 자료(data/adjektiv.js · redewendung.js 의 groups)에 있고 요소의 --pc 로 받습니다. mir로 말하는 표현과 2격으로 굳은 말의 --pc 는 격의 색(3격 --dat · 4격 --akk · 2격 --gen), 말끝으로 찾는 독일어의 --pc 는 --accent 입니다. 밝은 화면에서는 어둡게, 어두운 화면에서는 밝게 섞어 읽히게 합니다. */
+:root{--akk:#b8322a;--dat:#2d5fa8;--gen:#7a5c2e;--mix:78%;--mixc:#000;--pad:clamp(16px,4vw,32px)}
+html[data-theme="dark"]{--akk:#e26a60;--dat:#7fa6e6;--gen:#cdaa6c;--mix:55%;--mixc:#fff}
 body{word-break:keep-all;overflow-wrap:break-word}
 .page{max-width:960px}
 .top{padding-bottom:12px}
 u{text-decoration:none}
+.nw{white-space:nowrap}
 .lb{font-size:12px;font-weight:700;color:var(--text-m)}
 .lk{position:relative;font-size:13.5px;font-weight:600;color:var(--text-m);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bd)}
 .lk::after{content:'';position:absolute;inset:-12px -8px}
@@ -112,7 +113,7 @@ html[data-theme="dark"] a.due:hover{background:#3C4C7A}
 .see p{padding:7px 0 8px;border-top:1px solid var(--bd-l);font-size:12.5px;line-height:1.5;color:var(--text-m)}
 .ft{margin-top:24px;padding-top:14px;border-top:1px solid var(--bd-l);font-size:12.5px;line-height:1.7;color:var(--text-m)}
 @media (min-width:760px){.dks{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}.dk{padding:6px 18px 18px}.see{padding:16px 18px 8px}.see a{min-height:46px}.see h2{padding-bottom:4px}
-.umz{grid-column:1/-1}.umz ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}.umz li + li{border-top:0}}
+.see{grid-column:1/-1}.see ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:50px}.see li:nth-child(2){border-top:0}}
 
 /* ───────── 묶음 하나: 갈래 ───────── */
 .pi{flex:none;display:block;width:24px;height:24px;color:color-mix(in srgb,var(--pc) var(--mix),var(--mixc))}
@@ -170,6 +171,10 @@ html[data-theme="dark"] a.due:hover{background:#3C4C7A}
 .mh .sy{margin-left:auto}
 .pp{font-weight:700;color:color-mix(in srgb,var(--pc) var(--mix),var(--mixc));border-bottom:2px solid color-mix(in srgb,var(--pc) var(--mix),var(--mixc))}
 .cs{font-size:.84em;font-weight:500;color:var(--text-m)}
+/* 말끝으로 찾는 독일어: 틀에 드는 나머지 말(독일어)과 한국어 말끝 */
+.pn{padding:0 .12em;border-radius:4px;background:color-mix(in srgb,var(--pc) 13%,transparent);font-weight:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ke{font-weight:inherit;color:var(--accent)}
+.k .ke,.fk .ke,.rl2 .ke{font-weight:700}
 /* 복습 상자: 다섯 칸 */
 .bx{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--text-m)}
 .bx i{display:block;width:6px;height:6px;border-radius:50%;background:var(--bd)}
@@ -180,6 +185,8 @@ html[data-theme="dark"] a.due:hover{background:#3C4C7A}
 .chp{display:inline-flex;align-items:center;min-height:25px;padding:1px 10px;border:1px solid var(--bd);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--text-s);white-space:nowrap}
 .chp.akk{border-color:color-mix(in srgb,var(--akk) 45%,var(--bd));color:var(--akk)}
 .chp.dat{border-color:color-mix(in srgb,var(--dat) 45%,var(--bd));color:var(--dat)}
+.chp.gen{border-color:color-mix(in srgb,var(--gen) 45%,var(--bd));color:var(--gen)}
+.chp.en{border-color:var(--accent-bd);color:var(--accent);white-space:normal}   /* 한국어 말끝 */
 .sy{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--bd);border-radius:50%;background:var(--bg-c);color:var(--text-s)}
 .sy::after{content:'';position:absolute;inset:-4px}
 .sy:hover{border-color:var(--accent);color:var(--accent)}
@@ -284,7 +291,8 @@ html[data-theme="dark"] a.due:hover{background:#3C4C7A}
 .fs mark{padding:0 5px;border-radius:5px;color:inherit}
 .fs mark.ok{background:var(--ok-bg);color:var(--ok)}
 .fs mark.no{background:var(--no-bg);color:var(--no)}
-.fs .nh{font-size:.76em;font-weight:600;color:var(--text-m);white-space:nowrap}   /* mir로 말하는 표현: 빈칸 옆의 1격 */
+.nh{font-size:.76em;font-weight:600;letter-spacing:0;color:var(--text-m);white-space:nowrap}   /* 빈칸 옆의 1격 */
+.bt .nh{font-size:.6em}
 .fk{margin-top:4px;font-size:14px;color:var(--text-m)}
 .fl + .mn.q{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd-l);font-size:15.5px}
 .vd + .bg{margin-top:16px}
@@ -354,6 +362,8 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
 .kt small{font-size:12px;font-weight:500;color:var(--text-m)}
 .kt .d{color:var(--dat)}
 .kt .a{color:var(--akk)}
+.kt .g{color:var(--gen)}
+.kt p{padding:9px 16px 13px;border-top:1px solid var(--bd-l);font-size:13px;line-height:1.6;color:var(--text-s)}
 @media (min-width:760px){.kt{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .ov{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:16px}
 .ov section{padding:12px 14px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--bg-c)}
@@ -379,6 +389,9 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
 .sh td{color:var(--text-s)}
 .sh td.l{width:1%;padding-left:8px;font-size:12px;color:var(--text-m);white-space:nowrap}
 .sh .pp{border-bottom-width:1.5px}
+.sh th small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;line-height:1.45;color:var(--text-m)}
+.sh .eh th{padding:12px 0 4px;font-size:14px;font-weight:800;color:var(--accent)}
+.sh .eh:first-child th{padding-top:6px}
 @media (max-width:760px){.sh{column-count:1}}
 
 /* ───────── 헷갈리는 짝 ───────── */
@@ -406,7 +419,7 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
 @media (max-height:620px){.cd{min-height:220px}.stg.end{padding-top:12px}.ab{min-height:48px}}
 @media (max-height:460px){.rt{min-height:44px}.rb{margin-top:0}.cd{min-height:160px}}
 @media print{
-  html[data-theme="dark"]{color-scheme:light!important;--text:#1E1E1E;--text-s:#3A3A37;--text-m:#666;--text-l:#8A8A84;--bg:#fff;--bg-c:#fff;--bg-s:#F1F0EB;--bd:#E7E6E1;--bd-l:#EFEEE9;--akk:#b8322a;--dat:#2d5fa8;--mix:78%;--mixc:#000}   /* 다크 모드에서도 흰 종이에 인쇄 */
+  html[data-theme="dark"]{color-scheme:light!important;--text:#1E1E1E;--text-s:#3A3A37;--text-m:#666;--text-l:#8A8A84;--bg:#fff;--bg-c:#fff;--bg-s:#F1F0EB;--bd:#E7E6E1;--bd-l:#EFEEE9;--akk:#b8322a;--dat:#2d5fa8;--gen:#7a5c2e;--mix:78%;--mixc:#000;--accent:#384568}   /* 다크 모드에서도 흰 종이에 인쇄 */
   .np,.top,.pill,.ft{display:none!important}
   body{background:#fff;color:#000}
   .page{max-width:none;padding:0}
@@ -417,6 +430,7 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
   .sh header{border-radius:15px 15px 0 0;break-inside:avoid;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sh .hk{break-inside:avoid;break-after:avoid}
   .sh tr{break-inside:avoid}
+  .sh .eh{break-after:avoid}
   .ov p > span{background:none;border:1px solid #ccc}
   .prs section{break-inside:avoid}
 }

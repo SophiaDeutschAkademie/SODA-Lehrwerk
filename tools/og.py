@@ -56,7 +56,7 @@ APPS = {
     'vokalab': ('독일어 단어장', 'A1–C1 · 분야별 단어 · 결합 표현', ['der Alltag', 'die Reise', 'entscheiden', 'zuverlässig', 'warten auf']),
     'praepositionen': ('독일어 전치사의 모든 것', '뜻과 격, 비교와 퀴즈', ['an der Wand', 'auf dem Tisch', 'in der Tasche', 'über der Stadt', 'durch den Park']),
     'praefixe': ('독일어 전철의 모든 것', '분리동사와 비분리동사', ['auf|stehen', 'an|rufen', 'ver·gessen', 'be·suchen', 'zurück|kommen']),
-    'ausdruecke': ('독일어 표현 카드', '회화 · 관용구 · 연어 · 비즈니스 플래시카드', ['Na klar!', 'Mir ist kalt.', 'starker Kaffee', 'Schwein haben', 'Viele Grüße']),
+    'ausdruecke': ('독일어 표현 카드', '회화 · 관용구 · 연어 · 비즈니스 플래시카드', ['Na klar!', 'Mir ist kalt.', 'eines Tages', 'Schwein haben', 'Viele Grüße']),
     'kinder': ('어린이 독일어 교재', '듣고 따라 말하고 놀면서 배우기', ['Hallo!', 'Ich bin Sofi.', 'eins, zwei, drei', 'rot, gelb, blau', 'Tschüss!']),
     'jugend': ('청소년 독일어 교재', 'A1부터 B1까지', ['Ich heiße Yuna.', 'Wie alt bist du?', 'Mathe und Sport', 'Kommst du mit?', 'Bis morgen!']),
     'basis': ('성인 독일어 교재', 'A1부터 B1까지', ['Guten Tag!', 'Wo wohnen Sie?', 'Ich komme aus …', 'Was kostet das?', 'Auf Wiedersehen!']),

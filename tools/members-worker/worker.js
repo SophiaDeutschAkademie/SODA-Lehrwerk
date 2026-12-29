@@ -111,7 +111,7 @@ const APP_LIST = [
   ['vokalab', 'Vokalab', '독일어 단어장', /^voka-/],
   ['woerter', 'Meine Wörter', '내 단어', /^soda-woerter:v1$/],
   ['wdh', 'Wiederholung', '오늘 복습', /^soda-wdh:v1$/],
-  ['ausdruecke', 'Ausdrücke', '표현 카드', /^soda-(vmp-leitner|nvv-(leitner|known)|adjektiv-leitner|redemittel-leitner|chunking-known$|kuerze-leitner|mir-leitner|redewendung-leitner|business-leitner)/],
+  ['ausdruecke', 'Ausdrücke', '표현 카드', /^soda-(vmp-leitner|nvv-(leitner|known)|adjektiv-leitner|redemittel-leitner|chunking-known$|kuerze-leitner|muster-leitner|mir-leitner|genitiv-leitner|redewendung-leitner|business-leitner)/],
   ['goethe', 'Goethe-Zertifikat', 'Modelltest', /^sodaGZ[A-Z0-9]+\.v\d+\.mt\d/],
   ['telc', 'telc Deutsch', 'Modelltest', /^sodaTelc[A-Za-z0-9]+\.v\d+\.mt\d/],
   ['testdaf', 'TestDaF', 'Modelltest', /^sodaTestDaF\.v\d+\.mt\d/],
@@ -1078,7 +1078,7 @@ function recLib() {
   var VX = { a12: 'A1·A2', b1: 'B1', b2: 'B2', c1: 'C1' };
   /* 표현 카드(ausdruecke/)의 묶음 이름과 전체 카드 수(저장 키의 가운데 이름 → [이름, 수]), 상자별 다음 복습까지 날 수(engine.js의 GAP).
      WAS 는 2026.12.29에 Vokalab으로 옮긴 두 묶음: 표현 카드에서 공부한 기록이 남아 있을 때만 보임(옮긴 뒤의 기록은 Vokalab의 voka-vp… · voka-nv… 레벨에) */
-  var CARDS = { redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], mir: ['mir로 말하는 표현', 416], redewendung: ['관용구', 556], adjektiv: ['형용사와 명사', 525], business: ['비즈니스', 270] };
+  var CARDS = { redemittel: ['회화 패턴과 반응', 279], kuerze: ['일상을 위한 MSG', 400], muster: ['말끝으로 찾는 독일어', 410], mir: ['mir로 말하는 표현', 416], genitiv: ['2격으로 굳은 말', 304], redewendung: ['관용구', 556], adjektiv: ['형용사와 명사', 525], business: ['비즈니스', 270] };
   var WAS = { vmp: ['동사와 전치사', 324], nvv: ['명사와 동사', 587] };
   var GAP = [0, 1, 3, 7, 14, 30];
   /* 2026.12.26에 표현 카드 하나로 합친 카드 앱 다섯 개의 예전 이름(날짜별 학습 시각에 남아 있음) */

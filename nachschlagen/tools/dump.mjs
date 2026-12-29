@@ -49,9 +49,11 @@ const out = {};
   const g = grab(src, ['P', 'F', 'V', 'IL'], 'const P=[],F=[],V=[],Q=[],IL={};');
   out.praefixe = g;
 }
-/* 표현 카드의 여섯 묶음 */
+/* 표현 카드의 여덟 묶음 */
 {
-  const A = loadWindow(['redemittel', 'msg', 'mir', 'redewendung', 'adjektiv', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
+  const A = loadWindow(['redemittel', 'msg', 'muster', 'mir', 'genitiv', 'redewendung', 'adjektiv', 'business'].map(k => 'ausdruecke/data/' + k + '.js')).AUSD;
+  out.muster = { groups: A.muster.groups, cards: A.muster.cards, pairs: A.muster.pairs };
+  out.genitiv = { groups: A.genitiv.groups, cards: A.genitiv.cards, forms: A.genitiv.forms, pairs: A.genitiv.pairs };
   out.mir = { groups: A.mir.groups, cards: A.mir.cards, forms: A.mir.forms, pairs: A.mir.pairs };
   out.redewendung = { groups: A.redewendung.groups, cards: A.redewendung.cards, syn: A.redewendung.syn };
   out.adjektiv = { groups: A.adjektiv.groups, cards: A.adjektiv.cards, pairs: A.adjektiv.pairs };
