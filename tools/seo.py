@@ -14,6 +14,7 @@
      (지금은 두 곳 모두 맨 위 저장소의 첫 화면에서 확인하므로 비워 둡니다.)
   5. 화면을 자바스크립트로만 그리는 앱(OHNE_JS)에 자바스크립트를 쓰지 않는 검색엔진이 읽을 글과 링크를 <noscript> 로 넣습니다.
   6. 목차(index.html)에 학원과 학원 채널(인스타그램 · 스레드 · 블로그)을 잇는 구조화 데이터(ORG)를 넣습니다.
+     만든 사람(autor/index.html)에는 만든 사람과 학원을 잇는 구조화 데이터(PERSON)를 넣습니다.
 
 실행: python3 tools/seo.py   (저장소 어디에서 실행해도 됩니다)
 앱 index.html 을 통째로 새로 만드는 빌드를 돌린 뒤에는 이 스크립트를 한 번 더 실행합니다.
@@ -36,6 +37,9 @@ SITE_NAME = 'SODA Lehrwerk · 소피아 독일어학원'
 KANAL = ['https://www.instagram.com/soda.sophiadeutsch/', 'https://www.threads.com/@soda.sophiadeutsch', 'https://blog.naver.com/sophiadeutsch']
 ORG = {'@type': 'EducationalOrganization', '@id': 'https://www.sophiadeutsch.com/#organization', 'name': '소피아 독일어학원', 'alternateName': 'Sophia Deutsch Akademie',
        'url': 'https://www.sophiadeutsch.com/', 'logo': SITE + 'assets/icons/icon-512.png', 'sameAs': KANAL}
+# 만든 사람(autor/). 화면에는 영문 이름만 나오고, 한글 이름은 검색엔진이 같은 사람으로 알아보도록 여기에만 적습니다.
+PERSON = {'@type': 'Person', '@id': SITE + 'autor/#person', 'name': 'Kim Jonghoon', 'alternateName': '김종훈', 'jobTitle': '소피아 독일어학원 원장',
+          'url': SITE + 'autor/', 'sameAs': ['https://www.sophiadeutsch.com/ueberuns.html'], 'worksFor': ORG, 'knowsLanguage': ['ko', 'de']}
 
 # 사이트 확인 코드. 서치어드바이저·서치 콘솔에서 받은 content 값만 적습니다.
 #   네이버: <meta name="naver-site-verification" content="여기 값">
@@ -75,6 +79,7 @@ NAMES = {
     'testdaf/index.html': 'TestDaF 모의고사 | SODA Modelltest',
     'dtz/index.html': 'DTZ 모의고사 | SODA Modelltest',
     'lernmethoden/index.html': '독일어 공부법 | SODA Lernmethoden',
+    'autor/index.html': '만든 사람 Kim Jonghoon | SODA Lehrwerk',
 }
 NAME_RE = re.compile(r'[^|]+ \| SODA [^|]+')
 
@@ -189,6 +194,11 @@ PAGES = [
      '독일어 공부법 · SODA Lernmethoden | 소피아 독일어학원',
      '독일어를 효과적으로 공부하는 방법을 연구를 근거로 정리한 글 51편. 학습 계획, 어휘, 문법, 읽기, 듣기, 말하기, 쓰기와 시험 준비를 다룹니다.',
      'lernmethoden/icons/icon-512.png'),
+    ('autor/index.html',
+     'SODA Lehrwerk를 만든 사람 Kim Jonghoon · 소피아 독일어학원 원장의 학력과 경력',
+     'SODA Lehrwerk를 만든 소피아 독일어학원 원장 Kim Jonghoon의 학력과 경력. 독일과 스위스에서 10년을 살며 학교를 다녔고 독일 대학 입학 자격 시험 Abitur에 합격했습니다. '
+     '한국외대 서양어대학 전체 수석졸업, 독일어 자격증 C2, 독일어 수업 경력 17년.',
+     'assets/icons/icon-512.png'),
 ]
 
 # 검색에 내보내지 않는 페이지: 수강생 전용 로그인 화면, 새 주소로 넘기는 옛 주소 안내
@@ -386,6 +396,8 @@ def main():
             for k, v in VERIFY.items():
                 if v.strip():
                     lines.append('<meta name="%s" content="%s">' % (k, esc(v.strip())))
+        if path == 'autor/index.html':
+            lines.append('<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'mainEntity': PERSON}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
         put(path, lines, title)
         if path in OHNE_JS:
             ohne_js(path, title, desc)

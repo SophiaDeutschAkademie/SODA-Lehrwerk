@@ -172,8 +172,13 @@
     return '<a class="ml-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="38" height="44" alt="">' +
       '<span class="ml-hp-t"><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><i aria-hidden="true">' + IC.out + '</i></a>';
   }
-  /* PDF 교재와 홈페이지 배너는 모든 폭에서 한 묶음(.ml-k). 핸드폰과 컴퓨터(1240px 이상)에서는 옆으로 나란히, 그 사이 폭에서는 위아래로 */
-  function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + '</div>'; }
+  /* 만든 사람: 선생님의 학력과 경력(autor/)으로 가는 낮은 배너. 이름은 필기체 그림(흰색이라 밝은 화면과 어두운 화면 모두 남색 바탕) */
+  function autorHTML() {
+    return '<a class="ml-au" href="autor/"><b>만든 사람</b><img src="assets/lern/kim-jonghoon.svg" width="106" height="33" alt="Kim Jonghoon">' +
+      '<small>독일·스위스 10년, C2<br>수업 17년, 육사 강의</small><i aria-hidden="true"><svg ' + S + '><path d="M9 5l7 7-7 7"/></svg></i></a>';
+  }
+  /* PDF 교재 · 홈페이지 배너 · 만든 사람은 모든 폭에서 한 묶음(.ml-k). 핸드폰과 컴퓨터(1240px 이상)에서는 앞의 둘이 옆으로 나란히, 만든 사람은 그 아래 한 줄. 그 사이 폭에서는 셋 다 위아래로 */
+  function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + autorHTML() + '</div>'; }
   function goalsHTML() {
     return '<section class="ml-ziel"><p class="ml-zp">처음 오셨나요? 목표를 고르면 시작 순서를 알려 드려요</p><h2 class="ml-t">무엇을 하러 오셨나요?</h2><div class="ml-ziele" role="group" aria-label="목표 고르기">' + GOALS.map(function (g, i) {
       return '<button type="button" data-ziel="' + i + '" aria-pressed="' + (i === goal) + '"><b>' + g[0] + '</b><span>' + g[1] + '</span></button>';
