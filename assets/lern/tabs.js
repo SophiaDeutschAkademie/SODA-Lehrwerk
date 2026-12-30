@@ -36,6 +36,7 @@
     formentrainer: ['grammatik', hash(/^(liste)?$/)],
     fehlerklinik: ['grammatik', hash(/^(liste)?$/)],
     pdf: ['inhalt', always],
+    autor: ['inhalt', always],
     nachschlagen: ['grammatik', always],
     satzwerkstatt: ['grammatik', hash(/^(liste(\/[a-z]+)?)?$/)],
     kinder: ['grammatik', hash(/^(cover|toc)?$/)],
