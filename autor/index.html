@@ -69,7 +69,7 @@ html{background:var(--navy)}   /* 아이폰에서 위로 당겼을 때 머리말
 .au-me h1{margin-left:-4px;line-height:0}
 .au-me h1 img{display:block;width:216px;height:auto}
 .au-amt{margin-top:18px;font-size:16px;line-height:1.5;font-weight:700}
-.au-lead{margin-top:6px;font-size:16px;line-height:1.7;color:#E1E4EE;word-break:keep-all}
+.au-lead{margin-top:6px;font-size:16px;line-height:1.7;color:#E1E4EE;word-break:keep-all;text-wrap:pretty}
 .au-z{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .au-z div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:15px 0 14px}
 .au-z div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.18)}
@@ -97,7 +97,7 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 .au-l span{margin-left:auto;font-size:14px;text-align:right;color:var(--text-m)}
 .au-2 li{flex-direction:column;align-items:flex-start}
 .au-2 span{margin-left:0;text-align:left}
-.au-p{padding:18px 20px;border-radius:18px;background:var(--accent-bg);font-size:16px;line-height:1.7;color:var(--accent-d)}
+.au-p{padding:18px 20px;border-radius:18px;background:var(--accent-bg);font-size:16px;line-height:1.7;text-align:justify;color:var(--accent-d)}
 .au-hp{display:flex;align-items:center;gap:14px;min-height:72px;padding:11px 16px 11px 18px;border:1px solid var(--bd);border-radius:18px;background:var(--bg-c);color:var(--accent);transition:border-color .15s}
 .au-hp:hover{border-color:var(--accent-bd)}
 .au-hp:focus-visible{border-radius:18px}
@@ -107,13 +107,16 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 .au-hp b{font-size:16px;font-weight:700}
 .au-hp small{font-size:13px;color:var(--text-m)}
 .au-hp svg{flex:none;width:18px;height:18px}
+/* 수업의 원칙은 양쪽 정렬이라, 낱말 사이가 많이 벌어지는 핸드폰 폭(375 · 412 · 430px 안팎)에서만 안쪽 여백을 조금 바꿔 고르게 합니다. 글을 고치면 다시 맞춥니다 */
+@media (min-width:373px) and (max-width:383px),(min-width:432px) and (max-width:439px){.au-p{padding-left:16px;padding-right:16px}}
+@media (min-width:406px) and (max-width:423px){.au-p{padding-left:24px;padding-right:24px}}
+@media (min-width:428px) and (max-width:431px){.au-p{padding-left:14px;padding-right:14px}}
 @media (max-width:359px){
 .au-weg li{grid-template-columns:58px minmax(0,1fr);column-gap:26px}
 .au-weg li::before{left:65px}
 .au-weg li:not(:last-child)::after{left:70px}
 .au-z dd{font-size:26px}
 }
-@media (min-width:641px){.au-p{text-align:justify}}
 /* 폭 860px 부터: 머리말의 숫자 넷은 한 줄, 아래는 두 단(왼쪽 학력 · 수상, 오른쪽 교육 · 번역), 맨 아래는 다시 한 단 */
 @media (min-width:860px){
 .au-kopf{padding-bottom:20px}
@@ -152,7 +155,7 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 <div class="au-me">
 <h1><img src="../assets/lern/kim-jonghoon.svg" width="216" height="66" alt="Kim Jonghoon"></h1>
 <p class="au-amt">소피아 독일어학원 원장</p>
-<p class="au-lead">독일과 스위스에서 학교를 다니고 Abitur에 합격했습니다. 17년 동안 독일어를 가르쳤고, SODA&nbsp;Lehrwerk를 만들었습니다.</p>
+<p class="au-lead">독일과 스위스에서 청소년기를 보냈고, 지금은 한국에서 독일어를 가르칩니다. 혼자서도 꾸준히 공부할 수 있도록 SODA&nbsp;Lehrwerk를 만들었습니다.</p>
 </div>
 </div>
 <dl class="au-z">
@@ -197,7 +200,7 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 <li><b>학업성적 우수상</b><span>한국외대 서양어대학</span></li>
 </ul></section>
 <section id="unterricht" aria-labelledby="h-unterricht"><h2 id="h-unterricht">수업의 원칙 <span lang="de">Mein Unterricht</span></h2>
-<p class="au-p">정확한 문법 설명과 꼼꼼한 텍스트 읽기가 독일어 실력의 기초라고 믿습니다. 여기에 언어학과 인지심리학 연구를 적용해, 배운 내용을 실제로 쓸 수 있는 실력으로 만듭니다.</p></section>
+<p class="au-p">정확한 문법 설명과 꼼꼼한 텍스트 읽기가 독일어 실력의 기초라고 믿습니다. 여기에 언어학과 인지<wbr>심리학 연구를 적용해, 배운 내용을 실제로 쓸 수 있는 실력으로 만듭니다.</p></section>
 <a class="au-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="../assets/logo.png" width="35" height="40" alt=""><span><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>
 </main>
