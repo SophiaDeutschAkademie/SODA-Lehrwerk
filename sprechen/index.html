@@ -258,6 +258,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .sheet ul.pick li{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 14px}
 .sheet li.sel{border-color:var(--acc);background:var(--acc-w)}
 .sheet .hint{display:block;color:var(--muted);font-family:var(--font);font-size:14px;line-height:1.55;margin-top:2px}
+.sheet .zitat{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.sheet .zitat p{margin:0}
+.sheet .zitat .wer{font-size:14px;line-height:1.6;color:var(--muted);margin-top:6px}
 .sheet .kb{font-size:14px;line-height:1.65;color:var(--muted);font-family:var(--font)}
 .cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(100%,1fr));gap:8px}
 .cards4 div{border:1px solid var(--acc-line);background:var(--acc-w);border-radius:8px;padding:14px 10px;font-size:17px;text-align:center;font-family:var(--serif);font-weight:700}
@@ -4289,6 +4292,7 @@ const EXAMS = [
    - 과제지 원문(Thema, Zitat, Aufgabenstellung)은 SODA-TELC(telc C1 Hochschule) 저장소의 Modelltest 1~8 PDF와, 9~20은 시험 데이터 digital-src/data/mtN.json(muendlich, PDF 16~19쪽과 같음)에서 옮겼습니다.
    - 시험 구성(48점): Teil 1A Präsentation(ca. 3 Min.) + Teil 1B Zusammenfassung und Anschlussfragen(ca. 2 Min.), 역할 교대, Teil 2 Diskussion über ein Zitat(ca. 6 Min.). 준비 시간 20분, 앞의 Kennenlernen(채점 없음)은 연습하지 않습니다.
    - 연습 단위: 앱의 Teil 1 = 1A + 1B(발표하고 질문받고, 역할을 바꿔 요약하고 질문하기), 앱의 Teil 2 = Diskussion.
+   - Teil 2의 Zitat는 회차마다 하나입니다(2026-12-30). 실제 시험에서 시험관이 한 조에 하나만 내놓으므로 시험지 19쪽도 하나로 줄였고, 시험지와 해설의 모범 토론이 다루는 Zitat와 같습니다. 고르는 칸은 없습니다.
    - 시간: 시험 시간(official)은 시험 그대로 Teil 1 10분(3 + 2분씩 두 사람), Teil 2 6분입니다. 말하는 도중에 시간이 끝나는 일이 있어 2026-12-24에 추가 시간(extra)을
      1분씩 늘렸습니다(Teil 1 2:00 → 3:00, Teil 2 1:30 → 2:30). 추가 시간의 마지막 1분(last)에는 남은 시간을 보이고, 파트너는 새 질문 없이 학생의 말을 듣습니다.
    - 채점(전사로 추정): 내용 Teil 1A 6/4/2/0, Teil 1B 4/2/1/0, Teil 2 6/4/2/0점. 언어는 전체 말하기에 한 번 매기며 Flüssigkeit·Repertoire·Grammatische Richtigkeit·Aussprache 각 8/5/2/0점(최대 32). 발음·억양은 전사로 평가할 수 없어 제외합니다. 합격은 48점 중 29점입니다.
@@ -4414,8 +4418,9 @@ const EXAMS = [
   }
 
   function teil2(d) {
-    const head = 'Ihr habt dasselbe Zitat vor euch (Aufgabenblatt, die Prüfenden haben es vorgelegt): {C}\nIhr klärt zuerst kurz, wie ihr die Aussage versteht, und diskutiert dann: inwieweit ihr zustimmt oder ablehnt, mit Gründen und Beispielen, und ihr geht auf die Argumente des anderen ein. Ihr duzt euch.\n' + MILA_BIO + '\nDeine Haltung zum Zitat: {STANCE} („pro“ = du stimmst eher zu, „contra“ = du lehnst eher ab, „gemischt“ = du stimmst teilweise zu).\n';
-    const rest = '\nReagiere in jedem Beitrag direkt auf das, was A zuletzt gesagt hat („Da stimme ich dir zu, was … angeht. Trotzdem …“, „Das ist ein berechtigter Einwand. Vielleicht meint er aber gar nicht, dass …, sondern dass …“). Hat A eine andere Haltung, widersprich höflich mit Grund und einem Beispiel aus deinem Studium oder Alltag („Da würde ich widersprechen. Bei mir im Studium …“, erfinde ein glaubwürdiges). Hat A dieselbe Haltung, stimme teilweise zu und bring einen weiteren Gesichtspunkt oder eine Einschränkung. Stelle zwischendurch einmal eine Frage, die das Thema vertieft („Lässt sich … überhaupt …?“, „Wie siehst du das?“). Beiträge: drei bis vier Sätze, damit A viel Raum hat. Führe gegen Ende die Positionen zusammen: schlage eine gemeinsame Schlussformulierung vor („Dann würde ich den Satz am Ende so umformulieren: …“) und frage, ob A damit leben kann. Lies das Zitat nicht noch einmal vor.';
+    const [zitat, wer, er = 'er'] = d.zitat, Z = zitat + ' (' + wer + ')';   // er: 지은이가 여성이면 'sie'(20회)
+    const head = 'Ihr habt dasselbe Zitat vor euch (Aufgabenblatt, die Prüfenden haben es vorgelegt): ' + Z + '\nIhr klärt zuerst kurz, wie ihr die Aussage versteht, und diskutiert dann: inwieweit ihr zustimmt oder ablehnt, mit Gründen und Beispielen, und ihr geht auf die Argumente des anderen ein. Ihr duzt euch.\n' + MILA_BIO + '\nDeine Haltung zum Zitat: {STANCE} („pro“ = du stimmst eher zu, „contra“ = du lehnst eher ab, „gemischt“ = du stimmst teilweise zu).\n';
+    const rest = '\nReagiere in jedem Beitrag direkt auf das, was A zuletzt gesagt hat („Da stimme ich dir zu, was … angeht. Trotzdem …“, „Das ist ein berechtigter Einwand. Vielleicht meint ' + er + ' aber gar nicht, dass …, sondern dass …“). Hat A eine andere Haltung, widersprich höflich mit Grund und einem Beispiel aus deinem Studium oder Alltag („Da würde ich widersprechen. Bei mir im Studium …“, erfinde ein glaubwürdiges). Hat A dieselbe Haltung, stimme teilweise zu und bring einen weiteren Gesichtspunkt oder eine Einschränkung. Stelle zwischendurch einmal eine Frage, die das Thema vertieft („Lässt sich … überhaupt …?“, „Wie siehst du das?“). Beiträge: drei bis vier Sätze, damit A viel Raum hat. Führe gegen Ende die Positionen zusammen: schlage eine gemeinsame Schlussformulierung vor („Dann würde ich den Satz am Ende so umformulieren: …“) und frage, ob A damit leben kann. Lies das Zitat nicht noch einmal vor.';
     return {
       n: 2, no: 'Teil 2', name: 'Diskussion über ein Zitat', ko: '인용문 토론',
       summary_ko: '시험관이 제시한 인용문의 뜻을 짧게 설명하고, 동의하거나 반대하며 이유와 예를 들고, 파트너의 논거에 반응하면서 약 6분 토론합니다.',
@@ -4424,24 +4429,25 @@ const EXAMS = [
       rubric: RUB_T2,
       instruction: 'Diskutieren Sie mit Ihrem Partner bzw. Ihrer Partnerin das folgende Thema:',
       sheet: [
-        { t: 'h', s: 'Teil 2 Diskussion (6 Minuten)' },
+        { t: 'zitat', s: zitat, wer },
+        { t: 'h', s: 'Aufgabe' },
         { t: 'ul', items: ['Wie verstehen Sie diese Aussage?', 'Sagen Sie, inwieweit Sie mit der Aussage übereinstimmen oder sie ablehnen.', 'Geben Sie dazu Gründe und Beispiele an.', 'Gehen Sie auch auf die Argumente Ihres Partners oder Ihrer Partnerin ein.'] },
-        { t: 'p', x: true, s: '연습 방식: 실제 시험에서는 시험관이 세 인용문 중 하나만 제시합니다. 아래 목록에서 인용문을 하나 고르면 파트너 Mila와 같은 인용문으로 토론합니다. 먼저 뜻을 짧게 설명하고, 동의 또는 반대하는 이유와 예를 든 뒤 Mila의 논거에 반응하십시오. 마지막에 두 사람의 입장을 모아 한 문장으로 정리하면 좋습니다.' }
+        { t: 'p', x: true, s: '연습 방식: 실제 시험처럼 시험관이 인용문 하나를 제시하고, 파트너 Mila와 같은 인용문으로 토론합니다. 먼저 뜻을 짧게 설명하고, 동의 또는 반대하는 이유와 예를 든 뒤 Mila의 논거에 반응하십시오. 마지막에 두 사람의 입장을 모아 한 문장으로 정리하면 좋습니다.' }
       ],
-      choice: { label_ko: '토론할 인용문(Zitat)을 하나 고르십시오. 실제 시험에서는 시험관이 하나를 정해 줍니다. 파트너도 같은 인용문으로 토론합니다.', other: null, items: d.quotes },
-      intro: 'Wir kommen zu Teil 2: Diskussion. Ich lege Ihnen folgendes Zitat vor: {C}. Klären Sie zunächst kurz, wie Sie die Aussage verstehen, und diskutieren Sie dann mit {dat}: Inwieweit stimmen Sie zu oder lehnen Sie ab? Nennen Sie Gründe und Beispiele und gehen Sie auf die Argumente von {n} ein. Wer möchte anfangen?',
+      choice: null,
+      intro: 'Wir kommen zu Teil 2: Diskussion. Ich lege Ihnen folgendes Zitat vor: ' + Z + '. Klären Sie zunächst kurz, wie Sie die Aussage verstehen, und diskutieren Sie dann mit {dat}: Inwieweit stimmen Sie zu oder lehnen Sie ab? Nennen Sie Gründe und Beispiele und gehen Sie auf die Argumente von {n} ein. Wer möchte anfangen?',
       procedure: 'Ihr klärt kurz, wie ihr das Zitat versteht, und diskutiert dann: zustimmen oder ablehnen, Gründe und Beispiele nennen, auf die Argumente des anderen eingehen. Ich sage Bescheid, wenn die Zeit um ist.',
       flow: {
         student: head + '1. A beginnt und erklärt, wie A die Aussage versteht. Du hörst zu (skip_turn), bis A fertig ist. Sage dann, wie du die Aussage verstehst, und nenne deine Haltung mit zwei Gründen.' + rest,
         partner: head + '1. Auf „Bitte beginnen Sie.“ erkläre in höchstens zwei Sätzen, wie du die Aussage verstehst, nenne deine Haltung mit einem Grund und frage A: „Wie siehst du das, und warum?“' + rest
       },
-      redemittel: '„Ich verstehe das Zitat so, dass …“ · „Der Satz bedeutet für mich, dass …“ · „Ich stimme dem Zitat teilweise zu, weil …“ · „Da stimme ich dir zu, was … angeht. Trotzdem finde ich den Satz etwas einseitig.“ · „Das ist ein berechtigter Einwand. Vielleicht meint er aber gar nicht, dass …, sondern dass …“ · „Da würde ich widersprechen. In meinem Fach/Studium ist es genau umgekehrt: …“ · „Ich sehe das an meinem eigenen Studium: …“ · „Ein gutes Beispiel dafür ist …“ · „Mich interessiert noch ein anderer Aspekt: Lässt sich … überhaupt …?“ · „Das ist ein schönes Beispiel.“ · „Gut, darauf können wir uns wahrscheinlich einigen.“ · „Dann würde ich den Satz am Ende so umformulieren: …“ · „Damit kann ich leben.“',
+      redemittel: '„Ich verstehe das Zitat so, dass …“ · „Der Satz bedeutet für mich, dass …“ · „Ich stimme dem Zitat teilweise zu, weil …“ · „Da stimme ich dir zu, was … angeht. Trotzdem finde ich den Satz etwas einseitig.“ · „Das ist ein berechtigter Einwand. Vielleicht meint ' + er + ' aber gar nicht, dass …, sondern dass …“ · „Da würde ich widersprechen. In meinem Fach/Studium ist es genau umgekehrt: …“ · „Ich sehe das an meinem eigenen Studium: …“ · „Ein gutes Beispiel dafür ist …“ · „Mich interessiert noch ein anderer Aspekt: Lässt sich … überhaupt …?“ · „Das ist ein schönes Beispiel.“ · „Gut, darauf können wir uns wahrscheinlich einigen.“ · „Dann würde ich den Satz am Ende so umformulieren: …“ · „Damit kann ich leben.“',
       phrases: [
         ['Ich verstehe das Zitat so, dass …', /(ich verstehe (das|den|die|diese|dieses)[^.]{0,40}so|das zitat (bedeutet|besagt)|der satz (bedeutet|besagt)|will (damit )?sagen|meint damit)/],
         ['Da stimme ich dir zu, was … angeht', /(stimme (ich )?(dir )?(voll |völlig )?zu|sehe das genauso|da hast du recht)/],
         ['Trotzdem finde ich … etwas einseitig', /(trotzdem|dennoch|einseitig|allerdings)/],
         ['Das ist ein berechtigter Einwand / guter Punkt', /(berechtigter einwand|guter punkt|gutes argument|da ist etwas dran)/],
-        ['Vielleicht meint er aber gar nicht, dass …, sondern dass …', /(vielleicht meint|sondern dass)/],
+        ['Vielleicht meint ' + er + ' aber gar nicht, dass …, sondern dass …', /(vielleicht meint|sondern dass)/],
         ['Da würde ich widersprechen / Das sehe ich anders', /(widersprechen|sehe das anders|sehe ich anders|bin anderer meinung)/],
         ['In meinem Fach/Studium … ist es genau umgekehrt', /(in meinem (fach|studium|alltag)|genau umgekehrt|ich sehe das an|bei mir)/],
         ['Ein gutes Beispiel dafür ist …', /(beispiel|zum beispiel|denk nur an)/],
@@ -4462,14 +4468,13 @@ const EXAMS = [
 
   /* ---------------- 시험 틀 ---------------- */
   const topics = list => list.map(x => ({ id: x[0], de: x[1], ko: x[0].charAt(0) + '·주제 ' + x[0].charAt(1) + ' · ' + x[2] }));
-  const quotes = list => list.map((x, i) => ({ id: String(i + 1), de: x[0], hint: x[1], ko: 'Zitat ' + (i + 1) + ' · ' + x[2] }));
 
   function mk(n, d) {
     return {
       id: n === 1 ? 'telc-c1-hs' : 'telc-c1-hs-' + n, org: 'telc', level: 'C1', mdt: n,
       name: 'telc Deutsch C1 Hochschule', short: 'telc C1 HS', label: 'telc Deutsch C1 Hochschule, Modelltest ' + n,
       ko: 'telc C1 Hochschule · Mündlicher Ausdruck', lead_ko: '약 3분 발표(Präsentation)와 후속 질문, 인용문 토론을 연습합니다.',
-      teile: [teil1({ setA: d.setA, items: topics(d.topics) }), teil2({ quotes: quotes(d.quotes) })]
+      teile: [teil1({ setA: d.setA, items: topics(d.topics) }), teil2({ zitat: d.zitat })]
     };
   }
 
@@ -4485,11 +4490,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, welche Rolle Sport und Bewegung im Alltag von Studierenden spielen und wie Hochschulen gesunde Gewohnheiten unterstützen könnten.', '대학생의 운동과 학교의 지원 방안'],
         ['C2', 'Große Vorlesungen oder kleine Seminare – welche Lehrform halten Sie für wirksamer? Begründen Sie Ihre Meinung. Gibt es Gegenargumente?', '대형 강의와 소규모 세미나']
       ],
-      quotes: [
-        ['„Man muss das Wahre immer wiederholen, weil auch der Irrtum um uns her immer wieder gepredigt wird.“', 'Johann Wolfgang von Goethe, 1749–1832, Dichter', '진실은 오류도 계속 퍼지므로 되풀이해 말해야 한다'],
-        ['„Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.“', 'Albert Einstein, 1879–1955, Physiker', '상상력이 지식보다 중요하다'],
-        ['„Im Grunde sind es immer die Verbindungen mit Menschen, die dem Leben seinen Wert geben.“', 'Wilhelm von Humboldt, 1767–1835, Gelehrter und Bildungsreformer', '삶의 가치를 주는 것은 사람과의 관계']
-      ]
+      zitat: ['„Phantasie ist wichtiger als Wissen, denn Wissen ist begrenzt.“', 'Albert Einstein, 1879–1955, Physiker']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 2 */
@@ -4503,11 +4504,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie eine Forschungsfrage aus Ihrem Fach, die Sie besonders interessiert. Warum ist sie wichtig, und wie könnte man sie untersuchen?', '내 전공의 관심 연구 질문'],
         ['C2', 'Gruppenarbeit oder Einzelarbeit – welche Arbeitsform bringt im Studium mehr? Begründen Sie Ihre Meinung. Gibt es Gegenargumente?', '조별 작업과 개인 작업 비교']
       ],
-      quotes: [
-        ['„Habe Mut, dich deines eigenen Verstandes zu bedienen!“', 'Immanuel Kant, 1724–1804, Philosoph', '용기를 내어 자기 이성을 사용하라'],
-        ['„Ich kann freilich nicht sagen, ob es besser werden wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.“', 'Georg Christoph Lichtenberg, 1742–1799, Physiker und Schriftsteller', '달라진다고 나아질지는 모르지만 좋아지려면 달라져야 한다'],
-        ['„Wenn es einen Glauben gibt, der Berge versetzen kann, so ist es der Glaube an die eigene Kraft.“', 'Marie von Ebner-Eschenbach, 1830–1916, Schriftstellerin', '산을 옮기는 믿음이 있다면 자기 힘에 대한 믿음']
-      ]
+      zitat: ['„Ich kann freilich nicht sagen, ob es besser werden wird, wenn es anders wird; aber so viel kann ich sagen: Es muss anders werden, wenn es gut werden soll.“', 'Georg Christoph Lichtenberg, 1742–1799, Physiker und Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 3 */
@@ -4521,11 +4518,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie Sie eine Fremdsprache gelernt haben. Was hat Ihnen geholfen, und was fiel Ihnen schwer?', '외국어를 배운 과정(도움이 된 것, 어려웠던 것)'],
         ['C2', 'Sollten Schulen ein Fach einführen, in dem es um Alltagskompetenzen wie Gesundheit, Finanzen und Konfliktlösung geht? Begründen Sie Ihre Meinung. Gibt es Gegenargumente?', '생활 역량(건강·금융·갈등 해결) 과목 도입 찬반']
       ],
-      quotes: [
-        ['„Nicht die Wahrheit, in deren Besitz irgendein Mensch ist …, sondern die aufrichtige Mühe, die er angewandt hat, hinter die Wahrheit zu kommen, macht den Wert des Menschen.“', 'Gotthold Ephraim Lessing, 1729–1781, Dichter und Philosoph', '인간의 가치는 진리를 가졌는지가 아니라 진리에 이르려는 진지한 노력에 있다'],
-        ['„Das Talent gleicht dem Schützen, der ein Ziel trifft, welches die Übrigen nicht erreichen können; das Genie dem, der eines trifft, bis zu welchem sie nicht einmal zu sehen vermögen.“', 'Arthur Schopenhauer, 1788–1860, Philosoph', '재능은 남이 못 맞히는 과녁을, 천재는 남이 보지도 못하는 과녁을 맞힌다'],
-        ['„Stets findet Überraschung statt, da, wo man’s nicht erwartet hat.“', 'Wilhelm Busch, 1832–1908, Dichter und Zeichner', '놀라운 일은 기대하지 않은 곳에서 일어난다']
-      ]
+      zitat: ['„Nicht die Wahrheit, in deren Besitz irgendein Mensch ist …, sondern die aufrichtige Mühe, die er angewandt hat, hinter die Wahrheit zu kommen, macht den Wert des Menschen.“', 'Gotthold Ephraim Lessing, 1729–1781, Dichter und Philosoph']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 4 */
@@ -4539,11 +4532,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie sich Ihr Heimatort in den letzten Jahren verändert hat. Was gefällt Ihnen an diesen Veränderungen, und was nicht?', '최근 몇 해 동안 내 고향의 변화'],
         ['C2', 'Sollten Schulen auf Hausaufgaben verzichten? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '학교 숙제 폐지 찬반']
       ],
-      quotes: [
-        ['„Wer gar zu viel bedenkt, wird wenig leisten.“', 'Friedrich Schiller, 1759–1805, Dichter und Dramatiker', '너무 많이 따지는 사람은 이루는 것이 적다'],
-        ['„Das Wissen allein ist nicht Zweck des Menschen auf der Erde.“', 'Hermann von Helmholtz, 1821–1894, Physiker und Physiologe', '지식만이 인간의 목적은 아니다'],
-        ['„Man muss noch Chaos in sich haben, um einen tanzenden Stern gebären zu können.“', 'Friedrich Nietzsche, 1844–1900, Philosoph', '춤추는 별을 낳으려면 내면에 아직 혼돈이 있어야 한다']
-      ]
+      zitat: ['„Das Wissen allein ist nicht Zweck des Menschen auf der Erde.“', 'Hermann von Helmholtz, 1821–1894, Physiker und Physiologe']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 5 */
@@ -4557,11 +4546,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Spiel vor, das in Ihrem Heimatland beliebt ist oder das Sie als Kind gern gespielt haben. Was macht es besonders?', '고향에서 인기 있거나 어릴 때 즐긴 놀이'],
         ['C2', 'Sollte Werbung für ungesunde Lebensmittel verboten werden, wenn sie sich an Kinder richtet? Begründen Sie Ihre Meinung und gehen Sie auch auf Gegenargumente ein.', '어린이 대상 해로운 식품 광고 금지 찬반']
       ],
-      quotes: [
-        ['„Es gibt nichts Gutes, außer: Man tut es.“', 'Erich Kästner, 1899–1974, Schriftsteller', '좋은 일은 실천하는 것 말고는 없다'],
-        ['„Wo aber Gefahr ist, wächst das Rettende auch.“', 'Friedrich Hölderlin, 1770–1843, Dichter', '위험이 있는 곳에서 구원도 자란다'],
-        ['„Wer es einmal so weit gebracht hat, dass er nicht mehr irrt, der hat auch zu arbeiten aufgehört.“', 'Max Planck, 1858–1947, Physiker', '더는 틀리지 않게 된 사람은 일하기를 그만둔 것이다']
-      ]
+      zitat: ['„Wer es einmal so weit gebracht hat, dass er nicht mehr irrt, der hat auch zu arbeiten aufgehört.“', 'Max Planck, 1858–1947, Physiker']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 6 */
@@ -4575,11 +4560,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Sprichwort aus Ihrem Heimatland vor. Was bedeutet es, und in welchen Situationen verwendet man es?', '고향의 속담(뜻과 쓰이는 상황)'],
         ['C2', 'Sollte privates Feuerwerk an Silvester verboten werden? Begründen Sie Ihre Meinung.', '새해 전야 개인 불꽃놀이 금지 찬반']
       ],
-      quotes: [
-        ['„Erst der Ernst macht den Mann, erst der Fleiß das Genie.“', 'Theodor Fontane, 1819–1898, Schriftsteller', '진지함이 사람을, 성실함이 천재를 만든다'],
-        ['„Man kann eine Sache auch zwanzig Jahre lang falsch machen.“', 'Kurt Tucholsky, 1890–1935, Schriftsteller und Journalist', '어떤 일을 이십 년 동안 잘못할 수도 있다'],
-        ['„Wenn jemand eine Reise tut, so kann er was erzählen.“', 'nach Matthias Claudius, 1740–1815, Dichter', '여행을 하면 이야기할 거리가 생긴다']
-      ]
+      zitat: ['„Man kann eine Sache auch zwanzig Jahre lang falsch machen.“', 'Kurt Tucholsky, 1890–1935, Schriftsteller und Journalist']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 7 */
@@ -4593,11 +4574,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie eine Landschaft Ihres Heimatlandes vor, die Sie besonders beeindruckt. Was macht sie so besonders?', '인상 깊은 고향의 풍경'],
         ['C2', 'Sollten Geschäfte auch an Sonntagen öffnen dürfen? Begründen Sie Ihre Meinung.', '일요일 상점 영업 허용 찬반']
       ],
-      quotes: [
-        ['„Sieh nach den Sternen! Gib acht auf die Gassen!“', 'Wilhelm Raabe, 1831–1910, Schriftsteller', '별을 바라보고 골목길도 살펴라'],
-        ['„Die Politik bedeutet ein starkes langsames Bohren von harten Brettern mit Leidenschaft und Augenmaß zugleich.“', 'Max Weber, 1864–1920, Soziologe', '정치는 열정과 균형 감각으로 단단한 널빤지를 천천히 뚫는 일'],
-        ['„Nicht das Wissen, sondern das Lernen gewährt den größten Genuss.“', 'nach Carl Friedrich Gauß, 1777–1855, Mathematiker', '가장 큰 즐거움은 지식이 아니라 배우는 과정에 있다']
-      ]
+      zitat: ['„Sieh nach den Sternen! Gib acht auf die Gassen!“', 'Wilhelm Raabe, 1831–1910, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 8 */
@@ -4611,11 +4588,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie die Menschen in Ihrem Heimatland ihre Zeit zwischen Arbeit und Freizeit aufteilen. Was hat sich in den letzten Jahren verändert?', '고향 사람들의 일과 여가 시간 배분과 변화'],
         ['C2', 'Sollte die Zeitumstellung zwischen Sommer- und Winterzeit abgeschafft werden? Begründen Sie Ihre Meinung.', '서머타임(시간 변경) 폐지 찬반']
       ],
-      quotes: [
-        ['„Der Mensch ist, was er isst.“', 'Ludwig Feuerbach, 1804–1872, Philosoph', '인간은 그가 먹는 것이다'],
-        ['„Die Gedanken entstehen erst beim Reden.“', 'nach Heinrich von Kleist, 1777–1811, Schriftsteller', '생각은 말하는 도중에 비로소 생긴다'],
-        ['„Lieber Geld verlieren als Vertrauen.“', 'Robert Bosch, 1861–1942, Unternehmer', '신뢰를 잃느니 차라리 돈을 잃는 편이 낫다']
-      ]
+      zitat: ['„Lieber Geld verlieren als Vertrauen.“', 'Robert Bosch, 1861–1942, Unternehmer']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 9 */
@@ -4629,11 +4602,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Umweltproblem in Ihrem Heimatland vor. Was wird dagegen unternommen, und was halten Sie davon?', '고향의 환경 문제와 대책'],
         ['C2', 'Sollte der Staat stark zuckerhaltige Getränke besteuern? Begründen Sie Ihre Meinung.', '설탕 음료에 세금을 매길지']
       ],
-      quotes: [
-        ['„Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.“', 'Ludwig Wittgenstein, 1889–1951, Philosoph', '내 언어의 한계가 곧 내 세계의 한계이다'],
-        ['„Es gehört oft mehr Mut dazu, seine Meinung zu ändern, als ihr treu zu bleiben.“', 'Friedrich Hebbel, 1813–1863, Schriftsteller', '의견을 지키는 것보다 바꾸는 데 더 큰 용기가 필요할 때가 많다'],
-        ['„Bücher sind nur dickere Briefe an Freunde.“', 'Jean Paul, 1763–1825, Schriftsteller', '책은 친구에게 보내는 조금 두꺼운 편지일 뿐이다']
-      ]
+      zitat: ['„Es gehört oft mehr Mut dazu, seine Meinung zu ändern, als ihr treu zu bleiben.“', 'Friedrich Hebbel, 1813–1863, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 10 */
@@ -4647,11 +4616,7 @@ const EXAMS = [
         ['C1', 'Vergleichen Sie das Leben junger Menschen in Ihrem Heimatland mit dem ihrer Eltern in demselben Alter. Was hat sich verändert?', '고향 젊은이의 삶과 부모 세대의 젊은 시절 비교'],
         ['C2', 'Sollte das Sitzenbleiben in der Schule abgeschafft werden? Begründen Sie Ihre Meinung.', '학교 유급 제도 폐지 찬반']
       ],
-      quotes: [
-        ['„Hypothesen sind Netze, nur der wird fangen, der auswirft.“', 'Novalis, 1772–1801, Schriftsteller', '가설은 그물이라 던지는 사람만 잡을 수 있다'],
-        ['„Interessiere dich für andere, wenn du willst, dass andere sich für dich interessieren sollen.“', 'Adolph Freiherr Knigge, 1752–1796, Schriftsteller', '남이 나에게 관심을 갖기를 바라면 남에게 관심을 가져라'],
-        ['„Nichts ist dauernd als der Wechsel.“', 'Ludwig Börne, 1786–1837, Journalist und Schriftsteller', '변화 말고는 아무것도 오래가지 않는다']
-      ]
+      zitat: ['„Interessiere dich für andere, wenn du willst, dass andere sich für dich interessieren sollen.“', 'Adolph Freiherr Knigge, 1752–1796, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 11 */
@@ -4665,11 +4630,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Hausmittel vor, das in Ihrem Heimatland bei Krankheiten verwendet wird. Was halten Sie davon?', '고향에서 아플 때 쓰는 민간요법과 내 생각'],
         ['C2', 'Sollten alte Gebäude auch dann erhalten werden, wenn ein Neubau billiger wäre? Begründen Sie Ihre Meinung.', '새로 짓는 것이 더 싸도 오래된 건물을 보존할지']
       ],
-      quotes: [
-        ['„Kunst gibt nicht das Sichtbare wieder, sondern macht sichtbar.“', 'Paul Klee, 1879–1940, Maler', '예술은 보이는 것을 되풀이하지 않고 보이게 만든다'],
-        ['„Überhaupt hat der Fortschritt das an sich, dass er viel größer ausschaut, als er wirklich ist.“', 'Johann Nestroy, 1801–1862, Dramatiker und Schauspieler', '진보는 실제보다 훨씬 커 보이는 법이다'],
-        ['„Es ist des Lernens kein Ende.“', 'Robert Schumann, 1810–1856, Komponist', '배움에는 끝이 없다']
-      ]
+      zitat: ['„Überhaupt hat der Fortschritt das an sich, dass er viel größer ausschaut, als er wirklich ist.“', 'Johann Nestroy, 1801–1862, Dramatiker und Schauspieler']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 12 */
@@ -4683,11 +4644,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie in Ihrem Heimatland geheiratet wird. Welche Bräuche werden noch gepflegt, und welche verschwinden allmählich?', '고향의 결혼 풍습, 남은 것과 사라지는 것'],
         ['C2', 'Sollten Mädchen und Jungen in einigen Fächern getrennt unterrichtet werden? Begründen Sie Ihre Meinung.', '일부 과목을 남녀 따로 가르칠지']
       ],
-      quotes: [
-        ['„Das Bekannte überhaupt ist darum, weil es bekannt ist, nicht erkannt.“', 'Georg Wilhelm Friedrich Hegel, 1770–1831, Philosoph', '익숙한 것은 익숙하다는 이유로 제대로 인식되지 않는다'],
-        ['„Die Menschenrechte haben kein Geschlecht.“', 'Hedwig Dohm, 1831–1919, Schriftstellerin und Frauenrechtlerin', '인권에는 성별이 없다'],
-        ['„Ein Buch muss die Axt sein für das gefrorene Meer in uns.“', 'Franz Kafka, 1883–1924, Schriftsteller', '책은 우리 안의 얼어붙은 바다를 깨는 도끼여야 한다']
-      ]
+      zitat: ['„Ein Buch muss die Axt sein für das gefrorene Meer in uns.“', 'Franz Kafka, 1883–1924, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 13 */
@@ -4701,11 +4658,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie das Schulsystem Ihres Heimatlandes vor. Welche Stärken und welche Schwächen hat es?', '고향의 학교 제도, 강점과 약점'],
         ['C2', 'Sollten Menschen dafür bezahlt werden, dass sie Blut spenden? Begründen Sie Ihre Meinung.', '헌혈에 돈을 지급할지']
       ],
-      quotes: [
-        ['„Der Historiker ist ein rückwärts gekehrter Prophet.“', 'Friedrich Schlegel, 1772–1829, Philosoph und Schriftsteller', '역사가는 뒤를 돌아보는 예언자이다'],
-        ['„Wir müssen wissen. Wir werden wissen.“', 'David Hilbert, 1862–1943, Mathematiker', '우리는 알아야 한다, 그리고 알게 될 것이다'],
-        ['„Nicht da ist man daheim, wo man seinen Wohnsitz hat, sondern wo man verstanden wird.“', 'Christian Morgenstern, 1871–1914, Schriftsteller', '사는 곳이 아니라 이해받는 곳이 고향이다']
-      ]
+      zitat: ['„Nicht da ist man daheim, wo man seinen Wohnsitz hat, sondern wo man verstanden wird.“', 'Christian Morgenstern, 1871–1914, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 14 */
@@ -4719,11 +4672,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Verkehrsmittel vor, das in Ihrem Heimatland zum Straßenbild gehört. Wer benutzt es, und wofür?', '고향 거리에서 흔히 보는 교통수단'],
         ['C2', 'Sollten Computerspiele als olympische Sportart anerkannt werden? Begründen Sie Ihre Meinung.', '컴퓨터 게임을 올림픽 종목으로 인정할지']
       ],
-      quotes: [
-        ['„Der Mensch ist der erste Freigelassene der Schöpfung.“', 'Johann Gottfried Herder, 1744–1803, Philosoph und Schriftsteller', '인간은 창조물 가운데 처음으로 풀려난 존재이다'],
-        ['„Wenn es Wirklichkeitssinn gibt, muss es auch Möglichkeitssinn geben.“', 'Robert Musil, 1880–1942, Schriftsteller', '현실 감각이 있다면 가능성 감각도 있어야 한다'],
-        ['„Ich will wirken in dieser Zeit.“', 'Käthe Kollwitz, 1867–1945, Künstlerin', '나는 이 시대에 영향을 미치고 싶다']
-      ]
+      zitat: ['„Wenn es Wirklichkeitssinn gibt, muss es auch Möglichkeitssinn geben.“', 'Robert Musil, 1880–1942, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 15 */
@@ -4737,11 +4686,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, was man in Ihrem Heimatland zu besonderen Anlässen trägt. Welche Regeln gelten dabei?', '고향에서 특별한 날에 입는 옷과 규칙'],
         ['C2', 'Sollten E-Scooter in Städten verboten werden? Begründen Sie Ihre Meinung.', '도시에서 전동 킥보드를 금지할지']
       ],
-      quotes: [
-        ['„Je näher man ein Wort ansieht, desto ferner sieht es zurück.“', 'Karl Kraus, 1874–1936, Schriftsteller', '낱말은 가까이 들여다볼수록 더 멀리서 돌아본다'],
-        ['„Leben Sie jetzt die Fragen.“', 'Rainer Maria Rilke, 1875–1926, Dichter', '지금 그 물음들을 살아 보라'],
-        ['„Die Stimme des Intellekts ist leise, aber sie ruht nicht, ehe sie sich Gehör geschafft hat.“', 'Sigmund Freud, 1856–1939, Begründer der Psychoanalyse', '지성의 목소리는 작지만 들어 줄 때까지 멈추지 않는다']
-      ]
+      zitat: ['„Leben Sie jetzt die Fragen.“', 'Rainer Maria Rilke, 1875–1926, Dichter']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 16 */
@@ -4755,11 +4700,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, was man in Ihrem Heimatland tut, wenn man krank wird. Wie läuft ein Arztbesuch dort ab?', '고향에서 아플 때 하는 일과 병원 진료 과정'],
         ['C2', 'Sollte der Staat allen Menschen ein bedingungsloses Grundeinkommen zahlen? Begründen Sie Ihre Meinung.', '국가가 모두에게 조건 없는 기본 소득을 줄지']
       ],
-      quotes: [
-        ['„Es würde alles besser gehen, wenn man mehr ginge.“', 'Johann Gottfried Seume, 1763–1810, Schriftsteller', '사람들이 더 걷는다면 모든 일이 더 잘될 것이다'],
-        ['„Mit jeder Sprache mehr, die du erlernst, befreist du einen bis daher in dir gebundnen Geist.“', 'Friedrich Rückert, 1788–1866, Dichter und Orientalist', '언어를 하나 더 배울 때마다 안에 묶여 있던 정신이 풀려난다'],
-        ['„Kultur ist Reichtum an Problemen.“', 'Egon Friedell, 1878–1938, Schriftsteller', '문화란 풍부한 문제이다']
-      ]
+      zitat: ['„Es würde alles besser gehen, wenn man mehr ginge.“', 'Johann Gottfried Seume, 1763–1810, Schriftsteller']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 17 */
@@ -4773,11 +4714,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie Kinder in Ihrem Heimatland die Schulferien verbringen. Was hat sich daran in den letzten Jahrzehnten verändert?', '고향 아이들의 방학과 최근 수십 년의 변화'],
         ['C2', 'Tragen Prominente eine besondere Verantwortung als Vorbilder? Begründen Sie Ihre Meinung.', '유명인에게 본보기로서 특별한 책임이 있는지']
       ],
-      quotes: [
-        ['„Fremd ist der Fremde nur in der Fremde.“', 'Karl Valentin, 1882–1948, Komiker', '낯선 사람은 낯선 곳에서만 낯설다'],
-        ['„Der Maler soll nicht bloß malen, was er vor sich sieht, sondern auch, was er in sich sieht.“', 'Caspar David Friedrich, 1774–1840, Maler', '화가는 눈앞에 보이는 것뿐 아니라 자기 안에 보이는 것도 그려야 한다'],
-        ['„Der eine fragt: Was kommt danach? Der andre fragt nur: Ist es recht?“', 'Theodor Storm, 1817–1888, Schriftsteller', '한 사람은 나중을 묻고, 다른 사람은 옳은지만 묻는다']
-      ]
+      zitat: ['„Fremd ist der Fremde nur in der Fremde.“', 'Karl Valentin, 1882–1948, Komiker']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 18 */
@@ -4791,11 +4728,7 @@ const EXAMS = [
         ['C1', 'Stellen Sie ein Produkt vor, für das Ihr Heimatland bekannt ist. Wie wird es hergestellt, und was bedeutet es den Menschen?', '고향을 대표하는 제품, 만드는 법과 의미'],
         ['C2', 'Sollten private Drohnen verboten werden? Begründen Sie Ihre Meinung.', '개인 드론을 금지할지']
       ],
-      quotes: [
-        ['„Freiheit ist immer Freiheit der Andersdenkenden.“', 'Rosa Luxemburg, 1871–1919, Politikerin', '자유는 언제나 다르게 생각하는 사람의 자유이다'],
-        ['„Die Tiefe muss man verstecken. Wo? An der Oberfläche.“', 'Hugo von Hofmannsthal, 1874–1929, Schriftsteller', '깊이는 숨겨야 한다, 어디에? 표면에'],
-        ['„Die schlechtsten Früchte sind es nicht, woran die Wespen nagen.“', 'Gottfried August Bürger, 1747–1794, Dichter', '말벌이 갉아 먹는 과일이 가장 나쁜 과일은 아니다']
-      ]
+      zitat: ['„Die schlechtsten Früchte sind es nicht, woran die Wespen nagen.“', 'Gottfried August Bürger, 1747–1794, Dichter']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 19 */
@@ -4809,11 +4742,7 @@ const EXAMS = [
         ['C1', 'Beschreiben Sie, wie in Ihrem Heimatland mit Müll umgegangen wird. Was funktioniert gut, was weniger gut?', '고향의 쓰레기 처리, 잘되는 점과 부족한 점'],
         ['C2', 'Sollten Eltern bei der Berufswahl ihrer Kinder mitreden? Begründen Sie Ihre Meinung.', '자녀의 직업 선택에 부모가 관여해도 되는지']
       ],
-      quotes: [
-        ['„Genug ist nicht genug!“', 'Conrad Ferdinand Meyer, 1825–1898, Schriftsteller', '충분함은 충분하지 않다'],
-        ['„Überzeugen ist unfruchtbar.“', 'Walter Benjamin, 1892–1940, Philosoph', '설득하는 일은 열매를 맺지 못한다'],
-        ['„Sich fügen heißt lügen.“', 'Erich Mühsam, 1878–1934, Schriftsteller', '순응하는 것은 거짓말하는 것이다']
-      ]
+      zitat: ['„Überzeugen ist unfruchtbar.“', 'Walter Benjamin, 1892–1940, Philosoph']
     }),
 
     /* ====================================================================== telc C1 Hochschule · Modelltest 20 */
@@ -4827,11 +4756,7 @@ const EXAMS = [
         ['C1', 'Erzählen Sie, wie Sie sich auf eine wichtige Aufgabe vorbereiten. Was hilft Ihnen dabei, und was stört Sie?', '중요한 일을 준비하는 방법, 도움이 되는 것과 방해되는 것'],
         ['C2', 'Sollte man für Straßenmusik eine Genehmigung benötigen? Begründen Sie Ihre Meinung.', '거리 공연에 허가를 받게 할지']
       ],
-      quotes: [
-        ['„Schlage die Trommel und fürchte dich nicht!“', 'Heinrich Heine, 1797–1856, Schriftsteller', '북을 두드려라, 두려워하지 마라'],
-        ['„Wir spielen immer, wer es weiß, ist klug.“', 'Arthur Schnitzler, 1862–1931, Schriftsteller', '우리는 늘 연기한다, 그것을 아는 사람이 똑똑하다'],
-        ['„Ich bin Ich, und hoffe, es immer mehr zu werden.“', 'Paula Modersohn-Becker, 1876–1907, Malerin', '나는 나이고, 점점 더 나답게 되기를 바란다']
-      ]
+      zitat: ['„Ich bin Ich, und hoffe, es immer mehr zu werden.“', 'Paula Modersohn-Becker, 1876–1907, Malerin', 'sie']
     })
   );
 })();
@@ -8122,6 +8047,7 @@ function sheetHtml(ex, T, chosenId) {
   for (const b of T.sheet) {
     if (b.t === 'h') h += '<p class="tt">' + pair(b.s, b.ko, 'gl') + '</p>';
     else if (b.t === 'i') h += '<p class="sub">' + pair(b.s, b.ko, 'gl') + '</p>';
+    else if (b.t === 'zitat') h += '<blockquote class="zitat"><p class="de">' + esc(b.s) + '</p><p class="wer">' + esc(b.wer) + '</p></blockquote>';   // 시험지 19쪽의 상자(telc C1 HS Teil 2)
     else if (b.t === 'p') h += hasKo(b.s) ? '<p class="kb">' + esc(b.s) + '</p>' : '<p class="de' + (b.s.length > 160 ? ' read' : '') + '">' + esc(b.s) + '</p>';
     else if (b.t === 'ul') h += '<ul>' + b.items.map((x, n) => '<li class="' + (hasKo(x) ? 'kb' : 'de') + '">' + pair(x, b.ko && b.ko[n], 'gl') + '</li>').join('') + '</ul>';
     else if (b.t === 'cards') h += '<div class="cards4' + (b.items.length > 5 && b.items.every(x => x.length < 15) ? ' kurz' : '') + '">' + b.items.map((x, n) => '<div' + (x.length > 26 ? ' class="wide"' : '') + '>' + esc(x) + (b.ko && b.ko[n] ? '<small>' + esc(b.ko[n]) + '</small>' : '') + '</div>').join('') + '</div>';
@@ -8144,6 +8070,7 @@ function taskTextDe(ex, T, chosenId) {
   for (const b of T.sheet) {
     if (b.x) continue;
     if (b.t === 'h' || b.t === 'i' || b.t === 'p') s += '\n\n' + b.s;
+    else if (b.t === 'zitat') s += '\n\n' + b.s + ' (' + b.wer + ')';
     else if (b.t === 'ul') s += '\n' + b.items.map(x => '• ' + x).join('\n');
     else if (b.t === 'folien') s += '\n' + b.items.map(f => f[0] + ': ' + f[1]).join('\n');
   }
@@ -9266,9 +9193,12 @@ function askEvaluate(ex, t) {
 function evalPayload(ex, t) {
   const r = recOf(ex, t), T = ex.teile[t - 1], rb = T.rubric;
   const lastChoice = r.attempts.length ? r.attempts[r.attempts.length - 1] : null;
+  /* 고르는 칸이 없어진 Teil(telc C1 HS Teil 2, 2026-12-30)에 예전에 다른 Zitat로 연습한 기록이 있으면, 그 연습이 다룬 Zitat를 함께 알려 줍니다. */
+  const vorlage = T.choice ? (lastChoice && lastChoice.studentTopic ? '\n\nGewählt von A: ' + lastChoice.studentTopic : '')
+    : r.attempts.filter(a => a.studentTopic && hasSpeech(a)).map(a => '\n\nVorlage in Versuch ' + a.no + ': ' + a.studentTopic).join('');
   return JSON.stringify({
     student_name: S.user.id, exam_label: ex.label, level: ex.level, teil_label: T.no, teil_name: T.name + ' (' + T.ko + ')', mode: T.kind,
-    task: (gdOf(T) ? gdTaskDe(ex, T) : taskTextDe(ex, T, null)) + (lastChoice && lastChoice.studentTopic ? '\n\nGewählt von A: ' + lastChoice.studentTopic : ''),
+    task: (gdOf(T) ? gdTaskDe(ex, T) : taskTextDe(ex, T, null)) + vorlage,
     check_items: T.checks.map(c => c.ko),
     rubric: { grades: rb.grades, points: rb.points, criteria: rb.criteria.map(c => ({ key: c.key, de: c.de, ko: c.ko, assess: c.assess, max: c.max, pts: c.pts, desc_ko: c.desc_ko })), notes: rb.notes.concat(T.evalNotes || []) },
     attempts: r.attempts.filter(a => a.turns.some(x => x.role === 'student')).slice(-2).map(a => ({
