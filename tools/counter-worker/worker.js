@@ -675,7 +675,7 @@ async function report(env, q) {
   const kindNotes = [`홈 화면 앱은 「홈 화면에 추가」로 설치한 Lehrwerk 앱, 카카오톡은 카카오톡 안에서 연 화면, 다른 앱은 네이버·인스타그램·밴드 등 앱 안에서 연 화면입니다. 같은 학생도 앱 안에서 열면 휴대폰 브라우저와 따로 셉니다.`,
     `검색 로봇·자동 확인 도구는 ${kindsLabel}부터 접속자로 세지 않습니다. 이 기간에 들어온 로봇 신호는 ${fmt(botN)}회입니다.`];
   const erNote = `이 기간에 보낸 알림 ${fmt(one(19).sent)}건 · 눌러서 들어온 것 ${fmt(one(19).hit)}건${num(one(19).sent) ? ` (${pct(num(one(19).hit) / num(one(19).sent) * 100)})` : ''} · 새로 켠 기기 ${fmt(one(19).on_)}대 · 끈 기기 ${fmt(one(19).off_)}대${num(one(18).rest) ? ` · 6번 이어서 열지 않아 쉬는 기기 ${fmt(one(18).rest)}대` : ''}`;
-  const au = await ausReport(env, now), auLog = await logHtml(env, from, to);
+  const au = await ausReport(env, now), auLog = await logHtml(env, from, to, today, dayLabel);
   const auNote = au.on ? `발음 훈련에서 채점한 녹음 ${fmt(Math.round(au.min))}분 · 한 달 ${fmt(Math.round(au.max))}분까지 채점하고, 넘으면 다음 달까지 채점 없이 듣고 비교하는 방식으로 바뀝니다${au.err ? ` · 채점하지 못한 것 ${fmt(au.err)}번` : ''}`
     : '꺼져 있습니다. Cloudflare의 soda-counter Azure 와 연결하면 켜집니다(README 「발음 훈련」의 「채점을 켜는 방법」).';
   /* 2026년 12월의 수에는 켤 때 기준을 재고 점검한 것이 거의 다라서, 그달에만 알려 줌 */
@@ -780,7 +780,7 @@ ${outForm(q)}</div>
   <div class="card"><div class="k">재방문율</div><div class="v">${rate}</div><div class="s">${rateNote}</div></div>
   <div class="card full"><div class="k">학원 홈페이지 배너를 누른 사람</div><div class="v">${hpVal}</div><div class="s">${hpNote}</div></div>
   <div class="card full"><div class="k">복습 알림을 켜 둔 기기</div><div class="v">${fmt(one(18).n)}<small>대</small></div><div class="s">${erNote}</div></div>
-  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote}${auFirst} · <a href="#aus">회원별로 보기</a></div></div>
+  <div class="card full"><div class="k">이번 달 발음 채점</div><div class="v">${fmt(au.n)}<small>번</small></div><div class="s">${auNote}${auFirst} · <a href="#aus">회원별 · 날짜별로 보기</a></div></div>
 </section>
 ${partial ? `<p class="note">* ${trackLabel} 전에는 사람마다 처음 온 날과 마지막으로 온 날만 기록되어 있어, 그 전 날짜가 들어간 기간은 실제보다 적게 나올 수 있습니다.</p>\n` : ''}<p class="total">전체 누적 접속자 ${fmt(total)}명${base ? ` · 목차에는 이전 기록(${fmt(base)})을 더해 ${fmt(base + total)}명으로 나옵니다` : ''}</p>
 
@@ -848,7 +848,7 @@ ${r[10].results.some(x => x.k === NOCOOKIE) ? '<p class="note">쿠키를 저장�
   <li>같은 학생도 휴대폰과 컴퓨터, 다른 브라우저(카카오톡 안에서 연 화면 포함)로 들어오면 따로 셉니다. 브라우저 기록을 지우거나 시크릿 창으로 들어와도 처음 온 사람으로 셉니다.</li>
   <li>아이폰·맥의 Safari는 7일 넘게 들어오지 않으면 처음 온 사람으로 다시 셉니다.</li>
   <li>배너는 Lehrwerk 홈의 「PDF 교재」 아래에 있는 「소피아 독일어학원 홈페이지 바로가기」입니다. 한 사람이 여러 번 눌러도 누른 사람은 1명입니다. 표지의 학원 이름에 건 링크는 세지 않습니다.</li>
-  <li>접속자 통계에는 이름·IP·학습 기록·들어온 주소 전체를 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다. 발음 채점만 아이디와 채점 횟수, 연습 시간을 적습니다.</li>
+  <li>접속자 통계에는 이름·IP·학습 기록·들어온 주소 전체를 저장하지 않습니다. 브라우저마다 만든 무작위 번호와 브라우저 종류, 처음 연 페이지의 묶음, 들어온 곳의 이름(사이트 이름까지), 나라, 홈페이지 배너를 누른 날과 횟수만 씁니다. 발음 채점만 아이디와 연습한 날, 채점 횟수, 연습 시간을 적습니다.</li>
 </ul>`);
 }
 /* 통계 페이지와 비밀번호 화면(zugang.js 의 lockMain)의 틀 */
@@ -938,13 +938,23 @@ td.empty{text-align:center;color:var(--sub);padding:22px 16px}
 .trend .tdy{opacity:.6}
 em.p{margin-left:3px;font-style:normal;font-size:12px;color:var(--sub)}
 table.wide td:first-child{white-space:normal;overflow-wrap:anywhere}
+h3{margin:18px 0 8px;font-size:14.5px;letter-spacing:-.01em;scroll-margin-top:16px}
+.aus{table-layout:fixed}
+.aus .c2{width:98px}
+.aus .c3{width:120px}
+.aus small{display:block;font-size:12.5px;color:var(--sub)}
+.aus .d th{padding-top:7px;padding-bottom:7px;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:13px;font-weight:700}
+.box summary{padding:11px 16px;border-top:1px solid var(--line);color:var(--accent);font-size:13.5px;font-weight:600;text-align:center;cursor:pointer;list-style:none}
+.box summary::-webkit-details-marker{display:none}
+details .auf,details[open] .zu{display:none}
+details[open] .auf{display:inline}
 tr.none td{color:var(--faint)}
 .s a{color:inherit;font-weight:700}
 .note{margin:8px 2px 0;font-size:12.5px;color:var(--sub)}
 .notes{margin:34px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:13px;color:var(--sub)}
 .notes li{position:relative;margin:0 0 6px;padding-left:12px}
 .notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--faint)}
-@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button,.lock button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.days th,.days td{padding-left:5px;padding-right:5px}.days th:first-child,.days td:first-child{padding-left:10px}.days th:last-child,.days td:last-child{padding-right:10px}.tag{margin-left:3px;padding:0 6px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
+@media (max-width:520px){main{padding:32px 16px 48px}h1{font-size:26px}.panel{padding:12px 12px 14px}.pick button,.lock button{flex:1 1 100%;padding:10px 18px}.plabel strong{font-size:15.5px}.plabel span{display:block;margin:0}.cards{gap:10px}.card{padding:14px}.v{font-size:26px}table{font-size:13.5px}th,td{padding:8px 8px}th{white-space:normal;line-height:1.3;vertical-align:bottom}.days th,.days td{padding-left:5px;padding-right:5px}.days th:first-child,.days td:first-child{padding-left:10px}.days th:last-child,.days td:last-child{padding-right:10px}.tag{margin-left:3px;padding:0 6px}.aus .c2{width:68px}.aus .c3{width:96px}.bar{grid-template-columns:56px 1fr 92px;gap:10px}}
 </style>
 </head>
 <body>

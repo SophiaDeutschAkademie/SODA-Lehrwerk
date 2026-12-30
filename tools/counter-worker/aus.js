@@ -55,7 +55,7 @@ export const AUS_TABLES = [
   'CREATE TABLE IF NOT EXISTS aus_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)',
   /* 기준 재기: t 글, v 목소리(f · m), n 남은 횟수, r 마지막 결과(정확도 · 유창성 · 완성도 · 종합|낱말마다 「낱말:정확도:표시:시작:길이」) */
   "CREATE TABLE IF NOT EXISTS aus_pass (t TEXT NOT NULL, v TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, r TEXT NOT NULL DEFAULT '', PRIMARY KEY (t, v))",
-  /* 어떤 회원이 얼마나 썼는지 */
+  /* 어떤 회원이 언제 얼마나 썼는지 */
   ...LOG_TABLES
 ];
 /* 음성 서비스가 있는 지역. 앞의 것부터 찾아봅니다 */

@@ -340,7 +340,7 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   let t = await h(env); ok(/이번 달 발음 채점<\/div><div class="v">1<small>번/.test(t) && /한 달 288분까지/.test(t), '통계: 채점한 수와 한 달 양');
   const off = await make(); t = await h(off.env); ok(/이번 달 발음 채점<\/div><div class="v">0<small>번/.test(t) && /Azure 와 연결하면 켜집니다/.test(t), '통계: 꺼져 있을 때 안내');
 }
-{ /* 어떤 회원이 얼마나 썼는지(aus-log.js) */
+{ /* 어떤 회원이 언제 얼마나 썼는지(aus-log.js) */
   const G = await import(pathToFileURL(path.join(path.dirname(file), 'aus-log.js')).href), { env } = await make(KEY), M1 = 'm' + '61'.repeat(10), S1 = 's' + 'c'.repeat(20);
   const post = async (to, o, { k = TOK, origin = SITE, ctx, a } = {}) => { const f = new FormData(); if (k) f.append('k', k); for (const x in o) f.append(x, String(o[x])); if (a) f.append('a', new Blob([a], { type: 'audio/wav' }), 'a.wav');
     const r = await W.fetch(new Request(HOST + to, { method: 'POST', headers: { 'User-Agent': UA, 'CF-Connecting-IP': '1.2.3.4', ...(origin ? { Origin: origin } : {}) }, body: f }), env, ctx); return { st: r.status, j: await r.json() }; };
@@ -369,9 +369,32 @@ async function score(env, { t = 'müde', k = TOK, a = wav(1.2), origin = SITE, u
   /* ── 통계 페이지의 표 ── */
   const part = async (q = '?range=all') => { const t = await (await W.fetch(new Request(HOST + '/report' + q, OPEN), env)).text(); return t.slice(t.indexOf('<h2 id="aus">'), t.indexOf('<h2 id="trend">')); }, day = Math.floor((Date.now() + 5 * 36e5) / 864e5);
   await env.DB.prepare('INSERT INTO aus_nutz (day, who, n, ms, z) VALUES (?1, ?2, 0, 0, 900)').bind(day, 'mnur').run();
+  const iso = d => new Date(d * 864e5).toISOString().slice(0, 10), lab = d => iso(d).slice(5).replace('-', '.'), wd = d => `${lab(d)} (${'일월화수목금토'[new Date(d * 864e5).getUTCDay()]})`;
+  const zeilen = t => [...t.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(x => x.slice(1)), TAGE = '<h3 id="aus-tag">날짜별 발음 연습</h3>';
+  /* 회원별 표 · 날짜별 표([날짜, 줄들]) */
+  const teile = t => { const [m, d = ''] = t.split(TAGE); return [zeilen(m), [...d.matchAll(/<tbody>\n<tr class="d"><th colspan="3" scope="rowgroup">(.*?)<\/th><\/tr>\n([\s\S]*?)\n<\/tbody>/g)].map(x => [x[1], zeilen(x[2])])]; };
+  const X = 'x <span class="tag">회원</span>', H = '홍길동&lt;b&gt; <span class="tag">수강생</span>', heute = ' <span class="tag">오늘</span>', wann = (k, d) => `<small>${k}일 연습 · 마지막 ${lab(d)}</small>`;
   let q = await part(); ok(/회원별 발음 채점<\/h2>/.test(q) && !/평균|점수/.test(q), '점수는 나오지 않음');
-  eq([...q.matchAll(/<tr><td>(.*?)<\/td><td>(.*?)<\/td><td>(.*?)<\/td><\/tr>/g)].map(x => x.slice(1)), [['x <span class="tag">회원</span>', '4', '1분'], ['홍길동&lt;b&gt; <span class="tag">수강생</span>', '1', '1분 미만']], '아이디 · 채점 횟수 · 연습 시간. 많이 쓴 사람부터, 채점받지 않은 사람은 빼고, 글자는 안전하게');
-  { const iso = d => new Date(d * 864e5).toISOString().slice(0, 10); q = await part(`?from=${iso(day - 3)}&to=${iso(day - 2)}`); ok(/<td colspan="3" class="empty">이 기간에 발음 채점을 받은 회원이 없습니다/.test(q) && !/홍길동/.test(q), '다른 기간에는 없음'); }
+  eq(teile(q), [[[X + wann(1, day), '4', '1분'], [H + wann(1, day), '1', '1분 미만']], [[wd(day) + heute, [[X, '4', '1분'], [H, '1', '1분 미만']]]]], '아이디 · 연습한 날 · 채점 횟수 · 연습 시간. 많이 쓴 사람부터, 채점받지 않은 사람은 빼고, 글자는 안전하게');
+  { q = await part(`?from=${iso(day - 3)}&to=${iso(day - 2)}`); ok(/<td colspan="3" class="empty">이 기간에 발음 채점을 받은 회원이 없습니다/.test(q) && !/홍길동/.test(q) && !q.includes(TAGE), '다른 기간에는 없음. 날짜별 표도 나오지 않음'); }
+  /* 언제 연습했는지 */
+  { const put = (d, who, n, z) => env.DB.prepare('INSERT INTO aus_nutz (day, who, n, z) VALUES (?1, ?2, ?3, ?4)').bind(day - d, who, n, z).run(), von = (a, b) => part(`?from=${iso(day - a)}&to=${iso(day - b)}`);
+    await put(1, M1, 2, 100); await put(1, S1, 5, 61); await put(1, 'mnur', 0, 1200); await put(2, M1, 0, 29); await put(4, M1, 0, 30); await put(4, S1, 1, 1800);
+    q = await von(9, 0); let [m, t] = teile(q);
+    eq(m, [[H + wann(3, day), '7', '31분'], [X + wann(3, day), '6', '4분']], '연습한 날 수와 마지막 날');
+    eq(t, [[wd(day) + heute, [[X, '4', '1분'], [H, '1', '1분 미만']]], [wd(day - 1), [[H, '5', '1분'], [X, '2', '2분']]], [wd(day - 4), [[H, '1', '30분'], [X, '0', '1분']]]], '최근 날짜부터, 그날 많이 쓴 사람부터. 채점받지 않은 날은 30초 넘게 있었을 때만');
+    ok(!/mnur|이름 기록 전/.test(q) && !/<details/.test(q), '채점받은 적이 없는 사람은 빼고, 날이 적으면 접지 않음');
+    ok(/새벽 4시 전에 한 연습은 전날로 셉니다/.test(q) && !/부터 나옵니다/.test(q), '설명');
+    eq(teile(await von(1, 1)), [[[H + wann(1, day - 1), '5', '1분'], [X + wann(1, day - 1), '2', '2분']], [[wd(day - 1), [[H, '5', '1분'], [X, '2', '2분']]]]], '고른 기간만'); eq(teile(await von(4, 2))[0], [[H + wann(1, day - 4), '1', '30분']], '그 기간에 채점받지 않은 사람은 빠짐');
+    /* 여드레째부터는 접어 둠 */
+    for (let d = 5; d < 9; d++) await put(d, M1, 1, 60); q = await von(20, 0); [m, t] = teile(q); eq([t.length, /<details/.test(q)], [7, false], '이레까지는 모두 펼침');
+    await put(10, M1, 1, 60); await put(12, M1, 1, 60); q = await von(20, 0); [m, t] = teile(q); eq(t.map(x => x[0].slice(0, 5)), [0, 1, 4, 5, 6, 7, 8, 10, 12].map(d => lab(day - d)), '날짜 순서'); ok(/이전 날짜 2일 더 보기/.test(q), '접어 둔 날 수');
+    eq(teile(q.slice(0, q.indexOf('<details>')))[1].length, 7, '펼쳐 둔 날'); eq(m.map(x => x[0]), [X + wann(9, day), H + wann(3, day)], '접어 둔 날도 회원별 합에는 들어감');
+    /* 줄이 아주 많으면 다 나오지 못한 날짜부터 빼고 알림 */
+    { const st = []; for (let i = 0; i < 400; i++) for (const d of [30, 31, 32]) st.push(env.DB.prepare('INSERT INTO aus_nutz (day, who, n, z) VALUES (?1, ?2, 1, 60)').bind(day - d, 'mviel' + i)); await env.DB.batch(st); }
+    q = await von(40, 0); [m, t] = teile(q); eq([m.length, t[t.length - 1][0], t[t.length - 1][1].length], [200, wd(day - 31), 400], '날짜 하나가 잘려 나오지 않음'); ok(q.includes(` 회원별은 많이 쓴 200명까지 나옵니다. 날짜별은 ${wd(day - 31)}부터 나옵니다. 그 전 날짜는 위에서 기간을 좁히면 나옵니다.</p>`), '줄였다는 안내');
+    eq(teile(await von(40, 32))[1].map(x => [x[0], x[1].length]), [[wd(day - 32), 400]], '기간을 좁히면 나옴');
+    await env.DB.prepare("DELETE FROM aus_nutz WHERE day < ?1 OR who = 'mnur'").bind(day).run(); }
   { const z = async s => { await env.DB.prepare('UPDATE aus_nutz SET z = ?1 WHERE who = ?2').bind(s, M1).run(); return />4<\/td><td>(.*?)<\/td>/.exec(await part('?range=today'))[1]; }, o = []; for (const s of [0, 29, 30, 89, 1799, 3599, 3660, 7200, 90061]) o.push(await z(s)); eq(o, ['1분 미만', '1분 미만', '1분', '1분', '30분', '1시간', '1시간 1분', '2시간', '25시간 1분'], '연습 시간의 꼴'); }
   await env.DB.prepare("UPDATE aus_name SET name = 'teacher' WHERE who = ?1").bind(S1).run(); ok(/선생님 <span class="tag">관리자 로그인/.test(await part('?range=today')), '관리자 화면에서 연 로그인');
   await env.DB.prepare('DELETE FROM aus_name WHERE who = ?1').bind(S1).run(); ok(/이름 기록 전 <span class="tag">수강생/.test(await part('?range=today')), '아이디를 모르는 수강생');
