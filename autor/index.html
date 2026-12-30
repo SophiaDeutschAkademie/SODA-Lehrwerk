@@ -65,11 +65,11 @@ html{background:var(--navy)}   /* 아이폰에서 위로 당겼을 때 머리말
 .au-back svg{width:22px;height:22px}
 .au-back:focus-visible,.soda-theme-btn:focus-visible{outline-color:#fff}
 .soda-theme-btn,html[data-theme="dark"] .soda-theme-btn{position:absolute;top:calc(9px + env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2;border-color:transparent;background:none;color:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.au-me{padding-top:12px}
+.au-me{padding-top:12px;container-type:inline-size}
 .au-me h1{margin-left:-4px;line-height:0}
 .au-me h1 img{display:block;width:216px;height:auto}
 .au-amt{margin-top:18px;font-size:16px;line-height:1.5;font-weight:700}
-.au-lead{margin-top:6px;font-size:16px;line-height:1.7;color:#E1E4EE;word-break:keep-all;text-wrap:pretty}
+.au-lead{max-width:516px;margin-top:6px;font-size:17px;line-height:1.7;text-align:justify;color:#E1E4EE;word-break:keep-all}
 .au-z{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .au-z div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px;padding:15px 0 14px}
 .au-z div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.18)}
@@ -111,6 +111,10 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 @media (min-width:373px) and (max-width:383px),(min-width:432px) and (max-width:439px){.au-p{padding-left:16px;padding-right:16px}}
 @media (min-width:406px) and (max-width:423px){.au-p{padding-left:24px;padding-right:24px}}
 @media (min-width:428px) and (max-width:431px){.au-p{padding-left:14px;padding-right:14px}}
+/* 소개 문장도 양쪽 정렬입니다. 핸드폰에서는 글자 크기를 글 폭에 맞춰(15~17.4px) 어느 폭에서나 같은 자리에서 세 줄로 끊고, 폭 556px 부터는 한 문장이 한 줄입니다. 글을 고치면 4.56cqi 와 516px 을 다시 맞춥니다 */
+@media (max-width:555px){.au-lead{max-width:400px;font-size:16px;font-size:clamp(15px,4.56cqi,17.4px)}}
+@media (max-width:368px){.au-lead{letter-spacing:-.02em}}
+@media (max-width:355px){.au-lead{font-size:14.2px;letter-spacing:-.03em}}
 @media (max-width:359px){
 .au-weg li{grid-template-columns:58px minmax(0,1fr);column-gap:26px}
 .au-weg li::before{left:65px}
@@ -125,7 +129,6 @@ html[data-theme="dark"] .au-b h2 span{color:#939EC0}
 .au-oben>.au-bg{top:44px;right:40px;height:calc(100% - 44px)}
 .au-me{max-width:560px;padding-top:14px}
 .au-me h1 img{width:264px}
-.au-lead{font-size:17px}
 .au-z{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
 .au-z div:nth-child(-n+2){border-bottom:0}
 .au-z div{padding:22px 0 18px}
