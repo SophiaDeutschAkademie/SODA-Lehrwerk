@@ -175,7 +175,7 @@
   /* 만든 사람: 선생님의 학력과 경력(autor/)으로 가는 낮은 배너. 이름은 필기체 그림(흰색이라 밝은 화면과 어두운 화면 모두 남색 바탕) */
   function autorHTML() {
     return '<a class="ml-au" href="autor/"><b>만든 사람</b><img src="assets/lern/kim-jonghoon.svg" width="106" height="33" alt="Kim Jonghoon">' +
-      '<small>독일·스위스 10년, C2<br>수업 17년, 육사 강의</small><i aria-hidden="true"><svg ' + S + '><path d="M9 5l7 7-7 7"/></svg></i></a>';
+      '<small>독일·스위스 12년, C2<br>수업 17년, 육사 강의</small><i aria-hidden="true"><svg ' + S + '><path d="M9 5l7 7-7 7"/></svg></i></a>';
   }
   /* PDF 교재 · 홈페이지 배너 · 만든 사람은 모든 폭에서 한 묶음(.ml-k). 핸드폰과 컴퓨터(1240px 이상)에서는 앞의 둘이 옆으로 나란히, 만든 사람은 그 아래 한 줄. 그 사이 폭에서는 셋 다 위아래로 */
   function cardsHTML() { return '<div class="ml-k">' + pdfHTML() + hpHTML() + autorHTML() + '</div>'; }

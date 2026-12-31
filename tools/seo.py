@@ -196,7 +196,7 @@ PAGES = [
      'lernmethoden/icons/icon-512.png'),
     ('autor/index.html',
      'SODA Lehrwerk를 만든 사람 Kim Jonghoon · 소피아 독일어학원 원장의 학력과 경력',
-     'SODA Lehrwerk를 만든 소피아 독일어학원 원장 Kim Jonghoon의 학력과 경력. 독일과 스위스에서 10년을 살며 학교를 다녔고 독일 대학 입학 자격 시험 Abitur에 합격했습니다. '
+     'SODA Lehrwerk를 만든 소피아 독일어학원 원장 Kim Jonghoon의 학력과 경력. 독일과 스위스에서 12년을 살며 학교를 다녔고 독일 대학 입학 자격 시험 Abitur에 합격했습니다. '
      '한국외대 서양어대학 전체 수석졸업, 독일어 자격증 C2, 독일어 수업 경력 17년.',
      'assets/icons/icon-512.png'),
 ]
