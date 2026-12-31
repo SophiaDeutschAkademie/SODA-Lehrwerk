@@ -3,7 +3,7 @@
 
 회원 화면(konto/)에서 회원 아이디와 학습 포탈 아이디로 로그인해 봅니다. 가장 중요한 것은 첫 묶음입니다: 같은 학생이 학습 포탈에서 로그인한 결과와
 회원 화면에서 로그인한 결과(브라우저에 남는 로그인 정보, 저장 서버 · 말하기 서버로 간 요청)가 같은지 견줍니다. 학습 포탈의 로그인을 고친 뒤에 실행하면
-회원 화면도 고쳐야 하는지 바로 드러납니다.
+회원 화면도 고쳐야 하는지 바로 드러납니다. 마지막 묶음은 학습 포탈 로그인 화면의 「이 브라우저에서 자동 로그인」입니다.
 학생은 이 시험이 만드는 가짜 학생이고, 회원 서버와 저장 서버는 실제 코드를 시험용 D1으로 돌립니다(konto-server.mjs). 말하기 서버만 흉내 내며, 바깥으로 나가는 요청은 모두 막습니다.
 준비: pip install playwright cryptography, Node 22.5 이상, 크롬(환경 변수 CHROME, 없으면 /usr/bin/google-chrome), SODA-LERNPORTAL 저장소(적지 않으면 이 저장소 옆 폴더)."""
 import atexit, base64, hashlib, json, mimetypes, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -119,5 +119,23 @@ with sync_playwright() as pw:
     g.goto(HOME + '#inhalt'); g.wait_for_timeout(400); ok(mem() == '내 계정 홍길동', '목차의 회원 버튼: ' + mem()); g.goto(PORTAL); g.wait_for_selector('#hgo'); ok('바로 열립니다' in g.inner_text('#spst'), '학습 포탈이 로그인 화면 없이 열림. ' + g.inner_text('#spst'))
     g.evaluate("()=>{const k='soda-portal:session',s=JSON.parse(localStorage.getItem(k));s.exp=Date.now()-1;localStorage.setItem(k,JSON.stringify(s))}"); g.goto(HOME + '#inhalt'); g.wait_for_timeout(400); ok(mem() == '회원 가입 또는 로그인', '12시간이 지나면 로그인 전으로: ' + mem())
     g.goto(KONTO); ok(g.is_visible('#fLogin') and g.is_hidden('#fSignup'), '로그인한 적이 있는 기기는 로그인 탭부터')
-    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close(); br.close()
+    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close()
+
+    print('— 학습 포탈의 자동 로그인')
+    AUTO = 'soda-portal:auto'; NEXT = '?next=/SODA-Lehrwerk/konto/'
+    def enter(g, id, on, sel='#hgo'):
+        g.fill('#uid', id); g.fill('#pwi', W[id]['pw'])
+        if (g.get_attribute('#al', 'aria-checked') == 'true') != on: g.click('#al')
+        g.click('#go'); g.wait_for_selector(sel, timeout=30000)
+    def later(g, q='', sel='#hgo'): g.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.exp=Date.now()-1;localStorage.setItem(k,JSON.stringify(s))}", 'soda-portal:session'); g.goto(PORTAL + q); g.wait_for_selector(sel, timeout=30000)
+    c = new(br); g = c.new_page(); g.goto(PORTAL); g.wait_for_selector('#lf'); ok(g.get_attribute('#al', 'aria-checked') == 'false', '버튼은 처음에 꺼져 있음')
+    enter(g, '홍길동', False); ok(ls(g, AUTO) is None, '끄고 로그인하면 남기지 않음'); later(g, sel='#lf'); ok(True, '꺼 두면 12시간 뒤 로그인 화면')
+    api('/__log'); g.goto(PORTAL + NEXT); enter(g, '홍길동', True, '#account:not([hidden])'); a = result(g); r = ls(g, AUTO); ok(r['sid'] == W['홍길동']['sid'] and P not in json.dumps(r), '켜고 로그인하면 남기되 비밀번호는 보이지 않음')
+    later(g, NEXT, '#account:not([hidden])'); b = result(g); ok(a == b and a['12h'], '12시간 뒤 입력 없이 로그인한 결과가 손으로 로그인한 것과 ' + ('같음' if a == b else '다름 ' + str({k: (a[k], b[k]) for k in a if a[k] != b[k]})))
+    g.goto(PORTAL); g.wait_for_selector('#hrec'); put('홍길동', P, {'level': 'A2', 'grammatik': []}); g.click('#hrec'); g.wait_for_selector('#mt', timeout=30000); ok(ls(g, AUTO) == r, '학생 파일을 새로 저장한 뒤에도 비밀번호를 묻지 않고 학습 기록이 열림')
+    c.cut = True; later(g, sel='#ar:visible'); ok(ls(g, AUTO) == r, '연결 실패: ' + g.inner_text('#aw')); c.cut = False; g.click('#ar'); g.wait_for_selector('#hgo', timeout=30000); ok(True, '「다시 시도」로 로그인')
+    g.goto(KONTO); out(g); ok(ls(g, AUTO) is None, '회원 화면에서 로그아웃하면 꺼짐'); g.goto(PORTAL); g.wait_for_selector('#lf'); enter(g, '홍길동', True); g.click('#out'); g.wait_for_selector('#lf'); ok(ls(g, AUTO) is None, '학습 포탈에서 로그아웃하면 꺼짐')
+    enter(g, '홍길동', True); later(g, 'x', 'body'); g.goto(KONTO + '#login'); login(g, '홍길동', P); same = bool(ls(g, AUTO)); later(g, 'x', 'body'); g.goto(KONTO + '#login'); login(g, '김두리', W['김두리']['pw']); ok(same and ls(g, AUTO) is None, '회원 화면에서 같은 학생이 로그인하면 그대로, 다른 학생이 로그인하면 꺼짐'); out(g)
+    g.goto(PORTAL); g.wait_for_selector('#lf'); enter(g, '홍길동', True); put('홍길동', 'Neu45Kennwort67Abcd8e', {'level': 'A2'}); later(g, sel='#lf'); ok('맞지 않아' in g.inner_text('.lg-note') and g.input_value('#uid') == '홍길동' and ls(g, AUTO) is None, '비밀번호가 바뀌면 로그인 화면: ' + g.inner_text('.lg-note'))
+    enter(g, '시험관리자', True, '.vhead'); ok(ls(g, AUTO) is None and ls(g, 'soda-portal:session') is None, '관리자 로그인은 켜도 남기지 않음'); ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close(); br.close()
 print(f'\n{n}개 가운데 {len(fails)}개 실패' + ''.join('\n  - ' + x for x in fails)); sys.exit(1 if fails else 0)
