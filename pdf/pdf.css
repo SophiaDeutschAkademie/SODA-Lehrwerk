@@ -30,8 +30,8 @@ html[data-theme="dark"] .pd-dl{color:#14181E}
 .pd-v{border:1px solid var(--bd);background:var(--bg-c);color:var(--text-s)}
 .pd-v:hover{border-color:var(--accent);color:var(--accent)}
 
-/* 맨 위의 칸: 틀린 문법만 모아 한 권으로 */
-.pd-fit{display:grid;gap:14px;margin-top:20px;padding:18px 20px 20px;border-radius:20px;background:var(--accent-bg)}
+/* 문법 바로 위의 칸: 틀린 문법만 모아 한 권으로. 위의 모의고사와는 묶음 사이 간격(.pd-h)만큼 띄웁니다 */
+.pd-fit{display:grid;gap:14px;margin-top:34px;padding:18px 20px 20px;border-radius:20px;background:var(--accent-bg)}
 .pd-fit h2{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:var(--accent);word-break:keep-all}
 .pd-fit p{margin-top:4px;font-size:15px;line-height:1.55;color:var(--text-s);word-break:keep-all}
 .pd-go{padding:0 15px}
