@@ -233,12 +233,12 @@ def lektion():
 
 
 def nav():
-    """책이 많아 화면이 길어졌으므로, 맨 위에서 다섯 묶음으로 바로 갑니다"""
-    return '<nav class="pd-nav" aria-label="바로 가기">' + ''.join('<a href="#%s">%s</a>' % x for x in (('g', '문법'), ('w', '단어장'), ('k', '결합 표현'), ('f', '분야별 단어장'), ('e', '모의고사'))) + '</nav>'
+    """책이 많아 화면이 길어졌으므로, 맨 위에서 다섯 묶음으로 바로 갑니다. 순서는 page() 의 묶음 순서와 같게 둡니다"""
+    return '<nav class="pd-nav" aria-label="바로 가기">' + ''.join('<a href="#%s">%s</a>' % x for x in (('e', '모의고사'), ('g', '문법'), ('w', '단어장'), ('k', '결합 표현'), ('f', '분야별 단어장'))) + '</nav>'
 
 
 def fit():
-    """맨 위의 칸: 무엇을 받을지 모르는 사람은 레벨 테스트로, 아는 사람은 아래의 과 목록으로."""
+    """문법 바로 위의 칸: 무엇을 받을지 모르는 사람은 레벨 테스트로, 아는 사람은 아래의 과 목록으로."""
     return ('<section class="pd-fit" aria-labelledby="fit"><div><h2 id="fit">틀린 문법만 모아 한 권으로</h2>'
             '<p>레벨 테스트에서 틀린 문법의 교재와 연습을 PDF 한 권으로 묶어 드립니다.</p></div>'
             '<div class="pd-a"><a class="pd-dl pd-go" href="%s">레벨 테스트 15분%s</a><button type="button" class="pd-v pd-go" data-pick>과 직접 고르기</button></div></section>' % (TEST, GO))
@@ -354,6 +354,9 @@ def page():
 <main id="main">
 <header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 문법책과 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
 %s
+<section aria-labelledby="e"><h2 class="pd-h" id="e">모의고사 문제지</h2><p class="pd-p">시험마다 문제지 PDF와 듣기 음원을 함께 받습니다.</p>
+%s
+</section>
 %s
 <section aria-labelledby="g"><h2 class="pd-h" id="g">문법</h2>
 %s
@@ -368,14 +371,11 @@ def page():
 <section aria-labelledby="f"><h2 class="pd-h" id="f">분야별 단어장</h2>
 %s
 </section>
-<section aria-labelledby="e"><h2 class="pd-h" id="e">모의고사 문제지</h2><p class="pd-p">시험마다 문제지 PDF와 듣기 음원을 함께 받습니다.</p>
-%s
-</section>
 </main>
 </div>
 <dialog class="pv" id="pv" aria-labelledby="pv-t"><div class="pv-h"><b id="pv-t"></b><span id="pv-n" aria-live="polite"></span><button type="button" class="pv-x" id="pv-x" aria-label="닫기">%s</button></div><div class="pv-s" id="pv-s" tabindex="0"></div></dialog>
 <dialog class="pd-ask" id="ask" aria-labelledby="ask-t"><h2 id="ask-t">브라우저에서 열어 주세요</h2><p>카카오톡, 스레드, 인스타그램 안에서 연 화면에서는 PDF가 저장되지 않을 수 있습니다.</p><ol><li>화면 위나 아래의 <b>⋮</b> 또는 <b>⋯</b> 메뉴를 누르세요.</li><li><b>다른 브라우저로 열기</b>나 <b>외부 브라우저에서 열기</b>를 누르세요. 고른 과가 그대로 열립니다.</li></ol><div class="pd-ask-a"><a class="pd-dl" id="ask-k" hidden>다른 브라우저로 열기</a><button type="button" class="pd-dl" id="ask-c">주소 복사</button><button type="button" class="pd-v" id="ask-go">여기서 받기</button><button type="button" class="pd-0" id="ask-x">닫기</button></div></dialog>
-<script type="application/json" id="pd-views">%s</script>''' % (nav(), fit(), books(), lessons(), words(), kombi(), fields(), exams(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
+<script type="application/json" id="pd-views">%s</script>''' % (nav(), exams(), fit(), books(), lessons(), words(), kombi(), fields(), X, json.dumps(views(), ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'))
     return '''<!DOCTYPE html>
 <html lang="ko">
 <head>
