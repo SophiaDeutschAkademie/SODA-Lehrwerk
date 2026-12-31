@@ -1,4 +1,4 @@
-// 접속자 세기 시험(브라우저 종류 · 로봇 빼기 · 재방문율 · 홈페이지 배너를 누른 수): cd tools/counter-worker/test && node visitors.test.mjs ../worker.js   (Node 22.5 이상)
+// 접속자 세기 시험(브라우저 종류 · 로봇 빼기 · 재방문율 · 홈의 두 배너를 누른 수): cd tools/counter-worker/test && node visitors.test.mjs ../worker.js   (Node 22.5 이상)
 // 시험용 D1은 회원 서버 시험의 것(../../members-worker/test/d1.mjs)을 씁니다.
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -236,10 +236,11 @@ const byDate = await (await req('GET', '/report?range=7&tfrom=' + new Date(Date.
 ok(byDate.includes('name="tfrom"') && byDate.includes('<svg viewBox'), '추이 날짜 직접 고르기(끝은 오늘로 자름)');
 ok(!(await (await req('GET', '/report?range=7&trange=abc')).text()).includes('Error'), '모르는 trange는 위 기간을 따름');
 
-/* ───── 학원 홈페이지 배너를 누른 수(/click, 2026.12.24) ───── */
+/* ───── 홈의 배너를 누른 수(/click): 학원 홈페이지 배너(2026.12.24) ───── */
 const BN = 'homepage/banner';
 const clicks = () => db.prepare('SELECT k, day, vid, n FROM clicks ORDER BY vid').all().map(x => [x.k, x.day, x.vid, x.n].join(' '));
-const cardOf = html => (html.match(/<div class="card full">(.*?)<\/div><\/div>/) || ['', ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+/* 제목이 title 로 시작하는 칸의 글자(제목 · 수 · 설명) */
+const cardOf = (html, title = '학원 홈페이지 배너') => (html.match(/<div class="card(?: full)?"><div class="k">.*?<\/div><\/div>/g) || []).map(x => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).filter(x => x.startsWith(title)).join(' | ');
 const isoOf = d => new Date(d * DAY).toISOString().slice(0, 10);
 ok(db.prepare("SELECT v FROM meta WHERE k = 'clicks_since'").get(), 'clicks_since 적음');
 ok(cardOf(await (await req('GET', '/report?range=today')).text()) === '학원 홈페이지 배너를 누른 사람 0 명 누른 사람이 없습니다', '누른 사람이 없을 때의 카드');
@@ -254,22 +255,48 @@ ok((await req('POST', '/click', B1 + '\n' + BN, UA.googlebot)).status === 200 &&
 ok((await W.fetch(new Request('https://soda-counter.example/click', { method: 'POST', body: B1 + '\n' + BN, headers: { Origin: 'https://example.com', 'User-Agent': UA.chrome } }), env)).status === 403, '다른 사이트에서 온 신호는 받지 않음');
 ok((await req('GET', '/click', undefined, UA.chrome)).status === 404, 'GET 은 없음');
 ok(same(clicks(), kept), '받지 않은 신호와 로봇의 신호는 적지 않음');
-/* 통계 페이지: 카드(누른 사람 · 횟수 · 방문한 사람 가운데 비율)와 날짜별 표의 「배너 누름」 */
+/* 통계 페이지: 카드(누른 사람 · 횟수 · 방문한 사람 가운데 비율)와 날짜별 표의 「홈페이지 배너」(다섯째 칸) · 「만든 사람 배너」(여섯째 칸) */
 q0 = env.DB._stats.queries;
 const hAll = await (await req('GET', '/report?range=all')).text(), hTd = await (await req('GET', '/report?range=today')).text();
 ok(env.DB._stats.queries - q0 <= 100, '통계 페이지 두 번의 쿼리 수 ' + (env.DB._stats.queries - q0));
 const visToday = db.prepare('SELECT COUNT(DISTINCT vid) AS n FROM visits WHERE day = ?').get(today).n, share = (Math.round(3 / visToday * 1000) / 10).toFixed(1) + '%', label = isoOf(today).replace(/-/g, '.');
 ok(cardOf(hTd) === `학원 홈페이지 배너를 누른 사람 3 명 모두 4회 누름 · 방문한 ${visToday}명의 ${share}`, '오늘의 카드: ' + cardOf(hTd));
 ok(cardOf(hAll) === `학원 홈페이지 배너를 누른 사람 3 명 모두 4회 누름 · ${label}부터 방문한 ${visToday}명의 ${share}`, '전체의 카드(비율은 세기 시작한 날부터): ' + cardOf(hAll));
-const dayRows = sect(hAll, '날짜별').match(/<tr[^>]*><td>\d\d\.\d\d.*?<\/tr>/g) || [], lastTd = r => (r.match(/<td[^>]*>([^<]*)<\/td><\/tr>$/) || [])[1];
-ok(lastTd(dayRows[0]) === '3' && dayRows.length > 1 && dayRows.slice(1).every(r => lastTd(r) === '—'), '날짜별 표: 오늘 3, 세기 전 날짜는 — ' + JSON.stringify(dayRows.map(lastTd)));
-ok(dayRows.every(r => (r.match(/<td/g) || []).length === 5) && hAll.includes(`${label}부터 셉니다.`), '날짜별 표의 칸은 다섯, 세기 시작한 날 안내');
+const rowsOf = html => sect(html, '날짜별').match(/<tr[^>]*><td>\d\d\.\d\d.*?<\/tr>/g) || [], tdOf = i => r => ((r.match(/<td[^>]*>.*?<\/td>/g) || [])[i] || '').replace(/<[^>]+>/g, ''), hpTd = tdOf(4), atTd = tdOf(5);
+const dayRows = rowsOf(hAll);
+ok(hpTd(dayRows[0]) === '3' && dayRows.length > 1 && dayRows.slice(1).every(r => hpTd(r) === '—'), '날짜별 표: 오늘 3, 세기 전 날짜는 — ' + JSON.stringify(dayRows.map(hpTd)));
+ok(dayRows.every(r => (r.match(/<td/g) || []).length === 6) && (sect(hAll, '날짜별').match(/<th>/g) || []).length === 6 && hAll.includes(`홈페이지 배너는 ${label}부터, 만든 사람 배너는 ${label}부터 셉니다.`), '날짜별 표의 칸은 여섯, 세기 시작한 날 안내');
 ok(cardOf(await (await req('GET', `/report?from=${isoOf(today - 3)}&to=${isoOf(today - 1)}`)).text()) === `학원 홈페이지 배너를 누른 사람 — ${label}부터 셉니다`, '세기 전 기간만 고르면 —');
 /* 다른 날 또 누르면 날짜별로는 따로, 기간으로는 한 사람 */
 db.prepare("UPDATE meta SET v = ? WHERE k = 'clicks_since'").run(start(today - 1) + H);
 db.prepare('INSERT INTO clicks (k, day, vid, n) VALUES (?, ?, ?, 5)').run(BN, today - 1, B1);
-const hTwo = await (await req('GET', '/report?range=all')).text(), two2 = (sect(hTwo, '날짜별').match(/<tr[^>]*><td>\d\d\.\d\d.*?<\/tr>/g) || []).map(lastTd);
+const hTwo = await (await req('GET', '/report?range=all')).text(), two2 = rowsOf(hTwo).map(hpTd);
 ok(/누른 사람 3 명 모두 9회 누름/.test(cardOf(hTwo)) && two2[0] === '3' && two2[1] === '1', '이틀에 걸쳐 누른 사람은 한 명: ' + cardOf(hTwo) + ' ' + JSON.stringify(two2));
+
+/* ───── 만든 사람 배너를 누른 수(2026.12.31): 학원 홈페이지 배너와 섞이지 않고, 세기 시작한 날도 따로 ───── */
+{
+  const AT = 'autor/banner', MK = '만든 사람 배너', hpKept = clicks(), cHp = cardOf(hTwo);
+  ok(db.prepare("SELECT v FROM meta WHERE k = 'autor_since'").get(), 'autor_since 적음');
+  ok(cardOf(hTwo, MK) === `만든 사람 배너를 누른 사람 0 명 ${label}부터 누른 사람이 없습니다`, '만든 사람: 누른 사람이 없을 때의 카드: ' + cardOf(hTwo, MK));
+  for (const [body, ua, what] of [[B1 + '\n' + AT, UA.chrome, '한 사람이 누름'], [B1 + '\n' + AT, UA.chrome, '같은 사람이 또 누름'], [B2 + '\n' + AT + '\n', UA.safari, '다른 사람이 누름']]) ok((await req('POST', '/click', body, ua)).status === 200, '만든 사람: ' + what);
+  const atKept = clicks().filter(x => x.startsWith(AT));
+  ok(same(atKept, [B1 + ' 2', B2 + ' 1'].sort().map(x => `${AT} ${today} ${x}`)) && same(clicks().filter(x => !x.startsWith(AT)), hpKept), '만든 사람: 제 이름으로만 적힘 ' + JSON.stringify(clicks()));
+  await req('POST', '/click', B2 + '\n' + AT, UA.googlebot); await req('POST', '/click', B2 + '\n' + AT + '\nw', UA.chrome);
+  ok(same(clicks().filter(x => x.startsWith(AT)), atKept), '만든 사람: 로봇과 자동화 브라우저는 적지 않음');
+  const hT = await (await req('GET', '/report?range=today')).text(), hA = await (await req('GET', '/report?range=all')).text(), sh = (Math.round(2 / visToday * 1000) / 10).toFixed(1) + '%';
+  ok(cardOf(hT, MK) === `만든 사람 배너를 누른 사람 2 명 모두 3회 누름 · 방문한 ${visToday}명의 ${sh}`, '만든 사람: 오늘의 카드: ' + cardOf(hT, MK));
+  ok(cardOf(hA, MK) === `만든 사람 배너를 누른 사람 2 명 모두 3회 누름 · ${label}부터 방문한 ${visToday}명의 ${sh}` && cardOf(hA) === cHp, '만든 사람: 전체의 카드, 학원 홈페이지 배너의 카드는 그대로: ' + cardOf(hA, MK) + ' | ' + cardOf(hA));
+  const rA = rowsOf(hA);
+  ok(atTd(rA[0]) === '2' && rA.slice(1).every(r => atTd(r) === '—') && same(rA.map(hpTd), two2), '날짜별 표: 두 배너가 따로 ' + JSON.stringify(rA.map(r => hpTd(r) + ' ' + atTd(r))));
+  ok(cardOf(await (await req('GET', `/report?from=${isoOf(today - 1)}&to=${isoOf(today - 1)}`)).text(), MK) === `만든 사람 배너를 누른 사람 — ${label}부터 셉니다`, '만든 사람: 세기 전 기간만 고르면 —');
+
+  /* 학원 홈페이지 배너만 세던 서버에 이 코드가 올라가면: 전에 센 것과 그 시작 시각은 그대로, 만든 사람은 그때부터 */
+  const env3 = { DB: makeD1(), MEMBERS }, d3 = env3.DB._db, W3 = (await import(pathToFileURL(path.resolve(process.argv[2] || '../worker.js')).href + '?autor')).default, since = start(today - 7) + H;
+  d3.exec('CREATE TABLE clicks (k TEXT NOT NULL, day INTEGER NOT NULL, vid TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, PRIMARY KEY (k, day, vid)) WITHOUT ROWID; CREATE TABLE meta (k TEXT PRIMARY KEY, v INTEGER NOT NULL)');
+  d3.prepare("INSERT INTO meta VALUES ('clicks_since', ?)").run(since); d3.prepare('INSERT INTO clicks VALUES (?, ?, ?, 2)').run(BN, today - 2, B1);
+  const h3 = await (await W3.fetch(new Request('https://soda-counter.example/report?range=7', { headers: { 'User-Agent': UA.chrome, Cookie: OPEN } }), env3)).text(), m3 = k => (d3.prepare('SELECT v FROM meta WHERE k = ?').get(k) || {}).v;
+  ok(m3('clicks_since') === since && m3('autor_since') >= now && cardOf(h3).startsWith('학원 홈페이지 배너를 누른 사람 1 명 모두 2회 누름') && cardOf(h3, MK) === `만든 사람 배너를 누른 사람 0 명 ${label}부터 누른 사람이 없습니다`, '쓰던 서버에 올릴 때: ' + cardOf(h3) + ' | ' + cardOf(h3, MK));
+}
 
 /* ───── 로봇으로 보이는 접속 따로 두기(2026.12.27) ───── */
 {
