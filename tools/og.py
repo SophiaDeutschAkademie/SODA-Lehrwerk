@@ -40,7 +40,7 @@ NACHSCHLAGEN = {
 }
 MT = ['Lesen', 'Hören', 'Schreiben', 'Sprechen', 'Lösungen']
 APPS = {
-    'index': ('무료 독일어 학습 자료', '문법 · 훈련 · 단어장 · 교재 · 모의고사', ['Grammatik', 'Training', 'Wortschatz', 'Lehrbuch', 'Modelltest']),
+    'index': ('독일어 학습 플랫폼', '문법 · 훈련 · 단어장 · 교재 · 모의고사', ['Grammatik', 'Training', 'Wortschatz', 'Lehrbuch', 'Modelltest']),
     'grammatik': ('독일어 문법 교재', 'Syntalab A1–C1 · 과마다 연습문제', ['der gute Wein', 'weil ich lerne', 'hat gelernt', 'wird gebaut', 'wäre ich da']),
     'pdf': ('독일어 PDF 교재', '문법책과 단어장 무료 내려받기', ['Grammatik', 'Übungen', 'Wortschatz A1', 'Wortschatz B1', 'Medizin']),
     'formentrainer': ('독일어 변화 훈련', '관사 · 형용사 어미 · 동사변화', ['der neue Bus', 'den neuen Bus', 'mit dem Kind', 'du nimmst', 'er las']),
@@ -80,7 +80,7 @@ HTML = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link rel="
 .l{padding:64px 40px 60px 72px;display:flex;flex-direction:column}.b{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:300;letter-spacing:-.02em;color:#384568}.b img{height:54px}.b b{font-weight:800}
 h1{margin-top:auto;font-size:%(px)dpx;line-height:1.18;letter-spacing:-.045em;font-weight:800}p{margin-top:22px;font-size:33px;font-weight:600;letter-spacing:-.02em;color:#384568}.f{margin-top:auto;font-size:25px;font-weight:500;color:#666}
 .r{background:#384568;color:#fff;padding:0 30px 0 38px;display:flex;flex-direction:column;justify-content:center;gap:22px}.r span{font-size:36px;font-weight:650;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}.r span:nth-child(2){opacity:.86}.r span:nth-child(3){opacity:.72}.r span:nth-child(4){opacity:.58}.r span:nth-child(5){opacity:.46}
-</style></head><body><div class="l"><div class="b"><img src="/assets/logo.png" alt=""><span><b>SODA</b> Lehrwerk</span></div><h1>%(h)s</h1><p>%(s)s</p><div class="f">소피아 독일어학원 · 무료 독일어 학습 자료</div></div><div class="r">%(r)s</div></body></html>'''
+</style></head><body><div class="l"><div class="b"><img src="/assets/logo.png" alt=""><span><b>SODA</b> Lehrwerk</span></div><h1>%(h)s</h1><p>%(s)s</p><div class="f">소피아 독일어학원 · 무료 독일어 학습 %(f)s</div></div><div class="r">%(r)s</div></body></html>'''
 
 
 def main():
@@ -88,7 +88,7 @@ def main():
     jobs = [('nachschlagen/og/' + k, v) for k, v in NACHSCHLAGEN.items()] + [('assets/og/' + k, v) for k, v in APPS.items()]
     if sys.argv[1:]:
         jobs = [j for j in jobs if j[0].split('/')[-1] in sys.argv[1:]]
-    pages = {'/__og/' + k: (HTML % dict(h=h, s=s, px=84 if len(h) <= 10 else 74 if len(h) <= 14 else 64, r=''.join('<span>%s</span>' % x for x in r))).encode() for k, (h, s, r) in jobs}
+    pages = {'/__og/' + k: (HTML % dict(h=h, s=s, f='플랫폼' if k == 'assets/og/index' else '자료', px=84 if len(h) <= 10 else 74 if len(h) <= 14 else 64, r=''.join('<span>%s</span>' % x for x in r))).encode() for k, (h, s, r) in jobs}
 
     class H(http.server.SimpleHTTPRequestHandler):
         def do_GET(self):

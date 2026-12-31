@@ -54,7 +54,7 @@ VERIFY = {
 # 앱 안의 레벨 · 세트 화면(각 앱의 app.js), SODA 과정(A2–C1), 모의고사 저장소(SODA-Goethe, SODA-TELC)도 같은 형식입니다.
 # 개수나 부연 설명은 여기 넣지 않고 아래 PAGES 의 검색 제목과 설명에 적습니다(README 「링크 이름」).
 NAMES = {
-    'index.html': '무료 독일어 학습 자료 | SODA Lehrwerk',
+    'index.html': '독일어 학습 플랫폼 | SODA Lehrwerk',
     'grammatik/index.html': '독일어 문법 교재 | SODA Syntalab A1–C1',
     'pdf/index.html': '독일어 PDF 교재 | SODA Lehrwerk A1–C1',
     'formentrainer/index.html': '독일어 변화 훈련 | SODA Formentrainer A1–C1',
@@ -86,7 +86,7 @@ NAME_RE = re.compile(r'[^|]+ \| SODA [^|]+')
 # (파일, 검색 제목, 설명, 미리보기 그림)
 PAGES = [
     ('index.html',
-     'SODA Lehrwerk · 무료 독일어 학습 자료 | 소피아 독일어학원',
+     'SODA Lehrwerk · 무료 독일어 학습 플랫폼 | 소피아 독일어학원',
      '소피아 독일어학원이 무료로 공개하는 독일어 학습 자료. A1–C1 문법 교재, 독해·듣기·받아쓰기·쓰기·말하기·뉘앙스 훈련, '
      '단어장 17,000여 단어, 전치사와 전철(접두사) 정리, 회화·비즈니스 표현 카드, 어린이 독일어 교재, 독일어 공부법, Goethe·telc·TestDaF·DTZ 모의고사를 한곳에서 엽니다.',
      'assets/icons/icon-512.png'),
