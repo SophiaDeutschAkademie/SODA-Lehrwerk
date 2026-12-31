@@ -352,7 +352,7 @@ def page():
     body = '''<div class="page pd">
 <div class="top"><a class="top-brand" href="../#inhalt"><img src="../assets/logo.png" alt=""><div><b>SODA LEHRWERK</b><span>Sophia Deutsch Akademie</span></div></a></div>
 <main id="main">
-<header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 문법책과 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
+<header class="sec-h"><h1>PDF 교재</h1><p>인쇄하거나 태블릿에 넣어 쓰는 모의고사 문제지와 문법책, 단어장입니다. 모두 무료이고, 가입하지 않아도 받을 수 있습니다.</p></header>
 %s
 <section aria-labelledby="e"><h2 class="pd-h" id="e">모의고사 문제지</h2><p class="pd-p">시험마다 문제지 PDF와 듣기 음원을 함께 받습니다.</p>
 %s
