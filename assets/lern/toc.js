@@ -172,7 +172,7 @@
     return '<a class="ml-hp" href="https://www.sophiadeutsch.com/" target="_blank" rel="noopener"><img src="assets/logo.png" width="38" height="44" alt="">' +
       '<span class="ml-hp-t"><b>소피아 독일어학원</b><small>홈페이지 바로가기<span class="vh"> (새 창)</span></small></span><i aria-hidden="true">' + IC.out + '</i></a>';
   }
-  /* 만든 사람: 선생님의 학력과 경력(autor/)으로 가는 낮은 배너. 이름은 필기체 그림(흰색이라 밝은 화면과 어두운 화면 모두 남색 바탕) */
+  /* 만든 사람: 선생님의 학력과 경력(autor/)으로 가는 낮은 배너. 이름은 필기체 그림(흰색이라 밝은 화면과 어두운 화면 모두 남색 바탕). 누른 수는 접속 통계 페이지에 autor/banner 로 남음 */
   function autorHTML() {
     return '<a class="ml-au" href="autor/"><b>만든 사람</b><img src="assets/lern/kim-jonghoon.svg" width="106" height="33" alt="Kim Jonghoon">' +
       '<small>독일·스위스 12년, C2<br>수업 17년, 육사 강의</small><i aria-hidden="true"><svg ' + S + '><path d="M9 5l7 7-7 7"/></svg></i></a>';
@@ -257,18 +257,22 @@
     Array.prototype.forEach.call(box.querySelectorAll('[data-ziel]'), function (z) { z.setAttribute('aria-pressed', z === b ? 'true' : 'false'); });
     box.querySelector('#ml-st').innerHTML = stepsHTML();
   });
-  /* 홈페이지 배너를 누른 수: GoatCounter 이벤트와 접속 통계 서버(tools/counter-worker 의 /click). 번호는 접속자 신호가 쓰는 쿠키 soda_vid 그대로.
+  /* 학원 홈페이지 배너와 만든 사람 배너(2026.12.31)를 누른 수: 접속 통계 서버(tools/counter-worker 의 /click)로 보냄. 번호는 접속자 신호가 쓰는 쿠키 soda_vid 그대로.
+     만든 사람은 같은 창에서 autor/ 로 넘어가므로, 화면이 바뀌어도 끝까지 가도록 keepalive 로 보냄.
+     GoatCounter 이벤트는 홈페이지 배너만(만든 사람은 autor/ 를 연 수가 GoatCounter 에 따로 남음).
      이 칸은 자주 다시 그려지므로 배너가 아니라 #ml 에서 받음. auxclick 은 휠 버튼(새 탭으로 열기)만 */
-  function onHp(e) {
-    if (e.type === 'auxclick' && e.button !== 1 || !e.target.closest || !e.target.closest('.ml-hp')) return;
-    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'homepage/banner', title: '학원 홈페이지 · 홈의 배너', event: true }); } catch (x) {}
+  function onBanner(e) {
+    var a = e.type === 'auxclick' && e.button !== 1 || !e.target.closest ? null : e.target.closest('.ml-hp,.ml-au');
+    if (!a) return;
+    var hp = a.classList.contains('ml-hp');
+    try { if (hp && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'homepage/banner', title: '학원 홈페이지 · 홈의 배너', event: true }); } catch (x) {}
     try {
       var v = /(?:^|; )soda_vid=([0-9a-f]{32})/.exec(document.cookie || '');
-      fetch('https://soda-counter.windschlaf.workers.dev/click', { method: 'POST', body: (v ? v[1] : '') + '\nhomepage/banner' + (navigator.webdriver ? '\nw' : ''), mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
+      fetch('https://soda-counter.windschlaf.workers.dev/click', { method: 'POST', body: (v ? v[1] : '') + (hp ? '\nhomepage/banner' : '\nautor/banner') + (navigator.webdriver ? '\nw' : ''), mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(function () {});
     } catch (x) {}
   }
-  box.addEventListener('click', onHp);
-  box.addEventListener('auxclick', onHp);
+  box.addEventListener('click', onBanner);
+  box.addEventListener('auxclick', onBanner);
   /* 검색: 돋보기를 누르면 검색 칸이 열리고, 다시 누르거나 Esc · 다른 곳을 누르면 닫힘. 이 스크립트가 없으면 돋보기는 검색 화면(suche/)으로 가는 링크 */
   (function () {
     var b = document.getElementById('tb-f'), p = document.getElementById('tb-q');
