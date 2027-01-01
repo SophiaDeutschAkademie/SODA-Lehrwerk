@@ -19,6 +19,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP = os.path.dirname(HERE)
 PREFIX = "sodaTestDaF.v1."
 TOC = "../#inhalt"   # Lehrwerk 목차 (같은 저장소)
+# 「이 시험 수업 보기」: 학원 홈페이지의 TestDaF 대비반 안내로 갑니다. SODA-Goethe · SODA-TELC의 tools/kurs-link.py가 넣는 것과 같은 링크이고,
+# 시험 결과 화면의 같은 링크는 template.html의 kurs()입니다(README 「수업 안내 링크」)
+KURS = ('<a data-kurs href="https://www.sophiadeutsch.com/testdaf.html" target="_blank" rel="noopener" '
+        'aria-label="이 시험 수업 보기 (TestDaF, 소피아 독일어학원 홈페이지, 새 창)" '
+        'data-goatcounter-click="kurs/testdaf" data-goatcounter-title="이 시험 수업 보기 · TestDaF">이 시험 수업 보기 →</a>')
+KURS_CSS = """<style id="soda-kurs">
+.kurs{margin:16px 0 0;line-height:1.6}
+.kurs a{display:inline-block;padding:11px 0;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none}
+.kurs a:hover{text-decoration:underline}
+#cover .foot [data-kurs]{padding:12px 0;margin:-12px 0}
+@media print{[data-kurs]{display:none!important}}
+</style>
+"""
 ARROW = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" '
          'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ARROW_R = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" '
@@ -112,6 +125,7 @@ def digital_page(n, d):
                '<p class="pl-line pl-need" data-portal-line="f">학습 포탈에 로그인해야 제출할 수 있습니다.</p>'
                '<div class="pacts"><button class="start pbtn" type="button" disabled>선생님께 제출하기</button><span class="pst" role="status"></span></div>'
                '</div>')
+    out.append(f'<p class="kurs">{KURS}</p>')
     out.append('</div>')
     out.append(f'<div class="foot"><a href="#digital">← Modelltest digital</a><span>Digitaler TestDaF · Modelltest {n}</span></div></section>')
     return "\n".join(out)
@@ -253,7 +267,7 @@ def main():
            '<link rel="stylesheet" href="../assets/pretendard.css">\n'
            '<link rel="stylesheet" href="../assets/schrift/deutsch.css">\n'
            f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>\n'
-           f'<style>\n{css}</style>\n</head>\n<body>\n')
+           f'<style>\n{css}</style>\n{KURS_CSS}</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'
     toc = []
     for n in alle:
@@ -273,7 +287,7 @@ def main():
     <div class="rule" aria-hidden="true"></div>
     <a class="start" href="#digital" id="start" style="text-decoration:none">시작하기 {ARROW_R}</a>
   </div>
-  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span></div>
+  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span>{KURS}</div>
 </header>
 
 <section class="page" id="digital" aria-labelledby="dg-h">
@@ -286,6 +300,7 @@ def main():
 {chr(10).join(toc)}
     </ol>
     <p class="note">디지털 TestDaF는 네 영역을 모두 컴퓨터로 봅니다. 이 화면은 그 방식에 맞춘 연습용입니다(공식 화면의 복제는 아닙니다). 듣기와 말하기는 헤드폰과 마이크를 권합니다.</p>
+    <p class="kurs">{KURS}</p>
   </div>
   <div class="foot"><a href="#">← 표지</a><span>Digitaler TestDaF</span></div>
 </section>

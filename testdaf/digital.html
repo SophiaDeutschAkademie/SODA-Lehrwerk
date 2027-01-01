@@ -353,6 +353,7 @@ html[data-theme="dark"] .st.no{color:#F0A49A}
 .note{margin-top:16px;font-size:13px;color:var(--muted)}
 .back{display:inline-block;margin-top:22px;font-size:13.5px;font-weight:700;color:var(--ink-2);text-decoration:none}
 .back:hover{text-decoration:underline}
+.kurs-r{float:right}
 .score{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 8px}
 .score .bx{flex:1 1 150px;border:1px solid var(--line-2);border-radius:8px;padding:12px 14px;background:#f8f9fa}
 .score .bx small{display:block;font-size:12px;color:var(--ink-2);font-weight:700}
@@ -444,7 +445,7 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc-2)
   .top .logo{display:none}
   .top .id{padding-left:0;border-left:0}
 }
-@media print{.top,.tabs,.foot,.abar{display:none}}
+@media print{.top,.tabs,.foot,.abar,[data-kurs]{display:none}}
 </style>
 <script id="soda-portal-login" src="../assets/portal-login.js?v=20261130a"></script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -588,6 +589,9 @@ function modal(title, lines, buttons){
 }
 
 const BACK = OFFLINE ? '#' : 'index.html#d' + MT;
+/* 결과 화면의 「이 시험 수업 보기」: 학원 홈페이지의 TestDaF 대비반 안내(README 「수업 안내 링크」). 단일 파일에는 넣지 않습니다 */
+const kurs = cls => OFFLINE ? '' : '<a data-kurs class="back' + cls + '" href="https://www.sophiadeutsch.com/testdaf.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (TestDaF, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/testdaf/ergebnis" data-goatcounter-title="이 시험 수업 보기 · TestDaF · 결과 화면">이 시험 수업 보기 →</a>';
+const bindKurs = () => { if (window.goatcounter && window.goatcounter.bind_events) window.goatcounter.bind_events(); };   // 누른 횟수 집계
 const app = document.getElementById('app');
 const AUD = document.getElementById('aud');
 window.addEventListener('hashchange', () => location.reload());
@@ -911,9 +915,9 @@ function showGesamtEnd(){
     x += '<div class="mrow"><span class="t">' + MODS[m].name + '</span><span class="d"><b>' + esc(sum) + '</b><span class="st ' + (AUTO[m] ? AUTO[m].cls : '') + '" data-auto="' + m + '">' + esc(AUTO[m] ? AUTO[m].msg : '') + '</span></span>' + (res ? '<button class="btn sm" type="button" data-res="' + m + '">Ergebnis</button>' : '') + '</div>';
   });
   x += recsHTML() + '<p class="note">Die offizielle Einstufung (TDN 3–5) nimmt das TestDaF-Institut vor. Diese Auswertung dient der Orientierung im Unterricht. · 이 결과는 수업용 참고 자료입니다.</p>' +
-    '<div class="acts" style="margin-top:18px"><a class="btn" href="' + BACK + '">영역 선택</a></div></section></main></div>';
+    '<div class="acts" style="margin-top:18px"><a class="btn" href="' + BACK + '">영역 선택</a></div>' + kurs('') + '</section></main></div>';
   app.innerHTML = x;
-  bindRecs();
+  bindRecs(); bindKurs();
   $$('[data-res]').forEach(b => b.addEventListener('click', () => showResult(lsGet(resultKey(b.getAttribute('data-res'))), false, true)));
   window.scrollTo(0, 0);
 }
@@ -1842,8 +1846,9 @@ function showResult(res, keep, fromGesamt){
   x += submitBox(res);
   x += '<div class="acts" style="margin-top:22px"><button class="btn pri" id="cp" type="button">' + (mod === 'schreiben' ? '답안 복사' : '결과 복사') + '</button><button class="btn" id="dl" type="button">txt로 저장</button>' +
     (fromGesamt ? '<button class="btn" id="tog" type="button">← Gesamtübersicht</button>' : '<button class="btn" id="again" type="button">다시 풀기</button><a class="btn" href="' + BACK + '">영역 선택</a>') + '</div>' +
-    (OFFLINE ? '' : '<a class="back" href="index.html#digital">← 디지털 시험 목록</a>') + '</section></main></div>';
+    (OFFLINE ? '' : '<a class="back" href="index.html#digital">← 디지털 시험 목록</a>') + kurs(' kurs-r') + '</section></main></div>';
   app.innerHTML = x;
+  bindKurs();
   const txt = () => resultText(res);
   $('#cp').addEventListener('click', () => copyText(txt()));
   $('#dl').addEventListener('click', () => downloadText(txt(), ('TestDaF Modelltest ' + MT + ' ' + MODS[mod].name + (res.name ? ' ' + res.name : '') + '.txt').replace(/[\\/:*?"<>|_]+/g, ' ')));
