@@ -163,6 +163,13 @@ html[data-theme="dark"] .psub .pbtn{color:#14181E}
    Steht am Ende, damit .it .stt{grid-column:2 / 4} es nicht überschreibt (sonst rutscht der Knopf in Zeilen mit Fortschrittsanzeige nach links). */
 @media (max-width:560px){.it{grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:1px;align-items:start}.it .t{grid-column:1;grid-row:1;font-size:14px;line-height:1.4}.it .d{grid-column:1;grid-row:2}.it .go,.it .p{grid-column:2;grid-row:1 / 3;align-self:center}.it .stt,.it .dl,.it audio{grid-column:1 / -1;grid-row:auto}}
 </style>
+<style id="soda-kurs">
+.kurs{margin:16px 0 0;line-height:1.6}
+.kurs a{display:inline-block;padding:11px 0;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none}
+.kurs a:hover{text-decoration:underline}
+#cover .foot [data-kurs]{padding:12px 0;margin:-12px 0}
+@media print{[data-kurs]{display:none!important}}
+</style>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script id="soda-presence">(function(){var U='https://soda-counter.windschlaf.workers.dev/ping',d=document,N=navigator,v,ok,neu,s,r,f='',B,m=(d.cookie||'').match(/(?:^|; )soda_vid=([0-9a-f]{32})/);try{if(m)v=m[1];else{v='';var a=new Uint8Array(16);(window.crypto||{getRandomValues:function(x){for(var i=0;i<16;i++)x[i]=Math.random()*256;}}).getRandomValues(a);for(var i=0;i<16;i++)v+=('0'+a[i].toString(16)).slice(-2);}d.cookie='soda_vid='+v+';path=/;max-age=31536000;SameSite=Lax;Secure';ok=d.cookie.indexOf('soda_vid='+v)>=0;}catch(e){}if(!v||!window.fetch)return;try{if(N.webdriver)f+='w';if(N.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))f+='s';}catch(e){}B=v;if(!m){s=(location.pathname.replace(/^\/SODA-Lehrwerk(?=\/)/,'').match(/^\/([a-z0-9-]+)\//)||[])[1]||'inhalt';r=(d.referrer||'').split(/[?#]/)[0].slice(0,200);if(!ok)f+='c';B+='\n'+s+'\n'+r+'\n'+f;}else if(f)B+='\n\n\n'+f;neu=!m&&ok;function gc(name,title,ref){var i=0,t=setInterval(function(){var g=window.goatcounter;if(g&&g.count){clearInterval(t);try{g.count({path:name,title:title,referrer:ref,event:true,no_session:true});}catch(e){}}else if(++i>50)clearInterval(t);},200);}function ev(){try{var x,n=Date.now();if(neu){neu=0;d.cookie='soda_neu='+n+'.'+s+'.'+encodeURIComponent(r)+';path=/;max-age=86400;SameSite=Lax;Secure';gc('neu/'+s,'처음 온 브라우저 · '+s,r);}else if((x=(d.cookie||'').match(/(?:^|; )soda_neu=(\d+)\.([a-z0-9-]+)\.([^;]*)/))&&n-x[1]>=40000){d.cookie='soda_neu=;path=/;max-age=0;SameSite=Lax;Secure';gc('neu-1min/'+x[2],'처음 온 브라우저가 1분 넘게 머묾 · '+x[2],decodeURIComponent(x[3]));}}catch(e){}}function p(){if(d.visibilityState==='hidden')return;try{fetch(U,{method:'POST',body:B,mode:'no-cors',keepalive:true,credentials:'omit'}).catch(function(){});}catch(e){}ev();}p();setInterval(p,60000);d.addEventListener('visibilitychange',p);})();</script>
 <script id="soda-metricool" src="../assets/metricool.js" async></script>
@@ -196,7 +203,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
     <div class="rule" aria-hidden="true"></div>
     <a class="start" href="#list" id="start" style="text-decoration:none">시작하기 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </div>
-  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span></div>
+  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></div>
 </header>
 
 <section class="page" id="list" aria-labelledby="list-h">
@@ -213,6 +220,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <li><a class="tocl" href="#5"><span class="no">05</span><span><span class="nm" lang="de">Modelltest 5</span><span class="ds" lang="de">Familienzentrum Mühlhaven · Freunde finden in einer neuen Stadt · Fahrgemeinschaft zur Arbeit</span></span><span class="lk"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
     </ol>
     <p class="note">DTZ(A2–B1) 형식에 맞춘 연습용 모의고사이며 공식 시험 자료가 아닙니다. 해답·듣기 대본·모범 답안은 PDF 뒤쪽에 있습니다. 듣기는 헤드폰을 권합니다. Sprechen은 시험관 앞에서 두 사람이 함께 보고, 혼자 볼 때는 시험관과 대화합니다.</p>
+    <p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
   </div>
   <div class="foot"><a href="#">← 표지</a><span>Deutsch-Test für Zuwanderer</span></div>
 </section>
@@ -265,6 +273,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="plist"></div>
 <div class="pacts"><button class="start pbtn" type="button">선생님께 제출하기</button><span class="pst" role="status"></span></div>
 </div>
+<p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
 </div>
 <div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest 1</span></div></section>
 <section class="page mdt" id="m2" aria-labelledby="m2-h">
@@ -315,6 +324,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="plist"></div>
 <div class="pacts"><button class="start pbtn" type="button">선생님께 제출하기</button><span class="pst" role="status"></span></div>
 </div>
+<p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
 </div>
 <div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest 2</span></div></section>
 <section class="page mdt" id="m3" aria-labelledby="m3-h">
@@ -365,6 +375,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="plist"></div>
 <div class="pacts"><button class="start pbtn" type="button">선생님께 제출하기</button><span class="pst" role="status"></span></div>
 </div>
+<p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
 </div>
 <div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest 3</span></div></section>
 <section class="page mdt" id="m4" aria-labelledby="m4-h">
@@ -415,6 +426,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="plist"></div>
 <div class="pacts"><button class="start pbtn" type="button">선생님께 제출하기</button><span class="pst" role="status"></span></div>
 </div>
+<p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
 </div>
 <div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest 4</span></div></section>
 <section class="page mdt" id="m5" aria-labelledby="m5-h">
@@ -465,6 +477,7 @@ html[data-theme="dark"] .it .p:hover,html[data-theme="dark"] .btn.ghost:hover{bo
 <div class="plist"></div>
 <div class="pacts"><button class="start pbtn" type="button">선생님께 제출하기</button><span class="pst" role="status"></span></div>
 </div>
+<p class="kurs"><a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a></p>
 </div>
 <div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest 5</span></div></section>
 <script>

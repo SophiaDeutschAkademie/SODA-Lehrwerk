@@ -30,6 +30,18 @@ ARROW = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><pa
 ARROW_R = ('<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" fill="none" '
            'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 NEW = ' target="_blank" rel="noopener"'
+# 「이 시험 수업 보기」: 학원 홈페이지의 DTZ 대비반 안내로 갑니다. TestDaF(testdaf/digital-src/build-index.py)와 SODA-Goethe · SODA-TELC의 같은 링크와 모양이 같습니다
+KURS = ('<a data-kurs href="https://www.sophiadeutsch.com/dtz.html" target="_blank" rel="noopener" '
+        'aria-label="이 시험 수업 보기 (DTZ, 소피아 독일어학원 홈페이지, 새 창)" '
+        'data-goatcounter-click="kurs/dtz" data-goatcounter-title="이 시험 수업 보기 · DTZ">이 시험 수업 보기 →</a>')
+KURS_CSS = """<style id="soda-kurs">
+.kurs{margin:16px 0 0;line-height:1.6}
+.kurs a{display:inline-block;padding:11px 0;font-size:14px;font-weight:700;color:var(--navy);text-decoration:none}
+.kurs a:hover{text-decoration:underline}
+#cover .foot [data-kurs]{padding:12px 0;margin:-12px 0}
+@media print{[data-kurs]{display:none!important}}
+</style>
+"""
 
 
 def e(s):
@@ -112,7 +124,7 @@ def paper_page(n, d):
         out.append(f'<div class="mod"><h3 lang="de">{e(t["h"])}{small}</h3>')
         out += (sprechen_row(n) if t['h'] == 'Sprechen' else []) + [row(n, d, z, t['h']) for z in t['zeilen']]
         out.append('</div>')
-    out.append(psub(n) + '</div>')
+    out.append(psub(n) + f'<p class="kurs">{KURS}</p>\n</div>')
     out.append(f'<div class="foot"><a href="#list">← Modelltest</a><span>DTZ · Modelltest {n}</span></div></section>')
     return '\n'.join(out)
 
@@ -250,7 +262,7 @@ def main():
            '<link rel="stylesheet" href="../assets/schrift/deutsch.css">\n'
            f'<script id="soda-portal-login" src="../assets/portal-login.js?v={PORTAL_V}"></script>\n'
            f'<script id="soda-sprechen-mdt" src="../assets/sprechen-mdt.js?v={SPRECHEN_V}"></script>\n'
-           f'<style>\n{css}</style>\n</head>\n<body>\n')
+           f'<style>\n{css}</style>\n{KURS_CSS}</head>\n<body>\n')
     brand = '<div class="brand"><img src="__LOGO__" alt=""><b>Sophia Deutsch Akademie</b></div>'
     toc = []
     for n in nums:
@@ -267,7 +279,7 @@ def main():
     <div class="rule" aria-hidden="true"></div>
     <a class="start" href="#list" id="start" style="text-decoration:none">시작하기 {ARROW_R}</a>
   </div>
-  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span></div>
+  <div class="foot"><span>© 2026 Sophia Deutsch Akademie</span>{KURS}</div>
 </header>
 
 <section class="page" id="list" aria-labelledby="list-h">
@@ -280,6 +292,7 @@ def main():
 {chr(10).join(toc)}
     </ol>
     <p class="note">DTZ(A2–B1) 형식에 맞춘 연습용 모의고사이며 공식 시험 자료가 아닙니다. 해답·듣기 대본·모범 답안은 PDF 뒤쪽에 있습니다. 듣기는 헤드폰을 권합니다. Sprechen은 시험관 앞에서 두 사람이 함께 보고, 혼자 볼 때는 시험관과 대화합니다.</p>
+    <p class="kurs">{KURS}</p>
   </div>
   <div class="foot"><a href="#">← 표지</a><span>Deutsch-Test für Zuwanderer</span></div>
 </section>

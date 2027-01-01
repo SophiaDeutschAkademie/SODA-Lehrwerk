@@ -31,6 +31,10 @@ python3 src/build-index.py --no-seo   # 일부만 내려받은 복제(sparse che
 - 영역(Hören · Lesen · Schreiben · Sprechen · Lösungen und Materialien)마다 줄이 있고, 오른쪽 `S. N` 단추가 PDF의 그 쪽을 엽니다. Hören 줄에는 음원 재생 막대와 「MP3 다운로드」가 있습니다.
 - 「풀이 PDF 제출하기」: 학습 포탈에 로그인한 브라우저에서만 켜집니다(`../../assets/portal-login.js`). PDF(최대 5개, 합계 15MB)를 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)로 보내고, 형식은 `kind:'modelltest-paper'`, `exam:'DTZ'`입니다. 메일 제목은 「[SODA Modelltest 답안 PDF] DTZ Modelltest N · 아이디」입니다. 같은 Modelltest로 말하기 실전 연습(`../../sprechen/#dtz`, `#dtz-2` …)을 했으면 그 기록이 함께 갑니다(`data-sp`, 저장소 README 「Modelltest 제출과 말하기 기록」).
 
+## 수업 안내 링크
+
+「이 시험 수업 보기」를 누르면 학원 홈페이지의 DTZ 대비반 안내(https://www.sophiadeutsch.com/dtz.html)가 새 창으로 열립니다. 표지의 맨 아래 줄, 목록의 안내 글 아래, Modelltest 화면의 맨 끝에 있습니다(`build-index.py`의 `KURS`). 누른 횟수는 접속 집계(GoatCounter)에 `kurs/dtz`로 남습니다. TestDaF · Goethe · telc의 같은 링크와 모양이 같습니다(2027-01-01 추가).
+
 ## 새 Modelltest 추가
 
 1. 「DTZ Modelltest N.pdf」와 음원 네 개를 `../`에 넣습니다. PDF 표지와 Lösungsschlüssel 쪽의 번호는 아라비아 숫자로 적습니다(MODELLTEST 3).
