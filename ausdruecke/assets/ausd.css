@@ -308,6 +308,9 @@ html[data-theme="dark"] .ab.pr{color:#14181E}
 .ab.nv{flex:0 0 48px;padding:0;color:var(--text-m)}
 .ab.nv svg{width:20px;height:20px}
 .ab[disabled]{opacity:.35;cursor:default}
+/* 잠깐 보이는 안내(소리를 들려줄 수 없을 때) */
+.tell{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;transform:translateX(-50%);width:max-content;max-width:min(92vw,420px);margin:0;padding:12px 16px;border-radius:12px;background:var(--text);color:var(--bg-c);font-size:15px;line-height:1.5;word-break:keep-all;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.tell.on{opacity:1;visibility:visible}
 
 /* ───────── 마침 ───────── */
 .stg.end{justify-content:flex-start;padding-top:8vh}

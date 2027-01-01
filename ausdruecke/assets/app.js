@@ -4,13 +4,13 @@
             오늘 복습(#/heute)은 여덟 묶음의 복습할 카드를 섞어 30장씩 냅니다
    저장     학습 기록은 묶음마다 옛 카드 앱의 이름 그대로(engine.js 맨 위). soda-ausdruecke:set { m: { 묶음: 보기 방식 }, a: 자동 듣기, last: { r: 주소, t: 시각 } }
             풀던 자리는 그 창의 sessionStorage soda-ausd:run 에만 둡니다(핸드폰이 화면을 다시 읽어도 이어짐)
-   소리     녹음이 있는 문장(data/ton.js)은 audio/ 의 mp3, 없는 문장은 기기의 독일어 음성
+   소리     기기의 독일어 음성(speechSynthesis)
    점검     ?autest=1 이면 window.__au 로 안을 볼 수 있습니다 */
 (function () {
   'use strict';
   var W = window, D = document, X = W.AusdE, app = D.getElementById('app');
   if (!X || !W.AUSD || !app) return;
-  var E = X.init(W.AUSD), TON = W.AUSD_TON || {}, esc = X.esc, TEST = /[?&]autest=1(&|$)/.test(location.search);
+  var E = X.init(W.AUSD), esc = X.esc, TEST = /[?&]autest=1(&|$)/.test(location.search);
   var APP = 'SODA Ausdrücke', SKEY = 'soda-ausdruecke:set', RKEY = 'soda-ausd:run', HOUR = 3600000;
 
   /* ───────── 저장소 ───────── */
@@ -93,31 +93,39 @@
     return m === 'quiz' && !b ? '뜻이나 빈칸에 들어갈 말을 보기에서 골라요. 회화 카드는 뒤집기로 나와요' : X.MODES[m][1];
   }
 
-  /* ───────── 소리 ───────── */
-  var au = null, qn = 0;
-  function hush() { qn++; try { W.speechSynthesis.cancel(); } catch (e) {} if (au) { try { au.onended = au.onerror = null; au.pause(); } catch (e) {} au = null; } }
-  function speak(list) {
-    hush();
-    var my = qn, i = 0;
-    list = [].concat(list).filter(Boolean);
-    (function step() { if (my !== qn || i >= list.length) return; one(list[i++], function () { if (my === qn) step(); }); })();
+  /* ───────── 소리 ─────────
+     여덟 묶음 모두 기기의 독일어 음성으로 읽습니다. 음성 파일은 만들지도 부르지도 않습니다(2027.01.01 선생님 말씀). 어느 음성으로 읽을지는 engine.js 의 voice(), 읽을 글은 say() */
+  var SY = W.speechSynthesis, CAN = !!(SY && W.SpeechSynthesisUtterance), qn = 0, utt = null, told = false;
+  if (CAN) try { SY.getVoices(); } catch (e) {}   /* 목록은 한 번 불러 둬야 채워지는 브라우저가 있음 */
+  function hush() { qn++; utt = null; if (CAN) try { SY.cancel(); } catch (e) {} }
+  function speak(list, self) {   /* self: 자동 듣기 */
+    var busy = false, vs = [], i = 0, v, my;
+    if (CAN) try { busy = SY.speaking || SY.pending; vs = SY.getVoices() || []; } catch (e) {}
+    hush(); my = qn;
+    if (!CAN) { mute('이 창에서는 소리를 들을 수 없어요. 메뉴(⋮)에서 크롬 같은 다른 브라우저로 열어 주세요.'); return; }   /* 안드로이드의 카카오톡 · 인스타그램 안에서 열린 창 */
+    v = X.voice(vs, raw('voka-tts-voice'), W.navigator.onLine === false);
+    if (vs.length && !v) { none(); return; }
+    list = [].concat(list).map(E.say).filter(Boolean);
+    function none() { mute('독일어 음성을 읽지 못했어요. 기기 설정에서 독일어 음성을 내려받으면 들을 수 있어요.'); }
+    function mute(t) { if (!self || !told) tell(t); told = true; }   /* 자동 듣기에서는 한 번만 알림 */
+    function step() {
+      if (my !== qn || i >= list.length) return;
+      try {
+        var u = utt = new W.SpeechSynthesisUtterance(list[i++]);   /* 붙잡아 두지 않으면 끝난 것을 알려 주지 않는 브라우저가 있음 */
+        u.lang = 'de-DE'; u.rate = .9; if (v) u.voice = v;
+        u.onend = step;
+        u.onerror = function (e) { if (my === qn && /unavailable|failed|network/.test(e.error)) none(); };
+        SY.resume(); SY.speak(u);
+      } catch (e) {}
+    }
+    if (busy) setTimeout(step, 60); else step();   /* 읽던 것을 멈춘 바로 뒤에 시키면 새 말까지 지우는 브라우저가 있음. 쉬고 있을 때는 누른 그 자리에서 읽어야 아이폰에서 소리가 남 */
   }
-  function one(t, done) {
-    var f = TON[t], my = qn, over = false, a;
-    function tts() { if (over || my !== qn) return; over = true; au = null; say(t, done); }
-    if (!f) { say(t, done); return; }
-    try {
-      a = au = new Audio('audio/' + f + '.mp3'); a.defaultPlaybackRate = a.playbackRate = .92; a.onended = function () { if (!over) { over = true; done(); } }; a.onerror = tts;
-      var p = a.play(); if (p && p.catch) p.catch(tts);
-    } catch (e) { tts(); }
-  }
-  function say(t, done) {
-    try {
-      var u = new SpeechSynthesisUtterance(E.say(t)), v = W.speechSynthesis.getVoices(), i;
-      u.lang = 'de-DE'; u.rate = .9; u.onend = done;
-      for (i = 0; i < v.length; i++) if (/^de/i.test(v[i].lang || '')) { u.voice = v[i]; break; }
-      W.speechSynthesis.speak(u);
-    } catch (e) {}
+  /* 아래에 잠깐 보이는 안내 */
+  function tell(t) {
+    var o = D.getElementById('tell');
+    if (!o) { o = D.createElement('p'); o.id = 'tell'; o.className = 'tell np'; o.setAttribute('role', 'status'); D.body.appendChild(o); }
+    o.textContent = t; o.classList.add('on');
+    clearTimeout(o._t); o._t = setTimeout(function () { o.classList.remove('on'); }, 6000);
   }
   /* 카드의 「듣기」: 표현을 읽고, 예문이 하나인 다섯 묶음(KEYN)은 예문까지 */
   function sayOf(c) { return c.key ? [E.say(c.de), c.ex[0][1]] : c.all ? c.all.map(E.say) : [c.de]; }
@@ -553,7 +561,7 @@
   }
   function auto(c, m) {   /* 자동 듣기: 독일어가 처음 보일 때 */
     var q = P.ask, wide = wideQ(c.b);
-    if ((m === 'de' && !P.flip) || ((m === 'ko' || m === 'gap') && P.flip) || (m === 'quiz' && (wide ? !q.done : q.done)) || (m === 'fill' && q.done)) speak(sayOf(c));
+    if ((m === 'de' && !P.flip) || ((m === 'ko' || m === 'gap') && P.flip) || (m === 'quiz' && (wide ? !q.done : q.done)) || (m === 'fill' && q.done)) speak(sayOf(c), true);
   }
   function setAns(c, ok) {
     R.answer(c, ok); P.res[c.uid] = ok ? 'k' : 'a';
