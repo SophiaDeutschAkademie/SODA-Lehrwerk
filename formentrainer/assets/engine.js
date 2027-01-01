@@ -448,7 +448,7 @@
       var k = txt.indexOf('{R}');
       var role = { N: '관계문의 주어', A: '관계문의 4격 목적어', D: '관계문 속 3격', G: '뒤 명사의 주인(~의)' }[t.c];
       var why = ['앞 명사 ' + de(ant) + ' → ' + GK[gk], '관계대명사의 역할 → ' + role + '(' + CK[t.c] + ')', GK[gk] + ' · ' + CK[t.c] + ' → ' + de(ans)];
-      var prep = /\b(\S+) \{R\}/.exec(src);
+      var prep = /(?:^|\s)([A-Za-zÄÖÜäöüß]+) \{R\}/.exec(src);
       if (prep) why.push('관계대명사 앞의 전치사 ' + prep[1] + ' → ' + CK[t.c]);
       if (t.c === 'D' && gk === 'p') why.push('3격 복수 관계대명사는 정관사(den)와 달라요 → ' + de('denen'));
       if (t.c === 'G') why.push('2격: 남성 · 중성 → ' + de('dessen') + ', 여성 · 복수 → ' + de('deren'));
@@ -548,7 +548,7 @@
     if (c === 'vc') why.push('du · er에서만 모음이 바뀌어요(' + esc(v.vc) + ') → ' + de(v.prs[1]) + ' · ' + de(v.prs[2]) + '. 나머지는 원형의 모음 그대로예요.');
     if (c === 'irr') why.push(inf + ' → 불규칙 동사. 변화표를 통째로 외워요.');
     if (c === 'mod') {
-      why.push('화법조동사: ich와 er · sie · es의 형태가 같고 어미가 없어요 → ' + de(v.prs[0]));
+      why.push((inf === 'möchten' ? 'möchten: ich와 er · sie · es의 형태가 같아요 → ' : '화법조동사: ich와 er · sie · es의 형태가 같고 어미가 없어요 → ') + de(v.prs[0]));
       if (v.prs[0].charAt(1) !== inf.charAt(1) && inf !== 'möchten') why.push('단수(ich · du · er)에서 모음이 바뀌고 복수는 원형 모음 그대로예요.');
       if (/(^|\s)[a-zäöüß]+en$/.test(v.ctx || '')) why.push('함께 쓰는 본동사는 원형으로 문장 끝에 와요.');
     }
@@ -688,11 +688,11 @@
     if (useWu) full.reverse();
     var prt = v.prt ? first(v.prt[0]) : '';
     var why = [];
-    if (kind === 'sh') why.push(inf + ' → würde 대신 고유 형태를 써요. 과거형' + (prt ? '(' + de(prt) + ')' : '') + '에 움라우트 + -e → ' + de(first(syn)));
+    if (kind === 'sh') why.push(inf + ' → würde 대신 고유 형태를 써요. 과거형' + (prt ? '(' + de(prt) + ')' : '') + '에 ' + (inf === 'sein' ? '움라우트 + -e' : '움라우트') + ' → ' + de(first(syn)));
     if (kind === 'mod') why.push('화법조동사는 고유 형태를 써요. 과거형' + (prt ? '(' + de(prt) + ')' : '') + '에 움라우트를 더해요' + (inf === 'sollen' ? '(sollen · wollen은 움라우트 없음)' : inf === 'mögen' ? '(mögen → möchte)' : '') + ' → ' + de(first(syn)));
     if (kind === 'str' && dup) why.push('고유 형태(' + de(dup) + ')가 과거형과 같아서 헷갈려요 → würde + 원형으로 써요 → ' + de(wu));
     else if (kind === 'str') why.push('고유 형태(' + de(first(syn)) + ')와 würde + 원형(' + de(wu) + ') 모두 맞아요. 말할 때는 würde를 더 많이 써요.');
-    if (kind === 'wuerde') why.push('일반 동사는 würde + 원형으로 말해요 → ' + de(wu) + '. 규칙 동사의 고유 형태는 과거형과 같아서 쓰지 않아요.');
+    if (kind === 'wuerde') why.push('일반 동사는 würde + 원형으로 말해요 → ' + de(wu) + '.' + (v.cls === 'reg' ? ' 규칙 동사의 고유 형태는 과거형과 같아서 쓰지 않아요.' : ' 이 동사의 고유 형태는 말할 때 거의 쓰지 않아요.'));
     if (wu) why.push('würde는 둘째 자리, 원형은 문장 끝.');
     var rows = (syn ? k.syn : k.wuerde).map(function (f, i) { return [PK[i], first(f), i === s.i]; });
     return textItem({
