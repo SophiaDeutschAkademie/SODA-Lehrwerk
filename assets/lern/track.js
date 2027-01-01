@@ -35,6 +35,9 @@
   else if (/^(verben-mit-praepositionen|nomen-verb-verbindungen)$/.test(folder)) { rel = 'vokalab/'; folder = 'vokalab'; }
   if (!IDS[folder]) return;
 
+  /* 눈치코치: 아직 선생님만 미리 봅니다. 학습 포탈 관리자 로그인일 때만 부릅니다(README 「눈치코치」) */
+  try { var pt = JSON.parse(W.localStorage.getItem('soda-portal:session') || 'null'); if (pt && pt.t && pt.exp > Date.now()) { var nc = D.createElement('script'); nc.src = me.slice(0, cut) + 'assets/coach/load.js'; nc.async = true; D.head.appendChild(nc); } } catch (e) {}
+
   function appId() {
     if (folder === 'grammatik') return /^#\/(U|W|uebungen)/.test(location.hash) ? 'uebungen' : 'syntalab';
     return IDS[folder];

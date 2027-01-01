@@ -316,4 +316,6 @@
   window.addEventListener('soda-sync', soon);
   window.addEventListener('pageshow', function (e) { if (e.persisted) soon(); });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') soon(); });
+  /* 눈치코치: 아직 선생님만 미리 봅니다. 학습 포탈 관리자 로그인일 때만 부릅니다(README 「눈치코치」) */
+  try { var pt = JSON.parse(window.localStorage.getItem('soda-portal:session') || 'null'); if (pt && pt.t && pt.exp > Date.now()) { var nc = document.createElement('script'); nc.src = '' + 'assets/coach/load.js'; nc.async = true; document.head.appendChild(nc); } } catch (e) {}
 })();
