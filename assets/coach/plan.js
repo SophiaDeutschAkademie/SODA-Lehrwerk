@@ -1,7 +1,7 @@
 /* 눈치코치 · 계획과 판단. 화면과 상관없는 계산만 있습니다(AI 없음). 시험: node tools/coach/plan.test.js
    읽는 것: 훈련 앱이 이미 저장하는 기록(assets/lern/core.js 로 읽음), 쓰는 것: localStorage 'soda-coach:v1' 하나.
      { v, on(시작한 날), lv, ex(시험 날, 없으면 0), hr(하루 분), off[쉬는 요일 0=월], who, auto(1 알아서 · 0 먼저 묻기), mb, hide,
-       days: { 날: { was, now, use, j, late } }, mk: { 열쇠: 마친 시각 }, hi: { 날: [힌트, 문제] }, mx: [[시각, 회차, 영역, 모드, 점수, 만점]] }
+       cf(설정을 바꾼 시각), ac: { 공부한 날: 1 }(다른 기기에서 한 날도 들어 있음), days: { 날: { was, now, use, j, late, t(정한 시각) } }, mk: { 열쇠: 마친 시각 }, hi: { 날: [힌트, 문제] }, mx: [[시각, 회차, 영역, 모드, 점수, 만점]] }
    지키는 것: 한 번에 두 가지까지만 바꾼다 · 하루 시간은 많아야 4분의 1만 늘린다 · 빠진 날을 나무라지 않는다 · 합격을 약속하지 않는다.
    날은 모두 core.js 의 dnum(그 지역의 1970년부터 센 날 수)입니다. */
 (function (W) {
@@ -22,13 +22,38 @@
   function hm(m) { return (m >= 60 ? Math.floor(m / 60) + '시간' : '') + (m % 60 || m < 60 ? (m >= 60 ? ' ' : '') + m % 60 + '분' : ''); }
   function wd(d) { return (((d + 3) % 7) + 7) % 7; }   /* 1970-01-01 은 목요일 → 월요일이 0 */
 
-  function load() { var s = obj(LERN.get(KEY)); s.days = obj(s.days); s.mk = obj(s.mk); s.hi = obj(s.hi); s.mx = arr(s.mx); s.off = arr(s.off); s.hr = num(s.hr) || 60; s.who = s.who || 'klara'; if (s.auto == null) s.auto = 1; if (s.mb == null) s.mb = '8'; return s; }
-  function save(s) {
-    var T = LERN.today(); s.v = 1;
+  function load() { var s = obj(LERN.get(KEY)); s.days = obj(s.days); s.mk = obj(s.mk); s.hi = obj(s.hi); s.ac = obj(s.ac); s.mx = arr(s.mx); s.off = arr(s.off); s.hr = num(s.hr) || 60; s.who = s.who || 'klara'; if (s.auto == null) s.auto = 1; if (s.mb == null) s.mb = '8'; return s; }
+  var CONF = ['on', 'lv', 'ex', 'hr', 'off', 'who', 'auto', 'mb', 'hide'];
+  function conf(s) { return JSON.stringify(CONF.map(function (k) { return s[k] == null ? 0 : s[k]; })); }
+  function save(s) { if (conf(s) !== conf(load())) s.cf = LERN.now(); s = write(s); if (API.onsave) API.onsave(); return s; }
+  function write(s) {
+    var T = LERN.today(); s.v = 1; Object.keys(s.ac = obj(s.ac)).forEach(function (d) { if (+d < T - 30) delete s.ac[d]; });
     Object.keys(s.days).forEach(function (d) { if (+d < T - 60) delete s.days[d]; }); Object.keys(s.hi).forEach(function (d) { if (+d < T - 14) delete s.hi[d]; }); s.mx = s.mx.slice(-60);
     return LERN.set(KEY, s);
   }
   function change(fn) { var s = load(); fn(s); save(s); return s; }
+
+  /* ── 여러 기기: 서버로 보낼 것과 합치기(netz.js 가 씀) ── */
+  function collect() {   /* 이 브라우저의 훈련 기록에서 마친 것과 공부한 날을 함께 담는다 */
+    var s = load(), T = LERN.today(), A = act(), d; s.mk = done(s); for (d in A) if (+d >= T - 30 && Object.keys(A[d]).length) s.ac[d] = 1; d = weak(); if (d.length) s.wk = d; d = scores(); if (d.length) s.sc = d; return s;
+  }
+  function merge(a, b) {   /* a 이 기기, b 서버. 설정은 나중에 바꾼 것, 마친 것은 둘 다, 하루 계획은 공부를 시작한 쪽 */
+    var o, x = obj(a), y = obj(b), k, d, p, q, n, by = {};
+    function fin(D) { return list(D).filter(function (i) { return i.d; }).length; }
+    o = JSON.parse(JSON.stringify(!x.on ? y : !y.on ? x : num(y.cf) > num(x.cf) ? y : x)); if (!o.lv && x.lv) o = JSON.parse(JSON.stringify(x));
+    o.cf = Math.max(num(x.cf), num(y.cf)); o.lf = Math.max(num(x.lf), num(y.lf)); o.drop = Math.max(num(x.drop), num(y.drop)); ['wk', 'sc'].forEach(function (i) { o[i] = arr(y[i]).length ? y[i] : arr(x[i]); }); o.mk = {}; o.ac = {}; o.hi = {}; o.days = {};
+    [x, y].forEach(function (s) {
+      for (k in obj(s.mk)) o.mk[k] = Math.max(num(o.mk[k]), num(s.mk[k])); for (k in obj(s.ac)) o.ac[k] = 1;
+      for (k in obj(s.hi)) { n = o.hi[k] || [0, 0]; o.hi[k] = [Math.max(n[0], num(s.hi[k][0])), Math.max(n[1], num(s.hi[k][1]))]; }
+      arr(s.mx).forEach(function (r) { by[r.slice(0, 3).join()] = r; });
+    });
+    o.mx = Object.keys(by).map(function (i) { return by[i]; }).sort(function (r, t) { return r[0] - t[0]; }).slice(-60);
+    for (d in obj(x.days)) o.days[d] = x.days[d];
+    for (d in obj(y.days)) { p = o.days[d]; q = y.days[d]; if (!p) { o.days[d] = q; continue; }
+      if (fin(q) && !fin(p) || !!fin(q) === !!fin(p) && num(q.t) > num(p.t)) { n = p; p = q; q = n; } o.days[d] = p; n = {};
+      arr(q.was).concat(arr(q.now)).forEach(function (i) { if (i.d) n[i.key] = 1; }); arr(p.was).concat(arr(p.now)).forEach(function (i) { if (n[i.key]) i.d = 1; }); }
+    return o;
+  }
 
   /* ── 훈련마다 마친 것: { 열쇠: 마지막 시각 }. 열쇠는 'le/b1/3', 'gr/rel', 'mt/3/lesen' ── */
   function done(s) {
@@ -53,7 +78,7 @@
   function params(s) {
     var T = LERN.today(), A = act(), F = obj(LERN.get('soda-formen:v1')), log = arr(F.log).map(obj).filter(function (r) { return num(r.n) >= 5 && r.m !== 't'; }), p = { dd: s.ex ? s.ex - T : 99, late: 0, miss: 0, rep: 0, acc: 0, sec: 0, hint: 0, gap: 0, night: 0, due: 0 }, d, n, ok, c, x, i, h, q;
     /* 쉰 날: 쉬는 요일은 세지 않는다 */
-    for (d = T - 1, n = 0; d >= s.on && n < 10; d--) { if (A[d] && Object.keys(A[d]).length) break; if (s.off.indexOf(wd(d)) < 0) n++; } p.miss = n;
+    for (d = T - 1, n = 0; d >= s.on && n < 10; d--) { if (s.ac[d] || A[d] && Object.keys(A[d]).length) break; if (s.off.indexOf(wd(d)) < 0) n++; } p.miss = n;
     for (d in s.days) if (+d < T && +d >= Math.max(T - 14, num(s.lf))) list(s.days[d]).forEach(function (i2) { if (!i2.d && i2.k !== 'wo' && i2.k !== 'rv') p.late++; });
     for (d in s.days) if (+d >= num(s.lf)) list(s.days[d]).forEach(function (i2) { if (i2.x && i2.d) p.late--; }); p.late = Math.max(0, p.late - num(s.drop));
     for (x in obj(F.d)) for (c in obj(obj(F.d[x]).cells)) { i = arr(F.d[x].cells[c]); if (num(i[2]) >= 3 && num(i[0]) - num(i[1]) > p.rep && drill(x)) { p.rep = Math.max(3, num(i[0]) - num(i[1])); p.rc = [x, c]; } }
@@ -161,7 +186,7 @@
   function today() {
     var s = load(), T = LERN.today(), D, j, p, Dn, ch = 0; if (!s.lv || s.lv && LV.indexOf(s.lv) < 0) return null;
     Dn = done(s); D = s.days[T];
-    if (!D) { p = params(s); D = { was: base(s, Dn, T) }; j = judge(p, D.was, s, Dn); D.now = j.list; D.use = j.rules.length && !s.auto ? 0 : 1; D.ask = D.use ? 0 : 1; delete p.rc; D.j = { r: j.rules, did: j.did, think: j.think, say: j.say, saw: j.saw.map(function (k) { return [k, p[k]]; }) }; if (!j.rules.length) D.j = null; s.drop = num(s.drop) + j.drop; s.days[T] = D; ch = 1; }
+    if (!D) { p = params(s); D = { was: base(s, Dn, T) }; j = judge(p, D.was, s, Dn); D.now = j.list; D.use = j.rules.length && !s.auto ? 0 : 1; D.ask = D.use ? 0 : 1; delete p.rc; D.j = { r: j.rules, did: j.did, think: j.think, say: j.say, saw: j.saw.map(function (k) { return [k, p[k]]; }) }; if (!j.rules.length) D.j = null; s.drop = num(s.drop) + j.drop; D.t = LERN.now(); s.days[T] = D; ch = 1; }
     [D.was, D.now].forEach(function (L) { L.forEach(function (i) { if (!i.d) { i.d = isDone(i, s, Dn, T) ? 1 : 0; if (i.d) ch = 1; } }); });
     if (ch) save(s);
     return { s: s, D: D, list: list(D), T: T, rest: s.off.indexOf(wd(T)) >= 0 };
@@ -200,10 +225,11 @@
     return g.rows.map(function (r) { var d = dn[r.k] || 0, left = r.all - r.n, n = Math.max(d, Math.min(7, left + d, Math.ceil((left + d) / wk))); return { k: r.k, t: r.t, n: n, d: d }; }).filter(function (r) { return r.n; });
   }
   /* 자주 틀리는 것(변화 훈련의 칸)과 모의고사 점수 */
-  function weak() { var F = obj(obj(LERN.get('soda-formen:v1')).d), o = []; for (var x in F) for (var c in obj(obj(F[x]).cells)) { var v = arr(F[x].cells[c]); if (num(v[2]) >= 2 && drill(x)) o.push({ t: cellName([x, c]), n: num(v[0]) - num(v[1]), id: x }); } var by = {}; o.forEach(function (i) { if (!by[i.t]) by[i.t] = i; else by[i.t].n += i.n; }); return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4); }
+  function weak() { var F = obj(obj(LERN.get('soda-formen:v1')).d), o = []; for (var x in F) for (var c in obj(obj(F[x]).cells)) { var v = arr(F[x].cells[c]); if (num(v[2]) >= 2 && drill(x)) o.push({ t: cellName([x, c]), n: num(v[0]) - num(v[1]), id: x }); } var by = {}; o.forEach(function (i) { if (!by[i.t]) by[i.t] = i; else by[i.t].n += i.n; }); o = Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 4); return o.length ? o : arr(load().wk); }   /* 이 기기에 없으면 다른 기기에서 본 것 */
   function scores() {
     var o = {}; arr(LERN.keys()).forEach(function (q) { var m = /^sodaGZB1\.v\d+\.mt(\d+)\.(lesen|hoeren)\.result$/.exec(q), r, c, t; if (!m) return; r = obj(LERN.get(q)); c = obj(r.score); t = Date.parse(r.finished) || 0; if (num(c.max)) (o[m[2]] = o[m[2]] || []).push([t, Math.round(num(c.pts) / num(c.max) * 100)]); });
+    if (!Object.keys(o).length) return arr(load().sc);
     return MT.filter(function (x) { return o[x[0]]; }).map(function (x) { var a = o[x[0]].sort(function (p, q) { return p[0] - q[0]; }); return { t: x[1], a: a[0][1], b: a[a.length - 1][1], n: a.length }; });
   }
-  W.SodaCoachPlan = { KEY: KEY, LV: LV, AR: AR, init: function (l, x) { LERN = l; X = x; return this; }, load: load, save: save, change: change, today: today, next: next, list: list, mark: mark, redo: redo, done: done, params: params, judge: judge, base: base, goal: goal, plan: plan, week: week, weak: weak, scores: scores, wd: wd, hm: hm, jo: jo, ndays: ndays, total: total, drill: drill, cellName: cellName };
+  var API = W.SodaCoachPlan = { KEY: KEY, write: write, collect: collect, merge: merge, LV: LV, AR: AR, init: function (l, x) { LERN = l; X = x; return this; }, load: load, save: save, change: change, today: today, next: next, list: list, mark: mark, redo: redo, done: done, params: params, judge: judge, base: base, goal: goal, plan: plan, week: week, weak: weak, scores: scores, wd: wd, hm: hm, jo: jo, ndays: ndays, total: total, drill: drill, cellName: cellName };
 })(typeof window !== 'undefined' ? window : globalThis);

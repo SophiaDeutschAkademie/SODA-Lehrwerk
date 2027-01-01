@@ -68,13 +68,14 @@
     return { t: '그래서 이번 주에는', a: 'happy', s: !wn ? '이번 주 공부를 다 했어요. 푹 쉬어요.' : '전체는 제가 챙길게요. 이번 주에는 <b>이 ' + wn + '개</b>만 하면 돼요.', h: '<ul class="nc-tw">' + w.map(function (r) { return '<li><b>' + r[0] + '</b><span>' + r[1] + '개</span></li>'; }).join('') + '</ul>' + (nx ? '<p class="nc-nt">먼저 할 것: ' + esc(nx.t) + ', ' + nx.m + '분</p>' : '') };
   }
   function body3() { return '<div class="nc-std"><img class="nc-still" src="' + img('body') + '" alt="' + C.co()[0] + ' 코치" width="474" height="600"><span class="nc-3d"></span></div>'; }
-  function faceP(t, top) { return '<div class="nc-ft' + (top ? ' top' : '') + '"><p class="nc-sp" aria-live="polite">' + t + '</p><img src="' + img('face') + '" alt="' + C.co()[0] + ' 코치" width="336" height="336"></div>'; }
+  var ASK = '<button type="button" class="nc-qb" data-ask>코치에게 물어보기</button>';
+  function faceP(t, top) { return '<div class="nc-ft' + (top ? ' top' : '') + '"><div><p class="nc-sp" aria-live="polite">' + t + '</p>' + ASK + '</div><img src="' + img('face') + '" alt="' + C.co()[0] + ' 코치" width="336" height="336"></div>'; }
   function briefing(w) {
     var c = scene(sc), nx = P.next(TD);
     return (w ? '' : faceP(c.s, 1)) + '<div class="nc-brd nc-bf' + (w ? ' w' : '') + '"><div class="nc-bm"><p class="nc-dt" role="img" aria-label="네 장면 가운데 ' + (sc + 1) + '번째">' + [0, 1, 2, 3].map(function (k) { return '<i class="' + (k <= sc ? 'on' : '') + '"></i>'; }).join('') + '</p><h2 tabindex="-1">' + c.t + '</h2><div class="nc-sc">' + c.h + '</div><p class="nc-nv">' + (sc ? '<button type="button" data-sc="' + (sc - 1) + '">이전</button>' : '<span></span>') + (sc < 3 ? '<button type="button" class="pri" data-sc="' + (sc + 1) + '">다음' + ARROW + '</button>' : nx ? '<button type="button" class="pri" data-href="' + esc(C.url(nx)) + '">지금 시작하기' + ARROW + '</button>' : '<button type="button" class="pri" data-tab="b">칠판으로</button>') + '</p></div>' + (w ? '<div class="nc-rt wide"><p class="nc-sp" aria-live="polite">' + c.s + '</p>' + body3() + '</div>' : '') + '</div>';
   }
   function board(w) {
-    if (w) return '<div class="nc-brd wide"><div>' + pToday() + '<div class="nc-wk2">' + pWeek() + '</div></div><div><div class="nc-hdr">' + head() + BFB + '</div>' + barHTML() + '<div class="nc-bot"><div>' + pWeak() + '</div><div>' + pScore() + '</div></div></div><div class="nc-rt"><p class="nc-sp">' + talk(0) + '<br>' + pace() + '</p>' + body3() + '</div></div>';
+    if (w) return '<div class="nc-brd wide"><div>' + pToday() + '<div class="nc-wk2">' + pWeek() + '</div></div><div><div class="nc-hdr">' + head() + BFB + '</div>' + barHTML() + '<div class="nc-bot"><div>' + pWeak() + '</div><div>' + pScore() + '</div></div></div><div class="nc-rt"><p class="nc-sp">' + talk(0) + '<br>' + pace() + '</p>' + ASK + body3() + '</div></div>';
     return '<div class="nc-brd"><div class="nc-tab" role="tablist" aria-label="칠판">' + ['오늘', '이번 주', '목표까지', '실력'].map(function (x, i) { return '<button type="button" role="tab" aria-selected="' + !i + '">' + x + '</button>'; }).join('') + '</div><div class="nc-sw" tabindex="0">' + [pToday(), pWeek(), pGoal(), pWeak() + pScore()].map(function (x) { return '<div role="tabpanel">' + x + '</div>'; }).join('') + '</div></div>' + faceP(talk(0));
   }
 
@@ -89,7 +90,7 @@
   }
   function six() { return '<section><h2>함께할 코치</h2><div class="nc-six">' + Object.keys(C.CO).map(function (k) { return '<button type="button" data-who="' + k + '" aria-pressed="' + (k === S.who) + '"><img src="' + img('face', k) + '" alt="" width="336" height="336"><b>' + C.CO[k][0] + '</b><small>' + C.CO[k][1] + '</small></button>'; }).join('') + '</div></section>'; }
   function setHTML(first) {
-    return '<div class="nc-set"><div class="nc-me2">' + body3() + '<p class="nc-sp" role="status">' + (first ? '반가워요. 네 가지만 알려 주면 오늘부터 할 것을 정해 드릴게요.' : C.co()[3]) + '</p></div><div class="nc-rows">' + (first ? common() + six() + '<button type="button" class="nc-go" data-start>계획 만들기' + ARROW + '</button>' :
+    return '<div class="nc-set"><div class="nc-me2">' + body3() + '<p class="nc-sp" role="status">' + (first ? '반가워요. 네 가지만 알려 주면 오늘부터 할 것을 정해 드릴게요.<br><small>눈치코치는 AI로 답해요.</small>' : C.co()[3]) + '</p></div><div class="nc-rows">' + (first ? common() + six() + '<button type="button" class="nc-go" data-start>계획 만들기' + ARROW + '</button>' :
       six() + common() + '<section><h2>코치가 계획을 바꿀 때</h2>' + seg('auto', [[1, '알아서 바꾸기'], [0, '먼저 물어보기']], S.auto) + '</section><section><h2>Lehrwerk 화면의 코치</h2>' + seg('hide', [[0, '보이기'], [1, '숨기기']], S.hide ? 1 : 0) + '<p class="nc-sm">숨겨도 이 페이지는 그대로 쓸 수 있어요.</p></section>') + '</div></div>';
   }
   function setWire(first) {
@@ -116,11 +117,12 @@
   }
   function wire() {
     all('[data-tab]', root).forEach(function (b) { b.onclick = function () { view = b.getAttribute('data-tab'); sc = 0; draw(); W.scrollTo(0, 0); }; });
+    all('[data-ask]', root).forEach(function (b) { b.onclick = function () { D.documentElement.classList.add('nc-cp'); C.open(); var i = $('.nc-f input'); if (i) i.focus(); }; });
     all('[data-href]', root).forEach(function (b) { b.onclick = function () { location.href = b.getAttribute('data-href'); }; });
     all('[data-sc]', root).forEach(function (b) { b.onclick = function () { sc = +b.getAttribute('data-sc'); part(); }; });
     var m = $('[data-more]', root), u = $('[data-use]', root), sw = $('.nc-sw', root);
     if (m) m.onclick = function () { S = P.change(function (s) { s.hr = s.hr + +m.getAttribute('data-more'); }); P.redo(); load(); part('cheer'); };
-    if (u) u.onclick = function () { P.change(function (s) { var d = s.days[L.today()]; d.use = +u.getAttribute('data-use'); d.ask = 0; }); var l = C.live(); draw(); void l; C.act('happy', 2); };
+    if (u) u.onclick = function () { P.change(function (s) { var d = s.days[L.today()]; d.use = +u.getAttribute('data-use'); d.ask = 0; d.t = Date.now(); }); var l = C.live(); draw(); void l; C.act('happy', 2); };
     if (sw) {
       var tb = all('.nc-tab button', root), sp = $('.nc-k2 .nc-sp', root), at = 0, mo = $('.nc-more', root), v = $('.nc-v', root);
       tb.forEach(function (b, i) { b.onclick = function () { sw.scrollTo({ left: i * sw.clientWidth, behavior: W.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }; });
@@ -133,6 +135,7 @@
     var t = D.createElement('div'), c = scene(sc); t.innerHTML = briefing(W.matchMedia(WIDE).matches); $('.nc-bm', root).replaceWith($('.nc-bm', t)); $('.nc-k2 .nc-sp', root).innerHTML = c.s; C.act(a || c.a, 3); wire(); $('.nc-bm h2', root).focus({ preventScroll: true }); if (!a) W.scrollTo(0, 0);
   }
   $('#coach').hidden = false; var off = $('#off'); if (off) off.remove();
+  W.addEventListener('soda-coach-sync', function () { if (view === 'b') draw(); });
   draw(); W.matchMedia(WIDE).addEventListener('change', draw);
   D.addEventListener('visibilitychange', function () { if (!D.hidden && view === 'b' && S.lv && S.on) draw(); });
 })(window, document);

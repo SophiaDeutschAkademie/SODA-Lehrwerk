@@ -1,0 +1,13 @@
+{
+  // Lehrwerk의 눈치코치 서버. 올리기: 이 폴더에서 npx wrangler deploy
+  "name": "soda-coach",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "triggers": { "crons": ["40 18 * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "soda-coach", "database_id": "a13d2345-5089-42f9-a753-fb5cba9f1454" }],
+  "services": [{ "binding": "KI", "service": "soda-tutor", "entrypoint": "Akademie" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7851", "simple": { "limit": 30, "period": 60 } }],
+  "placement": { "region": "aws:ap-northeast-1" },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

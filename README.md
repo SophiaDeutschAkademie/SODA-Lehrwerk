@@ -696,7 +696,8 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - 코치가 먼저 제안하고, 먼저 알려 주고, 먼저 반응합니다. 말하는 정도는 「자주」로 고정이고 설정이 없습니다.
 - 나무라지 않습니다. 합격을 약속하지 않습니다. 격을 우리말 조사로 설명하지 않습니다(helfen은 3격).
 - 계획은 하루에 두 가지까지만 바꾸고, 까닭을 말하고, 학생이 되돌릴 수 있습니다.
-- AI를 부르지 않습니다. 판단은 `plan.js`의 규칙, 설명은 문제의 문장과 미리 만든 자료에서 나옵니다.
+- 코치가 먼저 하는 말에는 AI를 쓰지 않습니다. 판단은 `plan.js`의 규칙, 설명은 문제의 문장과 미리 만든 자료에서 나옵니다. AI는 학생이 직접 물을 때만 답합니다.
+- 묻는 칸은 코치를 눌렀을 때만 나옵니다. 아직 푸는 문제는 답 대신 실마리를 줍니다. 모의고사 실전 모드에서는 물을 수 없습니다. 하루에 물을 수 있는 횟수는 화면에 적지 않습니다.
 
 ### 파일
 
@@ -706,12 +707,23 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 | `assets/coach/plan.js` | 기록 읽기, 오늘 계획, 규칙(`RULES`), 목표까지의 계산 |
 | `assets/coach/coach.js`, `coach.css` | 떠 있는 코치, 첫 화면, 훈련 화면 |
 | `assets/coach/page.js` | 코치 페이지 |
+| `assets/coach/netz.js` | 서버와 주고받기(기록 합치기는 `plan.js`의 `merge`) |
+| `assets/coach/frage.js` | 묻는 칸과 「지금 화면」을 글로 적는 일 |
 | `assets/coach/form.js`, `exam.js` | 변화 훈련의 설명, 모의고사 |
 | `assets/coach/data.js`, `gloss/` | `tools/coach/build.py`가 만든 훈련 목록과 단어 뜻 |
 | `assets/coach/3d/` | 코치 여섯 명의 3D 모습과 그림 |
 | `tools/coach/woerter.txt` | 단어 뜻을 바로잡는 곳. 고친 뒤 `build.py`를 실행 |
 
-코치의 기록은 `localStorage`의 `soda-coach:v1` 하나에 있고, 나머지는 각 훈련이 이미 저장하는 기록을 읽기만 합니다. 학습 포탈이 다른 기기로 옮겨 주는 목록에는 아직 없어서 이 브라우저에만 남습니다.
+코치의 기록은 `localStorage`의 `soda-coach:v1` 하나에 있고, 나머지는 각 훈련이 이미 저장하는 기록을 읽기만 합니다.
+
+### 서버
+
+`tools/coach/server/worker.js`(Worker `soda-coach`, D1 `soda-coach`)가 코치의 기록을 계정마다 하나 저장해 휴대폰과 컴퓨터를 잇고, 코치에게 묻는 말에 답합니다. 기존 서버(`soda-tutor`, `soda-nunchikochi`, `soda-sync`)와 기록은 따로입니다.
+
+- **들어오기.** 학습 포탈 로그인의 키로 그 계정의 파일이 열리는지 보고 13시간짜리 출입표를 줍니다. 지금은 관리자 화면에서 남긴 선생님 통과 로그인만 받습니다.
+- **기록.** 바뀌면 몇 초 뒤에 저장하고, 화면을 열 때 받습니다. 두 기기에서 함께 바뀌었으면 마친 공부는 둘 다 남기고, 설정은 나중에 바꾼 것을 씁니다. 서버가 안 되면 그 브라우저의 기록만으로 그대로 움직입니다. 훈련의 자세한 기록(문항마다의 답)은 올리지 않고, 마친 공부의 목록과 자주 틀리는 것, 모의고사 점수만 올립니다.
+- **묻기.** AI 열쇠는 `soda-tutor`에만 있고 이 서버는 그쪽의 `Akademie`를 거칩니다. 질문과 답은 서버에 남기지 않습니다(사용량만 적음).
+- **고친 뒤에.** `node --experimental-sqlite tools/coach/server/server.test.mjs`를 돌리고 `tools/coach/server`에서 `npx wrangler deploy`로 올립니다.
 
 ### 고친 뒤에
 
@@ -723,7 +735,7 @@ node tools/coach/plan.test.js && node tools/coach/form.test.js
 
 ### 학생에게 열 때
 
-`load.js`의 `on()`, `assets/lern/track.js`와 `assets/lern/toc.js`의 눈치코치 줄, SODA-Goethe의 `goethe-b1/digital.html`(원본은 `digital-src/template.html`)의 `soda-coach` 줄이 관리자 로그인을 확인합니다. 네 곳의 조건을 함께 바꿉니다.
+`load.js`의 `on()`, `assets/lern/track.js`와 `assets/lern/toc.js`의 눈치코치 줄, SODA-Goethe의 `goethe-b1/digital.html`(원본은 `digital-src/template.html`)의 `soda-coach` 줄이 관리자 로그인을 확인합니다. 네 곳의 조건을 함께 바꿉니다. 서버는 Worker 변수 `OFFEN`을 `1`로 두면 학생의 로그인도 받습니다. 그 전에 개인정보 처리방침에 코치의 기록 저장과 AI 답변을 적습니다.
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 

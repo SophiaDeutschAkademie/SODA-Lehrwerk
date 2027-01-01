@@ -1,6 +1,6 @@
 /* 눈치코치 · 괴테 B1 디지털 모의고사(SODA-Goethe/goethe-b1/digital.html). 읽기는 먼저 모드를 고른다.
    공부 모드: 코치가 이끈다(유형마다 방법 → 막히면 단서 → 틀리면 답 대신 단서 → 두 번 틀리면 설명). 실전 모드와 듣기 · 쓰기: 끝날 때까지 나오지 않는다.
-   EV1: 1회 읽기 Teil 1, 2 의 [글의 근거 문장, 단서, 풀이]. 나머지 문제는 함정 유형(FALLE, 눈치코치 앱의 자료)으로 단서를 준다. AI 를 부르지 않는다. */
+   EV1: 1회 읽기 Teil 1, 2 의 [글의 근거 문장, 단서, 풀이]. 나머지 문제는 함정 유형(FALLE, 눈치코치 앱의 자료)으로 단서를 준다. 먼저 하는 말은 모두 미리 쓴 것이고, 학생이 물을 때만 AI 가 답한다(frage.js). */
 (function (W, D) {
   'use strict';
   var C = W.SodaCoach, P = C.P, L = C.L, $ = C.$, esc = C.esc, tell = C.tell, shut = C.shut, free = C.free, words = C.words, showEv = C.showEv, mount = C.mount, img = C.img, co = C.co, ARROW = C.ARROW, PAUSE = C.PAUSE;
@@ -55,6 +55,10 @@
     D.documentElement.classList.add('nc-study'); mount(); words('#pbL p,#pbL h3,#pbR .qt', function () { return { ref: '괴테 B1 모의고사 ' + R[1] + '회' }; }); enter();
     setInterval(tick, 500);
   }
+  C.ctx = function (cut, near, secret) {
+    var q = near([].slice.call(D.querySelectorAll('#pbR .q:not(.ex)'))), n = q && q.id.slice(2), got = n && q.querySelector('input:checked,select'), v = got && got.value, ok = v && String(v) === String(A[n]);
+    return '괴테 B1 모의고사 읽기 Teil ' + cur() + ', 공부 모드\n글:\n' + cut(($('#pbL') || {}).innerText, 4200) + (n ? '\n지금 보는 문제 ' + n + '번: ' + cut(q.innerText, 500) + '\n' + (ok ? '학생이 맞혔다.' : secret) + ' (정답: ' + ({ R: 'Richtig', F: 'Falsch', J: 'Ja', N: 'Nein' }[A[n]] || A[n]) + ')' + (EV[n] ? '\n풀이: ' + EV[n][2].replace(/<[^>]+>/g, '') : '') : '');
+  };
   function cur() { var b = $('#tabs [aria-selected="true"]'); return b ? +b.getAttribute('data-teil') : 0; }
   function enter() {
     teil = cur(); t0 = Date.now(); asked = 0;
