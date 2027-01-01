@@ -3,7 +3,7 @@
 
 회원 화면(konto/)에서 회원 아이디와 학습 포탈 아이디로 로그인해 봅니다. 가장 중요한 것은 첫 묶음입니다: 같은 학생이 학습 포탈에서 로그인한 결과와
 회원 화면에서 로그인한 결과(브라우저에 남는 로그인 정보, 저장 서버 · 말하기 서버로 간 요청)가 같은지 견줍니다. 학습 포탈의 로그인을 고친 뒤에 실행하면
-회원 화면도 고쳐야 하는지 바로 드러납니다. 마지막 묶음은 학습 포탈 로그인 화면의 「이 브라우저에서 자동 로그인」입니다.
+회원 화면도 고쳐야 하는지 바로 드러납니다. 마지막 두 묶음은 학습 포탈 로그인 화면의 「이 브라우저에서 자동 로그인」과, 한 브라우저에서 학생과 관리자를 번갈아 쓰는 경우입니다.
 학생은 이 시험이 만드는 가짜 학생이고, 회원 서버와 저장 서버는 실제 코드를 시험용 D1으로 돌립니다(konto-server.mjs). 말하기 서버만 흉내 내며, 바깥으로 나가는 요청은 모두 막습니다.
 준비: pip install playwright cryptography, Node 22.5 이상, 크롬(환경 변수 CHROME, 없으면 /usr/bin/google-chrome), SODA-LERNPORTAL 저장소(적지 않으면 이 저장소 옆 폴더)."""
 import atexit, base64, hashlib, json, mimetypes, os, re, shutil, subprocess, sys, tempfile, time, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -137,5 +137,29 @@ with sync_playwright() as pw:
     g.goto(KONTO); out(g); ok(ls(g, AUTO) is None, '회원 화면에서 로그아웃하면 꺼짐'); g.goto(PORTAL); g.wait_for_selector('#lf'); enter(g, '홍길동', True); g.click('#out'); g.wait_for_selector('#lf'); ok(ls(g, AUTO) is None, '학습 포탈에서 로그아웃하면 꺼짐')
     enter(g, '홍길동', True); later(g, 'x', 'body'); g.goto(KONTO + '#login'); login(g, '홍길동', P); same = bool(ls(g, AUTO)); later(g, 'x', 'body'); g.goto(KONTO + '#login'); login(g, '김두리', W['김두리']['pw']); ok(same and ls(g, AUTO) is None, '회원 화면에서 같은 학생이 로그인하면 그대로, 다른 학생이 로그인하면 꺼짐'); out(g)
     g.goto(PORTAL); g.wait_for_selector('#lf'); enter(g, '홍길동', True); put('홍길동', 'Neu45Kennwort67Abcd8e', {'level': 'A2'}); later(g, sel='#lf'); ok('맞지 않아' in g.inner_text('.lg-note') and g.input_value('#uid') == '홍길동' and ls(g, AUTO) is None, '비밀번호가 바뀌면 로그인 화면: ' + g.inner_text('.lg-note'))
-    enter(g, '시험관리자', True, '.vhead'); ok(ls(g, AUTO) is None and ls(g, 'soda-portal:session') is None, '관리자 로그인은 켜도 남기지 않음'); ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close(); br.close()
+    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close()
+
+    print('— 학생과 관리자를 한 브라우저에서 번갈아 쓰기')
+    ADM = 'soda-portal:auto-admin'; SES = 'soda-portal:session'; AD = '.vhead.adm'; HG = W['홍길동']; asked = []; yes = [True]
+    def box(d): asked.append(d.message); d.accept() if yes[0] else d.dismiss()
+    def page(c): g = c.new_page(); g.on('dialog', box); g.goto(PORTAL); return g
+    def go(g, side, sel): g.click(f'[data-side="{side}"]'); g.wait_for_selector(sel, timeout=30000)
+    def again(g, sel, q=''): g.goto(PORTAL + '?x' + q); g.wait_for_selector(sel, timeout=30000)
+    def quit(g, a, sel='#lf'): asked.clear(); yes[0] = a; g.click('#out'); g.wait_for_timeout(400); g.wait_for_selector(sel, timeout=15000); return bool(asked)
+    c = new(br); g = page(c); g.wait_for_selector('#lf'); yes[0] = False; enter(g, '시험관리자', True, AD); ok('선생님만 쓰는 기기' in asked[0] and ls(g, ADM) is None and '다 본 뒤에는 로그아웃' in g.inner_text('.foot'), '관리자가 처음 켜면 묻고, 취소하면 로그인만 함')
+    ok(not quit(g, True), '켜지 않은 관리자의 로그아웃은 묻지 않음'); enter(g, '시험관리자', True, AD); r = ls(g, ADM); ok(bool(asked) and r['sid'] == W['시험관리자']['sid'] and W['시험관리자']['pw'] not in json.dumps(r) and ls(g, SES) is None, '확인하면 켜짐. 로그인 정보로는 남기지 않고 비밀번호는 보이지 않음')
+    g.reload(); g.wait_for_selector(AD, timeout=30000); ok(True, '새로 고쳐도 입력 없이 관리자 화면'); go(g, 'new', '#lf'); ok(g.is_visible('#lm') and bool(ls(g, ADM)), '「학생 로그인」: 로그인 화면에 「관리자로 로그인」이 있고 관리자 것은 그대로')
+    enter(g, '홍길동', True); a, b = ls(g, SES), ls(g, AUTO); go(g, 'adm', AD); ok(ls(g, SES) == a and ls(g, AUTO) == b and bool(ls(g, ADM)), '「관리자 화면」: 학생의 로그인과 자동 로그인이 그대로'); again(g, AD); ok(True, '다시 열면 마지막으로 쓴 관리자 화면')
+    go(g, 'stu', '#hgo'); ok(ls(g, SES)['at'] == a['at'], '「홍길동 화면」: 다시 로그인하지 않고 바로'); again(g, '#hgo'); later(g); ok(bool(ls(g, ADM)), '12시간 뒤에는 마지막으로 쓴 학생으로 자동 로그인, 관리자 것은 그대로')
+    go(g, 'adm', AD)
+    with c.expect_page() as w: g.click('#al-gr a')
+    w.value.close(); ok(ls(g, SES).get('t') == 1 and ls(g, AUTO) == b, '관리자 화면의 SODA GRAMMATIK은 학생이 아니라 선생님으로 열림'); go(g, 'stu', '#hgo'); ok(ls(g, SES)['sid'] == HG['sid'], '그 뒤에도 「홍길동 화면」은 입력 없이 열림')
+    go(g, 'adm', AD); g.evaluate("k=>{const s=JSON.parse(localStorage.getItem(k));s.exp=Date.now()-1;localStorage.setItem(k,JSON.stringify(s))}", SES); g.goto(PORTAL + NEXT); g.wait_for_selector('#account:not([hidden])', timeout=30000); ok(g.inner_text('#acId') == '홍길동', '다른 학습 앱이 로그인하러 보내면 학생으로'); again(g, '#hgo')
+    ok(quit(g, False, '#hgo') and bool(ls(g, AUTO)), '선생님 기기에서는 로그아웃을 먼저 물음: ' + asked[0].split('\n')[0]); ok(quit(g, True) and ls(g, AUTO) is None and ls(g, SES) is None and bool(ls(g, ADM)), '학생이 로그아웃하면 학생 것만 꺼짐'); g.click('#lm'); g.wait_for_selector(AD, timeout=30000)
+    ok(quit(g, False, AD) and bool(ls(g, ADM)) and quit(g, True) and ls(g, ADM) is None, '관리자가 로그아웃하면 관리자 것이 꺼짐'); again(g, '#lf'); ok(g.query_selector('.lg-sv') is None and g.get_attribute('#al', 'aria-checked') == 'false', '둘 다 꺼지면 처음의 로그인 화면')
+    enter(g, '홍길동', True); b = ls(g, AUTO); ok(g.query_selector('[data-side]') is None, '학생만 켠 기기에는 관리자 버튼이 없음'); c.cut = True; later(g, sel='#ar:visible'); c.cut = False; g.click('#ax'); enter(g, '시험관리자', False, AD); ok(ls(g, AUTO) == b and ls(g, ADM) is None, '관리자가 끄고 로그인해도 학생의 자동 로그인은 그대로'); ok(not quit(g, False) and ls(g, AUTO) == b, '그 관리자가 로그아웃해도 그대로(묻지 않음)'); g.click('#ls'); g.wait_for_selector('#hgo', timeout=30000)
+    g.goto(KONTO); out(g); login(g, '시험관리자', W['시험관리자']['pw']); again(g, '#lf'); enter(g, '홍길동', True); b = ls(g, AUTO); g.evaluate("k=>localStorage.removeItem(k)", SES); g.goto(KONTO + '#login'); login(g, '시험관리자', W['시험관리자']['pw']); d = ls(g, AUTO) == b and ls(g, SES).get('t') == 1; out(g); ok(d and ls(g, AUTO) == b, '회원 화면에서 관리자가 로그인하고 로그아웃해도 학생의 자동 로그인은 그대로')
+    again(g, '#hgo'); k = c.new_page(); k.goto(KONTO); k.wait_for_selector('#account:not([hidden])'); k.evaluate("k=>{const v=localStorage.getItem(k);localStorage.removeItem(k);localStorage.setItem(k,v)}", SES); k.wait_for_timeout(1000); ok(ls(k, AUTO) == b and bool(ls(k, SES)) and g.is_visible('#hgo'), '다른 탭이 로그인 정보를 지웠다가 바로 다시 적어도 포탈이 로그아웃하지 않음')
+    out(k); g.wait_for_selector('#lf'); ok(ls(k, AUTO) is None, '다른 탭에서 로그아웃하면 포탈도 로그인 화면'); k.close(); yes[0] = True; enter(g, '시험관리자', True, AD); g.evaluate("k=>{const a=JSON.parse(localStorage.getItem(k));a.at-=31*864e5;localStorage.setItem(k,JSON.stringify(a))}", ADM); again(g, '#lf'); ok(ls(g, ADM) is None, '관리자 것은 30일 동안 열지 않으면 꺼짐')
+    ok(not c.errs, 'JS 오류 없음 ' + str(c.errs)); c.close(); br.close()
 print(f'\n{n}개 가운데 {len(fails)}개 실패' + ''.join('\n  - ' + x for x in fails)); sys.exit(1 if fails else 0)

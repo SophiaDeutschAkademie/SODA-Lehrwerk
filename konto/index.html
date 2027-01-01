@@ -468,10 +468,12 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     });
   }
   /* 포탈 로그인과, 그 로그인으로 받아 둔 것(저장 토큰, SODA GRAMMATIK 출입증, 눈치코치 출입표)을 지웁니다.
-     포탈 로그인 화면에서 켜 둔 자동 로그인(soda-portal:auto)도 끕니다. 그대로 두면 여기서 로그아웃해도 포탈을 열 때 다시 로그인됩니다. sid: 지금 로그인하는 학생. 그 학생이 켜 둔 것이면 그대로 둡니다 */
-  function dropPortal(sid) {
+     포탈 로그인 화면에서 켜 둔 자동 로그인(soda-portal:auto)도 끕니다. 그대로 두면 여기서 로그아웃해도 포탈을 열 때 다시 로그인됩니다. sid: 지금 로그인하는 학생. 그 학생이 켜 둔 것이면 그대로 둡니다.
+     관리자의 자동 로그인(soda-portal:auto-admin)은 따로입니다. 학생과 관리자를 번갈아 써도 서로의 것을 끄지 않습니다. adm: 'in' 관리자가 로그인함(둘 다 그대로 둠), 'out' 관리자가 로그아웃함(관리자의 것만 끔) */
+  function dropPortal(sid, adm) {
     lsSet(PKEY, null); lsSet('soda-portal:sync', null); lsSet('soda-portal:gk', null);
     if (!sid || (lsGet('soda-portal:nk') || {}).sid !== sid) lsSet('soda-portal:nk', null); /* 눈치코치의 출입표(30일). 다른 학생의 것이면 지웁니다 */
+    if (adm) { if (adm === 'out') lsSet('soda-portal:auto-admin', null); return; }
     if (!sid || (lsGet('soda-portal:auto') || {}).sid !== sid) lsSet('soda-portal:auto', null);
   }
   /* 로그인 정보를 남기고 학습 기록을 이 학생으로 맞춥니다. '' 되었음, 'admin' 선생님 확인 파일이 없는 관리자, 'store' 브라우저가 저장하지 못함 */
@@ -479,7 +481,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     var d = o.data, now = Date.now(), SY = window.SodaSync, prev = portal() || member(), p = Promise.resolve(), t = d.teacher, s;
     if (d.role === 'admin') { /* 관리자 파일의 키는 남기지 않고, 포탈처럼 내용이 없는 선생님 확인 파일의 키만 남깁니다(선생님 통과 로그인) */
       if (!t || !t.sid || !t.k) return Promise.resolve('admin');
-      dropPortal();
+      dropPortal('', 'in');
       s = { v: 1, t: 1, sid: t.sid, id: 'teacher', name: '관리자', level: '', k: t.k, at: now, exp: now + PTTL };
       if (!lsSet(PKEY, s)) return Promise.resolve('store');
       try { localStorage.setItem('soda-portal:gate', s.sid + '|' + s.at + '|' + String(s.k).slice(0, 12)); } catch (e) {}
@@ -814,7 +816,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     var p = SY && SY.flush && (m || s) ? SY.flush(4000).catch(function () {}) : Promise.resolve();
     p.then(function () {
       if (viaPortal) {
-        dropPortal(); busy(btn, false); msg('acMsg', ''); render({ tab: 'login' }); align();
+        dropPortal('', s ? '' : 'out'); busy(btn, false); msg('acMsg', ''); render({ tab: 'login' }); align();
         if (!m) { if (s) $('liId').value = s.id || ''; msg('liMsg', '로그아웃했습니다.', 'ok'); }
         return;
       }
