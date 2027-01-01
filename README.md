@@ -671,6 +671,60 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **확인(2026.12.19, 오늘 복습에 문장 강화를 더한 뒤).** 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 문장 강화 문항을 조각 배열과 직접 쓰기로 풀어 맞힘 · 틀림 · 문형이 아닌 답의 풀이, 한 번 더 내기, 일정(처음에 맞히면 1단계, 틀리면 0단계), 없어진 문항 지우기, 문장 강화의 기록이 그대로인지, 가로 넘침과 스크립트 오류를 봤습니다. 문장 강화에서 실제로 틀린 문장이 다음 날 오늘 복습에 나오는지, 키보드(Backspace로 마지막 조각 빼기, Enter로 확인 · 다음), 목차의 복습 수와 나의 학습의 요약도 확인했습니다.
 - **확인(2026.12.18).** Chromium에서 폭 360 · 390 · 820 · 1280px, 다크 · 라이트 모드로 네 화면과 목차 칸, Syntalab 과 끝, Lesetraining 문법 · 어휘 탭, 오류 클리닉의 과 화면을 열어 가로 넘침과 스크립트 오류가 없는지 확인했습니다. 기록이 없는 브라우저, 기록이 있는 브라우저, 값이 망가진 브라우저 모두에서 화면이 뜨는지, 복습 한 회차를 끝까지 풀었을 때 다른 앱의 기록이 바뀌지 않는지, 학습 시각 칸이 스무 개 페이지에서 제 자료 이름으로 적히는지도 봤습니다.
 
+## 눈치코치 (선생님만 미리 보는 중)
+
+학생의 공부 계획을 세우고, 공부하는 화면마다 옆에서 먼저 말을 거는 코치입니다. **지금은 선생님만 볼 수 있습니다.** 학습 포탈에 관리자로 로그인한 브라우저에서만 파일을 부르고, 학생과 방문자의 화면에는 아무것도 더해지지 않습니다.
+
+### 보는 방법
+
+1. 학습 포탈에 관리자로 로그인합니다(12시간 동안 유지됩니다).
+2. 같은 브라우저에서 Lehrwerk 첫 화면을 엽니다. 「오늘 할 것」 자리에 코치가 나옵니다. 코치 페이지의 주소는 `coach/`입니다.
+
+### 화면마다 하는 일
+
+| 곳 | 코치가 하는 일 |
+|---|---|
+| 첫 화면 | 한마디, 오늘 첫 공부, 코치 페이지로 가는 단추 |
+| 코치 페이지(`coach/`) | 칠판(오늘, 이번 주, 목표까지, 실력), 목표까지 브리핑, 설정 |
+| 변화 훈련 | 시작 전 설명, 틀린 까닭, 같은 곳에서 두 번 틀렸을 때와 급하게 풀 때의 말, 단서 |
+| 독해 훈련 | 읽기 전 단어 세 개, 누른 단어의 뜻, 틀리면 답 대신 근거 자리 |
+| 듣기 · 쓰기 · 말하기 훈련, Vokalab, 복습 | 오늘 할 것, 마친 뒤 다음에 할 것 |
+| 괴테 B1 디지털 모의고사 읽기(SODA-Goethe) | 공부 모드에서는 이끌고, 실전 모드에서는 끝날 때까지 나오지 않음. 듣기와 쓰기에서도 끝날 때까지 나오지 않음 |
+
+### 지키는 것
+
+- 코치가 먼저 제안하고, 먼저 알려 주고, 먼저 반응합니다. 말하는 정도는 「자주」로 고정이고 설정이 없습니다.
+- 나무라지 않습니다. 합격을 약속하지 않습니다. 격을 우리말 조사로 설명하지 않습니다(helfen은 3격).
+- 계획은 하루에 두 가지까지만 바꾸고, 까닭을 말하고, 학생이 되돌릴 수 있습니다.
+- AI를 부르지 않습니다. 판단은 `plan.js`의 규칙, 설명은 문제의 문장과 미리 만든 자료에서 나옵니다.
+
+### 파일
+
+| 파일 | 내용 |
+|---|---|
+| `assets/coach/load.js` | 관리자 로그인인지 보고 나머지를 부름 |
+| `assets/coach/plan.js` | 기록 읽기, 오늘 계획, 규칙(`RULES`), 목표까지의 계산 |
+| `assets/coach/coach.js`, `coach.css` | 떠 있는 코치, 첫 화면, 훈련 화면 |
+| `assets/coach/page.js` | 코치 페이지 |
+| `assets/coach/form.js`, `exam.js` | 변화 훈련의 설명, 모의고사 |
+| `assets/coach/data.js`, `gloss/` | `tools/coach/build.py`가 만든 훈련 목록과 단어 뜻 |
+| `assets/coach/3d/` | 코치 여섯 명의 3D 모습과 그림 |
+| `tools/coach/woerter.txt` | 단어 뜻을 바로잡는 곳. 고친 뒤 `build.py`를 실행 |
+
+코치의 기록은 `localStorage`의 `soda-coach:v1` 하나에 있고, 나머지는 각 훈련이 이미 저장하는 기록을 읽기만 합니다. 학습 포탈이 다른 기기로 옮겨 주는 목록에는 아직 없어서 이 브라우저에만 남습니다.
+
+### 고친 뒤에
+
+```
+python3 tools/coach/build.py      # 훈련의 글이나 단어 뜻을 고쳤을 때만 (pip install simplemma)
+python3 tools/coach/stamp.py      # assets/coach 를 고칠 때마다
+node tools/coach/plan.test.js && node tools/coach/form.test.js
+```
+
+### 학생에게 열 때
+
+`load.js`의 `on()`, `assets/lern/track.js`와 `assets/lern/toc.js`의 눈치코치 줄, SODA-Goethe의 `goethe-b1/digital.html`(원본은 `digital-src/template.html`)의 `soda-coach` 줄이 관리자 로그인을 확인합니다. 네 곳의 조건을 함께 바꿉니다.
+
 ## 학습 저장(다른 기기에서 이어 풀기)
 
 학습 포탈에 로그인한 학생과 Lehrwerk 회원(아래 「Lehrwerk 회원」)이 푼 내용은 서버에 저장되어, 다른 기기에서 같은 계정으로 로그인하면 그대로 이어집니다. 답을 저장하는 앱 페이지(목차, Grammatik, Formentrainer, Fehlerklinik, Satzwerkstatt, Hörtraining, Diktattraining, Lesetraining, Schreibtraining, Aussprachetraining, Nuancentraining, 표현 카드, SODA Kinder, 말하기 연습, 디지털 TestDaF의 목록과 시험 화면, Mein Lernen의 네 화면)는 `<meta charset>` 바로 뒤에서 `<script id="soda-sync" src="/SODA-LERNPORTAL/sync.js"></script>`를 불러옵니다. 앱은 지금처럼 localStorage에 저장하고, 그 스크립트가 바뀐 값을 서버와 주고받습니다.
