@@ -104,7 +104,7 @@
     var nx = P.next(TD), m = mine(), html, hint = '', g;
     if (!TD) { location.href = ROOT + 'coach/'; return; }
     g = SITE === 'formentrainer' && IT && $('#sent') ? FM.hintOf(IT) : '';
-    if (last) html = '<p><b>' + esc(last.ko) + '</b></p>' + last.why; else html = '<p>' + (!nx ? '오늘 계획을 모두 마쳤어요.' : m ? '지금 할 것은 ' + jb(m.t, '이에요', '예요') + '.' : '오늘 공부가 ' + (TD.list.length - nDone()) + '개 남았어요.') + '</p>' + stepsHTML();
+    if (last) html = '<p><b>' + esc(last.ko) + '</b></p>' + last.why; else html = '<p>' + (!nx ? '오늘 계획을 모두 마쳤어요.' : m ? '지금 할 것은 ' + jb(m.t, '이에요', '예요') + '.' : '오늘 공부가 ' + (TD.list.length - nDone()) + '개 남았어요.') + '</p>' + (m && nx ? '' : stepsHTML());   /* 공부하는 중에는 짧게: 문제를 가리지 않는다 */
     pan.innerHTML = '<header><img src="' + img('face') + '" alt="" width="44" height="44"><b>' + co()[0] + '</b><button type="button" class="nc-x" aria-label="닫기">' + XX + '</button></header><div class="nc-b" aria-live="polite">' + html + '</div>' +
       (nx && !(m && nx === m) ? '<a class="nc-go" href="' + esc(url(nx)) + '">' + esc(goTo(nx)[0]) + ARROW + '</a>' : '') + (g && !last ? '<div class="nc-ch"><button type="button" data-h>힌트 주세요</button></div>' : '') +
       '<div class="nc-two"><a class="nc-ask" href="' + ROOT + 'coach/">코치 페이지</a>' + (m && !AUTO[m.k] ? '<button type="button" class="nc-ask" data-ok>다 했어요</button>' : '') + '</div>';

@@ -6,7 +6,7 @@
   if (W.__sodaCoach) return; W.__sodaCoach = 1;
   try { if (W.top !== W) return; } catch (e) { return; }
   var me = D.currentScript && D.currentScript.src || '', i = me.indexOf('assets/coach/load.js'); if (i < 0) return;
-  var ROOT = me.slice(0, i), B = ROOT + 'assets/coach/', V = '?v=319a9e5dc0';
+  var ROOT = me.slice(0, i), B = ROOT + 'assets/coach/', V = '?v=f8f6c197bc';
   function on() { try { var s = JSON.parse(W.localStorage.getItem('soda-portal:session') || 'null'); return !!(s && s.v === 1 && s.sid && s.t && s.exp > Date.now()); } catch (e) { return false; } }
   W.SodaCoachOn = on() ? 1 : 0; W.SodaCoachRoot = ROOT; W.SodaCoachV = V.slice(3);
   if (!on()) { W.dispatchEvent(new Event('soda-coach-off')); return; }
