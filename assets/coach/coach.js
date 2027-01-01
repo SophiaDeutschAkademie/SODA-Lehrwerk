@@ -1,6 +1,6 @@
 /* 눈치코치 · 화면. load.js 가 부르고, 계획과 판단은 plan.js, 변화 훈련의 설명은 form.js, 모의고사는 exam.js 에 있습니다.
    원칙(README 「눈치코치」): 코치가 먼저 제안하고 먼저 알려 주고 먼저 반응한다 · 나무라지 않는다 · 말하는 정도는 「자주」로 고정 · 모의고사 실전 모드에서는 끝날 때까지 나오지 않는다.
-   앱이 기록을 저장하는 순간(localStorage.setItem)을 지켜보므로 앱 코드는 고치지 않습니다. AI 를 부르지 않습니다. */
+   앱이 기록을 저장하는 순간(localStorage.setItem)을 지켜보므로 앱 코드는 고치지 않습니다. 먼저 하는 말은 모두 규칙이고, 학생이 물을 때만 AI 가 답합니다(frage.js). */
 (function (W, D) {
   'use strict';
   var L = W.SodaLern, P = W.SodaCoachPlan.init(L, W.SodaCoachData), FM = W.SodaCoachForm, ROOT = W.SodaCoachRoot, B = ROOT + 'assets/coach/', DATA = W.SodaCoachData;
@@ -55,7 +55,7 @@
     if (face) return;
     face = D.createElement('button'); face.type = 'button'; face.className = 'nc-face'; face.setAttribute('aria-label', '눈치코치 열기'); face.setAttribute('aria-expanded', 'false');
     face.innerHTML = '<img class="nc-fc" src="' + img('face') + '" alt="" width="64" height="64"><img class="nc-body nc-still" src="' + img('body') + '" alt="" width="474" height="600"><span class="nc-3d"></span>';   /* 넓은 화면은 온몸, 좁은 화면은 얼굴 */
-    if (W.matchMedia(WB).matches) live3d($('.nc-3d', face));
+    if (SITE !== 'coach' && W.matchMedia(WB).matches) live3d($('.nc-3d', face));
     bub = D.createElement('button'); bub.type = 'button'; bub.className = 'nc-bub'; bub.hidden = true;
     pan = D.createElement('section'); pan.className = 'nc-pan'; pan.hidden = true; pan.setAttribute('role', 'dialog'); pan.setAttribute('aria-label', '눈치코치');
     D.body.appendChild(pan); D.body.appendChild(bub); D.body.appendChild(face);
@@ -109,6 +109,7 @@
       (nx && !(m && nx === m) ? '<a class="nc-go" href="' + esc(url(nx)) + '">' + esc(goTo(nx)[0]) + ARROW + '</a>' : '') + (g && !last ? '<div class="nc-ch"><button type="button" data-h>힌트 주세요</button></div>' : '') +
       '<div class="nc-two"><a class="nc-ask" href="' + ROOT + 'coach/">코치 페이지</a>' + (m && !AUTO[m.k] ? '<button type="button" class="nc-ask" data-ok>다 했어요</button>' : '') + '</div>';
     pan.hidden = false; face.setAttribute('aria-expanded', 'true'); $('.nc-x', pan).onclick = function () { close(); face.focus(); };
+    if (W.SodaCoach.onopen) W.SodaCoach.onopen(pan, g);
     hint = $('[data-h]', pan); if (hint) hint.onclick = function () { R.hint++; R.t = Date.now(); $('.nc-b', pan).innerHTML = '<p>' + g + '</p>'; hint.parentNode.remove(); };
     hint = $('[data-ok]', pan); if (hint) hint.onclick = function () { close(); P.mark(m.key); check(); };
   }
@@ -197,7 +198,7 @@
   }
 
   /* ── 단어: 지문에서 누르면 바로 알려 준다. 뜻은 미리 만든 자료(gloss/)라 누를 때 비용이 없다 ── */
-  var wm, seenW = {}, paraN = {}, GL = null;
+  var lastW = '', wm, seenW = {}, paraN = {}, GL = null;
   function gloss(lv) { if (W.SodaCoachGloss) { GL = W.SodaCoachGloss; return; } var s = D.createElement('script'); s.src = B + 'gloss/' + lv.toLowerCase() + '.js?v=' + W.SodaCoachV; s.onload = function () { GL = W.SodaCoachGloss; }; D.head.appendChild(s); }
   function unmark() { if (wm && wm.parentNode) { var p = wm.parentNode; while (wm.firstChild) p.insertBefore(wm.firstChild, wm); p.removeChild(wm); p.normalize(); } wm = null; }
   function wordAt(e) {
@@ -209,7 +210,7 @@
   }
   function find(w, no) { var g = GL, l = [w, w.toLowerCase(), w.charAt(0).toUpperCase() + w.slice(1)], t = g && no && g.T[no] || {}, i; if (!g) return null; for (i = 0; i < 3; i++) if (t[l[i]] != null) return g.M[t[l[i]]]; for (i = 0; i < 3; i++) if (g.G[l[i]] != null) return g.M[g.G[l[i]]]; return null; }
   function word(r, o) {
-    var w = r.toString().replace(/^-+|-+$/g, ''), g = find(w, o.no), el = r.startContainer.parentNode.closest('p,.pde'), k = el && el.textContent.slice(0, 30), b = [], extra = '', head, has;
+    var w = lastW = r.toString().replace(/^-+|-+$/g, ''), g = find(w, o.no), el = r.startContainer.parentNode.closest('p,.pde'), k = el && el.textContent.slice(0, 30), b = [], extra = '', head, has;
     unmark(); wm = D.createElement('mark'); wm.className = 'nc-w1'; try { r.surroundContents(wm); } catch (e) { wm = null; }
     if (k && !seenW[k + w]) { seenW[k + w] = 1; paraN[k] = (paraN[k] || 0) + 1; }
     if (o.ko) { b.push(['단락 해석 보기', function () { shut(); o.ko(el); }]); if (paraN[k] === 3) extra = '<p class="nc-of">이 단락에서 세 단어를 물어봤어요. 전체 뜻을 먼저 볼까요?</p>'; else if (g) b = []; }
@@ -336,12 +337,18 @@
       io = new IntersectionObserver(function (e) { var on = e[e.length - 1].isIntersecting; face.hidden = on; if (on) { hide(); close(); } }, { threshold: 0.15 }); io.observe($('.nc-h', box));
     }
     draw(); new MutationObserver(draw).observe(box, { childList: true });
-    D.addEventListener('visibilitychange', function () { if (!D.hidden) { var h = $('.nc-h', box); if (h) h.remove(); } });
+    function again() { var h = $('.nc-h', box); if (h) h.remove(); }
+    D.addEventListener('visibilitychange', function () { if (!D.hidden) again(); }); W.addEventListener('soda-coach-sync', again);
   }
 
-  W.SodaCoach = { P: P, L: L, B: B, ROOT: ROOT, CO: CO, ARROW: ARROW, PAUSE: PAUSE, $: $, all: all, esc: esc, url: url, dt: dt, pc: pc, r10: r10, img: img, act: act, live3d: live3d, live: function (x) { if (x !== undefined) live3 = x; return live3; }, load: load, S: function () { return S; }, TD: function () { return TD; }, nDone: nDone, stepsHTML: stepsHTML, mount: mount, tell: tell, shut: shut, free: free, say: say, words: words, showEv: showEv, gloss: gloss, goTo: goTo, mine: mine, check: check, co: co };
+  W.SodaCoach = { P: P, L: L, B: B, ROOT: ROOT, CO: CO, ARROW: ARROW, PAUSE: PAUSE, $: $, all: all, esc: esc, url: url, dt: dt, pc: pc, r10: r10, img: img, act: act, live3d: live3d, live: function (x) { if (x !== undefined) live3 = x; return live3; }, load: load, S: function () { return S; }, TD: function () { return TD; }, nDone: nDone, stepsHTML: stepsHTML, mount: mount, tell: tell, shut: shut, free: free, say: say, words: words, showEv: showEv, gloss: gloss, goTo: goTo, mine: mine, check: check, co: co, open: open, close: close, face: function () { return face; }, it: function () { return IT; }, last: function () { return last; }, word: function () { return lastW; }, site: function () { return SITE; } };
   function script(f) { var s = D.createElement('script'); s.src = B + f + '?v=' + (W.SodaCoachV || '1'); D.head.appendChild(s); }
+  /* 오늘 계획이 아직 없으면 다른 기기에서 한 것을 잠깐 기다린다(서버가 늦으면 그냥 시작) */
   function start() {
+    var s = P.load(), N = W.SodaCoachNet; if (!N || s.lv && s.days[L.today()]) { begin(); return; }
+    var on = 0, go = function () { if (!on) { on = 1; begin(); } }; N.first.then(go, go); setTimeout(go, s.lv ? 1800 : 4000);
+  }
+  function begin() {
     if (SITE === 'coach') { script('page.js'); return; }
     load(); if (S.hide) return;
     if (SITE === '') { home(); return; }
@@ -349,6 +356,7 @@
     if (SITE === 'exam') { script('exam.js'); return; }
     if (SITE === 'x' || SITE === 'mein-lernen' || SITE === 'konto') return;
     SEEN = {}; TD.list.forEach(function (x) { if (x.d) SEEN[x.key] = 1; });
+    W.addEventListener('soda-coach-sync', function () { SEEN = null; load(); SEEN = {}; if (TD) TD.list.forEach(function (x) { if (x.d) SEEN[x.key] = 1; }); strip(); });
     mount(); strip(); W.matchMedia(WB).addEventListener('change', strip); W.addEventListener('hashchange', function () { setTimeout(push, 80); });
     if (SITE === 'formentrainer') form(); else if (SITE === 'lesetraining') lese(); else other();
     setInterval(check, 30000);

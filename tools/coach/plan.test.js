@@ -34,7 +34,17 @@ for (let i = 0; i < N; i++) {
   set('soda-lese-log', [...Array(r(0, 40))].map(() => ({ id: lv.toLowerCase() + '-' + L.two(r(1, 30)), ts: now - r(1, 30) * D, right: 4, total: 6 })));
   S({ lv, hr, ex: r(0, 3) ? T + r(0, 120) : 0, auto: r(0, 1), off: [r(0, 6)], mx: r(0, 1) ? [[now, 1, 'lesen', 'study', r(10, 30), 30], [now, 2, 'lesen', 'real', r(5, 30), 30]] : [] });
   const d = P.today(), j = d.D.j, t = JSON.stringify(d.D), g = P.goal(P.load()), w = P.week(P.load(), g);
-  is('빈 계획 ' + t, d.D.was.length && d.D.now.length); is('규칙 수', !j || j.r.length <= 2); is('시간 ' + hr + ' ' + P.total(d.D.now) + t, P.total(d.D.now) <= hr * 1.25 + 15); is('글자 ' + t, !/undefined|NaN|null,"t"/.test(t));
+  is('빈 계획 ' + t, d.D.was.length && d.D.now.length); is('규칙 수', !j || j.r.length <= 2); is('시간 ' + hr + ' ' + P.total(d.D.now) + t, P.total(d.D.now) <= hr * 1.25 + 15); is('글자 ' + t, !/undefined|NaN|"(?:t|key)":null/.test(t));
   is('겹침 ' + t, new Set(d.D.now.map(x => x.key)).size === d.D.now.length); is('목표', g.n <= g.all && g.left >= 0 && w.every(x => x.d <= x.n && x.n <= 30)); const q = P.plan(P.load(), g); is('속도', isFinite(q.e) && q.x <= hr / 4);
+}
+/* 5. 여러 기기 합치기 */
+{
+  const day = (d, o) => Object.assign({ was: [{ k: 'wo', key: 'wo', m: 10, ...(d ? { d: 1 } : {}) }, { k: 'le', key: 'le/b1/1', m: 15 }], now: [{ k: 'wo', key: 'wo', m: 10, ...(d ? { d: 1 } : {}) }, { k: 'le', key: 'le/b1/1', m: 15 }], use: 1 }, o);
+  const a = { on: T - 5, lv: 'B1', hr: 60, cf: 10, mk: { 'le/b1/1': 5, x: 9 }, ac: { [T]: 1 }, mx: [[1, 1, 'lesen', 'real', 20, 30]], days: { [T]: day(1, { t: 1 }) } }, b = { on: T - 5, lv: 'B1', hr: 90, cf: 20, mk: { 'le/b1/1': 7 }, ac: { [T - 1]: 1 }, mx: [[1, 1, 'lesen', 'real', 20, 30], [2, 2, 'lesen', 'real', 22, 30]], days: { [T]: day(0, { t: 2 }), [T - 1]: day(1, {}) } };
+  const m = P.merge(a, b), n = P.merge(b, a); is('나중에 바꾼 설정', m.hr === 90 && n.hr === 90); is('마친 것은 둘 다', m.mk['le/b1/1'] === 7 && m.mk.x === 9 && m.mx.length === 2 && m.ac[T] && m.ac[T - 1]);
+  is('공부를 시작한 쪽의 계획', m.days[T].t === 1 && n.days[T].t === 1 && m.days[T - 1]); is('새 기기는 서버의 계획', P.merge({ hr: 60, cf: 99, days: {} }, a).on === a.on && P.merge(a, {}).on === a.on && P.merge(a, null).lv === 'B1');
+  const both = P.merge({ ...a, days: { [T]: day(1, { t: 5 }) } }, { ...a, days: { [T]: (x => { x.now[1].d = 1; return x; })(day(1, { t: 4 })) } }); is('마친 표시를 합침', both.days[T].t === 5 && both.days[T].now[1].d === 1);
+  clear(); S({ cf: 0 }); P.change(s => { s.mk.x = 1; }); is('기록만 바꾸면 설정 시각은 그대로', !P.load().cf); P.change(s => { s.hr = 75; }); is('설정을 바꾸면 시각을 적음', P.load().cf > 0);
+  clear(); S({ ac: { [T - 1]: 1 } }); is('다른 기기에서 어제 공부함', P.params(P.load()).miss === 0);
 }
 console.log('눈치코치 계획 시험 ' + c + '개 통과');

@@ -184,3 +184,10 @@ a.nc-go,a.nc-one,a.nc-sub,a.nc-bk,a.nc-ask{text-decoration:none;box-sizing:borde
 html.nc-strip .soda-theme-btn,html.nc-strip .soda-toc-btn{margin-top:0}
 @media(max-width:999px){.nc-hd{padding-right:54px}}
 .nc-pan .nc-ch{margin-top:6px;padding-top:0;border-top:0}.nc-pan .nc-ch button{color:var(--nc-br)}.nc-pan .nc-b:empty{display:none}
+/* 묻는 한 줄 */
+.nc-f{display:flex;gap:8px;margin-top:12px}.nc-f input{flex:1;min-width:0;height:46px;padding:0 15px;border:1.5px solid var(--nc-line);border-radius:23px;background:transparent;color:var(--nc-ink);font:inherit;font-size:16px}.nc-f input::placeholder{color:var(--nc-mut);opacity:1}
+.nc-f button{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--nc-navy);color:#fff}.nc-f button:disabled{opacity:.45}.nc-f svg{width:20px;height:20px}
+.nc-wait{color:var(--nc-mut)}.nc-b .nc-me{margin-top:10px;margin-bottom:10px}
+.nc-qb{min-height:44px;padding:0;border:0;background:none;color:var(--nc-br);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.nc-cp .nc-face,.nc-cp .nc-bub{display:none!important}.nc-cp .nc-pan{bottom:calc(16px + env(safe-area-inset-bottom));max-height:calc(100vh - 90px)}
+.nc-brd .nc-qb{align-self:flex-start;color:#decdb0}
