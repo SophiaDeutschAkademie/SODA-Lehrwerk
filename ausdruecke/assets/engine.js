@@ -60,6 +60,25 @@
     fill: ['쓰기', '예문의 빈칸에 직접 써요']
   };
 
+  /* ───────── 기기의 독일어 음성 고르기 ─────────
+     기준은 Vokalab(vokalab/index.html 의 VokaTTS score · pick)과 같습니다. 한쪽을 바꾸면 다른 쪽도 고칩니다(ausdruecke.test.js 가 둘을 견줌).
+     기계음이 나는 목소리는 맨 뒤로, 내려받은 고품질 음성과 de-DE 는 앞으로. sel: Vokalab의 음성 설정에서 고른 것, off: 인터넷이 끊겼을 때(온라인 음성을 뒤로). 독일어 음성이 없으면 null */
+  var TOY = /eddy|\bflo\b|grandma|grandpa|\breed\b|rocko|\bsandy\b|shelley|eloquence|bahh|bells|boing|bubbles|cellos|\borgan\b|trinoids|whisper|zarvox|jester|good news|bad news|wobble|superstar|albert|\bfred\b|junior|kathy|ralph/;
+  var VOX = [[/natural|neural/, 500], [/enhanced|premium|erweitert/, 450], [/siri/, 450], [/google/, 300], [/network/, 250], [/\banna\b/, 120], [/katja/, 115], [/conrad|seraphina/, 110],
+    [/florian|vicki|hannah|louisa|maja|amala|killian|christoph|klaus|ralf|tanja|bernd|kasper|gisela|klarissa|leonie|elke|conradine/, 90], [/helena|martin|petra|viktor|markus/, 60], [/hedda|stefan|michael|karsten|marlene/, 40], [/compact/, -30]];
+  function voice(list, sel, off) {
+    var best = null, top = 0;
+    list = [].slice.call(list || []).filter(function (v) { return /^de([-_]|$)/i.test(v.lang || ''); });
+    if (sel && sel !== 'auto') for (var i = 0; i < list.length; i++) if (list[i].voiceURI === sel || list[i].name === sel) return list[i];
+    list.forEach(function (v) {
+      var n = ((v.name || '') + ' ' + (v.voiceURI || '')).toLowerCase(), s = TOY.test(n) ? -1000 : 0;
+      VOX.forEach(function (x) { if (x[0].test(n)) s += x[1]; });
+      s += (/^de[-_]de/i.test(v.lang) ? 30 : /^de[-_]at/i.test(v.lang) ? 10 : 0) + (v.default ? 5 : 0) - (off && v.localService === false ? 800 : 0);
+      if (!best || s > top) { best = v; top = s; }
+    });
+    return best;
+  }
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
   function dayOf(t) { var d = new Date(t); return Math.floor((t - d.getTimezoneOffset() * 60000) / DAY); }
@@ -139,7 +158,7 @@
       put('redemittel', { id: d[8], lv: d[1], de: d[3].join(' / '), all: d[3], ko: d[2], ex: ex, slot: d[4] || '', notes: d[7] ? [['n', d[7]]] : [] }, [d[1], k]);
     });
     /* ── 일상을 위한 MSG ── 번호는 올린 차례(기록의 이름), 보이는 차례는 Teil 과 장의 순서 */
-    var M = A.msg, ord = M.chapters.map(function (c, i) { return i; }).sort(function (a, b) { return M.chapters[a][3] - M.chapters[b][3] || a - b; }), pos = [];
+    var M = A.msg, LIES = M.lies || {}, ord = M.chapters.map(function (c, i) { return i; }).sort(function (a, b) { return M.chapters[a][3] - M.chapters[b][3] || a - b; }), pos = [];
     [1, 2, 3].forEach(function (i) { group('msg', 0, TASTE[i][0], TASTE[i][1], { sub: TASTE[i][2].replace('·', ' · '), lv: TASTE[i][2] }); });
     ord.forEach(function (i, p) { var c = M.chapters[i]; pos[i] = p; group('msg', 1, c[0], dots(c[1]), { no: c[0], sub: c[2], part: c[3] === 1 ? 'Teil 1 · 받아치기' : 'Teil 2 · 끼워넣기' }); });
     M.cards.slice().sort(function (a, b) { return pos[a[1]] - pos[b[1]] || a[0] - b[0]; }).forEach(function (d) {
@@ -332,8 +351,9 @@
       return out.sort(function (a, b) { return b.s - a.s || a.c.de.length - b.c.de.length; });
     }
 
-    /* ── 소리 낼 글 ── 한국어 표시(+ 3격)와 격, 빗금, 줄임표는 빼고 LG 와 jdm. 같은 줄임말은 풀어 읽음 */
+    /* ── 기기의 음성이 읽을 글 ── 한국어 표시(+ 3격)와 격, 빗금, 줄임표는 빼고 LG 와 jdm. 같은 줄임말은 풀어 읽음. 이것으로 모자란 문장은 자료의 lies 에 읽을 글을 적음(msg.js) */
     function say(t) {
+      if (has(LIES, t)) return LIES[t];
       return full(t).replace(/([.,;:!?])\s*\n+/g, '$1 ').replace(/\n+/g, '. ').replace(/\s*\([^)]*[가-힣][^)]*\)/g, '').replace(/\s*\+\s*(?:Akk|Dat|Gen)\.?/g, '').replace(/\s*\+\s*(?:\d\s*)?[가-힣]+/g, '')
         .replace(/\bLG\b/g, 'Liebe Grüße').replace(/([!?])\s*\/\s*/g, '$1 ').replace(/\s*\/\s*/g, ', ').replace(/\s*…\s*([,?.!])/g, '$1').replace(/\s*…$/, '').replace(/\s*…\s*/g, ' ')
         .replace(/^[\s…,.]+/, '').replace(/\s+([,.!?:])/g, '$1').replace(/\s+/g, ' ').trim();
@@ -443,7 +463,7 @@
     return { load: load, rec: rec, box: box, known: known, isDue: isDue, answer: answer, stat: stat, due: due, next: next, run: run, reset: reset, today: T };
   }
 
-  var out = { init: init, records: records, DECKS: DECKS, MODES: MODES, GAP: GAP, GAPL: GAPL, LVN: LVN, SET: SET, SPLIT: SPLIT, RUN: RUN, TASTE: TASTE, MOVED: MOVED, esc: esc, fold: fold, norm: norm, shuffled: shuffled, dayOf: dayOf };
+  var out = { init: init, records: records, DECKS: DECKS, MODES: MODES, GAP: GAP, GAPL: GAPL, LVN: LVN, SET: SET, SPLIT: SPLIT, RUN: RUN, TASTE: TASTE, MOVED: MOVED, esc: esc, fold: fold, norm: norm, shuffled: shuffled, dayOf: dayOf, voice: voice };
   if (typeof module === 'object' && module.exports) module.exports = out;
   else W.AusdE = out;
 })(typeof window !== 'undefined' ? window : globalThis);

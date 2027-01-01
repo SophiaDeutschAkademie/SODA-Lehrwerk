@@ -202,10 +202,32 @@ function env(o, day) {
   ok(e.R.run('', Object.fromEntries(r.map(c => [c.uid, 1])), rnd).every(c => !u.has(c.uid)), '이어서 할 때 방금 답한 카드는 나오지 않음');
 }
 
-/* 7. 녹음: 적힌 파일이 있고 남는 파일이 없는지 */
-const mp3 = new Set(fs.readdirSync(path.join(ROOT, 'ausdruecke/audio')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
-Object.keys(TON).forEach(t => ok(mp3.has(TON[t]), '녹음 파일이 없음: ' + t));
-const used = new Set(Object.values(TON)); mp3.forEach(f => ok(used.has(f), '쓰지 않는 녹음 파일: ' + f + '.mp3'));
+/* 7. 소리: 여덟 묶음 모두 기기의 독일어 음성으로 읽음(2027.01.01). 음성 파일을 부르지 않는지, 읽을 글에 표시가 남지 않는지, 음성을 고르는 기준이 Vokalab과 같은지 */
+{
+  ok(!/ton\.js|AUSD_TON|new Audio|<audio|\.mp3/.test(rd('ausdruecke/index.html') + rd('ausdruecke/assets/app.js') + rd('ausdruecke/assets/engine.js')), '표현 카드가 음성 파일을 부름');
+  const M = window.AUSD.msg, msg = new Set(M.cards.flatMap(c => [c[4], ...c[6].map(l => l[1])])), alle = new Set(msg);
+  E.ALL.forEach(c => [c.de, ...(c.all || []), ...c.ex.map(l => l[1])].forEach(t => alle.add(t)));
+  alle.forEach(t => { const z = E.say(t); ok(z && E.say(z) === z && !/[가-힣…\/+\[\]{}\n]/.test(z), '읽을 글에 표시가 남음: ' + t + ' → ' + z); });
+  msg.forEach(t => ok(!/\d\.(\s|$)|\d,\d|\bbzw\.|\bz\. ?B\./.test(E.say(t)), '기기의 음성이 다르게 읽을 수 있음(msg.js 의 lies 에 읽을 글을 적음): ' + t));
+  Object.keys(M.lies).forEach(t => ok(msg.has(t) && M.lies[t] !== t, 'msg.js 의 lies 에 카드에 없는 문장이 있음: ' + t));
+
+  const src = rd('vokalab/index.html'), i = src.indexOf('window.VokaTTS = (function(){'), code = src.slice(i, src.indexOf('\n})();', i) + 6), nix = () => {};
+  const v = (name, lang, uri, online) => ({ name, lang, voiceURI: uri || name, localService: !online }), ko = v('Yuna', 'ko-KR', 'com.apple.voice.compact.ko-KR.Yuna');
+  const ios = [ko, v('Eddy(독일어(독일))', 'de-DE', 'com.apple.eloquence.de-DE.Eddy'), v('할머니(독일어(독일))', 'de-DE', 'com.apple.eloquence.de-DE.Grandma'), v('Anna', 'de-DE', 'com.apple.voice.compact.de-DE.Anna')];
+  const edge = [v('Microsoft Heami - Korean (Korean)', 'ko-KR'), v('Microsoft Ingrid Online (Natural) - German (Austria)', 'de-AT', '', 1), v('Microsoft Leni Online (Natural) - German (Switzerland)', 'de-CH', '', 1), v('Microsoft Hedda - German (Germany)', 'de-DE'), v('Microsoft Katja Online (Natural) - German (Germany)', 'de-DE', '', 1)];
+  [[ios, 'Anna'], [[...ios, v('Petra(프리미엄)', 'de-DE', 'com.apple.voice.premium.de-DE.Petra')], 'Petra(프리미엄)'], [ios, '할머니(독일어(독일))', 'com.apple.eloquence.de-DE.Grandma'], [ios, 'Anna', '없어진 음성'],
+   [[v('한국어 대한민국', 'ko_KR'), v('독일어 오스트리아', 'de_AT'), v('독일어 독일', 'de_DE')], '독일어 독일'], [edge, 'Microsoft Katja Online (Natural) - German (Germany)'], [edge, 'Microsoft Hedda - German (Germany)', null, 1],
+   [[v('Google 한국의', 'ko-KR', '', 1), v('Google Deutsch', 'de-DE', '', 1)], 'Google Deutsch', null, 1], [[ko, v('Dena', 'den-US')], undefined], [[], undefined]].forEach(([list, soll, sel, off]) => {
+    const w = { speechSynthesis: { getVoices: () => list, addEventListener: nix }, SpeechSynthesisUtterance: nix, addEventListener: nix };
+    require('vm').runInNewContext(code, { window: w, document: { addEventListener: nix }, localStorage: { getItem: k => k === 'voka-tts-voice' ? sel || null : null }, navigator: { onLine: !off, userAgent: '' }, setTimeout: nix });
+    eq([(X.voice(list, sel, off) || {}).name, (w.VokaTTS.pick() || {}).name], [soll, soll], '기기의 음성 고르기(표현 카드, Vokalab): ' + list.map(x => x.name));
+  });
+
+  /* 예전 녹음은 찾아보기만 씀: 표에 적힌 파일이 있고 남는 파일이 없는지 */
+  const mp3 = new Set(fs.readdirSync(path.join(ROOT, 'ausdruecke/audio')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
+  Object.keys(TON).forEach(t => ok(mp3.has(TON[t]), '녹음 파일이 없음: ' + t));
+  const used = new Set(Object.values(TON)); mp3.forEach(f => ok(used.has(f), '표에 없는 녹음 파일: ' + f + '.mp3'));
+}
 
 /* 8. 옛 주소: 폴더마다 넘기는 페이지 하나만 있고 알맞은 묶음으로 감(ausdruecke/tools/umzug.py). 앞의 둘은 Vokalab으로 */
 [['verben-mit-praepositionen', 'vokalab', '#verben'], ['nomen-verb-verbindungen', 'vokalab', '#nomen'], ['redemittel', 'ausdruecke', '#/redemittel'], ['kuerze-wuerze', 'ausdruecke', '#/msg'], ['business-deutsch', 'ausdruecke', '#/business']].forEach(([f, app, k]) => {
