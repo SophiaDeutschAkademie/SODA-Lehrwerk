@@ -441,6 +441,34 @@ details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--acc-2)
   .abar{padding:8px 12px;gap:10px;flex-wrap:wrap}
   .mrow{grid-template-columns:72px minmax(0,1fr) auto}
 }
+@media (max-width:640px){
+  /* 정답 표: SODA-Goethe · SODA-TELC처럼 문제 아래에 내 답과 정답을 나란히 놓고, 근거(.bel)는 그 아래 한 줄 전체에 둡니다.
+     답이 길면(tr.lang) 내 답과 정답도 위아래로 놓습니다. 정답 화면(.sol)에는 내 답과 ✓/✗가 없습니다 */
+  table.rv,table.rv tbody{display:block}
+  table.rv thead{display:none}
+  table.rv tr{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr) auto;column-gap:8px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+  table.rv td{display:block;border:0;padding:0;overflow-wrap:break-word;hyphens:auto}
+  table.rv td.n{width:auto;grid-row:1 / span 2;padding-left:4px}
+  table.rv td.rvq{grid-column:2 / 4;padding-bottom:5px}
+  table.rv td.g{grid-column:2;grid-row:2}
+  table.rv td.l{display:contents}
+  table.rv .ca{grid-column:3;grid-row:2;min-width:0;overflow-wrap:break-word;hyphens:auto}
+  table.rv .bel{grid-column:2 / -1;min-width:0;overflow-wrap:break-word;margin-top:5px}
+  table.rv td.g::before,table.rv .ca::before{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+  table.rv td.g::before{content:"Ihre Antwort"}
+  table.rv .ca::before{content:"Lösung"}
+  table.rv td.m,table.rv td.m.r{width:auto;min-width:26px;grid-column:4;grid-row:1 / span 2;align-self:center}
+  table.rv .rate{flex-direction:column}
+  table.rv tr.lang{grid-template-columns:26px minmax(0,1fr) auto}
+  table.rv tr.lang td.rvq{grid-column:2}
+  table.rv tr.lang td.m{grid-column:3}
+  table.rv tr.lang .ca{grid-column:2 / -1;grid-row:3;margin-top:5px}
+  table.rv.sol tr{grid-template-columns:26px minmax(0,1fr)}
+  table.rv.sol td.rvq,table.rv.sol .ca{grid-column:2}
+  table.rv.sol .ca{grid-row:2;margin-top:0}
+  table.rv tr.tp{display:block;padding:0;border:0}
+  table.rv tr.tp td{padding:7px 8px}
+}
 @media (max-width:400px){
   .top .logo{display:none}
   .top .id{padding-left:0;border-left:0}
@@ -1666,9 +1694,9 @@ function finishModule(){
 /* ---------- results ---------- */
 function bel(b){ if (!b) return ''; const s = String(b); return /^(Text:|Grafik|Signal|Abschnitt|„|[A-ZÄÖÜ][A-Za-zÄÖÜäöüß. -]{1,30}: „)/.test(s) ? s : 'Beleg: „' + s + '“'; }
 function reviewTable(r, res, solutions){
-  let x = '<table class="rv"><thead><tr><th>Nr.</th><th>Aufgabe</th>' + (solutions ? '' : '<th>Ihre Antwort</th>') + '<th>Lösung</th>' + (solutions ? '' : '<th></th>') + '</tr></thead><tbody>';
+  let x = '<table class="rv' + (solutions ? ' sol' : '') + '"><thead><tr><th>Nr.</th><th>Aufgabe</th>' + (solutions ? '' : '<th>Ihre Antwort</th>') + '<th>Lösung</th>' + (solutions ? '' : '<th></th>') + '</tr></thead><tbody>';
   r.forEach((tk, ti) => {
-    x += '<tr class="tp"><td colspan="' + (solutions ? 3 : 5) + '">Aufgabe ' + (ti + 1) + ' · ' + esc(tk.label) + (solutions ? '' : ' · ' + tk.pts + ' / ' + tk.max) + '</td></tr>';
+    x += '<tr class="tp"><td colspan="' + (solutions ? 3 : 5) + '">Aufgabe ' + (ti + 1) + ' · ' + esc(tk.label) + (solutions ? '' : '\u00a0· ' + tk.pts + '\u00a0/\u00a0' + tk.max) + '</td></tr>';
     tk.items.forEach(it => {
       let mark = it.ok ? '✓' : '✗', cls = it.ok ? 'ok' : 'no';
       if (!solutions && it.ovr){
@@ -1676,8 +1704,9 @@ function reviewTable(r, res, solutions){
         mark = '<span class="rate" data-k="' + esc(it.ovr) + '"><button type="button" data-v="1" class="' + (it.ok ? 'on' : '') + '" aria-pressed="' + it.ok + '" aria-label="richtig">✓</button><button type="button" data-v="0" class="no' + (!it.ok ? ' on' : '') + '" aria-pressed="' + !it.ok + '" aria-label="falsch">✗</button></span>';
         if (sv == null) cls += ' auto';
       }
+      if (String(it.ca).length > 36 || String(it.ua || '').length > 36) cls += ' lang';   // 휴대폰에서 내 답과 정답을 나란히 놓기에 긴 답
       x += '<tr class="' + (solutions ? '' : cls) + '"><td class="n">' + esc(it.nr) + '</td><td class="rvq">' + esc(it.q || '') + '</td>' + (solutions ? '' : '<td class="g">' + esc(it.ua) + '</td>') +
-        '<td>' + esc(it.ca) + (it.falle ? '<span class="bel">Achtung: ' + esc(it.falle) + '</span>' : '') + (it.bel ? '<span class="bel">' + esc(bel(it.bel)) + '</span>' : '') + '</td>' +
+        '<td class="l"><span class="ca">' + esc(it.ca) + '</span>' + (it.falle ? '<span class="bel">Achtung: ' + esc(it.falle) + '</span>' : '') + (it.bel ? '<span class="bel">' + esc(bel(it.bel)) + '</span>' : '') + '</td>' +
         (solutions ? '' : '<td class="m' + (it.ovr ? ' r' : '') + '">' + mark + '</td>') + '</tr>';
     });
   });
