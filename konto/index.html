@@ -467,10 +467,11 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
       });
     });
   }
-  /* 포탈 로그인과, 그 로그인으로 받아 둔 것(저장 토큰, SODA GRAMMATIK 출입증)을 지웁니다.
+  /* 포탈 로그인과, 그 로그인으로 받아 둔 것(저장 토큰, SODA GRAMMATIK 출입증, 눈치코치 출입표)을 지웁니다.
      포탈 로그인 화면에서 켜 둔 자동 로그인(soda-portal:auto)도 끕니다. 그대로 두면 여기서 로그아웃해도 포탈을 열 때 다시 로그인됩니다. sid: 지금 로그인하는 학생. 그 학생이 켜 둔 것이면 그대로 둡니다 */
   function dropPortal(sid) {
     lsSet(PKEY, null); lsSet('soda-portal:sync', null); lsSet('soda-portal:gk', null);
+    if (!sid || (lsGet('soda-portal:nk') || {}).sid !== sid) lsSet('soda-portal:nk', null); /* 눈치코치의 출입표(30일). 다른 학생의 것이면 지웁니다 */
     if (!sid || (lsGet('soda-portal:auto') || {}).sid !== sid) lsSet('soda-portal:auto', null);
   }
   /* 로그인 정보를 남기고 학습 기록을 이 학생으로 맞춥니다. '' 되었음, 'admin' 선생님 확인 파일이 없는 관리자, 'store' 브라우저가 저장하지 못함 */
