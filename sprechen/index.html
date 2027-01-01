@@ -164,6 +164,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .cover .lockhint svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cover .members{margin:2px 0 0;padding:14px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;font-size:13.5px;line-height:1.7;color:var(--muted);max-width:34em;text-align:left}
 .cover .members b{color:var(--ink-2);font-weight:600}
+.cover .gast{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted);max-width:34em}
+.cover .gast b{color:var(--ink-2);font-weight:600}
+.gast a{color:var(--acc);font-weight:600;white-space:nowrap}
 .cover .demo{position:relative;border-radius:22px;padding:20px;background:linear-gradient(180deg,var(--demo-a),var(--demo-b));border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 var(--hi);display:flex;flex-direction:column;gap:12px;backdrop-filter:blur(6px)}
 .cover .demo .dh{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--line-2)}
 .cover .demo .live{display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.04em}
@@ -690,6 +693,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
         <span class="lockhint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span id="lockText">수강생 전용 · 로그인 필요</span></span>
       </div>
       <p class="members"><b>소피아 독일어학원 수강생을 위한 페이지입니다.</b> 학원에서 받은 아이디와 비밀번호로 로그인해야 이용할 수 있습니다. 학습 포탈에 로그인한 상태라면 여기서 다시 로그인하지 않습니다. 모의고사 말하기는 자격증 대비반 수강생만, 챕터 말하기는 비밀번호로 연 챕터만 할 수 있습니다.</p>
+      <p class="gast" id="gast"><b>수강생이 아니신가요?</b> 자격증 대비반에 등록하면 모의고사 말하기를 연습할 수 있습니다. <a data-kurs href="https://www.sophiadeutsch.com/zertifikat.html" target="_blank" rel="noopener" aria-label="자격증 대비반 보기 (소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/sprechen" data-goatcounter-title="자격증 대비반 보기 · SODA Sprechen">자격증 대비반 보기 →</a></p>
     </div>
     <aside class="demo" aria-hidden="true">
       <div class="dh"><span class="live"><i></i>연습 화면 예시</span><span class="clk">03:00</span></div>
@@ -721,6 +725,7 @@ html.ueb #exHelp>p.kb:first-child{margin-top:0}
     <p class="err" id="loginErr" role="alert"></p>
     <p class="muted small" id="loginVia" hidden>학습 포탈 아이디로 들어가려면 <a id="lnkPortal" href="/SODA-LERNPORTAL/">학습 포탈에서 로그인</a>을 누르십시오. 로그인하면 이 화면으로 돌아와 바로 열리고, 12시간 동안 다시 묻지 않습니다.</p>
     <p class="muted small">로그인하면 나에게 열린 연습이 나옵니다. 모의고사 말하기는 자격증 대비반 수강생만, 챕터 말하기는 비밀번호로 연 챕터만 할 수 있습니다. 연습 횟수는 아이디별로 Teil마다 최대 2회이고, 서버에 기록되어 새로고침, 창 닫기, 다른 기기에서도 다시 얻을 수 없습니다. 추가 연습이 필요하면 선생님께 말씀해 주십시오.</p>
+    <p class="muted small gast">수강생이 아니어도 수업 안내를 볼 수 있습니다. <a data-kurs href="https://www.sophiadeutsch.com/zertifikat.html" target="_blank" rel="noopener" aria-label="자격증 대비반 보기 (소피아 독일어학원 홈페이지, 새 창)" data-goatcounter-click="kurs/sprechen" data-goatcounter-title="자격증 대비반 보기 · SODA Sprechen">자격증 대비반 보기 →</a></p>
     <p class="muted small" id="loginState"></p>
   </form>
 </section>
@@ -9759,6 +9764,7 @@ async function portalLogin(force) {
     applyLogin(u, c.pw);
     portalNote('', '');
     $('#lockText').textContent = '학습 포탈 로그인됨 · ' + u.id;
+    $('#gast').hidden = true;   // 수강생에게는 수업 안내를 보이지 않습니다
     if (!$('#v-login').hidden) renderToc();
     flushUnsent();
   } catch (e) {
@@ -9806,6 +9812,7 @@ function logout() {
   S.user = null; S.pw = ''; S.rec = null; S.name = ''; S.cur = null; S.openEx = null; S.kap = '';
   $('#inPw').value = '';
   $('#lockText').textContent = '수강생 전용 · 로그인 필요';
+  $('#gast').hidden = false;
   portalNote('', portalForget() ? '' : (portalCreds() ? '로그아웃했습니다. 학습 포탈에는 계속 로그인되어 있어서, 이 페이지를 새로 열면 말하기 연습에 다시 자동으로 로그인됩니다. 완전히 로그아웃하려면 학습 포탈에서 로그아웃하십시오.' : ''));
   portalHint();
   show('v-login');
