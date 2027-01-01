@@ -240,6 +240,17 @@
     if (pl) out.push('p');
     return out;
   }
+  /* 관사를 고르는 문항(정관사 · kein · 소유관사)에서 단수로도 복수로도 읽히는 명사: 문장과 명사 꼴이 같은데 관사(끝)만 다르면
+     두 답이 모두 맞으므로 그 칸에는 내지 않습니다(dem · den Jungen, das · die Fenster, des · der Taxis …, 2027.01.01).
+     1격은 동사의 수(ist · sind)가 갈라 주고, ein은 복수가 없어서 그대로 둡니다 */
+  function twoWay(t, n, num, kind) {
+    if (t.c === 'N' || kind === 'ein' || n.g === 'p' || !n.pl) return false;
+    var o = num === 'p' ? 'sg' : 'p', here = num === 'p' ? t.pl : t.sg, there = o === 'p' ? t.pl : t.sg;
+    if (there && there !== here) return false;
+    if (nform(n, t.c, num) !== nform(n, t.c, o)) return false;
+    var tab = kind === 'def' ? DEF : EIN;
+    return tab[t.c][gkey(n, num)] !== tab[t.c][gkey(n, o)];
+  }
 
   function artForm(kind, c, gk, owner, word) {
     if (kind === 'def') return DEF[c][gk];
@@ -271,7 +282,10 @@
         if (!nounOK(t, n) || !kindOK(t, n, kind) || (needAdj && !adjFor(t, n).length)) return;
         /* 가족 + 형용사는 소유관사(meinen kleinen Bruder)나 Ich habe einen …에서만: den jungen Sohn · junge Töchter는 어색함 */
         if (needAdj && n.cats.indexOf('family') >= 0 && (kind === 'def' || kind === 'dies' || kind === 'none')) return;
-        numsFor(n, t, kind).forEach(function (num) { if (!tg || gkey(n, num) === tg.gk) cand.push([n, num]); });
+        numsFor(n, t, kind).forEach(function (num) {
+          if (!needAdj && twoWay(t, n, num, kind)) return;   /* 관사가 빈칸인 연습만: 형용사 연습은 관사가 수를 보여 줌 */
+          if (!tg || gkey(n, num) === tg.gk) cand.push([n, num]);
+        });
       });
       if (!cand.length) continue;
       var x = pick(R, cand);
