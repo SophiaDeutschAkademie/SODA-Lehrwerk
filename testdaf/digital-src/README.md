@@ -43,6 +43,10 @@ python3 digital-src/build-digital.py --offline "/경로/TestDaF Modelltest 2 dig
 - 제출: 학습 포탈에 로그인한 브라우저에서만 됩니다(`../../assets/portal-login.js`, 이름은 포탈 아이디). 시작 화면에 로그인 안내와 로그인 줄(`loginHTML`)이 있고, 로그인하지 않으면 제출 버튼이 꺼지고(`data-portal-gate`) 자동 제출도 하지 않습니다. 영역이 끝나면 자동 제출합니다. 결과 화면의 「선생님께 제출하기」로 다시 보낼 수 있습니다. 주소는 SODA-Goethe의 `tools/제출 받기/Code.gs`(Apps Script)와 같고 형식은 `kind:'modelltest'`, `exam:'TestDaF'`, `module`은 Lesen·Hören·Schreiben·Sprechen입니다. 말하기는 녹음 길이와 메모만 보내고 녹음 파일은 보내지 않습니다(제출 받기 스크립트가 PDF 말고는 파일을 받지 않습니다).
 - Modelltest 페이지(`index.html#dN`) 맨 아래 「결과 제출하기」: 이 브라우저에 저장된 그 Modelltest의 결과(`.result`)를 한 통의 메일로 보냅니다(`module:'Ergebnisse'`, 메일 제목 「[SODA Modelltest] TestDaF Modelltest N · Ergebnisse · 아이디」). 학습 포탈에 로그인했고 마친 영역이 하나 이상 있을 때만 버튼이 켜집니다. 영역마다 결과 화면과 같은 내용(`resultText`)을 넣기 위해, 시험 화면은 결과를 저장할 때 그 글을 `.result`의 `text`로 함께 저장합니다(그 전에 저장된 결과는 점수·글·녹음 길이만 담은 짧은 글). 보낸 뒤에는 영역마다 `.result.sent`와 `mtN.alle.sent`(마지막 제출 시각)를 남깁니다.
 
+## 수업 안내 링크 (2027.01.01)
+
+「이 시험 수업 보기」를 누르면 학원 홈페이지의 TestDaF 대비반 안내(https://www.sophiadeutsch.com/testdaf.html)가 새 창으로 열립니다. 목록 페이지에는 표지의 맨 아래 줄, 목록의 안내 글 아래, Modelltest 화면의 맨 끝에 있고(`build-index.py`의 `KURS`), 시험 화면에는 영역별 결과와 전체 시험 결과의 맨 아래에만 있습니다(`template.html`의 `kurs()`). 단일 파일에는 넣지 않습니다. 주소나 글자를 바꿀 때는 두 곳을 함께 고치고 다시 만듭니다. 누른 횟수는 접속 집계(GoatCounter)에 `kurs/testdaf`(목록), `kurs/testdaf/ergebnis`(결과 화면)로 남습니다. Goethe · telc의 같은 링크는 SODA-Goethe와 SODA-TELC의 `tools/kurs-link.py`가 넣습니다.
+
 ## 새 Modelltest 추가
 
 1. `data/mt1.json`과 같은 형식으로 `data/mtN.json`을 만들고 음성을 `../audio/N/`에 넣습니다. 지금 열려 있는 것은 Modelltest 1–5이고, 6–10은 음성이 없어 「작업 중」입니다. 음성이 아직 없는 회차는 `data/`에 넣지 않고 아래 「작업 중인 회차 열기」를 따릅니다. 번호는 아라비아 숫자로 적습니다.
