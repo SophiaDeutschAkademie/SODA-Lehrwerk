@@ -785,6 +785,8 @@ def cmd_prune(args):
     for p in want(args):
         L = parse(src_path(p['id'])); mp = amap(p['id'])
         need = {who + '|' + t for who, ts in audio_items(L) for t in ts}
+        if p['typ'] == 'lektion':                                       # 복습과 단계 평가는 과의 음성을 함께 쓴다(sib_audio): 그 줄은 남긴다
+            need |= {who + '|' + t for q in pages() if q['lv']['id'] == p['lv']['id'] and q['typ'] != 'lektion' and os.path.exists(src_path(q['id'])) for who, ts in audio_items(parse(src_path(q['id']))) for t in ts}
         gone = [k for k in mp if k not in need]
         for k in gone:
             f = os.path.join(ton_ort.ordner(BUCH, p['id']), mp.pop(k) + '.mp3')
@@ -813,12 +815,20 @@ def missing_audio(ps):
 
 def cmd_tts(name, args):
     os.makedirs(os.path.join(T, 'tts'), exist_ok=True)
-    todo = missing_audio(want(args)); by = {}
+    todo = missing_audio(want(args)); by = {}; schon = set()
+    for g in glob.glob(os.environ.get('SODA_GEPLANT') or '-'):          # 다른 교재에서 지금 만드는 대본
+        j = json.load(open(g, encoding='utf-8')); schon |= {(j['voice_id'], tuple(x['parts'])) for x in j['items']}
     for it in todo:
-        by.setdefault(it['who'], []).append(it)
+        k = (CAST[it['who']]['voice'], tuple(it['parts']))
+        if k in schon:                                                  # 같은 줄은 한 번만 만들고 나머지 과에는 복사한다 (tools/ton_kopie.py)
+            continue
+        schon.add(k); by.setdefault(it['who'], []).append(it)
     plan = []; total = 0
     for who in CAST:
-        items = by.get(who, []); ln = [len(' '.join(x['parts'])) + len(PAUSE) for x in items]; ges = sum(ln)
+        items = by.get(who, [])
+        if not items:
+            continue
+        ln = [len(' '.join(x['parts'])) + len(PAUSE) for x in items]; ges = sum(ln)
         n = max(1, math.ceil(ges / MAXCHARS), math.ceil(len(items) / MAXLINES))
         while n > 1 and ges / n < 2100:                              # 글을 파일로 넘기려면(sha256:…) 묶음이 2,000자를 넘어야 한다
             n -= 1

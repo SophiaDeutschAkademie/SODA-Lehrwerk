@@ -1,0 +1,26 @@
+{
+ "job": "jmf_n_01",
+ "who": "N",
+ "voice": "Toni",
+ "voice_id": "tR9bEXIX9ixlxSis0fqv",
+ "items": [
+  {
+   "pid": "a2-1/4",
+   "who": "N",
+   "parts": [
+    "das Erdgeschoss, die Erdgeschosse.",
+    "Im Erdgeschoss ist die Kundentoilette."
+   ]
+  },
+  {
+   "pid": "b1-1/4",
+   "who": "N",
+   "parts": [
+    "Was bedeutet dieses Zeichen?"
+   ]
+  }
+ ],
+ "script": "Also. [pause] das Erdgeschoss, die Erdgeschosse. Im Erdgeschoss ist die Kundentoilette. [pause] Was bedeutet dieses Zeichen? [pause] Gut.",
+ "tail": "Gut.",
+ "head": "Also."
+}
