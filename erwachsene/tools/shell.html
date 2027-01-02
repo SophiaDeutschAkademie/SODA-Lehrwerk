@@ -54,6 +54,9 @@ h1{margin-top:10px;font-weight:800;font-size:clamp(34px,8.6vw,58px)/*고정*/;li
 .cta{margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:24px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:calc(16px*var(--fz));line-height:1.2;text-decoration:none}
 .btn:active{transform:translateY(1px)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn.zweit{background:none;border:1.5px solid var(--sand);color:var(--ink);padding:0 22px}
+.btn.zweit b{margin-left:8px;min-width:24px;padding:2px 7px;border-radius:12px;background:var(--fill);color:var(--on-fill);font-family:var(--de);font-size:13.5px/*고정*/;line-height:1.4;text-align:center}
 .hero .a2hs-btn{margin-top:10px}
 html[data-theme="dark"] .hero .a2hs-btn{color:var(--ink2)}
 .note{margin-top:16px;padding-left:12px;border-left:3px solid var(--accent);font-size:calc(14px*var(--fz));line-height:1.55;color:var(--ink2)}
@@ -199,7 +202,7 @@ footer a{text-underline-offset:3px}
       <h1>__TITEL__</h1>
       <p class="sub" lang="de">__SUB__</p>
       <p class="lead">__LEAD__</p>
-      <p class="cta"><a class="btn" href="#inhalt">목차 보기</a></p>
+      <p class="cta"><a class="btn" href="#inhalt">목차 보기</a><a class="btn zweit" href="woerter/" data-wdh>낱말 복습</a></p>
       <p class="note"><!--NOTE--></p>
     </header>
     <figure class="titelbild"><img src="../erwachsene/img/titel/__ID__.webp" alt="__BILD_ALT__" width="1200" height="900" decoding="async" fetchpriority="high"></figure>
@@ -287,7 +290,7 @@ footer a{text-underline-offset:3px}
   function lies(){
     var o=null,alt=__ALT__,L={};
     try{o=JSON.parse(localStorage.getItem('__STORE__')||'null')}catch(e){}
-    if(o&&o.l)return o.l;
+    if(o&&o.l&&(Object.keys(o.l).length||!alt.length))return o.l;
     alt.forEach(function(k){
       try{var a=(JSON.parse(localStorage.getItem(k)||'{}').l)||{};
         Object.keys(a).forEach(function(id){if(!/^(a1|a2|b1)-/.test(id))return;if(!L[id]||(a[id].t||0)>(L[id].t||0))L[id]=a[id]})}catch(e){}
@@ -308,7 +311,14 @@ footer a{text-underline-offset:3px}
       a.textContent=lastFin===items.length-1&&!now?'처음부터 다시 보기':link.textContent+(now?' 이어서 하기':' 시작하기');
     });
   }
-  mark();window.addEventListener('pageshow',mark);
+  /* 오늘 복습할 낱말 수 (assets/lehrbuch/wort.js 가 기록 안 b 에 「단계.다시 볼 날」로 남긴 것) */
+  function wdh(){
+    var a=d.querySelector('[data-wdh]'),n=0,t=new Date(),o=null;if(!a)return;t=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5);
+    try{o=(JSON.parse(localStorage.getItem('__STORE__')||'{}')||{}).b}catch(e){}
+    if(o&&typeof o==='object')Object.keys(o).forEach(function(k){var l=o[k]||{};Object.keys(l).forEach(function(w){var v=String(l[w]).split('.');if(+v[0]<6&&+v[1]<=t)n++})});
+    a.innerHTML='낱말 복습'+(n?'<b>'+n+'</b>':'');
+  }
+  mark();wdh();window.addEventListener('pageshow',function(){mark();wdh()});
 })();
 </script>
 <script id="soda-analytics" data-goatcounter="https://sodadeutsch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

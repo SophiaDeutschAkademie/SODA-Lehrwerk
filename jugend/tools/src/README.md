@@ -36,6 +36,8 @@ p: 문단
 == wortschatz
 -- gruppe 독일어 이름 | 한국어 이름
 der Name, die Namen | 뜻 | 예문 | 예문 뜻       복수만 있으면 "die Eltern (Pl.)", 모음이 바뀌는 동사는 "lesen (du liest, er liest)"
+-- mehr 독일어 이름 | 한국어 이름       더 알아 둘 낱말. 쓰는 법은 gruppe 와 같고 gruppe 들 뒤에 둡니다. 화면에는 접혀 있고,
+                                      음성이 없어도 과가 열립니다(듣기 단추만 나오지 않음). 이름이 「Mehr Wörter」 하나면 묶음 제목이 보이지 않습니다
 -- bilder
 der Name, die Namen: 그림 설명(영어)            여섯 개씩 한 장에 그립니다
 -- tafel 제목 | 부제

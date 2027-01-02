@@ -18,8 +18,10 @@ T = os.path.dirname(os.path.abspath(__file__))
 J = os.path.dirname(T)
 ROOT = os.path.dirname(J)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import lehrbuch         # 훈련표, 도달 확인, 낱말 복습 (두 도구가 함께 씀)
 import ton_ort          # 과 음성은 저장소 SODA-Lehrwerk-AUDIO 에 있다
 BUCH = 'erwachsene'          # 그 저장소의 폴더
+TR = lehrbuch.training(T)          # 과마다 하는 훈련 (training.json)
 SITE = 'https://sophiadeutschakademie.github.io/SODA-Lehrwerk/'
 SR = 44100
 PAUSE = os.environ.get('SODA_PAUSE', ' [pause] ')          # 줄 사이에 넣는 쉼 표시
@@ -277,8 +279,8 @@ def parse(path):
                     blk.update(inst=arg, items=[])
                 elif t == 'kultur':
                     blk.update(titel=arg, p=[], items=[])
-                elif t == 'gruppe':
-                    blk.update(de=f[0], ko=f[1] if len(f) > 1 else '', items=[])
+                elif t in ('gruppe', 'mehr'):          # mehr: 더 알아 둘 낱말. 접어 두고, 음성이 아직 없어도 화면을 연다
+                    blk.update(t='gruppe', plus=t == 'mehr', de=f[0], ko=f[1] if len(f) > 1 else '', items=[]); t = 'gruppe'
                 elif t == 'bilder':
                     blk.update(map=[])
                 elif t == 'aussprache':
@@ -761,17 +763,20 @@ def check_one(L, p):
 
 
 def cmd_check(args):
-    tot = 0; bad = 0
+    tot = 0; bad = 0; warten = 0; wz = 0
     for p in want(args):
         L = parse(src_path(p['id'])); errs = check_one(L, p); bad += len(errs)
         its = audio_items(L); ch = sum(len(t) for _, ts in its for t in ts); tag = len(its) * len(PAUSE); tot += ch + tag
         by = {}
         for who, ts in its:
             by[who] = by.get(who, 0) + sum(len(t) for t in ts)
-        words = sum(len(b['items']) for b in L['secs'].get('wortschatz', []) if b['t'] == 'gruppe')
-        print('%-18s 음성 %3d줄 글자 %5d(+쉼 %4d)  단어 %2d  %s%s' % (p['id'], len(its), ch, tag, words, ' '.join('%s %d' % kv for kv in sorted(by.items(), key=lambda x: -x[1])),
+        words = sum(len(b['items']) for b in L['secs'].get('wortschatz', []) if b['t'] == 'gruppe' and not b.get('plus')); mehr = [w for b in L['secs'].get('wortschatz', []) if b['t'] == 'gruppe' and b.get('plus') for w in b['items']]; mp = amap(p['id'])
+        offen = sum(1 for w in mehr for t in (lemma_info(w['lemma'])[3], w['bsay']) if not aid(mp, p['id'], 'N', t)); warten += offen; wz += sum(len(t) + 1 for w in mehr for t in (lemma_info(w['lemma'])[3], w['bsay']) if not aid(mp, p['id'], 'N', t))
+        print('%-18s 음성 %3d줄 글자 %5d(+쉼 %4d)  단어 %2d%s  %s%s' % (p['id'], len(its), ch, tag, words, (' + %2d' % len(mehr)) if mehr else '', ' '.join('%s %d' % kv for kv in sorted(by.items(), key=lambda x: -x[1])),
                                                               ('\n   !! ' + '; '.join(errs)) if errs else ''))
     print('음성 글자(쉼 포함) %d | 문제 %d' % (tot, bad))
+    if warten:
+        print('더 알아 둘 낱말(-- mehr) 가운데 음성이 아직 없는 것: %d줄 %d글자. 음성을 만들 때는 tts 를 그대로 실행하면 이 줄만 대본에 들어갑니다.' % (warten, wz))
     return bad
 
 
@@ -1354,6 +1359,10 @@ class Page:
                 self.miss.append('%s|%s' % (who, text))
         return ident
 
+    def a_mehr(self, text):
+        """더 알아 둘 낱말의 음성. 없어도 화면을 열고, 듣기 단추만 뺀다"""
+        return aid(self.mp, self.pid, 'N', text)
+
     def ton(self, ident, cls='', label='듣기'):
         return '<button type="button" class="ton%s" data-a="%s" aria-label="%s"%s>%s</button>' % ((' ' + cls) if cls else '', ident, E(label), '' if ident else ' disabled', ICON['play'])
 
@@ -1532,7 +1541,7 @@ class Page:
         if self.prev:
             pw = []
             for blk in self.prev[1]['secs'].get('wortschatz', []):
-                if blk['t'] == 'gruppe':
+                if blk['t'] == 'gruppe' and not blk.get('plus'):
                     for w in blk['items']:
                         art, head, pl, spoken = lemma_info(w['lemma']); pw.append({'d': head, 'k': w['ko'], 'a': '', 'g': art})
             if len(pw) >= 4:
@@ -1586,7 +1595,7 @@ class Page:
         return '<aside class="box %s"><p class="box-l" lang="de">%s</p><h3>%s</h3>%s</aside>' % (cls, E(label), ko(titel), body)
 
     def s_wortschatz(self, blocks):
-        h = ''; pics = {}; n = 0
+        h = ''; pics = {}; n = 0; mehr = ''; m = 0; stumm = 0
         for b in blocks:
             if b['t'] == 'bilder':
                 for i, (k, _) in enumerate(b['map']):
@@ -1595,7 +1604,8 @@ class Page:
             if b['t'] == 'gruppe':
                 rows = ''
                 for w in b['items']:
-                    art, head, pl, spoken = lemma_info(w['lemma']); a1 = self.a('N', spoken); a2 = self.a('N', w['bsay'])
+                    plus = b.get('plus'); art, head, pl, spoken = lemma_info(w['lemma'])
+                    a1, a2 = (self.a_mehr(spoken), self.a_mehr(w['bsay'])) if plus else (self.a('N', spoken), self.a('N', w['bsay'])); still = plus and not (a1 and a2); stumm += bool(still)
                     if art in ('der', 'die', 'das'):
                         hd = '<span class="a-%s">%s</span> %s' % (art, art, E(head[4:]))
                     else:
@@ -1610,12 +1620,22 @@ class Page:
                             self.miss.append('img ' + f)
                     rows += ('<li class="w%s">%s<div class="w-in"><p class="w-kopf">%s<span class="w-t"><b lang="de">%s%s%s</b> <span class="w-ko">%s</span></span></p>'
                              '<p class="w-bsp">%s<span lang="de">%s</span><span class="ko">%s</span></p></div></li>'
-                             % ((' art-' + art) if art else '', pic, self.ton(a1, '', w['lemma'] + ' 듣기'), hd, ('<span class="pl">%s</span>' % E(pl)) if pl else '',
-                                (' <span class="pl">(%s)</span>' % E(note.group(1))) if note else '', ko(w['ko']), self.ton(a2, 'klein', '예문 듣기'), hl(w['bsp']), ko(w['bspko'])))
-                    self.data['w'].append({'d': head, 'k': w['ko'], 'a': a1, 'g': art}); n += 1
+                             % (((' art-' + art) if art else '') + (' ohne' if still else ''), pic, '' if still else self.ton(a1, '', w['lemma'] + ' 듣기'), hd, ('<span class="pl">%s</span>' % E(pl)) if pl else '',
+                                (' <span class="pl">(%s)</span>' % E(note.group(1))) if note else '', ko(w['ko']), '' if still else self.ton(a2, 'klein', '예문 듣기'), hl(w['bsp']), ko(w['bspko'])))
+                    self.data['w'].append(dict({'d': head, 'k': w['ko'], 'a': a1, 'g': art, 'e': plain(w['bsp']), 'f': w['bspko']}, **({'p': 1} if plus else {})))
+                    if plus:
+                        m += 1
+                    else:
+                        n += 1
+                if b.get('plus'):
+                    mehr += '<section class="gruppe">%s<ul class="woerter">%s</ul></section>' % ('' if b['de'] == 'Mehr Wörter' else '<h3><span lang="de">%s</span><small>%s</small></h3>' % (E(b['de']), ko(b['ko'])), rows); continue
                 h += '<section class="gruppe"><h3><span lang="de">%s</span><small>%s</small></h3><ul class="woerter">%s</ul></section>' % (E(b['de']), ko(b['ko']), rows)
+        if mehr:
+            h += ('<details class="mehrw"><summary><span lang="de">Mehr Wörter</span><small>더 알아 둘 낱말 %d개</small></summary><p class="klein">이 단계를 마칠 때까지 함께 알아 둘 낱말이에요. 아래 「단어 확인」에도 나와요.%s</p>%s</details>'
+                  % (m, ' 음성은 준비 중이에요.' if stumm else '', mehr))
         h = ('<p class="hinweis">낱말 %d개예요. 낱말이나 예문 앞의 단추를 누르면 소리가 나요. 명사는 <span class="a-der">der</span>, <span class="a-die">die</span>, <span class="a-das">das</span>를 색으로 구분했어요.</p>' % n) + h
-        h += '<div class="quiz" id="quiz" data-quiz="w"><h3>단어 확인</h3><p class="klein">이 과의 낱말로 여덟 문제를 풀어요.</p><button type="button" class="btn" data-act="quiz">시작하기</button><div class="quiz-feld" hidden></div></div>'
+        h += ('<div class="quiz" id="quiz" data-woerter><h3>단어 확인<small class="sets-n"></small></h3><p class="klein">낱말을 열 개쯤씩 나눠 모두 확인해요. 틀린 낱말은 맞힐 때까지 다시 나오고, 확인한 낱말은 날을 나눠 <a href="../../woerter/">낱말 복습</a>에 다시 나와요.</p>'
+              '<div class="sets-feld"></div><div class="quiz-feld" hidden></div></div>')
         for b in blocks:
             if b['t'] == 'tafel':
                 h += self.tafel(b)
@@ -1721,7 +1741,7 @@ class Page:
                 if b['t'] == 'gruppe':
                     for w in b['items']:
                         art, head, pl, spoken = lemma_info(w['lemma']); ident = aid(mp, q['id'], 'N', spoken)
-                        out.append({'d': head, 'k': w['ko'], 'a': ('../%s/%s' % (q['slug'], ident)) if ident else '', 'g': art})
+                        out.append(dict({'d': head, 'k': w['ko'], 'a': ('../%s/%s' % (q['slug'], ident)) if ident else '', 'g': art, 'l': q['id']}, **({'p': 1} if b.get('plus') else {})))
         return out
 
     def s_mix(self, blocks, ctx):
@@ -1814,6 +1834,21 @@ class Page:
                 h = h[:h0] + x
         return h
 
+    def ziel(self):
+        """마지막 순서의 끝: 훈련표(tools/training.json)와 도달 확인. Station 과 복습에는 없다"""
+        p = self.p; lv = p['lv']['id']; tief = '../../../'; les = [q['id'] for q in pages() if q['lv']['id'] == lv and q['typ'] == 'lektion']; code = p['lv']['code'][:2]
+        if p['typ'] == 'lektion':
+            return lehrbuch.plan_html(TR['plan'].get(p['id']) or [], lehrbuch.zweite(TR, ROOT, les, les.index(p['id']), code), tief) + lehrbuch.ziel_html('lektion')
+        if p['typ'] != 'test':
+            return ''
+        self.data['st'] = []
+        for q in pages():
+            if q['lv']['id'] == lv and q['typ'] == 'lektion':
+                M = parse(src_path(q['id'])); n = sum(len(b['items']) for b in M['secs'].get('wortschatz', []) if b['t'] == 'gruppe')
+                self.data['st'].append([q['id'], q['slug'], q['nr'], n, len(TR['plan'].get(q['id'], [])) + len(lehrbuch.zweite(TR, ROOT, les, les.index(q['id']), code))])
+        rest = TR['rest'].get(lv) or []; noch = lehrbuch.zweite(TR, ROOT, les, len(les), code)
+        return lehrbuch.ziel_html('test') + lehrbuch.plan_html(rest, noch, tief, '마지막 두 과의 훈련과 더 연습할 훈련', '도달 확인에서 모자란 영역부터 골라서 해요. 모두 합쳐 %s쯤 걸려요.' % lehrbuch.dauer(sum(x[4] for x in rest + noch)))
+
     def render(self, tpl, nav):
         p = self.p; L = self.L; lv = p['lv']; body = ''; steps = ''; typ = p['typ']; STEPS = steps_of(typ, lv); book = self.book
         secs = L['secs']; self.wahl_da = False          # 두 가지 과제(--S, --B)는 모두 넣는다. 화면에서 고른 쪽만 보인다
@@ -1826,7 +1861,7 @@ class Page:
             sid = SID.get(key, key) if typ == 'lektion' else key
             steps += '<a class="st" href="#%s" data-i="%d" style="--i:%d" aria-label="%d %s, %s"><b>%d</b></a>' % (sid, i, i, i + 1, E(de_), E(ko_), i + 1)
             body += ('<section class="teil" id="%s" data-i="%d" aria-labelledby="h-%s"><h2 id="h-%s"><span class="nr">%d</span><span lang="de">%s</span><small>%s</small></h2>%s%s</section>\n'
-                     % (sid, i, sid, sid, i + 1, E(de_), E(ko_), fn[key](), '__ENDE__' if i == len(STEPS) - 1 else ''))
+                     % (sid, i, sid, sid, i + 1, E(de_), E(ko_), fn[key](), (self.ziel() + '__ENDE__') if i == len(STEPS) - 1 else ''))
         prev, nxt = nav
         wort = {'lektion': ('이 과를 끝까지 봤어요.', '이 과 마치기', '이 과를 마친 것으로 기록했어요.', '마친 과예요'),
                 'station': ('복습을 끝까지 했어요.', '복습 마치기', '복습을 마친 것으로 기록했어요.', '마친 복습이에요'),
@@ -1888,13 +1923,40 @@ def asset_ver():
     h = hashlib.md5()
     for f in ('lektion.css', 'lektion.js'):
         h.update(open(os.path.join(J, f), 'rb').read())
+    for f in lehrbuch.ver(ROOT):
+        h.update(open(f, 'rb').read())
     return h.hexdigest()[:8]
+
+
+def woerter_bauen(tpl, buch, stufen, kopf=''):
+    """낱말 복습 화면(<교재>/woerter/)과 낱말 자료(woerter.json). stufen: [(단계, [(과, 원고)])]"""
+    alle = {}; lek = []
+    for lv, ls in stufen:
+        for p, L in ls:
+            mp = amap(p['id']); ws = []
+            for b in L['secs'].get('wortschatz', []):
+                if b['t'] == 'gruppe':
+                    for w in b['items']:
+                        art, head, pl, spoken = lemma_info(w['lemma']); x = [head, w['ko'], plain(w['bsp']), w['bspko'], aid(mp, p['id'], 'N', spoken)]
+                        ws.append(x + [1] if b.get('plus') else x)
+            alle[p['id']] = ws
+            lek.append({'id': p['id'], 'c': lv['code'], 's': lv['de'], 'nr': p['nr'], 'de': p['de'], 'ko': p['ko'], 'h': '../%s/%s/' % (lv['hid'], p['slug']), 'n': len(ws)})
+    d = os.path.join(ROOT, buch['id']); os.makedirs(os.path.join(d, 'woerter'), exist_ok=True)
+    roh = '{' + ',\n'.join(json.dumps(k) + ':' + json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in alle.items()) + '}\n'
+    open(os.path.join(d, 'woerter.json'), 'w', encoding='utf-8').write(roh); n = sum(len(v) for v in alle.values())
+    v = hashlib.md5(roh.encode()).hexdigest()[:8]
+    rep = {'__VER__': asset_ver(), '__ROBOTS__': '' if is_public(buch['id']) else '<meta name="robots" content="noindex">\n', '__NA__': ' data-v="%s"' % v, '__ALT__': '', '__HINWEIS__': '', '__TITLE__': '낱말 복습 · 낱말 %d개 | %s' % (n, E(buch['mark'])), '__DESC__': '「%s」의 낱말 %d개를 과마다 확인하고, 1일, 3일, 7일, 21일, 60일 뒤에 다시 떠올려요. 소피아 독일어학원.' % (E(buch['titel']), n),
+           '__URL__': SITE + buch['id'] + '/woerter/', '__ID__': 'woerter', '__LEVEL__': '', '__AUDIO__': ton_ort.url(BUCH, '').rstrip('/') + '/', '__TYP__': 'woerter', '__ORT__': '<span lang="de">%s</span>' % E(buch['mark']), '__H1__': 'Wörter', '__THEMA__': '낱말 복습',
+           '__BOOK__': buch['id'], '__MARK__': E(buch['mark']), '__APP__': E(buch['mark']), '__STORE__': 'soda-%s-v1' % buch['id'], '__ACC__': buch['farbe']['accent'], '__INK__': buch['farbe']['ink'], '__FILL__': buch['farbe']['fill'],
+           '__DACC__': buch['farbe']['daccent'], '__DINK__': buch['farbe']['dink'], '__DFILL__': buch['farbe']['dfill']}
+    open(os.path.join(d, 'woerter', 'index.html'), 'w', encoding='utf-8').write(lehrbuch.woerter_seite(tpl, rep, lek, kopf))
+    print('  낱말 복습: %d과 %d낱말' % (len(lek), n))
 
 
 def cmd_site(draft=False):
     tpl = open(os.path.join(T, 'page.html'), encoding='utf-8').read()
     rd = lambda f: open(os.path.join(T, 'blocks', f), encoding='utf-8').read()
-    sys.path.insert(0, os.path.join(ROOT, 'tools')); import fz; fz.muss(['erwachsene/lektion.css'])          # 글자 크기 배율(오른쪽 위 「가」 버튼)을 따르는지
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import fz; fz.muss(['erwachsene/lektion.css', 'assets/lehrbuch/wort.css'])          # 글자 크기 배율(오른쪽 위 「가」 버튼)을 따르는지
     tpl = tpl.replace('<!--SODA_THEME_JS-->', rd('soda-theme-js.html')).replace('<!--SODA_FZ-->', rd('soda-fz.html')).replace('/*SODA_DARK_SHARED*/', rd('soda-dark-shared.css')).replace('__VER__', asset_ver())
     ps = have_src(); allsrc = [(q, parse(src_path(q['id']))) for q in ps]; ready = []; ohne = []; geschlossen = []
     for book in books():
@@ -1927,6 +1989,16 @@ def cmd_site(draft=False):
             if x not in ziel:
                 ziel.append(x)
         print(book['id'], '열린 화면:', [x for x in ok if x in ready])
+        st = []
+        for p, L in mine:
+            if p['typ'] == 'lektion' and p['id'] in ok and not zu(p['lv']['id']):
+                if not st or st[-1][0]['id'] != p['lv']['id']:
+                    st.append((p['lv'], []))
+                st[-1][1].append((p, L))
+        kopf = ''
+        if book['id'] in ('studium', 'beruf'):          # B2부터 시작하는 교재: B1까지의 낱말은 성인 독일어의 낱말 복습에서 먼저 확인한다
+            kopf = ('<aside class="box"><p class="box-l" lang="de">SODA Basis</p><h3>B1까지의 낱말을 먼저 확인해요</h3><p>이 교재는 B1까지의 낱말을 안다고 보고 시작해요. 「성인 독일어」의 낱말 복습에서 아는 낱말인지 빠르게 확인하고, 모르는 낱말만 복습에 남기세요.</p><p class="mehr-l"><a href="../../basis/woerter/">성인 독일어 낱말 복습</a></p></aside>')
+        woerter_bauen(tpl, book, st, kopf)
         if [x for x in ok if x in geschlossen]:
             print(book['id'], '비공개 단계의 화면:', [x for x in ok if x in geschlossen])
     json.dump({'open': ready, 'zu': geschlossen, 'na': ohne, 'date': datetime.date.today().isoformat()}, open(os.path.join(T, 'open.json'), 'w'), indent=0)

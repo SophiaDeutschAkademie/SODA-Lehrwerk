@@ -1,0 +1,94 @@
+/* SODA Lehrbuch · 더 알아 둘 낱말, 단어 확인, 낱말 복습, 훈련표, 도달 확인. jugend/lektion.css, erwachsene/lektion.css 뒤에 불러 그 색과 글자 크기를 그대로 씁니다. */
+
+/* 더 알아 둘 낱말: 접어 둔 묶음 */
+.mehrw{margin-top:20px;padding:0 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.mehrw>summary{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;padding:15px 30px 15px 2px;cursor:pointer;list-style:none;font-weight:800;font-size:calc(18px*var(--fz));line-height:1.35}
+.mehrw>summary::-webkit-details-marker{display:none}
+.mehrw>summary small{font-family:var(--ko);font-weight:600;font-size:calc(14px*var(--fz));color:var(--ink2)}
+.mehrw>summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;margin-top:-7px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mehrw[open]>summary::after{margin-top:-2px;transform:rotate(-135deg)}
+.mehrw>.klein{padding-left:2px}
+.mehrw .gruppe{margin-top:14px}
+.mehrw .gruppe:last-child{padding-bottom:16px}
+.w.ohne .w-bsp{grid-template-columns:minmax(0,1fr);margin-left:0}
+.w.ohne .w-t{padding-top:0}
+
+/* 단어 확인 */
+.quiz h3 .sets-n{margin-left:8px;font-family:var(--de)}
+.quiz .klein a{font-weight:600;text-underline-offset:3px}
+.sets-l{margin-top:14px;font-size:calc(13.5px*var(--fz));font-weight:700;color:var(--ink2)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip.set{min-width:76px;min-height:42px;justify-content:center;background:var(--surface);font-family:var(--de)}
+.chip.set.ok{border-color:transparent;background:var(--ok-bg);color:var(--ok)}
+.chip.set i{font-style:normal;font-size:calc(12.5px*var(--fz));color:var(--ink2)}
+.qz-b{display:flex;flex-wrap:wrap;gap:8px}
+.qz-o .opt.r{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+.qz-o .opt.f{border-color:var(--no);background:var(--no-bg);color:var(--no)}
+.qz-s{display:flex;gap:8px;margin-top:12px}
+.qz-s input{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--sand);background:var(--surface);font-family:var(--de);font-size:max(16px,calc(18px*var(--fz)));font-weight:600}
+.qz-s input.r{border-color:var(--ok);background:var(--ok-bg);color:var(--ok);-webkit-text-fill-color:var(--ok);opacity:1}
+.qz-s input.f{border-color:var(--no);background:var(--no-bg);color:var(--no);-webkit-text-fill-color:var(--no);opacity:1}
+.quiz-feld .qz-s .btn{flex:none;margin-top:0;padding:0 20px}
+.quiz-feld .qz-s+.klein{margin-top:6px}
+.quiz-feld .chip[data-wq]{margin-top:10px}
+.qz-l{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1.5px solid var(--sand)}
+.qz-l b{font-size:calc(18px*var(--fz))}
+.qz-l p>span:not([lang]){margin-left:4px;color:var(--ink2)}
+.qz-e{margin-top:6px;font-size:calc(15.5px*var(--fz));line-height:1.45}
+.qz-e span{display:block}
+.qz-e .ko{margin-left:0!important;font-size:calc(13.5px*var(--fz))}
+
+/* 오늘 복습할 낱말 안내 (과의 첫 순서) */
+.wdh-hin{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin-top:12px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--soft);font-size:calc(15px*var(--fz));font-weight:600}
+.wdh-hin .btn-s{padding:0 15px;text-decoration:none}
+
+/* 훈련표 */
+.planb .pl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:20px;font-family:var(--de);font-weight:800;font-size:calc(17px*var(--fz))}
+.planb .pl-h:first-child{margin-top:14px}
+.planb .pl-h small{font-family:var(--ko,inherit);font-size:calc(14px*var(--fz));font-weight:600;color:var(--ink2)}
+.planb .pl-h+.klein{margin-top:2px}
+.planb .checks{margin-top:6px}
+.planb .checks li{margin-top:0;padding:9px 0;border-top:1px solid var(--line)}
+.planb .checks li:first-child{border-top:0}
+.planb .checks label{align-items:flex-start}
+.planb .checks label>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;flex:1;min-width:0}
+.planb .checks a{text-decoration:none;line-height:1.45}
+.planb .checks a:hover,.planb .checks a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.planb .checks a b{display:block;font-size:calc(12.5px*var(--fz));font-weight:800;color:var(--accent-ink)}
+.planb .checks small{grid-column:1;font-size:calc(13px*var(--fz));color:var(--ink2)}
+.planb .checks i{grid-column:2;grid-row:1;align-self:end;font-style:normal;font-family:var(--de);font-size:calc(13px*var(--fz));color:var(--ink2);white-space:nowrap}
+
+/* 도달 확인 */
+.zb-liste{display:grid;gap:8px;margin-top:12px}
+.zb-liste a{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline;padding:10px 14px;border-radius:12px;background:var(--soft);text-decoration:none}
+.zb-n{font-weight:700;font-size:calc(16px*var(--fz))}
+.zb-liste b{font-family:var(--de);font-size:calc(15px*var(--fz))}
+.zb-liste .ok b{color:var(--ok)}
+.zb-liste .bil-b{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.zb-liste .bil-b i{display:block;height:100%;border-radius:3px;background:var(--fill)}
+.zb-liste .ok .bil-b i{background:var(--ok)}
+.zielb .bil-msg{margin-top:12px;font-size:calc(16px*var(--fz));font-weight:600}
+.zielb.ok{border-color:var(--ok)}
+
+/* 낱말 복습 화면 (<교재>/woerter/) */
+.wb-heute{margin-top:18px;padding:18px 16px;border-radius:16px;background:var(--soft)}
+.wb-n{display:flex;align-items:baseline;gap:10px}
+.wb-n b{font-family:var(--de);font-size:calc(44px*var(--fzh));font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.wb-n span{font-size:calc(16px*var(--fz));font-weight:600}
+.wb-heute .btn{margin-top:12px}
+.wb-heute.laeuft .wb-n,.wb-heute.laeuft .wb-info{display:none}
+.wb-heute.laeuft .quiz-feld{margin-top:0}
+.wb-alle{margin-top:28px}
+.wb-stufe{margin-top:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.wb-stufe>summary{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:14px 16px;cursor:pointer;list-style:none;font-weight:800;font-size:calc(17px*var(--fz))}
+.wb-stufe>summary::-webkit-details-marker{display:none}
+.wb-stufe>summary b{font-family:var(--de);font-size:calc(14px*var(--fz));font-weight:700;color:var(--ink2)}
+.wb-l{padding:12px 16px;border-top:1px solid var(--line)}
+.wb-k{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;width:100%;text-align:left}
+.wb-k span{font-weight:700;font-size:calc(16px*var(--fz));line-height:1.35}
+.wb-k small{grid-column:1;font-size:calc(13px*var(--fz));color:var(--ink2)}
+.wb-k b{grid-column:2;grid-row:1/span 2;font-family:var(--de);font-size:calc(14.5px*var(--fz));color:var(--ink2)}
+.wb-k.ok b{color:var(--ok)}
+.wb-o{margin-top:10px}
+.wb-o .link{display:inline-block;margin-top:12px}
+.wb-art{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
