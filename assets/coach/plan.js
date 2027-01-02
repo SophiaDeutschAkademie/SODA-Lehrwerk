@@ -1,7 +1,7 @@
 /* 눈치코치 · 계획과 판단. 화면과 상관없는 계산만 있습니다(AI 없음). 시험: node tools/coach/plan.test.js
    읽는 것: 훈련 앱이 이미 저장하는 기록(assets/lern/core.js 로 읽음), 쓰는 것: localStorage 'soda-coach:v1' 하나.
      { v, on(시작한 날), lv, ex(시험 날, 없으면 0), hr(하루 분), off[쉬는 요일 0=월], who, auto(1 알아서 · 0 먼저 묻기), mb, hide,
-       cf(설정을 바꾼 시각), ac: { 공부한 날: 1 }(다른 기기에서 한 날도 들어 있음), days: { 날: { was, now, use, j, late, t(정한 시각) } }, mk: { 열쇠: 마친 시각 }, hi: { 날: [힌트, 문제] }, mx: [[시각, 회차, 영역, 모드, 점수, 만점]] }
+       cf(설정을 바꾼 시각), ac: { 공부한 날: 1 }(다른 기기에서 한 날도 들어 있음), days: { 날: { was, now, use, j, late, t(정한 시각) } }, mk: { 열쇠: 마친 시각 }, hi: { 날: [힌트, 문제] }, mx: [[시각, 회차, 영역, 모드, 점수, 만점]], spk(말하기 연습을 어디까지 했는지, sprechen/sprechen.js) }
    지키는 것: 한 번에 두 가지까지만 바꾼다 · 하루 시간은 많아야 4분의 1만 늘린다 · 빠진 날을 나무라지 않는다 · 합격을 약속하지 않는다.
    날은 모두 core.js 의 dnum(그 지역의 1970년부터 센 날 수)입니다. */
 (function (W) {
@@ -41,7 +41,7 @@
     var o, x = obj(a), y = obj(b), k, d, p, q, n, by = {};
     function fin(D) { return list(D).filter(function (i) { return i.d; }).length; }
     o = JSON.parse(JSON.stringify(!x.on ? y : !y.on ? x : num(y.cf) > num(x.cf) ? y : x)); if (!o.lv && x.lv) o = JSON.parse(JSON.stringify(x));
-    o.cf = Math.max(num(x.cf), num(y.cf)); o.lf = Math.max(num(x.lf), num(y.lf)); o.drop = Math.max(num(x.drop), num(y.drop)); ['wk', 'sc'].forEach(function (i) { o[i] = arr(y[i]).length ? y[i] : arr(x[i]); }); o.mk = {}; o.ac = {}; o.hi = {}; o.days = {};
+    o.cf = Math.max(num(x.cf), num(y.cf)); o.lf = Math.max(num(x.lf), num(y.lf)); o.drop = Math.max(num(x.drop), num(y.drop)); q = num(obj(y.spk).t) > num(obj(x.spk).t) ? y.spk : x.spk; if (q) o.spk = JSON.parse(JSON.stringify(q)); else delete o.spk; ['wk', 'sc'].forEach(function (i) { o[i] = arr(y[i]).length ? y[i] : arr(x[i]); }); o.mk = {}; o.ac = {}; o.hi = {}; o.days = {};
     [x, y].forEach(function (s) {
       for (k in obj(s.mk)) o.mk[k] = Math.max(num(o.mk[k]), num(s.mk[k])); for (k in obj(s.ac)) o.ac[k] = 1;
       for (k in obj(s.hi)) { n = o.hi[k] || [0, 0]; o.hi[k] = [Math.max(n[0], num(s.hi[k][0])), Math.max(n[1], num(s.hi[k][1]))]; }

@@ -686,6 +686,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 |---|---|
 | 첫 화면 | 한마디, 오늘 첫 공부, 코치 페이지로 가는 단추 |
 | 코치 페이지(`coach/`) | 칠판(오늘, 이번 주, 목표까지, 실력), 목표까지 브리핑, 설정 |
+| 말하기(`coach/#sprechen`) | 시험마다의 말하기 과제와 일상 회화. 목소리 대화나 천천히 연습, 끝난 뒤 공식 기준 항목별 평가, 내 녹음 다시 듣기, 리포트 |
 | 변화 훈련 | 시작 전 설명, 틀린 까닭, 같은 곳에서 두 번 틀렸을 때와 급하게 풀 때의 말, 단서 |
 | 독해 훈련 | 읽기 전 단어 세 개, 누른 단어의 뜻, 틀리면 답 대신 근거 자리 |
 | 듣기 · 쓰기 · 말하기 훈련, Vokalab, 복습 | 오늘 할 것, 마친 뒤 다음에 할 것 |
@@ -710,6 +711,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 | `assets/coach/netz.js` | 서버와 주고받기(기록 합치기는 `plan.js`의 `merge`) |
 | `assets/coach/frage.js` | 묻는 칸과 「지금 화면」을 글로 적는 일 |
 | `assets/coach/klick.js` | 누를 때마다 반응하기: 답이면 맞았는지와 그 앱이 적는 풀이의 첫 문장, 뜻이 있는 단추면 한마디(같은 말은 두 번까지), 그 밖에는 몸짓. 변화 훈련은 `coach.js`의 `answered()`, 독해는 `lese()`, 모의고사는 `exam.js`가 먼저 말함. AI 없음. 앱의 채점 표시(클래스)를 바꾸면 `V`도 함께 고침. 모의고사 실전 모드에서는 반응하지 않고 끝난 뒤 `review()`로 한꺼번에 평가 |
+| `assets/coach/sprechen/` | 말하기 화면(`sprechen.js`, `sprechen.css`), 리포트 모양(`rep.js`), 시험과 일상 회화의 과제(`sp/`). 말하기를 열 때만 부름. 녹음은 그 기기의 IndexedDB `soda-coach-rec`에만 두고(최근 10개, 30일) 서버에 올리지 않음 |
 | `assets/coach/form.js`, `exam.js` | 변화 훈련의 설명, 모의고사 |
 | `assets/coach/data.js`, `gloss/` | `tools/coach/build.py`가 만든 훈련 목록과 단어 뜻 |
 | `assets/coach/3d/` | 코치 여섯 명의 3D 모습과 그림 |
@@ -724,6 +726,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 - **들어오기.** 학습 포탈 로그인의 키로 그 계정의 파일이 열리는지 보고 13시간짜리 출입표를 줍니다. 지금은 관리자 화면에서 남긴 선생님 통과 로그인만 받습니다.
 - **기록.** 바뀌면 몇 초 뒤에 저장하고, 화면을 열 때 받습니다. 두 기기에서 함께 바뀌었으면 마친 공부는 둘 다 남기고, 설정은 나중에 바꾼 것을 씁니다. 서버가 안 되면 그 브라우저의 기록만으로 그대로 움직입니다. 훈련의 자세한 기록(문항마다의 답)은 올리지 않고, 마친 공부의 목록과 자주 틀리는 것, 모의고사 점수만 올립니다.
 - **묻기.** AI 열쇠는 `soda-tutor`에만 있고 이 서버는 그쪽의 `Akademie`를 거칩니다. 질문과 답은 서버에 남기지 않습니다(사용량만 적음).
+- **말하기.** `vo`(목소리 상대 연결과 남은 시간), `ki`(천천히 연습의 상대와 한마디 평가), `rp`(평가와 리포트: 만들기, 보기, 지우기). AI에게 주는 지시와 답의 모양은 `aufgaben.js`에 있습니다. 목소리는 4주에 20분이고, 실제로 말한 시간은 음성 서비스의 통화 기록으로 셉니다. 대화 글과 리포트는 학생이 지울 때까지 표 `rp`에 남습니다.
 - **고친 뒤에.** `node --experimental-sqlite tools/coach/server/server.test.mjs`를 돌리고 `tools/coach/server`에서 `npx wrangler deploy`로 올립니다.
 
 ### 고친 뒤에
@@ -736,7 +739,7 @@ node tools/coach/plan.test.js && node tools/coach/form.test.js
 
 ### 학생에게 열 때
 
-`load.js`의 `on()`, `assets/lern/track.js`와 `assets/lern/toc.js`의 눈치코치 줄, SODA-Goethe의 `goethe-b1/digital.html`(원본은 `digital-src/template.html`)의 `soda-coach` 줄이 관리자 로그인을 확인합니다. 네 곳의 조건을 함께 바꿉니다. 서버는 Worker 변수 `OFFEN`을 `1`로 두면 학생의 로그인도 받습니다. 그 전에 개인정보 처리방침에 코치의 기록 저장과 AI 답변을 적습니다.
+`load.js`의 `on()`, `assets/lern/track.js`와 `assets/lern/toc.js`의 눈치코치 줄, SODA-Goethe의 `goethe-b1/digital.html`(원본은 `digital-src/template.html`)의 `soda-coach` 줄이 관리자 로그인을 확인합니다. 네 곳의 조건을 함께 바꿉니다. 서버는 Worker 변수 `OFFEN`을 `1`로 두면 학생의 로그인도 받습니다. 그 전에 개인정보 처리방침에 코치의 기록 저장과 AI 답변을 적습니다. 말하기의 대화 글과 리포트가 저장된다는 것도 함께 적습니다. 목소리 시간의 전체 한도(이 서버의 `VCAP`과 `soda-tutor`의 `VALL`)는 선생님 한 명에 맞춘 값이므로 학생 수에 맞게 늘립니다.
 
 ## 학습 저장(다른 기기에서 이어 풀기)
 

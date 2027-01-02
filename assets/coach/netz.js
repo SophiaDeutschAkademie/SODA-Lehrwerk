@@ -39,5 +39,5 @@
   W.addEventListener('pagehide', function () { var n = net(), b; if (!n || !n.d || !n.tok || busy) return; b = JSON.stringify({ tok: n.tok, rev: n.rev || 0, s: P.collect() }); if (b.length < 20000) try { fetch(API + '/put', { method: 'POST', body: b, keepalive: true, credentials: 'omit' }).catch(function () {}); } catch (e) {} });
   D.addEventListener('visibilitychange', function () { if (!D.hidden) { if (Date.now() - last > 6e4) { last = Date.now(); pull(); } } else if ((net() || {}).d) push(); });
   var last = Date.now(), first = pull();
-  W.SodaCoachNet = { first: first, pull: pull, push: push, ask: function (t, s) { return call('ask', { in: t, l: P.LV.indexOf(s.lv) + 1, co: s.who }, 60000); } };
+  W.SodaCoachNet = { first: first, call: call, pull: pull, push: push, ask: function (t, s) { return call('ask', { in: t, l: P.LV.indexOf(s.lv) + 1, co: s.who }, 60000); } };
 })(window, document);
