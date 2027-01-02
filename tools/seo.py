@@ -142,8 +142,8 @@ PAGES = [
      'sagen, behaupten, einräumen처럼 뜻이 비슷한 독일어 동사·명사·형용사의 차이를 A1부터 C1까지 레벨별로 익히는 뉘앙스 훈련. 단어 카드와 문제, 바꿔 쓰기로 유의어를 구별합니다. 소피아 독일어학원.',
      'nuancentraining/assets/icon-512.png'),
     ('vokalab/index.html',
-     '독일어 단어장 A1–C1 · 17,657단어 | SODA Vokalab',
-     'A1부터 C1까지의 독일어 단어, 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어, 동사와 전치사 · 명사와 동사 결합 표현까지 17,657개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.',
+     '독일어 단어장 A1–C1 · 17,659단어 | SODA Vokalab',
+     'A1부터 C1까지의 독일어 단어, 비즈니스·간호(Pflege)·의학·공학·음악·미술·철학·역사학 분야 단어, 동사와 전치사 · 명사와 동사 결합 표현까지 17,659개를 주차별 목표와 테스트로 공부하는 무료 단어장. 예문과 한국어 뜻, 시험용 필수 단어 학습, 명사의 관사·복수 훈련. 소피아 독일어학원.',
      'vokalab/icons/icon-512.png'),
     ('praepositionen/index.html',
      '독일어 전치사의 모든 것 · 전치사 80개 비교와 퀴즈 | SODA Präpositionen',
@@ -442,6 +442,11 @@ def main():
             p = '%s/%s/%s/index.html' % (where[lid][0], where[lid][1], name)
             if os.path.exists(os.path.join(ROOT, p)):
                 urls.append((url_of(p), lastmod(p), '0.6'))
+    # 교재마다 하나 있는 낱말 복습 화면 (lektion.py site 가 만듭니다)
+    for b in (['jugend'] if JUGEND_PUBLIC else []) + [x for x in ERWACHSENE_BOOKS if x in ERWACHSENE_PUBLIC]:
+        p = b + '/woerter/index.html'
+        if os.path.exists(os.path.join(ROOT, p)):
+            urls.append((url_of(p), lastmod(p), '0.6'))
     # 찾아보기(nachschlagen/): 페이지마다 내용이 바뀐 날을 nachschlagen/tools/build.py 가 daten.json 에 적어 둡니다
     reg = os.path.join(ROOT, 'nachschlagen', 'tools', 'daten.json')
     if os.path.exists(reg):

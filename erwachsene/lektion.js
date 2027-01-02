@@ -1,6 +1,7 @@
 /* SODA Basis, SODA Studium, SODA Beruf 과 화면: 순서 넘기기, 음성, 문제, 역할 대화, 쓰기, 과제 고르기, 학습 기록 (청소년 교재의 lektion.js 를 옮겨 쓴 것)
    기록은 이 브라우저의 localStorage 에 교재마다 따로 남습니다: 'soda-basis-v1', 'soda-studium-v1', 'soda-beruf-v1' (화면의 body data-store). 과를 고칠 때 이 짜임을 바꾸지 않습니다.
-   { v:1, o:{ko:0|1, sp:"S"|"B"}, l:{ "a1-1/1": { s:마지막 순서, d:[본 순서], x:{문제 묶음:[결과…]}, k:[자기 평가], w:{글}, c:{확인 표시}, f:{내 정보}, fin:"마친 날", t:시각 } } }
+   { v:1, o:{ko:0|1, sp:"S"|"B"}, l:{ "a1-1/1": { s:마지막 순서, d:[본 순서], x:{문제 묶음:[결과…]}, k:[자기 평가], w:{글}, c:{확인 표시}, f:{내 정보}, fin:"마친 날", t:시각 } }, b:{…} }
+   b 는 낱말마다의 복습 단계(assets/lehrbuch/wort.js), c.tr 은 훈련표의 표시입니다.
    o.sp 는 공통 과정(SODA Basis)에서 고른 과제: S 대학 과제, B 직장 과제.
    공통 과정은 2026.11.26까지 두 교재(studium, beruf)에 따로 있었습니다. 'soda-basis-v1' 이 아직 없으면 그때의 기록을 한 번 옮겨 옵니다(body data-alt). */
 (function () {
@@ -37,7 +38,9 @@
     });
     return any ? out : null;
   }
-  S = read() || (body.getAttribute('data-alt') === '1' && alt()) || S; if (!S.o) S.o = {};
+  S = read() || S;
+  if (body.getAttribute('data-alt') === '1' && !Object.keys(S.l).length) { var A0 = alt(); if (A0) { if (S.b) A0.b = S.b; S = A0; } }      /* 낱말 복습만 먼저 해서 기록에 낱말(b)만 있을 때도 옮겨 온다 */
+  if (!S.o) S.o = {};
   function P() { return S.l[ID] || (S.l[ID] = {}); }
   function save() {
     var rec = P(), opt = S.o; rec.t = Date.now();
@@ -113,11 +116,12 @@
     try { history.replaceState(null, '', '#' + teile[i].id); } catch (e) { }
     if (scroll !== false) window.scrollTo(0, 0);
   }
-  function fromHash() { var h = location.hash.slice(1); for (var k = 0; k < teile.length; k++) if (teile[k].id === h) return k; return -1; }
+  function fromHash() { var h = location.hash.slice(1); for (var k = 0; k < teile.length; k++) if (teile[k].id === h) return k; var el = h && d.getElementById(h), t = el && el.closest('.teil'); return t ? teile.indexOf(t) : -1; }
+  function stelle(h) { var el = h && d.getElementById(h); if (el && teile.indexOf(el) < 0 && el.closest('.teil')) setTimeout(function () { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -12); }, 60); }      /* #plan 처럼 순서 안의 자리를 가리키는 주소 */
   if (prevB) prevB.addEventListener('click', function () { show(cur - 1); });
   if (nextB) nextB.addEventListener('click', function () { show(cur + 1); });
   sts.forEach(function (s, k) { s.addEventListener('click', function (e) { e.preventDefault(); show(k); }); });
-  window.addEventListener('hashchange', function () { var k = fromHash(); if (k >= 0) show(k); });
+  window.addEventListener('hashchange', function () { var h = location.hash.slice(1), k = fromHash(); if (k >= 0) { show(k); stelle(h); } });
 
   /* ---------- 문제 ---------- */
   function itemsOf(ex) { return $$('.it', ex); }
@@ -132,7 +136,7 @@
     var arr = itemsOf(ex).map(function (it) { return it._r == null ? null : it._r; });
     var rec = P(); rec.x = rec.x || {}; rec.x[ex.getAttribute('data-ex')] = arr; save(); stand(ex);
     var gp = ex.closest('.gp'); if (gp && arr.every(function (v) { return v != null; })) gp.classList.remove('zu');
-    bilanz();
+    bilanz(); zielMalen();
   }
   /* 평가: 자동으로 채점한 문제를 구역마다 더해서 보여 준다 */
   function bilanz() {
@@ -253,6 +257,7 @@
   /* ---------- 단어 확인 ---------- */
   function quiz(box) {
     var key = box.getAttribute('data-quiz') || 'w', W = (D[key] || []).filter(function (w) { return w.d && w.k; }); if (W.length < 4) return;
+    if (key === 'w' && BX && W[0].l) { quizStufe(box, W); return; }
     var feld = $('.quiz-feld', box), startB = $('[data-act="quiz"]', box), pool = shuffle(W.slice()).slice(0, Math.min(key === 'w' ? 8 : 5, W.length)), i = 0, got = 0, lock = false;
     feld.hidden = false; startB.hidden = true;
     function ask() {
@@ -408,7 +413,7 @@
       player.playbackRate = slow ? 0.8 : 1;
     } else if (a === 'neu') {
       var ex = b.closest('.ex'), rec = P(); if (rec.x) delete rec.x[ex.getAttribute('data-ex')]; save();
-      ex.innerHTML = ex._html; initEx(ex); stand(ex); bilanz();
+      ex.innerHTML = ex._html; initEx(ex); stand(ex); bilanz(); zielMalen();
     } else if (a === 'quiz') quiz(b.closest('.quiz'));
     else if (a === 'rec') recToggle(b.closest('[data-rec]'));
     else if (a === 'rec-play') { var w = b.closest('[data-rec]'); if (w._url) { stop(); mine.src = w._url; mine.play().catch(function () { }); } }
@@ -423,7 +428,7 @@
       else { ta.select(); try { d.execCommand('copy'); okc(); } catch (e) { } }
     } else if (a === 'fertig') {
       var r2 = P(); if (!r2.fin) { var n = new Date(); r2.fin = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2); save(); toast(b.getAttribute('data-msg') || '이 과를 마친 것으로 기록했어요.'); }
-      fertigPaint();
+      fertigPaint(); zielMalen();
     }
   }
   d.addEventListener('click', function (e) {
@@ -450,14 +455,82 @@
     var pb = $('.pruef', it); if (pb && !pb.hidden) { e.preventDefault(); onPruef(pb); }
   });
 
+  /* ---------- 낱말 확인과 도달 확인 ----------
+     낱말마다의 단계와 다시 볼 날은 같은 저장 이름의 b 에 남는다 (assets/lehrbuch/wort.js). 훈련표의 표시는 c.tr */
+  var SW = window.SodaWort, BX = SW ? SW.Box(KEY) : null;
+  function wortTon(a) { play(a, $('.quiz-feld:not([hidden]) .ton')); }
+  /* 복습과 평가: 배운 낱말 가운데 아직 확인하지 않은 것, 단계가 낮은 것부터 스무 개 */
+  function quizStufe(box, W) {
+    var feld = $('.quiz-feld', box), startB = $('[data-act="quiz"]', box), s = BX.read(), t = SW.tag();
+    var L = W.map(function (w) { var v = BX.val(s, w.l, w.d); return [v ? v[0] + 1 : 0, Math.random(), w, v]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, 20);
+    startB.hidden = true;
+    SW.lauf({
+      feld: feld, pool: W, ton: wortTon, liste: L.map(function (x) { var w = x[2]; return { d: w.d, k: w.k, a: w.a, l: w.l, v: x[3], m: x[0] < 2 ? 'k' : 'd' }; }),
+      jede: function (w, ok) { var v = w.v; if (!ok) BX.put([[w.l, w.d, 0]]); else if (!v) BX.put([[w.l, w.d, 1]]); else if (v[1] <= t && v[0] < SW.FEST) BX.put([[w.l, w.d, v[0] + 1]]); },
+      fertig: function (gut, ges) { feld.innerHTML = '<p class="qz-end">' + ges + '개 가운데 ' + gut + '개를 한 번에 맞혔어요.</p>'; startB.textContent = '다시 하기'; startB.hidden = false; zielMalen(); }
+    });
+  }
+  function teilVon(el) { var t = el && el.closest('.teil'); return t ? '#' + t.id : '#'; }
+  function zahlX() {                         /* 첫 순서의 미리 해 보기를 뺀 이 화면의 문제: [맞은 수, 전체, 남은 문제가 있는 첫 순서] */
+    var g = 0, n = 0, wo = '';
+    teile.forEach(function (t, k) {
+      if (!k && teile.length > 5) return;
+      $$('.ex .it', t).forEach(function (it) {
+        var nur = it.closest('.nur'); if (nur && S.o.sp && nur.getAttribute('data-nur') !== S.o.sp) return;
+        var p = pts(it); n += p; if (it._r != null) g += Math.round(it._r * p); if ((it._r == null || it._r < 1) && !wo) wo = '#' + t.id;
+      });
+    });
+    return [g, n, wo];
+  }
+  function zielMalen() {
+    var sec = $('[data-ziel]'); if (!sec || !BX) return;
+    var test = sec.getAttribute('data-ziel') === 't', s = BX.read(), Z = [], fehlt = [], msg;
+    /* name, 채운 수, 전체, 목표(비율), 주소, 모자랄 때의 말, 퍼센트로 보이기 */
+    function zeile(name, x, n, soll, href, was, pc) { var ok = n > 0 && x >= Math.ceil(n * soll); Z.push([name, x, n, ok, href, pc]); if (!ok && n > 0) fehlt.push(was); }
+    if (!test) {
+      var W = D.w || [], z = zahlX(), pl = $$('.plan input', d);
+      zeile('낱말 확인', SW.zahl(s, BX, ID, W.map(function (w) { return w.d; })), W.length, 1, teilVon($('[data-woerter]')), '낱말');
+      zeile('연습 문제 80%', z[0], z[1], .8, z[2] || teilVon($('.ex')), '연습 문제');
+      if (pl.length) zeile('훈련표 90%', pl.filter(function (i) { return i.checked; }).length, pl.length, .9, '#plan', '훈련표');
+      msg = fehlt.length ? '아직 남은 것: ' + fehlt.join(', ') : '모두 채웠어요. 다음 과로 가요.';
+    } else {
+      var G = 0, T = 0, arm = [], offen = 0;
+      teile.forEach(function (t) { var g = 0, n = 0; $$('.ex .it', t).forEach(function (it) { var p = pts(it); n += p; if (it._r == null) offen++; else g += Math.round(it._r * p); }); G += g; T += n; if (n && g / n < .8) { var h = $('h2 [lang="de"]', t); arm.push(h ? h.textContent : ''); } });
+      var w = 0, wn = 0, tr = 0, tn = 0, fin = 0, wl = '', tl = '', fl = '';
+      (D.st || []).forEach(function (x) {
+        var r = s.l[x[0]] || {}, a = Math.min(x[3], SW.zahl(s, BX, x[0])), c = ((r.c || {}).tr || []).filter(function (v) { return v; }).length; w += a; wn += x[3]; tr += Math.min(c, x[4]); tn += x[4];
+        if (a < x[3] && !wl) wl = x[0]; if (c < x[4] && !tl) tl = x[1]; if (r.fin) fin++; else if (!fl) fl = x[1];
+      });
+      $$('.plan input', d).forEach(function (i) { tn++; if (i.checked) tr++; else if (!tl) tl = '-'; });          /* 평가 화면에 있는 마지막 두 과의 훈련도 함께 센다 */
+      zeile('단계 평가 80%', G, T, .8, arm.length ? '#' + (teile.filter(function (t) { var h = $('h2 [lang="de"]', t); return h && h.textContent === arm[0]; })[0] || teile[0]).id : '#', offen ? '아직 안 푼 평가 문제 ' + offen + '개' : arm.length ? arm.join(', ') : '단계 평가');
+      if (arm.length && !fehlt.length && !offen) { fehlt.push(arm.join(', ')); Z[0][3] = false; }          /* 전체가 80 % 여도 한 구역이 모자라면 아직 */
+      zeile('낱말 확인 90%', w, wn, .9, '../../woerter/#' + (wl || ID).split('/')[0], '낱말');
+      zeile('훈련표 80%', tr, tn, .8, tl && tl !== '-' ? '../' + tl + '/#plan' : '#plan', '훈련표');
+      zeile('마친 과', fin, (D.st || []).length, 1, fl ? '../' + fl + '/' : '#', '마치지 않은 과');
+      msg = offen === T && T ? '평가를 풀면 다음 단계로 갈 수 있는지 여기서 알려 줘요.' : fehlt.length ? '아직 모자란 것: ' + fehlt.join(' · ') + '. 여기를 채우고, 아래 훈련을 한 다음 평가를 다시 풀어 보세요.' : '이 단계의 목표에 도달했어요. 다음 단계로 가요.';
+    }
+    $('.zb-liste', sec).innerHTML = Z.map(function (x) { return '<li' + (x[3] ? ' class="ok"' : '') + '><a href="' + esc(x[4]) + '"><span class="zb-n">' + x[0] + '</span><b>' + x[1] + ' / ' + x[2] + (x[3] ? ' ✓' : '') + '</b><span class="bil-b"><i style="width:' + (x[2] ? Math.round(Math.min(1, x[1] / x[2]) * 100) : 0) + '%"></i></span></a></li>'; }).join('');
+    $('.bil-msg', sec).textContent = msg; sec.classList.toggle('ok', !fehlt.length);
+  }
+  if (BX) {
+    $$('[data-woerter]').forEach(function (box) {
+      SW.sets({ box: BX, id: ID, words: D.w || [], feld: $('.quiz-feld', box), sets: $('.sets-feld', box), stand: $('.sets-n', box), ton: wortTon, neu: function () { zielMalen(); } });
+    });
+    $$('.plan input').forEach(function (i) { i.addEventListener('change', function () { zielMalen(); }); });
+    var due = body.getAttribute('data-typ') === 'lektion' ? BX.faellig().length : 0, hin = teile[0] && $('h2', teile[0]);
+    if (due && hin) hin.insertAdjacentHTML('afterend', '<p class="wdh-hin"><span>오늘 복습할 낱말이 ' + due + '개 있어요.</span><a class="btn-s" href="../../woerter/">낱말 복습</a></p>');
+    zielMalen();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) zielMalen(); });
+  }
+
   /* ---------- 처음 ---------- */
   if (S.o.ko) { $$('.dlg').forEach(function (x) { x.classList.add('mit-ko'); }); $$('[data-act="dlg-ko"]').forEach(function (x) { x.setAttribute('aria-pressed', 'true'); }); }
   try { history.scrollRestoration = 'manual'; } catch (e) { }
   function oben() { window.scrollTo(0, 0); }
   if (teile.length) {
     setTimeout(oben, 0); window.addEventListener('load', function () { setTimeout(oben, 0); });      /* 주소 끝의 #이름 때문에 화면이 아래로 내려가지 않게 */
-    var h = fromHash(), saved = P().s;
-    if (h >= 0) show(h, false);
+    var h = fromHash(), saved = P().s, h0 = location.hash.slice(1);
+    if (h >= 0) { show(h, false); window.addEventListener('load', function () { stelle(h0); }); }
     else if (saved > 0 && saved < teile.length) { show(saved, false); toast('지난번에 보던 곳에서 이어서 시작해요.'); }
     else show(0, false);
   }

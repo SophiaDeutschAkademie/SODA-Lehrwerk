@@ -193,6 +193,7 @@ erwachsene/tools/status.json   공개 여부(public), 음성을 아직 만들지
 erwachsene/tools/blocks/       다크 모드 스위치, 홈 버튼, 글자 크기 버튼(soda-fz.html), 「홈 화면에 앱 추가」 공통 조각
 erwachsene/tools/lektion.py    과 화면 도구: check, prompts, img, site, tts, cut
 erwachsene/tools/ton.py        음성 도구: holen(내려받기), pruefen(받아써서 원고와 견주기)
+erwachsene/tools/training.json   과마다 새로 하는 훈련 [종류, 번호, 독일어 제목, 한국어 제목, 분]. 손으로 고쳐도 됩니다
 erwachsene/tools/page.html     과 화면 틀
 erwachsene/tools/src/          과 원고 (단계 폴더/과 번호.txt)와 쓰는 법 README.md
 erwachsene/tools/tts/          그림 설명 묶음(*.prompts.json)과 음성 목록(이름.plan.json, 이름_목소리_번호.json)
@@ -254,7 +255,8 @@ C1.1과 C1.2는 2026.12.24 새벽에 음성 없이 잠깐 공개됐다가 같은
 - 읽기 글에 서식(`formular`), 메일(`mail`), 명함(`karte`)이 있습니다. 도표(`balken` 가로 막대, `saeulen` 세로 막대, `kurve` 꺾은선)도 있습니다(2026.12.03, 「대학생 독일어」 B2.1의 6과와 복습 2에서 씀). C1에는 단락 번호와 낱말 풀이, 접어 둔 단락 요약이 있는 긴 글(`artikel`)이 있고, 글의 짜임이나 일의 차례를 화살표로 잇는 짜임표(`schema`)도 있습니다(2026.12.24).
 - Lesen und Training 끝에 그 과의 Syntalab Lektion과 Vokalab으로 가는 「Mehr üben」 상자가 붙습니다(`inhalt.json`의 `syn`).
 - 문화 상자의 이름은 「Leben in Deutschland」입니다.
-- 공부 기록은 교재마다 따로 남습니다(이 브라우저의 `soda-basis-v1`, `soda-studium-v1`, `soda-beruf-v1`). 공통 과정은 한 권이므로 기록도 하나입니다.
+- 공부 기록은 교재마다 따로 남습니다(이 브라우저의 `soda-basis-v1`, `soda-studium-v1`, `soda-beruf-v1`). 공통 과정은 한 권이므로 기록도 하나입니다. 낱말마다의 복습 단계는 같은 기록의 `b`에 남습니다(2027.01.02).
+- 과마다 더 알아 둘 낱말(Mehr Wörter), 모든 낱말의 단어 확인, 훈련표(Trainingsplan), 도달 확인(Bereit?)이 있고, 교재마다 낱말 복습 화면 `woerter/`가 있습니다. 청소년 교재와 같습니다(2027.01.02, 저장소 README 「교재의 낱말 확인 · 훈련표 · 도달 확인」).
 
 ### 과제 고르기 (공통 과정)
 

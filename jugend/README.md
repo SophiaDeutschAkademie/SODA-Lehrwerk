@@ -44,11 +44,14 @@
 
 한 과는 여섯 순서로 진행합니다: Einstieg, Hören und Lesen, Wortschatz, Grammatik, Training, Sprechen und Schreiben. 과마다 Aussprache(발음), Land und Leute(문화), Lerntipp(공부 요령)이 함께 들어갑니다.
 
+과마다 더 알아 둘 낱말(Mehr Wörter), 모든 낱말의 단어 확인, 훈련표(Trainingsplan), 도달 확인(Bereit?)이 있고, 낱말 복습 화면 `woerter/`가 따로 있습니다(2027.01.02, 저장소 README 「교재의 낱말 확인 · 훈련표 · 도달 확인」).
+
 ## 파일
 
 ```
 index.html              목차 화면 (빌드 결과, 직접 고치지 않습니다)
 a1-1/1/ … a1-1/8/       과 화면 (빌드 결과). a1-1/station-1/, a1-1/station-2/, a1-1/stufentest/ 도 같은 틀입니다. a1-2/, a2-1/, a2-2/, b1-1/, b1-2/ 도 같습니다
+woerter/, woerter.json  낱말 복습 화면과 낱말 자료 (lektion.py site 가 만듭니다)
 lektion.css, lektion.js 과 화면의 모양과 동작 (모든 과가 같이 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
 (음성)                  독일어 음성은 저장소 SODA-Lehrwerk-AUDIO 의 jugend/<단계>/<과>/ 에 있습니다 (mp3, 한 줄에 파일 하나). 여섯 단계 모두 있습니다. 받는 곳과 주소는 저장소의 tools/ton_ort.py
 img/<단계>/<과>/        장면 그림 szene.webp, 단어 그림 c1.webp …, Station 이야기 그림 b1.webp …
@@ -60,6 +63,7 @@ tools/inhalt.json       단계, 과 제목, 말하기 목표, 문법, Station, �
 tools/shell.html        목차 화면 틀
 tools/build.py          inhalt.json + shell.html + open.json -> index.html
 tools/src/<단계>/       과 원고 (1.txt … 8.txt, s1.txt, s2.txt, t.txt). 쓰는 법은 tools/src/README.md
+tools/training.json     과마다 새로 하는 훈련 [종류, 번호, 독일어 제목, 한국어 제목, 분]. 손으로 고쳐도 됩니다
 tools/page.html         과 화면 틀
 tools/lektion.py        원고 검사, 음성 대본 만들기, 음성 자르기, 그림 자르기, 과 화면 만들기
 tools/audio/            음성 파일 이름표 (과마다 "말한 사람|글" -> 파일 이름)
@@ -76,12 +80,12 @@ tools/blocks/           다크 모드 스위치, 목차 버튼, 글자 크기 �
 1. `tools/src/<단계>/<과>.txt`를 고칩니다.
 2. `python3 jugend/tools/lektion.py check`로 원고를 검사합니다. 글을 새로 쓰거나 크게 바꿨으면 [교재 지문 난도 기준](../tools/niveau/README.md)대로 `python3 tools/niveau/niveau.py jugend/tools/src/<단계>/<과>.txt`로 난도도 잽니다.
 3. 독일어 문장을 바꾸거나 더했으면 그 줄의 음성을 새로 만들어야 합니다. `python3 jugend/tools/lektion.py tts 이름`이 음성이 없는 줄만 모아 대본(`tools/tts/이름_*.json`)을 만듭니다. 대본으로 만든 음성과 낱말 시각 파일을 한 폴더에 받아 `python3 jugend/tools/lektion.py cut 폴더`로 자릅니다. 자른 음성은 이 저장소 옆에 받아 둔 음성 저장소(SODA-Lehrwerk-AUDIO)에 들어가고, 그 저장소를 먼저 올린 뒤 과 화면을 올립니다. 낱말과 예문 사이에 쉼 없이 읽힌 줄은 알려 준 경계 가까이의 가장 조용한 곳에서 나누고 `short pause inside a word line (0.0)`으로 알려 주므로, 그 줄은 한 번 확인합니다.
-4. `python3 jugend/tools/lektion.py site`로 과 화면을 다시 만들고, `python3 jugend/tools/build.py`로 목차를 다시 만듭니다. 음성이나 그림이 하나라도 빠진 과는 열리지 않고 목차에도 링크가 생기지 않습니다. `tools/status.json` 의 `ohne_audio` 에 적힌 단계만 음성 없이 열립니다.
+4. `python3 jugend/tools/lektion.py site`로 과 화면을 다시 만들고, `python3 jugend/tools/build.py`로 목차를 다시 만듭니다. 음성이나 그림이 하나라도 빠진 과는 열리지 않고 목차에도 링크가 생기지 않습니다. `-- mehr` 블록(더 알아 둘 낱말)의 음성만 없을 때는 열립니다. `tools/status.json` 의 `ohne_audio` 에 적힌 단계만 음성 없이 열립니다.
 
 목차만 고칠 때는 `tools/inhalt.json`을 고치고 `python3 jugend/tools/build.py`를 실행합니다. 단계마다 과 8개, Station 2개, 평가 1개인지 확인한 뒤 `index.html`을 만들고, 저장소의 `tools/seo.py`를 이어서 실행합니다.
 
 ## 학습 기록
 
-과 화면은 이 브라우저의 localStorage `soda-jugend-v1`에 기록을 남깁니다. 과마다 마지막으로 본 순서, 문제 결과, 쓴 글, 자기 평가, 마친 날이 들어갑니다. 목차 화면은 이 기록을 읽어 마친 과와 보던 과를 표시합니다. 과를 고칠 때 이 기록의 짜임을 바꾸지 않습니다. 녹음한 목소리는 저장하지 않습니다.
+과 화면은 이 브라우저의 localStorage `soda-jugend-v1`에 기록을 남깁니다. 과마다 마지막으로 본 순서, 문제 결과, 쓴 글, 자기 평가, 마친 날이 들어갑니다. 목차 화면은 이 기록을 읽어 마친 과와 보던 과를 표시합니다. 낱말마다의 복습 단계와 다시 볼 날은 같은 기록의 `b`에, 훈련표의 표시는 과 기록의 `c.tr`에 남습니다. 과를 고칠 때 이 기록의 짜임을 바꾸지 않습니다. 녹음한 목소리는 저장하지 않습니다.
 
 화면은 다크 모드가 기본이고, 목차 주소 끝에 `#a1-1`부터 `#b1-2`까지 붙이면 그 단계가 열립니다. 과 화면 주소 끝에는 `#einstieg`, `#hoeren`, `#wortschatz`, `#grammatik`, `#training`, `#sprechen`을 붙일 수 있습니다.
