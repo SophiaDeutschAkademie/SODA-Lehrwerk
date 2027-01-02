@@ -200,7 +200,7 @@ erwachsene/tools/tts/          그림 설명 묶음(*.prompts.json)과 음성 �
 erwachsene/tools/open.json     본문이 있는 과 목록 (site 가 씁니다. 목차 빌드가 읽어서 링크를 겁니다)
 erwachsene/lektion.css, lektion.js   과 화면의 모양과 동작 (세 교재가 함께 씁니다). 글자 크기는 font-size:calc(17px*var(--fz)) 처럼 적습니다 (저장소 README 「글자 크기(교재)」)
 erwachsene/img/                과 그림: 단계/과/szene.webp(장면), c1.webp …(낱말 그림), c/(인물 얼굴), titel/<교재>.webp(목차 표지 그림 1200×900, 그림 설명은 inhalt.json books 의 bildalt). 폭 700px 이상인 화면에서는 장면 그림을 높이 600px까지만 그립니다(lektion.css 의 `.szene img{max-height:600px;object-fit:contain}`. 세로로 긴 그림이 화면을 넘지 않게 함)
-저장소 SODA-Lehrwerk-AUDIO 의 erwachsene/   과 음성(mp3, 한 줄에 파일 하나, 361MB. 2026.12.25에 이 저장소에서 옮겼습니다. 그날 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s). 받는 곳과 주소는 tools/ton_ort.py
+저장소 SODA-Lehrwerk-AUDIO 의 erwachsene/   과 음성(mp3, 한 줄에 파일 하나, 406MB. 2026.12.25에 이 저장소에서 옮겼습니다. 그날 더한 네 단계는 24 kHz 가변 비트율, 그전 단계는 44.1 kHz 64 kbit/s). 받는 곳과 주소는 tools/ton_ort.py
 basis/, studium/, beruf/       빌드 결과 (index.html, manifest.webmanifest, icons/, 단계/과/index.html)
 ```
 
@@ -326,13 +326,19 @@ B2.2의 음성도 들어 보지 않았습니다. 일곱 묶음(Felix 1, Prof. Wi
 
 확인: 음성을 귀로 들어 보지는 않았습니다. 대신 자른 조각 5,035개를 모두 음성 인식(sherpa-onnx의 parakeet-tdt-0.6b-v3, 크레딧 없음)으로 받아써 원고와 견주었습니다. 다르게 받아쓴 줄은 빠르기를 바꿔 다시 받아썼습니다. 끝까지 다르게 받아쓴 줄이 100개 남짓 있는데, 이름(Claasen, Behnke, Dohyun, Jang), 소리가 같거나 비슷한 말(per Sie와 per se, Whorf와 Worf, wider와 wieder, wem과 wen), 짧게 줄인 말(bedauere와 bedaure)이어서 받아쓰기의 차이로 보고 그대로 두었습니다. 낱말이 통째로 빠지거나 앞뒤가 잘린 줄은 남아 있지 않습니다. 이 검사로 잘못된 곳 셋을 찾아 고쳤습니다. 둘은 줄 사이가 아니라 낱말 안에서 잘린 곳입니다(`c1b_n_05` 의 ab|weichen, `brf_n_11` 의 한 줄. 아래 「2026.12.25에 도구가 달라진 것」). 하나는 원고에 없는 짧은 소리가 들어간 줄입니다: `b-b2-1/3/do09` 의 「nicht mehr die Uhrzeit」에서 mehr 뒤에 「um」처럼 들리는 0.13초가 있어서 그 부분만 잘라 이어 붙였습니다. `cut` 으로 `brf_do_02` 를 다시 자르면 이 손질이 없어집니다. v3로 만든 전 단계와 목소리는 같지만 말투와 음색은 조금 다를 수 있습니다.
 
-Eleven v4로 만드는 방법(flow `QZm2nZLuxJssq9Zulgqa`, 「SODA Lehrwerk Audio C1 und Beruf (Eleven v4)」):
+2027.01.02에 「더 알아 둘 낱말」(`-- mehr`) 2,891개의 음성을 Eleven v4로 만들었습니다. 청소년 교재 1,182개, 「성인 독일어」 798개, 「대학생 독일어」 672개, 「직장인 독일어」 239개이고, 낱말과 예문이 한 조각씩이라 5,782조각입니다. 목소리는 모두 해설(Toni)입니다. 다른 과에 이미 있던 25줄과 여러 과에 겹치는 645줄은 음성을 복사했습니다(`tools/ton_kopie.py`). 그래서 새로 만든 것은 2,221줄, 57묶음(대본 `jugend/tools/tts/jmw_*`, `erwachsene/tools/tts/emw_*`), 179분입니다. 실패한 묶음은 없고, 자르기 검사에서 다시 볼 묶음도 없었습니다. 크레딧은 다시 만든 다섯 줄까지 153,227이고 글자 수와 꼭 같습니다(2026.12.25의 50 % 할인은 이번에 적용되지 않았습니다). 쓴 계정은 워크스페이스 「SODA 2」입니다(pro, 한 달 한도 600,206, 다음 한도는 2027.02.01 09:43 한국 시각에 시작). flow는 `2j0MHOkncJSuDQ7mTzIH`(「SODA Lehrwerk Audio Neue Wörter 2027-01 (Eleven v4)」)이고 이 워크스페이스에서만 열립니다.
+
+확인: 이번에도 귀로 들어 보지는 않았습니다. 만든 4,442조각을 모두 음성 인식(parakeet)으로 받아써 원고와 견주었습니다. 빠르기를 바꿔 네 번 받아쓴 뒤에 80조각이 남았고, 대부분 낱말 하나만 들려서 어느 나라 말인지 모르고 적은 것이었습니다(mehr를 Mea로). 그래서 낱말 뒤에 예문을 이어 붙여 다시 받아쓰니 29조각이 남았고, 다른 인식 모델(Whisper turbo)은 그 가운데 22조각을 원고와 같게 적었습니다. 남은 일곱 가운데 셋(Yuna와 Juna, Café와 Kaffee, wohnt in과 wohnte in)은 받아쓰기의 차이로 보고 두었고, 넷은 고쳤습니다. 「kennen.」은 끝 음절이 흐려서, 「Kundentoilette」는 다르게 들려서 다시 만들었습니다. 「Das @-Zeichen …」은 @를 어떻게 읽었는지 알 수 없어 예문을 「Was bedeutet dieses Zeichen?」으로 바꿨습니다. 「Meine Tochter wird morgen zehn.」은 두 번 만들어도 morgen 뒤에 um이 들려서 「Meine Tochter wird im Mai zehn.」으로 바꿨습니다. 강세가 틀린 곳은 이 방법으로 찾지 못합니다. 음성을 만들기 전에 예문 일곱 개도 고쳤습니다(11.20 Uhr를 elf Uhr zwanzig로, km²를 Quadratkilometer로 적는 식).
+
+Eleven v4로 만드는 방법(2026.12.25의 flow는 `QZm2nZLuxJssq9Zulgqa`, 2027.01.02의 flow는 `2j0MHOkncJSuDQ7mTzIH`):
 
 - 한 묶음은 42줄, 2,700자쯤입니다(`SODA_MAXLINES`, `SODA_MAXCHARS`). v3는 긴 글에서 소리가 흔들려서 10줄, 760자로 만들었지만, v4는 4,100자까지도 쉼과 말하는 속도가 고릅니다(줄 사이의 쉼은 대개 0.4초 이상, 가장 짧은 것이 0.22초).
 - 목소리마다 글 목록 노드(list) 하나, TTS 노드(`eleven_v4`, `language_code` de, 묶음마다 하나씩 실행) 하나, 받아쓰기 노드(`eleven_scribe_v1`, `include_timestamps`) 하나를 잇습니다. 그러면 목소리마다 한 번 실행으로 모든 묶음이 나옵니다. 글은 옮겨 적지 않고 파일로 넘깁니다(묶음의 `script` 를 2,000자가 넘는 텍스트 파일로 저장하고 목록의 `text` 에 `sha256:해시:경로` 를 적음. 한 번에 64 KB까지라 긴 목록은 둘로 나눔). 넣은 뒤 노드의 글이 파일과 같은지 견줍니다.
 - 실행할 때 `generations_count` 를 1로 적습니다. 적지 않으면 음성은 두 벌이 만들어지고 크레딧도 두 배로 듭니다. 동시에 만드는 수의 한도에 걸린 묶음은 ElevenLabs가 저절로 다시 시도합니다.
 - v4의 결과에는 낱말 시각이 없습니다. TTS가 모두 끝난 다음 받아쓰기 노드를 실행하면 저장된 대본의 낱말 시각이 0크레딧으로 옵니다(끝나기 전에 실행하면 크레딧이 듭니다).
 - `creative_get_flow_run_status` 의 답을 파일로 저장해서 `python3 erwachsene/tools/ton.py holen 폴더 답.json …` 으로 `묶음.mp3` 와 `묶음.words.json` 을 만들고, `lektion.py cut 폴더` 로 자르고, `ton.py pruefen 단계/과 …` 로 받아써서 견줍니다(준비물과 쓰는 법은 `ton.py` 맨 위).
+
+2027.01.02에 도구가 달라진 것: (1) 청소년 교재의 `lektion.py` 도 성인 교재와 같은 방법으로 묶고 자릅니다(묶음 42줄 · 2,700자, `line_breaks`, `moved`, 24 kHz 가변 비트율). (2) `tts` 는 같은 목소리의 같은 줄을 한 번만 대본에 넣습니다. 다른 교재에서 지금 만드는 대본까지 빼려면 `SODA_GEPLANT` 에 그 파일들을 적습니다. 자른 뒤 `python3 tools/ton_kopie.py` 가 나머지 과에 복사합니다. (3) `ton.py` 는 두 교재에 함께 씁니다. `pruefen` 에 `jugend/단계/과` 나 `--skript 대본이름` 을 적을 수 있고, 낱말 줄은 예문을 이어 붙여 한 번 더 받아씁니다. 숫자가 든 글도 견줍니다. `holen` 은 TTS의 답에 낱말 시각이 함께 오면 그것을 씁니다(글을 목록이 아니라 노드에 바로 적으면 함께 옵니다). (4) `prune` 은 복습과 단계 평가가 함께 쓰는 과의 음성을 남깁니다(전에는 지웠습니다).
 
 2026.12.25에 도구가 달라진 것: (1) `cut` 의 줄 사이 자리(`line_breaks`). 전에는 알려 준 쉼 표시와 가장 많이 겹치는 묵음에서 잘랐는데, v4의 쉼 표시는 진짜 쉼의 끝에 걸치고 다음 낱말 안까지 이어지기도 해서 낱말 속의 짧은 틈에서 잘린 곳이 둘 있었습니다. 이제 표시가 시작하는 때에 가까우면서 긴 묵음을 줄 순서대로 고릅니다. 3,789줄을 견주어 보니 그 두 곳만 바뀌었습니다. 가장 짧은 줄 사이 쉼을 `gap` 으로 보여 주고 0.18초보다 짧으면 알려 줍니다. (2) 음성 파일의 형식. 24 kHz, 가변 비트율(LAME -V 6, 평균 49 kbit/s)로 만듭니다. 그전 단계는 44.1 kHz 64 kbit/s입니다. 받은 음성과 견준 차이는 1.02 dB에서 1.22 dB로 거의 같고 크기는 4분의 3입니다. 이 저장소가 GitHub Pages의 한도(공개 사이트 1 GB)에 가까워서 바꿨습니다(저장소 README 「사이트 용량」). (3) `tts` 는 묶음의 길이를 고르게 나눕니다. (4) `ton.py` 를 더했습니다.
 
