@@ -16,7 +16,7 @@
     romi: ['로미', '재미있는', '앗, 다른 답이에요. ', '로미예요! 오늘도 즐겁게 해 봐요.'], anton: ['안톤', '꼼꼼한', '아직이에요. ', '안톤이에요. 몇 분, 몇 개인지 숫자로 알려 드릴게요.'] };
   if (!CO[S.who]) S.who = 'klara';
   function co() { return CO[S.who]; }
-  function img(k, who) { return B + '3d/still/' + (who || S.who) + '-' + k + '.webp'; }
+  function img(k, who) { return B + 'baer/still/' + (who || S.who) + '-' + k + '.webp'; }
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     XX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -31,7 +31,7 @@
   var live3;
   function live3d(box, dark) {
     var who = S.who;
-    import(B + '3d/coach3d.js').then(function (m) { return m.Coach3D.mount(box, { who: who, view: 'full', base: B + '3d/', dark: !!dark }); }).then(function (c) { live3 = c; var s = $('.nc-still', box.parentNode); if (s) s.style.visibility = 'hidden'; if (who !== S.who) c.set(S.who); }).catch(function () {});
+    import(B + 'baer/coach3d.js').then(function (m) { return m.Coach3D.mount(box, { who: who, view: 'full', base: B + 'baer/', dark: !!dark }); }).then(function (c) { live3 = c; var s = $('.nc-still', box.parentNode); if (s) s.style.visibility = 'hidden'; if (who !== S.who) c.set(S.who); }).catch(function () {});
   }
   var BT = 0, GA = { happy: 'hp', cheer: 'hp', think: 'th' };   /* BT: 마지막으로 반응한 때 */
   function act(a, sec) {

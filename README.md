@@ -714,7 +714,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 | `assets/coach/sprechen/` | 말하기 화면(`sprechen.js`, `sprechen.css`), 리포트 모양(`rep.js`), 시험과 일상 회화의 과제(`sp/`). 말하기를 열 때만 부름. 녹음은 그 기기의 IndexedDB `soda-coach-rec`에만 두고(최근 10개, 30일) 서버에 올리지 않음 |
 | `assets/coach/form.js`, `exam.js` | 변화 훈련의 설명, 모의고사 |
 | `assets/coach/data.js`, `gloss/` | `tools/coach/build.py`가 만든 훈련 목록과 단어 뜻 |
-| `assets/coach/3d/` | 코치 여섯 명의 3D 모습과 그림 |
+| `assets/coach/baer/` | 코치 여섯 마리(곰)의 3D 모습과 그림. 뼈대가 함께 바뀌므로 `coach3d.js`, `.glb`, `still/`을 늘 한꺼번에 바꾸고, 브라우저에 남은 예전 파일과 섞이지 않게 폴더 이름도 새로 짓습니다(`coach.js`의 `baer/`) |
 | `tools/coach/woerter.txt` | 단어 뜻을 바로잡는 곳. 고친 뒤 `build.py`를 실행 |
 
 코치의 기록은 `localStorage`의 `soda-coach:v1` 하나에 있고, 나머지는 각 훈련이 이미 저장하는 기록을 읽기만 합니다.
