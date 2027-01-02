@@ -92,18 +92,21 @@ h1:focus{outline:none}
 .cta{margin-top:clamp(40px,7vh,64px);align-self:flex-start;display:inline-flex;align-items:center;gap:14px;height:56px;padding:0 26px 0 30px;border-radius:10px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;letter-spacing:.2px;transition:background .2s,gap .25s var(--ease);animation:rise 1s .4s var(--ease) both}
 .cta svg{width:18px;height:18px}
 .cta:hover{background:var(--accent-d);gap:20px}
-/* 표지 버튼 줄: 「목차 보기」와 「회원 가입 · 로그인」(Lehrwerk 회원, konto/) */
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(40px,7vh,64px)}
-.cta-row .cta{margin-top:0}
+/* 표지 버튼 줄: 「목차 보기」, 「회원 가입 · 로그인」(Lehrwerk 회원, konto/), 「회원 탈퇴」(konto/#austritt) */
+.cta-row{display:flex;align-items:center;gap:12px;margin-top:clamp(40px,7vh,64px)}
+.cta-row .cta{flex:none;margin-top:0}
+.cta-row .cta[data-mem]{flex:0 1 auto;min-width:0}
 .cta.sub{background:transparent;color:var(--text);border:1px solid var(--bd);padding:0 24px 0 20px;gap:10px;animation-delay:.5s}
 .cta.sub:hover{background:transparent;border-color:var(--accent);color:var(--accent);gap:10px}
 .cta.sub svg{width:19px;height:19px}
+.cta-row .cta.sub.wd{padding:0 22px;color:var(--text-m)}
+.cta-row .cta.sub.wd:hover{color:var(--accent)}
 .cta .mem-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cta .mem-t{max-width:14em}
 [data-mem][data-on] svg circle{fill:currentColor}
-/* 핸드폰: 두 버튼을 한 줄에 나란히(같은 높이, 화면 폭에 맞춤). 아주 좁은 화면(340px 이하)은 위아래로 */
-@media (max-width:560px){.cta-row{flex-wrap:nowrap;gap:10px;margin-top:clamp(28px,5vh,44px)}.cta-row .cta{flex:1 1 auto;min-width:0;justify-content:center;height:50px;padding:0 14px;gap:10px;font-size:15px}.cta-row .cta.sub{padding:0 14px;gap:8px}.cta-row .cta:hover{gap:10px}.cta-row .cta.sub:hover{gap:8px}.cta-row .cta .mem-t{max-width:none}}
-@media (max-width:340px){.cta-row{flex-direction:column;align-items:stretch}.cta-row .cta{align-self:stretch}}
+/* 핸드폰: 첫 줄은 「목차 보기」, 둘째 줄은 「회원 가입 · 로그인」과 「회원 탈퇴」를 나란히(같은 높이, 화면 폭에 맞춤. 긴 아이디는 …로 줄임) */
+@media (max-width:560px){.cta-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:clamp(28px,5vh,44px)}.cta-row .cta{min-width:0;justify-content:center;height:50px;padding:0 14px;gap:10px;font-size:15px}.cta-row .cta:first-child{grid-column:1/-1}.cta-row .cta.sub,.cta-row .cta.sub.wd{padding:0 14px;gap:8px}.cta-row .cta:hover{gap:10px}.cta-row .cta.sub:hover{gap:8px}.cta-row .cta .mem-t{max-width:none}}
+@media (max-width:340px){.cta-row .cta.sub,.cta-row .cta.sub.wd{padding:0 10px;gap:6px}.cta-row .cta.sub:hover{gap:6px}}
 .cover-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;border-top:1px solid var(--bd);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-m);font-weight:600;animation:fade 1s .6s ease both}
 
 /* ───────── 목차: 다섯 탭 (2026.12.23, README 「목차의 다섯 탭」) ─────────
@@ -498,6 +501,7 @@ html[data-theme="dark"] .liste .grid .tile:hover{box-shadow:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <a class="cta sub" href="konto/" data-mem="cta" aria-label="회원 가입 또는 로그인"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="mem-t">회원 가입 · 로그인</span></a>
+    <a class="cta sub wd" href="konto/#austritt">회원 탈퇴</a>
     </div>
   </div>
   <div class="cover-foot"><span>Innovative learning beyond the traditional</span><span>6 Lernbereiche</span></div>

@@ -73,7 +73,7 @@ h1{margin:6px 0 8px;font-size:30px;font-weight:800;letter-spacing:-.02em;line-he
 .card{background:var(--bg-c);border:1px solid var(--bd);border-radius:18px;padding:22px 20px}
 .card+.card{margin-top:14px}
 .card h2{font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg-s);border-radius:12px;margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--bg-s);border-radius:12px;margin-bottom:20px}
 .tabs button{font:inherit;font-size:15px;font-weight:700;color:var(--text-m);background:none;border:0;border-radius:9px;padding:9px 0;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--bg-c);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .field{margin-bottom:14px}
@@ -111,7 +111,11 @@ details.terms[open] summary::after{content:' 접기'}
 .btn.danger{background:transparent;border-color:var(--warn);color:var(--warn)}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:8px;margin-top:14px}
-.row .btn{flex:1}
+.row .btn{flex:1;padding-left:8px;padding-right:8px}
+.row+.row{margin-top:8px}
+.btn.quiet{color:var(--text-m)}
+.wd-t{font-size:14.5px;color:var(--text-s);margin-bottom:16px}
+.field input[readonly]{color:var(--text-m);background:var(--bg-s)}
 .msg{min-height:1.4em;font-size:14px;margin-top:12px}
 .msg.err{color:var(--warn)}
 .msg.ok{color:var(--ok)}
@@ -152,11 +156,12 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 
   <div class="notice" id="portalNote" hidden></div>
 
-  <!-- 로그인 전: 회원 가입 · 로그인 · 비밀번호 찾기 -->
+  <!-- 로그인 전: 회원 가입 · 로그인 · 회원 탈퇴 · 비밀번호 찾기. 회원 탈퇴는 로그인한 뒤에도 「내 계정」에서 여기로 옵니다 -->
   <section class="card" id="guest" hidden>
-    <div class="tabs" role="tablist" aria-label="회원 가입 또는 로그인">
+    <div class="tabs" role="tablist" aria-label="회원 가입, 로그인, 회원 탈퇴">
       <button type="button" role="tab" id="tabSignup" aria-controls="fSignup" aria-selected="true">회원 가입</button>
       <button type="button" role="tab" id="tabLogin" aria-controls="fLogin" aria-selected="false">로그인</button>
+      <button type="button" role="tab" id="tabOut" aria-controls="fOut" aria-selected="false">회원 탈퇴</button>
     </div>
 
     <form id="fSignup" role="tabpanel" aria-labelledby="tabSignup" novalidate>
@@ -209,6 +214,31 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
       <p class="msg" id="liMsg" role="alert"></p>
       <div class="links"><button type="button" class="link" id="toRecover">비밀번호를 잊었어요</button></div>
     </form>
+
+    <!-- 회원 탈퇴: 로그인 전에는 탭, 로그인한 뒤에는 「내 계정」의 「회원 탈퇴」 버튼으로 엽니다. 주소에 #austritt를 붙이면 바로 열립니다(표지의 「회원 탈퇴」) -->
+    <form id="fOut" role="tabpanel" aria-labelledby="tabOut" novalidate hidden>
+      <div class="notice" id="wdPortal" hidden></div>
+      <p class="wd-t">탈퇴하면 계정과 <b class="danger-t">서버에 저장된 학습 기록이 바로 지워지고 되살릴 수 없습니다.</b><span id="wdKeep"> 이 기기에 있는 학습 기록은 남아서 회원이 아닐 때처럼 이 기기에서만 쓸 수 있습니다.</span></p>
+      <div class="field">
+        <label for="wdId">아이디</label>
+        <input id="wdId" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="wdIdHint" required>
+        <p class="hint m" id="wdIdHint">회원 가입할 때 만든 아이디입니다.<span id="wdIdP"> 수강생의 학습 포탈 계정을 지우려면 선생님께 알려 주십시오.</span></p>
+      </div>
+      <div class="field">
+        <label for="wdPw">비밀번호</label>
+        <input id="wdPw" type="password" autocomplete="current-password" maxlength="100" required>
+      </div>
+      <label class="check"><input type="checkbox" id="wdOk"><span>서버의 학습 기록이 모두 지워지는 것을 확인했습니다.</span></label>
+      <button class="btn danger" type="submit" id="wdBtn" disabled>회원 탈퇴</button>
+      <p class="msg" id="wdMsg" role="alert"></p>
+      <div class="links"><button type="button" class="link" id="wdBack" hidden>내 계정으로 돌아가기</button><button type="button" class="link" id="wdRecover">비밀번호를 잊었어요</button></div>
+    </form>
+
+    <div id="wdDone" hidden>
+      <h2>회원 탈퇴를 마쳤습니다</h2>
+      <div class="done"><p>계정과 서버에 저장된 학습 기록을 모두 지웠습니다. 회원이 아니어도 모든 학습 자료를 그대로 쓸 수 있습니다.</p></div>
+      <a class="btn ghost" href="../#inhalt" style="margin-top:18px">홈으로</a>
+    </div>
 
     <form id="fRecover" novalidate hidden>
       <h2>복구 코드로 새 비밀번호 만들기</h2>
@@ -308,9 +338,12 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     <div class="sync" id="acSync"><i aria-hidden="true"></i><span id="acSyncT">학습 기록 자동 저장을 확인하고 있습니다.</span></div>
     <div class="row">
       <button type="button" class="btn ghost" id="acFlush">지금 저장하기</button>
-      <button type="button" class="btn ghost" id="acOut">로그아웃</button>
+      <a class="btn ghost" data-p href="/SODA-LERNPORTAL/">학습 포탈 열기</a>
     </div>
-    <a class="btn ghost" data-p href="/SODA-LERNPORTAL/" style="margin-top:8px">학습 포탈 열기</a>
+    <div class="row">
+      <button type="button" class="btn ghost" id="acOut">로그아웃</button>
+      <button type="button" class="btn ghost quiet" id="acWd">회원 탈퇴</button>
+    </div>
     <p class="msg" id="acMsg" role="status"></p>
     <p class="hint"><span data-p>로그아웃하면 학습 포탈과 다른 학습 앱에서도 함께 로그아웃됩니다. </span><span id="acKeep">로그아웃해도 이 기기의 학습 기록은 남습니다. 다른 사람이 이 기기에서 로그인하면 그 사람의 기록으로 바뀌고, 다시 로그인하면 내 기록이 돌아옵니다.</span></p>
 
@@ -333,21 +366,11 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
         <p class="msg" id="rcMsg" role="alert"></p>
       </form>
     </details>
-    <details class="sec" id="secOut" data-m>
-      <summary>회원 탈퇴</summary>
-      <form class="body" id="fOut" novalidate>
-        <p>탈퇴하면 계정과 <b class="danger-t">서버에 저장된 학습 기록이 바로 지워지고 되살릴 수 없습니다.</b> 이 기기에 있는 학습 기록은 남아서 회원이 아닐 때처럼 이 기기에서만 쓸 수 있습니다.</p>
-        <div class="field"><label for="wdPw">지금 비밀번호</label><input id="wdPw" type="password" autocomplete="current-password" maxlength="100" required></div>
-        <label class="check"><input type="checkbox" id="wdOk"><span>서버의 학습 기록이 모두 지워지는 것을 확인했습니다.</span></label>
-        <button class="btn danger" type="submit" id="wdBtn" disabled>회원 탈퇴</button>
-        <p class="msg" id="wdMsg" role="alert"></p>
-      </form>
-    </details>
   </section>
 </main>
 
 <script id="konto-js">
-/* SODA Lehrwerk 회원 화면: 회원 가입·로그인·비밀번호 찾기·내 계정(저장 상태, 비밀번호 바꾸기, 복구 코드, 탈퇴)
+/* SODA Lehrwerk 회원 화면: 회원 가입·로그인·회원 탈퇴·비밀번호 찾기·내 계정(저장 상태, 비밀번호 바꾸기, 복구 코드)
    - 서버: soda-members Worker(tools/members-worker/worker.js). 로그인 정보는 localStorage 'soda-member:session'에 둡니다.
    - 비밀번호는 서버로 보내지 않고, 이 브라우저에서 아이디와 함께 PBKDF2-SHA256(150,000번)으로 만든 키(pk)만 보냅니다.
    - 학습 기록 저장은 학습 포탈의 sync.js가 합니다. 로그인할 때 이 기기의 주인을 바꾸고(SodaSync.prepare) 서버 기록을 받아 옵니다(SodaSync.login).
@@ -370,6 +393,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
   function lsSet(k, o) { try { if (o == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(o)); return true; } catch (e) { return false; } }
   function member() { var m = lsGet(MKEY); return m && m.v === 1 && /^[0-9a-f]{20}$/.test(m.uid || '') && typeof m.tok === 'string' && m.tok && m.exp > Date.now() ? m : null; }
   function portal() { var s = lsGet(PKEY); return s && s.v === 1 && s.sid && s.exp > Date.now() && !s.t ? s : null; }
+  function signed() { return !!(portal() || member() || teacher()); }
   function teacher() { var s = lsGet(PKEY); return s && s.v === 1 && s.sid && s.k && s.exp > Date.now() && s.t ? s : null; }
   function normId(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
   function normPw(x) { var s = String(x == null ? '' : x).trim(); try { s = s.normalize('NFKC'); } catch (e) {} return s; }
@@ -555,26 +579,29 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
 
   /* ───── 화면 ───── */
   var pendingCode = null, afterCode = null;
-  /* view: guest(가입·로그인 탭) · recover(비밀번호 찾기) · request(복구 신청) · requestDone · code(복구 코드) · account(내 계정) */
+  /* view: guest(가입·로그인 탭) · out(회원 탈퇴. 로그인 전에는 탭, 로그인한 뒤에는 따로) · outDone · recover(비밀번호 찾기) · request(복구 신청) · requestDone · code(복구 코드) · account(내 계정) */
   function show(view) {
-    var guest = view === 'guest' || view === 'recover' || view === 'request' || view === 'requestDone';
+    var guest = view !== 'code' && view !== 'account', on = signed(), tabs = view === 'guest' || (view === 'out' && !on);
     $('guest').hidden = !guest;
     $('codeView').hidden = view !== 'code';
     $('account').hidden = view !== 'account';
+    $('fOut').hidden = view !== 'out';
+    $('wdDone').hidden = view !== 'outDone';
     $('fRecover').hidden = view !== 'recover';
     $('fRequest').hidden = view !== 'request';
     $('rqDone').hidden = view !== 'requestDone';
-    document.querySelector('.tabs').hidden = view !== 'guest';
+    document.querySelector('.tabs').hidden = !tabs;
     if (view !== 'guest') { $('fSignup').hidden = true; $('fLogin').hidden = true; }
-    $('title').textContent = view === 'account' ? '내 계정' : view === 'code' ? '복구 코드' : view === 'recover' ? '비밀번호 찾기' : view === 'request' || view === 'requestDone' ? '복구 신청' : '회원';
-    $('lead').hidden = view !== 'guest';
+    $('backLogin').textContent = (on ? '내 계정' : '로그인') + '으로 돌아가기';
+    $('title').textContent = (view === 'out' && on) || view === 'outDone' ? '회원 탈퇴' : view === 'account' ? '내 계정' : view === 'code' ? '복구 코드' : view === 'recover' ? '비밀번호 찾기' : view === 'request' || view === 'requestDone' ? '복구 신청' : '회원';
+    $('lead').hidden = !tabs;
+    if (view !== 'out' && location.hash === '#austritt') try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} /* 탈퇴 칸을 떠난 뒤 새로 고쳐도 다시 탈퇴 칸이 열리지 않게 */
   }
-  function tab(which) {
-    var su = which !== 'login';
-    $('tabSignup').setAttribute('aria-selected', su ? 'true' : 'false');
-    $('tabLogin').setAttribute('aria-selected', su ? 'false' : 'true');
-    $('fSignup').hidden = !su; $('fLogin').hidden = su;
-    show('guest');
+  function tab(which) { /* signup · login · out */
+    var id = which === 'login' ? 'tabLogin' : which === 'out' ? 'tabOut' : 'tabSignup';
+    ['tabSignup', 'tabLogin', 'tabOut'].forEach(function (t) { $(t).setAttribute('aria-selected', t === id ? 'true' : 'false'); });
+    show(which === 'out' ? 'out' : 'guest');
+    $('fSignup').hidden = id !== 'tabSignup'; $('fLogin').hidden = id !== 'tabLogin';
   }
   function kind(p) {
     var i, a = document.querySelectorAll('#account [data-m]'), b = document.querySelectorAll('#account [data-p]');
@@ -628,7 +655,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
   });
   /* 열어 둔 화면으로 돌아왔을 때: 그사이 로그인이 끝났으면(학습 포탈은 12시간) 로그인 탭으로, 뒤로 가기로 돌아왔는데 로그인되어 있으면 내 계정으로 */
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('account').hidden && !portal() && !member() && !teacher()) render({ tab: 'login' }); });
-  window.addEventListener('pageshow', function (e) { if (e.persisted && $('codeView').hidden && (portal() || member() || teacher())) render(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && $('codeView').hidden && signed()) { if ($('fOut').hidden) render(); else openOut(); } });
 
   function showCode(rc, login, title, then) {
     pendingCode = { rc: rc, login: login }; afterCode = then;
@@ -731,7 +758,7 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
     if (/[^\x00-\x7f]/.test(id)) { msg('liMsg', '학습 포탈 비밀번호를 잊었으면 선생님께 알려 주십시오. 새 비밀번호를 만들어 드립니다.'); return; } /* 한글 이름: 학습 포탈 아이디 */
     $('reId').value = id; show('recover'); msg('reMsg', ''); $('reId').focus();
   });
-  $('backLogin').addEventListener('click', function () { tab('login'); });
+  $('backLogin').addEventListener('click', function () { if (signed()) render(); else tab('login'); });
 
   /* ───── 복구 신청(복구 코드도 잃어버린 경우) ───── */
   /* 이 기기에 남은 회원 표시: 회원 로그인(토큰·번호), 학습 기록 저장의 기기 주인(soda-sync:s), VOKALAB 기록 주인(voka-sync:meta·stash).
@@ -859,28 +886,61 @@ details.sec p{font-size:14px;color:var(--text-s);margin-bottom:12px}
       showCode(j.rc, m.login, '새 복구 코드를 보관해 주십시오', render);
     }, function () { busy(btn, false); msg('rcMsg', '만들지 못했습니다.', 'err'); });
   });
+
+  /* ───── 회원 탈퇴 ─────
+     로그인하지 않은 기기에서도 아이디와 비밀번호로 바로 탈퇴합니다. 회원으로 로그인한 기기에서는 그 아이디로 고정됩니다.
+     학습 포탈 계정은 학원이 만든 것이라 여기에서 지우지 않습니다. 학습 포탈에 로그인되어 있으면 그렇게 알리고, 따로 가입한 회원 계정만 탈퇴합니다. */
+  function openOut() {
+    var p = portal(), m = member(), t = p || m ? null : teacher();
+    $('wdId').value = m ? m.login : ''; $('wdId').readOnly = !!m; $('wdIdHint').hidden = !!m;
+    $('wdPw').value = ''; $('wdOk').checked = false; $('wdBtn').disabled = true; msg('wdMsg', '');
+    $('portalNote').hidden = true; $('wdPortal').hidden = !(p || t); $('wdIdP').hidden = !!(p || t); $('wdKeep').hidden = !!p; $('wdBack').hidden = !(p || m || t);
+    $('wdPortal').textContent = m ? '학습 포탈 계정은 그대로 두고 회원 계정(' + m.login + ')만 탈퇴합니다.'
+      : '학습 포탈 계정은 여기에서 지우지 않습니다. 지우려면 선생님께 알려 주십시오. 아래에서는 Lehrwerk에서 따로 가입한 회원 계정만 탈퇴합니다.';
+    tab('out');
+    if (signed()) window.scrollTo(0, 0);
+  }
+  $('tabOut').addEventListener('click', openOut);
+  $('acWd').addEventListener('click', openOut);
+  $('wdBack').addEventListener('click', function () { render({ tab: 'login' }); window.scrollTo(0, 0); });
+  $('wdRecover').addEventListener('click', function () { $('reId').value = normId($('wdId').value); msg('reMsg', ''); show('recover'); $('reId').focus(); });
   $('wdOk').addEventListener('change', function () { $('wdBtn').disabled = !this.checked; });
+  /* m: 이 기기의 회원 로그인. 없거나 끝났으면 아이디와 비밀번호로 잠깐 로그인해 탈퇴하고, 그 로그인은 이 기기에 남기지 않습니다(학습 기록도 받지 않음) */
+  function withdraw(id, pk, m) {
+    return (m ? Promise.resolve({ ok: true, uid: m.uid, tok: m.tok }) : post('/login', { login: id, pk: pk })).then(function (s) {
+      if (!s.ok) return s;
+      return post('/withdraw', { tok: s.tok, pk: pk }).then(function (j) {
+        if (j.ok) return { ok: true, uid: s.uid };
+        if (m && j.error === 'token') return withdraw(id, pk);
+        if (!m) post('/logout', { tok: s.tok });
+        return j;
+      });
+    });
+  }
   $('fOut').addEventListener('submit', function (e) {
     e.preventDefault();
-    var m = member(), btn = $('wdBtn'); if (!m) return render();
+    var m = member(), id = normId($('wdId').value), pw = $('wdPw').value, btn = $('wdBtn');
     msg('wdMsg', '');
-    var old = needPw('wdPw', 'wdMsg'); if (!old) return;
+    if (/[^\x00-\x7f]/.test(id)) { msg('wdMsg', '학습 포탈 아이디(이름)로는 탈퇴할 수 없습니다. 학습 포탈 계정을 지우려면 선생님께 알려 주십시오.', 'err'); return; } /* 한글 이름: 학습 포탈 아이디 */
+    if (!LOGIN_RE.test(id)) { msg('wdMsg', '아이디를 다시 확인해 주십시오.', 'err'); $('wdId').focus(); return; }
+    if (!normPw(pw)) { msg('wdMsg', '비밀번호를 넣어 주십시오.', 'err'); $('wdPw').focus(); return; }
     if (!$('wdOk').checked) return;
     busy(btn, true, '탈퇴하고 있습니다…');
-    pkOf(m.login, old).then(function (pk) { return post('/withdraw', { tok: m.tok, pk: pk }); }).then(function (j) {
+    pkOf(id, pw).then(function (pk) { return withdraw(id, pk, m && m.login === id ? m : null); }).then(function (j) {
       busy(btn, false);
-      if (!j.ok) { msg('wdMsg', errText(j, '탈퇴'), 'err'); if (j.error === 'token') render(); return; }
-      lsSet(MKEY, null);
-      /* 이 기기의 학습 기록은 남기고 주인 표시만 지웁니다: 학습 앱 기록(sync.js)과 VOKALAB 기록(voka-sync:meta) */
-      var SY = window.SodaSync; if (SY && SY.release) { try { SY.release(); } catch (x) {} }
-      var vm = lsGet('voka-sync:meta'); if (vm && vm.sid === 'm-' + m.uid) lsSet('voka-sync:meta', null);
-      $('wdPw').value = ''; $('wdOk').checked = false; $('secOut').open = false;
-      render({ tab: 'signup' });
-      msg('suMsg', '회원 탈퇴를 마쳤습니다. 서버에 저장된 학습 기록을 모두 지웠습니다.', 'ok');
-    }, function () { busy(btn, false); msg('wdMsg', '탈퇴하지 못했습니다.', 'err'); });
+      if (!j.ok) { msg('wdMsg', errText(j, '탈퇴'), 'err'); return; }
+      var cur = member(), own = 'm-' + j.uid, SY = window.SodaSync, vm = lsGet('voka-sync:meta');
+      if (cur && cur.uid === j.uid) lsSet(MKEY, null);
+      /* 이 기기의 주인이 탈퇴한 회원이면 학습 기록은 남기고 주인 표시만 지웁니다: 학습 앱 기록(sync.js)과 VOKALAB 기록(voka-sync:meta) */
+      if ((lsGet('soda-sync:s') || {}).owner === own && SY && SY.release) { try { SY.release(); } catch (x) {} }
+      if (vm && vm.sid === own) lsSet('voka-sync:meta', null);
+      $('wdId').value = ''; $('wdPw').value = ''; $('wdOk').checked = false;
+      show('outDone');
+      window.scrollTo(0, 0);
+    }).catch(function () { busy(btn, false); msg('wdMsg', '탈퇴하지 못했습니다. 잠시 뒤에 다시 하거나 다른 브라우저로 해 주십시오.', 'err'); });
   });
 
-  render();
+  if (location.hash === '#austritt') openOut(); else render();
 })();
 </script>
 </body>
