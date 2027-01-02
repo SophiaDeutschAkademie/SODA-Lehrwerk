@@ -1,7 +1,7 @@
 /* 눈치코치 · 코치 페이지(coach/): 칠판 브리핑, 진행 현황, 목표까지 브리핑, 코치 설정. 수는 모두 실제 기록에서 셉니다 */
 (function (W, D) {
   'use strict';
-  var C = W.SodaCoach, P = C.P, L = C.L, esc = C.esc, $ = C.$, all = C.all, img = C.img, ARROW = C.ARROW, pc = C.pc, dt = C.dt, root = $('#coach'), view = 'b', sc = 0, S, TD, G, WK, DN, WIDE = '(min-width:1000px)';
+  var C = W.SodaCoach, P = C.P, L = C.L, esc = C.esc, $ = C.$, all = C.all, img = C.img, ARROW = C.ARROW, pc = C.pc, dt = C.dt, root = $('#coach'), SPK = '#sprechen', view = location.hash === SPK ? 'v' : 'b', sc = 0, S, TD, G, WK, DN, WIDE = '(min-width:1000px)';
   function load() { TD = C.load(); S = C.S(); if (!S.lv) return; DN = P.done(S); G = P.goal(S, DN); WK = P.week(S, G, DN); }
   function end() { return S.ex || G.pace(S.hr); }
   function exam() { return S.ex ? '시험' : '마치는 날'; }
@@ -36,7 +36,12 @@
   }
   function pToday() {
     var nx = P.next(TD), l = TD.list.filter(function (i) { return !i.d; }), m = P.total(l), n = C.nDone();
-    return '<h2>' + (!nx ? '오늘 공부를 모두 마쳤어요' : TD.rest && !n ? '오늘은 쉬는 날이에요' : n ? l.length + '개 남았어요, ' + P.hm(m) : '오늘은 ' + ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][l.length] + ' 가지, ' + P.hm(m)) + '</h2>' + (TD.rest && !n ? '<p class="nc-nt" style="margin:0 0 6px">하고 싶으면 아래에서 하나만 골라도 좋아요.</p>' : '') + C.stepsHTML(1) + (nx ? '<a class="nc-go" href="' + esc(C.url(nx)) + '">' + (n ? '이어서 하기' : '시작하기') + ARROW + '</a>' : '') + changed();
+    return '<h2>' + (!nx ? '오늘 공부를 모두 마쳤어요' : TD.rest && !n ? '오늘은 쉬는 날이에요' : n ? l.length + '개 남았어요, ' + P.hm(m) : '오늘은 ' + ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'][l.length] + ' 가지, ' + P.hm(m)) + '</h2>' + (TD.rest && !n ? '<p class="nc-nt" style="margin:0 0 6px">하고 싶으면 아래에서 하나만 골라도 좋아요.</p>' : '') + C.stepsHTML(1) + (nx ? '<a class="nc-go" href="' + esc(C.url(nx)) + '">' + (n ? '이어서 하기' : '시작하기') + ARROW + '</a>' : '') + speak() + changed();
+  }
+  /* 상대와 말하기: 지난번 평가에서 가장 낮았던 항목이 있으면 그것부터 하자고 먼저 말한다 */
+  function speak() {
+    if (!W.SodaCoachNet) return ''; var l = L.obj(L.obj(S.spk).sl), a = Object.keys(l).map(function (k) { return l[k]; }).filter(Array.isArray).sort(function (x, y) { return y[2] - x[2]; })[0];
+    return '<button type="button" class="nc-spb" data-talk><span><b>상대와 말하기</b><small>' + (a && a[0] ? '지난번에 낮았던 「' + esc(a[0]) + '」부터 올려 봐요' : (S.ex ? S.lv + ' 시험' : S.lv + ' 일상 회화') + '처럼 말하고 바로 평가받아요') + '</small></span>' + ARROW + '</button>';
   }
   function wkn() { return WK.reduce(function (a, r) { return [a[0] + r.n, a[1] + Math.min(r.n, r.d)]; }, [0, 0]); }
   function pWeek() {
@@ -50,7 +55,7 @@
   function pace() { var q = P.plan(S, G); return !S.ex ? '지금 속도면 ' + dt(q.e) + '에 이 계획을 마쳐요.' : q.x === 0 ? '지금 속도면 시험 전에 계획을 모두 마쳐요.' : q.x > 0 ? '하루 <b>' + q.x + '분</b>만 더하면 시험 전에 모두 마쳐요.' : '시험 전에 다 하기에는 조금 많아요. 브리핑에서 같이 정해요.'; }
   function talk(i) {
     var nx = P.next(TD), j = TD.D.j, n = wkn();
-    return [!nx ? '오늘 몫을 다 했어요. 푹 쉬어요.' : TD.rest && !C.nDone() ? '오늘은 쉬는 날이에요. 마음 편히 쉬어요.' : C.nDone() ? '잘하고 있어요. 이제 ' + esc(nx.t) + ' 차례예요.' : j && (TD.D.use || TD.D.ask) ? j.say[0] : '지금 속도가 딱 좋아요. 계획대로 하나씩 해요.', n[1] >= n[0] ? '이번 주 공부를 다 했어요. 정말 잘했어요.' : '이번 주에는 ' + (n[0] - n[1]) + '개가 남았어요. 하루에 조금씩이면 돼요.', pace(), P.weak().length ? '자주 틀리는 것은 제가 복습에 계속 넣어 둘게요.' : '공부한 만큼 여기에 쌓여요.'][i];
+    return [!nx ? '오늘 몫을 다 했어요. 더 하고 싶으면 저와 한마디 말해 봐요.' : TD.rest && !C.nDone() ? '오늘은 쉬는 날이에요. 마음 편히 쉬어요.' : C.nDone() ? '잘하고 있어요. 이제 ' + esc(nx.t) + ' 차례예요.' : j && (TD.D.use || TD.D.ask) ? j.say[0] : '지금 속도가 딱 좋아요. 계획대로 하나씩 해요.', n[1] >= n[0] ? '이번 주 공부를 다 했어요. 정말 잘했어요.' : '이번 주에는 ' + (n[0] - n[1]) + '개가 남았어요. 하루에 조금씩이면 돼요.', pace(), P.weak().length ? '자주 틀리는 것은 제가 복습에 계속 넣어 둘게요.' : '공부한 만큼 여기에 쌓여요.'][i];
   }
 
   /* ── 목표까지 브리핑: 네 장면. 합격을 약속하는 말은 하지 않는다 ── */
@@ -109,14 +114,25 @@
     var go = $('[data-start]', root); if (go) go.onclick = function () { if (!S.lv) { re('먼저 <b>목표 레벨</b>을 골라 주세요.', 'point'); W.scrollTo(0, 0); return; } P.change(function (s) { s.on = L.today(); }); view = 'b'; draw(); W.scrollTo(0, 0); };
   }
 
+  /* 말하기 연습(sprechen/)은 열 때 불러온다. 주소는 coach/#sprechen 이라 휴대폰의 뒤로 가기로도 칠판에 돌아온다 */
+  var got = null;
+  function need(u) { return new Promise(function (y, n) { var e = D.createElement(/css$/.test(u) ? 'link' : 'script'), q = C.B + 'sprechen/' + u + '?v=' + W.SodaCoachV; if (e.tagName === 'LINK') { e.rel = 'stylesheet'; e.href = q; } else e.src = q; e.onload = y; e.onerror = n; D.head.appendChild(e); }); }
+  function talkView() {
+    var el = $('.nc-spv', root), b3 = body3(), re = $('.nc-rpb', root); if (!got) got = Promise.all([need('sprechen.css'), need('sprechen.js')]);
+    got.then(function () { if (!el.isConnected) return; W.SodaCoachSprechen.open(el, b3, function () { go('b'); }); re.onclick = W.SodaCoachSprechen.list; var d = $('.nc-3d', el); if (d) C.live3d(d, false); }, function () { got = null; if (el.isConnected) { el.innerHTML = '<p class="nc-nt">말하기 연습을 가져오지 못했어요. 인터넷 연결을 확인해 주세요.</p><button type="button" class="nc-go">다시 불러오기</button>'; $('.nc-go', el).onclick = talkView; } });
+  }
+  function go(v) { if (v === 'v') { if (location.hash !== SPK) location.hash = SPK; else { view = 'v'; draw(); } } else if (location.hash === SPK) { view = v; history.replaceState(null, '', location.pathname + location.search); draw(); } W.scrollTo(0, 0); }
+  W.addEventListener('hashchange', function () { var v = location.hash === SPK ? 'v' : view === 'v' ? 'b' : view; if (v !== view) { view = v; draw(); W.scrollTo(0, 0); } });
+
   function draw() {
-    load(); var w = W.matchMedia(WIDE).matches, first = !S.lv || !S.on, d3;
-    root.innerHTML = '<header class="nc-hd">' + (view === 'b' || first ? '<a class="nc-bk" href="' + C.ROOT + '#inhalt">Lehrwerk</a>' : '<button type="button" class="nc-bk" data-tab="b">칠판</button>') + '<h1>' + (first || view === 'b' ? '눈치코치' : view === 'g' ? '목표까지' : '코치 설정') + '</h1>' + (view === 'b' && !first ? '<button type="button" class="nc-gr2" data-tab="s" aria-label="코치 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M21.500 12h-3M5.500 12h-3M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100M18.700 18.700l-2.100-2.100M7.400 7.400L5.300 5.300"/></svg></button>' : '') + '</header>' +
-      (first ? setHTML(1) : view === 'b' ? '<section class="nc-k2" aria-label="칠판">' + board(w) + '</section>' : view === 'g' ? '<section class="nc-k2" aria-label="목표까지 브리핑">' + briefing(w) + '</section>' : setHTML());
-    C.live(null); wire(); if (first || view === 's') setWire(first); d3 = $('.nc-3d', root); if (d3) C.live3d(d3, view !== 's' && !first);
+    if (W.SodaCoachSprechen && view !== 'v') W.SodaCoachSprechen.close(); load(); var w = W.matchMedia(WIDE).matches, first = !S.lv || !S.on, d3;
+    root.innerHTML = '<header class="nc-hd">' + (view === 'b' || first ? '<a class="nc-bk" href="' + C.ROOT + '#inhalt">Lehrwerk</a>' : '<button type="button" class="nc-bk" data-tab="b">칠판</button>') + '<h1>' + (first || view === 'b' ? '눈치코치' : view === 'g' ? '목표까지' : view === 'v' ? '말하기' : '코치 설정') + '</h1>' + (view === 'v' && !first ? '<button type="button" class="nc-rpb">리포트</button>' : '') + (view === 'b' && !first ? '<button type="button" class="nc-gr2" data-tab="s" aria-label="코치 설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M21.500 12h-3M5.500 12h-3M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100M18.700 18.700l-2.100-2.100M7.400 7.400L5.300 5.300"/></svg></button>' : '') + '</header>' +
+      (first ? setHTML(1) : view === 'b' ? '<section class="nc-k2" aria-label="칠판">' + board(w) + '</section>' : view === 'g' ? '<section class="nc-k2" aria-label="목표까지 브리핑">' + briefing(w) + '</section>' : view === 'v' ? '<div class="nc-spv"></div>' : setHTML());
+    C.live(null); wire(); if (first || view === 's') setWire(first); if (view === 'v' && !first) { talkView(); return; } d3 = $('.nc-3d', root); if (d3) C.live3d(d3, view !== 's' && !first);
   }
   function wire() {
-    all('[data-tab]', root).forEach(function (b) { b.onclick = function () { view = b.getAttribute('data-tab'); sc = 0; draw(); W.scrollTo(0, 0); }; });
+    all('[data-tab]', root).forEach(function (b) { b.onclick = function () { var v = b.getAttribute('data-tab'); sc = 0; if (view === 'v') { go(v); return; } view = v; draw(); W.scrollTo(0, 0); }; });
+    all('[data-talk]', root).forEach(function (b) { b.onclick = function () { go('v'); }; });
     all('[data-ask]', root).forEach(function (b) { b.onclick = function () { D.documentElement.classList.add('nc-cp'); C.open(); var i = $('.nc-f input'); if (i) i.focus(); }; });
     all('[data-href]', root).forEach(function (b) { b.onclick = function () { location.href = b.getAttribute('data-href'); }; });
     all('[data-sc]', root).forEach(function (b) { b.onclick = function () { sc = +b.getAttribute('data-sc'); part(); }; });

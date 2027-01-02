@@ -101,7 +101,7 @@
     if (!ln) { ln = D.createElement('div'); ln.className = 'nc-ln'; ln.setAttribute('role', 'status'); D.body.appendChild(ln); }
     ln.innerHTML = '<span>' + t + '</span>'; ln.hidden = false; clearTimeout(lnT); lnT = setTimeout(function () { ln.hidden = true; }, ms || 4000);
   }
-  function react(t, ms, a, now) {   /* now: 답의 평가. 떠 있는 안내 카드를 닫고 말한다 */
+  function react(t, ms, a, now) { if (!face) return;   /* now: 답의 평가. 떠 있는 안내 카드를 닫고 말한다 */
     if (tk && !tk.hidden) { if (!now && !tk.soft && tk.querySelector('.nc-bt button')) { act(a, 1.5); return; } shut(); }
     if (pan && !pan.hidden) { act(a, 1.5); return; } lift(); say(t, ms, 9); act(a, 3);
     if (bub && bub.hidden) line(t, ms);
