@@ -709,6 +709,7 @@ Syntalab(문법 교재)과 문법 연습(Grammatikübungen)을 종이에 뽑아 
 | `assets/coach/page.js` | 코치 페이지 |
 | `assets/coach/netz.js` | 서버와 주고받기(기록 합치기는 `plan.js`의 `merge`) |
 | `assets/coach/frage.js` | 묻는 칸과 「지금 화면」을 글로 적는 일 |
+| `assets/coach/klick.js` | 누를 때마다 반응하기: 답이면 맞았는지와 그 앱이 적는 풀이의 첫 문장, 뜻이 있는 단추면 한마디(같은 말은 두 번까지), 그 밖에는 몸짓. 변화 훈련은 `coach.js`의 `answered()`, 독해는 `lese()`, 모의고사는 `exam.js`가 먼저 말함. AI 없음. 앱의 채점 표시(클래스)를 바꾸면 `V`도 함께 고침. 모의고사 실전 모드에서는 반응하지 않고 끝난 뒤 `review()`로 한꺼번에 평가 |
 | `assets/coach/form.js`, `exam.js` | 변화 훈련의 설명, 모의고사 |
 | `assets/coach/data.js`, `gloss/` | `tools/coach/build.py`가 만든 훈련 목록과 단어 뜻 |
 | `assets/coach/3d/` | 코치 여섯 명의 3D 모습과 그림 |

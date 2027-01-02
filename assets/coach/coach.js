@@ -33,7 +33,11 @@
     var who = S.who;
     import(B + '3d/coach3d.js').then(function (m) { return m.Coach3D.mount(box, { who: who, view: 'full', base: B + '3d/', dark: !!dark }); }).then(function (c) { live3 = c; var s = $('.nc-still', box.parentNode); if (s) s.style.visibility = 'hidden'; if (who !== S.who) c.set(S.who); }).catch(function () {});
   }
-  function act(a, sec) { try { if (live3) { if (sec) live3.say(sec, a); else live3.act(a); } } catch (e) {} }
+  var BT = 0, GA = { happy: 'hp', cheer: 'hp', think: 'th' };   /* BT: 마지막으로 반응한 때 */
+  function act(a, sec) {
+    BT = Date.now(); if (face && !face.hidden) { face.classList.remove('nd', 'hp', 'th'); void face.offsetWidth; face.classList.add(GA[a] || 'nd'); }
+    try { if (live3) { if (sec) live3.say(sec, a); else live3.act(a); } } catch (e) {}
+  }
 
   /* ── 오늘 ── */
   function load() { S = P.load(); if (!CO[S.who]) S.who = 'klara'; TD = S.lv ? P.today() : null; if (TD) S = TD.s; return TD; }
@@ -76,20 +80,35 @@
     face.classList.toggle('thin', pan.hidden && hits(face.getBoundingClientRect(), guard().filter(function (r) { return r.height < 90; })));
   }
   /* 가리면 안 되는 것: 지금 보이는 문제와 단추 */
-  function guard() { return all('main button,main label,main input,main textarea,.ft-sent,#next,.nc-hl,#app button').map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width && r.bottom > 0 && r.top < W.innerHeight; }); }
+  function guard() { return all('button,main label,input,textarea,select,main a,[role=button],[data-act],.ft-sent,.qq,.nc-hl').filter(function (e) { return !e.closest('.nc-face,.nc-bub,.nc-pan,.nc-tk,.nc-bar') && !(e.contains(bub)); }).map(function (e) { return e.getBoundingClientRect(); }).filter(function (r) { return r.width && r.bottom > 0 && r.top < W.innerHeight; }); }
   function hits(a, l) { return l.some(function (r) { return a.left < r.right && a.right > r.left && a.top < r.bottom && a.bottom > r.top; }); }
   function place() { var g = guard(), up; for (up = 0; up < W.innerHeight * 0.75; up += 12) { bub.style.marginBottom = up + 'px'; if (!hits(bub.getBoundingClientRect(), g)) return true; } bub.style.marginBottom = 0; return false; }
   function say(t, ms, again) {
+    BT = Date.now();
     if (!bub || !pan.hidden || tk && !tk.hidden) return;
     bub.innerHTML = '<span>' + t + '</span>'; bub.hidden = false; bub.style.animation = 'none'; var ok = place(), my; bub.style.animation = '';
     if (!ok) { bub.hidden = true; if ((again || 0) < 8) { var q = R.n; setTimeout(function () { if (bub.hidden && q === R.n) say(t, ms, (again || 0) + 1); }, 700); } return; }
-    bubT = my = Date.now(); act('talk', 3); face.classList.remove('nd'); void face.offsetWidth; face.classList.add('nd');
+    if (ln) ln.hidden = true; bubT = my = Date.now(); act('talk', 3); clearInterval(keepT); keepT = setInterval(keep, 250);
     if (ms) setTimeout(function () { if (bubT === my) hide(); }, ms);
   }
-  function hide() { if (bub) bub.hidden = true; }
+  /* 화면이 바뀌어 말풍선이 단추를 가리게 되면 비켜서고, 비킬 곳이 없으면 맨 위의 줄로 옮긴다 */
+  var keepT = 0;
+  function keep() { if (!bub || bub.hidden) { clearInterval(keepT); return; } if (!hits(bub.getBoundingClientRect(), guard()) || place()) return; var t = bub.firstChild.innerHTML; hide(); line(t, 4000); }
+  function hide() { if (bub) bub.hidden = true; if (ln) ln.hidden = true; }
+  /* 누름에 바로 하는 짧은 말. 가리지 않는 자리가 없으면 맨 위의 줄에 보이고, 줄도 없으면 몸짓만 한다 */
+  var ln = null, lnT = 0;
+  function line(t, ms) {
+    if (!ln) { ln = D.createElement('div'); ln.className = 'nc-ln'; ln.setAttribute('role', 'status'); D.body.appendChild(ln); }
+    ln.innerHTML = '<span>' + t + '</span>'; ln.hidden = false; clearTimeout(lnT); lnT = setTimeout(function () { ln.hidden = true; }, ms || 4000);
+  }
+  function react(t, ms, a, now) {   /* now: 답의 평가. 떠 있는 안내 카드를 닫고 말한다 */
+    if (tk && !tk.hidden) { if (!now && !tk.soft && tk.querySelector('.nc-bt button')) { act(a, 1.5); return; } shut(); }
+    if (pan && !pan.hidden) { act(a, 1.5); return; } lift(); say(t, ms, 9); act(a, 3);
+    if (bub && bub.hidden) line(t, ms);
+  }
   /* 단추가 있는 말: 좁은 화면은 아래에, 넓은 화면은 코치 머리 위에 */
   function tell(html, btns, ms, a) {
-    mount(); hide(); close();
+    BT = Date.now(); mount(); hide(); close(); if (tk) tk.soft = 0;
     if (!tk) { tk = D.createElement('section'); tk.className = 'nc-tk'; tk.setAttribute('aria-label', '눈치코치의 말'); D.body.appendChild(tk); }
     tk.innerHTML = '<img src="' + img('face') + '" alt="" width="48" height="48"><div><div class="nc-t" role="status">' + html + '</div><p class="nc-bt"></p></div><button type="button" class="nc-x" aria-label="닫기">' + XX + '</button>';
     var p = $('.nc-bt', tk); (btns || []).forEach(function (b) { var e = D.createElement('button'); e.type = 'button'; e.textContent = b[0]; e.onclick = function () { b[1](e); }; p.appendChild(e); });
@@ -161,16 +180,17 @@
     var it = IT && IT.drill === d && IT.cell === c ? IT : null, ko = cellKo(d, c), where = d === 'rel' ? (/[1-4]격/.exec(ko) || [''])[0] : ko, k = d + where, why, s = '', ms = 5000, n, e = '', sec = (Date.now() - (R.qt || R.t)) / 1000, m = mine();
     R.fast = !ok && sec < 4 ? (R.fast || 0) + 1 : ok ? 0 : R.fast || 0; n = ++R.n; R.t = Date.now(); R.wait = 0; hide();
     if (ok) { R.ok++; R.row++; last = null; } else { R.row = 0; R.miss[k] = (R.miss[k] || 0) + 1; why = FM.whyOf(it); last = why ? { ko: ko, why: why } : null; }
-    if (timed()) return;
+    if (timed()) { act(ok ? 'happy' : 'think', 1); return; }
     if (!ok && it) e = d === 'rel' ? (FM.relOf(it) || {}).e || '' : FM.clueOf(it);
     if (m && m.max && n >= m.max) { later(n, function () { tell('<p><b>' + n + '문제를 풀었어요.</b> ' + R.ok + '개를 맞혔어요. 오늘은 여기까지가 좋아요.</p>', [['마치기', function () { shut(); RES = { k: 'gr', n: n, s: R.ok }; P.mark(m.key); check(); }], ['더 풀래요', function () { m.max = 0; shut(); }]], 0, 'happy'); }); return; }
-    if (!ok && where && R.miss[k] === 2) { R.miss[k] = 0; ms = 10000; s = '<b>' + esc(where) + '에서 두 번 틀렸어요.</b> ' + e; act('think'); }
-    else if (R.fast >= 2 && !R.said.fast) { R.said.fast = 1; ms = 9000; s = '<b>조금 빨리 가고 있어요.</b> ' + (d === 'rel' ? '답을 고르기 전에 관계문의 동사나 전치사를 먼저 찾아보세요.' : '문장을 끝까지 읽고 골라 보세요.'); act('think'); }
+    if (!ok && where && R.miss[k] === 2) { R.miss[k] = 0; ms = 10000; s = '<b>' + esc(where) + '에서 두 번 틀렸어요.</b> ' + (e || it && FM.okOf(it) || ''); act('think'); }
+    else if (R.fast >= 2 && !R.said.fast) { R.said.fast = 1; ms = 9000; s = '<b>조금 빨리 가고 있어요.</b> ' + (d === 'rel' ? e : (it && FM.okOf(it) || '') + ' 다음 문장은 끝까지 읽고 골라 보세요.'); act('think'); }
     else if (R.row === 8 && !R.said.up && n < 18 && m) { R.said.up = 1; later(n, function () { tell('<p><b>여덟 개 이어서 맞혔어요.</b> 이 정도면 충분해요. 다음 공부로 가 볼까요?</p>', [['다음으로', function () { shut(); RES = { k: 'gr', n: n, s: R.ok }; P.mark(m.key); check(); }], ['더 풀래요', shut]], 0, 'happy'); }); return; }
     else if (n === 10) s = '절반 왔어요. 지금까지 ' + R.ok + '개 맞혔어요.';
     else if (R.row === 3 && !R.said.row) { R.said.row = 1; s = '세 개 이어서 맞혔어요. 잘하고 있어요.'; }
-    if (!s) { if (!ok && e) { s = e; ms = 8000; } else if (ok && R.row === 1) s = '맞아요.'; }
-    if (s) later(n, function () { lift(); say(s, ms); });   /* 맞았는지 먼저 본 다음에 */
+    /* 답마다 반드시 평가한다: 맞으면 왜 맞았는지, 틀리면 무엇을 봐야 하는지 */
+    if (!s) { s = '<b>' + W.SodaCoach.head(ok) + '</b>'; ms = ok ? 4500 : 8000; if (it && (ok || !e)) e = FM.okOf(it); if (e) s += ' ' + e; } else if (ok && it && (e = FM.okOf(it)) && s.length < 40) s = '<b>' + s + '</b> ' + e;
+    setTimeout(function () { if (n === R.n) react(s, ms, ok ? R.row > 2 ? 'cheer' : 'happy' : 'think', 1); }, 120);
   }
   function later(n, f) { setTimeout(function () { if (n === R.n) f(); }, 900); }
   function form() {
@@ -209,6 +229,8 @@
     r = D.createRange(); r.setStart(n, a); r.setEnd(n, b); q = r.getBoundingClientRect(); return e.clientX < q.left - 6 || e.clientX > q.right + 6 ? null : r;
   }
   function find(w, no) { var g = GL, l = [w, w.toLowerCase(), w.charAt(0).toUpperCase() + w.slice(1)], t = g && no && g.T[no] || {}, i; if (!g) return null; for (i = 0; i < 3; i++) if (t[l[i]] != null) return g.M[t[l[i]]]; for (i = 0; i < 3; i++) if (g.G[l[i]] != null) return g.M[g.G[l[i]]]; return null; }
+  /* 오늘 같은 단어를 몇 번째 묻는지. 두 번째에는 「내 단어」에 담아 내일 복습에 나오게 한다 */
+  function again(h) { var k = 'soda-coach:w', o = L.get(k), T = L.today(); if (!o || o.d !== T) o = { d: T, w: {} }; o.w[h] = (o.w[h] || 0) + 1; try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} return o.w[h]; }
   function word(r, o) {
     var w = lastW = r.toString().replace(/^-+|-+$/g, ''), g = find(w, o.no), el = r.startContainer.parentNode.closest('p,.pde'), k = el && el.textContent.slice(0, 30), b = [], extra = '', head, has;
     unmark(); wm = D.createElement('mark'); wm.className = 'nc-w1'; try { r.surroundContents(wm); } catch (e) { wm = null; }
@@ -217,7 +239,10 @@
     else if (paraN[k] === 3) extra = '<p class="nc-of">모르는 단어가 많아도 괜찮아요. 문제에 나온 내용만 찾으면 돼요.</p>';
     if (!g) { tell('<p>「<span lang="de">' + esc(w) + '</span>」는 이름이거나 단어장에 없는 말이에요.' + (o.ko ? ' 단락의 해석에서 확인할 수 있어요.' : ' 몰라도 문제를 푸는 데 괜찮아요.') + '</p>', b, o.ko ? 0 : 6000); return; }
     head = g[0] === '-' ? w : g[0]; has = L.mw.has(head);
-    if (g[0] !== '-') b.push([has ? '내 단어에 있어요' : '내 단어에 담기', function (e) { L.mw.add({ de: head, ko: g[1], ex: o.ex ? o.ex(el, w) : '', src: 'lese', ref: o.ref || '', url: o.url || '' }); e.textContent = '담았어요. 내일 복습에 나와요'; e.disabled = true; }]);
+    var nt = g[0] !== '-' ? again(head) : 0, ent = { de: head, ko: g[1], ex: o.ex ? o.ex(el, w) : '', src: 'lese', ref: o.ref || '', url: o.url || '' };
+    if (nt > 1 && !has) { L.mw.add(ent); extra = '<p>아까도 본 단어예요. 내일 복습에 넣어 둘게요.</p>' + extra; b.push(['빼기', function (e) { L.mw.removeDe(head); e.textContent = '복습에서 뺐어요'; e.disabled = true; }]); }
+    else if (nt > 1) extra = '<p>' + (nt > 2 ? '한 번 더 보면 더 오래 남아요. 예문을 소리 내어 읽어 보세요.' : '아까도 본 단어예요. 복습에 들어 있어요.') + '</p>' + extra;
+    if (g[0] !== '-' && !(nt > 1 && !has)) b.push([has ? '내 단어에 있어요' : '내 단어에 담기', function (e) { L.mw.add(ent); e.textContent = '담았어요. 내일 복습에 나와요'; e.disabled = true; }]);
     tell('<p class="nc-wd"><b lang="de">' + esc(head) + '</b> ' + esc(g[1]) + '</p>' + (g[2] ? '<p>' + esc(g[2]) + '</p>' : '') + extra, b, 0, 'talk');
     if (has) { all('.nc-bt button', tk).pop().disabled = true; }
   }
@@ -268,7 +293,7 @@
     }, { passive: true });
     D.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act="pick"]'), i, q; if (!b || b.disabled || !T || solo()) return; i = +b.getAttribute('data-q'); q = T.questions[i]; if (!q || $('#q-' + i + ' .graded,#q-' + i + '.graded')) return;
-      if (+b.getAttribute('data-o') === +q.answer) tell('<p>' + ['맞아요. 근거를 잘 찾았어요.', '맞아요. 다음 문제로 가요.', '좋아요. 그대로 가요.'][i % 3] + '</p>', [], 2600, 'happy');
+      if (+b.getAttribute('data-o') === +q.answer) { var fx = W.SodaCoach.first(q.explain, 120); tell('<p><b>' + W.SodaCoach.head(1) + '</b> ' + esc(fx || '근거를 잘 찾았어요.') + '</p>', [], 5000, 'happy'); }
       else tell('<p>' + co()[2] + (q.evidence ? (i + 1) + '번은 글의 이 자리를 보면 풀려요.' : '글에서 같은 내용을 한 번 더 찾아보세요.') + '</p>', q.evidence ? [['그 자리 보기', function () {
         tab('text'); setTimeout(function () { var m = showEv($('#textbox'), q.evidence); tell('<p><b>' + (i + 1) + '번</b> <span lang="de">' + esc(q.q) + '</span></p><p>' + (m ? '칠한 문장과 뜻이 같은지 비교해 보세요.' : '이 내용이 나오는 단락을 다시 읽어 보세요.') + '</p>', [['문제로 돌아가기', function () { shut(); tab('aufgaben'); setTimeout(function () { var x = D.getElementById('q-' + i); if (x) x.scrollIntoView({ block: 'center' }); }, 150); }]], 0, 'point'); }, 250);
       }]] : [], 0, 'think');
@@ -283,7 +308,7 @@
     function greet() {
       var m = mine(), nx = P.next(TD), k = SITE + (m && exact(m) ? m.key : m ? '' : 'x'); if (told[k] || where === location.hash && told[k]) return; where = location.hash;
       if (m && (exact(m) || !/#/.test(m.u))) { told[k] = 1; if (TIP[SITE]) say('<b>' + esc(m.t) + '</b><br>' + TIP[SITE], 11000); }
-      else if (m && !told[k]) { told[k] = 1; tell('<p>오늘 여기서 할 것은 ' + jb(m.t, '이에요', '예요') + '.</p>', [['바로 가기', function () { shut(); location.href = url(m); }]], 0, 'point'); }
+      else if (m && !told[k]) { told[k] = 1; tell('<p>오늘 여기서 할 것은 ' + jb(m.t, '이에요', '예요') + '.</p>', [['바로 가기', function () { shut(); location.href = url(m); }]], 0, 'point'); tk.soft = 1; }
       else if (!m && nx && !told.x) { told.x = 1; if (!once('x')) say('계획에 없는 공부도 좋아요. 오늘 계획에서 먼저 할 것은 ' + jb(nx.t, '이에요', '예요') + '.', 8000); }
     }
     setTimeout(greet, 900); W.addEventListener('hashchange', function () { setTimeout(greet, 900); });
@@ -341,7 +366,7 @@
     D.addEventListener('visibilitychange', function () { if (!D.hidden) again(); }); W.addEventListener('soda-coach-sync', again);
   }
 
-  W.SodaCoach = { P: P, L: L, B: B, ROOT: ROOT, CO: CO, ARROW: ARROW, PAUSE: PAUSE, $: $, all: all, esc: esc, url: url, dt: dt, pc: pc, r10: r10, img: img, act: act, live3d: live3d, live: function (x) { if (x !== undefined) live3 = x; return live3; }, load: load, S: function () { return S; }, TD: function () { return TD; }, nDone: nDone, stepsHTML: stepsHTML, mount: mount, tell: tell, shut: shut, free: free, say: say, words: words, showEv: showEv, gloss: gloss, goTo: goTo, mine: mine, check: check, co: co, open: open, close: close, face: function () { return face; }, it: function () { return IT; }, last: function () { return last; }, word: function () { return lastW; }, site: function () { return SITE; } };
+  W.SodaCoach = { P: P, L: L, B: B, ROOT: ROOT, CO: CO, ARROW: ARROW, PAUSE: PAUSE, $: $, all: all, esc: esc, url: url, dt: dt, pc: pc, r10: r10, img: img, act: act, live3d: live3d, live: function (x) { if (x !== undefined) live3 = x; return live3; }, load: load, S: function () { return S; }, TD: function () { return TD; }, nDone: nDone, stepsHTML: stepsHTML, mount: mount, tell: tell, shut: shut, free: free, say: say, words: words, showEv: showEv, gloss: gloss, goTo: goTo, mine: mine, check: check, co: co, react: react, beat: function () { return BT; }, open: open, close: close, face: function () { return face; }, it: function () { return IT; }, last: function () { return last; }, word: function () { return lastW; }, site: function () { return SITE; } };
   function script(f) { var s = D.createElement('script'); s.src = B + f + '?v=' + (W.SodaCoachV || '1'); D.head.appendChild(s); }
   /* 오늘 계획이 아직 없으면 다른 기기에서 한 것을 잠깐 기다린다(서버가 늦으면 그냥 시작) */
   function start() {
