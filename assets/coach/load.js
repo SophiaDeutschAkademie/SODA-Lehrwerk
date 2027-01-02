@@ -6,11 +6,11 @@
   if (W.__sodaCoach) return; W.__sodaCoach = 1;
   try { if (W.top !== W) return; } catch (e) { return; }
   var me = D.currentScript && D.currentScript.src || '', i = me.indexOf('assets/coach/load.js'); if (i < 0) return;
-  var ROOT = me.slice(0, i), B = ROOT + 'assets/coach/', V = '?v=f8f6c197bc';
+  var ROOT = me.slice(0, i), B = ROOT + 'assets/coach/', V = '?v=e1d288d02e';
   function on() { try { var s = JSON.parse(W.localStorage.getItem('soda-portal:session') || 'null'); return !!(s && s.v === 1 && s.sid && s.t && s.exp > Date.now()); } catch (e) { return false; } }
   W.SodaCoachOn = on() ? 1 : 0; W.SodaCoachRoot = ROOT; W.SodaCoachV = V.slice(3);
   if (!on()) { W.dispatchEvent(new Event('soda-coach-off')); return; }
   var L = D.createElement('link'); L.rel = 'stylesheet'; L.href = B + 'coach.css' + V; D.head.appendChild(L);
-  var Q = [W.SodaLern ? '' : ROOT + 'assets/lern/core.js', B + 'data.js' + V, B + 'plan.js' + V, B + 'netz.js' + V, B + 'form.js' + V, B + 'coach.js' + V, B + 'frage.js' + V].filter(Boolean);
+  var Q = [W.SodaLern ? '' : ROOT + 'assets/lern/core.js', B + 'data.js' + V, B + 'plan.js' + V, B + 'netz.js' + V, B + 'form.js' + V, B + 'coach.js' + V, B + 'frage.js' + V, B + 'klick.js' + V].filter(Boolean);
   (function next() { var u = Q.shift(), s; if (!u) return; s = D.createElement('script'); s.src = u; if (/core\.js/.test(u)) s.setAttribute('data-base', ROOT); s.onload = next; D.head.appendChild(s); })();
 })(window, document);

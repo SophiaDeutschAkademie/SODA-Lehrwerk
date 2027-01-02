@@ -31,13 +31,23 @@
   var nset = Storage.prototype.setItem;
   Storage.prototype.setItem = function (k, v) { try { return nset.apply(this, arguments); } finally { if (this === W.localStorage && new RegExp('^sodaGZB1\\.v\\d+\\.mt' + R[1] + '\\.' + R[2] + '\\.result$').test(k)) try { end(JSON.parse(v)); } catch (e) {} } };
   var ended = '';
+  /* 실전 모드는 끝난 뒤에 한꺼번에 평가한다: 가장 약한 Teil 과 틀린 문제에 많은 함정 */
+  function review(an) {
+    var t = {}, tr = {}, w = null, k, n; if (!an || !A) return '';
+    Object.keys(A).forEach(function (no) { var x = TE[no], ok = String(an[no]) === String(A[no]), f; t[x] = t[x] || [0, 0]; t[x][1]++; if (ok) t[x][0]++; else { f = F[no - 1]; if (TRAP[f]) tr[f] = (tr[f] || 0) + 1; } });
+    for (k in t) if (t[k][0] < t[k][1] && (!w || t[k][0] / t[k][1] < t[w][0] / t[w][1])) w = k;
+    if (!w) return '<p>모든 문제를 맞혔어요. 정말 잘했어요.</p>';
+    n = Object.keys(tr).sort(function (a, b) { return tr[b] - tr[a]; })[0];
+    return '<p class="nc-tl">' + Object.keys(t).map(function (x) { return '<span>Teil ' + x + ' <b>' + t[x][0] + '/' + t[x][1] + '</b></span>'; }).join(' ') + '</p><p><b>Teil ' + w + '부터 다시 봐요.</b>' + (n && tr[n] > 1 ? ' 틀린 문제 가운데 ' + tr[n] + '개는 비슷한 함정이에요. ' + TRAP[n] : '') + '</p>';
+  }
   function end(o) {
-    if (o.finished === ended) return; ended = o.finished; var s = o.score || {}, m = 'real', u; try { m = sessionStorage.getItem(MK) || 'real'; sessionStorage.removeItem(MK); } catch (e) {} if (R[2] !== 'lesen') m = 'real';
+    if (o.finished === ended) return; ended = o.finished; var s = o.score ? { pts: o.score.points, max: o.score.total ? 100 : 0 } : {}, m = 'real', u; try { m = sessionStorage.getItem(MK) || 'real'; sessionStorage.removeItem(MK); } catch (e) {} if (R[2] !== 'lesen') m = 'real';
     P.change(function (x) { x.mx.push([Date.now(), +R[1], R[2], m, +s.pts || 0, +s.max || 0]); });
-    setTimeout(function () { D.documentElement.classList.remove('nc-study'); mount(); C.all('.nc-face').forEach(function (e) { e.hidden = false; }); C.load(); u = P.next(C.TD()); tell('<p><b>끝까지 풀었네요. 수고했어요.</b></p>' + (s.max ? '<p>' + s.max + '점 가운데 <b>' + s.pts + '점</b>이에요.' + (m === 'study' ? ' 공부 모드라서 점수 변화에는 넣지 않을게요.' : '') + '</p>' : '') + '<p>틀린 문제는 결과 화면에서 이유를 한 번씩 보세요.</p>', [u ? C.goTo(u) : ['칠판 보기', function () { location.href = C.ROOT + 'coach/'; }]], 0, 'cheer'); }, 1200);
+    var rv = m === 'real' && R[2] === 'lesen' ? review(o.answers) : '';
+    setTimeout(function () { D.documentElement.classList.remove('nc-study'); mount(); C.all('.nc-face').forEach(function (e) { e.hidden = false; }); C.load(); u = P.next(C.TD()); tell('<p><b>끝까지 풀었네요. 수고했어요.</b></p>' + (s.max ? '<p>' + s.max + '점 가운데 <b>' + s.pts + '점</b>이에요.' + (m === 'study' ? ' 공부 모드라서 점수 변화에는 넣지 않을게요.' : '') + '</p>' : '') + (rv || '<p>틀린 문제는 결과 화면에서 이유를 한 번씩 보세요.</p>'), [u ? C.goTo(u) : ['칠판 보기', function () { location.href = C.ROOT + 'coach/'; }]], 0, 'cheer'); }, 1200);
   }
   if (R[2] !== 'lesen') return;
-    var E = JSON.parse(D.getElementById('exam-data').textContent).tests[R[1]].lesen, A = {}, TE = {}, N = {}, first = {}, teil = 0, t0 = 0, asked = 0, mode = '', doneT = {};
+  var E = JSON.parse(D.getElementById('exam-data').textContent).tests[R[1]].lesen, A = {}, TE = {}, N = {}, first = {}, teil = 0, t0 = 0, asked = 0, mode = '', doneT = {};
   (function walk(o, k) { if (!o || typeof o !== 'object') return; if (o.no && o.answer && +o.no) { A[o.no] = o.answer; TE[o.no] = k; } for (var x in o) walk(o[x], /^t[1-5]$/.test(x) ? +x[1] : k); })(E, 0);
   function card() {
     var r = $('.sheet .rules'); if (!r || $('.nc-mode') || mode) return;
@@ -52,7 +62,7 @@
   }
   function go2() {
     if (mode !== 'study') { hideAll(); return; }
-    D.documentElement.classList.add('nc-study'); mount(); words('#pbL p,#pbL h3,#pbR .qt', function () { return { ref: '괴테 B1 모의고사 ' + R[1] + '회' }; }); enter();
+    D.documentElement.classList.add('nc-study'); mount(); if (C.klick) C.klick(); words('#pbL p,#pbL h3,#pbR .qt', function () { return { ref: '괴테 B1 모의고사 ' + R[1] + '회' }; }); enter();
     setInterval(tick, 500);
   }
   C.ctx = function (cut, near, secret) {

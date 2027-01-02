@@ -29,7 +29,7 @@
     if (!m || !RG[p[1]] || !RC[p[0]]) return null;
     r = ' ' + m[4] + ' ';
     if (m[2]) x = RP[m[2]];
-    else if (p[0] === 'G') { n = m[4].split(' ')[0]; x = ['빈칸 바로 뒤에 관사 없이 <b lang="de">' + n + '</b>가 왔어요. 누구의 ' + n + '인가요?', '「' + m[1] + '의 ' + n + '」라는 뜻이에요. 그래서 2격이에요. 뒤에 오는 명사의 성은 상관없고 앞 명사만 봐요.']; }
+    else if (p[0] === 'G') { n = m[4].split(' ')[0]; x = ['빈칸 바로 뒤에 관사 없이 <b lang="de">' + n + '</b>가 왔어요. 누구의 ' + n + '인가요?', '「' + m[1] + '의 ' + n + '」처럼 「~의」를 말해서 2격이에요. 뒤에 오는 명사의 성은 상관없고 앞 명사만 봐요.']; }
     else (RV[p[0]] || []).some(function (v) { if (v[0].test(r)) { x = [v[1], v[2]]; return true; } });
     return x ? { ant: m[1], g: RG[p[1]], c: RC[p[0]], h: x[0], e: x[1], a: m[3] } : null;
   }
@@ -57,5 +57,10 @@
     return it ? '<p>' + it.why.join('</p><p>') + '</p>' : '';
   }
   
-  W.SodaCoachForm = { relOf: relOf, clueOf: clueOf, hintOf: hintOf, whyOf: whyOf };
+  /* 맞혔을 때의 까닭 한 줄: 그 문제의 풀이에서 짧은 첫 줄 */
+  function okOf(it) {
+    var r, o = ''; if (!it) return ''; if (it.drill === 'rel') { r = relOf(it); return r ? r.e.split(/(?<=요\.)\s/)[0] : ''; }
+    (it.why || []).some(function (w) { var t = w.replace(/<[^>]+>/g, ''); if (t.length > 80) return false; o = w; return true; }); return o;
+  }
+  W.SodaCoachForm = { okOf: okOf, relOf: relOf, clueOf: clueOf, hintOf: hintOf, whyOf: whyOf };
 })(typeof window !== 'undefined' ? window : globalThis);

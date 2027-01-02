@@ -191,3 +191,8 @@ html.nc-strip .soda-theme-btn,html.nc-strip .soda-toc-btn{margin-top:0}
 .nc-qb{min-height:44px;padding:0;border:0;background:none;color:var(--nc-br);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .nc-cp .nc-face,.nc-cp .nc-bub{display:none!important}.nc-cp .nc-pan{bottom:calc(16px + env(safe-area-inset-bottom));max-height:calc(100vh - 90px)}
 .nc-brd .nc-qb{align-self:flex-start;color:#decdb0}
+/* 누를 때마다의 몸짓(휴대폰의 얼굴) */
+.nc-face.hp{animation:nc-hp .55s ease}.nc-face.th{animation:nc-th .7s ease}@keyframes nc-hp{25%{transform:translateY(-11px) scale(1.05)}55%{transform:none}75%{transform:translateY(-5px)}}@keyframes nc-th{35%,65%{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.nc-face.hp,.nc-face.th{animation:none}.nc-face.hp,.nc-face.th,.nc-face.nd{outline:3px solid #decdb0}}
+.nc-ln{position:fixed;z-index:95;inset:0 0 auto;padding:10px 16px;background:#27324d;border-bottom:3px solid #c9b48f;color:#f6f2e6;font:500 15px/1.5 'SODA Deutsch','Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;pointer-events:none;animation:nc-in .2s ease}.nc-ln[hidden]{display:none}.nc-ln span{display:block;max-width:720px;margin:0 auto}@media print{.nc-ln{display:none}}
+.nc-tl span{display:inline-block;margin-right:12px;white-space:nowrap}
